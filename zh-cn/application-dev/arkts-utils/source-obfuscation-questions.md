@@ -282,14 +282,14 @@ add
 export const addNum: (a: number, b: number) => number;
 ```
 
-<!-- @[call_addNum](https://gitcode.com/openharmony/applications_app_samples/blob/OpenHarmony_feature_sta_20260331/code/DocsSample/ArkTS/ArkTSCompilationToolchain/ArkGuardForSourceCodeObfuscation/CodeObfuscationIssues/entry/src/main/ets/pages/Index.ets) --> 
+<!-- @[call_NApi](https://gitcode.com/openharmony/applications_app_samples/blob/OpenHarmony_feature_sta_20260331/code/DocsSample/ArkTS/ArkTSCompilationToolchain/ArkGuardForSourceCodeObfuscation/CodeObfuscationIssues/entry/src/main/ets/pages/Index.ets) --> 
 
 ``` TypeScript
 // example.ets
 // 混淆前
 import testNapi from 'libentry.so';
-  // ...
-  let sun = testNapi.addNum(1, 2);
+// ...
+testNapi.addNum(1, 2);
 ```
 
 ``` TypeScript
@@ -328,7 +328,7 @@ addNum
 <!-- @[export_addNum](https://gitcode.com/openharmony/applications_app_samples/blob/OpenHarmony_feature_sta_20260331/code/DocsSample/ArkTS/ArkTSCompilationToolchain/ArkGuardForSourceCodeObfuscation/CodeObfuscationIssues/sharedlibrary/src/main/ets/utils/Calc.ets) -->
 
 ``` TypeScript
-// 混淆前 
+// 混淆前
 // hsp模块
 export function addNum(a: number, b: number) {
   return a + b;

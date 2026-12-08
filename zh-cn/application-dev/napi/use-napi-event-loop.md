@@ -236,7 +236,7 @@ status: active
 
 - ArkTS代码示例
   ``` TypeScript
-  // 导入头文件
+  // 导入模块
   import testNapi from 'libentry.so'
   ```
 

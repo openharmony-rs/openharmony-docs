@@ -52,7 +52,7 @@ struct StateValueChangePage {
   }
 }
 ```
-观察日志输出`this.message`前后发生改变，日志输出如下：
+观察日志输出，`this.message`前后发生改变，日志输出如下：
 ```text
 message set before Hello World
 message set after Welcome
@@ -65,7 +65,7 @@ message set after Welcome
 在下面的示例中，开发者对`this.inner.value`的赋值无法触发```Text(`Child: inner value: ${this.inner.value}`)```组件的刷新，在遇到这个问题时，应该从以下方面排查当前赋值操作是否是可被观察。
   - [\@Watch](./arkts-watch.md)的监听函数是否执行。
   - 如果状态变量为复杂类型且需要观察其属性的赋值变化，开发者还可以通过[getTarget](./arkts-new-getTarget.md)来判断当前变量是否可观察。
-  - 使用DevEco Studio的Profiler工具观察此次赋值是否有状态变量变化的上报，具体使用方法见[状态管理profiler调优能力](../ui-inspector-profiler.md#状态管理profiler调优能力)。
+  - 使用DevEco Studio的Profiler工具观察此次赋值是否有状态变量变化的上报，具体使用方法见[状态管理Profiler调优能力](../ui-inspector-profiler.md#状态管理profiler调优能力)。
 ``` TypeScript
 import { UIUtils } from '@kit.ArkUI';
 
@@ -302,7 +302,7 @@ struct Index {
       // 第二步：点击该Button，@ObjectLink info的@Watch的函数没有被触发
       // 日志打印：this.infos[0] hashcode: 993656661
       // this.infos[0]和@ObjectLink info不是同一个对象的引用，@State无法通知@ObjectLink刷新
-      Button('change first item value').onClick(() => {
+      Button('add first item value').onClick(() => {
         this.infos[0].value += '1';
         console.info(`this.infos[0] hashcode: ${util.getHash(this.infos[0])}`);
       })
@@ -373,7 +373,7 @@ struct ForEachSyncPage {
 
       // 第二步：点击该Button，@ObjectLink info的@Watch的函数被触发
       // 日志打印：this.infos[0] hashcode: 358024053
-      Button('change first item value')
+      Button('add first item value')
         .onClick(() => {
         this.infos[0].value += '1';
         hilog.info(DOMAIN, TAG, '%{public}s', `this.infos[0] hashcode: ${util.getHash(this.infos[0])}`);
@@ -396,7 +396,7 @@ struct InfoItemDisplay {
   aboutToAppear(): void {
     // 日志输出:
     // 首次创建： info is observed object, hashcode: 2026693567
-    // 点击Button('change first item value')，触发Child重建：info is observed object, hashcode: 358024053
+    // 点击Button('add first item value')，触发Child重建：info is observed object, hashcode: 358024053
     hilog.info(DOMAIN, TAG, '%{public}s', `info is ${UIUtils.getTarget(this.info) === this.info ? 'not observed object' :
       'observed object'}, hashcode: ${util.getHash(this.info)}`);
   }

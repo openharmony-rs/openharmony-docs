@@ -1,3 +1,10 @@
+---
+kits: ["Ability Kit / 程序框架服务"]
+description: "介绍Stage模型中获取、设置和订阅语言、深浅色、字体大小、屏幕方向等环境变量的接口与开发步骤。"
+keywords: [环境变量, Configuration, 订阅回调, setColorMode, setLanguage, setFontSizeScale, getConfigurationSync]
+doctype: guide
+status: active
+---
 # 获取/设置环境变量
 
 <!--Kit: Ability Kit-->
@@ -230,10 +237,16 @@ export default class EnvAbility1 extends UIAbility {
     // UIExtensionAbility不支持三方应用直接继承，故以派生类ShareExtensionAbility举例说明。
     import { ShareExtensionAbility, ConfigurationConstant } from '@kit.AbilityKit';
     
+    const TAG: string = '[EnvAbility4]';
+    
     export default class EnvAbility4 extends ShareExtensionAbility {
       onForeground() {
         let uiExtensionContext = this.context;
-        uiExtensionContext.setColorMode(ConfigurationConstant.ColorMode.COLOR_MODE_DARK);
+        try {
+          uiExtensionContext.setColorMode(ConfigurationConstant.ColorMode.COLOR_MODE_DARK);
+        } catch (error) {
+          console.error(TAG, `setColorMode err: ${JSON.stringify(error)}`);
+        }
       }
     }
     ```

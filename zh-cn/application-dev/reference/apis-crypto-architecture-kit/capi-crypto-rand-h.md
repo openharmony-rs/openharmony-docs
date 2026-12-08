@@ -33,8 +33,8 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| [OH_Crypto_ErrCode OH_CryptoRand_Create(OH_CryptoRand **ctx)](#oh_cryptorand_create) | 创建随机数生成器上下文。<br> 注意：创建的资源必须通过[OH_CryptoRand_Destroy](capi-crypto-rand-h.md#oh_cryptorand_destroy)销毁。  |
-| [OH_Crypto_ErrCode OH_CryptoRand_GenerateRandom(OH_CryptoRand *ctx, int len, Crypto_DataBlob *out)](#oh_cryptorand_generaterandom) | 生成随机数。<br> 注意：使用完成后必须通过[OH_Crypto_FreeDataBlob](capi-crypto-common-h.md#oh_crypto_freedatablob)释放out内存。 |
+| [OH_Crypto_ErrCode OH_CryptoRand_Create(OH_CryptoRand **ctx)](#oh_cryptorand_create) | 创建随机数生成器上下文。<br> 注意：创建的资源必须通过[OH_CryptoRand_Destroy()](capi-crypto-rand-h.md#oh_cryptorand_destroy)销毁。  |
+| [OH_Crypto_ErrCode OH_CryptoRand_GenerateRandom(OH_CryptoRand *ctx, int len, Crypto_DataBlob *out)](#oh_cryptorand_generaterandom) | 生成随机数。<br> 注意：使用完成后必须通过[OH_Crypto_FreeDataBlob()](capi-crypto-common-h.md#oh_crypto_freedatablob)释放out内存。 |
 | [const char *OH_CryptoRand_GetAlgoName(OH_CryptoRand *ctx)](#oh_cryptorand_getalgoname) | 获取随机数生成器的算法名称。 |
 | [OH_Crypto_ErrCode OH_CryptoRand_SetSeed(OH_CryptoRand *ctx, Crypto_DataBlob *seed)](#oh_cryptorand_setseed) | 设置随机数生成器的种子。 |
 | [OH_Crypto_ErrCode OH_CryptoRand_EnableHardwareEntropy(OH_CryptoRand *ctx)](#oh_cryptorand_enablehardwareentropy) | 启用硬件熵源。 |
@@ -52,7 +52,7 @@ OH_Crypto_ErrCode OH_CryptoRand_Create(OH_CryptoRand **ctx)
 
 创建随机数生成器上下文。
 
-注意：创建的资源必须通过[OH_CryptoRand_Destroy](capi-crypto-rand-h.md#oh_cryptorand_destroy)销毁。
+注意：创建的资源必须通过[OH_CryptoRand_Destroy()](capi-crypto-rand-h.md#oh_cryptorand_destroy)销毁。
 
 **起始版本：** 20
 
@@ -78,7 +78,7 @@ OH_Crypto_ErrCode OH_CryptoRand_GenerateRandom(OH_CryptoRand *ctx, int len, Cryp
 
 生成随机数。
 
-注意：使用完成后必须通过[OH_Crypto_FreeDataBlob](capi-crypto-common-h.md#oh_crypto_freedatablob)释放out内存。
+注意：使用完成后必须通过[OH_Crypto_FreeDataBlob()](capi-crypto-common-h.md#oh_crypto_freedatablob)释放out内存。
 
 **起始版本：** 20
 

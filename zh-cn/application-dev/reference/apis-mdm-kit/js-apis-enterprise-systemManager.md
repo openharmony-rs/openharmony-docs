@@ -640,7 +640,7 @@ try {
 
 setLocalHotaDomain(domain: string): void
 
-设置设备本机HOTA（Huawei Over-the-Air）域名。设置成功后，系统将使用指定的HOTA域名进行升级。适用于企业内网升级场景，帮助企业管理员指定设备本机HOTA域名，使设备能够从企业指定的升级服务器获取升级包，避免通过公网升级，提升升级的安全性和可控性。调用本接口前，可通过[common.isFeatureSupported](./js-apis-enterprise-common.md#commonisfeaturesupported)接口（入参为common.ManagedFeature.LOCAL_HOTA_DOMAIN）查询设备是否支持本机HOTA域名特性。
+设置设备本机HOTA（Huawei Over-the-Air）域名。设置成功后，系统将使用指定的HOTA域名进行升级。适用于企业内网升级场景，帮助企业管理员指定设备本机HOTA域名，使设备能够从企业指定的升级服务器获取升级包，避免通过公网升级，提升升级的安全性和可控性。部分产品版本不支持，调用本接口前，可通过[common.isFeatureSupported](./js-apis-enterprise-common.md#commonisfeaturesupported)接口（入参为common.ManagedFeature.LOCAL_HOTA_DOMAIN）查询设备是否支持本机HOTA域名特性。
 
 HOTA域名使用流程：
 1. 企业管理员通过MDM应用调用[systemManager.setLocalHotaDomain](#systemmanagersetlocalhotadomain)接口设置设备本机HOTA域名，指定升级包下载服务器。
@@ -2205,7 +2205,7 @@ createExactTimer(config: ExactTimerConfig): Promise&lt;number&gt;
 >
 > 1. 该接口需与[systemManager.destroyExactTimer](#systemmanagerdestroyexacttimer)接口配合使用，否则会导致内存泄漏。
 >
-> 2. 当设备管理应用被取消激活或进程终止时，EDM服务会自动销毁该设备管理应用创建的所有定时器。
+> 2. 当设备管理应用被解除激活或进程终止时，EDM服务会自动销毁该设备管理应用创建的所有定时器。
 >
 > 3. 若创建的定时器名称与已存在的定时器名称相同，则先前的同名定时器将被自动停止并销毁，新创建的定时器将被分配新的定时器ID，与被销毁的定时器ID不同。
 >

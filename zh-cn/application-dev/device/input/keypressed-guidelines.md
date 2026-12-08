@@ -1,4 +1,4 @@
-# 优先响应系统功能键开发指导
+# 优先响应系统功能键
 
 <!--Kit: Input Kit-->
 <!--Subsystem: MultimodalInput-->

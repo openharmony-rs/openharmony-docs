@@ -13,9 +13,9 @@
 
 | 异步接口 | 同步接口 | 说明 |
 | ----- | ------ | ------- |
-| [preQuery(query: AssetMap)](../../reference/apis-asset-store-kit/js-apis-asset.md#assetprequery) | [preQuerySync(query: AssetMap)](../../reference/apis-asset-store-kit/js-apis-asset.md#assetprequerysync12) | 查询预处理。|
-| [query(query: AssetMap)](../../reference/apis-asset-store-kit/js-apis-asset.md#assetquery) | [querySync(query: AssetMap)](../../reference/apis-asset-store-kit/js-apis-asset.md#assetquerysync12) | 查询关键资产。|
-| [postQuery(handle: AssetMap)](../../reference/apis-asset-store-kit/js-apis-asset.md#assetpostquery) | [postQuerySync(handle: AssetMap)](../../reference/apis-asset-store-kit/js-apis-asset.md#assetpostquerysync12) | 查询后置处理。 |
+| [preQuery()](../../reference/apis-asset-store-kit/js-apis-asset.md#assetprequery) | [preQuerySync()](../../reference/apis-asset-store-kit/js-apis-asset.md#assetprequerysync12) | 查询预处理。|
+| [query()](../../reference/apis-asset-store-kit/js-apis-asset.md#assetquery) | [querySync()](../../reference/apis-asset-store-kit/js-apis-asset.md#assetquerysync12) | 查询关键资产。|
+| [postQuery()](../../reference/apis-asset-store-kit/js-apis-asset.md#assetpostquery) | [postQuerySync()](../../reference/apis-asset-store-kit/js-apis-asset.md#assetpostquerysync12) | 查询后置处理。 |
 
 查询需要用户认证的关键资产时，关键资产属性的内容（AssetMap）参数如下表所示：
 
@@ -23,7 +23,7 @@
 >
 > 下表中“ALIAS”和名称包含“DATA_LABEL”的关键资产属性，用于存储业务自定义信息，其内容不会被加密，请勿存放敏感个人数据。
 
-- **preQuery参数列表**
+- **preQuery()参数列表**
 
   | 属性名称（Tag）        | 属性内容（Value）           | 是否必选  | 说明                  |
   | --------------------- | ---------------------------| -------- | -------------------------- |
@@ -49,7 +49,7 @@
   | REQUIRE_ATTR_ENCRYPTED<sup>14+</sup> | 类型为boolean。 | 可选 | 是否查询业务自定义附属信息被加密的数据。为true时表示查询业务自定义附属信息加密存储的数据，为false时表示查询业务自定义附属信息不加密存储的数据。默认值为false。|
   | GROUP_ID<sup>18+</sup> | 类型为Uint8Array，长度为7-127字节。 | 可选 | 待查询的关键资产所属群组，默认查询不属于任何群组的关键资产。|
 
-- **query参数列表**
+- **query()参数列表**
 
   | 属性名称（Tag）        | 属性内容（Value）                                             | 是否必选  | 说明                                             |
   | --------------------- | ------------------------------------------------------------ | -------- | ------------------------------------------------ |
@@ -77,7 +77,7 @@
   | REQUIRE_ATTR_ENCRYPTED<sup>14+</sup> | 类型为boolean。 | 可选 | 是否查询业务自定义附属信息被加密的数据。为true时表示查询业务自定义附属信息加密存储的数据，为false时表示查询业务自定义附属信息不加密存储的数据。默认值为false。|
   | GROUP_ID<sup>18+</sup> | 类型为Uint8Array，长度为7-127字节。 | 可选 | 待查询的关键资产所属群组，默认查询不属于任何群组的关键资产。|
 
-- **postQuery参数列表**
+- **postQuery()参数列表**
 
   | 属性名称（Tag）      | 属性内容（Value）               | 是否必选  | 说明                 |
   | ------------------- | ------------------------------ | -------- | -------------------- |
@@ -92,7 +92,7 @@
 >
 > 在查询前，需确保已有需要用户认证的关键资产，可参考[指南文档](asset-js-add.md)新增关键资产，否则将抛出NOT_FOUND错误（错误码24000002）。
 
-查询别名是demo_alias且需要用户认证的关键资产。示例中引入的@ohos.userIAM.userAuth用法详见userAuth文档中的[start](../../reference/apis-user-authentication-kit/js-apis-useriam-userauth.md#start10)接口。
+查询别名是demo_alias且需要用户认证的关键资产。示例中引入的@ohos.userIAM.userAuth用法详见userAuth文档中的[start()](../../reference/apis-user-authentication-kit/js-apis-useriam-userauth.md#start10)接口。
 
 1. 引用头文件，定义工具函数。
    <!-- @[import](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/AssetStoreKit/AssetStoreArkTS/entry/src/main/ets/operations/query_auth.ets) -->

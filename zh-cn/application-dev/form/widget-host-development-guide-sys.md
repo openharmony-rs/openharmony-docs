@@ -49,7 +49,7 @@
 
 通过卡片组件的temporary字段配置卡片类型：`true`为临时卡片，`false`为常态卡片。
 
-- **常态卡片**：由卡片管理服务持久化保存的卡片。使用方进程退出时保留，卡片管理服务重启后从数据库恢复，如添加到桌面的卡片。
+- **常态卡片**：由卡片管理服务持久化保存的卡片。使用方进程退出时保留，卡片管理服务重启后从数据库恢复，如添加到桌面的卡片。使用方不再使用的卡片，需调用[formHost.deleteForm](../reference/apis-form-kit/js-apis-app-form-formHost-sys.md#formhostdeleteform)主动删除，否则将常驻内存。
 
 - **临时卡片**：卡片管理服务不持久化保存的卡片。在卡片使用方进程存活期间不会自动销毁，需在卡片不再使用时调用[formHost.deleteForm](../reference/apis-form-kit/js-apis-app-form-formHost-sys.md#formhostdeleteform)主动删除；仅在卡片使用方进程退出时由卡片管理服务自动清理，若不主动删除将常驻内存。
 
@@ -91,6 +91,8 @@ struct formHostSample {
     '4*4',
     '1*1',
     '6*4',
+    '2*1',
+    '4*2',
   ]
   // 模拟卡片尺寸。
   static FORM_SIZE = [
@@ -100,6 +102,8 @@ struct formHostSample {
     [240, 240], // 4*4
     [60, 60], // 1*1
     [240, 360],// 6*4
+    [60, 120], // 2*1
+    [120, 240], // 4*2
   ]
   // 请将$r('app.string.Host')替换为实际资源文件，在本示例中该资源文件的value值为"卡片使用方"
   @State message: Resource | string = $r('app.string.Host');
@@ -571,6 +575,8 @@ struct formHostSample {
     '4*4',
     '1*1',
     '6*4',
+    '2*1',
+    '4*2',
   ]
   // 模拟卡片尺寸。
   static FORM_SIZE : number[][]= [
@@ -580,6 +586,8 @@ struct formHostSample {
     [240, 240], // 4*4
     [60, 60], // 1*1
     [240, 360],// 6*4
+    [60, 120], // 2*1
+    [120, 240], // 4*2
   ]
   // 请将$r('app.string.Host')替换为实际资源文件，在本示例中该资源文件的value值为"卡片使用方"
   @State message: Resource | string = $r('app.string.Host');

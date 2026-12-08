@@ -8346,6 +8346,10 @@ getFaceId(): Promise\<string>
 
 获取人像相册或合影相册的封面人脸标识。
 
+> **说明：**
+>
+> 从API版本26.1.0开始，支持宠物相册、人和宠物合影相册、宠物和宠物合影相册返回脸部标识。
+
 **系统接口**：此接口为系统接口。
 
 **需要权限**：ohos.permission.READ\_IMAGEVIDEO
@@ -8356,7 +8360,7 @@ getFaceId(): Promise\<string>
 
 | 类型                | 说明                                |
 | :------------------ | :---------------------------------- |
-| Promise&lt;string&gt; | Promise对象，人像相册返回tag_id，合影相册返回group_tag，未找到返回空字符串。 |
+| Promise&lt;string&gt; | Promise对象，人像相册返回tag_id，合影相册返回group_tag，未找到返回空字符串。<br>从API版本26.1.0开始，宠物相册返回tag_id，人和宠物合影相册、宠物和宠物合影相册返回group_tag。 |
 
 **错误码：**
 
@@ -9526,7 +9530,7 @@ setTitleByFile(name: string): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | ---- | ---- | ---- | ---- |
-| name | string | 是 | 待设置的资产名称。<br>文件名参数规格如下：<br>- 不应包含扩展名。<br>- 文件名字符串长度取值范围为[1, 255]，单位为字符。<br>- 不允许出现的非法英文字符包括：\\ / : * ? " ' ` < > \| { } [ ]<br>- 文件名不允许为.或者.. |
+| name | string | 是 | 待设置的资产名称。<br>文件名参数规格如下：<br>- 不应包含扩展名。<br>- 文件名字符串长度取值范围为[1, 255]，单位为字符。<br>- 不允许出现的非法英文字符包括：`` \ / : * ? " ' ` < > \| { } [ ] ``<br>- 允许包含英文句点`.`，但不允许以英文句点`.`作为首字符，文件管理目录下不允许重名。 |
 
 **错误码：**
 
@@ -11146,6 +11150,10 @@ setDisplayLevel(displayLevel: number): void
 
 设置人像相册的显示级别。
 
+> **说明：**
+>
+> 从API版本26.1.0开始，支持设置宠物相册的显示级别。
+
 **系统接口**：此接口为系统接口。
 
 **系统能力**：SystemCapability.FileManagement.PhotoAccessHelper.Core
@@ -11154,7 +11162,7 @@ setDisplayLevel(displayLevel: number): void
 
 | 参数名        | 类型      | 必填   | 说明                                 |
 | ---------- | ------- | ---- | ---------------------------------- |
-| displayLevel | number | 是    | 设置人像相册的显示级别。<br>0表示取消该人像相册收藏、1表示设置人像相册为首界面、2表示设置人像相册为更多界面、3表示设置人像相册为收藏界面。 |
+| displayLevel | number | 是    | 设置人像相册或宠物相册的显示级别。<br>0表示取消该相册收藏、1表示设置该相册为首界面、2表示设置该相册为更多界面、3表示设置该相册为收藏界面。 |
 
 **错误码：**
 
@@ -11246,6 +11254,10 @@ dismissAssets(assets: Array&lt;PhotoAsset&gt;): void
 
 从该人像相册或合影相册中移除指定图片。
 
+> **说明：**
+>
+> 从API版本26.1.0开始，支持从宠物相册、人和宠物合影相册、宠物和宠物合影相册中移除指定图片。
+
 **系统接口**：此接口为系统接口。
 
 **系统能力**：SystemCapability.FileManagement.PhotoAccessHelper.Core
@@ -11308,6 +11320,10 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
 mergeAlbum(target: Album): void
 
 将两个人像相册合并。
+
+> **说明：**
+>
+> 从API版本26.1.0开始，支持合并两个宠物相册。
 
 **系统接口**：此接口为系统接口。
 
@@ -11572,6 +11588,120 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
     albumFetchResult.close();
   } catch (err) {
     console.error(`getHighlightAlbumInfoDemofailed with error: ${err.code}, ${err.message}`);
+  }
+}
+```
+
+### getHighlightAlbumInfos
+
+static getHighlightAlbumInfos(context: Context, type: HighlightAlbumInfoType, uris: string[]): Promise&lt;ResultSet&gt;
+
+批量获取指定时刻相册的封面信息。使用Promise异步回调。
+
+> **说明：**
+>
+> - 仅支持查询封面信息。传入`PLAY_INFO`或`ALBUM_INFO`会抛出23800151错误。
+> - 结果集的行顺序可能与`uris`数组不同。请根据`album_id`列的值匹配对应的相册URI。
+> - 通过[goToNextRow](#gotonextrow22)遍历结果集，通过[getValue](#getvalue22)按列索引读取数据。使用完毕后调用[close](#close22)关闭结果集。
+
+**起始版本：** 26.1.0
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**系统接口**：此接口为系统接口。
+
+**需要权限**：ohos.permission.READ\_IMAGEVIDEO
+
+**系统能力**：SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| context | [Context](../apis-ability-kit/js-apis-inner-application-context.md) | 是 | 传入Ability实例的上下文。 |
+| type | [HighlightAlbumInfoType](#highlightalbuminfotype12) | 是 | 要查询的时刻相册信息类型。仅支持`COVER_INFO`。 |
+| uris | string[] | 是 | 要查询的时刻相册URI列表，最多包含100个URI。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| ---- | ---- |
+| Promise&lt;[ResultSet](#resultset22)&gt; | Promise对象，返回查询结果集，每行对应一个时刻相册的封面信息。 |
+
+`COVER_INFO`的结果集按下表顺序返回各列。列索引从0开始，列值类型以实际数据库定义为准。
+
+| 列索引 | 列名 | 说明 |
+| ------ | ---- | ---- |
+| 0 | `album_id` | 相册ID。 |
+| 1 | `ai_album_id` | 时刻数据集ID。 |
+| 2 | `sub_title` | 时刻副标题。 |
+| 3 | `cluster_type` | 时刻大类。 |
+| 4 | `cluster_sub_type` | 时刻小类。 |
+| 5 | `cluster_condition` | 聚类维度。 |
+| 6 | `min_date_added` | 最早拍摄时间。 |
+| 7 | `max_date_added` | 最晚拍摄时间。 |
+| 8 | `generate_time` | 生成时间/更新时间。 |
+| 9 | `highlight_version` | 时刻版本号。 |
+| 10 | `remarks` | 扩展信息占位。 |
+| 11 | `highlight_status` | 时刻状态。 |
+| 12 | `ratio` | 宽高比。 |
+| 13 | `background` | 背景图。 |
+| 14 | `foreground` | 前景图。 |
+| 15 | `wordart` | 艺术字。 |
+| 16 | `is_covered` | 是否遮挡。 |
+| 17 | `color` | 艺术字颜色。 |
+| 18 | `radius` | 模糊半径。 |
+| 19 | `saturation` | 饱和度。 |
+| 20 | `brightness` | 亮度。 |
+| 21 | `background_color_type` | 背景色类型。 |
+| 22 | `shadow_level` | 是否阴影。 |
+| 23 | `title_scale_x` | 标题横轴缩放。 |
+| 24 | `title_scale_y` | 标题纵轴缩放。 |
+| 25 | `title_rect_width` | 标题区域宽度。 |
+| 26 | `title_rect_height` | 标题区域高度。 |
+| 27 | `background_scale_x` | 背景横轴缩放。 |
+| 28 | `background_scale_y` | 背景纵轴缩放。 |
+| 29 | `background_rect_width` | 背景区域宽度。 |
+| 30 | `background_rect_height` | 背景区域高度。 |
+| 31 | `layout_index` | 布局索引。 |
+| 32 | `cover_algo_version` | 封面算法版本。 |
+| 33 | `cover_key` | 封面键值。 |
+| 34 | `status` | 状态。 |
+| 35 | `is_muted` | 是否静音。 |
+| 36 | `is_favorite` | 是否收藏。 |
+| 37 | `theme` | 时刻主题。 |
+| 38 | `pin_time` | 置顶显示时间。 |
+| 39 | `use_subtitle` | 用户是否设置子标题。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[媒体库错误码](errorcode-medialibrary.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 23800151 | The scenario parameter verification fails. Possible causes:<br>1. The uri format is incorrect;<br>2. The number of uris exceeds the 100 limit;<br>3. The context is invalid;<br>4. The type is not supported. |
+| 23800301 | Internal system error. It is recommended to retry and check the logs. Possible causes:<br>1. Database corrupted;<br>2. The file system is abnormal;<br>3. The IPC request timed out. |
+
+**示例：**
+
+`uris`为待查询的时刻相册URI列表。
+
+```ts
+import { common } from '@kit.AbilityKit';
+import { photoAccessHelper } from '@kit.MediaLibraryKit';
+ 
+async function queryHighlightCoverInfo(context: common.Context, uris: string[]): Promise<void> {
+  const resultSet = await photoAccessHelper.HighlightAlbum.getHighlightAlbumInfos(
+    context, photoAccessHelper.HighlightAlbumInfoType.COVER_INFO, uris);
+  try {
+    while (resultSet.goToNextRow()) {
+      const albumId = resultSet.getValue(0);
+      console.info('album_id: ' + albumId);
+    }
+  } finally {
+    resultSet.close();
   }
 }
 ```
@@ -14505,6 +14635,9 @@ async function example(context: Context) {
 | GROUP_PHOTO<sup>13+</sup>         | 4103       | 合影相册。**系统接口**：此接口为系统接口。         |
 | HIGHLIGHT<sup>12+</sup>           | 4104       | 时刻相册。**系统接口**：此接口为系统接口。         |
 | HIGHLIGHT_SUGGESTIONS<sup>12+</sup> | 4105     | 时刻建议相册。**系统接口**：此接口为系统接口。         |
+| PET                               | 4106     | 宠物相册。<br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口**：此接口为系统接口。         |
+| HUMAN_PET_GROUP_PHOTO             | 4112     | 人和宠物合影相册。<br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口**：此接口为系统接口。         |
+| PET_GROUP_PHOTO                   | 4113     | 宠物和宠物合影相册。<br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口**：此接口为系统接口。         |
 | CLOUD_ENHANCEMENT<sup>13+</sup> | 1032     | AI云增强相册。**系统接口**：此接口为系统接口。         |
 | SHARE                             | 8193     | 共享相册。<br>**起始版本：** 26.0.1<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口**：此接口为系统接口。         |
 
@@ -14575,6 +14708,7 @@ async function example(context: Context) {
 | LOCAL_ENHANCEMENT_ABILITY | 'local_enhancement_ability' | 本地AI增强任务类型。<br>**起始版本：** 26.0.1<br>**系统接口**：此接口为系统接口。 |
 | LOCAL_ENHANCEMENT_STATUS | 'local_enhancement_status' | 本地AI增强任务状态。<br>**起始版本：** 26.0.1<br>**系统接口**：此接口为系统接口。 |
 | PHOTO_VISIBILITY | 'photo_visibility' | 资产的可见性。<br>**起始版本：** 26.0.1<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口**：此接口为系统接口。 |
+| PHOTO_XT_STYLE_TEMPLATE_NUMBER | 'xt_style_template_number' | 相机个性色卡拍照类型。<br>**起始版本：** 26.1.0<br>**系统接口**：此接口为系统接口。 |
 
 
 ## AlbumKeys

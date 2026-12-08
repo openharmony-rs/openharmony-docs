@@ -118,6 +118,34 @@ ArkTS-Sta: enhancedImageQuality(imageQuality: ResolutionQuality | undefined)
 | ------ | --------------------------------------- | ---- | -------------------------------- |
 | imageQuality | ArkTS-Dyn: [ResolutionQuality](#resolutionquality12)<br/>ArkTS-Sta: [ResolutionQuality](#resolutionquality12) \| undefined | 是   | 图像解码分辨率质量。<br/>设置undefined时，按默认值处理。<br/>默认值：ResolutionQuality.Low，即默认采用低分辨率解码以降低内存占用并提升解码性能。 |
 
+### vibrancyMode
+
+ArkTS-Dyn: vibrancyMode(mode: VibrancyMode)
+
+ArkTS-Sta: vibrancyMode(mode: VibrancyMode | undefined)
+
+设置图片的提亮压暗模式。设置后，图片的显示会相应变亮或变暗，以提高在半透明材质背景下的可读性。仅在中高算力设备生效。设备的计算能力等级可通过[uiMaterial.getGlobalMaterialLevel](../arkts-apis-uimaterial.md#uimaterialgetglobalmateriallevel)获取。未通过该接口设置时，默认为VibrancyMode.DISABLED。
+
+> **说明：**
+>
+> 该接口与[advancedBlendMode](ts-universal-attributes-image-effect-sys.md#advancedblendmode13)、[blendMode](ts-universal-attributes-image-effect.md#blendmode11)接口冲突。
+
+**系统接口：** 此接口为系统接口。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**ArkTS-Dyn起始版本：** 26.1.0
+
+**ArkTS-Sta起始版本：** 26.1.0
+
+**参数：**
+
+| 参数名 | 类型                                    | 必填 | 说明                             |
+| ------ | --------------------------------------- | ---- | -------------------------------- |
+| mode  | ArkTS-Dyn: [VibrancyMode](ts-appendix-enums-sys.md#vibrancymode)<br/>ArkTS-Sta: [VibrancyMode](ts-appendix-enums-sys.md#vibrancymode) \| undefined | 是   | 图片的提亮压暗模式。<br/>设置为undefined时，取默认值VibrancyMode.DISABLED。 |
+
 ## ResolutionQuality<sup>12+</sup>
 
 ArkTS-Dyn: type ResolutionQuality = import('../api/@ohos.multimedia.image').default.ResolutionQuality

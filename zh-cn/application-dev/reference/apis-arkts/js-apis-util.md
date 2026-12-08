@@ -683,7 +683,7 @@ MultithreadingDetectionOptions是一个接口类，用于配置[ArkTSVM.setMulti
 
 ## ArkTSVM<sup>23+</sup>
 
-ArkTSVM是一个类，用于给开发者提供虚拟机的诊断与维护能力，包括多线程安全检测、堆内存信息获取、内存泄漏防护、全局引用追踪、全局句柄数量查询和堆内存预警等功能。
+ArkTSVM是一个类，用于给开发者提供虚拟机的诊断与维护能力，包括多线程安全检测、堆内存信息获取、内存泄漏防护、全局引用追踪、全局句柄数量查询、堆内存预警以及句柄/原始类型存储收缩优化等功能。
 
 ### setMultithreadingDetectionEnabled<sup>23+</sup>
 
@@ -1027,6 +1027,36 @@ import { util } from '@kit.ArkTS';
 
 let count: number = util.ArkTSVM.getGlobalHandleCount();
 console.info(`current global handle count: ${count}`);
+```
+
+### enableHandleMemoryOptimization
+
+static enableHandleMemoryOptimization(): void
+
+开启按比例的句柄/原始类型存储收缩优化。默认关闭；一旦开启将无法关闭。开启前使用传统的保守收缩策略。
+
+适用于开发者期望在虚拟机收缩句柄存储与原始类型存储时，按实际使用比例进行回收，从而获得更优内存占用收益的场景。
+
+> **说明：**
+>
+> - 该接口开启后不可关闭，在进程生命周期内持续生效。
+> - 该接口仅在动态执行模式下生效。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**ArkTS模式：** 该接口仅适用于ArkTS-Dyn。
+
+**系统能力：** SystemCapability.Utils.Lang
+
+**ArkTS-Dyn起始版本：** 26.1.0
+
+**示例：**
+
+```ts
+import { util } from '@kit.ArkTS';
+
+// 在应用启动早期调用一次即可全局生效，无需重复调用
+util.ArkTSVM.enableHandleMemoryOptimization();
 ```
 
 ## HeapMemoryThreshold<sup>24+</sup>
@@ -5153,7 +5183,7 @@ encodeToStringSync(src: Uint8Array | collections.Uint8Array, options?: Type): st
 
 | 参数名 | 类型       | 必填 | 说明                |
 | ------ | ---------- | ---- | ------------------- |
-| src    | Uint8Array&nbsp;\|&nbsp;[collections.Uint8Array](arkts-apis-arkts-collections-Uint8Array.md)<sup>26.1.0+</sup> | 是   | 待编码的Uint8Array对象。<br/>**说明**：从API version 26.1.0开始，支持传入collections.Uint8Array（Sendable字节数组），可直接编码跨并发实例（TaskPool/Worker）传递的字节数据，无需先拷贝为普通Uint8Array。 |
+| src    | Uint8Array&nbsp;\|&nbsp;[collections.Uint8Array](arkts-apis-arkts-collections-Uint8Array.md) | 是   | 待编码的Uint8Array对象。<br/>**说明**：从API版本26.1.0开始，支持传入collections.Uint8Array（Sendable字节数组），可直接编码跨并发实例（TaskPool/Worker）传递的字节数据，无需先拷贝为普通Uint8Array。 |
 | options<sup>10+</sup>    | [Type](#type10) | 否   | 从API version 10开始支持该参数，表示对应的编码格式。<br/>此参数可选，可选值为：util.Type.BASIC，util.Type.MIME，util.Type.BASIC_URL_SAFE 和util.Type.MIME_URL_SAFE，默认值为：util.Type.BASIC。<br/>- 当参数取值为util.Type.BASIC，表示Base64编码，返回值没有回车符、换行符。<br/>- 当参数取值为util.Type.MIME，表示使用Base64编码。如果返回值超过76个字符，则会在每76个字符处进行换行，并以'\r\n'结束每行。如果返回值少于76个字符，则会抛出异常。<br/>- 当参数取值为util.Type.BASIC_URL_SAFE，表示Base64URL编码，返回值没有回车符、换行符。<br/>- 当参数取值为util.Type.MIME_URL_SAFE，表示Base64URL编码，返回值每一行不超过76个字符，而且每行以'\r\n'符结束。 |
 
 **返回值：**
@@ -5246,7 +5276,7 @@ encodeToStringSync(src: Uint8Array | collections.Uint8Array, options?: Type): st
 
   ```ts
   import { util, collections } from '@kit.ArkTS';
-  // 从API version 26.1.0开始，支持传入collections.Uint8Array（Sendable字节数组）
+  // 从API版本26.1.0开始，支持传入collections.Uint8Array（Sendable字节数组）
   let base64Helper = new util.Base64Helper();
   let sendableArray = new collections.Uint8Array([77, 97, 110]);
   let result = base64Helper.encodeToStringSync(sendableArray, util.Type.BASIC);
@@ -5353,7 +5383,7 @@ encodeToString(src: Uint8Array | collections.Uint8Array, options?: Type): Promis
 
 | 参数名 | 类型       | 必填 | 说明                    |
 | ------ | ---------- | ---- | ----------------------- |
-| src    | Uint8Array&nbsp;\|&nbsp;[collections.Uint8Array](arkts-apis-arkts-collections-Uint8Array.md)<sup>26.1.0+</sup> | 是   | 异步编码输入的Uint8Array对象。<br/>**说明**：从API version 26.1.0开始，支持传入collections.Uint8Array（Sendable字节数组），可直接编码跨并发实例（TaskPool/Worker）传递的字节数据，无需先拷贝为普通Uint8Array。 |
+| src    | Uint8Array&nbsp;\|&nbsp;[collections.Uint8Array](arkts-apis-arkts-collections-Uint8Array.md) | 是   | 异步编码输入的Uint8Array对象。<br/>**说明**：从API版本26.1.0开始，支持传入collections.Uint8Array（Sendable字节数组），可直接编码跨并发实例（TaskPool/Worker）传递的字节数据，无需先拷贝为普通Uint8Array。 |
 | options<sup>10+</sup>    | [Type](#type10) | 否   | 从API version 10开始支持该参数，表示对应的编码格式。<br/>此参数可选，可选值为：util.Type.BASIC，util.Type.MIME，util.Type.BASIC_URL_SAFE和util.Type.MIME_URL_SAFE，默认值为：util.Type.BASIC。<br/>- 当参数取值为util.Type.BASIC，表示Base64编码，返回值没有回车符、换行符。<br/>- 当参数取值为util.Type.MIME，表示Base64编码，返回值每一行不超过76个字符，而且每行以'\r\n'符结束。<br/>- 当参数取值为util.Type.BASIC_URL_SAFE，表示Base64URL编码，返回值没有回车符、换行符。<br/>- 当参数取值为util.Type.MIME_URL_SAFE，表示Base64URL编码，返回值每一行不超过76个字符，而且每行以'\r\n'符结束。 |
 
 **返回值：**
@@ -5378,7 +5408,7 @@ encodeToString(src: Uint8Array | collections.Uint8Array, options?: Type): Promis
 
   })
 
-  // 从API version 26.1.0开始，支持传入collections.Uint8Array（Sendable字节数组）
+  // 从API版本26.1.0开始，支持传入collections.Uint8Array（Sendable字节数组）
   let base64Helper = new util.Base64Helper();
   let sendableArray = new collections.Uint8Array([77, 97, 110]);
   base64Helper.encodeToString(sendableArray, util.Type.BASIC).then((val) => {

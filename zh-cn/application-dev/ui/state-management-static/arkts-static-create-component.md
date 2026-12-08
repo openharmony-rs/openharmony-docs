@@ -108,7 +108,7 @@ struct被\@Component装饰后具备组件化能力，需实现build方法描述U
   ```
 
 ### build()函数
-build()函数用于定义自定义组件的声明式UI描述，自定义组件必须实现build()函数。
+build()函数用于定义自定义组件的声明式UI描述，自定义组件必须实现build()函数。若build()函数构建耗时较长（如深层嵌套、大量子组件），可启用[自定义组件异步加载](arkts-static-custom-components-async-load.md)，将实际内容的构建推迟至首帧之后的空闲时段执行，避免挤占帧内渲染预算。
 
   ```typescript
   'use static'
@@ -546,8 +546,8 @@ struct MyComponent {
 
 ## 支持自定义组件扩展
 
-从API version 23开始，开发者可以在自定义组件中重写通用属性的方法，并使用[`super`](../../quick-start/arkts-language-guide-inheritance.md#super关键字的用途与概念)关键字调用基类的通用属性的方法。当使用"."链式调用自定义组件方法时，需注意以下事项：
-1. 实现链式调用的关键是：每个方法必须返回[`this`](../../quick-start/arkts-language-guide-classes.md#this类型)，以允许连续调用。如果某个方法未返回`this`，则无法作为链式调用的中间步骤，导致后续调用无法解析，从而引发编译错误。
+从API version 23开始，开发者可以在自定义组件中重写通用属性的方法，并使用[`super`](../../quick-start/arkts-language-guide-classes.md#super关键字的使用)关键字调用基类的通用属性的方法。当使用"."链式调用自定义组件方法时，需注意以下事项：
+1. 实现链式调用的关键是：每个方法必须返回[`this`](../../quick-start/arkts-language-guide-classes.md#this关键字的使用)，以允许连续调用。如果某个方法未返回`this`，则无法作为链式调用的中间步骤，导致后续调用无法解析，从而引发编译错误。
 2. 通过链式调用的方法，其调用时机是在创建自定义组件时，所以在方法内，不能改变关联其他组件或方法的状态变量，否则会有运行时报错。
 
 示例如下。

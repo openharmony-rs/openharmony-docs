@@ -7,6 +7,8 @@
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
 
+从API版本20开始，支持使用ECDH进行密钥协商。
+
 对应的算法规格请查看[密钥协商算法规格：ECDH](crypto-key-agreement-overview.md#ecdh)。
 
 ## 在CMake脚本中链接相关动态库
@@ -16,13 +18,13 @@ target_link_libraries(entry PUBLIC libohcrypto.so)
 
 ## 开发步骤
 
-1. 调用[OH_CryptoAsymKeyGenerator_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-key-h.md#oh_cryptoasymkeygenerator_create)、[OH_CryptoAsymKeyGenerator_Generate](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-key-h.md#oh_cryptoasymkeygenerator_generate)、[OH_CryptoAsymKeyGenerator_Convert](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-key-h.md#oh_cryptoasymkeygenerator_convert)生成密钥算法为ECC、密钥长度为256位的非对称密钥（keyPair）。
+1. 调用[OH_CryptoAsymKeyGenerator_Create()](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-key-h.md#oh_cryptoasymkeygenerator_create)、[OH_CryptoAsymKeyGenerator_Generate()](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-key-h.md#oh_cryptoasymkeygenerator_generate)、[OH_CryptoAsymKeyGenerator_Convert()](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-key-h.md#oh_cryptoasymkeygenerator_convert)生成密钥算法为ECC、密钥长度为256位的非对称密钥（keyPair）。
 
    如何生成ECC非对称密钥，开发者可参考下文示例，并结合[非对称密钥生成和转换规格：ECC](crypto-key-generation-conversion.md#ecc)和[随机生成非对称密钥对](crypto-generate-asym-key-pair-randomly-ndk.md)理解。参考文档与当前示例可能存在入参差异，请在阅读时注意区分。
 
-2. 调用[OH_CryptoKeyAgreement_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-key-agreement-h.md#oh_cryptokeyagreement_create)，指定字符串参数'ECC256'，创建密钥算法为ECC、密钥长度为256位的密钥协商生成器。
+2. 调用[OH_CryptoKeyAgreement_Create()](../../reference/apis-crypto-architecture-kit/capi-crypto-key-agreement-h.md#oh_cryptokeyagreement_create)，指定字符串参数'ECC256'，创建密钥算法为ECC、密钥长度为256位的密钥协商生成器。
 
-3. 调用[OH_CryptoKeyAgreement_GenerateSecret](../../reference/apis-crypto-architecture-kit/capi-crypto-key-agreement-h.md#oh_cryptokeyagreement_generatesecret)，基于传入的私钥（keyPair.priKey）与公钥（keyPair.pubKey）进行密钥协商，返回共享密钥。
+3. 调用[OH_CryptoKeyAgreement_GenerateSecret()](../../reference/apis-crypto-architecture-kit/capi-crypto-key-agreement-h.md#oh_cryptokeyagreement_generatesecret)，基于传入的私钥（keyPair.priKey）与公钥（keyPair.pubKey）进行密钥协商，返回共享密钥。
 
 <!-- @[TestEcdh](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/CryptoArchitectureKit/KeyNegotiationCpp/entry/src/main/cpp/types/project/ECDH.cpp) -->
 
@@ -42,7 +44,7 @@ static OH_Crypto_ErrCode GenerateSecret(OH_CryptoKeyAgreement *eccKeyAgreement, 
     return OH_CryptoKeyAgreement_GenerateSecret(eccKeyAgreement, privKey, pubKey, secret);
 }
 
-static OH_Crypto_ErrCode compareSecrets(const Crypto_DataBlob *secret1, const Crypto_DataBlob *secret2)
+static OH_Crypto_ErrCode CompareSecrets(const Crypto_DataBlob *secret1, const Crypto_DataBlob *secret2)
 {
     if ((secret1->len == secret2->len) &&
         (memcmp(secret1->data, secret2->data, secret1->len) == 0)) {
@@ -66,7 +68,7 @@ static OH_Crypto_ErrCode ConvertKeyPairByBlob(OH_CryptoAsymKeyGenerator *eccGen,
     return OH_CryptoAsymKeyGenerator_Convert(eccGen, CRYPTO_DER, &pubKeyBlob, &priKeyBlob, keyPair);
 }
 
-OH_Crypto_ErrCode doTestEcdhKeyAgreement()
+OH_Crypto_ErrCode DoTestEcdhKeyAgreement()
 {
     OH_CryptoAsymKeyGenerator *eccGen = nullptr;
     OH_CryptoKeyPair *keyPairA = nullptr;
@@ -108,7 +110,7 @@ OH_Crypto_ErrCode doTestEcdhKeyAgreement()
     }
 
     // 比较两次协商的结果。
-    ret = compareSecrets(&secret1, &secret2);
+    ret = CompareSecrets(&secret1, &secret2);
     if (ret != CRYPTO_SUCCESS) {
         printf("ecdh result is not equal\n");
         goto goto_cleanup;

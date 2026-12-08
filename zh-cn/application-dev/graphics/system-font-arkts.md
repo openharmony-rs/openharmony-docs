@@ -1,9 +1,9 @@
 # 系统字体的信息获取和使用（ArkTS）
 <!--Kit: ArkGraphics 2D-->
 <!--Subsystem: Graphics-->
-<!--Owner: @gmiao522-->
-<!--Designer: @liumingxiang-->
-<!--Tester: @yhl0101-->
+<!--Owner: @oh_wangxk-->
+<!--Designer: @KejiePeng-->
+<!--Tester: @LiTongguan2026-->
 <!--Adviser: @ge-yafang-->
 ## 场景介绍
 
@@ -65,7 +65,7 @@
 
   以下打印的示例为应用设备系统对应的部分系统字体配置信息情况，不同设备系统配置信息可能不同，此处仅示意。
 
-![Obtaining-System-Font.png](figures/Obtaining-System-Font.png)
+  ![Obtaining-System-Font](figures/Obtaining-System-Font.png)
 
 ## 使用或切换系统字体
 
@@ -160,4 +160,4 @@
 
 效果展示如下：
 
-![Using-or-Switching-System.png](figures/Using-or-Switching-System.png)
+![Using-or-Switching-System](figures/Using-or-Switching-System.png)

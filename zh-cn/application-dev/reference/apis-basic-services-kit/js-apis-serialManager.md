@@ -532,7 +532,7 @@ ArkTS-Dyn: read(portId: number, buffer: Uint8Array, timeout?: number): Promise&l
 
 ArkTS-Sta: read(portId: int, buffer: Uint8Array, timeout?: int): Promise&lt;int&gt;
 
-从串口设备异步读取数据，读取的数据将存储在buffer参数中。使用前需先调用[open](#serialmanageropen)打开串口设备。使用Promise异步回调，返回实际读取的数据长度。适用于接收传感器上报的数据、读取设备返回的响应数据、接收设备状态信息等场景。
+从串口设备异步读取数据，等待目标端口缓冲区可读后返回数据，读取的数据将存储在buffer参数中。使用前需先调用[open](#serialmanageropen)打开串口设备。使用Promise异步回调，不会阻塞主线程，返回实际读取的数据长度。适用于接收传感器上报的数据、读取设备返回的响应数据、接收设备状态信息等场景。
 
 **前置条件：**
 - 需要先调用[getPortList](#serialmanagergetportlist)获取端口号
@@ -547,7 +547,7 @@ ArkTS-Sta: read(portId: int, buffer: Uint8Array, timeout?: int): Promise&lt;int&
 |---------|------------|----|------------------|
 | portId  | ArkTS-Dyn: number<br> ArkTS-Sta: int     | 是  | 端口号，来自[getPortList](#serialmanagergetportlist)返回的[SerialPort](#serialport)对象，必须使用getPortList返回的有效端口号，传入无效值时抛出错误码31400003异常。      |
 | buffer  | Uint8Array | 是  | 读取数据的缓冲区，用于存储从串口设备读取的二进制数据。缓冲区大小应根据预期读取的数据量确定。读取成功后，返回值表示实际读取的数据长度。 |
-| timeout | ArkTS-Dyn: number<br> ArkTS-Sta: int     | 否  | 超时时间（单位：毫秒）。API在目标端口缓冲区无数据时，等待指定时间后返回。默认值0或不传参时，表示不等待直接返回。传入负数时抛出参数错误异常。具体值需根据设备响应速度和数据量合理设置。 |
+| timeout | ArkTS-Dyn: number<br> ArkTS-Sta: int     | 否  | 超时时间（单位：毫秒）。API等待目标端口缓冲区可读，等待指定时间内若缓冲区可读，则返回成功，否则失败。默认值为0或不传参时不等待，直接根据缓冲区是否可读返回成功或失败。传入负数时抛出参数错误异常。具体值需根据设备响应速度和数据量合理设置。 |
 
 **返回值：**
 
@@ -633,20 +633,13 @@ async function readExample() {
 }
 ```
 
-## read与readSync差异说明
-
-- read：异步读取，使用Promise异步回调，不会阻塞主线程，适合需要非阻塞操作或并行处理多个任务的场景。
-- readSync：同步读取，会阻塞当前线程直到读取完成或超时，适合简单场景或需要顺序执行的场景。
-
-根据应用架构和性能需求选择合适的读取方式。
-
 ## serialManager.readSync
 
 ArkTS-Dyn: readSync(portId: number, buffer: Uint8Array, timeout?: number): number
 
 ArkTS-Sta: readSync(portId: int, buffer: Uint8Array, timeout?: int): int
 
-从串口设备同步读取数据，读取的数据将存储在buffer参数中，返回实际读取的数据长度。使用前需先调用[open](#serialmanageropen)打开串口设备。适用于需要阻塞式等待数据、对读取顺序有严格要求、或实时性要求不高的简单通信场景。
+从串口设备同步读取数据，等待目标端口缓冲区可读后返回数据，读取的数据将存储在buffer参数中，返回实际读取的数据长度。使用前需先调用[open](#serialmanageropen)打开串口设备。会阻塞主线程直到缓冲区可读或超时。适用于需要阻塞式等待数据、对读取顺序有严格要求、或实时性要求不高的简单通信场景。
 
 **前置条件：**
 - 需要先调用[getPortList](#serialmanagergetportlist)获取端口号
@@ -665,7 +658,7 @@ ArkTS-Sta: readSync(portId: int, buffer: Uint8Array, timeout?: int): int
 |---------|------------|----|------------------|
 | portId  |  ArkTS-Dyn: number<br> ArkTS-Sta: int      | 是  | 端口号，来自[getPortList](#serialmanagergetportlist)返回的[SerialPort](#serialport)对象，必须使用getPortList返回的有效端口号，传入无效值时抛出错误码31400003异常。|
 | buffer  | Uint8Array | 是  | 读取数据的缓冲区，用于存储从串口设备读取的二进制数据。缓冲区大小应根据预期读取的数据量确定。读取成功后，返回值表示实际读取的数据长度。 |
-| timeout |  ArkTS-Dyn: number<br> ArkTS-Sta: int      | 否  | 超时时间（单位：毫秒）。API在目标端口缓冲区无数据时，等待指定时间后返回。默认值0或不传参时，表示不等待直接返回。传入负数时抛出参数错误异常。具体值需根据设备响应速度和数据量合理设置。 |
+| timeout |  ArkTS-Dyn: number<br> ArkTS-Sta: int      | 否  | 超时时间（单位：毫秒）。API等待目标端口缓冲区可读，等待指定时间内若缓冲区可读，则返回成功，否则失败。默认值为0或不传参时不等待，直接根据缓冲区是否可读返回成功或失败。传入负数时抛出参数错误异常。具体值需根据设备响应速度和数据量合理设置。 |
 
 **返回值：**
 
@@ -755,7 +748,7 @@ ArkTS-Dyn: write(portId: number, buffer: Uint8Array, timeout?: number): Promise&
 
 ArkTS-Sta: write(portId: int, buffer: Uint8Array, timeout?: int): Promise&lt;int&gt;
 
-向串口设备异步写数据，需要先调用[open](#serialmanageropen)打开串口后才能调用此接口。每次写入数据长度不超过4KB，数据过大会导致数据丢失，长数据建议分包写入。使用Promise异步回调。适用于向设备发送控制命令、下发配置参数、传输采集数据等场景。
+向串口设备异步写数据，等待目标端口缓冲区可写后写入数据，需要先调用[open](#serialmanageropen)打开串口后才能调用此接口。每次写入数据长度不超过4KB，数据过大会导致数据丢失，长数据建议分包写入。使用Promise异步回调，不会阻塞主线程。适用于向设备发送控制命令、下发配置参数、传输采集数据等场景。
 
 **前置条件：**
 - 需要先调用[getPortList](#serialmanagergetportlist)获取端口号
@@ -770,7 +763,7 @@ ArkTS-Sta: write(portId: int, buffer: Uint8Array, timeout?: int): Promise&lt;int
 |---------|------------|----|------------------|
 | portId  | ArkTS-Dyn: number<br> ArkTS-Sta: int     | 是  | 端口号，来自[getPortList](#serialmanagergetportlist)返回的[SerialPort](#serialport)对象，必须使用getPortList返回的有效端口号，传入无效值时抛出错误码31400003异常。      |
 | buffer  | Uint8Array | 是  | 写入数据的缓冲区，包含要发送到串口设备的二进制数据。每次写入的数据长度不超过4KB，超过会导致数据丢失，长数据建议分包写入。 |
-| timeout | ArkTS-Dyn: number<br> ArkTS-Sta: int     | 否  | 超时时间（单位：毫秒）。API在写入数据时等待缓冲区可写，在指定时间后返回。默认值0或不传参时，表示不等待直接返回。传入负数时抛出参数错误异常。具体值需根据设备响应速度和数据量合理设置。 |
+| timeout | ArkTS-Dyn: number<br> ArkTS-Sta: int     | 否  | 超时时间（单位：毫秒）。API等待目标端口缓冲区可写，等待指定时间内若缓冲区可写，则返回成功，否则失败。默认值为0或不传参时不等待，直接根据缓冲区是否可写返回成功或失败。传入负数时抛出参数错误异常。具体值需根据设备响应速度和数据量合理设置。 |
 
 **返回值：**
 
@@ -856,20 +849,18 @@ async function writeExample() {
   }
 }
 ```
-## write与writeSync差异说明
-
-- write：异步写入，使用Promise异步回调，不会阻塞主线程，适合需要非阻塞操作或并行处理多个任务的场景。
-- writeSync：同步写入，会阻塞当前线程直到写入完成或超时，适合简单场景或需要顺序执行的场景。
-
-根据应用架构和性能需求选择合适的写入方式。
-
 ## serialManager.writeSync
 
 ArkTS-Dyn: writeSync(portId: number, buffer: Uint8Array, timeout?: number): number
 
 ArkTS-Sta: writeSync(portId: int, buffer: Uint8Array, timeout?: int): int
 
-向串口设备同步写数据，使用前需先调用[open](#serialmanageropen)打开串口设备。每次写入数据长度不超过4KB，数据过大会导致数据丢失，长数据建议分包写入。适用于需要阻塞式等待写入完成、发送重要指令、或对写入顺序有严格要求的场景。
+向串口设备同步写数据，等待目标端口缓冲区可写后写入数据，使用前需先调用[open](#serialmanageropen)打开串口设备。每次写入数据长度不超过4KB，数据过大会导致数据丢失，长数据建议分包写入。会阻塞主线程直到缓冲区可写或超时。适用于需要阻塞式等待写入完成、发送重要指令、或对写入顺序有严格要求的场景。
+
+**前置条件：**
+- 需要先调用[getPortList](#serialmanagergetportlist)获取端口号
+- 需要先调用[requestSerialRight](#serialmanagerrequestserialright)申请访问权限
+- 需要先调用[open](#serialmanageropen)打开串口
 
 **系统能力：**  SystemCapability.USB.USBManager.Serial
 
@@ -883,7 +874,7 @@ ArkTS-Sta: writeSync(portId: int, buffer: Uint8Array, timeout?: int): int
 |---------|------------|----|------------------|
 | portId  | ArkTS-Dyn: number<br> ArkTS-Sta: int     | 是  | 端口号，来自[getPortList](#serialmanagergetportlist)返回的[SerialPort](#serialport)对象，必须使用getPortList返回的有效端口号，传入无效值时抛出错误码31400003异常。     |
 | buffer  | Uint8Array | 是  | 写入数据的缓冲区，包含要发送到串口设备的二进制数据。每次写入的数据长度不超过4KB，超过会导致数据丢失，长数据建议分包写入。 |
-| timeout | ArkTS-Dyn: number<br> ArkTS-Sta: int     | 否  | 超时时间（单位：毫秒）。API在写入数据时等待缓冲区可写，在指定时间后返回。默认值0或不传参时，表示不等待直接返回。传入负数时抛出参数错误异常。具体值需根据设备响应速度和数据量合理设置。|
+| timeout | ArkTS-Dyn: number<br> ArkTS-Sta: int     | 否  | 超时时间（单位：毫秒）。API等待目标端口缓冲区可写，等待指定时间内若缓冲区可写，则返回成功，否则失败。默认值为0或不传参时不等待，直接根据缓冲区是否可写返回成功或失败。传入负数时抛出参数错误异常。具体值需根据设备响应速度和数据量合理设置。|
 
 **返回值：**
 

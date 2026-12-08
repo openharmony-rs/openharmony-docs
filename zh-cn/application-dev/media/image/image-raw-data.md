@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / 图片处理服务"]
+description: "介绍如何使用ImageSource将DNG格式图片解码为ImageRawData原始数据，完整保留传感器信息，支持开发者自定义图像处理算法实现高质量图像处理。"
+keywords: [ImageSource, RAW数据, ImageRawData, DNG, 原始数据, 传感器数据, 图像处理]
+doctype: guide
+status: active
+---
+
 # 使用ImageSource获取RAW数据
 
 <!--Kit: Image Kit-->

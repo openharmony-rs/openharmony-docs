@@ -1,3 +1,11 @@
+---
+kits: ["Media Library Kit / 媒体文件管理服务"]
+description: "介绍高像素（如2亿像素）图片的处理原则与常见问题，涵盖上传、分享、备份等场景下的降采样解码、区域解码、像素格式选择、内存管理及声明高像素原图处理能力的方法。"
+keywords: [高像素图片, 降采样解码, 区域解码, 像素格式, RGBA_8888, RGB_565, 内存管理, AssetCompatibleCapability, 高像素原图]
+doctype: guide
+status: active
+---
+
 # 如何正确处理高像素图片
 <!--Kit: Media Library Kit-->
 <!--Subsystem: Multimedia-->

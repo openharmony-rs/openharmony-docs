@@ -10,8 +10,8 @@ status: active
 
 <!--Kit: ArkTS-->
 <!--Subsystem: ArkCompiler-->
-<!--Owner: @jokerxd-liu; @zmw1-->
-<!--Designer: @huyunhui1; @oatuwwutao-->
+<!--Owner: @jokerxd-liu-->
+<!--Designer: @huyunhui1; @oatuwwutao; @zmw1-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
 
@@ -86,7 +86,7 @@ TypeDescriptor是类（[Class](#class)）名称的格式，由`'L'`、`'_'`、`C
 | `class_idx_off`     | `uint32_t`       | 偏移量，指向[ClassIndex](#classindex)。 |
 | `num_lnps`          | `uint32_t`       | [LineNumberProgramIndex](#linenumberprogramindex)结构中元素的数量，即文件中定义的Line number program的数量。 |
 | `lnp_idx_off`       | `uint32_t`       | 偏移量，指向[LineNumberProgramIndex](#linenumberprogramindex)。 |
-| `reserved`          | `uint32_t`       | 方舟字节码文件内部使用的保留字段。                           |
+| `reserved`          | `uint32_t[2]`    | 方舟字节码文件内部使用的保留字段。                           |
 | `num_index_regions` | `uint32_t`       | [IndexSection](#indexsection)结构中元素的数量，即文件中[IndexHeader](#indexheader)的数量。 |
 | `index_section_off` | `uint32_t`       | 偏移量，指向[IndexSection](#indexsection)。 |
 
@@ -489,7 +489,7 @@ MethodIndexData是一个无符号32位整数，划分为3个部分。
 | `class_region_idx_off`                  | `uint32_t`       | 一个偏移量，指向[ClassRegionIndex](#classregionindex)。 |
 | `method_string_literal_region_idx_size` | `uint32_t`       | 该区域的[MethodStringLiteralRegionIndex](#methodstringliteralregionindex)中元素的数量，最大值为65536。 |
 | `method_string_literal_region_idx_off`  | `uint32_t`       | 一个偏移量，指向[MethodStringLiteralRegionIndex](#methodstringliteralregionindex)。 |
-| `reserved`                              | `uint32_t`       | 方舟字节码文件内部使用的保留字段。                           |
+| `reserved`                              | `uint32_t[4]`    | 方舟字节码文件内部使用的保留字段。                           |
 
 ### ClassRegionIndex
 ClassRegionIndex结构的作用是允许通过更紧凑的索引，找到对应的[Type](#type)。
@@ -547,7 +547,7 @@ MethodStringLiteralRegionIndex结构的作用是允许通过更紧凑的索引�
 
 
 ### Literal
-描述字节码文件中的字面量，根据字面量值的字节数的不同，有四种编码格式。分别是单字节编码、双字节编码、四字节编码和八字节编码。根据不同数值长度对应相应的编译格式，优化字节码文件大小。
+描述字节码文件中的字面量，根据字面量值的字节数的不同，有四种编码格式。分别是单字节编码、双字节编码、四字节编码和八字节编码。根据不同数值长度对应相应的编码格式，优化字节码文件大小。
 
 - 对齐方式：每种格式都有对应的对齐规则。
 - 格式：

@@ -1,3 +1,11 @@
+---
+kits: ["Media Library Kit / 媒体文件管理服务"]
+description: "介绍通过photoAccessHelper接口操作系统相册的方法，包括获取收藏夹、视频相册、截屏和录屏相册对象及获取其中媒体资源的开发流程。"
+keywords: [系统相册, 收藏夹, FAVORITE, 视频相册, VIDEO, 截屏录屏相册, SCREENSHOT, getAlbums, Album.getAssets]
+doctype: guide
+status: active
+---
+
 # 系统相册资源使用指导
 <!--Kit: Media Library Kit-->
 <!--Subsystem: Multimedia-->
@@ -60,7 +68,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
 <!--Del-->
 ### 收藏图片和视频（仅向系统应用开放）
 
-通过[MediaAssetChangeRequest.setFavorite](../../reference/apis-media-library-kit/js-apis-photoAccessHelper-sys.md#setfavorite11)和[PhotoAccessHelper.applyChanges](../../reference/apis-media-library-kit/arkts-apis-photoAccessHelper-PhotoAccessHelper.md#applychanges11)接口将图片或视频设置为收藏。
+通过[MediaAssetChangeRequest.setFavorite](../../reference/apis-media-library-kit/arkts-apis-photoAccessHelper-MediaAssetChangeRequest.md#setfavorite)和[PhotoAccessHelper.applyChanges](../../reference/apis-media-library-kit/arkts-apis-photoAccessHelper-PhotoAccessHelper.md#applychanges11)接口将图片或视频设置为收藏。
 
 **前提条件**
 
@@ -163,7 +171,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
 <!--Del-->
 ### 取消收藏图片或视频（仅向系统应用开放）
 
-通过[MediaAssetChangeRequest.setFavorite](../../reference/apis-media-library-kit/js-apis-photoAccessHelper-sys.md#setfavorite11)和[PhotoAccessHelper.applyChanges](../../reference/apis-media-library-kit/arkts-apis-photoAccessHelper-PhotoAccessHelper.md#applychanges11)接口将图片或视频取消收藏。
+通过[MediaAssetChangeRequest.setFavorite](../../reference/apis-media-library-kit/arkts-apis-photoAccessHelper-MediaAssetChangeRequest.md#setfavorite)和[PhotoAccessHelper.applyChanges](../../reference/apis-media-library-kit/arkts-apis-photoAccessHelper-PhotoAccessHelper.md#applychanges11)接口将图片或视频取消收藏。
 
 **前提条件**
 

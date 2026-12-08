@@ -16,11 +16,11 @@
    import { cert } from '@kit.DeviceCertificateKit';
    ```
 
-2. 解析证书扩展域段数据，调用[cert.createCertExtension](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatecertextension10)创建证书扩展域段对象。
+2. 解析证书扩展域段数据，调用[cert.createCertExtension()](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatecertextension10)创建证书扩展域段对象。
 
-3. 调用[CertExtension.getEntry](../../reference/apis-device-certificate-kit/js-apis-cert.md#getentry10)获取指定OID证书扩展域段信息。比如，证书扩展域段对象标识符列表，根据对象标识符获取具体数据等。
+3. 调用[CertExtension.getEntry()](../../reference/apis-device-certificate-kit/js-apis-cert.md#getentry10)获取指定OID证书扩展域段信息。比如，证书扩展域段对象标识符列表，根据对象标识符获取具体数据等。
 
-4. 调用[CertExtension.checkCA](../../reference/apis-device-certificate-kit/js-apis-cert.md#checkca10)判断证书是否为CA证书。
+4. 调用[CertExtension.checkCA()](../../reference/apis-device-certificate-kit/js-apis-cert.md#checkca10)判断证书是否为CA证书。
 
 <!-- @[create_parse_validate_certificate_extension_info_objects](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/DeviceCertificateKit/CertificateAlgorithmLibrary/entry/src/main/ets/pages/CreateParseVerifyCertextensionObject.ets) -->
 
@@ -44,7 +44,7 @@ let extData = new Uint8Array([
 ]);
 
 // 证书扩展示例
-function certExtensionSample(): void {
+async function certExtensionSample() {
   let textEncoder = new util.TextEncoder();
   let encodingBlob: cert.EncodingBlob = {
     data: extData,
@@ -52,31 +52,25 @@ function certExtensionSample(): void {
     encodingFormat: cert.EncodingFormat.FORMAT_DER
   };
 
-  // 创建一个证书扩展实例。
-  cert.createCertExtension(encodingBlob, (err, certExtension) => {
-    if (err != null) {
-      // 证书扩展实例创建失败。
-      console.error(`createCertExtension failed, errCode:${err.code}, errMsg:${err.message}`);
-      return;
-    }
+  try {
+    // 创建一个证书扩展实例。
+    let certExtension = await cert.createCertExtension(encodingBlob);
     // 证书扩展实例创建成功。
     console.info('createCertExtension result: success.');
-
-    try {
-      // 根据OID获取证书扩展信息。
-      let oidData = '2.5.29.14';
-      let oid: cert.DataBlob = {
-        data: textEncoder.encodeInto(oidData),
-      }
-      let entry = certExtension.getEntry(cert.ExtensionEntryType.EXTENSION_ENTRY_TYPE_ENTRY, oid);
-
-      // 检查证书是否为CA证书。
-      let pathLen = certExtension.checkCA();
-      console.info('checkCA result: success.');
-    } catch (err) {
-      let e: BusinessError = err as BusinessError;
-      console.error(`operation failed, errCode:${e.code}, errMsg:${e.message}`);
+    // 根据OID获取证书扩展信息。
+    let oidData = '2.5.29.14';
+    let oid: cert.DataBlob = {
+      data: textEncoder.encodeInto(oidData),
     }
-  });
+    let entry = certExtension.getEntry(cert.ExtensionEntryType.EXTENSION_ENTRY_TYPE_ENTRY, oid);
+
+    // 检查证书是否为CA证书。
+    let pathLen = certExtension.checkCA();
+    console.info('checkCA result: success.');
+  } catch (err) {
+    let e: BusinessError = err as BusinessError;
+    console.error(`operation failed, errCode:${e.code}, errMsg:${e.message}`);
+    // ...
+  }
 }
 ```

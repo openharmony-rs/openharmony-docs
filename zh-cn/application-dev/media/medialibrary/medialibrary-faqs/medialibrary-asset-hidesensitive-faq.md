@@ -1,3 +1,11 @@
+---
+kits: ["Media Library Kit / 媒体文件管理服务"]
+description: "介绍查看媒体图片时无法获取地理位置信息的原因与解决措施，说明Media Library Kit默认对图片EXIF敏感字段脱敏，需申请MEDIA_LOCATION权限后才能获取地理位置。"
+keywords: [图片地理位置, MEDIA_LOCATION权限, 图片敏感信息, GPS信息, 地理位置丢失, 脱敏处理, 图片隐私保护]
+doctype: faq
+status: active
+---
+
 # 查看的媒体图片未包含地理位置信息
 <!--Kit: Media Library Kit-->
 <!--Subsystem: Multimedia-->

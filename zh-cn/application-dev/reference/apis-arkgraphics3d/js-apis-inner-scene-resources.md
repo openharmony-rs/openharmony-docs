@@ -261,7 +261,7 @@ function setinputs(): void {
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
 | renderSortLayer | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否 | 是 | 渲染图层id，数值越小，渲染顺序越靠前。取值范围[0, 63]，默认图层id为32。|
-| renderSortLayerOrder | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否 | 是 | 同一渲染图层内，不同物体的渲染顺序，数值越小，越先渲染。取值范围[0, 255]，默认值为0。|
+| renderSortLayerOrder | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否 | 是 | 同一渲染图层内，不同物体的渲染顺序，数值越小，越先渲染。取值范围[0, 255]，默认值为0。超出取值范围的值在存储时会按256取模。|
 
 ## PolygonMode<sup>23+</sup>
 
@@ -862,7 +862,7 @@ getPropertyValue(propertyName: string): Object | null | undefined
 
 | 类型 | 说明 |
 | ---- | ---- |
-| Object \| null \| undefined | 特效属性值。若当前Effect类型下不存在与传入的propertyName匹配的属性，则获取失败，返回null；若propertyName对应的可选属性未设置，则返回undefined。 |
+| Object \| null \| undefined | 特效属性值。若当前Effect类型下不存在与传入的propertyName匹配的属性，则获取属性值失败，返回null；若propertyName对应的可选属性未设置，则返回undefined。 |
 
 **示例：**
 

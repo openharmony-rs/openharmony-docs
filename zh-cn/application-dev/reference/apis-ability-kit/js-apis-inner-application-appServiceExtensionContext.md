@@ -48,6 +48,8 @@ startAbility(want: Want, options?: StartOptions): Promise&lt;void&gt;
 
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 
+**设备行为差异**：在PC/2in1设备上，该接口允许AppServiceExtensionAbility从后台启动UIAbility。从API版本26.1.0开始，在手机和平板设备上从后台调用该接口时，若未通过后台启动权限校验，则返回201错误码。
+
 **ArkTS-Dyn起始版本：** 20
 
 **ArkTS-Sta起始版本：** 23
@@ -174,6 +176,7 @@ connectServiceExtensionAbility(want: Want, callback: ConnectOptions): number
 | 16000008 | The crowdtesting application expires. |
 | 16000011 | The context does not exist. |
 | 16000050 | Internal error. |
+| 16000073 | The app clone index is invalid. |
 
 **示例：**
 

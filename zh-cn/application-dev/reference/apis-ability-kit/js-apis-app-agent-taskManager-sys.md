@@ -29,17 +29,35 @@
 import { taskManager } from '@kit.AbilityKit';
 ```
 
+## TaskOptions
+
+任务启动配置。
+
+**ArkTS-Dyn起始版本：** 26.1.0
+
+**ArkTS-Sta起始版本：** 26.1.0
+
+**系统能力**：SystemCapability.Ability.AgentRuntime.Core
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**系统接口**：此接口为系统接口。
+
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| -------- | -------- | -------- | -------- | -------- |
+| timeout | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否 | 是 | 任务超时时长，单位秒，取值范围为[1, 86400]的整数。未设置时，任务超时窗口取系统参数（默认600秒）。 |
+
 ## taskManager.startTask
 
-startTask(taskId: string): Promise&lt;void&gt;
+startTask(taskId: string, taskOptions?: TaskOptions): Promise&lt;void&gt;
 
-启动指定任务ID的任务，任务立即激活。使用Promise异步回调。
+启动指定任务ID的任务，任务立即激活，可通过[TaskOptions](#taskoptions)进行任务启动配置。使用Promise异步回调。
 
 任务激活后，系统对归因至该任务的进程进行统一管理。任务在调用[finishTask](#taskmanagerfinishtask)结束或被系统自动结束（例如任务超时、创建者进程退出）前保持活跃。若指定任务ID的任务已存在，则返回错误码16000301。
 
 > **说明：**
 >
-> - 任务超时时长由系统配置，任务自最后一次添加纳管进程起（无纳管进程时自创建起）无新纳管达到系统超时时间（默认 600s），每次新增纳管进程刷新超时计时，超时后任务由系统自动结束。
+> - 任务超时时长可通过[TaskOptions](#taskoptions)中的timeout指定；未指定时由系统配置（默认600秒）。任务自最后一次添加纳管进程起（无纳管进程时自创建起）无新纳管达到超时时长，每次新增纳管进程刷新超时计时，超时后任务由系统自动结束。
 > - 任务创建者进程退出后，其创建的任务由系统自动结束。
 > - 任务信息仅保存在内存中，设备重启后任务自动结束。
 
@@ -58,6 +76,7 @@ startTask(taskId: string): Promise&lt;void&gt;
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
 | taskId | string | 是 | 任务ID，作为任务执行期间拉起进程的归因键，取值范围为1~256个字符。 |
+| taskOptions | [TaskOptions](#taskoptions) | 否 | 任务启动配置，详见[TaskOptions](#taskoptions)。 |
 
 **返回值：**
 
@@ -81,8 +100,8 @@ import { taskManager } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
 try {
-  // 启动任务
-  taskManager.startTask('task_001')
+  // 启动任务，并指定任务超时时长为300秒
+  taskManager.startTask('task_001', { timeout: 300 })
     .then(() => {
       console.info('Succeeded in starting task.');
     })

@@ -42,8 +42,8 @@ import { formInfo } from '@kit.FormKit';
 | scheduledUpdateTime        | string               | 否    | 否     | 卡片更新时间。 <br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 <br/>**ArkTS-Dyn起始版本：** 9 <br/>**ArkTS-Sta起始版本：** 23 |
 | formConfigAbility | string               | 否    | 否     | 卡片配置Ability。指定长按卡片弹出的选择框内，编辑选项所对应的Ability。 <br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 <br/>**ArkTS-Dyn起始版本：** 9 <br/>**ArkTS-Sta起始版本：** 23 |
 | updateDuration        | ArkTS-Dyn: number <br> ArkTS-Sta: int       | 否    | 否     | 卡片更新周期。 <br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。<br>**说明：** 数值为[0, 336]的整数。超出范围时抛出异常。 <br/>**ArkTS-Dyn起始版本：** 9 <br/>**ArkTS-Sta起始版本：** 23 |
-| defaultDimension  | ArkTS-Dyn: number <br> ArkTS-Sta: int | 否    | 否     | 卡片规格。具体可选规格参考[FormDimension](#formdimension)。  <br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。<br>**说明：** 数值为[1, 9]的整数，数值5从API version 9开始支持，从API version 20开始废弃。超出范围时抛出异常。 <br/>**ArkTS-Dyn起始版本：** 9 <br/>**ArkTS-Sta起始版本：** 23 |
-| supportDimensions    | ArkTS-Dyn: Array&lt;number&gt; <br> ArkTS-Sta: Array&lt;int&gt;      | 否    | 否     | 卡片支持的规格。具体可选规格参考[FormDimension](#formdimension) <br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。<br>**说明：** 最大长度为9，数值取值范围[1, 9]的整数的数组，数值5从API version 9开始支持，从API version 20开始废弃。超出范围时抛出异常。 <br/>**ArkTS-Dyn起始版本：** 9 <br/>**ArkTS-Sta起始版本：** 23 |
+| defaultDimension  | ArkTS-Dyn: number <br> ArkTS-Sta: int | 否    | 否     | 卡片规格。具体可选规格参考[FormDimension](#formdimension)。  <br>**原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。<br>**说明：** 数值为[1, 11]的整数，数值5从API版本9开始支持，从API版本20开始废弃。数值10和11从API版本26.1.0开始支持。超出范围时抛出异常。 <br/>**ArkTS-Dyn起始版本：** 9 <br/>**ArkTS-Sta起始版本：** 23 |
+| supportDimensions    | ArkTS-Dyn: Array&lt;number&gt; <br> ArkTS-Sta: Array&lt;int&gt;      | 否    | 否     | 卡片支持的规格。具体可选规格参考[FormDimension](#formdimension) <br>**原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。<br>**说明：** 最大长度为11，数值取值范围[1, 11]的整数的数组，数值5从API版本9开始支持，从API版本20开始废弃。数值10和11从API版本26.1.0开始支持。超出范围时抛出异常。 <br/>**ArkTS-Dyn起始版本：** 9 <br/>**ArkTS-Sta起始版本：** 23 |
 | customizeData    | Record\<string, string>      | 否    | 否     | 卡片用户数据。 <br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 <br/>**ArkTS-Dyn起始版本：** 9 <br/>**ArkTS-Sta起始版本：** 23 |
 | descriptionId<sup>10+</sup>      | ArkTS-Dyn: number <br> ArkTS-Sta: int   | 否    | 否     | 卡片描述ID。 <br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 <br/>**ArkTS-Dyn起始版本：** 10 <br/>**ArkTS-Sta起始版本：** 23 |
 | isDynamic<sup>10+</sup>      | boolean               | 否    | 否     | 卡片是否为动态卡片。<br/>仅ArkTS卡片区分动静态卡片，JS卡片均为动态卡片。<br/>-&nbsp;true：为动态卡片。<br/>-&nbsp;false：为静态卡片。 <br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 <br/>**ArkTS-Dyn起始版本：** 10 <br/>**ArkTS-Sta起始版本：** 23 |
@@ -51,7 +51,7 @@ import { formInfo } from '@kit.FormKit';
 | displayNameId<sup>11+</sup> | ArkTS-Dyn: number <br> ArkTS-Sta: int   | 否    | 否     | 卡片预览时标识卡片名称的ID。 <br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。<br/>**ArkTS-Dyn起始版本：** 11 <br/>**ArkTS-Sta起始版本：** 23 |
 | transparencyEnabled<sup>11+</sup>      | boolean               | 否    | 否     | 卡片是否支持设置背景透明度。<br/>ArkTS卡片由用户配置决定是否支持，JS卡片均不支持。<br/>-&nbsp;true：表示是透明卡片。<br/>-&nbsp;false：表示不是透明卡片。  <br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 <br/>**ArkTS-Dyn起始版本：** 11 <br/>**ArkTS-Sta起始版本：** 23 |
 | supportedShapes<sup>12+</sup>    | ArkTS-Dyn: Array&lt;number&gt; <br> ArkTS-Sta: Array&lt;int&gt; | 否    | 否     | 卡片支持的形状。具体可选形状参考[FormShape<sup>12+</sup>](#formshape12) <br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。 <br/>**ArkTS-Dyn起始版本：** 12 <br/>**ArkTS-Sta起始版本：** 23 |
-| isColorModeRefreshEnabled | boolean  | 是    | 是     | 表示卡片是否使能深浅色模式切换触发刷新，默认值为false。<br/>-&nbsp;true：使能。<br/>-&nbsp;false：不使能。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br/>**ArkTS-Dyn起始版本：** 26.1.0 <br/>**ArkTS-Sta起始版本：** 26.1.0 |
+| isColorModeRefreshEnabled | boolean  | 是    | 是     | 表示卡片是否使能深浅色模式切换触发刷新，默认值为false。<br/>-&nbsp;true：使能。<br/>-&nbsp;false：不使能。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。<br/>**ArkTS-Dyn起始版本：** 26.1.0 <br/>**ArkTS-Sta起始版本：** 26.1.0 |
 
 ## FormType
 
@@ -150,6 +150,7 @@ import { formInfo } from '@kit.FormKit';
 | ORIGINAL_FORM_KEY<sup>20+</sup> | 'ohos.extra.param.key.original_form_id' | 用groupId关联的一组卡片，在调整大小时，会先创建新尺寸的卡片，再删除旧尺寸的卡片。新尺寸卡片创建时want参数会通过该key传递旧尺寸卡片的卡片id。<br/>**原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。 <br/>**ArkTS-Dyn起始版本：** 20 <br/>**ArkTS-Sta起始版本：** 23 |
 | EDIT_FORM_KEY<sup>22+</sup> | 'ohos.extra.param.key.edit_form_id' | 在半模态页面的卡片编辑中，通过onAddForm回调函数传递该key表示被编辑的卡片id，用来确保预览卡片与被编辑卡片信息同步。如果卡片onAddForm回调函数中携带了该key，则说明当前卡片为半模态页面中的预览卡片，需要基于被编辑卡片来筛选预览卡片内容。  <br/>**原子化服务API：** 从API version 22开始，该接口支持在原子化服务中使用。 <br/>**ArkTS-Dyn起始版本：** 22 <br/>**ArkTS-Sta起始版本：** 23 |
 | UPDATE_FORM_REASON_KEY<sup>24+</sup> | 'ohos.extra.param.key.update_form_reason' | 卡片更新原因，请参考[FormUpdateReason](#formupdatereason24)。<br/>**原子化服务API：** 从API version 24开始，该接口支持在原子化服务中使用。<br/>**模型约束：** 此接口仅可在Stage模型下使用。<br/>**ArkTS-Dyn起始版本：** 24 <br/>**ArkTS-Sta起始版本：** 24 |
+| HAS_REMINDER_AGENT_REFRESH_DATA_KEY | 'ohos.extra.param.key.has_reminder_agent_refresh_data' | 卡片刷新有代理提醒刷新数据。<br>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br/>**ArkTS-Dyn起始版本：** 26.1.0 <br/>**ArkTS-Sta起始版本：** 26.1.0  |
 
 ## FormDimension
 
@@ -168,6 +169,8 @@ import { formInfo } from '@kit.FormKit';
 | DIMENSION_6_4<sup>12+</sup>      | 7   | 6 x 4 form。<br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。 <br/>**ArkTS-Dyn起始版本：** 12 <br/>**ArkTS-Sta起始版本：** 23|
 | DIMENSION_2_3<sup>18+</sup>      | 8   | 2 x 3 form。<br>**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。<br>**设备行为差异：** 该字段仅在Wearable上生效，在其他设备类型中无效果。<br/>**ArkTS-Dyn起始版本：** 18 <br/>**ArkTS-Sta起始版本：** 23|
 | DIMENSION_3_3<sup>18+</sup>      | 9   | 3 x 3 form。<br>**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。<br>**设备行为差异：** 该字段仅在Wearable上生效，在其他设备类型中无效果。<br/>**ArkTS-Dyn起始版本：** 18 <br/>**ArkTS-Sta起始版本：** 23|
+| DIMENSION_2_1      | 10   | 2 x 1 form。<br>**起始版本：** 26.1.0<br>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br/>**ArkTS-Dyn起始版本：** 26.1.0 <br/>**ArkTS-Sta起始版本：** 26.1.0|
+| DIMENSION_4_2      | 11   | 4 x 2 form。<br>**起始版本：** 26.1.0<br>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br/>**ArkTS-Dyn起始版本：** 26.1.0 <br/>**ArkTS-Sta起始版本：** 26.1.0|
 
 ## FormShape<sup>12+</sup> 
 
@@ -308,8 +311,6 @@ import { formInfo } from '@kit.FormKit';
 
 已经添加到桌面的卡片信息。
 
-**原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。
-
 **系统能力：** SystemCapability.Ability.Form
 
 **ArkTS-Dyn起始版本：** 20
@@ -318,11 +319,11 @@ import { formInfo } from '@kit.FormKit';
 
 | 名称        | 类型                 | 只读    | 可选    | 说明                                                         |
 | ----------- | -------- | -------- | -------------------- | ------------------------------------------------------------ |
-| formId  | string               | 是    | 否     | 卡片唯一标识，用于识别和管理已添加到桌面的卡片实例。                   |
-| bundleName  | string               | 是    | 否     | 卡片提供方所属包的Bundle名称，用于定位卡片提供方应用。                   |
-| moduleName  | string               | 是    | 否     | 卡片所属模块的名称，用于定位卡片提供方的具体模块。                      |
-| abilityName | string               | 是    | 否     | 卡片所属的Ability名称，用于定位卡片提供方的具体Ability组件。                       |
-| formName        | string               | 是    | 否     | 卡片名称，用于标识和区分同一模块中的不同卡片。                                 |
-| dimension | ArkTS-Dyn: number <br> ArkTS-Sta: int  | 是    | 否     | 卡片尺寸，用于标识卡片的大小规格。取值及其对应含义请参考[FormDimension](#formdimension)。<br>**说明：** 取值范围[1, 9]的整数，数值5从API version 9开始支持，从API version 20开始废弃。   |
-| formLocation | [FormLocation](#formlocation20)| 是    | 否     | 卡片位置信息，用于标识卡片当前所在的位置（如桌面、卡片中心等）。   |
-| isColorModeRefreshEnabled | boolean  | 是    | 是     | 表示卡片是否使能深浅色模式切换触发刷新，默认值为false。<br/>-&nbsp;true：使能。<br/>-&nbsp;false：不使能。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br/>**ArkTS-Dyn起始版本：** 26.1.0 <br/>**ArkTS-Sta起始版本：** 26.1.0 |
+| formId  | string               | 是    | 否     | 卡片唯一标识，用于识别和管理已添加到桌面的卡片实例。<br>**原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。                   |
+| bundleName  | string               | 是    | 否     | 卡片提供方所属包的Bundle名称，用于定位卡片提供方应用。<br>**原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。                   |
+| moduleName  | string               | 是    | 否     | 卡片所属模块的名称，用于定位卡片提供方的具体模块。<br>**原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。                      |
+| abilityName | string               | 是    | 否     | 卡片所属的Ability名称，用于定位卡片提供方的具体Ability组件。<br>**原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。                       |
+| formName        | string               | 是    | 否     | 卡片名称，用于标识和区分同一模块中的不同卡片。<br>**原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。                                 |
+| dimension | ArkTS-Dyn: number <br> ArkTS-Sta: int  | 是    | 否     | 卡片尺寸，用于标识卡片的大小规格。取值及其对应含义请参考[FormDimension](#formdimension)。<br>**说明：** 取值范围[1, 11]的整数，数值5从API版本9开始支持，从API版本20开始废弃。数值10和11从API版本26.1.0开始支持。<br>**原子化服务API：** 从API版本20开始，该接口支持在原子化服务中使用。   |
+| formLocation | [FormLocation](#formlocation20)| 是    | 否     | 卡片位置信息，用于标识卡片当前所在的位置（如桌面、卡片中心等）。<br>**原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。   |
+| isColorModeRefreshEnabled | boolean  | 是    | 是     | 表示卡片是否使能深浅色模式切换触发刷新，默认值为false。<br/>-&nbsp;true：使能。<br/>-&nbsp;false：不使能。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。<br/>**ArkTS-Dyn起始版本：** 26.1.0 <br/>**ArkTS-Sta起始版本：** 26.1.0 |

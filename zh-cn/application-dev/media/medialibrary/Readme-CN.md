@@ -8,6 +8,7 @@
 <!--Adviser: @w_Machine_cc-->
 
 - [Media Library Kit 简介](photoAccessHelper-overview.md)
+- [Media Library Kit指南配套示例代码](media-library-kit-samples.md)
 - [使用Picker选择媒体库资源](photoAccessHelper-photoviewpicker.md)
 - [保存媒体库资源](photoAccessHelper-savebutton.md)<!--RP1--><!--RP1End-->
 - 动态照片<!--movingphoto-->
