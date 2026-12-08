@@ -57,7 +57,7 @@ tshandle子命令支持的参数及其功能如下：
 
 **反混淆说明**
 
-指定`--sourcemap`或`--namecache`时，在rawheap转换为heapsnapshot后，先对快照做反混淆处理（还原混淆的函数名、属性名与编译产物路径），再进行ArkTS类关联分析。临时产物随命令结束自动清理。反混淆仅作用于ArkTS堆快照，调用链中的栈帧符号不参与反混淆；ZIP包内缺少`.rawheap`时不执行反混淆，反混淆失败时使用原始快照继续分析。
+指定`--sourcemap`或`--namecache`时，在rawheap转换为heapsnapshot后，先对快照做反混淆处理（还原混淆的函数名、属性名与编译产物路径），再进行ArkTS类关联分析。临时产物默认随命令结束自动清理；若使用`--keep-temp`或`--debug`全局参数，还原后的中间产物会保留在临时目录（见[mem-analyzer工具](mem-analyzer-overview.md)）。反混淆仅作用于ArkTS堆快照，调用链中的栈帧符号不参与反混淆；ZIP包内缺少`.rawheap`时不执行反混淆，反混淆失败时使用原始快照继续分析。
 
 ## 使用示例
 
