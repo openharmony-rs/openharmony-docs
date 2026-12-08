@@ -106,9 +106,7 @@ onAllErrors接口与onerror接口之间的行为差异如下：
 
 3. 回调未注册或注册值为undefined时的行为
 
-    onAllErrors未注册或注册值为undefined时，Worker线程中发生的异常会被静默吞掉，不会向外抛出，Worker线程也不会终止。
-
-    onerror未注册或注册值为undefined时，Worker线程中发生的异常仍会以JS Error形式抛出，可能导致应用崩溃。
+    onAllErrors注册值为undefined时，Worker线程中发生的异常会被静默吞掉，不会向外抛出，Worker线程也不会终止；未注册时才按onerror的逻辑处理，此时若onerror也未注册或注册值为undefined，异常仍会以JS Error形式抛出，可能导致应用崩溃。
 
 4. 适用场景
 
