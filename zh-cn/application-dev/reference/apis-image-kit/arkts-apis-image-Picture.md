@@ -678,6 +678,94 @@ function GetMetadataFunc(picture: image.Picture): void {
 }
 ```
 
+## getXMPMetadata
+
+getXMPMetadata(): Promise\<XMPMetadata | undefined>
+
+获取主图的XMP（Extensible Metadata Platform）元数据对象。使用Promise异步回调。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Multimedia.Image.Core
+
+**返回值：**
+
+| 类型           | 说明                     |
+| -------------- | ----------------------- |
+| Promise\<[XMPMetadata](arkts-apis-image-XMPMetadata.md) \| undefined> | Promise对象，返回XMPMetadata对象；若XMP元数据不存在，则返回undefined。 |
+
+**示例：**
+
+```ts
+import { image } from '@kit.ImageKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+async function getPictureXMPMetadata(picture: image.Picture) {
+  try {
+    // 获取Picture对象中的XMP元数据。
+    let xmpMetadata: image.XMPMetadata | undefined = await picture.getXMPMetadata();
+    if (xmpMetadata === undefined) {
+      console.info('The picture has no XMP metadata.');
+      return;
+    }
+    let tag: image.XMPTag | null = await xmpMetadata.getTag(`${image.XMP_BASIC.prefix}:title`);
+    console.info(`Succeeded in getting picture XMP tag, value: ${tag?.value}`);
+  } catch (error) {
+    let err: BusinessError = error as BusinessError;
+    console.error(`Failed to get picture XMP metadata! code is ${err.code}, message is ${err.message}`);
+  }
+}
+```
+
+## setXMPMetadata
+
+setXMPMetadata(xmpMetadata: XMPMetadata): Promise\<void>
+
+设置主图的XMP元数据对象。使用Promise异步回调。
+
+若要将XMP元数据编码封装到输出文件中，请在编码时将[PackingOption.needsPackXMP](arkts-apis-image-i.md#packingoption)设置为true。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Multimedia.Image.Core
+
+**参数：**
+
+| 参数名      | 类型                                            | 必填 | 说明                       |
+| ----------- | ----------------------------------------------- | ---- | -------------------------- |
+| xmpMetadata | [XMPMetadata](arkts-apis-image-XMPMetadata.md)  | 是   | 表示要设置的XMP元数据对象。 |
+
+**返回值：**
+
+| 类型           | 说明                     |
+| -------------- | ----------------------- |
+| Promise\<void> | Promise对象，无返回结果。 |
+
+**示例：**
+
+```ts
+import { image } from '@kit.ImageKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+async function setPictureXMPMetadata(picture: image.Picture) {
+  try {
+    // 创建一个空的XMP元数据实例。
+    let xmpMetadata: image.XMPMetadata = image.XMPMetadata.createInstance();
+    await xmpMetadata.setValue(`${image.XMP_BASIC.prefix}:title`, image.XMPTagType.STRING, 'My Title');
+    // 设置XMP元数据到Picture对象中，为后续编码准备数据。
+    await picture.setXMPMetadata(xmpMetadata);
+    console.info('Succeeded in setting picture XMP metadata.');
+  } catch (error) {
+    let err: BusinessError = error as BusinessError;
+    console.error(`Failed to set picture XMP metadata! code is ${err.code}, message is ${err.message}`);
+  }
+}
+```
+
 ## marshalling<sup>13+</sup>
 
 marshalling(sequence: rpc.MessageSequence): void

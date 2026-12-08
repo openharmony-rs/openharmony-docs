@@ -28,6 +28,37 @@ XMP路径用于定位元数据中的具体标签。路径由以下语法构件�
 | 限定符访问 | 使用`/?`指定限定符。也常用于访问多语言文本数组中元素的语言属性。 | `dc:title/?book:lastUpdated`表示title的book:lastUpdated限定符；`dc:title[1]/?xml:lang`表示第一个多语言文本元素的语言限定符。 |
 | 命名空间前缀<br>（仅rootPath支持） | 仅指定命名空间前缀，遍历该命名空间下所有标签。 | `dc`遍历Dublin Core命名空间下的全部字段。 |
 
+## createInstance
+
+static createInstance(): XMPMetadata
+
+创建一个空的[XMPMetadata](arkts-apis-image-XMPMetadata.md)实例。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Multimedia.Image.Core
+
+**返回值：**
+
+| 类型                                             | 说明                       |
+| ------------------------------------------------ | -------------------------- |
+| [XMPMetadata](arkts-apis-image-XMPMetadata.md)   | 返回XMPMetadata的空实例。  |
+
+**示例：**
+
+```ts
+import { image } from '@kit.ImageKit';
+
+async function xmpMetadataCreateInstance() {
+  let xmpMetadata = image.XMPMetadata.createInstance();
+  if (xmpMetadata != undefined) {
+    console.info("Succeeded in creating a xmpMetadata instance.");
+  }
+}
+```
+
 ## registerXMPNamespace
 
 registerXMPNamespace(xmpNamespace: XMPNamespace): Promise\<void>
