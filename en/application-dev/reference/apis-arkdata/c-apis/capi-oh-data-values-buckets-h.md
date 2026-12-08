@@ -24,11 +24,11 @@ Provides functions and enumerations related to the data value buckets.
 
 | Name | Description |
 | -- | -- |
-| [OH_Data_VBuckets *OH_VBuckets_Create(void)](#oh_vbuckets_create) | Creates an OH_Data_VBuckets instance object. |
-| [int OH_VBuckets_Destroy(OH_Data_VBuckets *buckets)](#oh_vbuckets_destroy) | Destroys an OH_Data_VBuckets instance object. |
-| [int OH_VBuckets_PutRow(OH_Data_VBuckets *buckets, const OH_VBucket *row)](#oh_vbuckets_putrow) | Add an OH_VBucket to OH_Data_VBuckets object. |
-| [int OH_VBuckets_PutRows(OH_Data_VBuckets *buckets, const OH_Data_VBuckets *rows)](#oh_vbuckets_putrows) | Add an OH_Data_VBuckets to OH_Data_VBuckets object. |
-| [int OH_VBuckets_RowCount(OH_Data_VBuckets *buckets, size_t *count)](#oh_vbuckets_rowcount) | Gets the number of rows in OH_Data_VBuckets object. |
+| [OH_Data_VBuckets \*OH_VBuckets_Create(void)](#oh_vbuckets_create) | Creates an OH_Data_VBuckets instance object. |
+| [int OH_VBuckets_Destroy(OH_Data_VBuckets \*buckets)](#oh_vbuckets_destroy) | Destroys an OH_Data_VBuckets instance object. |
+| [int OH_VBuckets_PutRow(OH_Data_VBuckets \*buckets, const OH_VBucket \*row)](#oh_vbuckets_putrow) | Add an OH_VBucket to OH_Data_VBuckets object. |
+| [int OH_VBuckets_PutRows(OH_Data_VBuckets \*buckets, const OH_Data_VBuckets \*rows)](#oh_vbuckets_putrows) | Add an OH_Data_VBuckets to OH_Data_VBuckets object. |
+| [int OH_VBuckets_RowCount(OH_Data_VBuckets \*buckets, size_t \*count)](#oh_vbuckets_rowcount) | Gets the number of rows in OH_Data_VBuckets object. |
 
 ## Function description
 
@@ -52,7 +52,7 @@ Creates an OH_Data_VBuckets instance object.
 
 | Type | Description |
 | -- | -- |
-| [OH_Data_VBuckets *](capi-rdb-oh-data-vbuckets.md) | Returns a pointer to OH_Data_VBuckets instance when the execution is successful. Otherwise, nullptr is returned. The memory must be released through the OH_VBuckets_Destroy interface after the use is complete. |
+| [OH_Data_VBuckets \*](capi-rdb-oh-data-vbuckets.md) | Returns a pointer to OH_Data_VBuckets instance when the execution is successful. Otherwise, nullptr is returned. The memory must be released through the OH_VBuckets_Destroy interface after the use is complete. |
 
 **Reference**:
 
@@ -79,7 +79,7 @@ Destroys an OH_Data_VBuckets instance object.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Data_VBuckets](capi-rdb-oh-data-vbuckets.md) *buckets | Represents a pointer to an instance of OH_Data_VBuckets. |
+| [OH_Data_VBuckets](capi-rdb-oh-data-vbuckets.md) \*buckets | Represents a pointer to an instance of OH_Data_VBuckets. |
 
 **Returns**:
 
@@ -107,8 +107,8 @@ Add an OH_VBucket to OH_Data_VBuckets object.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Data_VBuckets](capi-rdb-oh-data-vbuckets.md) *buckets | Represents a pointer to an instance of OH_Data_VBuckets. |
-| [const OH_VBucket](capi-rdb-oh-vbucket.md) *row | Represents a pointer to an instance of OH_VBucket. |
+| [OH_Data_VBuckets](capi-rdb-oh-data-vbuckets.md) \*buckets | Represents a pointer to an instance of OH_Data_VBuckets. |
+| [const OH_VBucket](capi-rdb-oh-vbucket.md) \*row | Represents a pointer to an instance of OH_VBucket. |
 
 **Returns**:
 
@@ -136,8 +136,8 @@ Add an OH_Data_VBuckets to OH_Data_VBuckets object.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Data_VBuckets](capi-rdb-oh-data-vbuckets.md) *buckets | Represents a pointer to an instance of OH_Data_VBuckets. |
-| [const OH_Data_VBuckets](capi-rdb-oh-data-vbuckets.md) *rows | Represents a pointer to an instance of OH_Data_VBuckets. |
+| [OH_Data_VBuckets](capi-rdb-oh-data-vbuckets.md) \*buckets | Represents a pointer to an instance of OH_Data_VBuckets. |
+| [const OH_Data_VBuckets](capi-rdb-oh-data-vbuckets.md) \*rows | Represents a pointer to an instance of OH_Data_VBuckets. |
 
 **Returns**:
 
@@ -165,8 +165,8 @@ Gets the number of rows in OH_Data_VBuckets object.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Data_VBuckets](capi-rdb-oh-data-vbuckets.md) *buckets | Represents a pointer to an instance of OH_Data_VBuckets. |
-| size_t *count | Represents the count of OH_VBucket in OH_Data_VBuckets. It is an output parameter. |
+| [OH_Data_VBuckets](capi-rdb-oh-data-vbuckets.md) \*buckets | Represents a pointer to an instance of OH_Data_VBuckets. |
+| size_t \*count | Represents the count of OH_VBucket in OH_Data_VBuckets. It is an output parameter. |
 
 **Returns**:
 

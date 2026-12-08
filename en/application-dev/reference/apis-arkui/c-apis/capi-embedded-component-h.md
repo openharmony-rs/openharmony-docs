@@ -31,10 +31,10 @@ Defines embedded component attribute and interface.
 
 | Name | Description |
 | -- | -- |
-| [ArkUI_EmbeddedComponentOption* OH_ArkUI_EmbeddedComponentOption_Create()](#oh_arkui_embeddedcomponentoption_create) | Creates an **EmbeddedComponent** option object. |
-| [void OH_ArkUI_EmbeddedComponentOption_Dispose(ArkUI_EmbeddedComponentOption* option)](#oh_arkui_embeddedcomponentoption_dispose) | Disposes of an **EmbeddedComponent** option object. |
-| [void OH_ArkUI_EmbeddedComponentOption_SetOnError(ArkUI_EmbeddedComponentOption* option, void (\*callback)(int32_t code, const char* name, const char* message))](#oh_arkui_embeddedcomponentoption_setonerror) | Sets the [onError](../../apis-media-kit/c-apis/capi-avplayer-avplayercallback.md) callback for the **EmbeddedComponent** component. This callback is triggered when an error occurs during the running of the **EmbeddedComponent** component. |
-| [void OH_ArkUI_EmbeddedComponentOption_SetOnTerminated(ArkUI_EmbeddedComponentOption* option, void (\*callback)(int32_t code, AbilityBase_Want* want))](#oh_arkui_embeddedcomponentoption_setonterminated) | Sets the onTerminated callback for the **EmbeddedComponent** component. This callback is triggered when the **EmbeddedComponent** component exits properly. |
+| [ArkUI_EmbeddedComponentOption\* OH_ArkUI_EmbeddedComponentOption_Create()](#oh_arkui_embeddedcomponentoption_create) | Creates an **EmbeddedComponent** option object. |
+| [void OH_ArkUI_EmbeddedComponentOption_Dispose(ArkUI_EmbeddedComponentOption\* option)](#oh_arkui_embeddedcomponentoption_dispose) | Disposes of an **EmbeddedComponent** option object. |
+| [void OH_ArkUI_EmbeddedComponentOption_SetOnError(ArkUI_EmbeddedComponentOption\* option, void (\*callback)(int32_t code, const char\* name, const char\* message))](#oh_arkui_embeddedcomponentoption_setonerror) | Sets the [onError](../../apis-media-kit/c-apis/capi-avplayer-avplayercallback.md) callback for the **EmbeddedComponent** component. This callback is triggered when an error occurs during the running of the **EmbeddedComponent** component. |
+| [void OH_ArkUI_EmbeddedComponentOption_SetOnTerminated(ArkUI_EmbeddedComponentOption\* option, void (\*callback)(int32_t code, AbilityBase_Want\* want))](#oh_arkui_embeddedcomponentoption_setonterminated) | Sets the onTerminated callback for the **EmbeddedComponent** component. This callback is triggered when the **EmbeddedComponent** component exits properly. |
 
 ## Function description
 
@@ -58,7 +58,7 @@ Creates an **EmbeddedComponent** option object.
 
 | Type | Description |
 | -- | -- |
-| [ArkUI_EmbeddedComponentOption*](capi-arkui-nativemodule-arkui-embeddedcomponentoption.md) | Pointer to the **EmbeddedComponent** option object. |
+| [ArkUI_EmbeddedComponentOption\*](capi-arkui-nativemodule-arkui-embeddedcomponentoption.md) | Pointer to the **EmbeddedComponent** option object. |
 
 ### OH_ArkUI_EmbeddedComponentOption_Dispose()
 
@@ -80,7 +80,7 @@ Disposes of an **EmbeddedComponent** option object.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_EmbeddedComponentOption](capi-arkui-nativemodule-arkui-embeddedcomponentoption.md)* option | Pointer to the target **EmbeddedComponent** option object. |
+| [ArkUI_EmbeddedComponentOption](capi-arkui-nativemodule-arkui-embeddedcomponentoption.md)\* option | Pointer to the target **EmbeddedComponent** option object. |
 
 ### OH_ArkUI_EmbeddedComponentOption_SetOnError()
 
@@ -102,8 +102,8 @@ Sets the [onError](../../apis-media-kit/c-apis/capi-avplayer-avplayercallback.md
 
 | Parameter | Description |
 | -- | -- |
-| rkUI_EmbeddedComponentOption* option | Pointer to the **EmbeddedComponent** option object. |
-| void (*callback)(int32_t code | Callback function that will called when error occurs during the running of the **EmbeddedComponent** component |
+| [ArkUI_EmbeddedComponentOption](capi-arkui-nativemodule-arkui-embeddedcomponentoption.md)\* option | Pointer to the **EmbeddedComponent** option object. |
+| void (\*callback)(int32_t code, const char\* name, const char\* message) | Callback function that will called when error occurs during the running of the **EmbeddedComponent** component |
 
 ### OH_ArkUI_EmbeddedComponentOption_SetOnTerminated()
 
@@ -125,7 +125,7 @@ Sets the onTerminated callback for the **EmbeddedComponent** component. This cal
 
 | Parameter | Description |
 | -- | -- |
-| rkUI_EmbeddedComponentOption* option | Pointer to the **EmbeddedComponent** option object. |
-| void (*callback)(int32_t code | Callback function that will called when the **EmbeddedComponent** component exits properly. |
+| [ArkUI_EmbeddedComponentOption](capi-arkui-nativemodule-arkui-embeddedcomponentoption.md)\* option | Pointer to the **EmbeddedComponent** option object. |
+| void (\*callback)(int32_t code, AbilityBase_Want\* want) | Callback function that will called when the **EmbeddedComponent** component exits properly. |
 
 

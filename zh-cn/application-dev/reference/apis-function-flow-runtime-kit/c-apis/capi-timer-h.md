@@ -18,7 +18,7 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| [FFRT_C_API ffrt_timer_t ffrt_timer_start(ffrt_qos_t qos, uint64_t timeout, void* data, ffrt_timer_cb cb, bool repeat)](#ffrt_timer_start) | 在FFRT工作线程上启动定时器。<br> 避免在`cb`中调用`exit`或[ffrt_timer_stop](capi-timer-h.md#ffrt_timer_stop)，以防止未定义行为或死锁。 |
+| [FFRT_C_API ffrt_timer_t ffrt_timer_start(ffrt_qos_t qos, uint64_t timeout, void\* data, ffrt_timer_cb cb, bool repeat)](#ffrt_timer_start) | 在FFRT工作线程上启动定时器。<br> 避免在`cb`中调用`exit`或[ffrt_timer_stop](capi-timer-h.md#ffrt_timer_stop)，以防止未定义行为或死锁。 |
 | [FFRT_C_API int ffrt_timer_stop(ffrt_qos_t qos, ffrt_timer_t handle)](#ffrt_timer_stop) | 停止FFRT工作线程上的定时器。<br> 该接口为阻塞接口。请避免在回调函数内调用该接口，以防止死锁或同步问题。当`handle`对应的回调正在执行时， 该函数会等待回调完成后再返回。 |
 
 ## 函数说明
@@ -45,7 +45,7 @@ FFRT_C_API ffrt_timer_t ffrt_timer_start(ffrt_qos_t qos, uint64_t timeout, void*
 | -- | -- |
 | ffrt_qos_t qos | 运行定时器的工作线程的QoS等级。 |
 | uint64_t timeout | 超时时间，单位是毫秒。 |
-| void* data | 传递给`cb`的用户数据。 |
+| void\* data | 传递给`cb`的用户数据。 |
 | [ffrt_timer_cb](capi-type-def-h.md#ffrt_timer_cb) cb | 超时后执行的用户回调函数。 |
 | bool repeat | 是否重复执行该定时器。`true`表示重复，`false`表示只执行一次。 |
 

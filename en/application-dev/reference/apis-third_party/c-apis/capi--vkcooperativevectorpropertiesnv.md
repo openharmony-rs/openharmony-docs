@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| void* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
+| void\* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
 | VkComponentTypeKHR inputType | <!--Device-VkComponentTypeKHR inputType--><!--Device-VkComponentTypeKHR inputType-End--> |
 | VkComponentTypeKHR inputInterpretation | <!--Device-VkComponentTypeKHR inputInterpretation--><!--Device-VkComponentTypeKHR inputInterpretation-End--> |
 | VkComponentTypeKHR matrixInterpretation | <!--Device-VkComponentTypeKHR matrixInterpretation--><!--Device-VkComponentTypeKHR matrixInterpretation-End--> |

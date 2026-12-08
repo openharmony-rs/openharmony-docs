@@ -26,10 +26,10 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| [OH_AVMemory *OH_AVMemory_Create(int32_t size)](#oh_avmemory_create) | 创建OH_AVMemory实例的指针。(已废弃) |
-| [uint8_t *OH_AVMemory_GetAddr(struct OH_AVMemory *mem)](#oh_avmemory_getaddr) | 获取内存虚拟地址。(已废弃) |
-| [int32_t OH_AVMemory_GetSize(struct OH_AVMemory *mem)](#oh_avmemory_getsize) | 获取内存长度。(已废弃) |
-| [OH_AVErrCode OH_AVMemory_Destroy(struct OH_AVMemory *mem)](#oh_avmemory_destroy) | 释放OH_AVMemory实例占用的资源。(已废弃) |
+| [OH_AVMemory \*OH_AVMemory_Create(int32_t size)](#oh_avmemory_create) | 创建OH_AVMemory实例的指针。(已废弃) |
+| [uint8_t \*OH_AVMemory_GetAddr(struct OH_AVMemory \*mem)](#oh_avmemory_getaddr) | 获取内存虚拟地址。(已废弃) |
+| [int32_t OH_AVMemory_GetSize(struct OH_AVMemory \*mem)](#oh_avmemory_getsize) | 获取内存长度。(已废弃) |
+| [OH_AVErrCode OH_AVMemory_Destroy(struct OH_AVMemory \*mem)](#oh_avmemory_destroy) | 释放OH_AVMemory实例占用的资源。(已废弃) |
 
 ## 函数说明
 
@@ -63,7 +63,7 @@ OH_AVMemory *OH_AVMemory_Create(int32_t size)
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_AVMemory *](capi-core-oh-avmemory.md) | 如果创建成功，返回OH_AVMemory实例的指针，如果失败，返回NULL。使用结束后需要通过OH_AVMemory_Destroy释放内存。<br>可能的失败原因：<br>1. size <= 0。<br>2. 创建OH_AVMemory失败。<br>3.OH_AVMemory内存分配失败。 |
+| [OH_AVMemory \*](capi-core-oh-avmemory.md) | 如果创建成功，返回OH_AVMemory实例的指针，如果失败，返回NULL。使用结束后需要通过OH_AVMemory_Destroy释放内存。<br>可能的失败原因：<br>1. size <= 0。<br>2. 创建OH_AVMemory失败。<br>3.OH_AVMemory内存分配失败。 |
 
 ### OH_AVMemory_GetAddr()
 
@@ -89,13 +89,13 @@ uint8_t *OH_AVMemory_GetAddr(struct OH_AVMemory *mem)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [struct OH_AVMemory](capi-core-oh-avmemory.md) *mem | 指向OH_AVMemory实例的指针。 |
+| [struct OH_AVMemory](capi-core-oh-avmemory.md) \*mem | 指向OH_AVMemory实例的指针。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| uint8_t * | 如果内存有效，返回内存的虚拟地址，如果内存无效，返回NULL。<br>可能的失败原因：<br>1. 输入mem为空指针。<br>2. 输入mem参数结构校验失败。<br>3. 输入mem中内存为空指针。 |
+| uint8_t \* | 如果内存有效，返回内存的虚拟地址，如果内存无效，返回NULL。<br>可能的失败原因：<br>1. 输入mem为空指针。<br>2. 输入mem参数结构校验失败。<br>3. 输入mem中内存为空指针。 |
 
 ### OH_AVMemory_GetSize()
 
@@ -121,7 +121,7 @@ int32_t OH_AVMemory_GetSize(struct OH_AVMemory *mem)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [struct OH_AVMemory](capi-core-oh-avmemory.md) *mem | 指向OH_AVMemory实例的指针。 |
+| [struct OH_AVMemory](capi-core-oh-avmemory.md) \*mem | 指向OH_AVMemory实例的指针。 |
 
 **返回值：**
 
@@ -153,7 +153,7 @@ OH_AVErrCode OH_AVMemory_Destroy(struct OH_AVMemory *mem)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [struct OH_AVMemory](capi-core-oh-avmemory.md) *mem | 指向OH_AVMemory实例的指针。 |
+| [struct OH_AVMemory](capi-core-oh-avmemory.md) \*mem | 指向OH_AVMemory实例的指针。 |
 
 **返回值：**
 

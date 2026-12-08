@@ -32,17 +32,17 @@
 
 | 名称 | typedef关键字 | 描述 |
 | -- | -- | -- |
-| [typedef void(\* GameDevice_DeviceMonitorCallback)(const struct GameDevice_DeviceEvent* deviceEvent)](#gamedevice_devicemonitorcallback) | GameDevice_DeviceMonitorCallback | 定义[OH_GameDevice_RegisterDeviceMonitor](capi-game-device-h.md#oh_gamedevice_registerdevicemonitor)中使用的回调函数。当设备上线或下线时，该回调函数将被调用。 |
-| [GameController_ErrorCode OH_GameDevice_DeviceEvent_GetChangedType(const struct GameDevice_DeviceEvent* deviceEvent, GameDevice_StatusChangedType* statusChangedType)](#oh_gamedevice_deviceevent_getchangedtype) | - | 从设备状态变化事件中获取状态变化类型。 |
-| [GameController_ErrorCode OH_GameDevice_DeviceEvent_GetDeviceInfo(const struct GameDevice_DeviceEvent* deviceEvent, GameDevice_DeviceInfo** deviceInfo)](#oh_gamedevice_deviceevent_getdeviceinfo) | - | 从设备状态变化事件中获取设备信息。 |
-| [GameController_ErrorCode OH_GameDevice_DestroyDeviceInfo(GameDevice_DeviceInfo** deviceInfo)](#oh_gamedevice_destroydeviceinfo) | - | 销毁设备信息实例。 |
-| [GameController_ErrorCode OH_GameDevice_DeviceInfo_GetDeviceId(const struct GameDevice_DeviceInfo* deviceInfo, char** deviceId)](#oh_gamedevice_deviceinfo_getdeviceid) | - | 从设备信息中获取设备ID。 |
-| [GameController_ErrorCode OH_GameDevice_DeviceInfo_GetName(const struct GameDevice_DeviceInfo* deviceInfo, char** name)](#oh_gamedevice_deviceinfo_getname) | - | 从设备信息中获取设备名称。 |
-| [GameController_ErrorCode OH_GameDevice_DeviceInfo_GetProduct(const struct GameDevice_DeviceInfo* deviceInfo, int32_t* product)](#oh_gamedevice_deviceinfo_getproduct) | - | 从设备信息中获取产品信息。 |
-| [GameController_ErrorCode OH_GameDevice_DeviceInfo_GetVendor(const struct GameDevice_DeviceInfo* deviceInfo, int32_t* vendor)](#oh_gamedevice_deviceinfo_getvendor) | - | 从设备信息中获取厂商信息。 |
-| [GameController_ErrorCode OH_GameDevice_DeviceInfo_GetVersion(const struct GameDevice_DeviceInfo* deviceInfo, int32_t* version)](#oh_gamedevice_deviceinfo_getversion) | - | 从设备信息中获取版本信息。 |
-| [GameController_ErrorCode OH_GameDevice_DeviceInfo_GetPhysicalAddress(const struct GameDevice_DeviceInfo* deviceInfo, char** physicalAddress)](#oh_gamedevice_deviceinfo_getphysicaladdress) | - | 从设备信息中获取物理地址。 |
-| [GameController_ErrorCode OH_GameDevice_DeviceInfo_GetDeviceType(const struct GameDevice_DeviceInfo* deviceInfo, GameDevice_DeviceType* deviceType)](#oh_gamedevice_deviceinfo_getdevicetype) | - | 从设备信息中获取设备类型。 |
+| [typedef void(\* GameDevice_DeviceMonitorCallback)(const struct GameDevice_DeviceEvent\* deviceEvent)](#gamedevice_devicemonitorcallback) | GameDevice_DeviceMonitorCallback | 定义[OH_GameDevice_RegisterDeviceMonitor](capi-game-device-h.md#oh_gamedevice_registerdevicemonitor)中使用的回调函数。当设备上线或下线时，该回调函数将被调用。 |
+| [GameController_ErrorCode OH_GameDevice_DeviceEvent_GetChangedType(const struct GameDevice_DeviceEvent\* deviceEvent, GameDevice_StatusChangedType\* statusChangedType)](#oh_gamedevice_deviceevent_getchangedtype) | - | 从设备状态变化事件中获取状态变化类型。 |
+| [GameController_ErrorCode OH_GameDevice_DeviceEvent_GetDeviceInfo(const struct GameDevice_DeviceEvent\* deviceEvent, GameDevice_DeviceInfo\*\* deviceInfo)](#oh_gamedevice_deviceevent_getdeviceinfo) | - | 从设备状态变化事件中获取设备信息。 |
+| [GameController_ErrorCode OH_GameDevice_DestroyDeviceInfo(GameDevice_DeviceInfo\*\* deviceInfo)](#oh_gamedevice_destroydeviceinfo) | - | 销毁设备信息实例。 |
+| [GameController_ErrorCode OH_GameDevice_DeviceInfo_GetDeviceId(const struct GameDevice_DeviceInfo\* deviceInfo, char\*\* deviceId)](#oh_gamedevice_deviceinfo_getdeviceid) | - | 从设备信息中获取设备ID。 |
+| [GameController_ErrorCode OH_GameDevice_DeviceInfo_GetName(const struct GameDevice_DeviceInfo\* deviceInfo, char\*\* name)](#oh_gamedevice_deviceinfo_getname) | - | 从设备信息中获取设备名称。 |
+| [GameController_ErrorCode OH_GameDevice_DeviceInfo_GetProduct(const struct GameDevice_DeviceInfo\* deviceInfo, int32_t\* product)](#oh_gamedevice_deviceinfo_getproduct) | - | 从设备信息中获取产品信息。 |
+| [GameController_ErrorCode OH_GameDevice_DeviceInfo_GetVendor(const struct GameDevice_DeviceInfo\* deviceInfo, int32_t\* vendor)](#oh_gamedevice_deviceinfo_getvendor) | - | 从设备信息中获取厂商信息。 |
+| [GameController_ErrorCode OH_GameDevice_DeviceInfo_GetVersion(const struct GameDevice_DeviceInfo\* deviceInfo, int32_t\* version)](#oh_gamedevice_deviceinfo_getversion) | - | 从设备信息中获取版本信息。 |
+| [GameController_ErrorCode OH_GameDevice_DeviceInfo_GetPhysicalAddress(const struct GameDevice_DeviceInfo\* deviceInfo, char\*\* physicalAddress)](#oh_gamedevice_deviceinfo_getphysicaladdress) | - | 从设备信息中获取物理地址。 |
+| [GameController_ErrorCode OH_GameDevice_DeviceInfo_GetDeviceType(const struct GameDevice_DeviceInfo\* deviceInfo, GameDevice_DeviceType\* deviceType)](#oh_gamedevice_deviceinfo_getdevicetype) | - | 从设备信息中获取设备类型。 |
 
 ## 枚举类型说明
 
@@ -111,7 +111,7 @@ typedef void(* GameDevice_DeviceMonitorCallback)(const struct GameDevice_DeviceE
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const struct GameDevice_DeviceEvent](capi-gamecontroller-gamedevice-deviceevent.md)* deviceEvent | 输入参数。设备状态变化事件[GameDevice_DeviceEvent](capi-gamecontroller-gamedevice-deviceevent.md)。 |
+| [const struct GameDevice_DeviceEvent](capi-gamecontroller-gamedevice-deviceevent.md)\* deviceEvent | 输入参数。设备状态变化事件[GameDevice_DeviceEvent](capi-gamecontroller-gamedevice-deviceevent.md)。 |
 
 ### OH_GameDevice_DeviceEvent_GetChangedType()
 
@@ -133,8 +133,8 @@ GameController_ErrorCode OH_GameDevice_DeviceEvent_GetChangedType(const struct G
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const struct GameDevice_DeviceEvent](capi-gamecontroller-gamedevice-deviceevent.md)* deviceEvent | 指针指向[GameDevice_DeviceEvent](capi-gamecontroller-gamedevice-deviceevent.md)实例，不能为空。 |
-| [GameDevice_StatusChangedType](capi-game-device-event-h.md#gamedevice_statuschangedtype)* statusChangedType | 输出参数，设备状态变化类型。 |
+| [const struct GameDevice_DeviceEvent](capi-gamecontroller-gamedevice-deviceevent.md)\* deviceEvent | 指针指向[GameDevice_DeviceEvent](capi-gamecontroller-gamedevice-deviceevent.md)实例，不能为空。 |
+| [GameDevice_StatusChangedType](capi-game-device-event-h.md#gamedevice_statuschangedtype)\* statusChangedType | 输出参数，设备状态变化类型。 |
 
 **返回值：**
 
@@ -162,8 +162,8 @@ GameController_ErrorCode OH_GameDevice_DeviceEvent_GetDeviceInfo(const struct Ga
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const struct GameDevice_DeviceEvent](capi-gamecontroller-gamedevice-deviceevent.md)* deviceEvent | 指针指向[GameDevice_DeviceEvent](capi-gamecontroller-gamedevice-deviceevent.md)实例，不能为空。 |
-| [GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md)** deviceInfo | 输出参数，二级指针指向设备信息。 |
+| [const struct GameDevice_DeviceEvent](capi-gamecontroller-gamedevice-deviceevent.md)\* deviceEvent | 指针指向[GameDevice_DeviceEvent](capi-gamecontroller-gamedevice-deviceevent.md)实例，不能为空。 |
+| [GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md)\*\* deviceInfo | 输出参数，二级指针指向设备信息。 |
 
 **返回值：**
 
@@ -196,7 +196,7 @@ GameController_ErrorCode OH_GameDevice_DestroyDeviceInfo(GameDevice_DeviceInfo**
 
 | 参数项 | 描述 |
 | -- | -- |
-| [GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md)** deviceInfo | 二级指针指向[GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md)实例，不能为空。 |
+| [GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md)\*\* deviceInfo | 二级指针指向[GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md)实例，不能为空。 |
 
 **返回值：**
 
@@ -224,8 +224,8 @@ GameController_ErrorCode OH_GameDevice_DeviceInfo_GetDeviceId(const struct GameD
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const struct GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md)* deviceInfo | 指针指向[GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md)实例，不能为空。 |
-| char** deviceId | 输出参数，二级指针指向设备ID。 |
+| [const struct GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md)\* deviceInfo | 指针指向[GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md)实例，不能为空。 |
+| char\*\* deviceId | 输出参数，二级指针指向设备ID。 |
 
 **返回值：**
 
@@ -253,8 +253,8 @@ GameController_ErrorCode OH_GameDevice_DeviceInfo_GetName(const struct GameDevic
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const struct GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md)* deviceInfo | 指针指向[GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md)实例，不能为空。 |
-| char** name | 输出参数，二级指针指向设备名称。 |
+| [const struct GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md)\* deviceInfo | 指针指向[GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md)实例，不能为空。 |
+| char\*\* name | 输出参数，二级指针指向设备名称。 |
 
 **返回值：**
 
@@ -282,8 +282,8 @@ GameController_ErrorCode OH_GameDevice_DeviceInfo_GetProduct(const struct GameDe
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const struct GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md)* deviceInfo | 指针指向[GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md)实例，不能为空。 |
-| int32_t* product | 输出参数，产品信息。 |
+| [const struct GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md)\* deviceInfo | 指针指向[GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md)实例，不能为空。 |
+| int32_t\* product | 输出参数，产品信息。 |
 
 **返回值：**
 
@@ -311,8 +311,8 @@ GameController_ErrorCode OH_GameDevice_DeviceInfo_GetVendor(const struct GameDev
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const struct GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md)* deviceInfo | [in]指向[GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md)实例的指针。指针不能为空。 |
-| int32_t* vendor | [out]输出参数。供应商信息。 |
+| [const struct GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md)\* deviceInfo | [in]指向[GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md)实例的指针。指针不能为空。 |
+| int32_t\* vendor | [out]输出参数。供应商信息。 |
 
 **返回值：**
 
@@ -340,8 +340,8 @@ GameController_ErrorCode OH_GameDevice_DeviceInfo_GetVersion(const struct GameDe
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const struct GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md)* deviceInfo | 指针指向[GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md)实例，不能为空。 |
-| int32_t* version | 输出参数，版本信息。 |
+| [const struct GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md)\* deviceInfo | 指针指向[GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md)实例，不能为空。 |
+| int32_t\* version | 输出参数，版本信息。 |
 
 **返回值：**
 
@@ -369,8 +369,8 @@ GameController_ErrorCode OH_GameDevice_DeviceInfo_GetPhysicalAddress(const struc
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const struct GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md)* deviceInfo | 指针指向[GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md)实例，不能为空。 |
-| char** physicalAddress | 输出参数，二级指针指向物理地址。 |
+| [const struct GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md)\* deviceInfo | 指针指向[GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md)实例，不能为空。 |
+| char\*\* physicalAddress | 输出参数，二级指针指向物理地址。 |
 
 **返回值：**
 
@@ -398,8 +398,8 @@ GameController_ErrorCode OH_GameDevice_DeviceInfo_GetDeviceType(const struct Gam
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const struct GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md)* deviceInfo | 指针指向[GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md)实例，不能为空。 |
-| [GameDevice_DeviceType](capi-game-device-event-h.md#gamedevice_devicetype)* deviceType | 输出参数，设备类型。 |
+| [const struct GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md)\* deviceInfo | 指针指向[GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md)实例，不能为空。 |
+| [GameDevice_DeviceType](capi-game-device-event-h.md#gamedevice_devicetype)\* deviceType | 输出参数，设备类型。 |
 
 **返回值：**
 

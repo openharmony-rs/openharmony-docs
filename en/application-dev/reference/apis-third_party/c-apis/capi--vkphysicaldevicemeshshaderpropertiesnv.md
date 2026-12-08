@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| void* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
+| void\* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
 | uint32_t maxDrawMeshTasksCount | <!--Device-uint32_t maxDrawMeshTasksCount--><!--Device-uint32_t maxDrawMeshTasksCount-End--> |
 | uint32_t maxTaskWorkGroupInvocations | <!--Device-uint32_t maxTaskWorkGroupInvocations--><!--Device-uint32_t maxTaskWorkGroupInvocations-End--> |
 | uint32_t maxTaskWorkGroupSize[3] | <!--Device-uint32_t maxTaskWorkGroupSize[3]--><!--Device-uint32_t maxTaskWorkGroupSize[3]-End--> |

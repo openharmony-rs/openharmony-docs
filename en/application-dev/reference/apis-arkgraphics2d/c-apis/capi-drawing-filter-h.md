@@ -18,12 +18,12 @@ This file declares the functions related to the filter in the drawing module.
 
 | Name | Description |
 | -- | -- |
-| [OH_Drawing_Filter* OH_Drawing_FilterCreate(void)](#oh_drawing_filtercreate) | Creates an **OH_Drawing_Filter** object. |
-| [void OH_Drawing_FilterSetImageFilter(OH_Drawing_Filter* filter, OH_Drawing_ImageFilter* imageFilter)](#oh_drawing_filtersetimagefilter) | Sets an **OH_Drawing_ImageFilter** object for an **OH_Drawing_Filter** object. This API may return an error code. For details, call [OH_Drawing_ErrorCodeGet](capi-drawing-error-code-h.md#oh_drawing_errorcodeget). If **filter** is NULL, **OH_DRAWING_ERROR_INVALID_PARAMETER** is returned. |
-| [void OH_Drawing_FilterSetMaskFilter(OH_Drawing_Filter* filter, OH_Drawing_MaskFilter* maskFilter)](#oh_drawing_filtersetmaskfilter) | Sets an **OH_Drawing_MaskFilter** object for an **OH_Drawing_Filter** object. This API may return an error code. For details, call [OH_Drawing_ErrorCodeGet](capi-drawing-error-code-h.md#oh_drawing_errorcodeget). If **filter** is NULL, **OH_DRAWING_ERROR_INVALID_PARAMETER** is returned. |
-| [void OH_Drawing_FilterSetColorFilter(OH_Drawing_Filter* filter, OH_Drawing_ColorFilter* colorFilter)](#oh_drawing_filtersetcolorfilter) | Sets an **OH_Drawing_ColorFilter** object for an **OH_Drawing_Filter** object. This API may return an error code. For details, call [OH_Drawing_ErrorCodeGet](capi-drawing-error-code-h.md#oh_drawing_errorcodeget). If **filter** is NULL, **OH_DRAWING_ERROR_INVALID_PARAMETER** is returned. |
-| [void OH_Drawing_FilterGetColorFilter(OH_Drawing_Filter* filter, OH_Drawing_ColorFilter* colorFilter)](#oh_drawing_filtergetcolorfilter) | Obtains an **OH_Drawing_ColorFilter** object from an **OH_Drawing_Filter** object. This API may return an error code. For details, call [OH_Drawing_ErrorCodeGet](capi-drawing-error-code-h.md#oh_drawing_errorcodeget). If either **filter** or **colorFilter** is NULL, **OH_DRAWING_ERROR_INVALID_PARAMETER** is returned. |
-| [void OH_Drawing_FilterDestroy(OH_Drawing_Filter* filter)](#oh_drawing_filterdestroy) | Destroys an **OH_Drawing_Filter** object and reclaims the memory occupied by the object. |
+| [OH_Drawing_Filter\* OH_Drawing_FilterCreate(void)](#oh_drawing_filtercreate) | Creates an **OH_Drawing_Filter** object. |
+| [void OH_Drawing_FilterSetImageFilter(OH_Drawing_Filter\* filter, OH_Drawing_ImageFilter\* imageFilter)](#oh_drawing_filtersetimagefilter) | Sets an **OH_Drawing_ImageFilter** object for an **OH_Drawing_Filter** object. This API may return an error code. For details, call [OH_Drawing_ErrorCodeGet](capi-drawing-error-code-h.md#oh_drawing_errorcodeget). If **filter** is NULL, **OH_DRAWING_ERROR_INVALID_PARAMETER** is returned. |
+| [void OH_Drawing_FilterSetMaskFilter(OH_Drawing_Filter\* filter, OH_Drawing_MaskFilter\* maskFilter)](#oh_drawing_filtersetmaskfilter) | Sets an **OH_Drawing_MaskFilter** object for an **OH_Drawing_Filter** object. This API may return an error code. For details, call [OH_Drawing_ErrorCodeGet](capi-drawing-error-code-h.md#oh_drawing_errorcodeget). If **filter** is NULL, **OH_DRAWING_ERROR_INVALID_PARAMETER** is returned. |
+| [void OH_Drawing_FilterSetColorFilter(OH_Drawing_Filter\* filter, OH_Drawing_ColorFilter\* colorFilter)](#oh_drawing_filtersetcolorfilter) | Sets an **OH_Drawing_ColorFilter** object for an **OH_Drawing_Filter** object. This API may return an error code. For details, call [OH_Drawing_ErrorCodeGet](capi-drawing-error-code-h.md#oh_drawing_errorcodeget). If **filter** is NULL, **OH_DRAWING_ERROR_INVALID_PARAMETER** is returned. |
+| [void OH_Drawing_FilterGetColorFilter(OH_Drawing_Filter\* filter, OH_Drawing_ColorFilter\* colorFilter)](#oh_drawing_filtergetcolorfilter) | Obtains an **OH_Drawing_ColorFilter** object from an **OH_Drawing_Filter** object. This API may return an error code. For details, call [OH_Drawing_ErrorCodeGet](capi-drawing-error-code-h.md#oh_drawing_errorcodeget). If either **filter** or **colorFilter** is NULL, **OH_DRAWING_ERROR_INVALID_PARAMETER** is returned. |
+| [void OH_Drawing_FilterDestroy(OH_Drawing_Filter\* filter)](#oh_drawing_filterdestroy) | Destroys an **OH_Drawing_Filter** object and reclaims the memory occupied by the object. |
 
 ## Function description
 
@@ -47,7 +47,7 @@ Creates an **OH_Drawing_Filter** object.
 
 | Type | Description |
 | -- | -- |
-| [OH_Drawing_Filter*](capi-drawing-oh-drawing-filter.md) | Returns the pointer to the <b>OH_Drawing_Filter</b> object created. |
+| [OH_Drawing_Filter\*](capi-drawing-oh-drawing-filter.md) | Returns the pointer to the <b>OH_Drawing_Filter</b> object created. |
 
 ### OH_Drawing_FilterSetImageFilter()
 
@@ -69,8 +69,8 @@ Sets an **OH_Drawing_ImageFilter** object for an **OH_Drawing_Filter** object. T
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Drawing_Filter](capi-drawing-oh-drawing-filter.md)* filter | Pointer to an [OH_Drawing_Filter](capi-drawing-oh-drawing-filter.md) object. |
-| [OH_Drawing_ImageFilter](capi-drawing-oh-drawing-imagefilter.md)* imageFilter | Pointer to an [OH_Drawing_ImageFilter](capi-drawing-oh-drawing-imagefilter.md) object. If NULL is passed in, the image filter effect of the object will be cleared. |
+| [OH_Drawing_Filter](capi-drawing-oh-drawing-filter.md)\* filter | Pointer to an [OH_Drawing_Filter](capi-drawing-oh-drawing-filter.md) object. |
+| [OH_Drawing_ImageFilter](capi-drawing-oh-drawing-imagefilter.md)\* imageFilter | Pointer to an [OH_Drawing_ImageFilter](capi-drawing-oh-drawing-imagefilter.md) object. If NULL is passed in, the image filter effect of the object will be cleared. |
 
 ### OH_Drawing_FilterSetMaskFilter()
 
@@ -92,8 +92,8 @@ Sets an **OH_Drawing_MaskFilter** object for an **OH_Drawing_Filter** object. Th
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Drawing_Filter](capi-drawing-oh-drawing-filter.md)* filter | Pointer to an [OH_Drawing_Filter](capi-drawing-oh-drawing-filter.md) object. |
-| [OH_Drawing_MaskFilter](capi-drawing-oh-drawing-maskfilter.md)* maskFilter | Pointer to an [OH_Drawing_MaskFilter](capi-drawing-oh-drawing-maskfilter.md) object. If NULL is passed in, the mask filter effect of the object will be cleared. |
+| [OH_Drawing_Filter](capi-drawing-oh-drawing-filter.md)\* filter | Pointer to an [OH_Drawing_Filter](capi-drawing-oh-drawing-filter.md) object. |
+| [OH_Drawing_MaskFilter](capi-drawing-oh-drawing-maskfilter.md)\* maskFilter | Pointer to an [OH_Drawing_MaskFilter](capi-drawing-oh-drawing-maskfilter.md) object. If NULL is passed in, the mask filter effect of the object will be cleared. |
 
 ### OH_Drawing_FilterSetColorFilter()
 
@@ -115,8 +115,8 @@ Sets an **OH_Drawing_ColorFilter** object for an **OH_Drawing_Filter** object. T
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Drawing_Filter](capi-drawing-oh-drawing-filter.md)* filter | Pointer to an [OH_Drawing_Filter](capi-drawing-oh-drawing-filter.md) object. |
-| [OH_Drawing_ColorFilter](capi-drawing-oh-drawing-colorfilter.md)* colorFilter | Pointer to an [OH_Drawing_ColorFilter](capi-drawing-oh-drawing-colorfilter.md) object. If NULL is passed in, the color filter effect of the object will be cleared. |
+| [OH_Drawing_Filter](capi-drawing-oh-drawing-filter.md)\* filter | Pointer to an [OH_Drawing_Filter](capi-drawing-oh-drawing-filter.md) object. |
+| [OH_Drawing_ColorFilter](capi-drawing-oh-drawing-colorfilter.md)\* colorFilter | Pointer to an [OH_Drawing_ColorFilter](capi-drawing-oh-drawing-colorfilter.md) object. If NULL is passed in, the color filter effect of the object will be cleared. |
 
 ### OH_Drawing_FilterGetColorFilter()
 
@@ -138,8 +138,8 @@ Obtains an **OH_Drawing_ColorFilter** object from an **OH_Drawing_Filter** objec
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Drawing_Filter](capi-drawing-oh-drawing-filter.md)* filter | Pointer to an [OH_Drawing_Filter](capi-drawing-oh-drawing-filter.md) object. |
-| [OH_Drawing_ColorFilter](capi-drawing-oh-drawing-colorfilter.md)* colorFilter | Pointer to an [OH_Drawing_ColorFilter](capi-drawing-oh-drawing-colorfilter.md) object. |
+| [OH_Drawing_Filter](capi-drawing-oh-drawing-filter.md)\* filter | Pointer to an [OH_Drawing_Filter](capi-drawing-oh-drawing-filter.md) object. |
+| [OH_Drawing_ColorFilter](capi-drawing-oh-drawing-colorfilter.md)\* colorFilter | Pointer to an [OH_Drawing_ColorFilter](capi-drawing-oh-drawing-colorfilter.md) object. |
 
 ### OH_Drawing_FilterDestroy()
 
@@ -161,6 +161,6 @@ Destroys an **OH_Drawing_Filter** object and reclaims the memory occupied by the
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Drawing_Filter](capi-drawing-oh-drawing-filter.md)* filter | Pointer to an [OH_Drawing_Filter](capi-drawing-oh-drawing-filter.md) object. |
+| [OH_Drawing_Filter](capi-drawing-oh-drawing-filter.md)\* filter | Pointer to an [OH_Drawing_Filter](capi-drawing-oh-drawing-filter.md) object. |
 
 

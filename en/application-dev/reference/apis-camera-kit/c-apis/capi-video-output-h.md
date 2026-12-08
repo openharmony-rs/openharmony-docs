@@ -25,24 +25,24 @@ The file declares the video output concepts.
 
 | Name | typedef keyword | Description |
 | -- | -- | -- |
-| [typedef void (\*OH_VideoOutput_OnFrameStart)(Camera_VideoOutput* videoOutput)](#oh_videooutput_onframestart) | OH_VideoOutput_OnFrameStart | Defines the callback defined in the [VideoOutput_Callbacks](capi-oh-camera-videooutput-callbacks.md) struct and used to report video output frame start events. |
-| [typedef void (\*OH_VideoOutput_OnFrameEnd)(Camera_VideoOutput* videoOutput, int32_t frameCount)](#oh_videooutput_onframeend) | OH_VideoOutput_OnFrameEnd | Defines the callback defined in the [VideoOutput_Callbacks](capi-oh-camera-videooutput-callbacks.md) struct and used to report video output frame end events. |
-| [typedef void (\*OH_VideoOutput_OnError)(Camera_VideoOutput* videoOutput, Camera_ErrorCode errorCode)](#oh_videooutput_onerror) | OH_VideoOutput_OnError | Defines the callback defined in the [VideoOutput_Callbacks](capi-oh-camera-videooutput-callbacks.md) struct and used to report video output errors. |
-| [Camera_ErrorCode OH_VideoOutput_RegisterCallback(Camera_VideoOutput* videoOutput, VideoOutput_Callbacks* callback)](#oh_videooutput_registercallback) | - | Registers a callback to listen for video output events. |
-| [Camera_ErrorCode OH_VideoOutput_UnregisterCallback(Camera_VideoOutput* videoOutput, VideoOutput_Callbacks* callback)](#oh_videooutput_unregistercallback) | - | Unregisters the callback used to listen for video output events. |
-| [Camera_ErrorCode OH_VideoOutput_Start(Camera_VideoOutput* videoOutput)](#oh_videooutput_start) | - | Starts video output. |
-| [Camera_ErrorCode OH_VideoOutput_Stop(Camera_VideoOutput* videoOutput)](#oh_videooutput_stop) | - | Stops video output. |
-| [Camera_ErrorCode OH_VideoOutput_Release(Camera_VideoOutput* videoOutput)](#oh_videooutput_release) | - | Releases a VideoOutput instance. |
-| [Camera_ErrorCode OH_VideoOutput_GetActiveProfile(Camera_VideoOutput* videoOutput, Camera_VideoProfile** profile)](#oh_videooutput_getactiveprofile) | - | Obtains the profile of a VideoOutput instance. |
-| [Camera_ErrorCode OH_VideoOutput_DeleteProfile(Camera_VideoProfile* profile)](#oh_videooutput_deleteprofile) | - | Deletes the profile of a VideoOutput instance. |
-| [Camera_ErrorCode OH_VideoOutput_IsMirrorSupported(Camera_VideoOutput* videoOutput, bool* isSupported)](#oh_videooutput_ismirrorsupported) | - | Check whether mirror mode is supported for videoOutput |
-| [Camera_ErrorCode OH_VideoOutput_EnableMirror(Camera_VideoOutput* videoOutput, bool mirrorMode)](#oh_videooutput_enablemirror) | - | Enable or disable mirror mode for videoOutput |
-| [Camera_ErrorCode OH_VideoOutput_GetVideoRotation(Camera_VideoOutput* videoOutput, int deviceDegree, Camera_ImageRotation* imageRotation)](#oh_videooutput_getvideorotation) | - | Obtains the rotation angle of a video. |
-| [Camera_ErrorCode OH_VideoOutput_GetVideoRotationWithoutDeviceDegree(Camera_VideoOutput* videoOutput, Camera_ImageRotation* imageRotation)](#oh_videooutput_getvideorotationwithoutdevicedegree) | - | Obtains the rotation angle of a video. |
-| [Camera_ErrorCode OH_VideoOutput_GetSupportedFrameRates(Camera_VideoOutput* videoOutput, Camera_FrameRateRange** frameRateRange, uint32_t* size)](#oh_videooutput_getsupportedframerates) | - | Obtains the list of frame rates supported by a VideoOutput instance. |
-| [Camera_ErrorCode OH_VideoOutput_DeleteFrameRates(Camera_VideoOutput* videoOutput, Camera_FrameRateRange* frameRateRange)](#oh_videooutput_deleteframerates) | - | Deletes the frame rate list. |
-| [Camera_ErrorCode OH_VideoOutput_SetFrameRate(Camera_VideoOutput* videoOutput, int32_t minFps, int32_t maxFps)](#oh_videooutput_setframerate) | - | Sets the frame rates for a VideoOutput instance. |
-| [Camera_ErrorCode OH_VideoOutput_GetActiveFrameRate(Camera_VideoOutput* videoOutput, Camera_FrameRateRange* frameRateRange)](#oh_videooutput_getactiveframerate) | - | Obtains the active frame rates of a VideoOutput instance. |
+| [typedef void (\*OH_VideoOutput_OnFrameStart)(Camera_VideoOutput\* videoOutput)](#oh_videooutput_onframestart) | OH_VideoOutput_OnFrameStart | Defines the callback defined in the [VideoOutput_Callbacks](capi-oh-camera-videooutput-callbacks.md) struct and used to report video output frame start events. |
+| [typedef void (\*OH_VideoOutput_OnFrameEnd)(Camera_VideoOutput\* videoOutput, int32_t frameCount)](#oh_videooutput_onframeend) | OH_VideoOutput_OnFrameEnd | Defines the callback defined in the [VideoOutput_Callbacks](capi-oh-camera-videooutput-callbacks.md) struct and used to report video output frame end events. |
+| [typedef void (\*OH_VideoOutput_OnError)(Camera_VideoOutput\* videoOutput, Camera_ErrorCode errorCode)](#oh_videooutput_onerror) | OH_VideoOutput_OnError | Defines the callback defined in the [VideoOutput_Callbacks](capi-oh-camera-videooutput-callbacks.md) struct and used to report video output errors. |
+| [Camera_ErrorCode OH_VideoOutput_RegisterCallback(Camera_VideoOutput\* videoOutput, VideoOutput_Callbacks\* callback)](#oh_videooutput_registercallback) | - | Registers a callback to listen for video output events. |
+| [Camera_ErrorCode OH_VideoOutput_UnregisterCallback(Camera_VideoOutput\* videoOutput, VideoOutput_Callbacks\* callback)](#oh_videooutput_unregistercallback) | - | Unregisters the callback used to listen for video output events. |
+| [Camera_ErrorCode OH_VideoOutput_Start(Camera_VideoOutput\* videoOutput)](#oh_videooutput_start) | - | Starts video output. |
+| [Camera_ErrorCode OH_VideoOutput_Stop(Camera_VideoOutput\* videoOutput)](#oh_videooutput_stop) | - | Stops video output. |
+| [Camera_ErrorCode OH_VideoOutput_Release(Camera_VideoOutput\* videoOutput)](#oh_videooutput_release) | - | Releases a VideoOutput instance. |
+| [Camera_ErrorCode OH_VideoOutput_GetActiveProfile(Camera_VideoOutput\* videoOutput, Camera_VideoProfile\*\* profile)](#oh_videooutput_getactiveprofile) | - | Obtains the profile of a VideoOutput instance. |
+| [Camera_ErrorCode OH_VideoOutput_DeleteProfile(Camera_VideoProfile\* profile)](#oh_videooutput_deleteprofile) | - | Deletes the profile of a VideoOutput instance. |
+| [Camera_ErrorCode OH_VideoOutput_IsMirrorSupported(Camera_VideoOutput\* videoOutput, bool\* isSupported)](#oh_videooutput_ismirrorsupported) | - | Check whether mirror mode is supported for videoOutput |
+| [Camera_ErrorCode OH_VideoOutput_EnableMirror(Camera_VideoOutput\* videoOutput, bool mirrorMode)](#oh_videooutput_enablemirror) | - | Enable or disable mirror mode for videoOutput |
+| [Camera_ErrorCode OH_VideoOutput_GetVideoRotation(Camera_VideoOutput\* videoOutput, int deviceDegree, Camera_ImageRotation\* imageRotation)](#oh_videooutput_getvideorotation) | - | Obtains the rotation angle of a video. |
+| [Camera_ErrorCode OH_VideoOutput_GetVideoRotationWithoutDeviceDegree(Camera_VideoOutput\* videoOutput, Camera_ImageRotation\* imageRotation)](#oh_videooutput_getvideorotationwithoutdevicedegree) | - | Obtains the rotation angle of a video. |
+| [Camera_ErrorCode OH_VideoOutput_GetSupportedFrameRates(Camera_VideoOutput\* videoOutput, Camera_FrameRateRange\*\* frameRateRange, uint32_t\* size)](#oh_videooutput_getsupportedframerates) | - | Obtains the list of frame rates supported by a VideoOutput instance. |
+| [Camera_ErrorCode OH_VideoOutput_DeleteFrameRates(Camera_VideoOutput\* videoOutput, Camera_FrameRateRange\* frameRateRange)](#oh_videooutput_deleteframerates) | - | Deletes the frame rate list. |
+| [Camera_ErrorCode OH_VideoOutput_SetFrameRate(Camera_VideoOutput\* videoOutput, int32_t minFps, int32_t maxFps)](#oh_videooutput_setframerate) | - | Sets the frame rates for a VideoOutput instance. |
+| [Camera_ErrorCode OH_VideoOutput_GetActiveFrameRate(Camera_VideoOutput\* videoOutput, Camera_FrameRateRange\* frameRateRange)](#oh_videooutput_getactiveframerate) | - | Obtains the active frame rates of a VideoOutput instance. |
 
 ## Function description
 
@@ -66,7 +66,7 @@ Defines the callback defined in the [VideoOutput_Callbacks](capi-oh-camera-video
 
 | Parameter | Description |
 | -- | -- |
-| [Camera_VideoOutput](capi-oh-camera-camera-videooutput.md)* videoOutput | Pointer to the VideoOutput instance that transfers the callback. |
+| [Camera_VideoOutput](capi-oh-camera-camera-videooutput.md)\* videoOutput | Pointer to the VideoOutput instance that transfers the callback. |
 
 ### OH_VideoOutput_OnFrameEnd()
 
@@ -88,7 +88,7 @@ Defines the callback defined in the [VideoOutput_Callbacks](capi-oh-camera-video
 
 | Parameter | Description |
 | -- | -- |
-| [Camera_VideoOutput](capi-oh-camera-camera-videooutput.md)* videoOutput | Pointer to the VideoOutput instance that transfers the callback. |
+| [Camera_VideoOutput](capi-oh-camera-camera-videooutput.md)\* videoOutput | Pointer to the VideoOutput instance that transfers the callback. |
 | int32_t frameCount | Number of frames to be included in the callback. |
 
 ### OH_VideoOutput_OnError()
@@ -111,7 +111,7 @@ Defines the callback defined in the [VideoOutput_Callbacks](capi-oh-camera-video
 
 | Parameter | Description |
 | -- | -- |
-| [Camera_VideoOutput](capi-oh-camera-camera-videooutput.md)* videoOutput | Pointer to the VideoOutput instance that transfers the callback. |
+| [Camera_VideoOutput](capi-oh-camera-camera-videooutput.md)\* videoOutput | Pointer to the VideoOutput instance that transfers the callback. |
 | [Camera_ErrorCode](capi-camera-h.md#camera_errorcode) errorCode | Error code reported during video output. |
 
 **Reference**:
@@ -139,8 +139,8 @@ Registers a callback to listen for video output events.
 
 | Parameter | Description |
 | -- | -- |
-| [Camera_VideoOutput](capi-oh-camera-camera-videooutput.md)* videoOutput | Pointer to the target VideoOutput instance. |
-| [VideoOutput_Callbacks](capi-oh-camera-videooutput-callbacks.md)* callback | Pointer to the target callback. |
+| [Camera_VideoOutput](capi-oh-camera-camera-videooutput.md)\* videoOutput | Pointer to the target VideoOutput instance. |
+| [VideoOutput_Callbacks](capi-oh-camera-videooutput-callbacks.md)\* callback | Pointer to the target callback. |
 
 **Returns**:
 
@@ -168,8 +168,8 @@ Unregisters the callback used to listen for video output events.
 
 | Parameter | Description |
 | -- | -- |
-| [Camera_VideoOutput](capi-oh-camera-camera-videooutput.md)* videoOutput | Pointer to the target VideoOutput instance. |
-| [VideoOutput_Callbacks](capi-oh-camera-videooutput-callbacks.md)* callback | Pointer to the target callback. |
+| [Camera_VideoOutput](capi-oh-camera-camera-videooutput.md)\* videoOutput | Pointer to the target VideoOutput instance. |
+| [VideoOutput_Callbacks](capi-oh-camera-videooutput-callbacks.md)\* callback | Pointer to the target callback. |
 
 **Returns**:
 
@@ -197,7 +197,7 @@ Starts video output.
 
 | Parameter | Description |
 | -- | -- |
-| [Camera_VideoOutput](capi-oh-camera-camera-videooutput.md)* videoOutput | Pointer to the VideoOutput instance to start. |
+| [Camera_VideoOutput](capi-oh-camera-camera-videooutput.md)\* videoOutput | Pointer to the VideoOutput instance to start. |
 
 **Returns**:
 
@@ -225,7 +225,7 @@ Stops video output.
 
 | Parameter | Description |
 | -- | -- |
-| [Camera_VideoOutput](capi-oh-camera-camera-videooutput.md)* videoOutput | Pointer to the VideoOutput instance to stop. |
+| [Camera_VideoOutput](capi-oh-camera-camera-videooutput.md)\* videoOutput | Pointer to the VideoOutput instance to stop. |
 
 **Returns**:
 
@@ -253,7 +253,7 @@ Releases a VideoOutput instance.
 
 | Parameter | Description |
 | -- | -- |
-| [Camera_VideoOutput](capi-oh-camera-camera-videooutput.md)* videoOutput | Pointer to the VideoOutput instance to release. |
+| [Camera_VideoOutput](capi-oh-camera-camera-videooutput.md)\* videoOutput | Pointer to the VideoOutput instance to release. |
 
 **Returns**:
 
@@ -281,8 +281,8 @@ Obtains the profile of a VideoOutput instance.
 
 | Parameter | Description |
 | -- | -- |
-| [Camera_VideoOutput](capi-oh-camera-camera-videooutput.md)* videoOutput | Pointer to the VideoOutput instance for which the profile is to be obtained. |
-| [Camera_VideoProfile](capi-oh-camera-camera-videoprofile.md)** profile | Double pointer to the video output profile obtained. |
+| [Camera_VideoOutput](capi-oh-camera-camera-videooutput.md)\* videoOutput | Pointer to the VideoOutput instance for which the profile is to be obtained. |
+| [Camera_VideoProfile](capi-oh-camera-camera-videoprofile.md)\*\* profile | Double pointer to the video output profile obtained. |
 
 **Returns**:
 
@@ -310,7 +310,7 @@ Deletes the profile of a VideoOutput instance.
 
 | Parameter | Description |
 | -- | -- |
-| [Camera_VideoProfile](capi-oh-camera-camera-videoprofile.md)* profile | Pointer to the profile to delete. |
+| [Camera_VideoProfile](capi-oh-camera-camera-videoprofile.md)\* profile | Pointer to the profile to delete. |
 
 **Returns**:
 
@@ -338,8 +338,8 @@ Check whether mirror mode is supported for videoOutput
 
 | Parameter | Description |
 | -- | -- |
-| [Camera_VideoOutput](capi-oh-camera-camera-videooutput.md)* videoOutput | the [Camera_VideoOutput](capi-oh-camera-camera-videooutput.md) instance |
-| bool* isSupported | the result of whether mirror mode supported. |
+| [Camera_VideoOutput](capi-oh-camera-camera-videooutput.md)\* videoOutput | the [Camera_VideoOutput](capi-oh-camera-camera-videooutput.md) instance |
+| bool\* isSupported | the result of whether mirror mode supported. |
 
 **Returns**:
 
@@ -367,7 +367,7 @@ Enable or disable mirror mode for videoOutput
 
 | Parameter | Description |
 | -- | -- |
-| [Camera_VideoOutput](capi-oh-camera-camera-videooutput.md)* videoOutput | the [Camera_VideoOutput](capi-oh-camera-camera-videooutput.md) instance |
+| [Camera_VideoOutput](capi-oh-camera-camera-videooutput.md)\* videoOutput | the [Camera_VideoOutput](capi-oh-camera-camera-videooutput.md) instance |
 | bool mirrorMode | enable mirror mode if mirrorMode is TRUE, otherwise disable |
 
 **Returns**:
@@ -396,9 +396,9 @@ Obtains the rotation angle of a video.
 
 | Parameter | Description |
 | -- | -- |
-| [Camera_VideoOutput](capi-oh-camera-camera-videooutput.md)* videoOutput | Pointer to the target VideoOutput instance. |
+| [Camera_VideoOutput](capi-oh-camera-camera-videooutput.md)\* videoOutput | Pointer to the target VideoOutput instance. |
 | int deviceDegree | Clockwise rotation angle of the device relative to the natural direction (the charging port faces downward). |
-| [Camera_ImageRotation](capi-camera-h.md#camera_imagerotation)* imageRotation | Pointer to the rotation angle of the video output. |
+| [Camera_ImageRotation](capi-camera-h.md#camera_imagerotation)\* imageRotation | Pointer to the rotation angle of the video output. |
 
 **Returns**:
 
@@ -426,8 +426,8 @@ Obtains the rotation angle of a video.
 
 | Parameter | Description |
 | -- | -- |
-| [Camera_VideoOutput](capi-oh-camera-camera-videooutput.md)* videoOutput | Pointer to the target VideoOutput instance. |
-| [Camera_ImageRotation](capi-camera-h.md#camera_imagerotation)* imageRotation | Pointer to the rotation angle of the video output. |
+| [Camera_VideoOutput](capi-oh-camera-camera-videooutput.md)\* videoOutput | Pointer to the target VideoOutput instance. |
+| [Camera_ImageRotation](capi-camera-h.md#camera_imagerotation)\* imageRotation | Pointer to the rotation angle of the video output. |
 
 **Returns**:
 
@@ -455,9 +455,9 @@ Obtains the list of frame rates supported by a VideoOutput instance.
 
 | Parameter | Description |
 | -- | -- |
-| [Camera_VideoOutput](capi-oh-camera-camera-videooutput.md)* videoOutput | Pointer to the target VideoOutput instance. |
-| [Camera_FrameRateRange](capi-oh-camera-camera-frameraterange.md)** frameRateRange | Double pointer to the list of frame rates, if the function is successfully called. |
-| uint32_t* size | Pointer to the size of the list of frame rates. |
+| [Camera_VideoOutput](capi-oh-camera-camera-videooutput.md)\* videoOutput | Pointer to the target VideoOutput instance. |
+| [Camera_FrameRateRange](capi-oh-camera-camera-frameraterange.md)\*\* frameRateRange | Double pointer to the list of frame rates, if the function is successfully called. |
+| uint32_t\* size | Pointer to the size of the list of frame rates. |
 
 **Returns**:
 
@@ -485,8 +485,8 @@ Deletes the frame rate list.
 
 | Parameter | Description |
 | -- | -- |
-| [Camera_VideoOutput](capi-oh-camera-camera-videooutput.md)* videoOutput | Pointer to the target VideoOutput instance. |
-| [Camera_FrameRateRange](capi-oh-camera-camera-frameraterange.md)* frameRateRange | Pointer to the list of frame rates to delete. |
+| [Camera_VideoOutput](capi-oh-camera-camera-videooutput.md)\* videoOutput | Pointer to the target VideoOutput instance. |
+| [Camera_FrameRateRange](capi-oh-camera-camera-frameraterange.md)\* frameRateRange | Pointer to the list of frame rates to delete. |
 
 **Returns**:
 
@@ -514,7 +514,7 @@ Sets the frame rates for a VideoOutput instance.
 
 | Parameter | Description |
 | -- | -- |
-| [Camera_VideoOutput](capi-oh-camera-camera-videooutput.md)* videoOutput | Pointer to the VideoOutput instance for which the frame rates are to be set. |
+| [Camera_VideoOutput](capi-oh-camera-camera-videooutput.md)\* videoOutput | Pointer to the VideoOutput instance for which the frame rates are to be set. |
 | int32_t minFps | Minimum frame rate. |
 | int32_t maxFps | Maximum frame rate. |
 
@@ -544,8 +544,8 @@ Obtains the active frame rates of a VideoOutput instance.
 
 | Parameter | Description |
 | -- | -- |
-| [Camera_VideoOutput](capi-oh-camera-camera-videooutput.md)* videoOutput | Pointer to the target VideoOutput instance. |
-| [Camera_FrameRateRange](capi-oh-camera-camera-frameraterange.md)* frameRateRange | Pointer to the frame rate range, if the function is successfully called. |
+| [Camera_VideoOutput](capi-oh-camera-camera-videooutput.md)\* videoOutput | Pointer to the target VideoOutput instance. |
+| [Camera_FrameRateRange](capi-oh-camera-camera-frameraterange.md)\* frameRateRange | Pointer to the frame rate range, if the function is successfully called. |
 
 **Returns**:
 

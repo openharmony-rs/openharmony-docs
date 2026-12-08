@@ -26,36 +26,36 @@ Declare avqueueitem related interfaces.
 
 | Name | Description |
 | -- | -- |
-| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_Create(OH_AVSession_AVMediaDescriptionBuilder** builder)](#oh_avsession_avmediadescriptionbuilder_create) | Creates an OH_AVSession_AVMediaDescriptionBuilder instance. Call [OH_AVSession_AVMediaDescriptionBuilder_Destroy](capi-native-avqueueitem-h.md#oh_avsession_avmediadescriptionbuilder_destroy) to release the builder object when it is not used anymore. |
-| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_Destroy(OH_AVSession_AVMediaDescriptionBuilder* builder)](#oh_avsession_avmediadescriptionbuilder_destroy) | Destroys a builder. |
-| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetAssetId(OH_AVSession_AVMediaDescriptionBuilder* builder, const char* assetId)](#oh_avsession_avmediadescriptionbuilder_setassetid) | Set current asset id of the resource |
-| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetTitle(OH_AVSession_AVMediaDescriptionBuilder* builder, const char* title)](#oh_avsession_avmediadescriptionbuilder_settitle) | Set the title of the resource |
-| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetSubTitle(OH_AVSession_AVMediaDescriptionBuilder* builder, const char* subtitle)](#oh_avsession_avmediadescriptionbuilder_setsubtitle) | Set the subtitle of the resource |
-| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetArtist(OH_AVSession_AVMediaDescriptionBuilder* builder, const char* artist)](#oh_avsession_avmediadescriptionbuilder_setartist) | Set the artist of the resource |
-| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetAlbumCoverUri(OH_AVSession_AVMediaDescriptionBuilder* builder, const char* albumCoverUri)](#oh_avsession_avmediadescriptionbuilder_setalbumcoveruri) | Set the media image url of the resource |
-| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetMediaType(OH_AVSession_AVMediaDescriptionBuilder* builder, const char* mediaType)](#oh_avsession_avmediadescriptionbuilder_setmediatype) | Set the media type of the resource |
-| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetLyricContent(OH_AVSession_AVMediaDescriptionBuilder* builder, const char* lyricContent)](#oh_avsession_avmediadescriptionbuilder_setlyriccontent) | Set the lyric content of the resource |
-| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetDuration(OH_AVSession_AVMediaDescriptionBuilder* builder, const int32_t duration)](#oh_avsession_avmediadescriptionbuilder_setduration) | Set the duration of the resource |
-| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetMediaUri(OH_AVSession_AVMediaDescriptionBuilder* builder, const char* mediaUri)](#oh_avsession_avmediadescriptionbuilder_setmediauri) | Set the media uri of the resource |
-| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetStartPosition(OH_AVSession_AVMediaDescriptionBuilder* builder, const int32_t startPosition)](#oh_avsession_avmediadescriptionbuilder_setstartposition) | Set the start position of the resource |
-| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetMediaSize(OH_AVSession_AVMediaDescriptionBuilder* builder, const int32_t mediaSize)](#oh_avsession_avmediadescriptionbuilder_setmediasize) | Set the size of the resource |
-| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetAlbumTitle(OH_AVSession_AVMediaDescriptionBuilder* builder, const char* albumTitle)](#oh_avsession_avmediadescriptionbuilder_setalbumtitle) | Set the album title of the resource |
-| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetAppName(OH_AVSession_AVMediaDescriptionBuilder* builder, const char* appName)](#oh_avsession_avmediadescriptionbuilder_setappname) | Set the app name of the resource |
-| [AVQueueItem_Result OH_AVSession_AVMediaDescription_GetAssetId(OH_AVSession_AVMediaDescription* description, char** assetId)](#oh_avsession_avmediadescription_getassetid) | Get current asset id of the resource |
-| [AVQueueItem_Result OH_AVSession_AVMediaDescription_GetTitle(OH_AVSession_AVMediaDescription* description, char** title)](#oh_avsession_avmediadescription_gettitle) | Get the title of the resource |
-| [AVQueueItem_Result OH_AVSession_AVMediaDescription_GetSubtitle(OH_AVSession_AVMediaDescription* description, char** subtitle)](#oh_avsession_avmediadescription_getsubtitle) | Get the subtitle of the resource |
-| [AVQueueItem_Result OH_AVSession_AVMediaDescription_GetArtist(OH_AVSession_AVMediaDescription* description, char** artist)](#oh_avsession_avmediadescription_getartist) | Get the artist of the resource |
-| [AVQueueItem_Result OH_AVSession_AVMediaDescription_GetAlbumCoverUri(OH_AVSession_AVMediaDescription* description, char** albumCoverUri)](#oh_avsession_avmediadescription_getalbumcoveruri) | Get the media image url of the resource |
-| [AVQueueItem_Result OH_AVSession_AVMediaDescription_GetMediaType(OH_AVSession_AVMediaDescription* description, char** mediaType)](#oh_avsession_avmediadescription_getmediatype) | Get the media type information |
-| [AVQueueItem_Result OH_AVSession_AVMediaDescription_GetLyricContent(OH_AVSession_AVMediaDescription* description, char** lyricContent)](#oh_avsession_avmediadescription_getlyriccontent) | Get the lyric content of the resource |
-| [AVQueueItem_Result OH_AVSession_AVMediaDescription_GetDuration(OH_AVSession_AVMediaDescription* description, int32_t* duration)](#oh_avsession_avmediadescription_getduration) | Get the duration of the resource |
-| [AVQueueItem_Result OH_AVSession_AVMediaDescription_GetMediaUri(OH_AVSession_AVMediaDescription* description, char** mediaUri)](#oh_avsession_avmediadescription_getmediauri) | Get the media uri of the resource |
-| [AVQueueItem_Result OH_AVSession_AVMediaDescription_GetStartPosition(OH_AVSession_AVMediaDescription* description, int32_t* startPosition)](#oh_avsession_avmediadescription_getstartposition) | Get start position of the resource |
-| [AVQueueItem_Result OH_AVSession_AVMediaDescription_GetMediaSize(OH_AVSession_AVMediaDescription* description, int32_t* mediaSize)](#oh_avsession_avmediadescription_getmediasize) | Get media size of the resource |
-| [AVQueueItem_Result OH_AVSession_AVMediaDescription_GetAlbumTitle(OH_AVSession_AVMediaDescription* description, char** albumTitle)](#oh_avsession_avmediadescription_getalbumtitle) | Get the album title of the resource |
-| [AVQueueItem_Result OH_AVSession_AVMediaDescription_GetAppName(OH_AVSession_AVMediaDescription* description, char** appName)](#oh_avsession_avmediadescription_getappname) | Get the app name of the resource |
-| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_GenerateAVMediaDescription(OH_AVSession_AVMediaDescriptionBuilder* builder, OH_AVSession_AVMediaDescription** avMediaDescription)](#oh_avsession_avmediadescriptionbuilder_generateavmediadescription) | Create the avMediaDescription. Call [OH_AVSession_AVMediaDescription_Destroy](capi-native-avqueueitem-h.md#oh_avsession_avmediadescription_destroy) to release the avMediaDescription object when it is not used anymore. |
-| [AVQueueItem_Result OH_AVSession_AVMediaDescription_Destroy(OH_AVSession_AVMediaDescription* avMediaDescription)](#oh_avsession_avmediadescription_destroy) | Request to release the avMediaDescription. |
+| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_Create(OH_AVSession_AVMediaDescriptionBuilder\*\* builder)](#oh_avsession_avmediadescriptionbuilder_create) | Creates an OH_AVSession_AVMediaDescriptionBuilder instance. Call [OH_AVSession_AVMediaDescriptionBuilder_Destroy](capi-native-avqueueitem-h.md#oh_avsession_avmediadescriptionbuilder_destroy) to release the builder object when it is not used anymore. |
+| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_Destroy(OH_AVSession_AVMediaDescriptionBuilder\* builder)](#oh_avsession_avmediadescriptionbuilder_destroy) | Destroys a builder. |
+| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetAssetId(OH_AVSession_AVMediaDescriptionBuilder\* builder, const char\* assetId)](#oh_avsession_avmediadescriptionbuilder_setassetid) | Set current asset id of the resource |
+| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetTitle(OH_AVSession_AVMediaDescriptionBuilder\* builder, const char\* title)](#oh_avsession_avmediadescriptionbuilder_settitle) | Set the title of the resource |
+| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetSubTitle(OH_AVSession_AVMediaDescriptionBuilder\* builder, const char\* subtitle)](#oh_avsession_avmediadescriptionbuilder_setsubtitle) | Set the subtitle of the resource |
+| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetArtist(OH_AVSession_AVMediaDescriptionBuilder\* builder, const char\* artist)](#oh_avsession_avmediadescriptionbuilder_setartist) | Set the artist of the resource |
+| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetAlbumCoverUri(OH_AVSession_AVMediaDescriptionBuilder\* builder, const char\* albumCoverUri)](#oh_avsession_avmediadescriptionbuilder_setalbumcoveruri) | Set the media image url of the resource |
+| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetMediaType(OH_AVSession_AVMediaDescriptionBuilder\* builder, const char\* mediaType)](#oh_avsession_avmediadescriptionbuilder_setmediatype) | Set the media type of the resource |
+| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetLyricContent(OH_AVSession_AVMediaDescriptionBuilder\* builder, const char\* lyricContent)](#oh_avsession_avmediadescriptionbuilder_setlyriccontent) | Set the lyric content of the resource |
+| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetDuration(OH_AVSession_AVMediaDescriptionBuilder\* builder, const int32_t duration)](#oh_avsession_avmediadescriptionbuilder_setduration) | Set the duration of the resource |
+| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetMediaUri(OH_AVSession_AVMediaDescriptionBuilder\* builder, const char\* mediaUri)](#oh_avsession_avmediadescriptionbuilder_setmediauri) | Set the media uri of the resource |
+| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetStartPosition(OH_AVSession_AVMediaDescriptionBuilder\* builder, const int32_t startPosition)](#oh_avsession_avmediadescriptionbuilder_setstartposition) | Set the start position of the resource |
+| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetMediaSize(OH_AVSession_AVMediaDescriptionBuilder\* builder, const int32_t mediaSize)](#oh_avsession_avmediadescriptionbuilder_setmediasize) | Set the size of the resource |
+| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetAlbumTitle(OH_AVSession_AVMediaDescriptionBuilder\* builder, const char\* albumTitle)](#oh_avsession_avmediadescriptionbuilder_setalbumtitle) | Set the album title of the resource |
+| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetAppName(OH_AVSession_AVMediaDescriptionBuilder\* builder, const char\* appName)](#oh_avsession_avmediadescriptionbuilder_setappname) | Set the app name of the resource |
+| [AVQueueItem_Result OH_AVSession_AVMediaDescription_GetAssetId(OH_AVSession_AVMediaDescription\* description, char\*\* assetId)](#oh_avsession_avmediadescription_getassetid) | Get current asset id of the resource |
+| [AVQueueItem_Result OH_AVSession_AVMediaDescription_GetTitle(OH_AVSession_AVMediaDescription\* description, char\*\* title)](#oh_avsession_avmediadescription_gettitle) | Get the title of the resource |
+| [AVQueueItem_Result OH_AVSession_AVMediaDescription_GetSubtitle(OH_AVSession_AVMediaDescription\* description, char\*\* subtitle)](#oh_avsession_avmediadescription_getsubtitle) | Get the subtitle of the resource |
+| [AVQueueItem_Result OH_AVSession_AVMediaDescription_GetArtist(OH_AVSession_AVMediaDescription\* description, char\*\* artist)](#oh_avsession_avmediadescription_getartist) | Get the artist of the resource |
+| [AVQueueItem_Result OH_AVSession_AVMediaDescription_GetAlbumCoverUri(OH_AVSession_AVMediaDescription\* description, char\*\* albumCoverUri)](#oh_avsession_avmediadescription_getalbumcoveruri) | Get the media image url of the resource |
+| [AVQueueItem_Result OH_AVSession_AVMediaDescription_GetMediaType(OH_AVSession_AVMediaDescription\* description, char\*\* mediaType)](#oh_avsession_avmediadescription_getmediatype) | Get the media type information |
+| [AVQueueItem_Result OH_AVSession_AVMediaDescription_GetLyricContent(OH_AVSession_AVMediaDescription\* description, char\*\* lyricContent)](#oh_avsession_avmediadescription_getlyriccontent) | Get the lyric content of the resource |
+| [AVQueueItem_Result OH_AVSession_AVMediaDescription_GetDuration(OH_AVSession_AVMediaDescription\* description, int32_t\* duration)](#oh_avsession_avmediadescription_getduration) | Get the duration of the resource |
+| [AVQueueItem_Result OH_AVSession_AVMediaDescription_GetMediaUri(OH_AVSession_AVMediaDescription\* description, char\*\* mediaUri)](#oh_avsession_avmediadescription_getmediauri) | Get the media uri of the resource |
+| [AVQueueItem_Result OH_AVSession_AVMediaDescription_GetStartPosition(OH_AVSession_AVMediaDescription\* description, int32_t\* startPosition)](#oh_avsession_avmediadescription_getstartposition) | Get start position of the resource |
+| [AVQueueItem_Result OH_AVSession_AVMediaDescription_GetMediaSize(OH_AVSession_AVMediaDescription\* description, int32_t\* mediaSize)](#oh_avsession_avmediadescription_getmediasize) | Get media size of the resource |
+| [AVQueueItem_Result OH_AVSession_AVMediaDescription_GetAlbumTitle(OH_AVSession_AVMediaDescription\* description, char\*\* albumTitle)](#oh_avsession_avmediadescription_getalbumtitle) | Get the album title of the resource |
+| [AVQueueItem_Result OH_AVSession_AVMediaDescription_GetAppName(OH_AVSession_AVMediaDescription\* description, char\*\* appName)](#oh_avsession_avmediadescription_getappname) | Get the app name of the resource |
+| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_GenerateAVMediaDescription(OH_AVSession_AVMediaDescriptionBuilder\* builder, OH_AVSession_AVMediaDescription\*\* avMediaDescription)](#oh_avsession_avmediadescriptionbuilder_generateavmediadescription) | Create the avMediaDescription. Call [OH_AVSession_AVMediaDescription_Destroy](capi-native-avqueueitem-h.md#oh_avsession_avmediadescription_destroy) to release the avMediaDescription object when it is not used anymore. |
+| [AVQueueItem_Result OH_AVSession_AVMediaDescription_Destroy(OH_AVSession_AVMediaDescription\* avMediaDescription)](#oh_avsession_avmediadescription_destroy) | Request to release the avMediaDescription. |
 
 ## Function description
 
@@ -79,7 +79,7 @@ Creates an OH_AVSession_AVMediaDescriptionBuilder instance. Call [OH_AVSession_A
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)** builder | The builder reference to the created result. |
+| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)\*\* builder | The builder reference to the created result. |
 
 **Returns**:
 
@@ -107,7 +107,7 @@ Destroys a builder.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)* builder | The AVMediaDescription builder instance pointer |
+| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)\* builder | The AVMediaDescription builder instance pointer |
 
 **Returns**:
 
@@ -135,8 +135,8 @@ Set current asset id of the resource
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)* builder | The AVMediaDescription builder instance pointer |
-| const char* assetId | The current assetId of resource. |
+| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)\* builder | The AVMediaDescription builder instance pointer |
+| const char\* assetId | The current assetId of resource. |
 
 **Returns**:
 
@@ -164,8 +164,8 @@ Set the title of the resource
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)* builder | The AVMediaDescription builder instance pointer |
-| const char* title | The title of resource. |
+| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)\* builder | The AVMediaDescription builder instance pointer |
+| const char\* title | The title of resource. |
 
 **Returns**:
 
@@ -193,8 +193,8 @@ Set the subtitle of the resource
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)* builder | The AVMediaDescription builder instance pointer |
-| const char* subtitle | The subtitle of resource. |
+| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)\* builder | The AVMediaDescription builder instance pointer |
+| const char\* subtitle | The subtitle of resource. |
 
 **Returns**:
 
@@ -222,8 +222,8 @@ Set the artist of the resource
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)* builder | The AVMediaDescription builder instance pointer |
-| const char* artist | The artist of resource. |
+| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)\* builder | The AVMediaDescription builder instance pointer |
+| const char\* artist | The artist of resource. |
 
 **Returns**:
 
@@ -251,8 +251,8 @@ Set the media image url of the resource
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)* builder | The AVMediaDescription builder instance pointer |
-| const char* albumCoverUri | The image url of resource use to display in media center. |
+| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)\* builder | The AVMediaDescription builder instance pointer |
+| const char\* albumCoverUri | The image url of resource use to display in media center. |
 
 **Returns**:
 
@@ -280,8 +280,8 @@ Set the media type of the resource
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)* builder | The AVMediaDescription builder instance pointer |
-| const char* mediaType | The media type of the resource, such as VIDEO or AUDIO. |
+| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)\* builder | The AVMediaDescription builder instance pointer |
+| const char\* mediaType | The media type of the resource, such as VIDEO or AUDIO. |
 
 **Returns**:
 
@@ -309,8 +309,8 @@ Set the lyric content of the resource
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)* builder | The AVMediaDescription builder instance pointer |
-| const char* lyricContent | The lyricContent of resource, it should be lrc format. |
+| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)\* builder | The AVMediaDescription builder instance pointer |
+| const char\* lyricContent | The lyricContent of resource, it should be lrc format. |
 
 **Returns**:
 
@@ -338,7 +338,7 @@ Set the duration of the resource
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)* builder | The AVMediaDescription builder instance pointer |
+| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)\* builder | The AVMediaDescription builder instance pointer |
 | const int32_t duration | The duration of resource, in milliseconds |
 
 **Returns**:
@@ -367,8 +367,8 @@ Set the media uri of the resource
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)* builder | The AVMediaDescription builder instance pointer |
-| const char* mediaUri | The media uri of the resource. |
+| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)\* builder | The AVMediaDescription builder instance pointer |
+| const char\* mediaUri | The media uri of the resource. |
 
 **Returns**:
 
@@ -396,7 +396,7 @@ Set the start position of the resource
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)* builder | The AVMediaDescription builder instance pointer |
+| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)\* builder | The AVMediaDescription builder instance pointer |
 | const int32_t startPosition | The start position of resource. |
 
 **Returns**:
@@ -425,7 +425,7 @@ Set the size of the resource
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)* builder | The AVMediaDescription builder instance pointer |
+| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)\* builder | The AVMediaDescription builder instance pointer |
 | const int32_t mediaSize | The size of the resource. |
 
 **Returns**:
@@ -454,8 +454,8 @@ Set the album title of the resource
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)* builder | The AVMediaDescription builder instance pointer |
-| const char* albumTitle | The album title of resource. |
+| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)\* builder | The AVMediaDescription builder instance pointer |
+| const char\* albumTitle | The album title of resource. |
 
 **Returns**:
 
@@ -483,8 +483,8 @@ Set the app name of the resource
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)* builder | The AVMediaDescription builder instance pointer |
-| const char* appName | The app name of resource. |
+| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)\* builder | The AVMediaDescription builder instance pointer |
+| const char\* appName | The app name of resource. |
 
 **Returns**:
 
@@ -512,8 +512,8 @@ Get current asset id of the resource
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession_AVMediaDescription](capi-ohavsession-oh-avsession-avmediadescription.md)* description | The AVMediaDescription instance pointer |
-| char** assetId | Pointer variable that will be set assetId. |
+| [OH_AVSession_AVMediaDescription](capi-ohavsession-oh-avsession-avmediadescription.md)\* description | The AVMediaDescription instance pointer |
+| char\*\* assetId | Pointer variable that will be set assetId. |
 
 **Returns**:
 
@@ -541,8 +541,8 @@ Get the title of the resource
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession_AVMediaDescription](capi-ohavsession-oh-avsession-avmediadescription.md)* description | The AVMediaDescription instance pointer |
-| char** title | Pointer variable that will be set title. |
+| [OH_AVSession_AVMediaDescription](capi-ohavsession-oh-avsession-avmediadescription.md)\* description | The AVMediaDescription instance pointer |
+| char\*\* title | Pointer variable that will be set title. |
 
 **Returns**:
 
@@ -570,8 +570,8 @@ Get the subtitle of the resource
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession_AVMediaDescription](capi-ohavsession-oh-avsession-avmediadescription.md)* description | The AVMediaDescription instance pointer |
-| char** subtitle | Pointer variable that will be set subtitle. |
+| [OH_AVSession_AVMediaDescription](capi-ohavsession-oh-avsession-avmediadescription.md)\* description | The AVMediaDescription instance pointer |
+| char\*\* subtitle | Pointer variable that will be set subtitle. |
 
 **Returns**:
 
@@ -599,8 +599,8 @@ Get the artist of the resource
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession_AVMediaDescription](capi-ohavsession-oh-avsession-avmediadescription.md)* description | The AVMediaDescription instance pointer |
-| char** artist | Pointer variable that will be set artist. |
+| [OH_AVSession_AVMediaDescription](capi-ohavsession-oh-avsession-avmediadescription.md)\* description | The AVMediaDescription instance pointer |
+| char\*\* artist | Pointer variable that will be set artist. |
 
 **Returns**:
 
@@ -628,8 +628,8 @@ Get the media image url of the resource
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession_AVMediaDescription](capi-ohavsession-oh-avsession-avmediadescription.md)* description | The AVMediaDescription instance pointer |
-| char** albumCoverUri | Pointer variable that will be set to media image url. |
+| [OH_AVSession_AVMediaDescription](capi-ohavsession-oh-avsession-avmediadescription.md)\* description | The AVMediaDescription instance pointer |
+| char\*\* albumCoverUri | Pointer variable that will be set to media image url. |
 
 **Returns**:
 
@@ -657,8 +657,8 @@ Get the media type information
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession_AVMediaDescription](capi-ohavsession-oh-avsession-avmediadescription.md)* description | The AVMediaDescription instance pointer |
-| char** mediaType | Pointer variable that will be set media type. |
+| [OH_AVSession_AVMediaDescription](capi-ohavsession-oh-avsession-avmediadescription.md)\* description | The AVMediaDescription instance pointer |
+| char\*\* mediaType | Pointer variable that will be set media type. |
 
 **Returns**:
 
@@ -686,8 +686,8 @@ Get the lyric content of the resource
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession_AVMediaDescription](capi-ohavsession-oh-avsession-avmediadescription.md)* description | The AVMediaDescription instance pointer |
-| char** lyricContent | Pointer variable that will be set lyric content. |
+| [OH_AVSession_AVMediaDescription](capi-ohavsession-oh-avsession-avmediadescription.md)\* description | The AVMediaDescription instance pointer |
+| char\*\* lyricContent | Pointer variable that will be set lyric content. |
 
 **Returns**:
 
@@ -715,8 +715,8 @@ Get the duration of the resource
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession_AVMediaDescription](capi-ohavsession-oh-avsession-avmediadescription.md)* description | The AVMediaDescription instance pointer |
-| int32_t* duration | Pointer variable that will be set duration of the resource. |
+| [OH_AVSession_AVMediaDescription](capi-ohavsession-oh-avsession-avmediadescription.md)\* description | The AVMediaDescription instance pointer |
+| int32_t\* duration | Pointer variable that will be set duration of the resource. |
 
 **Returns**:
 
@@ -744,8 +744,8 @@ Get the media uri of the resource
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession_AVMediaDescription](capi-ohavsession-oh-avsession-avmediadescription.md)* description | The AVMediaDescription instance pointer |
-| char** mediaUri | Pointer variable that will be set media uri. |
+| [OH_AVSession_AVMediaDescription](capi-ohavsession-oh-avsession-avmediadescription.md)\* description | The AVMediaDescription instance pointer |
+| char\*\* mediaUri | Pointer variable that will be set media uri. |
 
 **Returns**:
 
@@ -773,8 +773,8 @@ Get start position of the resource
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession_AVMediaDescription](capi-ohavsession-oh-avsession-avmediadescription.md)* description | The AVMediaDescription instance pointer |
-| int32_t* startPosition | Pointer variable that will be set start position of resource. |
+| [OH_AVSession_AVMediaDescription](capi-ohavsession-oh-avsession-avmediadescription.md)\* description | The AVMediaDescription instance pointer |
+| int32_t\* startPosition | Pointer variable that will be set start position of resource. |
 
 **Returns**:
 
@@ -802,8 +802,8 @@ Get media size of the resource
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession_AVMediaDescription](capi-ohavsession-oh-avsession-avmediadescription.md)* description | The AVMediaDescription instance pointer |
-| int32_t* mediaSize | Pointer variable that will be set media size of resource. |
+| [OH_AVSession_AVMediaDescription](capi-ohavsession-oh-avsession-avmediadescription.md)\* description | The AVMediaDescription instance pointer |
+| int32_t\* mediaSize | Pointer variable that will be set media size of resource. |
 
 **Returns**:
 
@@ -831,8 +831,8 @@ Get the album title of the resource
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession_AVMediaDescription](capi-ohavsession-oh-avsession-avmediadescription.md)* description | The AVMediaDescription instance pointer |
-| char** albumTitle | Pointer variable that will be set album title of resource. |
+| [OH_AVSession_AVMediaDescription](capi-ohavsession-oh-avsession-avmediadescription.md)\* description | The AVMediaDescription instance pointer |
+| char\*\* albumTitle | Pointer variable that will be set album title of resource. |
 
 **Returns**:
 
@@ -860,8 +860,8 @@ Get the app name of the resource
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession_AVMediaDescription](capi-ohavsession-oh-avsession-avmediadescription.md)* description | The AVMediaDescription instance pointer |
-| char** appName | Pointer variable that will be set to app name of resource. |
+| [OH_AVSession_AVMediaDescription](capi-ohavsession-oh-avsession-avmediadescription.md)\* description | The AVMediaDescription instance pointer |
+| char\*\* appName | Pointer variable that will be set to app name of resource. |
 
 **Returns**:
 
@@ -889,8 +889,8 @@ Create the avMediaDescription. Call [OH_AVSession_AVMediaDescription_Destroy](ca
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)* builder | The AVMediaDescription builder instance pointer |
-| [OH_AVSession_AVMediaDescription](capi-ohavsession-oh-avsession-avmediadescription.md)** avMediaDescription | Pointer to a variable to receive the avMediaDescription object. |
+| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)\* builder | The AVMediaDescription builder instance pointer |
+| [OH_AVSession_AVMediaDescription](capi-ohavsession-oh-avsession-avmediadescription.md)\*\* avMediaDescription | Pointer to a variable to receive the avMediaDescription object. |
 
 **Returns**:
 
@@ -918,7 +918,7 @@ Request to release the avMediaDescription.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession_AVMediaDescription](capi-ohavsession-oh-avsession-avmediadescription.md)* avMediaDescription | Pointer to a variable to receive the avMediaDescription object. |
+| [OH_AVSession_AVMediaDescription](capi-ohavsession-oh-avsession-avmediadescription.md)\* avMediaDescription | Pointer to a variable to receive the avMediaDescription object. |
 
 **Returns**:
 

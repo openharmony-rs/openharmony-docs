@@ -93,8 +93,8 @@ Defines the basic APIs of the camera.
 
 | Name | Description |
 | -- | -- |
-| [Camera_ErrorCode OH_Camera_GetCameraManager(Camera_Manager** cameraManager)](#oh_camera_getcameramanager) | Obtains a Camera_Manager instance. |
-| [Camera_ErrorCode OH_Camera_DeleteCameraManager(Camera_Manager* cameraManager)](#oh_camera_deletecameramanager) | Deletes a Camera_Manager instance. |
+| [Camera_ErrorCode OH_Camera_GetCameraManager(Camera_Manager\*\* cameraManager)](#oh_camera_getcameramanager) | Obtains a Camera_Manager instance. |
+| [Camera_ErrorCode OH_Camera_DeleteCameraManager(Camera_Manager\* cameraManager)](#oh_camera_deletecameramanager) | Deletes a Camera_Manager instance. |
 
 ## Enum type description
 
@@ -976,7 +976,7 @@ Obtains a Camera_Manager instance.
 
 | Parameter | Description |
 | -- | -- |
-| [Camera_Manager](capi-oh-camera-camera-manager.md)** cameraManager | Double pointer to the Camera_Manager instance created, if the function is successfully called. |
+| [Camera_Manager](capi-oh-camera-camera-manager.md)\*\* cameraManager | Double pointer to the Camera_Manager instance created, if the function is successfully called. |
 
 **Returns**:
 
@@ -1004,7 +1004,7 @@ Deletes a Camera_Manager instance.
 
 | Parameter | Description |
 | -- | -- |
-| [Camera_Manager](capi-oh-camera-camera-manager.md)* cameraManager | Pointer to the target Camera_Manager instance. |
+| [Camera_Manager](capi-oh-camera-camera-manager.md)\* cameraManager | Pointer to the target Camera_Manager instance. |
 
 **Returns**:
 

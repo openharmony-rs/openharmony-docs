@@ -32,22 +32,22 @@ Provides APIs for cryptographic operations.<br> You can use these APIs to implem
 
 | Name | typedef keyword | Description |
 | -- | -- | -- |
-| [\_\_TEE_Operation_Constants](#\_\_tee_operation_constants) | - | Enumerates the cryptographic operation handles. |
-| [\_\_tee_crypto_algorithm_id](#\_\_tee_crypto_algorithm_id) | - | Enumerates the cryptographic algorithms. |
+| [\_\_TEE_Operation_Constants](#__tee_operation_constants) | - | Enumerates the cryptographic operation handles. |
+| [\_\_tee_crypto_algorithm_id](#__tee_crypto_algorithm_id) | - | Enumerates the cryptographic algorithms. |
 | [TEE_ECC_CURVE](#tee_ecc_curve) | TEE_ECC_CURVE | Enumerates the Elliptic-Curve Cryptography (ECC) curves supported. |
 | [TEE_DH_HASH_Mode](#tee_dh_hash_mode) | TEE_DH_HASH_Mode | Enumerates the Mask Generation Function (MGF1) modes. |
 | [TEE_DH_OpMode_t](#tee_dh_opmode_t) | TEE_DH_OpMode_t | Enumerates the Diffie-Hellman operation modes. |
 | [TEE_DH_DerivFuncMode](#tee_dh_derivfuncmode) | TEE_DH_DerivFuncMode | Defines an enum for TEE_DH_DerivFuncMode. |
-| [\_\_TEE_DK_ObjectAttribute](#\_\_tee_dk_objectattribute) | - | Enumerates the object attributes for cryptographic operations. |
-| [\_\_TEE_OperationMode](#\_\_tee_operationmode) | - | Enumerates the cryptographic operation modes. |
+| [\_\_TEE_DK_ObjectAttribute](#__tee_dk_objectattribute) | - | Enumerates the object attributes for cryptographic operations. |
+| [\_\_TEE_OperationMode](#__tee_operationmode) | - | Enumerates the cryptographic operation modes. |
 | [tee_operation_state](#tee_operation_state) | - | Enumerates the cryptographic operation states. |
 
 ### Macros
 
 | Name | Description |
 | -- | -- |
-| NULL ((void *)0) | Definition of <b>NULL</b>.<br>**Since**: 20 |
-| TEE_MAX_KEY_SIZE_IN_BITS      (1024 * 8) | Defines the maximum key length, in bits.<br>**Since**: 20 |
+| NULL ((void \*)0) | Definition of <b>NULL</b>.<br>**Since**: 20 |
+| TEE_MAX_KEY_SIZE_IN_BITS      (1024 \* 8) | Defines the maximum key length, in bits.<br>**Since**: 20 |
 | SW_RSA_KEYLEN                 1024 | Defines the length of the SW_RSA key, in bytes.<br>**Since**: 20 |
 | TEE_DH_MAX_SIZE_OF_OTHER_INFO 64 | Defines the maximum length of other Diffie-Hellman (DH) information, in bytes.<br>**Since**: 20 |
 | TEE_PARAM_COUNT_MAX 9 | Defines the maximum parameter count.<br>**Since**: 20 |
@@ -59,34 +59,34 @@ Provides APIs for cryptographic operations.<br> You can use these APIs to implem
 
 | Name | Description |
 | -- | -- |
-| [TEE_Result TEE_AllocateOperation(TEE_OperationHandle *operation, uint32_t algorithm, uint32_t mode, uint32_t maxKeySize)](#tee_allocateoperation) | Allocates an operation handle. |
+| [TEE_Result TEE_AllocateOperation(TEE_OperationHandle \*operation, uint32_t algorithm, uint32_t mode, uint32_t maxKeySize)](#tee_allocateoperation) | Allocates an operation handle. |
 | [void TEE_FreeOperation(TEE_OperationHandle operation)](#tee_freeoperation) | Releases an operation handle. |
-| [void TEE_GetOperationInfo(const TEE_OperationHandle operation, TEE_OperationInfo *operationInfo)](#tee_getoperationinfo) | Obtains operation information. |
+| [void TEE_GetOperationInfo(const TEE_OperationHandle operation, TEE_OperationInfo \*operationInfo)](#tee_getoperationinfo) | Obtains operation information. |
 | [void TEE_ResetOperation(TEE_OperationHandle operation)](#tee_resetoperation) | Resets an operation handle. |
 | [TEE_Result TEE_SetOperationKey(TEE_OperationHandle operation, const TEE_ObjectHandle key)](#tee_setoperationkey) | Sets the key for an operation. |
 | [TEE_Result TEE_SetOperationKey2(TEE_OperationHandle operation, const TEE_ObjectHandle key1, const TEE_ObjectHandle key2)](#tee_setoperationkey2) | Sets two keys for an operation. |
 | [void TEE_CopyOperation(TEE_OperationHandle dstOperation, const TEE_OperationHandle srcOperation)](#tee_copyoperation) | Copies an operation handle. |
-| [void TEE_CipherInit(TEE_OperationHandle operation, const void *IV, size_t IVLen)](#tee_cipherinit) | Initializes the context to start a cipher operation. |
-| [TEE_Result TEE_CipherUpdate(TEE_OperationHandle operation, const void *srcData, size_t srcLen, void *destData, size_t *destLen)](#tee_cipherupdate) | Updates the data for a cipher operation. |
-| [TEE_Result TEE_CipherDoFinal(TEE_OperationHandle operation, const void *srcData, size_t srcLen, void *destData, size_t *destLen)](#tee_cipherdofinal) | Finalizes a cipher operation. |
-| [void TEE_DigestUpdate(TEE_OperationHandle operation, const void *chunk, size_t chunkSize)](#tee_digestupdate) | Updates the digest. |
-| [TEE_Result TEE_DigestDoFinal(TEE_OperationHandle operation, const void *chunk, size_t chunkLen, void *hash, size_t *hashLen)](#tee_digestdofinal) | Finalizes the message digest operation. |
-| [void TEE_MACInit(TEE_OperationHandle operation, void *IV, size_t IVLen)](#tee_macinit) | Initializes a MAC operation. |
-| [void TEE_MACUpdate(TEE_OperationHandle operation, const void *chunk, size_t chunkSize)](#tee_macupdate) | Updates the MAC. |
-| [TEE_Result TEE_MACComputeFinal(TEE_OperationHandle operation, const void *message, size_t messageLen, void *mac, size_t *macLen)](#tee_maccomputefinal) | MAC Finalizes the MAC operation with a last chunk of message and computes the MAC. |
-| [TEE_Result TEE_MACCompareFinal(TEE_OperationHandle operation, const void *message, size_t messageLen, const void *mac, const size_t macLen)](#tee_maccomparefinal) | Finalizes the MAC operation and compares the MAC with the one passed in. |
-| [void TEE_DeriveKey(TEE_OperationHandle operation, const TEE_Attribute *params, uint32_t paramCount, TEE_ObjectHandle derivedKey)](#tee_derivekey) | Derives a key. |
-| [void TEE_GenerateRandom(void *randomBuffer, size_t randomBufferLen)](#tee_generaterandom) | Generates random data. |
-| [TEE_Result TEE_AEInit(TEE_OperationHandle operation, void *nonce, size_t nonceLen, uint32_t tagLen, size_t AADLen, size_t payloadLen)](#tee_aeinit) | Initializes an AE operation. |
-| [void TEE_AEUpdateAAD(TEE_OperationHandle operation, const void *AADdata, size_t AADdataLen)](#tee_aeupdateaad) | Updates the AAD in an AE operation. |
-| [TEE_Result TEE_AEUpdate(TEE_OperationHandle operation, void *srcData, size_t srcLen, void *destData, size_t *destLen)](#tee_aeupdate) | Updates data for an AE operation. |
-| [TEE_Result TEE_AEEncryptFinal(TEE_OperationHandle operation, void *srcData, size_t srcLen, void *destData, size_t *destLen, void *tag, size_t *tagLen)](#tee_aeencryptfinal) | Finalizes the AE encryption operation. |
-| [TEE_Result TEE_AEDecryptFinal(TEE_OperationHandle operation, void *srcData, size_t srcLen, void *destData, size_t *destLen, void *tag, size_t tagLen)](#tee_aedecryptfinal) | Finalizes an AE decryption operation. |
-| [TEE_Result TEE_AsymmetricEncrypt(TEE_OperationHandle operation, const TEE_Attribute *params, uint32_t paramCount, void *srcData, size_t srcLen, void *destData, size_t *destLen)](#tee_asymmetricencrypt) | Performs asymmetric encryption. |
-| [TEE_Result TEE_AsymmetricDecrypt(TEE_OperationHandle operation, const TEE_Attribute *params, uint32_t paramCount, void *srcData, size_t srcLen, void *destData, size_t *destLen)](#tee_asymmetricdecrypt) | Performs asymmetric decryption. |
-| [TEE_Result TEE_AsymmetricSignDigest(TEE_OperationHandle operation, const TEE_Attribute *params, uint32_t paramCount, void *digest, size_t digestLen, void *signature, size_t *signatureLen)](#tee_asymmetricsigndigest) | Signs a message digest in an asymmetric operation. |
-| [TEE_Result TEE_AsymmetricVerifyDigest(TEE_OperationHandle operation, const TEE_Attribute *params, uint32_t paramCount, void *digest, size_t digestLen, void *signature, size_t signatureLen)](#tee_asymmetricverifydigest) | Verifies a message digest signature in an asymmetric operation. |
-| [TEE_Result TEE_GetOperationInfoMultiple(TEE_OperationHandle operation, TEE_OperationInfoMultiple *operationInfoMultiple, const size_t *operationSize)](#tee_getoperationinfomultiple) | Obtains information about the operation involving multiple keys. |
+| [void TEE_CipherInit(TEE_OperationHandle operation, const void \*IV, size_t IVLen)](#tee_cipherinit) | Initializes the context to start a cipher operation. |
+| [TEE_Result TEE_CipherUpdate(TEE_OperationHandle operation, const void \*srcData, size_t srcLen, void \*destData, size_t \*destLen)](#tee_cipherupdate) | Updates the data for a cipher operation. |
+| [TEE_Result TEE_CipherDoFinal(TEE_OperationHandle operation, const void \*srcData, size_t srcLen, void \*destData, size_t \*destLen)](#tee_cipherdofinal) | Finalizes a cipher operation. |
+| [void TEE_DigestUpdate(TEE_OperationHandle operation, const void \*chunk, size_t chunkSize)](#tee_digestupdate) | Updates the digest. |
+| [TEE_Result TEE_DigestDoFinal(TEE_OperationHandle operation, const void \*chunk, size_t chunkLen, void \*hash, size_t \*hashLen)](#tee_digestdofinal) | Finalizes the message digest operation. |
+| [void TEE_MACInit(TEE_OperationHandle operation, void \*IV, size_t IVLen)](#tee_macinit) | Initializes a MAC operation. |
+| [void TEE_MACUpdate(TEE_OperationHandle operation, const void \*chunk, size_t chunkSize)](#tee_macupdate) | Updates the MAC. |
+| [TEE_Result TEE_MACComputeFinal(TEE_OperationHandle operation, const void \*message, size_t messageLen, void \*mac, size_t \*macLen)](#tee_maccomputefinal) | MAC Finalizes the MAC operation with a last chunk of message and computes the MAC. |
+| [TEE_Result TEE_MACCompareFinal(TEE_OperationHandle operation, const void \*message, size_t messageLen, const void \*mac, const size_t macLen)](#tee_maccomparefinal) | Finalizes the MAC operation and compares the MAC with the one passed in. |
+| [void TEE_DeriveKey(TEE_OperationHandle operation, const TEE_Attribute \*params, uint32_t paramCount, TEE_ObjectHandle derivedKey)](#tee_derivekey) | Derives a key. |
+| [void TEE_GenerateRandom(void \*randomBuffer, size_t randomBufferLen)](#tee_generaterandom) | Generates random data. |
+| [TEE_Result TEE_AEInit(TEE_OperationHandle operation, void \*nonce, size_t nonceLen, uint32_t tagLen, size_t AADLen, size_t payloadLen)](#tee_aeinit) | Initializes an AE operation. |
+| [void TEE_AEUpdateAAD(TEE_OperationHandle operation, const void \*AADdata, size_t AADdataLen)](#tee_aeupdateaad) | Updates the AAD in an AE operation. |
+| [TEE_Result TEE_AEUpdate(TEE_OperationHandle operation, void \*srcData, size_t srcLen, void \*destData, size_t \*destLen)](#tee_aeupdate) | Updates data for an AE operation. |
+| [TEE_Result TEE_AEEncryptFinal(TEE_OperationHandle operation, void \*srcData, size_t srcLen, void \*destData, size_t \*destLen, void \*tag, size_t \*tagLen)](#tee_aeencryptfinal) | Finalizes the AE encryption operation. |
+| [TEE_Result TEE_AEDecryptFinal(TEE_OperationHandle operation, void \*srcData, size_t srcLen, void \*destData, size_t \*destLen, void \*tag, size_t tagLen)](#tee_aedecryptfinal) | Finalizes an AE decryption operation. |
+| [TEE_Result TEE_AsymmetricEncrypt(TEE_OperationHandle operation, const TEE_Attribute \*params, uint32_t paramCount, void \*srcData, size_t srcLen, void \*destData, size_t \*destLen)](#tee_asymmetricencrypt) | Performs asymmetric encryption. |
+| [TEE_Result TEE_AsymmetricDecrypt(TEE_OperationHandle operation, const TEE_Attribute \*params, uint32_t paramCount, void \*srcData, size_t srcLen, void \*destData, size_t \*destLen)](#tee_asymmetricdecrypt) | Performs asymmetric decryption. |
+| [TEE_Result TEE_AsymmetricSignDigest(TEE_OperationHandle operation, const TEE_Attribute \*params, uint32_t paramCount, void \*digest, size_t digestLen, void \*signature, size_t \*signatureLen)](#tee_asymmetricsigndigest) | Signs a message digest in an asymmetric operation. |
+| [TEE_Result TEE_AsymmetricVerifyDigest(TEE_OperationHandle operation, const TEE_Attribute \*params, uint32_t paramCount, void \*digest, size_t digestLen, void \*signature, size_t signatureLen)](#tee_asymmetricverifydigest) | Verifies a message digest signature in an asymmetric operation. |
+| [TEE_Result TEE_GetOperationInfoMultiple(TEE_OperationHandle operation, TEE_OperationInfoMultiple \*operationInfoMultiple, const size_t \*operationSize)](#tee_getoperationinfomultiple) | Obtains information about the operation involving multiple keys. |
 | [TEE_Result TEE_IsAlgorithmSupported(uint32_t algId, uint32_t element)](#tee_isalgorithmsupported) | Checks whether the algorithm is supported. |
 
 ### Variables
@@ -437,7 +437,7 @@ Allocates an operation handle.
 
 | Parameter | Description |
 | -- | -- |
-| TEE_OperationHandle *operation | Indicates the pointer to the operation handle. |
+| TEE_OperationHandle \*operation | Indicates the pointer to the operation handle. |
 | uint32_t algorithm | Indicates the cipher algorithm. |
 | uint32_t mode | Indicates the operation mode. |
 | uint32_t maxKeySize | Indicates the maximum length of the key. |
@@ -491,7 +491,7 @@ Obtains operation information.
 | Parameter | Description |
 | -- | -- |
 | const TEE_OperationHandle operation | Indicates the operation handle. |
-| [TEE_OperationInfo](capi-teetrusted---tee-operationinfo.md) *operationInfo | Indicates the pointer to the operation information. |
+| [TEE_OperationInfo](capi-teetrusted---tee-operationinfo.md) \*operationInfo | Indicates the pointer to the operation information. |
 
 ### TEE_ResetOperation()
 
@@ -618,7 +618,7 @@ Initializes the context to start a cipher operation.
 | Parameter | Description |
 | -- | -- |
 | TEE_OperationHandle operation | Indicates the operation handle. |
-| const void *IV | Indicates the pointer to the buffer storing the operation IV. If this parameter is not used, set it to <b>NULL</b>. |
+| const void \*IV | Indicates the pointer to the buffer storing the operation IV. If this parameter is not used, set it to <b>NULL</b>. |
 | size_t IVLen | Indicates the length of the IV buffer. |
 
 ### TEE_CipherUpdate()
@@ -642,10 +642,10 @@ Updates the data for a cipher operation.
 | Parameter | Description |
 | -- | -- |
 | TEE_OperationHandle operation | Indicates the operation handle. |
-| const void *srcData | Indicates the pointer to the source data. |
+| const void \*srcData | Indicates the pointer to the source data. |
 | size_t srcLen | Indicates the length of the source data. |
-| void *destData | Indicates the pointer to the destination data. |
-| size_t *destLen | Indicates the pointer to the destination data length. |
+| void \*destData | Indicates the pointer to the destination data. |
+| size_t \*destLen | Indicates the pointer to the destination data length. |
 
 **Returns**:
 
@@ -674,10 +674,10 @@ Finalizes a cipher operation.
 | Parameter | Description |
 | -- | -- |
 | TEE_OperationHandle operation | Indicates the operation handle. |
-| const void *srcData | Indicates the pointer to the source data. |
+| const void \*srcData | Indicates the pointer to the source data. |
 | size_t srcLen | Indicates the length of the source data. |
-| void *destData | Indicates the pointer to the destination data. |
-| size_t *destLen | Indicates the pointer to the destination data length. |
+| void \*destData | Indicates the pointer to the destination data. |
+| size_t \*destLen | Indicates the pointer to the destination data length. |
 
 **Returns**:
 
@@ -706,7 +706,7 @@ Updates the digest.
 | Parameter | Description |
 | -- | -- |
 | TEE_OperationHandle operation | Indicates the operation handle. |
-| const void *chunk | Indicates the pointer to the chunk of data to be hashed. |
+| const void \*chunk | Indicates the pointer to the chunk of data to be hashed. |
 | size_t chunkSize | Indicates the length of the chunk. |
 
 ### TEE_DigestDoFinal()
@@ -730,10 +730,10 @@ Finalizes the message digest operation.
 | Parameter | Description |
 | -- | -- |
 | TEE_OperationHandle operation | Indicates the operation handle. |
-| const void *chunk | Indicates the pointer to the chunk of data to be hashed. |
+| const void \*chunk | Indicates the pointer to the chunk of data to be hashed. |
 | size_t chunkLen | Indicates the length of the chunk. |
-| void *hash | Indicates the pointer to the buffer storing the message hash. |
-| size_t *hashLen |  |
+| void \*hash | Indicates the pointer to the buffer storing the message hash. |
+| size_t \*hashLen |  |
 
 **Returns**:
 
@@ -762,7 +762,7 @@ Initializes a MAC operation.
 | Parameter | Description |
 | -- | -- |
 | TEE_OperationHandle operation | Indicates the operation handle. |
-| void *IV | Indicates the pointer to the buffer storing the operation IV. If this parameter is not used, set it to <b>NULL</b>. |
+| void \*IV | Indicates the pointer to the buffer storing the operation IV. If this parameter is not used, set it to <b>NULL</b>. |
 | size_t IVLen | Indicates the length of the IV buffer. |
 
 ### TEE_MACUpdate()
@@ -786,7 +786,7 @@ Updates the MAC.
 | Parameter | Description |
 | -- | -- |
 | TEE_OperationHandle operation | Indicates the operation handle. |
-| const void *chunk | Indicates the pointer to the chunk of MAC data. |
+| const void \*chunk | Indicates the pointer to the chunk of MAC data. |
 | size_t chunkSize | Indicates the size of the chunk. |
 
 ### TEE_MACComputeFinal()
@@ -810,10 +810,10 @@ MAC Finalizes the MAC operation with a last chunk of message and computes the MA
 | Parameter | Description |
 | -- | -- |
 | TEE_OperationHandle operation | Indicates the operation handle. |
-| const void *message | Indicates the pointer to the buffer containing the last message chunk to MAC. |
+| const void \*message | Indicates the pointer to the buffer containing the last message chunk to MAC. |
 | size_t messageLen | Indicates the length of the message buffer. |
-| void *mac | Indicates the pointer to the buffer storing the computed MAC. |
-| size_t *macLen | Indicates the pointer to the MAC buffer length. |
+| void \*mac | Indicates the pointer to the buffer storing the computed MAC. |
+| size_t \*macLen | Indicates the pointer to the MAC buffer length. |
 
 **Returns**:
 
@@ -842,9 +842,9 @@ Finalizes the MAC operation and compares the MAC with the one passed in.
 | Parameter | Description |
 | -- | -- |
 | TEE_OperationHandle operation | Indicates the operation handle. |
-| const void *message | Indicates the pointer to the buffer containing the last message chunk to MAC. |
+| const void \*message | Indicates the pointer to the buffer containing the last message chunk to MAC. |
 | size_t messageLen | Indicates the length of the buffer. |
-| const void *mac | Indicates the pointer to the buffer storing the computed MAC. |
+| const void \*mac | Indicates the pointer to the buffer storing the computed MAC. |
 | const size_t macLen | Indicates the MAC buffer length. |
 
 **Returns**:
@@ -874,7 +874,7 @@ Derives a key.
 | Parameter | Description |
 | -- | -- |
 | TEE_OperationHandle operation | Indicates the operation handle. |
-| [const TEE_Attribute](capi-teetrusted-tee-attribute.md) *params | Indicates the pointer to the parameters for this operation. |
+| [const TEE_Attribute](capi-teetrusted-tee-attribute.md) \*params | Indicates the pointer to the parameters for this operation. |
 | uint32_t paramCount | Indicates the number of parameters. |
 | TEE_ObjectHandle derivedKey | Indicates the derived key. |
 
@@ -898,7 +898,7 @@ Generates random data.
 
 | Parameter | Description |
 | -- | -- |
-| void *randomBuffer | Indicates the pointer to the buffer storing the random data generated. |
+| void \*randomBuffer | Indicates the pointer to the buffer storing the random data generated. |
 | size_t randomBufferLen | Indicates the length of the buffer storing the random data. |
 
 ### TEE_AEInit()
@@ -922,7 +922,7 @@ Initializes an AE operation.
 | Parameter | Description |
 | -- | -- |
 | TEE_OperationHandle operation | Indicates the operation handle. |
-| void *nonce | Indicates the pointer to the buffer for storing the nonce. |
+| void \*nonce | Indicates the pointer to the buffer for storing the nonce. |
 | size_t nonceLen | Indicates the length of the nonce. |
 | uint32_t tagLen | Indicates the length of the tag. |
 | size_t AADLen | Indicates the length of the AAD. |
@@ -955,7 +955,7 @@ Updates the AAD in an AE operation.
 | Parameter | Description |
 | -- | -- |
 | TEE_OperationHandle operation | Indicates the operation handle. |
-| const void *AADdata | Indicates the pointer to the new AAD. |
+| const void \*AADdata | Indicates the pointer to the new AAD. |
 | size_t AADdataLen | Indicates the length of the new AAD. |
 
 ### TEE_AEUpdate()
@@ -979,10 +979,10 @@ Updates data for an AE operation.
 | Parameter | Description |
 | -- | -- |
 | TEE_OperationHandle operation | Indicates the operation handle. |
-| void *srcData | Indicates the pointer to the source data. |
+| void \*srcData | Indicates the pointer to the source data. |
 | size_t srcLen | Indicates the length of the source data. |
-| void *destData | Indicates the pointer to the destination data. |
-| size_t *destLen | Indicates the pointer to the destination data length. |
+| void \*destData | Indicates the pointer to the destination data. |
+| size_t \*destLen | Indicates the pointer to the destination data length. |
 
 **Returns**:
 
@@ -1011,12 +1011,12 @@ Finalizes the AE encryption operation.
 | Parameter | Description |
 | -- | -- |
 | TEE_OperationHandle operation | Indicates the operation handle. |
-| void *srcData | Indicates the pointer to the source data. |
+| void \*srcData | Indicates the pointer to the source data. |
 | size_t srcLen | Indicates the length of the source data. |
-| void *destData | Indicates the pointer to the destination data. |
-| size_t *destLen | Indicates the pointer to the destination data length. |
-| void *tag | Indicates the pointer to the buffer storing the computed tag. |
-| size_t *tagLen | Indicates the pointer to the tag buffer length. |
+| void \*destData | Indicates the pointer to the destination data. |
+| size_t \*destLen | Indicates the pointer to the destination data length. |
+| void \*tag | Indicates the pointer to the buffer storing the computed tag. |
+| size_t \*tagLen | Indicates the pointer to the tag buffer length. |
 
 **Returns**:
 
@@ -1045,11 +1045,11 @@ Finalizes an AE decryption operation.
 | Parameter | Description |
 | -- | -- |
 | TEE_OperationHandle operation | Indicates the operation handle. |
-| void *srcData | Indicates the pointer to the source data. |
+| void \*srcData | Indicates the pointer to the source data. |
 | size_t srcLen | Indicates the length of the source data. |
-| void *destData | Indicates the pointer to the destination data. |
-| size_t *destLen | Indicates the pointer to the destination data length. |
-| void *tag | Indicates the pointer to the buffer storing the computed tag. |
+| void \*destData | Indicates the pointer to the destination data. |
+| size_t \*destLen | Indicates the pointer to the destination data length. |
+| void \*tag | Indicates the pointer to the buffer storing the computed tag. |
 | size_t tagLen | Indicates the tag buffer length. |
 
 **Returns**:
@@ -1079,12 +1079,12 @@ Performs asymmetric encryption.
 | Parameter | Description |
 | -- | -- |
 | TEE_OperationHandle operation | Indicates the operation handle. |
-| [const TEE_Attribute](capi-teetrusted-tee-attribute.md) *params | Indicates the pointer to the parameters for this operation. |
+| [const TEE_Attribute](capi-teetrusted-tee-attribute.md) \*params | Indicates the pointer to the parameters for this operation. |
 | uint32_t paramCount | Indicates the number of parameters. |
-| void *srcData | Indicates the pointer to the source data. |
+| void \*srcData | Indicates the pointer to the source data. |
 | size_t srcLen | Indicates the length of the source data. |
-| void *destData | Indicates the pointer to the destination data. |
-| size_t *destLen | Indicates the pointer to the destination data length. |
+| void \*destData | Indicates the pointer to the destination data. |
+| size_t \*destLen | Indicates the pointer to the destination data length. |
 
 **Returns**:
 
@@ -1113,12 +1113,12 @@ Performs asymmetric decryption.
 | Parameter | Description |
 | -- | -- |
 | TEE_OperationHandle operation | Indicates the operation handle. |
-| [const TEE_Attribute](capi-teetrusted-tee-attribute.md) *params | Indicates the pointer to the parameters for this operation. |
+| [const TEE_Attribute](capi-teetrusted-tee-attribute.md) \*params | Indicates the pointer to the parameters for this operation. |
 | uint32_t paramCount | Indicates the number of parameters. |
-| void *srcData | Indicates the pointer to the source data. |
+| void \*srcData | Indicates the pointer to the source data. |
 | size_t srcLen | Indicates the length of the source data. |
-| void *destData | Indicates the pointer to the destination data. |
-| size_t *destLen | Indicates the pointer to the destination data length. |
+| void \*destData | Indicates the pointer to the destination data. |
+| size_t \*destLen | Indicates the pointer to the destination data length. |
 
 **Returns**:
 
@@ -1147,12 +1147,12 @@ Signs a message digest in an asymmetric operation.
 | Parameter | Description |
 | -- | -- |
 | TEE_OperationHandle operation | Indicates the operation handle. |
-| [const TEE_Attribute](capi-teetrusted-tee-attribute.md) *params | Indicates the pointer to the parameters for this operation. |
+| [const TEE_Attribute](capi-teetrusted-tee-attribute.md) \*params | Indicates the pointer to the parameters for this operation. |
 | uint32_t paramCount | Indicates the number of parameters. |
-| void *digest | Indicates the pointer to the message digest. |
+| void \*digest | Indicates the pointer to the message digest. |
 | size_t digestLen | Indicates the digest length. |
-| void *signature | Indicates the pointer to the signature. |
-| size_t *signatureLen | Indicates the pointer to the signature length. |
+| void \*signature | Indicates the pointer to the signature. |
+| size_t \*signatureLen | Indicates the pointer to the signature length. |
 
 **Returns**:
 
@@ -1181,11 +1181,11 @@ Verifies a message digest signature in an asymmetric operation.
 | Parameter | Description |
 | -- | -- |
 | TEE_OperationHandle operation | Indicates the operation handle. |
-| [const TEE_Attribute](capi-teetrusted-tee-attribute.md) *params | Indicates the pointer to the parameters for this operation. |
+| [const TEE_Attribute](capi-teetrusted-tee-attribute.md) \*params | Indicates the pointer to the parameters for this operation. |
 | uint32_t paramCount | Indicates the number of parameters. |
-| void *digest | Indicates the pointer to the message digest. |
+| void \*digest | Indicates the pointer to the message digest. |
 | size_t digestLen | Indicates the digest length. |
-| void *signature | Indicates the pointer to the signature. |
+| void \*signature | Indicates the pointer to the signature. |
 | size_t signatureLen | Indicates the signature length. |
 
 **Returns**:
@@ -1215,8 +1215,8 @@ Obtains information about the operation involving multiple keys.
 | Parameter | Description |
 | -- | -- |
 | TEE_OperationHandle operation | Indicates the operation handle. |
-| [TEE_OperationInfoMultiple](capi-teetrusted-tee-operationinfomultiple.md) *operationInfoMultiple | Indicates the pointer to the operation information obtained. |
-| const size_t *operationSize | [IN/OUT] Indicates the pointer to the operation information size. |
+| [TEE_OperationInfoMultiple](capi-teetrusted-tee-operationinfomultiple.md) \*operationInfoMultiple | Indicates the pointer to the operation information obtained. |
+| const size_t \*operationSize | [IN/OUT] Indicates the pointer to the operation information size. |
 
 **Returns**:
 

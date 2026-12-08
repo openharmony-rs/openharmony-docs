@@ -35,6 +35,6 @@
 | uint8_t max_bits_per_min_cu_denom | <!--Device-uint8_t max_bits_per_min_cu_denom--><!--Device-uint8_t max_bits_per_min_cu_denom-End--> |
 | uint8_t log2_max_mv_length_horizontal | <!--Device-uint8_t log2_max_mv_length_horizontal--><!--Device-uint8_t log2_max_mv_length_horizontal-End--> |
 | uint8_t log2_max_mv_length_vertical | <!--Device-uint8_t log2_max_mv_length_vertical--><!--Device-uint8_t log2_max_mv_length_vertical-End--> |
-| [const StdVideoH265HrdParameters*](capi--stdvideoh265hrdparameters.md) pHrdParameters | <!--Device-const StdVideoH265HrdParameters* pHrdParameters--><!--Device-const StdVideoH265HrdParameters* pHrdParameters-End--> |
+| [const StdVideoH265HrdParameters\*](capi--stdvideoh265hrdparameters.md) pHrdParameters | <!--Device-const StdVideoH265HrdParameters* pHrdParameters--><!--Device-const StdVideoH265HrdParameters* pHrdParameters-End--> |
 
 

@@ -34,43 +34,43 @@ Declares APIs for decoding an image source into a pixel map.
 
 | Name | Description |
 | -- | -- |
-| [int32_t OH_ImageSource_Create(napi_env env, struct OhosImageSource* src, struct OhosImageSourceOps* ops, napi_value *res)](#oh_imagesource_create) | Creates an <b>ImageSource</b> object at the JavaScript native layer based on the specified [OhosImageSource](capi-image-ohosimagesource.md) and [OhosImageSourceOps](capi-image-ohosimagesourceops.md) structs.(Deprecated) |
-| [int32_t OH_ImageSource_CreateFromUri(napi_env env, char* uri, size_t size, struct OhosImageSourceOps* ops, napi_value *res)](#oh_imagesource_createfromuri) | Creates an <b>ImageSource</b> object at the JavaScript native layer based on the specified image source URI and [OhosImageSourceOps](capi-image-ohosimagesourceops.md) structs. |
-| [int32_t OH_ImageSource_CreateFromFd(napi_env env, int32_t fd, struct OhosImageSourceOps* ops, napi_value *res)](#oh_imagesource_createfromfd) | Creates an <b>ImageSource</b> object at the JavaScript native layer based on the specified image source file descriptor and [OhosImageSourceOps](capi-image-ohosimagesourceops.md) structs. |
-| [int32_t OH_ImageSource_CreateFromData(napi_env env, uint8_t* data, size_t dataSize, struct OhosImageSourceOps* ops, napi_value *res)](#oh_imagesource_createfromdata) | Creates an <b>ImageSource</b> object at the JavaScript native layer based on the specified image source data and [OhosImageSourceOps](capi-image-ohosimagesourceops.md) structs. |
-| [int32_t OH_ImageSource_CreateFromRawFile(napi_env env, RawFileDescriptor rawFile, struct OhosImageSourceOps* ops, napi_value *res)](#oh_imagesource_createfromrawfile) | Creates an <b>ImageSource</b> object at the JavaScript native layer based on the specified raw file's file descriptor and [OhosImageSourceOps](capi-image-ohosimagesourceops.md) structs. |
-| [int32_t OH_ImageSource_CreateIncremental(napi_env env, struct OhosImageSource* source, struct OhosImageSourceOps* ops, napi_value *res)](#oh_imagesource_createincremental) | Creates an incremental <b>ImageSource</b> object at the JavaScript native layer based on the specified [OhosImageSource](capi-image-ohosimagesource.md) and [OhosImageSourceOps](capi-image-ohosimagesourceops.md) structs. The image source data will be updated through [OH_ImageSource_UpdateData](capi-image-source-mdk-h.md#oh_imagesource_updatedata).(Deprecated) |
-| [int32_t OH_ImageSource_CreateIncrementalFromData(napi_env env, uint8_t* data, size_t dataSize, struct OhosImageSourceOps* ops, napi_value *res)](#oh_imagesource_createincrementalfromdata) | Creates an incremental <b>ImageSource</b> object at the JavaScript native layer based on the specified image source data and [OhosImageSourceOps](capi-image-ohosimagesourceops.md) structs. The image source data will be updated through [OH_ImageSource_UpdateData](capi-image-source-mdk-h.md#oh_imagesource_updatedata). |
-| [int32_t OH_ImageSource_GetSupportedFormats(struct OhosImageSourceSupportedFormatList* res)](#oh_imagesource_getsupportedformats) | Obtains all supported decoding formats. |
-| [ImageSourceNative* OH_ImageSource_InitNative(napi_env env, napi_value source)](#oh_imagesource_initnative) | Converts an ImageSource object at the JavaScript native layer to an <b>ImageSourceNative</b> object at the C++ native layer. |
-| [int32_t OH_ImageSource_CreatePixelMap(const ImageSourceNative* native, struct OhosImageDecodingOps* ops, napi_value *res)](#oh_imagesource_createpixelmap) | Decodes an <b>ImageSource</b> object to obtain a <b>PixelMap</b> object at the JavaScript native layer based on the specified [OhosImageDecodingOps](capi-image-ohosimagedecodingops.md) struct. |
-| [int32_t OH_ImageSource_CreatePixelMapList(const ImageSourceNative* native, struct OhosImageDecodingOps* ops, napi_value *res)](#oh_imagesource_createpixelmaplist) | Decodes an <b>ImageSource</b> to obtain all the <b>PixelMap</b> objects at the JavaScript native layer based on the specified [OhosImageDecodingOps](capi-image-ohosimagedecodingops.md) struct. |
-| [int32_t OH_ImageSource_GetDelayTime(const ImageSourceNative* native, struct OhosImageSourceDelayTimeList* res)](#oh_imagesource_getdelaytime) | Obtains the delay time list from some <b>ImageSource</b> objects (such as GIF image sources). |
-| [int32_t OH_ImageSource_GetFrameCount(const ImageSourceNative* native, uint32_t *res)](#oh_imagesource_getframecount) | Obtains the number of frames from an <b>ImageSource</b> object. |
-| [int32_t OH_ImageSource_GetImageInfo(const ImageSourceNative* native, int32_t index, struct OhosImageSourceInfo* info)](#oh_imagesource_getimageinfo) | Obtains image source information from an <b>ImageSource</b> object by index. |
-| [int32_t OH_ImageSource_GetImageProperty(const ImageSourceNative* native, struct OhosImageSourceProperty* key, struct OhosImageSourceProperty* value)](#oh_imagesource_getimageproperty) | Obtains the value of an image property from an <b>ImageSource</b> object. |
-| [int32_t OH_ImageSource_ModifyImageProperty(const ImageSourceNative* native, struct OhosImageSourceProperty* key, struct OhosImageSourceProperty* value)](#oh_imagesource_modifyimageproperty) | Modifies the value of an image property of an <b>ImageSource</b> object. |
-| [int32_t OH_ImageSource_UpdateData(const ImageSourceNative* native, struct OhosImageSourceUpdateData* data)](#oh_imagesource_updatedata) | Updates the data of an <b>ImageSource</b> object. |
-| [int32_t OH_ImageSource_Release(ImageSourceNative* native)](#oh_imagesource_release) | Releases an <b>ImageSourceNative</b> object. |
+| [int32_t OH_ImageSource_Create(napi_env env, struct OhosImageSource\* src, struct OhosImageSourceOps\* ops, napi_value \*res)](#oh_imagesource_create) | Creates an <b>ImageSource</b> object at the JavaScript native layer based on the specified [OhosImageSource](capi-image-ohosimagesource.md) and [OhosImageSourceOps](capi-image-ohosimagesourceops.md) structs.(Deprecated) |
+| [int32_t OH_ImageSource_CreateFromUri(napi_env env, char\* uri, size_t size, struct OhosImageSourceOps\* ops, napi_value \*res)](#oh_imagesource_createfromuri) | Creates an <b>ImageSource</b> object at the JavaScript native layer based on the specified image source URI and [OhosImageSourceOps](capi-image-ohosimagesourceops.md) structs. |
+| [int32_t OH_ImageSource_CreateFromFd(napi_env env, int32_t fd, struct OhosImageSourceOps\* ops, napi_value \*res)](#oh_imagesource_createfromfd) | Creates an <b>ImageSource</b> object at the JavaScript native layer based on the specified image source file descriptor and [OhosImageSourceOps](capi-image-ohosimagesourceops.md) structs. |
+| [int32_t OH_ImageSource_CreateFromData(napi_env env, uint8_t\* data, size_t dataSize, struct OhosImageSourceOps\* ops, napi_value \*res)](#oh_imagesource_createfromdata) | Creates an <b>ImageSource</b> object at the JavaScript native layer based on the specified image source data and [OhosImageSourceOps](capi-image-ohosimagesourceops.md) structs. |
+| [int32_t OH_ImageSource_CreateFromRawFile(napi_env env, RawFileDescriptor rawFile, struct OhosImageSourceOps\* ops, napi_value \*res)](#oh_imagesource_createfromrawfile) | Creates an <b>ImageSource</b> object at the JavaScript native layer based on the specified raw file's file descriptor and [OhosImageSourceOps](capi-image-ohosimagesourceops.md) structs. |
+| [int32_t OH_ImageSource_CreateIncremental(napi_env env, struct OhosImageSource\* source, struct OhosImageSourceOps\* ops, napi_value \*res)](#oh_imagesource_createincremental) | Creates an incremental <b>ImageSource</b> object at the JavaScript native layer based on the specified [OhosImageSource](capi-image-ohosimagesource.md) and [OhosImageSourceOps](capi-image-ohosimagesourceops.md) structs. The image source data will be updated through [OH_ImageSource_UpdateData](capi-image-source-mdk-h.md#oh_imagesource_updatedata).(Deprecated) |
+| [int32_t OH_ImageSource_CreateIncrementalFromData(napi_env env, uint8_t\* data, size_t dataSize, struct OhosImageSourceOps\* ops, napi_value \*res)](#oh_imagesource_createincrementalfromdata) | Creates an incremental <b>ImageSource</b> object at the JavaScript native layer based on the specified image source data and [OhosImageSourceOps](capi-image-ohosimagesourceops.md) structs. The image source data will be updated through [OH_ImageSource_UpdateData](capi-image-source-mdk-h.md#oh_imagesource_updatedata). |
+| [int32_t OH_ImageSource_GetSupportedFormats(struct OhosImageSourceSupportedFormatList\* res)](#oh_imagesource_getsupportedformats) | Obtains all supported decoding formats. |
+| [ImageSourceNative\* OH_ImageSource_InitNative(napi_env env, napi_value source)](#oh_imagesource_initnative) | Converts an ImageSource object at the JavaScript native layer to an <b>ImageSourceNative</b> object at the C++ native layer. |
+| [int32_t OH_ImageSource_CreatePixelMap(const ImageSourceNative\* native, struct OhosImageDecodingOps\* ops, napi_value \*res)](#oh_imagesource_createpixelmap) | Decodes an <b>ImageSource</b> object to obtain a <b>PixelMap</b> object at the JavaScript native layer based on the specified [OhosImageDecodingOps](capi-image-ohosimagedecodingops.md) struct. |
+| [int32_t OH_ImageSource_CreatePixelMapList(const ImageSourceNative\* native, struct OhosImageDecodingOps\* ops, napi_value \*res)](#oh_imagesource_createpixelmaplist) | Decodes an <b>ImageSource</b> to obtain all the <b>PixelMap</b> objects at the JavaScript native layer based on the specified [OhosImageDecodingOps](capi-image-ohosimagedecodingops.md) struct. |
+| [int32_t OH_ImageSource_GetDelayTime(const ImageSourceNative\* native, struct OhosImageSourceDelayTimeList\* res)](#oh_imagesource_getdelaytime) | Obtains the delay time list from some <b>ImageSource</b> objects (such as GIF image sources). |
+| [int32_t OH_ImageSource_GetFrameCount(const ImageSourceNative\* native, uint32_t \*res)](#oh_imagesource_getframecount) | Obtains the number of frames from an <b>ImageSource</b> object. |
+| [int32_t OH_ImageSource_GetImageInfo(const ImageSourceNative\* native, int32_t index, struct OhosImageSourceInfo\* info)](#oh_imagesource_getimageinfo) | Obtains image source information from an <b>ImageSource</b> object by index. |
+| [int32_t OH_ImageSource_GetImageProperty(const ImageSourceNative\* native, struct OhosImageSourceProperty\* key, struct OhosImageSourceProperty\* value)](#oh_imagesource_getimageproperty) | Obtains the value of an image property from an <b>ImageSource</b> object. |
+| [int32_t OH_ImageSource_ModifyImageProperty(const ImageSourceNative\* native, struct OhosImageSourceProperty\* key, struct OhosImageSourceProperty\* value)](#oh_imagesource_modifyimageproperty) | Modifies the value of an image property of an <b>ImageSource</b> object. |
+| [int32_t OH_ImageSource_UpdateData(const ImageSourceNative\* native, struct OhosImageSourceUpdateData\* data)](#oh_imagesource_updatedata) | Updates the data of an <b>ImageSource</b> object. |
+| [int32_t OH_ImageSource_Release(ImageSourceNative\* native)](#oh_imagesource_release) | Releases an <b>ImageSourceNative</b> object. |
 
 ### Variables
 
 | Name | Description |
 | -- | -- |
-| static const char *OHOS_IMAGE_PROPERTY_BITS_PER_SAMPLE = "BitsPerSample" | Defines a pointer to bits per sample, one of the image properties. It is used in [OH_ImageSource_GetImageProperty](capi-image-source-mdk-h.md#oh_imagesource_getimageproperty) and [OH_ImageSource_ModifyImageProperty](capi-image-source-mdk-h.md#oh_imagesource_modifyimageproperty). Add static keyword since API 12, it is used to limit the scope of the constant to a single file.<br>**Since**: 10<br>**System capability**: SystemCapability.Multimedia.Image.ImageSource<br><!--Device-static const char *OHOS_IMAGE_PROPERTY_BITS_PER_SAMPLE = "BitsPerSample"--><!--Device-static const char *OHOS_IMAGE_PROPERTY_BITS_PER_SAMPLE = "BitsPerSample"-End--> |
-| static const char *OHOS_IMAGE_PROPERTY_ORIENTATION = "Orientation" | Defines a pointer to the orientation, one of the image properties. It is used in [OH_ImageSource_GetImageProperty](capi-image-source-mdk-h.md#oh_imagesource_getimageproperty) and [OH_ImageSource_ModifyImageProperty](capi-image-source-mdk-h.md#oh_imagesource_modifyimageproperty). Add static keyword since API 12, it is used to limit the scope of the constant to a single file.<br>**Since**: 10<br>**System capability**: SystemCapability.Multimedia.Image.ImageSource<br><!--Device-static const char *OHOS_IMAGE_PROPERTY_ORIENTATION = "Orientation"--><!--Device-static const char *OHOS_IMAGE_PROPERTY_ORIENTATION = "Orientation"-End--> |
-| static const char *OHOS_IMAGE_PROPERTY_IMAGE_LENGTH = "ImageLength" | Defines a pointer to the image length, one of the image properties. It is used in [OH_ImageSource_GetImageProperty](capi-image-source-mdk-h.md#oh_imagesource_getimageproperty) and [OH_ImageSource_ModifyImageProperty](capi-image-source-mdk-h.md#oh_imagesource_modifyimageproperty). Add static keyword since API 12, it is used to limit the scope of the constant to a single file.<br>**Since**: 10<br>**System capability**: SystemCapability.Multimedia.Image.ImageSource<br><!--Device-static const char *OHOS_IMAGE_PROPERTY_IMAGE_LENGTH = "ImageLength"--><!--Device-static const char *OHOS_IMAGE_PROPERTY_IMAGE_LENGTH = "ImageLength"-End--> |
-| static const char *OHOS_IMAGE_PROPERTY_IMAGE_WIDTH = "ImageWidth" | Defines a pointer to the image width, one of the image properties. It is used in [OH_ImageSource_GetImageProperty](capi-image-source-mdk-h.md#oh_imagesource_getimageproperty) and [OH_ImageSource_ModifyImageProperty](capi-image-source-mdk-h.md#oh_imagesource_modifyimageproperty). Add static keyword since API 12, it is used to limit the scope of the constant to a single file.<br>**Since**: 10<br>**System capability**: SystemCapability.Multimedia.Image.ImageSource<br><!--Device-static const char *OHOS_IMAGE_PROPERTY_IMAGE_WIDTH = "ImageWidth"--><!--Device-static const char *OHOS_IMAGE_PROPERTY_IMAGE_WIDTH = "ImageWidth"-End--> |
-| static const char *OHOS_IMAGE_PROPERTY_GPS_LATITUDE = "GPSLatitude" | Defines a pointer to the GPS latitude, one of the image properties. It is used in [OH_ImageSource_GetImageProperty](capi-image-source-mdk-h.md#oh_imagesource_getimageproperty) and [OH_ImageSource_ModifyImageProperty](capi-image-source-mdk-h.md#oh_imagesource_modifyimageproperty). Add static keyword since API 12, it is used to limit the scope of the constant to a single file.<br>**Since**: 10<br>**System capability**: SystemCapability.Multimedia.Image.ImageSource<br><!--Device-static const char *OHOS_IMAGE_PROPERTY_GPS_LATITUDE = "GPSLatitude"--><!--Device-static const char *OHOS_IMAGE_PROPERTY_GPS_LATITUDE = "GPSLatitude"-End--> |
-| static const char *OHOS_IMAGE_PROPERTY_GPS_LONGITUDE = "GPSLongitude" | Defines a pointer to the GPS longitude, one of the image properties. It is used in [OH_ImageSource_GetImageProperty](capi-image-source-mdk-h.md#oh_imagesource_getimageproperty) and [OH_ImageSource_ModifyImageProperty](capi-image-source-mdk-h.md#oh_imagesource_modifyimageproperty). Add static keyword since API 12, it is used to limit the scope of the constant to a single file.<br>**Since**: 10<br>**System capability**: SystemCapability.Multimedia.Image.ImageSource<br><!--Device-static const char *OHOS_IMAGE_PROPERTY_GPS_LONGITUDE = "GPSLongitude"--><!--Device-static const char *OHOS_IMAGE_PROPERTY_GPS_LONGITUDE = "GPSLongitude"-End--> |
-| static const char *OHOS_IMAGE_PROPERTY_GPS_LATITUDE_REF = "GPSLatitudeRef" | Defines a pointer to the GPS latitude reference information, one of the image properties. It is used in [OH_ImageSource_GetImageProperty](capi-image-source-mdk-h.md#oh_imagesource_getimageproperty) and [OH_ImageSource_ModifyImageProperty](capi-image-source-mdk-h.md#oh_imagesource_modifyimageproperty). Add static keyword since API 12, it is used to limit the scope of the constant to a single file.<br>**Since**: 10<br>**System capability**: SystemCapability.Multimedia.Image.ImageSource<br><!--Device-static const char *OHOS_IMAGE_PROPERTY_GPS_LATITUDE_REF = "GPSLatitudeRef"--><!--Device-static const char *OHOS_IMAGE_PROPERTY_GPS_LATITUDE_REF = "GPSLatitudeRef"-End--> |
-| static const char *OHOS_IMAGE_PROPERTY_GPS_LONGITUDE_REF = "GPSLongitudeRef" | Defines a pointer to the GPS longitude reference information, one of the image properties. It is used in [OH_ImageSource_GetImageProperty](capi-image-source-mdk-h.md#oh_imagesource_getimageproperty) and [OH_ImageSource_ModifyImageProperty](capi-image-source-mdk-h.md#oh_imagesource_modifyimageproperty). Add static keyword since API 12, it is used to limit the scope of the constant to a single file.<br>**Since**: 10<br>**System capability**: SystemCapability.Multimedia.Image.ImageSource<br><!--Device-static const char *OHOS_IMAGE_PROPERTY_GPS_LONGITUDE_REF = "GPSLongitudeRef"--><!--Device-static const char *OHOS_IMAGE_PROPERTY_GPS_LONGITUDE_REF = "GPSLongitudeRef"-End--> |
-| static const char *OHOS_IMAGE_PROPERTY_DATE_TIME_ORIGINAL = "DateTimeOriginal" | Defines a pointer to the created date and time, one of the image properties. It is used in [OH_ImageSource_GetImageProperty](capi-image-source-mdk-h.md#oh_imagesource_getimageproperty) and [OH_ImageSource_ModifyImageProperty](capi-image-source-mdk-h.md#oh_imagesource_modifyimageproperty). Add static keyword since API 12, it is used to limit the scope of the constant to a single file.<br>**Since**: 10<br>**System capability**: SystemCapability.Multimedia.Image.ImageSource<br><!--Device-static const char *OHOS_IMAGE_PROPERTY_DATE_TIME_ORIGINAL = "DateTimeOriginal"--><!--Device-static const char *OHOS_IMAGE_PROPERTY_DATE_TIME_ORIGINAL = "DateTimeOriginal"-End--> |
-| static const char *OHOS_IMAGE_PROPERTY_EXPOSURE_TIME = "ExposureTime" | Defines a pointer to the exposure time, one of the image properties. It is used in [OH_ImageSource_GetImageProperty](capi-image-source-mdk-h.md#oh_imagesource_getimageproperty) and [OH_ImageSource_ModifyImageProperty](capi-image-source-mdk-h.md#oh_imagesource_modifyimageproperty). Add static keyword since API 12, it is used to limit the scope of the constant to a single file.<br>**Since**: 10<br>**System capability**: SystemCapability.Multimedia.Image.ImageSource<br><!--Device-static const char *OHOS_IMAGE_PROPERTY_EXPOSURE_TIME = "ExposureTime"--><!--Device-static const char *OHOS_IMAGE_PROPERTY_EXPOSURE_TIME = "ExposureTime"-End--> |
-| static const char *OHOS_IMAGE_PROPERTY_SCENE_TYPE = "SceneType" | Defines a pointer to the scene type, one of the image properties. It is used in [OH_ImageSource_GetImageProperty](capi-image-source-mdk-h.md#oh_imagesource_getimageproperty) and [OH_ImageSource_ModifyImageProperty](capi-image-source-mdk-h.md#oh_imagesource_modifyimageproperty). Add static keyword since API 12, it is used to limit the scope of the constant to a single file.<br>**Since**: 10<br>**System capability**: SystemCapability.Multimedia.Image.ImageSource<br><!--Device-static const char *OHOS_IMAGE_PROPERTY_SCENE_TYPE = "SceneType"--><!--Device-static const char *OHOS_IMAGE_PROPERTY_SCENE_TYPE = "SceneType"-End--> |
-| static const char *OHOS_IMAGE_PROPERTY_ISO_SPEED_RATINGS = "ISOSpeedRatings" | Defines a pointer to the ISO speed ratings, one of the image properties. It is used in [OH_ImageSource_GetImageProperty](capi-image-source-mdk-h.md#oh_imagesource_getimageproperty) and [OH_ImageSource_ModifyImageProperty](capi-image-source-mdk-h.md#oh_imagesource_modifyimageproperty). Add static keyword since API 12, it is used to limit the scope of the constant to a single file.<br>**Since**: 10<br>**System capability**: SystemCapability.Multimedia.Image.ImageSource<br><!--Device-static const char *OHOS_IMAGE_PROPERTY_ISO_SPEED_RATINGS = "ISOSpeedRatings"--><!--Device-static const char *OHOS_IMAGE_PROPERTY_ISO_SPEED_RATINGS = "ISOSpeedRatings"-End--> |
-| static const char *OHOS_IMAGE_PROPERTY_F_NUMBER = "FNumber" | Defines a pointer to the f-number of the image, one of the image properties. It is used in [OH_ImageSource_GetImageProperty](capi-image-source-mdk-h.md#oh_imagesource_getimageproperty) and [OH_ImageSource_ModifyImageProperty](capi-image-source-mdk-h.md#oh_imagesource_modifyimageproperty). Add static keyword since API 12, it is used to limit the scope of the constant to a single file.<br>**Since**: 10<br>**System capability**: SystemCapability.Multimedia.Image.ImageSource<br><!--Device-static const char *OHOS_IMAGE_PROPERTY_F_NUMBER = "FNumber"--><!--Device-static const char *OHOS_IMAGE_PROPERTY_F_NUMBER = "FNumber"-End--> |
-| static const char *OHOS_IMAGE_PROPERTY_COMPRESSED_BITS_PER_PIXEL = "CompressedBitsPerPixel" | Defines a pointer to the compressed bits per pixel, one of the image properties. It is used in [OH_ImageSource_GetImageProperty](capi-image-source-mdk-h.md#oh_imagesource_getimageproperty) and [OH_ImageSource_ModifyImageProperty](capi-image-source-mdk-h.md#oh_imagesource_modifyimageproperty). Add static keyword since API 12, it is used to limit the scope of the constant to a single file.<br>**Since**: 10<br>**System capability**: SystemCapability.Multimedia.Image.ImageSource<br><!--Device-static const char *OHOS_IMAGE_PROPERTY_COMPRESSED_BITS_PER_PIXEL = "CompressedBitsPerPixel"--><!--Device-static const char *OHOS_IMAGE_PROPERTY_COMPRESSED_BITS_PER_PIXEL = "CompressedBitsPerPixel"-End--> |
+| static const char \*OHOS_IMAGE_PROPERTY_BITS_PER_SAMPLE = "BitsPerSample" | Defines a pointer to bits per sample, one of the image properties. It is used in [OH_ImageSource_GetImageProperty](capi-image-source-mdk-h.md#oh_imagesource_getimageproperty) and [OH_ImageSource_ModifyImageProperty](capi-image-source-mdk-h.md#oh_imagesource_modifyimageproperty). Add static keyword since API 12, it is used to limit the scope of the constant to a single file.<br>**Since**: 10<br>**System capability**: SystemCapability.Multimedia.Image.ImageSource<br><!--Device-static const char *OHOS_IMAGE_PROPERTY_BITS_PER_SAMPLE = "BitsPerSample"--><!--Device-static const char *OHOS_IMAGE_PROPERTY_BITS_PER_SAMPLE = "BitsPerSample"-End--> |
+| static const char \*OHOS_IMAGE_PROPERTY_ORIENTATION = "Orientation" | Defines a pointer to the orientation, one of the image properties. It is used in [OH_ImageSource_GetImageProperty](capi-image-source-mdk-h.md#oh_imagesource_getimageproperty) and [OH_ImageSource_ModifyImageProperty](capi-image-source-mdk-h.md#oh_imagesource_modifyimageproperty). Add static keyword since API 12, it is used to limit the scope of the constant to a single file.<br>**Since**: 10<br>**System capability**: SystemCapability.Multimedia.Image.ImageSource<br><!--Device-static const char *OHOS_IMAGE_PROPERTY_ORIENTATION = "Orientation"--><!--Device-static const char *OHOS_IMAGE_PROPERTY_ORIENTATION = "Orientation"-End--> |
+| static const char \*OHOS_IMAGE_PROPERTY_IMAGE_LENGTH = "ImageLength" | Defines a pointer to the image length, one of the image properties. It is used in [OH_ImageSource_GetImageProperty](capi-image-source-mdk-h.md#oh_imagesource_getimageproperty) and [OH_ImageSource_ModifyImageProperty](capi-image-source-mdk-h.md#oh_imagesource_modifyimageproperty). Add static keyword since API 12, it is used to limit the scope of the constant to a single file.<br>**Since**: 10<br>**System capability**: SystemCapability.Multimedia.Image.ImageSource<br><!--Device-static const char *OHOS_IMAGE_PROPERTY_IMAGE_LENGTH = "ImageLength"--><!--Device-static const char *OHOS_IMAGE_PROPERTY_IMAGE_LENGTH = "ImageLength"-End--> |
+| static const char \*OHOS_IMAGE_PROPERTY_IMAGE_WIDTH = "ImageWidth" | Defines a pointer to the image width, one of the image properties. It is used in [OH_ImageSource_GetImageProperty](capi-image-source-mdk-h.md#oh_imagesource_getimageproperty) and [OH_ImageSource_ModifyImageProperty](capi-image-source-mdk-h.md#oh_imagesource_modifyimageproperty). Add static keyword since API 12, it is used to limit the scope of the constant to a single file.<br>**Since**: 10<br>**System capability**: SystemCapability.Multimedia.Image.ImageSource<br><!--Device-static const char *OHOS_IMAGE_PROPERTY_IMAGE_WIDTH = "ImageWidth"--><!--Device-static const char *OHOS_IMAGE_PROPERTY_IMAGE_WIDTH = "ImageWidth"-End--> |
+| static const char \*OHOS_IMAGE_PROPERTY_GPS_LATITUDE = "GPSLatitude" | Defines a pointer to the GPS latitude, one of the image properties. It is used in [OH_ImageSource_GetImageProperty](capi-image-source-mdk-h.md#oh_imagesource_getimageproperty) and [OH_ImageSource_ModifyImageProperty](capi-image-source-mdk-h.md#oh_imagesource_modifyimageproperty). Add static keyword since API 12, it is used to limit the scope of the constant to a single file.<br>**Since**: 10<br>**System capability**: SystemCapability.Multimedia.Image.ImageSource<br><!--Device-static const char *OHOS_IMAGE_PROPERTY_GPS_LATITUDE = "GPSLatitude"--><!--Device-static const char *OHOS_IMAGE_PROPERTY_GPS_LATITUDE = "GPSLatitude"-End--> |
+| static const char \*OHOS_IMAGE_PROPERTY_GPS_LONGITUDE = "GPSLongitude" | Defines a pointer to the GPS longitude, one of the image properties. It is used in [OH_ImageSource_GetImageProperty](capi-image-source-mdk-h.md#oh_imagesource_getimageproperty) and [OH_ImageSource_ModifyImageProperty](capi-image-source-mdk-h.md#oh_imagesource_modifyimageproperty). Add static keyword since API 12, it is used to limit the scope of the constant to a single file.<br>**Since**: 10<br>**System capability**: SystemCapability.Multimedia.Image.ImageSource<br><!--Device-static const char *OHOS_IMAGE_PROPERTY_GPS_LONGITUDE = "GPSLongitude"--><!--Device-static const char *OHOS_IMAGE_PROPERTY_GPS_LONGITUDE = "GPSLongitude"-End--> |
+| static const char \*OHOS_IMAGE_PROPERTY_GPS_LATITUDE_REF = "GPSLatitudeRef" | Defines a pointer to the GPS latitude reference information, one of the image properties. It is used in [OH_ImageSource_GetImageProperty](capi-image-source-mdk-h.md#oh_imagesource_getimageproperty) and [OH_ImageSource_ModifyImageProperty](capi-image-source-mdk-h.md#oh_imagesource_modifyimageproperty). Add static keyword since API 12, it is used to limit the scope of the constant to a single file.<br>**Since**: 10<br>**System capability**: SystemCapability.Multimedia.Image.ImageSource<br><!--Device-static const char *OHOS_IMAGE_PROPERTY_GPS_LATITUDE_REF = "GPSLatitudeRef"--><!--Device-static const char *OHOS_IMAGE_PROPERTY_GPS_LATITUDE_REF = "GPSLatitudeRef"-End--> |
+| static const char \*OHOS_IMAGE_PROPERTY_GPS_LONGITUDE_REF = "GPSLongitudeRef" | Defines a pointer to the GPS longitude reference information, one of the image properties. It is used in [OH_ImageSource_GetImageProperty](capi-image-source-mdk-h.md#oh_imagesource_getimageproperty) and [OH_ImageSource_ModifyImageProperty](capi-image-source-mdk-h.md#oh_imagesource_modifyimageproperty). Add static keyword since API 12, it is used to limit the scope of the constant to a single file.<br>**Since**: 10<br>**System capability**: SystemCapability.Multimedia.Image.ImageSource<br><!--Device-static const char *OHOS_IMAGE_PROPERTY_GPS_LONGITUDE_REF = "GPSLongitudeRef"--><!--Device-static const char *OHOS_IMAGE_PROPERTY_GPS_LONGITUDE_REF = "GPSLongitudeRef"-End--> |
+| static const char \*OHOS_IMAGE_PROPERTY_DATE_TIME_ORIGINAL = "DateTimeOriginal" | Defines a pointer to the created date and time, one of the image properties. It is used in [OH_ImageSource_GetImageProperty](capi-image-source-mdk-h.md#oh_imagesource_getimageproperty) and [OH_ImageSource_ModifyImageProperty](capi-image-source-mdk-h.md#oh_imagesource_modifyimageproperty). Add static keyword since API 12, it is used to limit the scope of the constant to a single file.<br>**Since**: 10<br>**System capability**: SystemCapability.Multimedia.Image.ImageSource<br><!--Device-static const char *OHOS_IMAGE_PROPERTY_DATE_TIME_ORIGINAL = "DateTimeOriginal"--><!--Device-static const char *OHOS_IMAGE_PROPERTY_DATE_TIME_ORIGINAL = "DateTimeOriginal"-End--> |
+| static const char \*OHOS_IMAGE_PROPERTY_EXPOSURE_TIME = "ExposureTime" | Defines a pointer to the exposure time, one of the image properties. It is used in [OH_ImageSource_GetImageProperty](capi-image-source-mdk-h.md#oh_imagesource_getimageproperty) and [OH_ImageSource_ModifyImageProperty](capi-image-source-mdk-h.md#oh_imagesource_modifyimageproperty). Add static keyword since API 12, it is used to limit the scope of the constant to a single file.<br>**Since**: 10<br>**System capability**: SystemCapability.Multimedia.Image.ImageSource<br><!--Device-static const char *OHOS_IMAGE_PROPERTY_EXPOSURE_TIME = "ExposureTime"--><!--Device-static const char *OHOS_IMAGE_PROPERTY_EXPOSURE_TIME = "ExposureTime"-End--> |
+| static const char \*OHOS_IMAGE_PROPERTY_SCENE_TYPE = "SceneType" | Defines a pointer to the scene type, one of the image properties. It is used in [OH_ImageSource_GetImageProperty](capi-image-source-mdk-h.md#oh_imagesource_getimageproperty) and [OH_ImageSource_ModifyImageProperty](capi-image-source-mdk-h.md#oh_imagesource_modifyimageproperty). Add static keyword since API 12, it is used to limit the scope of the constant to a single file.<br>**Since**: 10<br>**System capability**: SystemCapability.Multimedia.Image.ImageSource<br><!--Device-static const char *OHOS_IMAGE_PROPERTY_SCENE_TYPE = "SceneType"--><!--Device-static const char *OHOS_IMAGE_PROPERTY_SCENE_TYPE = "SceneType"-End--> |
+| static const char \*OHOS_IMAGE_PROPERTY_ISO_SPEED_RATINGS = "ISOSpeedRatings" | Defines a pointer to the ISO speed ratings, one of the image properties. It is used in [OH_ImageSource_GetImageProperty](capi-image-source-mdk-h.md#oh_imagesource_getimageproperty) and [OH_ImageSource_ModifyImageProperty](capi-image-source-mdk-h.md#oh_imagesource_modifyimageproperty). Add static keyword since API 12, it is used to limit the scope of the constant to a single file.<br>**Since**: 10<br>**System capability**: SystemCapability.Multimedia.Image.ImageSource<br><!--Device-static const char *OHOS_IMAGE_PROPERTY_ISO_SPEED_RATINGS = "ISOSpeedRatings"--><!--Device-static const char *OHOS_IMAGE_PROPERTY_ISO_SPEED_RATINGS = "ISOSpeedRatings"-End--> |
+| static const char \*OHOS_IMAGE_PROPERTY_F_NUMBER = "FNumber" | Defines a pointer to the f-number of the image, one of the image properties. It is used in [OH_ImageSource_GetImageProperty](capi-image-source-mdk-h.md#oh_imagesource_getimageproperty) and [OH_ImageSource_ModifyImageProperty](capi-image-source-mdk-h.md#oh_imagesource_modifyimageproperty). Add static keyword since API 12, it is used to limit the scope of the constant to a single file.<br>**Since**: 10<br>**System capability**: SystemCapability.Multimedia.Image.ImageSource<br><!--Device-static const char *OHOS_IMAGE_PROPERTY_F_NUMBER = "FNumber"--><!--Device-static const char *OHOS_IMAGE_PROPERTY_F_NUMBER = "FNumber"-End--> |
+| static const char \*OHOS_IMAGE_PROPERTY_COMPRESSED_BITS_PER_PIXEL = "CompressedBitsPerPixel" | Defines a pointer to the compressed bits per pixel, one of the image properties. It is used in [OH_ImageSource_GetImageProperty](capi-image-source-mdk-h.md#oh_imagesource_getimageproperty) and [OH_ImageSource_ModifyImageProperty](capi-image-source-mdk-h.md#oh_imagesource_modifyimageproperty). Add static keyword since API 12, it is used to limit the scope of the constant to a single file.<br>**Since**: 10<br>**System capability**: SystemCapability.Multimedia.Image.ImageSource<br><!--Device-static const char *OHOS_IMAGE_PROPERTY_COMPRESSED_BITS_PER_PIXEL = "CompressedBitsPerPixel"--><!--Device-static const char *OHOS_IMAGE_PROPERTY_COMPRESSED_BITS_PER_PIXEL = "CompressedBitsPerPixel"-End--> |
 
 ## Function description
 
@@ -99,9 +99,9 @@ Creates an <b>ImageSource</b> object at the JavaScript native layer based on the
 | Parameter | Description |
 | -- | -- |
 | napi_env env | Indicates a pointer to the Java Native Interface (JNI) environment. |
-| [struct OhosImageSource](capi-image-ohosimagesource.md)* src | Indicates a pointer to the input resource of the image source. For details, see [OhosImageSource](capi-image-ohosimagesource.md). |
-| [struct OhosImageSourceOps](capi-image-ohosimagesourceops.md)* ops | Indicates a pointer to the options for creating the image source. For details, see [OhosImageSourceOps](capi-image-ohosimagesourceops.md). |
-| napi_value *res | Indicates a pointer to the <b>ImageSource</b> object created at the JavaScript native layer. |
+| [struct OhosImageSource](capi-image-ohosimagesource.md)\* src | Indicates a pointer to the input resource of the image source. For details, see [OhosImageSource](capi-image-ohosimagesource.md). |
+| [struct OhosImageSourceOps](capi-image-ohosimagesourceops.md)\* ops | Indicates a pointer to the options for creating the image source. For details, see [OhosImageSourceOps](capi-image-ohosimagesourceops.md). |
+| napi_value \*res | Indicates a pointer to the <b>ImageSource</b> object created at the JavaScript native layer. |
 
 **Returns**:
 
@@ -135,10 +135,10 @@ Creates an <b>ImageSource</b> object at the JavaScript native layer based on the
 | Parameter | Description |
 | -- | -- |
 | napi_env env | Indicates a pointer to the Java Native Interface (JNI) environment. |
-| char* uri | Indicates a pointer to the image source URI. Only a file URI or Base64 URI is accepted. |
+| char\* uri | Indicates a pointer to the image source URI. Only a file URI or Base64 URI is accepted. |
 | size_t size | Indicates the length of the image source URI. |
-| [struct OhosImageSourceOps](capi-image-ohosimagesourceops.md)* ops | Indicates a pointer to the options for creating the image source. For details, see [OhosImageSourceOps](capi-image-ohosimagesourceops.md). |
-| napi_value *res | Indicates a pointer to the <b>ImageSource</b> object created at the JavaScript native layer. |
+| [struct OhosImageSourceOps](capi-image-ohosimagesourceops.md)\* ops | Indicates a pointer to the options for creating the image source. For details, see [OhosImageSourceOps](capi-image-ohosimagesourceops.md). |
+| napi_value \*res | Indicates a pointer to the <b>ImageSource</b> object created at the JavaScript native layer. |
 
 **Returns**:
 
@@ -173,8 +173,8 @@ Creates an <b>ImageSource</b> object at the JavaScript native layer based on the
 | -- | -- |
 | napi_env env | Indicates a pointer to the Java Native Interface (JNI) environment. |
 | int32_t fd | Indicates the image source file descriptor. |
-| [struct OhosImageSourceOps](capi-image-ohosimagesourceops.md)* ops | Indicates a pointer to the options for creating the image source. For details, see [OhosImageSourceOps](capi-image-ohosimagesourceops.md). |
-| napi_value *res | Indicates a pointer to the <b>ImageSource</b> object created at the JavaScript native layer. |
+| [struct OhosImageSourceOps](capi-image-ohosimagesourceops.md)\* ops | Indicates a pointer to the options for creating the image source. For details, see [OhosImageSourceOps](capi-image-ohosimagesourceops.md). |
+| napi_value \*res | Indicates a pointer to the <b>ImageSource</b> object created at the JavaScript native layer. |
 
 **Returns**:
 
@@ -208,10 +208,10 @@ Creates an <b>ImageSource</b> object at the JavaScript native layer based on the
 | Parameter | Description |
 | -- | -- |
 | napi_env env | Indicates a pointer to the Java Native Interface (JNI) environment. |
-| uint8_t* data | Indicates a pointer to the image source data. Only a formatted packet data or Base64 data is accepted. |
+| uint8_t\* data | Indicates a pointer to the image source data. Only a formatted packet data or Base64 data is accepted. |
 | size_t dataSize | Indicates the size of the image source data. |
-| [struct OhosImageSourceOps](capi-image-ohosimagesourceops.md)* ops | Indicates a pointer to the options for creating the image source. For details, see [OhosImageSourceOps](capi-image-ohosimagesourceops.md). |
-| napi_value *res | Indicates a pointer to the <b>ImageSource</b> object created at the JavaScript native layer. |
+| [struct OhosImageSourceOps](capi-image-ohosimagesourceops.md)\* ops | Indicates a pointer to the options for creating the image source. For details, see [OhosImageSourceOps](capi-image-ohosimagesourceops.md). |
+| napi_value \*res | Indicates a pointer to the <b>ImageSource</b> object created at the JavaScript native layer. |
 
 **Returns**:
 
@@ -246,8 +246,8 @@ Creates an <b>ImageSource</b> object at the JavaScript native layer based on the
 | -- | -- |
 | napi_env env | Indicates a pointer to the Java Native Interface (JNI) environment. |
 | [RawFileDescriptor](../../apis-localization-kit/c-apis/capi-rawfile-rawfiledescriptor.md) rawFile | Indicates the raw file's file descriptor. |
-| [struct OhosImageSourceOps](capi-image-ohosimagesourceops.md)* ops | Indicates a pointer to the options for creating the image source. For details, see [OhosImageSourceOps](capi-image-ohosimagesourceops.md). |
-| napi_value *res | Indicates a pointer to the <b>ImageSource</b> object created at the JavaScript native layer. |
+| [struct OhosImageSourceOps](capi-image-ohosimagesourceops.md)\* ops | Indicates a pointer to the options for creating the image source. For details, see [OhosImageSourceOps](capi-image-ohosimagesourceops.md). |
+| napi_value \*res | Indicates a pointer to the <b>ImageSource</b> object created at the JavaScript native layer. |
 
 **Returns**:
 
@@ -286,8 +286,8 @@ Creates an incremental <b>ImageSource</b> object at the JavaScript native layer 
 | -- | -- |
 | napi_env env | Indicates a pointer to the JNI environment. |
 | src | Indicates a pointer to the input resource of the image source. Only the buffer type is accepted. For details, see [OhosImageSource](capi-image-ohosimagesource.md). |
-| [struct OhosImageSourceOps](capi-image-ohosimagesourceops.md)* ops | Indicates a pointer to the options for creating the image source. For details, see [OhosImageSourceOps](capi-image-ohosimagesourceops.md). |
-| napi_value *res | Indicates a pointer to the <b>ImageSource</b> object created at the JavaScript native layer. |
+| [struct OhosImageSourceOps](capi-image-ohosimagesourceops.md)\* ops | Indicates a pointer to the options for creating the image source. For details, see [OhosImageSourceOps](capi-image-ohosimagesourceops.md). |
+| napi_value \*res | Indicates a pointer to the <b>ImageSource</b> object created at the JavaScript native layer. |
 
 **Returns**:
 
@@ -321,10 +321,10 @@ Creates an incremental <b>ImageSource</b> object at the JavaScript native layer 
 | Parameter | Description |
 | -- | -- |
 | napi_env env | Indicates a pointer to the JNI environment. |
-| uint8_t* data | Indicates a pointer to the image source data. Only a formatted packet data or Base64 data is accepted. |
+| uint8_t\* data | Indicates a pointer to the image source data. Only a formatted packet data or Base64 data is accepted. |
 | size_t dataSize | Indicates the size of the image source data. |
-| [struct OhosImageSourceOps](capi-image-ohosimagesourceops.md)* ops | Indicates a pointer to the options for creating the image source. For details, see [OhosImageSourceOps](capi-image-ohosimagesourceops.md). |
-| napi_value *res | Indicates a pointer to the <b>ImageSource</b> object created at the JavaScript native layer. |
+| [struct OhosImageSourceOps](capi-image-ohosimagesourceops.md)\* ops | Indicates a pointer to the options for creating the image source. For details, see [OhosImageSourceOps](capi-image-ohosimagesourceops.md). |
+| napi_value \*res | Indicates a pointer to the <b>ImageSource</b> object created at the JavaScript native layer. |
 
 **Returns**:
 
@@ -357,7 +357,7 @@ Obtains all supported decoding formats.
 
 | Parameter | Description |
 | -- | -- |
-| [struct OhosImageSourceSupportedFormatList](capi-image-ohosimagesourcesupportedformatlist.md)* res | Indicates a pointer to the <b>OhosImageSourceSupportedFormatList</b> struct. When the input <b>supportedFormatList</b> is a null pointer and <b>size</b> is 0, the size of the supported formats is returned through <b>size</b> in <b>res</b>. To obtain all formats, a space larger than <b>size</b> is required. In addition, sufficient space must be reserved for each format supported. |
+| [struct OhosImageSourceSupportedFormatList](capi-image-ohosimagesourcesupportedformatlist.md)\* res | Indicates a pointer to the <b>OhosImageSourceSupportedFormatList</b> struct. When the input <b>supportedFormatList</b> is a null pointer and <b>size</b> is 0, the size of the supported formats is returned through <b>size</b> in <b>res</b>. To obtain all formats, a space larger than <b>size</b> is required. In addition, sufficient space must be reserved for each format supported. |
 
 **Returns**:
 
@@ -397,7 +397,7 @@ Converts an ImageSource object at the JavaScript native layer to an <b>ImageSour
 
 | Type | Description |
 | -- | -- |
-| [ImageSourceNative*](capi-image-imagesourcenative-.md) | Returns a pointer to the [ImageSourceNative](capi-image-imagesourcenative-.md) object if the operation is successful; returns a null pointer otherwise. |
+| [ImageSourceNative\*](capi-image-imagesourcenative-.md) | Returns a pointer to the [ImageSourceNative](capi-image-imagesourcenative-.md) object if the operation is successful; returns a null pointer otherwise. |
 
 **Reference**:
 
@@ -424,9 +424,9 @@ Decodes an <b>ImageSource</b> object to obtain a <b>PixelMap</b> object at the J
 
 | Parameter | Description |
 | -- | -- |
-| [const ImageSourceNative](capi-image-imagesourcenative-.md)* native | Indicates a pointer to the [ImageSourceNative](capi-image-imagesourcenative-.md) object at the C++ native layer. |
-| [struct OhosImageDecodingOps](capi-image-ohosimagedecodingops.md)* ops | Indicates a pointer to the options for decoding the image source. For details, see [OhosImageDecodingOps](capi-image-ohosimagedecodingops.md). |
-| napi_value *res | Indicates a pointer to the <b>PixelMap</b> object obtained at the JavaScript native layer. |
+| [const ImageSourceNative](capi-image-imagesourcenative-.md)\* native | Indicates a pointer to the [ImageSourceNative](capi-image-imagesourcenative-.md) object at the C++ native layer. |
+| [struct OhosImageDecodingOps](capi-image-ohosimagedecodingops.md)\* ops | Indicates a pointer to the options for decoding the image source. For details, see [OhosImageDecodingOps](capi-image-ohosimagedecodingops.md). |
+| napi_value \*res | Indicates a pointer to the <b>PixelMap</b> object obtained at the JavaScript native layer. |
 
 **Returns**:
 
@@ -459,9 +459,9 @@ Decodes an <b>ImageSource</b> to obtain all the <b>PixelMap</b> objects at the J
 
 | Parameter | Description |
 | -- | -- |
-| [const ImageSourceNative](capi-image-imagesourcenative-.md)* native | Indicates a pointer to the [ImageSourceNative](capi-image-imagesourcenative-.md) object at the C++ native layer. |
-| [struct OhosImageDecodingOps](capi-image-ohosimagedecodingops.md)* ops | Indicates a pointer to the options for decoding the image source. For details, see [OhosImageDecodingOps](capi-image-ohosimagedecodingops.md). |
-| napi_value *res | Indicates a pointer to the <b>PixelMap</b> objects obtained at the JavaScript native layer. |
+| [const ImageSourceNative](capi-image-imagesourcenative-.md)\* native | Indicates a pointer to the [ImageSourceNative](capi-image-imagesourcenative-.md) object at the C++ native layer. |
+| [struct OhosImageDecodingOps](capi-image-ohosimagedecodingops.md)\* ops | Indicates a pointer to the options for decoding the image source. For details, see [OhosImageDecodingOps](capi-image-ohosimagedecodingops.md). |
+| napi_value \*res | Indicates a pointer to the <b>PixelMap</b> objects obtained at the JavaScript native layer. |
 
 **Returns**:
 
@@ -494,8 +494,8 @@ Obtains the delay time list from some <b>ImageSource</b> objects (such as GIF im
 
 | Parameter | Description |
 | -- | -- |
-| [const ImageSourceNative](capi-image-imagesourcenative-.md)* native | Indicates a pointer to the [ImageSourceNative](capi-image-imagesourcenative-.md) object at the C++ native layer. |
-| [struct OhosImageSourceDelayTimeList](capi-image-ohosimagesourcedelaytimelist.md)* res | Indicates a pointer to the delay time list obtained. For details, see [OhosImageSourceDelayTimeList](capi-image-ohosimagesourcedelaytimelist.md). When the input <b>delayTimeList</b> is a null pointer and <b>size</b> is <b>0</b>, the size of the delay time list is returned through <b>size</b> in <b>res</b>. To obtain the complete delay time list, a space greater than <b>size</b> is required. |
+| [const ImageSourceNative](capi-image-imagesourcenative-.md)\* native | Indicates a pointer to the [ImageSourceNative](capi-image-imagesourcenative-.md) object at the C++ native layer. |
+| [struct OhosImageSourceDelayTimeList](capi-image-ohosimagesourcedelaytimelist.md)\* res | Indicates a pointer to the delay time list obtained. For details, see [OhosImageSourceDelayTimeList](capi-image-ohosimagesourcedelaytimelist.md). When the input <b>delayTimeList</b> is a null pointer and <b>size</b> is <b>0</b>, the size of the delay time list is returned through <b>size</b> in <b>res</b>. To obtain the complete delay time list, a space greater than <b>size</b> is required. |
 
 **Returns**:
 
@@ -528,8 +528,8 @@ Obtains the number of frames from an <b>ImageSource</b> object.
 
 | Parameter | Description |
 | -- | -- |
-| [const ImageSourceNative](capi-image-imagesourcenative-.md)* native | Indicates a pointer to the [ImageSourceNative](capi-image-imagesourcenative-.md) object at the C++ native layer. |
-| uint32_t *res | Indicates a pointer to the number of frames obtained. |
+| [const ImageSourceNative](capi-image-imagesourcenative-.md)\* native | Indicates a pointer to the [ImageSourceNative](capi-image-imagesourcenative-.md) object at the C++ native layer. |
+| uint32_t \*res | Indicates a pointer to the number of frames obtained. |
 
 **Returns**:
 
@@ -562,9 +562,9 @@ Obtains image source information from an <b>ImageSource</b> object by index.
 
 | Parameter | Description |
 | -- | -- |
-| [const ImageSourceNative](capi-image-imagesourcenative-.md)* native | Indicates a pointer to the [ImageSourceNative](capi-image-imagesourcenative-.md) object at the C++ native layer. |
+| [const ImageSourceNative](capi-image-imagesourcenative-.md)\* native | Indicates a pointer to the [ImageSourceNative](capi-image-imagesourcenative-.md) object at the C++ native layer. |
 | int32_t index | Indicates the index of the frame. |
-| [struct OhosImageSourceInfo](capi-image-ohosimagesourceinfo.md)* info | Indicates a pointer to the image source information obtained. For details, see [OhosImageSourceInfo](capi-image-ohosimagesourceinfo.md). |
+| [struct OhosImageSourceInfo](capi-image-ohosimagesourceinfo.md)\* info | Indicates a pointer to the image source information obtained. For details, see [OhosImageSourceInfo](capi-image-ohosimagesourceinfo.md). |
 
 **Returns**:
 
@@ -597,9 +597,9 @@ Obtains the value of an image property from an <b>ImageSource</b> object.
 
 | Parameter | Description |
 | -- | -- |
-| [const ImageSourceNative](capi-image-imagesourcenative-.md)* native | Indicates a pointer to the [ImageSourceNative](capi-image-imagesourcenative-.md) object at the C++ native layer. |
-| [struct OhosImageSourceProperty](capi-image-ohosimagesourceproperty.md)* key | Indicates a pointer to the property. For details, see [OhosImageSourceProperty](capi-image-ohosimagesourceproperty.md). |
-| [struct OhosImageSourceProperty](capi-image-ohosimagesourceproperty.md)* value | Indicates a pointer to the property value obtained. If the input <b>value</b> is a null pointer and <b>size</b> is <b>0</b>, the size of the property value is returned through <b>size</b> in <b>value</b>. To obtain the complete property value, a space greater than <b>size</b> is required. |
+| [const ImageSourceNative](capi-image-imagesourcenative-.md)\* native | Indicates a pointer to the [ImageSourceNative](capi-image-imagesourcenative-.md) object at the C++ native layer. |
+| [struct OhosImageSourceProperty](capi-image-ohosimagesourceproperty.md)\* key | Indicates a pointer to the property. For details, see [OhosImageSourceProperty](capi-image-ohosimagesourceproperty.md). |
+| [struct OhosImageSourceProperty](capi-image-ohosimagesourceproperty.md)\* value | Indicates a pointer to the property value obtained. If the input <b>value</b> is a null pointer and <b>size</b> is <b>0</b>, the size of the property value is returned through <b>size</b> in <b>value</b>. To obtain the complete property value, a space greater than <b>size</b> is required. |
 
 **Returns**:
 
@@ -632,9 +632,9 @@ Modifies the value of an image property of an <b>ImageSource</b> object.
 
 | Parameter | Description |
 | -- | -- |
-| [const ImageSourceNative](capi-image-imagesourcenative-.md)* native | Indicates a pointer to the [ImageSourceNative](capi-image-imagesourcenative-.md) object at the C++ native layer. |
-| [struct OhosImageSourceProperty](capi-image-ohosimagesourceproperty.md)* key | Indicates a pointer to the property. For details, see [OhosImageSourceProperty](capi-image-ohosimagesourceproperty.md). |
-| [struct OhosImageSourceProperty](capi-image-ohosimagesourceproperty.md)* value | Indicates a pointer to the new value of the property. |
+| [const ImageSourceNative](capi-image-imagesourcenative-.md)\* native | Indicates a pointer to the [ImageSourceNative](capi-image-imagesourcenative-.md) object at the C++ native layer. |
+| [struct OhosImageSourceProperty](capi-image-ohosimagesourceproperty.md)\* key | Indicates a pointer to the property. For details, see [OhosImageSourceProperty](capi-image-ohosimagesourceproperty.md). |
+| [struct OhosImageSourceProperty](capi-image-ohosimagesourceproperty.md)\* value | Indicates a pointer to the new value of the property. |
 
 **Returns**:
 
@@ -667,8 +667,8 @@ Updates the data of an <b>ImageSource</b> object.
 
 | Parameter | Description |
 | -- | -- |
-| [const ImageSourceNative](capi-image-imagesourcenative-.md)* native | Indicates a pointer to the [ImageSourceNative](capi-image-imagesourcenative-.md) object at the C++ native layer. |
-| [struct OhosImageSourceUpdateData](capi-image-ohosimagesourceupdatedata.md)* data | Indicates a pointer to the update data. For details, see [OhosImageSourceUpdateData](capi-image-ohosimagesourceupdatedata.md). |
+| [const ImageSourceNative](capi-image-imagesourcenative-.md)\* native | Indicates a pointer to the [ImageSourceNative](capi-image-imagesourcenative-.md) object at the C++ native layer. |
+| [struct OhosImageSourceUpdateData](capi-image-ohosimagesourceupdatedata.md)\* data | Indicates a pointer to the update data. For details, see [OhosImageSourceUpdateData](capi-image-ohosimagesourceupdatedata.md). |
 
 **Returns**:
 
@@ -701,7 +701,7 @@ Releases an <b>ImageSourceNative</b> object.
 
 | Parameter | Description |
 | -- | -- |
-| [ImageSourceNative](capi-image-imagesourcenative-.md)* native | Indicates a pointer to the [ImageSourceNative](capi-image-imagesourcenative-.md) object at the C++ native layer. |
+| [ImageSourceNative](capi-image-imagesourcenative-.md)\* native | Indicates a pointer to the [ImageSourceNative](capi-image-imagesourcenative-.md) object at the C++ native layer. |
 
 **Returns**:
 

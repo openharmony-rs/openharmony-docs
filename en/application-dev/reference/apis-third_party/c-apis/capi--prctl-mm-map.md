@@ -21,7 +21,7 @@
 | uint64_t arg_end | <!--Device-uint64_t arg_end--><!--Device-uint64_t arg_end-End--> |
 | uint64_t env_start | <!--Device-uint64_t env_start--><!--Device-uint64_t env_start-End--> |
 | uint64_t env_end | <!--Device-uint64_t env_end--><!--Device-uint64_t env_end-End--> |
-| uint64_t *auxv | <!--Device-uint64_t *auxv--><!--Device-uint64_t *auxv-End--> |
+| uint64_t \*auxv | <!--Device-uint64_t *auxv--><!--Device-uint64_t *auxv-End--> |
 | uint32_t auxv_size | <!--Device-uint32_t auxv_size--><!--Device-uint32_t auxv_size-End--> |
 | uint32_t exe_fd | <!--Device-uint32_t exe_fd--><!--Device-uint32_t exe_fd-End--> |
 

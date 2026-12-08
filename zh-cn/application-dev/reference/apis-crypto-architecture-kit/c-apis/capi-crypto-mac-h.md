@@ -32,13 +32,13 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| [OH_Crypto_ErrCode OH_CryptoMac_Create(const char *algoName, OH_CryptoMac **ctx)](#oh_cryptomac_create) | 根据给定的算法名称创建MAC上下文。 |
-| [OH_Crypto_ErrCode OH_CryptoMac_SetParam(OH_CryptoMac *ctx, CryptoMac_ParamType type, const Crypto_DataBlob *value)](#oh_cryptomac_setparam) | 设置MAC上下文的指定参数。 |
-| [OH_Crypto_ErrCode OH_CryptoMac_Init(OH_CryptoMac *ctx, const OH_CryptoSymKey *key)](#oh_cryptomac_init) | 使用对称密钥初始化MAC上下文。 |
-| [OH_Crypto_ErrCode OH_CryptoMac_Update(OH_CryptoMac *ctx, const Crypto_DataBlob *in)](#oh_cryptomac_update) | 更新MAC数据。 |
-| [OH_Crypto_ErrCode OH_CryptoMac_Final(OH_CryptoMac *ctx, Crypto_DataBlob *out)](#oh_cryptomac_final) | 结束MAC操作。 |
-| [OH_Crypto_ErrCode OH_CryptoMac_GetLength(OH_CryptoMac *ctx, uint32_t *length)](#oh_cryptomac_getlength) | 获取MAC结果的长度。 |
-| [void OH_CryptoMac_Destroy(OH_CryptoMac *ctx)](#oh_cryptomac_destroy) | 销毁MAC上下文。 |
+| [OH_Crypto_ErrCode OH_CryptoMac_Create(const char \*algoName, OH_CryptoMac \*\*ctx)](#oh_cryptomac_create) | 根据给定的算法名称创建MAC上下文。 |
+| [OH_Crypto_ErrCode OH_CryptoMac_SetParam(OH_CryptoMac \*ctx, CryptoMac_ParamType type, const Crypto_DataBlob \*value)](#oh_cryptomac_setparam) | 设置MAC上下文的指定参数。 |
+| [OH_Crypto_ErrCode OH_CryptoMac_Init(OH_CryptoMac \*ctx, const OH_CryptoSymKey \*key)](#oh_cryptomac_init) | 使用对称密钥初始化MAC上下文。 |
+| [OH_Crypto_ErrCode OH_CryptoMac_Update(OH_CryptoMac \*ctx, const Crypto_DataBlob \*in)](#oh_cryptomac_update) | 更新MAC数据。 |
+| [OH_Crypto_ErrCode OH_CryptoMac_Final(OH_CryptoMac \*ctx, Crypto_DataBlob \*out)](#oh_cryptomac_final) | 结束MAC操作。 |
+| [OH_Crypto_ErrCode OH_CryptoMac_GetLength(OH_CryptoMac \*ctx, uint32_t \*length)](#oh_cryptomac_getlength) | 获取MAC结果的长度。 |
+| [void OH_CryptoMac_Destroy(OH_CryptoMac \*ctx)](#oh_cryptomac_destroy) | 销毁MAC上下文。 |
 
 ## 枚举类型说明
 
@@ -88,8 +88,8 @@ OH_Crypto_ErrCode OH_CryptoMac_Create(const char *algoName, OH_CryptoMac **ctx)
 
 | 参数项 | 描述 |
 | -- | -- |
-| const char *algoName | [in] MAC算法名称，不能为NULL。支持“HMAC”和“CMAC”。 |
-| [OH_CryptoMac](capi-cryptomacapi-oh-cryptomac.md) **ctx | [out] 指向MAC上下文指针的指针。ctx不能为NULL，*ctx必须为NULL。 |
+| const char \*algoName | [in] MAC算法名称，不能为NULL。支持“HMAC”和“CMAC”。 |
+| [OH_CryptoMac](capi-cryptomacapi-oh-cryptomac.md) \*\*ctx | [out] 指向MAC上下文指针的指针。ctx不能为NULL，*ctx必须为NULL。 |
 
 **返回值：**
 
@@ -122,9 +122,9 @@ OH_Crypto_ErrCode OH_CryptoMac_SetParam(OH_CryptoMac *ctx, CryptoMac_ParamType t
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_CryptoMac](capi-cryptomacapi-oh-cryptomac.md) *ctx | [in] MAC上下文。不能为NULL。 |
+| [OH_CryptoMac](capi-cryptomacapi-oh-cryptomac.md) \*ctx | [in] MAC上下文。不能为NULL。 |
 | [CryptoMac_ParamType](capi-crypto-mac-h.md#cryptomac_paramtype) type | [in] MAC参数类型。 |
-| [const Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *value | [in] 参数值。本接口会对value中的数据进行深拷贝，调用者在接口返回后可立即释放value。不能为NULL。 |
+| [const Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) \*value | [in] 参数值。本接口会对value中的数据进行深拷贝，调用者在接口返回后可立即释放value。不能为NULL。 |
 
 **返回值：**
 
@@ -157,8 +157,8 @@ OH_Crypto_ErrCode OH_CryptoMac_Init(OH_CryptoMac *ctx, const OH_CryptoSymKey *ke
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_CryptoMac](capi-cryptomacapi-oh-cryptomac.md) *ctx | [in] MAC上下文。不能为NULL。 |
-| [const OH_CryptoSymKey](capi-cryptosymkeyapi-oh-cryptosymkey.md) *key | [in] 对称密钥。不能为NULL。 |
+| [OH_CryptoMac](capi-cryptomacapi-oh-cryptomac.md) \*ctx | [in] MAC上下文。不能为NULL。 |
+| [const OH_CryptoSymKey](capi-cryptosymkeyapi-oh-cryptosymkey.md) \*key | [in] 对称密钥。不能为NULL。 |
 
 **返回值：**
 
@@ -191,8 +191,8 @@ OH_Crypto_ErrCode OH_CryptoMac_Update(OH_CryptoMac *ctx, const Crypto_DataBlob *
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_CryptoMac](capi-cryptomacapi-oh-cryptomac.md) *ctx | [in] MAC上下文。不能为NULL。 |
-| [const Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *in | [in] 待更新的数据。不能为NULL。 |
+| [OH_CryptoMac](capi-cryptomacapi-oh-cryptomac.md) \*ctx | [in] MAC上下文。不能为NULL。 |
+| [const Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) \*in | [in] 待更新的数据。不能为NULL。 |
 
 **返回值：**
 
@@ -227,8 +227,8 @@ OH_Crypto_ErrCode OH_CryptoMac_Final(OH_CryptoMac *ctx, Crypto_DataBlob *out)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_CryptoMac](capi-cryptomacapi-oh-cryptomac.md) *ctx | [in] MAC上下文。不能为NULL。 |
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *out | [out] 指向用于存储MAC结果的Crypto_DataBlob结构体的指针。不能为NULL。调用前需将out初始化为{0}，不要预分配out->data内存。 |
+| [OH_CryptoMac](capi-cryptomacapi-oh-cryptomac.md) \*ctx | [in] MAC上下文。不能为NULL。 |
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) \*out | [out] 指向用于存储MAC结果的Crypto_DataBlob结构体的指针。不能为NULL。调用前需将out初始化为{0}，不要预分配out->data内存。 |
 
 **返回值：**
 
@@ -256,8 +256,8 @@ OH_Crypto_ErrCode OH_CryptoMac_GetLength(OH_CryptoMac *ctx, uint32_t *length)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_CryptoMac](capi-cryptomacapi-oh-cryptomac.md) *ctx | [in] MAC上下文。不能为NULL。 |
-| uint32_t *length | [out] MAC结果的字节长度。不能为NULL。由调用者分配内存。 |
+| [OH_CryptoMac](capi-cryptomacapi-oh-cryptomac.md) \*ctx | [in] MAC上下文。不能为NULL。 |
+| uint32_t \*length | [out] MAC结果的字节长度。不能为NULL。由调用者分配内存。 |
 
 **返回值：**
 
@@ -285,6 +285,6 @@ void OH_CryptoMac_Destroy(OH_CryptoMac *ctx)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_CryptoMac](capi-cryptomacapi-oh-cryptomac.md) *ctx | [in] MAC上下文。 |
+| [OH_CryptoMac](capi-cryptomacapi-oh-cryptomac.md) \*ctx | [in] MAC上下文。 |
 
 

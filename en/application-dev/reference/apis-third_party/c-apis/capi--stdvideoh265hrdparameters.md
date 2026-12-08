@@ -23,7 +23,7 @@
 | uint8_t cpb_cnt_minus1[STD_VIDEO_H265_SUBLAYERS_LIST_SIZE] | <!--Device-uint8_t cpb_cnt_minus1[STD_VIDEO_H265_SUBLAYERS_LIST_SIZE]--><!--Device-uint8_t cpb_cnt_minus1[STD_VIDEO_H265_SUBLAYERS_LIST_SIZE]-End--> |
 | uint16_t elemental_duration_in_tc_minus1[STD_VIDEO_H265_SUBLAYERS_LIST_SIZE] | <!--Device-uint16_t elemental_duration_in_tc_minus1[STD_VIDEO_H265_SUBLAYERS_LIST_SIZE]--><!--Device-uint16_t elemental_duration_in_tc_minus1[STD_VIDEO_H265_SUBLAYERS_LIST_SIZE]-End--> |
 | uint16_t reserved[3] | <!--Device-uint16_t reserved[3]--><!--Device-uint16_t reserved[3]-End--> |
-| [const StdVideoH265SubLayerHrdParameters*](capi--stdvideoh265sublayerhrdparameters.md) pSubLayerHrdParametersNal | <!--Device-const StdVideoH265SubLayerHrdParameters* pSubLayerHrdParametersNal--><!--Device-const StdVideoH265SubLayerHrdParameters* pSubLayerHrdParametersNal-End--> |
-| [const StdVideoH265SubLayerHrdParameters*](capi--stdvideoh265sublayerhrdparameters.md) pSubLayerHrdParametersVcl | <!--Device-const StdVideoH265SubLayerHrdParameters* pSubLayerHrdParametersVcl--><!--Device-const StdVideoH265SubLayerHrdParameters* pSubLayerHrdParametersVcl-End--> |
+| [const StdVideoH265SubLayerHrdParameters\*](capi--stdvideoh265sublayerhrdparameters.md) pSubLayerHrdParametersNal | <!--Device-const StdVideoH265SubLayerHrdParameters* pSubLayerHrdParametersNal--><!--Device-const StdVideoH265SubLayerHrdParameters* pSubLayerHrdParametersNal-End--> |
+| [const StdVideoH265SubLayerHrdParameters\*](capi--stdvideoh265sublayerhrdparameters.md) pSubLayerHrdParametersVcl | <!--Device-const StdVideoH265SubLayerHrdParameters* pSubLayerHrdParametersVcl--><!--Device-const StdVideoH265SubLayerHrdParameters* pSubLayerHrdParametersVcl-End--> |
 
 

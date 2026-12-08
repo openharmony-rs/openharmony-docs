@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| void* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
+| void\* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
 | VkDeviceMemoryReportFlagsEXT flags | <!--Device-VkDeviceMemoryReportFlagsEXT flags--><!--Device-VkDeviceMemoryReportFlagsEXT flags-End--> |
 | VkDeviceMemoryReportEventTypeEXT type | <!--Device-VkDeviceMemoryReportEventTypeEXT type--><!--Device-VkDeviceMemoryReportEventTypeEXT type-End--> |
 | uint64_t memoryObjectId | <!--Device-uint64_t memoryObjectId--><!--Device-uint64_t memoryObjectId-End--> |

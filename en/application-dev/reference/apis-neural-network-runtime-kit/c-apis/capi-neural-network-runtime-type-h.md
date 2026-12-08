@@ -47,8 +47,8 @@ Defines the structure and enumeration.<br> include "neural_network_runtime/neura
 
 | Name | typedef keyword | Description |
 | -- | -- | -- |
-| [typedef void (\*NN_OnRunDone)(void *userData, OH_NN_ReturnCode errCode, void *outputTensor[], int32_t outputCount)](#nn_onrundone) | NN_OnRunDone | Defines the callback function handle for the post-process when the asynchronous execution has been done.<br> Use <b>userData</b> to identify the asynchronous execution you want to get. It is the argument <b>userData</b> passed to [OH_NNExecutor_RunAsync](capi-neural-network-core-h.md#oh_nnexecutor_runasync).<br> Use <b>errCode</b> of type [OH_NN_ReturnCode](capi-neural-network-runtime-type-h.md#oh_nn_returncode) to get the error code returned by the asynchronous execution.<br> The <b>outputTensor</b> and <b>outputCount</b> are the inference results, which is the same as ones passed to [OH_NNExecutor_RunAsync](capi-neural-network-core-h.md#oh_nnexecutor_runasync). |
-| [typedef void (\*NN_OnServiceDied)(void *userData)](#nn_onservicedied) | NN_OnServiceDied | Defines the callback function handle for the post-process when the device driver service is dead during asynchronous execution.<br> You should recompile the model if this callback function is called.<br> Use <b>userData</b> to identify the asynchronous execution you want to get. It is the argument <b>userData</b> passed to [OH_NNExecutor_RunAsync](capi-neural-network-core-h.md#oh_nnexecutor_runasync). |
+| [typedef void (\*NN_OnRunDone)(void \*userData, OH_NN_ReturnCode errCode, void \*outputTensor[], int32_t outputCount)](#nn_onrundone) | NN_OnRunDone | Defines the callback function handle for the post-process when the asynchronous execution has been done.<br> Use <b>userData</b> to identify the asynchronous execution you want to get. It is the argument <b>userData</b> passed to [OH_NNExecutor_RunAsync](capi-neural-network-core-h.md#oh_nnexecutor_runasync).<br> Use <b>errCode</b> of type [OH_NN_ReturnCode](capi-neural-network-runtime-type-h.md#oh_nn_returncode) to get the error code returned by the asynchronous execution.<br> The <b>outputTensor</b> and <b>outputCount</b> are the inference results, which is the same as ones passed to [OH_NNExecutor_RunAsync](capi-neural-network-core-h.md#oh_nnexecutor_runasync). |
+| [typedef void (\*NN_OnServiceDied)(void \*userData)](#nn_onservicedied) | NN_OnServiceDied | Defines the callback function handle for the post-process when the device driver service is dead during asynchronous execution.<br> You should recompile the model if this callback function is called.<br> Use <b>userData</b> to identify the asynchronous execution you want to get. It is the argument <b>userData</b> passed to [OH_NNExecutor_RunAsync](capi-neural-network-core-h.md#oh_nnexecutor_runasync). |
 
 ## Enum type description
 
@@ -565,9 +565,9 @@ Defines the callback function handle for the post-process when the asynchronous 
 
 | Parameter | Description |
 | -- | -- |
-| void *userData | Asynchronous execution identifier, which is the argument <b>userData</b> passed to [OH_NNExecutor_RunAsync](capi-neural-network-core-h.md#oh_nnexecutor_runasync). |
+| void \*userData | Asynchronous execution identifier, which is the argument <b>userData</b> passed to [OH_NNExecutor_RunAsync](capi-neural-network-core-h.md#oh_nnexecutor_runasync). |
 | [OH_NN_ReturnCode](capi-neural-network-runtime-type-h.md#oh_nn_returncode) errCode | Error code [OH_NN_ReturnCode](capi-neural-network-runtime-type-h.md#oh_nn_returncode) returned by the asynchronous execution. |
-| void *outputTensor[] | An array of output tensors [NN_Tensor](capi-neuralnetworkruntime-nn-tensor.md) of the model, which is the same as the argument <b>outputTensor</b> passed to [OH_NNExecutor_RunAsync](capi-neural-network-core-h.md#oh_nnexecutor_runasync). |
+| void \*outputTensor[] | An array of output tensors [NN_Tensor](capi-neuralnetworkruntime-nn-tensor.md) of the model, which is the same as the argument <b>outputTensor</b> passed to [OH_NNExecutor_RunAsync](capi-neural-network-core-h.md#oh_nnexecutor_runasync). |
 | int32_t outputCount | Output tensor count, which is the same as the argument <b>outputCount</b> passed to [OH_NNExecutor_RunAsync](capi-neural-network-core-h.md#oh_nnexecutor_runasync). |
 
 ### NN_OnServiceDied()
@@ -590,6 +590,6 @@ Defines the callback function handle for the post-process when the device driver
 
 | Parameter | Description |
 | -- | -- |
-| void *userData | Asynchronous execution identifier, which is the argument <b>userData</b> passed to [OH_NNExecutor_RunAsync](capi-neural-network-core-h.md#oh_nnexecutor_runasync). |
+| void \*userData | Asynchronous execution identifier, which is the argument <b>userData</b> passed to [OH_NNExecutor_RunAsync](capi-neural-network-core-h.md#oh_nnexecutor_runasync). |
 
 

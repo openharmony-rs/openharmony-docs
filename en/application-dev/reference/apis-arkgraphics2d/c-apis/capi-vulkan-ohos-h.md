@@ -52,21 +52,21 @@ Declares the Vulkan APIs extended by OpenHarmony. File to include: <vulkan/vulka
 
 | Name | typedef keyword | Description |
 | -- | -- | -- |
-| [typedef VkResult (VKAPI_PTR *PFN_vkCreateSurfaceOHOS)(VkInstance instance, const VkSurfaceCreateInfoOHOS* pCreateInfo, const VkAllocationCallbacks* pAllocator, VkSurfaceKHR* pSurface)](#pfn_vkcreatesurfaceohos) | PFN_vkCreateSurfaceOHOS | Defines the function pointer for creating a Vulkan surface. |
-| [typedef VkResult (VKAPI_PTR *PFN_vkSetNativeFenceFdOpenHarmony)(VkDevice device, int32_t nativeFenceFd, VkSemaphore semaphore, VkFence fence)](#pfn_vksetnativefencefdopenharmony) | PFN_vkSetNativeFenceFdOpenHarmony | this type is deprecated, please use PFN_vkAcquireImageOHOS instead(Deprecated) |
-| [typedef VkResult (VKAPI_PTR *PFN_vkGetNativeFenceFdOpenHarmony)(VkQueue queue, uint32_t waitSemaphoreCount, const VkSemaphore* pWaitSemaphores, VkImage image, int32_t* pNativeFenceFd)](#pfn_vkgetnativefencefdopenharmony) | PFN_vkGetNativeFenceFdOpenHarmony | this type is deprecated, please use PFN_vkQueueSignalReleaseImageOHOS instead(Deprecated) |
-| [typedef VkResult (VKAPI_PTR *PFN_vkGetSwapchainGrallocUsageOHOS)(VkDevice device, VkFormat format, VkImageUsageFlags imageUsage, uint64_t* grallocUsage)](#pfn_vkgetswapchaingrallocusageohos) | PFN_vkGetSwapchainGrallocUsageOHOS | move to vk_ohos_native_buffer.h(Deprecated) |
-| [typedef VkResult (VKAPI_PTR *PFN_vkAcquireImageOHOS)(VkDevice device, VkImage image, int32_t nativeFenceFd, VkSemaphore semaphore, VkFence fence)](#pfn_vkacquireimageohos) | PFN_vkAcquireImageOHOS | move to vk_ohos_native_buffer.h(Deprecated) |
-| [typedef VkResult (VKAPI_PTR *PFN_vkQueueSignalReleaseImageOHOS)(VkQueue queue, uint32_t waitSemaphoreCount, const VkSemaphore* pWaitSemaphores, VkImage image, int32_t* pNativeFenceFd)](#pfn_vkqueuesignalreleaseimageohos) | PFN_vkQueueSignalReleaseImageOHOS | move to vk_ohos_native_buffer.h(Deprecated) |
+| [typedef VkResult (VKAPI_PTR \*PFN_vkCreateSurfaceOHOS)(VkInstance instance, const VkSurfaceCreateInfoOHOS\* pCreateInfo, const VkAllocationCallbacks\* pAllocator, VkSurfaceKHR\* pSurface)](#pfn_vkcreatesurfaceohos) | PFN_vkCreateSurfaceOHOS | Defines the function pointer for creating a Vulkan surface. |
+| [typedef VkResult (VKAPI_PTR \*PFN_vkSetNativeFenceFdOpenHarmony)(VkDevice device, int32_t nativeFenceFd, VkSemaphore semaphore, VkFence fence)](#pfn_vksetnativefencefdopenharmony) | PFN_vkSetNativeFenceFdOpenHarmony | this type is deprecated, please use PFN_vkAcquireImageOHOS instead(Deprecated) |
+| [typedef VkResult (VKAPI_PTR \*PFN_vkGetNativeFenceFdOpenHarmony)(VkQueue queue, uint32_t waitSemaphoreCount, const VkSemaphore\* pWaitSemaphores, VkImage image, int32_t\* pNativeFenceFd)](#pfn_vkgetnativefencefdopenharmony) | PFN_vkGetNativeFenceFdOpenHarmony | this type is deprecated, please use PFN_vkQueueSignalReleaseImageOHOS instead(Deprecated) |
+| [typedef VkResult (VKAPI_PTR \*PFN_vkGetSwapchainGrallocUsageOHOS)(VkDevice device, VkFormat format, VkImageUsageFlags imageUsage, uint64_t\* grallocUsage)](#pfn_vkgetswapchaingrallocusageohos) | PFN_vkGetSwapchainGrallocUsageOHOS | move to vk_ohos_native_buffer.h(Deprecated) |
+| [typedef VkResult (VKAPI_PTR \*PFN_vkAcquireImageOHOS)(VkDevice device, VkImage image, int32_t nativeFenceFd, VkSemaphore semaphore, VkFence fence)](#pfn_vkacquireimageohos) | PFN_vkAcquireImageOHOS | move to vk_ohos_native_buffer.h(Deprecated) |
+| [typedef VkResult (VKAPI_PTR \*PFN_vkQueueSignalReleaseImageOHOS)(VkQueue queue, uint32_t waitSemaphoreCount, const VkSemaphore\* pWaitSemaphores, VkImage image, int32_t\* pNativeFenceFd)](#pfn_vkqueuesignalreleaseimageohos) | PFN_vkQueueSignalReleaseImageOHOS | move to vk_ohos_native_buffer.h(Deprecated) |
 | [VKAPI_ATTR VkResult VKAPI_CALL vkSetNativeFenceFdOpenHarmony(VkDevice device, int32_t nativeFenceFd, VkSemaphore semaphore, VkFence fence)](#vksetnativefencefdopenharmony) | - | this interface is deprecated, please use vkAcquireImageOHOS instead(Deprecated) |
-| [VKAPI_ATTR VkResult VKAPI_CALL vkGetNativeFenceFdOpenHarmony(VkQueue queue, uint32_t waitSemaphoreCount, const VkSemaphore* pWaitSemaphores, VkImage image, int32_t* pNativeFenceFd)](#vkgetnativefencefdopenharmony) | - | this interface is deprecated, please use vkQueueSignalReleaseImageOHOS instead(Deprecated) |
-| [VKAPI_ATTR VkResult VKAPI_CALL vkGetSwapchainGrallocUsageOHOS(VkDevice device, VkFormat format, VkImageUsageFlags imageUsage, uint64_t* grallocUsage)](#vkgetswapchaingrallocusageohos) | - | Returns the appropriate gralloc usage flag based on the given Vulkan device, image format, and image usage flag. move to vk_ohos_native_buffer.h(Deprecated) |
+| [VKAPI_ATTR VkResult VKAPI_CALL vkGetNativeFenceFdOpenHarmony(VkQueue queue, uint32_t waitSemaphoreCount, const VkSemaphore\* pWaitSemaphores, VkImage image, int32_t\* pNativeFenceFd)](#vkgetnativefencefdopenharmony) | - | this interface is deprecated, please use vkQueueSignalReleaseImageOHOS instead(Deprecated) |
+| [VKAPI_ATTR VkResult VKAPI_CALL vkGetSwapchainGrallocUsageOHOS(VkDevice device, VkFormat format, VkImageUsageFlags imageUsage, uint64_t\* grallocUsage)](#vkgetswapchaingrallocusageohos) | - | Returns the appropriate gralloc usage flag based on the given Vulkan device, image format, and image usage flag. move to vk_ohos_native_buffer.h(Deprecated) |
 | [VKAPI_ATTR VkResult VKAPI_CALL vkAcquireImageOHOS(VkDevice device, VkImage image, int32_t nativeFenceFd, VkSemaphore semaphore, VkFence fence)](#vkacquireimageohos) | - | Obtains the ownership of the swap chain image and imports the fence of the external signal to the VkSemaphore and VkFence objects. move to vk_ohos_native_buffer.h(Deprecated) |
-| [VKAPI_ATTR VkResult VKAPI_CALL vkQueueSignalReleaseImageOHOS(VkQueue queue, uint32_t waitSemaphoreCount, const VkSemaphore* pWaitSemaphores, VkImage image, int32_t* pNativeFenceFd)](#vkqueuesignalreleaseimageohos) | - | Sends a signal to the system hardware buffer to release an image once it is no longer needed so that other components can access it. move to vk_ohos_native_buffer.h(Deprecated) |
-| [typedef VkResult (VKAPI_PTR *PFN_vkGetNativeBufferPropertiesOHOS)(VkDevice device, const struct OH_NativeBuffer* buffer, VkNativeBufferPropertiesOHOS* pProperties)](#pfn_vkgetnativebufferpropertiesohos) | PFN_vkGetNativeBufferPropertiesOHOS | Defines a function pointer used to obtain <b>OH_NativeBuffer</b> properties. |
-| [typedef VkResult (VKAPI_PTR *PFN_vkGetMemoryNativeBufferOHOS)(VkDevice device, const VkMemoryGetNativeBufferInfoOHOS* pInfo, struct OH_NativeBuffer** pBuffer)](#pfn_vkgetmemorynativebufferohos) | PFN_vkGetMemoryNativeBufferOHOS | Defines a function pointer used to obtain an <b>OH_NativeBuffer</b> instance. |
-| [VKAPI_ATTR VkResult VKAPI_CALL vkGetNativeBufferPropertiesOHOS(VkDevice device, const struct OH_NativeBuffer* buffer, VkNativeBufferPropertiesOHOS* pProperties)](#vkgetnativebufferpropertiesohos) | - | Obtains the properties of an <b>OH_NativeBuffer</b> instance. |
-| [VKAPI_ATTR VkResult VKAPI_CALL vkGetMemoryNativeBufferOHOS(VkDevice device, const VkMemoryGetNativeBufferInfoOHOS* pInfo, struct OH_NativeBuffer** pBuffer)](#vkgetmemorynativebufferohos) | - | Obtains an <b>OH_NativeBuffer</b> instance. |
+| [VKAPI_ATTR VkResult VKAPI_CALL vkQueueSignalReleaseImageOHOS(VkQueue queue, uint32_t waitSemaphoreCount, const VkSemaphore\* pWaitSemaphores, VkImage image, int32_t\* pNativeFenceFd)](#vkqueuesignalreleaseimageohos) | - | Sends a signal to the system hardware buffer to release an image once it is no longer needed so that other components can access it. move to vk_ohos_native_buffer.h(Deprecated) |
+| [typedef VkResult (VKAPI_PTR \*PFN_vkGetNativeBufferPropertiesOHOS)(VkDevice device, const struct OH_NativeBuffer\* buffer, VkNativeBufferPropertiesOHOS\* pProperties)](#pfn_vkgetnativebufferpropertiesohos) | PFN_vkGetNativeBufferPropertiesOHOS | Defines a function pointer used to obtain <b>OH_NativeBuffer</b> properties. |
+| [typedef VkResult (VKAPI_PTR \*PFN_vkGetMemoryNativeBufferOHOS)(VkDevice device, const VkMemoryGetNativeBufferInfoOHOS\* pInfo, struct OH_NativeBuffer\*\* pBuffer)](#pfn_vkgetmemorynativebufferohos) | PFN_vkGetMemoryNativeBufferOHOS | Defines a function pointer used to obtain an <b>OH_NativeBuffer</b> instance. |
+| [VKAPI_ATTR VkResult VKAPI_CALL vkGetNativeBufferPropertiesOHOS(VkDevice device, const struct OH_NativeBuffer\* buffer, VkNativeBufferPropertiesOHOS\* pProperties)](#vkgetnativebufferpropertiesohos) | - | Obtains the properties of an <b>OH_NativeBuffer</b> instance. |
+| [VKAPI_ATTR VkResult VKAPI_CALL vkGetMemoryNativeBufferOHOS(VkDevice device, const VkMemoryGetNativeBufferInfoOHOS\* pInfo, struct OH_NativeBuffer\*\* pBuffer)](#vkgetmemorynativebufferohos) | - | Obtains an <b>OH_NativeBuffer</b> instance. |
 
 ### Variables
 
@@ -122,10 +122,10 @@ Defines the function pointer for creating a Vulkan surface.
 
 | Parameter | Description |
 | -- | -- |
-| VkInstance instance | <b>Vulkan</b> instance. |
-| [const VkSurfaceCreateInfoOHOS](capi-vulkan-vksurfacecreateinfoohos.md)* pCreateInfo | Pointer to the <b>VkSurfaceCreateInfoOHOS</b> struct, including the parameters required for creating a Vulkan surface. |
-| const VkAllocationCallbacks* pAllocator | Pointer to a callback function for custom memory allocation. If custom memory allocation is not required, pass in <b>NULL</b>, and the default memory allocation function is used. |
-| VkSurfaceKHR* pSurface | Pointer to the Vulkan surface created. The type is <b>VkSurfaceKHR</b>. |
+| )(VkInstance instance | <b>Vulkan</b> instance. |
+| [const VkSurfaceCreateInfoOHOS](capi-vulkan-vksurfacecreateinfoohos.md)\* pCreateInfo | Pointer to the <b>VkSurfaceCreateInfoOHOS</b> struct, including the parameters required for creating a Vulkan surface. |
+| const VkAllocationCallbacks\* pAllocator | Pointer to a callback function for custom memory allocation. If custom memory allocation is not required, pass in <b>NULL</b>, and the default memory allocation function is used. |
+| VkSurfaceKHR\* pSurface | Pointer to the Vulkan surface created. The type is <b>VkSurfaceKHR</b>. |
 
 **Returns**:
 
@@ -284,7 +284,7 @@ Returns the appropriate gralloc usage flag based on the given Vulkan device, ima
 | VkDevice device | <b>VkDevice</b> instance. |
 | VkFormat format | Image format. |
 | VkImageUsageFlags imageUsage | Image usage flag. |
-| uint64_t* grallocUsage | Pointer to the gralloc usage flag. |
+| uint64_t\* grallocUsage | Pointer to the gralloc usage flag. |
 
 **Returns**:
 
@@ -350,9 +350,9 @@ Sends a signal to the system hardware buffer to release an image once it is no l
 | -- | -- |
 | VkQueue queue | Handle to the Vulkan queue. |
 | uint32_t waitSemaphoreCount | Number of semaphores to wait on. |
-| const VkSemaphore* pWaitSemaphores | Pointer to the array of semaphores to wait on. |
+| const VkSemaphore\* pWaitSemaphores | Pointer to the array of semaphores to wait on. |
 | images | Handle to the Vulkan image to be released. |
-| int32_t* pNativeFenceFd | Pointer to the file descriptor of the fence. |
+| int32_t\* pNativeFenceFd | Pointer to the file descriptor of the fence. |
 
 **Returns**:
 
@@ -380,9 +380,9 @@ Defines a function pointer used to obtain <b>OH_NativeBuffer</b> properties.
 
 | Parameter | Description |
 | -- | -- |
-| VkDevice device | <b>VkDevice</b> instance. |
-| [const struct OH_NativeBuffer](capi-vulkan-oh-nativebuffer.md)* buffer | Pointer to the <b>OH_NativeBuffer</b> struct. |
-| [VkNativeBufferPropertiesOHOS](capi-vulkan-vknativebufferpropertiesohos.md)* pProperties | Pointer to the struct holding the properties of <b>OH_NativeBuffer</b>. |
+| )(VkDevice device | <b>VkDevice</b> instance. |
+| [const struct OH_NativeBuffer](capi-vulkan-oh-nativebuffer.md)\* buffer | Pointer to the <b>OH_NativeBuffer</b> struct. |
+| [VkNativeBufferPropertiesOHOS](capi-vulkan-vknativebufferpropertiesohos.md)\* pProperties | Pointer to the struct holding the properties of <b>OH_NativeBuffer</b>. |
 
 **Returns**:
 
@@ -410,9 +410,9 @@ Defines a function pointer used to obtain an <b>OH_NativeBuffer</b> instance.
 
 | Parameter | Description |
 | -- | -- |
-| VkDevice device | <b>VkDevice</b> instance. |
-| [const VkMemoryGetNativeBufferInfoOHOS](capi-vulkan-vkmemorygetnativebufferinfoohos.md)* pInfo | Pointer to the <b>VkMemoryGetNativeBufferInfoOHOS</b> struct. |
-| [struct OH_NativeBuffer](capi-vulkan-oh-nativebuffer.md)** pBuffer | Double pointer to the <b>OH_NativeBuffer</b> obtained. |
+| )(VkDevice device | <b>VkDevice</b> instance. |
+| [const VkMemoryGetNativeBufferInfoOHOS](capi-vulkan-vkmemorygetnativebufferinfoohos.md)\* pInfo | Pointer to the <b>VkMemoryGetNativeBufferInfoOHOS</b> struct. |
+| [struct OH_NativeBuffer](capi-vulkan-oh-nativebuffer.md)\*\* pBuffer | Double pointer to the <b>OH_NativeBuffer</b> obtained. |
 
 **Returns**:
 
@@ -441,8 +441,8 @@ Obtains the properties of an <b>OH_NativeBuffer</b> instance.
 | Parameter | Description |
 | -- | -- |
 | VkDevice device | <b>VkDevice</b> instance. |
-| [const struct OH_NativeBuffer](capi-vulkan-oh-nativebuffer.md)* buffer | Pointer to the <b>OH_NativeBuffer</b> struct. |
-| [VkNativeBufferPropertiesOHOS](capi-vulkan-vknativebufferpropertiesohos.md)* pProperties | Pointer to the struct holding the properties of <b>OH_NativeBuffer</b>. |
+| [const struct OH_NativeBuffer](capi-vulkan-oh-nativebuffer.md)\* buffer | Pointer to the <b>OH_NativeBuffer</b> struct. |
+| [VkNativeBufferPropertiesOHOS](capi-vulkan-vknativebufferpropertiesohos.md)\* pProperties | Pointer to the struct holding the properties of <b>OH_NativeBuffer</b>. |
 
 **Returns**:
 
@@ -471,8 +471,8 @@ Obtains an <b>OH_NativeBuffer</b> instance.
 | Parameter | Description |
 | -- | -- |
 | VkDevice device | <b>VkDevice</b> instance. |
-| [const VkMemoryGetNativeBufferInfoOHOS](capi-vulkan-vkmemorygetnativebufferinfoohos.md)* pInfo | Pointer to the <b>VkMemoryGetNativeBufferInfoOHOS</b> struct. |
-| [struct OH_NativeBuffer](capi-vulkan-oh-nativebuffer.md)** pBuffer | Double pointer to the <b>OH_NativeBuffer</b> obtained. |
+| [const VkMemoryGetNativeBufferInfoOHOS](capi-vulkan-vkmemorygetnativebufferinfoohos.md)\* pInfo | Pointer to the <b>VkMemoryGetNativeBufferInfoOHOS</b> struct. |
+| [struct OH_NativeBuffer](capi-vulkan-oh-nativebuffer.md)\*\* pBuffer | Double pointer to the <b>OH_NativeBuffer</b> obtained. |
 
 **Returns**:
 

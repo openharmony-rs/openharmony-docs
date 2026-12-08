@@ -18,29 +18,29 @@ The file declares the MediaKeySystem APIs for DRM operations. The APIs can be us
 
 | Name | typedef keyword | Description |
 | -- | -- | -- |
-| [typedef Drm_ErrCode (\*MediaKeySystem_Callback)(DRM_EventType eventType, uint8_t *info, int32_t infoLen, char *extra)](#mediakeysystem_callback) | MediaKeySystem_Callback | Call back will be invoked when event triggers. |
-| [typedef Drm_ErrCode (\*OH_MediaKeySystem_Callback)(MediaKeySystem *mediaKeySystem, DRM_EventType eventType, uint8_t *info, int32_t infoLen, char *extra)](#oh_mediakeysystem_callback) | OH_MediaKeySystem_Callback | Call back will be invoked when event triggers. |
-| [Drm_ErrCode OH_MediaKeySystem_SetCallback(MediaKeySystem *mediaKeySystem, OH_MediaKeySystem_Callback callback)](#oh_mediakeysystem_setcallback) | - | Set media key system event callback. |
-| [Drm_ErrCode OH_MediaKeySystem_GetMediaKeySystems(DRM_MediaKeySystemDescription *descs, uint32_t *count)](#oh_mediakeysystem_getmediakeysystems) | - | Acquire supported media key systems' name and uuid. |
-| [bool OH_MediaKeySystem_IsSupported(const char *name)](#oh_mediakeysystem_issupported) | - | Checks whether the device supports the specified DRM solution. |
-| [bool OH_MediaKeySystem_IsSupported2(const char *name, const char *mimeType)](#oh_mediakeysystem_issupported2) | - | Checks whether the device supports the combination of the DRM solution and MIME type. |
-| [bool OH_MediaKeySystem_IsSupported3(const char *name, const char *mimeType, DRM_ContentProtectionLevel contentProtectionLevel)](#oh_mediakeysystem_issupported3) | - | Checks whether the device supports the combination of the DRM solution, MIME type, and content protection level. |
-| [Drm_ErrCode OH_MediaKeySystem_Create(const char *name, MediaKeySystem **mediaKeySystem)](#oh_mediakeysystem_create) | - | Creates a media key system instance from the name. |
-| [Drm_ErrCode OH_MediaKeySystem_SetConfigurationString(MediaKeySystem *mediaKeySystem, const char *configName, const char *value)](#oh_mediakeysystem_setconfigurationstring) | - | Set media key system configuration value by name. |
-| [Drm_ErrCode OH_MediaKeySystem_GetConfigurationString(MediaKeySystem *mediaKeySystem, const char *configName, char *value, int32_t valueLen)](#oh_mediakeysystem_getconfigurationstring) | - | Get media key system configuration value by name. |
-| [Drm_ErrCode OH_MediaKeySystem_SetConfigurationByteArray(MediaKeySystem *mediaKeySystem, const char *configName, uint8_t *value, int32_t valueLen)](#oh_mediakeysystem_setconfigurationbytearray) | - | Set media key system configuration value by name. |
-| [Drm_ErrCode OH_MediaKeySystem_GetConfigurationByteArray(MediaKeySystem *mediaKeySystem, const char *configName, uint8_t *value, int32_t *valueLen)](#oh_mediakeysystem_getconfigurationbytearray) | - | Get media key system configuration value by name. |
-| [Drm_ErrCode OH_MediaKeySystem_GetStatistics(MediaKeySystem *mediaKeySystem, DRM_Statistics *statistics)](#oh_mediakeysystem_getstatistics) | - | Get media key system statistics info. |
-| [Drm_ErrCode OH_MediaKeySystem_GetMaxContentProtectionLevel(MediaKeySystem *mediaKeySystem, DRM_ContentProtectionLevel *contentProtectionLevel)](#oh_mediakeysystem_getmaxcontentprotectionlevel) | - | Get the max content protection level media key system supported. |
-| [Drm_ErrCode OH_MediaKeySystem_SetMediaKeySystemCallback(MediaKeySystem *mediaKeySystem, MediaKeySystem_Callback callback)](#oh_mediakeysystem_setmediakeysystemcallback) | - | Set media key system event callback. |
-| [Drm_ErrCode OH_MediaKeySystem_CreateMediaKeySession(MediaKeySystem *mediaKeySystem, DRM_ContentProtectionLevel *level, MediaKeySession **mediaKeySession)](#oh_mediakeysystem_createmediakeysession) | - | Create a media key session instance. |
-| [Drm_ErrCode OH_MediaKeySystem_GenerateKeySystemRequest(MediaKeySystem *mediaKeySystem, uint8_t *request, int32_t *requestLen, char *defaultUrl, int32_t defaultUrlLen)](#oh_mediakeysystem_generatekeysystemrequest) | - | Generate a media key system provision request. |
-| [Drm_ErrCode OH_MediaKeySystem_ProcessKeySystemResponse(MediaKeySystem *mediaKeySystem, uint8_t *response, int32_t responseLen)](#oh_mediakeysystem_processkeysystemresponse) | - | Process a media key system provision response. |
-| [Drm_ErrCode OH_MediaKeySystem_GetOfflineMediaKeyIds(MediaKeySystem *mediaKeySystem, DRM_OfflineMediakeyIdArray *offlineMediaKeyIds)](#oh_mediakeysystem_getofflinemediakeyids) | - | Get offline media key ids . |
-| [Drm_ErrCode OH_MediaKeySystem_GetOfflineMediaKeyStatus(MediaKeySystem *mediaKeySystem, uint8_t *offlineMediaKeyId, int32_t offlineMediaKeyIdLen, DRM_OfflineMediaKeyStatus *status)](#oh_mediakeysystem_getofflinemediakeystatus) | - | Get offline media key status. |
-| [Drm_ErrCode OH_MediaKeySystem_ClearOfflineMediaKeys(MediaKeySystem *mediaKeySystem, uint8_t *offlineMediaKeyId, int32_t offlineMediaKeyIdLen)](#oh_mediakeysystem_clearofflinemediakeys) | - | Clear an offline media key by id. |
-| [Drm_ErrCode OH_MediaKeySystem_GetCertificateStatus(MediaKeySystem *mediaKeySystem, DRM_CertificateStatus *certStatus)](#oh_mediakeysystem_getcertificatestatus) | - | Get certificate status of media key system. |
-| [Drm_ErrCode OH_MediaKeySystem_Destroy(MediaKeySystem *mediaKeySystem)](#oh_mediakeysystem_destroy) | - | Destroy a media key system instance. |
+| [typedef Drm_ErrCode (\*MediaKeySystem_Callback)(DRM_EventType eventType, uint8_t \*info, int32_t infoLen, char \*extra)](#mediakeysystem_callback) | MediaKeySystem_Callback | Call back will be invoked when event triggers. |
+| [typedef Drm_ErrCode (\*OH_MediaKeySystem_Callback)(MediaKeySystem \*mediaKeySystem, DRM_EventType eventType, uint8_t \*info, int32_t infoLen, char \*extra)](#oh_mediakeysystem_callback) | OH_MediaKeySystem_Callback | Call back will be invoked when event triggers. |
+| [Drm_ErrCode OH_MediaKeySystem_SetCallback(MediaKeySystem \*mediaKeySystem, OH_MediaKeySystem_Callback callback)](#oh_mediakeysystem_setcallback) | - | Set media key system event callback. |
+| [Drm_ErrCode OH_MediaKeySystem_GetMediaKeySystems(DRM_MediaKeySystemDescription \*descs, uint32_t \*count)](#oh_mediakeysystem_getmediakeysystems) | - | Acquire supported media key systems' name and uuid. |
+| [bool OH_MediaKeySystem_IsSupported(const char \*name)](#oh_mediakeysystem_issupported) | - | Checks whether the device supports the specified DRM solution. |
+| [bool OH_MediaKeySystem_IsSupported2(const char \*name, const char \*mimeType)](#oh_mediakeysystem_issupported2) | - | Checks whether the device supports the combination of the DRM solution and MIME type. |
+| [bool OH_MediaKeySystem_IsSupported3(const char \*name, const char \*mimeType, DRM_ContentProtectionLevel contentProtectionLevel)](#oh_mediakeysystem_issupported3) | - | Checks whether the device supports the combination of the DRM solution, MIME type, and content protection level. |
+| [Drm_ErrCode OH_MediaKeySystem_Create(const char \*name, MediaKeySystem \*\*mediaKeySystem)](#oh_mediakeysystem_create) | - | Creates a media key system instance from the name. |
+| [Drm_ErrCode OH_MediaKeySystem_SetConfigurationString(MediaKeySystem \*mediaKeySystem, const char \*configName, const char \*value)](#oh_mediakeysystem_setconfigurationstring) | - | Set media key system configuration value by name. |
+| [Drm_ErrCode OH_MediaKeySystem_GetConfigurationString(MediaKeySystem \*mediaKeySystem, const char \*configName, char \*value, int32_t valueLen)](#oh_mediakeysystem_getconfigurationstring) | - | Get media key system configuration value by name. |
+| [Drm_ErrCode OH_MediaKeySystem_SetConfigurationByteArray(MediaKeySystem \*mediaKeySystem, const char \*configName, uint8_t \*value, int32_t valueLen)](#oh_mediakeysystem_setconfigurationbytearray) | - | Set media key system configuration value by name. |
+| [Drm_ErrCode OH_MediaKeySystem_GetConfigurationByteArray(MediaKeySystem \*mediaKeySystem, const char \*configName, uint8_t \*value, int32_t \*valueLen)](#oh_mediakeysystem_getconfigurationbytearray) | - | Get media key system configuration value by name. |
+| [Drm_ErrCode OH_MediaKeySystem_GetStatistics(MediaKeySystem \*mediaKeySystem, DRM_Statistics \*statistics)](#oh_mediakeysystem_getstatistics) | - | Get media key system statistics info. |
+| [Drm_ErrCode OH_MediaKeySystem_GetMaxContentProtectionLevel(MediaKeySystem \*mediaKeySystem, DRM_ContentProtectionLevel \*contentProtectionLevel)](#oh_mediakeysystem_getmaxcontentprotectionlevel) | - | Get the max content protection level media key system supported. |
+| [Drm_ErrCode OH_MediaKeySystem_SetMediaKeySystemCallback(MediaKeySystem \*mediaKeySystem, MediaKeySystem_Callback callback)](#oh_mediakeysystem_setmediakeysystemcallback) | - | Set media key system event callback. |
+| [Drm_ErrCode OH_MediaKeySystem_CreateMediaKeySession(MediaKeySystem \*mediaKeySystem, DRM_ContentProtectionLevel \*level, MediaKeySession \*\*mediaKeySession)](#oh_mediakeysystem_createmediakeysession) | - | Create a media key session instance. |
+| [Drm_ErrCode OH_MediaKeySystem_GenerateKeySystemRequest(MediaKeySystem \*mediaKeySystem, uint8_t \*request, int32_t \*requestLen, char \*defaultUrl, int32_t defaultUrlLen)](#oh_mediakeysystem_generatekeysystemrequest) | - | Generate a media key system provision request. |
+| [Drm_ErrCode OH_MediaKeySystem_ProcessKeySystemResponse(MediaKeySystem \*mediaKeySystem, uint8_t \*response, int32_t responseLen)](#oh_mediakeysystem_processkeysystemresponse) | - | Process a media key system provision response. |
+| [Drm_ErrCode OH_MediaKeySystem_GetOfflineMediaKeyIds(MediaKeySystem \*mediaKeySystem, DRM_OfflineMediakeyIdArray \*offlineMediaKeyIds)](#oh_mediakeysystem_getofflinemediakeyids) | - | Get offline media key ids . |
+| [Drm_ErrCode OH_MediaKeySystem_GetOfflineMediaKeyStatus(MediaKeySystem \*mediaKeySystem, uint8_t \*offlineMediaKeyId, int32_t offlineMediaKeyIdLen, DRM_OfflineMediaKeyStatus \*status)](#oh_mediakeysystem_getofflinemediakeystatus) | - | Get offline media key status. |
+| [Drm_ErrCode OH_MediaKeySystem_ClearOfflineMediaKeys(MediaKeySystem \*mediaKeySystem, uint8_t \*offlineMediaKeyId, int32_t offlineMediaKeyIdLen)](#oh_mediakeysystem_clearofflinemediakeys) | - | Clear an offline media key by id. |
+| [Drm_ErrCode OH_MediaKeySystem_GetCertificateStatus(MediaKeySystem \*mediaKeySystem, DRM_CertificateStatus \*certStatus)](#oh_mediakeysystem_getcertificatestatus) | - | Get certificate status of media key system. |
+| [Drm_ErrCode OH_MediaKeySystem_Destroy(MediaKeySystem \*mediaKeySystem)](#oh_mediakeysystem_destroy) | - | Destroy a media key system instance. |
 
 ## Function description
 
@@ -65,9 +65,9 @@ Call back will be invoked when event triggers.
 | Parameter | Description |
 | -- | -- |
 | [DRM_EventType](capi-native-drm-common-h.md#drm_eventtype) eventType | Event type. |
-| uint8_t *info | Event info gotten from media key system. |
+| uint8_t \*info | Event info gotten from media key system. |
 | int32_t infoLen | Event info len. |
-| char *extra | Extra info gotten from media key system. |
+| char \*extra | Extra info gotten from media key system. |
 
 **Returns**:
 
@@ -95,11 +95,11 @@ Call back will be invoked when event triggers.
 
 | Parameter | Description |
 | -- | -- |
-| [MediaKeySystem](capi-drm-mediakeysystem.md) *mediaKeySystem | MediaKeySystem instance. |
+| [MediaKeySystem](capi-drm-mediakeysystem.md) \*mediaKeySystem | MediaKeySystem instance. |
 | [DRM_EventType](capi-native-drm-common-h.md#drm_eventtype) eventType | Event type. |
-| uint8_t *info | Event info gotten from media key system. |
+| uint8_t \*info | Event info gotten from media key system. |
 | int32_t infoLen | Event info len. |
-| char *extra | Extra info gotten from media key system. |
+| char \*extra | Extra info gotten from media key system. |
 
 **Returns**:
 
@@ -127,7 +127,7 @@ Set media key system event callback.
 
 | Parameter | Description |
 | -- | -- |
-| [MediaKeySystem](capi-drm-mediakeysystem.md) *mediaKeySystem | Media key system instance. |
+| [MediaKeySystem](capi-drm-mediakeysystem.md) \*mediaKeySystem | Media key system instance. |
 | [OH_MediaKeySystem_Callback](capi-native-mediakeysystem-h.md#oh_mediakeysystem_callback) callback | Callback to be set to the media key system. |
 
 **Returns**:
@@ -156,8 +156,8 @@ Acquire supported media key systems' name and uuid.
 
 | Parameter | Description |
 | -- | -- |
-| [DRM_MediaKeySystemDescription](capi-drm-drm-mediakeysystemdescription.md) *descs | Array used to save media key systems' name and uuid. |
-| uint32_t *count | Used to indicate count of struct DRM_MediaKeySystemDescription. |
+| [DRM_MediaKeySystemDescription](capi-drm-drm-mediakeysystemdescription.md) \*descs | Array used to save media key systems' name and uuid. |
+| uint32_t \*count | Used to indicate count of struct DRM_MediaKeySystemDescription. |
 
 **Returns**:
 
@@ -185,7 +185,7 @@ Checks whether the device supports the specified DRM solution.
 
 | Parameter | Description |
 | -- | -- |
-| const char *name | Pointer to the DRM solution name. |
+| const char \*name | Pointer to the DRM solution name. |
 
 **Returns**:
 
@@ -213,8 +213,8 @@ Checks whether the device supports the combination of the DRM solution and MIME 
 
 | Parameter | Description |
 | -- | -- |
-| const char *name | Pointer to the DRM solution name. |
-| const char *mimeType | Pointer to the MIME type. The supported MIME types depend on the DRM solution. Example types are video/avc and video/hevc. |
+| const char \*name | Pointer to the DRM solution name. |
+| const char \*mimeType | Pointer to the MIME type. The supported MIME types depend on the DRM solution. Example types are video/avc and video/hevc. |
 
 **Returns**:
 
@@ -242,8 +242,8 @@ Checks whether the device supports the combination of the DRM solution, MIME typ
 
 | Parameter | Description |
 | -- | -- |
-| const char *name | Pointer to the DRM solution name. |
-| const char *mimeType | Pointer to the MIME type. The supported MIME types depend on the DRM solution. Example types are video/avc and video/hevc. |
+| const char \*name | Pointer to the DRM solution name. |
+| const char \*mimeType | Pointer to the MIME type. The supported MIME types depend on the DRM solution. Example types are video/avc and video/hevc. |
 | [DRM_ContentProtectionLevel](capi-native-drm-common-h.md#drm_contentprotectionlevel) contentProtectionLevel | Content protection level. |
 
 **Returns**:
@@ -272,8 +272,8 @@ Creates a media key system instance from the name.
 
 | Parameter | Description |
 | -- | -- |
-| const char *name | Specifies which drm system will be created by name. |
-| [MediaKeySystem](capi-drm-mediakeysystem.md) **mediaKeySystem | Media key system instance. |
+| const char \*name | Specifies which drm system will be created by name. |
+| [MediaKeySystem](capi-drm-mediakeysystem.md) \*\*mediaKeySystem | Media key system instance. |
 
 **Returns**:
 
@@ -301,9 +301,9 @@ Set media key system configuration value by name.
 
 | Parameter | Description |
 | -- | -- |
-| [MediaKeySystem](capi-drm-mediakeysystem.md) *mediaKeySystem | Media key system instance. |
-| const char *configName | Configuration name string. |
-| const char *value | Configuration value string to be set. |
+| [MediaKeySystem](capi-drm-mediakeysystem.md) \*mediaKeySystem | Media key system instance. |
+| const char \*configName | Configuration name string. |
+| const char \*value | Configuration value string to be set. |
 
 **Returns**:
 
@@ -331,9 +331,9 @@ Get media key system configuration value by name.
 
 | Parameter | Description |
 | -- | -- |
-| [MediaKeySystem](capi-drm-mediakeysystem.md) *mediaKeySystem | Media key system instance. |
-| const char *configName | Configuration name string. |
-| char *value | Configuration value string to be get. |
+| [MediaKeySystem](capi-drm-mediakeysystem.md) \*mediaKeySystem | Media key system instance. |
+| const char \*configName | Configuration name string. |
+| char \*value | Configuration value string to be get. |
 | int32_t valueLen | Configuration value string len for in buffer. |
 
 **Returns**:
@@ -362,9 +362,9 @@ Set media key system configuration value by name.
 
 | Parameter | Description |
 | -- | -- |
-| [MediaKeySystem](capi-drm-mediakeysystem.md) *mediaKeySystem | Media key system instance. |
-| const char *configName | Configuration name string. |
-| uint8_t *value | Configuration value in byte array to be set. |
+| [MediaKeySystem](capi-drm-mediakeysystem.md) \*mediaKeySystem | Media key system instance. |
+| const char \*configName | Configuration name string. |
+| uint8_t \*value | Configuration value in byte array to be set. |
 | int32_t valueLen | Value array len. |
 
 **Returns**:
@@ -393,10 +393,10 @@ Get media key system configuration value by name.
 
 | Parameter | Description |
 | -- | -- |
-| [MediaKeySystem](capi-drm-mediakeysystem.md) *mediaKeySystem | Media key system instance. |
-| const char *configName | Configuration name string. |
-| uint8_t *value | Configuration value in byte array to be get. |
-| int32_t *valueLen | Configuration value len for in buffer and out data. |
+| [MediaKeySystem](capi-drm-mediakeysystem.md) \*mediaKeySystem | Media key system instance. |
+| const char \*configName | Configuration name string. |
+| uint8_t \*value | Configuration value in byte array to be get. |
+| int32_t \*valueLen | Configuration value len for in buffer and out data. |
 
 **Returns**:
 
@@ -424,8 +424,8 @@ Get media key system statistics info.
 
 | Parameter | Description |
 | -- | -- |
-| [MediaKeySystem](capi-drm-mediakeysystem.md) *mediaKeySystem | Media key system instance. |
-| [DRM_Statistics](capi-drm-drm-statistics.md) *statistics | Statistic info gotten. |
+| [MediaKeySystem](capi-drm-mediakeysystem.md) \*mediaKeySystem | Media key system instance. |
+| [DRM_Statistics](capi-drm-drm-statistics.md) \*statistics | Statistic info gotten. |
 
 **Returns**:
 
@@ -453,8 +453,8 @@ Get the max content protection level media key system supported.
 
 | Parameter | Description |
 | -- | -- |
-| [MediaKeySystem](capi-drm-mediakeysystem.md) *mediaKeySystem | Media key system instance. |
-| [DRM_ContentProtectionLevel](capi-native-drm-common-h.md#drm_contentprotectionlevel) *contentProtectionLevel | Content protection level. |
+| [MediaKeySystem](capi-drm-mediakeysystem.md) \*mediaKeySystem | Media key system instance. |
+| [DRM_ContentProtectionLevel](capi-native-drm-common-h.md#drm_contentprotectionlevel) \*contentProtectionLevel | Content protection level. |
 
 **Returns**:
 
@@ -482,7 +482,7 @@ Set media key system event callback.
 
 | Parameter | Description |
 | -- | -- |
-| [MediaKeySystem](capi-drm-mediakeysystem.md) *mediaKeySystem | Media key system instance. |
+| [MediaKeySystem](capi-drm-mediakeysystem.md) \*mediaKeySystem | Media key system instance. |
 | [MediaKeySystem_Callback](capi-native-mediakeysystem-h.md#mediakeysystem_callback) callback | Callback to be set to the media key system. |
 
 **Returns**:
@@ -511,9 +511,9 @@ Create a media key session instance.
 
 | Parameter | Description |
 | -- | -- |
-| [MediaKeySystem](capi-drm-mediakeysystem.md) *mediaKeySystem | Media key system instance which will create the media key session. |
-| [DRM_ContentProtectionLevel](capi-native-drm-common-h.md#drm_contentprotectionlevel) *level | Specifies the content protection level. |
-| [MediaKeySession](capi-drm-mediakeysession.md) **mediaKeySession | Media key session instance. |
+| [MediaKeySystem](capi-drm-mediakeysystem.md) \*mediaKeySystem | Media key system instance which will create the media key session. |
+| [DRM_ContentProtectionLevel](capi-native-drm-common-h.md#drm_contentprotectionlevel) \*level | Specifies the content protection level. |
+| [MediaKeySession](capi-drm-mediakeysession.md) \*\*mediaKeySession | Media key session instance. |
 
 **Returns**:
 
@@ -541,10 +541,10 @@ Generate a media key system provision request.
 
 | Parameter | Description |
 | -- | -- |
-| [MediaKeySystem](capi-drm-mediakeysystem.md) *mediaKeySystem | Media key system instance. |
-| uint8_t *request | Provision request data sent to provision server. |
-| int32_t *requestLen | Provision request data len for in buffer and out data. |
-| char *defaultUrl | Provision server URL. |
+| [MediaKeySystem](capi-drm-mediakeysystem.md) \*mediaKeySystem | Media key system instance. |
+| uint8_t \*request | Provision request data sent to provision server. |
+| int32_t \*requestLen | Provision request data len for in buffer and out data. |
+| char \*defaultUrl | Provision server URL. |
 | int32_t defaultUrlLen | Provision server URL len for in buffer. |
 
 **Returns**:
@@ -573,8 +573,8 @@ Process a media key system provision response.
 
 | Parameter | Description |
 | -- | -- |
-| [MediaKeySystem](capi-drm-mediakeysystem.md) *mediaKeySystem | Media key system instance. |
-| uint8_t *response | The provision response will be processed. |
+| [MediaKeySystem](capi-drm-mediakeysystem.md) \*mediaKeySystem | Media key system instance. |
+| uint8_t \*response | The provision response will be processed. |
 | int32_t responseLen | The response len. |
 
 **Returns**:
@@ -603,8 +603,8 @@ Get offline media key ids .
 
 | Parameter | Description |
 | -- | -- |
-| [MediaKeySystem](capi-drm-mediakeysystem.md) *mediaKeySystem | Media key system instance. |
-| [DRM_OfflineMediakeyIdArray](capi-drm-drm-offlinemediakeyidarray.md) *offlineMediaKeyIds | Media key ids of all offline media keys. |
+| [MediaKeySystem](capi-drm-mediakeysystem.md) \*mediaKeySystem | Media key system instance. |
+| [DRM_OfflineMediakeyIdArray](capi-drm-drm-offlinemediakeyidarray.md) \*offlineMediaKeyIds | Media key ids of all offline media keys. |
 
 **Returns**:
 
@@ -632,10 +632,10 @@ Get offline media key status.
 
 | Parameter | Description |
 | -- | -- |
-| [MediaKeySystem](capi-drm-mediakeysystem.md) *mediaKeySystem | Media key system instance. |
-| uint8_t *offlineMediaKeyId | Offline media key identifier. |
+| [MediaKeySystem](capi-drm-mediakeysystem.md) \*mediaKeySystem | Media key system instance. |
+| uint8_t \*offlineMediaKeyId | Offline media key identifier. |
 | int32_t offlineMediaKeyIdLen | Offline media key identifier len. |
-| [DRM_OfflineMediaKeyStatus](capi-native-drm-common-h.md#drm_offlinemediakeystatus) *status | The media key status gotten. |
+| [DRM_OfflineMediaKeyStatus](capi-native-drm-common-h.md#drm_offlinemediakeystatus) \*status | The media key status gotten. |
 
 **Returns**:
 
@@ -663,8 +663,8 @@ Clear an offline media key by id.
 
 | Parameter | Description |
 | -- | -- |
-| [MediaKeySystem](capi-drm-mediakeysystem.md) *mediaKeySystem | Media key system instance. |
-| uint8_t *offlineMediaKeyId | Offline media key identifier. |
+| [MediaKeySystem](capi-drm-mediakeysystem.md) \*mediaKeySystem | Media key system instance. |
+| uint8_t \*offlineMediaKeyId | Offline media key identifier. |
 | int32_t offlineMediaKeyIdLen | Offline media key identifier len. |
 
 **Returns**:
@@ -693,8 +693,8 @@ Get certificate status of media key system.
 
 | Parameter | Description |
 | -- | -- |
-| [MediaKeySystem](capi-drm-mediakeysystem.md) *mediaKeySystem | Media key system instance. |
-| [DRM_CertificateStatus](capi-native-drm-common-h.md#drm_certificatestatus) *certStatus | Status will be gotten. |
+| [MediaKeySystem](capi-drm-mediakeysystem.md) \*mediaKeySystem | Media key system instance. |
+| [DRM_CertificateStatus](capi-native-drm-common-h.md#drm_certificatestatus) \*certStatus | Status will be gotten. |
 
 **Returns**:
 
@@ -722,7 +722,7 @@ Destroy a media key system instance.
 
 | Parameter | Description |
 | -- | -- |
-| [MediaKeySystem](capi-drm-mediakeysystem.md) *mediaKeySystem | Specifies which media key system instance will be destroyed. |
+| [MediaKeySystem](capi-drm-mediakeysystem.md) \*mediaKeySystem | Specifies which media key system instance will be destroyed. |
 
 **Returns**:
 

@@ -18,48 +18,48 @@ Declare audio stream related interfaces for output type.
 
 | Name | typedef keyword | Description |
 | -- | -- | -- |
-| [OH_AudioStream_Result OH_AudioRenderer_Release(OH_AudioRenderer* renderer)](#oh_audiorenderer_release) | - | Request to release the renderer stream. |
-| [OH_AudioStream_Result OH_AudioRenderer_Start(OH_AudioRenderer* renderer)](#oh_audiorenderer_start) | - | Request to start the renderer stream. |
-| [OH_AudioStream_Result OH_AudioRenderer_Pause(OH_AudioRenderer* renderer)](#oh_audiorenderer_pause) | - | Request to pause the renderer stream. |
-| [OH_AudioStream_Result OH_AudioRenderer_Stop(OH_AudioRenderer* renderer)](#oh_audiorenderer_stop) | - | Request to stop renderer stream. |
-| [OH_AudioStream_Result OH_AudioRenderer_Flush(OH_AudioRenderer* renderer)](#oh_audiorenderer_flush) | - | Request to flush the renderer stream. |
-| [OH_AudioStream_Result OH_AudioRenderer_GetCurrentState(OH_AudioRenderer* renderer, OH_AudioStream_State* state)](#oh_audiorenderer_getcurrentstate) | - | Query the current state of the renderer client. This function will return the renderer state without updating the state. |
-| [OH_AudioStream_Result OH_AudioRenderer_GetSamplingRate(OH_AudioRenderer* renderer, int32_t* rate)](#oh_audiorenderer_getsamplingrate) | - | Query the sample rate value of the renderer client This function will return the renderer sample rate value without updating the state. |
-| [OH_AudioStream_Result OH_AudioRenderer_GetStreamId(OH_AudioRenderer* renderer, uint32_t* streamId)](#oh_audiorenderer_getstreamid) | - | Query the stream id of the renderer client. |
-| [OH_AudioStream_Result OH_AudioRenderer_GetChannelCount(OH_AudioRenderer* renderer, int32_t* channelCount)](#oh_audiorenderer_getchannelcount) | - | Query the channel count of the renderer client. |
-| [OH_AudioStream_Result OH_AudioRenderer_GetSampleFormat(OH_AudioRenderer* renderer, OH_AudioStream_SampleFormat* sampleFormat)](#oh_audiorenderer_getsampleformat) | - | Query the sample format of the renderer client. |
-| [OH_AudioStream_Result OH_AudioRenderer_GetLatencyMode(OH_AudioRenderer* renderer, OH_AudioStream_LatencyMode* latencyMode)](#oh_audiorenderer_getlatencymode) | - | Query the latency mode of the renderer client. |
-| [OH_AudioStream_Result OH_AudioRenderer_GetRendererInfo(OH_AudioRenderer* renderer, OH_AudioStream_Usage* usage)](#oh_audiorenderer_getrendererinfo) | - | Query the renderer info of the renderer client. The renderer info includes [OH_AudioStream_Usage](capi-native-audiostream-base-h.md#oh_audiostream_usage) value. |
-| [OH_AudioStream_Result OH_AudioRenderer_GetEncodingType(OH_AudioRenderer* renderer, OH_AudioStream_EncodingType* encodingType)](#oh_audiorenderer_getencodingtype) | - | Query the encoding type of the renderer client. |
-| [OH_AudioStream_Result OH_AudioRenderer_GetFramesWritten(OH_AudioRenderer* renderer, int64_t* frames)](#oh_audiorenderer_getframeswritten) | - | Query the number of frames that have been written since the stream was created. |
-| [OH_AudioStream_Result OH_AudioRenderer_GetTimestamp(OH_AudioRenderer* renderer, clockid_t clockId, int64_t* framePosition, int64_t* timestamp)](#oh_audiorenderer_gettimestamp) | - | Query the time at which a particular frame was presented. It is recommended to use new api [OH_AudioRenderer_GetAudioTimestampInfo](capi-native-audiorenderer-h.md#oh_audiorenderer_getaudiotimestampinfo) because it adapts to playback speed change, but current api does not. The increasing speed for position will not change when speed become fast. |
-| [OH_AudioStream_Result OH_AudioRenderer_GetFrameSizeInCallback(OH_AudioRenderer* renderer, int32_t* frameSize)](#oh_audiorenderer_getframesizeincallback) | - | Query the frame size in callback, it is a fixed length that the stream want to be filled for each callback. |
-| [OH_AudioStream_Result OH_AudioRenderer_GetSpeed(OH_AudioRenderer* renderer, float* speed)](#oh_audiorenderer_getspeed) | - | Query the playback speed of the stream client |
-| [OH_AudioStream_Result OH_AudioRenderer_SetSpeed(OH_AudioRenderer* renderer, float speed)](#oh_audiorenderer_setspeed) | - | Set the playback speed of the stream client |
-| [OH_AudioStream_Result OH_AudioRenderer_SetVolume(OH_AudioRenderer* renderer, float volume)](#oh_audiorenderer_setvolume) | - | Set volume of current renderer. |
-| [OH_AudioStream_Result OH_AudioRenderer_SetVolumeWithRamp(OH_AudioRenderer* renderer, float volume, int32_t durationMs)](#oh_audiorenderer_setvolumewithramp) | - | Changes the volume with ramp for a duration. |
-| [OH_AudioStream_Result OH_AudioRenderer_GetVolume(OH_AudioRenderer* renderer, float* volume)](#oh_audiorenderer_getvolume) | - | Get the volume of current renderer. |
-| [OH_AudioStream_Result OH_AudioRenderer_SetMarkPosition(OH_AudioRenderer* renderer, uint32_t samplePos, OH_AudioRenderer_OnMarkReachedCallback callback, void* userData)](#oh_audiorenderer_setmarkposition) | - | Set mark position on current renderer. Calling this function will overwrite the mark postion which has already set. |
-| [OH_AudioStream_Result OH_AudioRenderer_CancelMark(OH_AudioRenderer* renderer)](#oh_audiorenderer_cancelmark) | - | Cancel mark which has set by [OH_AudioRenderer_SetMarkPosition](capi-native-audiorenderer-h.md#oh_audiorenderer_setmarkposition). |
-| [OH_AudioStream_Result OH_AudioRenderer_GetUnderflowCount(OH_AudioRenderer* renderer, uint32_t* count)](#oh_audiorenderer_getunderflowcount) | - | Gets the underflow count on this stream. |
-| [OH_AudioStream_Result OH_AudioRenderer_GetChannelLayout(OH_AudioRenderer* renderer, OH_AudioChannelLayout* channelLayout)](#oh_audiorenderer_getchannellayout) | - | Query the channel layout of the renderer client. |
-| [OH_AudioStream_Result OH_AudioRenderer_GetEffectMode(OH_AudioRenderer* renderer, OH_AudioStream_AudioEffectMode* effectMode)](#oh_audiorenderer_geteffectmode) | - | Query current audio effect mode. |
-| [OH_AudioStream_Result OH_AudioRenderer_SetEffectMode(OH_AudioRenderer* renderer, OH_AudioStream_AudioEffectMode effectMode)](#oh_audiorenderer_seteffectmode) | - | Set current audio effect mode. |
-| [OH_AudioStream_Result OH_AudioRenderer_GetRendererPrivacy(OH_AudioRenderer* renderer, OH_AudioStream_PrivacyType* privacy)](#oh_audiorenderer_getrendererprivacy) | - | Get the privacy of this stream. |
-| [OH_AudioStream_Result OH_AudioRenderer_SetSilentModeAndMixWithOthers(OH_AudioRenderer* renderer, bool on)](#oh_audiorenderer_setsilentmodeandmixwithothers) | - | Set silent and mix with other streams for this stream. |
-| [OH_AudioStream_Result OH_AudioRenderer_GetSilentModeAndMixWithOthers(OH_AudioRenderer* renderer, bool* on)](#oh_audiorenderer_getsilentmodeandmixwithothers) | - | Query silent and mix with other streams status for this stream. |
-| [OH_AudioStream_Result OH_AudioRenderer_SetDefaultOutputDevice(OH_AudioRenderer* renderer, OH_AudioDevice_Type deviceType)](#oh_audiorenderer_setdefaultoutputdevice) | - | Temporarily changes the current audio device This function applys on audiorenderers whose StreamUsage are STREAM_USAGE_VOICE_COMMUNICATIN/STREAM_USAGE_VIDEO_COMMUNICATION/STREAM_USAGE_VOICE_MESSAGE. Setting the device will only takes effect if no other accessory such as headphones are in use. |
-| [OH_AudioStream_Result OH_AudioRenderer_GetAudioTimestampInfo(OH_AudioRenderer* renderer, int64_t* framePosition, int64_t* timestamp)](#oh_audiorenderer_getaudiotimestampinfo) | - | Query the timestamp at which a particular frame was presented in clock monotonic timebase, the frame at the returned position was just committed to hardware. This is often used in video synchronization and recording stream alignment.<br> Position is 0 and timestamp is fixed until stream really runs and frame is committed. Position will also be reset while flush function is called. When a audio route change happens, like in device or output type change situations, the position may also be reset but timestamp remains monotonically increasing. So it is better to use the values until they becomes regularly after the change. This interface also adapts to playback speed change. For example, the increseing speed for position will be double for 2x speed playback.<br> For video synchronization usage, there is a best practice document for developer to refer **AV Synchronization**. |
-| [typedef void (\*OH_AudioRenderer_OnInterruptCallback)(OH_AudioRenderer* renderer, void* userData, OH_AudioInterrupt_ForceType type, OH_AudioInterrupt_Hint hint)](#oh_audiorenderer_oninterruptcallback) | OH_AudioRenderer_OnInterruptCallback | Called when an interrupt event occurs in an AudioRenderer instance. This function is similar to OH_AudioRenderer_Callbacks_Struct.OH_AudioRenderer_OnInterruptEvent. |
-| [typedef void (\*OH_AudioRenderer_OnErrorCallback)(OH_AudioRenderer* renderer, void* userData, OH_AudioStream_Result error)](#oh_audiorenderer_onerrorcallback) | OH_AudioRenderer_OnErrorCallback | Called when an error event occurs in an AudioRenderer instance. This function is similar to OH_AudioRenderer_Callbacks_Struct.OH_AudioRenderer_OnError. |
-| [OH_AudioStream_Result OH_AudioRenderer_GetFastStatus(OH_AudioRenderer* renderer, OH_AudioStream_FastStatus* status)](#oh_audiorenderer_getfaststatus) | - | Gets audio renderer running status, check if it works in fast status. |
-| [typedef void (\*OH_AudioRenderer_OnFastStatusChange)(OH_AudioRenderer* renderer, void* userData, OH_AudioStream_FastStatus status)](#oh_audiorenderer_onfaststatuschange) | OH_AudioRenderer_OnFastStatusChange | Callback function of fast status change event for audio renderer. |
-| [OH_AudioStream_Result OH_AudioRenderer_SetLoudnessGain(OH_AudioRenderer* renderer, float loudnessGain)](#oh_audiorenderer_setloudnessgain) | - | Sets the loudness gain of current renderer. The default loudness gain is 0.0dB. The stream usage of the audio renderer must be [AUDIOSTREAM_USAGE_MUSIC](capi-native-audiostream-base-h.md#oh_audiostream_usage), [AUDIOSTREAM_USAGE_MOVIE](capi-native-audiostream-base-h.md#oh_audiostream_usage) or [AUDIOSTREAM_USAGE_AUDIOBOOK](capi-native-audiostream-base-h.md#oh_audiostream_usage). The latency mode of the audio renderer must be [AUDIOSTREAM_LATENCY_MODE_NORMAL](capi-native-audiostream-base-h.md#oh_audiostream_latencymode). If AudioRenderer is played through the high-resolution pipe, this operation is not supported. |
-| [OH_AudioStream_Result OH_AudioRenderer_GetLoudnessGain(OH_AudioRenderer* renderer, float* loudnessGain)](#oh_audiorenderer_getloudnessgain) | - | Get the loudness gain of current renderer. |
-| [typedef int32_t (\*OH_AudioRenderer_OnWriteDataCallbackAdvanced)(OH_AudioRenderer* renderer, void* userData, void* audioData, int32_t audioDataSize)](#oh_audiorenderer_onwritedatacallbackadvanced) | OH_AudioRenderer_OnWriteDataCallbackAdvanced | Callback function of write data on Render.<br> Different with OH_AudioRenderer_OnWriteDataCallback, this function allows the caller to write partial data which ranges from 0 to the callback buffer size. If 0 is returned, the callback thread will sleep for a while. Otherwise, the system may callback again immediately. |
-| [OH_AudioStream_Result OH_AudioRenderer_GetLatency(OH_AudioRenderer* renderer, OH_AudioStream_LatencyType type, int32_t* latencyMs)](#oh_audiorenderer_getlatency) | - | Gets the estimated audio latency in milliseconds for current audio route. For wireless connection audio devices cases, the latency result may not be very accurate, system just provides it for reference only. The real-time buffer status is also not taken into consideration, so it is recommended to get it only at the beginning of audio playback, and do not call th function very frequently because it may be blocked by route change. Applications should still use [OH_AudioRenderer_GetAudioTimestampInfo](capi-native-audiorenderer-h.md#oh_audiorenderer_getaudiotimestampinfo) to handle A/V sync after audio data has been output to hardware. |
-| [OH_AudioStream_Result OH_AudioRenderer_SetIndependentAudioSessionStrategy(OH_AudioRenderer* renderer, const OH_AudioSession_Strategy* strategy, uint32_t behavior)](#oh_audiorenderer_setindependentaudiosessionstrategy) | - | Configure audio session strategy and behavior parameters to adjust the focus preemption policy. Each time you call this interface to set parameters, you need to call the interface [OH_AudioRenderer_Start](capi-native-audiorenderer-h.md#oh_audiorenderer_start) again for the settings to take effect. |
-| [OH_AudioStream_Result OH_AudioRenderer_Standby(OH_AudioRenderer* renderer, bool on)](#oh_audiorenderer_standby) | - | Enters or exits the audio standby state. The standby state is used when there is no data for a short period of time during audio playing. For example, the streaming media is waiting for network download. After the audio channel enters the standby state, the audio channel remains unchanged. The cyclic thread that only requests data from applications pauses and does not receive proactively written data. The data that has been written to the system continues to be played. You can invoke this interface to enter the standby state only when the stream is in AUDIOFLOW_STATE_RUNNING state. The interface can be invoked to exit only when the interface is in standby state. In the standby state, you can also directly call [OH_AudioRenderer_Pause](capi-native-audiorenderer-h.md#oh_audiorenderer_pause), [OH_AudioRenderer_Stop](capi-native-audiorenderer-h.md#oh_audiorenderer_stop), [OH_AudioRenderer_Release](capi-native-audiorenderer-h.md#oh_audiorenderer_release) stops playing, but [OH_AudioRenderer_Start](capi-native-audiorenderer-h.md#oh_audiorenderer_start) cannot be called. Note that this interface does not change the state obtained through [OH_AudioRenderer_GetCurrentState](capi-native-audiorenderer-h.md#oh_audiorenderer_getcurrentstate). |
+| [OH_AudioStream_Result OH_AudioRenderer_Release(OH_AudioRenderer\* renderer)](#oh_audiorenderer_release) | - | Request to release the renderer stream. |
+| [OH_AudioStream_Result OH_AudioRenderer_Start(OH_AudioRenderer\* renderer)](#oh_audiorenderer_start) | - | Request to start the renderer stream. |
+| [OH_AudioStream_Result OH_AudioRenderer_Pause(OH_AudioRenderer\* renderer)](#oh_audiorenderer_pause) | - | Request to pause the renderer stream. |
+| [OH_AudioStream_Result OH_AudioRenderer_Stop(OH_AudioRenderer\* renderer)](#oh_audiorenderer_stop) | - | Request to stop renderer stream. |
+| [OH_AudioStream_Result OH_AudioRenderer_Flush(OH_AudioRenderer\* renderer)](#oh_audiorenderer_flush) | - | Request to flush the renderer stream. |
+| [OH_AudioStream_Result OH_AudioRenderer_GetCurrentState(OH_AudioRenderer\* renderer, OH_AudioStream_State\* state)](#oh_audiorenderer_getcurrentstate) | - | Query the current state of the renderer client. This function will return the renderer state without updating the state. |
+| [OH_AudioStream_Result OH_AudioRenderer_GetSamplingRate(OH_AudioRenderer\* renderer, int32_t\* rate)](#oh_audiorenderer_getsamplingrate) | - | Query the sample rate value of the renderer client This function will return the renderer sample rate value without updating the state. |
+| [OH_AudioStream_Result OH_AudioRenderer_GetStreamId(OH_AudioRenderer\* renderer, uint32_t\* streamId)](#oh_audiorenderer_getstreamid) | - | Query the stream id of the renderer client. |
+| [OH_AudioStream_Result OH_AudioRenderer_GetChannelCount(OH_AudioRenderer\* renderer, int32_t\* channelCount)](#oh_audiorenderer_getchannelcount) | - | Query the channel count of the renderer client. |
+| [OH_AudioStream_Result OH_AudioRenderer_GetSampleFormat(OH_AudioRenderer\* renderer, OH_AudioStream_SampleFormat\* sampleFormat)](#oh_audiorenderer_getsampleformat) | - | Query the sample format of the renderer client. |
+| [OH_AudioStream_Result OH_AudioRenderer_GetLatencyMode(OH_AudioRenderer\* renderer, OH_AudioStream_LatencyMode\* latencyMode)](#oh_audiorenderer_getlatencymode) | - | Query the latency mode of the renderer client. |
+| [OH_AudioStream_Result OH_AudioRenderer_GetRendererInfo(OH_AudioRenderer\* renderer, OH_AudioStream_Usage\* usage)](#oh_audiorenderer_getrendererinfo) | - | Query the renderer info of the renderer client. The renderer info includes [OH_AudioStream_Usage](capi-native-audiostream-base-h.md#oh_audiostream_usage) value. |
+| [OH_AudioStream_Result OH_AudioRenderer_GetEncodingType(OH_AudioRenderer\* renderer, OH_AudioStream_EncodingType\* encodingType)](#oh_audiorenderer_getencodingtype) | - | Query the encoding type of the renderer client. |
+| [OH_AudioStream_Result OH_AudioRenderer_GetFramesWritten(OH_AudioRenderer\* renderer, int64_t\* frames)](#oh_audiorenderer_getframeswritten) | - | Query the number of frames that have been written since the stream was created. |
+| [OH_AudioStream_Result OH_AudioRenderer_GetTimestamp(OH_AudioRenderer\* renderer, clockid_t clockId, int64_t\* framePosition, int64_t\* timestamp)](#oh_audiorenderer_gettimestamp) | - | Query the time at which a particular frame was presented. It is recommended to use new api [OH_AudioRenderer_GetAudioTimestampInfo](capi-native-audiorenderer-h.md#oh_audiorenderer_getaudiotimestampinfo) because it adapts to playback speed change, but current api does not. The increasing speed for position will not change when speed become fast. |
+| [OH_AudioStream_Result OH_AudioRenderer_GetFrameSizeInCallback(OH_AudioRenderer\* renderer, int32_t\* frameSize)](#oh_audiorenderer_getframesizeincallback) | - | Query the frame size in callback, it is a fixed length that the stream want to be filled for each callback. |
+| [OH_AudioStream_Result OH_AudioRenderer_GetSpeed(OH_AudioRenderer\* renderer, float\* speed)](#oh_audiorenderer_getspeed) | - | Query the playback speed of the stream client |
+| [OH_AudioStream_Result OH_AudioRenderer_SetSpeed(OH_AudioRenderer\* renderer, float speed)](#oh_audiorenderer_setspeed) | - | Set the playback speed of the stream client |
+| [OH_AudioStream_Result OH_AudioRenderer_SetVolume(OH_AudioRenderer\* renderer, float volume)](#oh_audiorenderer_setvolume) | - | Set volume of current renderer. |
+| [OH_AudioStream_Result OH_AudioRenderer_SetVolumeWithRamp(OH_AudioRenderer\* renderer, float volume, int32_t durationMs)](#oh_audiorenderer_setvolumewithramp) | - | Changes the volume with ramp for a duration. |
+| [OH_AudioStream_Result OH_AudioRenderer_GetVolume(OH_AudioRenderer\* renderer, float\* volume)](#oh_audiorenderer_getvolume) | - | Get the volume of current renderer. |
+| [OH_AudioStream_Result OH_AudioRenderer_SetMarkPosition(OH_AudioRenderer\* renderer, uint32_t samplePos, OH_AudioRenderer_OnMarkReachedCallback callback, void\* userData)](#oh_audiorenderer_setmarkposition) | - | Set mark position on current renderer. Calling this function will overwrite the mark postion which has already set. |
+| [OH_AudioStream_Result OH_AudioRenderer_CancelMark(OH_AudioRenderer\* renderer)](#oh_audiorenderer_cancelmark) | - | Cancel mark which has set by [OH_AudioRenderer_SetMarkPosition](capi-native-audiorenderer-h.md#oh_audiorenderer_setmarkposition). |
+| [OH_AudioStream_Result OH_AudioRenderer_GetUnderflowCount(OH_AudioRenderer\* renderer, uint32_t\* count)](#oh_audiorenderer_getunderflowcount) | - | Gets the underflow count on this stream. |
+| [OH_AudioStream_Result OH_AudioRenderer_GetChannelLayout(OH_AudioRenderer\* renderer, OH_AudioChannelLayout\* channelLayout)](#oh_audiorenderer_getchannellayout) | - | Query the channel layout of the renderer client. |
+| [OH_AudioStream_Result OH_AudioRenderer_GetEffectMode(OH_AudioRenderer\* renderer, OH_AudioStream_AudioEffectMode\* effectMode)](#oh_audiorenderer_geteffectmode) | - | Query current audio effect mode. |
+| [OH_AudioStream_Result OH_AudioRenderer_SetEffectMode(OH_AudioRenderer\* renderer, OH_AudioStream_AudioEffectMode effectMode)](#oh_audiorenderer_seteffectmode) | - | Set current audio effect mode. |
+| [OH_AudioStream_Result OH_AudioRenderer_GetRendererPrivacy(OH_AudioRenderer\* renderer, OH_AudioStream_PrivacyType\* privacy)](#oh_audiorenderer_getrendererprivacy) | - | Get the privacy of this stream. |
+| [OH_AudioStream_Result OH_AudioRenderer_SetSilentModeAndMixWithOthers(OH_AudioRenderer\* renderer, bool on)](#oh_audiorenderer_setsilentmodeandmixwithothers) | - | Set silent and mix with other streams for this stream. |
+| [OH_AudioStream_Result OH_AudioRenderer_GetSilentModeAndMixWithOthers(OH_AudioRenderer\* renderer, bool\* on)](#oh_audiorenderer_getsilentmodeandmixwithothers) | - | Query silent and mix with other streams status for this stream. |
+| [OH_AudioStream_Result OH_AudioRenderer_SetDefaultOutputDevice(OH_AudioRenderer\* renderer, OH_AudioDevice_Type deviceType)](#oh_audiorenderer_setdefaultoutputdevice) | - | Temporarily changes the current audio device This function applys on audiorenderers whose StreamUsage are STREAM_USAGE_VOICE_COMMUNICATIN/STREAM_USAGE_VIDEO_COMMUNICATION/STREAM_USAGE_VOICE_MESSAGE. Setting the device will only takes effect if no other accessory such as headphones are in use. |
+| [OH_AudioStream_Result OH_AudioRenderer_GetAudioTimestampInfo(OH_AudioRenderer\* renderer, int64_t\* framePosition, int64_t\* timestamp)](#oh_audiorenderer_getaudiotimestampinfo) | - | Query the timestamp at which a particular frame was presented in clock monotonic timebase, the frame at the returned position was just committed to hardware. This is often used in video synchronization and recording stream alignment.<br> Position is 0 and timestamp is fixed until stream really runs and frame is committed. Position will also be reset while flush function is called. When a audio route change happens, like in device or output type change situations, the position may also be reset but timestamp remains monotonically increasing. So it is better to use the values until they becomes regularly after the change. This interface also adapts to playback speed change. For example, the increseing speed for position will be double for 2x speed playback.<br> For video synchronization usage, there is a best practice document for developer to refer **AV Synchronization**. |
+| [typedef void (\*OH_AudioRenderer_OnInterruptCallback)(OH_AudioRenderer\* renderer, void\* userData, OH_AudioInterrupt_ForceType type, OH_AudioInterrupt_Hint hint)](#oh_audiorenderer_oninterruptcallback) | OH_AudioRenderer_OnInterruptCallback | Called when an interrupt event occurs in an AudioRenderer instance. This function is similar to OH_AudioRenderer_Callbacks_Struct.OH_AudioRenderer_OnInterruptEvent. |
+| [typedef void (\*OH_AudioRenderer_OnErrorCallback)(OH_AudioRenderer\* renderer, void\* userData, OH_AudioStream_Result error)](#oh_audiorenderer_onerrorcallback) | OH_AudioRenderer_OnErrorCallback | Called when an error event occurs in an AudioRenderer instance. This function is similar to OH_AudioRenderer_Callbacks_Struct.OH_AudioRenderer_OnError. |
+| [OH_AudioStream_Result OH_AudioRenderer_GetFastStatus(OH_AudioRenderer\* renderer, OH_AudioStream_FastStatus\* status)](#oh_audiorenderer_getfaststatus) | - | Gets audio renderer running status, check if it works in fast status. |
+| [typedef void (\*OH_AudioRenderer_OnFastStatusChange)(OH_AudioRenderer\* renderer, void\* userData, OH_AudioStream_FastStatus status)](#oh_audiorenderer_onfaststatuschange) | OH_AudioRenderer_OnFastStatusChange | Callback function of fast status change event for audio renderer. |
+| [OH_AudioStream_Result OH_AudioRenderer_SetLoudnessGain(OH_AudioRenderer\* renderer, float loudnessGain)](#oh_audiorenderer_setloudnessgain) | - | Sets the loudness gain of current renderer. The default loudness gain is 0.0dB. The stream usage of the audio renderer must be [AUDIOSTREAM_USAGE_MUSIC](capi-native-audiostream-base-h.md#oh_audiostream_usage), [AUDIOSTREAM_USAGE_MOVIE](capi-native-audiostream-base-h.md#oh_audiostream_usage) or [AUDIOSTREAM_USAGE_AUDIOBOOK](capi-native-audiostream-base-h.md#oh_audiostream_usage). The latency mode of the audio renderer must be [AUDIOSTREAM_LATENCY_MODE_NORMAL](capi-native-audiostream-base-h.md#oh_audiostream_latencymode). If AudioRenderer is played through the high-resolution pipe, this operation is not supported. |
+| [OH_AudioStream_Result OH_AudioRenderer_GetLoudnessGain(OH_AudioRenderer\* renderer, float\* loudnessGain)](#oh_audiorenderer_getloudnessgain) | - | Get the loudness gain of current renderer. |
+| [typedef int32_t (\*OH_AudioRenderer_OnWriteDataCallbackAdvanced)(OH_AudioRenderer\* renderer, void\* userData, void\* audioData, int32_t audioDataSize)](#oh_audiorenderer_onwritedatacallbackadvanced) | OH_AudioRenderer_OnWriteDataCallbackAdvanced | Callback function of write data on Render.<br> Different with OH_AudioRenderer_OnWriteDataCallback, this function allows the caller to write partial data which ranges from 0 to the callback buffer size. If 0 is returned, the callback thread will sleep for a while. Otherwise, the system may callback again immediately. |
+| [OH_AudioStream_Result OH_AudioRenderer_GetLatency(OH_AudioRenderer\* renderer, OH_AudioStream_LatencyType type, int32_t\* latencyMs)](#oh_audiorenderer_getlatency) | - | Gets the estimated audio latency in milliseconds for current audio route. For wireless connection audio devices cases, the latency result may not be very accurate, system just provides it for reference only. The real-time buffer status is also not taken into consideration, so it is recommended to get it only at the beginning of audio playback, and do not call th function very frequently because it may be blocked by route change. Applications should still use [OH_AudioRenderer_GetAudioTimestampInfo](capi-native-audiorenderer-h.md#oh_audiorenderer_getaudiotimestampinfo) to handle A/V sync after audio data has been output to hardware. |
+| [OH_AudioStream_Result OH_AudioRenderer_SetIndependentAudioSessionStrategy(OH_AudioRenderer\* renderer, const OH_AudioSession_Strategy\* strategy, uint32_t behavior)](#oh_audiorenderer_setindependentaudiosessionstrategy) | - | Configure audio session strategy and behavior parameters to adjust the focus preemption policy. Each time you call this interface to set parameters, you need to call the interface [OH_AudioRenderer_Start](capi-native-audiorenderer-h.md#oh_audiorenderer_start) again for the settings to take effect. |
+| [OH_AudioStream_Result OH_AudioRenderer_Standby(OH_AudioRenderer\* renderer, bool on)](#oh_audiorenderer_standby) | - | Enters or exits the audio standby state. The standby state is used when there is no data for a short period of time during audio playing. For example, the streaming media is waiting for network download. After the audio channel enters the standby state, the audio channel remains unchanged. The cyclic thread that only requests data from applications pauses and does not receive proactively written data. The data that has been written to the system continues to be played. You can invoke this interface to enter the standby state only when the stream is in AUDIOFLOW_STATE_RUNNING state. The interface can be invoked to exit only when the interface is in standby state. In the standby state, you can also directly call [OH_AudioRenderer_Pause](capi-native-audiorenderer-h.md#oh_audiorenderer_pause), [OH_AudioRenderer_Stop](capi-native-audiorenderer-h.md#oh_audiorenderer_stop), [OH_AudioRenderer_Release](capi-native-audiorenderer-h.md#oh_audiorenderer_release) stops playing, but [OH_AudioRenderer_Start](capi-native-audiorenderer-h.md#oh_audiorenderer_start) cannot be called. Note that this interface does not change the state obtained through [OH_AudioRenderer_GetCurrentState](capi-native-audiorenderer-h.md#oh_audiorenderer_getcurrentstate). |
 
 ## Function description
 
@@ -83,7 +83,7 @@ Request to release the renderer stream.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)* renderer | Reference created by OH_AudioStreamBuilder_GenerateRenderer() |
+| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)\* renderer | Reference created by OH_AudioStreamBuilder_GenerateRenderer() |
 
 **Returns**:
 
@@ -111,7 +111,7 @@ Request to start the renderer stream.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)* renderer | reference created by OH_AudioStreamBuilder |
+| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)\* renderer | reference created by OH_AudioStreamBuilder |
 
 **Returns**:
 
@@ -139,7 +139,7 @@ Request to pause the renderer stream.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)* renderer | Reference created by OH_AudioStreamBuilder_GenerateRenderer() |
+| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)\* renderer | Reference created by OH_AudioStreamBuilder_GenerateRenderer() |
 
 **Returns**:
 
@@ -167,7 +167,7 @@ Request to stop renderer stream.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)* renderer | Reference created by OH_AudioStreamBuilder_GenerateRenderer() |
+| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)\* renderer | Reference created by OH_AudioStreamBuilder_GenerateRenderer() |
 
 **Returns**:
 
@@ -195,7 +195,7 @@ Request to flush the renderer stream.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)* renderer | Reference created by OH_AudioStreamBuilder_GenerateRenderer() |
+| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)\* renderer | Reference created by OH_AudioStreamBuilder_GenerateRenderer() |
 
 **Returns**:
 
@@ -223,8 +223,8 @@ Query the current state of the renderer client.This function will return the ren
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)* renderer | Reference created by OH_AudioStreamBuilder_GenerateRenderer() |
-| [OH_AudioStream_State](capi-native-audiostream-base-h.md#oh_audiostream_state)* state | Pointer to a variable that will be set for the state value. |
+| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)\* renderer | Reference created by OH_AudioStreamBuilder_GenerateRenderer() |
+| [OH_AudioStream_State](capi-native-audiostream-base-h.md#oh_audiostream_state)\* state | Pointer to a variable that will be set for the state value. |
 
 **Returns**:
 
@@ -252,8 +252,8 @@ Query the sample rate value of the renderer clientThis function will return the 
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)* renderer | Reference created by OH_AudioStreamBuilder_GenerateRenderer() |
-| int32_t* rate | Pointer to a variable that will be set for the sampling rate. |
+| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)\* renderer | Reference created by OH_AudioStreamBuilder_GenerateRenderer() |
+| int32_t\* rate | Pointer to a variable that will be set for the sampling rate. |
 
 **Returns**:
 
@@ -281,8 +281,8 @@ Query the stream id of the renderer client.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)* renderer | Reference created by OH_AudioStreamBuilder_GenerateRenderer() |
-| uint32_t* streamId | Pointer to a variable that will be set for the stream id. |
+| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)\* renderer | Reference created by OH_AudioStreamBuilder_GenerateRenderer() |
+| uint32_t\* streamId | Pointer to a variable that will be set for the stream id. |
 
 **Returns**:
 
@@ -310,8 +310,8 @@ Query the channel count of the renderer client.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)* renderer | Reference created by OH_AudioStreamBuilder_GenerateRenderer() |
-| int32_t* channelCount | Pointer to a variable that will be set for the channel count. |
+| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)\* renderer | Reference created by OH_AudioStreamBuilder_GenerateRenderer() |
+| int32_t\* channelCount | Pointer to a variable that will be set for the channel count. |
 
 **Returns**:
 
@@ -339,8 +339,8 @@ Query the sample format of the renderer client.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)* renderer | Reference created by OH_AudioStreamBuilder_GenerateRenderer() |
-| [OH_AudioStream_SampleFormat](capi-native-audiostream-base-h.md#oh_audiostream_sampleformat)* sampleFormat | Pointer to a variable that will be set for the sample format. |
+| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)\* renderer | Reference created by OH_AudioStreamBuilder_GenerateRenderer() |
+| [OH_AudioStream_SampleFormat](capi-native-audiostream-base-h.md#oh_audiostream_sampleformat)\* sampleFormat | Pointer to a variable that will be set for the sample format. |
 
 **Returns**:
 
@@ -368,8 +368,8 @@ Query the latency mode of the renderer client.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)* renderer | Reference created by OH_AudioStreamBuilder_GenerateRenderer() |
-| [OH_AudioStream_LatencyMode](capi-native-audiostream-base-h.md#oh_audiostream_latencymode)* latencyMode | Pointer to a variable that will be set for the latency mode. |
+| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)\* renderer | Reference created by OH_AudioStreamBuilder_GenerateRenderer() |
+| [OH_AudioStream_LatencyMode](capi-native-audiostream-base-h.md#oh_audiostream_latencymode)\* latencyMode | Pointer to a variable that will be set for the latency mode. |
 
 **Returns**:
 
@@ -397,8 +397,8 @@ Query the renderer info of the renderer client.The renderer info includes [OH_Au
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)* renderer | Reference created by OH_AudioStreamBuilder_GenerateRenderer() |
-| [OH_AudioStream_Usage](capi-native-audiostream-base-h.md#oh_audiostream_usage)* usage | Pointer to a variable that will be set for the stream usage. |
+| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)\* renderer | Reference created by OH_AudioStreamBuilder_GenerateRenderer() |
+| [OH_AudioStream_Usage](capi-native-audiostream-base-h.md#oh_audiostream_usage)\* usage | Pointer to a variable that will be set for the stream usage. |
 
 **Returns**:
 
@@ -426,8 +426,8 @@ Query the encoding type of the renderer client.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)* renderer | Reference created by OH_AudioStreamBuilder_GenerateRenderer() |
-| [OH_AudioStream_EncodingType](capi-native-audiostream-base-h.md#oh_audiostream_encodingtype)* encodingType | Pointer to a variable that will be set for the encoding type. |
+| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)\* renderer | Reference created by OH_AudioStreamBuilder_GenerateRenderer() |
+| [OH_AudioStream_EncodingType](capi-native-audiostream-base-h.md#oh_audiostream_encodingtype)\* encodingType | Pointer to a variable that will be set for the encoding type. |
 
 **Returns**:
 
@@ -455,8 +455,8 @@ Query the number of frames that have been written since the stream was created.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)* renderer | Reference created by OH_AudioStreamBuilder_GenerateRenderer() |
-| int64_t* frames | Pointer to a variable that will be set for the frame count number. |
+| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)\* renderer | Reference created by OH_AudioStreamBuilder_GenerateRenderer() |
+| int64_t\* frames | Pointer to a variable that will be set for the frame count number. |
 
 **Returns**:
 
@@ -484,10 +484,10 @@ Query the time at which a particular frame was presented.It is recommended to us
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)* renderer | Reference created by OH_AudioStreamBuilder_GenerateRenderer() |
-| clockid_t clockId | CLOCK_MONOTONIC |
-| int64_t* framePosition | Pointer to a variable to receive the position. |
-| int64_t* timestamp | Pointer to a variable to receive the timestamp, unit is nanosecond. |
+| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)\* renderer | Reference created by OH_AudioStreamBuilder_GenerateRenderer() |
+| clockid_t clockId | [CLOCK_MONOTONIC](../../apis-third_party/c-apis/capi-time-h.md#macros) |
+| int64_t\* framePosition | Pointer to a variable to receive the position. |
+| int64_t\* timestamp | Pointer to a variable to receive the timestamp, unit is nanosecond. |
 
 **Returns**:
 
@@ -515,8 +515,8 @@ Query the frame size in callback, it is a fixed length that the stream want to b
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)* renderer | Reference created by OH_AudioStreamBuilder_GenerateRenderer() |
-| int32_t* frameSize | Pointer to a variable that will be set for the frame size. |
+| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)\* renderer | Reference created by OH_AudioStreamBuilder_GenerateRenderer() |
+| int32_t\* frameSize | Pointer to a variable that will be set for the frame size. |
 
 **Returns**:
 
@@ -544,8 +544,8 @@ Query the playback speed of the stream client
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)* renderer | Reference created by OH_AudioStreamBuilder_GenerateRenderer() |
-| float* speed | Pointer to a variable to receive the playback speed. |
+| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)\* renderer | Reference created by OH_AudioStreamBuilder_GenerateRenderer() |
+| float\* speed | Pointer to a variable to receive the playback speed. |
 
 **Returns**:
 
@@ -573,7 +573,7 @@ Set the playback speed of the stream client
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)* renderer | Reference created by OH_AudioStreamBuilder_GenerateRenderer() |
+| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)\* renderer | Reference created by OH_AudioStreamBuilder_GenerateRenderer() |
 | float speed | The playback speed, from 0.25 to 4.0. |
 
 **Returns**:
@@ -602,7 +602,7 @@ Set volume of current renderer.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)* renderer | Reference created by OH_AudioStreamBuilder_GenerateRenderer() |
+| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)\* renderer | Reference created by OH_AudioStreamBuilder_GenerateRenderer() |
 | float volume | Volume to set which changes from 0.0 to 1.0. |
 
 **Returns**:
@@ -631,7 +631,7 @@ Changes the volume with ramp for a duration.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)* renderer | Reference created by OH_AudioStreamBuilder_GenerateRenderer() |
+| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)\* renderer | Reference created by OH_AudioStreamBuilder_GenerateRenderer() |
 | float volume | Volume to set which changes from 0.0 to 1.0. |
 | int32_t durationMs | Duration for volume ramp, in millisecond. |
 
@@ -661,8 +661,8 @@ Get the volume of current renderer.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)* renderer | Reference created by OH_AudioStreamBuilder_GenerateRenderer() |
-| float* volume | Pointer to a variable to receive the volume. |
+| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)\* renderer | Reference created by OH_AudioStreamBuilder_GenerateRenderer() |
+| float\* volume | Pointer to a variable to receive the volume. |
 
 **Returns**:
 
@@ -690,10 +690,10 @@ Set mark position on current renderer. Calling this function will overwrite the 
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)* renderer | Renderer generated by OH_AudioStreamBuilder_GenerateRenderer() |
+| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)\* renderer | Renderer generated by OH_AudioStreamBuilder_GenerateRenderer() |
 | uint32_t samplePos | Mark position in samples. |
 | [OH_AudioRenderer_OnMarkReachedCallback](capi-native-audiostream-base-h.md#oh_audiorenderer_onmarkreachedcallback) callback | Callback used when the samplePos has reached. |
-| void* userData | User data which is passed by user. |
+| void\* userData | User data which is passed by user. |
 
 **Returns**:
 
@@ -721,7 +721,7 @@ Cancel mark which has set by [OH_AudioRenderer_SetMarkPosition](capi-native-audi
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)* renderer | Renderer generated by OH_AudioStreamBuilder_GenerateRenderer() |
+| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)\* renderer | Renderer generated by OH_AudioStreamBuilder_GenerateRenderer() |
 
 **Returns**:
 
@@ -749,8 +749,8 @@ Gets the underflow count on this stream.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)* renderer | Renderer generated by OH_AudioStreamBuilder_GenerateRenderer() |
-| uint32_t* count | Pointer to a variable to receive the underflow count number. |
+| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)\* renderer | Renderer generated by OH_AudioStreamBuilder_GenerateRenderer() |
+| uint32_t\* count | Pointer to a variable to receive the underflow count number. |
 
 **Returns**:
 
@@ -778,8 +778,8 @@ Query the channel layout of the renderer client.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)* renderer | Reference created by OH_AudioStreamBuilder_GenerateRenderer() |
-| [OH_AudioChannelLayout](../../apis-avcodec-kit/c-apis/capi-native-audio-channel-layout-h.md#oh_audiochannellayout)* channelLayout | Pointer to a variable to receive the channel layout |
+| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)\* renderer | Reference created by OH_AudioStreamBuilder_GenerateRenderer() |
+| [OH_AudioChannelLayout](../../apis-avcodec-kit/c-apis/capi-native-audio-channel-layout-h.md#oh_audiochannellayout)\* channelLayout | Pointer to a variable to receive the channel layout |
 
 **Returns**:
 
@@ -807,8 +807,8 @@ Query current audio effect mode.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)* renderer | Reference created by OH_AudioStreamBuilder_GenerateRenderer() |
-| [OH_AudioStream_AudioEffectMode](capi-native-audiostream-base-h.md#oh_audiostream_audioeffectmode)* effectMode | Pointer to a variable to receive current audio effect mode |
+| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)\* renderer | Reference created by OH_AudioStreamBuilder_GenerateRenderer() |
+| [OH_AudioStream_AudioEffectMode](capi-native-audiostream-base-h.md#oh_audiostream_audioeffectmode)\* effectMode | Pointer to a variable to receive current audio effect mode |
 
 **Returns**:
 
@@ -836,7 +836,7 @@ Set current audio effect mode.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)* renderer | Reference created by OH_AudioStreamBuilder_GenerateRenderer() |
+| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)\* renderer | Reference created by OH_AudioStreamBuilder_GenerateRenderer() |
 | [OH_AudioStream_AudioEffectMode](capi-native-audiostream-base-h.md#oh_audiostream_audioeffectmode) effectMode | Audio effect mode that will be set for the stream |
 
 **Returns**:
@@ -865,8 +865,8 @@ Get the privacy of this stream.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)* renderer | Renderer generated by OH_AudioStreamBuilder_GenerateRenderer() |
-| [OH_AudioStream_PrivacyType](capi-native-audiostream-base-h.md#oh_audiostream_privacytype)* privacy | Pointer to a variable which receives the results. |
+| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)\* renderer | Renderer generated by OH_AudioStreamBuilder_GenerateRenderer() |
+| [OH_AudioStream_PrivacyType](capi-native-audiostream-base-h.md#oh_audiostream_privacytype)\* privacy | Pointer to a variable which receives the results. |
 
 **Returns**:
 
@@ -894,7 +894,7 @@ Set silent and mix with other streams for this stream.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)* renderer | Renderer generated by OH_AudioStreamBuilder_GenerateRenderer() |
+| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)\* renderer | Renderer generated by OH_AudioStreamBuilder_GenerateRenderer() |
 | bool on | The silent and mix with other streams mode. true: set the silent mode and mix with other streams. false: unset the silent mode, current stream will trigger the audio focus internally. |
 
 **Returns**:
@@ -923,8 +923,8 @@ Query silent and mix with other streams status for this stream.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)* renderer | Renderer generated by OH_AudioStreamBuilder_GenerateRenderer() |
-| bool* on | Pointer to the silent and mix with other streams status. |
+| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)\* renderer | Renderer generated by OH_AudioStreamBuilder_GenerateRenderer() |
+| bool\* on | Pointer to the silent and mix with other streams status. |
 
 **Returns**:
 
@@ -952,7 +952,7 @@ Temporarily changes the current audio device This function applys on audiorender
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)* renderer | Renderer generated by OH_AudioStreamBuilder_GenerateRenderer() |
+| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)\* renderer | Renderer generated by OH_AudioStreamBuilder_GenerateRenderer() |
 | [OH_AudioDevice_Type](capi-native-audio-device-base-h.md#oh_audiodevice_type) deviceType | The target device. The available deviceTypes are: EARPIECE: Built-in earpiece SPEAKER: Built-in speaker DEFAULT: System default output device |
 
 **Returns**:
@@ -981,9 +981,9 @@ Query the timestamp at which a particular frame was presented in clock monotonic
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)* renderer | Reference created by OH_AudioStreamBuilder_GenerateRenderer() |
-| int64_t* framePosition | Pointer to a variable to receive the position |
-| int64_t* timestamp | Pointer to a variable to receive the timestamp |
+| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)\* renderer | Reference created by OH_AudioStreamBuilder_GenerateRenderer() |
+| int64_t\* framePosition | Pointer to a variable to receive the position |
+| int64_t\* timestamp | Pointer to a variable to receive the timestamp |
 
 **Returns**:
 
@@ -1011,8 +1011,8 @@ Called when an interrupt event occurs in an AudioRenderer instance. This functio
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)* renderer | Pointer to the AudioRenderer instance that triggers the callback. |
-| void* userData | Pointer to the user data passed when setting the callback via OH_AudioStreamBuilder_SetRendererInterruptCallback. |
+| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)\* renderer | Pointer to the AudioRenderer instance that triggers the callback. |
+| void\* userData | Pointer to the user data passed when setting the callback via OH_AudioStreamBuilder_SetRendererInterruptCallback. |
 | [OH_AudioInterrupt_ForceType](capi-native-audiostream-base-h.md#oh_audiointerrupt_forcetype) type | Type of force that causes the interrupt event. |
 | [OH_AudioInterrupt_Hint](capi-native-audiostream-base-h.md#oh_audiointerrupt_hint) hint | Hint provided along with the interrupt event. |
 
@@ -1041,8 +1041,8 @@ Called when an error event occurs in an AudioRenderer instance. This function is
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)* renderer | Pointer to the AudioRenderer instance that triggers the callback. |
-| void* userData | Pointer to the user data passed when setting the callback via OH_AudioStreamBuilder_SetRendererErrorCallback. |
+| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)\* renderer | Pointer to the AudioRenderer instance that triggers the callback. |
+| void\* userData | Pointer to the user data passed when setting the callback via OH_AudioStreamBuilder_SetRendererErrorCallback. |
 | [OH_AudioStream_Result](capi-native-audiostream-base-h.md#oh_audiostream_result) error | Specific error information. |
 
 **Reference**:
@@ -1070,8 +1070,8 @@ Gets audio renderer running status, check if it works in fast status.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)* renderer | Reference created by OH_AudioStreamBuilder_GenerateRenderer. |
-| [OH_AudioStream_FastStatus](capi-native-audiostream-base-h.md#oh_audiostream_faststatus)* status | Pointer to a variable to receive the status. |
+| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)\* renderer | Reference created by OH_AudioStreamBuilder_GenerateRenderer. |
+| [OH_AudioStream_FastStatus](capi-native-audiostream-base-h.md#oh_audiostream_faststatus)\* status | Pointer to a variable to receive the status. |
 
 **Returns**:
 
@@ -1099,8 +1099,8 @@ Callback function of fast status change event for audio renderer.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)* renderer | Pointer to an audio renderer instance for which this callback occurs. |
-| void* userData | Userdata which is passed by register. |
+| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)\* renderer | Pointer to an audio renderer instance for which this callback occurs. |
+| void\* userData | Userdata which is passed by register. |
 | [OH_AudioStream_FastStatus](capi-native-audiostream-base-h.md#oh_audiostream_faststatus) status | Current fast status. |
 
 ### OH_AudioRenderer_SetLoudnessGain()
@@ -1123,7 +1123,7 @@ Sets the loudness gain of current renderer. The default loudness gain is 0.0dB. 
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)* renderer | AudioRender created by OH_AudioStreamBuilder_GenerateRenderer() |
+| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)\* renderer | AudioRender created by OH_AudioStreamBuilder_GenerateRenderer() |
 | float loudnessGain | Loudness gain to set which changes from -90.0 to 24.0, expressing in dB. |
 
 **Returns**:
@@ -1152,8 +1152,8 @@ Get the loudness gain of current renderer.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)* renderer | AudioRender created by OH_AudioStreamBuilder_GenerateRenderer() |
-| float* loudnessGain | Pointer to a variable to receive the loudness gain, unit is dB. |
+| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)\* renderer | AudioRender created by OH_AudioStreamBuilder_GenerateRenderer() |
+| float\* loudnessGain | Pointer to a variable to receive the loudness gain, unit is dB. |
 
 **Returns**:
 
@@ -1181,9 +1181,9 @@ Callback function of write data on Render.<br> Different with OH_AudioRenderer_O
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)* renderer | AudioRenderer where this callback occurs. |
-| void* userData | User data which is passed by user. |
-| void* audioData | Audio data pointer, where user should fill in audio data. |
+| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)\* renderer | AudioRenderer where this callback occurs. |
+| void\* userData | User data which is passed by user. |
+| void\* audioData | Audio data pointer, where user should fill in audio data. |
 | int32_t audioDataSize | Size of audio data that user should fill in, unit is byte. |
 
 **Returns**:
@@ -1217,9 +1217,9 @@ Gets the estimated audio latency in milliseconds for current audio route. For wi
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)* renderer | AudioRenderer created by OH_AudioStreamBuilder_GenerateRenderer(). |
+| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)\* renderer | AudioRenderer created by OH_AudioStreamBuilder_GenerateRenderer(). |
 | [OH_AudioStream_LatencyType](capi-native-audiostream-base-h.md#oh_audiostream_latencytype) type | Type of audio latency to get. |
-| int32_t* latencyMs | Pointer to a variable to receive the latency in milliseconds. |
+| int32_t\* latencyMs | Pointer to a variable to receive the latency in milliseconds. |
 
 **Returns**:
 
@@ -1247,8 +1247,8 @@ Configure audio session strategy and behavior parameters to adjust the focus pre
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)* renderer | AudioRenderer created by OH_AudioStreamBuilder_GenerateRenderer(). |
-| [const OH_AudioSession_Strategy](capi-ohaudio-oh-audiosession-strategy.md)* strategy | pointer to [OH_AudioSession_Strategy](capi-ohaudio-oh-audiosession-strategy.md) which is used to set the audio session strategy. |
+| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)\* renderer | AudioRenderer created by OH_AudioStreamBuilder_GenerateRenderer(). |
+| [const OH_AudioSession_Strategy](capi-ohaudio-oh-audiosession-strategy.md)\* strategy | pointer to [OH_AudioSession_Strategy](capi-ohaudio-oh-audiosession-strategy.md) which is used to set the audio session strategy. |
 | uint32_t behavior | Audio session behavior flag, which can be a single flag or a bitwise OR combination of multiple flags [OH_AudioSession_BehaviorFlags](capi-native-audio-session-base-h.md#oh_audiosession_behaviorflags). |
 
 **Returns**:
@@ -1277,7 +1277,7 @@ Enters or exits the audio standby state.The standby state is used when there is 
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)* renderer | [in] Point to the audio renderer created by [OH_AudioStreamBuilder_GenerateRenderer](capi-native-audiostreambuilder-h.md#oh_audiostreambuilder_generaterenderer). |
+| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)\* renderer | [in] Point to the audio renderer created by [OH_AudioStreamBuilder_GenerateRenderer](capi-native-audiostreambuilder-h.md#oh_audiostreambuilder_generaterenderer). |
 | bool on | [in] Enter or exit the waiting state. The options are as follows: true: enter; false: exit. |
 
 **Returns**:

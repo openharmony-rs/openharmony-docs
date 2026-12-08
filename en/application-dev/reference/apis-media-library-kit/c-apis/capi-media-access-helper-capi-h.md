@@ -18,7 +18,7 @@ The file declares the APIs for album management.
 
 | Name | Description |
 | -- | -- |
-| [MediaLibrary_ErrorCode OH_MediaAccessHelper_ApplyChanges(OH_MediaAssetChangeRequest* changeRequest)](#oh_mediaaccesshelper_applychanges) | Applies changes to an asset or album. |
+| [MediaLibrary_ErrorCode OH_MediaAccessHelper_ApplyChanges(OH_MediaAssetChangeRequest\* changeRequest)](#oh_mediaaccesshelper_applychanges) | Applies changes to an asset or album. |
 
 ## Function description
 
@@ -44,7 +44,7 @@ Applies changes to an asset or album.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_MediaAssetChangeRequest](capi-mediaassetmanager-oh-mediaassetchangerequest.md)* changeRequest | Change request. |
+| [OH_MediaAssetChangeRequest](capi-mediaassetmanager-oh-mediaassetchangerequest.md)\* changeRequest | Change request. |
 
 **Returns**:
 

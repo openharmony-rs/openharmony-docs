@@ -20,10 +20,10 @@ Declares interfaces for shared memory and named semaphores in group-specific dir
 
 | Name | Description |
 | -- | -- |
-| [sem_t *group_sem_open(const char *name, int flags, gid_t gid, ...)](#group_sem_open) | Creates or opens a named semaphore in the directory selected by gid.<br> When O_CREAT is specified, the variadic arguments must be a mode_t mode followed by an unsigned int value. These creation attributes are ignored when opening an existing semaphore. This function is a POSIX handle-returning function, not a status-code function: the return value is a semaphore handle, and SEM_FAILED is the sentinel failure value. It uses the common errno error model; the return type matches the POSIX sem_open declaration. |
-| [int group_sem_unlink(const char *name, gid_t gid)](#group_sem_unlink) | Removes the name of a group-scoped semaphore.<br> This function is a POSIX status-style function and uses the common errno error model: the return type matches the POSIX sem_unlink declaration, success is 0, and failure is -1 with errno set. No dedicated module error-code enum or module-specific error codes are defined. |
-| [int group_shm_open(const char *name, int flag, mode_t mode, gid_t gid)](#group_shm_open) | Creates or opens a shared memory object in the directory selected by gid.<br> This function is a POSIX handle-returning function, not a status-code function: the nonnegative return value is a file descriptor and -1 is the sentinel failure value. It uses the common errno error model; the return type matches the POSIX shm_open declaration. |
-| [int group_shm_unlink(const char *name, gid_t gid)](#group_shm_unlink) | Removes the name of a group-scoped shared memory object.<br> This function is a POSIX status-style function and uses the common errno error model: the return type matches the POSIX shm_unlink declaration, success is 0, and failure is -1 with errno set. No dedicated module error-code enum or module-specific error codes are defined. |
+| [sem_t \*group_sem_open(const char \*name, int flags, gid_t gid, ...)](#group_sem_open) | Creates or opens a named semaphore in the directory selected by gid.<br> When O_CREAT is specified, the variadic arguments must be a mode_t mode followed by an unsigned int value. These creation attributes are ignored when opening an existing semaphore. This function is a POSIX handle-returning function, not a status-code function: the return value is a semaphore handle, and SEM_FAILED is the sentinel failure value. It uses the common errno error model; the return type matches the POSIX sem_open declaration. |
+| [int group_sem_unlink(const char \*name, gid_t gid)](#group_sem_unlink) | Removes the name of a group-scoped semaphore.<br> This function is a POSIX status-style function and uses the common errno error model: the return type matches the POSIX sem_unlink declaration, success is 0, and failure is -1 with errno set. No dedicated module error-code enum or module-specific error codes are defined. |
+| [int group_shm_open(const char \*name, int flag, mode_t mode, gid_t gid)](#group_shm_open) | Creates or opens a shared memory object in the directory selected by gid.<br> This function is a POSIX handle-returning function, not a status-code function: the nonnegative return value is a file descriptor and -1 is the sentinel failure value. It uses the common errno error model; the return type matches the POSIX shm_open declaration. |
+| [int group_shm_unlink(const char \*name, gid_t gid)](#group_shm_unlink) | Removes the name of a group-scoped shared memory object.<br> This function is a POSIX status-style function and uses the common errno error model: the return type matches the POSIX shm_unlink declaration, success is 0, and failure is -1 with errno set. No dedicated module error-code enum or module-specific error codes are defined. |
 
 ## Function description
 
@@ -47,7 +47,7 @@ Creates or opens a named semaphore in the directory selected by gid.<br> When O_
 
 | Parameter | Description |
 | -- | -- |
-| const char *name | [in] Name of the semaphore. Cannot be NULL. Must be a NUL-terminated string of 1 to NAME_MAX (255) bytes after leading slashes are removed; must not contain '/', and must not be '.' or '..'. The string is not modified and remains owned by the caller. |
+| const char \*name | [in] Name of the semaphore. Cannot be NULL. Must be a NUL-terminated string of 1 to NAME_MAX (255) bytes after leading slashes are removed; must not contain '/', and must not be '.' or '..'. The string is not modified and remains owned by the caller. |
 | int flags | [in] Open flags. Supports O_CREAT and O_EXCL. |
 | gid_t gid | [in] Application-supplied group identifier used to select the directory. |
 
@@ -55,7 +55,7 @@ Creates or opens a named semaphore in the directory selected by gid.<br> When O_
 
 | Type | Description |
 | -- | -- |
-| sem_t * | <ul> <li>A valid semaphore handle if the semaphore is created or opened successfully.</li> <li>SEM_FAILED if the operation fails. errno is set to a common error code such as EACCES, EEXIST, EINVAL, ENAMETOOLONG, ENOENT, ENOTDIR, EMFILE, or ENOMEM. No module-specific error codes are defined.</li> </ul> |
+| sem_t \* | <ul> <li>A valid semaphore handle if the semaphore is created or opened successfully.</li> <li>SEM_FAILED if the operation fails. errno is set to a common error code such as EACCES, EEXIST, EINVAL, ENAMETOOLONG, ENOENT, ENOTDIR, EMFILE, or ENOMEM. No module-specific error codes are defined.</li> </ul> |
 
 ### group_sem_unlink()
 
@@ -77,7 +77,7 @@ Removes the name of a group-scoped semaphore.<br> This function is a POSIX statu
 
 | Parameter | Description |
 | -- | -- |
-| const char *name | [in] Name of the semaphore. Cannot be NULL. Must be a NUL-terminated string of 1 to NAME_MAX (255) bytes after leading slashes are removed; must not contain '/', and must not be '.' or '..'. The string is not modified and remains owned by the caller. |
+| const char \*name | [in] Name of the semaphore. Cannot be NULL. Must be a NUL-terminated string of 1 to NAME_MAX (255) bytes after leading slashes are removed; must not contain '/', and must not be '.' or '..'. The string is not modified and remains owned by the caller. |
 | gid_t gid | [in] Application-supplied group identifier used to select the directory. |
 
 **Returns**:
@@ -106,7 +106,7 @@ Creates or opens a shared memory object in the directory selected by gid.<br> Th
 
 | Parameter | Description |
 | -- | -- |
-| const char *name | [in] Name of the shared memory object. Cannot be NULL. Must be a NUL-terminated string of 1 to NAME_MAX (255) bytes after leading slashes are removed; must not contain '/', and must not be '.' or '..'. The string is not modified and remains owned by the caller. |
+| const char \*name | [in] Name of the shared memory object. Cannot be NULL. Must be a NUL-terminated string of 1 to NAME_MAX (255) bytes after leading slashes are removed; must not contain '/', and must not be '.' or '..'. The string is not modified and remains owned by the caller. |
 | int flag | [in] Open flags, such as O_RDONLY, O_RDWR, O_CREAT, O_EXCL and O_TRUNC. |
 | mode_t mode | [in] Access permissions for a newly created object, subject to umask. |
 | gid_t gid | [in] Application-supplied group identifier used to select the directory. |
@@ -137,7 +137,7 @@ Removes the name of a group-scoped shared memory object.<br> This function is a 
 
 | Parameter | Description |
 | -- | -- |
-| const char *name | [in] Name of the shared memory object. Cannot be NULL. Must be a NUL-terminated string of 1 to NAME_MAX (255) bytes after leading slashes are removed; must not contain '/', and must not be '.' or '..'. The string is not modified and remains owned by the caller. |
+| const char \*name | [in] Name of the shared memory object. Cannot be NULL. Must be a NUL-terminated string of 1 to NAME_MAX (255) bytes after leading slashes are removed; must not contain '/', and must not be '.' or '..'. The string is not modified and remains owned by the caller. |
 | gid_t gid | [in] Application-supplied group identifier used to select the directory. |
 
 **Returns**:

@@ -36,10 +36,10 @@ Defines the data structure for the C APIs of the WebSocket client module.
 
 | Name | typedef keyword | Description |
 | -- | -- | -- |
-| [typedef void (\*WebSocket_OnOpenCallback)(struct WebSocket *client, WebSocket_OpenResult openResult)](#websocket_onopencallback) | WebSocket_OnOpenCallback | Defines a callback invoked when the WebSocket client receives an open message. |
-| [typedef void (\*WebSocket_OnMessageCallback)(struct WebSocket *client, char *data, uint32_t length)](#websocket_onmessagecallback) | WebSocket_OnMessageCallback | Defines a callback invoked when the WebSocket client receives data. |
-| [typedef void (\*WebSocket_OnErrorCallback)(struct WebSocket *client, WebSocket_ErrorResult errorResult)](#websocket_onerrorcallback) | WebSocket_OnErrorCallback | Defines a callback invoked when the WebSocket client receives an error message. |
-| [typedef void (\*WebSocket_OnCloseCallback)(struct WebSocket *client, WebSocket_CloseResult closeResult)](#websocket_onclosecallback) | WebSocket_OnCloseCallback | Defines a callback invoked when the WebSocket client receives a close message. |
+| [typedef void (\*WebSocket_OnOpenCallback)(struct WebSocket \*client, WebSocket_OpenResult openResult)](#websocket_onopencallback) | WebSocket_OnOpenCallback | Defines a callback invoked when the WebSocket client receives an open message. |
+| [typedef void (\*WebSocket_OnMessageCallback)(struct WebSocket \*client, char \*data, uint32_t length)](#websocket_onmessagecallback) | WebSocket_OnMessageCallback | Defines a callback invoked when the WebSocket client receives data. |
+| [typedef void (\*WebSocket_OnErrorCallback)(struct WebSocket \*client, WebSocket_ErrorResult errorResult)](#websocket_onerrorcallback) | WebSocket_OnErrorCallback | Defines a callback invoked when the WebSocket client receives an error message. |
+| [typedef void (\*WebSocket_OnCloseCallback)(struct WebSocket \*client, WebSocket_CloseResult closeResult)](#websocket_onclosecallback) | WebSocket_OnCloseCallback | Defines a callback invoked when the WebSocket client receives a close message. |
 
 ## Enum type description
 
@@ -104,7 +104,7 @@ Defines a callback invoked when the WebSocket client receives an open message.
 
 | Parameter | Description |
 | -- | -- |
-| [struct WebSocket](capi-netstack-websocket.md) *client | Pointer to the WebSocket client. |
+| [struct WebSocket](capi-netstack-websocket.md) \*client | Pointer to the WebSocket client. |
 | [WebSocket_OpenResult](capi-netstack-websocket-openresult.md) openResult | Content of the connection establishment message received by the WebSocket client. |
 
 ### WebSocket_OnMessageCallback()
@@ -127,8 +127,8 @@ Defines a callback invoked when the WebSocket client receives data.
 
 | Parameter | Description |
 | -- | -- |
-| [struct WebSocket](capi-netstack-websocket.md) *client | WebSocket client. |
-| char *data | Data received by the WebSocket client. |
+| [struct WebSocket](capi-netstack-websocket.md) \*client | WebSocket client. |
+| char \*data | Data received by the WebSocket client. |
 | uint32_t length | Length of the data received by the WebSocket client. |
 
 ### WebSocket_OnErrorCallback()
@@ -151,7 +151,7 @@ Defines a callback invoked when the WebSocket client receives an error message.
 
 | Parameter | Description |
 | -- | -- |
-| [struct WebSocket](capi-netstack-websocket.md) *client | Pointer to the WebSocket client. |
+| [struct WebSocket](capi-netstack-websocket.md) \*client | Pointer to the WebSocket client. |
 | [WebSocket_ErrorResult](capi-netstack-websocket-errorresult.md) errorResult | Content of the connection error message received by the WebSocket client. |
 
 ### WebSocket_OnCloseCallback()
@@ -174,7 +174,7 @@ Defines a callback invoked when the WebSocket client receives a close message.
 
 | Parameter | Description |
 | -- | -- |
-| [struct WebSocket](capi-netstack-websocket.md) *client | WebSocket client. |
+| [struct WebSocket](capi-netstack-websocket.md) \*client | WebSocket client. |
 | [WebSocket_CloseResult](capi-netstack-websocket-closeresult.md) closeResult | Content of the close message received by the WebSocket client. |
 
 

@@ -12,9 +12,9 @@
 
 | Name | Description |
 | -- | -- |
-| void *reserved0 | <!--Device-void *reserved0--><!--Device-void *reserved0-End--> |
-| void *reserved1 | <!--Device-void *reserved1--><!--Device-void *reserved1-End--> |
-| void *reserved2 | <!--Device-void *reserved2--><!--Device-void *reserved2-End--> |
-| void *reserved3 | <!--Device-void *reserved3--><!--Device-void *reserved3-End--> |
+| void \*reserved0 | <!--Device-void *reserved0--><!--Device-void *reserved0-End--> |
+| void \*reserved1 | <!--Device-void *reserved1--><!--Device-void *reserved1-End--> |
+| void \*reserved2 | <!--Device-void *reserved2--><!--Device-void *reserved2-End--> |
+| void \*reserved3 | <!--Device-void *reserved3--><!--Device-void *reserved3-End--> |
 
 

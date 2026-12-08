@@ -33,15 +33,15 @@ Defines the asymmetric cipher interfaces.
 
 | Name | Description |
 | -- | -- |
-| [OH_Crypto_ErrCode OH_CryptoAsymCipher_Create(const char *algoName, OH_CryptoAsymCipher **ctx)](#oh_cryptoasymcipher_create) | Creates an asymmetric cipher context based on the given algorithm name. |
-| [OH_Crypto_ErrCode OH_CryptoAsymCipher_Init(OH_CryptoAsymCipher *ctx, Crypto_CipherMode mode, OH_CryptoKeyPair *key)](#oh_cryptoasymcipher_init) | Initializes the asymmetric cipher context with the given cipher mode and key. |
-| [OH_Crypto_ErrCode OH_CryptoAsymCipher_Final(OH_CryptoAsymCipher *ctx, const Crypto_DataBlob *in, Crypto_DataBlob *out)](#oh_cryptoasymcipher_final) | Finishes the cipher operation. |
-| [void OH_CryptoAsymCipher_Destroy(OH_CryptoAsymCipher *ctx)](#oh_cryptoasymcipher_destroy) | Destroys the asymmetric cipher context. |
-| [OH_Crypto_ErrCode OH_CryptoSm2CiphertextSpec_Create(Crypto_DataBlob *sm2Ciphertext, OH_CryptoSm2CiphertextSpec **spec)](#oh_cryptosm2ciphertextspec_create) | Creates an SM2 ciphertext specification. |
-| [OH_Crypto_ErrCode OH_CryptoSm2CiphertextSpec_GetItem(OH_CryptoSm2CiphertextSpec *spec, CryptoSm2CiphertextSpec_item item, Crypto_DataBlob *out)](#oh_cryptosm2ciphertextspec_getitem) | Obtains the specified item of the SM2 ciphertext. |
-| [OH_Crypto_ErrCode OH_CryptoSm2CiphertextSpec_SetItem(OH_CryptoSm2CiphertextSpec *spec, CryptoSm2CiphertextSpec_item item, Crypto_DataBlob *in)](#oh_cryptosm2ciphertextspec_setitem) | Sets the specified item of the SM2 ciphertext specification. |
-| [OH_Crypto_ErrCode OH_CryptoSm2CiphertextSpec_Encode(OH_CryptoSm2CiphertextSpec *spec, Crypto_DataBlob *out)](#oh_cryptosm2ciphertextspec_encode) | Encodes the SM2 ciphertext specification to DER format ciphertext. |
-| [void OH_CryptoSm2CiphertextSpec_Destroy(OH_CryptoSm2CiphertextSpec *spec)](#oh_cryptosm2ciphertextspec_destroy) | Destroys the SM2 ciphertext specification. |
+| [OH_Crypto_ErrCode OH_CryptoAsymCipher_Create(const char \*algoName, OH_CryptoAsymCipher \*\*ctx)](#oh_cryptoasymcipher_create) | Creates an asymmetric cipher context based on the given algorithm name. |
+| [OH_Crypto_ErrCode OH_CryptoAsymCipher_Init(OH_CryptoAsymCipher \*ctx, Crypto_CipherMode mode, OH_CryptoKeyPair \*key)](#oh_cryptoasymcipher_init) | Initializes the asymmetric cipher context with the given cipher mode and key. |
+| [OH_Crypto_ErrCode OH_CryptoAsymCipher_Final(OH_CryptoAsymCipher \*ctx, const Crypto_DataBlob \*in, Crypto_DataBlob \*out)](#oh_cryptoasymcipher_final) | Finishes the cipher operation. |
+| [void OH_CryptoAsymCipher_Destroy(OH_CryptoAsymCipher \*ctx)](#oh_cryptoasymcipher_destroy) | Destroys the asymmetric cipher context. |
+| [OH_Crypto_ErrCode OH_CryptoSm2CiphertextSpec_Create(Crypto_DataBlob \*sm2Ciphertext, OH_CryptoSm2CiphertextSpec \*\*spec)](#oh_cryptosm2ciphertextspec_create) | Creates an SM2 ciphertext specification. |
+| [OH_Crypto_ErrCode OH_CryptoSm2CiphertextSpec_GetItem(OH_CryptoSm2CiphertextSpec \*spec, CryptoSm2CiphertextSpec_item item, Crypto_DataBlob \*out)](#oh_cryptosm2ciphertextspec_getitem) | Obtains the specified item of the SM2 ciphertext. |
+| [OH_Crypto_ErrCode OH_CryptoSm2CiphertextSpec_SetItem(OH_CryptoSm2CiphertextSpec \*spec, CryptoSm2CiphertextSpec_item item, Crypto_DataBlob \*in)](#oh_cryptosm2ciphertextspec_setitem) | Sets the specified item of the SM2 ciphertext specification. |
+| [OH_Crypto_ErrCode OH_CryptoSm2CiphertextSpec_Encode(OH_CryptoSm2CiphertextSpec \*spec, Crypto_DataBlob \*out)](#oh_cryptosm2ciphertextspec_encode) | Encodes the SM2 ciphertext specification to DER format ciphertext. |
+| [void OH_CryptoSm2CiphertextSpec_Destroy(OH_CryptoSm2CiphertextSpec \*spec)](#oh_cryptosm2ciphertextspec_destroy) | Destroys the SM2 ciphertext specification. |
 
 ## Enum type description
 
@@ -93,8 +93,8 @@ Creates an asymmetric cipher context based on the given algorithm name.
 
 | Parameter | Description |
 | -- | -- |
-| const char *algoName | [in] Asymmetric cipher algorithm name. Cannot be NULL. Values: - RSA algorithm PKCS1 padding mode: "RSA\|PKCS1". - RSA algorithm OAEP padding mode: Format "RSA\|PKCS1_OAEP\|Digest\|MGF1Digest", e.g. "RSA\|PKCS1_OAEP\|SHA256\|MGF1_SHA256". Digest supports "MD5", "SHA1", "SHA224", "SHA256", "SHA384", "SHA512". MGF1 digest supports "MGF1_SHA1", "MGF1_SHA224", "MGF1_SHA256", "MGF1_SHA384", "MGF1_SHA512". - RSA algorithm NoPadding padding mode: "RSA\|NoPadding". - SM2 algorithm: Format "SM2\|Digest", e.g. "SM2\|SM3". Digest supports "MD5", "SHA1", "SHA224", "SHA256", "SHA384", "SHA512", "SM3". |
-| [OH_CryptoAsymCipher](capi-cryptoasymcipherapi-oh-cryptoasymcipher.md) **ctx | [out] Pointer to the asymmetric cipher context pointer. ctx cannot be NULL, *ctx must be NULL. |
+| const char \*algoName | [in] Asymmetric cipher algorithm name. Cannot be NULL. Values: - RSA algorithm PKCS1 padding mode: "RSA\|PKCS1". - RSA algorithm OAEP padding mode: Format "RSA\|PKCS1_OAEP\|Digest\|MGF1Digest", e.g. "RSA\|PKCS1_OAEP\|SHA256\|MGF1_SHA256". Digest supports "MD5", "SHA1", "SHA224", "SHA256", "SHA384", "SHA512". MGF1 digest supports "MGF1_SHA1", "MGF1_SHA224", "MGF1_SHA256", "MGF1_SHA384", "MGF1_SHA512". - RSA algorithm NoPadding padding mode: "RSA\|NoPadding". - SM2 algorithm: Format "SM2\|Digest", e.g. "SM2\|SM3". Digest supports "MD5", "SHA1", "SHA224", "SHA256", "SHA384", "SHA512", "SM3". |
+| [OH_CryptoAsymCipher](capi-cryptoasymcipherapi-oh-cryptoasymcipher.md) \*\*ctx | [out] Pointer to the asymmetric cipher context pointer. ctx cannot be NULL, *ctx must be NULL. |
 
 **Returns**:
 
@@ -127,9 +127,9 @@ Initializes the asymmetric cipher context with the given cipher mode and key.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_CryptoAsymCipher](capi-cryptoasymcipherapi-oh-cryptoasymcipher.md) *ctx | [in] Asymmetric cipher context. Cannot be NULL. |
+| [OH_CryptoAsymCipher](capi-cryptoasymcipherapi-oh-cryptoasymcipher.md) \*ctx | [in] Asymmetric cipher context. Cannot be NULL. |
 | [Crypto_CipherMode](capi-crypto-common-h.md#crypto_ciphermode) mode | [in] Cipher mode, encryption or decryption. |
-| [OH_CryptoKeyPair](capi-cryptoasymkeyapi-oh-cryptokeypair.md) *key | [in] Asymmetric key. Cannot be NULL. |
+| [OH_CryptoKeyPair](capi-cryptoasymkeyapi-oh-cryptokeypair.md) \*key | [in] Asymmetric key. Cannot be NULL. |
 
 **Returns**:
 
@@ -164,9 +164,9 @@ Finishes the cipher operation.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_CryptoAsymCipher](capi-cryptoasymcipherapi-oh-cryptoasymcipher.md) *ctx | [in] Asymmetric cipher context. Cannot be NULL. |
-| [const Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *in | [in] Data to be encrypted or decrypted. Cannot be NULL. |
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *out | [out] Pointer to the Crypto_DataBlob structure for storing the encrypted or decrypted result. Cannot be NULL. Initialize out to {0} before calling. Do not pre-allocate out->data. |
+| [OH_CryptoAsymCipher](capi-cryptoasymcipherapi-oh-cryptoasymcipher.md) \*ctx | [in] Asymmetric cipher context. Cannot be NULL. |
+| [const Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) \*in | [in] Data to be encrypted or decrypted. Cannot be NULL. |
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) \*out | [out] Pointer to the Crypto_DataBlob structure for storing the encrypted or decrypted result. Cannot be NULL. Initialize out to {0} before calling. Do not pre-allocate out->data. |
 
 **Returns**:
 
@@ -194,7 +194,7 @@ Destroys the asymmetric cipher context.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_CryptoAsymCipher](capi-cryptoasymcipherapi-oh-cryptoasymcipher.md) *ctx | [in] Asymmetric cipher context. |
+| [OH_CryptoAsymCipher](capi-cryptoasymcipherapi-oh-cryptoasymcipher.md) \*ctx | [in] Asymmetric cipher context. |
 
 ### OH_CryptoSm2CiphertextSpec_Create()
 
@@ -218,8 +218,8 @@ Creates an SM2 ciphertext specification.
 
 | Parameter | Description |
 | -- | -- |
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *sm2Ciphertext | [in] SM2 ciphertext in DER format. If NULL, an empty SM2 ciphertext specification is created. |
-| [OH_CryptoSm2CiphertextSpec](capi-cryptoasymcipherapi-oh-cryptosm2ciphertextspec.md) **spec | [out] Pointer to the SM2 ciphertext specification pointer. spec cannot be NULL, *spec must be NULL. |
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) \*sm2Ciphertext | [in] SM2 ciphertext in DER format. If NULL, an empty SM2 ciphertext specification is created. |
+| [OH_CryptoSm2CiphertextSpec](capi-cryptoasymcipherapi-oh-cryptosm2ciphertextspec.md) \*\*spec | [out] Pointer to the SM2 ciphertext specification pointer. spec cannot be NULL, *spec must be NULL. |
 
 **Returns**:
 
@@ -255,9 +255,9 @@ Obtains the specified item of the SM2 ciphertext.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_CryptoSm2CiphertextSpec](capi-cryptoasymcipherapi-oh-cryptosm2ciphertextspec.md) *spec | [in] SM2 ciphertext specification. Cannot be NULL. |
+| [OH_CryptoSm2CiphertextSpec](capi-cryptoasymcipherapi-oh-cryptosm2ciphertextspec.md) \*spec | [in] SM2 ciphertext specification. Cannot be NULL. |
 | [CryptoSm2CiphertextSpec_item](capi-crypto-asym-cipher-h.md#cryptosm2ciphertextspec_item) item | [in] SM2 ciphertext specification item. |
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *out | [out] Pointer to the Crypto_DataBlob structure for storing the output data. Cannot be NULL. Initialize out to {0} before calling. Do not pre-allocate out->data. |
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) \*out | [out] Pointer to the Crypto_DataBlob structure for storing the output data. Cannot be NULL. Initialize out to {0} before calling. Do not pre-allocate out->data. |
 
 **Returns**:
 
@@ -285,9 +285,9 @@ Sets the specified item of the SM2 ciphertext specification.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_CryptoSm2CiphertextSpec](capi-cryptoasymcipherapi-oh-cryptosm2ciphertextspec.md) *spec | [in] SM2 ciphertext specification. Cannot be NULL. |
+| [OH_CryptoSm2CiphertextSpec](capi-cryptoasymcipherapi-oh-cryptosm2ciphertextspec.md) \*spec | [in] SM2 ciphertext specification. Cannot be NULL. |
 | [CryptoSm2CiphertextSpec_item](capi-crypto-asym-cipher-h.md#cryptosm2ciphertextspec_item) item | [in] SM2 ciphertext specification item. |
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *in | [in] Input data. Cannot be NULL. This function performs a deep copy of the input data. The caller can release in immediately after the function returns. |
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) \*in | [in] Input data. Cannot be NULL. This function performs a deep copy of the input data. The caller can release in immediately after the function returns. |
 
 **Returns**:
 
@@ -322,8 +322,8 @@ Encodes the SM2 ciphertext specification to DER format ciphertext.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_CryptoSm2CiphertextSpec](capi-cryptoasymcipherapi-oh-cryptosm2ciphertextspec.md) *spec | [in] SM2 ciphertext specification. Cannot be NULL. |
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *out | [out] Pointer to the Crypto_DataBlob structure for storing the encoded data. Cannot be NULL. Initialize out to {0} before calling. Do not pre-allocate out->data. |
+| [OH_CryptoSm2CiphertextSpec](capi-cryptoasymcipherapi-oh-cryptosm2ciphertextspec.md) \*spec | [in] SM2 ciphertext specification. Cannot be NULL. |
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) \*out | [out] Pointer to the Crypto_DataBlob structure for storing the encoded data. Cannot be NULL. Initialize out to {0} before calling. Do not pre-allocate out->data. |
 
 **Returns**:
 
@@ -351,6 +351,6 @@ Destroys the SM2 ciphertext specification.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_CryptoSm2CiphertextSpec](capi-cryptoasymcipherapi-oh-cryptosm2ciphertextspec.md) *spec | [in] SM2 ciphertext specification. |
+| [OH_CryptoSm2CiphertextSpec](capi-cryptoasymcipherapi-oh-cryptosm2ciphertextspec.md) \*spec | [in] SM2 ciphertext specification. |
 
 

@@ -33,12 +33,12 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| [ArkUI_GridLayoutOptions* OH_ArkUI_GridLayoutOptions_Create()](#oh_arkui_gridlayoutoptions_create) | 创建Grid布局选项。使用完毕后调用OH_ArkUI_GridLayoutOptions_Dispose销毁。 |
-| [void OH_ArkUI_GridLayoutOptions_Dispose(ArkUI_GridLayoutOptions* option)](#oh_arkui_gridlayoutoptions_dispose) | 销毁Grid布局选项并释放资源。 |
-| [int32_t OH_ArkUI_GridLayoutOptions_SetIrregularIndexes(ArkUI_GridLayoutOptions* option, uint32_t* irregularIndexes, int32_t size)](#oh_arkui_gridlayoutoptions_setirregularindexes) | 设置Grid中不规则GridItem的索引数组。 |
-| [int32_t OH_ArkUI_GridLayoutOptions_GetIrregularIndexes(ArkUI_GridLayoutOptions* option, uint32_t* irregularIndexes, int32_t* size)](#oh_arkui_gridlayoutoptions_getirregularindexes) | 获取Grid中不规则GridItem的索引数组。当不设置OH_ArkUI_GridLayoutOptions_RegisterGetIrregularSizeByIndexCallback时， irregularIndexes中GridItem的默认大小为垂直滚动Grid的一整行或水平滚动Grid的一整列。 |
-| [void OH_ArkUI_GridLayoutOptions_RegisterGetIrregularSizeByIndexCallback(ArkUI_GridLayoutOptions* option, void* userData, ArkUI_GridItemSize (\*callback)(int32_t itemIndex, void* userData))](#oh_arkui_gridlayoutoptions_registergetirregularsizebyindexcallback) | Grid布局选项通过GridItem索引获取指定Item占用的行列数。 |
-| [void OH_ArkUI_GridLayoutOptions_RegisterGetRectByIndexCallback(ArkUI_GridLayoutOptions* option, void* userData, ArkUI_GridItemRect (\*callback)(int32_t itemIndex, void* userData))](#oh_arkui_gridlayoutoptions_registergetrectbyindexcallback) | Grid布局选项通过GridItem索引获取指定Item的起始行列和占用的行列数。 |
+| [ArkUI_GridLayoutOptions\* OH_ArkUI_GridLayoutOptions_Create()](#oh_arkui_gridlayoutoptions_create) | 创建Grid布局选项。使用完毕后调用OH_ArkUI_GridLayoutOptions_Dispose销毁。 |
+| [void OH_ArkUI_GridLayoutOptions_Dispose(ArkUI_GridLayoutOptions\* option)](#oh_arkui_gridlayoutoptions_dispose) | 销毁Grid布局选项并释放资源。 |
+| [int32_t OH_ArkUI_GridLayoutOptions_SetIrregularIndexes(ArkUI_GridLayoutOptions\* option, uint32_t\* irregularIndexes, int32_t size)](#oh_arkui_gridlayoutoptions_setirregularindexes) | 设置Grid中不规则GridItem的索引数组。 |
+| [int32_t OH_ArkUI_GridLayoutOptions_GetIrregularIndexes(ArkUI_GridLayoutOptions\* option, uint32_t\* irregularIndexes, int32_t\* size)](#oh_arkui_gridlayoutoptions_getirregularindexes) | 获取Grid中不规则GridItem的索引数组。当不设置OH_ArkUI_GridLayoutOptions_RegisterGetIrregularSizeByIndexCallback时， irregularIndexes中GridItem的默认大小为垂直滚动Grid的一整行或水平滚动Grid的一整列。 |
+| [void OH_ArkUI_GridLayoutOptions_RegisterGetIrregularSizeByIndexCallback(ArkUI_GridLayoutOptions\* option, void\* userData, ArkUI_GridItemSize (\*callback)(int32_t itemIndex, void\* userData))](#oh_arkui_gridlayoutoptions_registergetirregularsizebyindexcallback) | Grid布局选项通过GridItem索引获取指定Item占用的行列数。 |
+| [void OH_ArkUI_GridLayoutOptions_RegisterGetRectByIndexCallback(ArkUI_GridLayoutOptions\* option, void\* userData, ArkUI_GridItemRect (\*callback)(int32_t itemIndex, void\* userData))](#oh_arkui_gridlayoutoptions_registergetrectbyindexcallback) | Grid布局选项通过GridItem索引获取指定Item的起始行列和占用的行列数。 |
 
 ## 枚举类型说明
 
@@ -107,7 +107,7 @@ ArkUI_GridLayoutOptions* OH_ArkUI_GridLayoutOptions_Create()
 
 | 类型 | 说明 |
 | -- | -- |
-| [ArkUI_GridLayoutOptions*](capi-arkui-nativemodule-arkui-gridlayoutoptions.md) | 创建的Grid布局选项。 |
+| [ArkUI_GridLayoutOptions\*](capi-arkui-nativemodule-arkui-gridlayoutoptions.md) | 创建的Grid布局选项。 |
 
 ### OH_ArkUI_GridLayoutOptions_Dispose()
 
@@ -129,7 +129,7 @@ void OH_ArkUI_GridLayoutOptions_Dispose(ArkUI_GridLayoutOptions* option)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_GridLayoutOptions](capi-arkui-nativemodule-arkui-gridlayoutoptions.md)* option | 待销毁的Grid布局选项。 |
+| [ArkUI_GridLayoutOptions](capi-arkui-nativemodule-arkui-gridlayoutoptions.md)\* option | 待销毁的Grid布局选项。 |
 
 ### OH_ArkUI_GridLayoutOptions_SetIrregularIndexes()
 
@@ -151,8 +151,8 @@ int32_t OH_ArkUI_GridLayoutOptions_SetIrregularIndexes(ArkUI_GridLayoutOptions* 
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_GridLayoutOptions](capi-arkui-nativemodule-arkui-gridlayoutoptions.md)* option | 待设置的Grid布局选项。 |
-| uint32_t* irregularIndexes | 用于设置Grid布局选项的不规则GridItem索引数组。 |
+| [ArkUI_GridLayoutOptions](capi-arkui-nativemodule-arkui-gridlayoutoptions.md)\* option | 待设置的Grid布局选项。 |
+| uint32_t\* irregularIndexes | 用于设置Grid布局选项的不规则GridItem索引数组。 |
 | int32_t size | irregularIndexes数组元素个数。 |
 
 **返回值：**
@@ -181,9 +181,9 @@ int32_t OH_ArkUI_GridLayoutOptions_GetIrregularIndexes(ArkUI_GridLayoutOptions* 
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_GridLayoutOptions](capi-arkui-nativemodule-arkui-gridlayoutoptions.md)* option | 待获取的Grid布局选项。 |
-| uint32_t* irregularIndexes | 用于接收不规则GridItem索引数组的缓冲区。 |
-| int32_t* size | irregularIndexes缓冲区可容纳的元素个数。调用前传入缓冲区容量，调用成功后更新为实际写入的索引数量。 |
+| [ArkUI_GridLayoutOptions](capi-arkui-nativemodule-arkui-gridlayoutoptions.md)\* option | 待获取的Grid布局选项。 |
+| uint32_t\* irregularIndexes | 用于接收不规则GridItem索引数组的缓冲区。 |
+| int32_t\* size | irregularIndexes缓冲区可容纳的元素个数。调用前传入缓冲区容量，调用成功后更新为实际写入的索引数量。 |
 
 **返回值：**
 
@@ -211,9 +211,9 @@ Grid布局选项通过GridItem索引获取指定Item占用的行列数。
 
 | 参数项 | 描述 |
 | -- | -- |
-| rkUI_GridLayoutOptions* option | Grid布局选项。 |
-| void* userData | 用户自定义数据。 |
-| ArkUI_GridItemSize (*callback)(int32_t itemIndex | 根据index获取指定Item占用的行列数。itemIndex: GridItem索引值，取值范围来自 [OH_ArkUI_GridLayoutOptions_SetIrregularIndexes](capi-grid-h.md#oh_arkui_gridlayoutoptions_setirregularindexes). |
+| [ArkUI_GridLayoutOptions](capi-arkui-nativemodule-arkui-gridlayoutoptions.md)\* option | Grid布局选项。 |
+| void\* userData | 用户自定义数据。 |
+| ArkUI_GridItemSize (\*callback)(int32_t itemIndex, void\* userData) | 根据index获取指定Item占用的行列数。itemIndex: GridItem索引值，取值范围来自 [OH_ArkUI_GridLayoutOptions_SetIrregularIndexes](capi-grid-h.md#oh_arkui_gridlayoutoptions_setirregularindexes). |
 
 ### OH_ArkUI_GridLayoutOptions_RegisterGetRectByIndexCallback()
 
@@ -235,8 +235,8 @@ Grid布局选项通过GridItem索引获取指定Item的起始行列和占用的�
 
 | 参数项 | 描述 |
 | -- | -- |
-| rkUI_GridLayoutOptions* option | Grid布局选项。 |
-| void* userData | 用户自定义数据。 |
-| ArkUI_GridItemRect (*callback)(int32_t itemIndex | Grid布局选项通过GridItem索引获取指定Item的起始行列和占用的行列数。 |
+| [ArkUI_GridLayoutOptions](capi-arkui-nativemodule-arkui-gridlayoutoptions.md)\* option | Grid布局选项。 |
+| void\* userData | 用户自定义数据。 |
+| ArkUI_GridItemRect (\*callback)(int32_t itemIndex, void\* userData) | Grid布局选项通过GridItem索引获取指定Item的起始行列和占用的行列数。 |
 
 

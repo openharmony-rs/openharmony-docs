@@ -21,7 +21,7 @@
 | unsigned char rt_class | <!--Device-unsigned char rt_class--><!--Device-unsigned char rt_class-End--> |
 | short int rt_pad4[sizeof(long)/2-1] | <!--Device-short int rt_pad4[sizeof(long)/2-1]--><!--Device-short int rt_pad4[sizeof(long)/2-1]-End--> |
 | short int rt_metric | <!--Device-short int rt_metric--><!--Device-short int rt_metric-End--> |
-| char *rt_dev | <!--Device-char *rt_dev--><!--Device-char *rt_dev-End--> |
+| char \*rt_dev | <!--Device-char *rt_dev--><!--Device-char *rt_dev-End--> |
 | unsigned long int rt_mtu | <!--Device-unsigned long int rt_mtu--><!--Device-unsigned long int rt_mtu-End--> |
 | unsigned long int rt_window | <!--Device-unsigned long int rt_window--><!--Device-unsigned long int rt_window-End--> |
 | unsigned short int rt_irtt | <!--Device-unsigned short int rt_irtt--><!--Device-unsigned short int rt_irtt-End--> |

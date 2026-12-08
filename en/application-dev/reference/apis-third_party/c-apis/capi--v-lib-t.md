@@ -11,6 +11,6 @@
 | Name | Description |
 | -- | -- |
 | HMODULE handle | <!--Device-HMODULE handle--><!--Device-HMODULE handle-End--> |
-| char* errmsg | <!--Device-char* errmsg--><!--Device-char* errmsg-End--> |
+| char\* errmsg | <!--Device-char* errmsg--><!--Device-char* errmsg-End--> |
 
 

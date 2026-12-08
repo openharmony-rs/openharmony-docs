@@ -31,10 +31,10 @@ ArkWeb_ComponentAPI is an API struct provided by ArkWeb on the native side for l
 
 | Name | Description |
 | -- | -- |
-| [void (\*onControllerAttached)(const char* webTag, ArkWeb_OnComponentCallback callback, void* userData)](#oncontrollerattached) | Registers a callback listener for the Controller attached event. Note: This callback must be called in the UI thread. Before calling, it is recommended to use the ARKWEB_MEMBER_MISSING macro to check whether the function pointer exists. |
-| [void (\*onPageBegin)(const char* webTag, ArkWeb_OnComponentCallback callback, void* userData)](#onpagebegin) | This callback is triggered when the web page starts loading. It is triggered only for the main frame, not for iframe or frameset content loading. This callback must be called in the UI thread. Before calling, it is recommended to use the ARKWEB_MEMBER_MISSING macro to check whether the function pointer exists. |
-| [void (\*onPageEnd)(const char* webTag, ArkWeb_OnComponentCallback callback, void* userData)](#onpageend) | This callback is triggered when the web page finishes loading. It is triggered only for the main frame, not for iframe or frameset content loading. This callback must be called in the UI thread. Before calling, it is recommended to use the ARKWEB_MEMBER_MISSING macro to check whether the function pointer exists. |
-| [void (\*onDestroy)(const char* webTag, ArkWeb_OnComponentCallback callback, void* userData)](#ondestroy) | Triggered when this **Web** component is destroyed. |
+| [void (\*onControllerAttached)(const char\* webTag, ArkWeb_OnComponentCallback callback, void\* userData)](#oncontrollerattached) | Registers a callback listener for the Controller attached event. Note: This callback must be called in the UI thread. Before calling, it is recommended to use the ARKWEB_MEMBER_MISSING macro to check whether the function pointer exists. |
+| [void (\*onPageBegin)(const char\* webTag, ArkWeb_OnComponentCallback callback, void\* userData)](#onpagebegin) | This callback is triggered when the web page starts loading. It is triggered only for the main frame, not for iframe or frameset content loading. This callback must be called in the UI thread. Before calling, it is recommended to use the ARKWEB_MEMBER_MISSING macro to check whether the function pointer exists. |
+| [void (\*onPageEnd)(const char\* webTag, ArkWeb_OnComponentCallback callback, void\* userData)](#onpageend) | This callback is triggered when the web page finishes loading. It is triggered only for the main frame, not for iframe or frameset content loading. This callback must be called in the UI thread. Before calling, it is recommended to use the ARKWEB_MEMBER_MISSING macro to check whether the function pointer exists. |
+| [void (\*onDestroy)(const char\* webTag, ArkWeb_OnComponentCallback callback, void\* userData)](#ondestroy) | Triggered when this **Web** component is destroyed. |
 
 ## Member function description
 
@@ -54,9 +54,9 @@ Registers a callback listener for the Controller attached event. Note: This call
 
 | Parameter | Description |
 | -- | -- |
-| const char* webTag | [in] Name of the **Web** component. |
-|  [ArkWeb_OnComponentCallback](capi-arkweb-type-h.md#arkweb_oncomponentcallback) callback | [in] Callback of **onControllerAttached**. |
-|  void* userData | [in] User-defined data. |
+| const char\* webTag | [in] Name of the **Web** component. |
+| [ArkWeb_OnComponentCallback](capi-arkweb-type-h.md#arkweb_oncomponentcallback) callback | [in] Callback of **onControllerAttached**. |
+| void\* userData | [in] User-defined data. |
 
 ### onPageBegin()
 
@@ -74,9 +74,9 @@ This callback is triggered when the web page starts loading. It is triggered onl
 
 | Parameter | Description |
 | -- | -- |
-| const char* webTag | [in] Name of the **Web** component. |
-|  [ArkWeb_OnComponentCallback](capi-arkweb-type-h.md#arkweb_oncomponentcallback) callback | [in] Callback invoked when the web page starts loading, used to handle the business logic at the beginning of the page load. |
-|  void* userData | [in] Pointer to the user-defined data. This data is passed to the callback when the callback is triggered, and can be used to save context information or state data. |
+| const char\* webTag | [in] Name of the **Web** component. |
+| [ArkWeb_OnComponentCallback](capi-arkweb-type-h.md#arkweb_oncomponentcallback) callback | [in] Callback invoked when the web page starts loading, used to handle the business logic at the beginning of the page load. |
+| void\* userData | [in] Pointer to the user-defined data. This data is passed to the callback when the callback is triggered, and can be used to save context information or state data. |
 
 ### onPageEnd()
 
@@ -94,9 +94,9 @@ This callback is triggered when the web page finishes loading. It is triggered o
 
 | Parameter | Description |
 | -- | -- |
-| const char* webTag | [in] Name of the **Web** component. |
-|  [ArkWeb_OnComponentCallback](capi-arkweb-type-h.md#arkweb_oncomponentcallback) callback | [in] Callback triggered when page load completes, used to handle business logic after page load completes. |
-|  void* userData | [in] User-defined data pointer. This data is passed to the callback function when the callback is triggered, and can be used to save context information or state data. |
+| const char\* webTag | [in] Name of the **Web** component. |
+| [ArkWeb_OnComponentCallback](capi-arkweb-type-h.md#arkweb_oncomponentcallback) callback | [in] Callback triggered when page load completes, used to handle business logic after page load completes. |
+| void\* userData | [in] User-defined data pointer. This data is passed to the callback function when the callback is triggered, and can be used to save context information or state data. |
 
 ### onDestroy()
 
@@ -114,8 +114,8 @@ Triggered when this **Web** component is destroyed.
 
 | Parameter | Description |
 | -- | -- |
-| const char* webTag | [in] Name of the **Web** component. |
-|  [ArkWeb_OnComponentCallback](capi-arkweb-type-h.md#arkweb_oncomponentcallback) callback | [in] Callback of **onDestroy**. |
-|  void* userData | [in] Pointer to the user-defined data. |
+| const char\* webTag | [in] Name of the **Web** component. |
+| [ArkWeb_OnComponentCallback](capi-arkweb-type-h.md#arkweb_oncomponentcallback) callback | [in] Callback of **onDestroy**. |
+| void\* userData | [in] Pointer to the user-defined data. |
 
 

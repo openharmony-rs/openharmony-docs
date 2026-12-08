@@ -26,13 +26,13 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| [OH_InputMethod_PreviewTextStyle *OH_InputMethod_PreviewTextStyle_Create(void)](#oh_inputmethod_previewtextstyle_create) | 创建一个新的[OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md)实例。默认下划线样式为 [OH_INPUTMETHOD_UNDERLINE_STYLE_NONE](capi-inputmethod-types-capi-h.md#oh_inputmethod_underlinestyle)，默认下划线颜色为0，hasUnderlineColor为false。 <br> <br>使用场景：当需要构造预上屏文本样式对象时调用此函数。 <br> <br>生命周期管理：返回的对象必须通过[OH_InputMethod_PreviewTextStyle_Destroy](#oh_inputmethod_previewtextstyle_destroy) 销毁，Create与Destroy必须配对使用。未销毁会导致内存泄漏。 |
-| [void OH_InputMethod_PreviewTextStyle_Destroy(OH_InputMethod_PreviewTextStyle *style)](#oh_inputmethod_previewtextstyle_destroy) | 销毁一个[OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md)实例。销毁后style指针不可再使用，建议将指针设置为NULL避免误用。 <br> <br>使用场景：当不再需要PreviewTextStyle实例时调用此函数释放内存。 <br> <br>生命周期管理：传入NULL时函数不做任何处理，不会导致崩溃。 |
-| [InputMethod_ErrorCode OH_InputMethod_PreviewTextStyle_SetUnderlineStyle(OH_InputMethod_PreviewTextStyle *style, OH_InputMethod_UnderlineStyle underlineStyle)](#oh_inputmethod_previewtextstyle_setunderlinestyle) | 设置预上屏文本的下划线样式。 |
-| [InputMethod_ErrorCode OH_InputMethod_PreviewTextStyle_GetUnderlineStyle(OH_InputMethod_PreviewTextStyle *style, OH_InputMethod_UnderlineStyle *underlineStyle)](#oh_inputmethod_previewtextstyle_getunderlinestyle) | 获取预上屏文本的下划线样式。 |
-| [InputMethod_ErrorCode OH_InputMethod_PreviewTextStyle_SetUnderlineColor(OH_InputMethod_PreviewTextStyle *style, uint32_t underlineColor)](#oh_inputmethod_previewtextstyle_setunderlinecolor) | 设置预上屏文本的下划线颜色。颜色格式为0xRRGGBB，透明度通道（AA）无效，将被编辑器忽略。 调用此函数后，下划线颜色将被标记为已显式指定；之后调用[OH_InputMethod_PreviewTextStyle_HasUnderlineColor](capi-inputmethod-preview-text-style-capi-h.md#oh_inputmethod_previewtextstyle_hasunderlinecolor)时，其hasUnderlineColor输出参数将为true。 |
-| [InputMethod_ErrorCode OH_InputMethod_PreviewTextStyle_GetUnderlineColor(OH_InputMethod_PreviewTextStyle *style, uint32_t *underlineColor)](#oh_inputmethod_previewtextstyle_getunderlinecolor) | 获取预上屏文本的下划线颜色。 |
-| [InputMethod_ErrorCode OH_InputMethod_PreviewTextStyle_HasUnderlineColor(OH_InputMethod_PreviewTextStyle *style, bool *hasUnderlineColor)](#oh_inputmethod_previewtextstyle_hasunderlinecolor) | 从[OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md)中获取是否设置了下划线颜色。<br> 结果由是否调用过[OH_InputMethod_PreviewTextStyle_SetUnderlineColor](capi-inputmethod-preview-text-style-capi-h.md#oh_inputmethod_previewtextstyle_setunderlinecolor)决定。若已调用过则hasUnderlineColor输出true，否则输出false。 |
+| [OH_InputMethod_PreviewTextStyle \*OH_InputMethod_PreviewTextStyle_Create(void)](#oh_inputmethod_previewtextstyle_create) | 创建一个新的[OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md)实例。默认下划线样式为 [OH_INPUTMETHOD_UNDERLINE_STYLE_NONE](capi-inputmethod-types-capi-h.md#oh_inputmethod_underlinestyle)，默认下划线颜色为0，hasUnderlineColor为false。 <br> <br>使用场景：当需要构造预上屏文本样式对象时调用此函数。 <br> <br>生命周期管理：返回的对象必须通过[OH_InputMethod_PreviewTextStyle_Destroy](#oh_inputmethod_previewtextstyle_destroy) 销毁，Create与Destroy必须配对使用。未销毁会导致内存泄漏。 |
+| [void OH_InputMethod_PreviewTextStyle_Destroy(OH_InputMethod_PreviewTextStyle \*style)](#oh_inputmethod_previewtextstyle_destroy) | 销毁一个[OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md)实例。销毁后style指针不可再使用，建议将指针设置为NULL避免误用。 <br> <br>使用场景：当不再需要PreviewTextStyle实例时调用此函数释放内存。 <br> <br>生命周期管理：传入NULL时函数不做任何处理，不会导致崩溃。 |
+| [InputMethod_ErrorCode OH_InputMethod_PreviewTextStyle_SetUnderlineStyle(OH_InputMethod_PreviewTextStyle \*style, OH_InputMethod_UnderlineStyle underlineStyle)](#oh_inputmethod_previewtextstyle_setunderlinestyle) | 设置预上屏文本的下划线样式。 |
+| [InputMethod_ErrorCode OH_InputMethod_PreviewTextStyle_GetUnderlineStyle(OH_InputMethod_PreviewTextStyle \*style, OH_InputMethod_UnderlineStyle \*underlineStyle)](#oh_inputmethod_previewtextstyle_getunderlinestyle) | 获取预上屏文本的下划线样式。 |
+| [InputMethod_ErrorCode OH_InputMethod_PreviewTextStyle_SetUnderlineColor(OH_InputMethod_PreviewTextStyle \*style, uint32_t underlineColor)](#oh_inputmethod_previewtextstyle_setunderlinecolor) | 设置预上屏文本的下划线颜色。颜色格式为0xRRGGBB，透明度通道（AA）无效，将被编辑器忽略。 调用此函数后，下划线颜色将被标记为已显式指定；之后调用[OH_InputMethod_PreviewTextStyle_HasUnderlineColor](capi-inputmethod-preview-text-style-capi-h.md#oh_inputmethod_previewtextstyle_hasunderlinecolor)时，其hasUnderlineColor输出参数将为true。 |
+| [InputMethod_ErrorCode OH_InputMethod_PreviewTextStyle_GetUnderlineColor(OH_InputMethod_PreviewTextStyle \*style, uint32_t \*underlineColor)](#oh_inputmethod_previewtextstyle_getunderlinecolor) | 获取预上屏文本的下划线颜色。 |
+| [InputMethod_ErrorCode OH_InputMethod_PreviewTextStyle_HasUnderlineColor(OH_InputMethod_PreviewTextStyle \*style, bool \*hasUnderlineColor)](#oh_inputmethod_previewtextstyle_hasunderlinecolor) | 从[OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md)中获取是否设置了下划线颜色。<br> 结果由是否调用过[OH_InputMethod_PreviewTextStyle_SetUnderlineColor](capi-inputmethod-preview-text-style-capi-h.md#oh_inputmethod_previewtextstyle_setunderlinecolor)决定。若已调用过则hasUnderlineColor输出true，否则输出false。 |
 
 ## 函数说明
 
@@ -56,7 +56,7 @@ OH_InputMethod_PreviewTextStyle *OH_InputMethod_PreviewTextStyle_Create(void)
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_InputMethod_PreviewTextStyle *](capi-inputmethod-oh-inputmethod-previewtextstyle.md) | 如果创建成功，返回一个指向新创建的[OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md)实例的指针。如果创建失败，返回NULL，可能的失败原因有内存不足。 |
+| [OH_InputMethod_PreviewTextStyle \*](capi-inputmethod-oh-inputmethod-previewtextstyle.md) | 如果创建成功，返回一个指向新创建的[OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md)实例的指针。如果创建失败，返回NULL，可能的失败原因有内存不足。 |
 
 ### OH_InputMethod_PreviewTextStyle_Destroy()
 
@@ -78,7 +78,7 @@ void OH_InputMethod_PreviewTextStyle_Destroy(OH_InputMethod_PreviewTextStyle *st
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md) *style | [in] 输入指针，表示指向即将被销毁的[OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md)实例的指针。若传入NULL，函数不做任何处理。 |
+| [OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md) \*style | [in] 输入指针，表示指向即将被销毁的[OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md)实例的指针。若传入NULL，函数不做任何处理。 |
 
 ### OH_InputMethod_PreviewTextStyle_SetUnderlineStyle()
 
@@ -100,7 +100,7 @@ InputMethod_ErrorCode OH_InputMethod_PreviewTextStyle_SetUnderlineStyle(OH_Input
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md) *style | [in] 输入指针，指向即将被设置的[OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md)实例的指针。不可为NULL。 |
+| [OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md) \*style | [in] 输入指针，指向即将被设置的[OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md)实例的指针。不可为NULL。 |
 | [OH_InputMethod_UnderlineStyle](capi-inputmethod-types-capi-h.md#oh_inputmethod_underlinestyle) underlineStyle | [in] 输入参数，下划线样式，参见[OH_InputMethod_UnderlineStyle](capi-inputmethod-types-capi-h.md#oh_inputmethod_underlinestyle)。 |
 
 **返回值：**
@@ -129,8 +129,8 @@ InputMethod_ErrorCode OH_InputMethod_PreviewTextStyle_GetUnderlineStyle(OH_Input
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md) *style | [in] 输入指针，指向被读取的[OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md)实例的指针。不可为NULL。 |
-| [OH_InputMethod_UnderlineStyle](capi-inputmethod-types-capi-h.md#oh_inputmethod_underlinestyle) *underlineStyle | [out] 输出指针，用于返回下划线样式。不可为NULL。 |
+| [OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md) \*style | [in] 输入指针，指向被读取的[OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md)实例的指针。不可为NULL。 |
+| [OH_InputMethod_UnderlineStyle](capi-inputmethod-types-capi-h.md#oh_inputmethod_underlinestyle) \*underlineStyle | [out] 输出指针，用于返回下划线样式。不可为NULL。 |
 
 **返回值：**
 
@@ -158,7 +158,7 @@ InputMethod_ErrorCode OH_InputMethod_PreviewTextStyle_SetUnderlineColor(OH_Input
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md) *style | [in] 输入指针，指向即将被设置的[OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md)实例的指针。不可为NULL。 |
+| [OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md) \*style | [in] 输入指针，指向即将被设置的[OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md)实例的指针。不可为NULL。 |
 | uint32_t underlineColor | [in] 输入参数，下划线颜色，格式为0xRRGGBB。 |
 
 **返回值：**
@@ -187,8 +187,8 @@ InputMethod_ErrorCode OH_InputMethod_PreviewTextStyle_GetUnderlineColor(OH_Input
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md) *style | [in] 输入指针，指向被读取的[OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md)实例的指针。不可为NULL。 |
-| uint32_t *underlineColor | [out] 输出指针，用于返回下划线颜色，格式为0xRRGGBB。不可为NULL。 |
+| [OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md) \*style | [in] 输入指针，指向被读取的[OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md)实例的指针。不可为NULL。 |
+| uint32_t \*underlineColor | [out] 输出指针，用于返回下划线颜色，格式为0xRRGGBB。不可为NULL。 |
 
 **返回值：**
 
@@ -216,8 +216,8 @@ InputMethod_ErrorCode OH_InputMethod_PreviewTextStyle_HasUnderlineColor(OH_Input
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md) *style | [in] 输入指针，指向被读取的[OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md)实例的指针。不可为NULL。 |
-| bool *hasUnderlineColor | [out] 输出指针，用于返回是否设置了下划线颜色。不可为NULL。 |
+| [OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md) \*style | [in] 输入指针，指向被读取的[OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md)实例的指针。不可为NULL。 |
+| bool \*hasUnderlineColor | [out] 输出指针，用于返回是否设置了下划线颜色。不可为NULL。 |
 
 **返回值：**
 

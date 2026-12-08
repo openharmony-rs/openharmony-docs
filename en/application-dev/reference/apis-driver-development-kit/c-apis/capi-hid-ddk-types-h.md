@@ -49,7 +49,7 @@ Defines the enum variables and structs used in the HID DDK, allowing you to defi
 
 | Name | Description |
 | -- | -- |
-| HID_MAX_REPORT_BUFFER_SIZE (16 * 1024 - 1) | Defines the maximum size of the report buffer.<br>**Since**: 18 |
+| HID_MAX_REPORT_BUFFER_SIZE (16 \* 1024 - 1) | Defines the maximum size of the report buffer.<br>**Since**: 18 |
 
 ## Enum type description
 

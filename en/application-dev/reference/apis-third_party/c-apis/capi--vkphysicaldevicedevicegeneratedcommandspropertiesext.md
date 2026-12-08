@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| void* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
+| void\* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
 | uint32_t maxIndirectPipelineCount | <!--Device-uint32_t maxIndirectPipelineCount--><!--Device-uint32_t maxIndirectPipelineCount-End--> |
 | uint32_t maxIndirectShaderObjectCount | <!--Device-uint32_t maxIndirectShaderObjectCount--><!--Device-uint32_t maxIndirectShaderObjectCount-End--> |
 | uint32_t maxIndirectSequenceCount | <!--Device-uint32_t maxIndirectSequenceCount--><!--Device-uint32_t maxIndirectSequenceCount-End--> |

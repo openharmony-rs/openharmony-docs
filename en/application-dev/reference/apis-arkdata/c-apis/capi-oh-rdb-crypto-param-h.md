@@ -32,14 +32,14 @@ Provides functions and enumerations related to cryptographic parameters of the r
 
 | Name | Description |
 | -- | -- |
-| [OH_Rdb_CryptoParam *OH_Rdb_CreateCryptoParam(void)](#oh_rdb_createcryptoparam) | Creates an OH_Rdb_CryptoParam instance object. |
-| [int OH_Rdb_DestroyCryptoParam(OH_Rdb_CryptoParam *param)](#oh_rdb_destroycryptoparam) | Destroys an OH_Rdb_CryptoParam instance object. |
-| [int OH_Crypto_SetEncryptionKey(OH_Rdb_CryptoParam *param, const uint8_t *key, int32_t length)](#oh_crypto_setencryptionkey) | Sets key data to the OH_Rdb_CryptoParam object. |
-| [int OH_Crypto_SetIteration(OH_Rdb_CryptoParam *param, int64_t iteration)](#oh_crypto_setiteration) | Sets the number of KDF iterations used when opening an encrypted database. |
-| [int OH_Crypto_SetEncryptionAlgo(OH_Rdb_CryptoParam *param, int32_t algo)](#oh_crypto_setencryptionalgo) | Sets the encryption algorithm when opening an encrypted database. |
-| [int OH_Crypto_SetHmacAlgo(OH_Rdb_CryptoParam *param, int32_t algo)](#oh_crypto_sethmacalgo) | Sets the HMAC algorithm when opening an encrypted database. |
-| [int OH_Crypto_SetKdfAlgo(OH_Rdb_CryptoParam *param, int32_t algo)](#oh_crypto_setkdfalgo) | Sets the KDF algorithm when opening an encrypted database. |
-| [int OH_Crypto_SetCryptoPageSize(OH_Rdb_CryptoParam *param, int64_t size)](#oh_crypto_setcryptopagesize) | Sets the page size used when opening an encrypted database. |
+| [OH_Rdb_CryptoParam \*OH_Rdb_CreateCryptoParam(void)](#oh_rdb_createcryptoparam) | Creates an OH_Rdb_CryptoParam instance object. |
+| [int OH_Rdb_DestroyCryptoParam(OH_Rdb_CryptoParam \*param)](#oh_rdb_destroycryptoparam) | Destroys an OH_Rdb_CryptoParam instance object. |
+| [int OH_Crypto_SetEncryptionKey(OH_Rdb_CryptoParam \*param, const uint8_t \*key, int32_t length)](#oh_crypto_setencryptionkey) | Sets key data to the OH_Rdb_CryptoParam object. |
+| [int OH_Crypto_SetIteration(OH_Rdb_CryptoParam \*param, int64_t iteration)](#oh_crypto_setiteration) | Sets the number of KDF iterations used when opening an encrypted database. |
+| [int OH_Crypto_SetEncryptionAlgo(OH_Rdb_CryptoParam \*param, int32_t algo)](#oh_crypto_setencryptionalgo) | Sets the encryption algorithm when opening an encrypted database. |
+| [int OH_Crypto_SetHmacAlgo(OH_Rdb_CryptoParam \*param, int32_t algo)](#oh_crypto_sethmacalgo) | Sets the HMAC algorithm when opening an encrypted database. |
+| [int OH_Crypto_SetKdfAlgo(OH_Rdb_CryptoParam \*param, int32_t algo)](#oh_crypto_setkdfalgo) | Sets the KDF algorithm when opening an encrypted database. |
+| [int OH_Crypto_SetCryptoPageSize(OH_Rdb_CryptoParam \*param, int64_t size)](#oh_crypto_setcryptopagesize) | Sets the page size used when opening an encrypted database. |
 
 ## Enum type description
 
@@ -132,7 +132,7 @@ Creates an OH_Rdb_CryptoParam instance object.
 
 | Type | Description |
 | -- | -- |
-| [OH_Rdb_CryptoParam *](capi-rdb-oh-rdb-cryptoparam.md) | Returns a pointer to OH_Rdb_CryptoParam instance when the execution is successful. Otherwise, nullptr is returned. The memory must be released through the OH_Rdb_DestroyCryptoParam interface after the use is complete. |
+| [OH_Rdb_CryptoParam \*](capi-rdb-oh-rdb-cryptoparam.md) | Returns a pointer to OH_Rdb_CryptoParam instance when the execution is successful. Otherwise, nullptr is returned. The memory must be released through the OH_Rdb_DestroyCryptoParam interface after the use is complete. |
 
 **Reference**:
 
@@ -159,7 +159,7 @@ Destroys an OH_Rdb_CryptoParam instance object.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Rdb_CryptoParam](capi-rdb-oh-rdb-cryptoparam.md) *param | Represents a pointer to an instance of OH_Rdb_CryptoParam. |
+| [OH_Rdb_CryptoParam](capi-rdb-oh-rdb-cryptoparam.md) \*param | Represents a pointer to an instance of OH_Rdb_CryptoParam. |
 
 **Returns**:
 
@@ -187,8 +187,8 @@ Sets key data to the OH_Rdb_CryptoParam object.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Rdb_CryptoParam](capi-rdb-oh-rdb-cryptoparam.md) *param | Represents a pointer to an instance of OH_Rdb_CryptoParam. |
-| const uint8_t *key | Represents a pointer to array data. |
+| [OH_Rdb_CryptoParam](capi-rdb-oh-rdb-cryptoparam.md) \*param | Represents a pointer to an instance of OH_Rdb_CryptoParam. |
+| const uint8_t \*key | Represents a pointer to array data. |
 | int32_t length | Represents the size of key array. |
 
 **Returns**:
@@ -217,7 +217,7 @@ Sets the number of KDF iterations used when opening an encrypted database.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Rdb_CryptoParam](capi-rdb-oh-rdb-cryptoparam.md) *param | Represents a pointer to an instance of OH_Rdb_CryptoParam. |
+| [OH_Rdb_CryptoParam](capi-rdb-oh-rdb-cryptoparam.md) \*param | Represents a pointer to an instance of OH_Rdb_CryptoParam. |
 | int64_t iteration | Represents iterations times. |
 
 **Returns**:
@@ -246,7 +246,7 @@ Sets the encryption algorithm when opening an encrypted database.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Rdb_CryptoParam](capi-rdb-oh-rdb-cryptoparam.md) *param | Represents a pointer to an instance of OH_Rdb_CryptoParam. |
+| [OH_Rdb_CryptoParam](capi-rdb-oh-rdb-cryptoparam.md) \*param | Represents a pointer to an instance of OH_Rdb_CryptoParam. |
 | int32_t algo | Represents the encryption algorithm. |
 
 **Returns**:
@@ -275,7 +275,7 @@ Sets the HMAC algorithm when opening an encrypted database.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Rdb_CryptoParam](capi-rdb-oh-rdb-cryptoparam.md) *param | Represents a pointer to an instance of OH_Rdb_CryptoParam. |
+| [OH_Rdb_CryptoParam](capi-rdb-oh-rdb-cryptoparam.md) \*param | Represents a pointer to an instance of OH_Rdb_CryptoParam. |
 | int32_t algo | Represents the HMAC algorithm. |
 
 **Returns**:
@@ -304,7 +304,7 @@ Sets the KDF algorithm when opening an encrypted database.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Rdb_CryptoParam](capi-rdb-oh-rdb-cryptoparam.md) *param | Represents a pointer to an instance of OH_Rdb_CryptoParam. |
+| [OH_Rdb_CryptoParam](capi-rdb-oh-rdb-cryptoparam.md) \*param | Represents a pointer to an instance of OH_Rdb_CryptoParam. |
 | int32_t algo | Represents the KDF algorithm. |
 
 **Returns**:
@@ -333,7 +333,7 @@ Sets the page size used when opening an encrypted database.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Rdb_CryptoParam](capi-rdb-oh-rdb-cryptoparam.md) *param | Represents a pointer to an instance of OH_Rdb_CryptoParam. |
+| [OH_Rdb_CryptoParam](capi-rdb-oh-rdb-cryptoparam.md) \*param | Represents a pointer to an instance of OH_Rdb_CryptoParam. |
 | int64_t size | Represents the page size, in bytes. |
 
 **Returns**:

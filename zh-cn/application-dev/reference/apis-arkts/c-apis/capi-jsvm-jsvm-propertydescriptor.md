@@ -24,7 +24,7 @@ typedef struct JSVM_PropertyDescriptor {...} JSVM_PropertyDescriptor
 
 | 名称 | 描述 |
 | -- | -- |
-| const char* utf8name | 描述属性键值的可选字符串，UTF8编码。 必须为属性提供utf8name或name之一。<br><!--Device-const char* utf8name--><!--Device-const char* utf8name-End--> |
+| const char\* utf8name | 描述属性键值的可选字符串，UTF8编码。 必须为属性提供utf8name或name之一。<br><!--Device-const char* utf8name--><!--Device-const char* utf8name-End--> |
 | [JSVM_Value](capi-jsvm-jsvm-value--8h.md) name | 可选的JSVM_Value，指向用作属性键的JavaScript字符串或符号。 必须为属性提供utf8name或name之一。<br><!--Device-JSVM_Value name--><!--Device-JSVM_Value name-End--> |
 | JSVM_Callback method | 设置此项使属性描述符对象的value属性成为method表示的JavaScript函数。<br><!--Device-JSVM_Callback method--><!--Device-JSVM_Callback method-End--> |
 | JSVM_Callback getter | 执行对属性的获取访问时调用的函数。<br><!--Device-JSVM_Callback getter--><!--Device-JSVM_Callback getter-End--> |

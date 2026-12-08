@@ -24,7 +24,7 @@ typedef struct OH_CloudDisk_OperationTypeArray {...} OH_CloudDisk_OperationTypeA
 
 | 名称 | 描述 |
 | -- | -- |
-| [const CloudDisk_OperationType](capi-oh-cloud-disk-manager-h.md#clouddisk_operationtype) *data | 指向元素类型为[CloudDisk_OperationType](capi-oh-cloud-disk-manager-h.md#clouddisk_operationtype)数组的指针。<br>**起始版本：** 26.1.0<br><!--Device-const CloudDisk_OperationType *data--><!--Device-const CloudDisk_OperationType *data-End--> |
+| [const CloudDisk_OperationType](capi-oh-cloud-disk-manager-h.md#clouddisk_operationtype) \*data | 指向元素类型为[CloudDisk_OperationType](capi-oh-cloud-disk-manager-h.md#clouddisk_operationtype)数组的指针。<br>**起始版本：** 26.1.0<br><!--Device-const CloudDisk_OperationType *data--><!--Device-const CloudDisk_OperationType *data-End--> |
 | int64_t length | 数组的长度，范围是[1, 8]。<br>**起始版本：** 26.1.0<br><!--Device-int64_t length--><!--Device-int64_t length-End--> |
 
 

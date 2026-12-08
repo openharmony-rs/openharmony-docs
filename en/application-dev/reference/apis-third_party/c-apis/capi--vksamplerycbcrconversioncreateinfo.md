@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| const void* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
+| const void\* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
 | VkFormat format | <!--Device-VkFormat format--><!--Device-VkFormat format-End--> |
 | VkSamplerYcbcrModelConversion ycbcrModel | <!--Device-VkSamplerYcbcrModelConversion ycbcrModel--><!--Device-VkSamplerYcbcrModelConversion ycbcrModel-End--> |
 | VkSamplerYcbcrRange ycbcrRange | <!--Device-VkSamplerYcbcrRange ycbcrRange--><!--Device-VkSamplerYcbcrRange ycbcrRange-End--> |

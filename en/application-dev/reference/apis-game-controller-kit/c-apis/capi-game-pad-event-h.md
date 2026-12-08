@@ -33,29 +33,29 @@ Defines APIs for gamepad events.
 
 | Name | typedef keyword | Description |
 | -- | -- | -- |
-| [typedef void(\* GamePad_ButtonInputMonitorCallback)(const struct GamePad_ButtonEvent* buttonEvent)](#gamepad_buttoninputmonitorcallback) | GamePad_ButtonInputMonitorCallback | Defines the callback function used by the button event listener registration API. The callback is triggered when a player presses a button. |
-| [typedef void(\* GamePad_AxisInputMonitorCallback)(const struct GamePad_AxisEvent* axisEvent)](#gamepad_axisinputmonitorcallback) | GamePad_AxisInputMonitorCallback | Defines the callback function used by the axis event listener registration API. The callback is triggered when a player operates a joystick. |
-| [GameController_ErrorCode OH_GamePad_ButtonEvent_GetDeviceId(const struct GamePad_ButtonEvent* buttonEvent, char** deviceId)](#oh_gamepad_buttonevent_getdeviceid) | - | Obtains the device ID from a button event. |
-| [GameController_ErrorCode OH_GamePad_ButtonEvent_GetButtonAction(const struct GamePad_ButtonEvent* buttonEvent, GamePad_Button_ActionType* actionType)](#oh_gamepad_buttonevent_getbuttonaction) | - | Obtains the button action type from a button event. |
-| [GameController_ErrorCode OH_GamePad_ButtonEvent_GetButtonCode(const struct GamePad_ButtonEvent* buttonEvent, int32_t* code)](#oh_gamepad_buttonevent_getbuttoncode) | - | Obtains the button code from a button event. |
-| [GameController_ErrorCode OH_GamePad_ButtonEvent_GetButtonCodeName(const struct GamePad_ButtonEvent* buttonEvent, char** codeName)](#oh_gamepad_buttonevent_getbuttoncodename) | - | Obtains the button name from a button event. |
-| [GameController_ErrorCode OH_GamePad_PressedButtons_GetCount(const struct GamePad_ButtonEvent* buttonEvent, int32_t* count)](#oh_gamepad_pressedbuttons_getcount) | - | Obtains the number of pressed buttons from a button event. |
-| [GameController_ErrorCode OH_GamePad_PressedButtons_GetButtonInfo(const struct GamePad_ButtonEvent* buttonEvent, const int32_t index, GamePad_PressedButton** pressedButton)](#oh_gamepad_pressedbuttons_getbuttoninfo) | - | Obtains the button information at a specified index from a button event. |
-| [GameController_ErrorCode OH_GamePad_DestroyPressedButton(GamePad_PressedButton** pressedButton)](#oh_gamepad_destroypressedbutton) | - | Destroys a pressed button instance. |
-| [GameController_ErrorCode OH_GamePad_PressedButton_GetButtonCode(const struct GamePad_PressedButton* pressedButton, int32_t* code)](#oh_gamepad_pressedbutton_getbuttoncode) | - | Obtains the button code from a pressed button. |
-| [GameController_ErrorCode OH_GamePad_PressedButton_GetButtonCodeName(const struct GamePad_PressedButton* pressedButton, char** codeName)](#oh_gamepad_pressedbutton_getbuttoncodename) | - | Obtains the button name from a pressed button. |
-| [GameController_ErrorCode OH_GamePad_ButtonEvent_GetActionTime(const struct GamePad_ButtonEvent* buttonEvent, int64_t* actionTime)](#oh_gamepad_buttonevent_getactiontime) | - | Obtains the action time from a button event. |
-| [GameController_ErrorCode OH_GamePad_AxisEvent_GetDeviceId(const struct GamePad_AxisEvent* axisEvent, char** deviceId)](#oh_gamepad_axisevent_getdeviceid) | - | Obtains the device ID from an axis event. |
-| [GameController_ErrorCode OH_GamePad_AxisEvent_GetAxisSourceType(const struct GamePad_AxisEvent* axisEvent, GamePad_AxisSourceType* axisSourceType)](#oh_gamepad_axisevent_getaxissourcetype) | - | Obtains the source type of an axis event. |
-| [GameController_ErrorCode OH_GamePad_AxisEvent_GetXAxisValue(const struct GamePad_AxisEvent* axisEvent, double* axisValue)](#oh_gamepad_axisevent_getxaxisvalue) | - | Obtains the X-axis value from an axis event. |
-| [GameController_ErrorCode OH_GamePad_AxisEvent_GetYAxisValue(const struct GamePad_AxisEvent* axisEvent, double* axisValue)](#oh_gamepad_axisevent_getyaxisvalue) | - | Obtains the Y-axis value from an axis event. |
-| [GameController_ErrorCode OH_GamePad_AxisEvent_GetZAxisValue(const struct GamePad_AxisEvent* axisEvent, double* axisValue)](#oh_gamepad_axisevent_getzaxisvalue) | - | Obtains the Z-axis value from an axis event. |
-| [GameController_ErrorCode OH_GamePad_AxisEvent_GetRZAxisValue(const struct GamePad_AxisEvent* axisEvent, double* axisValue)](#oh_gamepad_axisevent_getrzaxisvalue) | - | Obtains the RZ-axis value from an axis event. |
-| [GameController_ErrorCode OH_GamePad_AxisEvent_GetHatXAxisValue(const struct GamePad_AxisEvent* axisEvent, double* axisValue)](#oh_gamepad_axisevent_gethatxaxisvalue) | - | Obtains the HatX-axis value from an axis event. |
-| [GameController_ErrorCode OH_GamePad_AxisEvent_GetHatYAxisValue(const struct GamePad_AxisEvent* axisEvent, double* axisValue)](#oh_gamepad_axisevent_gethatyaxisvalue) | - | Obtains the HatY-axis value from an axis event. |
-| [GameController_ErrorCode OH_GamePad_AxisEvent_GetBrakeAxisValue(const struct GamePad_AxisEvent* axisEvent, double* axisValue)](#oh_gamepad_axisevent_getbrakeaxisvalue) | - | Obtains the Brake-axis value from an axis event. |
-| [GameController_ErrorCode OH_GamePad_AxisEvent_GetGasAxisValue(const struct GamePad_AxisEvent* axisEvent, double* axisValue)](#oh_gamepad_axisevent_getgasaxisvalue) | - | Obtains the Gas-axis value from an axis event. |
-| [GameController_ErrorCode OH_GamePad_AxisEvent_GetActionTime(const struct GamePad_AxisEvent* axisEvent, int64_t* actionTime)](#oh_gamepad_axisevent_getactiontime) | - | Obtains the action time from an axis event. |
+| [typedef void(\* GamePad_ButtonInputMonitorCallback)(const struct GamePad_ButtonEvent\* buttonEvent)](#gamepad_buttoninputmonitorcallback) | GamePad_ButtonInputMonitorCallback | Defines the callback function used by the button event listener registration API. The callback is triggered when a player presses a button. |
+| [typedef void(\* GamePad_AxisInputMonitorCallback)(const struct GamePad_AxisEvent\* axisEvent)](#gamepad_axisinputmonitorcallback) | GamePad_AxisInputMonitorCallback | Defines the callback function used by the axis event listener registration API. The callback is triggered when a player operates a joystick. |
+| [GameController_ErrorCode OH_GamePad_ButtonEvent_GetDeviceId(const struct GamePad_ButtonEvent\* buttonEvent, char\*\* deviceId)](#oh_gamepad_buttonevent_getdeviceid) | - | Obtains the device ID from a button event. |
+| [GameController_ErrorCode OH_GamePad_ButtonEvent_GetButtonAction(const struct GamePad_ButtonEvent\* buttonEvent, GamePad_Button_ActionType\* actionType)](#oh_gamepad_buttonevent_getbuttonaction) | - | Obtains the button action type from a button event. |
+| [GameController_ErrorCode OH_GamePad_ButtonEvent_GetButtonCode(const struct GamePad_ButtonEvent\* buttonEvent, int32_t\* code)](#oh_gamepad_buttonevent_getbuttoncode) | - | Obtains the button code from a button event. |
+| [GameController_ErrorCode OH_GamePad_ButtonEvent_GetButtonCodeName(const struct GamePad_ButtonEvent\* buttonEvent, char\*\* codeName)](#oh_gamepad_buttonevent_getbuttoncodename) | - | Obtains the button name from a button event. |
+| [GameController_ErrorCode OH_GamePad_PressedButtons_GetCount(const struct GamePad_ButtonEvent\* buttonEvent, int32_t\* count)](#oh_gamepad_pressedbuttons_getcount) | - | Obtains the number of pressed buttons from a button event. |
+| [GameController_ErrorCode OH_GamePad_PressedButtons_GetButtonInfo(const struct GamePad_ButtonEvent\* buttonEvent, const int32_t index, GamePad_PressedButton\*\* pressedButton)](#oh_gamepad_pressedbuttons_getbuttoninfo) | - | Obtains the button information at a specified index from a button event. |
+| [GameController_ErrorCode OH_GamePad_DestroyPressedButton(GamePad_PressedButton\*\* pressedButton)](#oh_gamepad_destroypressedbutton) | - | Destroys a pressed button instance. |
+| [GameController_ErrorCode OH_GamePad_PressedButton_GetButtonCode(const struct GamePad_PressedButton\* pressedButton, int32_t\* code)](#oh_gamepad_pressedbutton_getbuttoncode) | - | Obtains the button code from a pressed button. |
+| [GameController_ErrorCode OH_GamePad_PressedButton_GetButtonCodeName(const struct GamePad_PressedButton\* pressedButton, char\*\* codeName)](#oh_gamepad_pressedbutton_getbuttoncodename) | - | Obtains the button name from a pressed button. |
+| [GameController_ErrorCode OH_GamePad_ButtonEvent_GetActionTime(const struct GamePad_ButtonEvent\* buttonEvent, int64_t\* actionTime)](#oh_gamepad_buttonevent_getactiontime) | - | Obtains the action time from a button event. |
+| [GameController_ErrorCode OH_GamePad_AxisEvent_GetDeviceId(const struct GamePad_AxisEvent\* axisEvent, char\*\* deviceId)](#oh_gamepad_axisevent_getdeviceid) | - | Obtains the device ID from an axis event. |
+| [GameController_ErrorCode OH_GamePad_AxisEvent_GetAxisSourceType(const struct GamePad_AxisEvent\* axisEvent, GamePad_AxisSourceType\* axisSourceType)](#oh_gamepad_axisevent_getaxissourcetype) | - | Obtains the source type of an axis event. |
+| [GameController_ErrorCode OH_GamePad_AxisEvent_GetXAxisValue(const struct GamePad_AxisEvent\* axisEvent, double\* axisValue)](#oh_gamepad_axisevent_getxaxisvalue) | - | Obtains the X-axis value from an axis event. |
+| [GameController_ErrorCode OH_GamePad_AxisEvent_GetYAxisValue(const struct GamePad_AxisEvent\* axisEvent, double\* axisValue)](#oh_gamepad_axisevent_getyaxisvalue) | - | Obtains the Y-axis value from an axis event. |
+| [GameController_ErrorCode OH_GamePad_AxisEvent_GetZAxisValue(const struct GamePad_AxisEvent\* axisEvent, double\* axisValue)](#oh_gamepad_axisevent_getzaxisvalue) | - | Obtains the Z-axis value from an axis event. |
+| [GameController_ErrorCode OH_GamePad_AxisEvent_GetRZAxisValue(const struct GamePad_AxisEvent\* axisEvent, double\* axisValue)](#oh_gamepad_axisevent_getrzaxisvalue) | - | Obtains the RZ-axis value from an axis event. |
+| [GameController_ErrorCode OH_GamePad_AxisEvent_GetHatXAxisValue(const struct GamePad_AxisEvent\* axisEvent, double\* axisValue)](#oh_gamepad_axisevent_gethatxaxisvalue) | - | Obtains the HatX-axis value from an axis event. |
+| [GameController_ErrorCode OH_GamePad_AxisEvent_GetHatYAxisValue(const struct GamePad_AxisEvent\* axisEvent, double\* axisValue)](#oh_gamepad_axisevent_gethatyaxisvalue) | - | Obtains the HatY-axis value from an axis event. |
+| [GameController_ErrorCode OH_GamePad_AxisEvent_GetBrakeAxisValue(const struct GamePad_AxisEvent\* axisEvent, double\* axisValue)](#oh_gamepad_axisevent_getbrakeaxisvalue) | - | Obtains the Brake-axis value from an axis event. |
+| [GameController_ErrorCode OH_GamePad_AxisEvent_GetGasAxisValue(const struct GamePad_AxisEvent\* axisEvent, double\* axisValue)](#oh_gamepad_axisevent_getgasaxisvalue) | - | Obtains the Gas-axis value from an axis event. |
+| [GameController_ErrorCode OH_GamePad_AxisEvent_GetActionTime(const struct GamePad_AxisEvent\* axisEvent, int64_t\* actionTime)](#oh_gamepad_axisevent_getactiontime) | - | Obtains the action time from an axis event. |
 
 ## Enum type description
 
@@ -127,7 +127,7 @@ Defines the callback function used by the button event listener registration API
 
 | Parameter | Description |
 | -- | -- |
-| [const struct GamePad_ButtonEvent](capi-gamecontroller-gamepad-buttonevent.md)* buttonEvent | Output parameter. Gamepad button event [GamePad_ButtonEvent](capi-gamecontroller-gamepad-buttonevent.md). |
+| [const struct GamePad_ButtonEvent](capi-gamecontroller-gamepad-buttonevent.md)\* buttonEvent | Output parameter. Gamepad button event [GamePad_ButtonEvent](capi-gamecontroller-gamepad-buttonevent.md). |
 
 ### GamePad_AxisInputMonitorCallback()
 
@@ -149,7 +149,7 @@ Defines the callback function used by the axis event listener registration API. 
 
 | Parameter | Description |
 | -- | -- |
-| [const struct GamePad_AxisEvent](capi-gamecontroller-gamepad-axisevent.md)* axisEvent | Output parameter. Gamepad axis event [GamePad_AxisEvent](capi-gamecontroller-gamepad-axisevent.md). |
+| [const struct GamePad_AxisEvent](capi-gamecontroller-gamepad-axisevent.md)\* axisEvent | Output parameter. Gamepad axis event [GamePad_AxisEvent](capi-gamecontroller-gamepad-axisevent.md). |
 
 ### OH_GamePad_ButtonEvent_GetDeviceId()
 
@@ -171,8 +171,8 @@ Obtains the device ID from a button event.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct GamePad_ButtonEvent](capi-gamecontroller-gamepad-buttonevent.md)* buttonEvent | Pointer to the [GamePad_ButtonEvent](capi-gamecontroller-gamepad-buttonevent.md) instance. The pointer cannot be null. |
-| char** deviceId | Output parameter. Double pointer to the device ID. |
+| [const struct GamePad_ButtonEvent](capi-gamecontroller-gamepad-buttonevent.md)\* buttonEvent | Pointer to the [GamePad_ButtonEvent](capi-gamecontroller-gamepad-buttonevent.md) instance. The pointer cannot be null. |
+| char\*\* deviceId | Output parameter. Double pointer to the device ID. |
 
 **Returns**:
 
@@ -200,8 +200,8 @@ Obtains the button action type from a button event.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct GamePad_ButtonEvent](capi-gamecontroller-gamepad-buttonevent.md)* buttonEvent | Pointer to the [GamePad_ButtonEvent](capi-gamecontroller-gamepad-buttonevent.md) instance. The pointer cannot be null. |
-| [GamePad_Button_ActionType](capi-game-pad-event-h.md#gamepad_button_actiontype)* actionType | Output parameter. Button action type. |
+| [const struct GamePad_ButtonEvent](capi-gamecontroller-gamepad-buttonevent.md)\* buttonEvent | Pointer to the [GamePad_ButtonEvent](capi-gamecontroller-gamepad-buttonevent.md) instance. The pointer cannot be null. |
+| [GamePad_Button_ActionType](capi-game-pad-event-h.md#gamepad_button_actiontype)\* actionType | Output parameter. Button action type. |
 
 **Returns**:
 
@@ -229,8 +229,8 @@ Obtains the button code from a button event.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct GamePad_ButtonEvent](capi-gamecontroller-gamepad-buttonevent.md)* buttonEvent | Pointer to the [GamePad_ButtonEvent](capi-gamecontroller-gamepad-buttonevent.md) instance. The pointer cannot be null. |
-| int32_t* code | Output parameter. Button code. |
+| [const struct GamePad_ButtonEvent](capi-gamecontroller-gamepad-buttonevent.md)\* buttonEvent | Pointer to the [GamePad_ButtonEvent](capi-gamecontroller-gamepad-buttonevent.md) instance. The pointer cannot be null. |
+| int32_t\* code | Output parameter. Button code. |
 
 **Returns**:
 
@@ -258,8 +258,8 @@ Obtains the button name from a button event.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct GamePad_ButtonEvent](capi-gamecontroller-gamepad-buttonevent.md)* buttonEvent | Pointer to the [GamePad_ButtonEvent](capi-gamecontroller-gamepad-buttonevent.md) instance. The pointer cannot be null. |
-| char** codeName | Output parameter. Double pointer to the button name. |
+| [const struct GamePad_ButtonEvent](capi-gamecontroller-gamepad-buttonevent.md)\* buttonEvent | Pointer to the [GamePad_ButtonEvent](capi-gamecontroller-gamepad-buttonevent.md) instance. The pointer cannot be null. |
+| char\*\* codeName | Output parameter. Double pointer to the button name. |
 
 **Returns**:
 
@@ -287,8 +287,8 @@ Obtains the number of pressed buttons from a button event.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct GamePad_ButtonEvent](capi-gamecontroller-gamepad-buttonevent.md)* buttonEvent | Pointer to the [GamePad_ButtonEvent](capi-gamecontroller-gamepad-buttonevent.md) instance. The pointer cannot be null. |
-| int32_t* count | Output parameter. Number of buttons. |
+| [const struct GamePad_ButtonEvent](capi-gamecontroller-gamepad-buttonevent.md)\* buttonEvent | Pointer to the [GamePad_ButtonEvent](capi-gamecontroller-gamepad-buttonevent.md) instance. The pointer cannot be null. |
+| int32_t\* count | Output parameter. Number of buttons. |
 
 **Returns**:
 
@@ -316,9 +316,9 @@ Obtains the button information at a specified index from a button event.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct GamePad_ButtonEvent](capi-gamecontroller-gamepad-buttonevent.md)* buttonEvent | Pointer to the [GamePad_ButtonEvent](capi-gamecontroller-gamepad-buttonevent.md) instance. The pointer cannot be null. |
+| [const struct GamePad_ButtonEvent](capi-gamecontroller-gamepad-buttonevent.md)\* buttonEvent | Pointer to the [GamePad_ButtonEvent](capi-gamecontroller-gamepad-buttonevent.md) instance. The pointer cannot be null. |
 | const int32_t index | Button index. |
-| [GamePad_PressedButton](capi-gamecontroller-gamepad-pressedbutton.md)** pressedButton | Output parameter. Double pointer to the pressed button. |
+| [GamePad_PressedButton](capi-gamecontroller-gamepad-pressedbutton.md)\*\* pressedButton | Output parameter. Double pointer to the pressed button. |
 
 **Returns**:
 
@@ -351,7 +351,7 @@ Destroys a pressed button instance.
 
 | Parameter | Description |
 | -- | -- |
-| [GamePad_PressedButton](capi-gamecontroller-gamepad-pressedbutton.md)** pressedButton | Double pointer to the [GamePad_PressedButton](capi-gamecontroller-gamepad-pressedbutton.md) instance. The pointer cannot be null. |
+| [GamePad_PressedButton](capi-gamecontroller-gamepad-pressedbutton.md)\*\* pressedButton | Double pointer to the [GamePad_PressedButton](capi-gamecontroller-gamepad-pressedbutton.md) instance. The pointer cannot be null. |
 
 **Returns**:
 
@@ -379,8 +379,8 @@ Obtains the button code from a pressed button.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct GamePad_PressedButton](capi-gamecontroller-gamepad-pressedbutton.md)* pressedButton | Pointer to the [GamePad_PressedButton](capi-gamecontroller-gamepad-pressedbutton.md) instance. The pointer cannot be null. |
-| int32_t* code | Output parameter. Button code. |
+| [const struct GamePad_PressedButton](capi-gamecontroller-gamepad-pressedbutton.md)\* pressedButton | Pointer to the [GamePad_PressedButton](capi-gamecontroller-gamepad-pressedbutton.md) instance. The pointer cannot be null. |
+| int32_t\* code | Output parameter. Button code. |
 
 **Returns**:
 
@@ -408,8 +408,8 @@ Obtains the button name from a pressed button.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct GamePad_PressedButton](capi-gamecontroller-gamepad-pressedbutton.md)* pressedButton | Pointer to the [GamePad_PressedButton](capi-gamecontroller-gamepad-pressedbutton.md) instance. The pointer cannot be null. |
-| char** codeName | Output parameter. Double pointer to the button name. |
+| [const struct GamePad_PressedButton](capi-gamecontroller-gamepad-pressedbutton.md)\* pressedButton | Pointer to the [GamePad_PressedButton](capi-gamecontroller-gamepad-pressedbutton.md) instance. The pointer cannot be null. |
+| char\*\* codeName | Output parameter. Double pointer to the button name. |
 
 **Returns**:
 
@@ -437,8 +437,8 @@ Obtains the action time from a button event.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct GamePad_ButtonEvent](capi-gamecontroller-gamepad-buttonevent.md)* buttonEvent | Pointer to the [GamePad_ButtonEvent](capi-gamecontroller-gamepad-buttonevent.md) instance. The pointer cannot be null. |
-| int64_t* actionTime | Output parameter. Action time. Unix timestamp, in milliseconds. |
+| [const struct GamePad_ButtonEvent](capi-gamecontroller-gamepad-buttonevent.md)\* buttonEvent | Pointer to the [GamePad_ButtonEvent](capi-gamecontroller-gamepad-buttonevent.md) instance. The pointer cannot be null. |
+| int64_t\* actionTime | Output parameter. Action time. Unix timestamp, in milliseconds. |
 
 **Returns**:
 
@@ -466,8 +466,8 @@ Obtains the device ID from an axis event.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct GamePad_AxisEvent](capi-gamecontroller-gamepad-axisevent.md)* axisEvent | Pointer to the [GamePad_AxisEvent](capi-gamecontroller-gamepad-axisevent.md) instance. The pointer cannot be null. |
-| char** deviceId | Output parameter. Double pointer to the device ID. |
+| [const struct GamePad_AxisEvent](capi-gamecontroller-gamepad-axisevent.md)\* axisEvent | Pointer to the [GamePad_AxisEvent](capi-gamecontroller-gamepad-axisevent.md) instance. The pointer cannot be null. |
+| char\*\* deviceId | Output parameter. Double pointer to the device ID. |
 
 **Returns**:
 
@@ -495,8 +495,8 @@ Obtains the source type of an axis event.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct GamePad_AxisEvent](capi-gamecontroller-gamepad-axisevent.md)* axisEvent | Pointer to the [GamePad_AxisEvent](capi-gamecontroller-gamepad-axisevent.md) instance. The pointer cannot be null. |
-| [GamePad_AxisSourceType](capi-game-pad-event-h.md#gamepad_axissourcetype)* axisSourceType | Output parameter. Source type of the axis event. |
+| [const struct GamePad_AxisEvent](capi-gamecontroller-gamepad-axisevent.md)\* axisEvent | Pointer to the [GamePad_AxisEvent](capi-gamecontroller-gamepad-axisevent.md) instance. The pointer cannot be null. |
+| [GamePad_AxisSourceType](capi-game-pad-event-h.md#gamepad_axissourcetype)\* axisSourceType | Output parameter. Source type of the axis event. |
 
 **Returns**:
 
@@ -524,8 +524,8 @@ Obtains the X-axis value from an axis event.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct GamePad_AxisEvent](capi-gamecontroller-gamepad-axisevent.md)* axisEvent | Pointer to the [GamePad_AxisEvent](capi-gamecontroller-gamepad-axisevent.md) instance. The pointer cannot be null. |
-| double* axisValue | Output parameter. Axis value. The value range is [-1.0, 1.0]. |
+| [const struct GamePad_AxisEvent](capi-gamecontroller-gamepad-axisevent.md)\* axisEvent | Pointer to the [GamePad_AxisEvent](capi-gamecontroller-gamepad-axisevent.md) instance. The pointer cannot be null. |
+| double\* axisValue | Output parameter. Axis value. The value range is [-1.0, 1.0]. |
 
 **Returns**:
 
@@ -553,8 +553,8 @@ Obtains the Y-axis value from an axis event.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct GamePad_AxisEvent](capi-gamecontroller-gamepad-axisevent.md)* axisEvent | Pointer to the [GamePad_AxisEvent](capi-gamecontroller-gamepad-axisevent.md) instance. The pointer cannot be null. |
-| double* axisValue | Output parameter. Axis value. The value range is [-1.0, 1.0]. |
+| [const struct GamePad_AxisEvent](capi-gamecontroller-gamepad-axisevent.md)\* axisEvent | Pointer to the [GamePad_AxisEvent](capi-gamecontroller-gamepad-axisevent.md) instance. The pointer cannot be null. |
+| double\* axisValue | Output parameter. Axis value. The value range is [-1.0, 1.0]. |
 
 **Returns**:
 
@@ -582,8 +582,8 @@ Obtains the Z-axis value from an axis event.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct GamePad_AxisEvent](capi-gamecontroller-gamepad-axisevent.md)* axisEvent | Pointer to the [GamePad_AxisEvent](capi-gamecontroller-gamepad-axisevent.md) instance. The pointer cannot be null. |
-| double* axisValue | Output parameter. Axis value. The value range is [-1.0, 1.0]. |
+| [const struct GamePad_AxisEvent](capi-gamecontroller-gamepad-axisevent.md)\* axisEvent | Pointer to the [GamePad_AxisEvent](capi-gamecontroller-gamepad-axisevent.md) instance. The pointer cannot be null. |
+| double\* axisValue | Output parameter. Axis value. The value range is [-1.0, 1.0]. |
 
 **Returns**:
 
@@ -611,8 +611,8 @@ Obtains the RZ-axis value from an axis event.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct GamePad_AxisEvent](capi-gamecontroller-gamepad-axisevent.md)* axisEvent | Pointer to the [GamePad_AxisEvent](capi-gamecontroller-gamepad-axisevent.md) instance. The pointer cannot be null. |
-| double* axisValue | Output parameter. Axis value. The value range is [-1.0, 1.0]. |
+| [const struct GamePad_AxisEvent](capi-gamecontroller-gamepad-axisevent.md)\* axisEvent | Pointer to the [GamePad_AxisEvent](capi-gamecontroller-gamepad-axisevent.md) instance. The pointer cannot be null. |
+| double\* axisValue | Output parameter. Axis value. The value range is [-1.0, 1.0]. |
 
 **Returns**:
 
@@ -640,8 +640,8 @@ Obtains the HatX-axis value from an axis event.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct GamePad_AxisEvent](capi-gamecontroller-gamepad-axisevent.md)* axisEvent | Pointer to the [GamePad_AxisEvent](capi-gamecontroller-gamepad-axisevent.md) instance. The pointer cannot be null. |
-| double* axisValue | Output parameter. Axis value. The value range is [-1.0, 1.0]. |
+| [const struct GamePad_AxisEvent](capi-gamecontroller-gamepad-axisevent.md)\* axisEvent | Pointer to the [GamePad_AxisEvent](capi-gamecontroller-gamepad-axisevent.md) instance. The pointer cannot be null. |
+| double\* axisValue | Output parameter. Axis value. The value range is [-1.0, 1.0]. |
 
 **Returns**:
 
@@ -669,8 +669,8 @@ Obtains the HatY-axis value from an axis event.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct GamePad_AxisEvent](capi-gamecontroller-gamepad-axisevent.md)* axisEvent | Pointer to the [GamePad_AxisEvent](capi-gamecontroller-gamepad-axisevent.md) instance. The pointer cannot be null. |
-| double* axisValue | Output parameter. Axis value. The value range is [-1.0, 1.0]. |
+| [const struct GamePad_AxisEvent](capi-gamecontroller-gamepad-axisevent.md)\* axisEvent | Pointer to the [GamePad_AxisEvent](capi-gamecontroller-gamepad-axisevent.md) instance. The pointer cannot be null. |
+| double\* axisValue | Output parameter. Axis value. The value range is [-1.0, 1.0]. |
 
 **Returns**:
 
@@ -698,8 +698,8 @@ Obtains the Brake-axis value from an axis event.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct GamePad_AxisEvent](capi-gamecontroller-gamepad-axisevent.md)* axisEvent | Pointer to the [GamePad_AxisEvent](capi-gamecontroller-gamepad-axisevent.md) instance. The pointer cannot be null. |
-| double* axisValue | Output parameter. Axis value. The value range is [-1.0, 1.0]. |
+| [const struct GamePad_AxisEvent](capi-gamecontroller-gamepad-axisevent.md)\* axisEvent | Pointer to the [GamePad_AxisEvent](capi-gamecontroller-gamepad-axisevent.md) instance. The pointer cannot be null. |
+| double\* axisValue | Output parameter. Axis value. The value range is [-1.0, 1.0]. |
 
 **Returns**:
 
@@ -727,8 +727,8 @@ Obtains the Gas-axis value from an axis event.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct GamePad_AxisEvent](capi-gamecontroller-gamepad-axisevent.md)* axisEvent | Pointer to the [GamePad_AxisEvent](capi-gamecontroller-gamepad-axisevent.md) instance. The pointer cannot be null. |
-| double* axisValue | Output parameter. Axis value. The value range is [-1.0, 1.0]. |
+| [const struct GamePad_AxisEvent](capi-gamecontroller-gamepad-axisevent.md)\* axisEvent | Pointer to the [GamePad_AxisEvent](capi-gamecontroller-gamepad-axisevent.md) instance. The pointer cannot be null. |
+| double\* axisValue | Output parameter. Axis value. The value range is [-1.0, 1.0]. |
 
 **Returns**:
 
@@ -756,8 +756,8 @@ Obtains the action time from an axis event.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct GamePad_AxisEvent](capi-gamecontroller-gamepad-axisevent.md)* axisEvent | Pointer to the [GamePad_AxisEvent](capi-gamecontroller-gamepad-axisevent.md) instance. The pointer cannot be null. |
-| int64_t* actionTime | Output parameter. Action time. Unix timestamp, in milliseconds. |
+| [const struct GamePad_AxisEvent](capi-gamecontroller-gamepad-axisevent.md)\* axisEvent | Pointer to the [GamePad_AxisEvent](capi-gamecontroller-gamepad-axisevent.md) instance. The pointer cannot be null. |
+| int64_t\* actionTime | Output parameter. Action time. Unix timestamp, in milliseconds. |
 
 **Returns**:
 

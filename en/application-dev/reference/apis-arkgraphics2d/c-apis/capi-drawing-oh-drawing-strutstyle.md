@@ -33,6 +33,6 @@ This struct describes a strut style. The strut style determines the line spacing
 | double leading | Custom leading to be applied to the strut.<br><!--Device-double leading--><!--Device-double leading-End--> |
 | bool forceStrutHeight | Whether to forcibly use the strut height for all rows. **true** means yes; **false** otherwise.<br><!--Device-bool forceStrutHeight--><!--Device-bool forceStrutHeight-End--> |
 | size_t familiesSize | Number of font families.<br><!--Device-size_t familiesSize--><!--Device-size_t familiesSize-End--> |
-| char** families | Double pointer to the font families used for calculating the strut.<br><!--Device-char** families--><!--Device-char** families-End--> |
+| char\*\* families | Double pointer to the font families used for calculating the strut.<br><!--Device-char** families--><!--Device-char** families-End--> |
 
 

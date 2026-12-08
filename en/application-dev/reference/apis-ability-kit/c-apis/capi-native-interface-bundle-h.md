@@ -34,13 +34,13 @@ The file declares the APIs for obtaining the application information, including 
 | Name | Description |
 | -- | -- |
 | [OH_NativeBundle_ApplicationInfo OH_NativeBundle_GetCurrentApplicationInfo()](#oh_nativebundle_getcurrentapplicationinfo) | Obtains the current application information, including the bundle name and fingerprint information. |
-| [char* OH_NativeBundle_GetAppId()](#oh_nativebundle_getappid) | Obtains the appId of the current application. The appId is the unique identifier of an application and is determined by the bundle name and signature information of the application. After using this function, you must manually release the pointer returned to prevent memory leakage. |
-| [char* OH_NativeBundle_GetAppIdentifier()](#oh_nativebundle_getappidentifier) | Obtains the appIdentifier of the current application. The appIdentifier does not change throughout the application lifecycle, including version updates, certificate changes, public and private key changes, and application migration. After using this function, you must manually release the pointer returned to prevent memory leakage. |
+| [char\* OH_NativeBundle_GetAppId()](#oh_nativebundle_getappid) | Obtains the appId of the current application. The appId is the unique identifier of an application and is determined by the bundle name and signature information of the application. After using this function, you must manually release the pointer returned to prevent memory leakage. |
+| [char\* OH_NativeBundle_GetAppIdentifier()](#oh_nativebundle_getappidentifier) | Obtains the appIdentifier of the current application. The appIdentifier does not change throughout the application lifecycle, including version updates, certificate changes, public and private key changes, and application migration. After using this function, you must manually release the pointer returned to prevent memory leakage. |
 | [OH_NativeBundle_ElementName OH_NativeBundle_GetMainElementName()](#oh_nativebundle_getmainelementname) | Obtains the mainElement information of the current application, including the bundle name, module name, and ability name. After using this function, you must manually release the pointer returned to prevent memory leakage. |
-| [char* OH_NativeBundle_GetCompatibleDeviceType()](#oh_nativebundle_getcompatibledevicetype) | Obtains the compatible device type of the current application. It helps you optimize the layout and font size when distributing mobile applications to tablets or 2-in-1 devices. After using this function, you must manually release the pointer returned to prevent memory leakage. |
-| [bool OH_NativeBundle_IsDebugMode(bool* isDebugMode)](#oh_nativebundle_isdebugmode) | Checks whether the current application is in debug mode. |
-| [OH_NativeBundle_ModuleMetadata* OH_NativeBundle_GetModuleMetadata(size_t* size)](#oh_nativebundle_getmodulemetadata) | Obtains the module metadata array of the current application. After using this function, you must manually release the pointer returned to prevent memory leakage. |
-| [BundleManager_ErrorCode OH_NativeBundle_GetAbilityResourceInfo(char* fileType, OH_NativeBundle_AbilityResourceInfo** abilityResourceInfo, size_t* size)](#oh_nativebundle_getabilityresourceinfo) | Obtain a list of ability that support opening files in a certain format. |
+| [char\* OH_NativeBundle_GetCompatibleDeviceType()](#oh_nativebundle_getcompatibledevicetype) | Obtains the compatible device type of the current application. It helps you optimize the layout and font size when distributing mobile applications to tablets or 2-in-1 devices. After using this function, you must manually release the pointer returned to prevent memory leakage. |
+| [bool OH_NativeBundle_IsDebugMode(bool\* isDebugMode)](#oh_nativebundle_isdebugmode) | Checks whether the current application is in debug mode. |
+| [OH_NativeBundle_ModuleMetadata\* OH_NativeBundle_GetModuleMetadata(size_t\* size)](#oh_nativebundle_getmodulemetadata) | Obtains the module metadata array of the current application. After using this function, you must manually release the pointer returned to prevent memory leakage. |
+| [BundleManager_ErrorCode OH_NativeBundle_GetAbilityResourceInfo(char\* fileType, OH_NativeBundle_AbilityResourceInfo\*\* abilityResourceInfo, size_t\* size)](#oh_nativebundle_getabilityresourceinfo) | Obtain a list of ability that support opening files in a certain format. |
 
 ## Function description
 
@@ -86,7 +86,7 @@ Obtains the appId of the current application. The appId is the unique identifier
 
 | Type | Description |
 | -- | -- |
-| char* | Returns a newly created string used to indicate the appId information. If the returned object is NULL, it indicates that creation failed. A possible cause of failure is that the application address space is full, causing space allocation failure. |
+| char\* | Returns a newly created string used to indicate the appId information. If the returned object is NULL, it indicates that creation failed. A possible cause of failure is that the application address space is full, causing space allocation failure. |
 
 ### OH_NativeBundle_GetAppIdentifier()
 
@@ -108,7 +108,7 @@ Obtains the appIdentifier of the current application. The appIdentifier does not
 
 | Type | Description |
 | -- | -- |
-| char* | Pointer to a new string that indicates the appIdentifier. If the returned object is NULL, the creation fails. The possible cause is that the application address space is full, causing space allocation to fail. |
+| char\* | Pointer to a new string that indicates the appIdentifier. If the returned object is NULL, the creation fails. The possible cause is that the application address space is full, causing space allocation to fail. |
 
 ### OH_NativeBundle_GetMainElementName()
 
@@ -152,7 +152,7 @@ Obtains the compatible device type of the current application. It helps you opti
 
 | Type | Description |
 | -- | -- |
-| char* | Pointer to a new string that indicates the compatible device type. If the returned object is NULL, the creation fails. The possible cause is that the application address space is full, causing space allocation to fail. |
+| char\* | Pointer to a new string that indicates the compatible device type. If the returned object is NULL, the creation fails. The possible cause is that the application address space is full, causing space allocation to fail. |
 
 ### OH_NativeBundle_IsDebugMode()
 
@@ -174,7 +174,7 @@ Checks whether the current application is in debug mode.
 
 | Parameter | Description |
 | -- | -- |
-| bool* isDebugMode | [in] Pointer to the check result indicating whether the application is in debug mode. **true**<br>if in debug mode, **false** otherwise. |
+| bool\* isDebugMode | [in] Pointer to the check result indicating whether the application is in debug mode. **true**<br>if in debug mode, **false** otherwise. |
 
 **Returns**:
 
@@ -202,13 +202,13 @@ Obtains the module metadata array of the current application. After using this f
 
 | Parameter | Description |
 | -- | -- |
-| size_t* size | [in] Pointer to the size of the module metadata array. |
+| size_t\* size | [in] Pointer to the size of the module metadata array. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [OH_NativeBundle_ModuleMetadata*](capi-native-bundle-oh-nativebundle-modulemetadata.md) | Returns the module metadata array. If the returned object is NULL, it indicates that the acquisition failed. The possible cause of failure is that the application address space is full, causing space allocation failure. |
+| [OH_NativeBundle_ModuleMetadata\*](capi-native-bundle-oh-nativebundle-modulemetadata.md) | Returns the module metadata array. If the returned object is NULL, it indicates that the acquisition failed. The possible cause of failure is that the application address space is full, causing space allocation failure. |
 
 ### OH_NativeBundle_GetAbilityResourceInfo()
 
@@ -232,9 +232,9 @@ Obtain a list of ability that support opening files in a certain format.
 
 | Parameter | Description |
 | -- | -- |
-| char* fileType | [in] Indicates the file type. |
-| [OH_NativeBundle_AbilityResourceInfo](capi-native-bundle-oh-nativebundle-abilityresourceinfo.md)** abilityResourceInfo | [in] Indicates the ability resource array. |
-| size_t* size | [in] Indicates the ability resource array size. |
+| char\* fileType | [in] Indicates the file type. |
+| [OH_NativeBundle_AbilityResourceInfo](capi-native-bundle-oh-nativebundle-abilityresourceinfo.md)\*\* abilityResourceInfo | [in] Indicates the ability resource array. |
+| size_t\* size | [in] Indicates the ability resource array size. |
 
 **Returns**:
 

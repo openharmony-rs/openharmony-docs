@@ -20,26 +20,26 @@ Declare video processing functions.<br> Provides SDR content processing for vide
 | -- | -- |
 | [VideoProcessing_ErrorCode OH_VideoProcessing_InitializeEnvironment(void)](#oh_videoprocessing_initializeenvironment) | Initialize global environment for video processing.<br> This function is optional. Typically, this function is called once when the host process is started to initialize the global environment for video processing, which can reduce the time of [OH_VideoProcessing_Create](capi-video-processing-h.md#oh_videoprocessing_create). To deinitialize global environment, call [OH_VideoProcessing_DeinitializeEnvironment](capi-video-processing-h.md#oh_videoprocessing_deinitializeenvironment). |
 | [VideoProcessing_ErrorCode OH_VideoProcessing_DeinitializeEnvironment(void)](#oh_videoprocessing_deinitializeenvironment) | Deinitialize global environment for video processing.<br> This function is required if [OH_VideoProcessing_InitializeEnvironment](capi-video-processing-h.md#oh_videoprocessing_initializeenvironment) is called. Typically, this function is called when the host process is about to exit to deinitialize the global environment, which is initialized by calling [OH_VideoProcessing_InitializeEnvironment](capi-video-processing-h.md#oh_videoprocessing_initializeenvironment). If there is some video processing instance existing, this function should not be called. If the [OH_VideoProcessing_InitializeEnvironment](capi-video-processing-h.md#oh_videoprocessing_initializeenvironment) is not called, this function should not be called. |
-| [bool OH_VideoProcessing_IsColorSpaceConversionSupported(const VideoProcessing_ColorSpaceInfo* sourceVideoInfo, const VideoProcessing_ColorSpaceInfo* destinationVideoInfo)](#oh_videoprocessing_iscolorspaceconversionsupported) | Query if the video color space conversion is supported. |
-| [bool OH_VideoProcessing_IsMetadataGenerationSupported(const VideoProcessing_ColorSpaceInfo* sourceVideoInfo)](#oh_videoprocessing_ismetadatagenerationsupported) | Query if the video metadata generation is supported. |
-| [VideoProcessing_ErrorCode OH_VideoProcessing_Create(OH_VideoProcessing** videoProcessor, int type)](#oh_videoprocessing_create) | Create a video processing instance. |
-| [VideoProcessing_ErrorCode OH_VideoProcessing_Destroy(OH_VideoProcessing* videoProcessor)](#oh_videoprocessing_destroy) | Destroy the video processing instance.<br> Stop the instance before destroying it. see [OH_VideoProcessing_Stop](capi-video-processing-h.md#oh_videoprocessing_stop). |
-| [VideoProcessing_ErrorCode OH_VideoProcessing_RegisterCallback(OH_VideoProcessing* videoProcessor, const VideoProcessing_Callback* callback, void* userData)](#oh_videoprocessing_registercallback) | Register callback object.<br> Register the callback object before starting video processing. |
-| [VideoProcessing_ErrorCode OH_VideoProcessing_SetSurface(OH_VideoProcessing* videoProcessor, const OHNativeWindow* window)](#oh_videoprocessing_setsurface) | Set the output surface for video processing.<br> Set the output surface before starting video processing. |
-| [VideoProcessing_ErrorCode OH_VideoProcessing_GetSurface(OH_VideoProcessing* videoProcessor, OHNativeWindow** window)](#oh_videoprocessing_getsurface) | Create an input surface.<br> Create the input surface before starting video processing. Call [OH_NativeWindow_DestroyNativeWindow](../../apis-arkgraphics2d/c-apis/capi-external-window-h.md#oh_nativewindow_destroynativewindow) to destroy the input surface. |
-| [VideoProcessing_ErrorCode OH_VideoProcessing_SetParameter(OH_VideoProcessing* videoProcessor, const OH_AVFormat* parameter)](#oh_videoprocessing_setparameter) | Set parameter for video processing.<br> Add parameter identified by the specified parameter key. |
-| [VideoProcessing_ErrorCode OH_VideoProcessing_GetParameter(OH_VideoProcessing* videoProcessor, OH_AVFormat* parameter)](#oh_videoprocessing_getparameter) | Get parameter of video processing.<br> Get parameter identified by the specified parameter key. |
-| [VideoProcessing_ErrorCode OH_VideoProcessing_Start(OH_VideoProcessing* videoProcessor)](#oh_videoprocessing_start) | Start video processing instance.<br> After successfully calling this function, the state [VIDEO_PROCESSING_STATE_RUNNING](capi-video-processing-types-h.md#videoprocessing_state) is reported by callback function [OH_VideoProcessingCallback_OnState](capi-video-processing-types-h.md#oh_videoprocessingcallback_onstate). |
-| [VideoProcessing_ErrorCode OH_VideoProcessing_Stop(OH_VideoProcessing* videoProcessor)](#oh_videoprocessing_stop) | To stop video processing instance.<br> After the video processing instance is stopped successfully, the state [VIDEO_PROCESSING_STATE_STOPPED](capi-video-processing-types-h.md#videoprocessing_state) is reported by callback function [OH_VideoProcessingCallback_OnState](capi-video-processing-types-h.md#oh_videoprocessingcallback_onstate). |
-| [VideoProcessing_ErrorCode OH_VideoProcessing_RenderOutputBuffer(OH_VideoProcessing* videoProcessor, uint32_t index)](#oh_videoprocessing_renderoutputbuffer) | Send the output buffer out.<br> If the callback function [OH_VideoProcessingCallback_OnNewOutputBuffer](capi-video-processing-types-h.md#oh_videoprocessingcallback_onnewoutputbuffer) is set, the buffer's index is reported to user by the callback function when an output buffer is ready. |
-| [VideoProcessing_ErrorCode OH_VideoProcessingCallback_Create(VideoProcessing_Callback** callback)](#oh_videoprocessingcallback_create) | Create a video processing callback object. |
-| [VideoProcessing_ErrorCode OH_VideoProcessingCallback_Destroy(VideoProcessing_Callback* callback)](#oh_videoprocessingcallback_destroy) | Destroy the callback object.<br> The callback object can be destroyed after it is registered to video processing instance. |
-| [VideoProcessing_ErrorCode OH_VideoProcessingCallback_BindOnError(VideoProcessing_Callback* callback, OH_VideoProcessingCallback_OnError onError)](#oh_videoprocessingcallback_bindonerror) | Bind the [OH_VideoProcessingCallback_OnError](capi-video-processing-types-h.md#oh_videoprocessingcallback_onerror) callback function to callback object. |
-| [VideoProcessing_ErrorCode OH_VideoProcessingCallback_BindOnState(VideoProcessing_Callback* callback, OH_VideoProcessingCallback_OnState onState)](#oh_videoprocessingcallback_bindonstate) | Bind the [OH_VideoProcessingCallback_OnState](capi-video-processing-types-h.md#oh_videoprocessingcallback_onstate) callback function to callback object. |
-| [VideoProcessing_ErrorCode OH_VideoProcessingCallback_BindOnNewOutputBuffer(VideoProcessing_Callback* callback, OH_VideoProcessingCallback_OnNewOutputBuffer onNewOutputBuffer)](#oh_videoprocessingcallback_bindonnewoutputbuffer) | Bind the [OH_VideoProcessingCallback_OnNewOutputBuffer](capi-video-processing-types-h.md#oh_videoprocessingcallback_onnewoutputbuffer) callback function to callback object. |
+| [bool OH_VideoProcessing_IsColorSpaceConversionSupported(const VideoProcessing_ColorSpaceInfo\* sourceVideoInfo, const VideoProcessing_ColorSpaceInfo\* destinationVideoInfo)](#oh_videoprocessing_iscolorspaceconversionsupported) | Query if the video color space conversion is supported. |
+| [bool OH_VideoProcessing_IsMetadataGenerationSupported(const VideoProcessing_ColorSpaceInfo\* sourceVideoInfo)](#oh_videoprocessing_ismetadatagenerationsupported) | Query if the video metadata generation is supported. |
+| [VideoProcessing_ErrorCode OH_VideoProcessing_Create(OH_VideoProcessing\*\* videoProcessor, int type)](#oh_videoprocessing_create) | Create a video processing instance. |
+| [VideoProcessing_ErrorCode OH_VideoProcessing_Destroy(OH_VideoProcessing\* videoProcessor)](#oh_videoprocessing_destroy) | Destroy the video processing instance.<br> Stop the instance before destroying it. see [OH_VideoProcessing_Stop](capi-video-processing-h.md#oh_videoprocessing_stop). |
+| [VideoProcessing_ErrorCode OH_VideoProcessing_RegisterCallback(OH_VideoProcessing\* videoProcessor, const VideoProcessing_Callback\* callback, void\* userData)](#oh_videoprocessing_registercallback) | Register callback object.<br> Register the callback object before starting video processing. |
+| [VideoProcessing_ErrorCode OH_VideoProcessing_SetSurface(OH_VideoProcessing\* videoProcessor, const OHNativeWindow\* window)](#oh_videoprocessing_setsurface) | Set the output surface for video processing.<br> Set the output surface before starting video processing. |
+| [VideoProcessing_ErrorCode OH_VideoProcessing_GetSurface(OH_VideoProcessing\* videoProcessor, OHNativeWindow\*\* window)](#oh_videoprocessing_getsurface) | Create an input surface.<br> Create the input surface before starting video processing. Call [OH_NativeWindow_DestroyNativeWindow](../../apis-arkgraphics2d/c-apis/capi-external-window-h.md#oh_nativewindow_destroynativewindow) to destroy the input surface. |
+| [VideoProcessing_ErrorCode OH_VideoProcessing_SetParameter(OH_VideoProcessing\* videoProcessor, const OH_AVFormat\* parameter)](#oh_videoprocessing_setparameter) | Set parameter for video processing.<br> Add parameter identified by the specified parameter key. |
+| [VideoProcessing_ErrorCode OH_VideoProcessing_GetParameter(OH_VideoProcessing\* videoProcessor, OH_AVFormat\* parameter)](#oh_videoprocessing_getparameter) | Get parameter of video processing.<br> Get parameter identified by the specified parameter key. |
+| [VideoProcessing_ErrorCode OH_VideoProcessing_Start(OH_VideoProcessing\* videoProcessor)](#oh_videoprocessing_start) | Start video processing instance.<br> After successfully calling this function, the state [VIDEO_PROCESSING_STATE_RUNNING](capi-video-processing-types-h.md#videoprocessing_state) is reported by callback function [OH_VideoProcessingCallback_OnState](capi-video-processing-types-h.md#oh_videoprocessingcallback_onstate). |
+| [VideoProcessing_ErrorCode OH_VideoProcessing_Stop(OH_VideoProcessing\* videoProcessor)](#oh_videoprocessing_stop) | To stop video processing instance.<br> After the video processing instance is stopped successfully, the state [VIDEO_PROCESSING_STATE_STOPPED](capi-video-processing-types-h.md#videoprocessing_state) is reported by callback function [OH_VideoProcessingCallback_OnState](capi-video-processing-types-h.md#oh_videoprocessingcallback_onstate). |
+| [VideoProcessing_ErrorCode OH_VideoProcessing_RenderOutputBuffer(OH_VideoProcessing\* videoProcessor, uint32_t index)](#oh_videoprocessing_renderoutputbuffer) | Send the output buffer out.<br> If the callback function [OH_VideoProcessingCallback_OnNewOutputBuffer](capi-video-processing-types-h.md#oh_videoprocessingcallback_onnewoutputbuffer) is set, the buffer's index is reported to user by the callback function when an output buffer is ready. |
+| [VideoProcessing_ErrorCode OH_VideoProcessingCallback_Create(VideoProcessing_Callback\*\* callback)](#oh_videoprocessingcallback_create) | Create a video processing callback object. |
+| [VideoProcessing_ErrorCode OH_VideoProcessingCallback_Destroy(VideoProcessing_Callback\* callback)](#oh_videoprocessingcallback_destroy) | Destroy the callback object.<br> The callback object can be destroyed after it is registered to video processing instance. |
+| [VideoProcessing_ErrorCode OH_VideoProcessingCallback_BindOnError(VideoProcessing_Callback\* callback, OH_VideoProcessingCallback_OnError onError)](#oh_videoprocessingcallback_bindonerror) | Bind the [OH_VideoProcessingCallback_OnError](capi-video-processing-types-h.md#oh_videoprocessingcallback_onerror) callback function to callback object. |
+| [VideoProcessing_ErrorCode OH_VideoProcessingCallback_BindOnState(VideoProcessing_Callback\* callback, OH_VideoProcessingCallback_OnState onState)](#oh_videoprocessingcallback_bindonstate) | Bind the [OH_VideoProcessingCallback_OnState](capi-video-processing-types-h.md#oh_videoprocessingcallback_onstate) callback function to callback object. |
+| [VideoProcessing_ErrorCode OH_VideoProcessingCallback_BindOnNewOutputBuffer(VideoProcessing_Callback\* callback, OH_VideoProcessingCallback_OnNewOutputBuffer onNewOutputBuffer)](#oh_videoprocessingcallback_bindonnewoutputbuffer) | Bind the [OH_VideoProcessingCallback_OnNewOutputBuffer](capi-video-processing-types-h.md#oh_videoprocessingcallback_onnewoutputbuffer) callback function to callback object. |
 | [bool OH_VideoProcessing_IsAutoEffectSupported(uint32_t type)](#oh_videoprocessing_isautoeffectsupported) | Query if the autoeffect is supported. |
-| [VideoProcessing_ErrorCode OH_VideoProcessing_UseAutoEffect(uint32_t type, bool enable, const char *name)](#oh_videoprocessing_useautoeffect) | Specifies whether the type effect is required in the XComponent named name that will be created.<br> Records the mapping between type, enable, and name in the internal map. This should be called before [OH_VideoProcessing_SetAutoEffectParam](capi-video-processing-h.md#oh_videoprocessing_setautoeffectparam). |
-| [VideoProcessing_ErrorCode OH_VideoProcessing_SetAutoEffectParam(uint32_t type, const char *name, const OH_AVFormat *param)](#oh_videoprocessing_setautoeffectparam) | Sets parameters for the automatic effect associated with the XComponent. Currently, the AutoEffect only takes effect on the last invoked XComponent. |
+| [VideoProcessing_ErrorCode OH_VideoProcessing_UseAutoEffect(uint32_t type, bool enable, const char \*name)](#oh_videoprocessing_useautoeffect) | Specifies whether the type effect is required in the XComponent named name that will be created.<br> Records the mapping between type, enable, and name in the internal map. This should be called before [OH_VideoProcessing_SetAutoEffectParam](capi-video-processing-h.md#oh_videoprocessing_setautoeffectparam). |
+| [VideoProcessing_ErrorCode OH_VideoProcessing_SetAutoEffectParam(uint32_t type, const char \*name, const OH_AVFormat \*param)](#oh_videoprocessing_setautoeffectparam) | Sets parameters for the automatic effect associated with the XComponent. Currently, the AutoEffect only takes effect on the last invoked XComponent. |
 
 ## Function description
 
@@ -107,8 +107,8 @@ Query if the video color space conversion is supported.
 
 | Parameter | Description |
 | -- | -- |
-| [const VideoProcessing_ColorSpaceInfo](capi-videoprocessing-videoprocessing-colorspaceinfo.md)* sourceVideoInfo | Source video color space information. |
-| [const VideoProcessing_ColorSpaceInfo](capi-videoprocessing-videoprocessing-colorspaceinfo.md)* destinationVideoInfo | Destination video color space information. |
+| [const VideoProcessing_ColorSpaceInfo](capi-videoprocessing-videoprocessing-colorspaceinfo.md)\* sourceVideoInfo | Source video color space information. |
+| [const VideoProcessing_ColorSpaceInfo](capi-videoprocessing-videoprocessing-colorspaceinfo.md)\* destinationVideoInfo | Destination video color space information. |
 
 **Returns**:
 
@@ -136,7 +136,7 @@ Query if the video metadata generation is supported.
 
 | Parameter | Description |
 | -- | -- |
-| [const VideoProcessing_ColorSpaceInfo](capi-videoprocessing-videoprocessing-colorspaceinfo.md)* sourceVideoInfo | Source video color space information. |
+| [const VideoProcessing_ColorSpaceInfo](capi-videoprocessing-videoprocessing-colorspaceinfo.md)\* sourceVideoInfo | Source video color space information. |
 
 **Returns**:
 
@@ -164,7 +164,7 @@ Create a video processing instance.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_VideoProcessing](capi-videoprocessing-oh-videoprocessing.md)** videoProcessor | Output parameter. The *videoProcessor points to a new video processing object. The *videoProcessor must be null before passed in. |
+| [OH_VideoProcessing](capi-videoprocessing-oh-videoprocessing.md)\*\* videoProcessor | Output parameter. The *videoProcessor points to a new video processing object. The *videoProcessor must be null before passed in. |
 | int type | Use VIDEO_PROCESSING_TYPE_XXX to specify the processing type. The processing type of the instance can not be changed. |
 
 **Returns**:
@@ -193,7 +193,7 @@ Destroy the video processing instance.<br> Stop the instance before destroying i
 
 | Parameter | Description |
 | -- | -- |
-| [OH_VideoProcessing](capi-videoprocessing-oh-videoprocessing.md)* videoProcessor | The video processing instance pointer to be destroyed. It is recommended setting the instance pointer to null after the instance is destroyed. |
+| [OH_VideoProcessing](capi-videoprocessing-oh-videoprocessing.md)\* videoProcessor | The video processing instance pointer to be destroyed. It is recommended setting the instance pointer to null after the instance is destroyed. |
 
 **Returns**:
 
@@ -221,9 +221,9 @@ Register callback object.<br> Register the callback object before starting video
 
 | Parameter | Description |
 | -- | -- |
-| [OH_VideoProcessing](capi-videoprocessing-oh-videoprocessing.md)* videoProcessor | A video processing instance pointer. |
-| [const VideoProcessing_Callback](capi-videoprocessing-videoprocessing-callback.md)* callback | Callback pointer to be registered. |
-| void* userData | User's custom data pointer. |
+| [OH_VideoProcessing](capi-videoprocessing-oh-videoprocessing.md)\* videoProcessor | A video processing instance pointer. |
+| [const VideoProcessing_Callback](capi-videoprocessing-videoprocessing-callback.md)\* callback | Callback pointer to be registered. |
+| void\* userData | User's custom data pointer. |
 
 **Returns**:
 
@@ -251,8 +251,8 @@ Set the output surface for video processing.<br> Set the output surface before s
 
 | Parameter | Description |
 | -- | -- |
-| [OH_VideoProcessing](capi-videoprocessing-oh-videoprocessing.md)* videoProcessor | A video processing instance pointer. |
-| [const OHNativeWindow](capi-videoprocessing-nativewindow.md)* window | The output surface pointer. |
+| [OH_VideoProcessing](capi-videoprocessing-oh-videoprocessing.md)\* videoProcessor | A video processing instance pointer. |
+| [const OHNativeWindow](capi-videoprocessing-nativewindow.md)\* window | The output surface pointer. |
 
 **Returns**:
 
@@ -280,8 +280,8 @@ Create an input surface.<br> Create the input surface before starting video proc
 
 | Parameter | Description |
 | -- | -- |
-| [OH_VideoProcessing](capi-videoprocessing-oh-videoprocessing.md)* videoProcessor | A video processing instance pointer. |
-| [OHNativeWindow](capi-videoprocessing-nativewindow.md)** window | The input surface pointer. For example, it is the output surface of a video decoder. |
+| [OH_VideoProcessing](capi-videoprocessing-oh-videoprocessing.md)\* videoProcessor | A video processing instance pointer. |
+| [OHNativeWindow](capi-videoprocessing-nativewindow.md)\*\* window | The input surface pointer. For example, it is the output surface of a video decoder. |
 
 **Returns**:
 
@@ -309,8 +309,8 @@ Set parameter for video processing.<br> Add parameter identified by the specifie
 
 | Parameter | Description |
 | -- | -- |
-| [OH_VideoProcessing](capi-videoprocessing-oh-videoprocessing.md)* videoProcessor | An video processing instance pointer. |
-| [const OH_AVFormat](capi-videoprocessing-oh-avformat.md)* parameter | The parameter for video processing. |
+| [OH_VideoProcessing](capi-videoprocessing-oh-videoprocessing.md)\* videoProcessor | An video processing instance pointer. |
+| [const OH_AVFormat](capi-videoprocessing-oh-avformat.md)\* parameter | The parameter for video processing. |
 
 **Returns**:
 
@@ -338,8 +338,8 @@ Get parameter of video processing.<br> Get parameter identified by the specified
 
 | Parameter | Description |
 | -- | -- |
-| [OH_VideoProcessing](capi-videoprocessing-oh-videoprocessing.md)* videoProcessor | An video processing instance pointer. |
-| [OH_AVFormat](capi-videoprocessing-oh-avformat.md)* parameter | The parameter used by the video processing instance. |
+| [OH_VideoProcessing](capi-videoprocessing-oh-videoprocessing.md)\* videoProcessor | An video processing instance pointer. |
+| [OH_AVFormat](capi-videoprocessing-oh-avformat.md)\* parameter | The parameter used by the video processing instance. |
 
 **Returns**:
 
@@ -367,7 +367,7 @@ Start video processing instance.<br> After successfully calling this function, t
 
 | Parameter | Description |
 | -- | -- |
-| [OH_VideoProcessing](capi-videoprocessing-oh-videoprocessing.md)* videoProcessor | A video processing instance pointer. |
+| [OH_VideoProcessing](capi-videoprocessing-oh-videoprocessing.md)\* videoProcessor | A video processing instance pointer. |
 
 **Returns**:
 
@@ -395,7 +395,7 @@ To stop video processing instance.<br> After the video processing instance is st
 
 | Parameter | Description |
 | -- | -- |
-| [OH_VideoProcessing](capi-videoprocessing-oh-videoprocessing.md)* videoProcessor | A video processing instance pointer. |
+| [OH_VideoProcessing](capi-videoprocessing-oh-videoprocessing.md)\* videoProcessor | A video processing instance pointer. |
 
 **Returns**:
 
@@ -423,7 +423,7 @@ Send the output buffer out.<br> If the callback function [OH_VideoProcessingCall
 
 | Parameter | Description |
 | -- | -- |
-| [OH_VideoProcessing](capi-videoprocessing-oh-videoprocessing.md)* videoProcessor | A video processing instance pointer. |
+| [OH_VideoProcessing](capi-videoprocessing-oh-videoprocessing.md)\* videoProcessor | A video processing instance pointer. |
 | uint32_t index | The output buffer's index. |
 
 **Returns**:
@@ -452,7 +452,7 @@ Create a video processing callback object.
 
 | Parameter | Description |
 | -- | -- |
-| [VideoProcessing_Callback](capi-videoprocessing-videoprocessing-callback.md)** callback | Output parameter. The *callback points to a new callback object. The *callback should be null before creating the callback object. |
+| [VideoProcessing_Callback](capi-videoprocessing-videoprocessing-callback.md)\*\* callback | Output parameter. The *callback points to a new callback object. The *callback should be null before creating the callback object. |
 
 **Returns**:
 
@@ -480,7 +480,7 @@ Destroy the callback object.<br> The callback object can be destroyed after it i
 
 | Parameter | Description |
 | -- | -- |
-| [VideoProcessing_Callback](capi-videoprocessing-videoprocessing-callback.md)* callback | The callback object pointer. It is recommended setting the callback pointer to null after the callback object is destroyed. |
+| [VideoProcessing_Callback](capi-videoprocessing-videoprocessing-callback.md)\* callback | The callback object pointer. It is recommended setting the callback pointer to null after the callback object is destroyed. |
 
 **Returns**:
 
@@ -508,7 +508,7 @@ Bind the [OH_VideoProcessingCallback_OnError](capi-video-processing-types-h.md#o
 
 | Parameter | Description |
 | -- | -- |
-| [VideoProcessing_Callback](capi-videoprocessing-videoprocessing-callback.md)* callback | A callback object pointer. |
+| [VideoProcessing_Callback](capi-videoprocessing-videoprocessing-callback.md)\* callback | A callback object pointer. |
 | [OH_VideoProcessingCallback_OnError](capi-video-processing-types-h.md#oh_videoprocessingcallback_onerror) onError | The callback function. |
 
 **Returns**:
@@ -537,7 +537,7 @@ Bind the [OH_VideoProcessingCallback_OnState](capi-video-processing-types-h.md#o
 
 | Parameter | Description |
 | -- | -- |
-| [VideoProcessing_Callback](capi-videoprocessing-videoprocessing-callback.md)* callback | A callback object pointer. |
+| [VideoProcessing_Callback](capi-videoprocessing-videoprocessing-callback.md)\* callback | A callback object pointer. |
 | [OH_VideoProcessingCallback_OnState](capi-video-processing-types-h.md#oh_videoprocessingcallback_onstate) onState | The callback function. |
 
 **Returns**:
@@ -566,7 +566,7 @@ Bind the [OH_VideoProcessingCallback_OnNewOutputBuffer](capi-video-processing-ty
 
 | Parameter | Description |
 | -- | -- |
-| [VideoProcessing_Callback](capi-videoprocessing-videoprocessing-callback.md)* callback | A callback object pointer. |
+| [VideoProcessing_Callback](capi-videoprocessing-videoprocessing-callback.md)\* callback | A callback object pointer. |
 | [OH_VideoProcessingCallback_OnNewOutputBuffer](capi-video-processing-types-h.md#oh_videoprocessingcallback_onnewoutputbuffer) onNewOutputBuffer | The callback function. |
 
 **Returns**:
@@ -625,7 +625,7 @@ Specifies whether the type effect is required in the XComponent named name that 
 | -- | -- |
 | uint32_t type | [in] Specify AutoEffect to use. |
 | bool enable | [in] Enable or disable the type effect in the XComponent named name to be created later. |
-| const char *name | [in] Specifies the name of an XComponent. If the current application has multiple XComponents with the same name, this parameter takes effect only on the first active XComponent. |
+| const char \*name | [in] Specifies the name of an XComponent. If the current application has multiple XComponents with the same name, this parameter takes effect only on the first active XComponent. |
 
 **Returns**:
 
@@ -654,8 +654,8 @@ Sets parameters for the automatic effect associated with the XComponent. Current
 | Parameter | Description |
 | -- | -- |
 | uint32_t type | [in] Specify AutoEffect to use. |
-| const char *name | [in] Specifies the name of an XComponent. If the current application has multiple XComponents with the same name, this parameter takes effect only on the first active XComponent. |
-| [const OH_AVFormat](capi-videoprocessing-oh-avformat.md) *param | [in] The parameter according to the type see video_processing_type.h. |
+| const char \*name | [in] Specifies the name of an XComponent. If the current application has multiple XComponents with the same name, this parameter takes effect only on the first active XComponent. |
+| [const OH_AVFormat](capi-videoprocessing-oh-avformat.md) \*param | [in] The parameter according to the type see video_processing_type.h. |
 
 **Returns**:
 

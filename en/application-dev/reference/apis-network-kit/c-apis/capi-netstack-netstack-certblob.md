@@ -26,6 +26,6 @@ Defines the certificate data structure.
 | -- | -- |
 | enum [NetStack_CertType](capi-net-ssl-c-type-h.md#netstack_certtype) type | Certificate type.<br><!--Device-enum NetStack_CertType type--><!--Device-enum NetStack_CertType type-End--> |
 | uint32_t size | Certificate content length.<br><!--Device-uint32_t size--><!--Device-uint32_t size-End--> |
-| uint8_t *data | Certificate data.<br><!--Device-uint8_t *data--><!--Device-uint8_t *data-End--> |
+| uint8_t \*data | Certificate data.<br><!--Device-uint8_t *data--><!--Device-uint8_t *data-End--> |
 
 

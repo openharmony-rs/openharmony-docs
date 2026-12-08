@@ -26,36 +26,36 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_Create(OH_AVSession_AVMediaDescriptionBuilder** builder)](#oh_avsession_avmediadescriptionbuilder_create) | 创建OH_AVSession_AVMediaDescriptionBuilder实例。 当该实例不再被使用时，调用[OH_AVSession_AVMediaDescriptionBuilder_Destroy](capi-native-avqueueitem-h.md#oh_avsession_avmediadescriptionbuilder_destroy)来释放构建器对象。 |
-| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_Destroy(OH_AVSession_AVMediaDescriptionBuilder* builder)](#oh_avsession_avmediadescriptionbuilder_destroy) | 销毁构建器。 |
-| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetAssetId(OH_AVSession_AVMediaDescriptionBuilder* builder, const char* assetId)](#oh_avsession_avmediadescriptionbuilder_setassetid) | 设置媒体资源的当前资产ID。 |
-| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetTitle(OH_AVSession_AVMediaDescriptionBuilder* builder, const char* title)](#oh_avsession_avmediadescriptionbuilder_settitle) | 设置媒体资源的标题。 |
-| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetSubTitle(OH_AVSession_AVMediaDescriptionBuilder* builder, const char* subtitle)](#oh_avsession_avmediadescriptionbuilder_setsubtitle) | 设置媒体资源的副标题。 |
-| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetArtist(OH_AVSession_AVMediaDescriptionBuilder* builder, const char* artist)](#oh_avsession_avmediadescriptionbuilder_setartist) | 设置媒体资源的艺术家信息。 |
-| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetAlbumCoverUri(OH_AVSession_AVMediaDescriptionBuilder* builder, const char* albumCoverUri)](#oh_avsession_avmediadescriptionbuilder_setalbumcoveruri) | 设置媒体资源的媒体图像URL。 |
-| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetMediaType(OH_AVSession_AVMediaDescriptionBuilder* builder, const char* mediaType)](#oh_avsession_avmediadescriptionbuilder_setmediatype) | 设置媒体资源的媒体类型。 |
-| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetLyricContent(OH_AVSession_AVMediaDescriptionBuilder* builder, const char* lyricContent)](#oh_avsession_avmediadescriptionbuilder_setlyriccontent) | 设置媒体资源的歌词内容。 |
-| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetDuration(OH_AVSession_AVMediaDescriptionBuilder* builder, const int32_t duration)](#oh_avsession_avmediadescriptionbuilder_setduration) | 设置媒体资源的持续时间。 |
-| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetMediaUri(OH_AVSession_AVMediaDescriptionBuilder* builder, const char* mediaUri)](#oh_avsession_avmediadescriptionbuilder_setmediauri) | 设置媒体资源的媒体URI。 |
-| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetStartPosition(OH_AVSession_AVMediaDescriptionBuilder* builder, const int32_t startPosition)](#oh_avsession_avmediadescriptionbuilder_setstartposition) | 设置媒体资源的起始位置。 |
-| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetMediaSize(OH_AVSession_AVMediaDescriptionBuilder* builder, const int32_t mediaSize)](#oh_avsession_avmediadescriptionbuilder_setmediasize) | 设置媒体资源的大小。 |
-| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetAlbumTitle(OH_AVSession_AVMediaDescriptionBuilder* builder, const char* albumTitle)](#oh_avsession_avmediadescriptionbuilder_setalbumtitle) | 设置媒体资源的专辑标题。 |
-| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetAppName(OH_AVSession_AVMediaDescriptionBuilder* builder, const char* appName)](#oh_avsession_avmediadescriptionbuilder_setappname) | 设置媒体资源来源的应用名称。 |
-| [AVQueueItem_Result OH_AVSession_AVMediaDescription_GetAssetId(OH_AVSession_AVMediaDescription* description, char** assetId)](#oh_avsession_avmediadescription_getassetid) | 获取媒体资源的当前资产ID。 |
-| [AVQueueItem_Result OH_AVSession_AVMediaDescription_GetTitle(OH_AVSession_AVMediaDescription* description, char** title)](#oh_avsession_avmediadescription_gettitle) | 获取媒体资源的标题。 |
-| [AVQueueItem_Result OH_AVSession_AVMediaDescription_GetSubtitle(OH_AVSession_AVMediaDescription* description, char** subtitle)](#oh_avsession_avmediadescription_getsubtitle) | 获取媒体资源的副标题。 |
-| [AVQueueItem_Result OH_AVSession_AVMediaDescription_GetArtist(OH_AVSession_AVMediaDescription* description, char** artist)](#oh_avsession_avmediadescription_getartist) | 获取媒体资源的艺术家信息。 |
-| [AVQueueItem_Result OH_AVSession_AVMediaDescription_GetAlbumCoverUri(OH_AVSession_AVMediaDescription* description, char** albumCoverUri)](#oh_avsession_avmediadescription_getalbumcoveruri) | 获取媒体资源的媒体图像URL。 |
-| [AVQueueItem_Result OH_AVSession_AVMediaDescription_GetMediaType(OH_AVSession_AVMediaDescription* description, char** mediaType)](#oh_avsession_avmediadescription_getmediatype) | 获取媒体类型信息。 |
-| [AVQueueItem_Result OH_AVSession_AVMediaDescription_GetLyricContent(OH_AVSession_AVMediaDescription* description, char** lyricContent)](#oh_avsession_avmediadescription_getlyriccontent) | 获取资源的歌词内容。 |
-| [AVQueueItem_Result OH_AVSession_AVMediaDescription_GetDuration(OH_AVSession_AVMediaDescription* description, int32_t* duration)](#oh_avsession_avmediadescription_getduration) | 获取媒体资源的持续时间。 |
-| [AVQueueItem_Result OH_AVSession_AVMediaDescription_GetMediaUri(OH_AVSession_AVMediaDescription* description, char** mediaUri)](#oh_avsession_avmediadescription_getmediauri) | 获取媒体资源的媒体URI。 |
-| [AVQueueItem_Result OH_AVSession_AVMediaDescription_GetStartPosition(OH_AVSession_AVMediaDescription* description, int32_t* startPosition)](#oh_avsession_avmediadescription_getstartposition) | 获取媒体资源的起始位置。 |
-| [AVQueueItem_Result OH_AVSession_AVMediaDescription_GetMediaSize(OH_AVSession_AVMediaDescription* description, int32_t* mediaSize)](#oh_avsession_avmediadescription_getmediasize) | 获取资源的媒体大小。 |
-| [AVQueueItem_Result OH_AVSession_AVMediaDescription_GetAlbumTitle(OH_AVSession_AVMediaDescription* description, char** albumTitle)](#oh_avsession_avmediadescription_getalbumtitle) | 获取媒体资源的专辑标题。 |
-| [AVQueueItem_Result OH_AVSession_AVMediaDescription_GetAppName(OH_AVSession_AVMediaDescription* description, char** appName)](#oh_avsession_avmediadescription_getappname) | 获取媒体资源的应用名。 |
-| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_GenerateAVMediaDescription(OH_AVSession_AVMediaDescriptionBuilder* builder, OH_AVSession_AVMediaDescription** avMediaDescription)](#oh_avsession_avmediadescriptionbuilder_generateavmediadescription) | 创建avMediaDescription对象。 当该对象不再使用时，调用[OH_AVSession_AVMediaDescription_Destroy](capi-native-avqueueitem-h.md#oh_avsession_avmediadescription_destroy)释放avMediaDescription对象。 |
-| [AVQueueItem_Result OH_AVSession_AVMediaDescription_Destroy(OH_AVSession_AVMediaDescription* avMediaDescription)](#oh_avsession_avmediadescription_destroy) | 释放avMediaDescription对象。 |
+| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_Create(OH_AVSession_AVMediaDescriptionBuilder\*\* builder)](#oh_avsession_avmediadescriptionbuilder_create) | 创建OH_AVSession_AVMediaDescriptionBuilder实例。 当该实例不再被使用时，调用[OH_AVSession_AVMediaDescriptionBuilder_Destroy](capi-native-avqueueitem-h.md#oh_avsession_avmediadescriptionbuilder_destroy)来释放构建器对象。 |
+| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_Destroy(OH_AVSession_AVMediaDescriptionBuilder\* builder)](#oh_avsession_avmediadescriptionbuilder_destroy) | 销毁构建器。 |
+| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetAssetId(OH_AVSession_AVMediaDescriptionBuilder\* builder, const char\* assetId)](#oh_avsession_avmediadescriptionbuilder_setassetid) | 设置媒体资源的当前资产ID。 |
+| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetTitle(OH_AVSession_AVMediaDescriptionBuilder\* builder, const char\* title)](#oh_avsession_avmediadescriptionbuilder_settitle) | 设置媒体资源的标题。 |
+| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetSubTitle(OH_AVSession_AVMediaDescriptionBuilder\* builder, const char\* subtitle)](#oh_avsession_avmediadescriptionbuilder_setsubtitle) | 设置媒体资源的副标题。 |
+| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetArtist(OH_AVSession_AVMediaDescriptionBuilder\* builder, const char\* artist)](#oh_avsession_avmediadescriptionbuilder_setartist) | 设置媒体资源的艺术家信息。 |
+| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetAlbumCoverUri(OH_AVSession_AVMediaDescriptionBuilder\* builder, const char\* albumCoverUri)](#oh_avsession_avmediadescriptionbuilder_setalbumcoveruri) | 设置媒体资源的媒体图像URL。 |
+| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetMediaType(OH_AVSession_AVMediaDescriptionBuilder\* builder, const char\* mediaType)](#oh_avsession_avmediadescriptionbuilder_setmediatype) | 设置媒体资源的媒体类型。 |
+| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetLyricContent(OH_AVSession_AVMediaDescriptionBuilder\* builder, const char\* lyricContent)](#oh_avsession_avmediadescriptionbuilder_setlyriccontent) | 设置媒体资源的歌词内容。 |
+| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetDuration(OH_AVSession_AVMediaDescriptionBuilder\* builder, const int32_t duration)](#oh_avsession_avmediadescriptionbuilder_setduration) | 设置媒体资源的持续时间。 |
+| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetMediaUri(OH_AVSession_AVMediaDescriptionBuilder\* builder, const char\* mediaUri)](#oh_avsession_avmediadescriptionbuilder_setmediauri) | 设置媒体资源的媒体URI。 |
+| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetStartPosition(OH_AVSession_AVMediaDescriptionBuilder\* builder, const int32_t startPosition)](#oh_avsession_avmediadescriptionbuilder_setstartposition) | 设置媒体资源的起始位置。 |
+| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetMediaSize(OH_AVSession_AVMediaDescriptionBuilder\* builder, const int32_t mediaSize)](#oh_avsession_avmediadescriptionbuilder_setmediasize) | 设置媒体资源的大小。 |
+| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetAlbumTitle(OH_AVSession_AVMediaDescriptionBuilder\* builder, const char\* albumTitle)](#oh_avsession_avmediadescriptionbuilder_setalbumtitle) | 设置媒体资源的专辑标题。 |
+| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetAppName(OH_AVSession_AVMediaDescriptionBuilder\* builder, const char\* appName)](#oh_avsession_avmediadescriptionbuilder_setappname) | 设置媒体资源来源的应用名称。 |
+| [AVQueueItem_Result OH_AVSession_AVMediaDescription_GetAssetId(OH_AVSession_AVMediaDescription\* description, char\*\* assetId)](#oh_avsession_avmediadescription_getassetid) | 获取媒体资源的当前资产ID。 |
+| [AVQueueItem_Result OH_AVSession_AVMediaDescription_GetTitle(OH_AVSession_AVMediaDescription\* description, char\*\* title)](#oh_avsession_avmediadescription_gettitle) | 获取媒体资源的标题。 |
+| [AVQueueItem_Result OH_AVSession_AVMediaDescription_GetSubtitle(OH_AVSession_AVMediaDescription\* description, char\*\* subtitle)](#oh_avsession_avmediadescription_getsubtitle) | 获取媒体资源的副标题。 |
+| [AVQueueItem_Result OH_AVSession_AVMediaDescription_GetArtist(OH_AVSession_AVMediaDescription\* description, char\*\* artist)](#oh_avsession_avmediadescription_getartist) | 获取媒体资源的艺术家信息。 |
+| [AVQueueItem_Result OH_AVSession_AVMediaDescription_GetAlbumCoverUri(OH_AVSession_AVMediaDescription\* description, char\*\* albumCoverUri)](#oh_avsession_avmediadescription_getalbumcoveruri) | 获取媒体资源的媒体图像URL。 |
+| [AVQueueItem_Result OH_AVSession_AVMediaDescription_GetMediaType(OH_AVSession_AVMediaDescription\* description, char\*\* mediaType)](#oh_avsession_avmediadescription_getmediatype) | 获取媒体类型信息。 |
+| [AVQueueItem_Result OH_AVSession_AVMediaDescription_GetLyricContent(OH_AVSession_AVMediaDescription\* description, char\*\* lyricContent)](#oh_avsession_avmediadescription_getlyriccontent) | 获取资源的歌词内容。 |
+| [AVQueueItem_Result OH_AVSession_AVMediaDescription_GetDuration(OH_AVSession_AVMediaDescription\* description, int32_t\* duration)](#oh_avsession_avmediadescription_getduration) | 获取媒体资源的持续时间。 |
+| [AVQueueItem_Result OH_AVSession_AVMediaDescription_GetMediaUri(OH_AVSession_AVMediaDescription\* description, char\*\* mediaUri)](#oh_avsession_avmediadescription_getmediauri) | 获取媒体资源的媒体URI。 |
+| [AVQueueItem_Result OH_AVSession_AVMediaDescription_GetStartPosition(OH_AVSession_AVMediaDescription\* description, int32_t\* startPosition)](#oh_avsession_avmediadescription_getstartposition) | 获取媒体资源的起始位置。 |
+| [AVQueueItem_Result OH_AVSession_AVMediaDescription_GetMediaSize(OH_AVSession_AVMediaDescription\* description, int32_t\* mediaSize)](#oh_avsession_avmediadescription_getmediasize) | 获取资源的媒体大小。 |
+| [AVQueueItem_Result OH_AVSession_AVMediaDescription_GetAlbumTitle(OH_AVSession_AVMediaDescription\* description, char\*\* albumTitle)](#oh_avsession_avmediadescription_getalbumtitle) | 获取媒体资源的专辑标题。 |
+| [AVQueueItem_Result OH_AVSession_AVMediaDescription_GetAppName(OH_AVSession_AVMediaDescription\* description, char\*\* appName)](#oh_avsession_avmediadescription_getappname) | 获取媒体资源的应用名。 |
+| [AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_GenerateAVMediaDescription(OH_AVSession_AVMediaDescriptionBuilder\* builder, OH_AVSession_AVMediaDescription\*\* avMediaDescription)](#oh_avsession_avmediadescriptionbuilder_generateavmediadescription) | 创建avMediaDescription对象。 当该对象不再使用时，调用[OH_AVSession_AVMediaDescription_Destroy](capi-native-avqueueitem-h.md#oh_avsession_avmediadescription_destroy)释放avMediaDescription对象。 |
+| [AVQueueItem_Result OH_AVSession_AVMediaDescription_Destroy(OH_AVSession_AVMediaDescription\* avMediaDescription)](#oh_avsession_avmediadescription_destroy) | 释放avMediaDescription对象。 |
 
 ## 函数说明
 
@@ -79,7 +79,7 @@ AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_Create(OH_AVSession_AV
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)** builder | 指向用于接收创建结果的构建器对象。 |
+| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)\*\* builder | 指向用于接收创建结果的构建器对象。 |
 
 **返回值：**
 
@@ -107,7 +107,7 @@ AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_Destroy(OH_AVSession_A
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)* builder | 表示音视频媒体描述构建器实例指针。 |
+| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)\* builder | 表示音视频媒体描述构建器实例指针。 |
 
 **返回值：**
 
@@ -135,8 +135,8 @@ AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetAssetId(OH_AVSessio
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)* builder | 表示音视频媒体描述构建器实例指针。 |
-| const char* assetId | 媒体资源的当前资产ID。 |
+| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)\* builder | 表示音视频媒体描述构建器实例指针。 |
+| const char\* assetId | 媒体资源的当前资产ID。 |
 
 **返回值：**
 
@@ -164,8 +164,8 @@ AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetTitle(OH_AVSession_
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)* builder | 表示音视频媒体描述构建器实例指针。 |
-| const char* title | 媒体资源的标题。 |
+| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)\* builder | 表示音视频媒体描述构建器实例指针。 |
+| const char\* title | 媒体资源的标题。 |
 
 **返回值：**
 
@@ -193,8 +193,8 @@ AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetSubTitle(OH_AVSessi
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)* builder | 表示音视频媒体描述构建器实例指针。 |
-| const char* subtitle | 媒体资源的副标题。 |
+| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)\* builder | 表示音视频媒体描述构建器实例指针。 |
+| const char\* subtitle | 媒体资源的副标题。 |
 
 **返回值：**
 
@@ -222,8 +222,8 @@ AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetArtist(OH_AVSession
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)* builder | 表示音视频媒体描述构建器实例指针。 |
-| const char* artist | 媒体资源的艺术家。 |
+| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)\* builder | 表示音视频媒体描述构建器实例指针。 |
+| const char\* artist | 媒体资源的艺术家。 |
 
 **返回值：**
 
@@ -251,8 +251,8 @@ AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetAlbumCoverUri(OH_AV
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)* builder | 表示音视频媒体描述构建器实例指针。 |
-| const char* albumCoverUri | 在媒体中心显示的资源的图像URL。 |
+| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)\* builder | 表示音视频媒体描述构建器实例指针。 |
+| const char\* albumCoverUri | 在媒体中心显示的资源的图像URL。 |
 
 **返回值：**
 
@@ -280,8 +280,8 @@ AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetMediaType(OH_AVSess
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)* builder | 表示音视频媒体描述构建器实例指针。 |
-| const char* mediaType | 媒体资源的媒体类型。如VIDEO或AUDIO。 |
+| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)\* builder | 表示音视频媒体描述构建器实例指针。 |
+| const char\* mediaType | 媒体资源的媒体类型。如VIDEO或AUDIO。 |
 
 **返回值：**
 
@@ -309,8 +309,8 @@ AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetLyricContent(OH_AVS
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)* builder | 表示音视频媒体描述构建器实例指针。 |
-| const char* lyricContent | 媒体资源的歌词内容。为LRC（Lyric Reduced Codec）格式。 |
+| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)\* builder | 表示音视频媒体描述构建器实例指针。 |
+| const char\* lyricContent | 媒体资源的歌词内容。为LRC（Lyric Reduced Codec）格式。 |
 
 **返回值：**
 
@@ -338,7 +338,7 @@ AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetDuration(OH_AVSessi
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)* builder | 表示音视频媒体描述构建器实例指针。 |
+| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)\* builder | 表示音视频媒体描述构建器实例指针。 |
 | const int32_t duration | 媒体资源的持续时间。单位为毫秒（ms）。 |
 
 **返回值：**
@@ -367,8 +367,8 @@ AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetMediaUri(OH_AVSessi
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)* builder | 表示音视频媒体描述构建器实例指针。 |
-| const char* mediaUri | 媒体资源的URI。 |
+| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)\* builder | 表示音视频媒体描述构建器实例指针。 |
+| const char\* mediaUri | 媒体资源的URI。 |
 
 **返回值：**
 
@@ -396,7 +396,7 @@ AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetStartPosition(OH_AV
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)* builder | 表示音视频媒体描述构建器实例指针。 |
+| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)\* builder | 表示音视频媒体描述构建器实例指针。 |
 | const int32_t startPosition | 媒体资源的起始位置。单位为毫秒（ms）。 |
 
 **返回值：**
@@ -425,7 +425,7 @@ AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetMediaSize(OH_AVSess
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)* builder | 表示音视频媒体描述构建器实例指针。 |
+| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)\* builder | 表示音视频媒体描述构建器实例指针。 |
 | const int32_t mediaSize | 媒体资源的大小。 |
 
 **返回值：**
@@ -454,8 +454,8 @@ AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetAlbumTitle(OH_AVSes
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)* builder | 表示音视频媒体描述构建器实例指针。 |
-| const char* albumTitle | 媒体资源的专辑标题。 |
+| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)\* builder | 表示音视频媒体描述构建器实例指针。 |
+| const char\* albumTitle | 媒体资源的专辑标题。 |
 
 **返回值：**
 
@@ -483,8 +483,8 @@ AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_SetAppName(OH_AVSessio
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)* builder | 表示音视频媒体描述构建器实例指针。 |
-| const char* appName | 媒体资源来源的应用名称。 |
+| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)\* builder | 表示音视频媒体描述构建器实例指针。 |
+| const char\* appName | 媒体资源来源的应用名称。 |
 
 **返回值：**
 
@@ -512,8 +512,8 @@ AVQueueItem_Result OH_AVSession_AVMediaDescription_GetAssetId(OH_AVSession_AVMed
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVSession_AVMediaDescription](capi-ohavsession-oh-avsession-avmediadescription.md)* description | 表示音视频媒体描述实例指针。 |
-| char** assetId | 指针变量，用于接收媒体资源的当前资产ID。 |
+| [OH_AVSession_AVMediaDescription](capi-ohavsession-oh-avsession-avmediadescription.md)\* description | 表示音视频媒体描述实例指针。 |
+| char\*\* assetId | 指针变量，用于接收媒体资源的当前资产ID。 |
 
 **返回值：**
 
@@ -541,8 +541,8 @@ AVQueueItem_Result OH_AVSession_AVMediaDescription_GetTitle(OH_AVSession_AVMedia
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVSession_AVMediaDescription](capi-ohavsession-oh-avsession-avmediadescription.md)* description | 表示音视频媒体描述实例指针。 |
-| char** title | 指针变量将返回当前媒体资源的标题。 |
+| [OH_AVSession_AVMediaDescription](capi-ohavsession-oh-avsession-avmediadescription.md)\* description | 表示音视频媒体描述实例指针。 |
+| char\*\* title | 指针变量将返回当前媒体资源的标题。 |
 
 **返回值：**
 
@@ -570,8 +570,8 @@ AVQueueItem_Result OH_AVSession_AVMediaDescription_GetSubtitle(OH_AVSession_AVMe
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVSession_AVMediaDescription](capi-ohavsession-oh-avsession-avmediadescription.md)* description | 表示音视频媒体描述实例指针。 |
-| char** subtitle | 指针变量将返回当前媒体资源的副标题。 |
+| [OH_AVSession_AVMediaDescription](capi-ohavsession-oh-avsession-avmediadescription.md)\* description | 表示音视频媒体描述实例指针。 |
+| char\*\* subtitle | 指针变量将返回当前媒体资源的副标题。 |
 
 **返回值：**
 
@@ -599,8 +599,8 @@ AVQueueItem_Result OH_AVSession_AVMediaDescription_GetArtist(OH_AVSession_AVMedi
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVSession_AVMediaDescription](capi-ohavsession-oh-avsession-avmediadescription.md)* description | 表示音视频媒体描述实例指针。 |
-| char** artist | 指针变量将返回当前媒体资源的艺术家信息。 |
+| [OH_AVSession_AVMediaDescription](capi-ohavsession-oh-avsession-avmediadescription.md)\* description | 表示音视频媒体描述实例指针。 |
+| char\*\* artist | 指针变量将返回当前媒体资源的艺术家信息。 |
 
 **返回值：**
 
@@ -628,8 +628,8 @@ AVQueueItem_Result OH_AVSession_AVMediaDescription_GetAlbumCoverUri(OH_AVSession
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVSession_AVMediaDescription](capi-ohavsession-oh-avsession-avmediadescription.md)* description | 表示音视频媒体描述实例指针。 |
-| char** albumCoverUri | 指针变量将返回资源的媒体图像URL。 |
+| [OH_AVSession_AVMediaDescription](capi-ohavsession-oh-avsession-avmediadescription.md)\* description | 表示音视频媒体描述实例指针。 |
+| char\*\* albumCoverUri | 指针变量将返回资源的媒体图像URL。 |
 
 **返回值：**
 
@@ -657,8 +657,8 @@ AVQueueItem_Result OH_AVSession_AVMediaDescription_GetMediaType(OH_AVSession_AVM
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVSession_AVMediaDescription](capi-ohavsession-oh-avsession-avmediadescription.md)* description | 表示音视频媒体描述实例指针。 |
-| char** mediaType | 指针变量将返回当前媒体类型。 |
+| [OH_AVSession_AVMediaDescription](capi-ohavsession-oh-avsession-avmediadescription.md)\* description | 表示音视频媒体描述实例指针。 |
+| char\*\* mediaType | 指针变量将返回当前媒体类型。 |
 
 **返回值：**
 
@@ -686,8 +686,8 @@ AVQueueItem_Result OH_AVSession_AVMediaDescription_GetLyricContent(OH_AVSession_
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVSession_AVMediaDescription](capi-ohavsession-oh-avsession-avmediadescription.md)* description | 表示音视频媒体描述实例指针。 |
-| char** lyricContent | 指针变量将返回当前媒体歌词内容。 |
+| [OH_AVSession_AVMediaDescription](capi-ohavsession-oh-avsession-avmediadescription.md)\* description | 表示音视频媒体描述实例指针。 |
+| char\*\* lyricContent | 指针变量将返回当前媒体歌词内容。 |
 
 **返回值：**
 
@@ -715,8 +715,8 @@ AVQueueItem_Result OH_AVSession_AVMediaDescription_GetDuration(OH_AVSession_AVMe
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVSession_AVMediaDescription](capi-ohavsession-oh-avsession-avmediadescription.md)* description | 表示音视频媒体描述实例指针。 |
-| int32_t* duration | 指针变量将返回当前媒体资源的总时长。 |
+| [OH_AVSession_AVMediaDescription](capi-ohavsession-oh-avsession-avmediadescription.md)\* description | 表示音视频媒体描述实例指针。 |
+| int32_t\* duration | 指针变量将返回当前媒体资源的总时长。 |
 
 **返回值：**
 
@@ -744,8 +744,8 @@ AVQueueItem_Result OH_AVSession_AVMediaDescription_GetMediaUri(OH_AVSession_AVMe
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVSession_AVMediaDescription](capi-ohavsession-oh-avsession-avmediadescription.md)* description | 表示音视频媒体描述实例指针。 |
-| char** mediaUri | 指针变量将返回当前媒体资源标识符。 |
+| [OH_AVSession_AVMediaDescription](capi-ohavsession-oh-avsession-avmediadescription.md)\* description | 表示音视频媒体描述实例指针。 |
+| char\*\* mediaUri | 指针变量将返回当前媒体资源标识符。 |
 
 **返回值：**
 
@@ -773,8 +773,8 @@ AVQueueItem_Result OH_AVSession_AVMediaDescription_GetStartPosition(OH_AVSession
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVSession_AVMediaDescription](capi-ohavsession-oh-avsession-avmediadescription.md)* description | 表示音视频媒体描述实例指针。 |
-| int32_t* startPosition | 指针变量将返回当前媒体资源开始的位置。 |
+| [OH_AVSession_AVMediaDescription](capi-ohavsession-oh-avsession-avmediadescription.md)\* description | 表示音视频媒体描述实例指针。 |
+| int32_t\* startPosition | 指针变量将返回当前媒体资源开始的位置。 |
 
 **返回值：**
 
@@ -802,8 +802,8 @@ AVQueueItem_Result OH_AVSession_AVMediaDescription_GetMediaSize(OH_AVSession_AVM
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVSession_AVMediaDescription](capi-ohavsession-oh-avsession-avmediadescription.md)* description | 表示音视频媒体描述实例指针。 |
-| int32_t* mediaSize | 指针变量将返回当前媒体资源的大小。 |
+| [OH_AVSession_AVMediaDescription](capi-ohavsession-oh-avsession-avmediadescription.md)\* description | 表示音视频媒体描述实例指针。 |
+| int32_t\* mediaSize | 指针变量将返回当前媒体资源的大小。 |
 
 **返回值：**
 
@@ -831,8 +831,8 @@ AVQueueItem_Result OH_AVSession_AVMediaDescription_GetAlbumTitle(OH_AVSession_AV
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVSession_AVMediaDescription](capi-ohavsession-oh-avsession-avmediadescription.md)* description | 表示音视频媒体描述实例指针。 |
-| char** albumTitle | 指针变量将返回当前媒体资源的专辑标题。 |
+| [OH_AVSession_AVMediaDescription](capi-ohavsession-oh-avsession-avmediadescription.md)\* description | 表示音视频媒体描述实例指针。 |
+| char\*\* albumTitle | 指针变量将返回当前媒体资源的专辑标题。 |
 
 **返回值：**
 
@@ -860,8 +860,8 @@ AVQueueItem_Result OH_AVSession_AVMediaDescription_GetAppName(OH_AVSession_AVMed
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVSession_AVMediaDescription](capi-ohavsession-oh-avsession-avmediadescription.md)* description | 表示音视频媒体描述实例指针。 |
-| char** appName | 指针变量将返回媒体资源的应用名称。 |
+| [OH_AVSession_AVMediaDescription](capi-ohavsession-oh-avsession-avmediadescription.md)\* description | 表示音视频媒体描述实例指针。 |
+| char\*\* appName | 指针变量将返回媒体资源的应用名称。 |
 
 **返回值：**
 
@@ -889,8 +889,8 @@ AVQueueItem_Result OH_AVSession_AVMediaDescriptionBuilder_GenerateAVMediaDescrip
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)* builder | 表示音视频媒体描述构建器实例指针。 |
-| [OH_AVSession_AVMediaDescription](capi-ohavsession-oh-avsession-avmediadescription.md)** avMediaDescription | 指向用于接收avMediaDescription对象的指针变量。 |
+| [OH_AVSession_AVMediaDescriptionBuilder](capi-ohavsession-oh-avsession-avmediadescriptionbuilder.md)\* builder | 表示音视频媒体描述构建器实例指针。 |
+| [OH_AVSession_AVMediaDescription](capi-ohavsession-oh-avsession-avmediadescription.md)\*\* avMediaDescription | 指向用于接收avMediaDescription对象的指针变量。 |
 
 **返回值：**
 
@@ -918,7 +918,7 @@ AVQueueItem_Result OH_AVSession_AVMediaDescription_Destroy(OH_AVSession_AVMediaD
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVSession_AVMediaDescription](capi-ohavsession-oh-avsession-avmediadescription.md)* avMediaDescription | 指向要释放的avMediaDescription对象。 |
+| [OH_AVSession_AVMediaDescription](capi-ohavsession-oh-avsession-avmediadescription.md)\* avMediaDescription | 指向要释放的avMediaDescription对象。 |
 
 **返回值：**
 

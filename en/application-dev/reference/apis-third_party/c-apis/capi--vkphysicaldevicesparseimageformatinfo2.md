@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| const void* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
+| const void\* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
 | VkFormat format | <!--Device-VkFormat format--><!--Device-VkFormat format-End--> |
 | VkImageType type | <!--Device-VkImageType type--><!--Device-VkImageType type-End--> |
 | VkSampleCountFlagBits samples | <!--Device-VkSampleCountFlagBits samples--><!--Device-VkSampleCountFlagBits samples-End--> |

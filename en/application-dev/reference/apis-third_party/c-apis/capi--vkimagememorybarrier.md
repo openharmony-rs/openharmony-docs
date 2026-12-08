@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| const void* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
+| const void\* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
 | VkAccessFlags srcAccessMask | <!--Device-VkAccessFlags srcAccessMask--><!--Device-VkAccessFlags srcAccessMask-End--> |
 | VkAccessFlags dstAccessMask | <!--Device-VkAccessFlags dstAccessMask--><!--Device-VkAccessFlags dstAccessMask-End--> |
 | VkImageLayout oldLayout | <!--Device-VkImageLayout oldLayout--><!--Device-VkImageLayout oldLayout-End--> |

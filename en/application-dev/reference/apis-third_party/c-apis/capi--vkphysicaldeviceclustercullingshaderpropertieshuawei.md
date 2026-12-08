@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| void* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
+| void\* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
 | uint32_t maxWorkGroupCount[3] | <!--Device-uint32_t maxWorkGroupCount[3]--><!--Device-uint32_t maxWorkGroupCount[3]-End--> |
 | uint32_t maxWorkGroupSize[3] | <!--Device-uint32_t maxWorkGroupSize[3]--><!--Device-uint32_t maxWorkGroupSize[3]-End--> |
 | uint32_t maxOutputClusterCount | <!--Device-uint32_t maxOutputClusterCount--><!--Device-uint32_t maxOutputClusterCount-End--> |

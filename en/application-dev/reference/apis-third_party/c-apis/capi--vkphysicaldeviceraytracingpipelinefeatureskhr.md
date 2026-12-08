@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| void* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
+| void\* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
 | VkBool32 rayTracingPipeline | <!--Device-VkBool32 rayTracingPipeline--><!--Device-VkBool32 rayTracingPipeline-End--> |
 | VkBool32 rayTracingPipelineShaderGroupHandleCaptureReplay | <!--Device-VkBool32 rayTracingPipelineShaderGroupHandleCaptureReplay--><!--Device-VkBool32 rayTracingPipelineShaderGroupHandleCaptureReplay-End--> |
 | VkBool32 rayTracingPipelineShaderGroupHandleCaptureReplayMixed | <!--Device-VkBool32 rayTracingPipelineShaderGroupHandleCaptureReplayMixed--><!--Device-VkBool32 rayTracingPipelineShaderGroupHandleCaptureReplayMixed-End--> |

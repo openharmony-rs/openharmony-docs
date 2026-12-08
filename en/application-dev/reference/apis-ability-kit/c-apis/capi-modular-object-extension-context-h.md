@@ -18,18 +18,18 @@ Declares the context APIs of ModularObjectExtensionAbility, including starting a
 
 | Name | typedef keyword | Description |
 | -- | -- | -- |
-| [OH_AbilityRuntime_ModularObjectExtensionContext*](capi-abilityruntime-oh-abilityruntime-modularobjectextensioncontext8h.md) | OH_AbilityRuntime_ModObjExtensionContextHandle | Represents the handle to the ModularObjectExtensionAbility context. |
+| [OH_AbilityRuntime_ModularObjectExtensionContext\*](capi-abilityruntime-oh-abilityruntime-modularobjectextensioncontext8h.md) | OH_AbilityRuntime_ModObjExtensionContextHandle | Represents the handle to the ModularObjectExtensionAbility context. |
 
 ### Functions
 
 | Name | Description |
 | -- | -- |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjExtensionContext_GetBaseContext(OH_AbilityRuntime_ModObjExtensionContextHandle modObjExtensionContext, AbilityRuntime_ContextHandle* baseContext)](#oh_abilityruntime_modobjextensioncontext_getbasecontext) | Gets the base context from the modular object extension context. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjExtensionContext_StartSelfUIAbility(OH_AbilityRuntime_ModObjExtensionContextHandle context, const AbilityBase_Want *want)](#oh_abilityruntime_modobjextensioncontext_startselfuiability) | Starts the self UIAbility. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjExtensionContext_StartSelfUIAbilityWithStartOptions(OH_AbilityRuntime_ModObjExtensionContextHandle context, const AbilityBase_Want *want, const AbilityRuntime_StartOptions *options)](#oh_abilityruntime_modobjextensioncontext_startselfuiabilitywithstartoptions) | Starts the self UIAbility with start options. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjExtensionContext_GetBaseContext(OH_AbilityRuntime_ModObjExtensionContextHandle modObjExtensionContext, AbilityRuntime_ContextHandle\* baseContext)](#oh_abilityruntime_modobjextensioncontext_getbasecontext) | Gets the base context from the modular object extension context. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjExtensionContext_StartSelfUIAbility(OH_AbilityRuntime_ModObjExtensionContextHandle context, const AbilityBase_Want \*want)](#oh_abilityruntime_modobjextensioncontext_startselfuiability) | Starts the self UIAbility. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjExtensionContext_StartSelfUIAbilityWithStartOptions(OH_AbilityRuntime_ModObjExtensionContextHandle context, const AbilityBase_Want \*want, const AbilityRuntime_StartOptions \*options)](#oh_abilityruntime_modobjextensioncontext_startselfuiabilitywithstartoptions) | Starts the self UIAbility with start options. |
 | [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjExtensionContext_TerminateSelf(OH_AbilityRuntime_ModObjExtensionContextHandle context)](#oh_abilityruntime_modobjextensioncontext_terminateself) | Destroys the modular object extension. |
-| [OHIPCRemoteStub* OH_AbilityRuntime_ModObjExtensionContext_CreateIPCRemoteStub(OH_AbilityRuntime_ModObjExtensionContextHandle context, const char *descriptor, OH_OnRemoteRequestCallback requestCallback, OH_OnRemoteDestroyCallback destroyCallback, void *userData)](#oh_abilityruntime_modobjextensioncontext_createipcremotestub) | Creates an <b>OHIPCRemoteStub</b> object with callbacks running on the extension's designated thread. The requestCallback and destroyCallback are invoked serially on the thread determined by the extension's [OH_AbilityRuntime_ThreadMode](capi-modular-object-extension-manager-h.md#oh_abilityruntime_threadmode). After calling [OH_AbilityRuntime_ModObjExtensionContext_DestroyIPCRemoteStub](capi-modular-object-extension-context-h.md#oh_abilityruntime_modobjextensioncontext_destroyipcremotestub), no new requestCallback invocations will occur, and any in-flight requestCallback will complete before destroyCallback is invoked.<br> The caller is responsible for destroying the returned object by calling [OH_AbilityRuntime_ModObjExtensionContext_DestroyIPCRemoteStub](capi-modular-object-extension-context-h.md#oh_abilityruntime_modobjextensioncontext_destroyipcremotestub) to avoid memory leaks. |
-| [void OH_AbilityRuntime_ModObjExtensionContext_DestroyIPCRemoteStub(OH_AbilityRuntime_ModObjExtensionContextHandle context, OHIPCRemoteStub *stub)](#oh_abilityruntime_modobjextensioncontext_destroyipcremotestub) | Destroys an <b>OHIPCRemoteStub</b> object. |
+| [OHIPCRemoteStub\* OH_AbilityRuntime_ModObjExtensionContext_CreateIPCRemoteStub(OH_AbilityRuntime_ModObjExtensionContextHandle context, const char \*descriptor, OH_OnRemoteRequestCallback requestCallback, OH_OnRemoteDestroyCallback destroyCallback, void \*userData)](#oh_abilityruntime_modobjextensioncontext_createipcremotestub) | Creates an <b>OHIPCRemoteStub</b> object with callbacks running on the extension's designated thread. The requestCallback and destroyCallback are invoked serially on the thread determined by the extension's [OH_AbilityRuntime_ThreadMode](capi-modular-object-extension-manager-h.md#oh_abilityruntime_threadmode). After calling [OH_AbilityRuntime_ModObjExtensionContext_DestroyIPCRemoteStub](capi-modular-object-extension-context-h.md#oh_abilityruntime_modobjextensioncontext_destroyipcremotestub), no new requestCallback invocations will occur, and any in-flight requestCallback will complete before destroyCallback is invoked.<br> The caller is responsible for destroying the returned object by calling [OH_AbilityRuntime_ModObjExtensionContext_DestroyIPCRemoteStub](capi-modular-object-extension-context-h.md#oh_abilityruntime_modobjextensioncontext_destroyipcremotestub) to avoid memory leaks. |
+| [void OH_AbilityRuntime_ModObjExtensionContext_DestroyIPCRemoteStub(OH_AbilityRuntime_ModObjExtensionContextHandle context, OHIPCRemoteStub \*stub)](#oh_abilityruntime_modobjextensioncontext_destroyipcremotestub) | Destroys an <b>OHIPCRemoteStub</b> object. |
 
 ## Function description
 
@@ -54,7 +54,7 @@ Gets the base context from the modular object extension context.
 | Parameter | Description |
 | -- | -- |
 | [OH_AbilityRuntime_ModObjExtensionContextHandle](capi-abilityruntime-oh-abilityruntime-modularobjectextensioncontext8h.md) modObjExtensionContext | Represents a pointer to a modular object extension ability context. |
-| AbilityRuntime_ContextHandle* baseContext | Represents a pointer to a [AbilityRuntime_ContextHandle](../../apis-mind-spore-lite-kit/c-apis/capi-abilityruntime-abilityruntime-context8h.md) base extension ability context. |
+| AbilityRuntime_ContextHandle\* baseContext | Represents a pointer to a [AbilityRuntime_ContextHandle](capi-abilityruntime-abilityruntime-context8h.md) base extension ability context. |
 
 **Returns**:
 
@@ -85,7 +85,7 @@ Starts the self UIAbility.
 | Parameter | Description |
 | -- | -- |
 | [OH_AbilityRuntime_ModObjExtensionContextHandle](capi-abilityruntime-oh-abilityruntime-modularobjectextensioncontext8h.md) context | Represents a pointer to a modular object extension ability context. |
-| [const AbilityBase_Want](capi-abilitybase-abilitybase-want.md) *want | The arguments passed to start the self UIAbility. For details, see [AbilityBase_Want](capi-abilitybase-abilitybase-want.md). |
+| [const AbilityBase_Want](capi-abilitybase-abilitybase-want.md) \*want | The arguments passed to start the self UIAbility. For details, see [AbilityBase_Want](capi-abilitybase-abilitybase-want.md). |
 
 **Returns**:
 
@@ -116,8 +116,8 @@ Starts the self UIAbility with start options.
 | Parameter | Description |
 | -- | -- |
 | [OH_AbilityRuntime_ModObjExtensionContextHandle](capi-abilityruntime-oh-abilityruntime-modularobjectextensioncontext8h.md) context | Represents a pointer to a modular object extension ability context. |
-| [const AbilityBase_Want](capi-abilitybase-abilitybase-want.md) *want | The arguments passed to start the self UIAbility. For details, see [AbilityBase_Want](capi-abilitybase-abilitybase-want.md). |
-| [const AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *options | The start options passed to start the self UIAbility. For details, see [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md). |
+| [const AbilityBase_Want](capi-abilitybase-abilitybase-want.md) \*want | The arguments passed to start the self UIAbility. For details, see [AbilityBase_Want](capi-abilitybase-abilitybase-want.md). |
+| [const AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*options | The start options passed to start the self UIAbility. For details, see [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md). |
 
 **Returns**:
 
@@ -174,16 +174,16 @@ Creates an <b>OHIPCRemoteStub</b> object with callbacks running on the extension
 | Parameter | Description |
 | -- | -- |
 | [OH_AbilityRuntime_ModObjExtensionContextHandle](capi-abilityruntime-oh-abilityruntime-modularobjectextensioncontext8h.md) context | Represents a pointer to a modular object extension ability context. |
-| const char *descriptor | Pointer to the descriptor of the <b>OHIPCRemoteStub</b> object to create. It cannot be NULL. The string is copied internally during creation, so the caller may release the descriptor after this function returns. |
+| const char \*descriptor | Pointer to the descriptor of the <b>OHIPCRemoteStub</b> object to create. It cannot be NULL. The string is copied internally during creation, so the caller may release the descriptor after this function returns. |
 | [OH_OnRemoteRequestCallback](../../apis-ipc-kit/c-apis/capi-ipc-cremote-object-h.md#oh_onremoterequestcallback) requestCallback | Callback used to process the data request. It cannot be NULL. |
 | [OH_OnRemoteDestroyCallback](../../apis-ipc-kit/c-apis/capi-ipc-cremote-object-h.md#oh_onremotedestroycallback) destroyCallback | Callback to be invoked when the object is destroyed. It can be NULL. |
-| void *userData | Pointer to the user data. It can be NULL. Must remain valid before the object is destroyed. |
+| void \*userData | Pointer to the user data. It can be NULL. Must remain valid before the object is destroyed. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| OHIPCRemoteStub* | Returns the pointer to the <b>OHIPCRemoteStub</b> object created if the operation is successful; returns NULL otherwise. |
+| OHIPCRemoteStub\* | Returns the pointer to the <b>OHIPCRemoteStub</b> object created if the operation is successful; returns NULL otherwise. |
 
 ### OH_AbilityRuntime_ModObjExtensionContext_DestroyIPCRemoteStub()
 
@@ -206,6 +206,6 @@ Destroys an <b>OHIPCRemoteStub</b> object.
 | Parameter | Description |
 | -- | -- |
 | [OH_AbilityRuntime_ModObjExtensionContextHandle](capi-abilityruntime-oh-abilityruntime-modularobjectextensioncontext8h.md) context | Represents a pointer to a modular object extension ability context. |
-| OHIPCRemoteStub *stub | Pointer to the <b>OHIPCRemoteStub</b> object to destroy. |
+| OHIPCRemoteStub \*stub | Pointer to the <b>OHIPCRemoteStub</b> object to destroy. |
 
 

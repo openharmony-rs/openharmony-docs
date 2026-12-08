@@ -42,12 +42,12 @@
 | uint32_t conf_win_right_offset | <!--Device-uint32_t conf_win_right_offset--><!--Device-uint32_t conf_win_right_offset-End--> |
 | uint32_t conf_win_top_offset | <!--Device-uint32_t conf_win_top_offset--><!--Device-uint32_t conf_win_top_offset-End--> |
 | uint32_t conf_win_bottom_offset | <!--Device-uint32_t conf_win_bottom_offset--><!--Device-uint32_t conf_win_bottom_offset-End--> |
-| [const StdVideoH265ProfileTierLevel*](capi--stdvideoh265profiletierlevel.md) pProfileTierLevel | <!--Device-const StdVideoH265ProfileTierLevel* pProfileTierLevel--><!--Device-const StdVideoH265ProfileTierLevel* pProfileTierLevel-End--> |
-| [const StdVideoH265DecPicBufMgr*](capi--stdvideoh265decpicbufmgr.md) pDecPicBufMgr | <!--Device-const StdVideoH265DecPicBufMgr* pDecPicBufMgr--><!--Device-const StdVideoH265DecPicBufMgr* pDecPicBufMgr-End--> |
-| [const StdVideoH265ScalingLists*](capi--stdvideoh265scalinglists.md) pScalingLists | <!--Device-const StdVideoH265ScalingLists* pScalingLists--><!--Device-const StdVideoH265ScalingLists* pScalingLists-End--> |
-| [const StdVideoH265ShortTermRefPicSet*](capi--stdvideoh265shorttermrefpicset.md) pShortTermRefPicSet | <!--Device-const StdVideoH265ShortTermRefPicSet* pShortTermRefPicSet--><!--Device-const StdVideoH265ShortTermRefPicSet* pShortTermRefPicSet-End--> |
-| [const StdVideoH265LongTermRefPicsSps*](capi--stdvideoh265longtermrefpicssps.md) pLongTermRefPicsSps | <!--Device-const StdVideoH265LongTermRefPicsSps* pLongTermRefPicsSps--><!--Device-const StdVideoH265LongTermRefPicsSps* pLongTermRefPicsSps-End--> |
-| [const StdVideoH265SequenceParameterSetVui*](capi--stdvideoh265sequenceparametersetvui.md) pSequenceParameterSetVui | <!--Device-const StdVideoH265SequenceParameterSetVui* pSequenceParameterSetVui--><!--Device-const StdVideoH265SequenceParameterSetVui* pSequenceParameterSetVui-End--> |
-| [const StdVideoH265PredictorPaletteEntries*](capi--stdvideoh265predictorpaletteentries.md) pPredictorPaletteEntries | <!--Device-const StdVideoH265PredictorPaletteEntries* pPredictorPaletteEntries--><!--Device-const StdVideoH265PredictorPaletteEntries* pPredictorPaletteEntries-End--> |
+| [const StdVideoH265ProfileTierLevel\*](capi--stdvideoh265profiletierlevel.md) pProfileTierLevel | <!--Device-const StdVideoH265ProfileTierLevel* pProfileTierLevel--><!--Device-const StdVideoH265ProfileTierLevel* pProfileTierLevel-End--> |
+| [const StdVideoH265DecPicBufMgr\*](capi--stdvideoh265decpicbufmgr.md) pDecPicBufMgr | <!--Device-const StdVideoH265DecPicBufMgr* pDecPicBufMgr--><!--Device-const StdVideoH265DecPicBufMgr* pDecPicBufMgr-End--> |
+| [const StdVideoH265ScalingLists\*](capi--stdvideoh265scalinglists.md) pScalingLists | <!--Device-const StdVideoH265ScalingLists* pScalingLists--><!--Device-const StdVideoH265ScalingLists* pScalingLists-End--> |
+| [const StdVideoH265ShortTermRefPicSet\*](capi--stdvideoh265shorttermrefpicset.md) pShortTermRefPicSet | <!--Device-const StdVideoH265ShortTermRefPicSet* pShortTermRefPicSet--><!--Device-const StdVideoH265ShortTermRefPicSet* pShortTermRefPicSet-End--> |
+| [const StdVideoH265LongTermRefPicsSps\*](capi--stdvideoh265longtermrefpicssps.md) pLongTermRefPicsSps | <!--Device-const StdVideoH265LongTermRefPicsSps* pLongTermRefPicsSps--><!--Device-const StdVideoH265LongTermRefPicsSps* pLongTermRefPicsSps-End--> |
+| [const StdVideoH265SequenceParameterSetVui\*](capi--stdvideoh265sequenceparametersetvui.md) pSequenceParameterSetVui | <!--Device-const StdVideoH265SequenceParameterSetVui* pSequenceParameterSetVui--><!--Device-const StdVideoH265SequenceParameterSetVui* pSequenceParameterSetVui-End--> |
+| [const StdVideoH265PredictorPaletteEntries\*](capi--stdvideoh265predictorpaletteentries.md) pPredictorPaletteEntries | <!--Device-const StdVideoH265PredictorPaletteEntries* pPredictorPaletteEntries--><!--Device-const StdVideoH265PredictorPaletteEntries* pPredictorPaletteEntries-End--> |
 
 

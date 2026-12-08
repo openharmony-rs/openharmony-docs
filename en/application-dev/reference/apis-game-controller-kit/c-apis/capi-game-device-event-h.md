@@ -32,17 +32,17 @@ Defines APIs for game device events.
 
 | Name | typedef keyword | Description |
 | -- | -- | -- |
-| [typedef void(\* GameDevice_DeviceMonitorCallback)(const struct GameDevice_DeviceEvent* deviceEvent)](#gamedevice_devicemonitorcallback) | GameDevice_DeviceMonitorCallback | Defines the callback function used in [OH_GameDevice_RegisterDeviceMonitor](capi-game-device-h.md#oh_gamedevice_registerdevicemonitor). Called when the device goes online or offline. |
-| [GameController_ErrorCode OH_GameDevice_DeviceEvent_GetChangedType(const struct GameDevice_DeviceEvent* deviceEvent, GameDevice_StatusChangedType* statusChangedType)](#oh_gamedevice_deviceevent_getchangedtype) | - | Obtains the status change type from a device status change event. |
-| [GameController_ErrorCode OH_GameDevice_DeviceEvent_GetDeviceInfo(const struct GameDevice_DeviceEvent* deviceEvent, GameDevice_DeviceInfo** deviceInfo)](#oh_gamedevice_deviceevent_getdeviceinfo) | - | Obtains the device information from a device status change event. |
-| [GameController_ErrorCode OH_GameDevice_DestroyDeviceInfo(GameDevice_DeviceInfo** deviceInfo)](#oh_gamedevice_destroydeviceinfo) | - | Destroys a device information instance. |
-| [GameController_ErrorCode OH_GameDevice_DeviceInfo_GetDeviceId(const struct GameDevice_DeviceInfo* deviceInfo, char** deviceId)](#oh_gamedevice_deviceinfo_getdeviceid) | - | Obtains the device ID from the device information. |
-| [GameController_ErrorCode OH_GameDevice_DeviceInfo_GetName(const struct GameDevice_DeviceInfo* deviceInfo, char** name)](#oh_gamedevice_deviceinfo_getname) | - | Obtains the device name from the device information. |
-| [GameController_ErrorCode OH_GameDevice_DeviceInfo_GetProduct(const struct GameDevice_DeviceInfo* deviceInfo, int32_t* product)](#oh_gamedevice_deviceinfo_getproduct) | - | Obtains the product information from the device information. |
-| [GameController_ErrorCode OH_GameDevice_DeviceInfo_GetVendor(const struct GameDevice_DeviceInfo* deviceInfo, int32_t* vendor)](#oh_gamedevice_deviceinfo_getvendor) | - | Obtains the vendor information from the device information. |
-| [GameController_ErrorCode OH_GameDevice_DeviceInfo_GetVersion(const struct GameDevice_DeviceInfo* deviceInfo, int32_t* version)](#oh_gamedevice_deviceinfo_getversion) | - | Obtains the version information from the device information. |
-| [GameController_ErrorCode OH_GameDevice_DeviceInfo_GetPhysicalAddress(const struct GameDevice_DeviceInfo* deviceInfo, char** physicalAddress)](#oh_gamedevice_deviceinfo_getphysicaladdress) | - | Obtains the physical address from the device information. |
-| [GameController_ErrorCode OH_GameDevice_DeviceInfo_GetDeviceType(const struct GameDevice_DeviceInfo* deviceInfo, GameDevice_DeviceType* deviceType)](#oh_gamedevice_deviceinfo_getdevicetype) | - | Obtains the device type from the device information. |
+| [typedef void(\* GameDevice_DeviceMonitorCallback)(const struct GameDevice_DeviceEvent\* deviceEvent)](#gamedevice_devicemonitorcallback) | GameDevice_DeviceMonitorCallback | Defines the callback function used in [OH_GameDevice_RegisterDeviceMonitor](capi-game-device-h.md#oh_gamedevice_registerdevicemonitor). Called when the device goes online or offline. |
+| [GameController_ErrorCode OH_GameDevice_DeviceEvent_GetChangedType(const struct GameDevice_DeviceEvent\* deviceEvent, GameDevice_StatusChangedType\* statusChangedType)](#oh_gamedevice_deviceevent_getchangedtype) | - | Obtains the status change type from a device status change event. |
+| [GameController_ErrorCode OH_GameDevice_DeviceEvent_GetDeviceInfo(const struct GameDevice_DeviceEvent\* deviceEvent, GameDevice_DeviceInfo\*\* deviceInfo)](#oh_gamedevice_deviceevent_getdeviceinfo) | - | Obtains the device information from a device status change event. |
+| [GameController_ErrorCode OH_GameDevice_DestroyDeviceInfo(GameDevice_DeviceInfo\*\* deviceInfo)](#oh_gamedevice_destroydeviceinfo) | - | Destroys a device information instance. |
+| [GameController_ErrorCode OH_GameDevice_DeviceInfo_GetDeviceId(const struct GameDevice_DeviceInfo\* deviceInfo, char\*\* deviceId)](#oh_gamedevice_deviceinfo_getdeviceid) | - | Obtains the device ID from the device information. |
+| [GameController_ErrorCode OH_GameDevice_DeviceInfo_GetName(const struct GameDevice_DeviceInfo\* deviceInfo, char\*\* name)](#oh_gamedevice_deviceinfo_getname) | - | Obtains the device name from the device information. |
+| [GameController_ErrorCode OH_GameDevice_DeviceInfo_GetProduct(const struct GameDevice_DeviceInfo\* deviceInfo, int32_t\* product)](#oh_gamedevice_deviceinfo_getproduct) | - | Obtains the product information from the device information. |
+| [GameController_ErrorCode OH_GameDevice_DeviceInfo_GetVendor(const struct GameDevice_DeviceInfo\* deviceInfo, int32_t\* vendor)](#oh_gamedevice_deviceinfo_getvendor) | - | Obtains the vendor information from the device information. |
+| [GameController_ErrorCode OH_GameDevice_DeviceInfo_GetVersion(const struct GameDevice_DeviceInfo\* deviceInfo, int32_t\* version)](#oh_gamedevice_deviceinfo_getversion) | - | Obtains the version information from the device information. |
+| [GameController_ErrorCode OH_GameDevice_DeviceInfo_GetPhysicalAddress(const struct GameDevice_DeviceInfo\* deviceInfo, char\*\* physicalAddress)](#oh_gamedevice_deviceinfo_getphysicaladdress) | - | Obtains the physical address from the device information. |
+| [GameController_ErrorCode OH_GameDevice_DeviceInfo_GetDeviceType(const struct GameDevice_DeviceInfo\* deviceInfo, GameDevice_DeviceType\* deviceType)](#oh_gamedevice_deviceinfo_getdevicetype) | - | Obtains the device type from the device information. |
 
 ## Enum type description
 
@@ -111,7 +111,7 @@ Defines the callback function used in [OH_GameDevice_RegisterDeviceMonitor](capi
 
 | Parameter | Description |
 | -- | -- |
-| [const struct GameDevice_DeviceEvent](capi-gamecontroller-gamedevice-deviceevent.md)* deviceEvent | Output parameter. Game device status change event [GameDevice_DeviceEvent](capi-gamecontroller-gamedevice-deviceevent.md). |
+| [const struct GameDevice_DeviceEvent](capi-gamecontroller-gamedevice-deviceevent.md)\* deviceEvent | Output parameter. Game device status change event [GameDevice_DeviceEvent](capi-gamecontroller-gamedevice-deviceevent.md). |
 
 ### OH_GameDevice_DeviceEvent_GetChangedType()
 
@@ -133,8 +133,8 @@ Obtains the status change type from a device status change event.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct GameDevice_DeviceEvent](capi-gamecontroller-gamedevice-deviceevent.md)* deviceEvent | Pointer to the [GameDevice_DeviceEvent](capi-gamecontroller-gamedevice-deviceevent.md) instance. The pointer cannot be null. |
-| [GameDevice_StatusChangedType](capi-game-device-event-h.md#gamedevice_statuschangedtype)* statusChangedType | Output parameter. Device status change type. |
+| [const struct GameDevice_DeviceEvent](capi-gamecontroller-gamedevice-deviceevent.md)\* deviceEvent | Pointer to the [GameDevice_DeviceEvent](capi-gamecontroller-gamedevice-deviceevent.md) instance. The pointer cannot be null. |
+| [GameDevice_StatusChangedType](capi-game-device-event-h.md#gamedevice_statuschangedtype)\* statusChangedType | Output parameter. Device status change type. |
 
 **Returns**:
 
@@ -162,8 +162,8 @@ Obtains the device information from a device status change event.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct GameDevice_DeviceEvent](capi-gamecontroller-gamedevice-deviceevent.md)* deviceEvent | Pointer to the [GameDevice_DeviceEvent](capi-gamecontroller-gamedevice-deviceevent.md) instance. The pointer cannot be null. |
-| [GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md)** deviceInfo | Output parameter. Double pointer to the device information. |
+| [const struct GameDevice_DeviceEvent](capi-gamecontroller-gamedevice-deviceevent.md)\* deviceEvent | Pointer to the [GameDevice_DeviceEvent](capi-gamecontroller-gamedevice-deviceevent.md) instance. The pointer cannot be null. |
+| [GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md)\*\* deviceInfo | Output parameter. Double pointer to the device information. |
 
 **Returns**:
 
@@ -196,7 +196,7 @@ Destroys a device information instance.
 
 | Parameter | Description |
 | -- | -- |
-| [GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md)** deviceInfo | Double pointer to the [GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md) instance. The pointer cannot be null. |
+| [GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md)\*\* deviceInfo | Double pointer to the [GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md) instance. The pointer cannot be null. |
 
 **Returns**:
 
@@ -224,8 +224,8 @@ Obtains the device ID from the device information.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md)* deviceInfo | Pointer to the [GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md) instance. The pointer cannot be null. |
-| char** deviceId | Output parameter. Double pointer to the device ID. |
+| [const struct GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md)\* deviceInfo | Pointer to the [GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md) instance. The pointer cannot be null. |
+| char\*\* deviceId | Output parameter. Double pointer to the device ID. |
 
 **Returns**:
 
@@ -253,8 +253,8 @@ Obtains the device name from the device information.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md)* deviceInfo | Pointer to the [GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md) instance. The pointer cannot be null. |
-| char** name | Output parameter. Double pointer to the device name. |
+| [const struct GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md)\* deviceInfo | Pointer to the [GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md) instance. The pointer cannot be null. |
+| char\*\* name | Output parameter. Double pointer to the device name. |
 
 **Returns**:
 
@@ -282,8 +282,8 @@ Obtains the product information from the device information.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md)* deviceInfo | Pointer to the [GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md) instance. The pointer cannot be null. |
-| int32_t* product | Output parameter. Product information. |
+| [const struct GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md)\* deviceInfo | Pointer to the [GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md) instance. The pointer cannot be null. |
+| int32_t\* product | Output parameter. Product information. |
 
 **Returns**:
 
@@ -311,8 +311,8 @@ Obtains the vendor information from the device information.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md)* deviceInfo | [in] Pointer to the [GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md) instance. The pointer cannot be null. |
-| int32_t* vendor | [out] Output parameter. Vendor information. |
+| [const struct GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md)\* deviceInfo | [in] Pointer to the [GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md) instance. The pointer cannot be null. |
+| int32_t\* vendor | [out] Output parameter. Vendor information. |
 
 **Returns**:
 
@@ -340,8 +340,8 @@ Obtains the version information from the device information.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md)* deviceInfo | Pointer to the [GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md) instance. The pointer cannot be null. |
-| int32_t* version | Output parameter. Version information. |
+| [const struct GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md)\* deviceInfo | Pointer to the [GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md) instance. The pointer cannot be null. |
+| int32_t\* version | Output parameter. Version information. |
 
 **Returns**:
 
@@ -369,8 +369,8 @@ Obtains the physical address from the device information.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md)* deviceInfo | Pointer to the [GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md) instance. The pointer cannot be null. |
-| char** physicalAddress | Output parameter. Double pointer to the physical address. |
+| [const struct GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md)\* deviceInfo | Pointer to the [GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md) instance. The pointer cannot be null. |
+| char\*\* physicalAddress | Output parameter. Double pointer to the physical address. |
 
 **Returns**:
 
@@ -398,8 +398,8 @@ Obtains the device type from the device information.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md)* deviceInfo | Pointer to the [GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md) instance. The pointer cannot be null. |
-| [GameDevice_DeviceType](capi-game-device-event-h.md#gamedevice_devicetype)* deviceType | Output parameter. Device type. |
+| [const struct GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md)\* deviceInfo | Pointer to the [GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md) instance. The pointer cannot be null. |
+| [GameDevice_DeviceType](capi-game-device-event-h.md#gamedevice_devicetype)\* deviceType | Output parameter. Device type. |
 
 **Returns**:
 

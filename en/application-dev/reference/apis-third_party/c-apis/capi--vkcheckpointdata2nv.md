@@ -11,8 +11,8 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| void* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
+| void\* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
 | VkPipelineStageFlags2 stage | <!--Device-VkPipelineStageFlags2 stage--><!--Device-VkPipelineStageFlags2 stage-End--> |
-| void* pCheckpointMarker | <!--Device-void* pCheckpointMarker--><!--Device-void* pCheckpointMarker-End--> |
+| void\* pCheckpointMarker | <!--Device-void* pCheckpointMarker--><!--Device-void* pCheckpointMarker-End--> |
 
 

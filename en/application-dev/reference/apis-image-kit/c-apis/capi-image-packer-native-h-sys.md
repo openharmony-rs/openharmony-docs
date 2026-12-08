@@ -20,10 +20,10 @@ The file declares the APIs for image encoding.
 
 | Name | Description |
 | -- | -- |
-| [Image_ErrorCode OH_PackingOptions_GetNeedsPackDfxData(OH_PackingOptions *options, bool *needsPackDfxData)(System API)](#oh_packingoptions_getneedspackdfxdata) | Obtains the **needsPackDfxData** parameter in the OH_PackingOptions struct.<br>**System API:** This is a system API. |
-| [Image_ErrorCode OH_PackingOptions_SetNeedsPackDfxData(OH_PackingOptions *options, bool needsPackDfxData)(System API)](#oh_packingoptions_setneedspackdfxdata) | Sets the **needsPackDfxData** parameter in the OH_PackingOptions struct.<br>**System API:** This is a system API. |
-| [Image_ErrorCode OH_PackingOptions_SetC2paDataSize(OH_PackingOptions *options, uint32_t c2paDataSize)(System API)](#oh_packingoptions_setc2padatasize) | Sets the C2PA data size in the OH_PackingOptions struct. The default value is 0, indicating no reserved space is added.<br>**System API:** This is a system API. |
-| [Image_ErrorCode OH_PackingOptions_GetC2paDataSize(const OH_PackingOptions *options, uint32_t *c2paDataSize)(System API)](#oh_packingoptions_getc2padatasize) | Obtains the C2PA data size in the OH_PackingOptions struct.<br>**System API:** This is a system API. |
+| [Image_ErrorCode OH_PackingOptions_GetNeedsPackDfxData(OH_PackingOptions \*options, bool \*needsPackDfxData)(System API)](#oh_packingoptions_getneedspackdfxdata) | Obtains the **needsPackDfxData** parameter in the OH_PackingOptions struct.<br>**System API:** This is a system API. |
+| [Image_ErrorCode OH_PackingOptions_SetNeedsPackDfxData(OH_PackingOptions \*options, bool needsPackDfxData)(System API)](#oh_packingoptions_setneedspackdfxdata) | Sets the **needsPackDfxData** parameter in the OH_PackingOptions struct.<br>**System API:** This is a system API. |
+| [Image_ErrorCode OH_PackingOptions_SetC2paDataSize(OH_PackingOptions \*options, uint32_t c2paDataSize)(System API)](#oh_packingoptions_setc2padatasize) | Sets the C2PA data size in the OH_PackingOptions struct. The default value is 0, indicating no reserved space is added.<br>**System API:** This is a system API. |
+| [Image_ErrorCode OH_PackingOptions_GetC2paDataSize(const OH_PackingOptions \*options, uint32_t \*c2paDataSize)(System API)](#oh_packingoptions_getc2padatasize) | Obtains the C2PA data size in the OH_PackingOptions struct.<br>**System API:** This is a system API. |
 
 ## Function description
 
@@ -49,8 +49,8 @@ Obtains the **needsPackDfxData** parameter in the OH_PackingOptions struct.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PackingOptions](capi-image-nativemodule-oh-packingoptions.md) *options | Pointer to an OH_PackingOptions struct. |
-| bool *needsPackDfxData | Whether to encode image DFX data. The values include **true** (yes) and **false** (no). |
+| [OH_PackingOptions](capi-image-nativemodule-oh-packingoptions.md) \*options | Pointer to an OH_PackingOptions struct. |
+| bool \*needsPackDfxData | Whether to encode image DFX data. The values include **true** (yes) and **false** (no). |
 
 **Returns**:
 
@@ -80,7 +80,7 @@ Sets the **needsPackDfxData** parameter in the OH_PackingOptions struct.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PackingOptions](capi-image-nativemodule-oh-packingoptions.md) *options | Pointer to an OH_PackingOptions struct. |
+| [OH_PackingOptions](capi-image-nativemodule-oh-packingoptions.md) \*options | Pointer to an OH_PackingOptions struct. |
 | bool needsPackDfxData | Whether to encode image DFX data. The values include **true** (yes) and **false** (no). |
 
 **Returns**:
@@ -111,7 +111,7 @@ Sets the C2PA data size in the OH_PackingOptions struct. The default value is 0,
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PackingOptions](capi-image-nativemodule-oh-packingoptions.md) *options | [in] Pointer to an OH_PackingOptions struct. It must not be NULL. |
+| [OH_PackingOptions](capi-image-nativemodule-oh-packingoptions.md) \*options | [in] Pointer to an OH_PackingOptions struct. It must not be NULL. |
 | uint32_t c2paDataSize | [in] Reserved space size for C2PA data, in bytes. |
 
 **Returns**:
@@ -142,8 +142,8 @@ Obtains the C2PA data size in the OH_PackingOptions struct.
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_PackingOptions](capi-image-nativemodule-oh-packingoptions.md) *options | [in] Pointer to an OH_PackingOptions struct. It must not be NULL. |
-| uint32_t *c2paDataSize | [out] Pointer to the C2PA data size obtained, in bytes. It must not be NULL. If the function fails, the content of c2paDataSize is unchanged. |
+| [const OH_PackingOptions](capi-image-nativemodule-oh-packingoptions.md) \*options | [in] Pointer to an OH_PackingOptions struct. It must not be NULL. |
+| uint32_t \*c2paDataSize | [out] Pointer to the C2PA data size obtained, in bytes. It must not be NULL. If the function fails, the content of c2paDataSize is unchanged. |
 
 **Returns**:
 

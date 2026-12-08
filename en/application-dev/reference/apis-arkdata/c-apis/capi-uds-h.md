@@ -41,108 +41,108 @@ Defines the APIs and structs related to the uniform data structs. If the paramet
 
 | Name | typedef keyword | Description |
 | -- | -- | -- |
-| [typedef OH_UDMF_VirtualItem* (\*OH_UDMF_VirtualFileOnStat)(void* context, const char* id)](#oh_udmf_virtualfileonstat) | OH_UDMF_VirtualFileOnStat | This interface is invoked when virtual file metadata needs to be obtained.<br> The returned node must be created by [OH_UDMF_CreateVirtualFileItem](capi-uds-h.md#oh_udmf_createvirtualfileitem), its ownership is transferred to UDMF, and the node cannot be destroyed after the callback returns. |
-| [typedef int (\*OH_UDMF_VirtualFileOnRead)(void* context, const char* id, int64_t offset, uint32_t length, uint8_t* data, uint32_t* bytesRead)](#oh_udmf_virtualfileonread) | OH_UDMF_VirtualFileOnRead | This function is invoked when virtual file data needs to be read.<br> A maximum of <code>length</code> bytes can be written to <code>data</code> and the actual number of written bytes can be returned through <code>bytesRead</code>. The actual number of bytes can be less than <code>length</code> or zero. |
-| [typedef int (\*OH_UDMF_VirtualFileOnCancel)(void* context, const char* const *idList, uint32_t count)](#oh_udmf_virtualfileoncancel) | OH_UDMF_VirtualFileOnCancel | Called when a virtual file operation is canceled. |
-| [typedef void (\*OH_UDMF_VirtualFileFinalize)(void* context)](#oh_udmf_virtualfilefinalize) | OH_UDMF_VirtualFileFinalize | Releases the user contexts held by the UDMF.<br> This callback is executed only once after all virtual file objects referencing the context are freed. The callback may be executed on any thread. |
-| [OH_UdsPlainText* OH_UdsPlainText_Create()](#oh_udsplaintext_create) | - | Creates an [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md) instance and a pointer to it. If this pointer is no longer required, use {@lOH_UdsPlainText_Destroy} to destroy it. Otherwise, memory leaks may occur. |
-| [void OH_UdsPlainText_Destroy(OH_UdsPlainText* pThis)](#oh_udsplaintext_destroy) | - | Destroy a pointer that points to the [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md) instance. |
-| [const char* OH_UdsPlainText_GetType(OH_UdsPlainText* pThis)](#oh_udsplaintext_gettype) | - | Get type id from the [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md). |
-| [const char* OH_UdsPlainText_GetContent(OH_UdsPlainText* pThis)](#oh_udsplaintext_getcontent) | - | Get content from the [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md). |
-| [const char* OH_UdsPlainText_GetAbstract(OH_UdsPlainText* pThis)](#oh_udsplaintext_getabstract) | - | Get abstract from the [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md). |
-| [int OH_UdsPlainText_GetDetails(OH_UdsPlainText* pThis, OH_UdsDetails* details)](#oh_udsplaintext_getdetails) | - | Get details from the [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md). |
-| [int OH_UdsPlainText_SetContent(OH_UdsPlainText* pThis, const char* content)](#oh_udsplaintext_setcontent) | - | Set content to the [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md). |
-| [int OH_UdsPlainText_SetAbstract(OH_UdsPlainText* pThis, const char* abstract)](#oh_udsplaintext_setabstract) | - | Set abstract to the [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md). |
-| [int OH_UdsPlainText_SetDetails(OH_UdsPlainText* pThis, const OH_UdsDetails* details)](#oh_udsplaintext_setdetails) | - | Set details to the [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md). |
-| [OH_UdsHyperlink* OH_UdsHyperlink_Create()](#oh_udshyperlink_create) | - | Creates a pointer to the instance of the [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md). |
-| [void OH_UdsHyperlink_Destroy(OH_UdsHyperlink* pThis)](#oh_udshyperlink_destroy) | - | Destroy a pointer that points to the [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md) instance. |
-| [const char* OH_UdsHyperlink_GetType(OH_UdsHyperlink* pThis)](#oh_udshyperlink_gettype) | - | Obtains the type ID from an [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md) instance. |
-| [const char* OH_UdsHyperlink_GetUrl(OH_UdsHyperlink* pThis)](#oh_udshyperlink_geturl) | - | Get url from the [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md). |
-| [const char* OH_UdsHyperlink_GetDescription(OH_UdsHyperlink* pThis)](#oh_udshyperlink_getdescription) | - | Get description from the [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md). |
-| [int OH_UdsHyperlink_GetDetails(OH_UdsHyperlink* pThis, OH_UdsDetails* details)](#oh_udshyperlink_getdetails) | - | Get details from the [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md). |
-| [int OH_UdsHyperlink_SetUrl(OH_UdsHyperlink* pThis, const char* url)](#oh_udshyperlink_seturl) | - | Set url to the [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md). |
-| [int OH_UdsHyperlink_SetDescription(OH_UdsHyperlink* pThis, const char* description)](#oh_udshyperlink_setdescription) | - | Set description to the [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md). |
-| [int OH_UdsHyperlink_SetDetails(OH_UdsHyperlink* pThis, const OH_UdsDetails* details)](#oh_udshyperlink_setdetails) | - | Set details to the [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md). |
-| [OH_UdsHtml* OH_UdsHtml_Create()](#oh_udshtml_create) | - | Creates a pointer to the instance of the [OH_UdsHtml](capi-udmf-oh-udshtml.md). |
-| [void OH_UdsHtml_Destroy(OH_UdsHtml* pThis)](#oh_udshtml_destroy) | - | Destroy a pointer that points to the [OH_UdsHtml](capi-udmf-oh-udshtml.md) instance. |
-| [const char* OH_UdsHtml_GetType(OH_UdsHtml* pThis)](#oh_udshtml_gettype) | - | Obtains the type ID from an [OH_UdsHtml](capi-udmf-oh-udshtml.md) instance. |
-| [const char* OH_UdsHtml_GetContent(OH_UdsHtml* pThis)](#oh_udshtml_getcontent) | - | Get content from the [OH_UdsHtml](capi-udmf-oh-udshtml.md). |
-| [const char* OH_UdsHtml_GetPlainContent(OH_UdsHtml* pThis)](#oh_udshtml_getplaincontent) | - | Get plain content from the [OH_UdsHtml](capi-udmf-oh-udshtml.md). |
-| [int OH_UdsHtml_GetDetails(OH_UdsHtml* pThis, OH_UdsDetails* details)](#oh_udshtml_getdetails) | - | Get details from the [OH_UdsHtml](capi-udmf-oh-udshtml.md). |
-| [int OH_UdsHtml_SetContent(OH_UdsHtml* pThis, const char* content)](#oh_udshtml_setcontent) | - | Set content to the [OH_UdsHtml](capi-udmf-oh-udshtml.md). |
-| [int OH_UdsHtml_SetPlainContent(OH_UdsHtml* pThis, const char* plainContent)](#oh_udshtml_setplaincontent) | - | Set plain content to the [OH_UdsHtml](capi-udmf-oh-udshtml.md). |
-| [int OH_UdsHtml_SetDetails(OH_UdsHtml* pThis, const OH_UdsDetails* details)](#oh_udshtml_setdetails) | - | Set details to the [OH_UdsHtml](capi-udmf-oh-udshtml.md). |
-| [int OH_UdsHtml_SetAuthPolicy(OH_UdsHtml* pThis, uint32_t authPolicy)](#oh_udshtml_setauthpolicy) | - | Set the authorization policy to [OH_UdsHtml](capi-udmf-oh-udshtml.md). |
-| [OH_UdsAppItem* OH_UdsAppItem_Create()](#oh_udsappitem_create) | - | Creates a pointer to the instance of the [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
-| [void OH_UdsAppItem_Destroy(OH_UdsAppItem* pThis)](#oh_udsappitem_destroy) | - | Destroy a pointer that points to the [OH_UdsAppItem](capi-udmf-oh-udsappitem.md) instance. |
-| [const char* OH_UdsAppItem_GetType(OH_UdsAppItem* pThis)](#oh_udsappitem_gettype) | - | Get type from the [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
-| [const char* OH_UdsAppItem_GetId(OH_UdsAppItem* pThis)](#oh_udsappitem_getid) | - | Get app id from the [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
-| [const char* OH_UdsAppItem_GetName(OH_UdsAppItem* pThis)](#oh_udsappitem_getname) | - | Get app name from the [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
-| [const char* OH_UdsAppItem_GetIconId(OH_UdsAppItem* pThis)](#oh_udsappitem_geticonid) | - | Get app icon id from the [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
-| [const char* OH_UdsAppItem_GetLabelId(OH_UdsAppItem* pThis)](#oh_udsappitem_getlabelid) | - | Get app label id from the [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
-| [const char* OH_UdsAppItem_GetBundleName(OH_UdsAppItem* pThis)](#oh_udsappitem_getbundlename) | - | Get bundle name from the [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
-| [const char* OH_UdsAppItem_GetAbilityName(OH_UdsAppItem* pThis)](#oh_udsappitem_getabilityname) | - | Get ability name from the [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
-| [int OH_UdsAppItem_GetDetails(OH_UdsAppItem* pThis, OH_UdsDetails* details)](#oh_udsappitem_getdetails) | - | Get details from the [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
-| [int OH_UdsAppItem_SetId(OH_UdsAppItem* pThis, const char* appId)](#oh_udsappitem_setid) | - | Set application id to the [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
-| [int OH_UdsAppItem_SetName(OH_UdsAppItem* pThis, const char* appName)](#oh_udsappitem_setname) | - | Set application name to the [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
-| [int OH_UdsAppItem_SetIconId(OH_UdsAppItem* pThis, const char* appIconId)](#oh_udsappitem_seticonid) | - | Set application icon id to the [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
-| [int OH_UdsAppItem_SetLabelId(OH_UdsAppItem* pThis, const char* appLabelId)](#oh_udsappitem_setlabelid) | - | Set application label id to the [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
-| [int OH_UdsAppItem_SetBundleName(OH_UdsAppItem* pThis, const char* bundleName)](#oh_udsappitem_setbundlename) | - | Set bundle name to the [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
-| [int OH_UdsAppItem_SetAbilityName(OH_UdsAppItem* pThis, const char* abilityName)](#oh_udsappitem_setabilityname) | - | Set ability name to the [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
-| [int OH_UdsAppItem_SetDetails(OH_UdsAppItem* pThis, const OH_UdsDetails* details)](#oh_udsappitem_setdetails) | - | Set details to the [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
-| [OH_UdsFileUri* OH_UdsFileUri_Create()](#oh_udsfileuri_create) | - | Creates a pointer to the instance of the [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md). |
-| [void OH_UdsFileUri_Destroy(OH_UdsFileUri* pThis)](#oh_udsfileuri_destroy) | - | Destroy a pointer that points to the [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md) instance. |
-| [const char* OH_UdsFileUri_GetType(OH_UdsFileUri* pThis)](#oh_udsfileuri_gettype) | - | Get type id from the [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md). |
-| [const char* OH_UdsFileUri_GetFileUri(OH_UdsFileUri* pThis)](#oh_udsfileuri_getfileuri) | - | Get file uri from the [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md). |
-| [const char* OH_UdsFileUri_GetFileType(OH_UdsFileUri* pThis)](#oh_udsfileuri_getfiletype) | - | Get file type from the [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md). |
-| [int OH_UdsFileUri_GetDetails(OH_UdsFileUri* pThis, OH_UdsDetails* details)](#oh_udsfileuri_getdetails) | - | Get details from the [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md). |
-| [int OH_UdsFileUri_SetFileUri(OH_UdsFileUri* pThis, const char* fileUri)](#oh_udsfileuri_setfileuri) | - | Set file uri to the [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md). |
-| [int OH_UdsFileUri_SetFileType(OH_UdsFileUri* pThis, const char* fileType)](#oh_udsfileuri_setfiletype) | - | Set file type to the [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md). |
-| [int OH_UdsFileUri_SetDetails(OH_UdsFileUri* pThis, const OH_UdsDetails* details)](#oh_udsfileuri_setdetails) | - | Set details to the [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md). |
-| [int OH_UdsFileUri_SetAuthPolicy(OH_UdsFileUri* pThis, uint32_t authPolicy)](#oh_udsfileuri_setauthpolicy) | - | Set the authorization policy to [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md). |
-| [OH_UDMF_VirtualItem* OH_UDMF_CreateVirtualFileItem(const char* name, const char* id, int64_t modifyTime)](#oh_udmf_createvirtualfileitem) | - | Create a virtual file node that must explicitly set the file size.<br> Before adding a node to a directory or creating virtual file information, you must call [OH_UDMF_SetVirtualFileSize](capi-uds-h.md#oh_udmf_setvirtualfilesize) to set the file size. A size of zero indicates an empty file, and the file size will not be inferred by other means when the size is not set. |
-| [OH_UDMF_VirtualItem* OH_UDMF_CreateVirtualDirectoryItem(const char* name, int64_t modifyTime)](#oh_udmf_createvirtualdirectoryitem) | - | Create a virtual directory node. |
-| [void OH_UDMF_DestroyVirtualItem(OH_UDMF_VirtualItem* item)](#oh_udmf_destroyvirtualitem) | - | Destroy a virtual node. |
-| [int OH_UDMF_SetVirtualFileSize(OH_UDMF_VirtualItem* item, int64_t size)](#oh_udmf_setvirtualfilesize) | - | Set the file size of a virtual file node. |
-| [int OH_UDMF_AddVirtualItemChild(OH_UDMF_VirtualItem* directory, const OH_UDMF_VirtualItem* child)](#oh_udmf_addvirtualitemchild) | - | Adds a child node to the virtual directory.<br> This interface copies <code>child</code>, and the caller still retains the ownership of the original node. |
-| [OH_UDMF_VirtualFileInfo* OH_UDMF_CreateVirtualFileInfo(const OH_UDMF_VirtualItem* itemInfo, const OH_UDMF_VirtualFileCallbacks* callbacks, void* context, OH_UDMF_VirtualFileFinalize finalize)](#oh_udmf_createvirtualfileinfo) | - | Create virtual file information.<br> This interface copies the node tree and callback table. <code>finalize</code> must be provided when <code>context</code> is not nullptr. After the interface is successfully executed, the UDMF holds the context until the last reference is released. |
-| [void OH_UDMF_DestroyVirtualFileInfo(OH_UDMF_VirtualFileInfo* info)](#oh_udmf_destroyvirtualfileinfo) | - | Destroy virtual file information.<br> When virtual file information has been attached to a file URI or unified data record, the callback state remains in effect until all related references are released. |
-| [int OH_UDMF_SetFileUriVirtualEntry(OH_UdsFileUri* fileUri, const OH_UDMF_VirtualFileInfo* info)](#oh_udmf_setfileurivirtualentry) | - | Appends virtual file information to the file URI. |
-| [int OH_UDMF_ClearFileUriVirtualEntry(OH_UdsFileUri* fileUri)](#oh_udmf_clearfileurivirtualentry) | - | Removes virtual file information from file URI. |
-| [OH_UdsPixelMap* OH_UdsPixelMap_Create()](#oh_udspixelmap_create) | - | Creates a pointer to the instance of the [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md). |
-| [void OH_UdsPixelMap_Destroy(OH_UdsPixelMap* pThis)](#oh_udspixelmap_destroy) | - | Destroy a pointer that points to the [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md) instance. |
-| [const char* OH_UdsPixelMap_GetType(OH_UdsPixelMap* pThis)](#oh_udspixelmap_gettype) | - | Get type id from the [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md). |
-| [void OH_UdsPixelMap_GetPixelMap(OH_UdsPixelMap* pThis, OH_PixelmapNative* pixelmapNative)](#oh_udspixelmap_getpixelmap) | - | Get pixel map from the [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md). |
-| [int OH_UdsPixelMap_GetDetails(OH_UdsPixelMap* pThis, OH_UdsDetails* details)](#oh_udspixelmap_getdetails) | - | Get details from the [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md). |
-| [int OH_UdsPixelMap_SetPixelMap(OH_UdsPixelMap* pThis, OH_PixelmapNative* pixelmapNative)](#oh_udspixelmap_setpixelmap) | - | Set pixel map to the [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md). |
-| [int OH_UdsPixelMap_SetDetails(OH_UdsPixelMap* pThis, const OH_UdsDetails* details)](#oh_udspixelmap_setdetails) | - | Set details to the [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md). |
-| [OH_UdsArrayBuffer* OH_UdsArrayBuffer_Create()](#oh_udsarraybuffer_create) | - | Creates a pointer to the instance of the [OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md). |
-| [int OH_UdsArrayBuffer_Destroy(OH_UdsArrayBuffer* buffer)](#oh_udsarraybuffer_destroy) | - | Destroy a pointer that points to the [OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md) instance. |
-| [int OH_UdsArrayBuffer_SetData(OH_UdsArrayBuffer* buffer, unsigned char* data, unsigned int len)](#oh_udsarraybuffer_setdata) | - | Set array buffer data to the [OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md). |
-| [int OH_UdsArrayBuffer_GetData(OH_UdsArrayBuffer* buffer, unsigned char** data, unsigned int* len)](#oh_udsarraybuffer_getdata) | - | Get array buffer data from the [OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md). |
-| [OH_UdsContentForm* OH_UdsContentForm_Create()](#oh_udscontentform_create) | - | Creates a pointer to the instance of the [OH_UdsContentForm](capi-udmf-oh-udscontentform.md). |
-| [void OH_UdsContentForm_Destroy(OH_UdsContentForm* pThis)](#oh_udscontentform_destroy) | - | Destroy a pointer that points to the [OH_UdsContentForm](capi-udmf-oh-udscontentform.md) instance. |
-| [const char* OH_UdsContentForm_GetType(OH_UdsContentForm* pThis)](#oh_udscontentform_gettype) | - | Get type id from the [OH_UdsContentForm](capi-udmf-oh-udscontentform.md). |
-| [int OH_UdsContentForm_GetThumbData(OH_UdsContentForm* pThis, unsigned char** thumbData, unsigned int* len)](#oh_udscontentform_getthumbdata) | - | Get thumb data from the [OH_UdsContentForm](capi-udmf-oh-udscontentform.md). |
-| [const char* OH_UdsContentForm_GetDescription(OH_UdsContentForm* pThis)](#oh_udscontentform_getdescription) | - | Get description from the [OH_UdsContentForm](capi-udmf-oh-udscontentform.md). |
-| [const char* OH_UdsContentForm_GetTitle(OH_UdsContentForm* pThis)](#oh_udscontentform_gettitle) | - | Get title from the [OH_UdsContentForm](capi-udmf-oh-udscontentform.md). |
-| [int OH_UdsContentForm_GetAppIcon(OH_UdsContentForm* pThis, unsigned char** appIcon, unsigned int* len)](#oh_udscontentform_getappicon) | - | Obtains the application icon data from an [OH_UdsContentForm](capi-udmf-oh-udscontentform.md) instance. |
-| [const char* OH_UdsContentForm_GetAppName(OH_UdsContentForm* pThis)](#oh_udscontentform_getappname) | - | Get app name from the [OH_UdsContentForm](capi-udmf-oh-udscontentform.md). |
-| [const char* OH_UdsContentForm_GetLinkUri(OH_UdsContentForm* pThis)](#oh_udscontentform_getlinkuri) | - | Get link url from the [OH_UdsContentForm](capi-udmf-oh-udscontentform.md). |
-| [int OH_UdsContentForm_SetThumbData(OH_UdsContentForm* pThis, const unsigned char* thumbData, unsigned int len)](#oh_udscontentform_setthumbdata) | - | Set thumb data to the [OH_UdsContentForm](capi-udmf-oh-udscontentform.md). |
-| [int OH_UdsContentForm_SetDescription(OH_UdsContentForm* pThis, const char* description)](#oh_udscontentform_setdescription) | - | Set description to the [OH_UdsContentForm](capi-udmf-oh-udscontentform.md). |
-| [int OH_UdsContentForm_SetTitle(OH_UdsContentForm* pThis, const char* title)](#oh_udscontentform_settitle) | - | Set title to the [OH_UdsContentForm](capi-udmf-oh-udscontentform.md). |
-| [int OH_UdsContentForm_SetAppIcon(OH_UdsContentForm* pThis, const unsigned char* appIcon, unsigned int len)](#oh_udscontentform_setappicon) | - | Sets the application icon data for an [OH_UdsContentForm](capi-udmf-oh-udscontentform.md) instance. |
-| [int OH_UdsContentForm_SetAppName(OH_UdsContentForm* pThis, const char* appName)](#oh_udscontentform_setappname) | - | Set app name to the [OH_UdsContentForm](capi-udmf-oh-udscontentform.md). |
-| [int OH_UdsContentForm_SetLinkUri(OH_UdsContentForm* pThis, const char* linkUri)](#oh_udscontentform_setlinkuri) | - | Set link uri to the [OH_UdsContentForm](capi-udmf-oh-udscontentform.md). |
-| [OH_UdsDetails* OH_UdsDetails_Create()](#oh_udsdetails_create) | - | Creates a pointer to the instance of the [OH_UdsDetails](capi-udmf-oh-udsdetails.md). |
-| [void OH_UdsDetails_Destroy(OH_UdsDetails* pThis)](#oh_udsdetails_destroy) | - | Destroy a pointer that points to the [OH_UdsDetails](capi-udmf-oh-udsdetails.md) instance. |
-| [bool OH_UdsDetails_HasKey(const OH_UdsDetails* pThis, const char* key)](#oh_udsdetails_haskey) | - | Determine whether the [OH_UdsDetails](capi-udmf-oh-udsdetails.md) contain the specified key. |
-| [int OH_UdsDetails_Remove(OH_UdsDetails* pThis, const char* key)](#oh_udsdetails_remove) | - | Remove the value corresponding to this key from the [OH_UdsDetails](capi-udmf-oh-udsdetails.md). |
-| [int OH_UdsDetails_Clear(OH_UdsDetails* pThis)](#oh_udsdetails_clear) | - | Clear all data in the [OH_UdsDetails](capi-udmf-oh-udsdetails.md). |
-| [int OH_UdsDetails_SetValue(OH_UdsDetails* pThis, const char* key, const char* value)](#oh_udsdetails_setvalue) | - | Add key-value pair data to the dictionary type [OH_UdsDetails](capi-udmf-oh-udsdetails.md). |
-| [const char* OH_UdsDetails_GetValue(const OH_UdsDetails* pThis, const char* key)](#oh_udsdetails_getvalue) | - | Get the value from the [OH_UdsDetails](capi-udmf-oh-udsdetails.md) using the key. |
-| [char** OH_UdsDetails_GetAllKeys(OH_UdsDetails* pThis, unsigned int* count)](#oh_udsdetails_getallkeys) | - | Get the all keys from the [OH_UdsDetails](capi-udmf-oh-udsdetails.md). |
+| [typedef OH_UDMF_VirtualItem\* (\*OH_UDMF_VirtualFileOnStat)(void\* context, const char\* id)](#oh_udmf_virtualfileonstat) | OH_UDMF_VirtualFileOnStat | This interface is invoked when virtual file metadata needs to be obtained.<br> The returned node must be created by [OH_UDMF_CreateVirtualFileItem](capi-uds-h.md#oh_udmf_createvirtualfileitem), its ownership is transferred to UDMF, and the node cannot be destroyed after the callback returns. |
+| [typedef int (\*OH_UDMF_VirtualFileOnRead)(void\* context, const char\* id, int64_t offset, uint32_t length, uint8_t\* data, uint32_t\* bytesRead)](#oh_udmf_virtualfileonread) | OH_UDMF_VirtualFileOnRead | This function is invoked when virtual file data needs to be read.<br> A maximum of <code>length</code> bytes can be written to <code>data</code> and the actual number of written bytes can be returned through <code>bytesRead</code>. The actual number of bytes can be less than <code>length</code> or zero. |
+| [typedef int (\*OH_UDMF_VirtualFileOnCancel)(void\* context, const char\* const \*idList, uint32_t count)](#oh_udmf_virtualfileoncancel) | OH_UDMF_VirtualFileOnCancel | Called when a virtual file operation is canceled. |
+| [typedef void (\*OH_UDMF_VirtualFileFinalize)(void\* context)](#oh_udmf_virtualfilefinalize) | OH_UDMF_VirtualFileFinalize | Releases the user contexts held by the UDMF.<br> This callback is executed only once after all virtual file objects referencing the context are freed. The callback may be executed on any thread. |
+| [OH_UdsPlainText\* OH_UdsPlainText_Create()](#oh_udsplaintext_create) | - | Creates an [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md) instance and a pointer to it. If this pointer is no longer required, use {@lOH_UdsPlainText_Destroy} to destroy it. Otherwise, memory leaks may occur. |
+| [void OH_UdsPlainText_Destroy(OH_UdsPlainText\* pThis)](#oh_udsplaintext_destroy) | - | Destroy a pointer that points to the [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md) instance. |
+| [const char\* OH_UdsPlainText_GetType(OH_UdsPlainText\* pThis)](#oh_udsplaintext_gettype) | - | Get type id from the [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md). |
+| [const char\* OH_UdsPlainText_GetContent(OH_UdsPlainText\* pThis)](#oh_udsplaintext_getcontent) | - | Get content from the [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md). |
+| [const char\* OH_UdsPlainText_GetAbstract(OH_UdsPlainText\* pThis)](#oh_udsplaintext_getabstract) | - | Get abstract from the [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md). |
+| [int OH_UdsPlainText_GetDetails(OH_UdsPlainText\* pThis, OH_UdsDetails\* details)](#oh_udsplaintext_getdetails) | - | Get details from the [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md). |
+| [int OH_UdsPlainText_SetContent(OH_UdsPlainText\* pThis, const char\* content)](#oh_udsplaintext_setcontent) | - | Set content to the [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md). |
+| [int OH_UdsPlainText_SetAbstract(OH_UdsPlainText\* pThis, const char\* abstract)](#oh_udsplaintext_setabstract) | - | Set abstract to the [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md). |
+| [int OH_UdsPlainText_SetDetails(OH_UdsPlainText\* pThis, const OH_UdsDetails\* details)](#oh_udsplaintext_setdetails) | - | Set details to the [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md). |
+| [OH_UdsHyperlink\* OH_UdsHyperlink_Create()](#oh_udshyperlink_create) | - | Creates a pointer to the instance of the [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md). |
+| [void OH_UdsHyperlink_Destroy(OH_UdsHyperlink\* pThis)](#oh_udshyperlink_destroy) | - | Destroy a pointer that points to the [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md) instance. |
+| [const char\* OH_UdsHyperlink_GetType(OH_UdsHyperlink\* pThis)](#oh_udshyperlink_gettype) | - | Obtains the type ID from an [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md) instance. |
+| [const char\* OH_UdsHyperlink_GetUrl(OH_UdsHyperlink\* pThis)](#oh_udshyperlink_geturl) | - | Get url from the [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md). |
+| [const char\* OH_UdsHyperlink_GetDescription(OH_UdsHyperlink\* pThis)](#oh_udshyperlink_getdescription) | - | Get description from the [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md). |
+| [int OH_UdsHyperlink_GetDetails(OH_UdsHyperlink\* pThis, OH_UdsDetails\* details)](#oh_udshyperlink_getdetails) | - | Get details from the [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md). |
+| [int OH_UdsHyperlink_SetUrl(OH_UdsHyperlink\* pThis, const char\* url)](#oh_udshyperlink_seturl) | - | Set url to the [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md). |
+| [int OH_UdsHyperlink_SetDescription(OH_UdsHyperlink\* pThis, const char\* description)](#oh_udshyperlink_setdescription) | - | Set description to the [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md). |
+| [int OH_UdsHyperlink_SetDetails(OH_UdsHyperlink\* pThis, const OH_UdsDetails\* details)](#oh_udshyperlink_setdetails) | - | Set details to the [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md). |
+| [OH_UdsHtml\* OH_UdsHtml_Create()](#oh_udshtml_create) | - | Creates a pointer to the instance of the [OH_UdsHtml](capi-udmf-oh-udshtml.md). |
+| [void OH_UdsHtml_Destroy(OH_UdsHtml\* pThis)](#oh_udshtml_destroy) | - | Destroy a pointer that points to the [OH_UdsHtml](capi-udmf-oh-udshtml.md) instance. |
+| [const char\* OH_UdsHtml_GetType(OH_UdsHtml\* pThis)](#oh_udshtml_gettype) | - | Obtains the type ID from an [OH_UdsHtml](capi-udmf-oh-udshtml.md) instance. |
+| [const char\* OH_UdsHtml_GetContent(OH_UdsHtml\* pThis)](#oh_udshtml_getcontent) | - | Get content from the [OH_UdsHtml](capi-udmf-oh-udshtml.md). |
+| [const char\* OH_UdsHtml_GetPlainContent(OH_UdsHtml\* pThis)](#oh_udshtml_getplaincontent) | - | Get plain content from the [OH_UdsHtml](capi-udmf-oh-udshtml.md). |
+| [int OH_UdsHtml_GetDetails(OH_UdsHtml\* pThis, OH_UdsDetails\* details)](#oh_udshtml_getdetails) | - | Get details from the [OH_UdsHtml](capi-udmf-oh-udshtml.md). |
+| [int OH_UdsHtml_SetContent(OH_UdsHtml\* pThis, const char\* content)](#oh_udshtml_setcontent) | - | Set content to the [OH_UdsHtml](capi-udmf-oh-udshtml.md). |
+| [int OH_UdsHtml_SetPlainContent(OH_UdsHtml\* pThis, const char\* plainContent)](#oh_udshtml_setplaincontent) | - | Set plain content to the [OH_UdsHtml](capi-udmf-oh-udshtml.md). |
+| [int OH_UdsHtml_SetDetails(OH_UdsHtml\* pThis, const OH_UdsDetails\* details)](#oh_udshtml_setdetails) | - | Set details to the [OH_UdsHtml](capi-udmf-oh-udshtml.md). |
+| [int OH_UdsHtml_SetAuthPolicy(OH_UdsHtml\* pThis, uint32_t authPolicy)](#oh_udshtml_setauthpolicy) | - | Set the authorization policy to [OH_UdsHtml](capi-udmf-oh-udshtml.md). |
+| [OH_UdsAppItem\* OH_UdsAppItem_Create()](#oh_udsappitem_create) | - | Creates a pointer to the instance of the [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
+| [void OH_UdsAppItem_Destroy(OH_UdsAppItem\* pThis)](#oh_udsappitem_destroy) | - | Destroy a pointer that points to the [OH_UdsAppItem](capi-udmf-oh-udsappitem.md) instance. |
+| [const char\* OH_UdsAppItem_GetType(OH_UdsAppItem\* pThis)](#oh_udsappitem_gettype) | - | Get type from the [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
+| [const char\* OH_UdsAppItem_GetId(OH_UdsAppItem\* pThis)](#oh_udsappitem_getid) | - | Get app id from the [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
+| [const char\* OH_UdsAppItem_GetName(OH_UdsAppItem\* pThis)](#oh_udsappitem_getname) | - | Get app name from the [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
+| [const char\* OH_UdsAppItem_GetIconId(OH_UdsAppItem\* pThis)](#oh_udsappitem_geticonid) | - | Get app icon id from the [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
+| [const char\* OH_UdsAppItem_GetLabelId(OH_UdsAppItem\* pThis)](#oh_udsappitem_getlabelid) | - | Get app label id from the [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
+| [const char\* OH_UdsAppItem_GetBundleName(OH_UdsAppItem\* pThis)](#oh_udsappitem_getbundlename) | - | Get bundle name from the [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
+| [const char\* OH_UdsAppItem_GetAbilityName(OH_UdsAppItem\* pThis)](#oh_udsappitem_getabilityname) | - | Get ability name from the [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
+| [int OH_UdsAppItem_GetDetails(OH_UdsAppItem\* pThis, OH_UdsDetails\* details)](#oh_udsappitem_getdetails) | - | Get details from the [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
+| [int OH_UdsAppItem_SetId(OH_UdsAppItem\* pThis, const char\* appId)](#oh_udsappitem_setid) | - | Set application id to the [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
+| [int OH_UdsAppItem_SetName(OH_UdsAppItem\* pThis, const char\* appName)](#oh_udsappitem_setname) | - | Set application name to the [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
+| [int OH_UdsAppItem_SetIconId(OH_UdsAppItem\* pThis, const char\* appIconId)](#oh_udsappitem_seticonid) | - | Set application icon id to the [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
+| [int OH_UdsAppItem_SetLabelId(OH_UdsAppItem\* pThis, const char\* appLabelId)](#oh_udsappitem_setlabelid) | - | Set application label id to the [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
+| [int OH_UdsAppItem_SetBundleName(OH_UdsAppItem\* pThis, const char\* bundleName)](#oh_udsappitem_setbundlename) | - | Set bundle name to the [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
+| [int OH_UdsAppItem_SetAbilityName(OH_UdsAppItem\* pThis, const char\* abilityName)](#oh_udsappitem_setabilityname) | - | Set ability name to the [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
+| [int OH_UdsAppItem_SetDetails(OH_UdsAppItem\* pThis, const OH_UdsDetails\* details)](#oh_udsappitem_setdetails) | - | Set details to the [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
+| [OH_UdsFileUri\* OH_UdsFileUri_Create()](#oh_udsfileuri_create) | - | Creates a pointer to the instance of the [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md). |
+| [void OH_UdsFileUri_Destroy(OH_UdsFileUri\* pThis)](#oh_udsfileuri_destroy) | - | Destroy a pointer that points to the [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md) instance. |
+| [const char\* OH_UdsFileUri_GetType(OH_UdsFileUri\* pThis)](#oh_udsfileuri_gettype) | - | Get type id from the [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md). |
+| [const char\* OH_UdsFileUri_GetFileUri(OH_UdsFileUri\* pThis)](#oh_udsfileuri_getfileuri) | - | Get file uri from the [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md). |
+| [const char\* OH_UdsFileUri_GetFileType(OH_UdsFileUri\* pThis)](#oh_udsfileuri_getfiletype) | - | Get file type from the [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md). |
+| [int OH_UdsFileUri_GetDetails(OH_UdsFileUri\* pThis, OH_UdsDetails\* details)](#oh_udsfileuri_getdetails) | - | Get details from the [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md). |
+| [int OH_UdsFileUri_SetFileUri(OH_UdsFileUri\* pThis, const char\* fileUri)](#oh_udsfileuri_setfileuri) | - | Set file uri to the [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md). |
+| [int OH_UdsFileUri_SetFileType(OH_UdsFileUri\* pThis, const char\* fileType)](#oh_udsfileuri_setfiletype) | - | Set file type to the [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md). |
+| [int OH_UdsFileUri_SetDetails(OH_UdsFileUri\* pThis, const OH_UdsDetails\* details)](#oh_udsfileuri_setdetails) | - | Set details to the [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md). |
+| [int OH_UdsFileUri_SetAuthPolicy(OH_UdsFileUri\* pThis, uint32_t authPolicy)](#oh_udsfileuri_setauthpolicy) | - | Set the authorization policy to [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md). |
+| [OH_UDMF_VirtualItem\* OH_UDMF_CreateVirtualFileItem(const char\* name, const char\* id, int64_t modifyTime)](#oh_udmf_createvirtualfileitem) | - | Create a virtual file node that must explicitly set the file size.<br> Before adding a node to a directory or creating virtual file information, you must call [OH_UDMF_SetVirtualFileSize](capi-uds-h.md#oh_udmf_setvirtualfilesize) to set the file size. A size of zero indicates an empty file, and the file size will not be inferred by other means when the size is not set. |
+| [OH_UDMF_VirtualItem\* OH_UDMF_CreateVirtualDirectoryItem(const char\* name, int64_t modifyTime)](#oh_udmf_createvirtualdirectoryitem) | - | Create a virtual directory node. |
+| [void OH_UDMF_DestroyVirtualItem(OH_UDMF_VirtualItem\* item)](#oh_udmf_destroyvirtualitem) | - | Destroy a virtual node. |
+| [int OH_UDMF_SetVirtualFileSize(OH_UDMF_VirtualItem\* item, int64_t size)](#oh_udmf_setvirtualfilesize) | - | Set the file size of a virtual file node. |
+| [int OH_UDMF_AddVirtualItemChild(OH_UDMF_VirtualItem\* directory, const OH_UDMF_VirtualItem\* child)](#oh_udmf_addvirtualitemchild) | - | Adds a child node to the virtual directory.<br> This interface copies <code>child</code>, and the caller still retains the ownership of the original node. |
+| [OH_UDMF_VirtualFileInfo\* OH_UDMF_CreateVirtualFileInfo(const OH_UDMF_VirtualItem\* itemInfo, const OH_UDMF_VirtualFileCallbacks\* callbacks, void\* context, OH_UDMF_VirtualFileFinalize finalize)](#oh_udmf_createvirtualfileinfo) | - | Create virtual file information.<br> This interface copies the node tree and callback table. <code>finalize</code> must be provided when <code>context</code> is not nullptr. After the interface is successfully executed, the UDMF holds the context until the last reference is released. |
+| [void OH_UDMF_DestroyVirtualFileInfo(OH_UDMF_VirtualFileInfo\* info)](#oh_udmf_destroyvirtualfileinfo) | - | Destroy virtual file information.<br> When virtual file information has been attached to a file URI or unified data record, the callback state remains in effect until all related references are released. |
+| [int OH_UDMF_SetFileUriVirtualEntry(OH_UdsFileUri\* fileUri, const OH_UDMF_VirtualFileInfo\* info)](#oh_udmf_setfileurivirtualentry) | - | Appends virtual file information to the file URI. |
+| [int OH_UDMF_ClearFileUriVirtualEntry(OH_UdsFileUri\* fileUri)](#oh_udmf_clearfileurivirtualentry) | - | Removes virtual file information from file URI. |
+| [OH_UdsPixelMap\* OH_UdsPixelMap_Create()](#oh_udspixelmap_create) | - | Creates a pointer to the instance of the [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md). |
+| [void OH_UdsPixelMap_Destroy(OH_UdsPixelMap\* pThis)](#oh_udspixelmap_destroy) | - | Destroy a pointer that points to the [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md) instance. |
+| [const char\* OH_UdsPixelMap_GetType(OH_UdsPixelMap\* pThis)](#oh_udspixelmap_gettype) | - | Get type id from the [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md). |
+| [void OH_UdsPixelMap_GetPixelMap(OH_UdsPixelMap\* pThis, OH_PixelmapNative\* pixelmapNative)](#oh_udspixelmap_getpixelmap) | - | Get pixel map from the [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md). |
+| [int OH_UdsPixelMap_GetDetails(OH_UdsPixelMap\* pThis, OH_UdsDetails\* details)](#oh_udspixelmap_getdetails) | - | Get details from the [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md). |
+| [int OH_UdsPixelMap_SetPixelMap(OH_UdsPixelMap\* pThis, OH_PixelmapNative\* pixelmapNative)](#oh_udspixelmap_setpixelmap) | - | Set pixel map to the [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md). |
+| [int OH_UdsPixelMap_SetDetails(OH_UdsPixelMap\* pThis, const OH_UdsDetails\* details)](#oh_udspixelmap_setdetails) | - | Set details to the [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md). |
+| [OH_UdsArrayBuffer\* OH_UdsArrayBuffer_Create()](#oh_udsarraybuffer_create) | - | Creates a pointer to the instance of the [OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md). |
+| [int OH_UdsArrayBuffer_Destroy(OH_UdsArrayBuffer\* buffer)](#oh_udsarraybuffer_destroy) | - | Destroy a pointer that points to the [OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md) instance. |
+| [int OH_UdsArrayBuffer_SetData(OH_UdsArrayBuffer\* buffer, unsigned char\* data, unsigned int len)](#oh_udsarraybuffer_setdata) | - | Set array buffer data to the [OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md). |
+| [int OH_UdsArrayBuffer_GetData(OH_UdsArrayBuffer\* buffer, unsigned char\*\* data, unsigned int\* len)](#oh_udsarraybuffer_getdata) | - | Get array buffer data from the [OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md). |
+| [OH_UdsContentForm\* OH_UdsContentForm_Create()](#oh_udscontentform_create) | - | Creates a pointer to the instance of the [OH_UdsContentForm](capi-udmf-oh-udscontentform.md). |
+| [void OH_UdsContentForm_Destroy(OH_UdsContentForm\* pThis)](#oh_udscontentform_destroy) | - | Destroy a pointer that points to the [OH_UdsContentForm](capi-udmf-oh-udscontentform.md) instance. |
+| [const char\* OH_UdsContentForm_GetType(OH_UdsContentForm\* pThis)](#oh_udscontentform_gettype) | - | Get type id from the [OH_UdsContentForm](capi-udmf-oh-udscontentform.md). |
+| [int OH_UdsContentForm_GetThumbData(OH_UdsContentForm\* pThis, unsigned char\*\* thumbData, unsigned int\* len)](#oh_udscontentform_getthumbdata) | - | Get thumb data from the [OH_UdsContentForm](capi-udmf-oh-udscontentform.md). |
+| [const char\* OH_UdsContentForm_GetDescription(OH_UdsContentForm\* pThis)](#oh_udscontentform_getdescription) | - | Get description from the [OH_UdsContentForm](capi-udmf-oh-udscontentform.md). |
+| [const char\* OH_UdsContentForm_GetTitle(OH_UdsContentForm\* pThis)](#oh_udscontentform_gettitle) | - | Get title from the [OH_UdsContentForm](capi-udmf-oh-udscontentform.md). |
+| [int OH_UdsContentForm_GetAppIcon(OH_UdsContentForm\* pThis, unsigned char\*\* appIcon, unsigned int\* len)](#oh_udscontentform_getappicon) | - | Obtains the application icon data from an [OH_UdsContentForm](capi-udmf-oh-udscontentform.md) instance. |
+| [const char\* OH_UdsContentForm_GetAppName(OH_UdsContentForm\* pThis)](#oh_udscontentform_getappname) | - | Get app name from the [OH_UdsContentForm](capi-udmf-oh-udscontentform.md). |
+| [const char\* OH_UdsContentForm_GetLinkUri(OH_UdsContentForm\* pThis)](#oh_udscontentform_getlinkuri) | - | Get link url from the [OH_UdsContentForm](capi-udmf-oh-udscontentform.md). |
+| [int OH_UdsContentForm_SetThumbData(OH_UdsContentForm\* pThis, const unsigned char\* thumbData, unsigned int len)](#oh_udscontentform_setthumbdata) | - | Set thumb data to the [OH_UdsContentForm](capi-udmf-oh-udscontentform.md). |
+| [int OH_UdsContentForm_SetDescription(OH_UdsContentForm\* pThis, const char\* description)](#oh_udscontentform_setdescription) | - | Set description to the [OH_UdsContentForm](capi-udmf-oh-udscontentform.md). |
+| [int OH_UdsContentForm_SetTitle(OH_UdsContentForm\* pThis, const char\* title)](#oh_udscontentform_settitle) | - | Set title to the [OH_UdsContentForm](capi-udmf-oh-udscontentform.md). |
+| [int OH_UdsContentForm_SetAppIcon(OH_UdsContentForm\* pThis, const unsigned char\* appIcon, unsigned int len)](#oh_udscontentform_setappicon) | - | Sets the application icon data for an [OH_UdsContentForm](capi-udmf-oh-udscontentform.md) instance. |
+| [int OH_UdsContentForm_SetAppName(OH_UdsContentForm\* pThis, const char\* appName)](#oh_udscontentform_setappname) | - | Set app name to the [OH_UdsContentForm](capi-udmf-oh-udscontentform.md). |
+| [int OH_UdsContentForm_SetLinkUri(OH_UdsContentForm\* pThis, const char\* linkUri)](#oh_udscontentform_setlinkuri) | - | Set link uri to the [OH_UdsContentForm](capi-udmf-oh-udscontentform.md). |
+| [OH_UdsDetails\* OH_UdsDetails_Create()](#oh_udsdetails_create) | - | Creates a pointer to the instance of the [OH_UdsDetails](capi-udmf-oh-udsdetails.md). |
+| [void OH_UdsDetails_Destroy(OH_UdsDetails\* pThis)](#oh_udsdetails_destroy) | - | Destroy a pointer that points to the [OH_UdsDetails](capi-udmf-oh-udsdetails.md) instance. |
+| [bool OH_UdsDetails_HasKey(const OH_UdsDetails\* pThis, const char\* key)](#oh_udsdetails_haskey) | - | Determine whether the [OH_UdsDetails](capi-udmf-oh-udsdetails.md) contain the specified key. |
+| [int OH_UdsDetails_Remove(OH_UdsDetails\* pThis, const char\* key)](#oh_udsdetails_remove) | - | Remove the value corresponding to this key from the [OH_UdsDetails](capi-udmf-oh-udsdetails.md). |
+| [int OH_UdsDetails_Clear(OH_UdsDetails\* pThis)](#oh_udsdetails_clear) | - | Clear all data in the [OH_UdsDetails](capi-udmf-oh-udsdetails.md). |
+| [int OH_UdsDetails_SetValue(OH_UdsDetails\* pThis, const char\* key, const char\* value)](#oh_udsdetails_setvalue) | - | Add key-value pair data to the dictionary type [OH_UdsDetails](capi-udmf-oh-udsdetails.md). |
+| [const char\* OH_UdsDetails_GetValue(const OH_UdsDetails\* pThis, const char\* key)](#oh_udsdetails_getvalue) | - | Get the value from the [OH_UdsDetails](capi-udmf-oh-udsdetails.md) using the key. |
+| [char\*\* OH_UdsDetails_GetAllKeys(OH_UdsDetails\* pThis, unsigned int\* count)](#oh_udsdetails_getallkeys) | - | Get the all keys from the [OH_UdsDetails](capi-udmf-oh-udsdetails.md). |
 
 ## Enum type description
 
@@ -155,9 +155,11 @@ enum Udmf_AuthPermission
 **Description**
 
 Enumerates the URI authorization policies in the drag scenario.<br>
+
 > **NOTE**
 >
 > This authorization policy takes effect only in drag scenarios.<br> The **NONE**, **READ**, **WRITE**, and **PERSIST** policies are supported. They can be combined, and only the following combinations take effect:<br>
+
 - **NONE**: No file permission is granted.
 - **READ**: Only one-time read permission is granted.
 - **WRITE**: Only one-time read and write permissions are granted. (Write permission includes read permission.)
@@ -207,14 +209,14 @@ This interface is invoked when virtual file metadata needs to be obtained.<br> T
 
 | Parameter | Description |
 | -- | -- |
-| void* context | [in] User context transferred through [OH_UDMF_CreateVirtualFileInfo](capi-uds-h.md#oh_udmf_createvirtualfileinfo). |
-| const char* id | [in] ID of the requested virtual file. |
+| void\* context | [in] User context transferred through [OH_UDMF_CreateVirtualFileInfo](capi-uds-h.md#oh_udmf_createvirtualfileinfo). |
+| const char\* id | [in] ID of the requested virtual file. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [OH_UDMF_VirtualItem*](capi-udmf-oh-udmf-virtualitem.md) | Returns the virtual file node on success and nullptr on failure. |
+| [OH_UDMF_VirtualItem\*](capi-udmf-oh-udmf-virtualitem.md) | Returns the virtual file node on success and nullptr on failure. |
 
 ### OH_UDMF_VirtualFileOnRead()
 
@@ -236,12 +238,12 @@ This function is invoked when virtual file data needs to be read.<br> A maximum 
 
 | Parameter | Description |
 | -- | -- |
-| void* context | [in] User context transferred through [OH_UDMF_CreateVirtualFileInfo](capi-uds-h.md#oh_udmf_createvirtualfileinfo). |
-| const char* id | [in] ID of the requested virtual file. |
+| void\* context | [in] User context transferred through [OH_UDMF_CreateVirtualFileInfo](capi-uds-h.md#oh_udmf_createvirtualfileinfo). |
+| const char\* id | [in] ID of the requested virtual file. |
 | int64_t offset | [in] Read offset, in bytes. |
 | uint32_t length | [in] Maximum read length. |
-| uint8_t* data | [out] Target buffer provided by the UDMF, valid only during callback execution. |
-| uint32_t* bytesRead | [out] Number of bytes actually written to <code>data</code>. |
+| uint8_t\* data | [out] Target buffer provided by the UDMF, valid only during callback execution. |
+| uint32_t\* bytesRead | [out] Number of bytes actually written to <code>data</code>. |
 
 **Returns**:
 
@@ -274,8 +276,8 @@ Called when a virtual file operation is canceled.
 
 | Parameter | Description |
 | -- | -- |
-| void* context | [in] User context transferred through [OH_UDMF_CreateVirtualFileInfo](capi-uds-h.md#oh_udmf_createvirtualfileinfo). |
-| const char* const *idList | [in] ID list of canceled virtual files. This array and the strings in it are valid only during the execution of the callback. |
+| void\* context | [in] User context transferred through [OH_UDMF_CreateVirtualFileInfo](capi-uds-h.md#oh_udmf_createvirtualfileinfo). |
+| const char\* const \*idList | [in] ID list of canceled virtual files. This array and the strings in it are valid only during the execution of the callback. |
 | uint32_t count | [in] Number of identifiers in <code>idList</code>. |
 
 **Returns**:
@@ -309,7 +311,7 @@ Releases the user contexts held by the UDMF.<br> This callback is executed only 
 
 | Parameter | Description |
 | -- | -- |
-| void* context | [in] UE contexts to be released. |
+| void\* context | [in] UE contexts to be released. |
 
 ### OH_UdsPlainText_Create()
 
@@ -331,7 +333,7 @@ Creates an [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md) instance and a pointe
 
 | Type | Description |
 | -- | -- |
-| [OH_UdsPlainText*](capi-udmf-oh-udsplaintext.md) | If the operation is successful, a pointer to the instance of the [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md) structure is returned. If the operation is failed, nullptr is returned. |
+| [OH_UdsPlainText\*](capi-udmf-oh-udsplaintext.md) | If the operation is successful, a pointer to the instance of the [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md) structure is returned. If the operation is failed, nullptr is returned. |
 
 **Reference**:
 
@@ -358,7 +360,7 @@ Destroy a pointer that points to the [OH_UdsPlainText](capi-udmf-oh-udsplaintext
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)* pThis | Represents a pointer to an instance of [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md). |
+| [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)\* pThis | Represents a pointer to an instance of [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md). |
 
 **Reference**:
 
@@ -385,13 +387,13 @@ Get type id from the [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)* pThis | Represents a pointer to an instance of [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md). |
+| [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)\* pThis | Represents a pointer to an instance of [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md). |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| const char* | Returns a pointer of the value string when input args normally, otherwise return nullptr. |
+| const char\* | Returns a pointer of the value string when input args normally, otherwise return nullptr. |
 
 **Reference**:
 
@@ -418,13 +420,13 @@ Get content from the [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)* pThis | Represents a pointer to an instance of [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md). |
+| [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)\* pThis | Represents a pointer to an instance of [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md). |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| const char* | Returns a pointer of the value string when input args normally, otherwise return nullptr. |
+| const char\* | Returns a pointer of the value string when input args normally, otherwise return nullptr. |
 
 **Reference**:
 
@@ -451,13 +453,13 @@ Get abstract from the [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)* pThis | Represents a pointer to an instance of [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md). |
+| [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)\* pThis | Represents a pointer to an instance of [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md). |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| const char* | Returns a pointer of the value string when input args normally, otherwise return nullptr. |
+| const char\* | Returns a pointer of the value string when input args normally, otherwise return nullptr. |
 
 **Reference**:
 
@@ -484,8 +486,8 @@ Get details from the [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)* pThis | Represents a pointer to an instance of [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md). |
-| [OH_UdsDetails](capi-udmf-oh-udsdetails.md)* details | Represents a pointer to an instance of [OH_UdsDetails](capi-udmf-oh-udsdetails.md). The pointer cannot be null. |
+| [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)\* pThis | Represents a pointer to an instance of [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md). |
+| [OH_UdsDetails](capi-udmf-oh-udsdetails.md)\* details | Represents a pointer to an instance of [OH_UdsDetails](capi-udmf-oh-udsdetails.md). The pointer cannot be null. |
 
 **Returns**:
 
@@ -518,8 +520,8 @@ Set content to the [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)* pThis | Represents a pointer to an instance of [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md). |
-| const char* content | Pointer to the plain text content to set. |
+| [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)\* pThis | Represents a pointer to an instance of [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md). |
+| const char\* content | Pointer to the plain text content to set. |
 
 **Returns**:
 
@@ -552,8 +554,8 @@ Set abstract to the [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)* pThis | Represents a pointer to an instance of [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md). |
-| const char* abstract | Represents a new string value. |
+| [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)\* pThis | Represents a pointer to an instance of [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md). |
+| const char\* abstract | Represents a new string value. |
 
 **Returns**:
 
@@ -586,8 +588,8 @@ Set details to the [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)* pThis | Represents a pointer to an instance of [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md). |
-| [const OH_UdsDetails](capi-udmf-oh-udsdetails.md)* details | Represents a pointer to an instance of [OH_UdsDetails](capi-udmf-oh-udsdetails.md). The pointer cannot be null. |
+| [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)\* pThis | Represents a pointer to an instance of [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md). |
+| [const OH_UdsDetails](capi-udmf-oh-udsdetails.md)\* details | Represents a pointer to an instance of [OH_UdsDetails](capi-udmf-oh-udsdetails.md). The pointer cannot be null. |
 
 **Returns**:
 
@@ -620,7 +622,7 @@ Creates a pointer to the instance of the [OH_UdsHyperlink](capi-udmf-oh-udshyper
 
 | Type | Description |
 | -- | -- |
-| [OH_UdsHyperlink*](capi-udmf-oh-udshyperlink.md) | If the operation is successful, a pointer to the instance of [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md) structure is returned. If the operation is failed, nullptr is returned. |
+| [OH_UdsHyperlink\*](capi-udmf-oh-udshyperlink.md) | If the operation is successful, a pointer to the instance of [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md) structure is returned. If the operation is failed, nullptr is returned. |
 
 **Reference**:
 
@@ -647,7 +649,7 @@ Destroy a pointer that points to the [OH_UdsHyperlink](capi-udmf-oh-udshyperlink
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)* pThis | Represents a pointer to an  instance of [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md). |
+| [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)\* pThis | Represents a pointer to an  instance of [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md). |
 
 **Reference**:
 
@@ -674,13 +676,13 @@ Obtains the type ID from an [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md) inst
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)* pThis | Represents a pointer to an instance of [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md). |
+| [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)\* pThis | Represents a pointer to an instance of [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md). |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| const char* | Returns a pointer of the value string when input args normally, otherwise return nullptr. |
+| const char\* | Returns a pointer of the value string when input args normally, otherwise return nullptr. |
 
 **Reference**:
 
@@ -707,13 +709,13 @@ Get url from the [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)* pThis | Represents a pointer to an instance of [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md). |
+| [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)\* pThis | Represents a pointer to an instance of [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md). |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| const char* | Returns a pointer of the value string when input args normally, otherwise return nullptr. |
+| const char\* | Returns a pointer of the value string when input args normally, otherwise return nullptr. |
 
 **Reference**:
 
@@ -740,13 +742,13 @@ Get description from the [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)* pThis | Represents a pointer to an instance of [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md). |
+| [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)\* pThis | Represents a pointer to an instance of [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md). |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| const char* | Returns a pointer of the value string when input args normally, otherwise return nullptr. |
+| const char\* | Returns a pointer of the value string when input args normally, otherwise return nullptr. |
 
 **Reference**:
 
@@ -773,8 +775,8 @@ Get details from the [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)* pThis | Represents a pointer to an instance of [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md). |
-| [OH_UdsDetails](capi-udmf-oh-udsdetails.md)* details | Represents a pointer to an instance of [OH_UdsDetails](capi-udmf-oh-udsdetails.md). The pointer cannot be null. |
+| [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)\* pThis | Represents a pointer to an instance of [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md). |
+| [OH_UdsDetails](capi-udmf-oh-udsdetails.md)\* details | Represents a pointer to an instance of [OH_UdsDetails](capi-udmf-oh-udsdetails.md). The pointer cannot be null. |
 
 **Returns**:
 
@@ -807,8 +809,8 @@ Set url to the [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)* pThis | Represents a pointer to an instance of [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md). |
-| const char* url | Represents a new string value. |
+| [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)\* pThis | Represents a pointer to an instance of [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md). |
+| const char\* url | Represents a new string value. |
 
 **Returns**:
 
@@ -841,8 +843,8 @@ Set description to the [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)* pThis | Represents a pointer to an instance of [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md). |
-| const char* description | Represents a new string value. |
+| [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)\* pThis | Represents a pointer to an instance of [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md). |
+| const char\* description | Represents a new string value. |
 
 **Returns**:
 
@@ -875,8 +877,8 @@ Set details to the [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)* pThis | Represents a pointer to an instance of [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md). |
-| [const OH_UdsDetails](capi-udmf-oh-udsdetails.md)* details | Represents a pointer to an instance of [OH_UdsDetails](capi-udmf-oh-udsdetails.md). The pointer cannot be null. |
+| [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)\* pThis | Represents a pointer to an instance of [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md). |
+| [const OH_UdsDetails](capi-udmf-oh-udsdetails.md)\* details | Represents a pointer to an instance of [OH_UdsDetails](capi-udmf-oh-udsdetails.md). The pointer cannot be null. |
 
 **Returns**:
 
@@ -909,7 +911,7 @@ Creates a pointer to the instance of the [OH_UdsHtml](capi-udmf-oh-udshtml.md).
 
 | Type | Description |
 | -- | -- |
-| [OH_UdsHtml*](capi-udmf-oh-udshtml.md) | If the operation is successful, a pointer to the instance of the [OH_UdsHtml](capi-udmf-oh-udshtml.md) structure is returned. If the operation is failed, nullptr is returned. |
+| [OH_UdsHtml\*](capi-udmf-oh-udshtml.md) | If the operation is successful, a pointer to the instance of the [OH_UdsHtml](capi-udmf-oh-udshtml.md) structure is returned. If the operation is failed, nullptr is returned. |
 
 **Reference**:
 
@@ -936,7 +938,7 @@ Destroy a pointer that points to the [OH_UdsHtml](capi-udmf-oh-udshtml.md) insta
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsHtml](capi-udmf-oh-udshtml.md)* pThis | Represents a pointer to an instance of [OH_UdsHtml](capi-udmf-oh-udshtml.md). |
+| [OH_UdsHtml](capi-udmf-oh-udshtml.md)\* pThis | Represents a pointer to an instance of [OH_UdsHtml](capi-udmf-oh-udshtml.md). |
 
 **Reference**:
 
@@ -963,13 +965,13 @@ Obtains the type ID from an [OH_UdsHtml](capi-udmf-oh-udshtml.md) instance.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsHtml](capi-udmf-oh-udshtml.md)* pThis | Represents a pointer to an instance of [OH_UdsHtml](capi-udmf-oh-udshtml.md). |
+| [OH_UdsHtml](capi-udmf-oh-udshtml.md)\* pThis | Represents a pointer to an instance of [OH_UdsHtml](capi-udmf-oh-udshtml.md). |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| const char* | Returns a pointer of the value string when input args normally, otherwise return nullptr. |
+| const char\* | Returns a pointer of the value string when input args normally, otherwise return nullptr. |
 
 **Reference**:
 
@@ -996,13 +998,13 @@ Get content from the [OH_UdsHtml](capi-udmf-oh-udshtml.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsHtml](capi-udmf-oh-udshtml.md)* pThis | Represents a pointer to an instance of [OH_UdsHtml](capi-udmf-oh-udshtml.md). |
+| [OH_UdsHtml](capi-udmf-oh-udshtml.md)\* pThis | Represents a pointer to an instance of [OH_UdsHtml](capi-udmf-oh-udshtml.md). |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| const char* | Returns a pointer of the value string when input args normally, otherwise return nullptr. |
+| const char\* | Returns a pointer of the value string when input args normally, otherwise return nullptr. |
 
 **Reference**:
 
@@ -1029,13 +1031,13 @@ Get plain content from the [OH_UdsHtml](capi-udmf-oh-udshtml.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsHtml](capi-udmf-oh-udshtml.md)* pThis | Represents a pointer to an instance of [OH_UdsHtml](capi-udmf-oh-udshtml.md). |
+| [OH_UdsHtml](capi-udmf-oh-udshtml.md)\* pThis | Represents a pointer to an instance of [OH_UdsHtml](capi-udmf-oh-udshtml.md). |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| const char* | Returns a pointer of the value string when input args normally, otherwise return nullptr. |
+| const char\* | Returns a pointer of the value string when input args normally, otherwise return nullptr. |
 
 **Reference**:
 
@@ -1062,8 +1064,8 @@ Get details from the [OH_UdsHtml](capi-udmf-oh-udshtml.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsHtml](capi-udmf-oh-udshtml.md)* pThis | Represents a pointer to an instance of [OH_UdsHtml](capi-udmf-oh-udshtml.md). |
-| [OH_UdsDetails](capi-udmf-oh-udsdetails.md)* details | Represents a pointer to an instance of [OH_UdsDetails](capi-udmf-oh-udsdetails.md). The pointer cannot be null. |
+| [OH_UdsHtml](capi-udmf-oh-udshtml.md)\* pThis | Represents a pointer to an instance of [OH_UdsHtml](capi-udmf-oh-udshtml.md). |
+| [OH_UdsDetails](capi-udmf-oh-udsdetails.md)\* details | Represents a pointer to an instance of [OH_UdsDetails](capi-udmf-oh-udsdetails.md). The pointer cannot be null. |
 
 **Returns**:
 
@@ -1096,8 +1098,8 @@ Set content to the [OH_UdsHtml](capi-udmf-oh-udshtml.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsHtml](capi-udmf-oh-udshtml.md)* pThis | Represents a pointer to an instance of [OH_UdsHtml](capi-udmf-oh-udshtml.md). |
-| const char* content | Represents a new string value. |
+| [OH_UdsHtml](capi-udmf-oh-udshtml.md)\* pThis | Represents a pointer to an instance of [OH_UdsHtml](capi-udmf-oh-udshtml.md). |
+| const char\* content | Represents a new string value. |
 
 **Returns**:
 
@@ -1130,8 +1132,8 @@ Set plain content to the [OH_UdsHtml](capi-udmf-oh-udshtml.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsHtml](capi-udmf-oh-udshtml.md)* pThis | Represents a pointer to an instance of [OH_UdsHtml](capi-udmf-oh-udshtml.md). |
-| const char* plainContent | Represents a new string value. |
+| [OH_UdsHtml](capi-udmf-oh-udshtml.md)\* pThis | Represents a pointer to an instance of [OH_UdsHtml](capi-udmf-oh-udshtml.md). |
+| const char\* plainContent | Represents a new string value. |
 
 **Returns**:
 
@@ -1164,8 +1166,8 @@ Set details to the [OH_UdsHtml](capi-udmf-oh-udshtml.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsHtml](capi-udmf-oh-udshtml.md)* pThis | Represents a pointer to an instance of [OH_UdsHtml](capi-udmf-oh-udshtml.md). |
-| [const OH_UdsDetails](capi-udmf-oh-udsdetails.md)* details | Represents a pointer to an instance of [OH_UdsDetails](capi-udmf-oh-udsdetails.md). The pointer cannot be null. |
+| [OH_UdsHtml](capi-udmf-oh-udshtml.md)\* pThis | Represents a pointer to an instance of [OH_UdsHtml](capi-udmf-oh-udshtml.md). |
+| [const OH_UdsDetails](capi-udmf-oh-udsdetails.md)\* details | Represents a pointer to an instance of [OH_UdsDetails](capi-udmf-oh-udsdetails.md). The pointer cannot be null. |
 
 **Returns**:
 
@@ -1198,7 +1200,7 @@ Set the authorization policy to [OH_UdsHtml](capi-udmf-oh-udshtml.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsHtml](capi-udmf-oh-udshtml.md)* pThis | Represents a pointer to an instance of [OH_UdsHtml](capi-udmf-oh-udshtml.md). |
+| [OH_UdsHtml](capi-udmf-oh-udshtml.md)\* pThis | Represents a pointer to an instance of [OH_UdsHtml](capi-udmf-oh-udshtml.md). |
 | uint32_t authPolicy | URI authorization policy in drag scenarios. The default value is READ (read-only authorization), which takes effect only in scenarios such as the img tag. This policy is used only for a single record and has the highest priority. For details about the policy, see [Udmf_AuthPermission](capi-uds-h.md#udmf_authpermission). |
 
 **Returns**:
@@ -1232,7 +1234,7 @@ Creates a pointer to the instance of the [OH_UdsAppItem](capi-udmf-oh-udsappitem
 
 | Type | Description |
 | -- | -- |
-| [OH_UdsAppItem*](capi-udmf-oh-udsappitem.md) | If the operation is successful, a pointer to the instance of the [OH_UdsAppItem](capi-udmf-oh-udsappitem.md) structure is returned. sIf the operation is failed, nullptr is returned. |
+| [OH_UdsAppItem\*](capi-udmf-oh-udsappitem.md) | If the operation is successful, a pointer to the instance of the [OH_UdsAppItem](capi-udmf-oh-udsappitem.md) structure is returned. sIf the operation is failed, nullptr is returned. |
 
 **Reference**:
 
@@ -1259,7 +1261,7 @@ Destroy a pointer that points to the [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)* pThis | Represents a pointer to an instance of [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
+| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)\* pThis | Represents a pointer to an instance of [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
 
 **Reference**:
 
@@ -1286,13 +1288,13 @@ Get type from the [OH_UdsAppItem](capi-udmf-oh-udsappitem.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)* pThis | Represents a pointer to an instance of [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
+| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)\* pThis | Represents a pointer to an instance of [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| const char* | Returns a pointer of the value string when input args normally, otherwise return nullptr. |
+| const char\* | Returns a pointer of the value string when input args normally, otherwise return nullptr. |
 
 **Reference**:
 
@@ -1319,13 +1321,13 @@ Get app id from the [OH_UdsAppItem](capi-udmf-oh-udsappitem.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)* pThis | Represents a pointer to an instance of [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
+| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)\* pThis | Represents a pointer to an instance of [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| const char* | Returns a pointer of the value string when input args normally, otherwise return nullptr. |
+| const char\* | Returns a pointer of the value string when input args normally, otherwise return nullptr. |
 
 **Reference**:
 
@@ -1352,13 +1354,13 @@ Get app name from the [OH_UdsAppItem](capi-udmf-oh-udsappitem.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)* pThis | Represents a pointer to an instance of [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
+| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)\* pThis | Represents a pointer to an instance of [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| const char* | Returns a pointer of the value string when input args normally, otherwise return nullptr. |
+| const char\* | Returns a pointer of the value string when input args normally, otherwise return nullptr. |
 
 **Reference**:
 
@@ -1385,13 +1387,13 @@ Get app icon id from the [OH_UdsAppItem](capi-udmf-oh-udsappitem.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)* pThis | Represents a pointer to an instance of [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
+| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)\* pThis | Represents a pointer to an instance of [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| const char* | Returns a pointer of the value string when input args normally, otherwise return nullptr. |
+| const char\* | Returns a pointer of the value string when input args normally, otherwise return nullptr. |
 
 **Reference**:
 
@@ -1418,13 +1420,13 @@ Get app label id from the [OH_UdsAppItem](capi-udmf-oh-udsappitem.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)* pThis | Represents a pointer to an instance of [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
+| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)\* pThis | Represents a pointer to an instance of [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| const char* | Returns a pointer of the value string when input args normally, otherwise return nullptr. |
+| const char\* | Returns a pointer of the value string when input args normally, otherwise return nullptr. |
 
 **Reference**:
 
@@ -1451,13 +1453,13 @@ Get bundle name from the [OH_UdsAppItem](capi-udmf-oh-udsappitem.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)* pThis | Represents a pointer to an instance of [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
+| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)\* pThis | Represents a pointer to an instance of [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| const char* | Returns a pointer of the value string when input args normally, otherwise return nullptr. |
+| const char\* | Returns a pointer of the value string when input args normally, otherwise return nullptr. |
 
 **Reference**:
 
@@ -1484,13 +1486,13 @@ Get ability name from the [OH_UdsAppItem](capi-udmf-oh-udsappitem.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)* pThis | Represents a pointer to an instance [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
+| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)\* pThis | Represents a pointer to an instance [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| const char* | Returns a pointer of the value string when input args normally, otherwise return nullptr. |
+| const char\* | Returns a pointer of the value string when input args normally, otherwise return nullptr. |
 
 **Reference**:
 
@@ -1517,8 +1519,8 @@ Get details from the [OH_UdsAppItem](capi-udmf-oh-udsappitem.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)* pThis | Represents a pointer to an instance of [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
-| [OH_UdsDetails](capi-udmf-oh-udsdetails.md)* details | Represents a pointer to an instance of [OH_UdsDetails](capi-udmf-oh-udsdetails.md). The pointer cannot be null. |
+| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)\* pThis | Represents a pointer to an instance of [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
+| [OH_UdsDetails](capi-udmf-oh-udsdetails.md)\* details | Represents a pointer to an instance of [OH_UdsDetails](capi-udmf-oh-udsdetails.md). The pointer cannot be null. |
 
 **Returns**:
 
@@ -1551,8 +1553,8 @@ Set application id to the [OH_UdsAppItem](capi-udmf-oh-udsappitem.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)* pThis | Represents a pointer to an instance of [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
-| const char* appId | Represents a new string value. |
+| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)\* pThis | Represents a pointer to an instance of [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
+| const char\* appId | Represents a new string value. |
 
 **Returns**:
 
@@ -1585,8 +1587,8 @@ Set application name to the [OH_UdsAppItem](capi-udmf-oh-udsappitem.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)* pThis | Represents a pointer to an instance of [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
-| const char* appName | Represents a new string value. |
+| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)\* pThis | Represents a pointer to an instance of [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
+| const char\* appName | Represents a new string value. |
 
 **Returns**:
 
@@ -1619,8 +1621,8 @@ Set application icon id to the [OH_UdsAppItem](capi-udmf-oh-udsappitem.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)* pThis | Represents a pointer to an instance of [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
-| const char* appIconId | Represents a new string value. |
+| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)\* pThis | Represents a pointer to an instance of [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
+| const char\* appIconId | Represents a new string value. |
 
 **Returns**:
 
@@ -1653,8 +1655,8 @@ Set application label id to the [OH_UdsAppItem](capi-udmf-oh-udsappitem.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)* pThis | Represents a pointer to an instance of [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
-| const char* appLabelId | Represents a new string value. |
+| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)\* pThis | Represents a pointer to an instance of [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
+| const char\* appLabelId | Represents a new string value. |
 
 **Returns**:
 
@@ -1687,8 +1689,8 @@ Set bundle name to the [OH_UdsAppItem](capi-udmf-oh-udsappitem.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)* pThis | Represents a pointer to an instance of [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
-| const char* bundleName | Represents a new string value. |
+| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)\* pThis | Represents a pointer to an instance of [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
+| const char\* bundleName | Represents a new string value. |
 
 **Returns**:
 
@@ -1721,8 +1723,8 @@ Set ability name to the [OH_UdsAppItem](capi-udmf-oh-udsappitem.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)* pThis | Represents a pointer to an instance of [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
-| const char* abilityName | Represents a new string value. |
+| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)\* pThis | Represents a pointer to an instance of [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
+| const char\* abilityName | Represents a new string value. |
 
 **Returns**:
 
@@ -1755,8 +1757,8 @@ Set details to the [OH_UdsAppItem](capi-udmf-oh-udsappitem.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)* pThis | Represents a pointer to an instance of [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
-| [const OH_UdsDetails](capi-udmf-oh-udsdetails.md)* details | Represents a pointer to an instance of [OH_UdsDetails](capi-udmf-oh-udsdetails.md). The pointer cannot be null. |
+| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)\* pThis | Represents a pointer to an instance of [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
+| [const OH_UdsDetails](capi-udmf-oh-udsdetails.md)\* details | Represents a pointer to an instance of [OH_UdsDetails](capi-udmf-oh-udsdetails.md). The pointer cannot be null. |
 
 **Returns**:
 
@@ -1789,7 +1791,7 @@ Creates a pointer to the instance of the [OH_UdsFileUri](capi-udmf-oh-udsfileuri
 
 | Type | Description |
 | -- | -- |
-| [OH_UdsFileUri*](capi-udmf-oh-udsfileuri.md) | If the operation is successful, a pointer to the instance of the [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md) structure is returned. If the memory is not enough, nullptr is returned. |
+| [OH_UdsFileUri\*](capi-udmf-oh-udsfileuri.md) | If the operation is successful, a pointer to the instance of the [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md) structure is returned. If the memory is not enough, nullptr is returned. |
 
 **Reference**:
 
@@ -1816,7 +1818,7 @@ Destroy a pointer that points to the [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)* pThis | Represents a pointer to an instance of [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md). |
+| [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)\* pThis | Represents a pointer to an instance of [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md). |
 
 **Reference**:
 
@@ -1843,13 +1845,13 @@ Get type id from the [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)* pThis | Represents a pointer to an instance of [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md). |
+| [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)\* pThis | Represents a pointer to an instance of [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md). |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| const char* | Returns a pointer of the value string when input args normally, otherwise return nullptr. |
+| const char\* | Returns a pointer of the value string when input args normally, otherwise return nullptr. |
 
 **Reference**:
 
@@ -1876,13 +1878,13 @@ Get file uri from the [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)* pThis | Represents a pointer to an instance of [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md). |
+| [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)\* pThis | Represents a pointer to an instance of [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md). |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| const char* | Returns a pointer of the value string when input args normally, otherwise return nullptr. |
+| const char\* | Returns a pointer of the value string when input args normally, otherwise return nullptr. |
 
 **Reference**:
 
@@ -1909,13 +1911,13 @@ Get file type from the [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)* pThis | Represents a pointer to an instance of [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md). |
+| [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)\* pThis | Represents a pointer to an instance of [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md). |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| const char* | Returns a pointer of the value string when input args normally, otherwise return nullptr. |
+| const char\* | Returns a pointer of the value string when input args normally, otherwise return nullptr. |
 
 **Reference**:
 
@@ -1942,8 +1944,8 @@ Get details from the [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)* pThis | Represents a pointer to an instance of [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md). |
-| [OH_UdsDetails](capi-udmf-oh-udsdetails.md)* details | Represents a pointer to an instance of [OH_UdsDetails](capi-udmf-oh-udsdetails.md). The pointer cannot be null. |
+| [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)\* pThis | Represents a pointer to an instance of [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md). |
+| [OH_UdsDetails](capi-udmf-oh-udsdetails.md)\* details | Represents a pointer to an instance of [OH_UdsDetails](capi-udmf-oh-udsdetails.md). The pointer cannot be null. |
 
 **Returns**:
 
@@ -1976,8 +1978,8 @@ Set file uri to the [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)* pThis | Represents a pointer to an instance of [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md). |
-| const char* fileUri | Represents a new file uri string. |
+| [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)\* pThis | Represents a pointer to an instance of [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md). |
+| const char\* fileUri | Represents a new file uri string. |
 
 **Returns**:
 
@@ -2010,8 +2012,8 @@ Set file type to the [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)* pThis | Represents a pointer to an instance of [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md). |
-| const char* fileType | Represents a new file type string. |
+| [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)\* pThis | Represents a pointer to an instance of [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md). |
+| const char\* fileType | Represents a new file type string. |
 
 **Returns**:
 
@@ -2044,8 +2046,8 @@ Set details to the [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)* pThis | Represents a pointer to an instance of [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md). |
-| [const OH_UdsDetails](capi-udmf-oh-udsdetails.md)* details | Represents a pointer to an instance of [OH_UdsDetails](capi-udmf-oh-udsdetails.md). The pointer cannot be null. |
+| [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)\* pThis | Represents a pointer to an instance of [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md). |
+| [const OH_UdsDetails](capi-udmf-oh-udsdetails.md)\* details | Represents a pointer to an instance of [OH_UdsDetails](capi-udmf-oh-udsdetails.md). The pointer cannot be null. |
 
 **Returns**:
 
@@ -2078,7 +2080,7 @@ Set the authorization policy to [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)* pThis | Represents a pointer to an instance of [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md). |
+| [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)\* pThis | Represents a pointer to an instance of [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md). |
 | uint32_t authPolicy | URI authorization policy in the drag scenario. The default value is READ+WRITE+PERSIST, which is used only for a single record and has the highest priority. For details about the policy, see [Udmf_ErrCode](capi-udmf-err-code-h.md#udmf_errcode). |
 
 **Returns**:
@@ -2114,15 +2116,15 @@ Create a virtual file node that must explicitly set the file size.<br> Before ad
 
 | Parameter | Description |
 | -- | -- |
-| const char* name | [in] File name, which cannot contain path separators. |
-| const char* id | [in] File ID transferred to the virtual file callback. |
+| const char\* name | [in] File name, which cannot contain path separators. |
+| const char\* id | [in] File ID transferred to the virtual file callback. |
 | int64_t modifyTime | [in] Time when the file is modified. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [OH_UDMF_VirtualItem*](capi-udmf-oh-udmf-virtualitem.md) | If the operation is successful, the created virtual node is returned. Returns nullptr when the parameter is invalid or memory allocation fails. |
+| [OH_UDMF_VirtualItem\*](capi-udmf-oh-udmf-virtualitem.md) | If the operation is successful, the created virtual node is returned. Returns nullptr when the parameter is invalid or memory allocation fails. |
 
 ### OH_UDMF_CreateVirtualDirectoryItem()
 
@@ -2146,14 +2148,14 @@ Create a virtual directory node.
 
 | Parameter | Description |
 | -- | -- |
-| const char* name | [in] Directory name, which cannot contain path separators. |
+| const char\* name | [in] Directory name, which cannot contain path separators. |
 | int64_t modifyTime | [in] Directory modification time. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [OH_UDMF_VirtualItem*](capi-udmf-oh-udmf-virtualitem.md) | If the operation is successful, the created virtual node is returned. Returns nullptr when the parameter is invalid or memory allocation fails. |
+| [OH_UDMF_VirtualItem\*](capi-udmf-oh-udmf-virtualitem.md) | If the operation is successful, the created virtual node is returned. Returns nullptr when the parameter is invalid or memory allocation fails. |
 
 ### OH_UDMF_DestroyVirtualItem()
 
@@ -2175,7 +2177,7 @@ Destroy a virtual node.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UDMF_VirtualItem](capi-udmf-oh-udmf-virtualitem.md)* item | [in] Virtual node to be destroyed. |
+| [OH_UDMF_VirtualItem](capi-udmf-oh-udmf-virtualitem.md)\* item | [in] Virtual node to be destroyed. |
 
 ### OH_UDMF_SetVirtualFileSize()
 
@@ -2197,7 +2199,7 @@ Set the file size of a virtual file node.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UDMF_VirtualItem](capi-udmf-oh-udmf-virtualitem.md)* item | [in,out] Virtual file node. |
+| [OH_UDMF_VirtualItem](capi-udmf-oh-udmf-virtualitem.md)\* item | [in,out] Virtual file node. |
 | int64_t size | [in] File size, in bytes. |
 
 **Returns**:
@@ -2231,8 +2233,8 @@ Adds a child node to the virtual directory.<br> This interface copies <code>chil
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UDMF_VirtualItem](capi-udmf-oh-udmf-virtualitem.md)* directory | [in,out] Virtual directory node. |
-| [const OH_UDMF_VirtualItem](capi-udmf-oh-udmf-virtualitem.md)* child | [in] Subnode to be added. |
+| [OH_UDMF_VirtualItem](capi-udmf-oh-udmf-virtualitem.md)\* directory | [in,out] Virtual directory node. |
+| [const OH_UDMF_VirtualItem](capi-udmf-oh-udmf-virtualitem.md)\* child | [in] Subnode to be added. |
 
 **Returns**:
 
@@ -2267,16 +2269,16 @@ Create virtual file information.<br> This interface copies the node tree and cal
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_UDMF_VirtualItem](capi-udmf-oh-udmf-virtualitem.md)* itemInfo | [in] Virtual root node. Each file in the tree must explicitly set a non-negative file size. |
-| [const OH_UDMF_VirtualFileCallbacks](capi-udmf-oh-udmf-virtualfilecallbacks.md)* callbacks | [in] Virtual file callback. |
-| void* context | [in] User context passed to each callback. |
+| [const OH_UDMF_VirtualItem](capi-udmf-oh-udmf-virtualitem.md)\* itemInfo | [in] Virtual root node. Each file in the tree must explicitly set a non-negative file size. |
+| [const OH_UDMF_VirtualFileCallbacks](capi-udmf-oh-udmf-virtualfilecallbacks.md)\* callbacks | [in] Virtual file callback. |
+| void\* context | [in] User context passed to each callback. |
 | [OH_UDMF_VirtualFileFinalize](capi-uds-h.md#oh_udmf_virtualfilefinalize) finalize | [in] Callback for releasing <code>context</code>. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [OH_UDMF_VirtualFileInfo*](capi-udmf-oh-udmf-virtualfileinfo.md) | If the operation is successful, the information about the created virtual file is returned. Returns nullptr when the node or callback is invalid or memory allocation fails. |
+| [OH_UDMF_VirtualFileInfo\*](capi-udmf-oh-udmf-virtualfileinfo.md) | If the operation is successful, the information about the created virtual file is returned. Returns nullptr when the node or callback is invalid or memory allocation fails. |
 
 ### OH_UDMF_DestroyVirtualFileInfo()
 
@@ -2298,7 +2300,7 @@ Destroy virtual file information.<br> When virtual file information has been att
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UDMF_VirtualFileInfo](capi-udmf-oh-udmf-virtualfileinfo.md)* info | [in] Information about the virtual file to be destroyed. |
+| [OH_UDMF_VirtualFileInfo](capi-udmf-oh-udmf-virtualfileinfo.md)\* info | [in] Information about the virtual file to be destroyed. |
 
 ### OH_UDMF_SetFileUriVirtualEntry()
 
@@ -2320,8 +2322,8 @@ Appends virtual file information to the file URI.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)* fileUri | [in,out] URI instance of the file to be updated. |
-| [const OH_UDMF_VirtualFileInfo](capi-udmf-oh-udmf-virtualfileinfo.md)* info | [in] Information about the virtual file to be attached. |
+| [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)\* fileUri | [in,out] URI instance of the file to be updated. |
+| [const OH_UDMF_VirtualFileInfo](capi-udmf-oh-udmf-virtualfileinfo.md)\* info | [in] Information about the virtual file to be attached. |
 
 **Returns**:
 
@@ -2354,7 +2356,7 @@ Removes virtual file information from file URI.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)* fileUri | [in,out] URI instance of the file to be updated. |
+| [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)\* fileUri | [in,out] URI instance of the file to be updated. |
 
 **Returns**:
 
@@ -2387,7 +2389,7 @@ Creates a pointer to the instance of the [OH_UdsPixelMap](capi-udmf-oh-udspixelm
 
 | Type | Description |
 | -- | -- |
-| [OH_UdsPixelMap*](capi-udmf-oh-udspixelmap.md) | If the operation is successful, a pointer to the instance of the [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md) structure is returned. If the memory is not enough, nullptr is returned. |
+| [OH_UdsPixelMap\*](capi-udmf-oh-udspixelmap.md) | If the operation is successful, a pointer to the instance of the [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md) structure is returned. If the memory is not enough, nullptr is returned. |
 
 **Reference**:
 
@@ -2414,7 +2416,7 @@ Destroy a pointer that points to the [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.m
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md)* pThis | Represents a pointer to an instance of [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md). |
+| [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md)\* pThis | Represents a pointer to an instance of [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md). |
 
 **Reference**:
 
@@ -2441,13 +2443,13 @@ Get type id from the [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md)* pThis | Represents a pointer to an instance of [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md). |
+| [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md)\* pThis | Represents a pointer to an instance of [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md). |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| const char* | Returns a pointer of the value string when input args normally, otherwise return nullptr. |
+| const char\* | Returns a pointer of the value string when input args normally, otherwise return nullptr. |
 
 **Reference**:
 
@@ -2474,8 +2476,8 @@ Get pixel map from the [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md)* pThis | Represents a pointer to an instance of [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md). |
-| [OH_PixelmapNative](../../apis-image-kit/c-apis/capi-image-nativemodule-oh-pixelmapnative.md)* pixelmapNative | Represents output params of [OH_PixelmapNative](../../apis-image-kit/c-apis/capi-image-nativemodule-oh-pixelmapnative.md). |
+| [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md)\* pThis | Represents a pointer to an instance of [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md). |
+| [OH_PixelmapNative](../../apis-image-kit/c-apis/capi-image-nativemodule-oh-pixelmapnative.md)\* pixelmapNative | Represents output params of [OH_PixelmapNative](../../apis-image-kit/c-apis/capi-image-nativemodule-oh-pixelmapnative.md). |
 
 **Reference**:
 
@@ -2502,8 +2504,8 @@ Get details from the [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md)* pThis | Represents a pointer to an instance of [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md). |
-| [OH_UdsDetails](capi-udmf-oh-udsdetails.md)* details | Represents a pointer to an instance of [OH_UdsDetails](capi-udmf-oh-udsdetails.md). The pointer cannot be null. |
+| [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md)\* pThis | Represents a pointer to an instance of [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md). |
+| [OH_UdsDetails](capi-udmf-oh-udsdetails.md)\* details | Represents a pointer to an instance of [OH_UdsDetails](capi-udmf-oh-udsdetails.md). The pointer cannot be null. |
 
 **Returns**:
 
@@ -2536,8 +2538,8 @@ Set pixel map to the [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md)* pThis | Represents a pointer to an instance of [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md). |
-| [OH_PixelmapNative](../../apis-image-kit/c-apis/capi-image-nativemodule-oh-pixelmapnative.md)* pixelmapNative | Represents a new [OH_PixelmapNative](../../apis-image-kit/c-apis/capi-image-nativemodule-oh-pixelmapnative.md). |
+| [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md)\* pThis | Represents a pointer to an instance of [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md). |
+| [OH_PixelmapNative](../../apis-image-kit/c-apis/capi-image-nativemodule-oh-pixelmapnative.md)\* pixelmapNative | Represents a new [OH_PixelmapNative](../../apis-image-kit/c-apis/capi-image-nativemodule-oh-pixelmapnative.md). |
 
 **Returns**:
 
@@ -2570,8 +2572,8 @@ Set details to the [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md)* pThis | Represents a pointer to an instance of [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md). |
-| [const OH_UdsDetails](capi-udmf-oh-udsdetails.md)* details | Represents a pointer to an instance of [OH_UdsDetails](capi-udmf-oh-udsdetails.md). The pointer cannot be null. |
+| [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md)\* pThis | Represents a pointer to an instance of [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md). |
+| [const OH_UdsDetails](capi-udmf-oh-udsdetails.md)\* details | Represents a pointer to an instance of [OH_UdsDetails](capi-udmf-oh-udsdetails.md). The pointer cannot be null. |
 
 **Returns**:
 
@@ -2604,7 +2606,7 @@ Creates a pointer to the instance of the [OH_UdsArrayBuffer](capi-udmf-oh-udsarr
 
 | Type | Description |
 | -- | -- |
-| [OH_UdsArrayBuffer*](capi-udmf-oh-udsarraybuffer.md) | If the operation is successful, a pointer to the instance of the [OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md) structure is returned. If the memory is not enough, nullptr is returned. |
+| [OH_UdsArrayBuffer\*](capi-udmf-oh-udsarraybuffer.md) | If the operation is successful, a pointer to the instance of the [OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md) structure is returned. If the memory is not enough, nullptr is returned. |
 
 **Reference**:
 
@@ -2631,7 +2633,7 @@ Destroy a pointer that points to the [OH_UdsArrayBuffer](capi-udmf-oh-udsarraybu
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md)* buffer | Represents a pointer to an instance of [OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md). |
+| [OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md)\* buffer | Represents a pointer to an instance of [OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md). |
 
 **Returns**:
 
@@ -2664,8 +2666,8 @@ Set array buffer data to the [OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md)
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md)* buffer | Represents a pointer to an instance of [OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md). |
-| unsigned char* data | Represents the array buffer data. |
+| [OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md)\* buffer | Represents a pointer to an instance of [OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md). |
+| unsigned char\* data | Represents the array buffer data. |
 | unsigned int len | Represents the length of data param. |
 
 **Returns**:
@@ -2699,9 +2701,9 @@ Get array buffer data from the [OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.m
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md)* buffer | Represents a pointer to an instance of [OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md). |
-| unsigned char** data | Represents a pointer to array buffer data that is a output param. |
-| unsigned int* len | Represents the array buffer data length that is a output param. |
+| [OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md)\* buffer | Represents a pointer to an instance of [OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md). |
+| unsigned char\*\* data | Represents a pointer to array buffer data that is a output param. |
+| unsigned int\* len | Represents the array buffer data length that is a output param. |
 
 **Returns**:
 
@@ -2734,7 +2736,7 @@ Creates a pointer to the instance of the [OH_UdsContentForm](capi-udmf-oh-udscon
 
 | Type | Description |
 | -- | -- |
-| [OH_UdsContentForm*](capi-udmf-oh-udscontentform.md) | If the operation is successful, a pointer to the instance of the [OH_UdsContentForm](capi-udmf-oh-udscontentform.md) structure is returned. If the operation is failed, nullptr is returned. |
+| [OH_UdsContentForm\*](capi-udmf-oh-udscontentform.md) | If the operation is successful, a pointer to the instance of the [OH_UdsContentForm](capi-udmf-oh-udscontentform.md) structure is returned. If the operation is failed, nullptr is returned. |
 
 **Reference**:
 
@@ -2761,7 +2763,7 @@ Destroy a pointer that points to the [OH_UdsContentForm](capi-udmf-oh-udscontent
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsContentForm](capi-udmf-oh-udscontentform.md)* pThis | Represents a pointer to an instance of [OH_UdsContentForm](capi-udmf-oh-udscontentform.md). |
+| [OH_UdsContentForm](capi-udmf-oh-udscontentform.md)\* pThis | Represents a pointer to an instance of [OH_UdsContentForm](capi-udmf-oh-udscontentform.md). |
 
 **Reference**:
 
@@ -2788,13 +2790,13 @@ Get type id from the [OH_UdsContentForm](capi-udmf-oh-udscontentform.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsContentForm](capi-udmf-oh-udscontentform.md)* pThis | Represents a pointer to an instance of [OH_UdsContentForm](capi-udmf-oh-udscontentform.md). |
+| [OH_UdsContentForm](capi-udmf-oh-udscontentform.md)\* pThis | Represents a pointer to an instance of [OH_UdsContentForm](capi-udmf-oh-udscontentform.md). |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| const char* | Returns a pointer of the value string when input args normally, otherwise return nullptr. |
+| const char\* | Returns a pointer of the value string when input args normally, otherwise return nullptr. |
 
 **Reference**:
 
@@ -2821,9 +2823,9 @@ Get thumb data from the [OH_UdsContentForm](capi-udmf-oh-udscontentform.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsContentForm](capi-udmf-oh-udscontentform.md)* pThis | Represents a pointer to an instance of [OH_UdsContentForm](capi-udmf-oh-udscontentform.md). |
-| unsigned char** thumbData | Represents a pointer to thumb data that is a output param. |
-| unsigned int* len | Represents the thumb data length that is a output param. |
+| [OH_UdsContentForm](capi-udmf-oh-udscontentform.md)\* pThis | Represents a pointer to an instance of [OH_UdsContentForm](capi-udmf-oh-udscontentform.md). |
+| unsigned char\*\* thumbData | Represents a pointer to thumb data that is a output param. |
+| unsigned int\* len | Represents the thumb data length that is a output param. |
 
 **Returns**:
 
@@ -2856,13 +2858,13 @@ Get description from the [OH_UdsContentForm](capi-udmf-oh-udscontentform.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsContentForm](capi-udmf-oh-udscontentform.md)* pThis | Represents a pointer to an instance of [OH_UdsContentForm](capi-udmf-oh-udscontentform.md). |
+| [OH_UdsContentForm](capi-udmf-oh-udscontentform.md)\* pThis | Represents a pointer to an instance of [OH_UdsContentForm](capi-udmf-oh-udscontentform.md). |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| const char* | Returns a pointer of the value string when input args normally, otherwise return nullptr. |
+| const char\* | Returns a pointer of the value string when input args normally, otherwise return nullptr. |
 
 **Reference**:
 
@@ -2889,13 +2891,13 @@ Get title from the [OH_UdsContentForm](capi-udmf-oh-udscontentform.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsContentForm](capi-udmf-oh-udscontentform.md)* pThis | Represents a pointer to an instance of [OH_UdsContentForm](capi-udmf-oh-udscontentform.md). |
+| [OH_UdsContentForm](capi-udmf-oh-udscontentform.md)\* pThis | Represents a pointer to an instance of [OH_UdsContentForm](capi-udmf-oh-udscontentform.md). |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| const char* | Returns a pointer of the value string when input args normally, otherwise return nullptr. |
+| const char\* | Returns a pointer of the value string when input args normally, otherwise return nullptr. |
 
 **Reference**:
 
@@ -2922,9 +2924,9 @@ Obtains the application icon data from an [OH_UdsContentForm](capi-udmf-oh-udsco
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsContentForm](capi-udmf-oh-udscontentform.md)* pThis | Represents a pointer to an instance of [OH_UdsContentForm](capi-udmf-oh-udscontentform.md). |
-| unsigned char** appIcon | Represents a pointer to app icon that is a output param. |
-| unsigned int* len | Represents the app icon length that is a output param. |
+| [OH_UdsContentForm](capi-udmf-oh-udscontentform.md)\* pThis | Represents a pointer to an instance of [OH_UdsContentForm](capi-udmf-oh-udscontentform.md). |
+| unsigned char\*\* appIcon | Represents a pointer to app icon that is a output param. |
+| unsigned int\* len | Represents the app icon length that is a output param. |
 
 **Returns**:
 
@@ -2957,13 +2959,13 @@ Get app name from the [OH_UdsContentForm](capi-udmf-oh-udscontentform.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsContentForm](capi-udmf-oh-udscontentform.md)* pThis | Represents a pointer to an instance of [OH_UdsContentForm](capi-udmf-oh-udscontentform.md). |
+| [OH_UdsContentForm](capi-udmf-oh-udscontentform.md)\* pThis | Represents a pointer to an instance of [OH_UdsContentForm](capi-udmf-oh-udscontentform.md). |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| const char* | Returns a pointer of the value string when input args normally, otherwise return nullptr. |
+| const char\* | Returns a pointer of the value string when input args normally, otherwise return nullptr. |
 
 **Reference**:
 
@@ -2990,13 +2992,13 @@ Get link url from the [OH_UdsContentForm](capi-udmf-oh-udscontentform.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsContentForm](capi-udmf-oh-udscontentform.md)* pThis | Represents a pointer to an instance of [OH_UdsContentForm](capi-udmf-oh-udscontentform.md). |
+| [OH_UdsContentForm](capi-udmf-oh-udscontentform.md)\* pThis | Represents a pointer to an instance of [OH_UdsContentForm](capi-udmf-oh-udscontentform.md). |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| const char* | Returns a pointer of the value string when input args normally, otherwise return nullptr. |
+| const char\* | Returns a pointer of the value string when input args normally, otherwise return nullptr. |
 
 **Reference**:
 
@@ -3023,8 +3025,8 @@ Set thumb data to the [OH_UdsContentForm](capi-udmf-oh-udscontentform.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsContentForm](capi-udmf-oh-udscontentform.md)* pThis | Represents a pointer to an instance of [OH_UdsContentForm](capi-udmf-oh-udscontentform.md). |
-| const unsigned char* thumbData | Represents the thumb data. |
+| [OH_UdsContentForm](capi-udmf-oh-udscontentform.md)\* pThis | Represents a pointer to an instance of [OH_UdsContentForm](capi-udmf-oh-udscontentform.md). |
+| const unsigned char\* thumbData | Represents the thumb data. |
 | unsigned int len | Represents the length of thumb data param. |
 
 **Returns**:
@@ -3058,8 +3060,8 @@ Set description to the [OH_UdsContentForm](capi-udmf-oh-udscontentform.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsContentForm](capi-udmf-oh-udscontentform.md)* pThis | Represents a pointer to an instance of [OH_UdsContentForm](capi-udmf-oh-udscontentform.md). |
-| const char* description | Represents a description string. |
+| [OH_UdsContentForm](capi-udmf-oh-udscontentform.md)\* pThis | Represents a pointer to an instance of [OH_UdsContentForm](capi-udmf-oh-udscontentform.md). |
+| const char\* description | Represents a description string. |
 
 **Returns**:
 
@@ -3092,8 +3094,8 @@ Set title to the [OH_UdsContentForm](capi-udmf-oh-udscontentform.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsContentForm](capi-udmf-oh-udscontentform.md)* pThis | Represents a pointer to an instance of [OH_UdsContentForm](capi-udmf-oh-udscontentform.md). |
-| const char* title | Represents a title string. |
+| [OH_UdsContentForm](capi-udmf-oh-udscontentform.md)\* pThis | Represents a pointer to an instance of [OH_UdsContentForm](capi-udmf-oh-udscontentform.md). |
+| const char\* title | Represents a title string. |
 
 **Returns**:
 
@@ -3126,8 +3128,8 @@ Sets the application icon data for an [OH_UdsContentForm](capi-udmf-oh-udsconten
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsContentForm](capi-udmf-oh-udscontentform.md)* pThis | Represents a pointer to an instance of [OH_UdsContentForm](capi-udmf-oh-udscontentform.md). |
-| const unsigned char* appIcon | Represents the app icon. |
+| [OH_UdsContentForm](capi-udmf-oh-udscontentform.md)\* pThis | Represents a pointer to an instance of [OH_UdsContentForm](capi-udmf-oh-udscontentform.md). |
+| const unsigned char\* appIcon | Represents the app icon. |
 | unsigned int len | Represents the length of app icon param. |
 
 **Returns**:
@@ -3161,8 +3163,8 @@ Set app name to the [OH_UdsContentForm](capi-udmf-oh-udscontentform.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsContentForm](capi-udmf-oh-udscontentform.md)* pThis | Represents a pointer to an instance of [OH_UdsContentForm](capi-udmf-oh-udscontentform.md). |
-| const char* appName | Represents a app name string. |
+| [OH_UdsContentForm](capi-udmf-oh-udscontentform.md)\* pThis | Represents a pointer to an instance of [OH_UdsContentForm](capi-udmf-oh-udscontentform.md). |
+| const char\* appName | Represents a app name string. |
 
 **Returns**:
 
@@ -3195,8 +3197,8 @@ Set link uri to the [OH_UdsContentForm](capi-udmf-oh-udscontentform.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsContentForm](capi-udmf-oh-udscontentform.md)* pThis | Represents a pointer to an instance of [OH_UdsContentForm](capi-udmf-oh-udscontentform.md). |
-| const char* linkUri | Represents a link uri string. |
+| [OH_UdsContentForm](capi-udmf-oh-udscontentform.md)\* pThis | Represents a pointer to an instance of [OH_UdsContentForm](capi-udmf-oh-udscontentform.md). |
+| const char\* linkUri | Represents a link uri string. |
 
 **Returns**:
 
@@ -3229,7 +3231,7 @@ Creates a pointer to the instance of the [OH_UdsDetails](capi-udmf-oh-udsdetails
 
 | Type | Description |
 | -- | -- |
-| [OH_UdsDetails*](capi-udmf-oh-udsdetails.md) | If the operation is successful, a pointer to the instance of the [OH_UdsDetails](capi-udmf-oh-udsdetails.md) structure is returned. If the operation is failed, nullptr is returned. |
+| [OH_UdsDetails\*](capi-udmf-oh-udsdetails.md) | If the operation is successful, a pointer to the instance of the [OH_UdsDetails](capi-udmf-oh-udsdetails.md) structure is returned. If the operation is failed, nullptr is returned. |
 
 **Reference**:
 
@@ -3256,7 +3258,7 @@ Destroy a pointer that points to the [OH_UdsDetails](capi-udmf-oh-udsdetails.md)
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsDetails](capi-udmf-oh-udsdetails.md)* pThis | Represents a pointer to an instance of [OH_UdsDetails](capi-udmf-oh-udsdetails.md). |
+| [OH_UdsDetails](capi-udmf-oh-udsdetails.md)\* pThis | Represents a pointer to an instance of [OH_UdsDetails](capi-udmf-oh-udsdetails.md). |
 
 **Reference**:
 
@@ -3283,8 +3285,8 @@ Determine whether the [OH_UdsDetails](capi-udmf-oh-udsdetails.md) contain the sp
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_UdsDetails](capi-udmf-oh-udsdetails.md)* pThis | Represents a pointer to an instance of the [OH_UdsDetails](capi-udmf-oh-udsdetails.md). |
-| const char* key | Represents key in the details. |
+| [const OH_UdsDetails](capi-udmf-oh-udsdetails.md)\* pThis | Represents a pointer to an instance of the [OH_UdsDetails](capi-udmf-oh-udsdetails.md). |
+| const char\* key | Represents key in the details. |
 
 **Returns**:
 
@@ -3317,8 +3319,8 @@ Remove the value corresponding to this key from the [OH_UdsDetails](capi-udmf-oh
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsDetails](capi-udmf-oh-udsdetails.md)* pThis | Represents a pointer to an instance of [OH_UdsDetails](capi-udmf-oh-udsdetails.md). |
-| const char* key | Represents key in the details. |
+| [OH_UdsDetails](capi-udmf-oh-udsdetails.md)\* pThis | Represents a pointer to an instance of [OH_UdsDetails](capi-udmf-oh-udsdetails.md). |
+| const char\* key | Represents key in the details. |
 
 **Returns**:
 
@@ -3351,7 +3353,7 @@ Clear all data in the [OH_UdsDetails](capi-udmf-oh-udsdetails.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsDetails](capi-udmf-oh-udsdetails.md)* pThis | Represents a pointer to an instance of [OH_UdsDetails](capi-udmf-oh-udsdetails.md). |
+| [OH_UdsDetails](capi-udmf-oh-udsdetails.md)\* pThis | Represents a pointer to an instance of [OH_UdsDetails](capi-udmf-oh-udsdetails.md). |
 
 **Returns**:
 
@@ -3384,9 +3386,9 @@ Add key-value pair data to the dictionary type [OH_UdsDetails](capi-udmf-oh-udsd
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsDetails](capi-udmf-oh-udsdetails.md)* pThis | Represents a pointer to an instance of the dictionary type [OH_UdsDetails](capi-udmf-oh-udsdetails.md). |
-| const char* key | Represents the key of a key-value pair in a dictionary type. |
-| const char* value | [in] indicates the value of the key-value pair in the dictionary type. |
+| [OH_UdsDetails](capi-udmf-oh-udsdetails.md)\* pThis | Represents a pointer to an instance of the dictionary type [OH_UdsDetails](capi-udmf-oh-udsdetails.md). |
+| const char\* key | Represents the key of a key-value pair in a dictionary type. |
+| const char\* value | [in] indicates the value of the key-value pair in the dictionary type. |
 
 **Returns**:
 
@@ -3419,14 +3421,14 @@ Get the value from the [OH_UdsDetails](capi-udmf-oh-udsdetails.md) using the key
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_UdsDetails](capi-udmf-oh-udsdetails.md)* pThis | Represents a pointer to an instance of [OH_UdsDetails](capi-udmf-oh-udsdetails.md). |
-| const char* key | Represents key in the details. |
+| [const OH_UdsDetails](capi-udmf-oh-udsdetails.md)\* pThis | Represents a pointer to an instance of [OH_UdsDetails](capi-udmf-oh-udsdetails.md). |
+| const char\* key | Represents key in the details. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| const char* | Returns a string pointer when input args normally, otherwise return nullptr. |
+| const char\* | Returns a string pointer when input args normally, otherwise return nullptr. |
 
 **Reference**:
 
@@ -3453,14 +3455,14 @@ Get the all keys from the [OH_UdsDetails](capi-udmf-oh-udsdetails.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdsDetails](capi-udmf-oh-udsdetails.md)* pThis | Represents a pointer to an instance of [OH_UdsDetails](capi-udmf-oh-udsdetails.md). |
-| unsigned int* count | Represents the keys count. |
+| [OH_UdsDetails](capi-udmf-oh-udsdetails.md)\* pThis | Represents a pointer to an instance of [OH_UdsDetails](capi-udmf-oh-udsdetails.md). |
+| unsigned int\* count | Represents the keys count. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| char** | Returns a double pointer to the result set if the operation is successful; <br>returns nullptr otherwise. <br>When [OH_UdsDetails_Destroy](capi-uds-h.md#oh_udsdetails_destroy) is used to destroy the [OH_UdsDetails](capi-udmf-oh-udsdetails.md) instance, the return value is also released. |
+| char\*\* | Returns a double pointer to the result set if the operation is successful; <br>returns nullptr otherwise. <br>When [OH_UdsDetails_Destroy](capi-uds-h.md#oh_udsdetails_destroy) is used to destroy the [OH_UdsDetails](capi-udmf-oh-udsdetails.md) instance, the return value is also released. |
 
 **Reference**:
 

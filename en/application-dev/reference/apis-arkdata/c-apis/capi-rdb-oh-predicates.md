@@ -31,30 +31,30 @@ Define the OH_Predicates structure type.
 
 | Name | Description |
 | -- | -- |
-| [OH_Predicates *(\*equalTo)(OH_Predicates *predicates, const char *field, OH_VObject *valueObject)](#equalto) | Function pointer. Restricts the value of the field to be equal to the specified value to the predicates.<br> This method is similar to = of the SQL statement. |
-| [OH_Predicates *(\*notEqualTo)(OH_Predicates *predicates, const char *field, OH_VObject *valueObject)](#notequalto) | Function pointer. Restricts the value of the field to be not equal to the specified value to the predicates.<br> This method is similar to != of the SQL statement. |
-| [OH_Predicates *(\*beginWrap)(OH_Predicates *predicates)](#beginwrap) | Function pointer. Add left parenthesis to predicate.<br> This method is similar to ( of the SQL statement. |
-| [OH_Predicates *(\*endWrap)(OH_Predicates *predicates)](#endwrap) | Function pointer. Add right parenthesis to predicate.<br> This method is similar to ) of the SQL statement. |
-| [OH_Predicates *(\*orOperate)(OH_Predicates *predicates)](#oroperate) | Function pointer. Adds an or condition to the predicates.<br> This method is similar to OR of the SQL statement. |
-| [OH_Predicates *(\*andOperate)(OH_Predicates *predicates)](#andoperate) | Function pointer. Adds an and condition to the predicates.<br> This method is similar to AND of the SQL statement. |
-| [OH_Predicates *(\*isNull)(OH_Predicates *predicates, const char *field)](#isnull) | Function pointer. Restricts the value of the field which is null to the predicates.<br> This method is similar to IS NULL of the SQL statement. |
-| [OH_Predicates *(\*isNotNull)(OH_Predicates *predicates, const char *field)](#isnotnull) | Function pointer. Restricts the value of the field which is not null to the predicates.<br> This method is similar to IS NOT NULL of the SQL statement. |
-| [OH_Predicates *(\*like)(OH_Predicates *predicates, const char *field, OH_VObject *valueObject)](#like) | Function pointer. Restricts the value of the field to be like the specified value to the predicates.<br> This method is similar to LIKE of the SQL statement. |
-| [OH_Predicates *(\*between)(OH_Predicates *predicates, const char *field, OH_VObject *valueObject)](#between) | Function pointer. Restricts the value of the field to be between the specified value to the predicates.<br> This method is similar to BETWEEN of the SQL statement. |
-| [OH_Predicates *(\*notBetween)(OH_Predicates *predicates, const char *field, OH_VObject *valueObject)](#notbetween) | Function pointer. Restricts the value of the field to be not between the specified value to the predicates.<br> This method is similar to NOT BETWEEN of the SQL statement. |
-| [OH_Predicates *(\*greaterThan)(OH_Predicates *predicates, const char *field, OH_VObject *valueObject)](#greaterthan) | Function pointer. Restricts the value of the field to be greater than the specified value to the predicates.<br> This method is similar to > of the SQL statement. |
-| [OH_Predicates *(\*lessThan)(OH_Predicates *predicates, const char *field, OH_VObject *valueObject)](#lessthan) | Function pointer. Restricts the value of the field to be less than the specified value to the predicates.<br> This method is similar to < of the SQL statement. |
-| [OH_Predicates *(\*greaterThanOrEqualTo)(OH_Predicates *predicates, const char *field, OH_VObject *valueObject)](#greaterthanorequalto) | Function pointer. Restricts the value of the field to be greater than or equal to the specified value to the predicates.<br> This method is similar to >= of the SQL statement. |
-| [OH_Predicates *(\*lessThanOrEqualTo)(OH_Predicates *predicates, const char *field, OH_VObject *valueObject)](#lessthanorequalto) | Function pointer. Restricts the value of the field to be less than or equal to the specified value to the predicates.<br> This method is similar to <= of the SQL statement. |
-| [OH_Predicates *(\*orderBy)(OH_Predicates *predicates, const char *field, OH_OrderType type)](#orderby) | Function pointer. Restricts the ascending or descending order of the return list. When there are several orders, the one close to the head has the highest priority.<br> This method is similar ORDER BY the SQL statement. |
-| [OH_Predicates *(\*distinct)(OH_Predicates *predicates)](#distinct) | Function pointer. Configure predicates to filter duplicate records and retain only one of them.<br> This method is similar DISTINCT the SQL statement. |
-| [OH_Predicates *(\*limit)(OH_Predicates *predicates, unsigned int value)](#limit) | Function pointer. Predicate for setting the maximum number of data records.<br> This method is similar LIMIT the SQL statement. |
-| [OH_Predicates *(\*offset)(OH_Predicates *predicates, unsigned int rowOffset)](#offset) | Function pointer. Configure the predicate to specify the starting position of the returned result.<br> This method is similar OFFSET the SQL statement. |
-| [OH_Predicates *(\*groupBy)(OH_Predicates *predicates, char const *const *fields, int length)](#groupby) | Function pointer. Configure predicates to group query results by specified columns.<br> This method is similar GROUP BY the SQL statement. |
-| [OH_Predicates *(\*in)(OH_Predicates *predicates, const char *field, OH_VObject *valueObject)](#in) | Function pointer. Configure the predicate to match the specified field and the value within the given array range.<br> This method is similar IN the SQL statement. |
-| [OH_Predicates *(\*notIn)(OH_Predicates *predicates, const char *field, OH_VObject *valueObject)](#notin) | Function pointer. Configure the predicate to match the specified field and the value not within the given array range.<br> This method is similar NOT IN the SQL statement. |
-| [OH_Predicates *(\*clear)(OH_Predicates *predicates)](#clear) | Function pointer. Initialize OH_Predicates object. |
-| [int (\*destroy)(OH_Predicates *predicates)](#destroy) | Destroy the [OH_Predicates](capi-rdb-oh-predicates.md) object and reclaim the memory occupied by the object. |
+| [OH_Predicates \*(\*equalTo)(OH_Predicates \*predicates, const char \*field, OH_VObject \*valueObject)](#equalto) | Function pointer. Restricts the value of the field to be equal to the specified value to the predicates.<br> This method is similar to = of the SQL statement. |
+| [OH_Predicates \*(\*notEqualTo)(OH_Predicates \*predicates, const char \*field, OH_VObject \*valueObject)](#notequalto) | Function pointer. Restricts the value of the field to be not equal to the specified value to the predicates.<br> This method is similar to != of the SQL statement. |
+| [OH_Predicates \*(\*beginWrap)(OH_Predicates \*predicates)](#beginwrap) | Function pointer. Add left parenthesis to predicate.<br> This method is similar to ( of the SQL statement. |
+| [OH_Predicates \*(\*endWrap)(OH_Predicates \*predicates)](#endwrap) | Function pointer. Add right parenthesis to predicate.<br> This method is similar to ) of the SQL statement. |
+| [OH_Predicates \*(\*orOperate)(OH_Predicates \*predicates)](#oroperate) | Function pointer. Adds an or condition to the predicates.<br> This method is similar to OR of the SQL statement. |
+| [OH_Predicates \*(\*andOperate)(OH_Predicates \*predicates)](#andoperate) | Function pointer. Adds an and condition to the predicates.<br> This method is similar to AND of the SQL statement. |
+| [OH_Predicates \*(\*isNull)(OH_Predicates \*predicates, const char \*field)](#isnull) | Function pointer. Restricts the value of the field which is null to the predicates.<br> This method is similar to IS NULL of the SQL statement. |
+| [OH_Predicates \*(\*isNotNull)(OH_Predicates \*predicates, const char \*field)](#isnotnull) | Function pointer. Restricts the value of the field which is not null to the predicates.<br> This method is similar to IS NOT NULL of the SQL statement. |
+| [OH_Predicates \*(\*like)(OH_Predicates \*predicates, const char \*field, OH_VObject \*valueObject)](#like) | Function pointer. Restricts the value of the field to be like the specified value to the predicates.<br> This method is similar to LIKE of the SQL statement. |
+| [OH_Predicates \*(\*between)(OH_Predicates \*predicates, const char \*field, OH_VObject \*valueObject)](#between) | Function pointer. Restricts the value of the field to be between the specified value to the predicates.<br> This method is similar to BETWEEN of the SQL statement. |
+| [OH_Predicates \*(\*notBetween)(OH_Predicates \*predicates, const char \*field, OH_VObject \*valueObject)](#notbetween) | Function pointer. Restricts the value of the field to be not between the specified value to the predicates.<br> This method is similar to NOT BETWEEN of the SQL statement. |
+| [OH_Predicates \*(\*greaterThan)(OH_Predicates \*predicates, const char \*field, OH_VObject \*valueObject)](#greaterthan) | Function pointer. Restricts the value of the field to be greater than the specified value to the predicates.<br> This method is similar to > of the SQL statement. |
+| [OH_Predicates \*(\*lessThan)(OH_Predicates \*predicates, const char \*field, OH_VObject \*valueObject)](#lessthan) | Function pointer. Restricts the value of the field to be less than the specified value to the predicates.<br> This method is similar to < of the SQL statement. |
+| [OH_Predicates \*(\*greaterThanOrEqualTo)(OH_Predicates \*predicates, const char \*field, OH_VObject \*valueObject)](#greaterthanorequalto) | Function pointer. Restricts the value of the field to be greater than or equal to the specified value to the predicates.<br> This method is similar to >= of the SQL statement. |
+| [OH_Predicates \*(\*lessThanOrEqualTo)(OH_Predicates \*predicates, const char \*field, OH_VObject \*valueObject)](#lessthanorequalto) | Function pointer. Restricts the value of the field to be less than or equal to the specified value to the predicates.<br> This method is similar to <= of the SQL statement. |
+| [OH_Predicates \*(\*orderBy)(OH_Predicates \*predicates, const char \*field, OH_OrderType type)](#orderby) | Function pointer. Restricts the ascending or descending order of the return list. When there are several orders, the one close to the head has the highest priority.<br> This method is similar ORDER BY the SQL statement. |
+| [OH_Predicates \*(\*distinct)(OH_Predicates \*predicates)](#distinct) | Function pointer. Configure predicates to filter duplicate records and retain only one of them.<br> This method is similar DISTINCT the SQL statement. |
+| [OH_Predicates \*(\*limit)(OH_Predicates \*predicates, unsigned int value)](#limit) | Function pointer. Predicate for setting the maximum number of data records.<br> This method is similar LIMIT the SQL statement. |
+| [OH_Predicates \*(\*offset)(OH_Predicates \*predicates, unsigned int rowOffset)](#offset) | Function pointer. Configure the predicate to specify the starting position of the returned result.<br> This method is similar OFFSET the SQL statement. |
+| [OH_Predicates \*(\*groupBy)(OH_Predicates \*predicates, char const \*const \*fields, int length)](#groupby) | Function pointer. Configure predicates to group query results by specified columns.<br> This method is similar GROUP BY the SQL statement. |
+| [OH_Predicates \*(\*in)(OH_Predicates \*predicates, const char \*field, OH_VObject \*valueObject)](#in) | Function pointer. Configure the predicate to match the specified field and the value within the given array range.<br> This method is similar IN the SQL statement. |
+| [OH_Predicates \*(\*notIn)(OH_Predicates \*predicates, const char \*field, OH_VObject \*valueObject)](#notin) | Function pointer. Configure the predicate to match the specified field and the value not within the given array range.<br> This method is similar NOT IN the SQL statement. |
+| [OH_Predicates \*(\*clear)(OH_Predicates \*predicates)](#clear) | Function pointer. Initialize OH_Predicates object. |
+| [int (\*destroy)(OH_Predicates \*predicates)](#destroy) | Destroy the [OH_Predicates](capi-rdb-oh-predicates.md) object and reclaim the memory occupied by the object. |
 
 ## Member function description
 
@@ -76,15 +76,15 @@ Function pointer. Restricts the value of the field to be equal to the specified 
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Predicates](capi-rdb-oh-predicates.md) *predicates | Represents a pointer to an [OH_Predicates](capi-rdb-oh-predicates.md) instance. |
-|  const char *field | Indicates the column name in the database table. |
-|  [OH_VObject](capi-rdb-oh-vobject.md) *valueObject | Represents a pointer to an [OH_VObject](capi-rdb-oh-vobject.md) instance. |
+| [OH_Predicates](capi-rdb-oh-predicates.md) \*predicates | Represents a pointer to an [OH_Predicates](capi-rdb-oh-predicates.md) instance. |
+| const char \*field | Indicates the column name in the database table. |
+| [OH_VObject](capi-rdb-oh-vobject.md) \*valueObject | Represents a pointer to an [OH_VObject](capi-rdb-oh-vobject.md) instance. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [OH_Predicates](capi-rdb-oh-predicates.md) * | Returns the self. |
+| [OH_Predicates](capi-rdb-oh-predicates.md) \* | Returns the self. |
 
 **Reference**:
 
@@ -109,15 +109,15 @@ Function pointer. Restricts the value of the field to be not equal to the specif
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Predicates](capi-rdb-oh-predicates.md) *predicates | Represents a pointer to an [OH_Predicates](capi-rdb-oh-predicates.md) instance. |
-|  const char *field | Indicates the column name in the database table. |
-|  [OH_VObject](capi-rdb-oh-vobject.md) *valueObject | Represents a pointer to an [OH_VObject](capi-rdb-oh-vobject.md) instance. |
+| [OH_Predicates](capi-rdb-oh-predicates.md) \*predicates | Represents a pointer to an [OH_Predicates](capi-rdb-oh-predicates.md) instance. |
+| const char \*field | Indicates the column name in the database table. |
+| [OH_VObject](capi-rdb-oh-vobject.md) \*valueObject | Represents a pointer to an [OH_VObject](capi-rdb-oh-vobject.md) instance. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [OH_Predicates](capi-rdb-oh-predicates.md) * | Returns the self. |
+| [OH_Predicates](capi-rdb-oh-predicates.md) \* | Returns the self. |
 
 **Reference**:
 
@@ -142,13 +142,13 @@ Function pointer. Add left parenthesis to predicate.<br> This method is similar 
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Predicates](capi-rdb-oh-predicates.md) *predicates | Represents a pointer to an [OH_Predicates](capi-rdb-oh-predicates.md) instance. |
+| [OH_Predicates](capi-rdb-oh-predicates.md) \*predicates | Represents a pointer to an [OH_Predicates](capi-rdb-oh-predicates.md) instance. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [OH_Predicates](capi-rdb-oh-predicates.md) * | Returns the self. |
+| [OH_Predicates](capi-rdb-oh-predicates.md) \* | Returns the self. |
 
 **Reference**:
 
@@ -173,13 +173,13 @@ Function pointer. Add right parenthesis to predicate.<br> This method is similar
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Predicates](capi-rdb-oh-predicates.md) *predicates | Represents a pointer to an [OH_Predicates](capi-rdb-oh-predicates.md) instance. |
+| [OH_Predicates](capi-rdb-oh-predicates.md) \*predicates | Represents a pointer to an [OH_Predicates](capi-rdb-oh-predicates.md) instance. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [OH_Predicates](capi-rdb-oh-predicates.md) * | Returns the self. |
+| [OH_Predicates](capi-rdb-oh-predicates.md) \* | Returns the self. |
 
 **Reference**:
 
@@ -204,13 +204,13 @@ Function pointer. Adds an or condition to the predicates.<br> This method is sim
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Predicates](capi-rdb-oh-predicates.md) *predicates | Represents a pointer to an [OH_Predicates](capi-rdb-oh-predicates.md) instance. |
+| [OH_Predicates](capi-rdb-oh-predicates.md) \*predicates | Represents a pointer to an [OH_Predicates](capi-rdb-oh-predicates.md) instance. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [OH_Predicates](capi-rdb-oh-predicates.md) * | Returns the self. |
+| [OH_Predicates](capi-rdb-oh-predicates.md) \* | Returns the self. |
 
 **Reference**:
 
@@ -235,13 +235,13 @@ Function pointer. Adds an and condition to the predicates.<br> This method is si
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Predicates](capi-rdb-oh-predicates.md) *predicates | Represents a pointer to an [OH_Predicates](capi-rdb-oh-predicates.md) instance. |
+| [OH_Predicates](capi-rdb-oh-predicates.md) \*predicates | Represents a pointer to an [OH_Predicates](capi-rdb-oh-predicates.md) instance. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [OH_Predicates](capi-rdb-oh-predicates.md) * | Returns the self. |
+| [OH_Predicates](capi-rdb-oh-predicates.md) \* | Returns the self. |
 
 **Reference**:
 
@@ -266,14 +266,14 @@ Function pointer. Restricts the value of the field which is null to the predicat
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Predicates](capi-rdb-oh-predicates.md) *predicates | Represents a pointer to an [OH_Predicates](capi-rdb-oh-predicates.md) instance. |
-|  const char *field | Indicates the column name in the database table. |
+| [OH_Predicates](capi-rdb-oh-predicates.md) \*predicates | Represents a pointer to an [OH_Predicates](capi-rdb-oh-predicates.md) instance. |
+| const char \*field | Indicates the column name in the database table. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [OH_Predicates](capi-rdb-oh-predicates.md) * | Returns the self. |
+| [OH_Predicates](capi-rdb-oh-predicates.md) \* | Returns the self. |
 
 **Reference**:
 
@@ -298,14 +298,14 @@ Function pointer. Restricts the value of the field which is not null to the pred
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Predicates](capi-rdb-oh-predicates.md) *predicates | Represents a pointer to an [OH_Predicates](capi-rdb-oh-predicates.md) instance. |
-|  const char *field | Indicates the column name in the database table. |
+| [OH_Predicates](capi-rdb-oh-predicates.md) \*predicates | Represents a pointer to an [OH_Predicates](capi-rdb-oh-predicates.md) instance. |
+| const char \*field | Indicates the column name in the database table. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [OH_Predicates](capi-rdb-oh-predicates.md) * | Returns the self. |
+| [OH_Predicates](capi-rdb-oh-predicates.md) \* | Returns the self. |
 
 **Reference**:
 
@@ -330,15 +330,15 @@ Function pointer. Restricts the value of the field to be like the specified valu
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Predicates](capi-rdb-oh-predicates.md) *predicates | Represents a pointer to an [OH_Predicates](capi-rdb-oh-predicates.md) instance. |
-|  const char *field | Indicates the column name in the database table. |
-|  [OH_VObject](capi-rdb-oh-vobject.md) *valueObject | Represents a pointer to an [OH_VObject](capi-rdb-oh-vobject.md) instance. |
+| [OH_Predicates](capi-rdb-oh-predicates.md) \*predicates | Represents a pointer to an [OH_Predicates](capi-rdb-oh-predicates.md) instance. |
+| const char \*field | Indicates the column name in the database table. |
+| [OH_VObject](capi-rdb-oh-vobject.md) \*valueObject | Represents a pointer to an [OH_VObject](capi-rdb-oh-vobject.md) instance. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [OH_Predicates](capi-rdb-oh-predicates.md) * | Returns the self. |
+| [OH_Predicates](capi-rdb-oh-predicates.md) \* | Returns the self. |
 
 **Reference**:
 
@@ -363,15 +363,15 @@ Function pointer. Restricts the value of the field to be between the specified v
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Predicates](capi-rdb-oh-predicates.md) *predicates | Represents a pointer to an [OH_Predicates](capi-rdb-oh-predicates.md) instance. |
-|  const char *field | Indicates the column name in the database table. |
-|  [OH_VObject](capi-rdb-oh-vobject.md) *valueObject | Represents a pointer to an [OH_VObject](capi-rdb-oh-vobject.md) instance. |
+| [OH_Predicates](capi-rdb-oh-predicates.md) \*predicates | Represents a pointer to an [OH_Predicates](capi-rdb-oh-predicates.md) instance. |
+| const char \*field | Indicates the column name in the database table. |
+| [OH_VObject](capi-rdb-oh-vobject.md) \*valueObject | Represents a pointer to an [OH_VObject](capi-rdb-oh-vobject.md) instance. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [OH_Predicates](capi-rdb-oh-predicates.md) * | Returns the self. |
+| [OH_Predicates](capi-rdb-oh-predicates.md) \* | Returns the self. |
 
 **Reference**:
 
@@ -396,15 +396,15 @@ Function pointer. Restricts the value of the field to be not between the specifi
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Predicates](capi-rdb-oh-predicates.md) *predicates | Represents a pointer to an [OH_Predicates](capi-rdb-oh-predicates.md) instance. |
-|  const char *field | Indicates the column name in the database table. |
-|  [OH_VObject](capi-rdb-oh-vobject.md) *valueObject | Represents a pointer to an [OH_VObject](capi-rdb-oh-vobject.md) instance. |
+| [OH_Predicates](capi-rdb-oh-predicates.md) \*predicates | Represents a pointer to an [OH_Predicates](capi-rdb-oh-predicates.md) instance. |
+| const char \*field | Indicates the column name in the database table. |
+| [OH_VObject](capi-rdb-oh-vobject.md) \*valueObject | Represents a pointer to an [OH_VObject](capi-rdb-oh-vobject.md) instance. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [OH_Predicates](capi-rdb-oh-predicates.md) * | Returns the self. |
+| [OH_Predicates](capi-rdb-oh-predicates.md) \* | Returns the self. |
 
 **Reference**:
 
@@ -429,15 +429,15 @@ Function pointer. Restricts the value of the field to be greater than the specif
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Predicates](capi-rdb-oh-predicates.md) *predicates | Represents a pointer to an [OH_Predicates](capi-rdb-oh-predicates.md) instance. |
-|  const char *field | Indicates the column name in the database table. |
-|  [OH_VObject](capi-rdb-oh-vobject.md) *valueObject | Represents a pointer to an [OH_VObject](capi-rdb-oh-vobject.md) instance. |
+| [OH_Predicates](capi-rdb-oh-predicates.md) \*predicates | Represents a pointer to an [OH_Predicates](capi-rdb-oh-predicates.md) instance. |
+| const char \*field | Indicates the column name in the database table. |
+| [OH_VObject](capi-rdb-oh-vobject.md) \*valueObject | Represents a pointer to an [OH_VObject](capi-rdb-oh-vobject.md) instance. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [OH_Predicates](capi-rdb-oh-predicates.md) * | Returns the self. |
+| [OH_Predicates](capi-rdb-oh-predicates.md) \* | Returns the self. |
 
 **Reference**:
 
@@ -462,15 +462,15 @@ Function pointer. Restricts the value of the field to be less than the specified
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Predicates](capi-rdb-oh-predicates.md) *predicates | Represents a pointer to an [OH_Predicates](capi-rdb-oh-predicates.md) instance. |
-|  const char *field | Indicates the column name in the database table. |
-|  [OH_VObject](capi-rdb-oh-vobject.md) *valueObject | Represents a pointer to an [OH_VObject](capi-rdb-oh-vobject.md) instance. |
+| [OH_Predicates](capi-rdb-oh-predicates.md) \*predicates | Represents a pointer to an [OH_Predicates](capi-rdb-oh-predicates.md) instance. |
+| const char \*field | Indicates the column name in the database table. |
+| [OH_VObject](capi-rdb-oh-vobject.md) \*valueObject | Represents a pointer to an [OH_VObject](capi-rdb-oh-vobject.md) instance. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [OH_Predicates](capi-rdb-oh-predicates.md) * | Returns the self. |
+| [OH_Predicates](capi-rdb-oh-predicates.md) \* | Returns the self. |
 
 **Reference**:
 
@@ -495,15 +495,15 @@ Function pointer. Restricts the value of the field to be greater than or equal t
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Predicates](capi-rdb-oh-predicates.md) *predicates | Represents a pointer to an [OH_Predicates](capi-rdb-oh-predicates.md) instance. |
-|  const char *field | Indicates the column name in the database table. |
-|  [OH_VObject](capi-rdb-oh-vobject.md) *valueObject | Represents a pointer to an [OH_VObject](capi-rdb-oh-vobject.md) instance. |
+| [OH_Predicates](capi-rdb-oh-predicates.md) \*predicates | Represents a pointer to an [OH_Predicates](capi-rdb-oh-predicates.md) instance. |
+| const char \*field | Indicates the column name in the database table. |
+| [OH_VObject](capi-rdb-oh-vobject.md) \*valueObject | Represents a pointer to an [OH_VObject](capi-rdb-oh-vobject.md) instance. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [OH_Predicates](capi-rdb-oh-predicates.md) * | Returns the self. |
+| [OH_Predicates](capi-rdb-oh-predicates.md) \* | Returns the self. |
 
 **Reference**:
 
@@ -528,15 +528,15 @@ Function pointer. Restricts the value of the field to be less than or equal to t
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Predicates](capi-rdb-oh-predicates.md) *predicates | Represents a pointer to an [OH_Predicates](capi-rdb-oh-predicates.md) instance. |
-|  const char *field | Indicates the column name in the database table. |
-|  [OH_VObject](capi-rdb-oh-vobject.md) *valueObject | Represents a pointer to an [OH_VObject](capi-rdb-oh-vobject.md) instance. |
+| [OH_Predicates](capi-rdb-oh-predicates.md) \*predicates | Represents a pointer to an [OH_Predicates](capi-rdb-oh-predicates.md) instance. |
+| const char \*field | Indicates the column name in the database table. |
+| [OH_VObject](capi-rdb-oh-vobject.md) \*valueObject | Represents a pointer to an [OH_VObject](capi-rdb-oh-vobject.md) instance. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [OH_Predicates](capi-rdb-oh-predicates.md) * | Returns the self. |
+| [OH_Predicates](capi-rdb-oh-predicates.md) \* | Returns the self. |
 
 **Reference**:
 
@@ -561,15 +561,15 @@ Function pointer. Restricts the ascending or descending order of the return list
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Predicates](capi-rdb-oh-predicates.md) *predicates | Represents a pointer to an [OH_Predicates](capi-rdb-oh-predicates.md) instance. |
-|  const char *field | Indicates the column name in the database table. |
-|  [OH_OrderType](capi-oh-predicates-h.md#oh_ordertype) type | Indicates the sort [OH_OrderType](capi-oh-predicates-h.md#oh_ordertype) type. |
+| [OH_Predicates](capi-rdb-oh-predicates.md) \*predicates | Represents a pointer to an [OH_Predicates](capi-rdb-oh-predicates.md) instance. |
+| const char \*field | Indicates the column name in the database table. |
+| [OH_OrderType](capi-oh-predicates-h.md#oh_ordertype) type | Indicates the sort [OH_OrderType](capi-oh-predicates-h.md#oh_ordertype) type. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [OH_Predicates](capi-rdb-oh-predicates.md) * | Returns the self. |
+| [OH_Predicates](capi-rdb-oh-predicates.md) \* | Returns the self. |
 
 **Reference**:
 
@@ -594,13 +594,13 @@ Function pointer. Configure predicates to filter duplicate records and retain on
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Predicates](capi-rdb-oh-predicates.md) *predicates | Represents a pointer to an [OH_Predicates](capi-rdb-oh-predicates.md) instance. |
+| [OH_Predicates](capi-rdb-oh-predicates.md) \*predicates | Represents a pointer to an [OH_Predicates](capi-rdb-oh-predicates.md) instance. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [OH_Predicates](capi-rdb-oh-predicates.md) * | Returns the self. |
+| [OH_Predicates](capi-rdb-oh-predicates.md) \* | Returns the self. |
 
 **Reference**:
 
@@ -625,14 +625,14 @@ Function pointer. Predicate for setting the maximum number of data records.<br> 
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Predicates](capi-rdb-oh-predicates.md) *predicates | Represents a pointer to an [OH_Predicates](capi-rdb-oh-predicates.md) instance. |
-|  unsigned int value | Indicates the maximum number of records. |
+| [OH_Predicates](capi-rdb-oh-predicates.md) \*predicates | Represents a pointer to an [OH_Predicates](capi-rdb-oh-predicates.md) instance. |
+| unsigned int value | Indicates the maximum number of records. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [OH_Predicates](capi-rdb-oh-predicates.md) * | Returns the self. |
+| [OH_Predicates](capi-rdb-oh-predicates.md) \* | Returns the self. |
 
 **Reference**:
 
@@ -657,14 +657,14 @@ Function pointer. Configure the predicate to specify the starting position of th
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Predicates](capi-rdb-oh-predicates.md) *predicates | Represents a pointer to an [OH_Predicates](capi-rdb-oh-predicates.md) instance. |
-|  unsigned int rowOffset | Indicates the number of rows to offset from the beginning. The value is a positive integer. |
+| [OH_Predicates](capi-rdb-oh-predicates.md) \*predicates | Represents a pointer to an [OH_Predicates](capi-rdb-oh-predicates.md) instance. |
+| unsigned int rowOffset | Indicates the number of rows to offset from the beginning. The value is a positive integer. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [OH_Predicates](capi-rdb-oh-predicates.md) * | Returns the self. |
+| [OH_Predicates](capi-rdb-oh-predicates.md) \* | Returns the self. |
 
 **Reference**:
 
@@ -689,15 +689,15 @@ Function pointer. Configure predicates to group query results by specified colum
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Predicates](capi-rdb-oh-predicates.md) *predicates | Represents a pointer to an [OH_Predicates](capi-rdb-oh-predicates.md) instance. |
-|  char const *const *fields | Indicates the column names that the grouping depends on. |
-|  int length | Indicates the length of fields. |
+| [OH_Predicates](capi-rdb-oh-predicates.md) \*predicates | Represents a pointer to an [OH_Predicates](capi-rdb-oh-predicates.md) instance. |
+| char const \*const \*fields | Indicates the column names that the grouping depends on. |
+| int length | Indicates the length of fields. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [OH_Predicates](capi-rdb-oh-predicates.md) * | Returns the self. |
+| [OH_Predicates](capi-rdb-oh-predicates.md) \* | Returns the self. |
 
 **Reference**:
 
@@ -722,15 +722,15 @@ Function pointer. Configure the predicate to match the specified field and the v
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Predicates](capi-rdb-oh-predicates.md) *predicates | Represents a pointer to an [OH_Predicates](capi-rdb-oh-predicates.md) instance. |
-|  const char *field | Indicates the column name in the database table. |
-|  [OH_VObject](capi-rdb-oh-vobject.md) *valueObject | Represents a pointer to an [OH_VObject](capi-rdb-oh-vobject.md) instance. |
+| [OH_Predicates](capi-rdb-oh-predicates.md) \*predicates | Represents a pointer to an [OH_Predicates](capi-rdb-oh-predicates.md) instance. |
+| const char \*field | Indicates the column name in the database table. |
+| [OH_VObject](capi-rdb-oh-vobject.md) \*valueObject | Represents a pointer to an [OH_VObject](capi-rdb-oh-vobject.md) instance. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [OH_Predicates](capi-rdb-oh-predicates.md) * | Returns the self. |
+| [OH_Predicates](capi-rdb-oh-predicates.md) \* | Returns the self. |
 
 **Reference**:
 
@@ -755,15 +755,15 @@ Function pointer. Configure the predicate to match the specified field and the v
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Predicates](capi-rdb-oh-predicates.md) *predicates | Represents a pointer to an [OH_Predicates](capi-rdb-oh-predicates.md) instance. |
-|  const char *field | Indicates the column name in the database table. |
-|  [OH_VObject](capi-rdb-oh-vobject.md) *valueObject | Represents a pointer to an [OH_VObject](capi-rdb-oh-vobject.md) instance. |
+| [OH_Predicates](capi-rdb-oh-predicates.md) \*predicates | Represents a pointer to an [OH_Predicates](capi-rdb-oh-predicates.md) instance. |
+| const char \*field | Indicates the column name in the database table. |
+| [OH_VObject](capi-rdb-oh-vobject.md) \*valueObject | Represents a pointer to an [OH_VObject](capi-rdb-oh-vobject.md) instance. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [OH_Predicates](capi-rdb-oh-predicates.md) * | Returns the self. |
+| [OH_Predicates](capi-rdb-oh-predicates.md) \* | Returns the self. |
 
 **Reference**:
 
@@ -788,13 +788,13 @@ Function pointer. Initialize OH_Predicates object.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Predicates](capi-rdb-oh-predicates.md) *predicates | Represents a pointer to an [OH_Predicates](capi-rdb-oh-predicates.md) instance. |
+| [OH_Predicates](capi-rdb-oh-predicates.md) \*predicates | Represents a pointer to an [OH_Predicates](capi-rdb-oh-predicates.md) instance. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [OH_Predicates](capi-rdb-oh-predicates.md) * | Returns the self. |
+| [OH_Predicates](capi-rdb-oh-predicates.md) \* | Returns the self. |
 
 **Reference**:
 
@@ -819,7 +819,7 @@ Destroy the [OH_Predicates](capi-rdb-oh-predicates.md) object and reclaim the me
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Predicates](capi-rdb-oh-predicates.md) *predicates | Represents a pointer to an [OH_Predicates](capi-rdb-oh-predicates.md) instance. |
+| [OH_Predicates](capi-rdb-oh-predicates.md) \*predicates | Represents a pointer to an [OH_Predicates](capi-rdb-oh-predicates.md) instance. |
 
 **Returns**:
 

@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| void* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
+| void\* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
 | VkVideoEncodeAV1CapabilityFlagsKHR flags | <!--Device-VkVideoEncodeAV1CapabilityFlagsKHR flags--><!--Device-VkVideoEncodeAV1CapabilityFlagsKHR flags-End--> |
 | StdVideoAV1Level maxLevel | <!--Device-StdVideoAV1Level maxLevel--><!--Device-StdVideoAV1Level maxLevel-End--> |
 | [VkExtent2D](capi--vkextent2d.md) codedPictureAlignment | <!--Device-VkExtent2D codedPictureAlignment--><!--Device-VkExtent2D codedPictureAlignment-End--> |

@@ -49,99 +49,99 @@ Defines the APIs, data structs, and enums for accessing the UDMF. If the paramet
 
 | Name | typedef keyword | Description |
 | -- | -- | -- |
-| [typedef void (\*OH_Udmf_DataProgressListener)(OH_Udmf_ProgressInfo* progressInfo, OH_UdmfData* data)](#oh_udmf_dataprogresslistener) | OH_Udmf_DataProgressListener | Defines the callback used to return progress information and data. When using it, check whether a null pointer is returned. Data is returned only when the progress reaches 100%. |
-| [typedef OH_UdmfData* (\*OH_Udmf_DataLoadHandler)(OH_UdmfDataLoadInfo* acceptableInfo)](#oh_udmf_dataloadhandler) | OH_Udmf_DataLoadHandler | Indicates the callback function for loading data. |
-| [OH_UdmfData* OH_UdmfData_Create()](#oh_udmfdata_create) | - | Creates an [OH_UdmfData](capi-udmf-oh-udmfdata.md) pointer and its instance. When the pointer is no longer needed, use OH_UdmfData_Destroy to destroy the instance; otherwise, memory leaks may occur. |
-| [void OH_UdmfData_Destroy(OH_UdmfData* pThis)](#oh_udmfdata_destroy) | - | Destroy a pointer that points to the [OH_UdmfData](capi-udmf-oh-udmfdata.md) instance. |
-| [int OH_UdmfData_AddRecord(OH_UdmfData* pThis, OH_UdmfRecord* record)](#oh_udmfdata_addrecord) | - | Add one {OH_UdmfRecord} record to the [OH_UdmfData](capi-udmf-oh-udmfdata.md) data. |
-| [bool OH_UdmfData_HasType(OH_UdmfData* pThis, const char* type)](#oh_udmfdata_hastype) | - | Check whether the type exists in the [OH_UdmfData](capi-udmf-oh-udmfdata.md) data. |
-| [char** OH_UdmfData_GetTypes(OH_UdmfData* pThis, unsigned int* count)](#oh_udmfdata_gettypes) | - | Get all types in the [OH_UdmfData](capi-udmf-oh-udmfdata.md) data. |
-| [OH_UdmfRecord** OH_UdmfData_GetRecords(OH_UdmfData* pThis, unsigned int* count)](#oh_udmfdata_getrecords) | - | Get all records in the [OH_UdmfData](capi-udmf-oh-udmfdata.md) data. |
-| [typedef void (\*UdmfData_Finalize)(void* context)](#udmfdata_finalize) | UdmfData_Finalize | Defines the callback function used free the context. |
-| [OH_UdmfRecordProvider* OH_UdmfRecordProvider_Create()](#oh_udmfrecordprovider_create) | - | Creates an [OH_UdmfRecordProvider](capi-udmf-oh-udmfrecordprovider.md) instance. |
-| [int OH_UdmfRecordProvider_Destroy(OH_UdmfRecordProvider* provider)](#oh_udmfrecordprovider_destroy) | - | Destroy an [OH_UdmfRecordProvider](capi-udmf-oh-udmfrecordprovider.md) instance. |
-| [typedef void* (\*OH_UdmfRecordProvider_GetData)(void* context, const char* type)](#oh_udmfrecordprovider_getdata) | OH_UdmfRecordProvider_GetData | Defines a callback function used to obtain data by type. |
-| [int OH_UdmfRecordProvider_SetData(OH_UdmfRecordProvider* provider, void* context, const OH_UdmfRecordProvider_GetData callback, const UdmfData_Finalize finalize)](#oh_udmfrecordprovider_setdata) | - | Sets a callback function to obtain data. |
-| [OH_UdmfRecord* OH_UdmfRecord_Create()](#oh_udmfrecord_create) | - | Creates a pointer to the instance of the [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md), it's relate with UDS data. |
-| [void OH_UdmfRecord_Destroy(OH_UdmfRecord* pThis)](#oh_udmfrecord_destroy) | - | Destroy a pointer that points to an instance of [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md). |
-| [int OH_UdmfRecord_AddGeneralEntry(OH_UdmfRecord* pThis, const char* typeId, unsigned char* entry, unsigned int count)](#oh_udmfrecord_addgeneralentry) | - | Adds user-defined general data to a unified data record [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md). This API cannot be used for defined UDS types (such as PlainText, Link, and Pixelmap). |
-| [int OH_UdmfRecord_AddPlainText(OH_UdmfRecord* pThis, OH_UdsPlainText* plainText)](#oh_udmfrecord_addplaintext) | - | Add one {OH_UdsPlainText} data to the [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md) record. |
-| [int OH_UdmfRecord_AddHyperlink(OH_UdmfRecord* pThis, OH_UdsHyperlink* hyperlink)](#oh_udmfrecord_addhyperlink) | - | Add one {OH_UdsHyperlink} data to the [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md) record. |
-| [int OH_UdmfRecord_AddHtml(OH_UdmfRecord* pThis, OH_UdsHtml* html)](#oh_udmfrecord_addhtml) | - | Add one {OH_UdsHtml} data to the [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md) record. |
-| [int OH_UdmfRecord_AddAppItem(OH_UdmfRecord* pThis, OH_UdsAppItem* appItem)](#oh_udmfrecord_addappitem) | - | Add one {OH_UdsAppItem} data to the [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md) record. |
-| [int OH_UdmfRecord_AddFileUri(OH_UdmfRecord* pThis, OH_UdsFileUri* fileUri)](#oh_udmfrecord_addfileuri) | - | Add one {OH_UdsFileUri} data to the [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md) record. |
-| [int OH_UdmfRecord_AddPixelMap(OH_UdmfRecord* pThis, OH_UdsPixelMap* pixelMap)](#oh_udmfrecord_addpixelmap) | - | Add one {OH_UdsPixelMap} data to the [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md) record. |
-| [int OH_UdmfRecord_AddArrayBuffer(OH_UdmfRecord* record, const char* type, OH_UdsArrayBuffer* buffer)](#oh_udmfrecord_addarraybuffer) | - | Add one [OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md) data to the [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md) record. |
-| [int OH_UdmfRecord_AddContentForm(OH_UdmfRecord* pThis, OH_UdsContentForm* contentForm)](#oh_udmfrecord_addcontentform) | - | Add one [OH_UdsContentForm](capi-udmf-oh-udscontentform.md) data to the [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md) record. |
-| [char** OH_UdmfRecord_GetTypes(OH_UdmfRecord* pThis, unsigned int* count)](#oh_udmfrecord_gettypes) | - | Get all types in the [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md) record. |
-| [int OH_UdmfRecord_GetGeneralEntry(OH_UdmfRecord* pThis, const char* typeId, unsigned char** entry, unsigned int* count)](#oh_udmfrecord_getgeneralentry) | - | Get one entry data from the [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md) record. |
-| [int OH_UdmfRecord_GetPlainText(OH_UdmfRecord* pThis, OH_UdsPlainText* plainText)](#oh_udmfrecord_getplaintext) | - | Get one {OH_UdsPlainText} data from the [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md) record. |
-| [int OH_UdmfRecord_GetHyperlink(OH_UdmfRecord* pThis, OH_UdsHyperlink* hyperlink)](#oh_udmfrecord_gethyperlink) | - | Get one {OH_UdsHyperlink} data from the [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md) record. |
-| [int OH_UdmfRecord_GetHtml(OH_UdmfRecord* pThis, OH_UdsHtml* html)](#oh_udmfrecord_gethtml) | - | Get one {OH_UdsHtml} data from the [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md) record. |
-| [int OH_UdmfRecord_GetAppItem(OH_UdmfRecord* pThis, OH_UdsAppItem* appItem)](#oh_udmfrecord_getappitem) | - | Get one {OH_UdsAppItem} data from the [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md) record. |
-| [int OH_UdmfRecord_GetFileUri(OH_UdmfRecord* pThis, OH_UdsFileUri* fileUri)](#oh_udmfrecord_getfileuri) | - | Get one {OH_UdsFileUri} data from the [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md) record. |
-| [int OH_UdmfRecord_GetPixelMap(OH_UdmfRecord* pThis, OH_UdsPixelMap* pixelMap)](#oh_udmfrecord_getpixelmap) | - | Get one {OH_UdsPixelMap} data from the [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md) record. |
-| [int OH_UdmfRecord_SetProvider(OH_UdmfRecord* pThis, const char* const* types, unsigned int count, OH_UdmfRecordProvider* provider)](#oh_udmfrecord_setprovider) | - | Set the data provider of the types. |
-| [int OH_UdmfRecord_GetArrayBuffer(OH_UdmfRecord* record, const char* type, OH_UdsArrayBuffer* buffer)](#oh_udmfrecord_getarraybuffer) | - | Get one [OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md) data from the [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md) record. |
-| [int OH_UdmfRecord_GetContentForm(OH_UdmfRecord* pThis, OH_UdsContentForm* contentForm)](#oh_udmfrecord_getcontentform) | - | Get one [OH_UdsContentForm](capi-udmf-oh-udscontentform.md) data from the [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md) record. |
-| [int OH_UdmfData_GetPrimaryPlainText(OH_UdmfData* data, OH_UdsPlainText* plainText)](#oh_udmfdata_getprimaryplaintext) | - | Get primary [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md) data from the [OH_UdmfData](capi-udmf-oh-udmfdata.md). |
-| [int OH_UdmfData_GetPrimaryHtml(OH_UdmfData* data, OH_UdsHtml* html)](#oh_udmfdata_getprimaryhtml) | - | Get one [OH_UdsHtml](capi-udmf-oh-udshtml.md) data from the [OH_UdmfData](capi-udmf-oh-udmfdata.md). |
-| [int OH_UdmfData_GetRecordCount(OH_UdmfData* data)](#oh_udmfdata_getrecordcount) | - | Get the count of [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md) in the [OH_UdmfData](capi-udmf-oh-udmfdata.md). |
-| [OH_UdmfRecord* OH_UdmfData_GetRecord(OH_UdmfData* data, unsigned int index)](#oh_udmfdata_getrecord) | - | Get the record of the specified index from the [OH_UdmfData](capi-udmf-oh-udmfdata.md). |
-| [bool OH_UdmfData_IsLocal(OH_UdmfData* data)](#oh_udmfdata_islocal) | - | Checks whether the UDMF data is from a local device. |
-| [OH_UdmfProperty* OH_UdmfProperty_Create(OH_UdmfData* unifiedData)](#oh_udmfproperty_create) | - | Creates a pointer to the instance of the [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md) from a [OH_UdmfData](capi-udmf-oh-udmfdata.md) data. |
-| [void OH_UdmfProperty_Destroy(OH_UdmfProperty* pThis)](#oh_udmfproperty_destroy) | - | Destroy a pointer that points to the [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md) instance. |
-| [const char* OH_UdmfProperty_GetTag(OH_UdmfProperty* pThis)](#oh_udmfproperty_gettag) | - | Get tag value from the [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md). |
-| [int64_t OH_UdmfProperty_GetTimestamp(OH_UdmfProperty* pThis)](#oh_udmfproperty_gettimestamp) | - | Get timestamp value from the [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md). |
-| [Udmf_ShareOption OH_UdmfProperty_GetShareOption(OH_UdmfProperty* pThis)](#oh_udmfproperty_getshareoption) | - | Get share option value from the [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md). |
-| [int OH_UdmfProperty_GetExtrasIntParam(OH_UdmfProperty* pThis, const char* key, int defaultValue)](#oh_udmfproperty_getextrasintparam) | - | Get integer value by key from the [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md). |
-| [const char* OH_UdmfProperty_GetExtrasStringParam(OH_UdmfProperty* pThis, const char* key)](#oh_udmfproperty_getextrasstringparam) | - | Get tag value from the [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md). |
-| [int OH_UdmfProperty_SetTag(OH_UdmfProperty* pThis, const char* tag)](#oh_udmfproperty_settag) | - | Set tag value to [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md) . |
-| [int OH_UdmfProperty_SetShareOption(OH_UdmfProperty* pThis, Udmf_ShareOption option)](#oh_udmfproperty_setshareoption) | - | Set Udmf_ShareOption value to [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md). |
-| [int OH_UdmfProperty_SetExtrasIntParam(OH_UdmfProperty* pThis, const char* key, int param)](#oh_udmfproperty_setextrasintparam) | - | Set extras param to [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md). |
-| [int OH_UdmfProperty_SetExtrasStringParam(OH_UdmfProperty* pThis, const char* key, const char* param)](#oh_udmfproperty_setextrasstringparam) | - | Set extras param to [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md). |
-| [int OH_UdmfProperty_SetAuthPermission(OH_UdmfProperty* pThis, uint32_t authPolicy)](#oh_udmfproperty_setauthpermission) | - | Set auth permission to the [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md). |
-| [OH_UdmfOptions* OH_UdmfOptions_Create()](#oh_udmfoptions_create) | - | Creates a pointer to the instance of the [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md). |
-| [void OH_UdmfOptions_Destroy(OH_UdmfOptions* pThis)](#oh_udmfoptions_destroy) | - | Destroy the heap memory pointed to by the pointer of [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md). Note that this function cannot be called repeatedly for the same pointer. |
-| [const char* OH_UdmfOptions_GetKey(OH_UdmfOptions* pThis)](#oh_udmfoptions_getkey) | - | Get key from the [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md). |
-| [int OH_UdmfOptions_SetKey(OH_UdmfOptions* pThis, const char* key)](#oh_udmfoptions_setkey) | - | Set the key to the [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md). |
-| [Udmf_Intention OH_UdmfOptions_GetIntention(OH_UdmfOptions* pThis)](#oh_udmfoptions_getintention) | - | Get intention from the [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md). |
-| [int OH_UdmfOptions_SetIntention(OH_UdmfOptions* pThis, Udmf_Intention intention)](#oh_udmfoptions_setintention) | - | Set intention value to [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md). |
-| [int OH_UdmfOptions_Reset(OH_UdmfOptions* pThis)](#oh_udmfoptions_reset) | - | Reset [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md) to default. |
-| [Udmf_Visibility OH_UdmfOptions_GetVisibility(OH_UdmfOptions* pThis)](#oh_udmfoptions_getvisibility) | - | Get visibility from the [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md). |
-| [int OH_UdmfOptions_SetVisibility(OH_UdmfOptions* pThis, Udmf_Visibility visibility)](#oh_udmfoptions_setvisibility) | - | Set visibility value to [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md). |
-| [OH_UDMF_Summary *OH_UDMF_CreateSummary(void)](#oh_udmf_createsummary) | - | Creates an [OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md) instance. |
-| [void OH_UDMF_DestroySummary(OH_UDMF_Summary *summary)](#oh_udmf_destroysummary) | - | Destroy the heap memory pointed to by the pointer of [OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md). Note that this function cannot be called repeatedly for the same pointer. |
-| [int OH_UDMF_GetSummaryOverviewTypes(const OH_UDMF_Summary *summary, const char *const **types, int64_t *count)](#oh_udmf_getsummaryoverviewtypes) | - | Gets all data types in the overview of an [OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md) instance.<br> The returned array and strings are owned by summary. The caller must not modify or free them. They remain valid until summary is destroyed by [OH_UDMF_DestroySummary](capi-udmf-h.md#oh_udmf_destroysummary). Each returned data type is a non-empty NUL-terminated UTF-8 string. The order of the returned data types is unspecified. If the overview is empty, *types is nullptr and *count is 0. |
-| [int OH_UDMF_GetSummaryOverviewSize(const OH_UDMF_Summary *summary, const char *type, int64_t *dataSize)](#oh_udmf_getsummaryoverviewsize) | - | Gets the data size associated with a data type in the overview of an [OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md) instance. |
-| [int OH_UDMF_GetSummaryFilenameExtensions(const OH_UDMF_Summary *summary, const char *const **filenameExtensions, int64_t *count)](#oh_udmf_getsummaryfilenameextensions) | - | Gets all file name extensions in an [OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md) instance.<br> Each returned extension includes the leading period and uses lowercase ASCII letters, and is a non-empty NUL-terminated string. The returned array and strings are owned by summary. The caller must not modify or free them. They remain valid until summary is destroyed by [OH_UDMF_DestroySummary](capi-udmf-h.md#oh_udmf_destroysummary) or until the summary is populated again successfully. If no valid file name extension is available, *filenameExtensions is nullptr and *count is 0. |
-| [int OH_Udmf_GetUnifiedData(const char* key, Udmf_Intention intention, OH_UdmfData* unifiedData)](#oh_udmf_getunifieddata) | - | Get [OH_UdmfData](capi-udmf-oh-udmfdata.md) data from udmf database. |
-| [int OH_Udmf_GetUnifiedDataByOptions(OH_UdmfOptions* options, OH_UdmfData** dataArray, unsigned int* dataSize)](#oh_udmf_getunifieddatabyoptions) | - | Get [OH_UdmfData](capi-udmf-oh-udmfdata.md) data array from udmf database by intention. |
-| [int OH_Udmf_SetUnifiedData(Udmf_Intention intention, OH_UdmfData* unifiedData, char* key, unsigned int keyLen)](#oh_udmf_setunifieddata) | - | Set [OH_UdmfData](capi-udmf-oh-udmfdata.md) data to database. |
-| [int OH_Udmf_SetUnifiedDataByOptions(OH_UdmfOptions* options, OH_UdmfData* unifiedData, char* key, unsigned int keyLen)](#oh_udmf_setunifieddatabyoptions) | - | Set [OH_UdmfData](capi-udmf-oh-udmfdata.md) data to database with options. |
-| [int OH_Udmf_UpdateUnifiedData(OH_UdmfOptions* options, OH_UdmfData* unifiedData)](#oh_udmf_updateunifieddata) | - | Update [OH_UdmfData](capi-udmf-oh-udmfdata.md) data to database with options. |
-| [int OH_Udmf_DeleteUnifiedData(OH_UdmfOptions* options, OH_UdmfData** dataArray, unsigned int* dataSize)](#oh_udmf_deleteunifieddata) | - | Delete [OH_UdmfData](capi-udmf-oh-udmfdata.md) data of database with options. |
-| [OH_UdmfData* OH_UDMF_GetDataElementAt(OH_UdmfData** dataArray, unsigned int index)](#oh_udmf_getdataelementat) | - | Gets the pointer to the element at the specified index from the input array. |
-| [void OH_Udmf_DestroyDataArray(OH_UdmfData** dataArray, unsigned int dataSize)](#oh_udmf_destroydataarray) | - | Destroy data array memory. |
-| [int OH_UdmfProgressInfo_GetProgress(OH_Udmf_ProgressInfo* progressInfo)](#oh_udmfprogressinfo_getprogress) | - | Gets the progress from the {@OH_Udmf_ProgressInfo}. |
-| [int OH_UdmfProgressInfo_GetStatus(OH_Udmf_ProgressInfo* progressInfo)](#oh_udmfprogressinfo_getstatus) | - | Gets the status from the {@OH_Udmf_ProgressInfo}. |
-| [OH_UdmfGetDataParams* OH_UdmfGetDataParams_Create()](#oh_udmfgetdataparams_create) | - | Creates a pointer to the instance of the [OH_UdmfGetDataParams](capi-udmf-oh-udmfgetdataparams.md). |
-| [void OH_UdmfGetDataParams_Destroy(OH_UdmfGetDataParams* pThis)](#oh_udmfgetdataparams_destroy) | - | Destroy a pointer that points to an instance of [OH_UdmfGetDataParams](capi-udmf-oh-udmfgetdataparams.md). |
-| [void OH_UdmfGetDataParams_SetDestUri(OH_UdmfGetDataParams* params, const char* destUri)](#oh_udmfgetdataparams_setdesturi) | - | Sets the destination path in an asynchronous request parameter {@OH_UdmfGetDataParams}.If the destination path is set, file-type data is copied to the specified path, and the file-type data obtained in the callback is replaced with the URI of the destination path. If the destination path is not set, no file copy is performed, and the file-type data obtained in the callback is the URI of the source path. If the application involves complex file processing policies or needs to copy files to multiple paths, it is recommended not to set this parameter and let the application handle the file copy. |
-| [void OH_UdmfGetDataParams_SetFileConflictOptions(OH_UdmfGetDataParams* params, const Udmf_FileConflictOptions options)](#oh_udmfgetdataparams_setfileconflictoptions) | - | Sets the file conflict options to the {@OH_UdmfGetDataParams}. |
-| [void OH_UdmfGetDataParams_SetProgressIndicator(OH_UdmfGetDataParams* params, const Udmf_ProgressIndicator progressIndicator)](#oh_udmfgetdataparams_setprogressindicator) | - | Sets the progress indicator to the {@OH_UdmfGetDataParams}. |
-| [void OH_UdmfGetDataParams_SetDataProgressListener(OH_UdmfGetDataParams* params, const OH_Udmf_DataProgressListener dataProgressListener)](#oh_udmfgetdataparams_setdataprogresslistener) | - | Sets the progress indicator to the {@OH_UdmfGetDataParams}. |
-| [void OH_UdmfGetDataParams_SetAcceptableInfo(OH_UdmfGetDataParams* params, OH_UdmfDataLoadInfo* acceptableInfo)](#oh_udmfgetdataparams_setacceptableinfo) | - | Sets the acceptable info to the {@OH_UdmfGetDataParams}. |
-| [OH_UdmfDataLoadParams* OH_UdmfDataLoadParams_Create()](#oh_udmfdataloadparams_create) | - | Creates a pointer to the instance of the [OH_UdmfDataLoadParams](capi-udmf-oh-udmfdataloadparams.md). |
-| [void OH_UdmfDataLoadParams_Destroy(OH_UdmfDataLoadParams* pThis)](#oh_udmfdataloadparams_destroy) | - | Destroy a pointer that points to an instance of [OH_UdmfDataLoadParams](capi-udmf-oh-udmfdataloadparams.md). |
-| [void OH_UdmfDataLoadParams_SetLoadHandler(OH_UdmfDataLoadParams* params, const OH_Udmf_DataLoadHandler dataLoadHandler)](#oh_udmfdataloadparams_setloadhandler) | - | Sets the data load handler to the {@OH_UdmfDataLoadParams}. |
-| [void OH_UdmfDataLoadParams_SetDataLoadInfo(OH_UdmfDataLoadParams* params, OH_UdmfDataLoadInfo* dataLoadInfo)](#oh_udmfdataloadparams_setdataloadinfo) | - | Sets the data load info to the {@OH_UdmfDataLoadParams}. |
-| [OH_UdmfDataLoadInfo* OH_UdmfDataLoadInfo_Create()](#oh_udmfdataloadinfo_create) | - | Creates a pointer to the instance of the [OH_UdmfDataLoadInfo](capi-udmf-oh-udmfdataloadinfo.md). |
-| [void OH_UdmfDataLoadInfo_Destroy(OH_UdmfDataLoadInfo* dataLoadInfo)](#oh_udmfdataloadinfo_destroy) | - | Destroy the heap memory pointed to by the pointer of [OH_UdmfDataLoadInfo](capi-udmf-oh-udmfdataloadinfo.md). Note that this function cannot be called repeatedly for the same pointer. |
-| [char** OH_UdmfDataLoadInfo_GetTypes(OH_UdmfDataLoadInfo* dataLoadInfo, unsigned int* count)](#oh_udmfdataloadinfo_gettypes) | - | Gets the types from the {@OH_UdmfDataLoadInfo}. |
-| [void OH_UdmfDataLoadInfo_SetType(OH_UdmfDataLoadInfo* dataLoadInfo, const char* type)](#oh_udmfdataloadinfo_settype) | - | Sets the data type in a data load information {@OH_UdmfDataLoadInfo}. |
-| [int OH_UdmfDataLoadInfo_GetRecordCount(OH_UdmfDataLoadInfo* dataLoadInfo)](#oh_udmfdataloadinfo_getrecordcount) | - | Gets the record count from the {@OH_UdmfDataLoadInfo}. |
-| [void OH_UdmfDataLoadInfo_SetRecordCount(OH_UdmfDataLoadInfo* dataLoadInfo, unsigned int recordCount)](#oh_udmfdataloadinfo_setrecordcount) | - | Sets the record count to the {@OH_UdmfDataLoadInfo}. |
+| [typedef void (\*OH_Udmf_DataProgressListener)(OH_Udmf_ProgressInfo\* progressInfo, OH_UdmfData\* data)](#oh_udmf_dataprogresslistener) | OH_Udmf_DataProgressListener | Defines the callback used to return progress information and data. When using it, check whether a null pointer is returned. Data is returned only when the progress reaches 100%. |
+| [typedef OH_UdmfData\* (\*OH_Udmf_DataLoadHandler)(OH_UdmfDataLoadInfo\* acceptableInfo)](#oh_udmf_dataloadhandler) | OH_Udmf_DataLoadHandler | Indicates the callback function for loading data. |
+| [OH_UdmfData\* OH_UdmfData_Create()](#oh_udmfdata_create) | - | Creates an [OH_UdmfData](capi-udmf-oh-udmfdata.md) pointer and its instance. When the pointer is no longer needed, use OH_UdmfData_Destroy to destroy the instance; otherwise, memory leaks may occur. |
+| [void OH_UdmfData_Destroy(OH_UdmfData\* pThis)](#oh_udmfdata_destroy) | - | Destroy a pointer that points to the [OH_UdmfData](capi-udmf-oh-udmfdata.md) instance. |
+| [int OH_UdmfData_AddRecord(OH_UdmfData\* pThis, OH_UdmfRecord\* record)](#oh_udmfdata_addrecord) | - | Add one {OH_UdmfRecord} record to the [OH_UdmfData](capi-udmf-oh-udmfdata.md) data. |
+| [bool OH_UdmfData_HasType(OH_UdmfData\* pThis, const char\* type)](#oh_udmfdata_hastype) | - | Check whether the type exists in the [OH_UdmfData](capi-udmf-oh-udmfdata.md) data. |
+| [char\*\* OH_UdmfData_GetTypes(OH_UdmfData\* pThis, unsigned int\* count)](#oh_udmfdata_gettypes) | - | Get all types in the [OH_UdmfData](capi-udmf-oh-udmfdata.md) data. |
+| [OH_UdmfRecord\*\* OH_UdmfData_GetRecords(OH_UdmfData\* pThis, unsigned int\* count)](#oh_udmfdata_getrecords) | - | Get all records in the [OH_UdmfData](capi-udmf-oh-udmfdata.md) data. |
+| [typedef void (\*UdmfData_Finalize)(void\* context)](#udmfdata_finalize) | UdmfData_Finalize | Defines the callback function used free the context. |
+| [OH_UdmfRecordProvider\* OH_UdmfRecordProvider_Create()](#oh_udmfrecordprovider_create) | - | Creates an [OH_UdmfRecordProvider](capi-udmf-oh-udmfrecordprovider.md) instance. |
+| [int OH_UdmfRecordProvider_Destroy(OH_UdmfRecordProvider\* provider)](#oh_udmfrecordprovider_destroy) | - | Destroy an [OH_UdmfRecordProvider](capi-udmf-oh-udmfrecordprovider.md) instance. |
+| [typedef void\* (\*OH_UdmfRecordProvider_GetData)(void\* context, const char\* type)](#oh_udmfrecordprovider_getdata) | OH_UdmfRecordProvider_GetData | Defines a callback function used to obtain data by type. |
+| [int OH_UdmfRecordProvider_SetData(OH_UdmfRecordProvider\* provider, void\* context, const OH_UdmfRecordProvider_GetData callback, const UdmfData_Finalize finalize)](#oh_udmfrecordprovider_setdata) | - | Sets a callback function to obtain data. |
+| [OH_UdmfRecord\* OH_UdmfRecord_Create()](#oh_udmfrecord_create) | - | Creates a pointer to the instance of the [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md), it's relate with UDS data. |
+| [void OH_UdmfRecord_Destroy(OH_UdmfRecord\* pThis)](#oh_udmfrecord_destroy) | - | Destroy a pointer that points to an instance of [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md). |
+| [int OH_UdmfRecord_AddGeneralEntry(OH_UdmfRecord\* pThis, const char\* typeId, unsigned char\* entry, unsigned int count)](#oh_udmfrecord_addgeneralentry) | - | Adds user-defined general data to a unified data record [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md). This API cannot be used for defined UDS types (such as PlainText, Link, and Pixelmap). |
+| [int OH_UdmfRecord_AddPlainText(OH_UdmfRecord\* pThis, OH_UdsPlainText\* plainText)](#oh_udmfrecord_addplaintext) | - | Add one {OH_UdsPlainText} data to the [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md) record. |
+| [int OH_UdmfRecord_AddHyperlink(OH_UdmfRecord\* pThis, OH_UdsHyperlink\* hyperlink)](#oh_udmfrecord_addhyperlink) | - | Add one {OH_UdsHyperlink} data to the [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md) record. |
+| [int OH_UdmfRecord_AddHtml(OH_UdmfRecord\* pThis, OH_UdsHtml\* html)](#oh_udmfrecord_addhtml) | - | Add one {OH_UdsHtml} data to the [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md) record. |
+| [int OH_UdmfRecord_AddAppItem(OH_UdmfRecord\* pThis, OH_UdsAppItem\* appItem)](#oh_udmfrecord_addappitem) | - | Add one {OH_UdsAppItem} data to the [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md) record. |
+| [int OH_UdmfRecord_AddFileUri(OH_UdmfRecord\* pThis, OH_UdsFileUri\* fileUri)](#oh_udmfrecord_addfileuri) | - | Add one {OH_UdsFileUri} data to the [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md) record. |
+| [int OH_UdmfRecord_AddPixelMap(OH_UdmfRecord\* pThis, OH_UdsPixelMap\* pixelMap)](#oh_udmfrecord_addpixelmap) | - | Add one {OH_UdsPixelMap} data to the [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md) record. |
+| [int OH_UdmfRecord_AddArrayBuffer(OH_UdmfRecord\* record, const char\* type, OH_UdsArrayBuffer\* buffer)](#oh_udmfrecord_addarraybuffer) | - | Add one [OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md) data to the [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md) record. |
+| [int OH_UdmfRecord_AddContentForm(OH_UdmfRecord\* pThis, OH_UdsContentForm\* contentForm)](#oh_udmfrecord_addcontentform) | - | Add one [OH_UdsContentForm](capi-udmf-oh-udscontentform.md) data to the [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md) record. |
+| [char\*\* OH_UdmfRecord_GetTypes(OH_UdmfRecord\* pThis, unsigned int\* count)](#oh_udmfrecord_gettypes) | - | Get all types in the [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md) record. |
+| [int OH_UdmfRecord_GetGeneralEntry(OH_UdmfRecord\* pThis, const char\* typeId, unsigned char\*\* entry, unsigned int\* count)](#oh_udmfrecord_getgeneralentry) | - | Get one entry data from the [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md) record. |
+| [int OH_UdmfRecord_GetPlainText(OH_UdmfRecord\* pThis, OH_UdsPlainText\* plainText)](#oh_udmfrecord_getplaintext) | - | Get one {OH_UdsPlainText} data from the [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md) record. |
+| [int OH_UdmfRecord_GetHyperlink(OH_UdmfRecord\* pThis, OH_UdsHyperlink\* hyperlink)](#oh_udmfrecord_gethyperlink) | - | Get one {OH_UdsHyperlink} data from the [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md) record. |
+| [int OH_UdmfRecord_GetHtml(OH_UdmfRecord\* pThis, OH_UdsHtml\* html)](#oh_udmfrecord_gethtml) | - | Get one {OH_UdsHtml} data from the [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md) record. |
+| [int OH_UdmfRecord_GetAppItem(OH_UdmfRecord\* pThis, OH_UdsAppItem\* appItem)](#oh_udmfrecord_getappitem) | - | Get one {OH_UdsAppItem} data from the [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md) record. |
+| [int OH_UdmfRecord_GetFileUri(OH_UdmfRecord\* pThis, OH_UdsFileUri\* fileUri)](#oh_udmfrecord_getfileuri) | - | Get one {OH_UdsFileUri} data from the [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md) record. |
+| [int OH_UdmfRecord_GetPixelMap(OH_UdmfRecord\* pThis, OH_UdsPixelMap\* pixelMap)](#oh_udmfrecord_getpixelmap) | - | Get one {OH_UdsPixelMap} data from the [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md) record. |
+| [int OH_UdmfRecord_SetProvider(OH_UdmfRecord\* pThis, const char\* const\* types, unsigned int count, OH_UdmfRecordProvider\* provider)](#oh_udmfrecord_setprovider) | - | Set the data provider of the types. |
+| [int OH_UdmfRecord_GetArrayBuffer(OH_UdmfRecord\* record, const char\* type, OH_UdsArrayBuffer\* buffer)](#oh_udmfrecord_getarraybuffer) | - | Get one [OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md) data from the [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md) record. |
+| [int OH_UdmfRecord_GetContentForm(OH_UdmfRecord\* pThis, OH_UdsContentForm\* contentForm)](#oh_udmfrecord_getcontentform) | - | Get one [OH_UdsContentForm](capi-udmf-oh-udscontentform.md) data from the [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md) record. |
+| [int OH_UdmfData_GetPrimaryPlainText(OH_UdmfData\* data, OH_UdsPlainText\* plainText)](#oh_udmfdata_getprimaryplaintext) | - | Get primary [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md) data from the [OH_UdmfData](capi-udmf-oh-udmfdata.md). |
+| [int OH_UdmfData_GetPrimaryHtml(OH_UdmfData\* data, OH_UdsHtml\* html)](#oh_udmfdata_getprimaryhtml) | - | Get one [OH_UdsHtml](capi-udmf-oh-udshtml.md) data from the [OH_UdmfData](capi-udmf-oh-udmfdata.md). |
+| [int OH_UdmfData_GetRecordCount(OH_UdmfData\* data)](#oh_udmfdata_getrecordcount) | - | Get the count of [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md) in the [OH_UdmfData](capi-udmf-oh-udmfdata.md). |
+| [OH_UdmfRecord\* OH_UdmfData_GetRecord(OH_UdmfData\* data, unsigned int index)](#oh_udmfdata_getrecord) | - | Get the record of the specified index from the [OH_UdmfData](capi-udmf-oh-udmfdata.md). |
+| [bool OH_UdmfData_IsLocal(OH_UdmfData\* data)](#oh_udmfdata_islocal) | - | Checks whether the UDMF data is from a local device. |
+| [OH_UdmfProperty\* OH_UdmfProperty_Create(OH_UdmfData\* unifiedData)](#oh_udmfproperty_create) | - | Creates a pointer to the instance of the [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md) from a [OH_UdmfData](capi-udmf-oh-udmfdata.md) data. |
+| [void OH_UdmfProperty_Destroy(OH_UdmfProperty\* pThis)](#oh_udmfproperty_destroy) | - | Destroy a pointer that points to the [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md) instance. |
+| [const char\* OH_UdmfProperty_GetTag(OH_UdmfProperty\* pThis)](#oh_udmfproperty_gettag) | - | Get tag value from the [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md). |
+| [int64_t OH_UdmfProperty_GetTimestamp(OH_UdmfProperty\* pThis)](#oh_udmfproperty_gettimestamp) | - | Get timestamp value from the [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md). |
+| [Udmf_ShareOption OH_UdmfProperty_GetShareOption(OH_UdmfProperty\* pThis)](#oh_udmfproperty_getshareoption) | - | Get share option value from the [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md). |
+| [int OH_UdmfProperty_GetExtrasIntParam(OH_UdmfProperty\* pThis, const char\* key, int defaultValue)](#oh_udmfproperty_getextrasintparam) | - | Get integer value by key from the [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md). |
+| [const char\* OH_UdmfProperty_GetExtrasStringParam(OH_UdmfProperty\* pThis, const char\* key)](#oh_udmfproperty_getextrasstringparam) | - | Get tag value from the [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md). |
+| [int OH_UdmfProperty_SetTag(OH_UdmfProperty\* pThis, const char\* tag)](#oh_udmfproperty_settag) | - | Set tag value to [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md) . |
+| [int OH_UdmfProperty_SetShareOption(OH_UdmfProperty\* pThis, Udmf_ShareOption option)](#oh_udmfproperty_setshareoption) | - | Set Udmf_ShareOption value to [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md). |
+| [int OH_UdmfProperty_SetExtrasIntParam(OH_UdmfProperty\* pThis, const char\* key, int param)](#oh_udmfproperty_setextrasintparam) | - | Set extras param to [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md). |
+| [int OH_UdmfProperty_SetExtrasStringParam(OH_UdmfProperty\* pThis, const char\* key, const char\* param)](#oh_udmfproperty_setextrasstringparam) | - | Set extras param to [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md). |
+| [int OH_UdmfProperty_SetAuthPermission(OH_UdmfProperty\* pThis, uint32_t authPolicy)](#oh_udmfproperty_setauthpermission) | - | Set auth permission to the [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md). |
+| [OH_UdmfOptions\* OH_UdmfOptions_Create()](#oh_udmfoptions_create) | - | Creates a pointer to the instance of the [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md). |
+| [void OH_UdmfOptions_Destroy(OH_UdmfOptions\* pThis)](#oh_udmfoptions_destroy) | - | Destroy the heap memory pointed to by the pointer of [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md). Note that this function cannot be called repeatedly for the same pointer. |
+| [const char\* OH_UdmfOptions_GetKey(OH_UdmfOptions\* pThis)](#oh_udmfoptions_getkey) | - | Get key from the [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md). |
+| [int OH_UdmfOptions_SetKey(OH_UdmfOptions\* pThis, const char\* key)](#oh_udmfoptions_setkey) | - | Set the key to the [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md). |
+| [Udmf_Intention OH_UdmfOptions_GetIntention(OH_UdmfOptions\* pThis)](#oh_udmfoptions_getintention) | - | Get intention from the [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md). |
+| [int OH_UdmfOptions_SetIntention(OH_UdmfOptions\* pThis, Udmf_Intention intention)](#oh_udmfoptions_setintention) | - | Set intention value to [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md). |
+| [int OH_UdmfOptions_Reset(OH_UdmfOptions\* pThis)](#oh_udmfoptions_reset) | - | Reset [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md) to default. |
+| [Udmf_Visibility OH_UdmfOptions_GetVisibility(OH_UdmfOptions\* pThis)](#oh_udmfoptions_getvisibility) | - | Get visibility from the [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md). |
+| [int OH_UdmfOptions_SetVisibility(OH_UdmfOptions\* pThis, Udmf_Visibility visibility)](#oh_udmfoptions_setvisibility) | - | Set visibility value to [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md). |
+| [OH_UDMF_Summary \*OH_UDMF_CreateSummary(void)](#oh_udmf_createsummary) | - | Creates an [OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md) instance. |
+| [void OH_UDMF_DestroySummary(OH_UDMF_Summary \*summary)](#oh_udmf_destroysummary) | - | Destroy the heap memory pointed to by the pointer of [OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md). Note that this function cannot be called repeatedly for the same pointer. |
+| [int OH_UDMF_GetSummaryOverviewTypes(const OH_UDMF_Summary \*summary, const char \*const \*\*types, int64_t \*count)](#oh_udmf_getsummaryoverviewtypes) | - | Gets all data types in the overview of an [OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md) instance.<br> The returned array and strings are owned by summary. The caller must not modify or free them. They remain valid until summary is destroyed by [OH_UDMF_DestroySummary](capi-udmf-h.md#oh_udmf_destroysummary). Each returned data type is a non-empty NUL-terminated UTF-8 string. The order of the returned data types is unspecified. If the overview is empty, *types is nullptr and *count is 0. |
+| [int OH_UDMF_GetSummaryOverviewSize(const OH_UDMF_Summary \*summary, const char \*type, int64_t \*dataSize)](#oh_udmf_getsummaryoverviewsize) | - | Gets the data size associated with a data type in the overview of an [OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md) instance. |
+| [int OH_UDMF_GetSummaryFilenameExtensions(const OH_UDMF_Summary \*summary, const char \*const \*\*filenameExtensions, int64_t \*count)](#oh_udmf_getsummaryfilenameextensions) | - | Gets all file name extensions in an [OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md) instance.<br> Each returned extension includes the leading period and uses lowercase ASCII letters, and is a non-empty NUL-terminated string. The returned array and strings are owned by summary. The caller must not modify or free them. They remain valid until summary is destroyed by [OH_UDMF_DestroySummary](capi-udmf-h.md#oh_udmf_destroysummary) or until the summary is populated again successfully. If no valid file name extension is available, *filenameExtensions is nullptr and *count is 0. |
+| [int OH_Udmf_GetUnifiedData(const char\* key, Udmf_Intention intention, OH_UdmfData\* unifiedData)](#oh_udmf_getunifieddata) | - | Get [OH_UdmfData](capi-udmf-oh-udmfdata.md) data from udmf database. |
+| [int OH_Udmf_GetUnifiedDataByOptions(OH_UdmfOptions\* options, OH_UdmfData\*\* dataArray, unsigned int\* dataSize)](#oh_udmf_getunifieddatabyoptions) | - | Get [OH_UdmfData](capi-udmf-oh-udmfdata.md) data array from udmf database by intention. |
+| [int OH_Udmf_SetUnifiedData(Udmf_Intention intention, OH_UdmfData\* unifiedData, char\* key, unsigned int keyLen)](#oh_udmf_setunifieddata) | - | Set [OH_UdmfData](capi-udmf-oh-udmfdata.md) data to database. |
+| [int OH_Udmf_SetUnifiedDataByOptions(OH_UdmfOptions\* options, OH_UdmfData\* unifiedData, char\* key, unsigned int keyLen)](#oh_udmf_setunifieddatabyoptions) | - | Set [OH_UdmfData](capi-udmf-oh-udmfdata.md) data to database with options. |
+| [int OH_Udmf_UpdateUnifiedData(OH_UdmfOptions\* options, OH_UdmfData\* unifiedData)](#oh_udmf_updateunifieddata) | - | Update [OH_UdmfData](capi-udmf-oh-udmfdata.md) data to database with options. |
+| [int OH_Udmf_DeleteUnifiedData(OH_UdmfOptions\* options, OH_UdmfData\*\* dataArray, unsigned int\* dataSize)](#oh_udmf_deleteunifieddata) | - | Delete [OH_UdmfData](capi-udmf-oh-udmfdata.md) data of database with options. |
+| [OH_UdmfData\* OH_UDMF_GetDataElementAt(OH_UdmfData\*\* dataArray, unsigned int index)](#oh_udmf_getdataelementat) | - | Gets the pointer to the element at the specified index from the input array. |
+| [void OH_Udmf_DestroyDataArray(OH_UdmfData\*\* dataArray, unsigned int dataSize)](#oh_udmf_destroydataarray) | - | Destroy data array memory. |
+| [int OH_UdmfProgressInfo_GetProgress(OH_Udmf_ProgressInfo\* progressInfo)](#oh_udmfprogressinfo_getprogress) | - | Gets the progress from the {@OH_Udmf_ProgressInfo}. |
+| [int OH_UdmfProgressInfo_GetStatus(OH_Udmf_ProgressInfo\* progressInfo)](#oh_udmfprogressinfo_getstatus) | - | Gets the status from the {@OH_Udmf_ProgressInfo}. |
+| [OH_UdmfGetDataParams\* OH_UdmfGetDataParams_Create()](#oh_udmfgetdataparams_create) | - | Creates a pointer to the instance of the [OH_UdmfGetDataParams](capi-udmf-oh-udmfgetdataparams.md). |
+| [void OH_UdmfGetDataParams_Destroy(OH_UdmfGetDataParams\* pThis)](#oh_udmfgetdataparams_destroy) | - | Destroy a pointer that points to an instance of [OH_UdmfGetDataParams](capi-udmf-oh-udmfgetdataparams.md). |
+| [void OH_UdmfGetDataParams_SetDestUri(OH_UdmfGetDataParams\* params, const char\* destUri)](#oh_udmfgetdataparams_setdesturi) | - | Sets the destination path in an asynchronous request parameter {@OH_UdmfGetDataParams}.If the destination path is set, file-type data is copied to the specified path, and the file-type data obtained in the callback is replaced with the URI of the destination path. If the destination path is not set, no file copy is performed, and the file-type data obtained in the callback is the URI of the source path. If the application involves complex file processing policies or needs to copy files to multiple paths, it is recommended not to set this parameter and let the application handle the file copy. |
+| [void OH_UdmfGetDataParams_SetFileConflictOptions(OH_UdmfGetDataParams\* params, const Udmf_FileConflictOptions options)](#oh_udmfgetdataparams_setfileconflictoptions) | - | Sets the file conflict options to the {@OH_UdmfGetDataParams}. |
+| [void OH_UdmfGetDataParams_SetProgressIndicator(OH_UdmfGetDataParams\* params, const Udmf_ProgressIndicator progressIndicator)](#oh_udmfgetdataparams_setprogressindicator) | - | Sets the progress indicator to the {@OH_UdmfGetDataParams}. |
+| [void OH_UdmfGetDataParams_SetDataProgressListener(OH_UdmfGetDataParams\* params, const OH_Udmf_DataProgressListener dataProgressListener)](#oh_udmfgetdataparams_setdataprogresslistener) | - | Sets the progress indicator to the {@OH_UdmfGetDataParams}. |
+| [void OH_UdmfGetDataParams_SetAcceptableInfo(OH_UdmfGetDataParams\* params, OH_UdmfDataLoadInfo\* acceptableInfo)](#oh_udmfgetdataparams_setacceptableinfo) | - | Sets the acceptable info to the {@OH_UdmfGetDataParams}. |
+| [OH_UdmfDataLoadParams\* OH_UdmfDataLoadParams_Create()](#oh_udmfdataloadparams_create) | - | Creates a pointer to the instance of the [OH_UdmfDataLoadParams](capi-udmf-oh-udmfdataloadparams.md). |
+| [void OH_UdmfDataLoadParams_Destroy(OH_UdmfDataLoadParams\* pThis)](#oh_udmfdataloadparams_destroy) | - | Destroy a pointer that points to an instance of [OH_UdmfDataLoadParams](capi-udmf-oh-udmfdataloadparams.md). |
+| [void OH_UdmfDataLoadParams_SetLoadHandler(OH_UdmfDataLoadParams\* params, const OH_Udmf_DataLoadHandler dataLoadHandler)](#oh_udmfdataloadparams_setloadhandler) | - | Sets the data load handler to the {@OH_UdmfDataLoadParams}. |
+| [void OH_UdmfDataLoadParams_SetDataLoadInfo(OH_UdmfDataLoadParams\* params, OH_UdmfDataLoadInfo\* dataLoadInfo)](#oh_udmfdataloadparams_setdataloadinfo) | - | Sets the data load info to the {@OH_UdmfDataLoadParams}. |
+| [OH_UdmfDataLoadInfo\* OH_UdmfDataLoadInfo_Create()](#oh_udmfdataloadinfo_create) | - | Creates a pointer to the instance of the [OH_UdmfDataLoadInfo](capi-udmf-oh-udmfdataloadinfo.md). |
+| [void OH_UdmfDataLoadInfo_Destroy(OH_UdmfDataLoadInfo\* dataLoadInfo)](#oh_udmfdataloadinfo_destroy) | - | Destroy the heap memory pointed to by the pointer of [OH_UdmfDataLoadInfo](capi-udmf-oh-udmfdataloadinfo.md). Note that this function cannot be called repeatedly for the same pointer. |
+| [char\*\* OH_UdmfDataLoadInfo_GetTypes(OH_UdmfDataLoadInfo\* dataLoadInfo, unsigned int\* count)](#oh_udmfdataloadinfo_gettypes) | - | Gets the types from the {@OH_UdmfDataLoadInfo}. |
+| [void OH_UdmfDataLoadInfo_SetType(OH_UdmfDataLoadInfo\* dataLoadInfo, const char\* type)](#oh_udmfdataloadinfo_settype) | - | Sets the data type in a data load information {@OH_UdmfDataLoadInfo}. |
+| [int OH_UdmfDataLoadInfo_GetRecordCount(OH_UdmfDataLoadInfo\* dataLoadInfo)](#oh_udmfdataloadinfo_getrecordcount) | - | Gets the record count from the {@OH_UdmfDataLoadInfo}. |
+| [void OH_UdmfDataLoadInfo_SetRecordCount(OH_UdmfDataLoadInfo\* dataLoadInfo, unsigned int recordCount)](#oh_udmfdataloadinfo_setrecordcount) | - | Sets the record count to the {@OH_UdmfDataLoadInfo}. |
 
 ## Enum type description
 
@@ -278,8 +278,8 @@ Defines the callback used to return progress information and data. When using it
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Udmf_ProgressInfo](capi-udmf-oh-udmf-progressinfo.md)* progressInfo | The progress information notified to Application. |
-| [OH_UdmfData](capi-udmf-oh-udmfdata.md)* data | Represents the unified data. |
+| [OH_Udmf_ProgressInfo](capi-udmf-oh-udmf-progressinfo.md)\* progressInfo | The progress information notified to Application. |
+| [OH_UdmfData](capi-udmf-oh-udmfdata.md)\* data | Represents the unified data. |
 
 ### OH_Udmf_DataLoadHandler()
 
@@ -301,13 +301,13 @@ Indicates the callback function for loading data.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfDataLoadInfo](capi-udmf-oh-udmfdataloadinfo.md)* acceptableInfo | Indicates the type and number of data that can be accepted by the receiver. |
+| [OH_UdmfDataLoadInfo](capi-udmf-oh-udmfdataloadinfo.md)\* acceptableInfo | Indicates the type and number of data that can be accepted by the receiver. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [OH_UdmfData*](capi-udmf-oh-udmfdata.md) | Returns the data to be loaded. |
+| [OH_UdmfData\*](capi-udmf-oh-udmfdata.md) | Returns the data to be loaded. |
 
 ### OH_UdmfData_Create()
 
@@ -329,7 +329,7 @@ Creates an [OH_UdmfData](capi-udmf-oh-udmfdata.md) pointer and its instance. Whe
 
 | Type | Description |
 | -- | -- |
-| [OH_UdmfData*](capi-udmf-oh-udmfdata.md) | If the operation is successful, a pointer to the instance of the [OH_UdmfData](capi-udmf-oh-udmfdata.md) structure is returned. If the operation is failed, nullptr is returned. |
+| [OH_UdmfData\*](capi-udmf-oh-udmfdata.md) | If the operation is successful, a pointer to the instance of the [OH_UdmfData](capi-udmf-oh-udmfdata.md) structure is returned. If the operation is failed, nullptr is returned. |
 
 **Reference**:
 
@@ -356,7 +356,7 @@ Destroy a pointer that points to the [OH_UdmfData](capi-udmf-oh-udmfdata.md) ins
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfData](capi-udmf-oh-udmfdata.md)* pThis | Represents a pointer to an instance of [OH_UdmfData](capi-udmf-oh-udmfdata.md). |
+| [OH_UdmfData](capi-udmf-oh-udmfdata.md)\* pThis | Represents a pointer to an instance of [OH_UdmfData](capi-udmf-oh-udmfdata.md). |
 
 **Reference**:
 
@@ -383,8 +383,8 @@ Add one {OH_UdmfRecord} record to the [OH_UdmfData](capi-udmf-oh-udmfdata.md) da
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfData](capi-udmf-oh-udmfdata.md)* pThis | Represents a pointer to an instance of [OH_UdmfData](capi-udmf-oh-udmfdata.md). |
-| [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md)* record | Represents a pointer to an instance of [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md). |
+| [OH_UdmfData](capi-udmf-oh-udmfdata.md)\* pThis | Represents a pointer to an instance of [OH_UdmfData](capi-udmf-oh-udmfdata.md). |
+| [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md)\* record | Represents a pointer to an instance of [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md). |
 
 **Returns**:
 
@@ -417,8 +417,8 @@ Check whether the type exists in the [OH_UdmfData](capi-udmf-oh-udmfdata.md) dat
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfData](capi-udmf-oh-udmfdata.md)* pThis | Represents a pointer to an instance of [OH_UdmfData](capi-udmf-oh-udmfdata.md). |
-| const char* type | Represents a string pointer of the type. |
+| [OH_UdmfData](capi-udmf-oh-udmfdata.md)\* pThis | Represents a pointer to an instance of [OH_UdmfData](capi-udmf-oh-udmfdata.md). |
+| const char\* type | Represents a string pointer of the type. |
 
 **Returns**:
 
@@ -451,14 +451,14 @@ Get all types in the [OH_UdmfData](capi-udmf-oh-udmfdata.md) data.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfData](capi-udmf-oh-udmfdata.md)* pThis | Represents a pointer to an instance of [OH_UdmfData](capi-udmf-oh-udmfdata.md). |
-| unsigned int* count | Represents the types count that is a output param. |
+| [OH_UdmfData](capi-udmf-oh-udmfdata.md)\* pThis | Represents a pointer to an instance of [OH_UdmfData](capi-udmf-oh-udmfdata.md). |
+| unsigned int\* count | Represents the types count that is a output param. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| char** | Returns string array that in [OH_UdmfData](capi-udmf-oh-udmfdata.md) when input parameters valid, otherwise return nullptr. |
+| char\*\* | Returns string array that in [OH_UdmfData](capi-udmf-oh-udmfdata.md) when input parameters valid, otherwise return nullptr. |
 
 **Reference**:
 
@@ -485,14 +485,14 @@ Get all records in the [OH_UdmfData](capi-udmf-oh-udmfdata.md) data.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfData](capi-udmf-oh-udmfdata.md)* pThis | Represents a pointer to an instance of [OH_UdmfData](capi-udmf-oh-udmfdata.md). |
-| unsigned int* count | Represents the records count that is a output param. |
+| [OH_UdmfData](capi-udmf-oh-udmfdata.md)\* pThis | Represents a pointer to an instance of [OH_UdmfData](capi-udmf-oh-udmfdata.md). |
+| unsigned int\* count | Represents the records count that is a output param. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [OH_UdmfRecord**](capi-udmf-oh-udmfrecord.md) | Returns [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md) pointer array when input parameters valid, otherwise return nullptr. |
+| [OH_UdmfRecord\*\*](capi-udmf-oh-udmfrecord.md) | Returns [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md) pointer array when input parameters valid, otherwise return nullptr. |
 
 **Reference**:
 
@@ -519,7 +519,7 @@ Defines the callback function used free the context.
 
 | Parameter | Description |
 | -- | -- |
-| void* context | Pointer to the context which is to be free. |
+| void\* context | Pointer to the context which is to be free. |
 
 ### OH_UdmfRecordProvider_Create()
 
@@ -541,7 +541,7 @@ Creates an [OH_UdmfRecordProvider](capi-udmf-oh-udmfrecordprovider.md) instance.
 
 | Type | Description |
 | -- | -- |
-| [OH_UdmfRecordProvider*](capi-udmf-oh-udmfrecordprovider.md) | Returns the pointer to the [OH_UdmfRecordProvider](capi-udmf-oh-udmfrecordprovider.md) instance created if the operation is successful. Returns nullptr if the memory is not enough. |
+| [OH_UdmfRecordProvider\*](capi-udmf-oh-udmfrecordprovider.md) | Returns the pointer to the [OH_UdmfRecordProvider](capi-udmf-oh-udmfrecordprovider.md) instance created if the operation is successful. Returns nullptr if the memory is not enough. |
 
 **Reference**:
 
@@ -568,7 +568,7 @@ Destroy an [OH_UdmfRecordProvider](capi-udmf-oh-udmfrecordprovider.md) instance.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfRecordProvider](capi-udmf-oh-udmfrecordprovider.md)* provider | Pointer to the [OH_UdmfRecordProvider](capi-udmf-oh-udmfrecordprovider.md) instance to destroy. |
+| [OH_UdmfRecordProvider](capi-udmf-oh-udmfrecordprovider.md)\* provider | Pointer to the [OH_UdmfRecordProvider](capi-udmf-oh-udmfrecordprovider.md) instance to destroy. |
 
 **Returns**:
 
@@ -601,14 +601,14 @@ Defines a callback function used to obtain data by type.
 
 | Parameter | Description |
 | -- | -- |
-| void* context | Pointer to the context set by [OH_UdmfRecordProvider_SetData](capi-udmf-h.md#oh_udmfrecordprovider_setdata). |
-| const char* type | Pointer to the type of data to obtain. For details, see [udmf_meta.h](capi-udmf-meta-h.md). |
+| void\* context | Pointer to the context set by [OH_UdmfRecordProvider_SetData](capi-udmf-h.md#oh_udmfrecordprovider_setdata). |
+| const char\* type | Pointer to the type of data to obtain. For details, see [udmf_meta.h](capi-udmf-meta-h.md). |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| void* | Returns the data content. |
+| void\* | Returns the data content. |
 
 ### OH_UdmfRecordProvider_SetData()
 
@@ -630,8 +630,8 @@ Sets a callback function to obtain data.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfRecordProvider](capi-udmf-oh-udmfrecordprovider.md)* provider | Pointer to the [OH_UdmfRecordProvider](capi-udmf-oh-udmfrecordprovider.md) instance. |
-| void* context | Pointer to the context set, which is the first parameter in OH_UdmfRecordProvider_GetData. |
+| [OH_UdmfRecordProvider](capi-udmf-oh-udmfrecordprovider.md)\* provider | Pointer to the [OH_UdmfRecordProvider](capi-udmf-oh-udmfrecordprovider.md) instance. |
+| void\* context | Pointer to the context set, which is the first parameter in OH_UdmfRecordProvider_GetData. |
 | [const OH_UdmfRecordProvider_GetData](capi-udmf-h.md#oh_udmfrecordprovider_getdata) callback | Callback to set. For details, see [OH_UdmfRecordProvider_GetData](capi-udmf-h.md#oh_udmfrecordprovider_getdata). |
 | [const UdmfData_Finalize](capi-udmf-h.md#udmfdata_finalize) finalize | Optional callback that can free context when destroy provider. For details, see [UdmfData_Finalize](capi-udmf-h.md#udmfdata_finalize). |
 
@@ -666,7 +666,7 @@ Creates a pointer to the instance of the [OH_UdmfRecord](capi-udmf-oh-udmfrecord
 
 | Type | Description |
 | -- | -- |
-| [OH_UdmfRecord*](capi-udmf-oh-udmfrecord.md) | If the operation is successful, a pointer to the instance of the [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md) structure is returned. If the operation is failed, nullptr is returned. |
+| [OH_UdmfRecord\*](capi-udmf-oh-udmfrecord.md) | If the operation is successful, a pointer to the instance of the [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md) structure is returned. If the operation is failed, nullptr is returned. |
 
 **Reference**:
 
@@ -693,7 +693,7 @@ Destroy a pointer that points to an instance of [OH_UdmfRecord](capi-udmf-oh-udm
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md)* pThis | Represents a pointer to an instance of [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md). |
+| [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md)\* pThis | Represents a pointer to an instance of [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md). |
 
 **Reference**:
 
@@ -720,9 +720,9 @@ Adds user-defined general data to a unified data record [OH_UdmfRecord](capi-udm
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md)* pThis | Represents a pointer to an instance of [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md). |
-| const char* typeId | Represents record type, reference udmf_meta.h. |
-| unsigned char* entry | Represents custom data. |
+| [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md)\* pThis | Represents a pointer to an instance of [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md). |
+| const char\* typeId | Represents record type, reference udmf_meta.h. |
+| unsigned char\* entry | Represents custom data. |
 | unsigned int count | Represents the size of data param. |
 
 **Returns**:
@@ -756,8 +756,8 @@ Add one {OH_UdsPlainText} data to the [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md)* pThis | Represents a pointer to an instance of [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md). |
-| [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)* plainText | Represents a pointer to an instance of [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md). |
+| [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md)\* pThis | Represents a pointer to an instance of [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md). |
+| [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)\* plainText | Represents a pointer to an instance of [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md). |
 
 **Returns**:
 
@@ -790,8 +790,8 @@ Add one {OH_UdsHyperlink} data to the [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md)* pThis | Represents a pointer to an instance of [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md). |
-| [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)* hyperlink | Represents a pointer to an instance of [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md). |
+| [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md)\* pThis | Represents a pointer to an instance of [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md). |
+| [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)\* hyperlink | Represents a pointer to an instance of [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md). |
 
 **Returns**:
 
@@ -824,8 +824,8 @@ Add one {OH_UdsHtml} data to the [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md) rec
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md)* pThis | Represents a pointer to an instance of [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md). |
-| [OH_UdsHtml](capi-udmf-oh-udshtml.md)* html | Represents a pointer to an instance of [OH_UdsHtml](capi-udmf-oh-udshtml.md). |
+| [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md)\* pThis | Represents a pointer to an instance of [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md). |
+| [OH_UdsHtml](capi-udmf-oh-udshtml.md)\* html | Represents a pointer to an instance of [OH_UdsHtml](capi-udmf-oh-udshtml.md). |
 
 **Returns**:
 
@@ -858,8 +858,8 @@ Add one {OH_UdsAppItem} data to the [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md) 
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md)* pThis | Represents a pointer to an instance of [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md). |
-| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)* appItem | Represents a pointer to an instance of [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
+| [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md)\* pThis | Represents a pointer to an instance of [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md). |
+| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)\* appItem | Represents a pointer to an instance of [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
 
 **Returns**:
 
@@ -892,8 +892,8 @@ Add one {OH_UdsFileUri} data to the [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md) 
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md)* pThis | Represents a pointer to an instance of [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md). |
-| [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)* fileUri | Represents a pointer to an instance of [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md). |
+| [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md)\* pThis | Represents a pointer to an instance of [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md). |
+| [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)\* fileUri | Represents a pointer to an instance of [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md). |
 
 **Returns**:
 
@@ -926,8 +926,8 @@ Add one {OH_UdsPixelMap} data to the [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md)
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md)* pThis | Represents a pointer to an instance of [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md). |
-| [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md)* pixelMap | Represents a pointer to an instance of [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md). |
+| [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md)\* pThis | Represents a pointer to an instance of [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md). |
+| [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md)\* pixelMap | Represents a pointer to an instance of [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md). |
 
 **Returns**:
 
@@ -960,9 +960,9 @@ Add one [OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md) data to the [OH_Udmf
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md)* record | Represents a pointer to an instance of [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md). |
-| const char* type | Represents record type, reference udmf_meta.h. |
-| [OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md)* buffer | Represents a pointer to an instance of [OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md). |
+| [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md)\* record | Represents a pointer to an instance of [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md). |
+| const char\* type | Represents record type, reference udmf_meta.h. |
+| [OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md)\* buffer | Represents a pointer to an instance of [OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md). |
 
 **Returns**:
 
@@ -995,8 +995,8 @@ Add one [OH_UdsContentForm](capi-udmf-oh-udscontentform.md) data to the [OH_Udmf
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md)* pThis | Represents a pointer to an instance of [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md). |
-| [OH_UdsContentForm](capi-udmf-oh-udscontentform.md)* contentForm | Represents a pointer to an instance of [OH_UdsContentForm](capi-udmf-oh-udscontentform.md). |
+| [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md)\* pThis | Represents a pointer to an instance of [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md). |
+| [OH_UdsContentForm](capi-udmf-oh-udscontentform.md)\* contentForm | Represents a pointer to an instance of [OH_UdsContentForm](capi-udmf-oh-udscontentform.md). |
 
 **Returns**:
 
@@ -1029,14 +1029,14 @@ Get all types in the [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md) record.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md)* pThis | Represents a pointer to an instance of [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md). |
-| unsigned int* count | Represents the types count that is a output param. |
+| [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md)\* pThis | Represents a pointer to an instance of [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md). |
+| unsigned int\* count | Represents the types count that is a output param. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| char** | Returns string array that in [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md) when input parameters valid, otherwise return nullptr. |
+| char\*\* | Returns string array that in [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md) when input parameters valid, otherwise return nullptr. |
 
 **Reference**:
 
@@ -1063,10 +1063,10 @@ Get one entry data from the [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md) record.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md)* pThis | Represents a pointer to an instance of [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md). |
-| const char* typeId | Represents record type, reference udmf_meta.h. |
-| unsigned char** entry | Represents a pointer to entry data that is a output param. |
-| unsigned int* count | Represents the entry data length that is a output param. |
+| [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md)\* pThis | Represents a pointer to an instance of [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md). |
+| const char\* typeId | Represents record type, reference udmf_meta.h. |
+| unsigned char\*\* entry | Represents a pointer to entry data that is a output param. |
+| unsigned int\* count | Represents the entry data length that is a output param. |
 
 **Returns**:
 
@@ -1099,8 +1099,8 @@ Get one {OH_UdsPlainText} data from the [OH_UdmfRecord](capi-udmf-oh-udmfrecord.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md)* pThis | Represents a pointer to an instance of [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md). |
-| [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)* plainText | Represents a pointer to an instance of [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md). |
+| [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md)\* pThis | Represents a pointer to an instance of [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md). |
+| [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)\* plainText | Represents a pointer to an instance of [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md). |
 
 **Returns**:
 
@@ -1133,8 +1133,8 @@ Get one {OH_UdsHyperlink} data from the [OH_UdmfRecord](capi-udmf-oh-udmfrecord.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md)* pThis | Represents a pointer to an instance of [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md). |
-| [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)* hyperlink | Represents a pointer to an instance of [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md). |
+| [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md)\* pThis | Represents a pointer to an instance of [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md). |
+| [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)\* hyperlink | Represents a pointer to an instance of [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md). |
 
 **Returns**:
 
@@ -1167,8 +1167,8 @@ Get one {OH_UdsHtml} data from the [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md) r
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md)* pThis | Represents a pointer to an instance of [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md). |
-| [OH_UdsHtml](capi-udmf-oh-udshtml.md)* html | Represents a pointer to an instance of [OH_UdsHtml](capi-udmf-oh-udshtml.md). |
+| [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md)\* pThis | Represents a pointer to an instance of [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md). |
+| [OH_UdsHtml](capi-udmf-oh-udshtml.md)\* html | Represents a pointer to an instance of [OH_UdsHtml](capi-udmf-oh-udshtml.md). |
 
 **Returns**:
 
@@ -1201,8 +1201,8 @@ Get one {OH_UdsAppItem} data from the [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md)* pThis | Represents a pointer to an instance of [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md). |
-| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)* appItem | Represents a pointer to an instance of [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
+| [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md)\* pThis | Represents a pointer to an instance of [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md). |
+| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)\* appItem | Represents a pointer to an instance of [OH_UdsAppItem](capi-udmf-oh-udsappitem.md). |
 
 **Returns**:
 
@@ -1235,8 +1235,8 @@ Get one {OH_UdsFileUri} data from the [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md)* pThis | Represents a pointer to an instance of [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md). |
-| [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)* fileUri | Represents a pointer to an instance of [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md). |
+| [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md)\* pThis | Represents a pointer to an instance of [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md). |
+| [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)\* fileUri | Represents a pointer to an instance of [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md). |
 
 **Returns**:
 
@@ -1269,8 +1269,8 @@ Get one {OH_UdsPixelMap} data from the [OH_UdmfRecord](capi-udmf-oh-udmfrecord.m
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md)* pThis | Represents a pointer to an instance of [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md). |
-| [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md)* pixelMap | Represents a pointer to an instance of [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md). |
+| [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md)\* pThis | Represents a pointer to an instance of [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md). |
+| [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md)\* pixelMap | Represents a pointer to an instance of [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md). |
 
 **Returns**:
 
@@ -1303,10 +1303,10 @@ Set the data provider of the types.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md)* pThis | Represents a pointer to an instance of [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md). |
-| const char* const* types | Represents a pointer to a group of data types; |
+| [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md)\* pThis | Represents a pointer to an instance of [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md). |
+| const char\* const\* types | Represents a pointer to a group of data types; |
 | unsigned int count | Represents the number of data types; |
-| [OH_UdmfRecordProvider](capi-udmf-oh-udmfrecordprovider.md)* provider | Represents a pointer an instance of [OH_UdmfRecordProvider](capi-udmf-oh-udmfrecordprovider.md). |
+| [OH_UdmfRecordProvider](capi-udmf-oh-udmfrecordprovider.md)\* provider | Represents a pointer an instance of [OH_UdmfRecordProvider](capi-udmf-oh-udmfrecordprovider.md). |
 
 **Returns**:
 
@@ -1339,9 +1339,9 @@ Get one [OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md) data from the [OH_Ud
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md)* record | Represents a pointer to an instance of [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md). |
-| const char* type | Represents record type, reference udmf_meta.h. |
-| [OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md)* buffer | Represents a pointer to an instance of [OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md). |
+| [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md)\* record | Represents a pointer to an instance of [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md). |
+| const char\* type | Represents record type, reference udmf_meta.h. |
+| [OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md)\* buffer | Represents a pointer to an instance of [OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md). |
 
 **Returns**:
 
@@ -1374,8 +1374,8 @@ Get one [OH_UdsContentForm](capi-udmf-oh-udscontentform.md) data from the [OH_Ud
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md)* pThis | Represents a pointer to an instance of [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md). |
-| [OH_UdsContentForm](capi-udmf-oh-udscontentform.md)* contentForm | Represents a pointer to an instance of [OH_UdsContentForm](capi-udmf-oh-udscontentform.md). |
+| [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md)\* pThis | Represents a pointer to an instance of [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md). |
+| [OH_UdsContentForm](capi-udmf-oh-udscontentform.md)\* contentForm | Represents a pointer to an instance of [OH_UdsContentForm](capi-udmf-oh-udscontentform.md). |
 
 **Returns**:
 
@@ -1408,8 +1408,8 @@ Get primary [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md) data from the [OH_Ud
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfData](capi-udmf-oh-udmfdata.md)* data | Represents a pointer to an instance of [OH_UdmfData](capi-udmf-oh-udmfdata.md). |
-| [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)* plainText | Represents a pointer to an instance of [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md). |
+| [OH_UdmfData](capi-udmf-oh-udmfdata.md)\* data | Represents a pointer to an instance of [OH_UdmfData](capi-udmf-oh-udmfdata.md). |
+| [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)\* plainText | Represents a pointer to an instance of [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md). |
 
 **Returns**:
 
@@ -1442,8 +1442,8 @@ Get one [OH_UdsHtml](capi-udmf-oh-udshtml.md) data from the [OH_UdmfData](capi-u
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfData](capi-udmf-oh-udmfdata.md)* data | Represents a pointer to an instance of [OH_UdmfData](capi-udmf-oh-udmfdata.md). |
-| [OH_UdsHtml](capi-udmf-oh-udshtml.md)* html | Represents a pointer to an instance of [OH_UdsHtml](capi-udmf-oh-udshtml.md). |
+| [OH_UdmfData](capi-udmf-oh-udmfdata.md)\* data | Represents a pointer to an instance of [OH_UdmfData](capi-udmf-oh-udmfdata.md). |
+| [OH_UdsHtml](capi-udmf-oh-udshtml.md)\* html | Represents a pointer to an instance of [OH_UdsHtml](capi-udmf-oh-udshtml.md). |
 
 **Returns**:
 
@@ -1476,7 +1476,7 @@ Get the count of [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md) in the [OH_UdmfData
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfData](capi-udmf-oh-udmfdata.md)* data | Represents a pointer to an instance of [OH_UdmfData](capi-udmf-oh-udmfdata.md). |
+| [OH_UdmfData](capi-udmf-oh-udmfdata.md)\* data | Represents a pointer to an instance of [OH_UdmfData](capi-udmf-oh-udmfdata.md). |
 
 **Returns**:
 
@@ -1509,14 +1509,14 @@ Get the record of the specified index from the [OH_UdmfData](capi-udmf-oh-udmfda
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfData](capi-udmf-oh-udmfdata.md)* data | Represents a pointer to an instance of [OH_UdmfData](capi-udmf-oh-udmfdata.md). |
+| [OH_UdmfData](capi-udmf-oh-udmfdata.md)\* data | Represents a pointer to an instance of [OH_UdmfData](capi-udmf-oh-udmfdata.md). |
 | unsigned int index | Represents the index of [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md) in the [OH_UdmfData](capi-udmf-oh-udmfdata.md). |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [OH_UdmfRecord*](capi-udmf-oh-udmfrecord.md) | Returns [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md) pointer when input parameters valid, otherwise return nullptr. |
+| [OH_UdmfRecord\*](capi-udmf-oh-udmfrecord.md) | Returns [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md) pointer when input parameters valid, otherwise return nullptr. |
 
 **Reference**:
 
@@ -1543,7 +1543,7 @@ Checks whether the UDMF data is from a local device.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfData](capi-udmf-oh-udmfdata.md)* data | Represents a pointer to an instance of [OH_UdmfData](capi-udmf-oh-udmfdata.md). |
+| [OH_UdmfData](capi-udmf-oh-udmfdata.md)\* data | Represents a pointer to an instance of [OH_UdmfData](capi-udmf-oh-udmfdata.md). |
 
 **Returns**:
 
@@ -1576,13 +1576,13 @@ Creates a pointer to the instance of the [OH_UdmfProperty](capi-udmf-oh-udmfprop
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfData](capi-udmf-oh-udmfdata.md)* unifiedData | Represents a pointer to an instance of [OH_UdmfData](capi-udmf-oh-udmfdata.md). |
+| [OH_UdmfData](capi-udmf-oh-udmfdata.md)\* unifiedData | Represents a pointer to an instance of [OH_UdmfData](capi-udmf-oh-udmfdata.md). |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [OH_UdmfProperty*](capi-udmf-oh-udmfproperty.md) | If the operation is successful, a pointer to the instance of the [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md) structure is returned. If the operation is failed, nullptr is returned. |
+| [OH_UdmfProperty\*](capi-udmf-oh-udmfproperty.md) | If the operation is successful, a pointer to the instance of the [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md) structure is returned. If the operation is failed, nullptr is returned. |
 
 **Reference**:
 
@@ -1609,7 +1609,7 @@ Destroy a pointer that points to the [OH_UdmfProperty](capi-udmf-oh-udmfproperty
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md)* pThis | Represents a pointer to an instance of [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md). |
+| [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md)\* pThis | Represents a pointer to an instance of [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md). |
 
 **Reference**:
 
@@ -1636,13 +1636,13 @@ Get tag value from the [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md)* pThis | Represents a pointer to an instance of [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md). |
+| [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md)\* pThis | Represents a pointer to an instance of [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md). |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| const char* | Returns a pointer of the tag value string when input parameters valid, otherwise return nullptr. |
+| const char\* | Returns a pointer of the tag value string when input parameters valid, otherwise return nullptr. |
 
 **Reference**:
 
@@ -1669,7 +1669,7 @@ Get timestamp value from the [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md)* pThis | Represents a pointer to an instance of [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md). |
+| [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md)\* pThis | Represents a pointer to an instance of [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md). |
 
 **Returns**:
 
@@ -1702,7 +1702,7 @@ Get share option value from the [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md)* pThis | Represents a pointer to an instance of [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md). |
+| [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md)\* pThis | Represents a pointer to an instance of [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md). |
 
 **Returns**:
 
@@ -1735,8 +1735,8 @@ Get integer value by key from the [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md)* pThis | Represents a pointer to an instance of [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md). |
-| const char* key | Represents key-value pair's key |
+| [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md)\* pThis | Represents a pointer to an instance of [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md). |
+| const char\* key | Represents key-value pair's key |
 | int defaultValue | Represents when get value failure. |
 
 **Returns**:
@@ -1770,14 +1770,14 @@ Get tag value from the [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md)* pThis | Represents a pointer to an instance of [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md). |
-| const char* key | Represents key-value pair's key. |
+| [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md)\* pThis | Represents a pointer to an instance of [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md). |
+| const char\* key | Represents key-value pair's key. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| const char* | Returns a pointer of the key value string when input parameters valid, otherwise return nullptr. |
+| const char\* | Returns a pointer of the key value string when input parameters valid, otherwise return nullptr. |
 
 **Reference**:
 
@@ -1804,8 +1804,8 @@ Set tag value to [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md) .
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md)* pThis | Represents a pointer to an instance of [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md). |
-| const char* tag | Represents new tag param. |
+| [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md)\* pThis | Represents a pointer to an instance of [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md). |
+| const char\* tag | Represents new tag param. |
 
 **Returns**:
 
@@ -1838,7 +1838,7 @@ Set Udmf_ShareOption value to [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md)* pThis | Represents a pointer to an instance of [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md). |
+| [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md)\* pThis | Represents a pointer to an instance of [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md). |
 | [Udmf_ShareOption](capi-udmf-h.md#udmf_shareoption) option | Represents new [Udmf_ShareOption](capi-udmf-h.md#udmf_shareoption) param. |
 
 **Returns**:
@@ -1872,8 +1872,8 @@ Set extras param to [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md)* pThis | Represents a pointer to an instance of [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md). |
-| const char* key | Represents extras param's key value. |
+| [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md)\* pThis | Represents a pointer to an instance of [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md). |
+| const char\* key | Represents extras param's key value. |
 | int param | Represents value of k-v pairs. |
 
 **Returns**:
@@ -1907,9 +1907,9 @@ Set extras param to [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md)* pThis | Represents a pointer to an instance of [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md). |
-| const char* key | Represents extras param's key value. |
-| const char* param | Represents value of k-v pairs. |
+| [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md)\* pThis | Represents a pointer to an instance of [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md). |
+| const char\* key | Represents extras param's key value. |
+| const char\* param | Represents value of k-v pairs. |
 
 **Returns**:
 
@@ -1942,7 +1942,7 @@ Set auth permission to the [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md)* pThis | Represents a pointer to an instance of [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md). |
+| [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md)\* pThis | Represents a pointer to an instance of [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md). |
 | uint32_t authPolicy | Represents auth permission. |
 
 **Returns**:
@@ -1976,7 +1976,7 @@ Creates a pointer to the instance of the [OH_UdmfOptions](capi-udmf-oh-udmfoptio
 
 | Type | Description |
 | -- | -- |
-| [OH_UdmfOptions*](capi-udmf-oh-udmfoptions.md) | If the operation is successful, a pointer to the instance of the [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md) structure is returned. If the operation is failed, nullptr is returned. |
+| [OH_UdmfOptions\*](capi-udmf-oh-udmfoptions.md) | If the operation is successful, a pointer to the instance of the [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md) structure is returned. If the operation is failed, nullptr is returned. |
 
 **Reference**:
 
@@ -2003,7 +2003,7 @@ Destroy the heap memory pointed to by the pointer of [OH_UdmfOptions](capi-udmf-
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md)* pThis | Represents a pointer to an instance of [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md). |
+| [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md)\* pThis | Represents a pointer to an instance of [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md). |
 
 **Reference**:
 
@@ -2030,13 +2030,13 @@ Get key from the [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md)* pThis | Represents a pointer to an instance of [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md). |
+| [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md)\* pThis | Represents a pointer to an instance of [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md). |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| const char* | Returns a pointer of the value string when input args normally, otherwise return nullptr. |
+| const char\* | Returns a pointer of the value string when input args normally, otherwise return nullptr. |
 
 **Reference**:
 
@@ -2063,8 +2063,8 @@ Set the key to the [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md)* pThis | Represents a pointer to an instance of [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md). |
-| const char* key | Represents a new string value of the key. |
+| [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md)\* pThis | Represents a pointer to an instance of [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md). |
+| const char\* key | Represents a new string value of the key. |
 
 **Returns**:
 
@@ -2097,7 +2097,7 @@ Get intention from the [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md)* pThis | Represents a pointer to an instance of [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md). |
+| [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md)\* pThis | Represents a pointer to an instance of [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md). |
 
 **Returns**:
 
@@ -2130,7 +2130,7 @@ Set intention value to [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md)* pThis | Represents a pointer to an instance of [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md). |
+| [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md)\* pThis | Represents a pointer to an instance of [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md). |
 | [Udmf_Intention](capi-udmf-h.md#udmf_intention) intention | Represents new [Udmf_Intention](capi-udmf-h.md#udmf_intention) param. |
 
 **Returns**:
@@ -2164,7 +2164,7 @@ Reset [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md) to default.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md)* pThis | Represents a pointer to an instance of [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md). |
+| [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md)\* pThis | Represents a pointer to an instance of [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md). |
 
 **Returns**:
 
@@ -2197,7 +2197,7 @@ Get visibility from the [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md)* pThis | Represents a pointer to an instance of [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md). |
+| [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md)\* pThis | Represents a pointer to an instance of [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md). |
 
 **Returns**:
 
@@ -2230,7 +2230,7 @@ Set visibility value to [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md)* pThis | Represents a pointer to an instance of [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md). |
+| [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md)\* pThis | Represents a pointer to an instance of [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md). |
 | [Udmf_Visibility](capi-udmf-h.md#udmf_visibility) visibility | Represents new [Udmf_Visibility](capi-udmf-h.md#udmf_visibility) param. |
 
 **Returns**:
@@ -2266,7 +2266,7 @@ Creates an [OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md) instance.
 
 | Type | Description |
 | -- | -- |
-| [OH_UDMF_Summary *](capi-udmf-oh-udmf-summary.md) | Returns a pointer to the [OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md) instance created if the operation is successful. The caller owns the returned instance and must release it by calling [OH_UDMF_DestroySummary](capi-udmf-h.md#oh_udmf_destroysummary) when it is no longer needed. <br>Returns nullptr if the memory is insufficient. |
+| [OH_UDMF_Summary \*](capi-udmf-oh-udmf-summary.md) | Returns a pointer to the [OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md) instance created if the operation is successful. The caller owns the returned instance and must release it by calling [OH_UDMF_DestroySummary](capi-udmf-h.md#oh_udmf_destroysummary) when it is no longer needed. <br>Returns nullptr if the memory is insufficient. |
 
 **Reference**:
 
@@ -2294,7 +2294,7 @@ Destroy the heap memory pointed to by the pointer of [OH_UDMF_Summary](capi-udmf
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md) *summary | [in] Represents a pointer to an instance of [OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md). This instance must be a valid instance created by [OH_UDMF_CreateSummary](capi-udmf-h.md#oh_udmf_createsummary). The pointer must not be NULL. |
+| [OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md) \*summary | [in] Represents a pointer to an instance of [OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md). This instance must be a valid instance created by [OH_UDMF_CreateSummary](capi-udmf-h.md#oh_udmf_createsummary). The pointer must not be NULL. |
 
 **Reference**:
 
@@ -2322,9 +2322,9 @@ Gets all data types in the overview of an [OH_UDMF_Summary](capi-udmf-oh-udmf-su
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md) *summary | [in] Represents a pointer to an [OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md) instance. The pointer must not be NULL. |
-| const char *const **types | [out] Represents the output array of data types. Each element is a non-empty NUL-terminated UTF-8 string. This parameter becomes invalid after the [OH_UDMF_DestroySummary](capi-udmf-h.md#oh_udmf_destroysummary) method is called. The pointer must not be NULL. If this function returns any value other than [UDMF_E_OK](capi-udmf-err-code-h.md#udmf_errcode), *types is unchanged. |
-| int64_t *count | [out] Represents the number of data types in the output array. The value is a non-negative integer within the range of int64_t and is 0 when the overview is empty. The pointer must not be NULL. If this function returns any value other than [UDMF_E_OK](capi-udmf-err-code-h.md#udmf_errcode), *count is unchanged. |
+| [const OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md) \*summary | [in] Represents a pointer to an [OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md) instance. The pointer must not be NULL. |
+| const char \*const \*\*types | [out] Represents the output array of data types. Each element is a non-empty NUL-terminated UTF-8 string. This parameter becomes invalid after the [OH_UDMF_DestroySummary](capi-udmf-h.md#oh_udmf_destroysummary) method is called. The pointer must not be NULL. If this function returns any value other than [UDMF_E_OK](capi-udmf-err-code-h.md#udmf_errcode), *types is unchanged. |
+| int64_t \*count | [out] Represents the number of data types in the output array. The value is a non-negative integer within the range of int64_t and is 0 when the overview is empty. The pointer must not be NULL. If this function returns any value other than [UDMF_E_OK](capi-udmf-err-code-h.md#udmf_errcode), *count is unchanged. |
 
 **Returns**:
 
@@ -2359,9 +2359,9 @@ Gets the data size associated with a data type in the overview of an [OH_UDMF_Su
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md) *summary | [in] Represents a pointer to an [OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md) instance. The pointer must not be NULL. |
-| const char *type | [in] Represents the data type used as the overview key. It is a NUL-terminated UTF-8 string and must not be empty. The pointer must not be NULL. |
-| int64_t *dataSize | [out] Represents the output data size in bytes. The value is valid only when this function returns [UDMF_E_OK](capi-udmf-err-code-h.md#udmf_errcode). If the data type is not found, *dataSize is set to -1. If this function returns [UDMF_E_INVALID_PARAM](capi-udmf-err-code-h.md#udmf_errcode), *dataSize is unchanged. The pointer must not be NULL. |
+| [const OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md) \*summary | [in] Represents a pointer to an [OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md) instance. The pointer must not be NULL. |
+| const char \*type | [in] Represents the data type used as the overview key. It is a NUL-terminated UTF-8 string and must not be empty. The pointer must not be NULL. |
+| int64_t \*dataSize | [out] Represents the output data size in bytes. The value is valid only when this function returns [UDMF_E_OK](capi-udmf-err-code-h.md#udmf_errcode). If the data type is not found, *dataSize is set to -1. If this function returns [UDMF_E_INVALID_PARAM](capi-udmf-err-code-h.md#udmf_errcode), *dataSize is unchanged. The pointer must not be NULL. |
 
 **Returns**:
 
@@ -2396,9 +2396,9 @@ Gets all file name extensions in an [OH_UDMF_Summary](capi-udmf-oh-udmf-summary.
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md) *summary | [in] Represents a pointer to an [OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md) instance. The pointer must not be NULL. |
-| const char *const **filenameExtensions | [out] Represents the output array of file name extensions. Each element is a non-empty NUL-terminated ASCII string. This parameter becomes invalid after the [OH_UDMF_DestroySummary](capi-udmf-h.md#oh_udmf_destroysummary) method is called. The pointer must not be NULL. If this function returns any value other than [UDMF_E_OK](capi-udmf-err-code-h.md#udmf_errcode), *filenameExtensions is unchanged. |
-| int64_t *count | [out] Represents the number of file name extensions in the output array. The value is a non-negative integer within the range of int64_t and is 0 when no file name extension is available. The pointer must not be NULL. If this function returns any value other than [UDMF_E_OK](capi-udmf-err-code-h.md#udmf_errcode), *count is unchanged. |
+| [const OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md) \*summary | [in] Represents a pointer to an [OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md) instance. The pointer must not be NULL. |
+| const char \*const \*\*filenameExtensions | [out] Represents the output array of file name extensions. Each element is a non-empty NUL-terminated ASCII string. This parameter becomes invalid after the [OH_UDMF_DestroySummary](capi-udmf-h.md#oh_udmf_destroysummary) method is called. The pointer must not be NULL. If this function returns any value other than [UDMF_E_OK](capi-udmf-err-code-h.md#udmf_errcode), *filenameExtensions is unchanged. |
+| int64_t \*count | [out] Represents the number of file name extensions in the output array. The value is a non-negative integer within the range of int64_t and is 0 when no file name extension is available. The pointer must not be NULL. If this function returns any value other than [UDMF_E_OK](capi-udmf-err-code-h.md#udmf_errcode), *count is unchanged. |
 
 **Returns**:
 
@@ -2432,9 +2432,9 @@ Get [OH_UdmfData](capi-udmf-oh-udmfdata.md) data from udmf database.
 
 | Parameter | Description |
 | -- | -- |
-| const char* key | Represents database store's key value. |
+| const char\* key | Represents database store's key value. |
 | [Udmf_Intention](capi-udmf-h.md#udmf_intention) intention | Represents data type [Udmf_Intention](capi-udmf-h.md#udmf_intention) |
-| [OH_UdmfData](capi-udmf-oh-udmfdata.md)* unifiedData | Represents output params of [OH_UdmfData](capi-udmf-oh-udmfdata.md); |
+| [OH_UdmfData](capi-udmf-oh-udmfdata.md)\* unifiedData | Represents output params of [OH_UdmfData](capi-udmf-oh-udmfdata.md); |
 
 **Returns**:
 
@@ -2467,9 +2467,9 @@ Get [OH_UdmfData](capi-udmf-oh-udmfdata.md) data array from udmf database by int
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md)* options | Represents a pointer to an instance of [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md). |
-| [OH_UdmfData](capi-udmf-oh-udmfdata.md)** dataArray | Represents output params of [OH_UdmfData](capi-udmf-oh-udmfdata.md). It should be accessed using [OH_UDMF_GetDataElementAt](capi-udmf-h.md#oh_udmf_getdataelementat) to retrieve elements by index. This pointer needs to be released using the [OH_Udmf_DestroyDataArray](capi-udmf-h.md#oh_udmf_destroydataarray) function. |
-| unsigned int* dataSize | Represents the data count of output params. |
+| [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md)\* options | Represents a pointer to an instance of [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md). |
+| [OH_UdmfData](capi-udmf-oh-udmfdata.md)\*\* dataArray | Represents output params of [OH_UdmfData](capi-udmf-oh-udmfdata.md). It should be accessed using [OH_UDMF_GetDataElementAt](capi-udmf-h.md#oh_udmf_getdataelementat) to retrieve elements by index. This pointer needs to be released using the [OH_Udmf_DestroyDataArray](capi-udmf-h.md#oh_udmf_destroydataarray) function. |
+| unsigned int\* dataSize | Represents the data count of output params. |
 
 **Returns**:
 
@@ -2503,8 +2503,8 @@ Set [OH_UdmfData](capi-udmf-oh-udmfdata.md) data to database.
 | Parameter | Description |
 | -- | -- |
 | [Udmf_Intention](capi-udmf-h.md#udmf_intention) intention | Represents data type [Udmf_Intention](capi-udmf-h.md#udmf_intention). |
-| [OH_UdmfData](capi-udmf-oh-udmfdata.md)* unifiedData | Represents a pointer to an instance of [OH_UdmfData](capi-udmf-oh-udmfdata.md). |
-| char* key | Represents return value after set data to database successfully, it's memory size not less than [UDMF_KEY_BUFFER_LEN](capi-udmf-h.md#macros). |
+| [OH_UdmfData](capi-udmf-oh-udmfdata.md)\* unifiedData | Represents a pointer to an instance of [OH_UdmfData](capi-udmf-oh-udmfdata.md). |
+| char\* key | Represents return value after set data to database successfully, it's memory size not less than [UDMF_KEY_BUFFER_LEN](capi-udmf-h.md#macros). |
 | unsigned int keyLen | Represents size of key param. |
 
 **Returns**:
@@ -2538,9 +2538,9 @@ Set [OH_UdmfData](capi-udmf-oh-udmfdata.md) data to database with options.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md)* options | Represents a pointer to an instance of [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md). |
-| [OH_UdmfData](capi-udmf-oh-udmfdata.md)* unifiedData | Represents a pointer to an instance of [OH_UdmfData](capi-udmf-oh-udmfdata.md). |
-| char* key | Represents return value after set data to database successfully, it's memory size not less than [UDMF_KEY_BUFFER_LEN](capi-udmf-h.md#macros). |
+| [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md)\* options | Represents a pointer to an instance of [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md). |
+| [OH_UdmfData](capi-udmf-oh-udmfdata.md)\* unifiedData | Represents a pointer to an instance of [OH_UdmfData](capi-udmf-oh-udmfdata.md). |
+| char\* key | Represents return value after set data to database successfully, it's memory size not less than [UDMF_KEY_BUFFER_LEN](capi-udmf-h.md#macros). |
 | unsigned int keyLen | Represents size of key param. |
 
 **Returns**:
@@ -2574,8 +2574,8 @@ Update [OH_UdmfData](capi-udmf-oh-udmfdata.md) data to database with options.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md)* options | Represents a pointer to an instance of [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md). |
-| [OH_UdmfData](capi-udmf-oh-udmfdata.md)* unifiedData | Represents a pointer to an instance of [OH_UdmfData](capi-udmf-oh-udmfdata.md). |
+| [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md)\* options | Represents a pointer to an instance of [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md). |
+| [OH_UdmfData](capi-udmf-oh-udmfdata.md)\* unifiedData | Represents a pointer to an instance of [OH_UdmfData](capi-udmf-oh-udmfdata.md). |
 
 **Returns**:
 
@@ -2608,9 +2608,9 @@ Delete [OH_UdmfData](capi-udmf-oh-udmfdata.md) data of database with options.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md)* options | Represents a pointer to an instance of [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md). |
-| [OH_UdmfData](capi-udmf-oh-udmfdata.md)** dataArray | Represents output params of [OH_UdmfData](capi-udmf-oh-udmfdata.md). It should be accessed using [OH_UDMF_GetDataElementAt](capi-udmf-h.md#oh_udmf_getdataelementat) to retrieve elements by index. This pointer needs to be released using the [OH_Udmf_DestroyDataArray](capi-udmf-h.md#oh_udmf_destroydataarray) function. |
-| unsigned int* dataSize | Represents the data count of output params. |
+| [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md)\* options | Represents a pointer to an instance of [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md). |
+| [OH_UdmfData](capi-udmf-oh-udmfdata.md)\*\* dataArray | Represents output params of [OH_UdmfData](capi-udmf-oh-udmfdata.md). It should be accessed using [OH_UDMF_GetDataElementAt](capi-udmf-h.md#oh_udmf_getdataelementat) to retrieve elements by index. This pointer needs to be released using the [OH_Udmf_DestroyDataArray](capi-udmf-h.md#oh_udmf_destroydataarray) function. |
+| unsigned int\* dataSize | Represents the data count of output params. |
 
 **Returns**:
 
@@ -2643,14 +2643,14 @@ Gets the pointer to the element at the specified index from the input array.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfData](capi-udmf-oh-udmfdata.md)** dataArray | A pointer to an array of [OH_UdmfData](capi-udmf-oh-udmfdata.md) pointers. |
+| [OH_UdmfData](capi-udmf-oh-udmfdata.md)\*\* dataArray | A pointer to an array of [OH_UdmfData](capi-udmf-oh-udmfdata.md) pointers. |
 | unsigned int index | The index of the desired element. Note that the input index should not exceed the array range. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [OH_UdmfData*](capi-udmf-oh-udmfdata.md) | A pointer to the [OH_UdmfData](capi-udmf-oh-udmfdata.md) element at the specified index; returns NULL if the array is NULL. |
+| [OH_UdmfData\*](capi-udmf-oh-udmfdata.md) | A pointer to the [OH_UdmfData](capi-udmf-oh-udmfdata.md) element at the specified index; returns NULL if the array is NULL. |
 
 **Reference**:
 
@@ -2677,7 +2677,7 @@ Destroy data array memory.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfData](capi-udmf-oh-udmfdata.md)** dataArray | Represents a point to [OH_UdmfData](capi-udmf-oh-udmfdata.md). |
+| [OH_UdmfData](capi-udmf-oh-udmfdata.md)\*\* dataArray | Represents a point to [OH_UdmfData](capi-udmf-oh-udmfdata.md). |
 | unsigned int dataSize | Represents data size in list. |
 
 **Reference**:
@@ -2705,7 +2705,7 @@ Gets the progress from the {@OH_Udmf_ProgressInfo}.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Udmf_ProgressInfo](capi-udmf-oh-udmf-progressinfo.md)* progressInfo | Represents a pointer to an instance of [OH_Udmf_ProgressInfo](capi-udmf-oh-udmf-progressinfo.md). |
+| [OH_Udmf_ProgressInfo](capi-udmf-oh-udmf-progressinfo.md)\* progressInfo | Represents a pointer to an instance of [OH_Udmf_ProgressInfo](capi-udmf-oh-udmf-progressinfo.md). |
 
 **Returns**:
 
@@ -2738,7 +2738,7 @@ Gets the status from the {@OH_Udmf_ProgressInfo}.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Udmf_ProgressInfo](capi-udmf-oh-udmf-progressinfo.md)* progressInfo | Represents a pointer to an instance of [OH_Udmf_ProgressInfo](capi-udmf-oh-udmf-progressinfo.md). |
+| [OH_Udmf_ProgressInfo](capi-udmf-oh-udmf-progressinfo.md)\* progressInfo | Represents a pointer to an instance of [OH_Udmf_ProgressInfo](capi-udmf-oh-udmf-progressinfo.md). |
 
 **Returns**:
 
@@ -2771,7 +2771,7 @@ Creates a pointer to the instance of the [OH_UdmfGetDataParams](capi-udmf-oh-udm
 
 | Type | Description |
 | -- | -- |
-| [OH_UdmfGetDataParams*](capi-udmf-oh-udmfgetdataparams.md) | If the operation is successful, a pointer to the instance of the [OH_UdmfGetDataParams](capi-udmf-oh-udmfgetdataparams.md) structure is returned. If the operation is failed, nullptr is returned. |
+| [OH_UdmfGetDataParams\*](capi-udmf-oh-udmfgetdataparams.md) | If the operation is successful, a pointer to the instance of the [OH_UdmfGetDataParams](capi-udmf-oh-udmfgetdataparams.md) structure is returned. If the operation is failed, nullptr is returned. |
 
 **Reference**:
 
@@ -2798,7 +2798,7 @@ Destroy a pointer that points to an instance of [OH_UdmfGetDataParams](capi-udmf
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfGetDataParams](capi-udmf-oh-udmfgetdataparams.md)* pThis | Represents a pointer to an instance of [OH_UdmfGetDataParams](capi-udmf-oh-udmfgetdataparams.md). |
+| [OH_UdmfGetDataParams](capi-udmf-oh-udmfgetdataparams.md)\* pThis | Represents a pointer to an instance of [OH_UdmfGetDataParams](capi-udmf-oh-udmfgetdataparams.md). |
 
 **Reference**:
 
@@ -2825,8 +2825,8 @@ Sets the destination path in an asynchronous request parameter {@OH_UdmfGetDataP
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfGetDataParams](capi-udmf-oh-udmfgetdataparams.md)* params | Represents a pointer to an instance of [OH_UdmfGetDataParams](capi-udmf-oh-udmfgetdataparams.md). |
-| const char* destUri | Pointer to a destination uri. |
+| [OH_UdmfGetDataParams](capi-udmf-oh-udmfgetdataparams.md)\* params | Represents a pointer to an instance of [OH_UdmfGetDataParams](capi-udmf-oh-udmfgetdataparams.md). |
+| const char\* destUri | Pointer to a destination uri. |
 
 **Reference**:
 
@@ -2853,7 +2853,7 @@ Sets the file conflict options to the {@OH_UdmfGetDataParams}.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfGetDataParams](capi-udmf-oh-udmfgetdataparams.md)* params | Represents a pointer to an instance of [OH_UdmfGetDataParams](capi-udmf-oh-udmfgetdataparams.md). |
+| [OH_UdmfGetDataParams](capi-udmf-oh-udmfgetdataparams.md)\* params | Represents a pointer to an instance of [OH_UdmfGetDataParams](capi-udmf-oh-udmfgetdataparams.md). |
 | [const Udmf_FileConflictOptions](capi-udmf-h.md#udmf_fileconflictoptions) options | Represents to the file conflict options. |
 
 **Reference**:
@@ -2881,7 +2881,7 @@ Sets the progress indicator to the {@OH_UdmfGetDataParams}.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfGetDataParams](capi-udmf-oh-udmfgetdataparams.md)* params | Represents a pointer to an instance of [OH_UdmfGetDataParams](capi-udmf-oh-udmfgetdataparams.md). |
+| [OH_UdmfGetDataParams](capi-udmf-oh-udmfgetdataparams.md)\* params | Represents a pointer to an instance of [OH_UdmfGetDataParams](capi-udmf-oh-udmfgetdataparams.md). |
 | [const Udmf_ProgressIndicator](capi-udmf-h.md#udmf_progressindicator) progressIndicator | Represents to the progress indicator. |
 
 **Reference**:
@@ -2909,7 +2909,7 @@ Sets the progress indicator to the {@OH_UdmfGetDataParams}.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfGetDataParams](capi-udmf-oh-udmfgetdataparams.md)* params | Represents a pointer to an instance of [OH_UdmfGetDataParams](capi-udmf-oh-udmfgetdataparams.md). |
+| [OH_UdmfGetDataParams](capi-udmf-oh-udmfgetdataparams.md)\* params | Represents a pointer to an instance of [OH_UdmfGetDataParams](capi-udmf-oh-udmfgetdataparams.md). |
 | [const OH_Udmf_DataProgressListener](capi-udmf-h.md#oh_udmf_dataprogresslistener) dataProgressListener | Represents to the data progress listener. |
 
 **Reference**:
@@ -2937,8 +2937,8 @@ Sets the acceptable info to the {@OH_UdmfGetDataParams}.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfGetDataParams](capi-udmf-oh-udmfgetdataparams.md)* params | Represents a pointer to an instance of [OH_UdmfGetDataParams](capi-udmf-oh-udmfgetdataparams.md). |
-| [OH_UdmfDataLoadInfo](capi-udmf-oh-udmfdataloadinfo.md)* acceptableInfo | Represents a pointer to an instance of [OH_UdmfDataLoadInfo](capi-udmf-oh-udmfdataloadinfo.md). |
+| [OH_UdmfGetDataParams](capi-udmf-oh-udmfgetdataparams.md)\* params | Represents a pointer to an instance of [OH_UdmfGetDataParams](capi-udmf-oh-udmfgetdataparams.md). |
+| [OH_UdmfDataLoadInfo](capi-udmf-oh-udmfdataloadinfo.md)\* acceptableInfo | Represents a pointer to an instance of [OH_UdmfDataLoadInfo](capi-udmf-oh-udmfdataloadinfo.md). |
 
 **Reference**:
 
@@ -2965,7 +2965,7 @@ Creates a pointer to the instance of the [OH_UdmfDataLoadParams](capi-udmf-oh-ud
 
 | Type | Description |
 | -- | -- |
-| [OH_UdmfDataLoadParams*](capi-udmf-oh-udmfdataloadparams.md) | If the operation is successful, a pointer to the instance of the [OH_UdmfDataLoadParams](capi-udmf-oh-udmfdataloadparams.md) structure is returned. If the operation is failed, nullptr is returned. |
+| [OH_UdmfDataLoadParams\*](capi-udmf-oh-udmfdataloadparams.md) | If the operation is successful, a pointer to the instance of the [OH_UdmfDataLoadParams](capi-udmf-oh-udmfdataloadparams.md) structure is returned. If the operation is failed, nullptr is returned. |
 
 **Reference**:
 
@@ -2992,7 +2992,7 @@ Destroy a pointer that points to an instance of [OH_UdmfDataLoadParams](capi-udm
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfDataLoadParams](capi-udmf-oh-udmfdataloadparams.md)* pThis | Represents a pointer to an instance of [OH_UdmfDataLoadParams](capi-udmf-oh-udmfdataloadparams.md). |
+| [OH_UdmfDataLoadParams](capi-udmf-oh-udmfdataloadparams.md)\* pThis | Represents a pointer to an instance of [OH_UdmfDataLoadParams](capi-udmf-oh-udmfdataloadparams.md). |
 
 **Reference**:
 
@@ -3019,7 +3019,7 @@ Sets the data load handler to the {@OH_UdmfDataLoadParams}.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfDataLoadParams](capi-udmf-oh-udmfdataloadparams.md)* params | Represents a pointer to an instance of [OH_UdmfDataLoadParams](capi-udmf-oh-udmfdataloadparams.md). |
+| [OH_UdmfDataLoadParams](capi-udmf-oh-udmfdataloadparams.md)\* params | Represents a pointer to an instance of [OH_UdmfDataLoadParams](capi-udmf-oh-udmfdataloadparams.md). |
 | [const OH_Udmf_DataLoadHandler](capi-udmf-h.md#oh_udmf_dataloadhandler) dataLoadHandler | Represents to the data load handler. |
 
 **Reference**:
@@ -3047,8 +3047,8 @@ Sets the data load info to the {@OH_UdmfDataLoadParams}.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfDataLoadParams](capi-udmf-oh-udmfdataloadparams.md)* params | Represents a pointer to an instance of [OH_UdmfDataLoadParams](capi-udmf-oh-udmfdataloadparams.md). |
-| [OH_UdmfDataLoadInfo](capi-udmf-oh-udmfdataloadinfo.md)* dataLoadInfo | Represents a pointer to an instance of [OH_UdmfDataLoadInfo](capi-udmf-oh-udmfdataloadinfo.md). |
+| [OH_UdmfDataLoadParams](capi-udmf-oh-udmfdataloadparams.md)\* params | Represents a pointer to an instance of [OH_UdmfDataLoadParams](capi-udmf-oh-udmfdataloadparams.md). |
+| [OH_UdmfDataLoadInfo](capi-udmf-oh-udmfdataloadinfo.md)\* dataLoadInfo | Represents a pointer to an instance of [OH_UdmfDataLoadInfo](capi-udmf-oh-udmfdataloadinfo.md). |
 
 **Reference**:
 
@@ -3075,7 +3075,7 @@ Creates a pointer to the instance of the [OH_UdmfDataLoadInfo](capi-udmf-oh-udmf
 
 | Type | Description |
 | -- | -- |
-| [OH_UdmfDataLoadInfo*](capi-udmf-oh-udmfdataloadinfo.md) | If the operation is successful, a pointer to the instance of the [OH_UdmfDataLoadInfo](capi-udmf-oh-udmfdataloadinfo.md) structure is returned. If the operation is failed, nullptr is returned. |
+| [OH_UdmfDataLoadInfo\*](capi-udmf-oh-udmfdataloadinfo.md) | If the operation is successful, a pointer to the instance of the [OH_UdmfDataLoadInfo](capi-udmf-oh-udmfdataloadinfo.md) structure is returned. If the operation is failed, nullptr is returned. |
 
 **Reference**:
 
@@ -3102,7 +3102,7 @@ Destroy the heap memory pointed to by the pointer of [OH_UdmfDataLoadInfo](capi-
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfDataLoadInfo](capi-udmf-oh-udmfdataloadinfo.md)* dataLoadInfo | Represents a pointer to an instance of [OH_UdmfDataLoadInfo](capi-udmf-oh-udmfdataloadinfo.md). |
+| [OH_UdmfDataLoadInfo](capi-udmf-oh-udmfdataloadinfo.md)\* dataLoadInfo | Represents a pointer to an instance of [OH_UdmfDataLoadInfo](capi-udmf-oh-udmfdataloadinfo.md). |
 
 **Reference**:
 
@@ -3129,14 +3129,14 @@ Gets the types from the {@OH_UdmfDataLoadInfo}.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfDataLoadInfo](capi-udmf-oh-udmfdataloadinfo.md)* dataLoadInfo | Represents a pointer to an instance of [OH_UdmfDataLoadInfo](capi-udmf-oh-udmfdataloadinfo.md). |
-| unsigned int* count | the types count of data. |
+| [OH_UdmfDataLoadInfo](capi-udmf-oh-udmfdataloadinfo.md)\* dataLoadInfo | Represents a pointer to an instance of [OH_UdmfDataLoadInfo](capi-udmf-oh-udmfdataloadinfo.md). |
+| unsigned int\* count | the types count of data. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| char** | Returns the types of data. |
+| char\*\* | Returns the types of data. |
 
 **Reference**:
 
@@ -3163,8 +3163,8 @@ Sets the data type in a data load information {@OH_UdmfDataLoadInfo}.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfDataLoadInfo](capi-udmf-oh-udmfdataloadinfo.md)* dataLoadInfo | Represents a pointer to an instance of [OH_UdmfDataLoadInfo](capi-udmf-oh-udmfdataloadinfo.md). |
-| const char* type | Represents the type of data. |
+| [OH_UdmfDataLoadInfo](capi-udmf-oh-udmfdataloadinfo.md)\* dataLoadInfo | Represents a pointer to an instance of [OH_UdmfDataLoadInfo](capi-udmf-oh-udmfdataloadinfo.md). |
+| const char\* type | Represents the type of data. |
 
 **Reference**:
 
@@ -3191,7 +3191,7 @@ Gets the record count from the {@OH_UdmfDataLoadInfo}.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfDataLoadInfo](capi-udmf-oh-udmfdataloadinfo.md)* dataLoadInfo | Represents a pointer to an instance of [OH_UdmfDataLoadInfo](capi-udmf-oh-udmfdataloadinfo.md). |
+| [OH_UdmfDataLoadInfo](capi-udmf-oh-udmfdataloadinfo.md)\* dataLoadInfo | Represents a pointer to an instance of [OH_UdmfDataLoadInfo](capi-udmf-oh-udmfdataloadinfo.md). |
 
 **Returns**:
 
@@ -3224,7 +3224,7 @@ Sets the record count to the {@OH_UdmfDataLoadInfo}.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_UdmfDataLoadInfo](capi-udmf-oh-udmfdataloadinfo.md)* dataLoadInfo | Represents a pointer to an instance of [OH_UdmfDataLoadInfo](capi-udmf-oh-udmfdataloadinfo.md). |
+| [OH_UdmfDataLoadInfo](capi-udmf-oh-udmfdataloadinfo.md)\* dataLoadInfo | Represents a pointer to an instance of [OH_UdmfDataLoadInfo](capi-udmf-oh-udmfdataloadinfo.md). |
 | unsigned int recordCount | Represents the types of data. |
 
 **Reference**:

@@ -35,6 +35,6 @@ Defines the operation information.
 | uint32_t keySize | Key length<br><!--Device-uint32_t keySize--><!--Device-uint32_t keySize-End--> |
 | uint32_t requiredKeyUsage | Required key usage<br><!--Device-uint32_t requiredKeyUsage--><!--Device-uint32_t requiredKeyUsage-End--> |
 | uint32_t handleState | Handle state<br><!--Device-uint32_t handleState--><!--Device-uint32_t handleState-End--> |
-| void *keyValue | Key<br><!--Device-void *keyValue--><!--Device-void *keyValue-End--> |
+| void \*keyValue | Key<br><!--Device-void *keyValue--><!--Device-void *keyValue-End--> |
 
 

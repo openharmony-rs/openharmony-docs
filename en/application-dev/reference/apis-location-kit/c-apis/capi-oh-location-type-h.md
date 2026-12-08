@@ -35,16 +35,16 @@ Declares the common location attributes.
 
 | Name | typedef keyword | Description |
 | -- | -- | -- |
-| [bool OH_LocationInfo_IsFromMock(Location_Info* location)](#oh_locationinfo_isfrommock) | - | Indicates whether the location was obtained from the mock location function. |
-| [Location_BasicInfo OH_LocationInfo_GetBasicInfo(Location_Info* location)](#oh_locationinfo_getbasicinfo) | - | Obtain basic location information. |
-| [Location_ResultCode OH_LocationInfo_GetAdditionalInfo(Location_Info* location, char* additionalInfo, uint32_t length)](#oh_locationinfo_getadditionalinfo) | - | Obtain additional information from the location information. |
-| [typedef void (\*Location_InfoCallback)(Location_Info* location, void* userData)](#location_infocallback) | Location_InfoCallback | Defines the callback function used to report location data. |
-| [Location_RequestConfig* OH_Location_CreateRequestConfig(void)](#oh_location_createrequestconfig) | - | Create a location request parameter structure instance. |
-| [void OH_Location_DestroyRequestConfig(Location_RequestConfig* requestConfig)](#oh_location_destroyrequestconfig) | - | Destroy the location request parameter instance and reclaim memory. |
-| [void OH_LocationRequestConfig_SetUseScene(Location_RequestConfig* requestConfig, Location_UseScene useScene)](#oh_locationrequestconfig_setusescene) | - | Set the use scenario in the location request parameter. Prioritize useScene in the location request parameter [Location_RequestConfig](capi-location-location-requestconfig.md). If useScene is set, powerConsumptionScene becomes invalid. If useScene is not set and powerConsumptionScene is set, this parameter takes effect. If both parameters are not set, the default useScene is [LOCATION_USE_SCENE_DAILY_LIFE_SERVICE](capi-oh-location-type-h.md#location_usescene), and the powerConsumptionCenario parameter is invalid. |
-| [void OH_LocationRequestConfig_SetPowerConsumptionScene(Location_RequestConfig* requestConfig, Location_PowerConsumptionScene powerConsumptionScene)](#oh_locationrequestconfig_setpowerconsumptionscene) | - | Set the power consumption scenario in the location request parameters. |
-| [void OH_LocationRequestConfig_SetInterval(Location_RequestConfig* requestConfig, int interval)](#oh_locationrequestconfig_setinterval) | - | Set the location reporting interval in the location request parameter. |
-| [void OH_LocationRequestConfig_SetCallback(Location_RequestConfig* requestConfig, Location_InfoCallback callback, void* userData)](#oh_locationrequestconfig_setcallback) | - | Set up a callback function for receiving location information. |
+| [bool OH_LocationInfo_IsFromMock(Location_Info\* location)](#oh_locationinfo_isfrommock) | - | Indicates whether the location was obtained from the mock location function. |
+| [Location_BasicInfo OH_LocationInfo_GetBasicInfo(Location_Info\* location)](#oh_locationinfo_getbasicinfo) | - | Obtain basic location information. |
+| [Location_ResultCode OH_LocationInfo_GetAdditionalInfo(Location_Info\* location, char\* additionalInfo, uint32_t length)](#oh_locationinfo_getadditionalinfo) | - | Obtain additional information from the location information. |
+| [typedef void (\*Location_InfoCallback)(Location_Info\* location, void\* userData)](#location_infocallback) | Location_InfoCallback | Defines the callback function used to report location data. |
+| [Location_RequestConfig\* OH_Location_CreateRequestConfig(void)](#oh_location_createrequestconfig) | - | Create a location request parameter structure instance. |
+| [void OH_Location_DestroyRequestConfig(Location_RequestConfig\* requestConfig)](#oh_location_destroyrequestconfig) | - | Destroy the location request parameter instance and reclaim memory. |
+| [void OH_LocationRequestConfig_SetUseScene(Location_RequestConfig\* requestConfig, Location_UseScene useScene)](#oh_locationrequestconfig_setusescene) | - | Set the use scenario in the location request parameter. Prioritize useScene in the location request parameter [Location_RequestConfig](capi-location-location-requestconfig.md). If useScene is set, powerConsumptionScene becomes invalid. If useScene is not set and powerConsumptionScene is set, this parameter takes effect. If both parameters are not set, the default useScene is [LOCATION_USE_SCENE_DAILY_LIFE_SERVICE](capi-oh-location-type-h.md#location_usescene), and the powerConsumptionCenario parameter is invalid. |
+| [void OH_LocationRequestConfig_SetPowerConsumptionScene(Location_RequestConfig\* requestConfig, Location_PowerConsumptionScene powerConsumptionScene)](#oh_locationrequestconfig_setpowerconsumptionscene) | - | Set the power consumption scenario in the location request parameters. |
+| [void OH_LocationRequestConfig_SetInterval(Location_RequestConfig\* requestConfig, int interval)](#oh_locationrequestconfig_setinterval) | - | Set the location reporting interval in the location request parameter. |
+| [void OH_LocationRequestConfig_SetCallback(Location_RequestConfig\* requestConfig, Location_InfoCallback callback, void\* userData)](#oh_locationrequestconfig_setcallback) | - | Set up a callback function for receiving location information. |
 
 ## Enum type description
 
@@ -164,7 +164,7 @@ Indicates whether the location was obtained from the mock location function.
 
 | Parameter | Description |
 | -- | -- |
-| [Location_Info](capi-location-location-info.md)* location | - Pointer to the location information structure. A non‑null pointer is required. The pointer can be obtained via [Location_InfoCallback](capi-oh-location-type-h.md#location_infocallback). |
+| [Location_Info](capi-location-location-info.md)\* location | - Pointer to the location information structure. A non‑null pointer is required. The pointer can be obtained via [Location_InfoCallback](capi-oh-location-type-h.md#location_infocallback). |
 
 **Returns**:
 
@@ -192,7 +192,7 @@ Obtain basic location information.
 
 | Parameter | Description |
 | -- | -- |
-| [Location_Info](capi-location-location-info.md)* location | - Pointer to the location information structure. A non-null pointer is required. The pointer can be obtained from [Location_InfoCallback](capi-oh-location-type-h.md#location_infocallback). |
+| [Location_Info](capi-location-location-info.md)\* location | - Pointer to the location information structure. A non-null pointer is required. The pointer can be obtained from [Location_InfoCallback](capi-oh-location-type-h.md#location_infocallback). |
 
 **Returns**:
 
@@ -220,8 +220,8 @@ Obtain additional information from the location information.
 
 | Parameter | Description |
 | -- | -- |
-| [Location_Info](capi-location-location-info.md)* location | - Pointer to the location information structure. A non-null pointer is required. The pointer can be obtained from [Location_InfoCallback](capi-oh-location-type-h.md#location_infocallback). |
-| char* additionalInfo | - Non null pointers of char type; This variable is used to store additional information strings. The string is in JSON format. The pointer and the corresponding memory are created by the caller. You are advised to apply for a memory of 256 bytes or more. If a null pointer is passed, an error code is returned. |
+| [Location_Info](capi-location-location-info.md)\* location | - Pointer to the location information structure. A non-null pointer is required. The pointer can be obtained from [Location_InfoCallback](capi-oh-location-type-h.md#location_infocallback). |
+| char\* additionalInfo | - Non null pointers of char type; This variable is used to store additional information strings. The string is in JSON format. The pointer and the corresponding memory are created by the caller. You are advised to apply for a memory of 256 bytes or more. If a null pointer is passed, an error code is returned. |
 | uint32_t length | - Memory size of additionalInfo. |
 
 **Returns**:
@@ -250,8 +250,8 @@ Defines the callback function used to report location data.
 
 | Parameter | Description |
 | -- | -- |
-| [Location_Info](capi-location-location-info.md)* location | - Pointer to the [Location_Info](capi-location-location-info.md) instance. Carry the latest location information. The memory of the location instance is recycled at the end of [Location_InfoCallback](capi-oh-location-type-h.md#location_infocallback). Before that, call [OH_LocationInfo_GetBasicInfo](capi-oh-location-type-h.md#oh_locationinfo_getbasicinfo) and other interfaces to obtain location information. |
-| void* userData | - Pointer to an application data structure, this parameter is passed in through [OH_LocationRequestConfig_SetCallback](capi-oh-location-type-h.md#oh_locationrequestconfig_setcallback). |
+| [Location_Info](capi-location-location-info.md)\* location | - Pointer to the [Location_Info](capi-location-location-info.md) instance. Carry the latest location information. The memory of the location instance is recycled at the end of [Location_InfoCallback](capi-oh-location-type-h.md#location_infocallback). Before that, call [OH_LocationInfo_GetBasicInfo](capi-oh-location-type-h.md#oh_locationinfo_getbasicinfo) and other interfaces to obtain location information. |
+| void\* userData | - Pointer to an application data structure, this parameter is passed in through [OH_LocationRequestConfig_SetCallback](capi-oh-location-type-h.md#oh_locationrequestconfig_setcallback). |
 
 ### OH_Location_CreateRequestConfig()
 
@@ -273,7 +273,7 @@ Create a location request parameter structure instance.
 
 | Type | Description |
 | -- | -- |
-| [Location_RequestConfig*](capi-location-location-requestconfig.md) | Return a pointer to the {@ link Location_RequestConfig} instance. \n If NULL is returned, it indicates that the creation failed. \n The possible reason is that the application address space is full,\n resulting in the inability to allocate space. \n |
+| [Location_RequestConfig\*](capi-location-location-requestconfig.md) | Return a pointer to the {@ link Location_RequestConfig} instance. \n If NULL is returned, it indicates that the creation failed. \n The possible reason is that the application address space is full,\n resulting in the inability to allocate space. \n |
 
 ### OH_Location_DestroyRequestConfig()
 
@@ -295,7 +295,7 @@ Destroy the location request parameter instance and reclaim memory.
 
 | Parameter | Description |
 | -- | -- |
-| [Location_RequestConfig](capi-location-location-requestconfig.md)* requestConfig | - Pointer to [Location_RequestConfig](capi-location-location-requestconfig.md) instance. The instance was created by [OH_Location_CreateRequestConfig](capi-oh-location-type-h.md#oh_location_createrequestconfig). |
+| [Location_RequestConfig](capi-location-location-requestconfig.md)\* requestConfig | - Pointer to [Location_RequestConfig](capi-location-location-requestconfig.md) instance. The instance was created by [OH_Location_CreateRequestConfig](capi-oh-location-type-h.md#oh_location_createrequestconfig). |
 
 ### OH_LocationRequestConfig_SetUseScene()
 
@@ -317,7 +317,7 @@ Set the use scenario in the location request parameter. Prioritize useScene in t
 
 | Parameter | Description |
 | -- | -- |
-| [Location_RequestConfig](capi-location-location-requestconfig.md)* requestConfig | - Pointer to the [Location_RequestConfig](capi-location-location-requestconfig.md) instance. The instance was created by [OH_Location_CreateRequestConfig](capi-oh-location-type-h.md#oh_location_createrequestconfig). |
+| [Location_RequestConfig](capi-location-location-requestconfig.md)\* requestConfig | - Pointer to the [Location_RequestConfig](capi-location-location-requestconfig.md) instance. The instance was created by [OH_Location_CreateRequestConfig](capi-oh-location-type-h.md#oh_location_createrequestconfig). |
 | [Location_UseScene](capi-oh-location-type-h.md#location_usescene) useScene | - Representing the use scenario during location requests. The default value is [LOCATION_USE_SCENE_DAILY_LIFE_SERVICE](capi-oh-location-type-h.md#location_usescene). For a detailed definition, please refer to [Location_UseScene](capi-oh-location-type-h.md#location_usescene). |
 
 ### OH_LocationRequestConfig_SetPowerConsumptionScene()
@@ -340,7 +340,7 @@ Set the power consumption scenario in the location request parameters.
 
 | Parameter | Description |
 | -- | -- |
-| [Location_RequestConfig](capi-location-location-requestconfig.md)* requestConfig | - Pointer to the [Location_RequestConfig](capi-location-location-requestconfig.md) instance. The instance was created by [OH_Location_CreateRequestConfig](capi-oh-location-type-h.md#oh_location_createrequestconfig). |
+| [Location_RequestConfig](capi-location-location-requestconfig.md)\* requestConfig | - Pointer to the [Location_RequestConfig](capi-location-location-requestconfig.md) instance. The instance was created by [OH_Location_CreateRequestConfig](capi-oh-location-type-h.md#oh_location_createrequestconfig). |
 | [Location_PowerConsumptionScene](capi-oh-location-type-h.md#location_powerconsumptionscene) powerConsumptionScene | - Represents the power consumption scenario for location requests. The recognition value is [LOCATION_LOW_POWER_CONSUMPTION](capi-oh-location-type-h.md#location_powerconsumptionscene). For a detailed definition, please refer to [Location_PowerConsumptionScene](capi-oh-location-type-h.md#location_powerconsumptionscene). |
 
 ### OH_LocationRequestConfig_SetInterval()
@@ -363,7 +363,7 @@ Set the location reporting interval in the location request parameter.
 
 | Parameter | Description |
 | -- | -- |
-| [Location_RequestConfig](capi-location-location-requestconfig.md)* requestConfig | - Pointer to the [Location_RequestConfig](capi-location-location-requestconfig.md) instance. The instance was created by [OH_Location_CreateRequestConfig](capi-oh-location-type-h.md#oh_location_createrequestconfig). |
+| [Location_RequestConfig](capi-location-location-requestconfig.md)\* requestConfig | - Pointer to the [Location_RequestConfig](capi-location-location-requestconfig.md) instance. The instance was created by [OH_Location_CreateRequestConfig](capi-oh-location-type-h.md#oh_location_createrequestconfig). |
 | int interval | - Indicates the time interval for location reporting, in seconds. The value is greater than or equal to 1. The default value is 1. |
 
 ### OH_LocationRequestConfig_SetCallback()
@@ -386,8 +386,8 @@ Set up a callback function for receiving location information.
 
 | Parameter | Description |
 | -- | -- |
-| [Location_RequestConfig](capi-location-location-requestconfig.md)* requestConfig | - Pointer to the [Location_RequestConfig](capi-location-location-requestconfig.md) instance. The instance was created by [OH_Location_CreateRequestConfig](capi-oh-location-type-h.md#oh_location_createrequestconfig). |
+| [Location_RequestConfig](capi-location-location-requestconfig.md)\* requestConfig | - Pointer to the [Location_RequestConfig](capi-location-location-requestconfig.md) instance. The instance was created by [OH_Location_CreateRequestConfig](capi-oh-location-type-h.md#oh_location_createrequestconfig). |
 | [Location_InfoCallback](capi-oh-location-type-h.md#location_infocallback) callback | - Pointer to the callback function for receiving the location. For details, see [Location_InfoCallback](capi-oh-location-type-h.md#location_infocallback). |
-| void* userData | - Pointer to the application data structure, which will be carried in the callback function. |
+| void\* userData | - Pointer to the application data structure, which will be carried in the callback function. |
 
 

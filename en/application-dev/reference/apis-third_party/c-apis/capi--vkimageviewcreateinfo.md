@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| const void* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
+| const void\* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
 | VkImageViewCreateFlags flags | <!--Device-VkImageViewCreateFlags flags--><!--Device-VkImageViewCreateFlags flags-End--> |
 | VkImage image | <!--Device-VkImage image--><!--Device-VkImage image-End--> |
 | VkImageViewType viewType | <!--Device-VkImageViewType viewType--><!--Device-VkImageViewType viewType-End--> |

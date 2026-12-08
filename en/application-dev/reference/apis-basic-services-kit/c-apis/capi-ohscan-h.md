@@ -34,16 +34,16 @@ Declares APIs for discovering and connecting to scanners, scanning images, obtai
 
 | Name | typedef keyword | Description |
 | -- | -- | -- |
-| [typedef void (\*Scan_ScannerDiscoveryCallback)(Scan_ScannerDevice** devices, int32_t deviceCount)](#scan_scannerdiscoverycallback) | Scan_ScannerDiscoveryCallback | Callback for scanner discovery, which is registered using [OH_Scan_StartScannerDiscovery](capi-ohscan-h.md#oh_scan_startscannerdiscovery). |
+| [typedef void (\*Scan_ScannerDiscoveryCallback)(Scan_ScannerDevice\*\* devices, int32_t deviceCount)](#scan_scannerdiscoverycallback) | Scan_ScannerDiscoveryCallback | Callback for scanner discovery, which is registered using [OH_Scan_StartScannerDiscovery](capi-ohscan-h.md#oh_scan_startscannerdiscovery). |
 | [int32_t OH_Scan_Init()](#oh_scan_init) | - | Initiates the scan service, initializes the scan client, and connects the client to the scan service. Call this API to initialize the scan service before calling other scan APIs. After using the service, call [OH_Scan_Exit](capi-ohscan-h.md#oh_scan_exit) to release resources. |
 | [int32_t OH_Scan_StartScannerDiscovery(Scan_ScannerDiscoveryCallback callback)](#oh_scan_startscannerdiscovery) | - | Starts scanner discovery and registers a callback used to process the discovered scanners. Call [OH_Scan_Exit](capi-ohscan-h.md#oh_scan_exit) to unregister the callback. |
-| [int32_t OH_Scan_OpenScanner(const char* scannerId)](#oh_scan_openscanner) | - | Opens a scanner. After using the scanner, call [OH_Scan_CloseScanner](capi-ohscan-h.md#oh_scan_closescanner) to close it. |
-| [int32_t OH_Scan_CloseScanner(const char* scannerId)](#oh_scan_closescanner) | - | Closes a connected scanner. Generally, this API is called to disconnect the scanner after it is used. |
-| [Scan_ScannerOptions* OH_Scan_GetScannerParameter(const char* scannerId, int32_t* errorCode)](#oh_scan_getscannerparameter) | - | Obtains scanner settings. The memory to which the returned struct pointer points is automatically released when [OH_Scan_Exit](capi-ohscan-h.md#oh_scan_exit) is called. Only one copy of each scanner model is stored in the memory. |
-| [int32_t OH_Scan_SetScannerParameter(const char* scannerId, const int32_t option, const char* value)](#oh_scan_setscannerparameter) | - | Sets the option parameters of the scanner. The input options and values are obtained from [OH_Scan_GetScannerParameter](capi-ohscan-h.md#oh_scan_getscannerparameter). |
-| [int32_t OH_Scan_StartScan(const char* scannerId, bool batchMode)](#oh_scan_startscan) | - | Starts a scanning task of the scanner. After the scanning service is successfully initialized and parameters have been set after the scanner is connected, you can call this API to start scanning. During scanning, you can call [OH_Scan_GetPictureScanProgress](capi-ohscan-h.md#oh_scan_getpicturescanprogress) to obtain the scanning progress and call [OH_Scan_CancelScan](capi-ohscan-h.md#oh_scan_cancelscan) to cancel the scanning. |
-| [int32_t OH_Scan_CancelScan(const char* scannerId)](#oh_scan_cancelscan) | - | Cancels an ongoing scanning task of the scanner. |
-| [int32_t OH_Scan_GetPictureScanProgress(const char* scannerId, Scan_PictureScanProgress* prog)](#oh_scan_getpicturescanprogress) | - | Obtains the progress of scanning a picture by the scanner. |
+| [int32_t OH_Scan_OpenScanner(const char\* scannerId)](#oh_scan_openscanner) | - | Opens a scanner. After using the scanner, call [OH_Scan_CloseScanner](capi-ohscan-h.md#oh_scan_closescanner) to close it. |
+| [int32_t OH_Scan_CloseScanner(const char\* scannerId)](#oh_scan_closescanner) | - | Closes a connected scanner. Generally, this API is called to disconnect the scanner after it is used. |
+| [Scan_ScannerOptions\* OH_Scan_GetScannerParameter(const char\* scannerId, int32_t\* errorCode)](#oh_scan_getscannerparameter) | - | Obtains scanner settings. The memory to which the returned struct pointer points is automatically released when [OH_Scan_Exit](capi-ohscan-h.md#oh_scan_exit) is called. Only one copy of each scanner model is stored in the memory. |
+| [int32_t OH_Scan_SetScannerParameter(const char\* scannerId, const int32_t option, const char\* value)](#oh_scan_setscannerparameter) | - | Sets the option parameters of the scanner. The input options and values are obtained from [OH_Scan_GetScannerParameter](capi-ohscan-h.md#oh_scan_getscannerparameter). |
+| [int32_t OH_Scan_StartScan(const char\* scannerId, bool batchMode)](#oh_scan_startscan) | - | Starts a scanning task of the scanner. After the scanning service is successfully initialized and parameters have been set after the scanner is connected, you can call this API to start scanning. During scanning, you can call [OH_Scan_GetPictureScanProgress](capi-ohscan-h.md#oh_scan_getpicturescanprogress) to obtain the scanning progress and call [OH_Scan_CancelScan](capi-ohscan-h.md#oh_scan_cancelscan) to cancel the scanning. |
+| [int32_t OH_Scan_CancelScan(const char\* scannerId)](#oh_scan_cancelscan) | - | Cancels an ongoing scanning task of the scanner. |
+| [int32_t OH_Scan_GetPictureScanProgress(const char\* scannerId, Scan_PictureScanProgress\* prog)](#oh_scan_getpicturescanprogress) | - | Obtains the progress of scanning a picture by the scanner. |
 | [int32_t OH_Scan_Exit()](#oh_scan_exit) | - | Exits the scan service, releases the memory of the scan framework, and deregisters the scanner discovery callback. After the scan service exits, other scan APIs cannot be called. |
 
 ## Enum type description
@@ -105,7 +105,7 @@ Callback for scanner discovery, which is registered using [OH_Scan_StartScannerD
 
 | Parameter | Description |
 | -- | -- |
-| [Scan_ScannerDevice](capi-oh-scan-scan-scannerdevice.md)** devices | List of all discovered scanners. The memory pointed to by the **devices** pointer will be released when the callback ends. |
+| [Scan_ScannerDevice](capi-oh-scan-scan-scannerdevice.md)\*\* devices | List of all discovered scanners. The memory pointed to by the **devices** pointer will be released when the callback ends. |
 | int32_t deviceCount | Number of scanners discovered. |
 
 ### OH_Scan_Init()
@@ -184,7 +184,7 @@ Opens a scanner. After using the scanner, call [OH_Scan_CloseScanner](capi-ohsca
 
 | Parameter | Description |
 | -- | -- |
-| const char* scannerId | ID of the scanner to connect. The value must be the ID of a valid scanner that has been discovered. |
+| const char\* scannerId | ID of the scanner to connect. The value must be the ID of a valid scanner that has been discovered. |
 
 **Returns**:
 
@@ -214,7 +214,7 @@ Closes a connected scanner. Generally, this API is called to disconnect the scan
 
 | Parameter | Description |
 | -- | -- |
-| const char* scannerId | ID of the scanner to disconnect. The value must be the ID of a valid scanner that has been connected. |
+| const char\* scannerId | ID of the scanner to disconnect. The value must be the ID of a valid scanner that has been connected. |
 
 **Returns**:
 
@@ -244,14 +244,14 @@ Obtains scanner settings. The memory to which the returned struct pointer points
 
 | Parameter | Description |
 | -- | -- |
-| const char* scannerId | ID of the scanner whose parameters are to be obtained. The value must be the ID of a valid scanner that has been connected. |
-| int32_t* errorCode | The value cannot be null. Pointer to the error code. If the operation is successful, [SCAN_ERROR_NONE](capi-ohscan-h.md#scan_errorcode) is returned; otherwise, a specific error code is returned. For details, see [Scan_ErrorCode](capi-ohscan-h.md#scan_errorcode). |
+| const char\* scannerId | ID of the scanner whose parameters are to be obtained. The value must be the ID of a valid scanner that has been connected. |
+| int32_t\* errorCode | The value cannot be null. Pointer to the error code. If the operation is successful, [SCAN_ERROR_NONE](capi-ohscan-h.md#scan_errorcode) is returned; otherwise, a specific error code is returned. For details, see [Scan_ErrorCode](capi-ohscan-h.md#scan_errorcode). |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [Scan_ScannerOptions*](capi-oh-scan-scan-scanneroptions.md) | Pointer to the scanner parameter struct when the operation is successful, which can be used to obtain and set scanner parameters. **NULL** is returned when the operation fails. |
+| [Scan_ScannerOptions\*](capi-oh-scan-scan-scanneroptions.md) | Pointer to the scanner parameter struct when the operation is successful, which can be used to obtain and set scanner parameters. **NULL** is returned when the operation fails. |
 
 ### OH_Scan_SetScannerParameter()
 
@@ -275,9 +275,9 @@ Sets the option parameters of the scanner. The input options and values are obta
 
 | Parameter | Description |
 | -- | -- |
-| const char* scannerId | ID of the scanner whose options are to be set. The value must be the ID of a valid scanner that has been connected. |
+| const char\* scannerId | ID of the scanner whose options are to be set. The value must be the ID of a valid scanner that has been connected. |
 | const int32_t option | ID of the option to be set. The value is obtained from [Scan_ScannerOptions](capi-oh-scan-scan-scanneroptions.md). The value ranges from 0 to **optionCount** – 1. |
-| const char* value | Pointer to the option value to be set. The valid value is obtained from **ranges** of [Scan_ScannerOptions](capi-oh-scan-scan-scanneroptions.md). |
+| const char\* value | Pointer to the option value to be set. The valid value is obtained from **ranges** of [Scan_ScannerOptions](capi-oh-scan-scan-scanneroptions.md). |
 
 **Returns**:
 
@@ -307,7 +307,7 @@ Starts a scanning task of the scanner. After the scanning service is successfull
 
 | Parameter | Description |
 | -- | -- |
-| const char* scannerId | ID of the scanner whose scanning task is to be started. The scanner must be a valid scanner that has been connected. |
+| const char\* scannerId | ID of the scanner whose scanning task is to be started. The scanner must be a valid scanner that has been connected. |
 | bool batchMode | Whether to start the scanner in batch processing mode. **true** indicates that the batch processing mode is enabled, and the scanner can continuously scan multiple pages of documents (usually through the paper feeder). **false** indicates that the batch processing mode is disabled, and only a single page is scanned. |
 
 **Returns**:
@@ -338,7 +338,7 @@ Cancels an ongoing scanning task of the scanner.
 
 | Parameter | Description |
 | -- | -- |
-| const char* scannerId | ID of the scanner whose scanning task is to be canceled. The scanner must be a valid scanner that has been connected. |
+| const char\* scannerId | ID of the scanner whose scanning task is to be canceled. The scanner must be a valid scanner that has been connected. |
 
 **Returns**:
 
@@ -368,8 +368,8 @@ Obtains the progress of scanning a picture by the scanner.
 
 | Parameter | Description |
 | -- | -- |
-| const char* scannerId | ID of the scanner whose image scanning progress is to be queried. The scanner must be a valid scanner that has been connected. |
-| [Scan_PictureScanProgress](capi-oh-scan-scan-picturescanprogress.md)* prog | [Scan_PictureScanProgress](capi-oh-scan-scan-picturescanprogress.md) of the scanned image. A non-null value must be passed. The scanning progress will be written into the struct pointed to by the **prog** pointer. |
+| const char\* scannerId | ID of the scanner whose image scanning progress is to be queried. The scanner must be a valid scanner that has been connected. |
+| [Scan_PictureScanProgress](capi-oh-scan-scan-picturescanprogress.md)\* prog | [Scan_PictureScanProgress](capi-oh-scan-scan-picturescanprogress.md) of the scanned image. A non-null value must be passed. The scanning progress will be written into the struct pointed to by the **prog** pointer. |
 
 **Returns**:
 

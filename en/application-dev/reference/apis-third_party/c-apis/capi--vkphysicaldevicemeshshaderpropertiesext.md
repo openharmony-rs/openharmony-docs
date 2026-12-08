@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| void* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
+| void\* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
 | uint32_t maxTaskWorkGroupTotalCount | <!--Device-uint32_t maxTaskWorkGroupTotalCount--><!--Device-uint32_t maxTaskWorkGroupTotalCount-End--> |
 | uint32_t maxTaskWorkGroupCount[3] | <!--Device-uint32_t maxTaskWorkGroupCount[3]--><!--Device-uint32_t maxTaskWorkGroupCount[3]-End--> |
 | uint32_t maxTaskWorkGroupInvocations | <!--Device-uint32_t maxTaskWorkGroupInvocations--><!--Device-uint32_t maxTaskWorkGroupInvocations-End--> |

@@ -31,7 +31,7 @@ Defines the packet descriptor.
 | [OH_TrafficFilter_IPAddress](capi-trafficfilter-oh-trafficfilter-ipaddress.md) dstIp | Destination IP address (supports IPv4 and IPv6).<br>**Since**: 26.0.1<br><!--Device-OH_TrafficFilter_IPAddress dstIp--><!--Device-OH_TrafficFilter_IPAddress dstIp-End--> |
 | uint16_t dstPort | Destination port.<br>**Since**: 26.0.1<br><!--Device-uint16_t dstPort--><!--Device-uint16_t dstPort-End--> |
 | uint32_t packetLen | Packet length.<br>**Since**: 26.0.1<br><!--Device-uint32_t packetLen--><!--Device-uint32_t packetLen-End--> |
-| uint8_t* data | Pointer to the packet data (modifiable by the user; the memory is managed by the system, and **it is valid only during the callback. Do not access this pointer after the callback returns**).<br>**Since**: 26.0.1<br><!--Device-uint8_t* data--><!--Device-uint8_t* data-End--> |
-| void* userData | Pointer to the user data (used in the callback).<br>**Since**: 26.0.1<br><!--Device-void* userData--><!--Device-void* userData-End--> |
+| uint8_t\* data | Pointer to the packet data (modifiable by the user; the memory is managed by the system, and **it is valid only during the callback. Do not access this pointer after the callback returns**).<br>**Since**: 26.0.1<br><!--Device-uint8_t* data--><!--Device-uint8_t* data-End--> |
+| void\* userData | Pointer to the user data (used in the callback).<br>**Since**: 26.0.1<br><!--Device-void* userData--><!--Device-void* userData-End--> |
 
 

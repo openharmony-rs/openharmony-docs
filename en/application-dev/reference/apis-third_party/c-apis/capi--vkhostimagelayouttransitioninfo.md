@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| const void* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
+| const void\* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
 | VkImage image | <!--Device-VkImage image--><!--Device-VkImage image-End--> |
 | VkImageLayout oldLayout | <!--Device-VkImageLayout oldLayout--><!--Device-VkImageLayout oldLayout-End--> |
 | VkImageLayout newLayout | <!--Device-VkImageLayout newLayout--><!--Device-VkImageLayout newLayout-End--> |

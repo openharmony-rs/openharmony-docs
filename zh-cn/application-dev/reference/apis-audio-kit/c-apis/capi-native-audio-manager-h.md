@@ -24,11 +24,11 @@
 
 | 名称 | typedef关键字 | 描述 |
 | -- | -- | -- |
-| [typedef void (\*OH_AudioManager_OnAudioSceneChangeCallback)(void *userData, OH_AudioScene scene)](#oh_audiomanager_onaudioscenechangecallback) | OH_AudioManager_OnAudioSceneChangeCallback | 音频场景变化回调函数的原型定义，用于[OH_AudioManager_RegisterAudioSceneChangeCallback](capi-native-audio-manager-h.md#oh_audiomanager_registeraudioscenechangecallback)接口。 |
-| [OH_AudioCommon_Result OH_GetAudioManager(OH_AudioManager **audioManager)](#oh_getaudiomanager) | - | 获取音频基础管理器实例，该实例为单例，用于调用音频基础管理功能接口。 |
-| [OH_AudioCommon_Result OH_GetAudioScene(OH_AudioManager* manager, OH_AudioScene *scene)](#oh_getaudioscene) | - | 获取音频场景。 <br>音频场景主要用于表示音频通话相关的系统状态，调用者可通过音频场景识别系统是否处于语音通话或通话响铃状态。 |
-| [OH_AudioCommon_Result OH_AudioManager_RegisterAudioSceneChangeCallback(OH_AudioManager *manager, OH_AudioManager_OnAudioSceneChangeCallback callback, void *userData)](#oh_audiomanager_registeraudioscenechangecallback) | - | 注册音频场景变化回调函数。 <br>音频场景主要用于表示音频通话相关的系统状态，调用者可通过此接口监听系统是否进入或退出通话状态。 <br>若不再需要监听音频场景变化，可调用[OH_AudioManager_UnregisterAudioSceneChangeCallback](capi-native-audio-manager-h.md#oh_audiomanager_unregisteraudioscenechangecallback)取消注册。 |
-| [OH_AudioCommon_Result OH_AudioManager_UnregisterAudioSceneChangeCallback(OH_AudioManager *manager, OH_AudioManager_OnAudioSceneChangeCallback callback)](#oh_audiomanager_unregisteraudioscenechangecallback) | - | 取消注册音频场景变化回调函数。 |
+| [typedef void (\*OH_AudioManager_OnAudioSceneChangeCallback)(void \*userData, OH_AudioScene scene)](#oh_audiomanager_onaudioscenechangecallback) | OH_AudioManager_OnAudioSceneChangeCallback | 音频场景变化回调函数的原型定义，用于[OH_AudioManager_RegisterAudioSceneChangeCallback](capi-native-audio-manager-h.md#oh_audiomanager_registeraudioscenechangecallback)接口。 |
+| [OH_AudioCommon_Result OH_GetAudioManager(OH_AudioManager \*\*audioManager)](#oh_getaudiomanager) | - | 获取音频基础管理器实例，该实例为单例，用于调用音频基础管理功能接口。 |
+| [OH_AudioCommon_Result OH_GetAudioScene(OH_AudioManager\* manager, OH_AudioScene \*scene)](#oh_getaudioscene) | - | 获取音频场景。 <br>音频场景主要用于表示音频通话相关的系统状态，调用者可通过音频场景识别系统是否处于语音通话或通话响铃状态。 |
+| [OH_AudioCommon_Result OH_AudioManager_RegisterAudioSceneChangeCallback(OH_AudioManager \*manager, OH_AudioManager_OnAudioSceneChangeCallback callback, void \*userData)](#oh_audiomanager_registeraudioscenechangecallback) | - | 注册音频场景变化回调函数。 <br>音频场景主要用于表示音频通话相关的系统状态，调用者可通过此接口监听系统是否进入或退出通话状态。 <br>若不再需要监听音频场景变化，可调用[OH_AudioManager_UnregisterAudioSceneChangeCallback](capi-native-audio-manager-h.md#oh_audiomanager_unregisteraudioscenechangecallback)取消注册。 |
+| [OH_AudioCommon_Result OH_AudioManager_UnregisterAudioSceneChangeCallback(OH_AudioManager \*manager, OH_AudioManager_OnAudioSceneChangeCallback callback)](#oh_audiomanager_unregisteraudioscenechangecallback) | - | 取消注册音频场景变化回调函数。 |
 
 ## 函数说明
 
@@ -52,7 +52,7 @@ typedef void (*OH_AudioManager_OnAudioSceneChangeCallback)(void *userData, OH_Au
 
 | 参数项 | 描述 |
 | -- | -- |
-| void *userData | 指向开发者在[OH_AudioManager_RegisterAudioSceneChangeCallback](capi-native-audio-manager-h.md#oh_audiomanager_registeraudioscenechangecallback)接口传入的userData数据。 |
+| void \*userData | 指向开发者在[OH_AudioManager_RegisterAudioSceneChangeCallback](capi-native-audio-manager-h.md#oh_audiomanager_registeraudioscenechangecallback)接口传入的userData数据。 |
 | [OH_AudioScene](capi-native-audio-common-h.md#oh_audioscene) scene | 变化后的音频场景。 |
 
 ### OH_GetAudioManager()
@@ -75,7 +75,7 @@ OH_AudioCommon_Result OH_GetAudioManager(OH_AudioManager **audioManager)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AudioManager](capi-ohaudio-oh-audiomanager.md) **audioManager | [out] 指向OH_AudioManager指针的地址，用于接收获取的音频管理器实例。 |
+| [OH_AudioManager](capi-ohaudio-oh-audiomanager.md) \*\*audioManager | [out] 指向OH_AudioManager指针的地址，用于接收获取的音频管理器实例。 |
 
 **返回值：**
 
@@ -103,8 +103,8 @@ OH_AudioCommon_Result OH_GetAudioScene(OH_AudioManager* manager, OH_AudioScene *
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AudioManager](capi-ohaudio-oh-audiomanager.md)* manager | [in] 指向通过[OH_GetAudioManager](capi-native-audio-manager-h.md#oh_getaudiomanager)获取的音频管理器实例。 |
-| [OH_AudioScene](capi-native-audio-common-h.md#oh_audioscene) *scene | [out] 用于接收获取的音频场景。 |
+| [OH_AudioManager](capi-ohaudio-oh-audiomanager.md)\* manager | [in] 指向通过[OH_GetAudioManager](capi-native-audio-manager-h.md#oh_getaudiomanager)获取的音频管理器实例。 |
+| [OH_AudioScene](capi-native-audio-common-h.md#oh_audioscene) \*scene | [out] 用于接收获取的音频场景。 |
 
 **返回值：**
 
@@ -132,9 +132,9 @@ OH_AudioCommon_Result OH_AudioManager_RegisterAudioSceneChangeCallback(OH_AudioM
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AudioManager](capi-ohaudio-oh-audiomanager.md) *manager | [in] 指向通过[OH_GetAudioManager](capi-native-audio-manager-h.md#oh_getaudiomanager)获取的音频管理器实例。 |
+| [OH_AudioManager](capi-ohaudio-oh-audiomanager.md) \*manager | [in] 指向通过[OH_GetAudioManager](capi-native-audio-manager-h.md#oh_getaudiomanager)获取的音频管理器实例。 |
 | [OH_AudioManager_OnAudioSceneChangeCallback](capi-native-audio-manager-h.md#oh_audiomanager_onaudioscenechangecallback) callback | [in] 当音频场景变化时，将触发此回调函数。 |
-| void *userData | [in] 用户自定义数据指针，回调函数触发时会携带。若无需传递数据，可传入空指针。 |
+| void \*userData | [in] 用户自定义数据指针，回调函数触发时会携带。若无需传递数据，可传入空指针。 |
 
 **返回值：**
 
@@ -162,7 +162,7 @@ OH_AudioCommon_Result OH_AudioManager_UnregisterAudioSceneChangeCallback(OH_Audi
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AudioManager](capi-ohaudio-oh-audiomanager.md) *manager | [in] 指向通过[OH_GetAudioManager](capi-native-audio-manager-h.md#oh_getaudiomanager)获取的音频管理器实例。 |
+| [OH_AudioManager](capi-ohaudio-oh-audiomanager.md) \*manager | [in] 指向通过[OH_GetAudioManager](capi-native-audio-manager-h.md#oh_getaudiomanager)获取的音频管理器实例。 |
 | [OH_AudioManager_OnAudioSceneChangeCallback](capi-native-audio-manager-h.md#oh_audiomanager_onaudioscenechangecallback) callback | [in] 指向[OH_AudioManager_RegisterAudioSceneChangeCallback](capi-native-audio-manager-h.md#oh_audiomanager_registeraudioscenechangecallback)传入的回调函数，用于取消注册。 |
 
 **返回值：**

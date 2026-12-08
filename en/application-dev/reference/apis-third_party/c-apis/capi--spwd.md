@@ -10,8 +10,8 @@
 
 | Name | Description |
 | -- | -- |
-| char *sp_namp | <!--Device-char *sp_namp--><!--Device-char *sp_namp-End--> |
-| char *sp_pwdp | <!--Device-char *sp_pwdp--><!--Device-char *sp_pwdp-End--> |
+| char \*sp_namp | <!--Device-char *sp_namp--><!--Device-char *sp_namp-End--> |
+| char \*sp_pwdp | <!--Device-char *sp_pwdp--><!--Device-char *sp_pwdp-End--> |
 | long sp_lstchg | <!--Device-long sp_lstchg--><!--Device-long sp_lstchg-End--> |
 | long sp_min | <!--Device-long sp_min--><!--Device-long sp_min-End--> |
 | long sp_max | <!--Device-long sp_max--><!--Device-long sp_max-End--> |

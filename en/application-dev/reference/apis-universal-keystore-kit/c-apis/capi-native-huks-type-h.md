@@ -75,8 +75,8 @@ Defines enums, structs, macros, and error codes in HUKS.
 | OH_HUKS_MAX_PROCESS_NAME_LEN 50 | Maximum length of a process name, in bytes.<br>**Since**: 9 |
 | OH_HUKS_MAX_RANDOM_LEN 1024 | Maximum length of a random number, in bytes.<br>**Since**: 9 |
 | OH_HUKS_SIGNATURE_MIN_SIZE 64 | Minimum length of the signature result, in bytes.<br>**Since**: 9 |
-| OH_HUKS_MAX_OUT_BLOB_SIZE (5 * 1024 * 1024) | Maximum size of the exported data, in bytes.<br>**Since**: 9 |
-| OH_HUKS_WRAPPED_FORMAT_MAX_SIZE (1024 * 1024) | Maximum size of the key to be imported, in bytes.<br>**Since**: 9 |
+| OH_HUKS_MAX_OUT_BLOB_SIZE (5 \* 1024 \* 1024) | Maximum size of the exported data, in bytes.<br>**Since**: 9 |
+| OH_HUKS_WRAPPED_FORMAT_MAX_SIZE (1024 \* 1024) | Maximum size of the key to be imported, in bytes.<br>**Since**: 9 |
 | OH_HUKS_IMPORT_WRAPPED_KEY_TOTAL_BLOBS 10 | Maximum number of data blocks of the key to be imported, in bytes.<br>**Since**: 9 |
 | TOKEN_CHALLENGE_LEN 32 | Byte length of the challenge value during access control.<br>**Since**: 9 |
 | SHA256_SIGN_LEN 32 | Byte length of the SHA-256 signature.<br>**Since**: 9 |
@@ -94,7 +94,7 @@ enum OH_Huks_KeyPurpose
 
 **Description**
 
-Enumerates the key purposes. Multiple purposes can be combined using bitwise OR (\\|).
+Enumerates the key purposes. Multiple purposes can be combined using bitwise OR (\|).
 
 <!--Device-enum OH_Huks_KeyPurpose--><!--Device-enum OH_Huks_KeyPurpose-End-->
 
@@ -280,7 +280,7 @@ enum OH_Huks_AlgSuite
 
 **Description**
 
-Enumerates the algorithm suites that can be used for importing of a key in ciphertext. <br>Key material format for **OH_HUKS_UNWRAP_SUITE_X25519_AES_256_GCM_NOPADDING**: <br>\| x25519_plain_pubkey_length (4 Byte) \| x25519_plain_pubkey \| agreekey_aad_length (4 Byte) \| agreekey_aad <br>\| agreekey_nonce_length (4 Byte) \| agreekey_nonce \| agreekey_aead_tag_len(4 Byte) \| agreekey_aead_tag <br>\| kek_enc_data_length (4 Byte) \| kek_enc_data \| kek_aad_length (4 Byte) \| kek_aad <br>\| kek_nonce_length (4 Byte) \| kek_nonce \| kek_aead_tag_len (4 Byte) \| kek_aead_tag <br>\| key_material_size_len (4 Byte) \| key_material_size \| key_mat_enc_length (4 Byte) \| key_mat_enc_data<br> <br>Key material format for **OH_HUKS_UNWRAP_SUITE_ECDH_AES_256_GCM_NOPADDING**: <br>\| ECC_plain_pubkey_length (4 Byte) \| ECC_plain_pubkey \| agreekey_aad_length (4 Byte) \| agreekey_aad <br>\| agreekey_nonce_length (4 Byte) \| agreekey_nonce \| agreekey_aead_tag_len(4 Byte) \| agreekey_aead_tag <br>\| kek_enc_data_length (4 Byte) \| kek_enc_data \| kek_aad_length (4 Byte) \| kek_aad <br>\| kek_nonce_length (4 Byte) \| kek_nonce \| kek_aead_tag_len (4 Byte) \| kek_aead_tag <br>\| key_material_size_len (4 Byte) \| key_material_size \| key_mat_enc_length (4 Byte) \| key_mat_enc_data<br> <br>Key material format for **OH_HUKS_UNWRAP_SUITE_SM2_SM4_ECB_NOPADDING**: <br>\| kek_SM4_enc_length (4 Byte) \| EN_SM4_key \| importkey_enc_length (4 Byte) \| importkey_enc
+Enumerates the algorithm suites that can be used for importing of a key in ciphertext. <br>Key material format for **OH_HUKS_UNWRAP_SUITE_X25519_AES_256_GCM_NOPADDING**: <br>| x25519_plain_pubkey_length (4 Byte) | x25519_plain_pubkey | agreekey_aad_length (4 Byte) | agreekey_aad <br>| agreekey_nonce_length (4 Byte) | agreekey_nonce | agreekey_aead_tag_len(4 Byte) | agreekey_aead_tag <br>| kek_enc_data_length (4 Byte) | kek_enc_data | kek_aad_length (4 Byte) | kek_aad <br>| kek_nonce_length (4 Byte) | kek_nonce | kek_aead_tag_len (4 Byte) | kek_aead_tag <br>| key_material_size_len (4 Byte) | key_material_size | key_mat_enc_length (4 Byte) | key_mat_enc_data<br> <br>Key material format for **OH_HUKS_UNWRAP_SUITE_ECDH_AES_256_GCM_NOPADDING**: <br>| ECC_plain_pubkey_length (4 Byte) | ECC_plain_pubkey | agreekey_aad_length (4 Byte) | agreekey_aad <br>| agreekey_nonce_length (4 Byte) | agreekey_nonce | agreekey_aead_tag_len(4 Byte) | agreekey_aead_tag <br>| kek_enc_data_length (4 Byte) | kek_enc_data | kek_aad_length (4 Byte) | kek_aad <br>| kek_nonce_length (4 Byte) | kek_nonce | kek_aead_tag_len (4 Byte) | kek_aead_tag <br>| key_material_size_len (4 Byte) | key_material_size | key_mat_enc_length (4 Byte) | key_mat_enc_data<br> <br>Key material format for **OH_HUKS_UNWRAP_SUITE_SM2_SM4_ECB_NOPADDING**: <br>| kek_SM4_enc_length (4 Byte) | EN_SM4_key | importkey_enc_length (4 Byte) | importkey_enc
 
 <!--Device-enum OH_Huks_AlgSuite--><!--Device-enum OH_Huks_AlgSuite-End-->
 

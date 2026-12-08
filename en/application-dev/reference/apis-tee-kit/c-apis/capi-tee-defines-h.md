@@ -48,10 +48,10 @@ Defines basic data types and data structures of TEE.
 | API_LEVEL1_1_1 2 | Represents API level 1.1.1.<br>**Since**: 20 |
 | API_LEVEL1_2   3 | Represents API level 1.2.<br>**Since**: 20 |
 | TEE_PARAMS_NUM 4 | Represents the number of TEE parameters.<br>**Since**: 20 |
-| NULL ((void*)0) | Represents a null pointer constant.<br>**Since**: 20 |
+| NULL ((void\*)0) | Represents a null pointer constant.<br>**Since**: 20 |
 | PARAM_NOT_USED(val) ((void)(val)) | Marks a parameter as unused.<br>**Since**: 20 |
 | TEE_PARAM_TYPES(param0Type, param1Type, param2Type, param3Type)  (((param3Type) << 12) \| ((param2Type) << 8) \| ((param1Type) << 4) \| (param0Type)) | Constructs the TEE parameter types from the provided types.<br>**Since**: 20 |
-| TEE_PARAM_TYPE_GET(paramTypes, index) (((paramTypes) >> (4U * (index))) & 0x0F) | Extracts the parameter type at the specified index from the TEE parameter types.<br>**Since**: 20 |
+| TEE_PARAM_TYPE_GET(paramTypes, index) (((paramTypes) >> (4U \* (index))) & 0x0F) | Extracts the parameter type at the specified index from the TEE parameter types.<br>**Since**: 20 |
 | S_VAR_NOT_USED(variable)  do {                          (void)(variable);         } while (0) | Marks a variable as unused.<br>**Since**: 20 |
 | OBJECT_NAME_LEN_MAX 256 | Maximum length for the object name.<br>**Since**: 20 |
 | NODE_LEN 8 | Defines the length of the node.<br>**Since**: 20 |
@@ -64,14 +64,13 @@ Defines basic data types and data structures of TEE.
 
 | Name | Description |
 | -- | -- |
-| [static inline bool check_param_type(uint32_t param_to_check, uint32_t valid0, uint32_t valid1, uint32_t valid2, uint32_t valid3)
-{return (TEE_PARAM_TYPES(valid0, valid1, valid2, valid3) == param_to_check)](#check_param_type) | Checks parameter types. |
+| [static inline bool check_param_type(uint32_t param_to_check, uint32_t valid0, uint32_t valid1, uint32_t valid2, uint32_t valid3) {return (TEE_PARAM_TYPES(valid0, valid1, valid2, valid3) == param_to_check)](#check_param_type) | Checks parameter types. |
 
 ### Variables
 
 | Name | Description |
 | -- | -- |
-| int *tee_mutex_handle | Defines the tee mutex handle.<br>**Since**: 20<br>**System capability**: SystemCapability.Tee.TeeClient<br><!--Device-int *tee_mutex_handle--><!--Device-int *tee_mutex_handle-End--> |
+| int \*tee_mutex_handle | Defines the tee mutex handle.<br>**Since**: 20<br>**System capability**: SystemCapability.Tee.TeeClient<br><!--Device-int *tee_mutex_handle--><!--Device-int *tee_mutex_handle-End--> |
 | uint32_t TEE_Result | Defines the return values.<br>**Since**: 20<br>**System capability**: SystemCapability.Tee.TeeClient<br><!--Device-uint32_t TEE_Result--><!--Device-uint32_t TEE_Result-End--> |
 | TEE_Result TEEC_Result | Defines the return values.<br>**Since**: 20<br>**System capability**: SystemCapability.Tee.TeeClient<br><!--Device-TEE_Result TEEC_Result--><!--Device-TEE_Result TEEC_Result-End--> |
 | uint32_t TEE_TASessionHandle | Defines the handle of TA session.<br>**Since**: 20<br>**System capability**: SystemCapability.Tee.TeeClient<br><!--Device-uint32_t TEE_TASessionHandle--><!--Device-uint32_t TEE_TASessionHandle-End--> |
@@ -443,10 +442,10 @@ Checks parameter types.
 
 | Parameter | Description |
 | -- | -- |
-| valid3) == param_to_check | Indicates the expected parameter values. |
-| [](capi-tee-defines-h.md#)v[](capi-tee-defines-h.md#)a[](capi-tee-defines-h.md#)l[](capi-tee-defines-h.md#)i[](capi-tee-defines-h.md#)d[](capi-tee-defines-h.md#)0[](capi-tee-defines-h.md#) | Indicates the first parameter type to check. |
-| [](capi-tee-defines-h.md#)v[](capi-tee-defines-h.md#)a[](capi-tee-defines-h.md#)l[](capi-tee-defines-h.md#)i[](capi-tee-defines-h.md#)d[](capi-tee-defines-h.md#)1[](capi-tee-defines-h.md#) | Indicates the second parameter type to check. |
-| [](capi-tee-defines-h.md#)v[](capi-tee-defines-h.md#)a[](capi-tee-defines-h.md#)l[](capi-tee-defines-h.md#)i[](capi-tee-defines-h.md#)d[](capi-tee-defines-h.md#)2[](capi-tee-defines-h.md#) | Indicates the third parameter type to check. |
+| uint32_t param_to_check | Indicates the expected parameter values. |
+| uint32_t valid0 | Indicates the first parameter type to check. |
+| uint32_t valid1 | Indicates the second parameter type to check. |
+| uint32_t valid2 | Indicates the third parameter type to check. |
 | valid3) == param_to_check | Indicates the fourth parameter type to check. |
 
 **Returns**:

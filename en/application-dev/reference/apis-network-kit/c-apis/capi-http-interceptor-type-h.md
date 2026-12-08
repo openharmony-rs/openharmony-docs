@@ -35,7 +35,7 @@ Defines the data structures for the C APIs of the global HTTP interceptor module
 
 | Name | typedef keyword | Description |
 | -- | -- | -- |
-| [typedef OH_Interceptor_Result (\*OH_Http_InterceptorHandler)(OH_Http_Interceptor_Request *request, OH_Http_Interceptor_Response *response, int32_t *isModified)](#oh_http_interceptorhandler) | OH_Http_InterceptorHandler | Defines the HTTP interceptor handler function. |
+| [typedef OH_Interceptor_Result (\*OH_Http_InterceptorHandler)(OH_Http_Interceptor_Request \*request, OH_Http_Interceptor_Response \*response, int32_t \*isModified)](#oh_http_interceptorhandler) | OH_Http_InterceptorHandler | Defines the HTTP interceptor handler function. |
 
 ## Enum type description
 
@@ -125,9 +125,9 @@ Defines the HTTP interceptor handler function.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Http_Interceptor_Request](capi-netstack-oh-http-interceptor-request.md) *request | Pointer to the HTTP request data packet (valid only in the request stage). |
-| [OH_Http_Interceptor_Response](capi-netstack-oh-http-interceptor-response.md) *response | Pointer to the HTTP response data packet (valid only in the response stage). |
-| int32_t *isModified | Output parameter, which indicates whether the interceptor has modified the data packet. This parameter is invalid for the interceptor of the **OH_TYPE_READ_ONLY** type. |
+| [OH_Http_Interceptor_Request](capi-netstack-oh-http-interceptor-request.md) \*request | Pointer to the HTTP request data packet (valid only in the request stage). |
+| [OH_Http_Interceptor_Response](capi-netstack-oh-http-interceptor-response.md) \*response | Pointer to the HTTP response data packet (valid only in the response stage). |
+| int32_t \*isModified | Output parameter, which indicates whether the interceptor has modified the data packet. This parameter is invalid for the interceptor of the **OH_TYPE_READ_ONLY** type. |
 
 **Returns**:
 

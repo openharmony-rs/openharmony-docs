@@ -7,6 +7,7 @@ typedef struct OH_AbilityRuntime_ModObjDispatcher_Variant {...} OH_AbilityRuntim
 ## Overview
 
 Defines a variant struct that uses a union with a type tag to distinguish the actual data type, for safely passing values of multiple types during parameter passing and return value receiving. The value of a variant is determined by the vt field, which specifies the actual stored data type and the valid member of the union. When a variant holds heap-allocated resources (such as strings and container handles), call [OH_AbilityRuntime_ModObjDispatcher_VariantClear](capi-modular-object-dispatcher-h.md#oh_abilityruntime_modobjdispatcher_variantclear). Simple types (boolean, integer, and floating-point) do not hold heap resources and do not need to be released by calling OH_AbilityRuntime_ModObjDispatcher_VariantClear.<br>
+
 > **NOTE**
 >
 > Do not call OH_AbilityRuntime_ModObjDispatcher_VariantClear on a shallow copy of the variant.

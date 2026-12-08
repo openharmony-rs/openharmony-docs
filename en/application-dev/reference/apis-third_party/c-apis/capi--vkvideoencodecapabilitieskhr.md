@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| void* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
+| void\* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
 | VkVideoEncodeCapabilityFlagsKHR flags | <!--Device-VkVideoEncodeCapabilityFlagsKHR flags--><!--Device-VkVideoEncodeCapabilityFlagsKHR flags-End--> |
 | VkVideoEncodeRateControlModeFlagsKHR rateControlModes | <!--Device-VkVideoEncodeRateControlModeFlagsKHR rateControlModes--><!--Device-VkVideoEncodeRateControlModeFlagsKHR rateControlModes-End--> |
 | uint32_t maxRateControlLayers | <!--Device-uint32_t maxRateControlLayers--><!--Device-uint32_t maxRateControlLayers-End--> |

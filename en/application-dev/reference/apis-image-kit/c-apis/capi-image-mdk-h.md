@@ -33,12 +33,12 @@ Declares functions that access the image rectangle, size, format, and component 
 
 | Name | Description |
 | -- | -- |
-| [ImageNative* OH_Image_InitImageNative(napi_env env, napi_value source)](#oh_image_initimagenative) | Parses an [ImageNative](capi-image-imagenative-.md) object at the native layer from a JavaScript native API <b>image </b> object. |
-| [int32_t OH_Image_ClipRect(const ImageNative* native, struct OhosImageRect* rect)](#oh_image_cliprect) | Obtains [OhosImageRect](capi-image-ohosimagerect.md) of an [ImageNative](capi-image-imagenative-.md) at the native layer. |
-| [int32_t OH_Image_Size(const ImageNative* native, struct OhosImageSize* size)](#oh_image_size) | Obtains [OhosImageSize](capi-image-ohosimagesize.md) of an [ImageNative](capi-image-imagenative-.md) object at the native layer. |
-| [int32_t OH_Image_Format(const ImageNative* native, int32_t* format)](#oh_image_format) | Obtains the image format of an [ImageNative](capi-image-imagenative-.md) object at the native layer. |
-| [int32_t OH_Image_GetComponent(const ImageNative* native, int32_t componentType, struct OhosImageComponent* componentNative)](#oh_image_getcomponent) | Obtains [OhosImageComponent](capi-image-ohosimagecomponent.md) of an [ImageNative](capi-image-imagenative-.md) object at the native layer. |
-| [int32_t OH_Image_Release(ImageNative* native)](#oh_image_release) | Releases an [ImageNative](capi-image-imagenative-.md) object at the native layer. Note: This API is not used to release a JavaScript native API <b>Image</b> object. It is used to release the object [ImageNative](capi-image-imagenative-.md) at the native layer parsed by calling [OH_Image_InitImageNative](capi-image-mdk-h.md#oh_image_initimagenative). |
+| [ImageNative\* OH_Image_InitImageNative(napi_env env, napi_value source)](#oh_image_initimagenative) | Parses an [ImageNative](capi-image-imagenative-.md) object at the native layer from a JavaScript native API <b>image </b> object. |
+| [int32_t OH_Image_ClipRect(const ImageNative\* native, struct OhosImageRect\* rect)](#oh_image_cliprect) | Obtains [OhosImageRect](capi-image-ohosimagerect.md) of an [ImageNative](capi-image-imagenative-.md) at the native layer. |
+| [int32_t OH_Image_Size(const ImageNative\* native, struct OhosImageSize\* size)](#oh_image_size) | Obtains [OhosImageSize](capi-image-ohosimagesize.md) of an [ImageNative](capi-image-imagenative-.md) object at the native layer. |
+| [int32_t OH_Image_Format(const ImageNative\* native, int32_t\* format)](#oh_image_format) | Obtains the image format of an [ImageNative](capi-image-imagenative-.md) object at the native layer. |
+| [int32_t OH_Image_GetComponent(const ImageNative\* native, int32_t componentType, struct OhosImageComponent\* componentNative)](#oh_image_getcomponent) | Obtains [OhosImageComponent](capi-image-ohosimagecomponent.md) of an [ImageNative](capi-image-imagenative-.md) object at the native layer. |
+| [int32_t OH_Image_Release(ImageNative\* native)](#oh_image_release) | Releases an [ImageNative](capi-image-imagenative-.md) object at the native layer. Note: This API is not used to release a JavaScript native API <b>Image</b> object. It is used to release the object [ImageNative](capi-image-imagenative-.md) at the native layer parsed by calling [OH_Image_InitImageNative](capi-image-mdk-h.md#oh_image_initimagenative). |
 
 ## Enum type description
 
@@ -116,7 +116,7 @@ Parses an [ImageNative](capi-image-imagenative-.md) object at the native layer f
 
 | Type | Description |
 | -- | -- |
-| [ImageNative*](capi-image-imagenative-.md) | Returns an [ImageNative](capi-image-imagenative-.md) pointer object if the operation is successful returns a null pointer otherwise. |
+| [ImageNative\*](capi-image-imagenative-.md) | Returns an [ImageNative](capi-image-imagenative-.md) pointer object if the operation is successful returns a null pointer otherwise. |
 
 **Reference**:
 
@@ -143,8 +143,8 @@ Obtains [OhosImageRect](capi-image-ohosimagerect.md) of an [ImageNative](capi-im
 
 | Parameter | Description |
 | -- | -- |
-| [const ImageNative](capi-image-imagenative-.md)* native | Indicates the pointer to an [ImageNative](capi-image-imagenative-.md) object at the native layer. |
-| [struct OhosImageRect](capi-image-ohosimagerect.md)* rect | Indicates the pointer to the [OhosImageRect](capi-image-ohosimagerect.md) object obtained. |
+| [const ImageNative](capi-image-imagenative-.md)\* native | Indicates the pointer to an [ImageNative](capi-image-imagenative-.md) object at the native layer. |
+| [struct OhosImageRect](capi-image-ohosimagerect.md)\* rect | Indicates the pointer to the [OhosImageRect](capi-image-ohosimagerect.md) object obtained. |
 
 **Returns**:
 
@@ -177,8 +177,8 @@ Obtains [OhosImageSize](capi-image-ohosimagesize.md) of an [ImageNative](capi-im
 
 | Parameter | Description |
 | -- | -- |
-| [const ImageNative](capi-image-imagenative-.md)* native | Indicates the pointer to an [ImageNative](capi-image-imagenative-.md) object at the native layer. |
-| [struct OhosImageSize](capi-image-ohosimagesize.md)* size | Indicates the pointer to the [OhosImageSize](capi-image-ohosimagesize.md) object obtained. |
+| [const ImageNative](capi-image-imagenative-.md)\* native | Indicates the pointer to an [ImageNative](capi-image-imagenative-.md) object at the native layer. |
+| [struct OhosImageSize](capi-image-ohosimagesize.md)\* size | Indicates the pointer to the [OhosImageSize](capi-image-ohosimagesize.md) object obtained. |
 
 **Returns**:
 
@@ -211,8 +211,8 @@ Obtains the image format of an [ImageNative](capi-image-imagenative-.md) object 
 
 | Parameter | Description |
 | -- | -- |
-| [const ImageNative](capi-image-imagenative-.md)* native | Indicates the pointer to an [ImageNative](capi-image-imagenative-.md) object at the native layer. |
-| int32_t* format | Indicates the pointer to the image format obtained. |
+| [const ImageNative](capi-image-imagenative-.md)\* native | Indicates the pointer to an [ImageNative](capi-image-imagenative-.md) object at the native layer. |
+| int32_t\* format | Indicates the pointer to the image format obtained. |
 
 **Returns**:
 
@@ -245,9 +245,9 @@ Obtains [OhosImageComponent](capi-image-ohosimagecomponent.md) of an [ImageNativ
 
 | Parameter | Description |
 | -- | -- |
-| [const ImageNative](capi-image-imagenative-.md)* native | Indicates the pointer to an [ImageNative](capi-image-imagenative-.md) object at the native layer. |
+| [const ImageNative](capi-image-imagenative-.md)\* native | Indicates the pointer to an [ImageNative](capi-image-imagenative-.md) object at the native layer. |
 | int32_t componentType | Indicates the type of the required component. |
-| [struct OhosImageComponent](capi-image-ohosimagecomponent.md)* componentNative | Indicates the pointer to the [OhosImageComponent](capi-image-ohosimagecomponent.md) object obtained. |
+| [struct OhosImageComponent](capi-image-ohosimagecomponent.md)\* componentNative | Indicates the pointer to the [OhosImageComponent](capi-image-ohosimagecomponent.md) object obtained. |
 
 **Returns**:
 
@@ -280,7 +280,7 @@ Releases an [ImageNative](capi-image-imagenative-.md) object at the native layer
 
 | Parameter | Description |
 | -- | -- |
-| [ImageNative](capi-image-imagenative-.md)* native | Indicates the pointer to an [ImageNative](capi-image-imagenative-.md) object at the native layer. |
+| [ImageNative](capi-image-imagenative-.md)\* native | Indicates the pointer to an [ImageNative](capi-image-imagenative-.md) object at the native layer. |
 
 **Returns**:
 

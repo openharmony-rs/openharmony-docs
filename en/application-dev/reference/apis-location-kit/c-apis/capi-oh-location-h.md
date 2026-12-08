@@ -18,9 +18,9 @@ Define interfaces for querying location switch status, starting locating, and st
 
 | Name | Description |
 | -- | -- |
-| [Location_ResultCode OH_Location_IsLocatingEnabled(bool* enabled)](#oh_location_islocatingenabled) | Check whether the location switch is enabled. |
-| [Location_ResultCode OH_Location_StartLocating(const Location_RequestConfig* requestConfig)](#oh_location_startlocating) | Start locating and subscribe location changed. |
-| [Location_ResultCode OH_Location_StopLocating(const Location_RequestConfig* requestConfig)](#oh_location_stoplocating) | Stop locating and unsubscribe location changed. |
+| [Location_ResultCode OH_Location_IsLocatingEnabled(bool\* enabled)](#oh_location_islocatingenabled) | Check whether the location switch is enabled. |
+| [Location_ResultCode OH_Location_StartLocating(const Location_RequestConfig\* requestConfig)](#oh_location_startlocating) | Start locating and subscribe location changed. |
+| [Location_ResultCode OH_Location_StopLocating(const Location_RequestConfig\* requestConfig)](#oh_location_stoplocating) | Stop locating and unsubscribe location changed. |
 
 ## Function description
 
@@ -44,7 +44,7 @@ Check whether the location switch is enabled.
 
 | Parameter | Description |
 | -- | -- |
-| bool* enabled | - It is a boolean pointer used to receive location switch status values. Equal to true indicates that the location switch is turned on, false indicates that the location switch is turned off. The caller needs to pass in a non empty boolean pointer, otherwise an error will be returned. |
+| bool\* enabled | - It is a boolean pointer used to receive location switch status values. Equal to true indicates that the location switch is turned on, false indicates that the location switch is turned off. The caller needs to pass in a non empty boolean pointer, otherwise an error will be returned. |
 
 **Returns**:
 
@@ -74,7 +74,7 @@ Start locating and subscribe location changed.
 
 | Parameter | Description |
 | -- | -- |
-| [const Location_RequestConfig](capi-location-location-requestconfig.md)* requestConfig | - Pointer to the locating request parameters. For details, see [Location_RequestConfig](capi-location-location-requestconfig.md). You can use [OH_Location_CreateRequestConfig](capi-oh-location-type-h.md#oh_location_createrequestconfig) to create an instance. |
+| [const Location_RequestConfig](capi-location-location-requestconfig.md)\* requestConfig | - Pointer to the locating request parameters. For details, see [Location_RequestConfig](capi-location-location-requestconfig.md). You can use [OH_Location_CreateRequestConfig](capi-oh-location-type-h.md#oh_location_createrequestconfig) to create an instance. |
 
 **Returns**:
 
@@ -104,7 +104,7 @@ Stop locating and unsubscribe location changed.
 
 | Parameter | Description |
 | -- | -- |
-| [const Location_RequestConfig](capi-location-location-requestconfig.md)* requestConfig | - Pointer to the locating request parameters. For details, see [Location_RequestConfig](capi-location-location-requestconfig.md). This parameter needs to be the same as the requestConfig pointer passed in [OH_Location_StartLocating](capi-oh-location-h.md#oh_location_startlocating). |
+| [const Location_RequestConfig](capi-location-location-requestconfig.md)\* requestConfig | - Pointer to the locating request parameters. For details, see [Location_RequestConfig](capi-location-location-requestconfig.md). This parameter needs to be the same as the requestConfig pointer passed in [OH_Location_StartLocating](capi-oh-location-h.md#oh_location_startlocating). |
 
 **Returns**:
 

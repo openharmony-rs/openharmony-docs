@@ -25,11 +25,11 @@ Defines the child process info type and accessor functions.
 
 | 名称 | 描述 |
 | -- | -- |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetChildProcessInfoByIndex(OH_AbilityRuntime_ChildProcessInfosHandle infos, uint32_t index, OH_AbilityRuntime_ChildProcessInfoHandle *info)](#oh_abilityruntime_getchildprocessinfobyindex) | 按其索引从集合中检索特定子进程信息句柄。 |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ChildProcessInfo_GetPid(OH_AbilityRuntime_ChildProcessInfoHandle info, int32_t *pid)](#oh_abilityruntime_childprocessinfo_getpid) | 获取子进程信息的PID。 |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ChildProcessInfo_GetParentPid(OH_AbilityRuntime_ChildProcessInfoHandle info, int32_t *parentPid)](#oh_abilityruntime_childprocessinfo_getparentpid) | 获取子进程的父进程PID。 |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ChildProcessInfo_GetProcessName(OH_AbilityRuntime_ChildProcessInfoHandle info, char *processName, uint32_t processNameSize, uint32_t *requiredSize)](#oh_abilityruntime_childprocessinfo_getprocessname) | 获取子进程信息的进程名称。 |
-| [void OH_AbilityRuntime_ReleaseChildProcessInfos(OH_AbilityRuntime_ChildProcessInfosHandle *infos)](#oh_abilityruntime_releasechildprocessinfos) | 发布子进程信息收集。 |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetChildProcessInfoByIndex(OH_AbilityRuntime_ChildProcessInfosHandle infos, uint32_t index, OH_AbilityRuntime_ChildProcessInfoHandle \*info)](#oh_abilityruntime_getchildprocessinfobyindex) | 按其索引从集合中检索特定子进程信息句柄。 |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ChildProcessInfo_GetPid(OH_AbilityRuntime_ChildProcessInfoHandle info, int32_t \*pid)](#oh_abilityruntime_childprocessinfo_getpid) | 获取子进程信息的PID。 |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ChildProcessInfo_GetParentPid(OH_AbilityRuntime_ChildProcessInfoHandle info, int32_t \*parentPid)](#oh_abilityruntime_childprocessinfo_getparentpid) | 获取子进程的父进程PID。 |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ChildProcessInfo_GetProcessName(OH_AbilityRuntime_ChildProcessInfoHandle info, char \*processName, uint32_t processNameSize, uint32_t \*requiredSize)](#oh_abilityruntime_childprocessinfo_getprocessname) | 获取子进程信息的进程名称。 |
+| [void OH_AbilityRuntime_ReleaseChildProcessInfos(OH_AbilityRuntime_ChildProcessInfosHandle \*infos)](#oh_abilityruntime_releasechildprocessinfos) | 发布子进程信息收集。 |
 
 ## 函数说明
 
@@ -55,7 +55,7 @@ AbilityRuntime_ErrorCode OH_AbilityRuntime_GetChildProcessInfoByIndex(OH_Ability
 | -- | -- |
 | OH_AbilityRuntime_ChildProcessInfosHandle infos | 关于自身应用程序中所有子进程的信息。 |
 | uint32_t index | 要检索的子进程信息的索引。必须严格小于计数。 |
-| OH_AbilityRuntime_ChildProcessInfoHandle *info | 检索到的指定索引的单个子进程信息句柄。 |
+| OH_AbilityRuntime_ChildProcessInfoHandle \*info | 检索到的指定索引的单个子进程信息句柄。 |
 
 **返回值：**
 
@@ -84,7 +84,7 @@ AbilityRuntime_ErrorCode OH_AbilityRuntime_ChildProcessInfo_GetPid(OH_AbilityRun
 | 参数项 | 描述 |
 | -- | -- |
 | OH_AbilityRuntime_ChildProcessInfoHandle info | 指向子进程信息的指针。不能是nullptr。 |
-| int32_t *pid | 输出参数，返回子进程PID。不能是nullptr。 |
+| int32_t \*pid | 输出参数，返回子进程PID。不能是nullptr。 |
 
 **返回值：**
 
@@ -113,7 +113,7 @@ AbilityRuntime_ErrorCode OH_AbilityRuntime_ChildProcessInfo_GetParentPid(OH_Abil
 | 参数项 | 描述 |
 | -- | -- |
 | OH_AbilityRuntime_ChildProcessInfoHandle info | 指向子进程信息的指针。不能是nullptr。 |
-| int32_t *parentPid | 输出参数，返回父进程PID。不能是nullptr。 |
+| int32_t \*parentPid | 输出参数，返回父进程PID。不能是nullptr。 |
 
 **返回值：**
 
@@ -142,9 +142,9 @@ AbilityRuntime_ErrorCode OH_AbilityRuntime_ChildProcessInfo_GetProcessName(OH_Ab
 | 参数项 | 描述 |
 | -- | -- |
 | OH_AbilityRuntime_ChildProcessInfoHandle info | 【in】指向子进程信息的指针。它不能为NULL。 |
-| char *processName | 【out】表示接收进程名的缓冲区。 |
+| char \*processName | 【out】表示接收进程名的缓冲区。 |
 | uint32_t processNameSize | 【in】表示缓冲区的大小（以字节为单位），包括尾随NUL。 |
-| uint32_t *requiredSize | 【out】所需的大小（以字节为单位），包括尾随NUL。 |
+| uint32_t \*requiredSize | 【out】所需的大小（以字节为单位），包括尾随NUL。 |
 
 **返回值：**
 
@@ -172,6 +172,6 @@ void OH_AbilityRuntime_ReleaseChildProcessInfos(OH_AbilityRuntime_ChildProcessIn
 
 | 参数项 | 描述 |
 | -- | -- |
-| OH_AbilityRuntime_ChildProcessInfosHandle *infos | 【in】要释放的子进程信息。它不能为NULL。 释放后，handle将被设置为NULL。 |
+| OH_AbilityRuntime_ChildProcessInfosHandle \*infos | 【in】要释放的子进程信息。它不能为NULL。 释放后，handle将被设置为NULL。 |
 
 

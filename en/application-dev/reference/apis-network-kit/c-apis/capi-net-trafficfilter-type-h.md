@@ -79,7 +79,7 @@ Declares the common types and error codes required for network traffic filtering
 
 | Name | typedef keyword | Description |
 | -- | -- | -- |
-| [typedef OH_TrafficFilter_PacketDecision (\*OH_TrafficFilter_PacketCallback)(const OH_TrafficFilter_PacketDesc* packet, void* userData)](#oh_trafficfilter_packetcallback) | OH_TrafficFilter_PacketCallback | Packet callback function type |
+| [typedef OH_TrafficFilter_PacketDecision (\*OH_TrafficFilter_PacketCallback)(const OH_TrafficFilter_PacketDesc\* packet, void\* userData)](#oh_trafficfilter_packetcallback) | OH_TrafficFilter_PacketCallback | Packet callback function type |
 
 ## Enum type description
 
@@ -270,8 +270,8 @@ Packet callback function type
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_TrafficFilter_PacketDesc](capi-trafficfilter-oh-trafficfilter-packetdesc.md)* packet | Packet descriptor |
-| void* userData | User data |
+| [const OH_TrafficFilter_PacketDesc](capi-trafficfilter-oh-trafficfilter-packetdesc.md)\* packet | Packet descriptor |
+| void\* userData | User data |
 
 **Returns**:
 

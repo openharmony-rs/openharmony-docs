@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| const void* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
+| const void\* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
 | VkDescriptorSet srcSet | <!--Device-VkDescriptorSet srcSet--><!--Device-VkDescriptorSet srcSet-End--> |
 | uint32_t srcBinding | <!--Device-uint32_t srcBinding--><!--Device-uint32_t srcBinding-End--> |
 | uint32_t srcArrayElement | <!--Device-uint32_t srcArrayElement--><!--Device-uint32_t srcArrayElement-End--> |

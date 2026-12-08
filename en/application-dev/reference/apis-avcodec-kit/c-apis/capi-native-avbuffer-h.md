@@ -25,15 +25,15 @@ The file declares the functions of the media struct AVBuffer.
 
 | Name | Description |
 | -- | -- |
-| [OH_AVBuffer *OH_AVBuffer_Create(int32_t capacity)](#oh_avbuffer_create) | Creates an OH_AVBuffer instance. You must call [OH_AVBuffer_Destroy](capi-native-avbuffer-h.md#oh_avbuffer_destroy) to manually release the OH_AVBuffer instance returned. |
-| [OH_AVErrCode OH_AVBuffer_Destroy(OH_AVBuffer *buffer)](#oh_avbuffer_destroy) | Releases an OH_AVBuffer instance. A buffer cannot be destroyed repeatedly. |
-| [OH_AVErrCode OH_AVBuffer_GetBufferAttr(OH_AVBuffer *buffer, OH_AVCodecBufferAttr *attr)](#oh_avbuffer_getbufferattr) | Obtains the basic attributes, including **pts**, **size**, **offset**, and **flags**, of a buffer. |
-| [OH_AVErrCode OH_AVBuffer_SetBufferAttr(OH_AVBuffer *buffer, const OH_AVCodecBufferAttr *attr)](#oh_avbuffer_setbufferattr) | Sets the basic attributes, including **pts**, **size**, **offset**, and **flags**, of a buffer. |
-| [OH_AVFormat *OH_AVBuffer_GetParameter(OH_AVBuffer *buffer)](#oh_avbuffer_getparameter) | Obtains parameters except basic attributes of a buffer. The information is carried in an OH_AVFormat instance. You must call [OH_AVFormat_Destroy](capi-native-avformat-h.md#oh_avformat_destroy) to manually release the OH_AVFormat instance returned. |
-| [OH_AVErrCode OH_AVBuffer_SetParameter(OH_AVBuffer *buffer, const OH_AVFormat *format)](#oh_avbuffer_setparameter) | Sets parameters except basic attributes of a buffer. The information is carried in an OH_AVFormat instance. |
-| [uint8_t *OH_AVBuffer_GetAddr(OH_AVBuffer *buffer)](#oh_avbuffer_getaddr) | Obtains the virtual address of a data buffer. |
-| [int32_t OH_AVBuffer_GetCapacity(OH_AVBuffer *buffer)](#oh_avbuffer_getcapacity) | Obtains the capacity (in bytes) of a buffer. |
-| [OH_NativeBuffer *OH_AVBuffer_GetNativeBuffer(OH_AVBuffer *buffer)](#oh_avbuffer_getnativebuffer) | Obtains the pointer to an OH_NativeBuffer instance. You must call [OH_NativeBuffer_Unreference](../../apis-arkgraphics2d/c-apis/capi-native-buffer-h.md#oh_nativebuffer_unreference) to manually release the OH_NativeBuffer instance returned. |
+| [OH_AVBuffer \*OH_AVBuffer_Create(int32_t capacity)](#oh_avbuffer_create) | Creates an OH_AVBuffer instance. You must call [OH_AVBuffer_Destroy](capi-native-avbuffer-h.md#oh_avbuffer_destroy) to manually release the OH_AVBuffer instance returned. |
+| [OH_AVErrCode OH_AVBuffer_Destroy(OH_AVBuffer \*buffer)](#oh_avbuffer_destroy) | Releases an OH_AVBuffer instance. A buffer cannot be destroyed repeatedly. |
+| [OH_AVErrCode OH_AVBuffer_GetBufferAttr(OH_AVBuffer \*buffer, OH_AVCodecBufferAttr \*attr)](#oh_avbuffer_getbufferattr) | Obtains the basic attributes, including **pts**, **size**, **offset**, and **flags**, of a buffer. |
+| [OH_AVErrCode OH_AVBuffer_SetBufferAttr(OH_AVBuffer \*buffer, const OH_AVCodecBufferAttr \*attr)](#oh_avbuffer_setbufferattr) | Sets the basic attributes, including **pts**, **size**, **offset**, and **flags**, of a buffer. |
+| [OH_AVFormat \*OH_AVBuffer_GetParameter(OH_AVBuffer \*buffer)](#oh_avbuffer_getparameter) | Obtains parameters except basic attributes of a buffer. The information is carried in an OH_AVFormat instance. You must call [OH_AVFormat_Destroy](capi-native-avformat-h.md#oh_avformat_destroy) to manually release the OH_AVFormat instance returned. |
+| [OH_AVErrCode OH_AVBuffer_SetParameter(OH_AVBuffer \*buffer, const OH_AVFormat \*format)](#oh_avbuffer_setparameter) | Sets parameters except basic attributes of a buffer. The information is carried in an OH_AVFormat instance. |
+| [uint8_t \*OH_AVBuffer_GetAddr(OH_AVBuffer \*buffer)](#oh_avbuffer_getaddr) | Obtains the virtual address of a data buffer. |
+| [int32_t OH_AVBuffer_GetCapacity(OH_AVBuffer \*buffer)](#oh_avbuffer_getcapacity) | Obtains the capacity (in bytes) of a buffer. |
+| [OH_NativeBuffer \*OH_AVBuffer_GetNativeBuffer(OH_AVBuffer \*buffer)](#oh_avbuffer_getnativebuffer) | Obtains the pointer to an OH_NativeBuffer instance. You must call [OH_NativeBuffer_Unreference](../../apis-arkgraphics2d/c-apis/capi-native-buffer-h.md#oh_nativebuffer_unreference) to manually release the OH_NativeBuffer instance returned. |
 
 ## Function description
 
@@ -63,7 +63,7 @@ Creates an OH_AVBuffer instance. You must call [OH_AVBuffer_Destroy](capi-native
 
 | Type | Description |
 | -- | -- |
-| [OH_AVBuffer *](capi-core-oh-avbuffer.md) | Pointer to the OH_AVBuffer instance created. If the operation fails, NULL is returned. <br>The possible causes of an operation failure are as follows: <br>1. The value of **capacity** is less than or equal to **0**. <br>2. An internal error occurs, or the system does not have resources. |
+| [OH_AVBuffer \*](capi-core-oh-avbuffer.md) | Pointer to the OH_AVBuffer instance created. If the operation fails, NULL is returned. <br>The possible causes of an operation failure are as follows: <br>1. The value of **capacity** is less than or equal to **0**. <br>2. An internal error occurs, or the system does not have resources. |
 
 ### OH_AVBuffer_Destroy()
 
@@ -85,7 +85,7 @@ Releases an OH_AVBuffer instance. A buffer cannot be destroyed repeatedly.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVBuffer](capi-core-oh-avbuffer.md) *buffer | Pointer to an OH_AVBuffer instance. |
+| [OH_AVBuffer](capi-core-oh-avbuffer.md) \*buffer | Pointer to an OH_AVBuffer instance. |
 
 **Returns**:
 
@@ -113,8 +113,8 @@ Obtains the basic attributes, including **pts**, **size**, **offset**, and **fla
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVBuffer](capi-core-oh-avbuffer.md) *buffer | Pointer to an OH_AVBuffer instance. |
-| [OH_AVCodecBufferAttr](capi-core-oh-avcodecbufferattr.md) *attr | Pointer to an OH_AVCodecBufferAttr instance. |
+| [OH_AVBuffer](capi-core-oh-avbuffer.md) \*buffer | Pointer to an OH_AVBuffer instance. |
+| [OH_AVCodecBufferAttr](capi-core-oh-avcodecbufferattr.md) \*attr | Pointer to an OH_AVCodecBufferAttr instance. |
 
 **Returns**:
 
@@ -142,8 +142,8 @@ Sets the basic attributes, including **pts**, **size**, **offset**, and **flags*
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVBuffer](capi-core-oh-avbuffer.md) *buffer | Pointer to an OH_AVBuffer instance. |
-| [const OH_AVCodecBufferAttr](capi-core-oh-avcodecbufferattr.md) *attr | Pointer to an OH_AVCodecBufferAttr instance. |
+| [OH_AVBuffer](capi-core-oh-avbuffer.md) \*buffer | Pointer to an OH_AVBuffer instance. |
+| [const OH_AVCodecBufferAttr](capi-core-oh-avcodecbufferattr.md) \*attr | Pointer to an OH_AVCodecBufferAttr instance. |
 
 **Returns**:
 
@@ -171,13 +171,13 @@ Obtains parameters except basic attributes of a buffer. The information is carri
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVBuffer](capi-core-oh-avbuffer.md) *buffer | Pointer to an OH_AVBuffer instance. |
+| [OH_AVBuffer](capi-core-oh-avbuffer.md) \*buffer | Pointer to an OH_AVBuffer instance. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [OH_AVFormat *](capi-core-oh-avformat.md) | If the operation is successful, the pointer to the OH_AVFormat instance is returned. Otherwise, NULL is returned. <br>The possible causes are as follows: <br>1. The value of **buffer** is nullptr. <br>2. The meta of the buffer is nullptr. <br>3. The value of **buffer** fails parameter structure verification. |
+| [OH_AVFormat \*](capi-core-oh-avformat.md) | If the operation is successful, the pointer to the OH_AVFormat instance is returned. Otherwise, NULL is returned. <br>The possible causes are as follows: <br>1. The value of **buffer** is nullptr. <br>2. The meta of the buffer is nullptr. <br>3. The value of **buffer** fails parameter structure verification. |
 
 ### OH_AVBuffer_SetParameter()
 
@@ -199,8 +199,8 @@ Sets parameters except basic attributes of a buffer. The information is carried 
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVBuffer](capi-core-oh-avbuffer.md) *buffer | Pointer to an OH_AVBuffer instance. |
-| [const OH_AVFormat](capi-core-oh-avformat.md) *format | Pointer to an OH_AVFormat instance. |
+| [OH_AVBuffer](capi-core-oh-avbuffer.md) \*buffer | Pointer to an OH_AVBuffer instance. |
+| [const OH_AVFormat](capi-core-oh-avformat.md) \*format | Pointer to an OH_AVFormat instance. |
 
 **Returns**:
 
@@ -228,13 +228,13 @@ Obtains the virtual address of a data buffer.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVBuffer](capi-core-oh-avbuffer.md) *buffer | Pointer to an OH_AVBuffer instance. |
+| [OH_AVBuffer](capi-core-oh-avbuffer.md) \*buffer | Pointer to an OH_AVBuffer instance. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| uint8_t * | Virtual address. If the operation fails, NULL is returned. <br>The possible causes of an operation failure are as follows: <br>1. The value of **buffer** is a null pointer. <br>2. The value of **OH_AVBuffer** fails parameter structure verification. <br>3. An internal error occurs. |
+| uint8_t \* | Virtual address. If the operation fails, NULL is returned. <br>The possible causes of an operation failure are as follows: <br>1. The value of **buffer** is a null pointer. <br>2. The value of **OH_AVBuffer** fails parameter structure verification. <br>3. An internal error occurs. |
 
 ### OH_AVBuffer_GetCapacity()
 
@@ -256,7 +256,7 @@ Obtains the capacity (in bytes) of a buffer.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVBuffer](capi-core-oh-avbuffer.md) *buffer | Pointer to an OH_AVBuffer instance. |
+| [OH_AVBuffer](capi-core-oh-avbuffer.md) \*buffer | Pointer to an OH_AVBuffer instance. |
 
 **Returns**:
 
@@ -284,12 +284,12 @@ Obtains the pointer to an OH_NativeBuffer instance. You must call [OH_NativeBuff
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVBuffer](capi-core-oh-avbuffer.md) *buffer | Pointer to an OH_AVBuffer instance. |
+| [OH_AVBuffer](capi-core-oh-avbuffer.md) \*buffer | Pointer to an OH_AVBuffer instance. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [OH_NativeBuffer *](capi-core-oh-nativebuffer.md) | Pointer to the OH_NativeBuffer instance created. If the operation fails, NULL is returned. <br>The possible causes of an operation failure are as follows: <br>1. The value of **buffer** is a null pointer. <br>2. The value of **OH_AVBuffer** fails parameter structure verification. <br>3. An internal error occurs. |
+| [OH_NativeBuffer \*](capi-core-oh-nativebuffer.md) | Pointer to the OH_NativeBuffer instance created. If the operation fails, NULL is returned. <br>The possible causes of an operation failure are as follows: <br>1. The value of **buffer** is a null pointer. <br>2. The value of **OH_AVBuffer** fails parameter structure verification. <br>3. An internal error occurs. |
 
 

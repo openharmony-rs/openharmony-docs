@@ -27,7 +27,7 @@ move to vk_ohos_native_buffer.h
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| const void* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
+| const void\* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
 | VkBool32 sharedImage | <!--Device-VkBool32 sharedImage--><!--Device-VkBool32 sharedImage-End--> |
 
 

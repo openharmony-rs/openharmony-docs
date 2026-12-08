@@ -25,11 +25,11 @@ Declare device info interfaces.
 
 | Name | Description |
 | -- | -- |
-| [AVSession_ErrCode OH_DeviceInfo_GetAVCastCategory(AVSession_DeviceInfo *deviceInfo, AVSession_AVCastCategory *aVCastCategory)](#oh_deviceinfo_getavcastcategory) | Get Cast Category of the target device. |
-| [AVSession_ErrCode OH_DeviceInfo_GetDeviceId(AVSession_DeviceInfo *deviceInfo, char **deviceId)](#oh_deviceinfo_getdeviceid) | Get device Id of the target device. |
-| [AVSession_ErrCode OH_DeviceInfo_GetDeviceName(AVSession_DeviceInfo *deviceInfo, char **deviceName)](#oh_deviceinfo_getdevicename) | Get device name of the target device. |
-| [AVSession_ErrCode OH_DeviceInfo_GetDeviceType(AVSession_DeviceInfo *deviceInfo, AVSession_DeviceType *deviceType)](#oh_deviceinfo_getdevicetype) | Get device type of the target device. |
-| [AVSession_ErrCode OH_DeviceInfo_GetSupportedProtocols(AVSession_DeviceInfo *deviceInfo, uint32_t *deviceProtocolType)](#oh_deviceinfo_getsupportedprotocols) | Get supported protocols of the target device. |
+| [AVSession_ErrCode OH_DeviceInfo_GetAVCastCategory(AVSession_DeviceInfo \*deviceInfo, AVSession_AVCastCategory \*aVCastCategory)](#oh_deviceinfo_getavcastcategory) | Get Cast Category of the target device. |
+| [AVSession_ErrCode OH_DeviceInfo_GetDeviceId(AVSession_DeviceInfo \*deviceInfo, char \*\*deviceId)](#oh_deviceinfo_getdeviceid) | Get device Id of the target device. |
+| [AVSession_ErrCode OH_DeviceInfo_GetDeviceName(AVSession_DeviceInfo \*deviceInfo, char \*\*deviceName)](#oh_deviceinfo_getdevicename) | Get device name of the target device. |
+| [AVSession_ErrCode OH_DeviceInfo_GetDeviceType(AVSession_DeviceInfo \*deviceInfo, AVSession_DeviceType \*deviceType)](#oh_deviceinfo_getdevicetype) | Get device type of the target device. |
+| [AVSession_ErrCode OH_DeviceInfo_GetSupportedProtocols(AVSession_DeviceInfo \*deviceInfo, uint32_t \*deviceProtocolType)](#oh_deviceinfo_getsupportedprotocols) | Get supported protocols of the target device. |
 
 ## Function description
 
@@ -53,8 +53,8 @@ Get Cast Category of the target device.
 
 | Parameter | Description |
 | -- | -- |
-| [AVSession_DeviceInfo](capi-ohavsession-avsession-deviceinfo.md) *deviceInfo | The deviceInfo instance pointer |
-| [AVSession_AVCastCategory](capi-native-avsession-base-h.md#avsession_avcastcategory) *aVCastCategory | The pointer [AVSession_AVCastCategory](capi-native-avsession-base-h.md#avsession_avcastcategory) variable that will be set the device Cast Category value. |
+| [AVSession_DeviceInfo](capi-ohavsession-avsession-deviceinfo.md) \*deviceInfo | The deviceInfo instance pointer |
+| [AVSession_AVCastCategory](capi-native-avsession-base-h.md#avsession_avcastcategory) \*aVCastCategory | The pointer [AVSession_AVCastCategory](capi-native-avsession-base-h.md#avsession_avcastcategory) variable that will be set the device Cast Category value. |
 
 **Returns**:
 
@@ -82,8 +82,8 @@ Get device Id of the target device.
 
 | Parameter | Description |
 | -- | -- |
-| [AVSession_DeviceInfo](capi-ohavsession-avsession-deviceinfo.md) *deviceInfo | The deviceInfo instance pointer |
-| char **deviceId | the pointer variable that will be set the device id value. |
+| [AVSession_DeviceInfo](capi-ohavsession-avsession-deviceinfo.md) \*deviceInfo | The deviceInfo instance pointer |
+| char \*\*deviceId | the pointer variable that will be set the device id value. |
 
 **Returns**:
 
@@ -111,8 +111,8 @@ Get device name of the target device.
 
 | Parameter | Description |
 | -- | -- |
-| [AVSession_DeviceInfo](capi-ohavsession-avsession-deviceinfo.md) *deviceInfo | The deviceInfo instance pointer |
-| char **deviceName | the pointer variable that will be set the device name value. |
+| [AVSession_DeviceInfo](capi-ohavsession-avsession-deviceinfo.md) \*deviceInfo | The deviceInfo instance pointer |
+| char \*\*deviceName | the pointer variable that will be set the device name value. |
 
 **Returns**:
 
@@ -140,8 +140,8 @@ Get device type of the target device.
 
 | Parameter | Description |
 | -- | -- |
-| [AVSession_DeviceInfo](capi-ohavsession-avsession-deviceinfo.md) *deviceInfo | The deviceInfo instance pointer |
-| [AVSession_DeviceType](capi-native-avsession-base-h.md#avsession_devicetype) *deviceType | the pointer [AVSession_DeviceType](capi-native-avsession-base-h.md#avsession_devicetype) variable that will be set the device type value. |
+| [AVSession_DeviceInfo](capi-ohavsession-avsession-deviceinfo.md) \*deviceInfo | The deviceInfo instance pointer |
+| [AVSession_DeviceType](capi-native-avsession-base-h.md#avsession_devicetype) \*deviceType | the pointer [AVSession_DeviceType](capi-native-avsession-base-h.md#avsession_devicetype) variable that will be set the device type value. |
 
 **Returns**:
 
@@ -169,8 +169,8 @@ Get supported protocols of the target device.
 
 | Parameter | Description |
 | -- | -- |
-| [AVSession_DeviceInfo](capi-ohavsession-avsession-deviceinfo.md) *deviceInfo | The deviceInfo instance pointer |
-| uint32_t *deviceProtocolType | the pointer variable that will be set the protocols supported by current device, can be union of ProtocolType. |
+| [AVSession_DeviceInfo](capi-ohavsession-avsession-deviceinfo.md) \*deviceInfo | The deviceInfo instance pointer |
+| uint32_t \*deviceProtocolType | the pointer variable that will be set the protocols supported by current device, can be union of ProtocolType. |
 
 **Returns**:
 

@@ -18,8 +18,8 @@ Declare tee driver client API.
 
 | Name | Description |
 | -- | -- |
-| [int64_t tee_drv_open(const char *drv_name, const void *param, uint32_t param_len)](#tee_drv_open) | Open the specified driver in the TEE. |
-| [int64_t tee_drv_ioctl(int64_t fd, uint32_t cmd_id, const void *param, uint32_t param_len)](#tee_drv_ioctl) | Cancels an operation. |
+| [int64_t tee_drv_open(const char \*drv_name, const void \*param, uint32_t param_len)](#tee_drv_open) | Open the specified driver in the TEE. |
+| [int64_t tee_drv_ioctl(int64_t fd, uint32_t cmd_id, const void \*param, uint32_t param_len)](#tee_drv_ioctl) | Cancels an operation. |
 | [int64_t tee_drv_close(int64_t fd)](#tee_drv_close) | Open the specified driver in the TEE. |
 
 ## Function description
@@ -44,8 +44,8 @@ Open the specified driver in the TEE.
 
 | Parameter | Description |
 | -- | -- |
-| const char *drv_name | [IN] The driver name. |
-| const void *param | [IN] The parameter information. |
+| const char \*drv_name | [IN] The driver name. |
+| const void \*param | [IN] The parameter information. |
 | uint32_t param_len | [IN] The length of the parameter. |
 
 **Returns**:
@@ -76,7 +76,7 @@ Cancels an operation.
 | -- | -- |
 | int64_t fd | [IN] The file descriptor of the driver. |
 | uint32_t cmd_id | [IN] The command id. |
-| const void *param | [IN] The parameter information. |
+| const void \*param | [IN] The parameter information. |
 | uint32_t param_len | [IN] The length of the parameter. |
 
 **Returns**:

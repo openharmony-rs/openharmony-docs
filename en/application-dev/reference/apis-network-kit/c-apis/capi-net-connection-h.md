@@ -18,33 +18,33 @@ Provide C interface for the data network connection module of network management
 
 | Name | Description |
 | -- | -- |
-| [int32_t OH_NetConn_HasDefaultNet(int32_t *hasDefaultNet)](#oh_netconn_hasdefaultnet) | Checks whether a default activated data network is available. |
-| [int32_t OH_NetConn_GetDefaultNet(NetConn_NetHandle *netHandle)](#oh_netconn_getdefaultnet) | Obtains the default activated data network. |
-| [int32_t OH_NetConn_IsDefaultNetMetered(int32_t *isMetered)](#oh_netconn_isdefaultnetmetered) | Checks whether metering is enabled for the default data network. |
-| [int32_t OH_NetConn_GetConnectionProperties(NetConn_NetHandle *netHandle, NetConn_ConnectionProperties *prop)](#oh_netconn_getconnectionproperties) | Obtains the link information of a data network. |
-| [int32_t OH_NetConn_GetNetCapabilities(NetConn_NetHandle *netHandle, NetConn_NetCapabilities *netCapabilities)](#oh_netconn_getnetcapabilities) | Obtains the capabilities of a data network. |
-| [int32_t OH_NetConn_GetDefaultHttpProxy(NetConn_HttpProxy *httpProxy)](#oh_netconn_getdefaulthttpproxy) | Obtains the default network proxy. |
-| [int32_t OH_NetConn_GetAddrInfo(char *host, char *serv, struct addrinfo *hint, struct addrinfo **res, int32_t netId)](#oh_netconn_getaddrinfo) | Obtains the DNS result based on the specified **netId**. |
-| [int32_t OH_NetConn_FreeDnsResult(struct addrinfo *res)](#oh_netconn_freednsresult) | Releases the DNS query result. |
-| [int32_t OH_NetConn_GetAllNets(NetConn_NetHandleList *netHandleList)](#oh_netconn_getallnets) | Obtains all activated data networks. |
+| [int32_t OH_NetConn_HasDefaultNet(int32_t \*hasDefaultNet)](#oh_netconn_hasdefaultnet) | Checks whether a default activated data network is available. |
+| [int32_t OH_NetConn_GetDefaultNet(NetConn_NetHandle \*netHandle)](#oh_netconn_getdefaultnet) | Obtains the default activated data network. |
+| [int32_t OH_NetConn_IsDefaultNetMetered(int32_t \*isMetered)](#oh_netconn_isdefaultnetmetered) | Checks whether metering is enabled for the default data network. |
+| [int32_t OH_NetConn_GetConnectionProperties(NetConn_NetHandle \*netHandle, NetConn_ConnectionProperties \*prop)](#oh_netconn_getconnectionproperties) | Obtains the link information of a data network. |
+| [int32_t OH_NetConn_GetNetCapabilities(NetConn_NetHandle \*netHandle, NetConn_NetCapabilities \*netCapabilities)](#oh_netconn_getnetcapabilities) | Obtains the capabilities of a data network. |
+| [int32_t OH_NetConn_GetDefaultHttpProxy(NetConn_HttpProxy \*httpProxy)](#oh_netconn_getdefaulthttpproxy) | Obtains the default network proxy. |
+| [int32_t OH_NetConn_GetAddrInfo(char \*host, char \*serv, struct addrinfo \*hint, struct addrinfo \*\*res, int32_t netId)](#oh_netconn_getaddrinfo) | Obtains the DNS result based on the specified **netId**. |
+| [int32_t OH_NetConn_FreeDnsResult(struct addrinfo \*res)](#oh_netconn_freednsresult) | Releases the DNS query result. |
+| [int32_t OH_NetConn_GetAllNets(NetConn_NetHandleList \*netHandleList)](#oh_netconn_getallnets) | Obtains all activated data networks. |
 | [int32_t OHOS_NetConn_RegisterDnsResolver(OH_NetConn_CustomDnsResolver resolver)](#ohos_netconn_registerdnsresolver) | Registers a custom DNS resolver.(Deprecated) |
 | [int32_t OHOS_NetConn_UnregisterDnsResolver(void)](#ohos_netconn_unregisterdnsresolver) | Unregisters a custom DNS resolver.(Deprecated) |
 | [int32_t OH_NetConn_RegisterDnsResolver(OH_NetConn_CustomDnsResolver resolver)](#oh_netconn_registerdnsresolver) | Registers a custom DNS resolver. When the custom DNS resolver is no longer needed, call [OH_NetConn_UnregisterDnsResolver](capi-net-connection-h.md#oh_netconn_unregisterdnsresolver) to unregister it.<br> It is recommended to use the [OH_NetConn_RegisterCustomDnsResolver](capi-net-connection-h.md#oh_netconn_registercustomdnsresolver) API for registration. When using [OH_NetConn_RegisterCustomDnsResolver](capi-net-connection-h.md#oh_netconn_registercustomdnsresolver), you need to use the [OH_NetConn_UnregisterCustomDnsResolver](capi-net-connection-h.md#oh_netconn_unregistercustomdnsresolver) API to unregister the resolver.(Deprecated) |
 | [int32_t OH_NetConn_UnregisterDnsResolver(void)](#oh_netconn_unregisterdnsresolver) | Unregisters a custom DNS resolver.(Deprecated) |
 | [int32_t OH_NetConn_RegisterCustomDnsResolver(OH_NetConn_CustomDnsResolver resolver)](#oh_netconn_registercustomdnsresolver) | Registers a custom DNS resolver. After registration, system DNS resolution requests will preferentially call back this resolver, allowing you to return custom resolution results as needed. If no custom result is returned, the system default DNS resolution rules will continue to be used. Only one custom DNS resolver can be active globally at a time. To change the resolver, call [OH_NetConn_UnregisterCustomDnsResolver](capi-net-connection-h.md#oh_netconn_unregistercustomdnsresolver) to unregister the existing resolver first, and then register a new one. Scope: Applicable to system DNS queries and DNS queries initiated by applications through the system network library. Not applicable to resolution requests through non-system DNS channels, such as HTTPDNS resolution or encrypted DNS resolution (e.g., DoH/DoT) implemented by the application itself. When the custom DNS resolver is no longer needed, call [OH_NetConn_UnregisterCustomDnsResolver](capi-net-connection-h.md#oh_netconn_unregistercustomdnsresolver) to unregister it. |
 | [int32_t OH_NetConn_UnregisterCustomDnsResolver(void)](#oh_netconn_unregistercustomdnsresolver) | Unregisters the custom DNS resolver. |
-| [int32_t OH_NetConn_BindSocket(int32_t socketFd, NetConn_NetHandle *netHandle)](#oh_netconn_bindsocket) | Binds a socket to the specified network. |
-| [int32_t OH_NetConn_SetAppHttpProxy(NetConn_HttpProxy *httpProxy)](#oh_netconn_setapphttpproxy) | Sets an HTTP proxy for the current application. |
-| [int32_t OH_NetConn_RegisterAppHttpProxyCallback(OH_NetConn_AppHttpProxyChange appHttpProxyChange, uint32_t *callbackId)](#oh_netconn_registerapphttpproxycallback) | Registers a callback for HTTP proxy changes of the application. |
+| [int32_t OH_NetConn_BindSocket(int32_t socketFd, NetConn_NetHandle \*netHandle)](#oh_netconn_bindsocket) | Binds a socket to the specified network. |
+| [int32_t OH_NetConn_SetAppHttpProxy(NetConn_HttpProxy \*httpProxy)](#oh_netconn_setapphttpproxy) | Sets an HTTP proxy for the current application. |
+| [int32_t OH_NetConn_RegisterAppHttpProxyCallback(OH_NetConn_AppHttpProxyChange appHttpProxyChange, uint32_t \*callbackId)](#oh_netconn_registerapphttpproxycallback) | Registers a callback for HTTP proxy changes of the application. |
 | [void OH_NetConn_UnregisterAppHttpProxyCallback(uint32_t callbackId)](#oh_netconn_unregisterapphttpproxycallback) | Unregisters the callback for HTTP proxy changes of the application. |
-| [int32_t OH_NetConn_RefreshGlobalHttpProxyWithCallback(OH_NetConn_GlobalHttpProxyRefreshCallback callback, void *userContext)](#oh_netconn_refreshglobalhttpproxywithcallback) | Requests re-authentication of the global HTTP proxy. Calling this API triggers an asynchronous re-authentication request. After the authentication is complete, a callback is triggered once to notify the authentication result.<br>A return value of 0 indicates that the request has been accepted, not that the re-authentication has succeeded. The final authentication result is notified through the callback. If a non-zero value is returned, the callback will not be triggered.<br> |
-| [int32_t OH_NetConn_RegisterNetConnCallback(NetConn_NetSpecifier *specifier, NetConn_NetConnCallback *netConnCallback, uint32_t timeout, uint32_t *callbackId)](#oh_netconn_registernetconncallback) | Registers a callback for network status changes. |
-| [int32_t OH_NetConn_RegisterDefaultNetConnCallback(NetConn_NetConnCallback *netConnCallback, uint32_t *callbackId)](#oh_netconn_registerdefaultnetconncallback) | Registers a callback for status changes of the default network. |
+| [int32_t OH_NetConn_RefreshGlobalHttpProxyWithCallback(OH_NetConn_GlobalHttpProxyRefreshCallback callback, void \*userContext)](#oh_netconn_refreshglobalhttpproxywithcallback) | Requests re-authentication of the global HTTP proxy. Calling this API triggers an asynchronous re-authentication request. After the authentication is complete, a callback is triggered once to notify the authentication result.<br>A return value of 0 indicates that the request has been accepted, not that the re-authentication has succeeded. The final authentication result is notified through the callback. If a non-zero value is returned, the callback will not be triggered.<br> |
+| [int32_t OH_NetConn_RegisterNetConnCallback(NetConn_NetSpecifier \*specifier, NetConn_NetConnCallback \*netConnCallback, uint32_t timeout, uint32_t \*callbackId)](#oh_netconn_registernetconncallback) | Registers a callback for network status changes. |
+| [int32_t OH_NetConn_RegisterDefaultNetConnCallback(NetConn_NetConnCallback \*netConnCallback, uint32_t \*callbackId)](#oh_netconn_registerdefaultnetconncallback) | Registers a callback for status changes of the default network. |
 | [int32_t OH_NetConn_UnregisterNetConnCallback(uint32_t callBackId)](#oh_netconn_unregisternetconncallback) | Unregisters the callback for network status changes. |
-| [NetConn_ErrorCode OH_NetConn_SetPacUrl(const char *pacUrl)](#oh_netconn_setpacurl) | Sets the URL of the system-level Proxy Auto Config (PAC) script, for example, **http://127.0.0.1:21998/PacProxyScript.pac**. You can obtain the proxy information by parsing the URL. |
-| [NetConn_ErrorCode OH_NetConn_GetPacUrl(char *pacUrl)](#oh_netconn_getpacurl) | Obtains the URL of the system-level PAC script. |
-| [int32_t OH_NetConn_QueryProbeResult(char *destination, int32_t duration, NetConn_ProbeResultInfo *probeResultInfo)](#oh_netconn_queryproberesult) | Queries network probe results. If an exception (for example, network disconnection) occurs and the request fails to be sent, the API immediately returns the result without performing subsequent probe. This API involves network operations. Do not call it in the main process. Otherwise, the UI may freeze. |
-| [int32_t OH_NetConn_QueryTraceRoute(char *destination, NetConn_TraceRouteOption *option, NetConn_TraceRouteInfo *traceRouteInfo)](#oh_netconn_querytraceroute) | Queries network trace route information. |
+| [NetConn_ErrorCode OH_NetConn_SetPacUrl(const char \*pacUrl)](#oh_netconn_setpacurl) | Sets the URL of the system-level Proxy Auto Config (PAC) script, for example, **http://127.0.0.1:21998/PacProxyScript.pac**. You can obtain the proxy information by parsing the URL. |
+| [NetConn_ErrorCode OH_NetConn_GetPacUrl(char \*pacUrl)](#oh_netconn_getpacurl) | Obtains the URL of the system-level PAC script. |
+| [int32_t OH_NetConn_QueryProbeResult(char \*destination, int32_t duration, NetConn_ProbeResultInfo \*probeResultInfo)](#oh_netconn_queryproberesult) | Queries network probe results. If an exception (for example, network disconnection) occurs and the request fails to be sent, the API immediately returns the result without performing subsequent probe. This API involves network operations. Do not call it in the main process. Otherwise, the UI may freeze. |
+| [int32_t OH_NetConn_QueryTraceRoute(char \*destination, NetConn_TraceRouteOption \*option, NetConn_TraceRouteInfo \*traceRouteInfo)](#oh_netconn_querytraceroute) | Queries network trace route information. |
 
 ## Function description
 
@@ -70,7 +70,7 @@ Checks whether a default activated data network is available.
 
 | Parameter | Description |
 | -- | -- |
-| int32_t *hasDefaultNet | Whether there is a default network. |
+| int32_t \*hasDefaultNet | Whether there is a default network. |
 
 **Returns**:
 
@@ -100,7 +100,7 @@ Obtains the default activated data network.
 
 | Parameter | Description |
 | -- | -- |
-| [NetConn_NetHandle](capi-netconnection-netconn-nethandle.md) *netHandle | Network ID. |
+| [NetConn_NetHandle](capi-netconnection-netconn-nethandle.md) \*netHandle | Network ID. |
 
 **Returns**:
 
@@ -130,7 +130,7 @@ Checks whether metering is enabled for the default data network.
 
 | Parameter | Description |
 | -- | -- |
-| int32_t *isMetered | Whether metering is enabled. |
+| int32_t \*isMetered | Whether metering is enabled. |
 
 **Returns**:
 
@@ -160,8 +160,8 @@ Obtains the link information of a data network.
 
 | Parameter | Description |
 | -- | -- |
-| [NetConn_NetHandle](capi-netconnection-netconn-nethandle.md) *netHandle | Network ID. |
-| [NetConn_ConnectionProperties](capi-netconnection-netconn-connectionproperties.md) *prop | Link information. |
+| [NetConn_NetHandle](capi-netconnection-netconn-nethandle.md) \*netHandle | Network ID. |
+| [NetConn_ConnectionProperties](capi-netconnection-netconn-connectionproperties.md) \*prop | Link information. |
 
 **Returns**:
 
@@ -191,8 +191,8 @@ Obtains the capabilities of a data network.
 
 | Parameter | Description |
 | -- | -- |
-| [NetConn_NetHandle](capi-netconnection-netconn-nethandle.md) *netHandle | Network ID. |
-| [NetConn_NetCapabilities](capi-netconnection-netconn-netcapabilities.md) *netCapabilities | Capability set. |
+| [NetConn_NetHandle](capi-netconnection-netconn-nethandle.md) \*netHandle | Network ID. |
+| [NetConn_NetCapabilities](capi-netconnection-netconn-netcapabilities.md) \*netCapabilities | Capability set. |
 
 **Returns**:
 
@@ -220,7 +220,7 @@ Obtains the default network proxy.
 
 | Parameter | Description |
 | -- | -- |
-| [NetConn_HttpProxy](capi-netconnection-netconn-httpproxy.md) *httpProxy | Proxy configuration. |
+| [NetConn_HttpProxy](capi-netconnection-netconn-httpproxy.md) \*httpProxy | Proxy configuration. |
 
 **Returns**:
 
@@ -250,10 +250,10 @@ Obtains the DNS result based on the specified **netId**.
 
 | Parameter | Description |
 | -- | -- |
-| char *host | Host name. |
-| char *serv | Service name. |
-| struct addrinfo *hint | Pointer to the addrinfo structure. |
-| struct addrinfo **res | DNS query result, which is in the format of linked lists. |
+| char \*host | Host name. |
+| char \*serv | Service name. |
+| struct addrinfo \*hint | Pointer to the addrinfo structure. |
+| struct addrinfo \*\*res | DNS query result, which is in the format of linked lists. |
 | int32_t netId | When **netId** is **0** for DNS query, the default **netId** is used for the query. |
 
 **Returns**:
@@ -284,7 +284,7 @@ Releases the DNS query result.
 
 | Parameter | Description |
 | -- | -- |
-| struct addrinfo *res | Header of the DNS query result, which is in the format of linked lists. |
+| struct addrinfo \*res | Header of the DNS query result, which is in the format of linked lists. |
 
 **Returns**:
 
@@ -314,7 +314,7 @@ Obtains all activated data networks.
 
 | Parameter | Description |
 | -- | -- |
-| [NetConn_NetHandleList](capi-netconnection-netconn-nethandlelist.md) *netHandleList | Network information list. |
+| [NetConn_NetHandleList](capi-netconnection-netconn-nethandlelist.md) \*netHandleList | Network information list. |
 
 **Returns**:
 
@@ -509,7 +509,7 @@ Binds a socket to the specified network.
 | Parameter | Description |
 | -- | -- |
 | int32_t socketFd | Socket constructed by the user. |
-| [NetConn_NetHandle](capi-netconnection-netconn-nethandle.md) *netHandle | Pointer to the network handle containing the network ID. |
+| [NetConn_NetHandle](capi-netconnection-netconn-nethandle.md) \*netHandle | Pointer to the network handle containing the network ID. |
 
 **Returns**:
 
@@ -537,7 +537,7 @@ Sets an HTTP proxy for the current application.
 
 | Parameter | Description |
 | -- | -- |
-| [NetConn_HttpProxy](capi-netconnection-netconn-httpproxy.md) *httpProxy | HTTP proxy to set. |
+| [NetConn_HttpProxy](capi-netconnection-netconn-httpproxy.md) \*httpProxy | HTTP proxy to set. |
 
 **Returns**:
 
@@ -566,7 +566,7 @@ Registers a callback for HTTP proxy changes of the application.
 | Parameter | Description |
 | -- | -- |
 | [OH_NetConn_AppHttpProxyChange](capi-net-connection-type-h.md#oh_netconn_apphttpproxychange) appHttpProxyChange | Callback to register. |
-| uint32_t *callbackId | ID generated after callback registration, associated with the registered callback. |
+| uint32_t \*callbackId | ID generated after callback registration, associated with the registered callback. |
 
 **Returns**:
 
@@ -619,7 +619,7 @@ Requests re-authentication of the global HTTP proxy. Calling this API triggers a
 | Parameter | Description |
 | -- | -- |
 | [OH_NetConn_GlobalHttpProxyRefreshCallback](capi-net-connection-type-h.md#oh_netconn_globalhttpproxyrefreshcallback) callback | Callback invoked to return the re-authentication result. If this parameter is NULL, the API returns 401. |
-| void *userContext | User-defined data, which is returned to the caller through the callback. The system does not access, copy, or release this data. It can be set to NULL. |
+| void \*userContext | User-defined data, which is returned to the caller through the callback. The system does not access, copy, or release this data. It can be set to NULL. |
 
 **Returns**:
 
@@ -649,10 +649,10 @@ Registers a callback for network status changes.
 
 | Parameter | Description |
 | -- | -- |
-| [NetConn_NetSpecifier](capi-netconnection-netconn-netspecifier.md) *specifier | Network specifier. |
-| [NetConn_NetConnCallback](capi-netconnection-netconn-netconncallback.md) *netConnCallback | Registered callback function set. |
+| [NetConn_NetSpecifier](capi-netconnection-netconn-netspecifier.md) \*specifier | Network specifier. |
+| [NetConn_NetConnCallback](capi-netconnection-netconn-netconncallback.md) \*netConnCallback | Registered callback function set. |
 | uint32_t timeout | Timeout duration, in milliseconds. The value **0** indicates infinite waiting. |
-| uint32_t *callbackId | Callback IDs. |
+| uint32_t \*callbackId | Callback IDs. |
 
 **Returns**:
 
@@ -682,8 +682,8 @@ Registers a callback for status changes of the default network.
 
 | Parameter | Description |
 | -- | -- |
-| [NetConn_NetConnCallback](capi-netconnection-netconn-netconncallback.md) *netConnCallback | Set of registered callback functions. |
-| uint32_t *callbackId | Callback IDs. |
+| [NetConn_NetConnCallback](capi-netconnection-netconn-netconncallback.md) \*netConnCallback | Set of registered callback functions. |
+| uint32_t \*callbackId | Callback IDs. |
 
 **Returns**:
 
@@ -743,7 +743,7 @@ Sets the URL of the system-level Proxy Auto Config (PAC) script, for example, **
 
 | Parameter | Description |
 | -- | -- |
-| const char *pacUrl | Address of the PAC script. |
+| const char \*pacUrl | Address of the PAC script. |
 
 **Returns**:
 
@@ -771,7 +771,7 @@ Obtains the URL of the system-level PAC script.
 
 | Parameter | Description |
 | -- | -- |
-| char *pacUrl | URL of the PAC script. |
+| char \*pacUrl | URL of the PAC script. |
 
 **Returns**:
 
@@ -801,9 +801,9 @@ Queries network probe results. If an exception (for example, network disconnecti
 
 | Parameter | Description |
 | -- | -- |
-| char *destination | Target domain name or IP address to be detected. For a domain name, the domain name is resolved to the target IP address before the probe, and then the probe is initiated. The domain name resolution time is not included in the probe duration indicated by duration. |
+| char \*destination | Target domain name or IP address to be detected. For a domain name, the domain name is resolved to the target IP address before the probe, and then the probe is initiated. The domain name resolution time is not included in the probe duration indicated by duration. |
 | int32_t duration | Probe duration. in seconds. The probe interval is 1 second. Therefore, you can use this field to control the number of probes. |
-| [NetConn_ProbeResultInfo](capi-netconnection-netconn-proberesultinfo.md) *probeResultInfo | Packet loss rate and round-trip time (RTT). |
+| [NetConn_ProbeResultInfo](capi-netconnection-netconn-proberesultinfo.md) \*probeResultInfo | Packet loss rate and round-trip time (RTT). |
 
 **Returns**:
 
@@ -837,9 +837,9 @@ Queries network trace route information.
 
 | Parameter | Description |
 | -- | -- |
-| char *destination | Destination address. |
-| [NetConn_TraceRouteOption](capi-netconnection-netconn-tracerouteoption.md) *option | Route options. |
-| [NetConn_TraceRouteInfo](capi-netconnection-netconn-tracerouteinfo.md) *traceRouteInfo | Route result. An array pointer needs to be passed. The array size indicates the number of route hops, which is **30** by default. If you customize the number of hops, ensure that the array size is the same as the value of **maxJumpNumber** in the **option** field. |
+| char \*destination | Destination address. |
+| [NetConn_TraceRouteOption](capi-netconnection-netconn-tracerouteoption.md) \*option | Route options. |
+| [NetConn_TraceRouteInfo](capi-netconnection-netconn-tracerouteinfo.md) \*traceRouteInfo | Route result. An array pointer needs to be passed. The array size indicates the number of route hops, which is **30** by default. If you customize the number of hops, ensure that the array size is the same as the value of **maxJumpNumber** in the **option** field. |
 
 **Returns**:
 

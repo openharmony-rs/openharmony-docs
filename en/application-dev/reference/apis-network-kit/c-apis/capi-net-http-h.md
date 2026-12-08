@@ -18,15 +18,15 @@ Defines the APIs of the HTTP request module.
 
 | Name | Description |
 | -- | -- |
-| [Http_Headers *OH_Http_CreateHeaders(void)](#oh_http_createheaders) | Creates an HTTP request or response header.<br> > **NOTE**<br>> > You are advised to call [OH_Http_DestroyHeaders](capi-net-http-h.md#oh_http_destroyheaders) to destroy the HTTP request or response header and clear > resources after the HTTP request is complete. |
-| [void OH_Http_DestroyHeaders(Http_Headers **headers)](#oh_http_destroyheaders) | Destroys an HTTP request or response header. |
-| [uint32_t OH_Http_SetHeaderValue(struct Http_Headers *headers, const char *name, const char *value)](#oh_http_setheadervalue) | Sets the key-value pairs of an HTTP request or response header. |
-| [Http_HeaderValue *OH_Http_GetHeaderValue(Http_Headers *headers, const char *name)](#oh_http_getheadervalue) | Obtains the value of an HTTP request or response header based on the specified key. |
-| [Http_HeaderEntry *OH_Http_GetHeaderEntries(Http_Headers *headers)](#oh_http_getheaderentries) | Obtains all key-value pairs from an HTTP request or response header. |
-| [void OH_Http_DestroyHeaderEntries(Http_HeaderEntry **headerEntry)](#oh_http_destroyheaderentries) | Destroys all key-value pairs obtained from **OH_Http_GetHeaderEntries**. |
-| [Http_Request *OH_Http_CreateRequest(const char *url)](#oh_http_createrequest) | Creates an HTTP request. |
-| [int OH_Http_Request(Http_Request *request, Http_ResponseCallback callback, Http_EventsHandler handler)](#oh_http_request) | Initiates an HTTP request.<br> > **NOTE**<br>> > You are advised to call [OH_Http_Destroy](capi-net-http-h.md#oh_http_destroy) to interrupt the HTTP request after the HTTP request receives a > response and the response is processed. |
-| [void OH_Http_Destroy(struct Http_Request **request)](#oh_http_destroy) | Stops the HTTP request. |
+| [Http_Headers \*OH_Http_CreateHeaders(void)](#oh_http_createheaders) | Creates an HTTP request or response header.<br> > **NOTE**<br>> > You are advised to call [OH_Http_DestroyHeaders](capi-net-http-h.md#oh_http_destroyheaders) to destroy the HTTP request or response header and clear > resources after the HTTP request is complete. |
+| [void OH_Http_DestroyHeaders(Http_Headers \*\*headers)](#oh_http_destroyheaders) | Destroys an HTTP request or response header. |
+| [uint32_t OH_Http_SetHeaderValue(struct Http_Headers \*headers, const char \*name, const char \*value)](#oh_http_setheadervalue) | Sets the key-value pairs of an HTTP request or response header. |
+| [Http_HeaderValue \*OH_Http_GetHeaderValue(Http_Headers \*headers, const char \*name)](#oh_http_getheadervalue) | Obtains the value of an HTTP request or response header based on the specified key. |
+| [Http_HeaderEntry \*OH_Http_GetHeaderEntries(Http_Headers \*headers)](#oh_http_getheaderentries) | Obtains all key-value pairs from an HTTP request or response header. |
+| [void OH_Http_DestroyHeaderEntries(Http_HeaderEntry \*\*headerEntry)](#oh_http_destroyheaderentries) | Destroys all key-value pairs obtained from **OH_Http_GetHeaderEntries**. |
+| [Http_Request \*OH_Http_CreateRequest(const char \*url)](#oh_http_createrequest) | Creates an HTTP request. |
+| [int OH_Http_Request(Http_Request \*request, Http_ResponseCallback callback, Http_EventsHandler handler)](#oh_http_request) | Initiates an HTTP request.<br> > **NOTE**<br>> > You are advised to call [OH_Http_Destroy](capi-net-http-h.md#oh_http_destroy) to interrupt the HTTP request after the HTTP request receives a > response and the response is processed. |
+| [void OH_Http_Destroy(struct Http_Request \*\*request)](#oh_http_destroy) | Stops the HTTP request. |
 
 ## Function description
 
@@ -39,6 +39,7 @@ Http_Headers *OH_Http_CreateHeaders(void)
 **Description**
 
 Creates an HTTP request or response header.<br>
+
 > **NOTE**
 >
 > You are advised to call [OH_Http_DestroyHeaders](capi-net-http-h.md#oh_http_destroyheaders) to destroy the HTTP request or response header and clear
@@ -54,7 +55,7 @@ Creates an HTTP request or response header.<br>
 
 | Type | Description |
 | -- | -- |
-| [Http_Headers *](capi-netstack-http-headers.md) | Pointer to the HTTP request or response header. |
+| [Http_Headers \*](capi-netstack-http-headers.md) | Pointer to the HTTP request or response header. |
 
 ### OH_Http_DestroyHeaders()
 
@@ -76,7 +77,7 @@ Destroys an HTTP request or response header.
 
 | Parameter | Description |
 | -- | -- |
-| [Http_Headers](capi-netstack-http-headers.md) **headers | HTTP request or response header to be destroyed. The header is generated using **OH_Http_CreateHeaders**. |
+| [Http_Headers](capi-netstack-http-headers.md) \*\*headers | HTTP request or response header to be destroyed. The header is generated using **OH_Http_CreateHeaders**. |
 
 ### OH_Http_SetHeaderValue()
 
@@ -98,9 +99,9 @@ Sets the key-value pairs of an HTTP request or response header.
 
 | Parameter | Description |
 | -- | -- |
-| [struct Http_Headers](capi-netstack-http-headers.md) *headers | Pointer to **Http_Headers**. |
-| const char *name | Key name. |
-| const char *value | Key value. |
+| [struct Http_Headers](capi-netstack-http-headers.md) \*headers | Pointer to **Http_Headers**. |
+| const char \*name | Key name. |
+| const char \*value | Key value. |
 
 **Returns**:
 
@@ -128,14 +129,14 @@ Obtains the value of an HTTP request or response header based on the specified k
 
 | Parameter | Description |
 | -- | -- |
-| [Http_Headers](capi-netstack-http-headers.md) *headers | Pointer to [Http_Headers](capi-netstack-http-headers.md). |
-| const char *name | Key name. |
+| [Http_Headers](capi-netstack-http-headers.md) \*headers | Pointer to [Http_Headers](capi-netstack-http-headers.md). |
+| const char \*name | Key name. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [Http_HeaderValue *](capi-netstack-http-headervalue.md) | Pointer to **Http_HeaderValue**. |
+| [Http_HeaderValue \*](capi-netstack-http-headervalue.md) | Pointer to **Http_HeaderValue**. |
 
 ### OH_Http_GetHeaderEntries()
 
@@ -157,13 +158,13 @@ Obtains all key-value pairs from an HTTP request or response header.
 
 | Parameter | Description |
 | -- | -- |
-| [Http_Headers](capi-netstack-http-headers.md) *headers | Pointer to [Http_Headers](capi-netstack-http-headers.md). |
+| [Http_Headers](capi-netstack-http-headers.md) \*headers | Pointer to [Http_Headers](capi-netstack-http-headers.md). |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [Http_HeaderEntry *](capi-netstack-http-headerentry.md) | Pointer to **Http_HeaderEntry**. |
+| [Http_HeaderEntry \*](capi-netstack-http-headerentry.md) | Pointer to **Http_HeaderEntry**. |
 
 ### OH_Http_DestroyHeaderEntries()
 
@@ -185,7 +186,7 @@ Destroys all key-value pairs obtained from **OH_Http_GetHeaderEntries**.
 
 | Parameter | Description |
 | -- | -- |
-| [Http_HeaderEntry](capi-netstack-http-headerentry.md) **headerEntry | Pointer to **Http_HeaderEntry**, which is obtained through **OH_Http_GetHeaderEntries**. |
+| [Http_HeaderEntry](capi-netstack-http-headerentry.md) \*\*headerEntry | Pointer to **Http_HeaderEntry**, which is obtained through **OH_Http_GetHeaderEntries**. |
 
 ### OH_Http_CreateRequest()
 
@@ -207,13 +208,13 @@ Creates an HTTP request.
 
 | Parameter | Description |
 | -- | -- |
-| const char *url | Request URL. |
+| const char \*url | Request URL. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [Http_Request *](capi-netstack-http-request.md) | Pointer to **Http_Request**. |
+| [Http_Request \*](capi-netstack-http-request.md) | Pointer to **Http_Request**. |
 
 ### OH_Http_Request()
 
@@ -224,6 +225,7 @@ int OH_Http_Request(Http_Request *request, Http_ResponseCallback callback, Http_
 **Description**
 
 Initiates an HTTP request.<br>
+
 > **NOTE**
 >
 > You are advised to call [OH_Http_Destroy](capi-net-http-h.md#oh_http_destroy) to interrupt the HTTP request after the HTTP request receives a
@@ -241,7 +243,7 @@ Initiates an HTTP request.<br>
 
 | Parameter | Description |
 | -- | -- |
-| [Http_Request](capi-netstack-http-request.md) *request | Pointer to [Http_Request](capi-netstack-http-request.md). |
+| [Http_Request](capi-netstack-http-request.md) \*request | Pointer to [Http_Request](capi-netstack-http-request.md). |
 | [Http_ResponseCallback](capi-net-http-type-h.md#http_responsecallback) callback | HTTP response callback. |
 | [Http_EventsHandler](capi-netstack-http-eventshandler.md) handler | HTTP event handler. |
 
@@ -271,6 +273,6 @@ Stops the HTTP request.
 
 | Parameter | Description |
 | -- | -- |
-| [struct Http_Request](capi-netstack-http-request.md) **request | Pointer to the request to be interrupted, which is a pointer to **Http_Request**. For details, see [Http_Request](capi-netstack-http-request.md). |
+| [struct Http_Request](capi-netstack-http-request.md) \*\*request | Pointer to the request to be interrupted, which is a pointer to **Http_Request**. For details, see [Http_Request](capi-netstack-http-request.md). |
 
 

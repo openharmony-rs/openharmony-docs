@@ -29,7 +29,7 @@ typedef struct ScsiPeripheral_IORequest {...} ScsiPeripheral_IORequest
 | uint8_t control | Control字段，用于指定SCSI命令的控制标志，如优先级、链接命令等控制选项。<br><!--Device-uint8_t control--><!--Device-uint8_t control-End--> |
 | uint8_t byte1 | SCSI命令描述符块（CDB）的第一个字节，通常包含操作码和操作组信息。<br><!--Device-uint8_t byte1--><!--Device-uint8_t byte1-End--> |
 | uint8_t byte6 | SCSI命令描述符块（CDB）的第六个字节，根据命令类型包含不同的参数或标志信息。<br><!--Device-uint8_t byte6--><!--Device-uint8_t byte6-End--> |
-| [ScsiPeripheral_DeviceMemMap](capi-scsiperipheralddk-scsiperipheral-devicememmap.md) *data | 数据传输的缓冲区。<br><!--Device-ScsiPeripheral_DeviceMemMap *data--><!--Device-ScsiPeripheral_DeviceMemMap *data-End--> |
+| [ScsiPeripheral_DeviceMemMap](capi-scsiperipheralddk-scsiperipheral-devicememmap.md) \*data | 数据传输的缓冲区。<br><!--Device-ScsiPeripheral_DeviceMemMap *data--><!--Device-ScsiPeripheral_DeviceMemMap *data-End--> |
 | uint32_t timeout | 超时时间（单位：ms）。<br><!--Device-uint32_t timeout--><!--Device-uint32_t timeout-End--> |
 
 

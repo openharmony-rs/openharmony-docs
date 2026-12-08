@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| const void* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
+| const void\* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
 | VkFormat vertexFormat | <!--Device-VkFormat vertexFormat--><!--Device-VkFormat vertexFormat-End--> |
 | [VkDeviceOrHostAddressConstKHR](capi--vkdeviceorhostaddressconstkhr.md) vertexData | <!--Device-VkDeviceOrHostAddressConstKHR vertexData--><!--Device-VkDeviceOrHostAddressConstKHR vertexData-End--> |
 | VkDeviceSize vertexStride | <!--Device-VkDeviceSize vertexStride--><!--Device-VkDeviceSize vertexStride-End--> |

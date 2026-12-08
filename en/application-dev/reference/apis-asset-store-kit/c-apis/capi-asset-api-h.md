@@ -18,16 +18,16 @@ Declares the APIs for accessing assets.
 
 | Name | Description |
 | -- | -- |
-| [int32_t OH_Asset_Add(const Asset_Attr *attributes, uint32_t attrCnt)](#oh_asset_add) | Adds an asset. Permission ohos.permission.STORE_PERSISTENT_DATA is required when the Asset needs to be stored persistently by setting [ASSET_TAG_IS_PERSISTENT](capi-asset-type-h.md#asset_tag) tag. |
-| [int32_t OH_Asset_Remove(const Asset_Attr *query, uint32_t queryCnt)](#oh_asset_remove) | Removes one or more assets. |
-| [int32_t OH_Asset_Update(const Asset_Attr *query, uint32_t queryCnt, const Asset_Attr *attributesToUpdate, uint32_t updateCnt)](#oh_asset_update) | Updates an asset. |
-| [int32_t OH_Asset_PreQuery(const Asset_Attr *query, uint32_t queryCnt, Asset_Blob *challenge)](#oh_asset_prequery) | Performs preprocessing for the asset query. This API is used when user authentication is required for the access to the asset. |
-| [int32_t OH_Asset_Query(const Asset_Attr *query, uint32_t queryCnt, Asset_ResultSet *resultSet)](#oh_asset_query) | Queries one or more assets. |
-| [int32_t OH_Asset_PostQuery(const Asset_Attr *handle, uint32_t handleCnt)](#oh_asset_postquery) | Performs postprocessing for the asset query. This API is used when user authentication is required for the access to the asset. |
-| [int32_t OH_Asset_QuerySyncResult(const Asset_Attr *query, uint32_t queryCnt, Asset_SyncResult *syncResult)](#oh_asset_querysyncresult) | Queries the sync result of an asset. |
-| [Asset_Attr *OH_Asset_ParseAttr(const Asset_Result *result, Asset_Tag tag)](#oh_asset_parseattr) | Parses the query result and obtains the specified attribute. |
-| [void OH_Asset_FreeBlob(Asset_Blob *blob)](#oh_asset_freeblob) | Releases the memory occupied by the challenge value. |
-| [void OH_Asset_FreeResultSet(Asset_ResultSet *resultSet)](#oh_asset_freeresultset) | Releases the memory occupied by the query result. |
+| [int32_t OH_Asset_Add(const Asset_Attr \*attributes, uint32_t attrCnt)](#oh_asset_add) | Adds an asset. Permission ohos.permission.STORE_PERSISTENT_DATA is required when the Asset needs to be stored persistently by setting [ASSET_TAG_IS_PERSISTENT](capi-asset-type-h.md#asset_tag) tag. |
+| [int32_t OH_Asset_Remove(const Asset_Attr \*query, uint32_t queryCnt)](#oh_asset_remove) | Removes one or more assets. |
+| [int32_t OH_Asset_Update(const Asset_Attr \*query, uint32_t queryCnt, const Asset_Attr \*attributesToUpdate, uint32_t updateCnt)](#oh_asset_update) | Updates an asset. |
+| [int32_t OH_Asset_PreQuery(const Asset_Attr \*query, uint32_t queryCnt, Asset_Blob \*challenge)](#oh_asset_prequery) | Performs preprocessing for the asset query. This API is used when user authentication is required for the access to the asset. |
+| [int32_t OH_Asset_Query(const Asset_Attr \*query, uint32_t queryCnt, Asset_ResultSet \*resultSet)](#oh_asset_query) | Queries one or more assets. |
+| [int32_t OH_Asset_PostQuery(const Asset_Attr \*handle, uint32_t handleCnt)](#oh_asset_postquery) | Performs postprocessing for the asset query. This API is used when user authentication is required for the access to the asset. |
+| [int32_t OH_Asset_QuerySyncResult(const Asset_Attr \*query, uint32_t queryCnt, Asset_SyncResult \*syncResult)](#oh_asset_querysyncresult) | Queries the sync result of an asset. |
+| [Asset_Attr \*OH_Asset_ParseAttr(const Asset_Result \*result, Asset_Tag tag)](#oh_asset_parseattr) | Parses the query result and obtains the specified attribute. |
+| [void OH_Asset_FreeBlob(Asset_Blob \*blob)](#oh_asset_freeblob) | Releases the memory occupied by the challenge value. |
+| [void OH_Asset_FreeResultSet(Asset_ResultSet \*resultSet)](#oh_asset_freeresultset) | Releases the memory occupied by the query result. |
 
 ## Function description
 
@@ -51,7 +51,7 @@ Adds an asset. Permission ohos.permission.STORE_PERSISTENT_DATA is required when
 
 | Parameter | Description |
 | -- | -- |
-| [const Asset_Attr](capi-assettype-asset-attr.md) *attributes | Attributes of the asset to add. |
+| [const Asset_Attr](capi-assettype-asset-attr.md) \*attributes | Attributes of the asset to add. |
 | uint32_t attrCnt | Number of the attributes of the asset to add. |
 
 **Returns**:
@@ -80,7 +80,7 @@ Removes one or more assets.
 
 | Parameter | Description |
 | -- | -- |
-| [const Asset_Attr](capi-assettype-asset-attr.md) *query | Attributes of the asset to remove. |
+| [const Asset_Attr](capi-assettype-asset-attr.md) \*query | Attributes of the asset to remove. |
 | uint32_t queryCnt | Number of attributes. |
 
 **Returns**:
@@ -109,9 +109,9 @@ Updates an asset.
 
 | Parameter | Description |
 | -- | -- |
-| [const Asset_Attr](capi-assettype-asset-attr.md) *query | Attributes of the asset to update. |
+| [const Asset_Attr](capi-assettype-asset-attr.md) \*query | Attributes of the asset to update. |
 | uint32_t queryCnt | Number of attributes to update. |
-| [const Asset_Attr](capi-assettype-asset-attr.md) *attributesToUpdate | Pointer to the attributes of the asset to update. |
+| [const Asset_Attr](capi-assettype-asset-attr.md) \*attributesToUpdate | Pointer to the attributes of the asset to update. |
 | uint32_t updateCnt | Number of the attributes of the asset to update. |
 
 **Returns**:
@@ -140,9 +140,9 @@ Performs preprocessing for the asset query. This API is used when user authentic
 
 | Parameter | Description |
 | -- | -- |
-| [const Asset_Attr](capi-assettype-asset-attr.md) *query | Attributes of the asset to query. |
+| [const Asset_Attr](capi-assettype-asset-attr.md) \*query | Attributes of the asset to query. |
 | uint32_t queryCnt | Number of attributes. |
-| [Asset_Blob](capi-assettype-asset-blob.md) *challenge | Challenge value, which is used when [OH_Asset_Query](capi-asset-api-h.md#oh_asset_query) is called. |
+| [Asset_Blob](capi-assettype-asset-blob.md) \*challenge | Challenge value, which is used when [OH_Asset_Query](capi-asset-api-h.md#oh_asset_query) is called. |
 
 **Returns**:
 
@@ -170,9 +170,9 @@ Queries one or more assets.
 
 | Parameter | Description |
 | -- | -- |
-| [const Asset_Attr](capi-assettype-asset-attr.md) *query | Attributes of the asset to query. |
+| [const Asset_Attr](capi-assettype-asset-attr.md) \*query | Attributes of the asset to query. |
 | uint32_t queryCnt | Number of attributes. |
-| [Asset_ResultSet](capi-assettype-asset-resultset.md) *resultSet | Array of query results. |
+| [Asset_ResultSet](capi-assettype-asset-resultset.md) \*resultSet | Array of query results. |
 
 **Returns**:
 
@@ -200,7 +200,7 @@ Performs postprocessing for the asset query. This API is used when user authenti
 
 | Parameter | Description |
 | -- | -- |
-| [const Asset_Attr](capi-assettype-asset-attr.md) *handle | Handle of the query operation, including the challenge value returned by [OH_Asset_PreQuery](capi-asset-api-h.md#oh_asset_prequery). |
+| [const Asset_Attr](capi-assettype-asset-attr.md) \*handle | Handle of the query operation, including the challenge value returned by [OH_Asset_PreQuery](capi-asset-api-h.md#oh_asset_prequery). |
 | uint32_t handleCnt | Number of elements in the handle attribute set. |
 
 **Returns**:
@@ -229,9 +229,9 @@ Queries the sync result of an asset.
 
 | Parameter | Description |
 | -- | -- |
-| [const Asset_Attr](capi-assettype-asset-attr.md) *query | Attributes of the asset to query the sync result. |
+| [const Asset_Attr](capi-assettype-asset-attr.md) \*query | Attributes of the asset to query the sync result. |
 | uint32_t queryCnt | Number of attributes. |
-| [Asset_SyncResult](capi-assettype-asset-syncresult.md) *syncResult | Sync result of the queried asset. |
+| [Asset_SyncResult](capi-assettype-asset-syncresult.md) \*syncResult | Sync result of the queried asset. |
 
 **Returns**:
 
@@ -259,14 +259,14 @@ Parses the query result and obtains the specified attribute.
 
 | Parameter | Description |
 | -- | -- |
-| [const Asset_Result](capi-assettype-asset-result.md) *result | Query result returned by [OH_Asset_Query](capi-asset-api-h.md#oh_asset_query). |
+| [const Asset_Result](capi-assettype-asset-result.md) \*result | Query result returned by [OH_Asset_Query](capi-asset-api-h.md#oh_asset_query). |
 | [Asset_Tag](capi-asset-type-h.md#asset_tag) tag | Key of the attribute to obtain. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [Asset_Attr *](capi-assettype-asset-attr.md) | Returns <b>Asset_Attr</b> obtained if the operation is successful; returns <b>NULL</b> otherwise. The attribute does not need to be released by the service. |
+| [Asset_Attr \*](capi-assettype-asset-attr.md) | Returns <b>Asset_Attr</b> obtained if the operation is successful; returns <b>NULL</b> otherwise. The attribute does not need to be released by the service. |
 
 ### OH_Asset_FreeBlob()
 
@@ -288,7 +288,7 @@ Releases the memory occupied by the challenge value.
 
 | Parameter | Description |
 | -- | -- |
-| [Asset_Blob](capi-assettype-asset-blob.md) *blob | Challenge value returned by [OH_Asset_PreQuery](capi-asset-api-h.md#oh_asset_prequery). |
+| [Asset_Blob](capi-assettype-asset-blob.md) \*blob | Challenge value returned by [OH_Asset_PreQuery](capi-asset-api-h.md#oh_asset_prequery). |
 
 ### OH_Asset_FreeResultSet()
 
@@ -310,6 +310,6 @@ Releases the memory occupied by the query result.
 
 | Parameter | Description |
 | -- | -- |
-| [Asset_ResultSet](capi-assettype-asset-resultset.md) *resultSet | Query result returned by [OH_Asset_Query](capi-asset-api-h.md#oh_asset_query). |
+| [Asset_ResultSet](capi-assettype-asset-resultset.md) \*resultSet | Query result returned by [OH_Asset_Query](capi-asset-api-h.md#oh_asset_query). |
 
 

@@ -37,8 +37,8 @@ Provides extended interfaces.
 
 | Name | Description |
 | -- | -- |
-| [TEE_Result tee_ext_get_caller_info(caller_info *caller_info_data, uint32_t length)](#tee_ext_get_caller_info) | Get caller info of current session, refer caller_info struct for more details. |
-| [TEE_Result AddCaller_CA(const uint8_t *cainfo_hash, uint32_t length)](#addcaller_ca) | Adds information about a caller that can invoke this TA. This API applies to the client applications (CAs) in the native CA and HAP format. |
+| [TEE_Result tee_ext_get_caller_info(caller_info \*caller_info_data, uint32_t length)](#tee_ext_get_caller_info) | Get caller info of current session, refer caller_info struct for more details. |
+| [TEE_Result AddCaller_CA(const uint8_t \*cainfo_hash, uint32_t length)](#addcaller_ca) | Adds information about a caller that can invoke this TA. This API applies to the client applications (CAs) in the native CA and HAP format. |
 | [TEE_Result AddCaller_TA_all(void)](#addcaller_ta_all) | TA call this API allow others TA open session with itself. |
 | [uint32_t tee_get_session_type(void)](#tee_get_session_type) | Obtains the session type. |
 
@@ -64,7 +64,7 @@ Get caller info of current session, refer caller_info struct for more details.
 
 | Parameter | Description |
 | -- | -- |
-| [caller_info](capi-teetrusted-ta-caller-info.md) *[caller_info](capi-teetrusted-ta-caller-info.md)_data | A pointer to a buffer where the caller_info struct will be stored. |
+| [caller_info](capi-teetrusted-ta-caller-info.md) \*[caller_info](capi-teetrusted-ta-caller-info.md)_data | A pointer to a buffer where the caller_info struct will be stored. |
 | uint32_t length | The size of the buffer pointed to by caller_info_data. |
 
 **Returns**:
@@ -93,7 +93,7 @@ Adds information about a caller that can invoke this TA. This API applies to the
 
 | Parameter | Description |
 | -- | -- |
-| const uint8_t *cainfo_hash | Indicates the hash value of the CA caller information. |
+| const uint8_t \*cainfo_hash | Indicates the hash value of the CA caller information. |
 | uint32_t length | Indicates the length of the hash value. |
 
 **Returns**:

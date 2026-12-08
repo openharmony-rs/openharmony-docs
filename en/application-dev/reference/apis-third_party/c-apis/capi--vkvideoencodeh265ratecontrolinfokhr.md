@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| const void* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
+| const void\* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
 | VkVideoEncodeH265RateControlFlagsKHR flags | <!--Device-VkVideoEncodeH265RateControlFlagsKHR flags--><!--Device-VkVideoEncodeH265RateControlFlagsKHR flags-End--> |
 | uint32_t gopFrameCount | <!--Device-uint32_t gopFrameCount--><!--Device-uint32_t gopFrameCount-End--> |
 | uint32_t idrPeriod | <!--Device-uint32_t idrPeriod--><!--Device-uint32_t idrPeriod-End--> |

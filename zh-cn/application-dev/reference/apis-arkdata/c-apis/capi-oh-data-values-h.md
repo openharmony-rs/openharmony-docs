@@ -26,33 +26,33 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| [OH_Data_Values *OH_Values_Create(void)](#oh_values_create) | 创建[OH_Data_Values](capi-rdb-oh-data-values.md)实例，用于存储多个数据值。 |
-| [int OH_Values_Destroy(OH_Data_Values *values)](#oh_values_destroy) | 销毁[OH_Data_Values](capi-rdb-oh-data-values.md)对象。 |
-| [int OH_Values_Put(OH_Data_Values *values, const OH_Data_Value *val)](#oh_values_put) | 添加OH_Data_Value类型数据给OH_Data_Values对象。 |
-| [int OH_Values_PutNull(OH_Data_Values *values)](#oh_values_putnull) | 添加空数据给OH_Data_Values对象。 |
-| [int OH_Values_PutInt(OH_Data_Values *values, int64_t val)](#oh_values_putint) | 添加整型数据给OH_Data_Values对象。 |
-| [int OH_Values_PutReal(OH_Data_Values *values, double val)](#oh_values_putreal) | 添加REAL类型数据给OH_Data_Values对象。 |
-| [int OH_Values_PutText(OH_Data_Values *values, const char *val)](#oh_values_puttext) | 添加字符串类型数据给OH_Data_Values对象。 |
-| [int OH_Values_PutBlob(OH_Data_Values *values, const unsigned char *val, size_t length)](#oh_values_putblob) | 添加BLOB类型数据给OH_Data_Values对象。 |
-| [int OH_Values_PutAsset(OH_Data_Values *values, const Data_Asset *val)](#oh_values_putasset) | 添加ASSET类型数据给OH_Data_Values对象。 |
-| [int OH_Values_PutAssets(OH_Data_Values *values, const Data_Asset * const * val, size_t length)](#oh_values_putassets) | 添加ASSETS类型数据给OH_Data_Values对象。 |
-| [int OH_Values_PutFloatVector(OH_Data_Values *values, const float *val, size_t length)](#oh_values_putfloatvector) | 添加float数组类型数据给OH_Data_Values对象。 |
-| [int OH_Values_PutUnlimitedInt(OH_Data_Values *values, int sign, const uint64_t *trueForm, size_t length)](#oh_values_putunlimitedint) | 添加任意长度的整型数组数据给OH_Data_Values对象。 |
-| [int OH_Values_Count(OH_Data_Values *values, size_t *count)](#oh_values_count) | 获取数据个数。 |
-| [int OH_Values_GetType(OH_Data_Values *values, int index, OH_ColumnType *type)](#oh_values_gettype) | 获取数据类型。 |
-| [int OH_Values_Get(OH_Data_Values *values, int index, OH_Data_Value **val)](#oh_values_get) | 获取OH_Data_Value类型数据。 |
-| [int OH_Values_IsNull(OH_Data_Values *values, int index, bool *val)](#oh_values_isnull) | 检查数据是否为空。 |
-| [int OH_Values_GetInt(OH_Data_Values *values, int index, int64_t *val)](#oh_values_getint) | 获取整型数据。 |
-| [int OH_Values_GetReal(OH_Data_Values *values, int index, double *val)](#oh_values_getreal) | 获取REAL类型数据。 |
-| [int OH_Values_GetText(OH_Data_Values *values, int index, const char **val)](#oh_values_gettext) | 获取字符串类型数据。 |
-| [int OH_Values_GetBlob(OH_Data_Values *values, int index, const uint8_t **val, size_t *length)](#oh_values_getblob) | 获取BLOB类型数据。 |
-| [int OH_Values_GetAsset(OH_Data_Values *values, int index, Data_Asset *val)](#oh_values_getasset) | 获取ASSET类型数据。 |
-| [int OH_Values_GetAssetsCount(OH_Data_Values *values, int index, size_t *length)](#oh_values_getassetscount) | 获取ASSETS类型数据的大小。 |
-| [int OH_Values_GetAssets(OH_Data_Values *values, int index, Data_Asset **val, size_t inLen, size_t *outLen)](#oh_values_getassets) | 获取ASSETS类型数据。 |
-| [int OH_Values_GetFloatVectorCount(OH_Data_Values *values, int index, size_t *length)](#oh_values_getfloatvectorcount) | 获取float数组类型数据的大小。 |
-| [int OH_Values_GetFloatVector(OH_Data_Values *values, int index, float *val, size_t inLen, size_t *outLen)](#oh_values_getfloatvector) | 获取float数组类型数据。 |
-| [int OH_Values_GetUnlimitedIntBand(OH_Data_Values *values, int index, size_t *length)](#oh_values_getunlimitedintband) | 获取任意长度的整型数据的大小。 |
-| [int OH_Values_GetUnlimitedInt(OH_Data_Values *values, int index, int *sign, uint64_t *trueForm, size_t inLen, size_t *outLen)](#oh_values_getunlimitedint) | 获取任意长度的整型数据。 |
+| [OH_Data_Values \*OH_Values_Create(void)](#oh_values_create) | 创建[OH_Data_Values](capi-rdb-oh-data-values.md)实例，用于存储多个数据值。 |
+| [int OH_Values_Destroy(OH_Data_Values \*values)](#oh_values_destroy) | 销毁[OH_Data_Values](capi-rdb-oh-data-values.md)对象。 |
+| [int OH_Values_Put(OH_Data_Values \*values, const OH_Data_Value \*val)](#oh_values_put) | 添加OH_Data_Value类型数据给OH_Data_Values对象。 |
+| [int OH_Values_PutNull(OH_Data_Values \*values)](#oh_values_putnull) | 添加空数据给OH_Data_Values对象。 |
+| [int OH_Values_PutInt(OH_Data_Values \*values, int64_t val)](#oh_values_putint) | 添加整型数据给OH_Data_Values对象。 |
+| [int OH_Values_PutReal(OH_Data_Values \*values, double val)](#oh_values_putreal) | 添加REAL类型数据给OH_Data_Values对象。 |
+| [int OH_Values_PutText(OH_Data_Values \*values, const char \*val)](#oh_values_puttext) | 添加字符串类型数据给OH_Data_Values对象。 |
+| [int OH_Values_PutBlob(OH_Data_Values \*values, const unsigned char \*val, size_t length)](#oh_values_putblob) | 添加BLOB类型数据给OH_Data_Values对象。 |
+| [int OH_Values_PutAsset(OH_Data_Values \*values, const Data_Asset \*val)](#oh_values_putasset) | 添加ASSET类型数据给OH_Data_Values对象。 |
+| [int OH_Values_PutAssets(OH_Data_Values \*values, const Data_Asset \* const \* val, size_t length)](#oh_values_putassets) | 添加ASSETS类型数据给OH_Data_Values对象。 |
+| [int OH_Values_PutFloatVector(OH_Data_Values \*values, const float \*val, size_t length)](#oh_values_putfloatvector) | 添加float数组类型数据给OH_Data_Values对象。 |
+| [int OH_Values_PutUnlimitedInt(OH_Data_Values \*values, int sign, const uint64_t \*trueForm, size_t length)](#oh_values_putunlimitedint) | 添加任意长度的整型数组数据给OH_Data_Values对象。 |
+| [int OH_Values_Count(OH_Data_Values \*values, size_t \*count)](#oh_values_count) | 获取数据个数。 |
+| [int OH_Values_GetType(OH_Data_Values \*values, int index, OH_ColumnType \*type)](#oh_values_gettype) | 获取数据类型。 |
+| [int OH_Values_Get(OH_Data_Values \*values, int index, OH_Data_Value \*\*val)](#oh_values_get) | 获取OH_Data_Value类型数据。 |
+| [int OH_Values_IsNull(OH_Data_Values \*values, int index, bool \*val)](#oh_values_isnull) | 检查数据是否为空。 |
+| [int OH_Values_GetInt(OH_Data_Values \*values, int index, int64_t \*val)](#oh_values_getint) | 获取整型数据。 |
+| [int OH_Values_GetReal(OH_Data_Values \*values, int index, double \*val)](#oh_values_getreal) | 获取REAL类型数据。 |
+| [int OH_Values_GetText(OH_Data_Values \*values, int index, const char \*\*val)](#oh_values_gettext) | 获取字符串类型数据。 |
+| [int OH_Values_GetBlob(OH_Data_Values \*values, int index, const uint8_t \*\*val, size_t \*length)](#oh_values_getblob) | 获取BLOB类型数据。 |
+| [int OH_Values_GetAsset(OH_Data_Values \*values, int index, Data_Asset \*val)](#oh_values_getasset) | 获取ASSET类型数据。 |
+| [int OH_Values_GetAssetsCount(OH_Data_Values \*values, int index, size_t \*length)](#oh_values_getassetscount) | 获取ASSETS类型数据的大小。 |
+| [int OH_Values_GetAssets(OH_Data_Values \*values, int index, Data_Asset \*\*val, size_t inLen, size_t \*outLen)](#oh_values_getassets) | 获取ASSETS类型数据。 |
+| [int OH_Values_GetFloatVectorCount(OH_Data_Values \*values, int index, size_t \*length)](#oh_values_getfloatvectorcount) | 获取float数组类型数据的大小。 |
+| [int OH_Values_GetFloatVector(OH_Data_Values \*values, int index, float \*val, size_t inLen, size_t \*outLen)](#oh_values_getfloatvector) | 获取float数组类型数据。 |
+| [int OH_Values_GetUnlimitedIntBand(OH_Data_Values \*values, int index, size_t \*length)](#oh_values_getunlimitedintband) | 获取任意长度的整型数据的大小。 |
+| [int OH_Values_GetUnlimitedInt(OH_Data_Values \*values, int index, int \*sign, uint64_t \*trueForm, size_t inLen, size_t \*outLen)](#oh_values_getunlimitedint) | 获取任意长度的整型数据。 |
 
 ## 函数说明
 
@@ -76,7 +76,7 @@ OH_Data_Values *OH_Values_Create(void)
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_Data_Values *](capi-rdb-oh-data-values.md) | 执行成功时返回指向[OH_Data_Values](capi-rdb-oh-data-values.md)实例的指针，否则返回nullptr。<br>使用完成后，必须通过[OH_Values_Destroy](capi-oh-data-values-h.md#oh_values_destroy)接口释放内存。 |
+| [OH_Data_Values \*](capi-rdb-oh-data-values.md) | 执行成功时返回指向[OH_Data_Values](capi-rdb-oh-data-values.md)实例的指针，否则返回nullptr。<br>使用完成后，必须通过[OH_Values_Destroy](capi-oh-data-values-h.md#oh_values_destroy)接口释放内存。 |
 
 **参考：**
 
@@ -103,7 +103,7 @@ int OH_Values_Destroy(OH_Data_Values *values)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_Data_Values](capi-rdb-oh-data-values.md) *values | 表示指向[OH_Data_Values](capi-rdb-oh-data-values.md)实例的指针。 |
+| [OH_Data_Values](capi-rdb-oh-data-values.md) \*values | 表示指向[OH_Data_Values](capi-rdb-oh-data-values.md)实例的指针。 |
 
 **返回值：**
 
@@ -131,8 +131,8 @@ int OH_Values_Put(OH_Data_Values *values, const OH_Data_Value *val)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_Data_Values](capi-rdb-oh-data-values.md) *values | 表示指向[OH_Data_Values](capi-rdb-oh-data-values.md)实例的指针。 |
-| [const OH_Data_Value](capi-rdb-oh-data-value.md) *val | 表示指向[OH_Data_Value](capi-rdb-oh-data-value.md)对象的指针。 |
+| [OH_Data_Values](capi-rdb-oh-data-values.md) \*values | 表示指向[OH_Data_Values](capi-rdb-oh-data-values.md)实例的指针。 |
+| [const OH_Data_Value](capi-rdb-oh-data-value.md) \*val | 表示指向[OH_Data_Value](capi-rdb-oh-data-value.md)对象的指针。 |
 
 **返回值：**
 
@@ -160,7 +160,7 @@ int OH_Values_PutNull(OH_Data_Values *values)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_Data_Values](capi-rdb-oh-data-values.md) *values | 表示指向[OH_Data_Values](capi-rdb-oh-data-values.md)实例的指针。 |
+| [OH_Data_Values](capi-rdb-oh-data-values.md) \*values | 表示指向[OH_Data_Values](capi-rdb-oh-data-values.md)实例的指针。 |
 
 **返回值：**
 
@@ -188,7 +188,7 @@ int OH_Values_PutInt(OH_Data_Values *values, int64_t val)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_Data_Values](capi-rdb-oh-data-values.md) *values | 表示指向[OH_Data_Values](capi-rdb-oh-data-values.md)实例的指针。 |
+| [OH_Data_Values](capi-rdb-oh-data-values.md) \*values | 表示指向[OH_Data_Values](capi-rdb-oh-data-values.md)实例的指针。 |
 | int64_t val | 表示整型数据。 |
 
 **返回值：**
@@ -217,7 +217,7 @@ int OH_Values_PutReal(OH_Data_Values *values, double val)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_Data_Values](capi-rdb-oh-data-values.md) *values | 表示指向[OH_Data_Values](capi-rdb-oh-data-values.md)实例的指针。 |
+| [OH_Data_Values](capi-rdb-oh-data-values.md) \*values | 表示指向[OH_Data_Values](capi-rdb-oh-data-values.md)实例的指针。 |
 | double val | 表示REAL类型数据。 |
 
 **返回值：**
@@ -246,8 +246,8 @@ int OH_Values_PutText(OH_Data_Values *values, const char *val)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_Data_Values](capi-rdb-oh-data-values.md) *values | 表示指向[OH_Data_Values](capi-rdb-oh-data-values.md)实例的指针。 |
-| const char *val | 表示字符串类型数据。 |
+| [OH_Data_Values](capi-rdb-oh-data-values.md) \*values | 表示指向[OH_Data_Values](capi-rdb-oh-data-values.md)实例的指针。 |
+| const char \*val | 表示字符串类型数据。 |
 
 **返回值：**
 
@@ -275,8 +275,8 @@ int OH_Values_PutBlob(OH_Data_Values *values, const unsigned char *val, size_t l
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_Data_Values](capi-rdb-oh-data-values.md) *values | 表示指向[OH_Data_Values](capi-rdb-oh-data-values.md)实例的指针。 |
-| const unsigned char *val | 表示BLOB类型数据。 |
+| [OH_Data_Values](capi-rdb-oh-data-values.md) \*values | 表示指向[OH_Data_Values](capi-rdb-oh-data-values.md)实例的指针。 |
+| const unsigned char \*val | 表示BLOB类型数据。 |
 | size_t length | 该参数为输入参数，表示开发者传入的BLOB类型数据的大小。 |
 
 **返回值：**
@@ -305,8 +305,8 @@ int OH_Values_PutAsset(OH_Data_Values *values, const Data_Asset *val)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_Data_Values](capi-rdb-oh-data-values.md) *values | 表示指向[OH_Data_Values](capi-rdb-oh-data-values.md)实例的指针。 |
-| [const Data_Asset](capi-rdb-data-asset.md) *val | 表示指向[Data_Asset](capi-rdb-data-asset.md)对象的指针。 |
+| [OH_Data_Values](capi-rdb-oh-data-values.md) \*values | 表示指向[OH_Data_Values](capi-rdb-oh-data-values.md)实例的指针。 |
+| [const Data_Asset](capi-rdb-data-asset.md) \*val | 表示指向[Data_Asset](capi-rdb-data-asset.md)对象的指针。 |
 
 **返回值：**
 
@@ -334,8 +334,8 @@ int OH_Values_PutAssets(OH_Data_Values *values, const Data_Asset * const * val, 
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_Data_Values](capi-rdb-oh-data-values.md) *values | 表示指向[OH_Data_Values](capi-rdb-oh-data-values.md)实例的指针。 |
-| [const Data_Asset * const ](capi-rdb-data-asset.md)* val | 表示指向[Data_Asset](capi-rdb-data-asset.md)对象的指针。 |
+| [OH_Data_Values](capi-rdb-oh-data-values.md) \*values | 表示指向[OH_Data_Values](capi-rdb-oh-data-values.md)实例的指针。 |
+| [const Data_Asset \* const ](capi-rdb-data-asset.md)\* val | 表示指向[Data_Asset](capi-rdb-data-asset.md)对象的指针。 |
 | size_t length | 该参数为输入参数，表示开发者传入的[Data_Asset](capi-rdb-data-asset.md)对象数组元素的个数。 |
 
 **返回值：**
@@ -364,8 +364,8 @@ int OH_Values_PutFloatVector(OH_Data_Values *values, const float *val, size_t le
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_Data_Values](capi-rdb-oh-data-values.md) *values | 表示指向[OH_Data_Values](capi-rdb-oh-data-values.md)实例的指针。 |
-| const float *val | 表示指向float数组对象的指针。 |
+| [OH_Data_Values](capi-rdb-oh-data-values.md) \*values | 表示指向[OH_Data_Values](capi-rdb-oh-data-values.md)实例的指针。 |
+| const float \*val | 表示指向float数组对象的指针。 |
 | size_t length | 该参数为输入参数，表示开发者传入的float数组的长度。 |
 
 **返回值：**
@@ -394,9 +394,9 @@ int OH_Values_PutUnlimitedInt(OH_Data_Values *values, int sign, const uint64_t *
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_Data_Values](capi-rdb-oh-data-values.md) *values | 表示指向[OH_Data_Values](capi-rdb-oh-data-values.md)实例的指针。 |
+| [OH_Data_Values](capi-rdb-oh-data-values.md) \*values | 表示指向[OH_Data_Values](capi-rdb-oh-data-values.md)实例的指针。 |
 | int sign | 表示正负数，0表示正整数，1表示负整数。 |
-| const uint64_t *trueForm | 表示指向整型数组的指针。 |
+| const uint64_t \*trueForm | 表示指向整型数组的指针。 |
 | size_t length | 该参数为输入参数，表示开发者传入的整型数组的大小。 |
 
 **返回值：**
@@ -425,8 +425,8 @@ int OH_Values_Count(OH_Data_Values *values, size_t *count)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_Data_Values](capi-rdb-oh-data-values.md) *values | 表示指向[OH_Data_Values](capi-rdb-oh-data-values.md)实例的指针。 |
-| size_t *count | 一个输出参数，表示values中数据的个数。 |
+| [OH_Data_Values](capi-rdb-oh-data-values.md) \*values | 表示指向[OH_Data_Values](capi-rdb-oh-data-values.md)实例的指针。 |
+| size_t \*count | 一个输出参数，表示values中数据的个数。 |
 
 **返回值：**
 
@@ -454,9 +454,9 @@ int OH_Values_GetType(OH_Data_Values *values, int index, OH_ColumnType *type)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_Data_Values](capi-rdb-oh-data-values.md) *values | 表示指向[OH_Data_Values](capi-rdb-oh-data-values.md)实例的指针。 |
+| [OH_Data_Values](capi-rdb-oh-data-values.md) \*values | 表示指向[OH_Data_Values](capi-rdb-oh-data-values.md)实例的指针。 |
 | int index | 表示values中目标数据的从零开始的索引。 |
-| [OH_ColumnType](capi-oh-data-value-h.md#oh_columntype) *type | 一个输出参数，表示数据类型。 |
+| [OH_ColumnType](capi-oh-data-value-h.md#oh_columntype) \*type | 一个输出参数，表示数据类型。 |
 
 **返回值：**
 
@@ -484,9 +484,9 @@ int OH_Values_Get(OH_Data_Values *values, int index, OH_Data_Value **val)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_Data_Values](capi-rdb-oh-data-values.md) *values | 表示指向[OH_Data_Values](capi-rdb-oh-data-values.md)实例的指针。 |
+| [OH_Data_Values](capi-rdb-oh-data-values.md) \*values | 表示指向[OH_Data_Values](capi-rdb-oh-data-values.md)实例的指针。 |
 | int index | 表示values中目标数据的从零开始的索引。 |
-| [OH_Data_Value](capi-rdb-oh-data-value.md) **val | 一个输出参数，表示指向[OH_Data_Value](capi-rdb-oh-data-value.md)实例的指针。 <br>无需申请内存和释放内存。 |
+| [OH_Data_Value](capi-rdb-oh-data-value.md) \*\*val | 一个输出参数，表示指向[OH_Data_Value](capi-rdb-oh-data-value.md)实例的指针。 <br>无需申请内存和释放内存。 |
 
 **返回值：**
 
@@ -514,9 +514,9 @@ int OH_Values_IsNull(OH_Data_Values *values, int index, bool *val)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_Data_Values](capi-rdb-oh-data-values.md) *values | 表示指向[OH_Data_Values](capi-rdb-oh-data-values.md)实例的指针。 |
+| [OH_Data_Values](capi-rdb-oh-data-values.md) \*values | 表示指向[OH_Data_Values](capi-rdb-oh-data-values.md)实例的指针。 |
 | int index | 表示values中目标数据的从零开始的索引。 |
-| bool *val | 一个输出参数，true表示空，false表示不为空。 |
+| bool \*val | 一个输出参数，true表示空，false表示不为空。 |
 
 **返回值：**
 
@@ -544,9 +544,9 @@ int OH_Values_GetInt(OH_Data_Values *values, int index, int64_t *val)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_Data_Values](capi-rdb-oh-data-values.md) *values | 表示指向[OH_Data_Values](capi-rdb-oh-data-values.md)实例的指针。 |
+| [OH_Data_Values](capi-rdb-oh-data-values.md) \*values | 表示指向[OH_Data_Values](capi-rdb-oh-data-values.md)实例的指针。 |
 | int index | 表示values中目标数据的从零开始的索引。 |
-| int64_t *val | 一个输出参数，表示指向整型数据的指针。 |
+| int64_t \*val | 一个输出参数，表示指向整型数据的指针。 |
 
 **返回值：**
 
@@ -574,9 +574,9 @@ int OH_Values_GetReal(OH_Data_Values *values, int index, double *val)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_Data_Values](capi-rdb-oh-data-values.md) *values | 表示指向[OH_Data_Values](capi-rdb-oh-data-values.md)实例的指针。 |
+| [OH_Data_Values](capi-rdb-oh-data-values.md) \*values | 表示指向[OH_Data_Values](capi-rdb-oh-data-values.md)实例的指针。 |
 | int index | 表示values中目标数据的从零开始的索引。 |
-| double *val | 一个输出参数，表示指向REAL类型数据的指针。 |
+| double \*val | 一个输出参数，表示指向REAL类型数据的指针。 |
 
 **返回值：**
 
@@ -604,9 +604,9 @@ int OH_Values_GetText(OH_Data_Values *values, int index, const char **val)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_Data_Values](capi-rdb-oh-data-values.md) *values | 表示指向[OH_Data_Values](capi-rdb-oh-data-values.md)实例的指针。 |
+| [OH_Data_Values](capi-rdb-oh-data-values.md) \*values | 表示指向[OH_Data_Values](capi-rdb-oh-data-values.md)实例的指针。 |
 | int index | 表示values中目标数据的从零开始的索引。 |
-| const char **val | 一个输出参数，表示指向字符串类型数据的指针。 <br>无需申请内存和释放内存。 <br>val的生命周期遵循values中index的值。 |
+| const char \*\*val | 一个输出参数，表示指向字符串类型数据的指针。 <br>无需申请内存和释放内存。 <br>val的生命周期遵循values中index的值。 |
 
 **返回值：**
 
@@ -634,10 +634,10 @@ int OH_Values_GetBlob(OH_Data_Values *values, int index, const uint8_t **val, si
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_Data_Values](capi-rdb-oh-data-values.md) *values | 表示指向[OH_Data_Values](capi-rdb-oh-data-values.md)实例的指针。 |
+| [OH_Data_Values](capi-rdb-oh-data-values.md) \*values | 表示指向[OH_Data_Values](capi-rdb-oh-data-values.md)实例的指针。 |
 | int index | 表示values中目标数据的从零开始的索引。 |
-| const uint8_t **val | 一个输出参数，表示指向BLOB类型数据的指针。 <br>无需申请内存和释放内存。 <br>val的生命周期遵循values中index的值。 |
-| size_t *length | 该参数为输出参数，表示BLOB类型数组的大小。 |
+| const uint8_t \*\*val | 一个输出参数，表示指向BLOB类型数据的指针。 <br>无需申请内存和释放内存。 <br>val的生命周期遵循values中index的值。 |
+| size_t \*length | 该参数为输出参数，表示BLOB类型数组的大小。 |
 
 **返回值：**
 
@@ -665,9 +665,9 @@ int OH_Values_GetAsset(OH_Data_Values *values, int index, Data_Asset *val)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_Data_Values](capi-rdb-oh-data-values.md) *values | 表示指向[OH_Data_Values](capi-rdb-oh-data-values.md)实例的指针。 |
+| [OH_Data_Values](capi-rdb-oh-data-values.md) \*values | 表示指向[OH_Data_Values](capi-rdb-oh-data-values.md)实例的指针。 |
 | int index | 表示values中目标数据的从零开始的索引。 |
-| [Data_Asset](capi-rdb-data-asset.md) *val | 表示指向[Data_Asset](capi-rdb-data-asset.md)对象的指针。 <br>需要申请数据内存。 <br>此函数仅填充数据，否则执行失败。 |
+| [Data_Asset](capi-rdb-data-asset.md) \*val | 表示指向[Data_Asset](capi-rdb-data-asset.md)对象的指针。 <br>需要申请数据内存。 <br>此函数仅填充数据，否则执行失败。 |
 
 **返回值：**
 
@@ -695,9 +695,9 @@ int OH_Values_GetAssetsCount(OH_Data_Values *values, int index, size_t *length)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_Data_Values](capi-rdb-oh-data-values.md) *values | 表示指向[OH_Data_Values](capi-rdb-oh-data-values.md)实例的指针。 |
+| [OH_Data_Values](capi-rdb-oh-data-values.md) \*values | 表示指向[OH_Data_Values](capi-rdb-oh-data-values.md)实例的指针。 |
 | int index | 表示values中目标数据的从零开始的索引。 |
-| size_t *length | 该参数为输出参数，表示ASSETS类型数据的大小。 |
+| size_t \*length | 该参数为输出参数，表示ASSETS类型数据的大小。 |
 
 **返回值：**
 
@@ -725,11 +725,11 @@ int OH_Values_GetAssets(OH_Data_Values *values, int index, Data_Asset **val, siz
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_Data_Values](capi-rdb-oh-data-values.md) *values | 表示指向[OH_Data_Values](capi-rdb-oh-data-values.md)实例的指针。 |
+| [OH_Data_Values](capi-rdb-oh-data-values.md) \*values | 表示指向[OH_Data_Values](capi-rdb-oh-data-values.md)实例的指针。 |
 | int index | 表示values中目标数据的从零开始的索引。 |
-| [Data_Asset](capi-rdb-data-asset.md) **val | 表示指向[Data_Asset](capi-rdb-data-asset.md)对象的指针。 <br>使用时需要申请数据内存。 <br>此函数仅填充数据，否则执行失败。 |
+| [Data_Asset](capi-rdb-data-asset.md) \*\*val | 表示指向[Data_Asset](capi-rdb-data-asset.md)对象的指针。 <br>使用时需要申请数据内存。 <br>此函数仅填充数据，否则执行失败。 |
 | size_t inLen | 表示val的大小。可以通过[OH_Values_GetAssetsCount](capi-oh-data-values-h.md#oh_values_getassetscount)获取。 |
-| size_t *outLen | 一个输出参数，表示实际获取的数据大小。 |
+| size_t \*outLen | 一个输出参数，表示实际获取的数据大小。 |
 
 **返回值：**
 
@@ -762,9 +762,9 @@ int OH_Values_GetFloatVectorCount(OH_Data_Values *values, int index, size_t *len
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_Data_Values](capi-rdb-oh-data-values.md) *values | 表示指向[OH_Data_Values](capi-rdb-oh-data-values.md)实例的指针。 |
+| [OH_Data_Values](capi-rdb-oh-data-values.md) \*values | 表示指向[OH_Data_Values](capi-rdb-oh-data-values.md)实例的指针。 |
 | int index | 表示values中目标数据的从零开始的索引。 |
-| size_t *length | 该参数为输出参数，表示float数组类型数据的大小。 |
+| size_t \*length | 该参数为输出参数，表示float数组类型数据的大小。 |
 
 **返回值：**
 
@@ -792,11 +792,11 @@ int OH_Values_GetFloatVector(OH_Data_Values *values, int index, float *val, size
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_Data_Values](capi-rdb-oh-data-values.md) *values | 表示指向[OH_Data_Values](capi-rdb-oh-data-values.md)实例的指针。 |
+| [OH_Data_Values](capi-rdb-oh-data-values.md) \*values | 表示指向[OH_Data_Values](capi-rdb-oh-data-values.md)实例的指针。 |
 | int index | 表示values中目标数据的从零开始的索引。 |
-| float *val | 表示指向float数组的指针。 <br>需要申请数据内存。 <br>此函数仅填充数据，否则执行失败。 |
+| float \*val | 表示指向float数组的指针。 <br>需要申请数据内存。 <br>此函数仅填充数据，否则执行失败。 |
 | size_t inLen | 表示val的大小。可以通过[OH_Values_GetFloatVectorCount](capi-oh-data-values-h.md#oh_values_getfloatvectorcount)获取。 |
-| size_t *outLen | 一个输出参数，表示实际获取的数据大小。 |
+| size_t \*outLen | 一个输出参数，表示实际获取的数据大小。 |
 
 **返回值：**
 
@@ -829,9 +829,9 @@ int OH_Values_GetUnlimitedIntBand(OH_Data_Values *values, int index, size_t *len
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_Data_Values](capi-rdb-oh-data-values.md) *values | 表示指向[OH_Data_Values](capi-rdb-oh-data-values.md)实例的指针。 |
+| [OH_Data_Values](capi-rdb-oh-data-values.md) \*values | 表示指向[OH_Data_Values](capi-rdb-oh-data-values.md)实例的指针。 |
 | int index | 表示values中目标数据的从零开始的索引。 |
-| size_t *length | 该参数为输出参数，表示整型数组的大小。 |
+| size_t \*length | 该参数为输出参数，表示整型数组的大小。 |
 
 **返回值：**
 
@@ -859,12 +859,12 @@ int OH_Values_GetUnlimitedInt(OH_Data_Values *values, int index, int *sign, uint
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_Data_Values](capi-rdb-oh-data-values.md) *values | 表示指向[OH_Data_Values](capi-rdb-oh-data-values.md)实例的指针。 |
+| [OH_Data_Values](capi-rdb-oh-data-values.md) \*values | 表示指向[OH_Data_Values](capi-rdb-oh-data-values.md)实例的指针。 |
 | int index | 表示values中目标数据的从零开始的索引。 |
-| int *sign | 一个输出参数，表示正负数，0表示正整数，1表示负整数。 |
-| uint64_t *trueForm | 表示指向整型数组的指针。 <br>需要申请数据内存。 <br>此函数仅填充数据，否则执行失败。 |
+| int \*sign | 一个输出参数，表示正负数，0表示正整数，1表示负整数。 |
+| uint64_t \*trueForm | 表示指向整型数组的指针。 <br>需要申请数据内存。 <br>此函数仅填充数据，否则执行失败。 |
 | size_t inLen | 表示trueForm的大小。可以通过[OH_Values_GetUnlimitedIntBand](capi-oh-data-values-h.md#oh_values_getunlimitedintband)获取。 |
-| size_t *outLen | 一个输出参数，表示实际获取的数据大小。 |
+| size_t \*outLen | 一个输出参数，表示实际获取的数据大小。 |
 
 **返回值：**
 

@@ -20,19 +20,19 @@
 | -- | -- |
 | [ImageProcessing_ErrorCode OH_ImageProcessing_InitializeEnvironment(void)](#oh_imageprocessing_initializeenvironment) | 初始化图片处理模块的全局环境。 <br>此函数为非必需函数。通常此函数在主进程启动时被调用，用于图片处理模块的全局环境初始化并可以减少[OH_ImageProcessing_Create](capi-image-processing-h.md#oh_imageprocessing_create)的耗时。调用 [OH_ImageProcessing_DeinitializeEnvironment](capi-image-processing-h.md#oh_imageprocessing_deinitializeenvironment)进行全局环境反初始化。可用于检查设备GPU是否正常工作。 |
 | [ImageProcessing_ErrorCode OH_ImageProcessing_DeinitializeEnvironment(void)](#oh_imageprocessing_deinitializeenvironment) | 反初始化图片处理模块的全局环境。 <br>如果[OH_ImageProcessing_InitializeEnvironment](capi-image-processing-h.md#oh_imageprocessing_initializeenvironment)被调用，则此函数为必需函数。通常此函数在主进程准备退出时被调用，用于反初始化图片处理模块的全局环境（由 [OH_ImageProcessing_InitializeEnvironment](capi-image-processing-h.md#oh_imageprocessing_initializeenvironment)接口初始化）。如果此时存在图片处理实例，则不应调用此函数。如果 [OH_ImageProcessing_InitializeEnvironment](capi-image-processing-h.md#oh_imageprocessing_initializeenvironment)未被调用，则不应调用此函数。 |
-| [bool OH_ImageProcessing_IsColorSpaceConversionSupported(const ImageProcessing_ColorSpaceInfo* sourceImageInfo, const ImageProcessing_ColorSpaceInfo* destinationImageInfo)](#oh_imageprocessing_iscolorspaceconversionsupported) | 查询是否支持当前图片色彩空间转换能力。 |
-| [bool OH_ImageProcessing_IsCompositionSupported(const ImageProcessing_ColorSpaceInfo* sourceImageInfo, const ImageProcessing_ColorSpaceInfo* sourceGainmapInfo, const ImageProcessing_ColorSpaceInfo* destinationImageInfo)](#oh_imageprocessing_iscompositionsupported) | 查询是否支持HDR双层图片转换为HDR单层图片。 |
-| [bool OH_ImageProcessing_IsDecompositionSupported(const ImageProcessing_ColorSpaceInfo* sourceImageInfo, const ImageProcessing_ColorSpaceInfo* destinationImageInfo, const ImageProcessing_ColorSpaceInfo* destinationGainmapInfo)](#oh_imageprocessing_isdecompositionsupported) | 查询是否支持HDR单层图片转换为HDR双层图片。 |
-| [bool OH_ImageProcessing_IsMetadataGenerationSupported(const ImageProcessing_ColorSpaceInfo* sourceImageInfo)](#oh_imageprocessing_ismetadatagenerationsupported) | 查询是否支持图片元数据生成能力。 |
-| [ImageProcessing_ErrorCode OH_ImageProcessing_Create(OH_ImageProcessing** imageProcessor, int32_t type)](#oh_imageprocessing_create) | 创建一个图片处理模块实例。 |
-| [ImageProcessing_ErrorCode OH_ImageProcessing_Destroy(OH_ImageProcessing* imageProcessor)](#oh_imageprocessing_destroy) | 销毁当前图片处理模块实例。 |
-| [ImageProcessing_ErrorCode OH_ImageProcessing_SetParameter(OH_ImageProcessing* imageProcessor, const OH_AVFormat* parameter)](#oh_imageprocessing_setparameter) | 设置图片处理模块参数。通过特定参数键添加参数。 |
-| [ImageProcessing_ErrorCode OH_ImageProcessing_GetParameter(OH_ImageProcessing* imageProcessor, OH_AVFormat* parameter)](#oh_imageprocessing_getparameter) | 获取图片处理模块参数。通过特定参数键获取参数。 |
-| [ImageProcessing_ErrorCode OH_ImageProcessing_ConvertColorSpace(OH_ImageProcessing* imageProcessor, OH_PixelmapNative* sourceImage, OH_PixelmapNative* destinationImage)](#oh_imageprocessing_convertcolorspace) | 实现单层图片间转换。此函数包括HDR图片到SDR图片的色彩空间转换，SDR图片到HDR图片的色彩空间转换，SDR图片到SDR图片的色彩空间转换和HDR图片的色彩空间转换。 |
-| [ImageProcessing_ErrorCode OH_ImageProcessing_Compose(OH_ImageProcessing* imageProcessor, OH_PixelmapNative* sourceImage, OH_PixelmapNative* sourceGainmap, OH_PixelmapNative* destinationImage)](#oh_imageprocessing_compose) | 实现HDR双层图片到HDR单层图片的转换。此函数通过输入图片与输入Gainmap生成输出图片。 |
-| [ImageProcessing_ErrorCode OH_ImageProcessing_Decompose(OH_ImageProcessing* imageProcessor, OH_PixelmapNative* sourceImage, OH_PixelmapNative* destinationImage, OH_PixelmapNative* destinationGainmap)](#oh_imageprocessing_decompose) | 实现HDR单层图片到HDR双层图片的转换。此函数通过输入图片生成输出图片和输出Gainmap。 |
-| [ImageProcessing_ErrorCode OH_ImageProcessing_GenerateMetadata(OH_ImageProcessing* imageProcessor, OH_PixelmapNative* sourceImage)](#oh_imageprocessing_generatemetadata) | 生成HDR图片元数据。此函数为HDR图片生成元数据。 |
-| [ImageProcessing_ErrorCode OH_ImageProcessing_EnhanceDetail(OH_ImageProcessing* imageProcessor, OH_PixelmapNative* sourceImage, OH_PixelmapNative* destinationImage)](#oh_imageprocessing_enhancedetail) | 进行图片清晰度/细节增强。此函数根据输入图片和输出图片预设的尺寸，对源图片进行必要的缩放操作生成目标图片，并提供了多种缩放方法以平衡性能和图像质量。 |
+| [bool OH_ImageProcessing_IsColorSpaceConversionSupported(const ImageProcessing_ColorSpaceInfo\* sourceImageInfo, const ImageProcessing_ColorSpaceInfo\* destinationImageInfo)](#oh_imageprocessing_iscolorspaceconversionsupported) | 查询是否支持当前图片色彩空间转换能力。 |
+| [bool OH_ImageProcessing_IsCompositionSupported(const ImageProcessing_ColorSpaceInfo\* sourceImageInfo, const ImageProcessing_ColorSpaceInfo\* sourceGainmapInfo, const ImageProcessing_ColorSpaceInfo\* destinationImageInfo)](#oh_imageprocessing_iscompositionsupported) | 查询是否支持HDR双层图片转换为HDR单层图片。 |
+| [bool OH_ImageProcessing_IsDecompositionSupported(const ImageProcessing_ColorSpaceInfo\* sourceImageInfo, const ImageProcessing_ColorSpaceInfo\* destinationImageInfo, const ImageProcessing_ColorSpaceInfo\* destinationGainmapInfo)](#oh_imageprocessing_isdecompositionsupported) | 查询是否支持HDR单层图片转换为HDR双层图片。 |
+| [bool OH_ImageProcessing_IsMetadataGenerationSupported(const ImageProcessing_ColorSpaceInfo\* sourceImageInfo)](#oh_imageprocessing_ismetadatagenerationsupported) | 查询是否支持图片元数据生成能力。 |
+| [ImageProcessing_ErrorCode OH_ImageProcessing_Create(OH_ImageProcessing\*\* imageProcessor, int32_t type)](#oh_imageprocessing_create) | 创建一个图片处理模块实例。 |
+| [ImageProcessing_ErrorCode OH_ImageProcessing_Destroy(OH_ImageProcessing\* imageProcessor)](#oh_imageprocessing_destroy) | 销毁当前图片处理模块实例。 |
+| [ImageProcessing_ErrorCode OH_ImageProcessing_SetParameter(OH_ImageProcessing\* imageProcessor, const OH_AVFormat\* parameter)](#oh_imageprocessing_setparameter) | 设置图片处理模块参数。通过特定参数键添加参数。 |
+| [ImageProcessing_ErrorCode OH_ImageProcessing_GetParameter(OH_ImageProcessing\* imageProcessor, OH_AVFormat\* parameter)](#oh_imageprocessing_getparameter) | 获取图片处理模块参数。通过特定参数键获取参数。 |
+| [ImageProcessing_ErrorCode OH_ImageProcessing_ConvertColorSpace(OH_ImageProcessing\* imageProcessor, OH_PixelmapNative\* sourceImage, OH_PixelmapNative\* destinationImage)](#oh_imageprocessing_convertcolorspace) | 实现单层图片间转换。此函数包括HDR图片到SDR图片的色彩空间转换，SDR图片到HDR图片的色彩空间转换，SDR图片到SDR图片的色彩空间转换和HDR图片的色彩空间转换。 |
+| [ImageProcessing_ErrorCode OH_ImageProcessing_Compose(OH_ImageProcessing\* imageProcessor, OH_PixelmapNative\* sourceImage, OH_PixelmapNative\* sourceGainmap, OH_PixelmapNative\* destinationImage)](#oh_imageprocessing_compose) | 实现HDR双层图片到HDR单层图片的转换。此函数通过输入图片与输入Gainmap生成输出图片。 |
+| [ImageProcessing_ErrorCode OH_ImageProcessing_Decompose(OH_ImageProcessing\* imageProcessor, OH_PixelmapNative\* sourceImage, OH_PixelmapNative\* destinationImage, OH_PixelmapNative\* destinationGainmap)](#oh_imageprocessing_decompose) | 实现HDR单层图片到HDR双层图片的转换。此函数通过输入图片生成输出图片和输出Gainmap。 |
+| [ImageProcessing_ErrorCode OH_ImageProcessing_GenerateMetadata(OH_ImageProcessing\* imageProcessor, OH_PixelmapNative\* sourceImage)](#oh_imageprocessing_generatemetadata) | 生成HDR图片元数据。此函数为HDR图片生成元数据。 |
+| [ImageProcessing_ErrorCode OH_ImageProcessing_EnhanceDetail(OH_ImageProcessing\* imageProcessor, OH_PixelmapNative\* sourceImage, OH_PixelmapNative\* destinationImage)](#oh_imageprocessing_enhancedetail) | 进行图片清晰度/细节增强。此函数根据输入图片和输出图片预设的尺寸，对源图片进行必要的缩放操作生成目标图片，并提供了多种缩放方法以平衡性能和图像质量。 |
 
 ## 函数说明
 
@@ -100,8 +100,8 @@ bool OH_ImageProcessing_IsColorSpaceConversionSupported(const ImageProcessing_Co
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const ImageProcessing_ColorSpaceInfo](capi-imageprocessing-imageprocessing-colorspaceinfo.md)* sourceImageInfo | 指向输入图片色彩空间信息的指针。 |
-| [const ImageProcessing_ColorSpaceInfo](capi-imageprocessing-imageprocessing-colorspaceinfo.md)* destinationImageInfo | 指向输出图片色彩空间信息的指针， |
+| [const ImageProcessing_ColorSpaceInfo](capi-imageprocessing-imageprocessing-colorspaceinfo.md)\* sourceImageInfo | 指向输入图片色彩空间信息的指针。 |
+| [const ImageProcessing_ColorSpaceInfo](capi-imageprocessing-imageprocessing-colorspaceinfo.md)\* destinationImageInfo | 指向输出图片色彩空间信息的指针， |
 
 **返回值：**
 
@@ -129,9 +129,9 @@ bool OH_ImageProcessing_IsCompositionSupported(const ImageProcessing_ColorSpaceI
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const ImageProcessing_ColorSpaceInfo](capi-imageprocessing-imageprocessing-colorspaceinfo.md)* sourceImageInfo | 指向输入图片色彩空间信息的指针。 |
-| [const ImageProcessing_ColorSpaceInfo](capi-imageprocessing-imageprocessing-colorspaceinfo.md)* sourceGainmapInfo | 指向输入Gainmap色彩空间信息的指针。 |
-| [const ImageProcessing_ColorSpaceInfo](capi-imageprocessing-imageprocessing-colorspaceinfo.md)* destinationImageInfo | 指向输出图片色彩空间信息的指针。 |
+| [const ImageProcessing_ColorSpaceInfo](capi-imageprocessing-imageprocessing-colorspaceinfo.md)\* sourceImageInfo | 指向输入图片色彩空间信息的指针。 |
+| [const ImageProcessing_ColorSpaceInfo](capi-imageprocessing-imageprocessing-colorspaceinfo.md)\* sourceGainmapInfo | 指向输入Gainmap色彩空间信息的指针。 |
+| [const ImageProcessing_ColorSpaceInfo](capi-imageprocessing-imageprocessing-colorspaceinfo.md)\* destinationImageInfo | 指向输出图片色彩空间信息的指针。 |
 
 **返回值：**
 
@@ -159,9 +159,9 @@ bool OH_ImageProcessing_IsDecompositionSupported(const ImageProcessing_ColorSpac
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const ImageProcessing_ColorSpaceInfo](capi-imageprocessing-imageprocessing-colorspaceinfo.md)* sourceImageInfo | 指向输入图片色彩空间信息的指针。 |
-| [const ImageProcessing_ColorSpaceInfo](capi-imageprocessing-imageprocessing-colorspaceinfo.md)* destinationImageInfo | 指向输出图片色彩空间信息的指针。 |
-| [const ImageProcessing_ColorSpaceInfo](capi-imageprocessing-imageprocessing-colorspaceinfo.md)* destinationGainmapInfo | 指向输出Gainmap色彩空间信息的指针。 |
+| [const ImageProcessing_ColorSpaceInfo](capi-imageprocessing-imageprocessing-colorspaceinfo.md)\* sourceImageInfo | 指向输入图片色彩空间信息的指针。 |
+| [const ImageProcessing_ColorSpaceInfo](capi-imageprocessing-imageprocessing-colorspaceinfo.md)\* destinationImageInfo | 指向输出图片色彩空间信息的指针。 |
+| [const ImageProcessing_ColorSpaceInfo](capi-imageprocessing-imageprocessing-colorspaceinfo.md)\* destinationGainmapInfo | 指向输出Gainmap色彩空间信息的指针。 |
 
 **返回值：**
 
@@ -189,7 +189,7 @@ bool OH_ImageProcessing_IsMetadataGenerationSupported(const ImageProcessing_Colo
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const ImageProcessing_ColorSpaceInfo](capi-imageprocessing-imageprocessing-colorspaceinfo.md)* sourceImageInfo | 指向输入图片色彩空间信息的指针。 |
+| [const ImageProcessing_ColorSpaceInfo](capi-imageprocessing-imageprocessing-colorspaceinfo.md)\* sourceImageInfo | 指向输入图片色彩空间信息的指针。 |
 
 **返回值：**
 
@@ -217,7 +217,7 @@ ImageProcessing_ErrorCode OH_ImageProcessing_Create(OH_ImageProcessing** imagePr
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_ImageProcessing](capi-imageprocessing-oh-imageprocessing.md)** imageProcessor | 输出参数。指针\*imageProcessor指向一个新的图片处理对象。指针\*imageProcessor在传递前必须是一个空指针。 |
+| [OH_ImageProcessing](capi-imageprocessing-oh-imageprocessing.md)\*\* imageProcessor | 输出参数。指针\*imageProcessor指向一个新的图片处理对象。指针\*imageProcessor在传递前必须是一个空指针。 |
 | int32_t type | 使用IMAGE_PROCESSING_TYPE_XXX来指定图片处理类型。此实例的类型在创建后不能更改。 |
 
 **返回值：**
@@ -246,7 +246,7 @@ ImageProcessing_ErrorCode OH_ImageProcessing_Destroy(OH_ImageProcessing* imagePr
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_ImageProcessing](capi-imageprocessing-oh-imageprocessing.md)* imageProcessor | 指向图片处理模块实例的指针。当实例被销毁时，建议该指针设置为空。 |
+| [OH_ImageProcessing](capi-imageprocessing-oh-imageprocessing.md)\* imageProcessor | 指向图片处理模块实例的指针。当实例被销毁时，建议该指针设置为空。 |
 
 **返回值：**
 
@@ -274,8 +274,8 @@ ImageProcessing_ErrorCode OH_ImageProcessing_SetParameter(OH_ImageProcessing* im
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_ImageProcessing](capi-imageprocessing-oh-imageprocessing.md)* imageProcessor | 指向图片处理模块实例的指针。 |
-| [const OH_AVFormat](capi-imageprocessing-oh-avformat.md)* parameter | 图片处理参数。 |
+| [OH_ImageProcessing](capi-imageprocessing-oh-imageprocessing.md)\* imageProcessor | 指向图片处理模块实例的指针。 |
+| [const OH_AVFormat](capi-imageprocessing-oh-avformat.md)\* parameter | 图片处理参数。 |
 
 **返回值：**
 
@@ -303,8 +303,8 @@ ImageProcessing_ErrorCode OH_ImageProcessing_GetParameter(OH_ImageProcessing* im
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_ImageProcessing](capi-imageprocessing-oh-imageprocessing.md)* imageProcessor | 指向图片处理模块实例的指针。 |
-| [OH_AVFormat](capi-imageprocessing-oh-avformat.md)* parameter | 该图片处理模块实例使用的参数。 |
+| [OH_ImageProcessing](capi-imageprocessing-oh-imageprocessing.md)\* imageProcessor | 指向图片处理模块实例的指针。 |
+| [OH_AVFormat](capi-imageprocessing-oh-avformat.md)\* parameter | 该图片处理模块实例使用的参数。 |
 
 **返回值：**
 
@@ -332,9 +332,9 @@ ImageProcessing_ErrorCode OH_ImageProcessing_ConvertColorSpace(OH_ImageProcessin
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_ImageProcessing](capi-imageprocessing-oh-imageprocessing.md)* imageProcessor | 指向图片处理模块实例的指针。该实例应该由IMAGE_PROCESSING_TYPE_COLOR_SPACE_CONVERSION类型创建。 |
-| [OH_PixelmapNative](capi-imageprocessing-oh-pixelmapnative.md)* sourceImage | 指向输入图片的指针，指向的OH_PixelmapNative需为DMA内存，具体情况请参考PixelMap的内存类型介绍。 |
-| [OH_PixelmapNative](capi-imageprocessing-oh-pixelmapnative.md)* destinationImage | 指向输出图片的指针，指向的OH_PixelmapNative需为DMA内存，具体情况请参考PixelMap的内存类型介绍。 |
+| [OH_ImageProcessing](capi-imageprocessing-oh-imageprocessing.md)\* imageProcessor | 指向图片处理模块实例的指针。该实例应该由IMAGE_PROCESSING_TYPE_COLOR_SPACE_CONVERSION类型创建。 |
+| [OH_PixelmapNative](capi-imageprocessing-oh-pixelmapnative.md)\* sourceImage | 指向输入图片的指针，指向的OH_PixelmapNative需为DMA内存，具体情况请参考PixelMap的内存类型介绍。 |
+| [OH_PixelmapNative](capi-imageprocessing-oh-pixelmapnative.md)\* destinationImage | 指向输出图片的指针，指向的OH_PixelmapNative需为DMA内存，具体情况请参考PixelMap的内存类型介绍。 |
 
 **返回值：**
 
@@ -362,10 +362,10 @@ ImageProcessing_ErrorCode OH_ImageProcessing_Compose(OH_ImageProcessing* imagePr
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_ImageProcessing](capi-imageprocessing-oh-imageprocessing.md)* imageProcessor | 指向图片处理模块实例的指针。该实例应该由IMAGE_PROCESSING_TYPE_COMPOSITION类型创建。 |
-| [OH_PixelmapNative](capi-imageprocessing-oh-pixelmapnative.md)* sourceImage | 指向输入图片的指针，指向的OH_PixelmapNative需为DMA内存，具体情况请参考PixelMap的内存类型介绍。 |
-| [OH_PixelmapNative](capi-imageprocessing-oh-pixelmapnative.md)* sourceGainmap | 指向输入Gainmap的指针，指向的OH_PixelmapNative需为DMA内存，具体情况请参考PixelMap的内存类型介绍。 |
-| [OH_PixelmapNative](capi-imageprocessing-oh-pixelmapnative.md)* destinationImage | 指向输出图片的指针，指向的OH_PixelmapNative需为DMA内存，具体情况请参考PixelMap的内存类型介绍。 |
+| [OH_ImageProcessing](capi-imageprocessing-oh-imageprocessing.md)\* imageProcessor | 指向图片处理模块实例的指针。该实例应该由IMAGE_PROCESSING_TYPE_COMPOSITION类型创建。 |
+| [OH_PixelmapNative](capi-imageprocessing-oh-pixelmapnative.md)\* sourceImage | 指向输入图片的指针，指向的OH_PixelmapNative需为DMA内存，具体情况请参考PixelMap的内存类型介绍。 |
+| [OH_PixelmapNative](capi-imageprocessing-oh-pixelmapnative.md)\* sourceGainmap | 指向输入Gainmap的指针，指向的OH_PixelmapNative需为DMA内存，具体情况请参考PixelMap的内存类型介绍。 |
+| [OH_PixelmapNative](capi-imageprocessing-oh-pixelmapnative.md)\* destinationImage | 指向输出图片的指针，指向的OH_PixelmapNative需为DMA内存，具体情况请参考PixelMap的内存类型介绍。 |
 
 **返回值：**
 
@@ -393,10 +393,10 @@ ImageProcessing_ErrorCode OH_ImageProcessing_Decompose(OH_ImageProcessing* image
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_ImageProcessing](capi-imageprocessing-oh-imageprocessing.md)* imageProcessor | 指向图片处理模块实例的指针。该实例应该由IMAGE_PROCESSING_TYPE_DECOMPOSITION类型创建。 |
-| [OH_PixelmapNative](capi-imageprocessing-oh-pixelmapnative.md)* sourceImage | 指向输入图片的指针，指向的OH_PixelmapNative需为DMA内存，具体情况请参考PixelMap的内存类型介绍。 |
-| [OH_PixelmapNative](capi-imageprocessing-oh-pixelmapnative.md)* destinationImage | 指向输出图片的指针，指向的OH_PixelmapNative需为DMA内存，具体情况请参考PixelMap的内存类型介绍。 |
-| [OH_PixelmapNative](capi-imageprocessing-oh-pixelmapnative.md)* destinationGainmap | 指向输出Gainmap的指针，指向的OH_PixelmapNative需为DMA内存，具体情况请参考PixelMap的内存类型介绍。 |
+| [OH_ImageProcessing](capi-imageprocessing-oh-imageprocessing.md)\* imageProcessor | 指向图片处理模块实例的指针。该实例应该由IMAGE_PROCESSING_TYPE_DECOMPOSITION类型创建。 |
+| [OH_PixelmapNative](capi-imageprocessing-oh-pixelmapnative.md)\* sourceImage | 指向输入图片的指针，指向的OH_PixelmapNative需为DMA内存，具体情况请参考PixelMap的内存类型介绍。 |
+| [OH_PixelmapNative](capi-imageprocessing-oh-pixelmapnative.md)\* destinationImage | 指向输出图片的指针，指向的OH_PixelmapNative需为DMA内存，具体情况请参考PixelMap的内存类型介绍。 |
+| [OH_PixelmapNative](capi-imageprocessing-oh-pixelmapnative.md)\* destinationGainmap | 指向输出Gainmap的指针，指向的OH_PixelmapNative需为DMA内存，具体情况请参考PixelMap的内存类型介绍。 |
 
 **返回值：**
 
@@ -424,8 +424,8 @@ ImageProcessing_ErrorCode OH_ImageProcessing_GenerateMetadata(OH_ImageProcessing
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_ImageProcessing](capi-imageprocessing-oh-imageprocessing.md)* imageProcessor | 指向图片处理模块实例的指针。该实例应该由IMAGE_PROCESSING_TYPE_METADATA_GENERATION类型创建。 |
-| [OH_PixelmapNative](capi-imageprocessing-oh-pixelmapnative.md)* sourceImage | 指向输入图片的指针，指向的OH_PixelmapNative需为DMA内存，具体情况请参考PixelMap的内存类型介绍。 |
+| [OH_ImageProcessing](capi-imageprocessing-oh-imageprocessing.md)\* imageProcessor | 指向图片处理模块实例的指针。该实例应该由IMAGE_PROCESSING_TYPE_METADATA_GENERATION类型创建。 |
+| [OH_PixelmapNative](capi-imageprocessing-oh-pixelmapnative.md)\* sourceImage | 指向输入图片的指针，指向的OH_PixelmapNative需为DMA内存，具体情况请参考PixelMap的内存类型介绍。 |
 
 **返回值：**
 
@@ -453,9 +453,9 @@ ImageProcessing_ErrorCode OH_ImageProcessing_EnhanceDetail(OH_ImageProcessing* i
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_ImageProcessing](capi-imageprocessing-oh-imageprocessing.md)* imageProcessor | 指向图片处理模块实例的指针。该实例应该由IMAGE_PROCESSING_TYPE_DETAIL_ENHANCER类型创建。 |
-| [OH_PixelmapNative](capi-imageprocessing-oh-pixelmapnative.md)* sourceImage | 指向输入图片的指针，指向的OH_PixelmapNative需为DMA内存，具体情况请参考PixelMap的内存类型介绍。 |
-| [OH_PixelmapNative](capi-imageprocessing-oh-pixelmapnative.md)* destinationImage | 指向输出图片的指针，指向的OH_PixelmapNative需为DMA内存，具体情况请参考PixelMap的内存类型介绍。 |
+| [OH_ImageProcessing](capi-imageprocessing-oh-imageprocessing.md)\* imageProcessor | 指向图片处理模块实例的指针。该实例应该由IMAGE_PROCESSING_TYPE_DETAIL_ENHANCER类型创建。 |
+| [OH_PixelmapNative](capi-imageprocessing-oh-pixelmapnative.md)\* sourceImage | 指向输入图片的指针，指向的OH_PixelmapNative需为DMA内存，具体情况请参考PixelMap的内存类型介绍。 |
+| [OH_PixelmapNative](capi-imageprocessing-oh-pixelmapnative.md)\* destinationImage | 指向输出图片的指针，指向的OH_PixelmapNative需为DMA内存，具体情况请参考PixelMap的内存类型介绍。 |
 
 **返回值：**
 

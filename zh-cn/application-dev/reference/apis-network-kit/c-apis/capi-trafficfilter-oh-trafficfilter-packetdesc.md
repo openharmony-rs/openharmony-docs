@@ -31,7 +31,7 @@ typedef struct OH_TrafficFilter_PacketDesc {...} OH_TrafficFilter_PacketDesc
 | [OH_TrafficFilter_IPAddress](capi-trafficfilter-oh-trafficfilter-ipaddress.md) dstIp | 目的IP地址（支持IPv4和IPv6）。<br>**起始版本：** 26.0.1<br><!--Device-OH_TrafficFilter_IPAddress dstIp--><!--Device-OH_TrafficFilter_IPAddress dstIp-End--> |
 | uint16_t dstPort | 目的端口。<br>**起始版本：** 26.0.1<br><!--Device-uint16_t dstPort--><!--Device-uint16_t dstPort-End--> |
 | uint32_t packetLen | 报文长度。<br>**起始版本：** 26.0.1<br><!--Device-uint32_t packetLen--><!--Device-uint32_t packetLen-End--> |
-| uint8_t* data | 报文数据指针（用户可修改，内存由系统管理，仅在回调期间有效，回调返回后不可再访问该指针）。<br>**起始版本：** 26.0.1<br><!--Device-uint8_t* data--><!--Device-uint8_t* data-End--> |
-| void* userData | 用户数据（在回调中使用）。<br>**起始版本：** 26.0.1<br><!--Device-void* userData--><!--Device-void* userData-End--> |
+| uint8_t\* data | 报文数据指针（用户可修改，内存由系统管理，仅在回调期间有效，回调返回后不可再访问该指针）。<br>**起始版本：** 26.0.1<br><!--Device-uint8_t* data--><!--Device-uint8_t* data-End--> |
+| void\* userData | 用户数据（在回调中使用）。<br>**起始版本：** 26.0.1<br><!--Device-void* userData--><!--Device-void* userData-End--> |
 
 

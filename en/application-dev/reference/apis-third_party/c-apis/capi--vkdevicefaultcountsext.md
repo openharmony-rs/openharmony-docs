@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| void* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
+| void\* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
 | uint32_t addressInfoCount | <!--Device-uint32_t addressInfoCount--><!--Device-uint32_t addressInfoCount-End--> |
 | uint32_t vendorInfoCount | <!--Device-uint32_t vendorInfoCount--><!--Device-uint32_t vendorInfoCount-End--> |
 | VkDeviceSize vendorBinarySize | <!--Device-VkDeviceSize vendorBinarySize--><!--Device-VkDeviceSize vendorBinarySize-End--> |

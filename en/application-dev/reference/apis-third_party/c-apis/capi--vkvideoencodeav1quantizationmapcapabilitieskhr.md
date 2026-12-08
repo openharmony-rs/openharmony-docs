@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| void* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
+| void\* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
 | int32_t minQIndexDelta | <!--Device-int32_t minQIndexDelta--><!--Device-int32_t minQIndexDelta-End--> |
 | int32_t maxQIndexDelta | <!--Device-int32_t maxQIndexDelta--><!--Device-int32_t maxQIndexDelta-End--> |
 

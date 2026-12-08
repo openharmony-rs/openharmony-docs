@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| void* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
+| void\* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
 | VkFormat vertexFormat | <!--Device-VkFormat vertexFormat--><!--Device-VkFormat vertexFormat-End--> |
 | uint32_t maxGeometryIndexValue | <!--Device-uint32_t maxGeometryIndexValue--><!--Device-uint32_t maxGeometryIndexValue-End--> |
 | uint32_t maxClusterUniqueGeometryCount | <!--Device-uint32_t maxClusterUniqueGeometryCount--><!--Device-uint32_t maxClusterUniqueGeometryCount-End--> |

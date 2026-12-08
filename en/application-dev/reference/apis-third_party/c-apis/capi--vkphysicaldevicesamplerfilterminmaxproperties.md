@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| void* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
+| void\* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
 | VkBool32 filterMinmaxSingleComponentFormats | <!--Device-VkBool32 filterMinmaxSingleComponentFormats--><!--Device-VkBool32 filterMinmaxSingleComponentFormats-End--> |
 | VkBool32 filterMinmaxImageComponentMapping | <!--Device-VkBool32 filterMinmaxImageComponentMapping--><!--Device-VkBool32 filterMinmaxImageComponentMapping-End--> |
 

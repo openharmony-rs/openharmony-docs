@@ -33,6 +33,6 @@ typedef struct OH_Drawing_StrutStyle {...} OH_Drawing_StrutStyle
 | double leading | 以自定义行距应用于支柱的行距。<br><!--Device-double leading--><!--Device-double leading-End--> |
 | bool forceStrutHeight | 是否所有行都将使用支柱的高度。true表示使用，false表示不使用。<br><!--Device-bool forceStrutHeight--><!--Device-bool forceStrutHeight-End--> |
 | size_t familiesSize | 字体家族的数量。<br><!--Device-size_t familiesSize--><!--Device-size_t familiesSize-End--> |
-| char** families | 计算支柱时使用的字体名称。<br><!--Device-char** families--><!--Device-char** families-End--> |
+| char\*\* families | 计算支柱时使用的字体名称。<br><!--Device-char** families--><!--Device-char** families-End--> |
 
 

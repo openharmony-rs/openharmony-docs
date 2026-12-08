@@ -2,7 +2,7 @@
 
 ## Overview
 
-Defines APIs of the **HiTraceMeter** and **HiTraceChain** modules for performance tracing and distributed tracing. The vertical bar (\|) is used as the separator in user-mode trace format. Therefore, the string parameters passed by the HiTraceMeter APIs must exclude this character to avoid trace parsing exceptions. The maximum length of a user-mode trace is 512 characters. Excess characters will be truncated.
+Defines APIs of the **HiTraceMeter** and **HiTraceChain** modules for performance tracing and distributed tracing. The vertical bar (\\|) is used as the separator in user-mode trace format. Therefore, the string parameters passed by the HiTraceMeter APIs must exclude this character to avoid trace parsing exceptions. The maximum length of a user-mode trace is 512 characters. Excess characters will be truncated.
 
 **Library**: libhitrace_ndk.z.so
 
@@ -36,37 +36,37 @@ Defines APIs of the **HiTraceMeter** and **HiTraceChain** modules for performanc
 | Name | typedef keyword | Description |
 | -- | -- | -- |
 | [typedef void (\*OH_HiTrace_TraceEventListener)(bool traceStatus)](#oh_hitrace_traceeventlistener) | OH_HiTrace_TraceEventListener | Defines a callback to listen for whether the trace capture is enabled. |
-| [HiTraceId OH_HiTrace_BeginChain(const char *name, int flags)](#oh_hitrace_beginchain) | - | Starts tracing. If the current thread's TLS does not contain a valid HiTrace ID, this function generates one, stores it in TLS, and returns it. If the current thread's TLS already contains a valid HiTrace ID, this function does not start tracing and returns an invalid HiTrace ID with all property values being 0. |
+| [HiTraceId OH_HiTrace_BeginChain(const char \*name, int flags)](#oh_hitrace_beginchain) | - | Starts tracing. If the current thread's TLS does not contain a valid HiTrace ID, this function generates one, stores it in TLS, and returns it. If the current thread's TLS already contains a valid HiTrace ID, this function does not start tracing and returns an invalid HiTrace ID with all property values being 0. |
 | [void OH_HiTrace_EndChain()](#oh_hitrace_endchain) | - | Stops tracing. Stops tracing and sets the HiTrace ID in the TLS of the current thread to invalid. |
 | [HiTraceId OH_HiTrace_GetId()](#oh_hitrace_getid) | - | Obtains the [HiTraceId](capi-hitrace-hitraceid.md) in the TLS of the current thread. |
-| [void OH_HiTrace_SetId(const HiTraceId *id)](#oh_hitrace_setid) | - | Sets the given [HiTraceId](capi-hitrace-hitraceid.md) to the TLS of the current thread. If the input parameter is invalid, no operation is performed. |
+| [void OH_HiTrace_SetId(const HiTraceId \*id)](#oh_hitrace_setid) | - | Sets the given [HiTraceId](capi-hitrace-hitraceid.md) to the TLS of the current thread. If the input parameter is invalid, no operation is performed. |
 | [void OH_HiTrace_ClearId(void)](#oh_hitrace_clearid) | - | Sets the [HiTraceId](capi-hitrace-hitraceid.md) in the TLS of the current thread to invalid. |
 | [HiTraceId OH_HiTrace_CreateSpan(void)](#oh_hitrace_createspan) | - | Creates a trace span. Creates a [HiTraceId](capi-hitrace-hitraceid.md), uses the **chainId** and **spanId** in the TLS of the current thread to initialize its **chainId** and **parentSpanId**, and generates a new **spanId** for it. |
-| [void OH_HiTrace_Tracepoint(HiTrace_Communication_Mode mode, HiTrace_Tracepoint_Type type, const HiTraceId *id, const char *fmt, ...)](#oh_hitrace_tracepoint) | - | Adds a trace point for the HiTraceMeter logging. When **type** is set to [HITRACE_TP_CS](capi-trace-h.md#hitrace_tracepoint_type) (client sending) or [HITRACE_TP_SR](capi-trace-h.md#hitrace_tracepoint_type) (server receiving), the synchronous HiTraceMeter logging starts. When type is set to [HITRACE_TP_CR](capi-trace-h.md#hitrace_tracepoint_type) (client receiving) or [HITRACE_TP_SS](capi-trace-h.md#hitrace_tracepoint_type) (server sending), the synchronous HiTraceMeter logging ends. When **type** is set to [HITRACE_TP_GENERAL](capi-trace-h.md#hitrace_tracepoint_type), HiTraceMeter logging is not performed. The trace points must be used in pairs: [HITRACE_TP_CS](capi-trace-h.md#hitrace_tracepoint_type) with [HITRACE_TP_CR](capi-trace-h.md#hitrace_tracepoint_type), and [HITRACE_TP_SR](capi-trace-h.md#hitrace_tracepoint_type) with [HITRACE_TP_SS](capi-trace-h.md#hitrace_tracepoint_type). Otherwise, the start and end trace points of HiTraceMeter cannot match each other. |
-| [void OH_HiTrace_InitId(HiTraceId *id)](#oh_hitrace_initid) | - | Initializes a [HiTraceId](capi-hitrace-hitraceid.md). |
-| [void OH_HiTrace_IdFromBytes(HiTraceId *id, const uint8_t *pIdArray, int len)](#oh_hitrace_idfrombytes) | - | Creates a [HiTraceId](capi-hitrace-hitraceid.md) based on a byte array. |
-| [bool OH_HiTrace_IsIdValid(const HiTraceId *id)](#oh_hitrace_isidvalid) | - | Checks whether a [HiTraceId](capi-hitrace-hitraceid.md) is valid. |
-| [bool OH_HiTrace_IsFlagEnabled(const HiTraceId *id, HiTrace_Flag flag)](#oh_hitrace_isflagenabled) | - | Checks whether a trace flag is enabled for a [HiTraceId](capi-hitrace-hitraceid.md). |
-| [void OH_HiTrace_EnableFlag(const HiTraceId *id, HiTrace_Flag flag)](#oh_hitrace_enableflag) | - | Enables the trace flag specified in [HiTraceId](capi-hitrace-hitraceid.md). |
-| [int OH_HiTrace_GetFlags(const HiTraceId *id)](#oh_hitrace_getflags) | - | Obtains the trace flag set in [HiTraceId](capi-hitrace-hitraceid.md). |
-| [void OH_HiTrace_SetFlags(HiTraceId *id, int flags)](#oh_hitrace_setflags) | - | Sets the trace flag to [HiTraceId](capi-hitrace-hitraceid.md). |
-| [uint64_t OH_HiTrace_GetChainId(const HiTraceId *id)](#oh_hitrace_getchainid) | - | Obtains the trace chain ID from [HiTraceId](capi-hitrace-hitraceid.md). |
-| [void OH_HiTrace_SetChainId(HiTraceId *id, uint64_t chainId)](#oh_hitrace_setchainid) | - | Sets the trace chain ID to [HiTraceId](capi-hitrace-hitraceid.md). |
-| [uint64_t OH_HiTrace_GetSpanId(const HiTraceId *id)](#oh_hitrace_getspanid) | - | Obtains the span ID from the current [HiTraceId](capi-hitrace-hitraceid.md). |
-| [void OH_HiTrace_SetSpanId(HiTraceId *id, uint64_t spanId)](#oh_hitrace_setspanid) | - | Sets the span ID to [HiTraceId](capi-hitrace-hitraceid.md). |
-| [uint64_t OH_HiTrace_GetParentSpanId(const HiTraceId *id)](#oh_hitrace_getparentspanid) | - | Obtains the parent span ID from the current [HiTraceId](capi-hitrace-hitraceid.md). |
-| [void OH_HiTrace_SetParentSpanId(HiTraceId *id, uint64_t parentSpanId)](#oh_hitrace_setparentspanid) | - | Sets the **parentSpanId** field in the [HiTraceId](capi-hitrace-hitraceid.md) struct. |
-| [int OH_HiTrace_IdToBytes(const HiTraceId* id, uint8_t* pIdArray, int len)](#oh_hitrace_idtobytes) | - | Converts a [HiTraceId](capi-hitrace-hitraceid.md) to a byte array for caching or communication. |
-| [void OH_HiTrace_StartTrace(const char *name)](#oh_hitrace_starttrace) | - | Marks the start of a synchronous trace. The synchronous tracing APIs [OH_HiTrace_StartTrace](capi-trace-h.md#oh_hitrace_starttrace) and [OH_HiTrace_FinishTrace](capi-trace-h.md#oh_hitrace_finishtrace) must be used in pairs. The [OH_HiTrace_StartTrace](capi-trace-h.md#oh_hitrace_starttrace) and [OH_HiTrace_FinishTrace](capi-trace-h.md#oh_hitrace_finishtrace) function pairs can be nested. During tracing and parsing, the stack data structure is used for matching. Since API version 19, you are advised to use the [OH_HiTrace_StartTraceEx](capi-trace-h.md#oh_hitrace_starttraceex) API to specify the trace output level. |
+| [void OH_HiTrace_Tracepoint(HiTrace_Communication_Mode mode, HiTrace_Tracepoint_Type type, const HiTraceId \*id, const char \*fmt, ...)](#oh_hitrace_tracepoint) | - | Adds a trace point for the HiTraceMeter logging. When **type** is set to [HITRACE_TP_CS](capi-trace-h.md#hitrace_tracepoint_type) (client sending) or [HITRACE_TP_SR](capi-trace-h.md#hitrace_tracepoint_type) (server receiving), the synchronous HiTraceMeter logging starts. When type is set to [HITRACE_TP_CR](capi-trace-h.md#hitrace_tracepoint_type) (client receiving) or [HITRACE_TP_SS](capi-trace-h.md#hitrace_tracepoint_type) (server sending), the synchronous HiTraceMeter logging ends. When **type** is set to [HITRACE_TP_GENERAL](capi-trace-h.md#hitrace_tracepoint_type), HiTraceMeter logging is not performed. The trace points must be used in pairs: [HITRACE_TP_CS](capi-trace-h.md#hitrace_tracepoint_type) with [HITRACE_TP_CR](capi-trace-h.md#hitrace_tracepoint_type), and [HITRACE_TP_SR](capi-trace-h.md#hitrace_tracepoint_type) with [HITRACE_TP_SS](capi-trace-h.md#hitrace_tracepoint_type). Otherwise, the start and end trace points of HiTraceMeter cannot match each other. |
+| [void OH_HiTrace_InitId(HiTraceId \*id)](#oh_hitrace_initid) | - | Initializes a [HiTraceId](capi-hitrace-hitraceid.md). |
+| [void OH_HiTrace_IdFromBytes(HiTraceId \*id, const uint8_t \*pIdArray, int len)](#oh_hitrace_idfrombytes) | - | Creates a [HiTraceId](capi-hitrace-hitraceid.md) based on a byte array. |
+| [bool OH_HiTrace_IsIdValid(const HiTraceId \*id)](#oh_hitrace_isidvalid) | - | Checks whether a [HiTraceId](capi-hitrace-hitraceid.md) is valid. |
+| [bool OH_HiTrace_IsFlagEnabled(const HiTraceId \*id, HiTrace_Flag flag)](#oh_hitrace_isflagenabled) | - | Checks whether a trace flag is enabled for a [HiTraceId](capi-hitrace-hitraceid.md). |
+| [void OH_HiTrace_EnableFlag(const HiTraceId \*id, HiTrace_Flag flag)](#oh_hitrace_enableflag) | - | Enables the trace flag specified in [HiTraceId](capi-hitrace-hitraceid.md). |
+| [int OH_HiTrace_GetFlags(const HiTraceId \*id)](#oh_hitrace_getflags) | - | Obtains the trace flag set in [HiTraceId](capi-hitrace-hitraceid.md). |
+| [void OH_HiTrace_SetFlags(HiTraceId \*id, int flags)](#oh_hitrace_setflags) | - | Sets the trace flag to [HiTraceId](capi-hitrace-hitraceid.md). |
+| [uint64_t OH_HiTrace_GetChainId(const HiTraceId \*id)](#oh_hitrace_getchainid) | - | Obtains the trace chain ID from [HiTraceId](capi-hitrace-hitraceid.md). |
+| [void OH_HiTrace_SetChainId(HiTraceId \*id, uint64_t chainId)](#oh_hitrace_setchainid) | - | Sets the trace chain ID to [HiTraceId](capi-hitrace-hitraceid.md). |
+| [uint64_t OH_HiTrace_GetSpanId(const HiTraceId \*id)](#oh_hitrace_getspanid) | - | Obtains the span ID from the current [HiTraceId](capi-hitrace-hitraceid.md). |
+| [void OH_HiTrace_SetSpanId(HiTraceId \*id, uint64_t spanId)](#oh_hitrace_setspanid) | - | Sets the span ID to [HiTraceId](capi-hitrace-hitraceid.md). |
+| [uint64_t OH_HiTrace_GetParentSpanId(const HiTraceId \*id)](#oh_hitrace_getparentspanid) | - | Obtains the parent span ID from the current [HiTraceId](capi-hitrace-hitraceid.md). |
+| [void OH_HiTrace_SetParentSpanId(HiTraceId \*id, uint64_t parentSpanId)](#oh_hitrace_setparentspanid) | - | Sets the **parentSpanId** field in the [HiTraceId](capi-hitrace-hitraceid.md) struct. |
+| [int OH_HiTrace_IdToBytes(const HiTraceId\* id, uint8_t\* pIdArray, int len)](#oh_hitrace_idtobytes) | - | Converts a [HiTraceId](capi-hitrace-hitraceid.md) to a byte array for caching or communication. |
+| [void OH_HiTrace_StartTrace(const char \*name)](#oh_hitrace_starttrace) | - | Marks the start of a synchronous trace. The synchronous tracing APIs [OH_HiTrace_StartTrace](capi-trace-h.md#oh_hitrace_starttrace) and [OH_HiTrace_FinishTrace](capi-trace-h.md#oh_hitrace_finishtrace) must be used in pairs. The [OH_HiTrace_StartTrace](capi-trace-h.md#oh_hitrace_starttrace) and [OH_HiTrace_FinishTrace](capi-trace-h.md#oh_hitrace_finishtrace) function pairs can be nested. During tracing and parsing, the stack data structure is used for matching. Since API version 19, you are advised to use the [OH_HiTrace_StartTraceEx](capi-trace-h.md#oh_hitrace_starttraceex) API to specify the trace output level. |
 | [void OH_HiTrace_FinishTrace(void)](#oh_hitrace_finishtrace) | - | Marks the end of a synchronous trace. This function must be used together with [OH_HiTrace_StartTrace](capi-trace-h.md#oh_hitrace_starttrace). During trace parsing, this function matches the latest [OH_HiTrace_StartTrace](capi-trace-h.md#oh_hitrace_starttrace) in the implementation process. Since API version 19, you are advised to use [OH_HiTrace_FinishTraceEx](capi-trace-h.md#oh_hitrace_finishtraceex) to control trace output by level. |
-| [void OH_HiTrace_StartAsyncTrace(const char *name, int32_t taskId)](#oh_hitrace_startasynctrace) | - | Marks the start of an asynchronous trace. This API is used to start tracing before an asynchronous operation. The start and end of an asynchronous trace do not occur in sequence. Therefore, a unique task ID is required to identify them. It must be used with [OH_HiTrace_FinishAsyncTrace](capi-trace-h.md#oh_hitrace_finishasynctrace) in pairs. The start and end identified by the same name and task ID constitute an asynchronous trace task. If multiple trace tasks with the same name need to be performed at the same time or a trace task needs to be performed multiple times concurrently, different task IDs must be specified. If the trace tasks with the same name are not performed at the same time, the same **taskId** can be used. Since API version 19, you are advised to use [OH_HiTrace_StartAsyncTraceEx](capi-trace-h.md#oh_hitrace_startasynctraceex) to control trace output and clustering by level. |
-| [void OH_HiTrace_FinishAsyncTrace(const char *name, int32_t taskId)](#oh_hitrace_finishasynctrace) | - | Marks the end of an asynchronous trace. This API is called in the callback function after an asynchronous trace is complete. It is used with [OH_HiTrace_StartAsyncTrace](capi-trace-h.md#oh_hitrace_startasynctrace) in pairs. The **name** and **taskId** must be the same as those of the **OH_HiTrace_StartAsyncTrace** API. Since API version 19, you are advised to use [OH_HiTrace_FinishAsyncTraceEx](capi-trace-h.md#oh_hitrace_finishasynctraceex) to control trace output by level. |
-| [void OH_HiTrace_CountTrace(const char *name, int64_t count)](#oh_hitrace_counttrace) | - | Traces the value change of an integer variable based on its name. This API can be executed for multiple times to trace the value change of a given integer variable at different time points. Since API version 19, you are advised to use [OH_HiTrace_CountTraceEx](capi-trace-h.md#oh_hitrace_counttraceex) to control the trace output by level. |
-| [void OH_HiTrace_StartTraceEx(HiTrace_Output_Level level, const char* name, const char* customArgs)](#oh_hitrace_starttraceex) | - | Marks the start of a synchronous trace task with the trace output level specified. The synchronous tracing APIs [OH_HiTrace_StartTraceEx](capi-trace-h.md#oh_hitrace_starttraceex) and [OH_HiTrace_FinishTraceEx](capi-trace-h.md#oh_hitrace_finishtraceex) must be used in pairs. The [OH_HiTrace_StartTraceEx](capi-trace-h.md#oh_hitrace_starttraceex) and [OH_HiTrace_FinishTraceEx](capi-trace-h.md#oh_hitrace_finishtraceex) function pairs can be nested. During tracing and parsing, the stack data structure is used for matching. |
+| [void OH_HiTrace_StartAsyncTrace(const char \*name, int32_t taskId)](#oh_hitrace_startasynctrace) | - | Marks the start of an asynchronous trace. This API is used to start tracing before an asynchronous operation. The start and end of an asynchronous trace do not occur in sequence. Therefore, a unique task ID is required to identify them. It must be used with [OH_HiTrace_FinishAsyncTrace](capi-trace-h.md#oh_hitrace_finishasynctrace) in pairs. The start and end identified by the same name and task ID constitute an asynchronous trace task. If multiple trace tasks with the same name need to be performed at the same time or a trace task needs to be performed multiple times concurrently, different task IDs must be specified. If the trace tasks with the same name are not performed at the same time, the same **taskId** can be used. Since API version 19, you are advised to use [OH_HiTrace_StartAsyncTraceEx](capi-trace-h.md#oh_hitrace_startasynctraceex) to control trace output and clustering by level. |
+| [void OH_HiTrace_FinishAsyncTrace(const char \*name, int32_t taskId)](#oh_hitrace_finishasynctrace) | - | Marks the end of an asynchronous trace. This API is called in the callback function after an asynchronous trace is complete. It is used with [OH_HiTrace_StartAsyncTrace](capi-trace-h.md#oh_hitrace_startasynctrace) in pairs. The **name** and **taskId** must be the same as those of the **OH_HiTrace_StartAsyncTrace** API. Since API version 19, you are advised to use [OH_HiTrace_FinishAsyncTraceEx](capi-trace-h.md#oh_hitrace_finishasynctraceex) to control trace output by level. |
+| [void OH_HiTrace_CountTrace(const char \*name, int64_t count)](#oh_hitrace_counttrace) | - | Traces the value change of an integer variable based on its name. This API can be executed for multiple times to trace the value change of a given integer variable at different time points. Since API version 19, you are advised to use [OH_HiTrace_CountTraceEx](capi-trace-h.md#oh_hitrace_counttraceex) to control the trace output by level. |
+| [void OH_HiTrace_StartTraceEx(HiTrace_Output_Level level, const char\* name, const char\* customArgs)](#oh_hitrace_starttraceex) | - | Marks the start of a synchronous trace task with the trace output level specified. The synchronous tracing APIs [OH_HiTrace_StartTraceEx](capi-trace-h.md#oh_hitrace_starttraceex) and [OH_HiTrace_FinishTraceEx](capi-trace-h.md#oh_hitrace_finishtraceex) must be used in pairs. The [OH_HiTrace_StartTraceEx](capi-trace-h.md#oh_hitrace_starttraceex) and [OH_HiTrace_FinishTraceEx](capi-trace-h.md#oh_hitrace_finishtraceex) function pairs can be nested. During tracing and parsing, the stack data structure is used for matching. |
 | [void OH_HiTrace_FinishTraceEx(HiTrace_Output_Level level)](#oh_hitrace_finishtraceex) | - | Marks the end of a synchronous trace task with the trace output level specified. It must be used in pair with [OH_HiTrace_StartTraceEx](capi-trace-h.md#oh_hitrace_starttraceex). The **level** parameter must be the same as that of [OH_HiTrace_StartTraceEx](capi-trace-h.md#oh_hitrace_starttraceex). During trace data parsing, this function matches the latest [OH_HiTrace_StartTraceEx](capi-trace-h.md#oh_hitrace_starttraceex) in the implementation process. |
-| [void OH_HiTrace_StartAsyncTraceEx(HiTrace_Output_Level level, const char* name, int32_t taskId, const char* customCategory, const char* customArgs)](#oh_hitrace_startasynctraceex) | - | Marks the start of an asynchronous trace task with the trace output level specified. This API is used to start tracing before an asynchronous operation. The start and end of an asynchronous trace do not occur in sequence. Therefore, a unique task ID is required to identify them. It is used with [OH_HiTrace_FinishAsyncTraceEx](capi-trace-h.md#oh_hitrace_finishasynctraceex) in pairs. The start and end identified by the same name and task ID constitute an asynchronous trace task. If multiple trace tasks with the same name need to be performed at the same time or a trace task needs to be performed multiple times concurrently, different task IDs must be specified. If the trace tasks with the same name are not performed at the same time, the same **taskId** can be used. Task IDs of different processes does not interfere with each other. |
-| [void OH_HiTrace_FinishAsyncTraceEx(HiTrace_Output_Level level, const char* name, int32_t taskId)](#oh_hitrace_finishasynctraceex) | - | Marks the end of an asynchronous trace task with the trace output level specified. This API is used to stop tracing after an asynchronous operation is complete, for example, in a callback function. It is used with [OH_HiTrace_StartAsyncTraceEx](capi-trace-h.md#oh_hitrace_startasynctraceex) in pairs. The **level**, **name**, and **taskId**<br>parameters must be the same as those of the **OH_HiTrace_StartAsyncTraceEx** API. |
-| [void OH_HiTrace_CountTraceEx(HiTrace_Output_Level level, const char* name, int64_t count)](#oh_hitrace_counttraceex) | - | Marks an integer variable trace task with the trace output level specified. |
+| [void OH_HiTrace_StartAsyncTraceEx(HiTrace_Output_Level level, const char\* name, int32_t taskId, const char\* customCategory, const char\* customArgs)](#oh_hitrace_startasynctraceex) | - | Marks the start of an asynchronous trace task with the trace output level specified. This API is used to start tracing before an asynchronous operation. The start and end of an asynchronous trace do not occur in sequence. Therefore, a unique task ID is required to identify them. It is used with [OH_HiTrace_FinishAsyncTraceEx](capi-trace-h.md#oh_hitrace_finishasynctraceex) in pairs. The start and end identified by the same name and task ID constitute an asynchronous trace task. If multiple trace tasks with the same name need to be performed at the same time or a trace task needs to be performed multiple times concurrently, different task IDs must be specified. If the trace tasks with the same name are not performed at the same time, the same **taskId** can be used. Task IDs of different processes does not interfere with each other. |
+| [void OH_HiTrace_FinishAsyncTraceEx(HiTrace_Output_Level level, const char\* name, int32_t taskId)](#oh_hitrace_finishasynctraceex) | - | Marks the end of an asynchronous trace task with the trace output level specified. This API is used to stop tracing after an asynchronous operation is complete, for example, in a callback function. It is used with [OH_HiTrace_StartAsyncTraceEx](capi-trace-h.md#oh_hitrace_startasynctraceex) in pairs. The **level**, **name**, and **taskId**<br>parameters must be the same as those of the **OH_HiTrace_StartAsyncTraceEx** API. |
+| [void OH_HiTrace_CountTraceEx(HiTrace_Output_Level level, const char\* name, int64_t count)](#oh_hitrace_counttraceex) | - | Marks an integer variable trace task with the trace output level specified. |
 | [bool OH_HiTrace_IsTraceEnabled(void)](#oh_hitrace_istraceenabled) | - | Checks whether trace capture is enabled for an application. |
 | [int32_t OH_HiTrace_RegisterTraceListener(OH_HiTrace_TraceEventListener callback)](#oh_hitrace_registertracelistener) | - | Registers a callback to notify whether the application trace capture is enabled. This API uses an asynchronous callback to return the result. After the registration is successful, the callback is executed immediately. Subsequent callbacks are executed when the application trace capture status changes. Callbacks are stored in the application process. A maximum of 10 callbacks can be registered in a process. If the callback contains time-consuming operations, the registration or unregistration will be blocked (waiting for the callback execution to complete) when the callback is executed. Therefore, you are advised not to register or unregister callbacks containing time-consuming operations in the main thread of the application to avoid application freeze. |
 | [int32_t OH_HiTrace_UnregisterTraceListener(int32_t index)](#oh_hitrace_unregistertracelistener) | - | Unregisters the callback used to notify whether the application trace capture is enabled. You can use this function to unregister the callback function associated with the callback index returned by [OH_HiTrace_RegisterTraceListener](capi-trace-h.md#oh_hitrace_registertracelistener). |
@@ -257,7 +257,7 @@ Starts tracing. If the current thread's TLS does not contain a valid HiTrace ID,
 
 | Parameter | Description |
 | -- | -- |
-| const char *name | Name of the traced service. |
+| const char \*name | Name of the traced service. |
 | int flags | Trace flags. For details, see [HiTrace_Flag](capi-trace-h.md#hitrace_flag). |
 
 **Returns**:
@@ -324,7 +324,7 @@ Sets the given [HiTraceId](capi-hitrace-hitraceid.md) to the TLS of the current 
 
 | Parameter | Description |
 | -- | -- |
-| [const HiTraceId](capi-hitrace-hitraceid.md) *id | [HiTraceId](capi-hitrace-hitraceid.md) to set. |
+| [const HiTraceId](capi-hitrace-hitraceid.md) \*id | [HiTraceId](capi-hitrace-hitraceid.md) to set. |
 
 ### OH_HiTrace_ClearId()
 
@@ -386,8 +386,8 @@ Adds a trace point for the HiTraceMeter logging. When **type** is set to [HITRAC
 | -- | -- |
 | [HiTrace_Communication_Mode](capi-trace-h.md#hitrace_communication_mode) mode | Trace communication mode. For details, see [HiTrace_Communication_Mode](capi-trace-h.md#hitrace_communication_mode). |
 | [HiTrace_Tracepoint_Type](capi-trace-h.md#hitrace_tracepoint_type) type | Trace information type. For details, see [HiTrace_Tracepoint_Type](capi-trace-h.md#hitrace_tracepoint_type). |
-| [const HiTraceId](capi-hitrace-hitraceid.md) *id | [HiTraceId](capi-hitrace-hitraceid.md) for implementing trace points. |
-| const char *fmt | Formatted string of the trace description information passed by the HiTraceMeter logging. |
+| [const HiTraceId](capi-hitrace-hitraceid.md) \*id | [HiTraceId](capi-hitrace-hitraceid.md) for implementing trace points. |
+| const char \*fmt | Formatted string of the trace description information passed by the HiTraceMeter logging. |
 
 ### OH_HiTrace_InitId()
 
@@ -409,7 +409,7 @@ Initializes a [HiTraceId](capi-hitrace-hitraceid.md).
 
 | Parameter | Description |
 | -- | -- |
-| [HiTraceId](capi-hitrace-hitraceid.md) *id | [HiTraceId](capi-hitrace-hitraceid.md) to initialize. |
+| [HiTraceId](capi-hitrace-hitraceid.md) \*id | [HiTraceId](capi-hitrace-hitraceid.md) to initialize. |
 
 ### OH_HiTrace_IdFromBytes()
 
@@ -431,8 +431,8 @@ Creates a [HiTraceId](capi-hitrace-hitraceid.md) based on a byte array.
 
 | Parameter | Description |
 | -- | -- |
-| [HiTraceId](capi-hitrace-hitraceid.md) *id | [HiTraceId](capi-hitrace-hitraceid.md) to create. |
-| const uint8_t *pIdArray | Byte array. |
+| [HiTraceId](capi-hitrace-hitraceid.md) \*id | [HiTraceId](capi-hitrace-hitraceid.md) to create. |
+| const uint8_t \*pIdArray | Byte array. |
 | int len | Length of the byte array. |
 
 ### OH_HiTrace_IsIdValid()
@@ -455,7 +455,7 @@ Checks whether a [HiTraceId](capi-hitrace-hitraceid.md) is valid.
 
 | Parameter | Description |
 | -- | -- |
-| [const HiTraceId](capi-hitrace-hitraceid.md) *id | [HiTraceId](capi-hitrace-hitraceid.md) to check. |
+| [const HiTraceId](capi-hitrace-hitraceid.md) \*id | [HiTraceId](capi-hitrace-hitraceid.md) to check. |
 
 **Returns**:
 
@@ -483,7 +483,7 @@ Checks whether a trace flag is enabled for a [HiTraceId](capi-hitrace-hitraceid.
 
 | Parameter | Description |
 | -- | -- |
-| [const HiTraceId](capi-hitrace-hitraceid.md) *id | [HiTraceId](capi-hitrace-hitraceid.md) to check. |
+| [const HiTraceId](capi-hitrace-hitraceid.md) \*id | [HiTraceId](capi-hitrace-hitraceid.md) to check. |
 | [HiTrace_Flag](capi-trace-h.md#hitrace_flag) flag | Trace flag. For details, see [HiTrace_Flag](capi-trace-h.md#hitrace_flag). |
 
 **Returns**:
@@ -512,7 +512,7 @@ Enables the trace flag specified in [HiTraceId](capi-hitrace-hitraceid.md).
 
 | Parameter | Description |
 | -- | -- |
-| [const HiTraceId](capi-hitrace-hitraceid.md) *id | [HiTraceId](capi-hitrace-hitraceid.md) for which the trace flag is enabled. |
+| [const HiTraceId](capi-hitrace-hitraceid.md) \*id | [HiTraceId](capi-hitrace-hitraceid.md) for which the trace flag is enabled. |
 | [HiTrace_Flag](capi-trace-h.md#hitrace_flag) flag | Trace flag. For details, see [HiTrace_Flag](capi-trace-h.md#hitrace_flag). |
 
 ### OH_HiTrace_GetFlags()
@@ -535,7 +535,7 @@ Obtains the trace flag set in [HiTraceId](capi-hitrace-hitraceid.md).
 
 | Parameter | Description |
 | -- | -- |
-| [const HiTraceId](capi-hitrace-hitraceid.md) *id | [HiTraceId](capi-hitrace-hitraceid.md) for which the trace flag is obtained. |
+| [const HiTraceId](capi-hitrace-hitraceid.md) \*id | [HiTraceId](capi-hitrace-hitraceid.md) for which the trace flag is obtained. |
 
 **Returns**:
 
@@ -563,7 +563,7 @@ Sets the trace flag to [HiTraceId](capi-hitrace-hitraceid.md).
 
 | Parameter | Description |
 | -- | -- |
-| [HiTraceId](capi-hitrace-hitraceid.md) *id | [HiTraceId](capi-hitrace-hitraceid.md) to which the trace flag is set. |
+| [HiTraceId](capi-hitrace-hitraceid.md) \*id | [HiTraceId](capi-hitrace-hitraceid.md) to which the trace flag is set. |
 | int flags | Trace flag. For details, see [HiTrace_Flag](capi-trace-h.md#hitrace_flag). |
 
 ### OH_HiTrace_GetChainId()
@@ -586,7 +586,7 @@ Obtains the trace chain ID from [HiTraceId](capi-hitrace-hitraceid.md).
 
 | Parameter | Description |
 | -- | -- |
-| [const HiTraceId](capi-hitrace-hitraceid.md) *id | [HiTraceId](capi-hitrace-hitraceid.md) for which the trace chain ID is obtained. |
+| [const HiTraceId](capi-hitrace-hitraceid.md) \*id | [HiTraceId](capi-hitrace-hitraceid.md) for which the trace chain ID is obtained. |
 
 **Returns**:
 
@@ -614,7 +614,7 @@ Sets the trace chain ID to [HiTraceId](capi-hitrace-hitraceid.md).
 
 | Parameter | Description |
 | -- | -- |
-| [HiTraceId](capi-hitrace-hitraceid.md) *id | [HiTraceId](capi-hitrace-hitraceid.md) to which the trace chain ID is to be set. |
+| [HiTraceId](capi-hitrace-hitraceid.md) \*id | [HiTraceId](capi-hitrace-hitraceid.md) to which the trace chain ID is to be set. |
 | uint64_t chainId | Trace chain ID to set. |
 
 ### OH_HiTrace_GetSpanId()
@@ -637,7 +637,7 @@ Obtains the span ID from the current [HiTraceId](capi-hitrace-hitraceid.md).
 
 | Parameter | Description |
 | -- | -- |
-| [const HiTraceId](capi-hitrace-hitraceid.md) *id | [HiTraceId](capi-hitrace-hitraceid.md) for which span ID is obtained. |
+| [const HiTraceId](capi-hitrace-hitraceid.md) \*id | [HiTraceId](capi-hitrace-hitraceid.md) for which span ID is obtained. |
 
 **Returns**:
 
@@ -665,7 +665,7 @@ Sets the span ID to [HiTraceId](capi-hitrace-hitraceid.md).
 
 | Parameter | Description |
 | -- | -- |
-| [HiTraceId](capi-hitrace-hitraceid.md) *id | [HiTraceId](capi-hitrace-hitraceid.md) to which the span ID is set. |
+| [HiTraceId](capi-hitrace-hitraceid.md) \*id | [HiTraceId](capi-hitrace-hitraceid.md) to which the span ID is set. |
 | uint64_t spanId | Span ID to set. |
 
 ### OH_HiTrace_GetParentSpanId()
@@ -688,7 +688,7 @@ Obtains the parent span ID from the current [HiTraceId](capi-hitrace-hitraceid.m
 
 | Parameter | Description |
 | -- | -- |
-| [const HiTraceId](capi-hitrace-hitraceid.md) *id | [HiTraceId](capi-hitrace-hitraceid.md) for which the parent span ID is obtained. |
+| [const HiTraceId](capi-hitrace-hitraceid.md) \*id | [HiTraceId](capi-hitrace-hitraceid.md) for which the parent span ID is obtained. |
 
 **Returns**:
 
@@ -716,7 +716,7 @@ Sets the **parentSpanId** field in the [HiTraceId](capi-hitrace-hitraceid.md) st
 
 | Parameter | Description |
 | -- | -- |
-| [HiTraceId](capi-hitrace-hitraceid.md) *id | [HiTraceId](capi-hitrace-hitraceid.md) to which the parent span ID is set. |
+| [HiTraceId](capi-hitrace-hitraceid.md) \*id | [HiTraceId](capi-hitrace-hitraceid.md) to which the parent span ID is set. |
 | uint64_t parentSpanId | Parent span ID to set. |
 
 ### OH_HiTrace_IdToBytes()
@@ -739,8 +739,8 @@ Converts a [HiTraceId](capi-hitrace-hitraceid.md) to a byte array for caching or
 
 | Parameter | Description |
 | -- | -- |
-| [const HiTraceId](capi-hitrace-hitraceid.md)* id | [HiTraceId](capi-hitrace-hitraceid.md) to convert. |
-| uint8_t* pIdArray | Byte array. |
+| [const HiTraceId](capi-hitrace-hitraceid.md)\* id | [HiTraceId](capi-hitrace-hitraceid.md) to convert. |
+| uint8_t\* pIdArray | Byte array. |
 | int len | Length of the byte array. |
 
 **Returns**:
@@ -769,7 +769,7 @@ Marks the start of a synchronous trace. The synchronous tracing APIs [OH_HiTrace
 
 | Parameter | Description |
 | -- | -- |
-| const char *name | Name of a synchronous trace. |
+| const char \*name | Name of a synchronous trace. |
 
 ### OH_HiTrace_FinishTrace()
 
@@ -807,7 +807,7 @@ Marks the start of an asynchronous trace. This API is used to start tracing befo
 
 | Parameter | Description |
 | -- | -- |
-| const char *name | Name of the asynchronous trace. |
+| const char \*name | Name of the asynchronous trace. |
 | int32_t taskId | ID of the asynchronous trace. The start and end of an asynchronous trace do not occur in sequence. Therefore, the start and end of an asynchronous trace need to be matched based on the task name and the unique task ID together. |
 
 ### OH_HiTrace_FinishAsyncTrace()
@@ -830,7 +830,7 @@ Marks the end of an asynchronous trace. This API is called in the callback funct
 
 | Parameter | Description |
 | -- | -- |
-| const char *name | Name of the asynchronous trace. |
+| const char \*name | Name of the asynchronous trace. |
 | int32_t taskId | ID of the asynchronous trace. The start and end of an asynchronous trace do not occur in sequence. Therefore, the start and end of an asynchronous trace need to be matched based on the task name and the unique task ID together. |
 
 ### OH_HiTrace_CountTrace()
@@ -853,7 +853,7 @@ Traces the value change of an integer variable based on its name. This API can b
 
 | Parameter | Description |
 | -- | -- |
-| const char *name | Name of the integer variable. It does not need to be the same as the real variable name. |
+| const char \*name | Name of the integer variable. It does not need to be the same as the real variable name. |
 | int64_t count | Integer value. |
 
 ### OH_HiTrace_StartTraceEx()
@@ -877,8 +877,8 @@ Marks the start of a synchronous trace task with the trace output level specifie
 | Parameter | Description |
 | -- | -- |
 | [HiTrace_Output_Level](capi-trace-h.md#hitrace_output_level) level | Trace output level. |
-| const char* name | Name of a synchronous trace. |
-| const char* customArgs | Key-value pair. Use commas (,) to separate multiple key-value pairs, for example, **"key1=value1, key2=value2"**. |
+| const char\* name | Name of a synchronous trace. |
+| const char\* customArgs | Key-value pair. Use commas (,) to separate multiple key-value pairs, for example, **"key1=value1, key2=value2"**. |
 
 ### OH_HiTrace_FinishTraceEx()
 
@@ -923,10 +923,10 @@ Marks the start of an asynchronous trace task with the trace output level specif
 | Parameter | Description |
 | -- | -- |
 | [HiTrace_Output_Level](capi-trace-h.md#hitrace_output_level) level | Trace output level. |
-| const char* name | Name of the asynchronous trace. |
+| const char\* name | Name of the asynchronous trace. |
 | int32_t taskId | ID of the asynchronous trace. |
-| const char* customCategory | Custom category name, which is used to collect asynchronous trace data of the same type. |
-| const char* customArgs | Key-value pair. Use commas (,) to separate multiple key-value pairs, for example, **"key1=value1, key2=value2"**. |
+| const char\* customCategory | Custom category name, which is used to collect asynchronous trace data of the same type. |
+| const char\* customArgs | Key-value pair. Use commas (,) to separate multiple key-value pairs, for example, **"key1=value1, key2=value2"**. |
 
 ### OH_HiTrace_FinishAsyncTraceEx()
 
@@ -949,7 +949,7 @@ Marks the end of an asynchronous trace task with the trace output level specifie
 | Parameter | Description |
 | -- | -- |
 | [HiTrace_Output_Level](capi-trace-h.md#hitrace_output_level) level | Trace output level. |
-| const char* name | Name of the asynchronous trace. |
+| const char\* name | Name of the asynchronous trace. |
 | int32_t taskId | ID of the asynchronous trace. |
 
 ### OH_HiTrace_CountTraceEx()
@@ -973,7 +973,7 @@ Marks an integer variable trace task with the trace output level specified.
 | Parameter | Description |
 | -- | -- |
 | [HiTrace_Output_Level](capi-trace-h.md#hitrace_output_level) level | Trace output level. |
-| const char* name | Name of the integer variable. It does not need to be the same as the actual variable name. |
+| const char\* name | Name of the integer variable. It does not need to be the same as the actual variable name. |
 | int64_t count | Integer value. |
 
 ### OH_HiTrace_IsTraceEnabled()

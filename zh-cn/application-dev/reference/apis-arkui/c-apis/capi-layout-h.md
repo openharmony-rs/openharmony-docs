@@ -47,70 +47,70 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| [ArkUI_GuidelineOption* OH_ArkUI_GuidelineOption_Create(int32_t size)](#oh_arkui_guidelineoption_create) | 创建RelativeContainer容器内的辅助线信息。 |
-| [void OH_ArkUI_GuidelineOption_Dispose(ArkUI_GuidelineOption* guideline)](#oh_arkui_guidelineoption_dispose) | 销毁辅助线信息。 |
-| [void OH_ArkUI_GuidelineOption_SetId(ArkUI_GuidelineOption* guideline, const char* value, int32_t index)](#oh_arkui_guidelineoption_setid) | 设置辅助线的Id。 |
-| [void OH_ArkUI_GuidelineOption_SetDirection(ArkUI_GuidelineOption* guideline, ArkUI_Axis value, int32_t index)](#oh_arkui_guidelineoption_setdirection) | 设置辅助线的方向。 |
-| [void OH_ArkUI_GuidelineOption_SetPositionStart(ArkUI_GuidelineOption* guideline, float value, int32_t index)](#oh_arkui_guidelineoption_setpositionstart) | 设置距离容器左侧或者顶部的距离。 |
-| [void OH_ArkUI_GuidelineOption_SetPositionEnd(ArkUI_GuidelineOption* guideline, float value, int32_t index)](#oh_arkui_guidelineoption_setpositionend) | 设置距离容器右侧或者底部的距离。 |
-| [const char* OH_ArkUI_GuidelineOption_GetId(ArkUI_GuidelineOption* guideline, int32_t index)](#oh_arkui_guidelineoption_getid) | 获取辅助线的Id。 |
-| [ArkUI_Axis OH_ArkUI_GuidelineOption_GetDirection(ArkUI_GuidelineOption* guideline, int32_t index)](#oh_arkui_guidelineoption_getdirection) | 获取辅助线的方向。 |
-| [float OH_ArkUI_GuidelineOption_GetPositionStart(ArkUI_GuidelineOption* guideline, int32_t index)](#oh_arkui_guidelineoption_getpositionstart) | 获取辅助线距离容器左侧或者顶部的距离。 |
-| [float OH_ArkUI_GuidelineOption_GetPositionEnd(ArkUI_GuidelineOption* guideline, int32_t index)](#oh_arkui_guidelineoption_getpositionend) | 获取辅助线距离容器右侧或者底部的距离。 |
-| [ArkUI_BarrierOption* OH_ArkUI_BarrierOption_Create(int32_t size)](#oh_arkui_barrieroption_create) | 创建RelativeContainer容器内的屏障信息。 |
-| [void OH_ArkUI_BarrierOption_Dispose(ArkUI_BarrierOption* barrierStyle)](#oh_arkui_barrieroption_dispose) | 销毁屏障信息。 |
-| [void OH_ArkUI_BarrierOption_SetId(ArkUI_BarrierOption* barrierStyle, const char* value, int32_t index)](#oh_arkui_barrieroption_setid) | 设置屏障的Id。 |
-| [void OH_ArkUI_BarrierOption_SetDirection(ArkUI_BarrierOption* barrierStyle, ArkUI_BarrierDirection value, int32_t index)](#oh_arkui_barrieroption_setdirection) | 设置屏障的方向。 |
-| [void OH_ArkUI_BarrierOption_SetReferencedId(ArkUI_BarrierOption* barrierStyle, const char* value, int32_t index)](#oh_arkui_barrieroption_setreferencedid) | 设置屏障的依赖的组件。 |
-| [const char* OH_ArkUI_BarrierOption_GetId(ArkUI_BarrierOption* barrierStyle, int32_t index)](#oh_arkui_barrieroption_getid) | 获取屏障的Id。 |
-| [ArkUI_BarrierDirection OH_ArkUI_BarrierOption_GetDirection(ArkUI_BarrierOption* barrierStyle, int32_t index)](#oh_arkui_barrieroption_getdirection) | 获取屏障的方向。 |
-| [const char* OH_ArkUI_BarrierOption_GetReferencedId(ArkUI_BarrierOption* barrierStyle, int32_t index, int32_t referencedIndex)](#oh_arkui_barrieroption_getreferencedid) | 获取屏障的依赖的组件。 |
-| [int32_t OH_ArkUI_BarrierOption_GetReferencedIdSize(ArkUI_BarrierOption* barrierStyle, int32_t index)](#oh_arkui_barrieroption_getreferencedidsize) | 获取屏障的依赖的组件的个数。 |
-| [ArkUI_AlignmentRuleOption* OH_ArkUI_AlignmentRuleOption_Create()](#oh_arkui_alignmentruleoption_create) | 创建相对容器中子组件的对齐规则信息。 |
-| [void OH_ArkUI_AlignmentRuleOption_Dispose(ArkUI_AlignmentRuleOption* option)](#oh_arkui_alignmentruleoption_dispose) | 销毁相对容器中子组件的对齐规则信息。 |
-| [void OH_ArkUI_AlignmentRuleOption_SetStart(ArkUI_AlignmentRuleOption* option, const char* id, ArkUI_HorizontalAlignment alignment)](#oh_arkui_alignmentruleoption_setstart) | 设置相对布局的左对齐方式。 |
-| [void OH_ArkUI_AlignmentRuleOption_SetEnd(ArkUI_AlignmentRuleOption* option, const char* id, ArkUI_HorizontalAlignment alignment)](#oh_arkui_alignmentruleoption_setend) | 设置相对布局的右对齐方式。 |
-| [void OH_ArkUI_AlignmentRuleOption_SetCenterHorizontal(ArkUI_AlignmentRuleOption* option, const char* id, ArkUI_HorizontalAlignment alignment)](#oh_arkui_alignmentruleoption_setcenterhorizontal) | 设置相对布局的横向居中对齐方式。 |
-| [void OH_ArkUI_AlignmentRuleOption_SetTop(ArkUI_AlignmentRuleOption* option, const char* id, ArkUI_VerticalAlignment alignment)](#oh_arkui_alignmentruleoption_settop) | 设置相对布局的顶部对齐方式。 |
-| [void OH_ArkUI_AlignmentRuleOption_SetBottom(ArkUI_AlignmentRuleOption* option, const char* id, ArkUI_VerticalAlignment alignment)](#oh_arkui_alignmentruleoption_setbottom) | 设置相对布局的底部对齐方式。 |
-| [void OH_ArkUI_AlignmentRuleOption_SetCenterVertical(ArkUI_AlignmentRuleOption* option, const char* id, ArkUI_VerticalAlignment alignment)](#oh_arkui_alignmentruleoption_setcentervertical) | 设置相对布局的纵向居中对齐方式。 |
-| [void OH_ArkUI_AlignmentRuleOption_SetBiasHorizontal(ArkUI_AlignmentRuleOption* option, float horizontal)](#oh_arkui_alignmentruleoption_setbiashorizontal) | 设置组件在锚点约束下的水平方向上偏移参数。 |
-| [void OH_ArkUI_AlignmentRuleOption_SetBiasVertical(ArkUI_AlignmentRuleOption* option, float vertical)](#oh_arkui_alignmentruleoption_setbiasvertical) | 设置组件在锚点约束下的垂直方向上偏移参数。 |
-| [const char* OH_ArkUI_AlignmentRuleOption_GetStartId(ArkUI_AlignmentRuleOption* option)](#oh_arkui_alignmentruleoption_getstartid) | 获取左对齐参数的Id。 |
-| [ArkUI_HorizontalAlignment OH_ArkUI_AlignmentRuleOption_GetStartAlignment(ArkUI_AlignmentRuleOption* option)](#oh_arkui_alignmentruleoption_getstartalignment) | 获取左对齐参数的对齐方式。 |
-| [const char* OH_ArkUI_AlignmentRuleOption_GetEndId(ArkUI_AlignmentRuleOption* option)](#oh_arkui_alignmentruleoption_getendid) | 获取右对齐参数。 |
-| [ArkUI_HorizontalAlignment OH_ArkUI_AlignmentRuleOption_GetEndAlignment(ArkUI_AlignmentRuleOption* option)](#oh_arkui_alignmentruleoption_getendalignment) | 获取右对齐参数。 |
-| [const char* OH_ArkUI_AlignmentRuleOption_GetCenterIdHorizontal(ArkUI_AlignmentRuleOption* option)](#oh_arkui_alignmentruleoption_getcenteridhorizontal) | 获取横向居中对齐方式的参数。 |
-| [ArkUI_HorizontalAlignment OH_ArkUI_AlignmentRuleOption_GetCenterAlignmentHorizontal(ArkUI_AlignmentRuleOption* option)](#oh_arkui_alignmentruleoption_getcenteralignmenthorizontal) | 获取横向居中对齐方式的参数。 |
-| [const char* OH_ArkUI_AlignmentRuleOption_GetTopId(ArkUI_AlignmentRuleOption* option)](#oh_arkui_alignmentruleoption_gettopid) | 获取顶部对齐的参数。 |
-| [ArkUI_VerticalAlignment OH_ArkUI_AlignmentRuleOption_GetTopAlignment(ArkUI_AlignmentRuleOption* option)](#oh_arkui_alignmentruleoption_gettopalignment) | 获取顶部对齐的参数。 |
-| [const char* OH_ArkUI_AlignmentRuleOption_GetBottomId(ArkUI_AlignmentRuleOption* option)](#oh_arkui_alignmentruleoption_getbottomid) | 获取底部对齐的参数。 |
-| [ArkUI_VerticalAlignment OH_ArkUI_AlignmentRuleOption_GetBottomAlignment(ArkUI_AlignmentRuleOption* option)](#oh_arkui_alignmentruleoption_getbottomalignment) | 获取底部对齐的参数。 |
-| [const char* OH_ArkUI_AlignmentRuleOption_GetCenterIdVertical(ArkUI_AlignmentRuleOption* option)](#oh_arkui_alignmentruleoption_getcenteridvertical) | 获取纵向居中对齐方式的参数。 |
-| [ArkUI_VerticalAlignment OH_ArkUI_AlignmentRuleOption_GetCenterAlignmentVertical(ArkUI_AlignmentRuleOption* option)](#oh_arkui_alignmentruleoption_getcenteralignmentvertical) | 获取纵向居中对齐方式的参数。 |
-| [float OH_ArkUI_AlignmentRuleOption_GetBiasHorizontal(ArkUI_AlignmentRuleOption* option)](#oh_arkui_alignmentruleoption_getbiashorizontal) | 获取水平方向上的bias值。 |
-| [float OH_ArkUI_AlignmentRuleOption_GetBiasVertical(ArkUI_AlignmentRuleOption* option)](#oh_arkui_alignmentruleoption_getbiasvertical) | 获取垂直方向上的bias值。 |
-| [ArkUI_PositionEdges* OH_ArkUI_PositionEdges_Create()](#oh_arkui_positionedges_create) | 创建PositionEdges属性对象。 |
-| [ArkUI_PositionEdges* OH_ArkUI_PositionEdges_Copy(const ArkUI_PositionEdges* edges)](#oh_arkui_positionedges_copy) | 深拷贝PositionEdges属性对象。 |
-| [void OH_ArkUI_PositionEdges_Dispose(ArkUI_PositionEdges* edges)](#oh_arkui_positionedges_dispose) | 销毁PositionEdges属性对象。 |
-| [void OH_ArkUI_PositionEdges_SetTop(ArkUI_PositionEdges* edges, float value)](#oh_arkui_positionedges_settop) | 设置PositionEdges属性对象的上方向值。 |
-| [int32_t OH_ArkUI_PositionEdges_GetTop(ArkUI_PositionEdges* edges, float* value)](#oh_arkui_positionedges_gettop) | 获取PositionEdges属性对象的上方向值。 |
-| [void OH_ArkUI_PositionEdges_SetLeft(ArkUI_PositionEdges* edges, float value)](#oh_arkui_positionedges_setleft) | 设置PositionEdges属性对象的左方向值。 |
-| [int32_t OH_ArkUI_PositionEdges_GetLeft(ArkUI_PositionEdges* edges, float* value)](#oh_arkui_positionedges_getleft) | 获取PositionEdges属性对象的左方向值。 |
-| [void OH_ArkUI_PositionEdges_SetBottom(ArkUI_PositionEdges* edges, float value)](#oh_arkui_positionedges_setbottom) | 设置PositionEdges属性对象的下方向值。 |
-| [int32_t OH_ArkUI_PositionEdges_GetBottom(ArkUI_PositionEdges* edges, float* value)](#oh_arkui_positionedges_getbottom) | 获取PositionEdges属性对象的下方向值。 |
-| [void OH_ArkUI_PositionEdges_SetRight(ArkUI_PositionEdges* edges, float value)](#oh_arkui_positionedges_setright) | 设置PositionEdges属性对象的右方向值。 |
-| [int32_t OH_ArkUI_PositionEdges_GetRight(ArkUI_PositionEdges* edges, float* value)](#oh_arkui_positionedges_getright) | 获取PositionEdges属性对象的右方向值。 |
-| [ArkUI_PixelRoundPolicy* OH_ArkUI_PixelRoundPolicy_Create()](#oh_arkui_pixelroundpolicy_create) | 创建PixelRoundPolicy属性对象。 |
-| [void OH_ArkUI_PixelRoundPolicy_Dispose(ArkUI_PixelRoundPolicy* policy)](#oh_arkui_pixelroundpolicy_dispose) | 释放PixelRoundPolicy属性对象。 |
-| [void OH_ArkUI_PixelRoundPolicy_SetTop(ArkUI_PixelRoundPolicy* policy, ArkUI_PixelRoundCalcPolicy value)](#oh_arkui_pixelroundpolicy_settop) | 设置PixelRoundPolicy属性对象的上部方向值。 |
-| [int32_t OH_ArkUI_PixelRoundPolicy_GetTop(ArkUI_PixelRoundPolicy* policy, ArkUI_PixelRoundCalcPolicy* value)](#oh_arkui_pixelroundpolicy_gettop) | 获取PixelRoundPolicy属性对象的上部方向值。 |
-| [void OH_ArkUI_PixelRoundPolicy_SetStart(ArkUI_PixelRoundPolicy* policy, ArkUI_PixelRoundCalcPolicy value)](#oh_arkui_pixelroundpolicy_setstart) | 设置PixelRoundPolicy属性对象的前部方向值。 |
-| [int32_t OH_ArkUI_PixelRoundPolicy_GetStart(ArkUI_PixelRoundPolicy* policy, ArkUI_PixelRoundCalcPolicy* value)](#oh_arkui_pixelroundpolicy_getstart) | 获取PixelRoundPolicy属性对象的前部方向值。 |
-| [void OH_ArkUI_PixelRoundPolicy_SetBottom(ArkUI_PixelRoundPolicy* policy, ArkUI_PixelRoundCalcPolicy value)](#oh_arkui_pixelroundpolicy_setbottom) | 设置PixelRoundPolicy属性对象的下部方向值。 |
-| [int32_t OH_ArkUI_PixelRoundPolicy_GetBottom(ArkUI_PixelRoundPolicy* policy, ArkUI_PixelRoundCalcPolicy* value)](#oh_arkui_pixelroundpolicy_getbottom) | 获取PixelRoundPolicy属性对象的下部方向值。 |
-| [void OH_ArkUI_PixelRoundPolicy_SetEnd(ArkUI_PixelRoundPolicy* policy, ArkUI_PixelRoundCalcPolicy value)](#oh_arkui_pixelroundpolicy_setend) | 设置PixelRoundPolicy属性对象的尾部方向值。 |
-| [int32_t OH_ArkUI_PixelRoundPolicy_GetEnd(ArkUI_PixelRoundPolicy* policy, ArkUI_PixelRoundCalcPolicy* value)](#oh_arkui_pixelroundpolicy_getend) | 获取PixelRoundPolicy属性对象的尾部方向值。 |
+| [ArkUI_GuidelineOption\* OH_ArkUI_GuidelineOption_Create(int32_t size)](#oh_arkui_guidelineoption_create) | 创建RelativeContainer容器内的辅助线信息。 |
+| [void OH_ArkUI_GuidelineOption_Dispose(ArkUI_GuidelineOption\* guideline)](#oh_arkui_guidelineoption_dispose) | 销毁辅助线信息。 |
+| [void OH_ArkUI_GuidelineOption_SetId(ArkUI_GuidelineOption\* guideline, const char\* value, int32_t index)](#oh_arkui_guidelineoption_setid) | 设置辅助线的Id。 |
+| [void OH_ArkUI_GuidelineOption_SetDirection(ArkUI_GuidelineOption\* guideline, ArkUI_Axis value, int32_t index)](#oh_arkui_guidelineoption_setdirection) | 设置辅助线的方向。 |
+| [void OH_ArkUI_GuidelineOption_SetPositionStart(ArkUI_GuidelineOption\* guideline, float value, int32_t index)](#oh_arkui_guidelineoption_setpositionstart) | 设置距离容器左侧或者顶部的距离。 |
+| [void OH_ArkUI_GuidelineOption_SetPositionEnd(ArkUI_GuidelineOption\* guideline, float value, int32_t index)](#oh_arkui_guidelineoption_setpositionend) | 设置距离容器右侧或者底部的距离。 |
+| [const char\* OH_ArkUI_GuidelineOption_GetId(ArkUI_GuidelineOption\* guideline, int32_t index)](#oh_arkui_guidelineoption_getid) | 获取辅助线的Id。 |
+| [ArkUI_Axis OH_ArkUI_GuidelineOption_GetDirection(ArkUI_GuidelineOption\* guideline, int32_t index)](#oh_arkui_guidelineoption_getdirection) | 获取辅助线的方向。 |
+| [float OH_ArkUI_GuidelineOption_GetPositionStart(ArkUI_GuidelineOption\* guideline, int32_t index)](#oh_arkui_guidelineoption_getpositionstart) | 获取辅助线距离容器左侧或者顶部的距离。 |
+| [float OH_ArkUI_GuidelineOption_GetPositionEnd(ArkUI_GuidelineOption\* guideline, int32_t index)](#oh_arkui_guidelineoption_getpositionend) | 获取辅助线距离容器右侧或者底部的距离。 |
+| [ArkUI_BarrierOption\* OH_ArkUI_BarrierOption_Create(int32_t size)](#oh_arkui_barrieroption_create) | 创建RelativeContainer容器内的屏障信息。 |
+| [void OH_ArkUI_BarrierOption_Dispose(ArkUI_BarrierOption\* barrierStyle)](#oh_arkui_barrieroption_dispose) | 销毁屏障信息。 |
+| [void OH_ArkUI_BarrierOption_SetId(ArkUI_BarrierOption\* barrierStyle, const char\* value, int32_t index)](#oh_arkui_barrieroption_setid) | 设置屏障的Id。 |
+| [void OH_ArkUI_BarrierOption_SetDirection(ArkUI_BarrierOption\* barrierStyle, ArkUI_BarrierDirection value, int32_t index)](#oh_arkui_barrieroption_setdirection) | 设置屏障的方向。 |
+| [void OH_ArkUI_BarrierOption_SetReferencedId(ArkUI_BarrierOption\* barrierStyle, const char\* value, int32_t index)](#oh_arkui_barrieroption_setreferencedid) | 设置屏障的依赖的组件。 |
+| [const char\* OH_ArkUI_BarrierOption_GetId(ArkUI_BarrierOption\* barrierStyle, int32_t index)](#oh_arkui_barrieroption_getid) | 获取屏障的Id。 |
+| [ArkUI_BarrierDirection OH_ArkUI_BarrierOption_GetDirection(ArkUI_BarrierOption\* barrierStyle, int32_t index)](#oh_arkui_barrieroption_getdirection) | 获取屏障的方向。 |
+| [const char\* OH_ArkUI_BarrierOption_GetReferencedId(ArkUI_BarrierOption\* barrierStyle, int32_t index, int32_t referencedIndex)](#oh_arkui_barrieroption_getreferencedid) | 获取屏障的依赖的组件。 |
+| [int32_t OH_ArkUI_BarrierOption_GetReferencedIdSize(ArkUI_BarrierOption\* barrierStyle, int32_t index)](#oh_arkui_barrieroption_getreferencedidsize) | 获取屏障的依赖的组件的个数。 |
+| [ArkUI_AlignmentRuleOption\* OH_ArkUI_AlignmentRuleOption_Create()](#oh_arkui_alignmentruleoption_create) | 创建相对容器中子组件的对齐规则信息。 |
+| [void OH_ArkUI_AlignmentRuleOption_Dispose(ArkUI_AlignmentRuleOption\* option)](#oh_arkui_alignmentruleoption_dispose) | 销毁相对容器中子组件的对齐规则信息。 |
+| [void OH_ArkUI_AlignmentRuleOption_SetStart(ArkUI_AlignmentRuleOption\* option, const char\* id, ArkUI_HorizontalAlignment alignment)](#oh_arkui_alignmentruleoption_setstart) | 设置相对布局的左对齐方式。 |
+| [void OH_ArkUI_AlignmentRuleOption_SetEnd(ArkUI_AlignmentRuleOption\* option, const char\* id, ArkUI_HorizontalAlignment alignment)](#oh_arkui_alignmentruleoption_setend) | 设置相对布局的右对齐方式。 |
+| [void OH_ArkUI_AlignmentRuleOption_SetCenterHorizontal(ArkUI_AlignmentRuleOption\* option, const char\* id, ArkUI_HorizontalAlignment alignment)](#oh_arkui_alignmentruleoption_setcenterhorizontal) | 设置相对布局的横向居中对齐方式。 |
+| [void OH_ArkUI_AlignmentRuleOption_SetTop(ArkUI_AlignmentRuleOption\* option, const char\* id, ArkUI_VerticalAlignment alignment)](#oh_arkui_alignmentruleoption_settop) | 设置相对布局的顶部对齐方式。 |
+| [void OH_ArkUI_AlignmentRuleOption_SetBottom(ArkUI_AlignmentRuleOption\* option, const char\* id, ArkUI_VerticalAlignment alignment)](#oh_arkui_alignmentruleoption_setbottom) | 设置相对布局的底部对齐方式。 |
+| [void OH_ArkUI_AlignmentRuleOption_SetCenterVertical(ArkUI_AlignmentRuleOption\* option, const char\* id, ArkUI_VerticalAlignment alignment)](#oh_arkui_alignmentruleoption_setcentervertical) | 设置相对布局的纵向居中对齐方式。 |
+| [void OH_ArkUI_AlignmentRuleOption_SetBiasHorizontal(ArkUI_AlignmentRuleOption\* option, float horizontal)](#oh_arkui_alignmentruleoption_setbiashorizontal) | 设置组件在锚点约束下的水平方向上偏移参数。 |
+| [void OH_ArkUI_AlignmentRuleOption_SetBiasVertical(ArkUI_AlignmentRuleOption\* option, float vertical)](#oh_arkui_alignmentruleoption_setbiasvertical) | 设置组件在锚点约束下的垂直方向上偏移参数。 |
+| [const char\* OH_ArkUI_AlignmentRuleOption_GetStartId(ArkUI_AlignmentRuleOption\* option)](#oh_arkui_alignmentruleoption_getstartid) | 获取左对齐参数的Id。 |
+| [ArkUI_HorizontalAlignment OH_ArkUI_AlignmentRuleOption_GetStartAlignment(ArkUI_AlignmentRuleOption\* option)](#oh_arkui_alignmentruleoption_getstartalignment) | 获取左对齐参数的对齐方式。 |
+| [const char\* OH_ArkUI_AlignmentRuleOption_GetEndId(ArkUI_AlignmentRuleOption\* option)](#oh_arkui_alignmentruleoption_getendid) | 获取右对齐参数。 |
+| [ArkUI_HorizontalAlignment OH_ArkUI_AlignmentRuleOption_GetEndAlignment(ArkUI_AlignmentRuleOption\* option)](#oh_arkui_alignmentruleoption_getendalignment) | 获取右对齐参数。 |
+| [const char\* OH_ArkUI_AlignmentRuleOption_GetCenterIdHorizontal(ArkUI_AlignmentRuleOption\* option)](#oh_arkui_alignmentruleoption_getcenteridhorizontal) | 获取横向居中对齐方式的参数。 |
+| [ArkUI_HorizontalAlignment OH_ArkUI_AlignmentRuleOption_GetCenterAlignmentHorizontal(ArkUI_AlignmentRuleOption\* option)](#oh_arkui_alignmentruleoption_getcenteralignmenthorizontal) | 获取横向居中对齐方式的参数。 |
+| [const char\* OH_ArkUI_AlignmentRuleOption_GetTopId(ArkUI_AlignmentRuleOption\* option)](#oh_arkui_alignmentruleoption_gettopid) | 获取顶部对齐的参数。 |
+| [ArkUI_VerticalAlignment OH_ArkUI_AlignmentRuleOption_GetTopAlignment(ArkUI_AlignmentRuleOption\* option)](#oh_arkui_alignmentruleoption_gettopalignment) | 获取顶部对齐的参数。 |
+| [const char\* OH_ArkUI_AlignmentRuleOption_GetBottomId(ArkUI_AlignmentRuleOption\* option)](#oh_arkui_alignmentruleoption_getbottomid) | 获取底部对齐的参数。 |
+| [ArkUI_VerticalAlignment OH_ArkUI_AlignmentRuleOption_GetBottomAlignment(ArkUI_AlignmentRuleOption\* option)](#oh_arkui_alignmentruleoption_getbottomalignment) | 获取底部对齐的参数。 |
+| [const char\* OH_ArkUI_AlignmentRuleOption_GetCenterIdVertical(ArkUI_AlignmentRuleOption\* option)](#oh_arkui_alignmentruleoption_getcenteridvertical) | 获取纵向居中对齐方式的参数。 |
+| [ArkUI_VerticalAlignment OH_ArkUI_AlignmentRuleOption_GetCenterAlignmentVertical(ArkUI_AlignmentRuleOption\* option)](#oh_arkui_alignmentruleoption_getcenteralignmentvertical) | 获取纵向居中对齐方式的参数。 |
+| [float OH_ArkUI_AlignmentRuleOption_GetBiasHorizontal(ArkUI_AlignmentRuleOption\* option)](#oh_arkui_alignmentruleoption_getbiashorizontal) | 获取水平方向上的bias值。 |
+| [float OH_ArkUI_AlignmentRuleOption_GetBiasVertical(ArkUI_AlignmentRuleOption\* option)](#oh_arkui_alignmentruleoption_getbiasvertical) | 获取垂直方向上的bias值。 |
+| [ArkUI_PositionEdges\* OH_ArkUI_PositionEdges_Create()](#oh_arkui_positionedges_create) | 创建PositionEdges属性对象。 |
+| [ArkUI_PositionEdges\* OH_ArkUI_PositionEdges_Copy(const ArkUI_PositionEdges\* edges)](#oh_arkui_positionedges_copy) | 深拷贝PositionEdges属性对象。 |
+| [void OH_ArkUI_PositionEdges_Dispose(ArkUI_PositionEdges\* edges)](#oh_arkui_positionedges_dispose) | 销毁PositionEdges属性对象。 |
+| [void OH_ArkUI_PositionEdges_SetTop(ArkUI_PositionEdges\* edges, float value)](#oh_arkui_positionedges_settop) | 设置PositionEdges属性对象的上方向值。 |
+| [int32_t OH_ArkUI_PositionEdges_GetTop(ArkUI_PositionEdges\* edges, float\* value)](#oh_arkui_positionedges_gettop) | 获取PositionEdges属性对象的上方向值。 |
+| [void OH_ArkUI_PositionEdges_SetLeft(ArkUI_PositionEdges\* edges, float value)](#oh_arkui_positionedges_setleft) | 设置PositionEdges属性对象的左方向值。 |
+| [int32_t OH_ArkUI_PositionEdges_GetLeft(ArkUI_PositionEdges\* edges, float\* value)](#oh_arkui_positionedges_getleft) | 获取PositionEdges属性对象的左方向值。 |
+| [void OH_ArkUI_PositionEdges_SetBottom(ArkUI_PositionEdges\* edges, float value)](#oh_arkui_positionedges_setbottom) | 设置PositionEdges属性对象的下方向值。 |
+| [int32_t OH_ArkUI_PositionEdges_GetBottom(ArkUI_PositionEdges\* edges, float\* value)](#oh_arkui_positionedges_getbottom) | 获取PositionEdges属性对象的下方向值。 |
+| [void OH_ArkUI_PositionEdges_SetRight(ArkUI_PositionEdges\* edges, float value)](#oh_arkui_positionedges_setright) | 设置PositionEdges属性对象的右方向值。 |
+| [int32_t OH_ArkUI_PositionEdges_GetRight(ArkUI_PositionEdges\* edges, float\* value)](#oh_arkui_positionedges_getright) | 获取PositionEdges属性对象的右方向值。 |
+| [ArkUI_PixelRoundPolicy\* OH_ArkUI_PixelRoundPolicy_Create()](#oh_arkui_pixelroundpolicy_create) | 创建PixelRoundPolicy属性对象。 |
+| [void OH_ArkUI_PixelRoundPolicy_Dispose(ArkUI_PixelRoundPolicy\* policy)](#oh_arkui_pixelroundpolicy_dispose) | 释放PixelRoundPolicy属性对象。 |
+| [void OH_ArkUI_PixelRoundPolicy_SetTop(ArkUI_PixelRoundPolicy\* policy, ArkUI_PixelRoundCalcPolicy value)](#oh_arkui_pixelroundpolicy_settop) | 设置PixelRoundPolicy属性对象的上部方向值。 |
+| [int32_t OH_ArkUI_PixelRoundPolicy_GetTop(ArkUI_PixelRoundPolicy\* policy, ArkUI_PixelRoundCalcPolicy\* value)](#oh_arkui_pixelroundpolicy_gettop) | 获取PixelRoundPolicy属性对象的上部方向值。 |
+| [void OH_ArkUI_PixelRoundPolicy_SetStart(ArkUI_PixelRoundPolicy\* policy, ArkUI_PixelRoundCalcPolicy value)](#oh_arkui_pixelroundpolicy_setstart) | 设置PixelRoundPolicy属性对象的前部方向值。 |
+| [int32_t OH_ArkUI_PixelRoundPolicy_GetStart(ArkUI_PixelRoundPolicy\* policy, ArkUI_PixelRoundCalcPolicy\* value)](#oh_arkui_pixelroundpolicy_getstart) | 获取PixelRoundPolicy属性对象的前部方向值。 |
+| [void OH_ArkUI_PixelRoundPolicy_SetBottom(ArkUI_PixelRoundPolicy\* policy, ArkUI_PixelRoundCalcPolicy value)](#oh_arkui_pixelroundpolicy_setbottom) | 设置PixelRoundPolicy属性对象的下部方向值。 |
+| [int32_t OH_ArkUI_PixelRoundPolicy_GetBottom(ArkUI_PixelRoundPolicy\* policy, ArkUI_PixelRoundCalcPolicy\* value)](#oh_arkui_pixelroundpolicy_getbottom) | 获取PixelRoundPolicy属性对象的下部方向值。 |
+| [void OH_ArkUI_PixelRoundPolicy_SetEnd(ArkUI_PixelRoundPolicy\* policy, ArkUI_PixelRoundCalcPolicy value)](#oh_arkui_pixelroundpolicy_setend) | 设置PixelRoundPolicy属性对象的尾部方向值。 |
+| [int32_t OH_ArkUI_PixelRoundPolicy_GetEnd(ArkUI_PixelRoundPolicy\* policy, ArkUI_PixelRoundCalcPolicy\* value)](#oh_arkui_pixelroundpolicy_getend) | 获取PixelRoundPolicy属性对象的尾部方向值。 |
 
 ## 枚举类型说明
 
@@ -539,7 +539,7 @@ ArkUI_GuidelineOption* OH_ArkUI_GuidelineOption_Create(int32_t size)
 
 | 类型 | 说明 |
 | -- | -- |
-| ArkUI_GuidelineOption* | 辅助线信息。 |
+| ArkUI_GuidelineOption\* | 辅助线信息。 |
 
 ### OH_ArkUI_GuidelineOption_Dispose()
 
@@ -561,7 +561,7 @@ void OH_ArkUI_GuidelineOption_Dispose(ArkUI_GuidelineOption* guideline)
 
 | 参数项 | 描述 |
 | -- | -- |
-| ArkUI_GuidelineOption* guideline | 辅助线信息。 |
+| ArkUI_GuidelineOption\* guideline | 辅助线信息。 |
 
 ### OH_ArkUI_GuidelineOption_SetId()
 
@@ -583,8 +583,8 @@ void OH_ArkUI_GuidelineOption_SetId(ArkUI_GuidelineOption* guideline, const char
 
 | 参数项 | 描述 |
 | -- | -- |
-| ArkUI_GuidelineOption* guideline | 辅助线信息。 |
-| const char* value | id，必须是唯一的并且不可与容器内组件重名。 |
+| ArkUI_GuidelineOption\* guideline | 辅助线信息。 |
+| const char\* value | id，必须是唯一的并且不可与容器内组件重名。 |
 | int32_t index | 辅助线索引值。 |
 
 ### OH_ArkUI_GuidelineOption_SetDirection()
@@ -607,7 +607,7 @@ void OH_ArkUI_GuidelineOption_SetDirection(ArkUI_GuidelineOption* guideline, Ark
 
 | 参数项 | 描述 |
 | -- | -- |
-| ArkUI_GuidelineOption* guideline | 辅助线信息。 |
+| ArkUI_GuidelineOption\* guideline | 辅助线信息。 |
 | [ArkUI_Axis](capi-layout-h.md#arkui_axis) value | 方向。 |
 | int32_t index | 辅助线索引值。 |
 
@@ -631,7 +631,7 @@ void OH_ArkUI_GuidelineOption_SetPositionStart(ArkUI_GuidelineOption* guideline,
 
 | 参数项 | 描述 |
 | -- | -- |
-| ArkUI_GuidelineOption* guideline | 辅助线信息。 |
+| ArkUI_GuidelineOption\* guideline | 辅助线信息。 |
 | float value | 距离容器左侧或者顶部的距离。 |
 | int32_t index | 辅助线索引值。 |
 
@@ -655,7 +655,7 @@ void OH_ArkUI_GuidelineOption_SetPositionEnd(ArkUI_GuidelineOption* guideline, f
 
 | 参数项 | 描述 |
 | -- | -- |
-| ArkUI_GuidelineOption* guideline | 辅助线信息。 |
+| ArkUI_GuidelineOption\* guideline | 辅助线信息。 |
 | float value | 距离容器右侧或者底部的距离。 |
 | int32_t index | 辅助线索引值。 |
 
@@ -679,14 +679,14 @@ const char* OH_ArkUI_GuidelineOption_GetId(ArkUI_GuidelineOption* guideline, int
 
 | 参数项 | 描述 |
 | -- | -- |
-| ArkUI_GuidelineOption* guideline | 辅助线信息。 |
+| ArkUI_GuidelineOption\* guideline | 辅助线信息。 |
 | int32_t index | 辅助线索引值。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| const char* | Id。 |
+| const char\* | Id。 |
 
 ### OH_ArkUI_GuidelineOption_GetDirection()
 
@@ -708,7 +708,7 @@ ArkUI_Axis OH_ArkUI_GuidelineOption_GetDirection(ArkUI_GuidelineOption* guidelin
 
 | 参数项 | 描述 |
 | -- | -- |
-| ArkUI_GuidelineOption* guideline | 辅助线信息。 |
+| ArkUI_GuidelineOption\* guideline | 辅助线信息。 |
 | int32_t index | 辅助线索引值。 |
 
 **返回值：**
@@ -737,7 +737,7 @@ float OH_ArkUI_GuidelineOption_GetPositionStart(ArkUI_GuidelineOption* guideline
 
 | 参数项 | 描述 |
 | -- | -- |
-| ArkUI_GuidelineOption* guideline | 辅助线信息。 |
+| ArkUI_GuidelineOption\* guideline | 辅助线信息。 |
 | int32_t index | 辅助线索引值。 |
 
 **返回值：**
@@ -766,7 +766,7 @@ float OH_ArkUI_GuidelineOption_GetPositionEnd(ArkUI_GuidelineOption* guideline, 
 
 | 参数项 | 描述 |
 | -- | -- |
-| ArkUI_GuidelineOption* guideline | 辅助线信息。 |
+| ArkUI_GuidelineOption\* guideline | 辅助线信息。 |
 | int32_t index | 辅助线索引值。 |
 
 **返回值：**
@@ -801,7 +801,7 @@ ArkUI_BarrierOption* OH_ArkUI_BarrierOption_Create(int32_t size)
 
 | 类型 | 说明 |
 | -- | -- |
-| ArkUI_BarrierOption* | 屏障信息。 |
+| ArkUI_BarrierOption\* | 屏障信息。 |
 
 ### OH_ArkUI_BarrierOption_Dispose()
 
@@ -823,7 +823,7 @@ void OH_ArkUI_BarrierOption_Dispose(ArkUI_BarrierOption* barrierStyle)
 
 | 参数项 | 描述 |
 | -- | -- |
-| ArkUI_BarrierOption* barrierStyle | 屏障信息。 |
+| ArkUI_BarrierOption\* barrierStyle | 屏障信息。 |
 
 ### OH_ArkUI_BarrierOption_SetId()
 
@@ -845,8 +845,8 @@ void OH_ArkUI_BarrierOption_SetId(ArkUI_BarrierOption* barrierStyle, const char*
 
 | 参数项 | 描述 |
 | -- | -- |
-| ArkUI_BarrierOption* barrierStyle | 屏障信息。 |
-| const char* value | id，必须是唯一的并且不可与容器内组件重名。 |
+| ArkUI_BarrierOption\* barrierStyle | 屏障信息。 |
+| const char\* value | id，必须是唯一的并且不可与容器内组件重名。 |
 | int32_t index | 屏障索引值。 |
 
 ### OH_ArkUI_BarrierOption_SetDirection()
@@ -869,7 +869,7 @@ void OH_ArkUI_BarrierOption_SetDirection(ArkUI_BarrierOption* barrierStyle, ArkU
 
 | 参数项 | 描述 |
 | -- | -- |
-| ArkUI_BarrierOption* barrierStyle | 屏障信息。 |
+| ArkUI_BarrierOption\* barrierStyle | 屏障信息。 |
 | [ArkUI_BarrierDirection](capi-layout-h.md#arkui_barrierdirection) value | 方向。 |
 | int32_t index | 屏障索引值。 |
 
@@ -893,8 +893,8 @@ void OH_ArkUI_BarrierOption_SetReferencedId(ArkUI_BarrierOption* barrierStyle, c
 
 | 参数项 | 描述 |
 | -- | -- |
-| ArkUI_BarrierOption* barrierStyle | 屏障信息。 |
-| const char* value | 依赖的组件的Id。 |
+| ArkUI_BarrierOption\* barrierStyle | 屏障信息。 |
+| const char\* value | 依赖的组件的Id。 |
 | int32_t index | 屏障索引值。 |
 
 ### OH_ArkUI_BarrierOption_GetId()
@@ -917,14 +917,14 @@ const char* OH_ArkUI_BarrierOption_GetId(ArkUI_BarrierOption* barrierStyle, int3
 
 | 参数项 | 描述 |
 | -- | -- |
-| ArkUI_BarrierOption* barrierStyle | 屏障信息。 |
+| ArkUI_BarrierOption\* barrierStyle | 屏障信息。 |
 | int32_t index | 屏障索引值。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| const char* | 屏障的Id。 |
+| const char\* | 屏障的Id。 |
 
 ### OH_ArkUI_BarrierOption_GetDirection()
 
@@ -946,7 +946,7 @@ ArkUI_BarrierDirection OH_ArkUI_BarrierOption_GetDirection(ArkUI_BarrierOption* 
 
 | 参数项 | 描述 |
 | -- | -- |
-| ArkUI_BarrierOption* barrierStyle | 屏障信息。 |
+| ArkUI_BarrierOption\* barrierStyle | 屏障信息。 |
 | int32_t index | 屏障索引值。 |
 
 **返回值：**
@@ -975,7 +975,7 @@ const char* OH_ArkUI_BarrierOption_GetReferencedId(ArkUI_BarrierOption* barrierS
 
 | 参数项 | 描述 |
 | -- | -- |
-| ArkUI_BarrierOption* barrierStyle | 屏障信息。 |
+| ArkUI_BarrierOption\* barrierStyle | 屏障信息。 |
 | int32_t index | 屏障索引值。 |
 | int32_t referencedIndex | 依赖的组件Id索引值。 |
 
@@ -983,7 +983,7 @@ const char* OH_ArkUI_BarrierOption_GetReferencedId(ArkUI_BarrierOption* barrierS
 
 | 类型 | 说明 |
 | -- | -- |
-| const char* | 屏障的依赖的组件。 |
+| const char\* | 屏障的依赖的组件。 |
 
 ### OH_ArkUI_BarrierOption_GetReferencedIdSize()
 
@@ -1005,7 +1005,7 @@ int32_t OH_ArkUI_BarrierOption_GetReferencedIdSize(ArkUI_BarrierOption* barrierS
 
 | 参数项 | 描述 |
 | -- | -- |
-| ArkUI_BarrierOption* barrierStyle | 屏障信息。 |
+| ArkUI_BarrierOption\* barrierStyle | 屏障信息。 |
 | int32_t index | 屏障索引值。 |
 
 **返回值：**
@@ -1034,7 +1034,7 @@ ArkUI_AlignmentRuleOption* OH_ArkUI_AlignmentRuleOption_Create()
 
 | 类型 | 说明 |
 | -- | -- |
-| ArkUI_AlignmentRuleOption* | 对齐规则信息。 |
+| ArkUI_AlignmentRuleOption\* | 对齐规则信息。 |
 
 ### OH_ArkUI_AlignmentRuleOption_Dispose()
 
@@ -1056,7 +1056,7 @@ void OH_ArkUI_AlignmentRuleOption_Dispose(ArkUI_AlignmentRuleOption* option)
 
 | 参数项 | 描述 |
 | -- | -- |
-| ArkUI_AlignmentRuleOption* option | 相对容器中子组件的对齐规则信息。 |
+| ArkUI_AlignmentRuleOption\* option | 相对容器中子组件的对齐规则信息。 |
 
 ### OH_ArkUI_AlignmentRuleOption_SetStart()
 
@@ -1078,8 +1078,8 @@ void OH_ArkUI_AlignmentRuleOption_SetStart(ArkUI_AlignmentRuleOption* option, co
 
 | 参数项 | 描述 |
 | -- | -- |
-| ArkUI_AlignmentRuleOption* option | 相对容器中子组件的对齐规则信息。 |
-| const char* id | 左对齐锚点的组件的id值。 |
+| ArkUI_AlignmentRuleOption\* option | 相对容器中子组件的对齐规则信息。 |
+| const char\* id | 左对齐锚点的组件的id值。 |
 | [ArkUI_HorizontalAlignment](capi-layout-h.md#arkui_horizontalalignment) alignment | 相对于锚点组件的对齐方式。 |
 
 ### OH_ArkUI_AlignmentRuleOption_SetEnd()
@@ -1102,8 +1102,8 @@ void OH_ArkUI_AlignmentRuleOption_SetEnd(ArkUI_AlignmentRuleOption* option, cons
 
 | 参数项 | 描述 |
 | -- | -- |
-| ArkUI_AlignmentRuleOption* option | 相对容器中子组件的对齐规则信息。 |
-| const char* id | 右对齐锚点的组件的id值。 |
+| ArkUI_AlignmentRuleOption\* option | 相对容器中子组件的对齐规则信息。 |
+| const char\* id | 右对齐锚点的组件的id值。 |
 | [ArkUI_HorizontalAlignment](capi-layout-h.md#arkui_horizontalalignment) alignment | 相对于锚点组件的对齐方式。 |
 
 ### OH_ArkUI_AlignmentRuleOption_SetCenterHorizontal()
@@ -1126,8 +1126,8 @@ void OH_ArkUI_AlignmentRuleOption_SetCenterHorizontal(ArkUI_AlignmentRuleOption*
 
 | 参数项 | 描述 |
 | -- | -- |
-| ArkUI_AlignmentRuleOption* option | 相对容器中子组件的对齐规则信息。 |
-| const char* id | 横向居中锚点的组件的id值。 |
+| ArkUI_AlignmentRuleOption\* option | 相对容器中子组件的对齐规则信息。 |
+| const char\* id | 横向居中锚点的组件的id值。 |
 | [ArkUI_HorizontalAlignment](capi-layout-h.md#arkui_horizontalalignment) alignment | 相对于锚点组件的对齐方式。 |
 
 ### OH_ArkUI_AlignmentRuleOption_SetTop()
@@ -1150,8 +1150,8 @@ void OH_ArkUI_AlignmentRuleOption_SetTop(ArkUI_AlignmentRuleOption* option, cons
 
 | 参数项 | 描述 |
 | -- | -- |
-| ArkUI_AlignmentRuleOption* option | 相对容器中子组件的对齐规则信息。 |
-| const char* id | 顶部对齐锚点的组件的id值。 |
+| ArkUI_AlignmentRuleOption\* option | 相对容器中子组件的对齐规则信息。 |
+| const char\* id | 顶部对齐锚点的组件的id值。 |
 | [ArkUI_VerticalAlignment](capi-layout-h.md#arkui_verticalalignment) alignment | 相对于锚点组件的对齐方式。 |
 
 ### OH_ArkUI_AlignmentRuleOption_SetBottom()
@@ -1174,8 +1174,8 @@ void OH_ArkUI_AlignmentRuleOption_SetBottom(ArkUI_AlignmentRuleOption* option, c
 
 | 参数项 | 描述 |
 | -- | -- |
-| ArkUI_AlignmentRuleOption* option | 相对容器中子组件的对齐规则信息。 |
-| const char* id | 底部对齐锚点的组件的id值。 |
+| ArkUI_AlignmentRuleOption\* option | 相对容器中子组件的对齐规则信息。 |
+| const char\* id | 底部对齐锚点的组件的id值。 |
 | [ArkUI_VerticalAlignment](capi-layout-h.md#arkui_verticalalignment) alignment | 相对于锚点组件的对齐方式。 |
 
 ### OH_ArkUI_AlignmentRuleOption_SetCenterVertical()
@@ -1198,8 +1198,8 @@ void OH_ArkUI_AlignmentRuleOption_SetCenterVertical(ArkUI_AlignmentRuleOption* o
 
 | 参数项 | 描述 |
 | -- | -- |
-| ArkUI_AlignmentRuleOption* option | 相对容器中子组件的对齐规则信息。 |
-| const char* id | 纵向居中锚点的组件的id值。 |
+| ArkUI_AlignmentRuleOption\* option | 相对容器中子组件的对齐规则信息。 |
+| const char\* id | 纵向居中锚点的组件的id值。 |
 | [ArkUI_VerticalAlignment](capi-layout-h.md#arkui_verticalalignment) alignment | 相对于锚点组件的对齐方式。 |
 
 ### OH_ArkUI_AlignmentRuleOption_SetBiasHorizontal()
@@ -1222,7 +1222,7 @@ void OH_ArkUI_AlignmentRuleOption_SetBiasHorizontal(ArkUI_AlignmentRuleOption* o
 
 | 参数项 | 描述 |
 | -- | -- |
-| ArkUI_AlignmentRuleOption* option | 相对容器中子组件的对齐规则信息。 |
+| ArkUI_AlignmentRuleOption\* option | 相对容器中子组件的对齐规则信息。 |
 | float horizontal | 水平方向上的bias值。 |
 
 ### OH_ArkUI_AlignmentRuleOption_SetBiasVertical()
@@ -1245,7 +1245,7 @@ void OH_ArkUI_AlignmentRuleOption_SetBiasVertical(ArkUI_AlignmentRuleOption* opt
 
 | 参数项 | 描述 |
 | -- | -- |
-| ArkUI_AlignmentRuleOption* option | 相对容器中子组件的对齐规则信息。 |
+| ArkUI_AlignmentRuleOption\* option | 相对容器中子组件的对齐规则信息。 |
 | float vertical | 垂直方向上的bias值。 |
 
 ### OH_ArkUI_AlignmentRuleOption_GetStartId()
@@ -1268,13 +1268,13 @@ const char* OH_ArkUI_AlignmentRuleOption_GetStartId(ArkUI_AlignmentRuleOption* o
 
 | 参数项 | 描述 |
 | -- | -- |
-| ArkUI_AlignmentRuleOption* option | 相对容器中子组件的对齐规则信息。 |
+| ArkUI_AlignmentRuleOption\* option | 相对容器中子组件的对齐规则信息。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| const char* | 锚点的组件的id值。 |
+| const char\* | 锚点的组件的id值。 |
 
 ### OH_ArkUI_AlignmentRuleOption_GetStartAlignment()
 
@@ -1296,7 +1296,7 @@ ArkUI_HorizontalAlignment OH_ArkUI_AlignmentRuleOption_GetStartAlignment(ArkUI_A
 
 | 参数项 | 描述 |
 | -- | -- |
-| ArkUI_AlignmentRuleOption* option | 相对容器中子组件的对齐规则信息。 |
+| ArkUI_AlignmentRuleOption\* option | 相对容器中子组件的对齐规则信息。 |
 
 **返回值：**
 
@@ -1324,13 +1324,13 @@ const char* OH_ArkUI_AlignmentRuleOption_GetEndId(ArkUI_AlignmentRuleOption* opt
 
 | 参数项 | 描述 |
 | -- | -- |
-| ArkUI_AlignmentRuleOption* option | 相对容器中子组件的对齐规则信息。 |
+| ArkUI_AlignmentRuleOption\* option | 相对容器中子组件的对齐规则信息。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| const char* | 右对齐参数id。 |
+| const char\* | 右对齐参数id。 |
 
 ### OH_ArkUI_AlignmentRuleOption_GetEndAlignment()
 
@@ -1352,7 +1352,7 @@ ArkUI_HorizontalAlignment OH_ArkUI_AlignmentRuleOption_GetEndAlignment(ArkUI_Ali
 
 | 参数项 | 描述 |
 | -- | -- |
-| ArkUI_AlignmentRuleOption* option | 相对容器中子组件的对齐规则信息。 |
+| ArkUI_AlignmentRuleOption\* option | 相对容器中子组件的对齐规则信息。 |
 
 **返回值：**
 
@@ -1380,13 +1380,13 @@ const char* OH_ArkUI_AlignmentRuleOption_GetCenterIdHorizontal(ArkUI_AlignmentRu
 
 | 参数项 | 描述 |
 | -- | -- |
-| ArkUI_AlignmentRuleOption* option | 相对容器中子组件的对齐规则信息。 |
+| ArkUI_AlignmentRuleOption\* option | 相对容器中子组件的对齐规则信息。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| const char* | 横向居中对齐方式的参数的id。 |
+| const char\* | 横向居中对齐方式的参数的id。 |
 
 ### OH_ArkUI_AlignmentRuleOption_GetCenterAlignmentHorizontal()
 
@@ -1408,7 +1408,7 @@ ArkUI_HorizontalAlignment OH_ArkUI_AlignmentRuleOption_GetCenterAlignmentHorizon
 
 | 参数项 | 描述 |
 | -- | -- |
-| ArkUI_AlignmentRuleOption* option | 相对容器中子组件的对齐规则信息。 |
+| ArkUI_AlignmentRuleOption\* option | 相对容器中子组件的对齐规则信息。 |
 
 **返回值：**
 
@@ -1436,13 +1436,13 @@ const char* OH_ArkUI_AlignmentRuleOption_GetTopId(ArkUI_AlignmentRuleOption* opt
 
 | 参数项 | 描述 |
 | -- | -- |
-| ArkUI_AlignmentRuleOption* option | 相对容器中子组件的对齐规则信息。 |
+| ArkUI_AlignmentRuleOption\* option | 相对容器中子组件的对齐规则信息。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| const char* | 顶部对齐的参数id。 |
+| const char\* | 顶部对齐的参数id。 |
 
 ### OH_ArkUI_AlignmentRuleOption_GetTopAlignment()
 
@@ -1464,7 +1464,7 @@ ArkUI_VerticalAlignment OH_ArkUI_AlignmentRuleOption_GetTopAlignment(ArkUI_Align
 
 | 参数项 | 描述 |
 | -- | -- |
-| ArkUI_AlignmentRuleOption* option | 相对容器中子组件的对齐规则信息。 |
+| ArkUI_AlignmentRuleOption\* option | 相对容器中子组件的对齐规则信息。 |
 
 **返回值：**
 
@@ -1492,13 +1492,13 @@ const char* OH_ArkUI_AlignmentRuleOption_GetBottomId(ArkUI_AlignmentRuleOption* 
 
 | 参数项 | 描述 |
 | -- | -- |
-| ArkUI_AlignmentRuleOption* option | 相对容器中子组件的对齐规则信息。 |
+| ArkUI_AlignmentRuleOption\* option | 相对容器中子组件的对齐规则信息。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| const char* | 底部对齐的参数的id。 |
+| const char\* | 底部对齐的参数的id。 |
 
 ### OH_ArkUI_AlignmentRuleOption_GetBottomAlignment()
 
@@ -1520,7 +1520,7 @@ ArkUI_VerticalAlignment OH_ArkUI_AlignmentRuleOption_GetBottomAlignment(ArkUI_Al
 
 | 参数项 | 描述 |
 | -- | -- |
-| ArkUI_AlignmentRuleOption* option | 相对容器中子组件的对齐规则信息。 |
+| ArkUI_AlignmentRuleOption\* option | 相对容器中子组件的对齐规则信息。 |
 
 **返回值：**
 
@@ -1548,13 +1548,13 @@ const char* OH_ArkUI_AlignmentRuleOption_GetCenterIdVertical(ArkUI_AlignmentRule
 
 | 参数项 | 描述 |
 | -- | -- |
-| ArkUI_AlignmentRuleOption* option | 相对容器中子组件的对齐规则信息。 |
+| ArkUI_AlignmentRuleOption\* option | 相对容器中子组件的对齐规则信息。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| const char* | 纵向居中对齐方式的参数的id。 |
+| const char\* | 纵向居中对齐方式的参数的id。 |
 
 ### OH_ArkUI_AlignmentRuleOption_GetCenterAlignmentVertical()
 
@@ -1576,7 +1576,7 @@ ArkUI_VerticalAlignment OH_ArkUI_AlignmentRuleOption_GetCenterAlignmentVertical(
 
 | 参数项 | 描述 |
 | -- | -- |
-| ArkUI_AlignmentRuleOption* option | 相对容器中子组件的对齐规则信息。 |
+| ArkUI_AlignmentRuleOption\* option | 相对容器中子组件的对齐规则信息。 |
 
 **返回值：**
 
@@ -1604,7 +1604,7 @@ float OH_ArkUI_AlignmentRuleOption_GetBiasHorizontal(ArkUI_AlignmentRuleOption* 
 
 | 参数项 | 描述 |
 | -- | -- |
-| ArkUI_AlignmentRuleOption* option | 相对容器中子组件的对齐规则信息。 |
+| ArkUI_AlignmentRuleOption\* option | 相对容器中子组件的对齐规则信息。 |
 
 **返回值：**
 
@@ -1632,7 +1632,7 @@ float OH_ArkUI_AlignmentRuleOption_GetBiasVertical(ArkUI_AlignmentRuleOption* op
 
 | 参数项 | 描述 |
 | -- | -- |
-| ArkUI_AlignmentRuleOption* option | 相对容器中子组件的对齐规则信息。 |
+| ArkUI_AlignmentRuleOption\* option | 相对容器中子组件的对齐规则信息。 |
 
 **返回值：**
 
@@ -1660,7 +1660,7 @@ ArkUI_PositionEdges* OH_ArkUI_PositionEdges_Create()
 
 | 类型 | 说明 |
 | -- | -- |
-| [ArkUI_PositionEdges*](capi-arkui-nativemodule-arkui-positionedges.md) | 指向PositionEdges对象的指针。 |
+| [ArkUI_PositionEdges\*](capi-arkui-nativemodule-arkui-positionedges.md) | 指向PositionEdges对象的指针。 |
 
 ### OH_ArkUI_PositionEdges_Copy()
 
@@ -1682,13 +1682,13 @@ ArkUI_PositionEdges* OH_ArkUI_PositionEdges_Copy(const ArkUI_PositionEdges* edge
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const ArkUI_PositionEdges](capi-arkui-nativemodule-arkui-positionedges.md)* edges | 指向PositionEdges对象的指针。 |
+| [const ArkUI_PositionEdges](capi-arkui-nativemodule-arkui-positionedges.md)\* edges | 指向PositionEdges对象的指针。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| [ArkUI_PositionEdges*](capi-arkui-nativemodule-arkui-positionedges.md) | 指向新PositionEdges对象的指针。 |
+| [ArkUI_PositionEdges\*](capi-arkui-nativemodule-arkui-positionedges.md) | 指向新PositionEdges对象的指针。 |
 
 ### OH_ArkUI_PositionEdges_Dispose()
 
@@ -1710,7 +1710,7 @@ void OH_ArkUI_PositionEdges_Dispose(ArkUI_PositionEdges* edges)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_PositionEdges](capi-arkui-nativemodule-arkui-positionedges.md)* edges | 指向PositionEdges对象的指针。 |
+| [ArkUI_PositionEdges](capi-arkui-nativemodule-arkui-positionedges.md)\* edges | 指向PositionEdges对象的指针。 |
 
 ### OH_ArkUI_PositionEdges_SetTop()
 
@@ -1732,7 +1732,7 @@ void OH_ArkUI_PositionEdges_SetTop(ArkUI_PositionEdges* edges, float value)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_PositionEdges](capi-arkui-nativemodule-arkui-positionedges.md)* edges | 指向PositionEdges对象的指针。 |
+| [ArkUI_PositionEdges](capi-arkui-nativemodule-arkui-positionedges.md)\* edges | 指向PositionEdges对象的指针。 |
 | float value | PositionEdges对应方向的值，单位vp。 |
 
 ### OH_ArkUI_PositionEdges_GetTop()
@@ -1755,8 +1755,8 @@ int32_t OH_ArkUI_PositionEdges_GetTop(ArkUI_PositionEdges* edges, float* value)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_PositionEdges](capi-arkui-nativemodule-arkui-positionedges.md)* edges | 指向PositionEdges对象的指针。 |
-| float* value | PositionEdges对应方向的值，单位vp。 |
+| [ArkUI_PositionEdges](capi-arkui-nativemodule-arkui-positionedges.md)\* edges | 指向PositionEdges对象的指针。 |
+| float\* value | PositionEdges对应方向的值，单位vp。 |
 
 **返回值：**
 
@@ -1784,7 +1784,7 @@ void OH_ArkUI_PositionEdges_SetLeft(ArkUI_PositionEdges* edges, float value)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_PositionEdges](capi-arkui-nativemodule-arkui-positionedges.md)* edges | 指向PositionEdges对象的指针。 |
+| [ArkUI_PositionEdges](capi-arkui-nativemodule-arkui-positionedges.md)\* edges | 指向PositionEdges对象的指针。 |
 | float value | PositionEdges对应方向的值，单位vp。 |
 
 ### OH_ArkUI_PositionEdges_GetLeft()
@@ -1807,8 +1807,8 @@ int32_t OH_ArkUI_PositionEdges_GetLeft(ArkUI_PositionEdges* edges, float* value)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_PositionEdges](capi-arkui-nativemodule-arkui-positionedges.md)* edges | 指向PositionEdges对象的指针。 |
-| float* value | PositionEdges对应方向的值，单位vp。 |
+| [ArkUI_PositionEdges](capi-arkui-nativemodule-arkui-positionedges.md)\* edges | 指向PositionEdges对象的指针。 |
+| float\* value | PositionEdges对应方向的值，单位vp。 |
 
 **返回值：**
 
@@ -1836,7 +1836,7 @@ void OH_ArkUI_PositionEdges_SetBottom(ArkUI_PositionEdges* edges, float value)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_PositionEdges](capi-arkui-nativemodule-arkui-positionedges.md)* edges | 指向PositionEdges对象的指针。 |
+| [ArkUI_PositionEdges](capi-arkui-nativemodule-arkui-positionedges.md)\* edges | 指向PositionEdges对象的指针。 |
 | float value | PositionEdges对应方向的值，单位vp。 |
 
 ### OH_ArkUI_PositionEdges_GetBottom()
@@ -1859,8 +1859,8 @@ int32_t OH_ArkUI_PositionEdges_GetBottom(ArkUI_PositionEdges* edges, float* valu
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_PositionEdges](capi-arkui-nativemodule-arkui-positionedges.md)* edges | 指向PositionEdges对象的指针。 |
-| float* value | PositionEdges对应方向的值，单位vp。 |
+| [ArkUI_PositionEdges](capi-arkui-nativemodule-arkui-positionedges.md)\* edges | 指向PositionEdges对象的指针。 |
+| float\* value | PositionEdges对应方向的值，单位vp。 |
 
 **返回值：**
 
@@ -1888,7 +1888,7 @@ void OH_ArkUI_PositionEdges_SetRight(ArkUI_PositionEdges* edges, float value)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_PositionEdges](capi-arkui-nativemodule-arkui-positionedges.md)* edges | 指向PositionEdges对象的指针。 |
+| [ArkUI_PositionEdges](capi-arkui-nativemodule-arkui-positionedges.md)\* edges | 指向PositionEdges对象的指针。 |
 | float value | PositionEdges对应方向的值，单位vp。 |
 
 ### OH_ArkUI_PositionEdges_GetRight()
@@ -1911,8 +1911,8 @@ int32_t OH_ArkUI_PositionEdges_GetRight(ArkUI_PositionEdges* edges, float* value
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_PositionEdges](capi-arkui-nativemodule-arkui-positionedges.md)* edges | 指向PositionEdges对象的指针。 |
-| float* value | PositionEdges对应方向的值，单位vp。 |
+| [ArkUI_PositionEdges](capi-arkui-nativemodule-arkui-positionedges.md)\* edges | 指向PositionEdges对象的指针。 |
+| float\* value | PositionEdges对应方向的值，单位vp。 |
 
 **返回值：**
 
@@ -1940,7 +1940,7 @@ ArkUI_PixelRoundPolicy* OH_ArkUI_PixelRoundPolicy_Create()
 
 | 类型 | 说明 |
 | -- | -- |
-| [ArkUI_PixelRoundPolicy*](capi-arkui-nativemodule-arkui-pixelroundpolicy.md) | 指向PixelRoundPolicy对象的指针。 |
+| [ArkUI_PixelRoundPolicy\*](capi-arkui-nativemodule-arkui-pixelroundpolicy.md) | 指向PixelRoundPolicy对象的指针。 |
 
 ### OH_ArkUI_PixelRoundPolicy_Dispose()
 
@@ -1962,7 +1962,7 @@ void OH_ArkUI_PixelRoundPolicy_Dispose(ArkUI_PixelRoundPolicy* policy)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_PixelRoundPolicy](capi-arkui-nativemodule-arkui-pixelroundpolicy.md)* policy | 指向要释放的PixelRoundPolicy对象的指针。 |
+| [ArkUI_PixelRoundPolicy](capi-arkui-nativemodule-arkui-pixelroundpolicy.md)\* policy | 指向要释放的PixelRoundPolicy对象的指针。 |
 
 ### OH_ArkUI_PixelRoundPolicy_SetTop()
 
@@ -1984,7 +1984,7 @@ void OH_ArkUI_PixelRoundPolicy_SetTop(ArkUI_PixelRoundPolicy* policy, ArkUI_Pixe
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_PixelRoundPolicy](capi-arkui-nativemodule-arkui-pixelroundpolicy.md)* policy | 指向PixelRoundPolicy对象的指针。 |
+| [ArkUI_PixelRoundPolicy](capi-arkui-nativemodule-arkui-pixelroundpolicy.md)\* policy | 指向PixelRoundPolicy对象的指针。 |
 | [ArkUI_PixelRoundCalcPolicy](capi-layout-h.md#arkui_pixelroundcalcpolicy) value | PixelRoundPolicy对应方向的取整策略。 |
 
 ### OH_ArkUI_PixelRoundPolicy_GetTop()
@@ -2007,8 +2007,8 @@ int32_t OH_ArkUI_PixelRoundPolicy_GetTop(ArkUI_PixelRoundPolicy* policy, ArkUI_P
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_PixelRoundPolicy](capi-arkui-nativemodule-arkui-pixelroundpolicy.md)* policy | 指向PixelRoundPolicy对象的指针。 |
-| [ArkUI_PixelRoundCalcPolicy](capi-layout-h.md#arkui_pixelroundcalcpolicy)* value | PixelRoundPolicy对应方向的取整策略。 |
+| [ArkUI_PixelRoundPolicy](capi-arkui-nativemodule-arkui-pixelroundpolicy.md)\* policy | 指向PixelRoundPolicy对象的指针。 |
+| [ArkUI_PixelRoundCalcPolicy](capi-layout-h.md#arkui_pixelroundcalcpolicy)\* value | PixelRoundPolicy对应方向的取整策略。 |
 
 **返回值：**
 
@@ -2036,7 +2036,7 @@ void OH_ArkUI_PixelRoundPolicy_SetStart(ArkUI_PixelRoundPolicy* policy, ArkUI_Pi
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_PixelRoundPolicy](capi-arkui-nativemodule-arkui-pixelroundpolicy.md)* policy | 指向PixelRoundPolicy对象的指针。 |
+| [ArkUI_PixelRoundPolicy](capi-arkui-nativemodule-arkui-pixelroundpolicy.md)\* policy | 指向PixelRoundPolicy对象的指针。 |
 | [ArkUI_PixelRoundCalcPolicy](capi-layout-h.md#arkui_pixelroundcalcpolicy) value | PixelRoundPolicy对应方向的取整策略。 |
 
 ### OH_ArkUI_PixelRoundPolicy_GetStart()
@@ -2059,8 +2059,8 @@ int32_t OH_ArkUI_PixelRoundPolicy_GetStart(ArkUI_PixelRoundPolicy* policy, ArkUI
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_PixelRoundPolicy](capi-arkui-nativemodule-arkui-pixelroundpolicy.md)* policy | 指向PixelRoundPolicy对象的指针。 |
-| [ArkUI_PixelRoundCalcPolicy](capi-layout-h.md#arkui_pixelroundcalcpolicy)* value | PixelRoundPolicy对应方向的取整策略。 |
+| [ArkUI_PixelRoundPolicy](capi-arkui-nativemodule-arkui-pixelroundpolicy.md)\* policy | 指向PixelRoundPolicy对象的指针。 |
+| [ArkUI_PixelRoundCalcPolicy](capi-layout-h.md#arkui_pixelroundcalcpolicy)\* value | PixelRoundPolicy对应方向的取整策略。 |
 
 **返回值：**
 
@@ -2088,7 +2088,7 @@ void OH_ArkUI_PixelRoundPolicy_SetBottom(ArkUI_PixelRoundPolicy* policy, ArkUI_P
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_PixelRoundPolicy](capi-arkui-nativemodule-arkui-pixelroundpolicy.md)* policy | 指向PixelRoundPolicy对象的指针。 |
+| [ArkUI_PixelRoundPolicy](capi-arkui-nativemodule-arkui-pixelroundpolicy.md)\* policy | 指向PixelRoundPolicy对象的指针。 |
 | [ArkUI_PixelRoundCalcPolicy](capi-layout-h.md#arkui_pixelroundcalcpolicy) value | PixelRoundPolicy对应方向的取整策略。 |
 
 ### OH_ArkUI_PixelRoundPolicy_GetBottom()
@@ -2111,8 +2111,8 @@ int32_t OH_ArkUI_PixelRoundPolicy_GetBottom(ArkUI_PixelRoundPolicy* policy, ArkU
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_PixelRoundPolicy](capi-arkui-nativemodule-arkui-pixelroundpolicy.md)* policy | 指向PixelRoundPolicy对象的指针。 |
-| [ArkUI_PixelRoundCalcPolicy](capi-layout-h.md#arkui_pixelroundcalcpolicy)* value | PixelRoundPolicy对应方向的取整策略。 |
+| [ArkUI_PixelRoundPolicy](capi-arkui-nativemodule-arkui-pixelroundpolicy.md)\* policy | 指向PixelRoundPolicy对象的指针。 |
+| [ArkUI_PixelRoundCalcPolicy](capi-layout-h.md#arkui_pixelroundcalcpolicy)\* value | PixelRoundPolicy对应方向的取整策略。 |
 
 **返回值：**
 
@@ -2140,7 +2140,7 @@ void OH_ArkUI_PixelRoundPolicy_SetEnd(ArkUI_PixelRoundPolicy* policy, ArkUI_Pixe
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_PixelRoundPolicy](capi-arkui-nativemodule-arkui-pixelroundpolicy.md)* policy | 指向PixelRoundPolicy对象的指针。 |
+| [ArkUI_PixelRoundPolicy](capi-arkui-nativemodule-arkui-pixelroundpolicy.md)\* policy | 指向PixelRoundPolicy对象的指针。 |
 | [ArkUI_PixelRoundCalcPolicy](capi-layout-h.md#arkui_pixelroundcalcpolicy) value | PixelRoundPolicy对应方向的取整策略。 |
 
 ### OH_ArkUI_PixelRoundPolicy_GetEnd()
@@ -2163,8 +2163,8 @@ int32_t OH_ArkUI_PixelRoundPolicy_GetEnd(ArkUI_PixelRoundPolicy* policy, ArkUI_P
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_PixelRoundPolicy](capi-arkui-nativemodule-arkui-pixelroundpolicy.md)* policy | 指向PixelRoundPolicy对象的指针。 |
-| [ArkUI_PixelRoundCalcPolicy](capi-layout-h.md#arkui_pixelroundcalcpolicy)* value | PixelRoundPolicy对应方向的取整策略。 |
+| [ArkUI_PixelRoundPolicy](capi-arkui-nativemodule-arkui-pixelroundpolicy.md)\* policy | 指向PixelRoundPolicy对象的指针。 |
+| [ArkUI_PixelRoundCalcPolicy](capi-layout-h.md#arkui_pixelroundcalcpolicy)\* value | PixelRoundPolicy对应方向的取整策略。 |
 
 **返回值：**
 

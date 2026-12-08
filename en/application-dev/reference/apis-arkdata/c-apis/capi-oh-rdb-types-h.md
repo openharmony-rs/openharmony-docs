@@ -30,12 +30,12 @@ Provides type define related to the data value.
 
 | Name | Description |
 | -- | -- |
-| [OH_RDB_ReturningContext *OH_RDB_CreateReturningContext(void)](#oh_rdb_createreturningcontext) | Creates an OH_RDB_ReturningContext instance object. |
-| [void OH_RDB_DestroyReturningContext(OH_RDB_ReturningContext *context)](#oh_rdb_destroyreturningcontext) | Destroys an OH_RDB_ReturningContext instance object. |
-| [int OH_RDB_SetReturningFields(OH_RDB_ReturningContext *context, const char *const fields[], int32_t len)](#oh_rdb_setreturningfields) | Set the returning fields. |
-| [int OH_RDB_SetMaxReturningCount(OH_RDB_ReturningContext *context, int32_t count)](#oh_rdb_setmaxreturningcount) | Set the maximum returning value. |
-| [OH_Cursor *OH_RDB_GetReturningValues(OH_RDB_ReturningContext *context)](#oh_rdb_getreturningvalues) | Get the cursor of data changes, includes 1024 by default. |
-| [int64_t OH_RDB_GetChangedCount(OH_RDB_ReturningContext *context)](#oh_rdb_getchangedcount) | Get the number of rows affected by this operation. |
+| [OH_RDB_ReturningContext \*OH_RDB_CreateReturningContext(void)](#oh_rdb_createreturningcontext) | Creates an OH_RDB_ReturningContext instance object. |
+| [void OH_RDB_DestroyReturningContext(OH_RDB_ReturningContext \*context)](#oh_rdb_destroyreturningcontext) | Destroys an OH_RDB_ReturningContext instance object. |
+| [int OH_RDB_SetReturningFields(OH_RDB_ReturningContext \*context, const char \*const fields[], int32_t len)](#oh_rdb_setreturningfields) | Set the returning fields. |
+| [int OH_RDB_SetMaxReturningCount(OH_RDB_ReturningContext \*context, int32_t count)](#oh_rdb_setmaxreturningcount) | Set the maximum returning value. |
+| [OH_Cursor \*OH_RDB_GetReturningValues(OH_RDB_ReturningContext \*context)](#oh_rdb_getreturningvalues) | Get the cursor of data changes, includes 1024 by default. |
+| [int64_t OH_RDB_GetChangedCount(OH_RDB_ReturningContext \*context)](#oh_rdb_getchangedcount) | Get the number of rows affected by this operation. |
 
 ## Enum type description
 
@@ -87,7 +87,7 @@ Creates an OH_RDB_ReturningContext instance object.
 
 | Type | Description |
 | -- | -- |
-| [OH_RDB_ReturningContext *](capi-rdb-oh-rdb-returningcontext.md) | Returns a pointer to OH_RDB_ReturningContext instance when the execution is successful. Otherwise, nullptr is returned. The memory must be released through the OH_RDB_DestroyReturningContext interface after the use is complete. |
+| [OH_RDB_ReturningContext \*](capi-rdb-oh-rdb-returningcontext.md) | Returns a pointer to OH_RDB_ReturningContext instance when the execution is successful. Otherwise, nullptr is returned. The memory must be released through the OH_RDB_DestroyReturningContext interface after the use is complete. |
 
 **Reference**:
 
@@ -114,7 +114,7 @@ Destroys an OH_RDB_ReturningContext instance object.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_RDB_ReturningContext](capi-rdb-oh-rdb-returningcontext.md) *context | Represents a pointer to [OH_RDB_ReturningContext](capi-rdb-oh-rdb-returningcontext.md) instance. |
+| [OH_RDB_ReturningContext](capi-rdb-oh-rdb-returningcontext.md) \*context | Represents a pointer to [OH_RDB_ReturningContext](capi-rdb-oh-rdb-returningcontext.md) instance. |
 
 ### OH_RDB_SetReturningFields()
 
@@ -136,8 +136,8 @@ Set the returning fields.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_RDB_ReturningContext](capi-rdb-oh-rdb-returningcontext.md) *context | Represents a pointer to [OH_RDB_ReturningContext](capi-rdb-oh-rdb-returningcontext.md) instance. |
-| const char *const fields[] | Indicates the columnNames to returning. |
+| [OH_RDB_ReturningContext](capi-rdb-oh-rdb-returningcontext.md) \*context | Represents a pointer to [OH_RDB_ReturningContext](capi-rdb-oh-rdb-returningcontext.md) instance. |
+| const char \*const fields[] | Indicates the columnNames to returning. |
 | int32_t len | Indicates the length of fields. |
 
 **Returns**:
@@ -166,7 +166,7 @@ Set the maximum returning value.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_RDB_ReturningContext](capi-rdb-oh-rdb-returningcontext.md) *context | Represents a pointer to [OH_RDB_ReturningContext](capi-rdb-oh-rdb-returningcontext.md) instance. |
+| [OH_RDB_ReturningContext](capi-rdb-oh-rdb-returningcontext.md) \*context | Represents a pointer to [OH_RDB_ReturningContext](capi-rdb-oh-rdb-returningcontext.md) instance. |
 | int32_t count | Indicates the maximum entry of the returned result set. |
 
 **Returns**:
@@ -195,13 +195,13 @@ Get the cursor of data changes, includes 1024 by default.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_RDB_ReturningContext](capi-rdb-oh-rdb-returningcontext.md) *context | Represents a pointer to [OH_RDB_ReturningContext](capi-rdb-oh-rdb-returningcontext.md) instance. |
+| [OH_RDB_ReturningContext](capi-rdb-oh-rdb-returningcontext.md) \*context | Represents a pointer to [OH_RDB_ReturningContext](capi-rdb-oh-rdb-returningcontext.md) instance. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [OH_Cursor *](capi-rdb-oh-cursor.md) | a pointer to the instance of the [OH_Cursor](capi-rdb-oh-cursor.md) structure is returned. If Get Cursor failed, nullptr is returned. |
+| [OH_Cursor \*](capi-rdb-oh-cursor.md) | a pointer to the instance of the [OH_Cursor](capi-rdb-oh-cursor.md) structure is returned. If Get Cursor failed, nullptr is returned. |
 
 ### OH_RDB_GetChangedCount()
 
@@ -223,7 +223,7 @@ Get the number of rows affected by this operation.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_RDB_ReturningContext](capi-rdb-oh-rdb-returningcontext.md) *context | Represents a pointer to [OH_RDB_ReturningContext](capi-rdb-oh-rdb-returningcontext.md) instance. |
+| [OH_RDB_ReturningContext](capi-rdb-oh-rdb-returningcontext.md) \*context | Represents a pointer to [OH_RDB_ReturningContext](capi-rdb-oh-rdb-returningcontext.md) instance. |
 
 **Returns**:
 

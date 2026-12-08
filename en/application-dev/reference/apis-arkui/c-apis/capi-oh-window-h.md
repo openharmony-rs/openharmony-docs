@@ -21,43 +21,43 @@ The file declares the window management APIs. You can use the APIs to set and ob
 | [int32_t OH_WindowManager_SetWindowStatusBarEnabled(int32_t windowId, bool enabled, bool enableAnimation)](#oh_windowmanager_setwindowstatusbarenabled) | - | Sets whether to display the status bar in a window. |
 | [int32_t OH_WindowManager_SetWindowStatusBarColor(int32_t windowId, int32_t color)](#oh_windowmanager_setwindowstatusbarcolor) | - | Sets the color of the status bar in a window. |
 | [int32_t OH_WindowManager_SetWindowNavigationBarEnabled(int32_t windowId, bool enabled, bool enableAnimation)](#oh_windowmanager_setwindownavigationbarenabled) | - | Sets whether to display the navigation bar in a window. |
-| [int32_t OH_WindowManager_GetWindowAvoidArea(int32_t windowId, WindowManager_AvoidAreaType type, WindowManager_AvoidArea* avoidArea)](#oh_windowmanager_getwindowavoidarea) | - | Obtains the avoid area of a window. |
-| [int32_t OH_WindowManager_IsWindowShown(int32_t windowId, bool* isShow)](#oh_windowmanager_iswindowshown) | - | Checks whether a window is displayed. |
+| [int32_t OH_WindowManager_GetWindowAvoidArea(int32_t windowId, WindowManager_AvoidAreaType type, WindowManager_AvoidArea\* avoidArea)](#oh_windowmanager_getwindowavoidarea) | - | Obtains the avoid area of a window. |
+| [int32_t OH_WindowManager_IsWindowShown(int32_t windowId, bool\* isShow)](#oh_windowmanager_iswindowshown) | - | Checks whether a window is displayed. |
 | [int32_t OH_WindowManager_ShowWindow(int32_t windowId)](#oh_windowmanager_showwindow) | - | Shows a window. |
 | [int32_t OH_WindowManager_SetWindowTouchable(int32_t windowId, bool isTouchable)](#oh_windowmanager_setwindowtouchable) | - | Sets whether a window is touchable. |
 | [int32_t OH_WindowManager_SetWindowFocusable(int32_t windowId, bool isFocusable)](#oh_windowmanager_setwindowfocusable) | - | Sets whether a window is focusable. |
-| [int32_t OH_WindowManager_SetWindowBackgroundColor(int32_t windowId, const char* color)](#oh_windowmanager_setwindowbackgroundcolor) | - | Sets the background color of a window. |
+| [int32_t OH_WindowManager_SetWindowBackgroundColor(int32_t windowId, const char\* color)](#oh_windowmanager_setwindowbackgroundcolor) | - | Sets the background color of a window. |
 | [int32_t OH_WindowManager_SetWindowBrightness(int32_t windowId, float brightness)](#oh_windowmanager_setwindowbrightness) | - | Sets the window brightness for the main window. The window brightness takes effect only when the window is in the foreground and has focus. |
 | [int32_t OH_WindowManager_SetWindowKeepScreenOn(int32_t windowId, bool isKeepScreenOn)](#oh_windowmanager_setwindowkeepscreenon) | - | Sets whether to always keep the screen on for a window. |
 | [int32_t OH_WindowManager_SetWindowPrivacyMode(int32_t windowId, bool isPrivacy)](#oh_windowmanager_setwindowprivacymode) | - | Sets whether to enable privacy mode for a window. |
-| [int32_t OH_WindowManager_GetWindowProperties(int32_t windowId, WindowManager_WindowProperties* windowProperties)](#oh_windowmanager_getwindowproperties) | - | Obtains the properties of a window. |
-| [int32_t OH_WindowManager_Snapshot(int32_t windowId, OH_PixelmapNative* pixelMap)](#oh_windowmanager_snapshot) | - | Obtains the snapshot of a window. |
-| [int32_t OH_WindowManager_GetAllWindowLayoutInfoList(int64_t displayId, WindowManager_Rect** windowLayoutInfoList, size_t* windowLayoutInfoSize)](#oh_windowmanager_getallwindowlayoutinfolist) | - | Obtains the layout information array of all windows visible on a display. The layout information is arranged based on the current window stacking order, and the topmost window in the hierarchy is at index 0 of the array. |
-| [void OH_WindowManager_ReleaseAllWindowLayoutInfoList(WindowManager_Rect* windowLayoutInfoList)](#oh_windowmanager_releaseallwindowlayoutinfolist) | - | Releases the memory occupied by a window layout information array. |
-| [int32_t OH_WindowManager_InjectTouchEvent(int32_t windowId, Input_TouchEvent* touchEvent, int32_t windowX, int32_t windowY)](#oh_windowmanager_injecttouchevent) | - | Injects a multimodal touch event into the target window. This function is limited to injecting events into windows that belong to the same process. The injection does not affect window focus or stacking order, nor does it start window dragging. The event is forwarded directly to ArkUI. This function must be called after the target window has completed its UI loading. |
-| [int32_t OH_WindowManager_GetAllMainWindowInfo(WindowManager_MainWindowInfo** infoList, size_t* mainWindowInfoSize)](#oh_windowmanager_getallmainwindowinfo) | - | Obtains the information about all main windows. |
-| [void OH_WindowManager_ReleaseAllMainWindowInfo(WindowManager_MainWindowInfo* infoList)](#oh_windowmanager_releaseallmainwindowinfo) | - | Releases the memory used by the main window information list. |
-| [typedef void (\*OH_WindowManager_WindowSnapshotCallback)(const OH_PixelmapNative** snapshotPixelMapList, size_t snapshotListSize)](#oh_windowmanager_windowsnapshotcallback) | OH_WindowManager_WindowSnapshotCallback | Defines the callback used for receiving the main window screenshot list. |
-| [int32_t OH_WindowManager_GetMainWindowSnapshot(int32_t* windowIdList, size_t windowIdListSize, WindowManager_WindowSnapshotConfig config, OH_WindowManager_WindowSnapshotCallback callback)](#oh_windowmanager_getmainwindowsnapshot) | - | Obtains the screenshots of one or more main windows specified by **windowId**. |
-| [void OH_WindowManager_ReleaseMainWindowSnapshot(const OH_PixelmapNative* snapshotPixelMapList)](#oh_windowmanager_releasemainwindowsnapshot) | - | Releases the memory used by the main window screenshot list. |
+| [int32_t OH_WindowManager_GetWindowProperties(int32_t windowId, WindowManager_WindowProperties\* windowProperties)](#oh_windowmanager_getwindowproperties) | - | Obtains the properties of a window. |
+| [int32_t OH_WindowManager_Snapshot(int32_t windowId, OH_PixelmapNative\* pixelMap)](#oh_windowmanager_snapshot) | - | Obtains the snapshot of a window. |
+| [int32_t OH_WindowManager_GetAllWindowLayoutInfoList(int64_t displayId, WindowManager_Rect\*\* windowLayoutInfoList, size_t\* windowLayoutInfoSize)](#oh_windowmanager_getallwindowlayoutinfolist) | - | Obtains the layout information array of all windows visible on a display. The layout information is arranged based on the current window stacking order, and the topmost window in the hierarchy is at index 0 of the array. |
+| [void OH_WindowManager_ReleaseAllWindowLayoutInfoList(WindowManager_Rect\* windowLayoutInfoList)](#oh_windowmanager_releaseallwindowlayoutinfolist) | - | Releases the memory occupied by a window layout information array. |
+| [int32_t OH_WindowManager_InjectTouchEvent(int32_t windowId, Input_TouchEvent\* touchEvent, int32_t windowX, int32_t windowY)](#oh_windowmanager_injecttouchevent) | - | Injects a multimodal touch event into the target window. This function is limited to injecting events into windows that belong to the same process. The injection does not affect window focus or stacking order, nor does it start window dragging. The event is forwarded directly to ArkUI. This function must be called after the target window has completed its UI loading. |
+| [int32_t OH_WindowManager_GetAllMainWindowInfo(WindowManager_MainWindowInfo\*\* infoList, size_t\* mainWindowInfoSize)](#oh_windowmanager_getallmainwindowinfo) | - | Obtains the information about all main windows. |
+| [void OH_WindowManager_ReleaseAllMainWindowInfo(WindowManager_MainWindowInfo\* infoList)](#oh_windowmanager_releaseallmainwindowinfo) | - | Releases the memory used by the main window information list. |
+| [typedef void (\*OH_WindowManager_WindowSnapshotCallback)(const OH_PixelmapNative\*\* snapshotPixelMapList, size_t snapshotListSize)](#oh_windowmanager_windowsnapshotcallback) | OH_WindowManager_WindowSnapshotCallback | Defines the callback used for receiving the main window screenshot list. |
+| [int32_t OH_WindowManager_GetMainWindowSnapshot(int32_t\* windowIdList, size_t windowIdListSize, WindowManager_WindowSnapshotConfig config, OH_WindowManager_WindowSnapshotCallback callback)](#oh_windowmanager_getmainwindowsnapshot) | - | Obtains the screenshots of one or more main windows specified by **windowId**. |
+| [void OH_WindowManager_ReleaseMainWindowSnapshot(const OH_PixelmapNative\* snapshotPixelMapList)](#oh_windowmanager_releasemainwindowsnapshot) | - | Releases the memory used by the main window screenshot list. |
 | [int32_t OH_WindowManager_LockCursor(int32_t windowId, bool isCursorFollowMovement)](#oh_windowmanager_lockcursor) | - | Locks the mouse cursor within the specified window area and controls whether the cursor follows mouse movements. It is only supported by the window that currently has focus, and the lock is automatically released when the window loses focus. |
 | [int32_t OH_WindowManager_UnlockCursor(int32_t windowId)](#oh_windowmanager_unlockcursor) | - | Clears the mouse cursor mode previously set for the window. |
-| [int32_t OH_WindowManager_FrameMetrics_IsFirstDrawFrame(const OH_WindowManager_FrameMetrics* metrics, bool* isFirstDrawFrame)](#oh_windowmanager_framemetrics_isfirstdrawframe) | - | Check whether the current frame is the first frame. |
-| [int32_t OH_WindowManager_FrameMetrics_GetInputHandlingDuration(const OH_WindowManager_FrameMetrics* metrics, uint64_t* duration)](#oh_windowmanager_framemetrics_getinputhandlingduration) | - | Get the time taken to process external input events in one frame. |
-| [int32_t OH_WindowManager_FrameMetrics_GetLayoutMeasureDuration(const OH_WindowManager_FrameMetrics* metrics, uint64_t* duration)](#oh_windowmanager_framemetrics_getlayoutmeasureduration) | - | Get the time taken for layout measurement in one frame. |
-| [int32_t OH_WindowManager_FrameMetrics_GetVsyncTimestamp(const OH_WindowManager_FrameMetrics* metrics, uint64_t* timestamp)](#oh_windowmanager_framemetrics_getvsynctimestamp) | - | Get the start timestamp of the current frame. |
-| [int32_t OH_WindowManager_FrameMetrics_GetTotalDuration(const OH_WindowManager_FrameMetrics *metrics, uint64_t *duration)](#oh_windowmanager_framemetrics_gettotalduration) | - | Get the total time for this frame took to render and be issued to the display subsystem. |
-| [int32_t OH_WindowManager_FrameMetrics_GetAnimationDuration(const OH_WindowManager_FrameMetrics *metrics, uint64_t *duration)](#oh_windowmanager_framemetrics_getanimationduration) | - | Get the time for elapsed issuing animation callbacks in one frame. |
-| [int32_t OH_WindowManager_FrameMetrics_GetIntendedVsyncTimestamp(const OH_WindowManager_FrameMetrics *metrics, uint64_t *timestamp)](#oh_windowmanager_framemetrics_getintendedvsynctimestamp) | - | Get the intended start point for the frame. |
+| [int32_t OH_WindowManager_FrameMetrics_IsFirstDrawFrame(const OH_WindowManager_FrameMetrics\* metrics, bool\* isFirstDrawFrame)](#oh_windowmanager_framemetrics_isfirstdrawframe) | - | Check whether the current frame is the first frame. |
+| [int32_t OH_WindowManager_FrameMetrics_GetInputHandlingDuration(const OH_WindowManager_FrameMetrics\* metrics, uint64_t\* duration)](#oh_windowmanager_framemetrics_getinputhandlingduration) | - | Get the time taken to process external input events in one frame. |
+| [int32_t OH_WindowManager_FrameMetrics_GetLayoutMeasureDuration(const OH_WindowManager_FrameMetrics\* metrics, uint64_t\* duration)](#oh_windowmanager_framemetrics_getlayoutmeasureduration) | - | Get the time taken for layout measurement in one frame. |
+| [int32_t OH_WindowManager_FrameMetrics_GetVsyncTimestamp(const OH_WindowManager_FrameMetrics\* metrics, uint64_t\* timestamp)](#oh_windowmanager_framemetrics_getvsynctimestamp) | - | Get the start timestamp of the current frame. |
+| [int32_t OH_WindowManager_FrameMetrics_GetTotalDuration(const OH_WindowManager_FrameMetrics \*metrics, uint64_t \*duration)](#oh_windowmanager_framemetrics_gettotalduration) | - | Get the total time for this frame took to render and be issued to the display subsystem. |
+| [int32_t OH_WindowManager_FrameMetrics_GetAnimationDuration(const OH_WindowManager_FrameMetrics \*metrics, uint64_t \*duration)](#oh_windowmanager_framemetrics_getanimationduration) | - | Get the time for elapsed issuing animation callbacks in one frame. |
+| [int32_t OH_WindowManager_FrameMetrics_GetIntendedVsyncTimestamp(const OH_WindowManager_FrameMetrics \*metrics, uint64_t \*timestamp)](#oh_windowmanager_framemetrics_getintendedvsynctimestamp) | - | Get the intended start point for the frame. |
 | [int32_t OH_WindowManager_RegisterFrameMetricsMeasuredCallback(int32_t windowId, OH_WindowManager_FrameMetricsMeasuredCallback callback)](#oh_windowmanager_registerframemetricsmeasuredcallback) | - | Registers a callback for window frame metric change events. This API depends on the loading of the window page content. That is, this API can be called only after the **<br>loadContent()** or **setUIContent()** API in ArkTS takes effect. The callback is triggered only when the client UI content is redrawn (for example, page switching, interaction with responsive components, or background color and opacity setting). To cancel the registration, call the [OH_WindowManager_UnregisterFrameMetricsMeasuredCallback](capi-oh-window-h.md#oh_windowmanager_unregisterframemetricsmeasuredcallback) API. |
 | [int32_t OH_WindowManager_UnregisterFrameMetricsMeasuredCallback(int32_t windowId, OH_WindowManager_FrameMetricsMeasuredCallback callback)](#oh_windowmanager_unregisterframemetricsmeasuredcallback) | - | Unregisters the callback for window frame metric change events. This API depends on the loading of the window page content. That is, this API can be called only after the **<br>loadContent()** or **setUIContent()** API in ArkTS takes effect. To register such a callback, call the [OH_WindowManager_RegisterFrameMetricsMeasuredCallback](capi-oh-window-h.md#oh_windowmanager_registerframemetricsmeasuredcallback) API. |
-| [int32_t OH_WindowManager_DensityInfo_GetDefaultDensity(const OH_WindowManager_DensityInfo* info, float* density)](#oh_windowmanager_densityinfo_getdefaultdensity) | - | Gets the system default display size scaling factor of the screen where the window is located. |
-| [int32_t OH_WindowManager_DensityInfo_GetSystemDensity(const OH_WindowManager_DensityInfo* info, float* density)](#oh_windowmanager_densityinfo_getsystemdensity) | - | Gets the system display size scaling factor of the screen where the window is located. |
-| [int32_t OH_WindowManager_DensityInfo_GetCustomDensity(const OH_WindowManager_DensityInfo* info, float* density)](#oh_windowmanager_densityinfo_getcustomdensity) | - | Gets the custom display size scaling factor of the window. |
-| [int32_t OH_WindowManager_GetDensityInfoCopy(int32_t windowId, const OH_WindowManager_DensityInfo** info)](#oh_windowmanager_getdensityinfocopy) | - | Get the system display size scaling factor, the system default display size scaling factor, and the custom display size scaling factor information of the screen where the current window is located. |
+| [int32_t OH_WindowManager_DensityInfo_GetDefaultDensity(const OH_WindowManager_DensityInfo\* info, float\* density)](#oh_windowmanager_densityinfo_getdefaultdensity) | - | Gets the system default display size scaling factor of the screen where the window is located. |
+| [int32_t OH_WindowManager_DensityInfo_GetSystemDensity(const OH_WindowManager_DensityInfo\* info, float\* density)](#oh_windowmanager_densityinfo_getsystemdensity) | - | Gets the system display size scaling factor of the screen where the window is located. |
+| [int32_t OH_WindowManager_DensityInfo_GetCustomDensity(const OH_WindowManager_DensityInfo\* info, float\* density)](#oh_windowmanager_densityinfo_getcustomdensity) | - | Gets the custom display size scaling factor of the window. |
+| [int32_t OH_WindowManager_GetDensityInfoCopy(int32_t windowId, const OH_WindowManager_DensityInfo\*\* info)](#oh_windowmanager_getdensityinfocopy) | - | Get the system display size scaling factor, the system default display size scaling factor, and the custom display size scaling factor information of the screen where the current window is located. |
 | [int32_t OH_WindowManager_RegisterDensityInfoChangeCallback(int32_t windowId, OH_WindowManager_DensityInfoCallback callback)](#oh_windowmanager_registerdensityinfochangecallback) | - | Listen for changes in the display size scaling factor information of the window. The callback function is triggered when any of the system display size scaling factor, system default display size scaling factor, or custom display size scaling factor of the screen where the window resides changes. To unlisten for changes in the display size scaling factor information of the window, call OH_WindowManager_UnregisterDensityInfoChangeCallback. |
 | [int32_t OH_WindowManager_UnregisterDensityInfoChangeCallback(int32_t windowId, OH_WindowManager_DensityInfoCallback callback)](#oh_windowmanager_unregisterdensityinfochangecallback) | - | Unlisten for changes in the display size scaling factor information of the window. The callback function is triggered when any of the system display size scaling factor, system default display size scaling factor, or custom display size scaling factor of the screen where the window resides changes. To listen for changes in the display size scaling factor information of the window, call OH_WindowManager_RegisterDensityInfoChangeCallback. |
-| [int32_t OH_WindowManager_DensityInfo_Release(const OH_WindowManager_DensityInfo* info)](#oh_windowmanager_densityinfo_release) | - | Releases the memory occupied by DensityInfo. |
+| [int32_t OH_WindowManager_DensityInfo_Release(const OH_WindowManager_DensityInfo\* info)](#oh_windowmanager_densityinfo_release) | - | Releases the memory occupied by DensityInfo. |
 
 ## Function description
 
@@ -172,7 +172,7 @@ Obtains the avoid area of a window.
 | -- | -- |
 | int32_t windowId | Window ID. The default value is **0**. The value is an integer. |
 | [WindowManager_AvoidAreaType](capi-oh-window-comm-h.md#windowmanager_avoidareatype) type | Type of the avoid area. |
-| [WindowManager_AvoidArea](capi-windowmanager-windowmanager-avoidarea.md)* avoidArea | Pointer to the avoid area. |
+| [WindowManager_AvoidArea](capi-windowmanager-windowmanager-avoidarea.md)\* avoidArea | Pointer to the avoid area. |
 
 **Returns**:
 
@@ -201,7 +201,7 @@ Checks whether a window is displayed.
 | Parameter | Description |
 | -- | -- |
 | int32_t windowId | Window ID. The default value is **0**. The value is an integer. |
-| bool* isShow | Pointer to the check result for whether the window is displayed. **true** if displayed, **false**<br>otherwise. |
+| bool\* isShow | Pointer to the check result for whether the window is displayed. **true** if displayed, **false**<br>otherwise. |
 
 **Returns**:
 
@@ -316,7 +316,7 @@ Sets the background color of a window.
 | Parameter | Description |
 | -- | -- |
 | int32_t windowId | Window ID. The default value is **0**. The value is an integer. |
-| const char* color | Pointer to the background color. The value is a string in hexadecimal RGB or ARGB color format. |
+| const char\* color | Pointer to the background color. The value is a string in hexadecimal RGB or ARGB color format. |
 
 **Returns**:
 
@@ -434,7 +434,7 @@ Obtains the properties of a window.
 | Parameter | Description |
 | -- | -- |
 | int32_t windowId | Window ID. The default value is **0**. The value is an integer. |
-| [WindowManager_WindowProperties](capi-windowmanager-windowmanager-windowproperties.md)* windowProperties | Pointer to the properties. |
+| [WindowManager_WindowProperties](capi-windowmanager-windowmanager-windowproperties.md)\* windowProperties | Pointer to the properties. |
 
 **Returns**:
 
@@ -463,7 +463,7 @@ Obtains the snapshot of a window.
 | Parameter | Description |
 | -- | -- |
 | int32_t windowId | Window ID. The default value is **0**. The value is an integer. If the window ID is invalid or the window has been destroyed, you cannot obtain the window snapshot. To successfully obtain a snapshot, a valid window ID is required. You can obtain a valid window ID by calling the ArkTS API getWindowProperties() on the window object |
-| [OH_PixelmapNative](capi-windowmanager-oh-pixelmapnative.md)* pixelMap | Pointer to the snapshot. |
+| [OH_PixelmapNative](../../apis-input-kit/c-apis/capi-input-oh-pixelmapnative.md)\* pixelMap | Pointer to the snapshot. |
 
 **Returns**:
 
@@ -492,8 +492,8 @@ Obtains the layout information array of all windows visible on a display. The la
 | Parameter | Description |
 | -- | -- |
 | int64_t displayId | ID of the display. You can obtain a valid display ID by calling the ArkTS API getWindowProperties() on the window object |
-| [WindowManager_Rect](capi-windowmanager-windowmanager-rect.md)** windowLayoutInfoList | Double pointer to the layout information array of all windows visible. This parameter is used as an output parameter. |
-| size_t* windowLayoutInfoSize | Pointer to the length of the layout information array. This parameter is used as an output parameter. |
+| [WindowManager_Rect](capi-windowmanager-windowmanager-rect.md)\*\* windowLayoutInfoList | Double pointer to the layout information array of all windows visible. This parameter is used as an output parameter. |
+| size_t\* windowLayoutInfoSize | Pointer to the length of the layout information array. This parameter is used as an output parameter. |
 
 **Returns**:
 
@@ -521,7 +521,7 @@ Releases the memory occupied by a window layout information array.
 
 | Parameter | Description |
 | -- | -- |
-| [WindowManager_Rect](capi-windowmanager-windowmanager-rect.md)* windowLayoutInfoList | Pointer to the layout information array of all windows visible on the display. You can obtain the array pointer by calling [OH_WindowManager_GetAllWindowLayoutInfoList](capi-oh-window-h.md#oh_windowmanager_getallwindowlayoutinfolist). |
+| [WindowManager_Rect](capi-windowmanager-windowmanager-rect.md)\* windowLayoutInfoList | Pointer to the layout information array of all windows visible on the display. You can obtain the array pointer by calling [OH_WindowManager_GetAllWindowLayoutInfoList](capi-oh-window-h.md#oh_windowmanager_getallwindowlayoutinfolist). |
 
 ### OH_WindowManager_InjectTouchEvent()
 
@@ -544,7 +544,7 @@ Injects a multimodal touch event into the target window. This function is limite
 | Parameter | Description |
 | -- | -- |
 | int32_t windowId | Window ID. The default value is **0**. The value is an integer. |
-| [Input_TouchEvent](../../apis-input-kit/c-apis/capi-input-input-touchevent.md)* touchEvent | Pointer to the multimodal touch event. For details, see [Input_TouchEvent](../../apis-input-kit/c-apis/capi-input-input-touchevent.md). The event is defined in **oh_input_manager.h**. Certain fields in this parameter have specific constraints. Specifically, **<br>action** should be an integer in the range [0, 3]; **id**, **displayX**, **displayY** should be an integer greater than or equal to 0. If these constraints are not met, the function returns **<br>WINDOW_MANAGER_ERRORCODE_SYSTEM_ABNORMAL**, indicating that the window manager service is abnormal. |
+| [Input_TouchEvent](../../apis-input-kit/c-apis/capi-input-input-touchevent.md)\* touchEvent | Pointer to the multimodal touch event. For details, see [Input_TouchEvent](../../apis-input-kit/c-apis/capi-input-input-touchevent.md). The event is defined in **oh_input_manager.h**. Certain fields in this parameter have specific constraints. Specifically, **<br>action** should be an integer in the range [0, 3]; **id**, **displayX**, **displayY** should be an integer greater than or equal to 0. If these constraints are not met, the function returns **<br>WINDOW_MANAGER_ERRORCODE_SYSTEM_ABNORMAL**, indicating that the window manager service is abnormal. |
 | int32_t windowX | X coordinate of the event relative to the target window. The value is an integer. |
 | int32_t windowY | Y coordinate of the event relative to the target window. The value is an integer. |
 
@@ -576,8 +576,8 @@ Obtains the information about all main windows.
 
 | Parameter | Description |
 | -- | -- |
-| [WindowManager_MainWindowInfo](capi-windowmanager-windowmanager-mainwindowinfo.md)** infoList | Double pointer to the main window information list. This parameter is used as an output parameter. |
-| size_t* mainWindowInfoSize | Pointer to the size of the main window information list. This parameter is used as an output parameter. |
+| [WindowManager_MainWindowInfo](capi-windowmanager-windowmanager-mainwindowinfo.md)\*\* infoList | Double pointer to the main window information list. This parameter is used as an output parameter. |
+| size_t\* mainWindowInfoSize | Pointer to the size of the main window information list. This parameter is used as an output parameter. |
 
 **Returns**:
 
@@ -605,7 +605,7 @@ Releases the memory used by the main window information list.
 
 | Parameter | Description |
 | -- | -- |
-| [WindowManager_MainWindowInfo](capi-windowmanager-windowmanager-mainwindowinfo.md)* infoList | Pointer to the main window information list. |
+| [WindowManager_MainWindowInfo](capi-windowmanager-windowmanager-mainwindowinfo.md)\* infoList | Pointer to the main window information list. |
 
 ### OH_WindowManager_WindowSnapshotCallback()
 
@@ -627,7 +627,7 @@ Defines the callback used for receiving the main window screenshot list.
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_PixelmapNative](capi-windowmanager-oh-pixelmapnative.md)** snapshotPixelMapList | Double pointer to the list of window screenshots. |
+| [const OH_PixelmapNative](../../apis-input-kit/c-apis/capi-input-oh-pixelmapnative.md)\*\* snapshotPixelMapList | Double pointer to the list of window screenshots. |
 | size_t snapshotListSize | Size of the window screenshot list. |
 
 ### OH_WindowManager_GetMainWindowSnapshot()
@@ -652,7 +652,7 @@ Obtains the screenshots of one or more main windows specified by **windowId**.
 
 | Parameter | Description |
 | -- | -- |
-| int32_t* windowIdList | Pointer to the main window ID list. |
+| int32_t\* windowIdList | Pointer to the main window ID list. |
 | size_t windowIdListSize | Size of the main window ID list. |
 | [WindowManager_WindowSnapshotConfig](capi-windowmanager-windowmanager-windowsnapshotconfig.md) config | Configuration for obtaining the window screenshot. |
 | [OH_WindowManager_WindowSnapshotCallback](capi-oh-window-h.md#oh_windowmanager_windowsnapshotcallback) callback | Callback used to return the lists of window screenshots, in the order of the provided window ID array. |
@@ -683,7 +683,7 @@ Releases the memory used by the main window screenshot list.
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_PixelmapNative](capi-windowmanager-oh-pixelmapnative.md)* snapshotPixelMapList | Pointer to the list of window screenshots. |
+| [const OH_PixelmapNative](../../apis-input-kit/c-apis/capi-input-oh-pixelmapnative.md)\* snapshotPixelMapList | Pointer to the list of window screenshots. |
 
 ### OH_WindowManager_LockCursor()
 
@@ -766,8 +766,8 @@ Check whether the current frame is the first frame.
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_WindowManager_FrameMetrics](capi-windowmanager-oh-windowmanager-framemetrics.md)* metrics | Frame metrics data object. |
-| bool* isFirstDrawFrame | This parameter is the return value of the function, indicating whether the current frame is the first frame. |
+| [const OH_WindowManager_FrameMetrics](capi-windowmanager-oh-windowmanager-framemetrics.md)\* metrics | Frame metrics data object. |
+| bool\* isFirstDrawFrame | This parameter is the return value of the function, indicating whether the current frame is the first frame. |
 
 **Returns**:
 
@@ -795,8 +795,8 @@ Get the time taken to process external input events in one frame.
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_WindowManager_FrameMetrics](capi-windowmanager-oh-windowmanager-framemetrics.md)* metrics | Frame metrics data object. |
-| uint64_t* duration | This parameter is the return value of the function, indicating the time taken to process external input events in one frame, in nanoseconds. |
+| [const OH_WindowManager_FrameMetrics](capi-windowmanager-oh-windowmanager-framemetrics.md)\* metrics | Frame metrics data object. |
+| uint64_t\* duration | This parameter is the return value of the function, indicating the time taken to process external input events in one frame, in nanoseconds. |
 
 **Returns**:
 
@@ -824,8 +824,8 @@ Get the time taken for layout measurement in one frame.
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_WindowManager_FrameMetrics](capi-windowmanager-oh-windowmanager-framemetrics.md)* metrics | Frame metrics data object. |
-| uint64_t* duration | This parameter is the return value of the function, indicating the time taken for layout measurement in one frame, in nanoseconds. |
+| [const OH_WindowManager_FrameMetrics](capi-windowmanager-oh-windowmanager-framemetrics.md)\* metrics | Frame metrics data object. |
+| uint64_t\* duration | This parameter is the return value of the function, indicating the time taken for layout measurement in one frame, in nanoseconds. |
 
 **Returns**:
 
@@ -853,8 +853,8 @@ Get the start timestamp of the current frame.
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_WindowManager_FrameMetrics](capi-windowmanager-oh-windowmanager-framemetrics.md)* metrics | Frame metrics data object. |
-| uint64_t* timestamp | This parameter is the return value of the function, indicating the start timestamp of the current frame, in nanoseconds. |
+| [const OH_WindowManager_FrameMetrics](capi-windowmanager-oh-windowmanager-framemetrics.md)\* metrics | Frame metrics data object. |
+| uint64_t\* timestamp | This parameter is the return value of the function, indicating the start timestamp of the current frame, in nanoseconds. |
 
 **Returns**:
 
@@ -882,8 +882,8 @@ Get the total time for this frame took to render and be issued to the display su
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_WindowManager_FrameMetrics](capi-windowmanager-oh-windowmanager-framemetrics.md) *metrics | [in] Frame metrics data object. It must not be NULL. |
-| uint64_t *duration | [out] This parameter is the return value of the function, indicating the total time for this frame took to render and be issued to the display subsystem, in nanoseconds. It must not be NULL. |
+| [const OH_WindowManager_FrameMetrics](capi-windowmanager-oh-windowmanager-framemetrics.md) \*metrics | [in] Frame metrics data object. It must not be NULL. |
+| uint64_t \*duration | [out] This parameter is the return value of the function, indicating the total time for this frame took to render and be issued to the display subsystem, in nanoseconds. It must not be NULL. |
 
 **Returns**:
 
@@ -911,8 +911,8 @@ Get the time for elapsed issuing animation callbacks in one frame.
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_WindowManager_FrameMetrics](capi-windowmanager-oh-windowmanager-framemetrics.md) *metrics | [in] Frame metrics data object. It must not be NULL. |
-| uint64_t *duration | [out] This parameter is the return value of the function, indicating the time for elapsed issuing animation callbacks in one frame, in nanoseconds. It must not be NULL. |
+| [const OH_WindowManager_FrameMetrics](capi-windowmanager-oh-windowmanager-framemetrics.md) \*metrics | [in] Frame metrics data object. It must not be NULL. |
+| uint64_t \*duration | [out] This parameter is the return value of the function, indicating the time for elapsed issuing animation callbacks in one frame, in nanoseconds. It must not be NULL. |
 
 **Returns**:
 
@@ -940,8 +940,8 @@ Get the intended start point for the frame.
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_WindowManager_FrameMetrics](capi-windowmanager-oh-windowmanager-framemetrics.md) *metrics | [in] Frame metrics data object. It must not be NULL. |
-| uint64_t *timestamp | [out] This parameter is the return value of the function, indicating the the intended start point for the frame, in nanoseconds. It must not be NULL. |
+| [const OH_WindowManager_FrameMetrics](capi-windowmanager-oh-windowmanager-framemetrics.md) \*metrics | [in] Frame metrics data object. It must not be NULL. |
+| uint64_t \*timestamp | [out] This parameter is the return value of the function, indicating the the intended start point for the frame, in nanoseconds. It must not be NULL. |
 
 **Returns**:
 
@@ -1027,8 +1027,8 @@ Gets the system default display size scaling factor of the screen where the wind
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_WindowManager_DensityInfo](capi-windowmanager-oh-windowmanager-densityinfo.md)* info | Display size scaling factor information for the current window. |
-| float* density | System default display size scaling factor |
+| [const OH_WindowManager_DensityInfo](capi-windowmanager-oh-windowmanager-densityinfo.md)\* info | Display size scaling factor information for the current window. |
+| float\* density | System default display size scaling factor |
 
 **Returns**:
 
@@ -1056,8 +1056,8 @@ Gets the system display size scaling factor of the screen where the window is lo
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_WindowManager_DensityInfo](capi-windowmanager-oh-windowmanager-densityinfo.md)* info | Display size scaling factor information for the current window. |
-| float* density | System display size scaling factor |
+| [const OH_WindowManager_DensityInfo](capi-windowmanager-oh-windowmanager-densityinfo.md)\* info | Display size scaling factor information for the current window. |
+| float\* density | System display size scaling factor |
 
 **Returns**:
 
@@ -1085,8 +1085,8 @@ Gets the custom display size scaling factor of the window.
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_WindowManager_DensityInfo](capi-windowmanager-oh-windowmanager-densityinfo.md)* info | Display size scaling factor information for the current window. |
-| float* density | Custom display size scaling factor of the window. A return value of -1 indicates that no custom display size scaling factor has been set, or it has been reset. |
+| [const OH_WindowManager_DensityInfo](capi-windowmanager-oh-windowmanager-densityinfo.md)\* info | Display size scaling factor information for the current window. |
+| float\* density | Custom display size scaling factor of the window. A return value of -1 indicates that no custom display size scaling factor has been set, or it has been reset. |
 
 **Returns**:
 
@@ -1115,7 +1115,7 @@ Get the system display size scaling factor, the system default display size scal
 | Parameter | Description |
 | -- | -- |
 | int32_t windowId | WindowId when window is created. |
-| [const OH_WindowManager_DensityInfo](capi-windowmanager-oh-windowmanager-densityinfo.md)** info | Display size scaling factor information for the current window. A return value of NULL means this interface is not supported on the current device. |
+| [const OH_WindowManager_DensityInfo](capi-windowmanager-oh-windowmanager-densityinfo.md)\*\* info | Display size scaling factor information for the current window. A return value of NULL means this interface is not supported on the current device. |
 
 **Returns**:
 
@@ -1201,7 +1201,7 @@ Releases the memory occupied by DensityInfo.
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_WindowManager_DensityInfo](capi-windowmanager-oh-windowmanager-densityinfo.md)* info | Display size scaling factor information for the current window. |
+| [const OH_WindowManager_DensityInfo](capi-windowmanager-oh-windowmanager-densityinfo.md)\* info | Display size scaling factor information for the current window. |
 
 **Returns**:
 

@@ -25,26 +25,26 @@ The file declares the metadata output concepts.
 
 | Name | typedef keyword | Description |
 | -- | -- | -- |
-| [typedef void (\*OH_MetadataOutput_OnMetadataObjectAvailable)(Camera_MetadataOutput* metadataOutput, Camera_MetadataObject* metadataObject, uint32_t size)](#oh_metadataoutput_onmetadataobjectavailable) | OH_MetadataOutput_OnMetadataObjectAvailable | Defines the callback defined in the [MetadataOutput_Callbacks](capi-oh-camera-metadataoutput-callbacks.md) struct and used to report metadata output data. |
-| [typedef void (\*OH_MetadataOutput_OnMetadataObjectExtAvailable)(void* context, OH_Camera_MetadataObjectExt** metadataObjectExt, uint32_t size)](#oh_metadataoutput_onmetadataobjectextavailable) | OH_MetadataOutput_OnMetadataObjectExtAvailable | Defines the callback used to listen for metadata object ext available. |
-| [typedef void (\*OH_MetadataOutput_OnError)(Camera_MetadataOutput* metadataOutput, Camera_ErrorCode errorCode)](#oh_metadataoutput_onerror) | OH_MetadataOutput_OnError | Defines the callback defined in the [MetadataOutput_Callbacks](capi-oh-camera-metadataoutput-callbacks.md) struct and used to report metadata output errors. |
-| [typedef void (\*OH_MetadataOutput_OnErrorExt)(void* context, Camera_ErrorCode errorCode)](#oh_metadataoutput_onerrorext) | OH_MetadataOutput_OnErrorExt | Defines the callback used to listen for error ext event. |
-| [Camera_ErrorCode OH_MetadataOutput_RegisterCallback(Camera_MetadataOutput* metadataOutput, MetadataOutput_Callbacks* callback)](#oh_metadataoutput_registercallback) | - | Registers a callback to listen for metadata output events. |
-| [Camera_ErrorCode OH_MetadataOutput_UnregisterCallback(Camera_MetadataOutput* metadataOutput, MetadataOutput_Callbacks* callback)](#oh_metadataoutput_unregistercallback) | - | Unregisters the callback used to listen for metadata output events. |
-| [Camera_ErrorCode OH_MetadataOutput_RegisterMetadataObjectExtAvailableCallback(Camera_MetadataOutput* metadataOutput, void* context, OH_MetadataOutput_OnMetadataObjectExtAvailable callback)](#oh_metadataoutput_registermetadataobjectextavailablecallback) | - | Registers a callback to listen for [OH_Camera_MetadataObjectExt](capi-oh-camera-oh-camera-metadataobjectext.md) events. The callback can be unregistered by [OH_MetadataOutput_UnregisterMetadataObjectExtAvailableCallback](capi-metadata-output-h.md#oh_metadataoutput_unregistermetadataobjectextavailablecallback). |
-| [Camera_ErrorCode OH_MetadataOutput_UnregisterMetadataObjectExtAvailableCallback(Camera_MetadataOutput* metadataOutput, void* context, OH_MetadataOutput_OnMetadataObjectExtAvailable callback)](#oh_metadataoutput_unregistermetadataobjectextavailablecallback) | - | Unregisters the callback used to listen for metadata object ext events. |
-| [Camera_ErrorCode OH_MetadataOutput_RegisterErrorExtCallback(Camera_MetadataOutput* metadataOutput, void* context, OH_MetadataOutput_OnErrorExt callback)](#oh_metadataoutput_registererrorextcallback) | - | Registers a callback to listen for error ext events. The callback can be unregistered by [OH_MetadataOutput_UnregisterErrorExtCallback](capi-metadata-output-h.md#oh_metadataoutput_unregistererrorextcallback). |
-| [Camera_ErrorCode OH_MetadataOutput_UnregisterErrorExtCallback(Camera_MetadataOutput* metadataOutput, void* context, OH_MetadataOutput_OnErrorExt callback)](#oh_metadataoutput_unregistererrorextcallback) | - | Unregisters the callback used to listen for error ext events. |
-| [Camera_ErrorCode OH_MetadataOutput_Start(Camera_MetadataOutput* metadataOutput)](#oh_metadataoutput_start) | - | Starts metadata output. |
-| [Camera_ErrorCode OH_MetadataOutput_Stop(Camera_MetadataOutput* metadataOutput)](#oh_metadataoutput_stop) | - | Stops metadata output. |
-| [Camera_ErrorCode OH_MetadataOutput_Release(Camera_MetadataOutput* metadataOutput)](#oh_metadataoutput_release) | - | Releases a MetadataOutput instance. |
-| [Camera_ErrorCode OH_MetadataOutput_AddMetadataObjectTypes (Camera_MetadataOutput* metadataOutput, Camera_MetadataObjectType* types, uint32_t size)](#) | - | Adds the metadata object types. |
-| [Camera_ErrorCode OH_MetadataOutput_RemoveMetadataObjectTypes (Camera_MetadataOutput* metadataOutput, Camera_MetadataObjectType* types, uint32_t size)](#) | - | Removes the metadata object types. |
-| [bool OH_MetadataOutput_IsLockMetadataObjectTrackingSupported(const Camera_MetadataOutput* metadataOutput)](#oh_metadataoutput_islockmetadataobjecttrackingsupported) | - | Checks whether the lock metadata object tracking is supported. |
-| [Camera_ErrorCode OH_MetadataOutput_LockMetadataObjectTracking(Camera_MetadataOutput* metadataOutput, Camera_Point* pointOfInterest)](#oh_metadataoutput_lockmetadataobjecttracking) | - | Lock metadata object tracking, can be unlocked by [OH_MetadataOutput_UnlockMetadataObjectTracking](capi-metadata-output-h.md#oh_metadataoutput_unlockmetadataobjecttracking). |
-| [Camera_ErrorCode OH_MetadataOutput_UnlockMetadataObjectTracking(Camera_MetadataOutput* metadataOutput)](#oh_metadataoutput_unlockmetadataobjecttracking) | - | Unlock metadata object tracking. |
-| [Camera_ErrorCode OH_MetadataOutput_SetInFrameMetadataForEncoderEnabled(Camera_MetadataOutput* metadataOutput, bool enable)](#oh_metadataoutput_setinframemetadataforencoderenabled) | - | Enable or disable in frame metadata delivery for encoder. |
-| [bool OH_MetadataOutput_IsInFrameMetadataForEncoderSupported(const Camera_MetadataOutput* metadataOutput)](#oh_metadataoutput_isinframemetadataforencodersupported) | - | Check if in frame metdata for encoder is supported. |
+| [typedef void (\*OH_MetadataOutput_OnMetadataObjectAvailable)(Camera_MetadataOutput\* metadataOutput, Camera_MetadataObject\* metadataObject, uint32_t size)](#oh_metadataoutput_onmetadataobjectavailable) | OH_MetadataOutput_OnMetadataObjectAvailable | Defines the callback defined in the [MetadataOutput_Callbacks](capi-oh-camera-metadataoutput-callbacks.md) struct and used to report metadata output data. |
+| [typedef void (\*OH_MetadataOutput_OnMetadataObjectExtAvailable)(void\* context, OH_Camera_MetadataObjectExt\*\* metadataObjectExt, uint32_t size)](#oh_metadataoutput_onmetadataobjectextavailable) | OH_MetadataOutput_OnMetadataObjectExtAvailable | Defines the callback used to listen for metadata object ext available. |
+| [typedef void (\*OH_MetadataOutput_OnError)(Camera_MetadataOutput\* metadataOutput, Camera_ErrorCode errorCode)](#oh_metadataoutput_onerror) | OH_MetadataOutput_OnError | Defines the callback defined in the [MetadataOutput_Callbacks](capi-oh-camera-metadataoutput-callbacks.md) struct and used to report metadata output errors. |
+| [typedef void (\*OH_MetadataOutput_OnErrorExt)(void\* context, Camera_ErrorCode errorCode)](#oh_metadataoutput_onerrorext) | OH_MetadataOutput_OnErrorExt | Defines the callback used to listen for error ext event. |
+| [Camera_ErrorCode OH_MetadataOutput_RegisterCallback(Camera_MetadataOutput\* metadataOutput, MetadataOutput_Callbacks\* callback)](#oh_metadataoutput_registercallback) | - | Registers a callback to listen for metadata output events. |
+| [Camera_ErrorCode OH_MetadataOutput_UnregisterCallback(Camera_MetadataOutput\* metadataOutput, MetadataOutput_Callbacks\* callback)](#oh_metadataoutput_unregistercallback) | - | Unregisters the callback used to listen for metadata output events. |
+| [Camera_ErrorCode OH_MetadataOutput_RegisterMetadataObjectExtAvailableCallback(Camera_MetadataOutput\* metadataOutput, void\* context, OH_MetadataOutput_OnMetadataObjectExtAvailable callback)](#oh_metadataoutput_registermetadataobjectextavailablecallback) | - | Registers a callback to listen for [OH_Camera_MetadataObjectExt](capi-oh-camera-oh-camera-metadataobjectext.md) events. The callback can be unregistered by [OH_MetadataOutput_UnregisterMetadataObjectExtAvailableCallback](capi-metadata-output-h.md#oh_metadataoutput_unregistermetadataobjectextavailablecallback). |
+| [Camera_ErrorCode OH_MetadataOutput_UnregisterMetadataObjectExtAvailableCallback(Camera_MetadataOutput\* metadataOutput, void\* context, OH_MetadataOutput_OnMetadataObjectExtAvailable callback)](#oh_metadataoutput_unregistermetadataobjectextavailablecallback) | - | Unregisters the callback used to listen for metadata object ext events. |
+| [Camera_ErrorCode OH_MetadataOutput_RegisterErrorExtCallback(Camera_MetadataOutput\* metadataOutput, void\* context, OH_MetadataOutput_OnErrorExt callback)](#oh_metadataoutput_registererrorextcallback) | - | Registers a callback to listen for error ext events. The callback can be unregistered by [OH_MetadataOutput_UnregisterErrorExtCallback](capi-metadata-output-h.md#oh_metadataoutput_unregistererrorextcallback). |
+| [Camera_ErrorCode OH_MetadataOutput_UnregisterErrorExtCallback(Camera_MetadataOutput\* metadataOutput, void\* context, OH_MetadataOutput_OnErrorExt callback)](#oh_metadataoutput_unregistererrorextcallback) | - | Unregisters the callback used to listen for error ext events. |
+| [Camera_ErrorCode OH_MetadataOutput_Start(Camera_MetadataOutput\* metadataOutput)](#oh_metadataoutput_start) | - | Starts metadata output. |
+| [Camera_ErrorCode OH_MetadataOutput_Stop(Camera_MetadataOutput\* metadataOutput)](#oh_metadataoutput_stop) | - | Stops metadata output. |
+| [Camera_ErrorCode OH_MetadataOutput_Release(Camera_MetadataOutput\* metadataOutput)](#oh_metadataoutput_release) | - | Releases a MetadataOutput instance. |
+| Camera_ErrorCode OH_MetadataOutput_AddMetadataObjectTypes (Camera_MetadataOutput\* metadataOutput, Camera_MetadataObjectType\* types, uint32_t size) | - | Adds the metadata object types. |
+| Camera_ErrorCode OH_MetadataOutput_RemoveMetadataObjectTypes (Camera_MetadataOutput\* metadataOutput, Camera_MetadataObjectType\* types, uint32_t size) | - | Removes the metadata object types. |
+| [bool OH_MetadataOutput_IsLockMetadataObjectTrackingSupported(const Camera_MetadataOutput\* metadataOutput)](#oh_metadataoutput_islockmetadataobjecttrackingsupported) | - | Checks whether the lock metadata object tracking is supported. |
+| [Camera_ErrorCode OH_MetadataOutput_LockMetadataObjectTracking(Camera_MetadataOutput\* metadataOutput, Camera_Point\* pointOfInterest)](#oh_metadataoutput_lockmetadataobjecttracking) | - | Lock metadata object tracking, can be unlocked by [OH_MetadataOutput_UnlockMetadataObjectTracking](capi-metadata-output-h.md#oh_metadataoutput_unlockmetadataobjecttracking). |
+| [Camera_ErrorCode OH_MetadataOutput_UnlockMetadataObjectTracking(Camera_MetadataOutput\* metadataOutput)](#oh_metadataoutput_unlockmetadataobjecttracking) | - | Unlock metadata object tracking. |
+| [Camera_ErrorCode OH_MetadataOutput_SetInFrameMetadataForEncoderEnabled(Camera_MetadataOutput\* metadataOutput, bool enable)](#oh_metadataoutput_setinframemetadataforencoderenabled) | - | Enable or disable in frame metadata delivery for encoder. |
+| [bool OH_MetadataOutput_IsInFrameMetadataForEncoderSupported(const Camera_MetadataOutput\* metadataOutput)](#oh_metadataoutput_isinframemetadataforencodersupported) | - | Check if in frame metdata for encoder is supported. |
 
 ## Function description
 
@@ -68,8 +68,8 @@ Defines the callback defined in the [MetadataOutput_Callbacks](capi-oh-camera-me
 
 | Parameter | Description |
 | -- | -- |
-| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)* metadataOutput | Pointer to the MetadataOutput instance that transfers the callback. |
-| [Camera_MetadataObject](capi-oh-camera-camera-metadataobject.md)* metadataObject | Pointer to the metadata output data. |
+| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)\* metadataOutput | Pointer to the MetadataOutput instance that transfers the callback. |
+| [Camera_MetadataObject](capi-oh-camera-camera-metadataobject.md)\* metadataObject | Pointer to the metadata output data. |
 | uint32_t size | Size of the metadata object. |
 
 ### OH_MetadataOutput_OnMetadataObjectExtAvailable()
@@ -92,8 +92,8 @@ Defines the callback used to listen for metadata object ext available.
 
 | Parameter | Description |
 | -- | -- |
-| void* context | Pointer to the context provided by user. |
-| [OH_Camera_MetadataObjectExt](capi-oh-camera-oh-camera-metadataobjectext.md)** metadataObjectExt | Pointer to the metadata output data. |
+| void\* context | Pointer to the context provided by user. |
+| [OH_Camera_MetadataObjectExt](capi-oh-camera-oh-camera-metadataobjectext.md)\*\* metadataObjectExt | Pointer to the metadata output data. |
 | uint32_t size | Size of the metadata object ext. |
 
 ### OH_MetadataOutput_OnError()
@@ -116,7 +116,7 @@ Defines the callback defined in the [MetadataOutput_Callbacks](capi-oh-camera-me
 
 | Parameter | Description |
 | -- | -- |
-| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)* metadataOutput | Pointer to the MetadataOutput instance that transfers the callback. |
+| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)\* metadataOutput | Pointer to the MetadataOutput instance that transfers the callback. |
 | [Camera_ErrorCode](capi-camera-h.md#camera_errorcode) errorCode | Error code reported during metadata output. |
 
 **Reference**:
@@ -144,7 +144,7 @@ Defines the callback used to listen for error ext event.
 
 | Parameter | Description |
 | -- | -- |
-| void* context | Pointer to the context provided by user. |
+| void\* context | Pointer to the context provided by user. |
 | [Camera_ErrorCode](capi-camera-h.md#camera_errorcode) errorCode | Error code reported during metadata output. |
 
 **Reference**:
@@ -172,8 +172,8 @@ Registers a callback to listen for metadata output events.
 
 | Parameter | Description |
 | -- | -- |
-| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)* metadataOutput | Pointer to a MetadataOutput instance. |
-| [MetadataOutput_Callbacks](capi-oh-camera-metadataoutput-callbacks.md)* callback | Pointer to the target callback. |
+| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)\* metadataOutput | Pointer to a MetadataOutput instance. |
+| [MetadataOutput_Callbacks](capi-oh-camera-metadataoutput-callbacks.md)\* callback | Pointer to the target callback. |
 
 **Returns**:
 
@@ -201,8 +201,8 @@ Unregisters the callback used to listen for metadata output events.
 
 | Parameter | Description |
 | -- | -- |
-| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)* metadataOutput | Pointer to a MetadataOutput instance. |
-| [MetadataOutput_Callbacks](capi-oh-camera-metadataoutput-callbacks.md)* callback | Pointer to the target callback. |
+| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)\* metadataOutput | Pointer to a MetadataOutput instance. |
+| [MetadataOutput_Callbacks](capi-oh-camera-metadataoutput-callbacks.md)\* callback | Pointer to the target callback. |
 
 **Returns**:
 
@@ -230,8 +230,8 @@ Registers a callback to listen for [OH_Camera_MetadataObjectExt](capi-oh-camera-
 
 | Parameter | Description |
 | -- | -- |
-| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)* metadataOutput | Pointer to the [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md) instance. |
-| void* context | Pointer to the context provided by user. |
+| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)\* metadataOutput | Pointer to the [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md) instance. |
+| void\* context | Pointer to the context provided by user. |
 | [OH_MetadataOutput_OnMetadataObjectExtAvailable](capi-metadata-output-h.md#oh_metadataoutput_onmetadataobjectextavailable) callback | Pointer to the [OH_MetadataOutput_OnMetadataObjectExtAvailable](capi-metadata-output-h.md#oh_metadataoutput_onmetadataobjectextavailable) callback function. |
 
 **Returns**:
@@ -260,8 +260,8 @@ Unregisters the callback used to listen for metadata object ext events.
 
 | Parameter | Description |
 | -- | -- |
-| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)* metadataOutput | Pointer to a MetadataOutput instance. |
-| void* context | Pointer to the context provided by user. |
+| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)\* metadataOutput | Pointer to a MetadataOutput instance. |
+| void\* context | Pointer to the context provided by user. |
 | [OH_MetadataOutput_OnMetadataObjectExtAvailable](capi-metadata-output-h.md#oh_metadataoutput_onmetadataobjectextavailable) callback | Pointer to the target callback. |
 
 **Returns**:
@@ -290,8 +290,8 @@ Registers a callback to listen for error ext events. The callback can be unregis
 
 | Parameter | Description |
 | -- | -- |
-| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)* metadataOutput | Pointer to the [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md) instance. |
-| void* context | Pointer to the context provided by user. |
+| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)\* metadataOutput | Pointer to the [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md) instance. |
+| void\* context | Pointer to the context provided by user. |
 | [OH_MetadataOutput_OnErrorExt](capi-metadata-output-h.md#oh_metadataoutput_onerrorext) callback | Pointer to the [OH_MetadataOutput_OnErrorExt](capi-metadata-output-h.md#oh_metadataoutput_onerrorext) callback function. |
 
 **Returns**:
@@ -320,8 +320,8 @@ Unregisters the callback used to listen for error ext events.
 
 | Parameter | Description |
 | -- | -- |
-| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)* metadataOutput | Pointer to a MetadataOutput instance. |
-| void* context | Pointer to the context provided by user. |
+| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)\* metadataOutput | Pointer to a MetadataOutput instance. |
+| void\* context | Pointer to the context provided by user. |
 | [OH_MetadataOutput_OnErrorExt](capi-metadata-output-h.md#oh_metadataoutput_onerrorext) callback | Pointer to the target callback. |
 
 **Returns**:
@@ -350,7 +350,7 @@ Starts metadata output.
 
 | Parameter | Description |
 | -- | -- |
-| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)* metadataOutput | Pointer to the MetadataOutput instance to start. |
+| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)\* metadataOutput | Pointer to the MetadataOutput instance to start. |
 
 **Returns**:
 
@@ -378,7 +378,7 @@ Stops metadata output.
 
 | Parameter | Description |
 | -- | -- |
-| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)* metadataOutput | Pointer to the MetadataOutput instance to stop. |
+| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)\* metadataOutput | Pointer to the MetadataOutput instance to stop. |
 
 **Returns**:
 
@@ -406,7 +406,7 @@ Releases a MetadataOutput instance.
 
 | Parameter | Description |
 | -- | -- |
-| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)* metadataOutput | Pointer to the MetadataOutput instance to release. |
+| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)\* metadataOutput | Pointer to the MetadataOutput instance to release. |
 
 **Returns**:
 
@@ -434,8 +434,8 @@ Adds the metadata object types.
 
 | Parameter | Description |
 | -- | -- |
-| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)* metadataOutput | Pointer to a MetadataOutput instance. |
-| [Camera_MetadataObjectType](capi-camera-h.md#camera_metadataobjecttype)* types | Array of metadata object types to be added to the **Camera_MetadataOutput** instance. |
+| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)\* metadataOutput | Pointer to a MetadataOutput instance. |
+| [Camera_MetadataObjectType](capi-camera-h.md#camera_metadataobjecttype)\* types | Array of metadata object types to be added to the **Camera_MetadataOutput** instance. |
 | uint32_t size | Length of the metadata object type array. |
 
 **Returns**:
@@ -464,8 +464,8 @@ Removes the metadata object types.
 
 | Parameter | Description |
 | -- | -- |
-| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)* metadataOutput | Pointer to a MetadataOutput instance. |
-| [Camera_MetadataObjectType](capi-camera-h.md#camera_metadataobjecttype)* types | Array of metadata object types removed from the **Camera_MetadataOutput** instance. |
+| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)\* metadataOutput | Pointer to a MetadataOutput instance. |
+| [Camera_MetadataObjectType](capi-camera-h.md#camera_metadataobjecttype)\* types | Array of metadata object types removed from the **Camera_MetadataOutput** instance. |
 | uint32_t size | Length of the metadata object type array. |
 
 **Returns**:
@@ -494,7 +494,7 @@ Checks whether the lock metadata object tracking is supported.
 
 | Parameter | Description |
 | -- | -- |
-| [const Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)* metadataOutput | Pointer to a MetadataOutput instance. |
+| [const Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)\* metadataOutput | Pointer to a MetadataOutput instance. |
 
 **Returns**:
 
@@ -522,8 +522,8 @@ Lock metadata object tracking, can be unlocked by [OH_MetadataOutput_UnlockMetad
 
 | Parameter | Description |
 | -- | -- |
-| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)* metadataOutput | Pointer to a MetadataOutput instance. |
-| [Camera_Point](capi-oh-camera-camera-point.md)* pointOfInterest | Pointer to the point of interest. |
+| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)\* metadataOutput | Pointer to a MetadataOutput instance. |
+| [Camera_Point](capi-oh-camera-camera-point.md)\* pointOfInterest | Pointer to the point of interest. |
 
 **Returns**:
 
@@ -551,7 +551,7 @@ Unlock metadata object tracking.
 
 | Parameter | Description |
 | -- | -- |
-| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)* metadataOutput | Pointer to a MetadataOutput instance. |
+| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)\* metadataOutput | Pointer to a MetadataOutput instance. |
 
 **Returns**:
 
@@ -579,7 +579,7 @@ Enable or disable in frame metadata delivery for encoder.
 
 | Parameter | Description |
 | -- | -- |
-| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)* metadataOutput | [in] Pointer to a MetadataOutput instance. |
+| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)\* metadataOutput | [in] Pointer to a MetadataOutput instance. |
 | bool enable | [in] Whether to enable delivery of in frame metadata for encoder. **true** to enable, **false** otherwise. |
 
 **Returns**:
@@ -608,7 +608,7 @@ Check if in frame metdata for encoder is supported.
 
 | Parameter | Description |
 | -- | -- |
-| [const Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)* metadataOutput | [in] Pointer to a MetadataOutput instance. |
+| [const Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)\* metadataOutput | [in] Pointer to a MetadataOutput instance. |
 
 **Returns**:
 

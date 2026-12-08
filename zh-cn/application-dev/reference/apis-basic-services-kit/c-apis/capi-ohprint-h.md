@@ -54,31 +54,31 @@
 
 | 名称 | typedef关键字 | 描述 |
 | -- | -- | -- |
-| [typedef void(\*Print_WriteResultCallback)(const char *jobId, uint32_t code)](#print_writeresultcallback) | Print_WriteResultCallback | 写文件结果回调。 |
-| [typedef void(\*Print_OnStartLayoutWrite)(const char *jobId, uint32_t fd, const Print_PrintAttributes *oldAttrs, const Print_PrintAttributes *newAttrs, Print_WriteResultCallback writeCallback)](#print_onstartlayoutwrite) | Print_OnStartLayoutWrite | 打印开始布局回调。 |
-| [typedef void(\*Print_OnJobStateChanged)(const char *jobId, uint32_t state)](#print_onjobstatechanged) | Print_OnJobStateChanged | 打印任务状态回调。 |
-| [typedef void (\*Print_PrinterDiscoveryCallback)(Print_DiscoveryEvent event, const Print_PrinterInfo *printerInfo)](#print_printerdiscoverycallback) | Print_PrinterDiscoveryCallback | 打印机发现回调。 |
-| [typedef void (\*Print_PrinterChangeCallback)(Print_PrinterEvent event, const Print_PrinterInfo *printerInfo)](#print_printerchangecallback) | Print_PrinterChangeCallback | 打印机变更回调。 |
+| [typedef void(\*Print_WriteResultCallback)(const char \*jobId, uint32_t code)](#print_writeresultcallback) | Print_WriteResultCallback | 写文件结果回调。 |
+| [typedef void(\*Print_OnStartLayoutWrite)(const char \*jobId, uint32_t fd, const Print_PrintAttributes \*oldAttrs, const Print_PrintAttributes \*newAttrs, Print_WriteResultCallback writeCallback)](#print_onstartlayoutwrite) | Print_OnStartLayoutWrite | 打印开始布局回调。 |
+| [typedef void(\*Print_OnJobStateChanged)(const char \*jobId, uint32_t state)](#print_onjobstatechanged) | Print_OnJobStateChanged | 打印任务状态回调。 |
+| [typedef void (\*Print_PrinterDiscoveryCallback)(Print_DiscoveryEvent event, const Print_PrinterInfo \*printerInfo)](#print_printerdiscoverycallback) | Print_PrinterDiscoveryCallback | 打印机发现回调。 |
+| [typedef void (\*Print_PrinterChangeCallback)(Print_PrinterEvent event, const Print_PrinterInfo \*printerInfo)](#print_printerchangecallback) | Print_PrinterChangeCallback | 打印机变更回调。 |
 | [Print_ErrorCode OH_Print_Init()](#oh_print_init) | - | 此API用于检查并拉起打印服务，初始化打印客户端，并建立与打印服务的连接。调用其它打印API前，必须先调用此方法完成初始化，否则将因打印服务连接未建立而导致其他API无法正常工作。在使用完毕后， 需调用OH_Print_Release()关闭连接并释放打印客户端资源，否则会导致打印服务连接未关闭及客户端资源泄漏。 |
 | [Print_ErrorCode OH_Print_Release()](#oh_print_release) | - | 此API用于关闭与打印服务的连接，注销所有已注册的回调，并释放打印客户端资源。 |
 | [Print_ErrorCode OH_Print_StartPrinterDiscovery(Print_PrinterDiscoveryCallback callback)](#oh_print_startprinterdiscovery) | - | 此API用于开始发现打印机。发现过程中，可通过传入的Print_PrinterDiscoveryCallback回调通知打印机发现事件和获取Print_PrinterInfo打印机信息。 完成发现后可调用OH_Print_StopPrinterDiscovery()停止发现流程，否则导致发现流程持续运行，消耗系统资源。 |
 | [Print_ErrorCode OH_Print_StopPrinterDiscovery()](#oh_print_stopprinterdiscovery) | - | 此API用于停止发现打印机。 |
-| [Print_ErrorCode OH_Print_ConnectPrinter(const char *printerId)](#oh_print_connectprinter) | - | 此API用于使用打印机ID连接打印机。 |
-| [Print_ErrorCode OH_Print_StartPrintJob(const Print_PrintJob *printJob)](#oh_print_startprintjob) | - | 此API用于开始发起打印任务。调用此API前，待使用的打印机应在已连接的打印机列表中。 |
+| [Print_ErrorCode OH_Print_ConnectPrinter(const char \*printerId)](#oh_print_connectprinter) | - | 此API用于使用打印机ID连接打印机。 |
+| [Print_ErrorCode OH_Print_StartPrintJob(const Print_PrintJob \*printJob)](#oh_print_startprintjob) | - | 此API用于开始发起打印任务。调用此API前，待使用的打印机应在已连接的打印机列表中。 |
 | [Print_ErrorCode OH_Print_RegisterPrinterChangeListener(Print_PrinterChangeCallback callback)](#oh_print_registerprinterchangelistener) | - | 此API用于注册打印机变更回调。当不再需要监听打印机变更事件时，需调用OH_Print_UnregisterPrinterChangeListener()注销回调。未注销回调会导致回调持续生效， 可能引发不必要的回调调用和资源占用。 |
 | [void OH_Print_UnregisterPrinterChangeListener()](#oh_print_unregisterprinterchangelistener) | - | 此API用于注销打印机变更回调。 |
-| [Print_ErrorCode OH_Print_QueryPrinterList(Print_StringList *printerIdList)](#oh_print_queryprinterlist) | - | 此API用于查询已添加的打印机列表。在使用完毕后，需调用OH_Print_ReleasePrinterList()释放查询结果所占内存，否则可能导致内存泄漏。 |
-| [void OH_Print_ReleasePrinterList(Print_StringList *printerIdList)](#oh_print_releaseprinterlist) | - | 此API用于释放打印机列表内存。传入的指针应来自OH_Print_QueryPrinterList()的查询结果。 |
-| [Print_ErrorCode OH_Print_QueryPrinterInfo(const char *printerId, Print_PrinterInfo **printerInfo)](#oh_print_queryprinterinfo) | - | 此API用于根据打印机ID查询打印机信息。使用完毕后，需调用OH_Print_ReleasePrinterInfo()释放查询结果所占内存，否则可能导致内存泄漏。 |
-| [void OH_Print_ReleasePrinterInfo(Print_PrinterInfo *printerInfo)](#oh_print_releaseprinterinfo) | - | 此API用于释放打印机信息内存。传入的指针应来自OH_Print_QueryPrinterInfo()的查询结果。 |
+| [Print_ErrorCode OH_Print_QueryPrinterList(Print_StringList \*printerIdList)](#oh_print_queryprinterlist) | - | 此API用于查询已添加的打印机列表。在使用完毕后，需调用OH_Print_ReleasePrinterList()释放查询结果所占内存，否则可能导致内存泄漏。 |
+| [void OH_Print_ReleasePrinterList(Print_StringList \*printerIdList)](#oh_print_releaseprinterlist) | - | 此API用于释放打印机列表内存。传入的指针应来自OH_Print_QueryPrinterList()的查询结果。 |
+| [Print_ErrorCode OH_Print_QueryPrinterInfo(const char \*printerId, Print_PrinterInfo \*\*printerInfo)](#oh_print_queryprinterinfo) | - | 此API用于根据打印机ID查询打印机信息。使用完毕后，需调用OH_Print_ReleasePrinterInfo()释放查询结果所占内存，否则可能导致内存泄漏。 |
+| [void OH_Print_ReleasePrinterInfo(Print_PrinterInfo \*printerInfo)](#oh_print_releaseprinterinfo) | - | 此API用于释放打印机信息内存。传入的指针应来自OH_Print_QueryPrinterInfo()的查询结果。 |
 | [Print_ErrorCode OH_Print_LaunchPrinterManager()](#oh_print_launchprintermanager) | - | 此API用于启动系统的打印机管理窗口。 |
-| [Print_ErrorCode OH_Print_QueryPrinterProperties(const char *printerId, const Print_StringList *propertyKeyList, Print_PropertyList *propertyList)](#oh_print_queryprinterproperties) | - | 此API用于根据属性关键字列表查询对应的打印机属性值。在使用完毕后，需调用OH_Print_ReleasePrinterProperties()释放查询结果所占内存，否则可能会导致内存泄漏。 |
-| [void OH_Print_ReleasePrinterProperties(Print_PropertyList *propertyList)](#oh_print_releaseprinterproperties) | - | 此API用于释放属性列表内存。传入的指针应来自OH_Print_QueryPrinterProperties()的查询结果。 |
-| [Print_ErrorCode OH_Print_UpdatePrinterProperties(const char *printerId, const Print_PropertyList *propertyList)](#oh_print_updateprinterproperties) | - | 此API用于根据属性键值对列表设置打印机属性。 |
-| [Print_ErrorCode OH_Print_RestorePrinterProperties(const char *printerId, const Print_StringList *propertyKeyList)](#oh_print_restoreprinterproperties) | - | 此API用于根据属性关键字列表将打印机属性恢复为默认设置。 |
-| [Print_ErrorCode OH_Print_StartPrintByNative(const char *printJobName, Print_PrintDocCallback printDocCallback, void *context)](#oh_print_startprintbynative) | - | 此API用于启动系统打印应用，适用于需要用户在打印前通过系统打印应用选择打印机和设置打印参数（如份数、双面、色彩等）的场景。 |
-| [typedef void(\*OH_Print_OnJobStateChanged)(const char *jobId, OH_Print_JobState state)](#oh_print_onjobstatechanged) | OH_Print_OnJobStateChanged | 打印任务状态回调。与Print_OnJobStateChanged（使用uint32_t表示状态，起始版本13）相比，本回调使用OH_Print_JobState枚举表示任务状态，语义更清晰、类型更安全。 |
-| [Print_ErrorCode OH_Print_StartPrintWithJobStateCallback(const Print_PrintJob *printJob, OH_Print_OnJobStateChanged jobStateChangedCb)](#oh_print_startprintwithjobstatecallback) | - | 此API用于下发打印任务，并附带任务状态变更回调功能，适合需要监听打印任务执行状态（如成功、失败、取消等）的场景。调用此API前，待使用的打印机应在已连接的打印机列表中；如无需监听任务状态变化， 可使用OH_Print_StartPrintJob。 |
+| [Print_ErrorCode OH_Print_QueryPrinterProperties(const char \*printerId, const Print_StringList \*propertyKeyList, Print_PropertyList \*propertyList)](#oh_print_queryprinterproperties) | - | 此API用于根据属性关键字列表查询对应的打印机属性值。在使用完毕后，需调用OH_Print_ReleasePrinterProperties()释放查询结果所占内存，否则可能会导致内存泄漏。 |
+| [void OH_Print_ReleasePrinterProperties(Print_PropertyList \*propertyList)](#oh_print_releaseprinterproperties) | - | 此API用于释放属性列表内存。传入的指针应来自OH_Print_QueryPrinterProperties()的查询结果。 |
+| [Print_ErrorCode OH_Print_UpdatePrinterProperties(const char \*printerId, const Print_PropertyList \*propertyList)](#oh_print_updateprinterproperties) | - | 此API用于根据属性键值对列表设置打印机属性。(已废弃) |
+| [Print_ErrorCode OH_Print_RestorePrinterProperties(const char \*printerId, const Print_StringList \*propertyKeyList)](#oh_print_restoreprinterproperties) | - | 此API用于根据属性关键字列表将打印机属性恢复为默认设置。(已废弃) |
+| [Print_ErrorCode OH_Print_StartPrintByNative(const char \*printJobName, Print_PrintDocCallback printDocCallback, void \*context)](#oh_print_startprintbynative) | - | 此API用于启动系统打印应用，适用于需要用户在打印前通过系统打印应用选择打印机和设置打印参数（如份数、双面、色彩等）的场景。 |
+| [typedef void(\*OH_Print_OnJobStateChanged)(const char \*jobId, OH_Print_JobState state)](#oh_print_onjobstatechanged) | OH_Print_OnJobStateChanged | 打印任务状态回调。与Print_OnJobStateChanged（使用uint32_t表示状态，起始版本13）相比，本回调使用OH_Print_JobState枚举表示任务状态，语义更清晰、类型更安全。 |
+| [Print_ErrorCode OH_Print_StartPrintWithJobStateCallback(const Print_PrintJob \*printJob, OH_Print_OnJobStateChanged jobStateChangedCb)](#oh_print_startprintwithjobstatecallback) | - | 此API用于下发打印任务，并附带任务状态变更回调功能，适合需要监听打印任务执行状态（如成功、失败、取消等）的场景。调用此API前，待使用的打印机应在已连接的打印机列表中；如无需监听任务状态变化， 可使用OH_Print_StartPrintJob。 |
 
 ## 枚举类型说明
 
@@ -366,7 +366,7 @@ typedef void(*Print_WriteResultCallback)(const char *jobId, uint32_t code)
 
 | 参数项 | 描述 |
 | -- | -- |
-| const char *jobId | 打印任务的ID。 |
+| const char \*jobId | 打印任务的ID。 |
 | uint32_t code | 写文件的结果。0表示文件创建成功；1表示文件创建失败；2表示文件创建成功但未渲染。 |
 
 ### Print_OnStartLayoutWrite()
@@ -389,10 +389,10 @@ typedef void(*Print_OnStartLayoutWrite)(const char *jobId, uint32_t fd, const Pr
 
 | 参数项 | 描述 |
 | -- | -- |
-| const char *jobId | 打印任务的ID。 |
+| const char \*jobId | 打印任务的ID。 |
 | uint32_t fd | 待写入的文件描述符。 |
-| [const Print_PrintAttributes](capi-print-print-printattributes.md) *oldAttrs | 上一次打印任务的打印属性。 |
-| [const Print_PrintAttributes](capi-print-print-printattributes.md) *newAttrs | 当前打印任务的打印属性。 |
+| [const Print_PrintAttributes](capi-print-print-printattributes.md) \*oldAttrs | 上一次打印任务的打印属性。 |
+| [const Print_PrintAttributes](capi-print-print-printattributes.md) \*newAttrs | 当前打印任务的打印属性。 |
 | [Print_WriteResultCallback](capi-ohprint-h.md#print_writeresultcallback) writeCallback | 写文件结果回调。 |
 
 ### Print_OnJobStateChanged()
@@ -415,7 +415,7 @@ typedef void(*Print_OnJobStateChanged)(const char *jobId, uint32_t state)
 
 | 参数项 | 描述 |
 | -- | -- |
-| const char *jobId | 打印任务的ID。 |
+| const char \*jobId | 打印任务的ID。 |
 | uint32_t state | 当前打印任务的状态，取值及各状态含义可参考 [OH_Print_JobState](capi-ohprint-h.md#oh_print_jobstate) 枚举。 |
 
 ### Print_PrinterDiscoveryCallback()
@@ -439,7 +439,7 @@ typedef void (*Print_PrinterDiscoveryCallback)(Print_DiscoveryEvent event, const
 | 参数项 | 描述 |
 | -- | -- |
 | [Print_DiscoveryEvent](capi-ohprint-h.md#print_discoveryevent) event | 打印机发现过程中的发现事件。 |
-| [const Print_PrinterInfo](capi-print-print-printerinfo.md) *printerInfo | 发现事件发生时的打印机信息。 |
+| [const Print_PrinterInfo](capi-print-print-printerinfo.md) \*printerInfo | 发现事件发生时的打印机信息。 |
 
 ### Print_PrinterChangeCallback()
 
@@ -462,7 +462,7 @@ typedef void (*Print_PrinterChangeCallback)(Print_PrinterEvent event, const Prin
 | 参数项 | 描述 |
 | -- | -- |
 | [Print_PrinterEvent](capi-ohprint-h.md#print_printerevent) event | 打印服务运行期间的打印机变更事件。 |
-| [const Print_PrinterInfo](capi-print-print-printerinfo.md) *printerInfo | 变更事件发生时的打印机信息。 |
+| [const Print_PrinterInfo](capi-print-print-printerinfo.md) \*printerInfo | 变更事件发生时的打印机信息。 |
 
 ### OH_Print_Init()
 
@@ -586,7 +586,7 @@ Print_ErrorCode OH_Print_ConnectPrinter(const char *printerId)
 
 | 参数项 | 描述 |
 | -- | -- |
-| const char *printerId | 待连接的打印机ID，应为已发现的打印机列表中的打印机，不能为NULL。 |
+| const char \*printerId | 待连接的打印机ID，应为已发现的打印机列表中的打印机，不能为NULL。 |
 
 **返回值：**
 
@@ -616,7 +616,7 @@ Print_ErrorCode OH_Print_StartPrintJob(const Print_PrintJob *printJob)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const Print_PrintJob](capi-print-print-printjob.md) *printJob | 指向指定打印任务信息的 [Print_PrintJob](capi-print-print-printjob.md) 实例的指针，不能为NULL，其中引用的打印机需已通过OH_Print_ConnectPrinter连接。 |
+| [const Print_PrintJob](capi-print-print-printjob.md) \*printJob | 指向指定打印任务信息的 [Print_PrintJob](capi-print-print-printjob.md) 实例的指针，不能为NULL，其中引用的打印机需已通过OH_Print_ConnectPrinter连接。 |
 
 **返回值：**
 
@@ -694,7 +694,7 @@ Print_ErrorCode OH_Print_QueryPrinterList(Print_StringList *printerIdList)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [Print_StringList](capi-print-print-stringlist.md) *printerIdList | 用于存储查询到的打印机ID列表的 [Print_StringList](capi-print-print-stringlist.md) 实例指针，不能为NULL。 |
+| [Print_StringList](capi-print-print-stringlist.md) \*printerIdList | 用于存储查询到的打印机ID列表的 [Print_StringList](capi-print-print-stringlist.md) 实例指针，不能为NULL。 |
 
 **返回值：**
 
@@ -722,7 +722,7 @@ void OH_Print_ReleasePrinterList(Print_StringList *printerIdList)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [Print_StringList](capi-print-print-stringlist.md) *printerIdList | 待释放的已查询打印机ID列表。 |
+| [Print_StringList](capi-print-print-stringlist.md) \*printerIdList | 待释放的已查询打印机ID列表。 |
 
 ### OH_Print_QueryPrinterInfo()
 
@@ -746,8 +746,8 @@ Print_ErrorCode OH_Print_QueryPrinterInfo(const char *printerId, Print_PrinterIn
 
 | 参数项 | 描述 |
 | -- | -- |
-| const char *printerId | 待查询的打印机ID，应为已连接的打印机列表中的打印机ID，不能为NULL。 |
-| [Print_PrinterInfo](capi-print-print-printerinfo.md) **printerInfo | 用于存储打印机信息的 [Print_PrinterInfo](capi-print-print-printerinfo.md) 指针的指针，不能为NULL。 |
+| const char \*printerId | 待查询的打印机ID，应为已连接的打印机列表中的打印机ID，不能为NULL。 |
+| [Print_PrinterInfo](capi-print-print-printerinfo.md) \*\*printerInfo | 用于存储打印机信息的 [Print_PrinterInfo](capi-print-print-printerinfo.md) 指针的指针，不能为NULL。 |
 
 **返回值：**
 
@@ -775,7 +775,7 @@ void OH_Print_ReleasePrinterInfo(Print_PrinterInfo *printerInfo)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [Print_PrinterInfo](capi-print-print-printerinfo.md) *printerInfo | 待释放的已查询打印机信息指针。 |
+| [Print_PrinterInfo](capi-print-print-printerinfo.md) \*printerInfo | 待释放的已查询打印机信息指针。 |
 
 ### OH_Print_LaunchPrinterManager()
 
@@ -821,9 +821,9 @@ Print_ErrorCode OH_Print_QueryPrinterProperties(const char *printerId, const Pri
 
 | 参数项 | 描述 |
 | -- | -- |
-| const char *printerId | 待查询的打印机ID，必须是已连接的打印机ID，不能为NULL。 |
-| [const Print_StringList](capi-print-print-stringlist.md) *propertyKeyList | 待查询的属性关键字列表，不能为NULL且内部的字符串数组不能为NULL。 |
-| [Print_PropertyList](capi-print-print-propertylist.md) *propertyList | 查询到的打印机属性值列表，不能为NULL。 |
+| const char \*printerId | 待查询的打印机ID，必须是已连接的打印机ID，不能为NULL。 |
+| [const Print_StringList](capi-print-print-stringlist.md) \*propertyKeyList | 待查询的属性关键字列表，不能为NULL且内部的字符串数组不能为NULL。 |
+| [Print_PropertyList](capi-print-print-propertylist.md) \*propertyList | 查询到的打印机属性值列表，不能为NULL。 |
 
 **返回值：**
 
@@ -851,7 +851,7 @@ void OH_Print_ReleasePrinterProperties(Print_PropertyList *propertyList)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [Print_PropertyList](capi-print-print-propertylist.md) *propertyList | 待释放的已查询打印机属性值指针。 |
+| [Print_PropertyList](capi-print-print-propertylist.md) \*propertyList | 待释放的已查询打印机属性值指针。 |
 
 ### OH_Print_UpdatePrinterProperties()
 
@@ -871,12 +871,14 @@ Print_ErrorCode OH_Print_UpdatePrinterProperties(const char *printerId, const Pr
 
 **起始版本：** 12
 
+**废弃版本：** 26.1.0
+
 **参数：**
 
 | 参数项 | 描述 |
 | -- | -- |
-| const char *printerId | 待设置的打印机ID，必须是已连接的打印机列表中的打印机ID，不能为NULL。 |
-| [const Print_PropertyList](capi-print-print-propertylist.md) *propertyList | 待设置的打印机属性值列表，不能为NULL且内部的属性数组不能为NULL。 |
+| const char \*printerId | 待设置的打印机ID，必须是已连接的打印机列表中的打印机ID，不能为NULL。 |
+| [const Print_PropertyList](capi-print-print-propertylist.md) \*propertyList | 待设置的打印机属性值列表，不能为NULL且内部的属性数组不能为NULL。 |
 
 **返回值：**
 
@@ -902,12 +904,14 @@ Print_ErrorCode OH_Print_RestorePrinterProperties(const char *printerId, const P
 
 **起始版本：** 12
 
+**废弃版本：** 26.1.0
+
 **参数：**
 
 | 参数项 | 描述 |
 | -- | -- |
-| const char *printerId | 待恢复的打印机ID，必须是已连接的打印机列表中的打印机ID，不能为NULL。 |
-| [const Print_StringList](capi-print-print-stringlist.md) *propertyKeyList | 待恢复的属性关键字列表，不能为NULL且内部的字符串数组不能为NULL。 |
+| const char \*printerId | 待恢复的打印机ID，必须是已连接的打印机列表中的打印机ID，不能为NULL。 |
+| [const Print_StringList](capi-print-print-stringlist.md) \*propertyKeyList | 待恢复的属性关键字列表，不能为NULL且内部的字符串数组不能为NULL。 |
 
 **返回值：**
 
@@ -937,9 +941,9 @@ Print_ErrorCode OH_Print_StartPrintByNative(const char *printJobName, Print_Prin
 
 | 参数项 | 描述 |
 | -- | -- |
-| const char *printJobName | 此打印任务的名称。 |
+| const char \*printJobName | 此打印任务的名称。 |
 | [Print_PrintDocCallback](capi-print-print-printdoccallback.md) printDocCallback | 打印文档状态回调。 |
-| void *context | 调用方应用的上下文指针，传入NULL表示不需要传递额外数据。 |
+| void \*context | 调用方应用的上下文指针，传入NULL表示不需要传递额外数据。 |
 
 **返回值：**
 
@@ -967,7 +971,7 @@ typedef void(*OH_Print_OnJobStateChanged)(const char *jobId, OH_Print_JobState s
 
 | 参数项 | 描述 |
 | -- | -- |
-| const char *jobId | 打印任务的ID。 |
+| const char \*jobId | 打印任务的ID。 |
 | [OH_Print_JobState](capi-ohprint-h.md#oh_print_jobstate) state | 当前打印任务的状态。 |
 
 ### OH_Print_StartPrintWithJobStateCallback()
@@ -992,7 +996,7 @@ Print_ErrorCode OH_Print_StartPrintWithJobStateCallback(const Print_PrintJob *pr
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const Print_PrintJob](capi-print-print-printjob.md) *printJob | 指向指定打印任务信息的 [Print_PrintJob](capi-print-print-printjob.md) 实例的指针，不能为NULL，其中引用的打印机需已通过OH_Print_ConnectPrinter连接。 |
+| [const Print_PrintJob](capi-print-print-printjob.md) \*printJob | 指向指定打印任务信息的 [Print_PrintJob](capi-print-print-printjob.md) 实例的指针，不能为NULL，其中引用的打印机需已通过OH_Print_ConnectPrinter连接。 |
 | [OH_Print_OnJobStateChanged](capi-ohprint-h.md#oh_print_onjobstatechanged) jobStateChangedCb | 打印任务状态回调，用于监听printJob参数指定的打印任务的状态变更，不能为NULL。 |
 
 **返回值：**

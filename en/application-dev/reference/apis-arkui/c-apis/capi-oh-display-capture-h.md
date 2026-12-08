@@ -18,7 +18,7 @@ The file declares the capability to take screenshots.
 
 | Name | Description |
 | -- | -- |
-| [NativeDisplayManager_ErrorCode OH_NativeDisplayManager_CaptureScreenPixelmap(uint32_t displayId, OH_PixelmapNative **pixelMap)](#oh_nativedisplaymanager_capturescreenpixelmap) | Takes a screenshot of the entire screen. This function can be used to capture a full-screen screenshot on the specified display. |
+| [NativeDisplayManager_ErrorCode OH_NativeDisplayManager_CaptureScreenPixelmap(uint32_t displayId, OH_PixelmapNative \*\*pixelMap)](#oh_nativedisplaymanager_capturescreenpixelmap) | Takes a screenshot of the entire screen. This function can be used to capture a full-screen screenshot on the specified display. |
 
 ## Function description
 
@@ -45,7 +45,7 @@ Takes a screenshot of the entire screen. This function can be used to capture a 
 | Parameter | Description |
 | -- | -- |
 | uint32_t displayId | ID of the display. The value must be a non-negative integer. |
-| [OH_PixelmapNative](../../apis-image-kit/c-apis/capi-image-nativemodule-oh-pixelmapnative.md) **pixelMap | Double pointer to an OH_PixelmapNative object, which is the screenshot taken. |
+| [OH_PixelmapNative](../../apis-image-kit/c-apis/capi-image-nativemodule-oh-pixelmapnative.md) \*\*pixelMap | Double pointer to an OH_PixelmapNative object, which is the screenshot taken. |
 
 **Returns**:
 

@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| void* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
+| void\* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
 | VkBool32 extendedDynamicState3TessellationDomainOrigin | <!--Device-VkBool32 extendedDynamicState3TessellationDomainOrigin--><!--Device-VkBool32 extendedDynamicState3TessellationDomainOrigin-End--> |
 | VkBool32 extendedDynamicState3DepthClampEnable | <!--Device-VkBool32 extendedDynamicState3DepthClampEnable--><!--Device-VkBool32 extendedDynamicState3DepthClampEnable-End--> |
 | VkBool32 extendedDynamicState3PolygonMode | <!--Device-VkBool32 extendedDynamicState3PolygonMode--><!--Device-VkBool32 extendedDynamicState3PolygonMode-End--> |

@@ -20,8 +20,8 @@ Provides C interface for the telephony radio.
 
 | 名称 | 描述 |
 | -- | -- |
-| [Telephony_RadioResult OH_Telephony_GetNetworkState(Telephony_NetworkState *state)](#oh_telephony_getnetworkstate) | 获取网络状态。 |
-| [Telephony_RadioResult OH_Telephony_GetNetworkStateForSlot(int32_t slotId, Telephony_NetworkState *state)](#oh_telephony_getnetworkstateforslot) | 获取给定卡槽ID的网络状态。 |
+| [Telephony_RadioResult OH_Telephony_GetNetworkState(Telephony_NetworkState \*state)](#oh_telephony_getnetworkstate) | 获取网络状态。 |
+| [Telephony_RadioResult OH_Telephony_GetNetworkStateForSlot(int32_t slotId, Telephony_NetworkState \*state)](#oh_telephony_getnetworkstateforslot) | 获取给定卡槽ID的网络状态。 |
 
 ## 函数说明
 
@@ -47,7 +47,7 @@ Telephony_RadioResult OH_Telephony_GetNetworkState(Telephony_NetworkState *state
 
 | 参数项 | 描述 |
 | -- | -- |
-| [Telephony_NetworkState](capi-telephony-telephony-networkstate.md) *state | 用户接收网络状态信息的结构体。 |
+| [Telephony_NetworkState](capi-telephony-telephony-networkstate.md) \*state | 用户接收网络状态信息的结构体。 |
 
 **返回值：**
 
@@ -78,7 +78,7 @@ Telephony_RadioResult OH_Telephony_GetNetworkStateForSlot(int32_t slotId, Teleph
 | 参数项 | 描述 |
 | -- | -- |
 | int32_t slotId | 卡槽ID。 |
-| [Telephony_NetworkState](capi-telephony-telephony-networkstate.md) *state | 用户接收网络状态信息的结构体。 |
+| [Telephony_NetworkState](capi-telephony-telephony-networkstate.md) \*state | 用户接收网络状态信息的结构体。 |
 
 **返回值：**
 

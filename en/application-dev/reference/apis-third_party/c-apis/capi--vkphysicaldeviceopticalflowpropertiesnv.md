@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| void* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
+| void\* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
 | VkOpticalFlowGridSizeFlagsNV supportedOutputGridSizes | <!--Device-VkOpticalFlowGridSizeFlagsNV supportedOutputGridSizes--><!--Device-VkOpticalFlowGridSizeFlagsNV supportedOutputGridSizes-End--> |
 | VkOpticalFlowGridSizeFlagsNV supportedHintGridSizes | <!--Device-VkOpticalFlowGridSizeFlagsNV supportedHintGridSizes--><!--Device-VkOpticalFlowGridSizeFlagsNV supportedHintGridSizes-End--> |
 | VkBool32 hintSupported | <!--Device-VkBool32 hintSupported--><!--Device-VkBool32 hintSupported-End--> |

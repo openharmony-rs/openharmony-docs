@@ -25,10 +25,10 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| [OH_AVImageGenerator *OH_AVImageGenerator_Create(void)](#oh_avimagegenerator_create) | 创建OH_AVImageGenerator实例，用于生成指定时间点视频帧。 |
-| [OH_AVErrCode OH_AVImageGenerator_SetFDSource(OH_AVImageGenerator* generator, int32_t fd, int64_t offset, int64_t size)](#oh_avimagegenerator_setfdsource) | 通过媒体文件描述符设置数据源。 |
-| [OH_AVErrCode OH_AVImageGenerator_FetchFrameByTime(OH_AVImageGenerator* generator, int64_t timeUs, OH_AVImageGenerator_QueryOptions options, OH_PixelmapNative** pixelMap)](#oh_avimagegenerator_fetchframebytime) | 从视频资源中获取指定时间点视频帧。<br> 此函数必须在[OH_AVImageGenerator_SetFDSource](capi-avimage-generator-h.md#oh_avimagegenerator_setfdsource)之后调用。 |
-| [OH_AVErrCode OH_AVImageGenerator_Release(OH_AVImageGenerator* generator)](#oh_avimagegenerator_release) | 释放用于OH_AVImageGenerator的资源以及销毁OH_AVImageGenerator实例。 |
+| [OH_AVImageGenerator \*OH_AVImageGenerator_Create(void)](#oh_avimagegenerator_create) | 创建OH_AVImageGenerator实例，用于生成指定时间点视频帧。 |
+| [OH_AVErrCode OH_AVImageGenerator_SetFDSource(OH_AVImageGenerator\* generator, int32_t fd, int64_t offset, int64_t size)](#oh_avimagegenerator_setfdsource) | 通过媒体文件描述符设置数据源。 |
+| [OH_AVErrCode OH_AVImageGenerator_FetchFrameByTime(OH_AVImageGenerator\* generator, int64_t timeUs, OH_AVImageGenerator_QueryOptions options, OH_PixelmapNative\*\* pixelMap)](#oh_avimagegenerator_fetchframebytime) | 从视频资源中获取指定时间点视频帧。<br> 此函数必须在[OH_AVImageGenerator_SetFDSource](capi-avimage-generator-h.md#oh_avimagegenerator_setfdsource)之后调用。 |
+| [OH_AVErrCode OH_AVImageGenerator_Release(OH_AVImageGenerator\* generator)](#oh_avimagegenerator_release) | 释放用于OH_AVImageGenerator的资源以及销毁OH_AVImageGenerator实例。 |
 
 ## 函数说明
 
@@ -52,7 +52,7 @@ OH_AVImageGenerator *OH_AVImageGenerator_Create(void)
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_AVImageGenerator *](capi-avimagegenerator-oh-avimagegenerator.md) | 创建成功时返回指向OH_AVImageGenerator实例的指针，否则返回空指针。 |
+| [OH_AVImageGenerator \*](capi-avimagegenerator-oh-avimagegenerator.md) | 创建成功时返回指向OH_AVImageGenerator实例的指针，否则返回空指针。 |
 
 ### OH_AVImageGenerator_SetFDSource()
 
@@ -74,7 +74,7 @@ OH_AVErrCode OH_AVImageGenerator_SetFDSource(OH_AVImageGenerator* generator, int
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVImageGenerator](capi-avimagegenerator-oh-avimagegenerator.md)* generator | 指向OH_AVImageGenerator实例的指针。 |
+| [OH_AVImageGenerator](capi-avimagegenerator-oh-avimagegenerator.md)\* generator | 指向OH_AVImageGenerator实例的指针。 |
 | int32_t fd | 媒体源的文件描述符。 |
 | int64_t offset | 媒体源在文件描述符中的偏移量。 |
 | int64_t size | 媒体源的大小。 |
@@ -105,10 +105,10 @@ OH_AVErrCode OH_AVImageGenerator_FetchFrameByTime(OH_AVImageGenerator* generator
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVImageGenerator](capi-avimagegenerator-oh-avimagegenerator.md)* generator | 指向OH_AVImageGenerator实例的指针。 |
+| [OH_AVImageGenerator](capi-avimagegenerator-oh-avimagegenerator.md)\* generator | 指向OH_AVImageGenerator实例的指针。 |
 | int64_t timeUs | 需要获取的视频帧在视频中的时间点，单位为微秒（μs）。 |
 | [OH_AVImageGenerator_QueryOptions](capi-avimage-generator-base-h.md#oh_avimagegenerator_queryoptions) options | 指定如何根据给定时间点查找视频帧的选项。 |
-| [OH_PixelmapNative](../../apis-image-kit/c-apis/capi-image-nativemodule-oh-pixelmapnative.md)** pixelMap | 获取的视频帧对象。 |
+| [OH_PixelmapNative](../../apis-image-kit/c-apis/capi-image-nativemodule-oh-pixelmapnative.md)\*\* pixelMap | 获取的视频帧对象。 |
 
 **返回值：**
 
@@ -136,7 +136,7 @@ OH_AVErrCode OH_AVImageGenerator_Release(OH_AVImageGenerator* generator)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVImageGenerator](capi-avimagegenerator-oh-avimagegenerator.md)* generator | 指向OH_AVImageGenerator实例的指针。 |
+| [OH_AVImageGenerator](capi-avimagegenerator-oh-avimagegenerator.md)\* generator | 指向OH_AVImageGenerator实例的指针。 |
 
 **返回值：**
 

@@ -24,14 +24,14 @@ typedef struct ArkUI_NativeGestureAPI_3 {...} ArkUI_NativeGestureAPI_3
 
 | 名称 | 描述 |
 | -- | -- |
-| [ArkUI_NativeGestureAPI_2*](capi-arkui-nativemodule-arkui-nativegestureapi-2.md) gestureApi2 | 指向ArkUI_NativeGestureAPI_2结构体的指针。<br>**起始版本：** 26.0.0<br><!--Device-ArkUI_NativeGestureAPI_2* gestureApi2--><!--Device-ArkUI_NativeGestureAPI_2* gestureApi2-End--> |
+| [ArkUI_NativeGestureAPI_2\*](capi-arkui-nativemodule-arkui-nativegestureapi-2.md) gestureApi2 | 指向ArkUI_NativeGestureAPI_2结构体的指针。<br>**起始版本：** 26.0.0<br><!--Device-ArkUI_NativeGestureAPI_2* gestureApi2--><!--Device-ArkUI_NativeGestureAPI_2* gestureApi2-End--> |
 
 
 ### 成员函数
 
 | 名称 | 描述 |
 | -- | -- |
-| [ArkUI_ErrorCode (\*setGestureParallelTo)(ArkUI_NodeHandle node, void* userData, ArkUI_GestureRecognizer* (\*parallelGesture)(ArkUI_ParallelGestureEvent* event))](#setgestureparallelto) | Sets the callback function for a parallel gesture event. |
+| [ArkUI_ErrorCode (\*setGestureParallelTo)(ArkUI_NodeHandle node, void\* userData, ArkUI_GestureRecognizer\* (\*parallelGesture)(ArkUI_ParallelGestureEvent\* event))](#setgestureparallelto) | Sets the callback function for a parallel gesture event. |
 
 ## 成员函数说明
 
@@ -53,9 +53,9 @@ Sets the callback function for a parallel gesture event.
 
 | 参数项 | 描述 |
 | -- | -- |
-| node | Pointer to the ArkUI node for which you want to set a parallel gesture event callback. |
-| userData | Pointer to the user-defined data. The caller must ensure the security of the data lifecycle. |
-| parallelGesture | Parallel gesture event. event returns the data of the parallel gesture event.  ParallelGesture returns the pointer to the gesture recognizer that needs parallel recognition. |
+| ArkUI_NodeHandle node | Pointer to the ArkUI node for which you want to set a parallel gesture event callback. |
+| void\* userData | Pointer to the user-defined data. The caller must ensure the security of the data lifecycle. |
+| ArkUI_GestureRecognizer\* (\*parallelGesture)(ArkUI_ParallelGestureEvent\* event) | Parallel gesture event. event returns the data of the parallel gesture event.  ParallelGesture returns the pointer to the gesture recognizer that needs parallel recognition. |
 
 **返回值：**
 

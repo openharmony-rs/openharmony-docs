@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| void* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
+| void\* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
 | uint32_t width | <!--Device-uint32_t width--><!--Device-uint32_t width-End--> |
 | uint32_t height | <!--Device-uint32_t height--><!--Device-uint32_t height-End--> |
 | VkFormat imageFormat | <!--Device-VkFormat imageFormat--><!--Device-VkFormat imageFormat-End--> |

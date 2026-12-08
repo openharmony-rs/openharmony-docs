@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| const void* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
-| VkResult* pResult | <!--Device-VkResult* pResult--><!--Device-VkResult* pResult-End--> |
+| const void\* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
+| VkResult\* pResult | <!--Device-VkResult* pResult--><!--Device-VkResult* pResult-End--> |
 
 

@@ -20,37 +20,37 @@ Declares the APIs for querying device information. This module provides the capa
 
 | Name | Description |
 | -- | -- |
-| [const char *OH_GetDeviceType(void)](#oh_getdevicetype) | Obtains the device type. This API returns a predefined device type in the form of a string. |
-| [const char *OH_GetManufacture(void)](#oh_getmanufacture) | Obtains the device manufacturer. |
-| [const char *OH_GetBrand(void)](#oh_getbrand) | Obtains the device brand. |
-| [const char *OH_GetMarketName(void)](#oh_getmarketname) | Obtains the external product series, that is, the market name. |
-| [const char *OH_GetProductSeries(void)](#oh_getproductseries) | Obtains the product series. |
-| [const char *OH_GetProductModel(void)](#oh_getproductmodel) | Obtains the product model. |
-| [const char *OH_GetSoftwareModel(void)](#oh_getsoftwaremodel) | Obtains the software model. When the same software version is used on different hardware models, this field is used to distinguish different software branches. |
-| [const char *OH_GetHardwareModel(void)](#oh_gethardwaremodel) | Obtains the hardware model. |
-| [const char *OH_GetBootloaderVersion(void)](#oh_getbootloaderversion) | Obtains the Bootloader version. |
-| [const char *OH_GetAbiList(void)](#oh_getabilist) | Obtains the ABI list. |
-| [const char *OH_GetSecurityPatchTag(void)](#oh_getsecuritypatchtag) | Obtains the security patch tag. |
-| [const char *OH_GetDisplayVersion(void)](#oh_getdisplayversion) | Obtains the display version. |
-| [const char *OH_GetIncrementalVersion(void)](#oh_getincrementalversion) | Obtains the incremental version. |
-| [const char *OH_GetOsReleaseType(void)](#oh_getosreleasetype) | Obtains the OS release type. This API returns a predefined OS release type in the form of a string. |
-| [const char *OH_GetOSFullName(void)](#oh_getosfullname) | Obtains the OS full name. |
+| [const char \*OH_GetDeviceType(void)](#oh_getdevicetype) | Obtains the device type. This API returns a predefined device type in the form of a string. |
+| [const char \*OH_GetManufacture(void)](#oh_getmanufacture) | Obtains the device manufacturer. |
+| [const char \*OH_GetBrand(void)](#oh_getbrand) | Obtains the device brand. |
+| [const char \*OH_GetMarketName(void)](#oh_getmarketname) | Obtains the external product series, that is, the market name. |
+| [const char \*OH_GetProductSeries(void)](#oh_getproductseries) | Obtains the product series. |
+| [const char \*OH_GetProductModel(void)](#oh_getproductmodel) | Obtains the product model. |
+| [const char \*OH_GetSoftwareModel(void)](#oh_getsoftwaremodel) | Obtains the software model. When the same software version is used on different hardware models, this field is used to distinguish different software branches. |
+| [const char \*OH_GetHardwareModel(void)](#oh_gethardwaremodel) | Obtains the hardware model. |
+| [const char \*OH_GetBootloaderVersion(void)](#oh_getbootloaderversion) | Obtains the Bootloader version. |
+| [const char \*OH_GetAbiList(void)](#oh_getabilist) | Obtains the ABI list. |
+| [const char \*OH_GetSecurityPatchTag(void)](#oh_getsecuritypatchtag) | Obtains the security patch tag. |
+| [const char \*OH_GetDisplayVersion(void)](#oh_getdisplayversion) | Obtains the display version. |
+| [const char \*OH_GetIncrementalVersion(void)](#oh_getincrementalversion) | Obtains the incremental version. |
+| [const char \*OH_GetOsReleaseType(void)](#oh_getosreleasetype) | Obtains the OS release type. This API returns a predefined OS release type in the form of a string. |
+| [const char \*OH_GetOSFullName(void)](#oh_getosfullname) | Obtains the OS full name. |
 | [int OH_GetSdkApiVersion(void)](#oh_getsdkapiversion) | Obtains the SDK API version. |
 | [int OH_GetSdkMinorApiVersion(void)](#oh_getsdkminorapiversion) | Obtains the SDK minor API version. Starting from API version 26.0.0, the minor version is introduced as part of semantic versioning. It is the middle field in the semantic version and is an integer. The complete API version is represented by sdkApiVersion.sdkMinorApiVersion.sdkPatchApiVersion. |
 | [int OH_GetSdkPatchApiVersion(void)](#oh_getsdkpatchapiversion) | Obtains the SDK patch API version. Starting from API version 26.0.0, the patch version is introduced as part of semantic versioning. It is the third field in the semantic version and is an integer. The complete API version is represented by sdkApiVersion.sdkMinorApiVersion.sdkPatchApiVersion. |
 | [int OH_GetFirstApiVersion(void)](#oh_getfirstapiversion) | Obtains the first API version, which is the API version supported by the device when it was first released. |
-| [const char *OH_GetVersionId(void)](#oh_getversionid) | Obtains the version ID. |
-| [const char *OH_GetBuildType(void)](#oh_getbuildtype) | Obtains the build type. |
-| [const char *OH_GetBuildUser(void)](#oh_getbuilduser) | Obtains the build user. |
-| [const char *OH_GetBuildHost(void)](#oh_getbuildhost) | Obtains the build host. |
-| [const char *OH_GetBuildTime(void)](#oh_getbuildtime) | Obtains the build time. |
-| [const char *OH_GetBuildRootHash(void)](#oh_getbuildroothash) | Obtains the build root hash. |
-| [const char *OH_GetDistributionOSName(void)](#oh_getdistributionosname) | Obtains the ISV distribution OS name. ISVs can use their own OS names. |
-| [const char *OH_GetDistributionOSVersion(void)](#oh_getdistributionosversion) | Obtains the ISV distribution OS version. |
+| [const char \*OH_GetVersionId(void)](#oh_getversionid) | Obtains the version ID. |
+| [const char \*OH_GetBuildType(void)](#oh_getbuildtype) | Obtains the build type. |
+| [const char \*OH_GetBuildUser(void)](#oh_getbuilduser) | Obtains the build user. |
+| [const char \*OH_GetBuildHost(void)](#oh_getbuildhost) | Obtains the build host. |
+| [const char \*OH_GetBuildTime(void)](#oh_getbuildtime) | Obtains the build time. |
+| [const char \*OH_GetBuildRootHash(void)](#oh_getbuildroothash) | Obtains the build root hash. |
+| [const char \*OH_GetDistributionOSName(void)](#oh_getdistributionosname) | Obtains the ISV distribution OS name. ISVs can use their own OS names. |
+| [const char \*OH_GetDistributionOSVersion(void)](#oh_getdistributionosversion) | Obtains the ISV distribution OS version. |
 | [int OH_GetDistributionOSApiVersion(void)](#oh_getdistributionosapiversion) | Obtains the ISV distribution OS API version. |
-| [const char *OH_GetDistributionOSReleaseType(void)](#oh_getdistributionosreleasetype) | Obtains the ISV distribution OS release type. |
-| [int32_t OH_GetDiskSN(char *diskSn)](#oh_getdisksn) | Obtain the disk serial number. The size of the parameter buffer cannot be less than 65 bytes. |
-| [const char *OH_GetOdid(void)](#oh_getodid) | Obtains the Open device identifier. |
+| [const char \*OH_GetDistributionOSReleaseType(void)](#oh_getdistributionosreleasetype) | Obtains the ISV distribution OS release type. |
+| [int32_t OH_GetDiskSN(char \*diskSn)](#oh_getdisksn) | Obtain the disk serial number. The size of the parameter buffer cannot be less than 65 bytes. |
+| [const char \*OH_GetOdid(void)](#oh_getodid) | Obtains the Open device identifier. |
 
 ## Function description
 
@@ -74,7 +74,7 @@ Obtains the device type. This API returns a predefined device type in the form o
 
 | Type | Description |
 | -- | -- |
-| const char * | Device type as a string. The options are as follows: <br>• **phone** <br>• **default**: default value returned when the device type cannot be identified <br>• **wearable** <br>• **liteWearable** <br>• **tablet** <br>• **tv** <br>• **car** <br>• **smartVision** |
+| const char \* | Device type as a string. The options are as follows: <br>• **phone** <br>• **default**: default value returned when the device type cannot be identified <br>• **wearable** <br>• **liteWearable** <br>• **tablet** <br>• **tv** <br>• **car** <br>• **smartVision** |
 
 ### OH_GetManufacture()
 
@@ -96,7 +96,7 @@ Obtains the device manufacturer.
 
 | Type | Description |
 | -- | -- |
-| const char * | Returns a device manufacturer. The value is of the string type. |
+| const char \* | Returns a device manufacturer. The value is of the string type. |
 
 ### OH_GetBrand()
 
@@ -118,7 +118,7 @@ Obtains the device brand.
 
 | Type | Description |
 | -- | -- |
-| const char * | Returns a device brand. The value is of the string type. |
+| const char \* | Returns a device brand. The value is of the string type. |
 
 ### OH_GetMarketName()
 
@@ -140,7 +140,7 @@ Obtains the external product series, that is, the market name.
 
 | Type | Description |
 | -- | -- |
-| const char * | Returns a market name. The value is of the string type. |
+| const char \* | Returns a market name. The value is of the string type. |
 
 ### OH_GetProductSeries()
 
@@ -162,7 +162,7 @@ Obtains the product series.
 
 | Type | Description |
 | -- | -- |
-| const char * | Returns the product series. The value is of the string type. |
+| const char \* | Returns the product series. The value is of the string type. |
 
 ### OH_GetProductModel()
 
@@ -184,7 +184,7 @@ Obtains the product model.
 
 | Type | Description |
 | -- | -- |
-| const char * | Returns a product model. The value is of the string type. |
+| const char \* | Returns a product model. The value is of the string type. |
 
 ### OH_GetSoftwareModel()
 
@@ -206,7 +206,7 @@ Obtains the software model. When the same software version is used on different 
 
 | Type | Description |
 | -- | -- |
-| const char * | Returns a software model. The value is of the string type. |
+| const char \* | Returns a software model. The value is of the string type. |
 
 ### OH_GetHardwareModel()
 
@@ -228,7 +228,7 @@ Obtains the hardware model.
 
 | Type | Description |
 | -- | -- |
-| const char * | Hardware model. The value is of the string type. Common values include **TASA00CVN1**. |
+| const char \* | Hardware model. The value is of the string type. Common values include **TASA00CVN1**. |
 
 ### OH_GetBootloaderVersion()
 
@@ -250,7 +250,7 @@ Obtains the Bootloader version.
 
 | Type | Description |
 | -- | -- |
-| const char * | Bootloader version. The value is of the string type. Common values include **bootloader**. |
+| const char \* | Bootloader version. The value is of the string type. Common values include **bootloader**. |
 
 ### OH_GetAbiList()
 
@@ -272,7 +272,7 @@ Obtains the ABI list.
 
 | Type | Description |
 | -- | -- |
-| const char * | ABI list supported. The value is of the string type. Multiple values are separated by commas (,). Common values include **arm64-v8a**. |
+| const char \* | ABI list supported. The value is of the string type. Multiple values are separated by commas (,). Common values include **arm64-v8a**. |
 
 ### OH_GetSecurityPatchTag()
 
@@ -294,7 +294,7 @@ Obtains the security patch tag.
 
 | Type | Description |
 | -- | -- |
-| const char * | Security patch tag. The value is of the string type. The format is **YYYY/MM/DD**, for example, **2023/10/05**, indicating the release date of the security patch. |
+| const char \* | Security patch tag. The value is of the string type. The format is **YYYY/MM/DD**, for example, **2023/10/05**, indicating the release date of the security patch. |
 
 ### OH_GetDisplayVersion()
 
@@ -316,7 +316,7 @@ Obtains the display version.
 
 | Type | Description |
 | -- | -- |
-| const char * | Product version of the device. The value is of the string type. |
+| const char \* | Product version of the device. The value is of the string type. |
 
 ### OH_GetIncrementalVersion()
 
@@ -338,7 +338,7 @@ Obtains the incremental version.
 
 | Type | Description |
 | -- | -- |
-| const char * | Incremental version. The value is of the string type. Common values include **6.1.1.120**. |
+| const char \* | Incremental version. The value is of the string type. Common values include **6.1.1.120**. |
 
 ### OH_GetOsReleaseType()
 
@@ -360,7 +360,7 @@ Obtains the OS release type. This API returns a predefined OS release type in th
 
 | Type | Description |
 | -- | -- |
-| const char * | OS release type. The options include **Release**, **Beta**, and **Canary** <br>A specific release type can be **release** or **Beta1**. <br>-&nbsp;**Canary**: Preliminary release open only to specific developers. This release does not promise API stability and may require tolerance of instability. <br>-&nbsp;**Beta**: Release open to all developers. This release does not promise API stability and may require tolerance of instability. <br>-&nbsp;**Release**: Official release open to all developers. This release promises that all APIs are stable. |
+| const char \* | OS release type. The options include **Release**, **Beta**, and **Canary** <br>A specific release type can be **release** or **Beta1**. <br>-&nbsp;**Canary**: Preliminary release open only to specific developers. This release does not promise API stability and may require tolerance of instability. <br>-&nbsp;**Beta**: Release open to all developers. This release does not promise API stability and may require tolerance of instability. <br>-&nbsp;**Release**: Official release open to all developers. This release promises that all APIs are stable. |
 
 ### OH_GetOSFullName()
 
@@ -382,7 +382,7 @@ Obtains the OS full name.
 
 | Type | Description |
 | -- | -- |
-| const char * | Full OS name. The value is of the string type. The version format is **OpenHarmony-x.x.x.x**. |
+| const char \* | Full OS name. The value is of the string type. The version format is **OpenHarmony-x.x.x.x**. |
 
 ### OH_GetSdkApiVersion()
 
@@ -492,7 +492,7 @@ Obtains the version ID.
 
 | Type | Description |
 | -- | -- |
-| const char * | Returns a version ID. The value is of the string type. |
+| const char \* | Returns a version ID. The value is of the string type. |
 
 ### OH_GetBuildType()
 
@@ -514,7 +514,7 @@ Obtains the build type.
 
 | Type | Description |
 | -- | -- |
-| const char * | Build type. The value is of the string type. The default value is **default**. |
+| const char \* | Build type. The value is of the string type. The default value is **default**. |
 
 ### OH_GetBuildUser()
 
@@ -536,7 +536,7 @@ Obtains the build user.
 
 | Type | Description |
 | -- | -- |
-| const char * | Build user. The value is of the string type. The default value is **default**. |
+| const char \* | Build user. The value is of the string type. The default value is **default**. |
 
 ### OH_GetBuildHost()
 
@@ -558,7 +558,7 @@ Obtains the build host.
 
 | Type | Description |
 | -- | -- |
-| const char * | Build host. The value is of the string type. The default value is **default**. |
+| const char \* | Build host. The value is of the string type. The default value is **default**. |
 
 ### OH_GetBuildTime()
 
@@ -580,7 +580,7 @@ Obtains the build time.
 
 | Type | Description |
 | -- | -- |
-| const char * | Build time, indicating the timestamp when the OS version is built. The value is of the string type. Common values include **1783430505910**. |
+| const char \* | Build time, indicating the timestamp when the OS version is built. The value is of the string type. Common values include **1783430505910**. |
 
 ### OH_GetBuildRootHash()
 
@@ -602,7 +602,7 @@ Obtains the build root hash.
 
 | Type | Description |
 | -- | -- |
-| const char * | Build root hash. The value is of the string type. The default value is **default**. |
+| const char \* | Build root hash. The value is of the string type. The default value is **default**. |
 
 ### OH_GetDistributionOSName()
 
@@ -624,7 +624,7 @@ Obtains the ISV distribution OS name. ISVs can use their own OS names.
 
 | Type | Description |
 | -- | -- |
-| const char * | ISV distribution OS name. <br>If no ISV is specified, an empty string is returned. |
+| const char \* | ISV distribution OS name. <br>If no ISV is specified, an empty string is returned. |
 
 ### OH_GetDistributionOSVersion()
 
@@ -646,7 +646,7 @@ Obtains the ISV distribution OS version.
 
 | Type | Description |
 | -- | -- |
-| const char * | Returns an ISV distribution OS version. <br>If no ISV is specified, the value of [OH_GetOSFullName](capi-deviceinfo-h.md#oh_getosfullname) is returned. |
+| const char \* | Returns an ISV distribution OS version. <br>If no ISV is specified, the value of [OH_GetOSFullName](capi-deviceinfo-h.md#oh_getosfullname) is returned. |
 
 ### OH_GetDistributionOSApiVersion()
 
@@ -690,7 +690,7 @@ Obtains the ISV distribution OS release type.
 
 | Type | Description |
 | -- | -- |
-| const char * | ISV distribution OS release type. <br>If no ISV is specified, the value of [OH_GetOsReleaseType](capi-deviceinfo-h.md#oh_getosreleasetype) is returned. |
+| const char \* | ISV distribution OS release type. <br>If no ISV is specified, the value of [OH_GetOsReleaseType](capi-deviceinfo-h.md#oh_getosreleasetype) is returned. |
 
 ### OH_GetDiskSN()
 
@@ -714,7 +714,7 @@ Obtain the disk serial number. The size of the parameter buffer cannot be less t
 
 | Parameter | Description |
 | -- | -- |
-| char *diskSn | [out] Serial number of the disk. The size of the parameter buffer cannot be less than 65 bytes. |
+| char \*diskSn | [out] Serial number of the disk. The size of the parameter buffer cannot be less than 65 bytes. |
 
 **Returns**:
 
@@ -742,6 +742,6 @@ Obtains the Open device identifier.
 
 | Type | Description |
 | -- | -- |
-| const char * | Returns the Open device identifier. |
+| const char \* | Returns the Open device identifier. |
 
 

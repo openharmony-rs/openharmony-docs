@@ -30,14 +30,14 @@ Provides APIs and structs for accessing the **PreferencesOption** object.
 
 | Name | Description |
 | -- | -- |
-| [OH_PreferencesOption *OH_PreferencesOption_Create(void)](#oh_preferencesoption_create) | Creates a [OH_PreferencesOption](capi-preferences-oh-preferencesoption.md) instance and a pointer to it. If this pointer is no longer required, use [OH_PreferencesOption_Destroy](capi-oh-preferences-option-h.md#oh_preferencesoption_destroy) to destroy it. Otherwise, memory leaks may occur. |
-| [int OH_PreferencesOption_SetFileName(OH_PreferencesOption *option, const char *fileName)](#oh_preferencesoption_setfilename) | Sets the file name for an [OH_PreferencesOption](capi-preferences-oh-preferencesoption.md) instance. |
-| [int OH_PreferencesOption_SetBundleName(OH_PreferencesOption *option, const char *bundleName)](#oh_preferencesoption_setbundlename) | Sets the bundle name for an [OH_PreferencesOption](capi-preferences-oh-preferencesoption.md) instance. |
-| [int OH_PreferencesOption_SetDataGroupId(OH_PreferencesOption *option, const char *dataGroupId)](#oh_preferencesoption_setdatagroupid) | Sets the application group ID for an [OH_PreferencesOption](capi-preferences-oh-preferencesoption.md) instance. After the application group ID is set, the **Preferences** instance will be created in the sandbox directory of the application group ID. The application group ID must be obtained from AppGallery. This parameter is not supported currently. If the application group ID is an empty string, the **Preferences** instance will be created in the sandbox directory of the current application. |
-| [int OH_PreferencesOption_SetStorageType(OH_PreferencesOption *option, Preferences_StorageType type)](#oh_preferencesoption_setstoragetype) | Sets the storage type for a **Preferences** instance. |
-| [int OH_PreferencesOption_SetSharedMapSize(OH_PreferencesOption *option, int32_t sharedMapSize)](#oh_preferencesoption_setsharedmapsize) | Sets the shared map size for a [OH_PreferencesOption](capi-preferences-oh-preferencesoption.md) instance. |
-| [int32_t OH_PreferencesOption_GetSharedMapSize(OH_PreferencesOption *option)](#oh_preferencesoption_getsharedmapsize) | Gets the shared map size from an [OH_PreferencesOption](capi-preferences-oh-preferencesoption.md) instance. |
-| [int OH_PreferencesOption_Destroy(OH_PreferencesOption *option)](#oh_preferencesoption_destroy) | Destroys an [OH_PreferencesOption](capi-preferences-oh-preferencesoption.md) instance. |
+| [OH_PreferencesOption \*OH_PreferencesOption_Create(void)](#oh_preferencesoption_create) | Creates a [OH_PreferencesOption](capi-preferences-oh-preferencesoption.md) instance and a pointer to it. If this pointer is no longer required, use [OH_PreferencesOption_Destroy](capi-oh-preferences-option-h.md#oh_preferencesoption_destroy) to destroy it. Otherwise, memory leaks may occur. |
+| [int OH_PreferencesOption_SetFileName(OH_PreferencesOption \*option, const char \*fileName)](#oh_preferencesoption_setfilename) | Sets the file name for an [OH_PreferencesOption](capi-preferences-oh-preferencesoption.md) instance. |
+| [int OH_PreferencesOption_SetBundleName(OH_PreferencesOption \*option, const char \*bundleName)](#oh_preferencesoption_setbundlename) | Sets the bundle name for an [OH_PreferencesOption](capi-preferences-oh-preferencesoption.md) instance. |
+| [int OH_PreferencesOption_SetDataGroupId(OH_PreferencesOption \*option, const char \*dataGroupId)](#oh_preferencesoption_setdatagroupid) | Sets the application group ID for an [OH_PreferencesOption](capi-preferences-oh-preferencesoption.md) instance. After the application group ID is set, the **Preferences** instance will be created in the sandbox directory of the application group ID. The application group ID must be obtained from AppGallery. This parameter is not supported currently. If the application group ID is an empty string, the **Preferences** instance will be created in the sandbox directory of the current application. |
+| [int OH_PreferencesOption_SetStorageType(OH_PreferencesOption \*option, Preferences_StorageType type)](#oh_preferencesoption_setstoragetype) | Sets the storage type for a **Preferences** instance. |
+| [int OH_PreferencesOption_SetSharedMapSize(OH_PreferencesOption \*option, int32_t sharedMapSize)](#oh_preferencesoption_setsharedmapsize) | Sets the shared map size for a [OH_PreferencesOption](capi-preferences-oh-preferencesoption.md) instance. |
+| [int32_t OH_PreferencesOption_GetSharedMapSize(OH_PreferencesOption \*option)](#oh_preferencesoption_getsharedmapsize) | Gets the shared map size from an [OH_PreferencesOption](capi-preferences-oh-preferencesoption.md) instance. |
+| [int OH_PreferencesOption_Destroy(OH_PreferencesOption \*option)](#oh_preferencesoption_destroy) | Destroys an [OH_PreferencesOption](capi-preferences-oh-preferencesoption.md) instance. |
 
 ## Enum type description
 
@@ -85,7 +85,7 @@ Creates a [OH_PreferencesOption](capi-preferences-oh-preferencesoption.md) insta
 
 | Type | Description |
 | -- | -- |
-| [OH_PreferencesOption *](capi-preferences-oh-preferencesoption.md) | Returns a pointer to the [OH_PreferencesOption](capi-preferences-oh-preferencesoption.md) instance created if the operation is successful; returns a null pointer otherwise. |
+| [OH_PreferencesOption \*](capi-preferences-oh-preferencesoption.md) | Returns a pointer to the [OH_PreferencesOption](capi-preferences-oh-preferencesoption.md) instance created if the operation is successful; returns a null pointer otherwise. |
 
 **Reference**:
 
@@ -112,8 +112,8 @@ Sets the file name for an [OH_PreferencesOption](capi-preferences-oh-preferences
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PreferencesOption](capi-preferences-oh-preferencesoption.md) *option | Pointer to the [OH_PreferencesOption](capi-preferences-oh-preferencesoption.md) instance. |
-| const char *fileName | Pointer to the file name to set. |
+| [OH_PreferencesOption](capi-preferences-oh-preferencesoption.md) \*option | Pointer to the [OH_PreferencesOption](capi-preferences-oh-preferencesoption.md) instance. |
+| const char \*fileName | Pointer to the file name to set. |
 
 **Returns**:
 
@@ -146,8 +146,8 @@ Sets the bundle name for an [OH_PreferencesOption](capi-preferences-oh-preferenc
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PreferencesOption](capi-preferences-oh-preferencesoption.md) *option | Pointer to the [OH_PreferencesOption](capi-preferences-oh-preferencesoption.md) instance. |
-| const char *bundleName | Pointer to the bundle name to set. |
+| [OH_PreferencesOption](capi-preferences-oh-preferencesoption.md) \*option | Pointer to the [OH_PreferencesOption](capi-preferences-oh-preferencesoption.md) instance. |
+| const char \*bundleName | Pointer to the bundle name to set. |
 
 **Returns**:
 
@@ -180,8 +180,8 @@ Sets the application group ID for an [OH_PreferencesOption](capi-preferences-oh-
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PreferencesOption](capi-preferences-oh-preferencesoption.md) *option | Pointer to the [OH_PreferencesOption](capi-preferences-oh-preferencesoption.md) instance. |
-| const char *dataGroupId | Pointer to the application group ID to set. |
+| [OH_PreferencesOption](capi-preferences-oh-preferencesoption.md) \*option | Pointer to the [OH_PreferencesOption](capi-preferences-oh-preferencesoption.md) instance. |
+| const char \*dataGroupId | Pointer to the application group ID to set. |
 
 **Returns**:
 
@@ -214,7 +214,7 @@ Sets the storage type for a **Preferences** instance.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PreferencesOption](capi-preferences-oh-preferencesoption.md) *option | Pointer to the configuration whose storage type is to set. |
+| [OH_PreferencesOption](capi-preferences-oh-preferencesoption.md) \*option | Pointer to the configuration whose storage type is to set. |
 | [Preferences_StorageType](capi-oh-preferences-option-h.md#preferences_storagetype) type | Storage type to set. |
 
 **Returns**:
@@ -248,7 +248,7 @@ Sets the shared map size for a [OH_PreferencesOption](capi-preferences-oh-prefer
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PreferencesOption](capi-preferences-oh-preferencesoption.md) *option | [in] Pointer to the target [OH_PreferencesOption](capi-preferences-oh-preferencesoption.md) instance. |
+| [OH_PreferencesOption](capi-preferences-oh-preferencesoption.md) \*option | [in] Pointer to the target [OH_PreferencesOption](capi-preferences-oh-preferencesoption.md) instance. |
 | int32_t sharedMapSize | [in] Shared map size to set, in KB. The value ranges from 256 to 1112784, or 0. The value 0 indicates that no map file is generated and cross-process sharing is not supported. |
 
 **Returns**:
@@ -282,7 +282,7 @@ Gets the shared map size from an [OH_PreferencesOption](capi-preferences-oh-pref
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PreferencesOption](capi-preferences-oh-preferencesoption.md) *option | [in] Pointer to the target [OH_PreferencesOption](capi-preferences-oh-preferencesoption.md) instance. |
+| [OH_PreferencesOption](capi-preferences-oh-preferencesoption.md) \*option | [in] Pointer to the target [OH_PreferencesOption](capi-preferences-oh-preferencesoption.md) instance. |
 
 **Returns**:
 
@@ -315,7 +315,7 @@ Destroys an [OH_PreferencesOption](capi-preferences-oh-preferencesoption.md) ins
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PreferencesOption](capi-preferences-oh-preferencesoption.md) *option | Pointer to the [OH_PreferencesOption](capi-preferences-oh-preferencesoption.md) instance. |
+| [OH_PreferencesOption](capi-preferences-oh-preferencesoption.md) \*option | Pointer to the [OH_PreferencesOption](capi-preferences-oh-preferencesoption.md) instance. |
 
 **Returns**:
 

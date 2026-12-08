@@ -24,10 +24,10 @@ The file declares the attribute definition of the media struct AVMemory.
 
 | Name | Description |
 | -- | -- |
-| [OH_AVMemory *OH_AVMemory_Create(int32_t size)](#oh_avmemory_create) | Creates an OH_AVMemory instance.(Deprecated) |
-| [uint8_t *OH_AVMemory_GetAddr(struct OH_AVMemory *mem)](#oh_avmemory_getaddr) | Obtains the virtual memory address.(Deprecated) |
-| [int32_t OH_AVMemory_GetSize(struct OH_AVMemory *mem)](#oh_avmemory_getsize) | Obtains the memory length.(Deprecated) |
-| [OH_AVErrCode OH_AVMemory_Destroy(struct OH_AVMemory *mem)](#oh_avmemory_destroy) | Releases an OH_AVMemory instance.(Deprecated) |
+| [OH_AVMemory \*OH_AVMemory_Create(int32_t size)](#oh_avmemory_create) | Creates an OH_AVMemory instance.(Deprecated) |
+| [uint8_t \*OH_AVMemory_GetAddr(struct OH_AVMemory \*mem)](#oh_avmemory_getaddr) | Obtains the virtual memory address.(Deprecated) |
+| [int32_t OH_AVMemory_GetSize(struct OH_AVMemory \*mem)](#oh_avmemory_getsize) | Obtains the memory length.(Deprecated) |
+| [OH_AVErrCode OH_AVMemory_Destroy(struct OH_AVMemory \*mem)](#oh_avmemory_destroy) | Releases an OH_AVMemory instance.(Deprecated) |
 
 ## Function description
 
@@ -61,7 +61,7 @@ Creates an OH_AVMemory instance.
 
 | Type | Description |
 | -- | -- |
-| [OH_AVMemory *](capi-core-oh-avmemory.md) | Pointer to the OH_AVMemory instance created. If the operation fails, NULL is returned. <br>The instance must be released by calling [OH_AVMemory_Destroy](capi-native-avmemory-h.md#oh_avmemory_destroy) when it is no longer required. <br>The possible causes of an operation failure are as follows: <br>1. The value of **size** is less than or equal to **0**. <br>2. The OH_AVMemory instance fails to be created. <br>3. Memory allocation fails. |
+| [OH_AVMemory \*](capi-core-oh-avmemory.md) | Pointer to the OH_AVMemory instance created. If the operation fails, NULL is returned. <br>The instance must be released by calling [OH_AVMemory_Destroy](capi-native-avmemory-h.md#oh_avmemory_destroy) when it is no longer required. <br>The possible causes of an operation failure are as follows: <br>1. The value of **size** is less than or equal to **0**. <br>2. The OH_AVMemory instance fails to be created. <br>3. Memory allocation fails. |
 
 ### OH_AVMemory_GetAddr()
 
@@ -87,13 +87,13 @@ Obtains the virtual memory address.
 
 | Parameter | Description |
 | -- | -- |
-| [struct OH_AVMemory](capi-core-oh-avmemory.md) *mem | Pointer to an OH_AVMemory instance. |
+| [struct OH_AVMemory](capi-core-oh-avmemory.md) \*mem | Pointer to an OH_AVMemory instance. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| uint8_t * | Pointer to the virtual memory address. If the memory is invalid, NULL is returned. <br>The possible causes of an operation failure are as follows: <br>1. The value of **mem** is nullptr. <br>2. The value of **mem** fails parameter structure verification. <br>3. The memory in the passed-in value of **mem** is nullptr. |
+| uint8_t \* | Pointer to the virtual memory address. If the memory is invalid, NULL is returned. <br>The possible causes of an operation failure are as follows: <br>1. The value of **mem** is nullptr. <br>2. The value of **mem** fails parameter structure verification. <br>3. The memory in the passed-in value of **mem** is nullptr. |
 
 ### OH_AVMemory_GetSize()
 
@@ -119,7 +119,7 @@ Obtains the memory length.
 
 | Parameter | Description |
 | -- | -- |
-| [struct OH_AVMemory](capi-core-oh-avmemory.md) *mem | Pointer to an OH_AVMemory instance. |
+| [struct OH_AVMemory](capi-core-oh-avmemory.md) \*mem | Pointer to an OH_AVMemory instance. |
 
 **Returns**:
 
@@ -151,7 +151,7 @@ Releases an OH_AVMemory instance.
 
 | Parameter | Description |
 | -- | -- |
-| [struct OH_AVMemory](capi-core-oh-avmemory.md) *mem | Pointer to an OH_AVMemory instance. |
+| [struct OH_AVMemory](capi-core-oh-avmemory.md) \*mem | Pointer to an OH_AVMemory instance. |
 
 **Returns**:
 

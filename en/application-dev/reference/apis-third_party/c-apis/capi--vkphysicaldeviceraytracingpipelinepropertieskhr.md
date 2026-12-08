@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| void* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
+| void\* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
 | uint32_t shaderGroupHandleSize | <!--Device-uint32_t shaderGroupHandleSize--><!--Device-uint32_t shaderGroupHandleSize-End--> |
 | uint32_t maxRayRecursionDepth | <!--Device-uint32_t maxRayRecursionDepth--><!--Device-uint32_t maxRayRecursionDepth-End--> |
 | uint32_t maxShaderGroupStride | <!--Device-uint32_t maxShaderGroupStride--><!--Device-uint32_t maxShaderGroupStride-End--> |

@@ -35,16 +35,16 @@ The file declares the functions and enums related to Audio Vivid.
 
 | Name | Description |
 | -- | -- |
-| [OH_AVErrCode OH_AudioVividMetaBuilder_Create(OH_AudioVividMetaBuilder **builder, const OH_AVFormat *format)](#oh_audiovividmetabuilder_create) | Creates an Audio Vivid metadata builder. |
-| [OH_AVErrCode OH_AudioVividMetaBuilder_UpdateObjectPos(OH_AudioVividMetaBuilder *builder, int32_t objectIndex, OH_AudioObjectPosition pos)](#oh_audiovividmetabuilder_updateobjectpos) | Updates the position of the audio object when the Audio Vivid signal format is [OH_AudioVividSignalFormat](capi-native-audio-vivid-h.md#oh_audiovividsignalformat).OH_AUDIO_VIVID_SIGNAL_FORMAT_MIX. In this signal format, the channel arrangement in the input encoded Pulse Code Modulation (PCM) data is as follows: bed channels come first, followed by object channels.<br> The object channels correspond to **objectIndex** in sequence, starting from 0. |
-| [OH_AVErrCode OH_AudioVividMetaBuilder_UpdateObjectGain(OH_AudioVividMetaBuilder *builder, int32_t objectIndex, float gain)](#oh_audiovividmetabuilder_updateobjectgain) | Updates the linear gain of audio object rendering when the Audio Vivid signal format is [OH_AudioVividSignalFormat](capi-native-audio-vivid-h.md#oh_audiovividsignalformat).OH_AUDIO_VIVID_SIGNAL_FORMAT_MIX. |
-| [OH_AVErrCode OH_AudioVividMetaBuilder_GetMetaLen(const OH_AudioVividMetaBuilder *builder, bool withStaticMeta, int32_t *len)](#oh_audiovividmetabuilder_getmetalen) | Obtains the length of metadata. |
-| [OH_AVErrCode OH_AudioVividMetaBuilder_GetMeta(const OH_AudioVividMetaBuilder *builder, bool withStaticMeta, uint8_t *buffer, int32_t len)](#oh_audiovividmetabuilder_getmeta) | Obtains the metadata buffer. |
-| [OH_AVErrCode OH_AudioVividMetaBuilder_Destroy(OH_AudioVividMetaBuilder *builder)](#oh_audiovividmetabuilder_destroy) | Destroys an Audio Vivid metadata builder and releases resources. |
-| [OH_AVErrCode OH_AudioVividMetaBuilder_CreateEmptyBuilder(OH_AudioVividMetaBuilder **builder)](#oh_audiovividmetabuilder_createemptybuilder) | Creates an empty Audio Vivid metadata builder.<br> This function is used for merging metadata scenarios. After creating an empty builder, you can update base metadata by calling [OH_AudioVividMetaBuilder_UpdateBaseMeta](capi-native-audio-vivid-h.md#oh_audiovividmetabuilder_updatebasemeta), then add, modify, or remove objects. |
-| [OH_AVErrCode OH_AudioVividMetaBuilder_UpdateBaseMeta(OH_AudioVividMetaBuilder *builder, const uint8_t *buffer, int32_t len)](#oh_audiovividmetabuilder_updatebasemeta) | Updates the base metadata of the builder.<br> The buffer contains complete Audio Vivid metadata, which may include static metadata and/or dynamic metadata. The builder will retain the soundbed and object information from the base metadata. |
-| [OH_AVErrCode OH_AudioVividMetaBuilder_AddObject(OH_AudioVividMetaBuilder *builder, int32_t *objectIndex)](#oh_audiovividmetabuilder_addobject) | Adds a new audio object to the builder.<br> After adding an object, you can update its position and gain using [OH_AudioVividMetaBuilder_UpdateObjectPos](capi-native-audio-vivid-h.md#oh_audiovividmetabuilder_updateobjectpos) and [OH_AudioVividMetaBuilder_UpdateObjectGain](capi-native-audio-vivid-h.md#oh_audiovividmetabuilder_updateobjectgain). |
-| [OH_AVErrCode OH_AudioVividMetaBuilder_RemoveObject(OH_AudioVividMetaBuilder *builder, int32_t objectIndex)](#oh_audiovividmetabuilder_removeobject) | Removes an audio object from the builder.<br> Only objects added by [OH_AudioVividMetaBuilder_AddObject](capi-native-audio-vivid-h.md#oh_audiovividmetabuilder_addobject) can be removed. Base objects from the base metadata cannot be removed. After removal, the indices of remaining objects remain unchanged. |
+| [OH_AVErrCode OH_AudioVividMetaBuilder_Create(OH_AudioVividMetaBuilder \*\*builder, const OH_AVFormat \*format)](#oh_audiovividmetabuilder_create) | Creates an Audio Vivid metadata builder. |
+| [OH_AVErrCode OH_AudioVividMetaBuilder_UpdateObjectPos(OH_AudioVividMetaBuilder \*builder, int32_t objectIndex, OH_AudioObjectPosition pos)](#oh_audiovividmetabuilder_updateobjectpos) | Updates the position of the audio object when the Audio Vivid signal format is [OH_AudioVividSignalFormat](capi-native-audio-vivid-h.md#oh_audiovividsignalformat).OH_AUDIO_VIVID_SIGNAL_FORMAT_MIX. In this signal format, the channel arrangement in the input encoded Pulse Code Modulation (PCM) data is as follows: bed channels come first, followed by object channels.<br> The object channels correspond to **objectIndex** in sequence, starting from 0. |
+| [OH_AVErrCode OH_AudioVividMetaBuilder_UpdateObjectGain(OH_AudioVividMetaBuilder \*builder, int32_t objectIndex, float gain)](#oh_audiovividmetabuilder_updateobjectgain) | Updates the linear gain of audio object rendering when the Audio Vivid signal format is [OH_AudioVividSignalFormat](capi-native-audio-vivid-h.md#oh_audiovividsignalformat).OH_AUDIO_VIVID_SIGNAL_FORMAT_MIX. |
+| [OH_AVErrCode OH_AudioVividMetaBuilder_GetMetaLen(const OH_AudioVividMetaBuilder \*builder, bool withStaticMeta, int32_t \*len)](#oh_audiovividmetabuilder_getmetalen) | Obtains the length of metadata. |
+| [OH_AVErrCode OH_AudioVividMetaBuilder_GetMeta(const OH_AudioVividMetaBuilder \*builder, bool withStaticMeta, uint8_t \*buffer, int32_t len)](#oh_audiovividmetabuilder_getmeta) | Obtains the metadata buffer. |
+| [OH_AVErrCode OH_AudioVividMetaBuilder_Destroy(OH_AudioVividMetaBuilder \*builder)](#oh_audiovividmetabuilder_destroy) | Destroys an Audio Vivid metadata builder and releases resources. |
+| [OH_AVErrCode OH_AudioVividMetaBuilder_CreateEmptyBuilder(OH_AudioVividMetaBuilder \*\*builder)](#oh_audiovividmetabuilder_createemptybuilder) | Creates an empty Audio Vivid metadata builder.<br> This function is used for merging metadata scenarios. After creating an empty builder, you can update base metadata by calling [OH_AudioVividMetaBuilder_UpdateBaseMeta](capi-native-audio-vivid-h.md#oh_audiovividmetabuilder_updatebasemeta), then add, modify, or remove objects. |
+| [OH_AVErrCode OH_AudioVividMetaBuilder_UpdateBaseMeta(OH_AudioVividMetaBuilder \*builder, const uint8_t \*buffer, int32_t len)](#oh_audiovividmetabuilder_updatebasemeta) | Updates the base metadata of the builder.<br> The buffer contains complete Audio Vivid metadata, which may include static metadata and/or dynamic metadata. The builder will retain the soundbed and object information from the base metadata. |
+| [OH_AVErrCode OH_AudioVividMetaBuilder_AddObject(OH_AudioVividMetaBuilder \*builder, int32_t \*objectIndex)](#oh_audiovividmetabuilder_addobject) | Adds a new audio object to the builder.<br> After adding an object, you can update its position and gain using [OH_AudioVividMetaBuilder_UpdateObjectPos](capi-native-audio-vivid-h.md#oh_audiovividmetabuilder_updateobjectpos) and [OH_AudioVividMetaBuilder_UpdateObjectGain](capi-native-audio-vivid-h.md#oh_audiovividmetabuilder_updateobjectgain). |
+| [OH_AVErrCode OH_AudioVividMetaBuilder_RemoveObject(OH_AudioVividMetaBuilder \*builder, int32_t objectIndex)](#oh_audiovividmetabuilder_removeobject) | Removes an audio object from the builder.<br> Only objects added by [OH_AudioVividMetaBuilder_AddObject](capi-native-audio-vivid-h.md#oh_audiovividmetabuilder_addobject) can be removed. Base objects from the base metadata cannot be removed. After removal, the indices of remaining objects remain unchanged. |
 
 ## Enum type description
 
@@ -99,8 +99,8 @@ Creates an Audio Vivid metadata builder.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioVividMetaBuilder](capi-core-oh-audiovividmetabuilderstruct.md) **builder | Output parameter, which is used to obtain the double pointer to the **OH_AudioVividMetaBuilder**<br>instance. |
-| [const OH_AVFormat](capi-core-oh-avformat.md) *format | Pointer to **OH_AVFormat** that contains the audio format information. |
+| [OH_AudioVividMetaBuilder](capi-core-oh-audiovividmetabuilderstruct.md) \*\*builder | Output parameter, which is used to obtain the double pointer to the **OH_AudioVividMetaBuilder**<br>instance. |
+| [const OH_AVFormat](capi-core-oh-avformat.md) \*format | Pointer to **OH_AVFormat** that contains the audio format information. |
 
 **Returns**:
 
@@ -128,7 +128,7 @@ Updates the position of the audio object when the Audio Vivid signal format is [
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioVividMetaBuilder](capi-core-oh-audiovividmetabuilderstruct.md) *builder | Pointer to **OH_AudioVividMetaBuilder**. |
+| [OH_AudioVividMetaBuilder](capi-core-oh-audiovividmetabuilderstruct.md) \*builder | Pointer to **OH_AudioVividMetaBuilder**. |
 | int32_t objectIndex | Index of the audio object to be updated, starting from 0. The value cannot be greater than [OH_MD_KEY_AUDIO_OBJECT_NUMBER](capi-native-avcodec-base-h.md#variables) set in the **format** parameter passed to [OH_AudioVividMetaBuilder_Create](capi-native-audio-vivid-h.md#oh_audiovividmetabuilder_create) for creating the builder. |
 | [OH_AudioObjectPosition](capi-core-oh-audioobjectposition.md) pos | New position of the audio object source. |
 
@@ -158,7 +158,7 @@ Updates the linear gain of audio object rendering when the Audio Vivid signal fo
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioVividMetaBuilder](capi-core-oh-audiovividmetabuilderstruct.md) *builder | Pointer to **OH_AudioVividMetaBuilder**. |
+| [OH_AudioVividMetaBuilder](capi-core-oh-audiovividmetabuilderstruct.md) \*builder | Pointer to **OH_AudioVividMetaBuilder**. |
 | int32_t objectIndex | Index of the audio object to be updated, starting from 0. The value cannot be greater than [OH_MD_KEY_AUDIO_OBJECT_NUMBER](capi-native-avcodec-base-h.md#variables) set in the **format** parameter passed to [OH_AudioVividMetaBuilder_Create](capi-native-audio-vivid-h.md#oh_audiovividmetabuilder_create) for creating the builder. |
 | float gain | Linear gain applied during object rendering. The value range is [0.0, 6.0], where **0.0** indicates silence, and **1.0** indicates no change. This parameter is optional. If it is not set, no gain is applied. |
 
@@ -188,9 +188,9 @@ Obtains the length of metadata.
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_AudioVividMetaBuilder](capi-core-oh-audiovividmetabuilderstruct.md) *builder | Pointer to **OH_AudioVividMetaBuilder**. |
+| [const OH_AudioVividMetaBuilder](capi-core-oh-audiovividmetabuilderstruct.md) \*builder | Pointer to **OH_AudioVividMetaBuilder**. |
 | bool withStaticMeta | Whether the output length includes static metadata. The value **true** indicates that the output length includes static metadata, and the value **false** indicates that the output length includes only dynamic metadata. |
-| int32_t *len | Pointer used to receive the metadata length. The unit is bytes. |
+| int32_t \*len | Pointer used to receive the metadata length. The unit is bytes. |
 
 **Returns**:
 
@@ -218,9 +218,9 @@ Obtains the metadata buffer.
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_AudioVividMetaBuilder](capi-core-oh-audiovividmetabuilderstruct.md) *builder | Pointer to **OH_AudioVividMetaBuilder**. |
+| [const OH_AudioVividMetaBuilder](capi-core-oh-audiovividmetabuilderstruct.md) \*builder | Pointer to **OH_AudioVividMetaBuilder**. |
 | bool withStaticMeta | Whether the output buffer includes static metadata. The value **true** indicates that the output buffer includes static metadata, and the value **false** indicates that the output buffer includes only dynamic metadata. |
-| uint8_t *buffer | Pointer to the buffer for receiving the metadata. |
+| uint8_t \*buffer | Pointer to the buffer for receiving the metadata. |
 | int32_t len | Buffer length, in bytes. |
 
 **Returns**:
@@ -249,7 +249,7 @@ Destroys an Audio Vivid metadata builder and releases resources.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioVividMetaBuilder](capi-core-oh-audiovividmetabuilderstruct.md) *builder | Pointer to **OH_AudioVividMetaBuilder** to be destroyed. |
+| [OH_AudioVividMetaBuilder](capi-core-oh-audiovividmetabuilderstruct.md) \*builder | Pointer to **OH_AudioVividMetaBuilder** to be destroyed. |
 
 **Returns**:
 
@@ -281,7 +281,7 @@ Creates an empty Audio Vivid metadata builder.<br> This function is used for mer
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioVividMetaBuilder](capi-core-oh-audiovividmetabuilderstruct.md) **builder | Output Parameter. Pointer to retrieve the OH_AudioVividMetaBuilder instance pointer. |
+| [OH_AudioVividMetaBuilder](capi-core-oh-audiovividmetabuilderstruct.md) \*\*builder | Output Parameter. Pointer to retrieve the OH_AudioVividMetaBuilder instance pointer. |
 
 **Returns**:
 
@@ -313,8 +313,8 @@ Updates the base metadata of the builder.<br> The buffer contains complete Audio
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioVividMetaBuilder](capi-core-oh-audiovividmetabuilderstruct.md) *builder | Pointer to the OH_AudioVividMetaBuilder. |
-| const uint8_t *buffer | Pointer to the buffer containing the base metadata data. |
+| [OH_AudioVividMetaBuilder](capi-core-oh-audiovividmetabuilderstruct.md) \*builder | Pointer to the OH_AudioVividMetaBuilder. |
+| const uint8_t \*buffer | Pointer to the buffer containing the base metadata data. |
 | int32_t len | Length of the buffer in bytes. |
 
 **Returns**:
@@ -347,8 +347,8 @@ Adds a new audio object to the builder.<br> After adding an object, you can upda
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioVividMetaBuilder](capi-core-oh-audiovividmetabuilderstruct.md) *builder | Pointer to the OH_AudioVividMetaBuilder. |
-| int32_t *objectIndex | Output parameter. Pointer to receive the index of the newly added object. |
+| [OH_AudioVividMetaBuilder](capi-core-oh-audiovividmetabuilderstruct.md) \*builder | Pointer to the OH_AudioVividMetaBuilder. |
+| int32_t \*objectIndex | Output parameter. Pointer to receive the index of the newly added object. |
 
 **Returns**:
 
@@ -376,7 +376,7 @@ Removes an audio object from the builder.<br> Only objects added by [OH_AudioViv
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioVividMetaBuilder](capi-core-oh-audiovividmetabuilderstruct.md) *builder | Pointer to the OH_AudioVividMetaBuilder. |
+| [OH_AudioVividMetaBuilder](capi-core-oh-audiovividmetabuilderstruct.md) \*builder | Pointer to the OH_AudioVividMetaBuilder. |
 | int32_t objectIndex | Index of the audio object to remove. |
 
 **Returns**:

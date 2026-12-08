@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| void* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
+| void\* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
 | float primitiveOverestimationSize | <!--Device-float primitiveOverestimationSize--><!--Device-float primitiveOverestimationSize-End--> |
 | float maxExtraPrimitiveOverestimationSize | <!--Device-float maxExtraPrimitiveOverestimationSize--><!--Device-float maxExtraPrimitiveOverestimationSize-End--> |
 | float extraPrimitiveOverestimationSizeGranularity | <!--Device-float extraPrimitiveOverestimationSizeGranularity--><!--Device-float extraPrimitiveOverestimationSizeGranularity-End--> |

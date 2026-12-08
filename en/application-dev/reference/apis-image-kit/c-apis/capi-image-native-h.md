@@ -25,17 +25,17 @@ The file declares the cropping rectangle, size, and component data of an image.
 
 | Name | Description |
 | -- | -- |
-| [Image_ErrorCode OH_ImageNative_GetImageSize(OH_ImageNative *image, Image_Size *size)](#oh_imagenative_getimagesize) | Obtains [Image_Size](capi-image-nativemodule-image-size.md) of an [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) object. |
-| [Image_ErrorCode OH_ImageNative_GetComponentTypes(OH_ImageNative *image, uint32_t **types, size_t *typeSize)](#oh_imagenative_getcomponenttypes) | Obtains the component types of an [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) object. |
-| [Image_ErrorCode OH_ImageNative_GetByteBuffer(OH_ImageNative *image, uint32_t componentType, OH_NativeBuffer **nativeBuffer)](#oh_imagenative_getbytebuffer) | Obtains the buffer corresponding to a component type in an [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) object. |
-| [Image_ErrorCode OH_ImageNative_GetBufferSize(OH_ImageNative *image, uint32_t componentType, size_t *size)](#oh_imagenative_getbuffersize) | Obtains the size of the buffer corresponding to a component type in an [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) object. |
-| [Image_ErrorCode OH_ImageNative_GetRowStride(OH_ImageNative *image, uint32_t componentType, int32_t *rowStride)](#oh_imagenative_getrowstride) | Obtains the row stride corresponding to a component type in an [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) object. |
-| [Image_ErrorCode OH_ImageNative_GetPixelStride(OH_ImageNative *image, uint32_t componentType, int32_t *pixelStride)](#oh_imagenative_getpixelstride) | Obtains the pixel stride corresponding to a component type in an [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) object. |
-| [Image_ErrorCode OH_ImageNative_GetTimestamp(OH_ImageNative *image, int64_t *timestamp)](#oh_imagenative_gettimestamp) | Obtains the timestamp of an [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) object. Timestamps, measured in nanoseconds, are usually monotonically increasing. |
-| [Image_ErrorCode OH_ImageNative_Release(OH_ImageNative *image)](#oh_imagenative_release) | Releases an [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) object. |
-| [Image_ErrorCode OH_ImageNative_GetColorSpace(OH_ImageNative *image, int32_t *colorSpaceName)](#oh_imagenative_getcolorspace) | Obtains the color space in an [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) object. |
-| [Image_ErrorCode OH_ImageNative_GetFormat(OH_ImageNative *image, OH_NativeBuffer_Format *format)](#oh_imagenative_getformat) | Obtains the image format in an [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) object. |
-| [Image_ErrorCode OH_ImageNative_GetBufferData(OH_ImageNative *image, OH_ImageBufferData *imageBufferData)](#oh_imagenative_getbufferdata) | Obtains the image buffer data object in an [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) object. |
+| [Image_ErrorCode OH_ImageNative_GetImageSize(OH_ImageNative \*image, Image_Size \*size)](#oh_imagenative_getimagesize) | Obtains [Image_Size](capi-image-nativemodule-image-size.md) of an [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) object. |
+| [Image_ErrorCode OH_ImageNative_GetComponentTypes(OH_ImageNative \*image, uint32_t \*\*types, size_t \*typeSize)](#oh_imagenative_getcomponenttypes) | Obtains the component types of an [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) object. |
+| [Image_ErrorCode OH_ImageNative_GetByteBuffer(OH_ImageNative \*image, uint32_t componentType, OH_NativeBuffer \*\*nativeBuffer)](#oh_imagenative_getbytebuffer) | Obtains the buffer corresponding to a component type in an [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) object. |
+| [Image_ErrorCode OH_ImageNative_GetBufferSize(OH_ImageNative \*image, uint32_t componentType, size_t \*size)](#oh_imagenative_getbuffersize) | Obtains the size of the buffer corresponding to a component type in an [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) object. |
+| [Image_ErrorCode OH_ImageNative_GetRowStride(OH_ImageNative \*image, uint32_t componentType, int32_t \*rowStride)](#oh_imagenative_getrowstride) | Obtains the row stride corresponding to a component type in an [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) object. |
+| [Image_ErrorCode OH_ImageNative_GetPixelStride(OH_ImageNative \*image, uint32_t componentType, int32_t \*pixelStride)](#oh_imagenative_getpixelstride) | Obtains the pixel stride corresponding to a component type in an [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) object. |
+| [Image_ErrorCode OH_ImageNative_GetTimestamp(OH_ImageNative \*image, int64_t \*timestamp)](#oh_imagenative_gettimestamp) | Obtains the timestamp of an [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) object. Timestamps, measured in nanoseconds, are usually monotonically increasing. |
+| [Image_ErrorCode OH_ImageNative_Release(OH_ImageNative \*image)](#oh_imagenative_release) | Releases an [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) object. |
+| [Image_ErrorCode OH_ImageNative_GetColorSpace(OH_ImageNative \*image, int32_t \*colorSpaceName)](#oh_imagenative_getcolorspace) | Obtains the color space in an [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) object. |
+| [Image_ErrorCode OH_ImageNative_GetFormat(OH_ImageNative \*image, OH_NativeBuffer_Format \*format)](#oh_imagenative_getformat) | Obtains the image format in an [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) object. |
+| [Image_ErrorCode OH_ImageNative_GetBufferData(OH_ImageNative \*image, OH_ImageBufferData \*imageBufferData)](#oh_imagenative_getbufferdata) | Obtains the image buffer data object in an [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) object. |
 
 ## Function description
 
@@ -59,8 +59,8 @@ Obtains [Image_Size](capi-image-nativemodule-image-size.md) of an [OH_ImageNativ
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) *image | Pointer to an [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) object. |
-| [Image_Size](capi-image-nativemodule-image-size.md) *size | Pointer to the [Image_Size](capi-image-nativemodule-image-size.md) object obtained. |
+| [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) \*image | Pointer to an [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) object. |
+| [Image_Size](capi-image-nativemodule-image-size.md) \*size | Pointer to the [Image_Size](capi-image-nativemodule-image-size.md) object obtained. |
 
 **Returns**:
 
@@ -88,9 +88,9 @@ Obtains the component types of an [OH_ImageNative](capi-image-nativemodule-oh-im
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) *image | Pointer to an [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) object. |
-| uint32_t **types | Pointer to the component type list object obtained. Since the number of components is uncertain, this API needs to be called twice: first, set **types** to **NULL** to obtain the number of components (**typeSize**); second, allocate corresponding memory for **types** based on **typeSize** and then obtain the component type list. |
-| size_t *typeSize | Pointer to the number of component types obtained. |
+| [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) \*image | Pointer to an [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) object. |
+| uint32_t \*\*types | Pointer to the component type list object obtained. Since the number of components is uncertain, this API needs to be called twice: first, set **types** to **NULL** to obtain the number of components (**typeSize**); second, allocate corresponding memory for **types** based on **typeSize** and then obtain the component type list. |
+| size_t \*typeSize | Pointer to the number of component types obtained. |
 
 **Returns**:
 
@@ -118,9 +118,9 @@ Obtains the buffer corresponding to a component type in an [OH_ImageNative](capi
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) *image | Pointer to an [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) object. |
+| [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) \*image | Pointer to an [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) object. |
 | uint32_t componentType | Component type. The value is obtained using the [OH_ImageNative_GetComponentTypes](capi-image-native-h.md#oh_imagenative_getcomponenttypes) API. |
-| [OH_NativeBuffer](../../apis-arkgraphics2d/c-apis/capi-oh-nativebuffer-oh-nativebuffer.md) **nativeBuffer | Double pointer to the buffer, which is an [OH_NativeBuffer](capi-image-nativemodule-oh-nativebuffer.md) object. |
+| [OH_NativeBuffer](../../apis-arkgraphics2d/c-apis/capi-oh-nativebuffer-oh-nativebuffer.md) \*\*nativeBuffer | Double pointer to the buffer, which is an [OH_NativeBuffer](capi-image-nativemodule-oh-nativebuffer.md) object. |
 
 **Returns**:
 
@@ -148,9 +148,9 @@ Obtains the size of the buffer corresponding to a component type in an [OH_Image
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) *image | Pointer to an [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) object. |
+| [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) \*image | Pointer to an [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) object. |
 | uint32_t componentType | Component type. The value is obtained using the [OH_ImageNative_GetComponentTypes](capi-image-native-h.md#oh_imagenative_getcomponenttypes) API. |
-| size_t *size | Pointer to the size of the buffer. |
+| size_t \*size | Pointer to the size of the buffer. |
 
 **Returns**:
 
@@ -178,9 +178,9 @@ Obtains the row stride corresponding to a component type in an [OH_ImageNative](
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) *image | Pointer to an [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) object. |
+| [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) \*image | Pointer to an [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) object. |
 | uint32_t componentType | Component type. The value is obtained using the [OH_ImageNative_GetComponentTypes](capi-image-native-h.md#oh_imagenative_getcomponenttypes) API. |
-| int32_t *rowStride | Pointer to the row stride obtained. |
+| int32_t \*rowStride | Pointer to the row stride obtained. |
 
 **Returns**:
 
@@ -208,9 +208,9 @@ Obtains the pixel stride corresponding to a component type in an [OH_ImageNative
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) *image | Pointer to an [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) object. |
+| [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) \*image | Pointer to an [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) object. |
 | uint32_t componentType | Component type. The value is obtained using the [OH_ImageNative_GetComponentTypes](capi-image-native-h.md#oh_imagenative_getcomponenttypes) API. |
-| int32_t *pixelStride | Pointer to the pixel stride obtained. |
+| int32_t \*pixelStride | Pointer to the pixel stride obtained. |
 
 **Returns**:
 
@@ -238,8 +238,8 @@ Obtains the timestamp of an [OH_ImageNative](capi-image-nativemodule-oh-imagenat
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) *image | Pointer to an [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) object. |
-| int64_t *timestamp | Pointer to the timestamp. |
+| [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) \*image | Pointer to an [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) object. |
+| int64_t \*timestamp | Pointer to the timestamp. |
 
 **Returns**:
 
@@ -267,7 +267,7 @@ Releases an [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) object.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) *image | Pointer to an [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) object. |
+| [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) \*image | Pointer to an [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) object. |
 
 **Returns**:
 
@@ -295,8 +295,8 @@ Obtains the color space in an [OH_ImageNative](capi-image-nativemodule-oh-imagen
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) *image | Pointer to an [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) object. |
-| int32_t *colorSpaceName | Pointer to the image color space. For details about the color space corresponding to **colorSpaceName**, see [ColorSpaceName](../../apis-arkgraphics2d/c-apis/capi-native-color-space-manager-h.md#colorspacename). |
+| [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) \*image | Pointer to an [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) object. |
+| int32_t \*colorSpaceName | Pointer to the image color space. For details about the color space corresponding to **colorSpaceName**, see [ColorSpaceName](../../apis-arkgraphics2d/c-apis/capi-native-color-space-manager-h.md#colorspacename). |
 
 **Returns**:
 
@@ -324,8 +324,8 @@ Obtains the image format in an [OH_ImageNative](capi-image-nativemodule-oh-image
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) *image | Pointer to an [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) object. |
-| OH_NativeBuffer_Format *format | Pointer to the image format. |
+| [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) \*image | Pointer to an [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) object. |
+| OH_NativeBuffer_Format \*format | Pointer to the image format. |
 
 **Returns**:
 
@@ -353,8 +353,8 @@ Obtains the image buffer data object in an [OH_ImageNative](capi-image-nativemod
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) *image | Pointer to an [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) object. |
-| [OH_ImageBufferData](capi-image-nativemodule-oh-imagebufferdata.md) *imageBufferData | Pointer to the image buffer data object. |
+| [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) \*image | Pointer to an [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md) object. |
+| [OH_ImageBufferData](capi-image-nativemodule-oh-imagebufferdata.md) \*imageBufferData | Pointer to the image buffer data object. |
 
 **Returns**:
 

@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| void* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
+| void\* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
 | uint32_t minImageCount | <!--Device-uint32_t minImageCount--><!--Device-uint32_t minImageCount-End--> |
 | uint32_t maxImageCount | <!--Device-uint32_t maxImageCount--><!--Device-uint32_t maxImageCount-End--> |
 | [VkExtent2D](capi--vkextent2d.md) currentExtent | <!--Device-VkExtent2D currentExtent--><!--Device-VkExtent2D currentExtent-End--> |

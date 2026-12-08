@@ -40,14 +40,14 @@
 | [typedef void (\*WebPipLifecycleCallback)(uint32_t controllerId, PictureInPicture_PipState state, int32_t errcode)](#webpiplifecyclecallback) | WebPipLifecycleCallback | 定义画中画窗口的生命周期回调函数。 |
 | [typedef void (\*WebPipControlEventCallback)(uint32_t controllerId, PictureInPicture_PipControlType controlType, PictureInPicture_PipControlStatus status)](#webpipcontroleventcallback) | WebPipControlEventCallback | 定义画中画窗口的控件点击事件回调函数。 |
 | [typedef void (\*WebPipResizeCallback)(uint32_t controllerId, uint32_t width, uint32_t height, double scale)](#webpipresizecallback) | WebPipResizeCallback | 定义画中画窗口的尺寸变化回调函数。 |
-| [int32_t OH_PictureInPicture_CreatePipConfig(PictureInPicture_PipConfig* pipConfig)](#oh_pictureinpicture_createpipconfig) | - | 创建画中画参数配置器。 |
-| [int32_t OH_PictureInPicture_DestroyPipConfig(PictureInPicture_PipConfig* pipConfig)](#oh_pictureinpicture_destroypipconfig) | - | 销毁画中画参数配置器。 |
+| [int32_t OH_PictureInPicture_CreatePipConfig(PictureInPicture_PipConfig\* pipConfig)](#oh_pictureinpicture_createpipconfig) | - | 创建画中画参数配置器。 |
+| [int32_t OH_PictureInPicture_DestroyPipConfig(PictureInPicture_PipConfig\* pipConfig)](#oh_pictureinpicture_destroypipconfig) | - | 销毁画中画参数配置器。 |
 | [int32_t OH_PictureInPicture_SetPipMainWindowId(PictureInPicture_PipConfig pipConfig, uint32_t mainWindowId)](#oh_pictureinpicture_setpipmainwindowid) | - | 设置拉起画中画的主窗口Id。 |
 | [int32_t OH_PictureInPicture_SetPipTemplateType(PictureInPicture_PipConfig pipConfig, PictureInPicture_PipTemplateType pipTemplateType)](#oh_pictureinpicture_setpiptemplatetype) | - | 设置画中画模板类型，默认为视频播放。 |
 | [int32_t OH_PictureInPicture_SetPipRect(PictureInPicture_PipConfig pipConfig, uint32_t width, uint32_t height)](#oh_pictureinpicture_setpiprect) | - | 设置画中画窗口大小，用于计算尺寸比例。 |
-| [int32_t OH_PictureInPicture_SetPipControlGroup(PictureInPicture_PipConfig pipConfig, PictureInPicture_PipControlGroup* controlGroup, uint8_t controlGroupLength)](#oh_pictureinpicture_setpipcontrolgroup) | - | 设置画中画控件组，需保证控件组与模板类型匹配。 |
-| [int32_t OH_PictureInPicture_SetPipNapiEnv(PictureInPicture_PipConfig pipConfig, void* env)](#oh_pictureinpicture_setpipnapienv) | - | 设置拉起画中画的运行时环境。 |
-| [int32_t OH_PictureInPicture_CreatePip(PictureInPicture_PipConfig pipConfig, uint32_t* controllerId)](#oh_pictureinpicture_createpip) | - | 创建画中画控制器。 |
+| [int32_t OH_PictureInPicture_SetPipControlGroup(PictureInPicture_PipConfig pipConfig, PictureInPicture_PipControlGroup\* controlGroup, uint8_t controlGroupLength)](#oh_pictureinpicture_setpipcontrolgroup) | - | 设置画中画控件组，需保证控件组与模板类型匹配。 |
+| [int32_t OH_PictureInPicture_SetPipNapiEnv(PictureInPicture_PipConfig pipConfig, void\* env)](#oh_pictureinpicture_setpipnapienv) | - | 设置拉起画中画的运行时环境。 |
+| [int32_t OH_PictureInPicture_CreatePip(PictureInPicture_PipConfig pipConfig, uint32_t\* controllerId)](#oh_pictureinpicture_createpip) | - | 创建画中画控制器。 |
 | [int32_t OH_PictureInPicture_DeletePip(uint32_t controllerId)](#oh_pictureinpicture_deletepip) | - | 删除画中画控制器。 |
 | [int32_t OH_PictureInPicture_StartPip(uint32_t controllerId)](#oh_pictureinpicture_startpip) | - | 开启画中画。 |
 | [int32_t OH_PictureInPicture_StopPip(uint32_t controllerId)](#oh_pictureinpicture_stoppip) | - | 关闭画中画。 |
@@ -75,7 +75,7 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| void* PictureInPicture_PipConfig | 画中画参数配置器。<br>**起始版本：** 20<br>**系统能力：** SystemCapability.Window.SessionManager<br><!--Device-void* PictureInPicture_PipConfig--><!--Device-void* PictureInPicture_PipConfig-End--> |
+| void\* PictureInPicture_PipConfig | 画中画参数配置器。<br>**起始版本：** 20<br>**系统能力：** SystemCapability.Window.SessionManager<br><!--Device-void* PictureInPicture_PipConfig--><!--Device-void* PictureInPicture_PipConfig-End--> |
 
 ## 枚举类型说明
 
@@ -329,7 +329,7 @@ int32_t OH_PictureInPicture_CreatePipConfig(PictureInPicture_PipConfig* pipConfi
 
 | 参数项 | 描述 |
 | -- | -- |
-| [PictureInPicture_PipConfig](capi-windowmanager-pictureinpicture-pipconfig.md)* pipConfig | 用于接受创建的画中画参数配置器。 |
+| [PictureInPicture_PipConfig](capi-windowmanager-pictureinpicture-pipconfig.md)\* pipConfig | 用于接受创建的画中画参数配置器。 |
 
 **返回值：**
 
@@ -357,7 +357,7 @@ int32_t OH_PictureInPicture_DestroyPipConfig(PictureInPicture_PipConfig* pipConf
 
 | 参数项 | 描述 |
 | -- | -- |
-| [PictureInPicture_PipConfig](capi-windowmanager-pictureinpicture-pipconfig.md)* pipConfig | 画中画参数配置器。 |
+| [PictureInPicture_PipConfig](capi-windowmanager-pictureinpicture-pipconfig.md)\* pipConfig | 画中画参数配置器。 |
 
 **返回值：**
 
@@ -474,7 +474,7 @@ int32_t OH_PictureInPicture_SetPipControlGroup(PictureInPicture_PipConfig pipCon
 | 参数项 | 描述 |
 | -- | -- |
 | [PictureInPicture_PipConfig](capi-windowmanager-pictureinpicture-pipconfig.md) pipConfig | 画中画参数配置器。 |
-| [PictureInPicture_PipControlGroup](capi-oh-window-pip-h.md#pictureinpicture_pipcontrolgroup)* controlGroup | 画中画控制面板的可选控件组列表，应用可以对此进行配置以决定是否显示。应用未配置时，面板显示基础控件（如视频播放控件组的播放/暂停控件）；应用选择配置时，则最多可以选择三个控件。 |
+| [PictureInPicture_PipControlGroup](capi-oh-window-pip-h.md#pictureinpicture_pipcontrolgroup)\* controlGroup | 画中画控制面板的可选控件组列表，应用可以对此进行配置以决定是否显示。应用未配置时，面板显示基础控件（如视频播放控件组的播放/暂停控件）；应用选择配置时，则最多可以选择三个控件。 |
 | uint8_t controlGroupLength | 画中画控件组数量，取值范围为0 ~ 3。 |
 
 **返回值：**
@@ -504,7 +504,7 @@ int32_t OH_PictureInPicture_SetPipNapiEnv(PictureInPicture_PipConfig pipConfig, 
 | 参数项 | 描述 |
 | -- | -- |
 | [PictureInPicture_PipConfig](capi-windowmanager-pictureinpicture-pipconfig.md) pipConfig | 画中画参数配置器。 |
-| void* env | napi的环境指针。 |
+| void\* env | napi的环境指针。 |
 
 **返回值：**
 
@@ -533,7 +533,7 @@ int32_t OH_PictureInPicture_CreatePip(PictureInPicture_PipConfig pipConfig, uint
 | 参数项 | 描述 |
 | -- | -- |
 | [PictureInPicture_PipConfig](capi-windowmanager-pictureinpicture-pipconfig.md) pipConfig | 画中画参数配置器。 |
-| uint32_t* controllerId | 用于接收创建画中画控制器的id。 |
+| uint32_t\* controllerId | 用于接收创建画中画控制器的id。 |
 
 **返回值：**
 

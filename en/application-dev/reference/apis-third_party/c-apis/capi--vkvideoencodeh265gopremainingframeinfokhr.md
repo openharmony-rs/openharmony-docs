@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| const void* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
+| const void\* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
 | VkBool32 useGopRemainingFrames | <!--Device-VkBool32 useGopRemainingFrames--><!--Device-VkBool32 useGopRemainingFrames-End--> |
 | uint32_t gopRemainingI | <!--Device-uint32_t gopRemainingI--><!--Device-uint32_t gopRemainingI-End--> |
 | uint32_t gopRemainingP | <!--Device-uint32_t gopRemainingP--><!--Device-uint32_t gopRemainingP-End--> |

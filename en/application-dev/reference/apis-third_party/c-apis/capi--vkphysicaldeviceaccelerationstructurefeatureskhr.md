@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| void* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
+| void\* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
 | VkBool32 accelerationStructure | <!--Device-VkBool32 accelerationStructure--><!--Device-VkBool32 accelerationStructure-End--> |
 | VkBool32 accelerationStructureCaptureReplay | <!--Device-VkBool32 accelerationStructureCaptureReplay--><!--Device-VkBool32 accelerationStructureCaptureReplay-End--> |
 | VkBool32 accelerationStructureIndirectBuild | <!--Device-VkBool32 accelerationStructureIndirectBuild--><!--Device-VkBool32 accelerationStructureIndirectBuild-End--> |

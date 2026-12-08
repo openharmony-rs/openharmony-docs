@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| void* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
+| void\* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
 | VkBuildAccelerationStructureFlagsKHR flags | <!--Device-VkBuildAccelerationStructureFlagsKHR flags--><!--Device-VkBuildAccelerationStructureFlagsKHR flags-End--> |
 | uint32_t instanceCount | <!--Device-uint32_t instanceCount--><!--Device-uint32_t instanceCount-End--> |
 | uint32_t maxInstancePerPartitionCount | <!--Device-uint32_t maxInstancePerPartitionCount--><!--Device-uint32_t maxInstancePerPartitionCount-End--> |

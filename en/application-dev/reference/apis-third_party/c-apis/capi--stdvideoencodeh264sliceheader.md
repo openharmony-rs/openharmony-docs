@@ -19,6 +19,6 @@
 | uint8_t reserved1 | <!--Device-uint8_t reserved1--><!--Device-uint8_t reserved1-End--> |
 | StdVideoH264CabacInitIdc cabac_init_idc | <!--Device-StdVideoH264CabacInitIdc cabac_init_idc--><!--Device-StdVideoH264CabacInitIdc cabac_init_idc-End--> |
 | StdVideoH264DisableDeblockingFilterIdc disable_deblocking_filter_idc | <!--Device-StdVideoH264DisableDeblockingFilterIdc disable_deblocking_filter_idc--><!--Device-StdVideoH264DisableDeblockingFilterIdc disable_deblocking_filter_idc-End--> |
-| [const StdVideoEncodeH264WeightTable*](capi--stdvideoencodeh264weighttable.md) pWeightTable | <!--Device-const StdVideoEncodeH264WeightTable* pWeightTable--><!--Device-const StdVideoEncodeH264WeightTable* pWeightTable-End--> |
+| [const StdVideoEncodeH264WeightTable\*](capi--stdvideoencodeh264weighttable.md) pWeightTable | <!--Device-const StdVideoEncodeH264WeightTable* pWeightTable--><!--Device-const StdVideoEncodeH264WeightTable* pWeightTable-End--> |
 
 

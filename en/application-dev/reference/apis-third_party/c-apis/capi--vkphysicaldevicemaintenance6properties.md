@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| void* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
+| void\* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
 | VkBool32 blockTexelViewCompatibleMultipleLayers | <!--Device-VkBool32 blockTexelViewCompatibleMultipleLayers--><!--Device-VkBool32 blockTexelViewCompatibleMultipleLayers-End--> |
 | uint32_t maxCombinedImageSamplerDescriptorCount | <!--Device-uint32_t maxCombinedImageSamplerDescriptorCount--><!--Device-uint32_t maxCombinedImageSamplerDescriptorCount-End--> |
 | VkBool32 fragmentShadingRateClampCombinerInputs | <!--Device-VkBool32 fragmentShadingRateClampCombinerInputs--><!--Device-VkBool32 fragmentShadingRateClampCombinerInputs-End--> |

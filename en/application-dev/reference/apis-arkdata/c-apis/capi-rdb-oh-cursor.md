@@ -31,21 +31,21 @@ Define the OH_Cursor structure type.<br> Provides methods for accessing a databa
 
 | Name | Description |
 | -- | -- |
-| [int (\*getColumnCount)(OH_Cursor *cursor, int *count)](#getcolumncount) | Function pointer. Obtains the total number of columns. |
-| [int (\*getColumnType)(OH_Cursor *cursor, int32_t columnIndex, OH_ColumnType *columnType)](#getcolumntype) | Function pointer. Obtains data type of the given column's value. |
-| [int (\*getColumnIndex)(OH_Cursor *cursor, const char *name, int *columnIndex)](#getcolumnindex) | Function pointer. Obtains the zero-based index for the given column name. |
-| [int (\*getColumnName)(OH_Cursor *cursor, int32_t columnIndex, char *name, int length)](#getcolumnname) | Function pointer. Obtains the column name at the given column index. |
-| [int (\*getRowCount)(OH_Cursor *cursor, int *count)](#getrowcount) | Function pointer. Obtains the numbers of rows in the result set. |
-| [int (\*goToNextRow)(OH_Cursor *cursor)](#gotonextrow) | Function pointer. Move the cursor to the next row. |
-| [int (\*getSize)(OH_Cursor *cursor, int32_t columnIndex, size_t *size)](#getsize) | Function pointer. Obtains the size of blob or text. |
-| [int (\*getText)(OH_Cursor *cursor, int32_t columnIndex, char *value, int length)](#gettext) | Function pointer. Obtains the value of the requested column as a string. |
-| [int (\*getInt64)(OH_Cursor *cursor, int32_t columnIndex, int64_t *value)](#getint64) | Function pointer. Obtains the value of the requested column as a int64_t. |
-| [int (\*getReal)(OH_Cursor *cursor, int32_t columnIndex, double *value)](#getreal) | Function pointer. Obtains the value of the requested column as a double. |
-| [int (\*getBlob)(OH_Cursor *cursor, int32_t columnIndex, unsigned char *value, int length)](#getblob) | Function pointer. Obtains the value of the requested column as a byte array. |
-| [int (\*isNull)(OH_Cursor *cursor, int32_t columnIndex, bool *isNull)](#isnull) | Function pointer. Obtains Whether the value of the requested column is null. |
-| [int (\*destroy)(OH_Cursor *cursor)](#destroy) | Function pointer. Destroy the result set, releasing all of its resources and making it completely invalid. |
-| [int (\*getAsset)(OH_Cursor *cursor, int32_t columnIndex, Data_Asset *value)](#getasset) | Function pointer. Obtains the value of the requested column as an [Data_Asset](capi-rdb-data-asset.md) instance. |
-| [int (\*getAssets)(OH_Cursor *cursor, int32_t columnIndex, Data_Asset **value, uint32_t *length)](#getassets) | Function pointer. Obtains the value of the requested column as an [Data_Asset](capi-rdb-data-asset.md) instance. |
+| [int (\*getColumnCount)(OH_Cursor \*cursor, int \*count)](#getcolumncount) | Function pointer. Obtains the total number of columns. |
+| [int (\*getColumnType)(OH_Cursor \*cursor, int32_t columnIndex, OH_ColumnType \*columnType)](#getcolumntype) | Function pointer. Obtains data type of the given column's value. |
+| [int (\*getColumnIndex)(OH_Cursor \*cursor, const char \*name, int \*columnIndex)](#getcolumnindex) | Function pointer. Obtains the zero-based index for the given column name. |
+| [int (\*getColumnName)(OH_Cursor \*cursor, int32_t columnIndex, char \*name, int length)](#getcolumnname) | Function pointer. Obtains the column name at the given column index. |
+| [int (\*getRowCount)(OH_Cursor \*cursor, int \*count)](#getrowcount) | Function pointer. Obtains the numbers of rows in the result set. |
+| [int (\*goToNextRow)(OH_Cursor \*cursor)](#gotonextrow) | Function pointer. Move the cursor to the next row. |
+| [int (\*getSize)(OH_Cursor \*cursor, int32_t columnIndex, size_t \*size)](#getsize) | Function pointer. Obtains the size of blob or text. |
+| [int (\*getText)(OH_Cursor \*cursor, int32_t columnIndex, char \*value, int length)](#gettext) | Function pointer. Obtains the value of the requested column as a string. |
+| [int (\*getInt64)(OH_Cursor \*cursor, int32_t columnIndex, int64_t \*value)](#getint64) | Function pointer. Obtains the value of the requested column as a int64_t. |
+| [int (\*getReal)(OH_Cursor \*cursor, int32_t columnIndex, double \*value)](#getreal) | Function pointer. Obtains the value of the requested column as a double. |
+| [int (\*getBlob)(OH_Cursor \*cursor, int32_t columnIndex, unsigned char \*value, int length)](#getblob) | Function pointer. Obtains the value of the requested column as a byte array. |
+| [int (\*isNull)(OH_Cursor \*cursor, int32_t columnIndex, bool \*isNull)](#isnull) | Function pointer. Obtains Whether the value of the requested column is null. |
+| [int (\*destroy)(OH_Cursor \*cursor)](#destroy) | Function pointer. Destroy the result set, releasing all of its resources and making it completely invalid. |
+| [int (\*getAsset)(OH_Cursor \*cursor, int32_t columnIndex, Data_Asset \*value)](#getasset) | Function pointer. Obtains the value of the requested column as an [Data_Asset](capi-rdb-data-asset.md) instance. |
+| [int (\*getAssets)(OH_Cursor \*cursor, int32_t columnIndex, Data_Asset \*\*value, uint32_t \*length)](#getassets) | Function pointer. Obtains the value of the requested column as an [Data_Asset](capi-rdb-data-asset.md) instance. |
 
 ## Member function description
 
@@ -67,8 +67,8 @@ Function pointer. Obtains the total number of columns.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Cursor](capi-rdb-oh-cursor.md) *cursor | Represents a pointer to an [OH_Cursor](capi-rdb-oh-cursor.md) instance. |
-|  int *count | This parameter is the output parameter, and the number of columns is written to this variable. |
+| [OH_Cursor](capi-rdb-oh-cursor.md) \*cursor | Represents a pointer to an [OH_Cursor](capi-rdb-oh-cursor.md) instance. |
+| int \*count | This parameter is the output parameter, and the number of columns is written to this variable. |
 
 **Returns**:
 
@@ -99,9 +99,9 @@ Function pointer. Obtains data type of the given column's value.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Cursor](capi-rdb-oh-cursor.md) *cursor | Represents a pointer to an [OH_Cursor](capi-rdb-oh-cursor.md) instance. |
-|  int32_t columnIndex | Indicates the zero-based index of the target column. |
-|  [OH_ColumnType](capi-oh-data-value-h.md#oh_columntype) *columnType | This parameter is the output parameter, and the column value type is written to this variable. |
+| [OH_Cursor](capi-rdb-oh-cursor.md) \*cursor | Represents a pointer to an [OH_Cursor](capi-rdb-oh-cursor.md) instance. |
+| int32_t columnIndex | Indicates the zero-based index of the target column. |
+| [OH_ColumnType](capi-oh-data-value-h.md#oh_columntype) \*columnType | This parameter is the output parameter, and the column value type is written to this variable. |
 
 **Returns**:
 
@@ -132,9 +132,9 @@ Function pointer. Obtains the zero-based index for the given column name.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Cursor](capi-rdb-oh-cursor.md) *cursor | Represents a pointer to an [OH_Cursor](capi-rdb-oh-cursor.md) instance. |
-|  const char *name | Indicates the name of the column. |
-|  int *columnIndex | This parameter is the output parameter, and the column index for the given column is written to this variable. |
+| [OH_Cursor](capi-rdb-oh-cursor.md) \*cursor | Represents a pointer to an [OH_Cursor](capi-rdb-oh-cursor.md) instance. |
+| const char \*name | Indicates the name of the column. |
+| int \*columnIndex | This parameter is the output parameter, and the column index for the given column is written to this variable. |
 
 **Returns**:
 
@@ -165,10 +165,10 @@ Function pointer. Obtains the column name at the given column index.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Cursor](capi-rdb-oh-cursor.md) *cursor | Represents a pointer to an [OH_Cursor](capi-rdb-oh-cursor.md) instance. |
-|  int32_t columnIndex | Indicates the zero-based column index. |
-|  char *name | This parameter is the output parameter, and the column name for the given index is written to this variable. |
-|  int length | Indicates the length of the name. |
+| [OH_Cursor](capi-rdb-oh-cursor.md) \*cursor | Represents a pointer to an [OH_Cursor](capi-rdb-oh-cursor.md) instance. |
+| int32_t columnIndex | Indicates the zero-based column index. |
+| char \*name | This parameter is the output parameter, and the column name for the given index is written to this variable. |
+| int length | Indicates the length of the name. |
 
 **Returns**:
 
@@ -199,8 +199,8 @@ Function pointer. Obtains the numbers of rows in the result set.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Cursor](capi-rdb-oh-cursor.md) *cursor | Represents a pointer to an [OH_Cursor](capi-rdb-oh-cursor.md) instance. |
-|  int *count | This parameter is the output parameter, and the numbers of rows in the result set is written to this variable. |
+| [OH_Cursor](capi-rdb-oh-cursor.md) \*cursor | Represents a pointer to an [OH_Cursor](capi-rdb-oh-cursor.md) instance. |
+| int \*count | This parameter is the output parameter, and the numbers of rows in the result set is written to this variable. |
 
 **Returns**:
 
@@ -231,7 +231,7 @@ Function pointer. Move the cursor to the next row.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Cursor](capi-rdb-oh-cursor.md) *cursor | Represents a pointer to an [OH_Cursor](capi-rdb-oh-cursor.md) instance. |
+| [OH_Cursor](capi-rdb-oh-cursor.md) \*cursor | Represents a pointer to an [OH_Cursor](capi-rdb-oh-cursor.md) instance. |
 
 **Returns**:
 
@@ -262,9 +262,9 @@ Function pointer. Obtains the size of blob or text.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Cursor](capi-rdb-oh-cursor.md) *cursor | Represents a pointer to an [OH_Cursor](capi-rdb-oh-cursor.md) instance. |
-|  int32_t columnIndex | Indicates the zero-based column index. |
-|  size_t *size | This parameter is the output parameter, and the value size of the requested column is written to this variable. |
+| [OH_Cursor](capi-rdb-oh-cursor.md) \*cursor | Represents a pointer to an [OH_Cursor](capi-rdb-oh-cursor.md) instance. |
+| int32_t columnIndex | Indicates the zero-based column index. |
+| size_t \*size | This parameter is the output parameter, and the value size of the requested column is written to this variable. |
 
 **Returns**:
 
@@ -295,10 +295,10 @@ Function pointer. Obtains the value of the requested column as a string.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Cursor](capi-rdb-oh-cursor.md) *cursor | Represents a pointer to an [OH_Cursor](capi-rdb-oh-cursor.md) instance. |
-|  int32_t columnIndex | Indicates the zero-based column index. |
-|  char *value | This parameter is the output parameter, and the value of the requested column as a char * is written to this variable. |
-|  int length | Indicates the length of the value, it can be obtained through the OH_Cursor_GetSize function. |
+| [OH_Cursor](capi-rdb-oh-cursor.md) \*cursor | Represents a pointer to an [OH_Cursor](capi-rdb-oh-cursor.md) instance. |
+| int32_t columnIndex | Indicates the zero-based column index. |
+| char \*value | This parameter is the output parameter, and the value of the requested column as a char * is written to this variable. |
+| int length | Indicates the length of the value, it can be obtained through the OH_Cursor_GetSize function. |
 
 **Returns**:
 
@@ -329,9 +329,9 @@ Function pointer. Obtains the value of the requested column as a int64_t.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Cursor](capi-rdb-oh-cursor.md) *cursor | Represents a pointer to an [OH_Cursor](capi-rdb-oh-cursor.md) instance. |
-|  int32_t columnIndex | Indicates the zero-based column index. |
-|  int64_t *value | This parameter is the output parameter, and the value of the requested column as a int64_t is written to this variable. |
+| [OH_Cursor](capi-rdb-oh-cursor.md) \*cursor | Represents a pointer to an [OH_Cursor](capi-rdb-oh-cursor.md) instance. |
+| int32_t columnIndex | Indicates the zero-based column index. |
+| int64_t \*value | This parameter is the output parameter, and the value of the requested column as a int64_t is written to this variable. |
 
 **Returns**:
 
@@ -362,9 +362,9 @@ Function pointer. Obtains the value of the requested column as a double.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Cursor](capi-rdb-oh-cursor.md) *cursor | Represents a pointer to an [OH_Cursor](capi-rdb-oh-cursor.md) instance. |
-|  int32_t columnIndex | Indicates the zero-based column index. |
-|  double *value | This parameter is the output parameter, and the value of the requested column as a double is written to this variable. |
+| [OH_Cursor](capi-rdb-oh-cursor.md) \*cursor | Represents a pointer to an [OH_Cursor](capi-rdb-oh-cursor.md) instance. |
+| int32_t columnIndex | Indicates the zero-based column index. |
+| double \*value | This parameter is the output parameter, and the value of the requested column as a double is written to this variable. |
 
 **Returns**:
 
@@ -395,10 +395,10 @@ Function pointer. Obtains the value of the requested column as a byte array.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Cursor](capi-rdb-oh-cursor.md) *cursor | Represents a pointer to an [OH_Cursor](capi-rdb-oh-cursor.md) instance. |
-|  int32_t columnIndex | Indicates the zero-based column index. |
-|  unsigned char *value | This parameter is the output parameter, and the value of the requested column as a byte array is written to this variable. |
-|  int length | Indicates the length of the value, it can be obtained through the OH_Cursor_GetSize function. |
+| [OH_Cursor](capi-rdb-oh-cursor.md) \*cursor | Represents a pointer to an [OH_Cursor](capi-rdb-oh-cursor.md) instance. |
+| int32_t columnIndex | Indicates the zero-based column index. |
+| unsigned char \*value | This parameter is the output parameter, and the value of the requested column as a byte array is written to this variable. |
+| int length | Indicates the length of the value, it can be obtained through the OH_Cursor_GetSize function. |
 
 **Returns**:
 
@@ -429,9 +429,9 @@ Function pointer. Obtains Whether the value of the requested column is null.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Cursor](capi-rdb-oh-cursor.md) *cursor | Represents a pointer to an [OH_Cursor](capi-rdb-oh-cursor.md) instance. |
-|  int32_t columnIndex | Indicates the zero-based column index. |
-|  bool *isNull | This parameter is the output parameter, and the value whether the column value is null is written to this variable. |
+| [OH_Cursor](capi-rdb-oh-cursor.md) \*cursor | Represents a pointer to an [OH_Cursor](capi-rdb-oh-cursor.md) instance. |
+| int32_t columnIndex | Indicates the zero-based column index. |
+| bool \*isNull | This parameter is the output parameter, and the value whether the column value is null is written to this variable. |
 
 **Returns**:
 
@@ -462,7 +462,7 @@ Function pointer. Destroy the result set, releasing all of its resources and mak
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Cursor](capi-rdb-oh-cursor.md) *cursor | Represents a pointer to an [OH_Cursor](capi-rdb-oh-cursor.md) instance. |
+| [OH_Cursor](capi-rdb-oh-cursor.md) \*cursor | Represents a pointer to an [OH_Cursor](capi-rdb-oh-cursor.md) instance. |
 
 **Returns**:
 
@@ -493,9 +493,9 @@ Function pointer. Obtains the value of the requested column as an [Data_Asset](c
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Cursor](capi-rdb-oh-cursor.md) *cursor | Represents a pointer to an [OH_Cursor](capi-rdb-oh-cursor.md) instance. |
-|  int32_t columnIndex | Indicates the zero-based column index. |
-|  [Data_Asset](capi-rdb-data-asset.md) *value | This parameter is the output parameter, and the value of the requested column as an [Data_Asset](capi-rdb-data-asset.md) instance is written to this variable. |
+| [OH_Cursor](capi-rdb-oh-cursor.md) \*cursor | Represents a pointer to an [OH_Cursor](capi-rdb-oh-cursor.md) instance. |
+| int32_t columnIndex | Indicates the zero-based column index. |
+| [Data_Asset](capi-rdb-data-asset.md) \*value | This parameter is the output parameter, and the value of the requested column as an [Data_Asset](capi-rdb-data-asset.md) instance is written to this variable. |
 
 **Returns**:
 
@@ -526,10 +526,10 @@ Function pointer. Obtains the value of the requested column as an [Data_Asset](c
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Cursor](capi-rdb-oh-cursor.md) *cursor | Represents a pointer to an [OH_Cursor](capi-rdb-oh-cursor.md) instance. |
-|  int32_t columnIndex | Indicates the zero-based column index. |
-|  [Data_Asset](capi-rdb-data-asset.md) **value | This parameter is the output parameter, and the value of the requested column as an [Data_Asset](capi-rdb-data-asset.md) instance is written to this variable. |
-|  uint32_t *length | Indicates the length of the value. |
+| [OH_Cursor](capi-rdb-oh-cursor.md) \*cursor | Represents a pointer to an [OH_Cursor](capi-rdb-oh-cursor.md) instance. |
+| int32_t columnIndex | Indicates the zero-based column index. |
+| [Data_Asset](capi-rdb-data-asset.md) \*\*value | This parameter is the output parameter, and the value of the requested column as an [Data_Asset](capi-rdb-data-asset.md) instance is written to this variable. |
+| uint32_t \*length | Indicates the length of the value. |
 
 **Returns**:
 

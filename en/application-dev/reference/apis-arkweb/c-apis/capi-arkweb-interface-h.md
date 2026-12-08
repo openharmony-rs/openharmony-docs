@@ -30,8 +30,8 @@
 
 | Name | Description |
 | -- | -- |
-| [ArkWeb_AnyNativeAPI* OH_ArkWeb_GetNativeAPI(ArkWeb_NativeAPIVariantKind type)](#oh_arkweb_getnativeapi) | Obtains the corresponding Native API struct based on the API type passed in. It is used in scenarios such as obtaining a Controller in native code to control Web component behavior, obtaining a CookieManager to manage cookies, obtaining a WebMessagePort for message communication, and obtaining a JavaScriptValue to operate JavaScript objects. |
-| [bool OH_ArkWeb_RegisterScrollCallback(const char* webTag, ArkWeb_OnScrollCallback callback, void* userData)](#oh_arkweb_registerscrollcallback) | Registers a callback for the component scroll event. It is used in scenarios such as monitoring user scroll behavior for lazy loading, detecting scroll position for back-to-top functionality, recording user browsing behavior for data analysis, and implementing visual effects during scrolling. |
+| [ArkWeb_AnyNativeAPI\* OH_ArkWeb_GetNativeAPI(ArkWeb_NativeAPIVariantKind type)](#oh_arkweb_getnativeapi) | Obtains the corresponding Native API struct based on the API type passed in. It is used in scenarios such as obtaining a Controller in native code to control Web component behavior, obtaining a CookieManager to manage cookies, obtaining a WebMessagePort for message communication, and obtaining a JavaScriptValue to operate JavaScript objects. |
+| [bool OH_ArkWeb_RegisterScrollCallback(const char\* webTag, ArkWeb_OnScrollCallback callback, void\* userData)](#oh_arkweb_registerscrollcallback) | Registers a callback for the component scroll event. It is used in scenarios such as monitoring user scroll behavior for lazy loading, detecting scroll position for back-to-top functionality, recording user browsing behavior for data analysis, and implementing visual effects during scrolling. |
 
 ## Enum type description
 
@@ -89,7 +89,7 @@ Obtains the corresponding Native API struct based on the API type passed in. It 
 
 | Type | Description |
 | -- | -- |
-| [ArkWeb_AnyNativeAPI*](capi-web-arkweb-anynativeapi.md) | Returns the pointer to the corresponding Native API struct based on the passed-in API type. The first member of the struct is the size of the current struct. It can be used to access specific Native API functions such as Controller, Component, and CookieManager. <br> If the passed-in API type is not supported in the current system version (for example, ARKWEB_NATIVE_JAVASCRIPT_VALUE is unavailable in versions earlier than 18), NULL is returned. |
+| [ArkWeb_AnyNativeAPI\*](capi-web-arkweb-anynativeapi.md) | Returns the pointer to the corresponding Native API struct based on the passed-in API type. The first member of the struct is the size of the current struct. It can be used to access specific Native API functions such as Controller, Component, and CookieManager. <br> If the passed-in API type is not supported in the current system version (for example, ARKWEB_NATIVE_JAVASCRIPT_VALUE is unavailable in versions earlier than 18), NULL is returned. |
 
 ### OH_ArkWeb_RegisterScrollCallback()
 
@@ -111,9 +111,9 @@ Registers a callback for the component scroll event. It is used in scenarios suc
 
 | Parameter | Description |
 | -- | -- |
-| const char* webTag | Name of the **Web** component. |
+| const char\* webTag | Name of the **Web** component. |
 | [ArkWeb_OnScrollCallback](capi-arkweb-type-h.md#arkweb_onscrollcallback) callback | Callback used when a page is scrolled. |
-| void* userData | Pointer to user-defined data. |
+| void\* userData | Pointer to user-defined data. |
 
 **Returns**:
 

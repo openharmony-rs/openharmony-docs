@@ -18,33 +18,33 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| [int32_t OH_NetConn_HasDefaultNet(int32_t *hasDefaultNet)](#oh_netconn_hasdefaultnet) | 查询是否有默认激活的数据网络。 |
-| [int32_t OH_NetConn_GetDefaultNet(NetConn_NetHandle *netHandle)](#oh_netconn_getdefaultnet) | 获取激活的默认的数据网络。 |
-| [int32_t OH_NetConn_IsDefaultNetMetered(int32_t *isMetered)](#oh_netconn_isdefaultnetmetered) | 查询默认数据网络是否计流量。 |
-| [int32_t OH_NetConn_GetConnectionProperties(NetConn_NetHandle *netHandle, NetConn_ConnectionProperties *prop)](#oh_netconn_getconnectionproperties) | 查询某个数据网络的链路信息。 |
-| [int32_t OH_NetConn_GetNetCapabilities(NetConn_NetHandle *netHandle, NetConn_NetCapabilities *netCapabilities)](#oh_netconn_getnetcapabilities) | 查询某个网络的能力集。 |
-| [int32_t OH_NetConn_GetDefaultHttpProxy(NetConn_HttpProxy *httpProxy)](#oh_netconn_getdefaulthttpproxy) | 查询默认的网络代理。 |
-| [int32_t OH_NetConn_GetAddrInfo(char *host, char *serv, struct addrinfo *hint, struct addrinfo **res, int32_t netId)](#oh_netconn_getaddrinfo) | 通过netId获取DNS结果。 |
-| [int32_t OH_NetConn_FreeDnsResult(struct addrinfo *res)](#oh_netconn_freednsresult) | 释放DNS结果。 |
-| [int32_t OH_NetConn_GetAllNets(NetConn_NetHandleList *netHandleList)](#oh_netconn_getallnets) | 查询所有激活的数据网络。 |
+| [int32_t OH_NetConn_HasDefaultNet(int32_t \*hasDefaultNet)](#oh_netconn_hasdefaultnet) | 查询是否有默认激活的数据网络。 |
+| [int32_t OH_NetConn_GetDefaultNet(NetConn_NetHandle \*netHandle)](#oh_netconn_getdefaultnet) | 获取激活的默认的数据网络。 |
+| [int32_t OH_NetConn_IsDefaultNetMetered(int32_t \*isMetered)](#oh_netconn_isdefaultnetmetered) | 查询默认数据网络是否计流量。 |
+| [int32_t OH_NetConn_GetConnectionProperties(NetConn_NetHandle \*netHandle, NetConn_ConnectionProperties \*prop)](#oh_netconn_getconnectionproperties) | 查询某个数据网络的链路信息。 |
+| [int32_t OH_NetConn_GetNetCapabilities(NetConn_NetHandle \*netHandle, NetConn_NetCapabilities \*netCapabilities)](#oh_netconn_getnetcapabilities) | 查询某个网络的能力集。 |
+| [int32_t OH_NetConn_GetDefaultHttpProxy(NetConn_HttpProxy \*httpProxy)](#oh_netconn_getdefaulthttpproxy) | 查询默认的网络代理。 |
+| [int32_t OH_NetConn_GetAddrInfo(char \*host, char \*serv, struct addrinfo \*hint, struct addrinfo \*\*res, int32_t netId)](#oh_netconn_getaddrinfo) | 通过netId获取DNS结果。 |
+| [int32_t OH_NetConn_FreeDnsResult(struct addrinfo \*res)](#oh_netconn_freednsresult) | 释放DNS结果。 |
+| [int32_t OH_NetConn_GetAllNets(NetConn_NetHandleList \*netHandleList)](#oh_netconn_getallnets) | 查询所有激活的数据网络。 |
 | [int32_t OHOS_NetConn_RegisterDnsResolver(OH_NetConn_CustomDnsResolver resolver)](#ohos_netconn_registerdnsresolver) | 注册自定义DNS解析器。(已废弃) |
 | [int32_t OHOS_NetConn_UnregisterDnsResolver(void)](#ohos_netconn_unregisterdnsresolver) | 取消注册自定义DNS解析器。(已废弃) |
 | [int32_t OH_NetConn_RegisterDnsResolver(OH_NetConn_CustomDnsResolver resolver)](#oh_netconn_registerdnsresolver) | 注册自定义DNS解析器。不再使用时，应调用 [OH_NetConn_UnregisterDnsResolver](capi-net-connection-h.md#oh_netconn_unregisterdnsresolver)注销自定义DNS解析器。 <br>建议使用[OH_NetConn_RegisterCustomDnsResolver](capi-net-connection-h.md#oh_netconn_registercustomdnsresolver)接口注册。 当使用[OH_NetConn_RegisterCustomDnsResolver](capi-net-connection-h.md#oh_netconn_registercustomdnsresolver)时，需要使用[OH_NetConn_UnregisterCustomDnsResolver](capi-net-connection-h.md#oh_netconn_unregistercustomdnsresolver)接口取消注册。(已废弃) |
 | [int32_t OH_NetConn_UnregisterDnsResolver(void)](#oh_netconn_unregisterdnsresolver) | 取消注册自定义DNS解析器。(已废弃) |
 | [int32_t OH_NetConn_RegisterCustomDnsResolver(OH_NetConn_CustomDnsResolver resolver)](#oh_netconn_registercustomdnsresolver) | 注册自定义DNS解析器。注册后，系统DNS解析请求将优先回调该解析器，由开发者按需返回自定义解析结果；若未返回自定义结果， 则继续使用系统默认DNS解析规则。 <br>同一时间全局仅支持一个自定义DNS解析器生效。如需更换解析器，应先调用[OH_NetConn_UnregisterCustomDnsResolver](capi-net-connection-h.md#oh_netconn_unregistercustomdnsresolver)注销 已注册的解析器，再重新注册。 <br>作用范围：适用于系统DNS查询，以及应用通过系统网络库发起的DNS查询；不适用于应用自行实现的HTTPDNS解析、加密DNS 解析（如 DoH/DoT）等非系统 DNS 通道的解析请求。不再使用时，应调用 [OH_NetConn_UnregisterCustomDnsResolver](capi-net-connection-h.md#oh_netconn_unregistercustomdnsresolver)注销自定义DNS解析器。 |
 | [int32_t OH_NetConn_UnregisterCustomDnsResolver(void)](#oh_netconn_unregistercustomdnsresolver) | 取消注册自定义DNS解析器。 |
-| [int32_t OH_NetConn_BindSocket(int32_t socketFd, NetConn_NetHandle *netHandle)](#oh_netconn_bindsocket) | 将套接字绑定到特定的网络。 |
-| [int32_t OH_NetConn_SetAppHttpProxy(NetConn_HttpProxy *httpProxy)](#oh_netconn_setapphttpproxy) | 为当前应用设置http代理配置信息。 |
-| [int32_t OH_NetConn_RegisterAppHttpProxyCallback(OH_NetConn_AppHttpProxyChange appHttpProxyChange, uint32_t *callbackId)](#oh_netconn_registerapphttpproxycallback) | 注册监听应用HTTP代理变化的回调。 |
+| [int32_t OH_NetConn_BindSocket(int32_t socketFd, NetConn_NetHandle \*netHandle)](#oh_netconn_bindsocket) | 将套接字绑定到特定的网络。 |
+| [int32_t OH_NetConn_SetAppHttpProxy(NetConn_HttpProxy \*httpProxy)](#oh_netconn_setapphttpproxy) | 为当前应用设置http代理配置信息。 |
+| [int32_t OH_NetConn_RegisterAppHttpProxyCallback(OH_NetConn_AppHttpProxyChange appHttpProxyChange, uint32_t \*callbackId)](#oh_netconn_registerapphttpproxycallback) | 注册监听应用HTTP代理变化的回调。 |
 | [void OH_NetConn_UnregisterAppHttpProxyCallback(uint32_t callbackId)](#oh_netconn_unregisterapphttpproxycallback) | 注销监听应用HTTP代理变化的回调。 |
-| [int32_t OH_NetConn_RefreshGlobalHttpProxyWithCallback(OH_NetConn_GlobalHttpProxyRefreshCallback callback, void *userContext)](#oh_netconn_refreshglobalhttpproxywithcallback) | 请求重新认证全局HTTP代理。调用本接口会触发一个异步重新认证请求，在认证完成后触发一次回调用于通知认证结果。 <br>接口返回值为0表示请求已被接受，并不表示重新认证已成功，最终通过回调通知认证结果。若返回非零值，则不会触发回调。 |
-| [int32_t OH_NetConn_RegisterNetConnCallback(NetConn_NetSpecifier *specifier, NetConn_NetConnCallback *netConnCallback, uint32_t timeout, uint32_t *callbackId)](#oh_netconn_registernetconncallback) | 注册监听网络状态变化的回调。 |
-| [int32_t OH_NetConn_RegisterDefaultNetConnCallback(NetConn_NetConnCallback *netConnCallback, uint32_t *callbackId)](#oh_netconn_registerdefaultnetconncallback) | 注册监听默认网络状态变化的回调。 |
+| [int32_t OH_NetConn_RefreshGlobalHttpProxyWithCallback(OH_NetConn_GlobalHttpProxyRefreshCallback callback, void \*userContext)](#oh_netconn_refreshglobalhttpproxywithcallback) | 请求重新认证全局HTTP代理。调用本接口会触发一个异步重新认证请求，在认证完成后触发一次回调用于通知认证结果。 <br>接口返回值为0表示请求已被接受，并不表示重新认证已成功，最终通过回调通知认证结果。若返回非零值，则不会触发回调。 |
+| [int32_t OH_NetConn_RegisterNetConnCallback(NetConn_NetSpecifier \*specifier, NetConn_NetConnCallback \*netConnCallback, uint32_t timeout, uint32_t \*callbackId)](#oh_netconn_registernetconncallback) | 注册监听网络状态变化的回调。 |
+| [int32_t OH_NetConn_RegisterDefaultNetConnCallback(NetConn_NetConnCallback \*netConnCallback, uint32_t \*callbackId)](#oh_netconn_registerdefaultnetconncallback) | 注册监听默认网络状态变化的回调。 |
 | [int32_t OH_NetConn_UnregisterNetConnCallback(uint32_t callBackId)](#oh_netconn_unregisternetconncallback) | 注销监听网络状态变化的回调。 |
-| [NetConn_ErrorCode OH_NetConn_SetPacUrl(const char *pacUrl)](#oh_netconn_setpacurl) | 设置当前PAC脚本（Proxy Auto-Configuration Script，代理自动配置脚本）的URL地址， 比如：http://127.0.0.1:21998/PacProxyScript.pac。通过解析脚本地址可以获取代理信息。 |
-| [NetConn_ErrorCode OH_NetConn_GetPacUrl(char *pacUrl)](#oh_netconn_getpacurl) | 获取系统级代理自动配置（PAC）脚本地址。 |
-| [int32_t OH_NetConn_QueryProbeResult(char *destination, int32_t duration, NetConn_ProbeResultInfo *probeResultInfo)](#oh_netconn_queryproberesult) | 查询网络探测结果。若出现异常（例如断网），导致发送请求失败，则接口会立即返回，不再进行后续探测。 本接口涉及网络操作，避免在主流程调用，否则可能导致UI卡顿。 |
-| [int32_t OH_NetConn_QueryTraceRoute(char *destination, NetConn_TraceRouteOption *option, NetConn_TraceRouteInfo *traceRouteInfo)](#oh_netconn_querytraceroute) | 查询网络跟踪路由。 |
+| [NetConn_ErrorCode OH_NetConn_SetPacUrl(const char \*pacUrl)](#oh_netconn_setpacurl) | 设置当前PAC脚本（Proxy Auto-Configuration Script，代理自动配置脚本）的URL地址， 比如：http://127.0.0.1:21998/PacProxyScript.pac。通过解析脚本地址可以获取代理信息。 |
+| [NetConn_ErrorCode OH_NetConn_GetPacUrl(char \*pacUrl)](#oh_netconn_getpacurl) | 获取系统级代理自动配置（PAC）脚本地址。 |
+| [int32_t OH_NetConn_QueryProbeResult(char \*destination, int32_t duration, NetConn_ProbeResultInfo \*probeResultInfo)](#oh_netconn_queryproberesult) | 查询网络探测结果。若出现异常（例如断网），导致发送请求失败，则接口会立即返回，不再进行后续探测。 本接口涉及网络操作，避免在主流程调用，否则可能导致UI卡顿。 |
+| [int32_t OH_NetConn_QueryTraceRoute(char \*destination, NetConn_TraceRouteOption \*option, NetConn_TraceRouteInfo \*traceRouteInfo)](#oh_netconn_querytraceroute) | 查询网络跟踪路由。 |
 
 ## 函数说明
 
@@ -70,7 +70,7 @@ int32_t OH_NetConn_HasDefaultNet(int32_t *hasDefaultNet)
 
 | 参数项 | 描述 |
 | -- | -- |
-| int32_t *hasDefaultNet | 是否有默认网络。 |
+| int32_t \*hasDefaultNet | 是否有默认网络。 |
 
 **返回值：**
 
@@ -100,7 +100,7 @@ int32_t OH_NetConn_GetDefaultNet(NetConn_NetHandle *netHandle)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [NetConn_NetHandle](capi-netconnection-netconn-nethandle.md) *netHandle | 存放网络ID。 |
+| [NetConn_NetHandle](capi-netconnection-netconn-nethandle.md) \*netHandle | 存放网络ID。 |
 
 **返回值：**
 
@@ -130,7 +130,7 @@ int32_t OH_NetConn_IsDefaultNetMetered(int32_t *isMetered)
 
 | 参数项 | 描述 |
 | -- | -- |
-| int32_t *isMetered | 是否激活。 |
+| int32_t \*isMetered | 是否激活。 |
 
 **返回值：**
 
@@ -160,8 +160,8 @@ int32_t OH_NetConn_GetConnectionProperties(NetConn_NetHandle *netHandle, NetConn
 
 | 参数项 | 描述 |
 | -- | -- |
-| [NetConn_NetHandle](capi-netconnection-netconn-nethandle.md) *netHandle | 存放网络ID。 |
-| [NetConn_ConnectionProperties](capi-netconnection-netconn-connectionproperties.md) *prop | 存放链路信息。 |
+| [NetConn_NetHandle](capi-netconnection-netconn-nethandle.md) \*netHandle | 存放网络ID。 |
+| [NetConn_ConnectionProperties](capi-netconnection-netconn-connectionproperties.md) \*prop | 存放链路信息。 |
 
 **返回值：**
 
@@ -191,8 +191,8 @@ int32_t OH_NetConn_GetNetCapabilities(NetConn_NetHandle *netHandle, NetConn_NetC
 
 | 参数项 | 描述 |
 | -- | -- |
-| [NetConn_NetHandle](capi-netconnection-netconn-nethandle.md) *netHandle | 存放网络ID。 |
-| [NetConn_NetCapabilities](capi-netconnection-netconn-netcapabilities.md) *netCapabilities | 存放能力集。 |
+| [NetConn_NetHandle](capi-netconnection-netconn-nethandle.md) \*netHandle | 存放网络ID。 |
+| [NetConn_NetCapabilities](capi-netconnection-netconn-netcapabilities.md) \*netCapabilities | 存放能力集。 |
 
 **返回值：**
 
@@ -220,7 +220,7 @@ int32_t OH_NetConn_GetDefaultHttpProxy(NetConn_HttpProxy *httpProxy)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [NetConn_HttpProxy](capi-netconnection-netconn-httpproxy.md) *httpProxy | 存放代理配置信息。 |
+| [NetConn_HttpProxy](capi-netconnection-netconn-httpproxy.md) \*httpProxy | 存放代理配置信息。 |
 
 **返回值：**
 
@@ -250,10 +250,10 @@ int32_t OH_NetConn_GetAddrInfo(char *host, char *serv, struct addrinfo *hint, st
 
 | 参数项 | 描述 |
 | -- | -- |
-| char *host | 所需查询的host名。 |
-| char *serv | 服务名。 |
-| struct addrinfo *hint | 指向addrinfo结构体的指针。 |
-| struct addrinfo **res | 存放DNS查询结果，以链表形式返回。 |
+| char \*host | 所需查询的host名。 |
+| char \*serv | 服务名。 |
+| struct addrinfo \*hint | 指向addrinfo结构体的指针。 |
+| struct addrinfo \*\*res | 存放DNS查询结果，以链表形式返回。 |
 | int32_t netId | DNS查询netId为0时，使用默认netId查询。 |
 
 **返回值：**
@@ -284,7 +284,7 @@ int32_t OH_NetConn_FreeDnsResult(struct addrinfo *res)
 
 | 参数项 | 描述 |
 | -- | -- |
-| struct addrinfo *res | DNS查询结果链表头。 |
+| struct addrinfo \*res | DNS查询结果链表头。 |
 
 **返回值：**
 
@@ -314,7 +314,7 @@ int32_t OH_NetConn_GetAllNets(NetConn_NetHandleList *netHandleList)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [NetConn_NetHandleList](capi-netconnection-netconn-nethandlelist.md) *netHandleList | 网络信息列表。 |
+| [NetConn_NetHandleList](capi-netconnection-netconn-nethandlelist.md) \*netHandleList | 网络信息列表。 |
 
 **返回值：**
 
@@ -509,7 +509,7 @@ int32_t OH_NetConn_BindSocket(int32_t socketFd, NetConn_NetHandle *netHandle)
 | 参数项 | 描述 |
 | -- | -- |
 | int32_t socketFd | 由用户构造的套接字。 |
-| [NetConn_NetHandle](capi-netconnection-netconn-nethandle.md) *netHandle | 指针类型，指向包含网络ID的网络句柄。 |
+| [NetConn_NetHandle](capi-netconnection-netconn-nethandle.md) \*netHandle | 指针类型，指向包含网络ID的网络句柄。 |
 
 **返回值：**
 
@@ -537,7 +537,7 @@ int32_t OH_NetConn_SetAppHttpProxy(NetConn_HttpProxy *httpProxy)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [NetConn_HttpProxy](capi-netconnection-netconn-httpproxy.md) *httpProxy | 需要设置的http代理配置信息。 |
+| [NetConn_HttpProxy](capi-netconnection-netconn-httpproxy.md) \*httpProxy | 需要设置的http代理配置信息。 |
 
 **返回值：**
 
@@ -566,7 +566,7 @@ int32_t OH_NetConn_RegisterAppHttpProxyCallback(OH_NetConn_AppHttpProxyChange ap
 | 参数项 | 描述 |
 | -- | -- |
 | [OH_NetConn_AppHttpProxyChange](capi-net-connection-type-h.md#oh_netconn_apphttpproxychange) appHttpProxyChange | 需要注册的监听回调。 |
-| uint32_t *callbackId | 回调注册后生成的id，关联已注册的回调。 |
+| uint32_t \*callbackId | 回调注册后生成的id，关联已注册的回调。 |
 
 **返回值：**
 
@@ -619,7 +619,7 @@ int32_t OH_NetConn_RefreshGlobalHttpProxyWithCallback(OH_NetConn_GlobalHttpProxy
 | 参数项 | 描述 |
 | -- | -- |
 | [OH_NetConn_GlobalHttpProxyRefreshCallback](capi-net-connection-type-h.md#oh_netconn_globalhttpproxyrefreshcallback) callback | 用于接收重新认证结果的回调。若为NULL，则接口会返回401。 |
-| void *userContext | 用户自定义数据，会通过回调返回给调用方。系统不会访问、拷贝或释放该数据，可以配置为NULL。 |
+| void \*userContext | 用户自定义数据，会通过回调返回给调用方。系统不会访问、拷贝或释放该数据，可以配置为NULL。 |
 
 **返回值：**
 
@@ -649,10 +649,10 @@ int32_t OH_NetConn_RegisterNetConnCallback(NetConn_NetSpecifier *specifier, NetC
 
 | 参数项 | 描述 |
 | -- | -- |
-| [NetConn_NetSpecifier](capi-netconnection-netconn-netspecifier.md) *specifier | 网络特征集。 |
-| [NetConn_NetConnCallback](capi-netconnection-netconn-netconncallback.md) *netConnCallback | 注册的回调函数集合。 |
+| [NetConn_NetSpecifier](capi-netconnection-netconn-netspecifier.md) \*specifier | 网络特征集。 |
+| [NetConn_NetConnCallback](capi-netconnection-netconn-netconncallback.md) \*netConnCallback | 注册的回调函数集合。 |
 | uint32_t timeout | 超时时间，单位为毫秒，为0时表示无限等待。 |
-| uint32_t *callbackId | 出参，对应本次注册成功的回调。 |
+| uint32_t \*callbackId | 出参，对应本次注册成功的回调。 |
 
 **返回值：**
 
@@ -682,8 +682,8 @@ int32_t OH_NetConn_RegisterDefaultNetConnCallback(NetConn_NetConnCallback *netCo
 
 | 参数项 | 描述 |
 | -- | -- |
-| [NetConn_NetConnCallback](capi-netconnection-netconn-netconncallback.md) *netConnCallback | 注册的回调函数集合。 |
-| uint32_t *callbackId | 出参，对应本次注册成功的回调。 |
+| [NetConn_NetConnCallback](capi-netconnection-netconn-netconncallback.md) \*netConnCallback | 注册的回调函数集合。 |
+| uint32_t \*callbackId | 出参，对应本次注册成功的回调。 |
 
 **返回值：**
 
@@ -743,7 +743,7 @@ NetConn_ErrorCode OH_NetConn_SetPacUrl(const char *pacUrl)
 
 | 参数项 | 描述 |
 | -- | -- |
-| const char *pacUrl | 需要设置的PAC脚本地址。 |
+| const char \*pacUrl | 需要设置的PAC脚本地址。 |
 
 **返回值：**
 
@@ -771,7 +771,7 @@ NetConn_ErrorCode OH_NetConn_GetPacUrl(char *pacUrl)
 
 | 参数项 | 描述 |
 | -- | -- |
-| char *pacUrl | 获取的PAC脚本地址。 |
+| char \*pacUrl | 获取的PAC脚本地址。 |
 
 **返回值：**
 
@@ -801,9 +801,9 @@ int32_t OH_NetConn_QueryProbeResult(char *destination, int32_t duration, NetConn
 
 | 参数项 | 描述 |
 | -- | -- |
-| char *destination | 需要探测的目标域名或者IP地址。对于域名，探测前会进行域名解析，将域名解析为目标IP，之后发起探测。 域名解析时间不包含在duration指示的探测持续时间内。 |
+| char \*destination | 需要探测的目标域名或者IP地址。对于域名，探测前会进行域名解析，将域名解析为目标IP，之后发起探测。 域名解析时间不包含在duration指示的探测持续时间内。 |
 | int32_t duration | 探测持续时间。单位：秒。探测间隔为1秒，因此可通过本字段控制探测次数。 |
-| [NetConn_ProbeResultInfo](capi-netconnection-netconn-proberesultinfo.md) *probeResultInfo | 丢包率和往返时间（RTT）。 |
+| [NetConn_ProbeResultInfo](capi-netconnection-netconn-proberesultinfo.md) \*probeResultInfo | 丢包率和往返时间（RTT）。 |
 
 **返回值：**
 
@@ -837,9 +837,9 @@ int32_t OH_NetConn_QueryTraceRoute(char *destination, NetConn_TraceRouteOption *
 
 | 参数项 | 描述 |
 | -- | -- |
-| char *destination | 目的地址。 |
-| [NetConn_TraceRouteOption](capi-netconnection-netconn-tracerouteoption.md) *option | 路由参数选项。 |
-| [NetConn_TraceRouteInfo](capi-netconnection-netconn-tracerouteinfo.md) *traceRouteInfo | 路由结果。需传入数组指针，数组大小代表路由跳数，默认30跳。若自定义跳数，则需保证数组大小与option 字段中的maxJumpNumber数值保持一致。 |
+| char \*destination | 目的地址。 |
+| [NetConn_TraceRouteOption](capi-netconnection-netconn-tracerouteoption.md) \*option | 路由参数选项。 |
+| [NetConn_TraceRouteInfo](capi-netconnection-netconn-tracerouteinfo.md) \*traceRouteInfo | 路由结果。需传入数组指针，数组大小代表路由跳数，默认30跳。若自定义跳数，则需保证数组大小与option 字段中的maxJumpNumber数值保持一致。 |
 
 **返回值：**
 

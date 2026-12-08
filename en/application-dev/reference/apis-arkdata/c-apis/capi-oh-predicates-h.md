@@ -30,10 +30,10 @@ Declared predicate related functions and enumerations.
 
 | Name | Description |
 | -- | -- |
-| [int OH_Predicates_NotLike(OH_Predicates *predicates, const char *field, const char *pattern)](#oh_predicates_notlike) | Sets the OH_Predicates to match the field whose data type is string and value is not like the specified value. This method is similar to "Not like" of the SQL statement. |
-| [int OH_Predicates_Glob(OH_Predicates *predicates, const char *field, const char *pattern)](#oh_predicates_glob) | Sets the OH_Predicates to match the specified field whose data type is string and the value contains a wildcard. Different from like, the input parameters of this method are case-sensitive. |
-| [int OH_Predicates_NotGlob(OH_Predicates *predicates, const char *field, const char *pattern)](#oh_predicates_notglob) | Sets the OH_Predicates to not match the specified field whose data type is string and the value contains a wildcard. Different from not like, the input parameters of this method are case-sensitive. |
-| [int OH_Predicates_Having(OH_Predicates *predicates, const char *conditions, const OH_Data_Values *values)](#oh_predicates_having) | Sets the OH_Predicates to specify conditions to filter grouped results that will appear in the final result. |
+| [int OH_Predicates_NotLike(OH_Predicates \*predicates, const char \*field, const char \*pattern)](#oh_predicates_notlike) | Sets the OH_Predicates to match the field whose data type is string and value is not like the specified value. This method is similar to "Not like" of the SQL statement. |
+| [int OH_Predicates_Glob(OH_Predicates \*predicates, const char \*field, const char \*pattern)](#oh_predicates_glob) | Sets the OH_Predicates to match the specified field whose data type is string and the value contains a wildcard. Different from like, the input parameters of this method are case-sensitive. |
+| [int OH_Predicates_NotGlob(OH_Predicates \*predicates, const char \*field, const char \*pattern)](#oh_predicates_notglob) | Sets the OH_Predicates to not match the specified field whose data type is string and the value contains a wildcard. Different from not like, the input parameters of this method are case-sensitive. |
+| [int OH_Predicates_Having(OH_Predicates \*predicates, const char \*conditions, const OH_Data_Values \*values)](#oh_predicates_having) | Sets the OH_Predicates to specify conditions to filter grouped results that will appear in the final result. |
 
 ## Enum type description
 
@@ -81,9 +81,9 @@ Sets the OH_Predicates to match the field whose data type is string and value is
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Predicates](capi-rdb-oh-predicates.md) *predicates | Represents a pointer to an instance of OH_Predicates. |
-| const char *field | Indicates the column name in the database table. |
-| const char *pattern | Indicates the value to compare against. |
+| [OH_Predicates](capi-rdb-oh-predicates.md) \*predicates | Represents a pointer to an instance of OH_Predicates. |
+| const char \*field | Indicates the column name in the database table. |
+| const char \*pattern | Indicates the value to compare against. |
 
 **Returns**:
 
@@ -111,9 +111,9 @@ Sets the OH_Predicates to match the specified field whose data type is string an
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Predicates](capi-rdb-oh-predicates.md) *predicates | Represents a pointer to an instance of OH_Predicates. |
-| const char *field | Indicates the column name in the database table. |
-| const char *pattern | Indicates the value to match with the predicate. |
+| [OH_Predicates](capi-rdb-oh-predicates.md) \*predicates | Represents a pointer to an instance of OH_Predicates. |
+| const char \*field | Indicates the column name in the database table. |
+| const char \*pattern | Indicates the value to match with the predicate. |
 
 **Returns**:
 
@@ -141,9 +141,9 @@ Sets the OH_Predicates to not match the specified field whose data type is strin
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Predicates](capi-rdb-oh-predicates.md) *predicates | Represents a pointer to an instance of OH_Predicates. |
-| const char *field | Indicates the column name in the database table. |
-| const char *pattern | Indicates the value to compare against. |
+| [OH_Predicates](capi-rdb-oh-predicates.md) \*predicates | Represents a pointer to an instance of OH_Predicates. |
+| const char \*field | Indicates the column name in the database table. |
+| const char \*pattern | Indicates the value to compare against. |
 
 **Returns**:
 
@@ -171,9 +171,9 @@ Sets the OH_Predicates to specify conditions to filter grouped results that will
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Predicates](capi-rdb-oh-predicates.md) *predicates | Represents a pointer to an instance of OH_Predicates. |
-| const char *conditions | Indicates filter conditions in the having clause. |
-| [const OH_Data_Values](capi-rdb-oh-data-values.md) *values | Indicates a pointer to an instance of OH_Data_Values. |
+| [OH_Predicates](capi-rdb-oh-predicates.md) \*predicates | Represents a pointer to an instance of OH_Predicates. |
+| const char \*conditions | Indicates filter conditions in the having clause. |
+| [const OH_Data_Values](capi-rdb-oh-data-values.md) \*values | Indicates a pointer to an instance of OH_Data_Values. |
 
 **Returns**:
 

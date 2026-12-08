@@ -24,13 +24,13 @@ Registers callbacks with instance for the accessibility provider.
 
 | Name | Description |
 | -- | -- |
-| [int32_t (\*findAccessibilityNodeInfosById)(const char* instanceId, int64_t elementId,ArkUI_AccessibilitySearchMode mode, int32_t requestId, ArkUI_AccessibilityElementInfoList* elementList)](#findaccessibilitynodeinfosbyid) | Called to obtain element information based on a specified node. |
-| [int32_t (\*findAccessibilityNodeInfosByText)(const char* instanceId, int64_t elementId, const char* text,int32_t requestId, ArkUI_AccessibilityElementInfoList* elementList)](#findaccessibilitynodeinfosbytext) | Called to obtain element information based on a specified node and text content. |
-| [int32_t (\*findFocusedAccessibilityNode)(const char* instanceId, int64_t elementId,ArkUI_AccessibilityFocusType focusType, int32_t requestId, ArkUI_AccessibilityElementInfo* elementInfo)](#findfocusedaccessibilitynode) | Called to obtain focused element information based on a specified node. |
-| [int32_t (\*findNextFocusAccessibilityNode)(const char* instanceId, int64_t elementId, ArkUI_AccessibilityFocusMoveDirection direction,int32_t requestId, ArkUI_AccessibilityElementInfo* elementInfo)](#findnextfocusaccessibilitynode) | Called to find the next focusable node based on the reference node. |
-| [int32_t (\*executeAccessibilityAction)(const char* instanceId, int64_t elementId,ArkUI_Accessibility_ActionType action, ArkUI_AccessibilityActionArguments *actionArguments, int32_t requestId)](#executeaccessibilityaction) | Called to execute a specified action on a specified node. |
-| [int32_t (\*clearFocusedFocusAccessibilityNode)(const char* instanceId)](#clearfocusedfocusaccessibilitynode) | Called to clear the focus state of the current focused node. |
-| [int32_t (\*getAccessibilityNodeCursorPosition)(const char* instanceId, int64_t elementId,int32_t requestId, int32_t* index)](#getaccessibilitynodecursorposition) | Called to query the current cursor position of the specified node. |
+| [int32_t (\*findAccessibilityNodeInfosById)(const char\* instanceId, int64_t elementId,ArkUI_AccessibilitySearchMode mode, int32_t requestId, ArkUI_AccessibilityElementInfoList\* elementList)](#findaccessibilitynodeinfosbyid) | Called to obtain element information based on a specified node. |
+| [int32_t (\*findAccessibilityNodeInfosByText)(const char\* instanceId, int64_t elementId, const char\* text,int32_t requestId, ArkUI_AccessibilityElementInfoList\* elementList)](#findaccessibilitynodeinfosbytext) | Called to obtain element information based on a specified node and text content. |
+| [int32_t (\*findFocusedAccessibilityNode)(const char\* instanceId, int64_t elementId,ArkUI_AccessibilityFocusType focusType, int32_t requestId, ArkUI_AccessibilityElementInfo\* elementInfo)](#findfocusedaccessibilitynode) | Called to obtain focused element information based on a specified node. |
+| [int32_t (\*findNextFocusAccessibilityNode)(const char\* instanceId, int64_t elementId, ArkUI_AccessibilityFocusMoveDirection direction,int32_t requestId, ArkUI_AccessibilityElementInfo\* elementInfo)](#findnextfocusaccessibilitynode) | Called to find the next focusable node based on the reference node. |
+| [int32_t (\*executeAccessibilityAction)(const char\* instanceId, int64_t elementId,ArkUI_Accessibility_ActionType action, ArkUI_AccessibilityActionArguments \*actionArguments, int32_t requestId)](#executeaccessibilityaction) | Called to execute a specified action on a specified node. |
+| [int32_t (\*clearFocusedFocusAccessibilityNode)(const char\* instanceId)](#clearfocusedfocusaccessibilitynode) | Called to clear the focus state of the current focused node. |
+| [int32_t (\*getAccessibilityNodeCursorPosition)(const char\* instanceId, int64_t elementId,int32_t requestId, int32_t\* index)](#getaccessibilitynodecursorposition) | Called to query the current cursor position of the specified node. |
 
 ## Member function description
 
@@ -50,11 +50,11 @@ Called to obtain element information based on a specified node.
 
 | Parameter | Description |
 | -- | -- |
-| const char* instanceId | Indicates ID of third-party framework instance. |
-|  int64_t elementId | The unique id of the component ID. |
+| const char\* instanceId | Indicates ID of third-party framework instance. |
+| int64_t elementId | The unique id of the component ID. |
 | [ArkUI_AccessibilitySearchMode](capi-native-interface-accessibility-h.md#arkui_accessibilitysearchmode) mode | Indicates accessibility search mode. |
-|  int32_t requestId | Matched the request and response. transfer it by callback only. |
-|  [ArkUI_AccessibilityElementInfoList](capi-arkui-accessibility-arkui-accessibilityelementinfolist.md)* elementList | The all obtained accessibility elements list information. |
+| int32_t requestId | Matched the request and response. transfer it by callback only. |
+| [ArkUI_AccessibilityElementInfoList](capi-arkui-accessibility-arkui-accessibilityelementinfolist.md)\* elementList | The all obtained accessibility elements list information. |
 
 **Returns**:
 
@@ -78,11 +78,11 @@ Called to obtain element information based on a specified node and text content.
 
 | Parameter | Description |
 | -- | -- |
-| const char* instanceId | Indicates ID of third-party framework instance. |
-|  int64_t elementId | The unique id of the component ID. |
-|  const char* text | Filter for the child components to matched with the text. |
+| const char\* instanceId | Indicates ID of third-party framework instance. |
+| int64_t elementId | The unique id of the component ID. |
+| const char\* text | Filter for the child components to matched with the text. |
 | int32_t requestId | Matched the request and response. transfer it by callback only. |
-|  [ArkUI_AccessibilityElementInfoList](capi-arkui-accessibility-arkui-accessibilityelementinfolist.md)* elementList | The all obtained accessibility elements list information. |
+| [ArkUI_AccessibilityElementInfoList](capi-arkui-accessibility-arkui-accessibilityelementinfolist.md)\* elementList | The all obtained accessibility elements list information. |
 
 **Returns**:
 
@@ -106,11 +106,11 @@ Called to obtain focused element information based on a specified node.
 
 | Parameter | Description |
 | -- | -- |
-| const char* instanceId | Indicates ID of third-party framework instance. |
-|  int64_t elementId | The unique id of the component ID. |
+| const char\* instanceId | Indicates ID of third-party framework instance. |
+| int64_t elementId | The unique id of the component ID. |
 | [ArkUI_AccessibilityFocusType](capi-native-interface-accessibility-h.md#arkui_accessibilityfocustype) focusType | Indicates focus type. |
-|  int32_t requestId | Matched the request and response. transfer it by callback only. |
-|  [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)* elementInfo | The all obtained accessibility elements list information. |
+| int32_t requestId | Matched the request and response. transfer it by callback only. |
+| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)\* elementInfo | The all obtained accessibility elements list information. |
 
 **Returns**:
 
@@ -134,11 +134,11 @@ Called to find the next focusable node based on the reference node.
 
 | Parameter | Description |
 | -- | -- |
-| const char* instanceId | Indicates ID of third-party framework instance. |
-|  int64_t elementId | The unique id of the component ID. |
-|  [ArkUI_AccessibilityFocusMoveDirection](capi-native-interface-accessibility-h.md#arkui_accessibilityfocusmovedirection) direction | Indicates direction. |
+| const char\* instanceId | Indicates ID of third-party framework instance. |
+| int64_t elementId | The unique id of the component ID. |
+| [ArkUI_AccessibilityFocusMoveDirection](capi-native-interface-accessibility-h.md#arkui_accessibilityfocusmovedirection) direction | Indicates direction. |
 | int32_t requestId | Matched the request and response. transfer it by callback only. |
-|  [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)* elementInfo | The all obtained accessibility elements list information. |
+| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)\* elementInfo | The all obtained accessibility elements list information. |
 
 **Returns**:
 
@@ -162,11 +162,11 @@ Called to execute a specified action on a specified node.
 
 | Parameter | Description |
 | -- | -- |
-| const char* instanceId | Indicates ID of third-party framework instance. |
-|  int64_t elementId | The unique id of the component ID. |
+| const char\* instanceId | Indicates ID of third-party framework instance. |
+| int64_t elementId | The unique id of the component ID. |
 | [ArkUI_Accessibility_ActionType](capi-native-interface-accessibility-h.md#arkui_accessibility_actiontype) action | Indicates action. |
-|  [ArkUI_AccessibilityActionArguments](capi-arkui-accessibility-arkui-accessibilityactionarguments.md) *actionArguments | Indicates action arguments. |
-|  int32_t requestId | Matched the request and response. transfer it by callback only. |
+| [ArkUI_AccessibilityActionArguments](capi-arkui-accessibility-arkui-accessibilityactionarguments.md) \*actionArguments | Indicates action arguments. |
+| int32_t requestId | Matched the request and response. transfer it by callback only. |
 
 **Returns**:
 
@@ -190,7 +190,7 @@ Called to clear the focus state of the current focused node.
 
 | Parameter | Description |
 | -- | -- |
-| const char* instanceId | Indicates ID of third-party framework instance. |
+| const char\* instanceId | Indicates ID of third-party framework instance. |
 
 **Returns**:
 
@@ -214,10 +214,10 @@ Called to query the current cursor position of the specified node.
 
 | Parameter | Description |
 | -- | -- |
-| const char* instanceId | Indicates ID of third-party framework instance. |
-|  int64_t elementId | The unique id of the component ID. |
+| const char\* instanceId | Indicates ID of third-party framework instance. |
+| int64_t elementId | The unique id of the component ID. |
 | int32_t requestId | Matched the request and response. transfer it by callback only. |
-|  int32_t* index | Indicates index. |
+| int32_t\* index | Indicates index. |
 
 **Returns**:
 

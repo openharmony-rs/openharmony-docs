@@ -26,13 +26,13 @@ Provides methods for creating, destroying, and accessing the preview text style 
 
 | Name | Description |
 | -- | -- |
-| [OH_InputMethod_PreviewTextStyle *OH_InputMethod_PreviewTextStyle_Create(void)](#oh_inputmethod_previewtextstyle_create) | Create a new [OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md) instance. The default underline style is OH_INPUTMETHOD_DOWNLINE_SHOP_NONE. The default underline color is 0, and hasUnderlineColor is false. <br> <br>Application scenario: This function is called when you need to construct a pre-screen text style object. <br> <br>Lifecycle management: The returned object must pass the [OH_InputMethod_PreviewTextStyle_Destroy](#oh_inputmethod_previewtextstyle_destroy). Destroy. Create and Destroy must be used in pairs. If the memory is not destroyed, a memory leak occurs. |
-| [void OH_InputMethod_PreviewTextStyle_Destroy(OH_InputMethod_PreviewTextStyle *style)](#oh_inputmethod_previewtextstyle_destroy) | Destroy a [OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md) instance. The style pointer cannot be used after being destroyed. You are advised to set the pointer to NULL to avoid misuse. <br> <br>Application scenario: This function is invoked to release memory when the PreviewTextStyle instance is no longer required. <br> <br>Life cycle management: When NULL is input, the function does not perform any processing and does not break down. |
-| [InputMethod_ErrorCode OH_InputMethod_PreviewTextStyle_SetUnderlineStyle(OH_InputMethod_PreviewTextStyle *style, OH_InputMethod_UnderlineStyle underlineStyle)](#oh_inputmethod_previewtextstyle_setunderlinestyle) | Sets the underline style of the pre-screen text. |
-| [InputMethod_ErrorCode OH_InputMethod_PreviewTextStyle_GetUnderlineStyle(OH_InputMethod_PreviewTextStyle *style, OH_InputMethod_UnderlineStyle *underlineStyle)](#oh_inputmethod_previewtextstyle_getunderlinestyle) | Gets the underline style of the pre-screen text. |
-| [InputMethod_ErrorCode OH_InputMethod_PreviewTextStyle_SetUnderlineColor(OH_InputMethod_PreviewTextStyle *style, uint32_t underlineColor)](#oh_inputmethod_previewtextstyle_setunderlinecolor) | Sets the underline color of the pre-screen text. The color format is 0xRRGGBB. The transparency channel(AA) is invalid and will be ignored by the editor. When this function is called, the underline color is marked as explicitly specified; When [OH_InputMethod_PreviewTextStyle_HasUnderlineColor](capi-inputmethod-preview-text-style-capi-h.md#oh_inputmethod_previewtextstyle_hasunderlinecolor) is called later, its hasUnderlineColor output parameter will be true. |
-| [InputMethod_ErrorCode OH_InputMethod_PreviewTextStyle_GetUnderlineColor(OH_InputMethod_PreviewTextStyle *style, uint32_t *underlineColor)](#oh_inputmethod_previewtextstyle_getunderlinecolor) | Obtains the underline color of the pre-screen text. |
-| [InputMethod_ErrorCode OH_InputMethod_PreviewTextStyle_HasUnderlineColor(OH_InputMethod_PreviewTextStyle *style, bool *hasUnderlineColor)](#oh_inputmethod_previewtextstyle_hasunderlinecolor) | Obtains whether the underline color is set from [OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md).<br> The result is determined by whether [OH_InputMethod_PreviewTextStyle_SetUnderlineColor](capi-inputmethod-preview-text-style-capi-h.md#oh_inputmethod_previewtextstyle_setunderlinecolor) has been invoked. If hasUnderlineColor has been called, the output value is true. Otherwise, the output value is false. |
+| [OH_InputMethod_PreviewTextStyle \*OH_InputMethod_PreviewTextStyle_Create(void)](#oh_inputmethod_previewtextstyle_create) | Create a new [OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md) instance. The default underline style is OH_INPUTMETHOD_DOWNLINE_SHOP_NONE. The default underline color is 0, and hasUnderlineColor is false. <br> <br>Application scenario: This function is called when you need to construct a pre-screen text style object. <br> <br>Lifecycle management: The returned object must pass the [OH_InputMethod_PreviewTextStyle_Destroy](#oh_inputmethod_previewtextstyle_destroy). Destroy. Create and Destroy must be used in pairs. If the memory is not destroyed, a memory leak occurs. |
+| [void OH_InputMethod_PreviewTextStyle_Destroy(OH_InputMethod_PreviewTextStyle \*style)](#oh_inputmethod_previewtextstyle_destroy) | Destroy a [OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md) instance. The style pointer cannot be used after being destroyed. You are advised to set the pointer to NULL to avoid misuse. <br> <br>Application scenario: This function is invoked to release memory when the PreviewTextStyle instance is no longer required. <br> <br>Life cycle management: When NULL is input, the function does not perform any processing and does not break down. |
+| [InputMethod_ErrorCode OH_InputMethod_PreviewTextStyle_SetUnderlineStyle(OH_InputMethod_PreviewTextStyle \*style, OH_InputMethod_UnderlineStyle underlineStyle)](#oh_inputmethod_previewtextstyle_setunderlinestyle) | Sets the underline style of the pre-screen text. |
+| [InputMethod_ErrorCode OH_InputMethod_PreviewTextStyle_GetUnderlineStyle(OH_InputMethod_PreviewTextStyle \*style, OH_InputMethod_UnderlineStyle \*underlineStyle)](#oh_inputmethod_previewtextstyle_getunderlinestyle) | Gets the underline style of the pre-screen text. |
+| [InputMethod_ErrorCode OH_InputMethod_PreviewTextStyle_SetUnderlineColor(OH_InputMethod_PreviewTextStyle \*style, uint32_t underlineColor)](#oh_inputmethod_previewtextstyle_setunderlinecolor) | Sets the underline color of the pre-screen text. The color format is 0xRRGGBB. The transparency channel(AA) is invalid and will be ignored by the editor. When this function is called, the underline color is marked as explicitly specified; When [OH_InputMethod_PreviewTextStyle_HasUnderlineColor](capi-inputmethod-preview-text-style-capi-h.md#oh_inputmethod_previewtextstyle_hasunderlinecolor) is called later, its hasUnderlineColor output parameter will be true. |
+| [InputMethod_ErrorCode OH_InputMethod_PreviewTextStyle_GetUnderlineColor(OH_InputMethod_PreviewTextStyle \*style, uint32_t \*underlineColor)](#oh_inputmethod_previewtextstyle_getunderlinecolor) | Obtains the underline color of the pre-screen text. |
+| [InputMethod_ErrorCode OH_InputMethod_PreviewTextStyle_HasUnderlineColor(OH_InputMethod_PreviewTextStyle \*style, bool \*hasUnderlineColor)](#oh_inputmethod_previewtextstyle_hasunderlinecolor) | Obtains whether the underline color is set from [OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md).<br> The result is determined by whether [OH_InputMethod_PreviewTextStyle_SetUnderlineColor](capi-inputmethod-preview-text-style-capi-h.md#oh_inputmethod_previewtextstyle_setunderlinecolor) has been invoked. If hasUnderlineColor has been called, the output value is true. Otherwise, the output value is false. |
 
 ## Function description
 
@@ -56,7 +56,7 @@ Create a new [OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-p
 
 | Type | Description |
 | -- | -- |
-| [OH_InputMethod_PreviewTextStyle *](capi-inputmethod-oh-inputmethod-previewtextstyle.md) | If the creation is successful, a pointer to the newly created [OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md) instance is returned. If the creation fails, NULL is returned, Possible failure causes are insufficient memory. |
+| [OH_InputMethod_PreviewTextStyle \*](capi-inputmethod-oh-inputmethod-previewtextstyle.md) | If the creation is successful, a pointer to the newly created [OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md) instance is returned. If the creation fails, NULL is returned, Possible failure causes are insufficient memory. |
 
 ### OH_InputMethod_PreviewTextStyle_Destroy()
 
@@ -78,7 +78,7 @@ Destroy a [OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-prev
 
 | Parameter | Description |
 | -- | -- |
-| [OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md) *style | [in] Input pointer to the [OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md) instance to be destroyed. If NULL is input, the function does not perform any processing. |
+| [OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md) \*style | [in] Input pointer to the [OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md) instance to be destroyed. If NULL is input, the function does not perform any processing. |
 
 ### OH_InputMethod_PreviewTextStyle_SetUnderlineStyle()
 
@@ -100,7 +100,7 @@ Sets the underline style of the pre-screen text.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md) *style | [in] Input pointer to the [OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md) instance to be set. Cannot be NULL. |
+| [OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md) \*style | [in] Input pointer to the [OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md) instance to be set. Cannot be NULL. |
 | [OH_InputMethod_UnderlineStyle](capi-inputmethod-types-capi-h.md#oh_inputmethod_underlinestyle) underlineStyle | [in] Input parameter. The value is underlined. For details, see [OH_InputMethod_UnderlineStyle](capi-inputmethod-types-capi-h.md#oh_inputmethod_underlinestyle). |
 
 **Returns**:
@@ -129,8 +129,8 @@ Gets the underline style of the pre-screen text.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md) *style | [in] Input pointer to the [OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md) instance to be read. Cannot be NULL. |
-| [OH_InputMethod_UnderlineStyle](capi-inputmethod-types-capi-h.md#oh_inputmethod_underlinestyle) *underlineStyle | [out] Output pointer, which is used to return the underline style. Cannot be NULL. |
+| [OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md) \*style | [in] Input pointer to the [OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md) instance to be read. Cannot be NULL. |
+| [OH_InputMethod_UnderlineStyle](capi-inputmethod-types-capi-h.md#oh_inputmethod_underlinestyle) \*underlineStyle | [out] Output pointer, which is used to return the underline style. Cannot be NULL. |
 
 **Returns**:
 
@@ -158,7 +158,7 @@ Sets the underline color of the pre-screen text. The color format is 0xRRGGBB. T
 
 | Parameter | Description |
 | -- | -- |
-| [OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md) *style | [in] Input pointer to the [OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md) instance to be set. Cannot be NULL. |
+| [OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md) \*style | [in] Input pointer to the [OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md) instance to be set. Cannot be NULL. |
 | uint32_t underlineColor | [in] Input parameter, underlined, in the format of 0xRRGGBB. |
 
 **Returns**:
@@ -187,8 +187,8 @@ Obtains the underline color of the pre-screen text.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md) *style | [in] Input pointer to the [OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md) instance to be read. Cannot be NULL. |
-| uint32_t *underlineColor | [out] Output pointer, which is used to return the underline color. The format is 0xRRGGBB. Cannot be NULL. |
+| [OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md) \*style | [in] Input pointer to the [OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md) instance to be read. Cannot be NULL. |
+| uint32_t \*underlineColor | [out] Output pointer, which is used to return the underline color. The format is 0xRRGGBB. Cannot be NULL. |
 
 **Returns**:
 
@@ -216,8 +216,8 @@ Obtains whether the underline color is set from [OH_InputMethod_PreviewTextStyle
 
 | Parameter | Description |
 | -- | -- |
-| [OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md) *style | [in] Input pointer to the [OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md) instance to be read. Cannot be NULL. |
-| bool *hasUnderlineColor | [out] Output pointer, which is used to return whether the underline color is set. Cannot be NULL. |
+| [OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md) \*style | [in] Input pointer to the [OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md) instance to be read. Cannot be NULL. |
+| bool \*hasUnderlineColor | [out] Output pointer, which is used to return whether the underline color is set. Cannot be NULL. |
 
 **Returns**:
 

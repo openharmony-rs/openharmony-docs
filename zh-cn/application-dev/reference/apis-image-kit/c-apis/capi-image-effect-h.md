@@ -24,35 +24,35 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| [OH_ImageEffect *OH_ImageEffect_Create(const char *name)](#oh_imageeffect_create) | 创建OH_ImageEffect实例，调用[OH_ImageEffect_Release](capi-image-effect-h.md#oh_imageeffect_release)进行资源释放。 |
-| [OH_EffectFilter *OH_ImageEffect_AddFilter(OH_ImageEffect *imageEffect, const char *filterName)](#oh_imageeffect_addfilter) | 添加滤镜。 |
-| [ImageEffect_ErrorCode OH_ImageEffect_AddFilterByFilter(OH_ImageEffect *imageEffect, OH_EffectFilter *filter)](#oh_imageeffect_addfilterbyfilter) | 添加指定滤镜。 |
-| [OH_EffectFilter *OH_ImageEffect_InsertFilter(OH_ImageEffect *imageEffect, uint32_t index, const char *filterName)](#oh_imageeffect_insertfilter) | 插入滤镜。 |
-| [ImageEffect_ErrorCode OH_ImageEffect_InsertFilterByFilter(OH_ImageEffect *imageEffect, uint32_t index, OH_EffectFilter *filter)](#oh_imageeffect_insertfilterbyfilter) | 按指定位置插入滤镜。 |
-| [int32_t OH_ImageEffect_RemoveFilter(OH_ImageEffect *imageEffect, const char *filterName)](#oh_imageeffect_removefilter) | 移除滤镜。 |
-| [ImageEffect_ErrorCode OH_ImageEffect_RemoveFilterByIndex(OH_ImageEffect *imageEffect, uint32_t index)](#oh_imageeffect_removefilterbyindex) | 移除指定位置滤镜。 |
-| [OH_EffectFilter *OH_ImageEffect_ReplaceFilter(OH_ImageEffect *imageEffect, uint32_t index, const char *filterName)](#oh_imageeffect_replacefilter) | 替换滤镜。 |
-| [ImageEffect_ErrorCode OH_ImageEffect_ReplaceFilterByFilter(OH_ImageEffect *imageEffect, uint32_t index, OH_EffectFilter *filter)](#oh_imageeffect_replacefilterbyfilter) | 替换指定位置滤镜。 |
-| [int32_t OH_ImageEffect_GetFilterCount(OH_ImageEffect *imageEffect)](#oh_imageeffect_getfiltercount) | 查询已添加滤镜个数。 |
-| [OH_EffectFilter *OH_ImageEffect_GetFilter(OH_ImageEffect *imageEffect, uint32_t index)](#oh_imageeffect_getfilter) | 查询已添加滤镜。 |
-| [ImageEffect_ErrorCode OH_ImageEffect_Configure(OH_ImageEffect *imageEffect, const char *key, const ImageEffect_Any *value)](#oh_imageeffect_configure) | 设置配置信息。 |
-| [ImageEffect_ErrorCode OH_ImageEffect_SetOutputSurface(OH_ImageEffect *imageEffect, OHNativeWindow *nativeWindow)](#oh_imageeffect_setoutputsurface) | 设置输出Surface。 |
-| [ImageEffect_ErrorCode OH_ImageEffect_GetInputSurface(OH_ImageEffect *imageEffect, OHNativeWindow **nativeWindow)](#oh_imageeffect_getinputsurface) | 获取输入Surface。 |
-| [ImageEffect_ErrorCode OH_ImageEffect_SetInputPixelmap(OH_ImageEffect *imageEffect, OH_PixelmapNative *pixelmap)](#oh_imageeffect_setinputpixelmap) | 设置输入的Pixelmap。 |
-| [ImageEffect_ErrorCode OH_ImageEffect_SetOutputPixelmap(OH_ImageEffect *imageEffect, OH_PixelmapNative *pixelmap)](#oh_imageeffect_setoutputpixelmap) | 设置输出的Pixelmap。 |
-| [ImageEffect_ErrorCode OH_ImageEffect_SetInputNativeBuffer(OH_ImageEffect *imageEffect, OH_NativeBuffer *nativeBuffer)](#oh_imageeffect_setinputnativebuffer) | 设置输入的NativeBuffer。 |
-| [ImageEffect_ErrorCode OH_ImageEffect_SetOutputNativeBuffer(OH_ImageEffect *imageEffect, OH_NativeBuffer *nativeBuffer)](#oh_imageeffect_setoutputnativebuffer) | 设置输出的NativeBuffer。 |
-| [ImageEffect_ErrorCode OH_ImageEffect_SetInputUri(OH_ImageEffect *imageEffect, const char *uri)](#oh_imageeffect_setinputuri) | 设置输入的URI。 |
-| [ImageEffect_ErrorCode OH_ImageEffect_SetOutputUri(OH_ImageEffect *imageEffect, const char *uri)](#oh_imageeffect_setoutputuri) | 设置输出的URI。 |
-| [ImageEffect_ErrorCode OH_ImageEffect_SetInputPicture(OH_ImageEffect *imageEffect, OH_PictureNative *picture)](#oh_imageeffect_setinputpicture) | 设置输入的Picture。 |
-| [ImageEffect_ErrorCode OH_ImageEffect_SetOutputPicture(OH_ImageEffect *imageEffect, OH_PictureNative *picture)](#oh_imageeffect_setoutputpicture) | 设置输出的Picture。 |
-| [ImageEffect_ErrorCode OH_ImageEffect_SetInputTextureId(OH_ImageEffect *imageEffect, int32_t textureId, int32_t colorSpace)](#oh_imageeffect_setinputtextureid) | 配置输入包含图片内容的纹理标识。 |
-| [ImageEffect_ErrorCode OH_ImageEffect_SetOutputTextureId(OH_ImageEffect *imageEffect, int32_t textureId)](#oh_imageeffect_setoutputtextureid) | 配置输出包含渲染后的纹理标识。 |
-| [ImageEffect_ErrorCode OH_ImageEffect_Start(OH_ImageEffect *imageEffect)](#oh_imageeffect_start) | 启动效果器。 |
-| [ImageEffect_ErrorCode OH_ImageEffect_Stop(OH_ImageEffect *imageEffect)](#oh_imageeffect_stop) | 停止生效效果。 |
-| [ImageEffect_ErrorCode OH_ImageEffect_Release(OH_ImageEffect *imageEffect)](#oh_imageeffect_release) | 释放OH_ImageEffect实例资源。 |
-| [ImageEffect_ErrorCode OH_ImageEffect_Save(OH_ImageEffect *imageEffect, char **info)](#oh_imageeffect_save) | 序列化效果器。 |
-| [OH_ImageEffect *OH_ImageEffect_Restore(const char *info)](#oh_imageeffect_restore) | 反序列化效果器。 |
+| [OH_ImageEffect \*OH_ImageEffect_Create(const char \*name)](#oh_imageeffect_create) | 创建OH_ImageEffect实例，调用[OH_ImageEffect_Release](capi-image-effect-h.md#oh_imageeffect_release)进行资源释放。 |
+| [OH_EffectFilter \*OH_ImageEffect_AddFilter(OH_ImageEffect \*imageEffect, const char \*filterName)](#oh_imageeffect_addfilter) | 添加滤镜。 |
+| [ImageEffect_ErrorCode OH_ImageEffect_AddFilterByFilter(OH_ImageEffect \*imageEffect, OH_EffectFilter \*filter)](#oh_imageeffect_addfilterbyfilter) | 添加指定滤镜。 |
+| [OH_EffectFilter \*OH_ImageEffect_InsertFilter(OH_ImageEffect \*imageEffect, uint32_t index, const char \*filterName)](#oh_imageeffect_insertfilter) | 插入滤镜。 |
+| [ImageEffect_ErrorCode OH_ImageEffect_InsertFilterByFilter(OH_ImageEffect \*imageEffect, uint32_t index, OH_EffectFilter \*filter)](#oh_imageeffect_insertfilterbyfilter) | 按指定位置插入滤镜。 |
+| [int32_t OH_ImageEffect_RemoveFilter(OH_ImageEffect \*imageEffect, const char \*filterName)](#oh_imageeffect_removefilter) | 移除滤镜。 |
+| [ImageEffect_ErrorCode OH_ImageEffect_RemoveFilterByIndex(OH_ImageEffect \*imageEffect, uint32_t index)](#oh_imageeffect_removefilterbyindex) | 移除指定位置滤镜。 |
+| [OH_EffectFilter \*OH_ImageEffect_ReplaceFilter(OH_ImageEffect \*imageEffect, uint32_t index, const char \*filterName)](#oh_imageeffect_replacefilter) | 替换滤镜。 |
+| [ImageEffect_ErrorCode OH_ImageEffect_ReplaceFilterByFilter(OH_ImageEffect \*imageEffect, uint32_t index, OH_EffectFilter \*filter)](#oh_imageeffect_replacefilterbyfilter) | 替换指定位置滤镜。 |
+| [int32_t OH_ImageEffect_GetFilterCount(OH_ImageEffect \*imageEffect)](#oh_imageeffect_getfiltercount) | 查询已添加滤镜个数。 |
+| [OH_EffectFilter \*OH_ImageEffect_GetFilter(OH_ImageEffect \*imageEffect, uint32_t index)](#oh_imageeffect_getfilter) | 查询已添加滤镜。 |
+| [ImageEffect_ErrorCode OH_ImageEffect_Configure(OH_ImageEffect \*imageEffect, const char \*key, const ImageEffect_Any \*value)](#oh_imageeffect_configure) | 设置配置信息。 |
+| [ImageEffect_ErrorCode OH_ImageEffect_SetOutputSurface(OH_ImageEffect \*imageEffect, OHNativeWindow \*nativeWindow)](#oh_imageeffect_setoutputsurface) | 设置输出Surface。 |
+| [ImageEffect_ErrorCode OH_ImageEffect_GetInputSurface(OH_ImageEffect \*imageEffect, OHNativeWindow \*\*nativeWindow)](#oh_imageeffect_getinputsurface) | 获取输入Surface。 |
+| [ImageEffect_ErrorCode OH_ImageEffect_SetInputPixelmap(OH_ImageEffect \*imageEffect, OH_PixelmapNative \*pixelmap)](#oh_imageeffect_setinputpixelmap) | 设置输入的Pixelmap。 |
+| [ImageEffect_ErrorCode OH_ImageEffect_SetOutputPixelmap(OH_ImageEffect \*imageEffect, OH_PixelmapNative \*pixelmap)](#oh_imageeffect_setoutputpixelmap) | 设置输出的Pixelmap。 |
+| [ImageEffect_ErrorCode OH_ImageEffect_SetInputNativeBuffer(OH_ImageEffect \*imageEffect, OH_NativeBuffer \*nativeBuffer)](#oh_imageeffect_setinputnativebuffer) | 设置输入的NativeBuffer。 |
+| [ImageEffect_ErrorCode OH_ImageEffect_SetOutputNativeBuffer(OH_ImageEffect \*imageEffect, OH_NativeBuffer \*nativeBuffer)](#oh_imageeffect_setoutputnativebuffer) | 设置输出的NativeBuffer。 |
+| [ImageEffect_ErrorCode OH_ImageEffect_SetInputUri(OH_ImageEffect \*imageEffect, const char \*uri)](#oh_imageeffect_setinputuri) | 设置输入的URI。 |
+| [ImageEffect_ErrorCode OH_ImageEffect_SetOutputUri(OH_ImageEffect \*imageEffect, const char \*uri)](#oh_imageeffect_setoutputuri) | 设置输出的URI。 |
+| [ImageEffect_ErrorCode OH_ImageEffect_SetInputPicture(OH_ImageEffect \*imageEffect, OH_PictureNative \*picture)](#oh_imageeffect_setinputpicture) | 设置输入的Picture。 |
+| [ImageEffect_ErrorCode OH_ImageEffect_SetOutputPicture(OH_ImageEffect \*imageEffect, OH_PictureNative \*picture)](#oh_imageeffect_setoutputpicture) | 设置输出的Picture。 |
+| [ImageEffect_ErrorCode OH_ImageEffect_SetInputTextureId(OH_ImageEffect \*imageEffect, int32_t textureId, int32_t colorSpace)](#oh_imageeffect_setinputtextureid) | 配置输入包含图片内容的纹理标识。 |
+| [ImageEffect_ErrorCode OH_ImageEffect_SetOutputTextureId(OH_ImageEffect \*imageEffect, int32_t textureId)](#oh_imageeffect_setoutputtextureid) | 配置输出包含渲染后的纹理标识。 |
+| [ImageEffect_ErrorCode OH_ImageEffect_Start(OH_ImageEffect \*imageEffect)](#oh_imageeffect_start) | 启动效果器。 |
+| [ImageEffect_ErrorCode OH_ImageEffect_Stop(OH_ImageEffect \*imageEffect)](#oh_imageeffect_stop) | 停止生效效果。 |
+| [ImageEffect_ErrorCode OH_ImageEffect_Release(OH_ImageEffect \*imageEffect)](#oh_imageeffect_release) | 释放OH_ImageEffect实例资源。 |
+| [ImageEffect_ErrorCode OH_ImageEffect_Save(OH_ImageEffect \*imageEffect, char \*\*info)](#oh_imageeffect_save) | 序列化效果器。 |
+| [OH_ImageEffect \*OH_ImageEffect_Restore(const char \*info)](#oh_imageeffect_restore) | 反序列化效果器。 |
 
 ## 函数说明
 
@@ -76,13 +76,13 @@ OH_ImageEffect *OH_ImageEffect_Create(const char *name)
 
 | 参数项 | 描述 |
 | -- | -- |
-| const char *name | 效果器名，用于标识效果器，由用户自定义，建议为非空的字符串。 |
+| const char \*name | 效果器名，用于标识效果器，由用户自定义，建议为非空的字符串。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_ImageEffect *](capi-imageeffect-oh-imageeffect.md) | 返回一个指向OH_ImageEffect实例的指针，创建失败时返回空指针。 |
+| [OH_ImageEffect \*](capi-imageeffect-oh-imageeffect.md) | 返回一个指向OH_ImageEffect实例的指针，创建失败时返回空指针。 |
 
 ### OH_ImageEffect_AddFilter()
 
@@ -104,14 +104,14 @@ OH_EffectFilter *OH_ImageEffect_AddFilter(OH_ImageEffect *imageEffect, const cha
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) *imageEffect | 效果器指针。 |
-| const char *filterName | 滤镜名。 |
+| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) \*imageEffect | 效果器指针。 |
+| const char \*filterName | 滤镜名。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_EffectFilter *](capi-imageeffect-oh-effectfilter.md) | 返回一个指向OH_EffectFilter实例的指针，滤镜名无效时返回空指针。 |
+| [OH_EffectFilter \*](capi-imageeffect-oh-effectfilter.md) | 返回一个指向OH_EffectFilter实例的指针，滤镜名无效时返回空指针。 |
 
 ### OH_ImageEffect_AddFilterByFilter()
 
@@ -133,8 +133,8 @@ ImageEffect_ErrorCode OH_ImageEffect_AddFilterByFilter(OH_ImageEffect *imageEffe
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) *imageEffect | 效果器指针。 |
-| [OH_EffectFilter](capi-imageeffect-oh-effectfilter.md) *filter | 滤镜指针。 |
+| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) \*imageEffect | 效果器指针。 |
+| [OH_EffectFilter](capi-imageeffect-oh-effectfilter.md) \*filter | 滤镜指针。 |
 
 **返回值：**
 
@@ -162,15 +162,15 @@ OH_EffectFilter *OH_ImageEffect_InsertFilter(OH_ImageEffect *imageEffect, uint32
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) *imageEffect | 效果器指针。 |
+| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) \*imageEffect | 效果器指针。 |
 | uint32_t index | 插入滤镜位置索引。 |
-| const char *filterName | 滤镜名。 |
+| const char \*filterName | 滤镜名。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_EffectFilter *](capi-imageeffect-oh-effectfilter.md) | 返回一个指向OH_EffectFilter实例的指针，参数无效时返回空指针。 |
+| [OH_EffectFilter \*](capi-imageeffect-oh-effectfilter.md) | 返回一个指向OH_EffectFilter实例的指针，参数无效时返回空指针。 |
 
 ### OH_ImageEffect_InsertFilterByFilter()
 
@@ -192,9 +192,9 @@ ImageEffect_ErrorCode OH_ImageEffect_InsertFilterByFilter(OH_ImageEffect *imageE
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) *imageEffect | 效果器指针。 |
+| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) \*imageEffect | 效果器指针。 |
 | uint32_t index | 插入滤镜位置索引。 |
-| [OH_EffectFilter](capi-imageeffect-oh-effectfilter.md) *filter | 滤镜指针。 |
+| [OH_EffectFilter](capi-imageeffect-oh-effectfilter.md) \*filter | 滤镜指针。 |
 
 **返回值：**
 
@@ -222,8 +222,8 @@ int32_t OH_ImageEffect_RemoveFilter(OH_ImageEffect *imageEffect, const char *fil
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) *imageEffect | 效果器指针。 |
-| const char *filterName | 滤镜名。 |
+| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) \*imageEffect | 效果器指针。 |
+| const char \*filterName | 滤镜名。 |
 
 **返回值：**
 
@@ -251,7 +251,7 @@ ImageEffect_ErrorCode OH_ImageEffect_RemoveFilterByIndex(OH_ImageEffect *imageEf
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) *imageEffect | 效果器指针。 |
+| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) \*imageEffect | 效果器指针。 |
 | uint32_t index | 移除滤镜位置索引。 |
 
 **返回值：**
@@ -280,15 +280,15 @@ OH_EffectFilter *OH_ImageEffect_ReplaceFilter(OH_ImageEffect *imageEffect, uint3
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) *imageEffect | 效果器指针。 |
+| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) \*imageEffect | 效果器指针。 |
 | uint32_t index | OH_EffectFilter创建和替换的位置 |
-| const char *filterName | 滤镜名。 |
+| const char \*filterName | 滤镜名。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_EffectFilter *](capi-imageeffect-oh-effectfilter.md) | 返回一个指向OH_EffectFilter实例的指针，替换失败时返回空指针。 |
+| [OH_EffectFilter \*](capi-imageeffect-oh-effectfilter.md) | 返回一个指向OH_EffectFilter实例的指针，替换失败时返回空指针。 |
 
 ### OH_ImageEffect_ReplaceFilterByFilter()
 
@@ -310,9 +310,9 @@ ImageEffect_ErrorCode OH_ImageEffect_ReplaceFilterByFilter(OH_ImageEffect *image
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) *imageEffect | 效果器指针。 |
+| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) \*imageEffect | 效果器指针。 |
 | uint32_t index | 替换滤镜位置索引。 |
-| [OH_EffectFilter](capi-imageeffect-oh-effectfilter.md) *filter | 滤镜指针。 |
+| [OH_EffectFilter](capi-imageeffect-oh-effectfilter.md) \*filter | 滤镜指针。 |
 
 **返回值：**
 
@@ -340,7 +340,7 @@ int32_t OH_ImageEffect_GetFilterCount(OH_ImageEffect *imageEffect)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) *imageEffect | 效果器指针。 |
+| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) \*imageEffect | 效果器指针。 |
 
 **返回值：**
 
@@ -368,14 +368,14 @@ OH_EffectFilter *OH_ImageEffect_GetFilter(OH_ImageEffect *imageEffect, uint32_t 
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) *imageEffect | 效果器指针。 |
+| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) \*imageEffect | 效果器指针。 |
 | uint32_t index | 待查询滤镜位置索引。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_EffectFilter *](capi-imageeffect-oh-effectfilter.md) | 返回一个指向OH_EffectFilter实例的指针，参数无效时返回空指针。 |
+| [OH_EffectFilter \*](capi-imageeffect-oh-effectfilter.md) | 返回一个指向OH_EffectFilter实例的指针，参数无效时返回空指针。 |
 
 ### OH_ImageEffect_Configure()
 
@@ -397,9 +397,9 @@ ImageEffect_ErrorCode OH_ImageEffect_Configure(OH_ImageEffect *imageEffect, cons
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) *imageEffect | 效果器指针。 |
-| const char *key | 配置参数。 |
-| const ImageEffect_Any *value | 配置参数值。 |
+| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) \*imageEffect | 效果器指针。 |
+| const char \*key | 配置参数。 |
+| const ImageEffect_Any \*value | 配置参数值。 |
 
 **返回值：**
 
@@ -427,8 +427,8 @@ ImageEffect_ErrorCode OH_ImageEffect_SetOutputSurface(OH_ImageEffect *imageEffec
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) *imageEffect | 效果器指针。 |
-| [OHNativeWindow](../../apis-arkgraphics2d/c-apis/capi-nativewindow-nativewindow.md) *nativeWindow | 指向OHNativeWindow实例的指针。 |
+| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) \*imageEffect | 效果器指针。 |
+| [OHNativeWindow](../../apis-arkgraphics2d/c-apis/capi-nativewindow-nativewindow.md) \*nativeWindow | 指向OHNativeWindow实例的指针。 |
 
 **返回值：**
 
@@ -456,8 +456,8 @@ ImageEffect_ErrorCode OH_ImageEffect_GetInputSurface(OH_ImageEffect *imageEffect
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) *imageEffect | 效果器指针。 |
-| [OHNativeWindow](../../apis-arkgraphics2d/c-apis/capi-nativewindow-nativewindow.md) **nativeWindow | 指向OHNativeWindow实例的指针。 |
+| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) \*imageEffect | 效果器指针。 |
+| [OHNativeWindow](../../apis-arkgraphics2d/c-apis/capi-nativewindow-nativewindow.md) \*\*nativeWindow | 指向OHNativeWindow实例的指针。 |
 
 **返回值：**
 
@@ -485,8 +485,8 @@ ImageEffect_ErrorCode OH_ImageEffect_SetInputPixelmap(OH_ImageEffect *imageEffec
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) *imageEffect | 效果器指针。 |
-| OH_PixelmapNative *pixelmap | 指向OH_PixelmapNative实例的指针。 |
+| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) \*imageEffect | 效果器指针。 |
+| OH_PixelmapNative \*pixelmap | 指向OH_PixelmapNative实例的指针。 |
 
 **返回值：**
 
@@ -514,8 +514,8 @@ ImageEffect_ErrorCode OH_ImageEffect_SetOutputPixelmap(OH_ImageEffect *imageEffe
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) *imageEffect | 效果器指针。 |
-| OH_PixelmapNative *pixelmap | 指向OH_PixelmapNative实例的指针。 |
+| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) \*imageEffect | 效果器指针。 |
+| OH_PixelmapNative \*pixelmap | 指向OH_PixelmapNative实例的指针。 |
 
 **返回值：**
 
@@ -543,8 +543,8 @@ ImageEffect_ErrorCode OH_ImageEffect_SetInputNativeBuffer(OH_ImageEffect *imageE
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) *imageEffect | 效果器指针。 |
-| [OH_NativeBuffer](../../apis-arkgraphics2d/c-apis/capi-nativewindow-oh-nativebuffer.md) *nativeBuffer | 指向OH_NativeBuffer实例的指针。 |
+| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) \*imageEffect | 效果器指针。 |
+| [OH_NativeBuffer](../../apis-arkgraphics2d/c-apis/capi-oh-nativebuffer-oh-nativebuffer.md) \*nativeBuffer | 指向OH_NativeBuffer实例的指针。 |
 
 **返回值：**
 
@@ -572,8 +572,8 @@ ImageEffect_ErrorCode OH_ImageEffect_SetOutputNativeBuffer(OH_ImageEffect *image
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) *imageEffect | 效果器指针。 |
-| [OH_NativeBuffer](../../apis-arkgraphics2d/c-apis/capi-nativewindow-oh-nativebuffer.md) *nativeBuffer | 指向OH_NativeBuffer实例的指针，允许为空，当输入为空时渲染结果返回到输入的OH_NativeBuffer对象上。 |
+| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) \*imageEffect | 效果器指针。 |
+| [OH_NativeBuffer](../../apis-arkgraphics2d/c-apis/capi-oh-nativebuffer-oh-nativebuffer.md) \*nativeBuffer | 指向OH_NativeBuffer实例的指针，允许为空，当输入为空时渲染结果返回到输入的OH_NativeBuffer对象上。 |
 
 **返回值：**
 
@@ -601,8 +601,8 @@ ImageEffect_ErrorCode OH_ImageEffect_SetInputUri(OH_ImageEffect *imageEffect, co
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) *imageEffect | 效果器指针。 |
-| const char *uri | 图片URI（只支持Jpeg，Heif）。 |
+| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) \*imageEffect | 效果器指针。 |
+| const char \*uri | 图片URI（只支持Jpeg，Heif）。 |
 
 **返回值：**
 
@@ -630,8 +630,8 @@ ImageEffect_ErrorCode OH_ImageEffect_SetOutputUri(OH_ImageEffect *imageEffect, c
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) *imageEffect | 效果器指针。 |
-| const char *uri | 图片URI。输出URI的格式和输入保持一致，如果不支持Heif编码能力，则进行Jpeg编码。 |
+| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) \*imageEffect | 效果器指针。 |
+| const char \*uri | 图片URI。输出URI的格式和输入保持一致，如果不支持Heif编码能力，则进行Jpeg编码。 |
 
 **返回值：**
 
@@ -659,8 +659,8 @@ ImageEffect_ErrorCode OH_ImageEffect_SetInputPicture(OH_ImageEffect *imageEffect
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) *imageEffect | 效果器指针。 |
-| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) *picture | 指向OH_PictureNative实例的指针。 |
+| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) \*imageEffect | 效果器指针。 |
+| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) \*picture | 指向OH_PictureNative实例的指针。 |
 
 **返回值：**
 
@@ -688,8 +688,8 @@ ImageEffect_ErrorCode OH_ImageEffect_SetOutputPicture(OH_ImageEffect *imageEffec
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) *imageEffect | 效果器指针。 |
-| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) *picture | 指向OH_PictureNative实例的指针，允许为空，当输入为空时渲染结果返回到输入的OH_PictureNative对象上。 |
+| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) \*imageEffect | 效果器指针。 |
+| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) \*picture | 指向OH_PictureNative实例的指针，允许为空，当输入为空时渲染结果返回到输入的OH_PictureNative对象上。 |
 
 **返回值：**
 
@@ -717,7 +717,7 @@ ImageEffect_ErrorCode OH_ImageEffect_SetInputTextureId(OH_ImageEffect *imageEffe
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) *imageEffect | OH_ImageEffect结构体实例指针。 |
+| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) \*imageEffect | OH_ImageEffect结构体实例指针。 |
 | int32_t textureId | 包含图片内容的纹理标识，纹理标识必须是有效的且绑定了GL_TEXTURE_2D类型的纹理。 |
 | int32_t colorSpace | 图片对应的色彩空间。 |
 
@@ -747,7 +747,7 @@ ImageEffect_ErrorCode OH_ImageEffect_SetOutputTextureId(OH_ImageEffect *imageEff
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) *imageEffect | OH_ImageEffect结构体实例指针。 |
+| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) \*imageEffect | OH_ImageEffect结构体实例指针。 |
 | int32_t textureId | 包含图片渲染后内容的纹理标识，纹理标识必须是一个有效的纹理。 如果纹理标识未被绑定纹理图片，纹理标识会自动绑定GL_TEXTURE_2D类型； 如果纹理标识已经被绑定纹理且尺寸不合适，结果可能会被裁剪或部分填充到此纹理上。 |
 
 **返回值：**
@@ -776,7 +776,7 @@ ImageEffect_ErrorCode OH_ImageEffect_Start(OH_ImageEffect *imageEffect)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) *imageEffect | 效果器指针。 |
+| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) \*imageEffect | 效果器指针。 |
 
 **返回值：**
 
@@ -804,7 +804,7 @@ ImageEffect_ErrorCode OH_ImageEffect_Stop(OH_ImageEffect *imageEffect)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) *imageEffect | 效果器指针。 |
+| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) \*imageEffect | 效果器指针。 |
 
 **返回值：**
 
@@ -832,7 +832,7 @@ ImageEffect_ErrorCode OH_ImageEffect_Release(OH_ImageEffect *imageEffect)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) *imageEffect | 效果器指针。 |
+| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) \*imageEffect | 效果器指针。 |
 
 **返回值：**
 
@@ -860,8 +860,8 @@ ImageEffect_ErrorCode OH_ImageEffect_Save(OH_ImageEffect *imageEffect, char **in
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) *imageEffect | 效果器指针。 |
-| char **info | 指向char数组的指针，返回序列化JSON字符串。 |
+| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) \*imageEffect | 效果器指针。 |
+| char \*\*info | 指向char数组的指针，返回序列化JSON字符串。 |
 
 **返回值：**
 
@@ -889,12 +889,12 @@ OH_ImageEffect *OH_ImageEffect_Restore(const char *info)
 
 | 参数项 | 描述 |
 | -- | -- |
-| const char *info | 序列化JSON字符串。 |
+| const char \*info | 序列化JSON字符串。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_ImageEffect *](capi-imageeffect-oh-imageeffect.md) | 反序列化成功时返回OH_ImageEffect实例，否则返回空指针。 |
+| [OH_ImageEffect \*](capi-imageeffect-oh-imageeffect.md) | 反序列化成功时返回OH_ImageEffect实例，否则返回空指针。 |
 
 

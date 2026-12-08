@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| void* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
+| void\* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
 | VkBool32 textureCompressionASTC_HDR | <!--Device-VkBool32 textureCompressionASTC_HDR--><!--Device-VkBool32 textureCompressionASTC_HDR-End--> |
 
 

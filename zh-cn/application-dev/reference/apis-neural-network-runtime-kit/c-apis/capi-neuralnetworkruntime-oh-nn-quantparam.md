@@ -29,8 +29,8 @@ typedef struct OH_NN_QuantParam {...} OH_NN_QuantParam
 | 名称 | 描述 |
 | -- | -- |
 | uint32_t quantCount | 指定numBits、scale和zeroPoint数组的长度。在per-layer量化的场景下，quantCount通常指定为1， 即一个张量所有通道共享一套量化参数；在per-channel量化场景下，quantCount通常和张量通道数一致，每个通道使用自己的量化参数。<br>**起始版本：** 9<br><!--Device-uint32_t quantCount--><!--Device-uint32_t quantCount-End--> |
-| const uint32_t *numBits | 量化位数。<br><!--Device-const uint32_t *numBits--><!--Device-const uint32_t *numBits-End--> |
-| const double *scale | 指向量化公式中scale数据的指针。<br><!--Device-const double *scale--><!--Device-const double *scale-End--> |
-| const int32_t *zeroPoint | 指向量化公式中zero point数据的指针。<br><!--Device-const int32_t *zeroPoint--><!--Device-const int32_t *zeroPoint-End--> |
+| const uint32_t \*numBits | 量化位数。<br><!--Device-const uint32_t *numBits--><!--Device-const uint32_t *numBits-End--> |
+| const double \*scale | 指向量化公式中scale数据的指针。<br><!--Device-const double *scale--><!--Device-const double *scale-End--> |
+| const int32_t \*zeroPoint | 指向量化公式中zero point数据的指针。<br><!--Device-const int32_t *zeroPoint--><!--Device-const int32_t *zeroPoint-End--> |
 
 

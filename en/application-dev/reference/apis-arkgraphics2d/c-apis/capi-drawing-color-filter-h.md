@@ -18,14 +18,14 @@ This file declares the functions related to the color filter in the drawing modu
 
 | Name | Description |
 | -- | -- |
-| [OH_Drawing_ColorFilter* OH_Drawing_ColorFilterCreateBlendMode(uint32_t color, OH_Drawing_BlendMode blendMode)](#oh_drawing_colorfiltercreateblendmode) | Creates an **OH_Drawing_ColorFilter** object with a given blend mode. |
-| [OH_Drawing_ColorFilter* OH_Drawing_ColorFilterCreateCompose(OH_Drawing_ColorFilter* outerColorFilter, OH_Drawing_ColorFilter* innerColorFilter)](#oh_drawing_colorfiltercreatecompose) | Creates an **OH_Drawing_ColorFilter** object by combining another two color filters. This API may return an error code. For details, call [OH_Drawing_ErrorCodeGet](capi-drawing-error-code-h.md#oh_drawing_errorcodeget). If either **outerColorFilter** or **innerColorFilter** is NULL, **OH_DRAWING_ERROR_INVALID_PARAMETER** is returned. |
-| [OH_Drawing_ColorFilter* OH_Drawing_ColorFilterCreateMatrix(const float matrix[20])](#oh_drawing_colorfiltercreatematrix) | Creates a color filter with a 4x5 color matrix, which is suitable for scenarios where custom color transformation is required. <br>This API generates an error code, which can be viewed through [OH_Drawing_ErrorCodeGet](capi-drawing-error-code-h.md#oh_drawing_errorcodeget). <br>If matrix is NULL, OH_DRAWING_ERROR_INVALID_PARAMETER is returned. Check and ensure that the passed matrix is a valid pointer to a floating-point array. |
-| [OH_Drawing_ColorFilter* OH_Drawing_ColorFilterCreateLinearToSrgbGamma(void)](#oh_drawing_colorfiltercreatelineartosrgbgamma) | Creates an **OH_Drawing_ColorFilter** object that applies the sRGB gamma curve to the RGB channels. |
-| [OH_Drawing_ColorFilter* OH_Drawing_ColorFilterCreateSrgbGammaToLinear(void)](#oh_drawing_colorfiltercreatesrgbgammatolinear) | Creates an **OH_Drawing_ColorFilter** object that applies the RGB channels to the sRGB gamma curve. |
-| [OH_Drawing_ColorFilter* OH_Drawing_ColorFilterCreateLuma(void)](#oh_drawing_colorfiltercreateluma) | Creates a **ColorFilter** object that multiplies the luma into the alpha channel and sets the RGB channels to zero. |
-| [OH_Drawing_ColorFilter* OH_Drawing_ColorFilterCreateLighting(uint32_t mulColor, uint32_t addColor)](#oh_drawing_colorfiltercreatelighting) | Creates a lighting color filter. It multiplies the RGB channel values by one color and then adds another color value. The final output stays between 0 and 255. |
-| [void OH_Drawing_ColorFilterDestroy(OH_Drawing_ColorFilter* colorFilter)](#oh_drawing_colorfilterdestroy) | Destroys an **OH_Drawing_ColorFilter** object and reclaims the memory occupied by the object. |
+| [OH_Drawing_ColorFilter\* OH_Drawing_ColorFilterCreateBlendMode(uint32_t color, OH_Drawing_BlendMode blendMode)](#oh_drawing_colorfiltercreateblendmode) | Creates an **OH_Drawing_ColorFilter** object with a given blend mode. |
+| [OH_Drawing_ColorFilter\* OH_Drawing_ColorFilterCreateCompose(OH_Drawing_ColorFilter\* outerColorFilter, OH_Drawing_ColorFilter\* innerColorFilter)](#oh_drawing_colorfiltercreatecompose) | Creates an **OH_Drawing_ColorFilter** object by combining another two color filters. This API may return an error code. For details, call [OH_Drawing_ErrorCodeGet](capi-drawing-error-code-h.md#oh_drawing_errorcodeget). If either **outerColorFilter** or **innerColorFilter** is NULL, **OH_DRAWING_ERROR_INVALID_PARAMETER** is returned. |
+| [OH_Drawing_ColorFilter\* OH_Drawing_ColorFilterCreateMatrix(const float matrix[20])](#oh_drawing_colorfiltercreatematrix) | Creates a color filter with a 4x5 color matrix, which is suitable for scenarios where custom color transformation is required. <br>This API generates an error code, which can be viewed through [OH_Drawing_ErrorCodeGet](capi-drawing-error-code-h.md#oh_drawing_errorcodeget). <br>If matrix is NULL, OH_DRAWING_ERROR_INVALID_PARAMETER is returned. Check and ensure that the passed matrix is a valid pointer to a floating-point array. |
+| [OH_Drawing_ColorFilter\* OH_Drawing_ColorFilterCreateLinearToSrgbGamma(void)](#oh_drawing_colorfiltercreatelineartosrgbgamma) | Creates an **OH_Drawing_ColorFilter** object that applies the sRGB gamma curve to the RGB channels. |
+| [OH_Drawing_ColorFilter\* OH_Drawing_ColorFilterCreateSrgbGammaToLinear(void)](#oh_drawing_colorfiltercreatesrgbgammatolinear) | Creates an **OH_Drawing_ColorFilter** object that applies the RGB channels to the sRGB gamma curve. |
+| [OH_Drawing_ColorFilter\* OH_Drawing_ColorFilterCreateLuma(void)](#oh_drawing_colorfiltercreateluma) | Creates a **ColorFilter** object that multiplies the luma into the alpha channel and sets the RGB channels to zero. |
+| [OH_Drawing_ColorFilter\* OH_Drawing_ColorFilterCreateLighting(uint32_t mulColor, uint32_t addColor)](#oh_drawing_colorfiltercreatelighting) | Creates a lighting color filter. It multiplies the RGB channel values by one color and then adds another color value. The final output stays between 0 and 255. |
+| [void OH_Drawing_ColorFilterDestroy(OH_Drawing_ColorFilter\* colorFilter)](#oh_drawing_colorfilterdestroy) | Destroys an **OH_Drawing_ColorFilter** object and reclaims the memory occupied by the object. |
 
 ## Function description
 
@@ -56,7 +56,7 @@ Creates an **OH_Drawing_ColorFilter** object with a given blend mode.
 
 | Type | Description |
 | -- | -- |
-| [OH_Drawing_ColorFilter*](capi-drawing-oh-drawing-colorfilter.md) | Returns the pointer to the **OH_Drawing_ColorFilter** object created. |
+| [OH_Drawing_ColorFilter\*](capi-drawing-oh-drawing-colorfilter.md) | Returns the pointer to the **OH_Drawing_ColorFilter** object created. |
 
 ### OH_Drawing_ColorFilterCreateCompose()
 
@@ -78,14 +78,14 @@ Creates an **OH_Drawing_ColorFilter** object by combining another two color filt
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Drawing_ColorFilter](capi-drawing-oh-drawing-colorfilter.md)* outerColorFilter | Pointer to the first color filter. |
-| [OH_Drawing_ColorFilter](capi-drawing-oh-drawing-colorfilter.md)* innerColorFilter | Pointer to the second color filter. |
+| [OH_Drawing_ColorFilter](capi-drawing-oh-drawing-colorfilter.md)\* outerColorFilter | Pointer to the first color filter. |
+| [OH_Drawing_ColorFilter](capi-drawing-oh-drawing-colorfilter.md)\* innerColorFilter | Pointer to the second color filter. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [OH_Drawing_ColorFilter*](capi-drawing-oh-drawing-colorfilter.md) | Returns the pointer to the **OH_Drawing_ColorFilter** object created. |
+| [OH_Drawing_ColorFilter\*](capi-drawing-oh-drawing-colorfilter.md) | Returns the pointer to the **OH_Drawing_ColorFilter** object created. |
 
 ### OH_Drawing_ColorFilterCreateMatrix()
 
@@ -113,7 +113,7 @@ Creates a color filter with a 4x5 color matrix, which is suitable for scenarios 
 
 | Type | Description |
 | -- | -- |
-| [OH_Drawing_ColorFilter*](capi-drawing-oh-drawing-colorfilter.md) | Returns the pointer to the **OH_Drawing_ColorFilter** object created. |
+| [OH_Drawing_ColorFilter\*](capi-drawing-oh-drawing-colorfilter.md) | Returns the pointer to the **OH_Drawing_ColorFilter** object created. |
 
 ### OH_Drawing_ColorFilterCreateLinearToSrgbGamma()
 
@@ -135,7 +135,7 @@ Creates an **OH_Drawing_ColorFilter** object that applies the sRGB gamma curve t
 
 | Type | Description |
 | -- | -- |
-| [OH_Drawing_ColorFilter*](capi-drawing-oh-drawing-colorfilter.md) | Returns the pointer to the **OH_Drawing_ColorFilter** object created. |
+| [OH_Drawing_ColorFilter\*](capi-drawing-oh-drawing-colorfilter.md) | Returns the pointer to the **OH_Drawing_ColorFilter** object created. |
 
 ### OH_Drawing_ColorFilterCreateSrgbGammaToLinear()
 
@@ -157,7 +157,7 @@ Creates an **OH_Drawing_ColorFilter** object that applies the RGB channels to th
 
 | Type | Description |
 | -- | -- |
-| [OH_Drawing_ColorFilter*](capi-drawing-oh-drawing-colorfilter.md) | Returns the pointer to the **OH_Drawing_ColorFilter** object created. |
+| [OH_Drawing_ColorFilter\*](capi-drawing-oh-drawing-colorfilter.md) | Returns the pointer to the **OH_Drawing_ColorFilter** object created. |
 
 ### OH_Drawing_ColorFilterCreateLuma()
 
@@ -179,7 +179,7 @@ Creates a **ColorFilter** object that multiplies the luma into the alpha channel
 
 | Type | Description |
 | -- | -- |
-| [OH_Drawing_ColorFilter*](capi-drawing-oh-drawing-colorfilter.md) | Returns the pointer to the **OH_Drawing_ColorFilter** object created. |
+| [OH_Drawing_ColorFilter\*](capi-drawing-oh-drawing-colorfilter.md) | Returns the pointer to the **OH_Drawing_ColorFilter** object created. |
 
 ### OH_Drawing_ColorFilterCreateLighting()
 
@@ -208,7 +208,7 @@ Creates a lighting color filter. It multiplies the RGB channel values by one col
 
 | Type | Description |
 | -- | -- |
-| [OH_Drawing_ColorFilter*](capi-drawing-oh-drawing-colorfilter.md) | Returns the pointer to the **OH_Drawing_ColorFilter** object created. |
+| [OH_Drawing_ColorFilter\*](capi-drawing-oh-drawing-colorfilter.md) | Returns the pointer to the **OH_Drawing_ColorFilter** object created. |
 
 ### OH_Drawing_ColorFilterDestroy()
 
@@ -230,6 +230,6 @@ Destroys an **OH_Drawing_ColorFilter** object and reclaims the memory occupied b
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Drawing_ColorFilter](capi-drawing-oh-drawing-colorfilter.md)* colorFilter | Pointer to an **OH_Drawing_ColorFilter** object. |
+| [OH_Drawing_ColorFilter](capi-drawing-oh-drawing-colorfilter.md)\* colorFilter | Pointer to an **OH_Drawing_ColorFilter** object. |
 
 

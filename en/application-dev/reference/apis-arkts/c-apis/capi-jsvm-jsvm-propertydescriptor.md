@@ -24,7 +24,7 @@ Property descriptor.
 
 | Name | Description |
 | -- | -- |
-| const char* utf8name | Optional string describing the key for the property, encoded as UTF8. One of utf8name or name must be provided for the property.<br><!--Device-const char* utf8name--><!--Device-const char* utf8name-End--> |
+| const char\* utf8name | Optional string describing the key for the property, encoded as UTF8. One of utf8name or name must be provided for the property.<br><!--Device-const char* utf8name--><!--Device-const char* utf8name-End--> |
 | [JSVM_Value](capi-jsvm-jsvm-value--8h.md) name | Optional value that points to a JavaScript string or symbol to be used as the key for the property.<br><!--Device-JSVM_Value name--><!--Device-JSVM_Value name-End--> |
 | JSVM_Callback method | Set this to make the property descriptor object's value property to be a JavaScript function represented by method.<br><!--Device-JSVM_Callback method--><!--Device-JSVM_Callback method-End--> |
 | JSVM_Callback getter | A function to call when a get access of the property is performed.<br><!--Device-JSVM_Callback getter--><!--Device-JSVM_Callback getter-End--> |

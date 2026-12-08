@@ -18,8 +18,8 @@ Defines the APIs for accessing and managing OS account information.
 
 | Name | Description |
 | -- | -- |
-| [OsAccount_ErrCode OH_OsAccount_GetName(char *buffer, size_t buffer_size)](#oh_osaccount_getname) | Obtains the name of the OS account, to which the caller process belongs. |
-| [OsAccount_ErrCode OH_OsAccount_GetNameByLocalId(int32_t localId, char *name, size_t name_size)](#oh_osaccount_getnamebylocalid) | Obtains the name of the target OS account based on its local ID. |
+| [OsAccount_ErrCode OH_OsAccount_GetName(char \*buffer, size_t buffer_size)](#oh_osaccount_getname) | Obtains the name of the OS account, to which the caller process belongs. |
+| [OsAccount_ErrCode OH_OsAccount_GetNameByLocalId(int32_t localId, char \*name, size_t name_size)](#oh_osaccount_getnamebylocalid) | Obtains the name of the target OS account based on its local ID. |
 
 ## Function description
 
@@ -43,7 +43,7 @@ Obtains the name of the OS account, to which the caller process belongs.
 
 | Parameter | Description |
 | -- | -- |
-| char *buffer | Character array of the OS account name, which must contain the OS account name and the null terminator ('\0'). The maximum length is defined by **LOGIN_NAME_MAX**. |
+| char \*buffer | Character array of the OS account name, which must contain the OS account name and the null terminator ('\0'). The maximum length is defined by **LOGIN_NAME_MAX**. |
 | size_t buffer_size | Size of the OS account name's character array. |
 
 **Returns**:
@@ -75,7 +75,7 @@ Obtains the name of the target OS account based on its local ID.
 | Parameter | Description |
 | -- | -- |
 | int32_t localId | Local ID of the target OS account. |
-| char *name | Character array of the OS account name, which must contain the OS account name and the null terminator ('\0'). The maximum length is defined by **LOGIN_NAME_MAX**. |
+| char \*name | Character array of the OS account name, which must contain the OS account name and the null terminator ('\0'). The maximum length is defined by **LOGIN_NAME_MAX**. |
 | size_t name_size | Size of the OS account name's character array. |
 
 **Returns**:

@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| void* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
+| void\* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
 | VkDeviceSize robustStorageBufferAccessSizeAlignment | <!--Device-VkDeviceSize robustStorageBufferAccessSizeAlignment--><!--Device-VkDeviceSize robustStorageBufferAccessSizeAlignment-End--> |
 | VkDeviceSize robustUniformBufferAccessSizeAlignment | <!--Device-VkDeviceSize robustUniformBufferAccessSizeAlignment--><!--Device-VkDeviceSize robustUniformBufferAccessSizeAlignment-End--> |
 

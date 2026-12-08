@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| void* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
+| void\* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
 | uint32_t MGranularity | <!--Device-uint32_t MGranularity--><!--Device-uint32_t MGranularity-End--> |
 | uint32_t NGranularity | <!--Device-uint32_t NGranularity--><!--Device-uint32_t NGranularity-End--> |
 | uint32_t KGranularity | <!--Device-uint32_t KGranularity--><!--Device-uint32_t KGranularity-End--> |

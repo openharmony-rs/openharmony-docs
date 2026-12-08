@@ -20,8 +20,8 @@ The file declares the common enums and structs used by the image interface.
 
 | Name | Description |
 | -- | -- |
-| [Image_ErrorCode OH_PictureMetadata_GetMetadataByType(OH_PictureMetadata **metadatas, uint32_t metadataCount, int32_t type, OH_PictureMetadata *metadata)(System API)](#oh_picturemetadata_getmetadatabytype) | Obtains the PictureMetadata object matching the specified type from the PictureMetadata array.<br>**System API:** This is a system API. |
-| [Image_ErrorCode OH_PictureMetadatas_Release(OH_PictureMetadata **metadatas, uint32_t metadatasCount)(System API)](#oh_picturemetadatas_release) | Releases an array of OH_PictureMetadata objects.<br>**System API:** This is a system API. |
+| [Image_ErrorCode OH_PictureMetadata_GetMetadataByType(OH_PictureMetadata \*\*metadatas, uint32_t metadataCount, int32_t type, OH_PictureMetadata \*metadata)(System API)](#oh_picturemetadata_getmetadatabytype) | Obtains the PictureMetadata object matching the specified type from the PictureMetadata array.<br>**System API:** This is a system API. |
+| [Image_ErrorCode OH_PictureMetadatas_Release(OH_PictureMetadata \*\*metadatas, uint32_t metadatasCount)(System API)](#oh_picturemetadatas_release) | Releases an array of OH_PictureMetadata objects.<br>**System API:** This is a system API. |
 
 ## Function description
 
@@ -47,10 +47,10 @@ Obtains the PictureMetadata object matching the specified type from the PictureM
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PictureMetadata](capi-image-nativemodule-oh-picturemetadata.md) **metadatas | Pointer to the PictureMetadata array. |
+| [OH_PictureMetadata](capi-image-nativemodule-oh-picturemetadata.md) \*\*metadatas | Pointer to the PictureMetadata array. |
 | uint32_t metadataCount | Length of the PictureMetadata array. |
 | int32_t type | Target metadata type to be matched. |
-| [OH_PictureMetadata](capi-image-nativemodule-oh-picturemetadata.md) *metadata | Pointer to the output PictureMetadata object, which stores the matched content. |
+| [OH_PictureMetadata](capi-image-nativemodule-oh-picturemetadata.md) \*metadata | Pointer to the output PictureMetadata object, which stores the matched content. |
 
 **Returns**:
 
@@ -80,7 +80,7 @@ Releases an array of OH_PictureMetadata objects.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PictureMetadata](capi-image-nativemodule-oh-picturemetadata.md) **metadatas | Pointer to a OH_PictureMetadata array. |
+| [OH_PictureMetadata](capi-image-nativemodule-oh-picturemetadata.md) \*\*metadatas | Pointer to a OH_PictureMetadata array. |
 | uint32_t metadatasCount | The length of the OH_PictureMetadata array. |
 
 **Returns**:

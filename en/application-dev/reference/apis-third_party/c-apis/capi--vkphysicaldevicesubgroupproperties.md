@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| void* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
+| void\* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
 | uint32_t subgroupSize | <!--Device-uint32_t subgroupSize--><!--Device-uint32_t subgroupSize-End--> |
 | VkShaderStageFlags supportedStages | <!--Device-VkShaderStageFlags supportedStages--><!--Device-VkShaderStageFlags supportedStages-End--> |
 | VkSubgroupFeatureFlags supportedOperations | <!--Device-VkSubgroupFeatureFlags supportedOperations--><!--Device-VkSubgroupFeatureFlags supportedOperations-End--> |

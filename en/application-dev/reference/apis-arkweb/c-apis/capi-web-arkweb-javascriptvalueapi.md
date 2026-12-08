@@ -31,7 +31,7 @@ ArkWeb_JavaScriptValueAPI is a JavaScript-related Native API struct. This struct
 
 | Name | Description |
 | -- | -- |
-| [ArkWeb_JavaScriptValuePtr (\*createJavaScriptValue)(ArkWeb_JavaScriptValueType type, void* data, size_t dataLength)](#createjavascriptvalue) | Creates a JavaScript value to be returned to HTML. This function performs type conversion and encapsulation on the data in the data buffer based on the specified type parameter to generate the corresponding JavaScript value object. NULL is returned if the conversion fails. Before using this function, obtain the JavaScript API through OH_ArkWeb_GetNativeAPI and check the availability of the function pointer. |
+| [ArkWeb_JavaScriptValuePtr (\*createJavaScriptValue)(ArkWeb_JavaScriptValueType type, void\* data, size_t dataLength)](#createjavascriptvalue) | Creates a JavaScript value to be returned to HTML. This function performs type conversion and encapsulation on the data in the data buffer based on the specified type parameter to generate the corresponding JavaScript value object. NULL is returned if the conversion fails. Before using this function, obtain the JavaScript API through OH_ArkWeb_GetNativeAPI and check the availability of the function pointer. |
 
 ## Member function description
 
@@ -52,8 +52,8 @@ Creates a JavaScript value to be returned to HTML. This function performs type c
 | Parameter | Description |
 | -- | -- |
 | [ArkWeb_JavaScriptValueType](capi-arkweb-type-h.md#arkweb_javascriptvaluetype) type | Type of the JavaScript value. |
-|  void* data | Pointer to the data buffer of the JavaScript value. The data must be provided in the type corresponding to **type**. The memory is managed by the caller and must remain valid until the function returns. For types that do not require data, **nullptr** can be passed. |
-|  size_t dataLength | Number of bytes pointed to by the data buffer of the JavaScript value. This value must match the length of the buffer pointed to by **data**. When **data** is **nullptr**, this value must be set to **0**. |
+| void\* data | Pointer to the data buffer of the JavaScript value. The data must be provided in the type corresponding to **type**. The memory is managed by the caller and must remain valid until the function returns. For types that do not require data, **nullptr** can be passed. |
+| size_t dataLength | Number of bytes pointed to by the data buffer of the JavaScript value. This value must match the length of the buffer pointed to by **data**. When **data** is **nullptr**, this value must be set to **0**. |
 
 **Returns**:
 

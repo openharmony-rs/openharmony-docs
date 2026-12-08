@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| void* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
+| void\* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
 | [VkPhysicalDeviceMemoryProperties](capi--vkphysicaldevicememoryproperties.md) memoryProperties | <!--Device-VkPhysicalDeviceMemoryProperties memoryProperties--><!--Device-VkPhysicalDeviceMemoryProperties memoryProperties-End--> |
 
 

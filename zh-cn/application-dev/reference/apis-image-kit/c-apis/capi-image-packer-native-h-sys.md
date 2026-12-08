@@ -20,10 +20,10 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| [Image_ErrorCode OH_PackingOptions_GetNeedsPackDfxData(OH_PackingOptions *options, bool *needsPackDfxData)（系统接口）](#oh_packingoptions_getneedspackdfxdata) | 获取OH_PackingOptions结构体中的needsPackDfxData参数。<br>**系统接口：** 此接口为系统接口。 |
-| [Image_ErrorCode OH_PackingOptions_SetNeedsPackDfxData(OH_PackingOptions *options, bool needsPackDfxData)（系统接口）](#oh_packingoptions_setneedspackdfxdata) | 设置OH_PackingOptions结构体中的needsPackDfxData参数。<br>**系统接口：** 此接口为系统接口。 |
-| [Image_ErrorCode OH_PackingOptions_SetC2paDataSize(OH_PackingOptions *options, uint32_t c2paDataSize)（系统接口）](#oh_packingoptions_setc2padatasize) | 设置OH_PackingOptions结构体中的C2PA数据大小，默认值为0，表示不预留空间。<br>**系统接口：** 此接口为系统接口。 |
-| [Image_ErrorCode OH_PackingOptions_GetC2paDataSize(const OH_PackingOptions *options, uint32_t *c2paDataSize)（系统接口）](#oh_packingoptions_getc2padatasize) | 获取OH_PackingOptions结构体中的C2PA数据大小。<br>**系统接口：** 此接口为系统接口。 |
+| [Image_ErrorCode OH_PackingOptions_GetNeedsPackDfxData(OH_PackingOptions \*options, bool \*needsPackDfxData)（系统接口）](#oh_packingoptions_getneedspackdfxdata) | 获取OH_PackingOptions结构体中的needsPackDfxData参数。<br>**系统接口：** 此接口为系统接口。 |
+| [Image_ErrorCode OH_PackingOptions_SetNeedsPackDfxData(OH_PackingOptions \*options, bool needsPackDfxData)（系统接口）](#oh_packingoptions_setneedspackdfxdata) | 设置OH_PackingOptions结构体中的needsPackDfxData参数。<br>**系统接口：** 此接口为系统接口。 |
+| [Image_ErrorCode OH_PackingOptions_SetC2paDataSize(OH_PackingOptions \*options, uint32_t c2paDataSize)（系统接口）](#oh_packingoptions_setc2padatasize) | 设置OH_PackingOptions结构体中的C2PA数据大小，默认值为0，表示不预留空间。<br>**系统接口：** 此接口为系统接口。 |
+| [Image_ErrorCode OH_PackingOptions_GetC2paDataSize(const OH_PackingOptions \*options, uint32_t \*c2paDataSize)（系统接口）](#oh_packingoptions_getc2padatasize) | 获取OH_PackingOptions结构体中的C2PA数据大小。<br>**系统接口：** 此接口为系统接口。 |
 
 ## 函数说明
 
@@ -49,8 +49,8 @@ Image_ErrorCode OH_PackingOptions_GetNeedsPackDfxData(OH_PackingOptions *options
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_PackingOptions](capi-image-nativemodule-oh-packingoptions.md) *options | 指向OH_PackingOptions结构体的指针。 |
-| bool *needsPackDfxData | 图像DFX数据是否需要编码。true表示图像DFX数据需要编码，false表示图像DFX数据不需要编码。 |
+| [OH_PackingOptions](capi-image-nativemodule-oh-packingoptions.md) \*options | 指向OH_PackingOptions结构体的指针。 |
+| bool \*needsPackDfxData | 图像DFX数据是否需要编码。true表示图像DFX数据需要编码，false表示图像DFX数据不需要编码。 |
 
 **返回值：**
 
@@ -80,7 +80,7 @@ Image_ErrorCode OH_PackingOptions_SetNeedsPackDfxData(OH_PackingOptions *options
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_PackingOptions](capi-image-nativemodule-oh-packingoptions.md) *options | 指向OH_PackingOptions结构体的指针。 |
+| [OH_PackingOptions](capi-image-nativemodule-oh-packingoptions.md) \*options | 指向OH_PackingOptions结构体的指针。 |
 | bool needsPackDfxData | 图像DFX数据是否需要编码。true表示图像DFX数据需要编码，false表示图像DFX数据不需要编码。 |
 
 **返回值：**
@@ -111,7 +111,7 @@ Image_ErrorCode OH_PackingOptions_SetC2paDataSize(OH_PackingOptions *options, ui
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_PackingOptions](capi-image-nativemodule-oh-packingoptions.md) *options | [in] 指向OH_PackingOptions结构体的指针，不能为NULL。 |
+| [OH_PackingOptions](capi-image-nativemodule-oh-packingoptions.md) \*options | [in] 指向OH_PackingOptions结构体的指针，不能为NULL。 |
 | uint32_t c2paDataSize | [in] C2PA数据预留空间大小，单位为字节。 |
 
 **返回值：**
@@ -142,8 +142,8 @@ Image_ErrorCode OH_PackingOptions_GetC2paDataSize(const OH_PackingOptions *optio
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_PackingOptions](capi-image-nativemodule-oh-packingoptions.md) *options | [in] 指向OH_PackingOptions结构体的指针，不能为NULL。 |
-| uint32_t *c2paDataSize | [out] 指向C2PA数据大小的指针，单位为字节，不能为NULL。 如果函数执行失败，c2paDataSize指向的内容保持不变。 |
+| [const OH_PackingOptions](capi-image-nativemodule-oh-packingoptions.md) \*options | [in] 指向OH_PackingOptions结构体的指针，不能为NULL。 |
+| uint32_t \*c2paDataSize | [out] 指向C2PA数据大小的指针，单位为字节，不能为NULL。 如果函数执行失败，c2paDataSize指向的内容保持不变。 |
 
 **返回值：**
 

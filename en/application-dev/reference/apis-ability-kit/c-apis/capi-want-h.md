@@ -25,22 +25,22 @@ Want is a carrier for information transfer between objects (application componen
 
 | Name | Description |
 | -- | -- |
-| [AbilityBase_Want* OH_AbilityBase_CreateWant(AbilityBase_Element element)](#oh_abilitybase_createwant) | Creates Want. |
-| [AbilityBase_ErrorCode OH_AbilityBase_DestroyWant(AbilityBase_Want* want)](#oh_abilitybase_destroywant) | Destroys Want. Want cannot be used after being destroyed. Otherwise, undefined behavior may occur. |
-| [AbilityBase_ErrorCode OH_AbilityBase_SetWantElement(AbilityBase_Want* want, AbilityBase_Element element)](#oh_abilitybase_setwantelement) | Sets the Element struct, which consists of **bundleName**, **moduleName**, and **abilityName** in Want. |
-| [AbilityBase_ErrorCode OH_AbilityBase_GetWantElement(AbilityBase_Want* want, AbilityBase_Element* element)](#oh_abilitybase_getwantelement) | Obtains the Element struct, which consists of **bundleName**, **moduleName**, and **abilityName** in Want. |
-| [AbilityBase_ErrorCode OH_AbilityBase_SetWantCharParam(AbilityBase_Want* want, const char* key, const char* value)](#oh_abilitybase_setwantcharparam) | Sets **Param** in Want. For details about **Param**, see parameters in Want. |
-| [AbilityBase_ErrorCode OH_AbilityBase_GetWantCharParam(AbilityBase_Want* want, const char* key, char* value, size_t valueSize)](#oh_abilitybase_getwantcharparam) | Obtains **Param** set by [OH_AbilityBase_SetWantCharParam](capi-want-h.md#oh_abilitybase_setwantcharparam) in Want. |
-| [AbilityBase_ErrorCode OH_AbilityBase_AddWantFd(AbilityBase_Want* want, const char* key, int32_t fd)](#oh_abilitybase_addwantfd) | Adds a Want file descriptor. The file descriptor can be obtained through fs.open. |
-| [AbilityBase_ErrorCode OH_AbilityBase_GetWantFd(AbilityBase_Want* want, const char* key, int32_t* fd)](#oh_abilitybase_getwantfd) | Obtains a Want file descriptor. |
-| [AbilityBase_ErrorCode OH_AbilityBase_SetWantUri(AbilityBase_Want* want, const char* uri)](#oh_abilitybase_setwanturi) | Sets **uri** in Want. For details about the URI, see uri in Want. |
-| [AbilityBase_ErrorCode OH_AbilityBase_GetWantUri(AbilityBase_Want* want, char* uri, size_t uriSize)](#oh_abilitybase_getwanturi) | Obtains **uri** set in Want. For details about the URI, see uri in Want. |
-| [AbilityBase_ErrorCode OH_AbilityBase_SetWantInt32Param(AbilityBase_Want* want, const char* key, int32_t value)](#oh_abilitybase_setwantint32param) | Sets a value of the int32_t type in Want. |
-| [AbilityBase_ErrorCode OH_AbilityBase_GetWantInt32Param(AbilityBase_Want* want, const char* key, int32_t* value)](#oh_abilitybase_getwantint32param) | Obtains a value of the int32_t type set in Want. |
-| [AbilityBase_ErrorCode OH_AbilityBase_SetWantBoolParam(AbilityBase_Want* want, const char* key, bool value)](#oh_abilitybase_setwantboolparam) | Sets a value of the bool type in Want. |
-| [AbilityBase_ErrorCode OH_AbilityBase_GetWantBoolParam(AbilityBase_Want* want, const char* key, bool* value)](#oh_abilitybase_getwantboolparam) | Obtains a value of the bool type set in Want. |
-| [AbilityBase_ErrorCode OH_AbilityBase_SetWantDoubleParam(AbilityBase_Want* want, const char* key, double value)](#oh_abilitybase_setwantdoubleparam) | Sets a value of the double type in Want. |
-| [AbilityBase_ErrorCode OH_AbilityBase_GetWantDoubleParam(AbilityBase_Want* want, const char* key, double* value)](#oh_abilitybase_getwantdoubleparam) | Obtains a value of the double type set in Want. |
+| [AbilityBase_Want\* OH_AbilityBase_CreateWant(AbilityBase_Element element)](#oh_abilitybase_createwant) | Creates Want. |
+| [AbilityBase_ErrorCode OH_AbilityBase_DestroyWant(AbilityBase_Want\* want)](#oh_abilitybase_destroywant) | Destroys Want. Want cannot be used after being destroyed. Otherwise, undefined behavior may occur. |
+| [AbilityBase_ErrorCode OH_AbilityBase_SetWantElement(AbilityBase_Want\* want, AbilityBase_Element element)](#oh_abilitybase_setwantelement) | Sets the Element struct, which consists of **bundleName**, **moduleName**, and **abilityName** in Want. |
+| [AbilityBase_ErrorCode OH_AbilityBase_GetWantElement(AbilityBase_Want\* want, AbilityBase_Element\* element)](#oh_abilitybase_getwantelement) | Obtains the Element struct, which consists of **bundleName**, **moduleName**, and **abilityName** in Want. |
+| [AbilityBase_ErrorCode OH_AbilityBase_SetWantCharParam(AbilityBase_Want\* want, const char\* key, const char\* value)](#oh_abilitybase_setwantcharparam) | Sets **Param** in Want. For details about **Param**, see parameters in Want. |
+| [AbilityBase_ErrorCode OH_AbilityBase_GetWantCharParam(AbilityBase_Want\* want, const char\* key, char\* value, size_t valueSize)](#oh_abilitybase_getwantcharparam) | Obtains **Param** set by [OH_AbilityBase_SetWantCharParam](capi-want-h.md#oh_abilitybase_setwantcharparam) in Want. |
+| [AbilityBase_ErrorCode OH_AbilityBase_AddWantFd(AbilityBase_Want\* want, const char\* key, int32_t fd)](#oh_abilitybase_addwantfd) | Adds a Want file descriptor. The file descriptor can be obtained through fs.open. |
+| [AbilityBase_ErrorCode OH_AbilityBase_GetWantFd(AbilityBase_Want\* want, const char\* key, int32_t\* fd)](#oh_abilitybase_getwantfd) | Obtains a Want file descriptor. |
+| [AbilityBase_ErrorCode OH_AbilityBase_SetWantUri(AbilityBase_Want\* want, const char\* uri)](#oh_abilitybase_setwanturi) | Sets **uri** in Want. For details about the URI, see uri in Want. |
+| [AbilityBase_ErrorCode OH_AbilityBase_GetWantUri(AbilityBase_Want\* want, char\* uri, size_t uriSize)](#oh_abilitybase_getwanturi) | Obtains **uri** set in Want. For details about the URI, see uri in Want. |
+| [AbilityBase_ErrorCode OH_AbilityBase_SetWantInt32Param(AbilityBase_Want\* want, const char\* key, int32_t value)](#oh_abilitybase_setwantint32param) | Sets a value of the int32_t type in Want. |
+| [AbilityBase_ErrorCode OH_AbilityBase_GetWantInt32Param(AbilityBase_Want\* want, const char\* key, int32_t\* value)](#oh_abilitybase_getwantint32param) | Obtains a value of the int32_t type set in Want. |
+| [AbilityBase_ErrorCode OH_AbilityBase_SetWantBoolParam(AbilityBase_Want\* want, const char\* key, bool value)](#oh_abilitybase_setwantboolparam) | Sets a value of the bool type in Want. |
+| [AbilityBase_ErrorCode OH_AbilityBase_GetWantBoolParam(AbilityBase_Want\* want, const char\* key, bool\* value)](#oh_abilitybase_getwantboolparam) | Obtains a value of the bool type set in Want. |
+| [AbilityBase_ErrorCode OH_AbilityBase_SetWantDoubleParam(AbilityBase_Want\* want, const char\* key, double value)](#oh_abilitybase_setwantdoubleparam) | Sets a value of the double type in Want. |
+| [AbilityBase_ErrorCode OH_AbilityBase_GetWantDoubleParam(AbilityBase_Want\* want, const char\* key, double\* value)](#oh_abilitybase_getwantdoubleparam) | Obtains a value of the double type set in Want. |
 
 ## Function description
 
@@ -70,7 +70,7 @@ Creates Want.
 
 | Type | Description |
 | -- | -- |
-| [AbilityBase_Want*](capi-abilitybase-abilitybase-want.md) | Pointer to Want. |
+| [AbilityBase_Want\*](capi-abilitybase-abilitybase-want.md) | Pointer to Want. |
 
 ### OH_AbilityBase_DestroyWant()
 
@@ -92,7 +92,7 @@ Destroys Want. Want cannot be used after being destroyed. Otherwise, undefined b
 
 | Parameter | Description |
 | -- | -- |
-| [AbilityBase_Want](capi-abilitybase-abilitybase-want.md)* want | Pointer to Want. |
+| [AbilityBase_Want](capi-abilitybase-abilitybase-want.md)\* want | Pointer to Want. |
 
 **Returns**:
 
@@ -120,7 +120,7 @@ Sets the Element struct, which consists of **bundleName**, **moduleName**, and *
 
 | Parameter | Description |
 | -- | -- |
-| [AbilityBase_Want](capi-abilitybase-abilitybase-want.md)* want | Pointer to Want. |
+| [AbilityBase_Want](capi-abilitybase-abilitybase-want.md)\* want | Pointer to Want. |
 | [AbilityBase_Element](capi-abilitybase-abilitybase-element.md) element | Element struct. |
 
 **Returns**:
@@ -149,8 +149,8 @@ Obtains the Element struct, which consists of **bundleName**, **moduleName**, an
 
 | Parameter | Description |
 | -- | -- |
-| [AbilityBase_Want](capi-abilitybase-abilitybase-want.md)* want | Pointer to Want. |
-| [AbilityBase_Element](capi-abilitybase-abilitybase-element.md)* element | Pointer to the Element struct. |
+| [AbilityBase_Want](capi-abilitybase-abilitybase-want.md)\* want | Pointer to Want. |
+| [AbilityBase_Element](capi-abilitybase-abilitybase-element.md)\* element | Pointer to the Element struct. |
 
 **Returns**:
 
@@ -178,9 +178,9 @@ Sets **Param** in Want. For details about **Param**, see parameters in Want.
 
 | Parameter | Description |
 | -- | -- |
-| [AbilityBase_Want](capi-abilitybase-abilitybase-want.md)* want | Pointer to Want. |
-| const char* key | Pointer to a key in Want. |
-| const char* value | Pointer to the value of the key in Want. |
+| [AbilityBase_Want](capi-abilitybase-abilitybase-want.md)\* want | Pointer to Want. |
+| const char\* key | Pointer to a key in Want. |
+| const char\* value | Pointer to the value of the key in Want. |
 
 **Returns**:
 
@@ -208,9 +208,9 @@ Obtains **Param** set by [OH_AbilityBase_SetWantCharParam](capi-want-h.md#oh_abi
 
 | Parameter | Description |
 | -- | -- |
-| [AbilityBase_Want](capi-abilitybase-abilitybase-want.md)* want | Pointer to Want. |
-| const char* key | Pointer to a key in Want. |
-| char* value | Pointer to the value of the key in Want. |
+| [AbilityBase_Want](capi-abilitybase-abilitybase-want.md)\* want | Pointer to Want. |
+| const char\* key | Pointer to a key in Want. |
+| char\* value | Pointer to the value of the key in Want. |
 | size_t valueSize | Length of the value string. If **valueSize** is less than the actual value length, the [ABILITY_BASE_ERROR_CODE_PARAM_INVALID](capi-ability-base-common-h.md#abilitybase_errorcode) error is reported. |
 
 **Returns**:
@@ -239,8 +239,8 @@ Adds a Want file descriptor. The file descriptor can be obtained through fs.open
 
 | Parameter | Description |
 | -- | -- |
-| [AbilityBase_Want](capi-abilitybase-abilitybase-want.md)* want | Pointer to Want. |
-| const char* key | Pointer to a key in Want. |
+| [AbilityBase_Want](capi-abilitybase-abilitybase-want.md)\* want | Pointer to Want. |
+| const char\* key | Pointer to a key in Want. |
 | int32_t fd | File descriptor, which is obtained by calling fs.open. |
 
 **Returns**:
@@ -269,9 +269,9 @@ Obtains a Want file descriptor.
 
 | Parameter | Description |
 | -- | -- |
-| [AbilityBase_Want](capi-abilitybase-abilitybase-want.md)* want | Pointer to Want. |
-| const char* key | Pointer to a key in Want. |
-| int32_t* fd | Pointer to the file descriptor. |
+| [AbilityBase_Want](capi-abilitybase-abilitybase-want.md)\* want | Pointer to Want. |
+| const char\* key | Pointer to a key in Want. |
+| int32_t\* fd | Pointer to the file descriptor. |
 
 **Returns**:
 
@@ -299,8 +299,8 @@ Sets **uri** in Want. For details about the URI, see uri in Want.
 
 | Parameter | Description |
 | -- | -- |
-| [AbilityBase_Want](capi-abilitybase-abilitybase-want.md)* want | Pointer to Want. |
-| const char* uri | Pointer to a URI. If a URI is specified in Want, Want will match the specified URI information. For details about the URI, see uri in Want. |
+| [AbilityBase_Want](capi-abilitybase-abilitybase-want.md)\* want | Pointer to Want. |
+| const char\* uri | Pointer to a URI. If a URI is specified in Want, Want will match the specified URI information. For details about the URI, see uri in Want. |
 
 **Returns**:
 
@@ -328,8 +328,8 @@ Obtains **uri** set in Want. For details about the URI, see uri in Want.
 
 | Parameter | Description |
 | -- | -- |
-| [AbilityBase_Want](capi-abilitybase-abilitybase-want.md)* want | Pointer to Want. |
-| char* uri | Pointer to a URI. If a URI is specified in Want, Want will match the specified URI information. For details about the URI, see uri in Want. |
+| [AbilityBase_Want](capi-abilitybase-abilitybase-want.md)\* want | Pointer to Want. |
+| char\* uri | Pointer to a URI. If a URI is specified in Want, Want will match the specified URI information. For details about the URI, see uri in Want. |
 | size_t uriSize | Length of the URI string. If **uriSize** is less than the actual URI length, the [ABILITY_BASE_ERROR_CODE_PARAM_INVALID](capi-ability-base-common-h.md#abilitybase_errorcode) error is reported. |
 
 **Returns**:
@@ -358,8 +358,8 @@ Sets a value of the int32_t type in Want.
 
 | Parameter | Description |
 | -- | -- |
-| [AbilityBase_Want](capi-abilitybase-abilitybase-want.md)* want | Pointer to Want. |
-| const char* key | Pointer to a key in Want. |
+| [AbilityBase_Want](capi-abilitybase-abilitybase-want.md)\* want | Pointer to Want. |
+| const char\* key | Pointer to a key in Want. |
 | int32_t value | Value of the int32_t type of the key. |
 
 **Returns**:
@@ -388,9 +388,9 @@ Obtains a value of the int32_t type set in Want.
 
 | Parameter | Description |
 | -- | -- |
-| [AbilityBase_Want](capi-abilitybase-abilitybase-want.md)* want | Pointer to Want. |
-| const char* key | Pointer to a key in Want. |
-| int32_t* value | Pointer to the value of the int32_t type of the key. |
+| [AbilityBase_Want](capi-abilitybase-abilitybase-want.md)\* want | Pointer to Want. |
+| const char\* key | Pointer to a key in Want. |
+| int32_t\* value | Pointer to the value of the int32_t type of the key. |
 
 **Returns**:
 
@@ -418,8 +418,8 @@ Sets a value of the bool type in Want.
 
 | Parameter | Description |
 | -- | -- |
-| [AbilityBase_Want](capi-abilitybase-abilitybase-want.md)* want | Pointer to Want. |
-| const char* key | Pointer to a key in Want. |
+| [AbilityBase_Want](capi-abilitybase-abilitybase-want.md)\* want | Pointer to Want. |
+| const char\* key | Pointer to a key in Want. |
 | bool value | Value of the bool type of the key. |
 
 **Returns**:
@@ -448,9 +448,9 @@ Obtains a value of the bool type set in Want.
 
 | Parameter | Description |
 | -- | -- |
-| [AbilityBase_Want](capi-abilitybase-abilitybase-want.md)* want | Pointer to Want. |
-| const char* key | Pointer to a key in Want. |
-| bool* value | Pointer to the value of the bool type of the key. |
+| [AbilityBase_Want](capi-abilitybase-abilitybase-want.md)\* want | Pointer to Want. |
+| const char\* key | Pointer to a key in Want. |
+| bool\* value | Pointer to the value of the bool type of the key. |
 
 **Returns**:
 
@@ -478,8 +478,8 @@ Sets a value of the double type in Want.
 
 | Parameter | Description |
 | -- | -- |
-| [AbilityBase_Want](capi-abilitybase-abilitybase-want.md)* want | Pointer to Want. |
-| const char* key | Pointer to a key in Want. |
+| [AbilityBase_Want](capi-abilitybase-abilitybase-want.md)\* want | Pointer to Want. |
+| const char\* key | Pointer to a key in Want. |
 | double value | Value of the double type of the key. |
 
 **Returns**:
@@ -508,9 +508,9 @@ Obtains a value of the double type set in Want.
 
 | Parameter | Description |
 | -- | -- |
-| [AbilityBase_Want](capi-abilitybase-abilitybase-want.md)* want | Pointer to Want. |
-| const char* key | Pointer to a key in Want. |
-| double* value | Pointer to the value of the double type of the key. |
+| [AbilityBase_Want](capi-abilitybase-abilitybase-want.md)\* want | Pointer to Want. |
+| const char\* key | Pointer to a key in Want. |
+| double\* value | Pointer to the value of the double type of the key. |
 
 **Returns**:
 

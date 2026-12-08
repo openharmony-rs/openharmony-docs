@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| const void* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
+| const void\* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
 | VkPipelineStageFlags2 srcStageMask | <!--Device-VkPipelineStageFlags2 srcStageMask--><!--Device-VkPipelineStageFlags2 srcStageMask-End--> |
 | VkAccessFlags2 srcAccessMask | <!--Device-VkAccessFlags2 srcAccessMask--><!--Device-VkAccessFlags2 srcAccessMask-End--> |
 | VkPipelineStageFlags2 dstStageMask | <!--Device-VkPipelineStageFlags2 dstStageMask--><!--Device-VkPipelineStageFlags2 dstStageMask-End--> |

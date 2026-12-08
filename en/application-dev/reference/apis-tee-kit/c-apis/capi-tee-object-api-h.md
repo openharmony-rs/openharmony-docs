@@ -37,18 +37,18 @@ Provides trusted storage APIs.<br> You can use these APIs to implement trusted s
 
 | Name | Description |
 | -- | -- |
-| [TEE_Result TEE_GetObjectBufferAttribute(TEE_ObjectHandle object, uint32_t attributeID, void *buffer, size_t *size)](#tee_getobjectbufferattribute) | Obtains a buffer attribute from the <b>TEE_Attribute</b> struct of the object pointed to by <b>TEE_ObjectHandle</b>.<br> The members in the <b>TEE_Attribute</b> struct must be <b>ref</b>. If the <b>TEE_Attribute</b> is private, the <b>Usage_Constants</b> of the object must include <b>TEE_USAGE_EXTRACTABLE</b>. |
-| [TEE_Result TEE_GetObjectValueAttribute(TEE_ObjectHandle object, uint32_t attributeID, uint32_t *a, uint32_t *b)](#tee_getobjectvalueattribute) | Obtains a value attribute from the <b>TEE_Attribute</b> of an object.<br> The members of the <b>TEE_Attribute</b> struct must be values. If the <b>TEE_Attribute</b> is private, the <b>Usage_Constants</b> of the object must include <b>TEE_USAGE_EXTRACTABLE</b>. |
+| [TEE_Result TEE_GetObjectBufferAttribute(TEE_ObjectHandle object, uint32_t attributeID, void \*buffer, size_t \*size)](#tee_getobjectbufferattribute) | Obtains a buffer attribute from the <b>TEE_Attribute</b> struct of the object pointed to by <b>TEE_ObjectHandle</b>.<br> The members in the <b>TEE_Attribute</b> struct must be <b>ref</b>. If the <b>TEE_Attribute</b> is private, the <b>Usage_Constants</b> of the object must include <b>TEE_USAGE_EXTRACTABLE</b>. |
+| [TEE_Result TEE_GetObjectValueAttribute(TEE_ObjectHandle object, uint32_t attributeID, uint32_t \*a, uint32_t \*b)](#tee_getobjectvalueattribute) | Obtains a value attribute from the <b>TEE_Attribute</b> of an object.<br> The members of the <b>TEE_Attribute</b> struct must be values. If the <b>TEE_Attribute</b> is private, the <b>Usage_Constants</b> of the object must include <b>TEE_USAGE_EXTRACTABLE</b>. |
 | [void TEE_CloseObject(TEE_ObjectHandle object)](#tee_closeobject) | Closes a <b>TEE_ObjectHandle</b> object.<br> The object can be persistent or transient. |
-| [TEE_Result TEE_AllocateTransientObject(uint32_t objectType, uint32_t maxObjectSize, TEE_ObjectHandle *object)](#tee_allocatetransientobject) | Allocates an uninitialized object to store keys.<br> <b>objectType</b> and <b>maxObjectSize</b> must be specified. |
+| [TEE_Result TEE_AllocateTransientObject(uint32_t objectType, uint32_t maxObjectSize, TEE_ObjectHandle \*object)](#tee_allocatetransientobject) | Allocates an uninitialized object to store keys.<br> <b>objectType</b> and <b>maxObjectSize</b> must be specified. |
 | [void TEE_FreeTransientObject(TEE_ObjectHandle object)](#tee_freetransientobject) | Releases a transient object that is previously allocated with <b>TEE_AllocateTransientObject</b>.<br> After the function is called, the handle becomes invalid and all allocated resources are released. <b>TEE_FreeTransientObject</b> and <b>TEE_AllocateTransientObject</b> are used in pairs. |
 | [void TEE_ResetTransientObject(TEE_ObjectHandle object)](#tee_resettransientobject) | Resets a transient object to its initial state after allocation.<br> You can use an allocated object, which has not been initialized or used to store a key, to store a key. |
-| [TEE_Result TEE_PopulateTransientObject(TEE_ObjectHandle object, TEE_Attribute *attrs, uint32_t attrCount)](#tee_populatetransientobject) | Populates an uninitialized object with object attributes passed by the TA in the <b>attrs</b> parameter.<br> The object must be uninitialized. The <b>attrs</b> parameter is passed by a TA. |
-| [void TEE_InitRefAttribute(TEE_Attribute *attr, uint32_t attributeID, void *buffer, size_t length)](#tee_initrefattribute) | Initializes the <b>TEE_Attribute</b> of the buffer type.<br> The members in the <b>TEE_Attribute</b> struct must be <b>ref</b>. |
-| [void TEE_InitValueAttribute(TEE_Attribute *attr, uint32_t attributeID, uint32_t a, uint32_t b)](#tee_initvalueattribute) | Initializes a <b>TEE_Attribute</b>. |
-| [TEE_Result TEE_GenerateKey(TEE_ObjectHandle object, uint32_t keySize, TEE_Attribute *params, uint32_t paramCount)](#tee_generatekey) | Generates a random key or a key pair and populates a transient key object with the generated key. |
-| [TEE_Result TEE_InfoObjectData(TEE_ObjectHandle object, uint32_t *pos, uint32_t *len)](#tee_infoobjectdata) | Get the information of the object data part, the total length of the data part and the current position of the data stream. |
-| [TEE_Result TEE_GetObjectInfo1(TEE_ObjectHandle object, TEE_ObjectInfo *objectInfo)](#tee_getobjectinfo1) | Obtains <b>TEE_ObjectInfo</b>.<br> This function obtains <b>TEE_ObjectInfo</b> and copies the obtained information to the pre-allocated space pointed to by <b>objectInfo</b>. |
+| [TEE_Result TEE_PopulateTransientObject(TEE_ObjectHandle object, TEE_Attribute \*attrs, uint32_t attrCount)](#tee_populatetransientobject) | Populates an uninitialized object with object attributes passed by the TA in the <b>attrs</b> parameter.<br> The object must be uninitialized. The <b>attrs</b> parameter is passed by a TA. |
+| [void TEE_InitRefAttribute(TEE_Attribute \*attr, uint32_t attributeID, void \*buffer, size_t length)](#tee_initrefattribute) | Initializes the <b>TEE_Attribute</b> of the buffer type.<br> The members in the <b>TEE_Attribute</b> struct must be <b>ref</b>. |
+| [void TEE_InitValueAttribute(TEE_Attribute \*attr, uint32_t attributeID, uint32_t a, uint32_t b)](#tee_initvalueattribute) | Initializes a <b>TEE_Attribute</b>. |
+| [TEE_Result TEE_GenerateKey(TEE_ObjectHandle object, uint32_t keySize, TEE_Attribute \*params, uint32_t paramCount)](#tee_generatekey) | Generates a random key or a key pair and populates a transient key object with the generated key. |
+| [TEE_Result TEE_InfoObjectData(TEE_ObjectHandle object, uint32_t \*pos, uint32_t \*len)](#tee_infoobjectdata) | Get the information of the object data part, the total length of the data part and the current position of the data stream. |
+| [TEE_Result TEE_GetObjectInfo1(TEE_ObjectHandle object, TEE_ObjectInfo \*objectInfo)](#tee_getobjectinfo1) | Obtains <b>TEE_ObjectInfo</b>.<br> This function obtains <b>TEE_ObjectInfo</b> and copies the obtained information to the pre-allocated space pointed to by <b>objectInfo</b>. |
 | [TEE_Result TEE_CopyObjectAttributes1(TEE_ObjectHandle destObject, TEE_ObjectHandle srcObject)](#tee_copyobjectattributes1) | Assigns the <b>TEE_Attribute</b> of an initialized object to an uninitialized object.<br> This function populates an uninitialized object with <b>TEE_Attribute</b>. That is, it copies <b>TEE_Attribute</b> of <b>srcobject</b> to <b>destobject</b>. The <b>TEE_Attribute</b> types and IDs of the two objects must match. |
 | [TEE_Result TEE_RestrictObjectUsage1(TEE_ObjectHandle object, uint32_t objectUsage)](#tee_restrictobjectusage1) | Restricts the <b>objectUse</b> bit of an object.<br> This bit determines the usage of the key in the object. The value range is <b>Usage_Constant</b>. The bit in the <b>objectUse</b> parameter can be set as follows: If it is set to <b>1</b>, the corresponding usage flag in the object is left unchanged. If it is set to <b>0</b>, the corresponding usage flag in the object is cleared. The newly created object contains all <b>Usage_Constant</b>, and the usage flag can be cleared only. |
 
@@ -129,8 +129,8 @@ Obtains a buffer attribute from the <b>TEE_Attribute</b> struct of the object po
 | -- | -- |
 | TEE_ObjectHandle object | Indicates the handle of the object. |
 | uint32_t attributeID | Indicates the ID of the attribute to obtain, for example, <b>TEE_ObjectAttribute</b>. The attribute ID can also be customized. |
-| void *buffer | Indicates the pointer to the buffer that stores the attribute obtained. |
-| size_t *size | Indicates the pointer to the length of the content stored. |
+| void \*buffer | Indicates the pointer to the buffer that stores the attribute obtained. |
+| size_t \*size | Indicates the pointer to the length of the content stored. |
 
 **Returns**:
 
@@ -160,8 +160,8 @@ Obtains a value attribute from the <b>TEE_Attribute</b> of an object.<br> The me
 | -- | -- |
 | TEE_ObjectHandle object | Indicates the handle of the object. |
 | uint32_t attributeID | Indicates the ID of the attribute to obtain, for example, <b>TEE_ObjectAttribute</b>. The attribute ID can also be customized. |
-| uint32_t *a | Indicates the pointer to the placeholder filled with the attribute field <b>a</b>. |
-| uint32_t *b | Indicates the pointer to the placeholder filled with the attribute field <b>b</b>. |
+| uint32_t \*a | Indicates the pointer to the placeholder filled with the attribute field <b>a</b>. |
+| uint32_t \*b | Indicates the pointer to the placeholder filled with the attribute field <b>b</b>. |
 
 **Returns**:
 
@@ -213,7 +213,7 @@ Allocates an uninitialized object to store keys.<br> <b>objectType</b> and <b>ma
 | -- | -- |
 | uint32_t objectType | Indicates the type of the object to create. The value is <b>TEE_ObjectType</b>. |
 | uint32_t maxObjectSize | Indicates the maximum number of bytes of the object. |
-| TEE_ObjectHandle *object | Indicates the pointer to the handle of the newly created object. |
+| TEE_ObjectHandle \*object | Indicates the pointer to the handle of the newly created object. |
 
 **Returns**:
 
@@ -286,7 +286,7 @@ Populates an uninitialized object with object attributes passed by the TA in the
 | Parameter | Description |
 | -- | -- |
 | TEE_ObjectHandle object | Indicates the handle on a created but uninitialized object. |
-| [TEE_Attribute](capi-teetrusted-tee-attribute.md) *attrs | Indicates the pointer to an array of object attributes, which can be one or more <b>TEE_Attribute</b>s. |
+| [TEE_Attribute](capi-teetrusted-tee-attribute.md) \*attrs | Indicates the pointer to an array of object attributes, which can be one or more <b>TEE_Attribute</b>s. |
 | uint32_t attrCount | Indicates the number of members in the attribute array. |
 
 **Returns**:
@@ -315,9 +315,9 @@ Initializes the <b>TEE_Attribute</b> of the buffer type.<br> The members in the 
 
 | Parameter | Description |
 | -- | -- |
-| [TEE_Attribute](capi-teetrusted-tee-attribute.md) *attr | Indicates the pointer to the <b>TEE_Attribute</b> initialized. |
+| [TEE_Attribute](capi-teetrusted-tee-attribute.md) \*attr | Indicates the pointer to the <b>TEE_Attribute</b> initialized. |
 | uint32_t attributeID | Indicates the ID assigned to the <b>TEE_Attribute</b>. |
-| void *buffer | Indicates the pointer to the buffer that stores the content to be allocated. |
+| void \*buffer | Indicates the pointer to the buffer that stores the content to be allocated. |
 | size_t length | Indicates the length of the assigned value, in bytes. |
 
 ### TEE_InitValueAttribute()
@@ -340,7 +340,7 @@ Initializes a <b>TEE_Attribute</b>.
 
 | Parameter | Description |
 | -- | -- |
-| [TEE_Attribute](capi-teetrusted-tee-attribute.md) *attr | Indicates the pointer to the <b>TEE_Attribute</b> initialized. |
+| [TEE_Attribute](capi-teetrusted-tee-attribute.md) \*attr | Indicates the pointer to the <b>TEE_Attribute</b> initialized. |
 | uint32_t attributeID | Indicates the ID assigned to the <b>TEE_Attribute</b>. |
 | uint32_t a | Indicates the value to be assigned to the member <b>a</b> in the <b>TEE_Attribute</b>. |
 | uint32_t b | Indicates the value to be assigned to the member <b>b</b> in the <b>TEE_Attribute</b>. |
@@ -367,7 +367,7 @@ Generates a random key or a key pair and populates a transient key object with t
 | -- | -- |
 | TEE_ObjectHandle object | Indicates a transient object used to hold the generated key. |
 | uint32_t keySize | Indicates the number of bytes of the key. |
-| [TEE_Attribute](capi-teetrusted-tee-attribute.md) *params | Indicates the pointer to the parameters for key generation. |
+| [TEE_Attribute](capi-teetrusted-tee-attribute.md) \*params | Indicates the pointer to the parameters for key generation. |
 | uint32_t paramCount | Indicates the number of parameters required for key generation. |
 
 **Returns**:
@@ -397,8 +397,8 @@ Get the information of the object data part, the total length of the data part a
 | Parameter | Description |
 | -- | -- |
 | TEE_ObjectHandle object | Indicates the handle of the object. |
-| uint32_t *pos | Indicates the data stream position. |
-| uint32_t *len | Indicates the data stream length. |
+| uint32_t \*pos | Indicates the data stream position. |
+| uint32_t \*len | Indicates the data stream length. |
 
 **Returns**:
 
@@ -427,7 +427,7 @@ Obtains <b>TEE_ObjectInfo</b>.<br> This function obtains <b>TEE_ObjectInfo</b> a
 | Parameter | Description |
 | -- | -- |
 | TEE_ObjectHandle object | Indicates the handle of the object. |
-| [TEE_ObjectInfo](capi-teetrusted-tee-objectinfo.md) *objectInfo | Indicates the pointer to the <b>TEE_ObjectInfo</b> obtained. |
+| [TEE_ObjectInfo](capi-teetrusted-tee-objectinfo.md) \*objectInfo | Indicates the pointer to the <b>TEE_ObjectInfo</b> obtained. |
 
 **Returns**:
 

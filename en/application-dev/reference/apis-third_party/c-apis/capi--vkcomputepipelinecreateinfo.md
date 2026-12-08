@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| const void* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
+| const void\* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
 | VkPipelineCreateFlags flags | <!--Device-VkPipelineCreateFlags flags--><!--Device-VkPipelineCreateFlags flags-End--> |
 | [VkPipelineShaderStageCreateInfo](capi--vkpipelineshaderstagecreateinfo.md) stage | <!--Device-VkPipelineShaderStageCreateInfo stage--><!--Device-VkPipelineShaderStageCreateInfo stage-End--> |
 | VkPipelineLayout layout | <!--Device-VkPipelineLayout layout--><!--Device-VkPipelineLayout layout-End--> |

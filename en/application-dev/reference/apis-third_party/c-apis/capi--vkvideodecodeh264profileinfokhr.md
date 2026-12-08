@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| const void* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
+| const void\* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
 | StdVideoH264ProfileIdc stdProfileIdc | <!--Device-StdVideoH264ProfileIdc stdProfileIdc--><!--Device-StdVideoH264ProfileIdc stdProfileIdc-End--> |
 | VkVideoDecodeH264PictureLayoutFlagBitsKHR pictureLayout | <!--Device-VkVideoDecodeH264PictureLayoutFlagBitsKHR pictureLayout--><!--Device-VkVideoDecodeH264PictureLayoutFlagBitsKHR pictureLayout-End--> |
 

@@ -25,26 +25,26 @@ The file declares the APIs used to obtain image data from the native layer.
 
 | Name | typedef keyword | Description |
 | -- | -- | -- |
-| [typedef void (\*OH_ImageReceiver_OnCallback)(OH_ImageReceiverNative *receiver)](#oh_imagereceiver_oncallback) | OH_ImageReceiver_OnCallback | Defines the callbacks for the image receiver at the native layer. |
-| [typedef void (\*OH_ImageReceiver_ImageArriveCallback)(OH_ImageReceiverNative *receiver, void *userData)](#oh_imagereceiver_imagearrivecallback) | OH_ImageReceiver_ImageArriveCallback | Defines the callback for the ImageArrive event. |
-| [Image_ErrorCode OH_ImageReceiverOptions_Create(OH_ImageReceiverOptions **options)](#oh_imagereceiveroptions_create) | - | Creates an OH_ImageReceiverOptions object at the application layer. |
-| [Image_ErrorCode OH_ImageReceiverOptions_GetSize(OH_ImageReceiverOptions* options, Image_Size* size)](#oh_imagereceiveroptions_getsize) | - | Obtains the image size of an OH_ImageReceiverOptions object. |
-| [Image_ErrorCode OH_ImageReceiverOptions_SetSize(OH_ImageReceiverOptions* options, Image_Size size)](#oh_imagereceiveroptions_setsize) | - | Sets the image size of an OH_ImageReceiverOptions object. |
-| [Image_ErrorCode OH_ImageReceiverOptions_GetCapacity(OH_ImageReceiverOptions* options, int32_t* capacity)](#oh_imagereceiveroptions_getcapacity) | - | Obtains the image cache capacity of an OH_ImageReceiverOptions object. |
-| [Image_ErrorCode OH_ImageReceiverOptions_SetCapacity(OH_ImageReceiverOptions* options, int32_t capacity)](#oh_imagereceiveroptions_setcapacity) | - | Sets the image cache capacity of an OH_ImageReceiverOptions object. |
-| [Image_ErrorCode OH_ImageReceiverOptions_Release(OH_ImageReceiverOptions* options)](#oh_imagereceiveroptions_release) | - | Releases an OH_ImageReceiverOptions object. |
-| [Image_ErrorCode OH_ImageReceiverNative_Create(OH_ImageReceiverOptions* options, OH_ImageReceiverNative** receiver)](#oh_imagereceivernative_create) | - | Creates an OH_ImageReceiverNative object at the application layer. |
-| [Image_ErrorCode OH_ImageReceiverNative_GetReceivingSurfaceId(OH_ImageReceiverNative* receiver, uint64_t* surfaceId)](#oh_imagereceivernative_getreceivingsurfaceid) | - | Obtains the surface ID through an OH_ImageReceiverNative object. |
-| [Image_ErrorCode OH_ImageReceiverNative_ReadLatestImage(OH_ImageReceiverNative* receiver, OH_ImageNative** image)](#oh_imagereceivernative_readlatestimage) | - | Obtains the latest image through an OH_ImageReceiverNative object. |
-| [Image_ErrorCode OH_ImageReceiverNative_ReadNextImage(OH_ImageReceiverNative* receiver, OH_ImageNative** image)](#oh_imagereceivernative_readnextimage) | - | Obtains the next image through an OH_ImageReceiverNative object. |
-| [Image_ErrorCode OH_ImageReceiverNative_On(OH_ImageReceiverNative* receiver, OH_ImageReceiver_OnCallback callback)](#oh_imagereceivernative_on) | - | Registers the [OH_ImageReceiver_OnCallback](capi-image-receiver-native-h.md#oh_imagereceiver_oncallback) callback. |
-| [Image_ErrorCode OH_ImageReceiverNative_Off(OH_ImageReceiverNative* receiver)](#oh_imagereceivernative_off) | - | Unregisters the [OH_ImageReceiver_OnCallback](capi-image-receiver-native-h.md#oh_imagereceiver_oncallback) callback. |
-| [Image_ErrorCode OH_ImageReceiverNative_GetSize(OH_ImageReceiverNative* receiver, Image_Size* size)](#oh_imagereceivernative_getsize) | - | Obtains the size of an **ImageReceiver** using **OH_ImageReceiverNative**. |
-| [Image_ErrorCode OH_ImageReceiverNative_GetCapacity(OH_ImageReceiverNative* receiver, int32_t* capacity)](#oh_imagereceivernative_getcapacity) | - | Obtains the capacity of an **OH_ImageReceiverNative**. |
-| [Image_ErrorCode OH_ImageReceiverNative_Release(OH_ImageReceiverNative* receiver)](#oh_imagereceivernative_release) | - | Releases an OH_ImageReceiverNative object. |
-| [Image_ErrorCode OH_ImageReceiverNative_OnImageArrive(OH_ImageReceiverNative* receiver, OH_ImageReceiver_ImageArriveCallback callback, void *userData)](#oh_imagereceivernative_onimagearrive) | - | Registers an [OH_ImageReceiver_ImageArriveCallback](capi-image-receiver-native-h.md#oh_imagereceiver_imagearrivecallback) callback. |
-| [Image_ErrorCode OH_ImageReceiverNative_OffImageArrive(OH_ImageReceiverNative* receiver, OH_ImageReceiver_ImageArriveCallback callback)](#oh_imagereceivernative_offimagearrive) | - | Unregisters an [OH_ImageReceiver_ImageArriveCallback](capi-image-receiver-native-h.md#oh_imagereceiver_imagearrivecallback) callback. |
-| [Image_ErrorCode OH_ImageReceiverNative_SetMemoryName(const OH_ImageReceiverNative* receiver, const char *name, uint32_t size)](#oh_imagereceivernative_setmemoryname) | - | Sets the memory name for an OH_ImageReceiverNative object.<br> Only visible ASCII characters are supported. Spaces, newlines, tabs, and other control characters will be filtered out. If the filtered result consists entirely of digits, a prefix "ImageReceiver:" will be automatically prepended. The filtered size must not exceed 255 bytes (including the null terminator). |
+| [typedef void (\*OH_ImageReceiver_OnCallback)(OH_ImageReceiverNative \*receiver)](#oh_imagereceiver_oncallback) | OH_ImageReceiver_OnCallback | Defines the callbacks for the image receiver at the native layer. |
+| [typedef void (\*OH_ImageReceiver_ImageArriveCallback)(OH_ImageReceiverNative \*receiver, void \*userData)](#oh_imagereceiver_imagearrivecallback) | OH_ImageReceiver_ImageArriveCallback | Defines the callback for the ImageArrive event. |
+| [Image_ErrorCode OH_ImageReceiverOptions_Create(OH_ImageReceiverOptions \*\*options)](#oh_imagereceiveroptions_create) | - | Creates an OH_ImageReceiverOptions object at the application layer. |
+| [Image_ErrorCode OH_ImageReceiverOptions_GetSize(OH_ImageReceiverOptions\* options, Image_Size\* size)](#oh_imagereceiveroptions_getsize) | - | Obtains the image size of an OH_ImageReceiverOptions object. |
+| [Image_ErrorCode OH_ImageReceiverOptions_SetSize(OH_ImageReceiverOptions\* options, Image_Size size)](#oh_imagereceiveroptions_setsize) | - | Sets the image size of an OH_ImageReceiverOptions object. |
+| [Image_ErrorCode OH_ImageReceiverOptions_GetCapacity(OH_ImageReceiverOptions\* options, int32_t\* capacity)](#oh_imagereceiveroptions_getcapacity) | - | Obtains the image cache capacity of an OH_ImageReceiverOptions object. |
+| [Image_ErrorCode OH_ImageReceiverOptions_SetCapacity(OH_ImageReceiverOptions\* options, int32_t capacity)](#oh_imagereceiveroptions_setcapacity) | - | Sets the image cache capacity of an OH_ImageReceiverOptions object. |
+| [Image_ErrorCode OH_ImageReceiverOptions_Release(OH_ImageReceiverOptions\* options)](#oh_imagereceiveroptions_release) | - | Releases an OH_ImageReceiverOptions object. |
+| [Image_ErrorCode OH_ImageReceiverNative_Create(OH_ImageReceiverOptions\* options, OH_ImageReceiverNative\*\* receiver)](#oh_imagereceivernative_create) | - | Creates an OH_ImageReceiverNative object at the application layer. |
+| [Image_ErrorCode OH_ImageReceiverNative_GetReceivingSurfaceId(OH_ImageReceiverNative\* receiver, uint64_t\* surfaceId)](#oh_imagereceivernative_getreceivingsurfaceid) | - | Obtains the surface ID through an OH_ImageReceiverNative object. |
+| [Image_ErrorCode OH_ImageReceiverNative_ReadLatestImage(OH_ImageReceiverNative\* receiver, OH_ImageNative\*\* image)](#oh_imagereceivernative_readlatestimage) | - | Obtains the latest image through an OH_ImageReceiverNative object. |
+| [Image_ErrorCode OH_ImageReceiverNative_ReadNextImage(OH_ImageReceiverNative\* receiver, OH_ImageNative\*\* image)](#oh_imagereceivernative_readnextimage) | - | Obtains the next image through an OH_ImageReceiverNative object. |
+| [Image_ErrorCode OH_ImageReceiverNative_On(OH_ImageReceiverNative\* receiver, OH_ImageReceiver_OnCallback callback)](#oh_imagereceivernative_on) | - | Registers the [OH_ImageReceiver_OnCallback](capi-image-receiver-native-h.md#oh_imagereceiver_oncallback) callback. |
+| [Image_ErrorCode OH_ImageReceiverNative_Off(OH_ImageReceiverNative\* receiver)](#oh_imagereceivernative_off) | - | Unregisters the [OH_ImageReceiver_OnCallback](capi-image-receiver-native-h.md#oh_imagereceiver_oncallback) callback. |
+| [Image_ErrorCode OH_ImageReceiverNative_GetSize(OH_ImageReceiverNative\* receiver, Image_Size\* size)](#oh_imagereceivernative_getsize) | - | Obtains the size of an **ImageReceiver** using **OH_ImageReceiverNative**. |
+| [Image_ErrorCode OH_ImageReceiverNative_GetCapacity(OH_ImageReceiverNative\* receiver, int32_t\* capacity)](#oh_imagereceivernative_getcapacity) | - | Obtains the capacity of an **OH_ImageReceiverNative**. |
+| [Image_ErrorCode OH_ImageReceiverNative_Release(OH_ImageReceiverNative\* receiver)](#oh_imagereceivernative_release) | - | Releases an OH_ImageReceiverNative object. |
+| [Image_ErrorCode OH_ImageReceiverNative_OnImageArrive(OH_ImageReceiverNative\* receiver, OH_ImageReceiver_ImageArriveCallback callback, void \*userData)](#oh_imagereceivernative_onimagearrive) | - | Registers an [OH_ImageReceiver_ImageArriveCallback](capi-image-receiver-native-h.md#oh_imagereceiver_imagearrivecallback) callback. |
+| [Image_ErrorCode OH_ImageReceiverNative_OffImageArrive(OH_ImageReceiverNative\* receiver, OH_ImageReceiver_ImageArriveCallback callback)](#oh_imagereceivernative_offimagearrive) | - | Unregisters an [OH_ImageReceiver_ImageArriveCallback](capi-image-receiver-native-h.md#oh_imagereceiver_imagearrivecallback) callback. |
+| [Image_ErrorCode OH_ImageReceiverNative_SetMemoryName(const OH_ImageReceiverNative\* receiver, const char \*name, uint32_t size)](#oh_imagereceivernative_setmemoryname) | - | Sets the memory name for an OH_ImageReceiverNative object.<br> Only visible ASCII characters are supported. Spaces, newlines, tabs, and other control characters will be filtered out. If the filtered result consists entirely of digits, a prefix "ImageReceiver:" will be automatically prepended. The filtered size must not exceed 255 bytes (including the null terminator). |
 
 ## Function description
 
@@ -100,7 +100,7 @@ Creates an OH_ImageReceiverOptions object at the application layer.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageReceiverOptions](capi-image-nativemodule-oh-imagereceiveroptions.md) **options | Double pointer to the OH_ImageReceiverOptions object created. |
+| [OH_ImageReceiverOptions](capi-image-nativemodule-oh-imagereceiveroptions.md) \*\*options | Double pointer to the OH_ImageReceiverOptions object created. |
 
 **Returns**:
 
@@ -128,8 +128,8 @@ Obtains the image size of an OH_ImageReceiverOptions object.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageReceiverOptions](capi-image-nativemodule-oh-imagereceiveroptions.md)* options | Pointer to an OH_ImageReceiverOptions object. |
-| Image_Size* size | Pointer to the Image_Size object obtained. |
+| [OH_ImageReceiverOptions](capi-image-nativemodule-oh-imagereceiveroptions.md)\* options | Pointer to an OH_ImageReceiverOptions object. |
+| Image_Size\* size | Pointer to the Image_Size object obtained. |
 
 **Returns**:
 
@@ -157,7 +157,7 @@ Sets the image size of an OH_ImageReceiverOptions object.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageReceiverOptions](capi-image-nativemodule-oh-imagereceiveroptions.md)* options | Pointer to an OH_ImageReceiverOptions object. |
+| [OH_ImageReceiverOptions](capi-image-nativemodule-oh-imagereceiveroptions.md)\* options | Pointer to an OH_ImageReceiverOptions object. |
 | Image_Size size | Image_Size object. |
 
 **Returns**:
@@ -186,8 +186,8 @@ Obtains the image cache capacity of an OH_ImageReceiverOptions object.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageReceiverOptions](capi-image-nativemodule-oh-imagereceiveroptions.md)* options | Pointer to an OH_ImageReceiverOptions object. |
-| int32_t* capacity | Pointer to the capacity obtained. |
+| [OH_ImageReceiverOptions](capi-image-nativemodule-oh-imagereceiveroptions.md)\* options | Pointer to an OH_ImageReceiverOptions object. |
+| int32_t\* capacity | Pointer to the capacity obtained. |
 
 **Returns**:
 
@@ -215,7 +215,7 @@ Sets the image cache capacity of an OH_ImageReceiverOptions object.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageReceiverOptions](capi-image-nativemodule-oh-imagereceiveroptions.md)* options | Pointer to an OH_ImageReceiverOptions object. |
+| [OH_ImageReceiverOptions](capi-image-nativemodule-oh-imagereceiveroptions.md)\* options | Pointer to an OH_ImageReceiverOptions object. |
 | int32_t capacity | Capacity. |
 
 **Returns**:
@@ -244,7 +244,7 @@ Releases an OH_ImageReceiverOptions object.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageReceiverOptions](capi-image-nativemodule-oh-imagereceiveroptions.md)* options | Pointer to an OH_ImageReceiverOptions object. |
+| [OH_ImageReceiverOptions](capi-image-nativemodule-oh-imagereceiveroptions.md)\* options | Pointer to an OH_ImageReceiverOptions object. |
 
 **Returns**:
 
@@ -277,8 +277,8 @@ Creates an OH_ImageReceiverNative object at the application layer.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageReceiverOptions](capi-image-nativemodule-oh-imagereceiveroptions.md)* options | Pointer to an OH_ImageReceiverOptions object. |
-| [OH_ImageReceiverNative](capi-image-nativemodule-oh-imagereceivernative.md)** receiver | Double pointer to the OH_ImageReceiverNative object obtained. |
+| [OH_ImageReceiverOptions](capi-image-nativemodule-oh-imagereceiveroptions.md)\* options | Pointer to an OH_ImageReceiverOptions object. |
+| [OH_ImageReceiverNative](capi-image-nativemodule-oh-imagereceivernative.md)\*\* receiver | Double pointer to the OH_ImageReceiverNative object obtained. |
 
 **Returns**:
 
@@ -306,8 +306,8 @@ Obtains the surface ID through an OH_ImageReceiverNative object.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageReceiverNative](capi-image-nativemodule-oh-imagereceivernative.md)* receiver | Pointer to an OH_ImageReceiverNative object. |
-| uint64_t* surfaceId | Pointer to the surface ID obtained. |
+| [OH_ImageReceiverNative](capi-image-nativemodule-oh-imagereceivernative.md)\* receiver | Pointer to an OH_ImageReceiverNative object. |
+| uint64_t\* surfaceId | Pointer to the surface ID obtained. |
 
 **Returns**:
 
@@ -340,8 +340,8 @@ Obtains the latest image through an OH_ImageReceiverNative object.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageReceiverNative](capi-image-nativemodule-oh-imagereceivernative.md)* receiver | Pointer to an OH_ImageReceiverNative object. |
-| [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md)** image | Double pointer to the image obtained, which is an OH_ImageNative object at the application layer. |
+| [OH_ImageReceiverNative](capi-image-nativemodule-oh-imagereceivernative.md)\* receiver | Pointer to an OH_ImageReceiverNative object. |
+| [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md)\*\* image | Double pointer to the image obtained, which is an OH_ImageNative object at the application layer. |
 
 **Returns**:
 
@@ -374,8 +374,8 @@ Obtains the next image through an OH_ImageReceiverNative object.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageReceiverNative](capi-image-nativemodule-oh-imagereceivernative.md)* receiver | Pointer to an OH_ImageReceiverNative object. |
-| [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md)** image | Double pointer to the image obtained, which is an OH_ImageNative object at the application layer. |
+| [OH_ImageReceiverNative](capi-image-nativemodule-oh-imagereceivernative.md)\* receiver | Pointer to an OH_ImageReceiverNative object. |
+| [OH_ImageNative](capi-image-nativemodule-oh-imagenative.md)\*\* image | Double pointer to the image obtained, which is an OH_ImageNative object at the application layer. |
 
 **Returns**:
 
@@ -408,7 +408,7 @@ Registers the [OH_ImageReceiver_OnCallback](capi-image-receiver-native-h.md#oh_i
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageReceiverNative](capi-image-nativemodule-oh-imagereceivernative.md)* receiver | Pointer to an OH_ImageReceiverNative object. |
+| [OH_ImageReceiverNative](capi-image-nativemodule-oh-imagereceivernative.md)\* receiver | Pointer to an OH_ImageReceiverNative object. |
 | [OH_ImageReceiver_OnCallback](capi-image-receiver-native-h.md#oh_imagereceiver_oncallback) callback | Callback to register. |
 
 **Returns**:
@@ -442,7 +442,7 @@ Unregisters the [OH_ImageReceiver_OnCallback](capi-image-receiver-native-h.md#oh
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageReceiverNative](capi-image-nativemodule-oh-imagereceivernative.md)* receiver | Pointer to an OH_ImageReceiverNative object. |
+| [OH_ImageReceiverNative](capi-image-nativemodule-oh-imagereceivernative.md)\* receiver | Pointer to an OH_ImageReceiverNative object. |
 
 **Returns**:
 
@@ -475,8 +475,8 @@ Obtains the size of an **ImageReceiver** using **OH_ImageReceiverNative**.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageReceiverNative](capi-image-nativemodule-oh-imagereceivernative.md)* receiver | Pointer to an OH_ImageReceiverNative object. |
-| Image_Size* size | Pointer to the Image_Size object obtained. |
+| [OH_ImageReceiverNative](capi-image-nativemodule-oh-imagereceivernative.md)\* receiver | Pointer to an OH_ImageReceiverNative object. |
+| Image_Size\* size | Pointer to the Image_Size object obtained. |
 
 **Returns**:
 
@@ -509,8 +509,8 @@ Obtains the capacity of an **OH_ImageReceiverNative**.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageReceiverNative](capi-image-nativemodule-oh-imagereceivernative.md)* receiver | Pointer to an OH_ImageReceiverNative object. |
-| int32_t* capacity | Pointer to the capacity obtained. |
+| [OH_ImageReceiverNative](capi-image-nativemodule-oh-imagereceivernative.md)\* receiver | Pointer to an OH_ImageReceiverNative object. |
+| int32_t\* capacity | Pointer to the capacity obtained. |
 
 **Returns**:
 
@@ -543,7 +543,7 @@ Releases an OH_ImageReceiverNative object.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageReceiverNative](capi-image-nativemodule-oh-imagereceivernative.md)* receiver | Pointer to an OH_ImageReceiverNative object. |
+| [OH_ImageReceiverNative](capi-image-nativemodule-oh-imagereceivernative.md)\* receiver | Pointer to an OH_ImageReceiverNative object. |
 
 **Returns**:
 
@@ -576,9 +576,9 @@ Registers an [OH_ImageReceiver_ImageArriveCallback](capi-image-receiver-native-h
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageReceiverNative](capi-image-nativemodule-oh-imagereceivernative.md)* receiver | Pointer to an OH_ImageReceiverNative object that processes the callback. |
+| [OH_ImageReceiverNative](capi-image-nativemodule-oh-imagereceivernative.md)\* receiver | Pointer to an OH_ImageReceiverNative object that processes the callback. |
 | [OH_ImageReceiver_ImageArriveCallback](capi-image-receiver-native-h.md#oh_imagereceiver_imagearrivecallback) callback | Callback to register. |
-| void *userData | Pointer to user data. |
+| void \*userData | Pointer to user data. |
 
 **Returns**:
 
@@ -606,7 +606,7 @@ Unregisters an [OH_ImageReceiver_ImageArriveCallback](capi-image-receiver-native
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageReceiverNative](capi-image-nativemodule-oh-imagereceivernative.md)* receiver | Pointer to an OH_ImageReceiverNative object that processes the callback. |
+| [OH_ImageReceiverNative](capi-image-nativemodule-oh-imagereceivernative.md)\* receiver | Pointer to an OH_ImageReceiverNative object that processes the callback. |
 | [OH_ImageReceiver_ImageArriveCallback](capi-image-receiver-native-h.md#oh_imagereceiver_imagearrivecallback) callback | Callback to unregister. |
 
 **Returns**:
@@ -635,8 +635,8 @@ Sets the memory name for an OH_ImageReceiverNative object.<br> Only visible ASCI
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_ImageReceiverNative](capi-image-nativemodule-oh-imagereceivernative.md)* receiver | [in] Pointer to an OH_ImageReceiverNative object. It must not be NULL. |
-| const char *name | [in] Pointer to the memory name string to set. It must not be NULL. The string must be null-terminated. |
+| [const OH_ImageReceiverNative](capi-image-nativemodule-oh-imagereceivernative.md)\* receiver | [in] Pointer to an OH_ImageReceiverNative object. It must not be NULL. |
+| const char \*name | [in] Pointer to the memory name string to set. It must not be NULL. The string must be null-terminated. |
 | uint32_t size | [in] The size of the name string in bytes, including the null terminator. The value must be greater than 0. |
 
 **Returns**:

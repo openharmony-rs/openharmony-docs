@@ -18,8 +18,8 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| [int32_t OH_Ethernet_GetMacAddress(Ethernet_MacAddrInfoList *macAddrList)](#oh_ethernet_getmacaddress) | 获取以太网网卡MAC地址列表。 |
-| [int32_t OH_Ethernet_GetNetAddress(Ethernet_NetAddrList *netAddrList)](#oh_ethernet_getnetaddress) | 获取以太网网卡IP地址列表。 |
+| [int32_t OH_Ethernet_GetMacAddress(Ethernet_MacAddrInfoList \*macAddrList)](#oh_ethernet_getmacaddress) | 获取以太网网卡MAC地址列表。 |
+| [int32_t OH_Ethernet_GetNetAddress(Ethernet_NetAddrList \*netAddrList)](#oh_ethernet_getnetaddress) | 获取以太网网卡IP地址列表。 |
 
 ## 函数说明
 
@@ -45,7 +45,7 @@ int32_t OH_Ethernet_GetMacAddress(Ethernet_MacAddrInfoList *macAddrList)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [Ethernet_MacAddrInfoList](capi-netethernet-ethernet-macaddrinfolist.md) *macAddrList | 以太网网卡MAC地址列表。 |
+| [Ethernet_MacAddrInfoList](capi-netethernet-ethernet-macaddrinfolist.md) \*macAddrList | 以太网网卡MAC地址列表。 |
 
 **返回值：**
 
@@ -75,7 +75,7 @@ int32_t OH_Ethernet_GetNetAddress(Ethernet_NetAddrList *netAddrList)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [Ethernet_NetAddrList](capi-netethernet-ethernet-netaddrlist.md) *netAddrList | 以太网网卡IP地址列表。 |
+| [Ethernet_NetAddrList](capi-netethernet-ethernet-netaddrlist.md) \*netAddrList | 以太网网卡IP地址列表。 |
 
 **返回值：**
 

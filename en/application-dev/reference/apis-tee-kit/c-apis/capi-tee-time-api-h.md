@@ -18,11 +18,11 @@ Provides APIs for managing the Trusted Execution Environment (TEE) time.<br> You
 
 | Name | Description |
 | -- | -- |
-| [void TEE_GetSystemTime(TEE_Time *time)](#tee_getsystemtime) | Obtains the current TEE system time. |
+| [void TEE_GetSystemTime(TEE_Time \*time)](#tee_getsystemtime) | Obtains the current TEE system time. |
 | [TEE_Result TEE_Wait(uint32_t timeout)](#tee_wait) | Waits for the specified period of time, in milliseconds. |
-| [TEE_Result TEE_GetTAPersistentTime(TEE_Time *time)](#tee_gettapersistenttime) | Obtains the persistent time of this trusted application (TA). |
-| [TEE_Result TEE_SetTAPersistentTime(TEE_Time *time)](#tee_settapersistenttime) | Sets the persistent time for this TA. |
-| [void TEE_GetREETime(TEE_Time *time)](#tee_getreetime) | Obtains the current Rich Execution Environment (REE) system time. |
+| [TEE_Result TEE_GetTAPersistentTime(TEE_Time \*time)](#tee_gettapersistenttime) | Obtains the persistent time of this trusted application (TA). |
+| [TEE_Result TEE_SetTAPersistentTime(TEE_Time \*time)](#tee_settapersistenttime) | Sets the persistent time for this TA. |
+| [void TEE_GetREETime(TEE_Time \*time)](#tee_getreetime) | Obtains the current Rich Execution Environment (REE) system time. |
 
 ## Function description
 
@@ -46,7 +46,7 @@ Obtains the current TEE system time.
 
 | Parameter | Description |
 | -- | -- |
-| [TEE_Time](capi-teetrusted-tee-time.md) *time | Indicates the pointer to the current system time obtained. |
+| [TEE_Time](capi-teetrusted-tee-time.md) \*time | Indicates the pointer to the current system time obtained. |
 
 ### TEE_Wait()
 
@@ -96,7 +96,7 @@ Obtains the persistent time of this trusted application (TA).
 
 | Parameter | Description |
 | -- | -- |
-| [TEE_Time](capi-teetrusted-tee-time.md) *time | Indicates the pointer to the persistent time of the TA. |
+| [TEE_Time](capi-teetrusted-tee-time.md) \*time | Indicates the pointer to the persistent time of the TA. |
 
 **Returns**:
 
@@ -124,7 +124,7 @@ Sets the persistent time for this TA.
 
 | Parameter | Description |
 | -- | -- |
-| [TEE_Time](capi-teetrusted-tee-time.md) *time | Indicates the pointer to the persistent time of the TA. |
+| [TEE_Time](capi-teetrusted-tee-time.md) \*time | Indicates the pointer to the persistent time of the TA. |
 
 **Returns**:
 
@@ -152,6 +152,6 @@ Obtains the current Rich Execution Environment (REE) system time.
 
 | Parameter | Description |
 | -- | -- |
-| [TEE_Time](capi-teetrusted-tee-time.md) *time | Indicates the pointer to the REE system time obtained. |
+| [TEE_Time](capi-teetrusted-tee-time.md) \*time | Indicates the pointer to the REE system time obtained. |
 
 

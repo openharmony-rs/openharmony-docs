@@ -62,10 +62,10 @@ Defines the data structures for the C APIs of the HTTP request module.
 
 | Name | typedef keyword | Description |
 | -- | -- | -- |
-| [typedef void (\*Http_ResponseCallback)(struct Http_Response *response, uint32_t errCode)](#http_responsecallback) | Http_ResponseCallback | Callback invoked when an HTTP response is received. |
-| [typedef void (\*Http_OnDataReceiveCallback)(const char *data, size_t length)](#http_ondatareceivecallback) | Http_OnDataReceiveCallback | Callback invoked when data is received. |
+| [typedef void (\*Http_ResponseCallback)(struct Http_Response \*response, uint32_t errCode)](#http_responsecallback) | Http_ResponseCallback | Callback invoked when an HTTP response is received. |
+| [typedef void (\*Http_OnDataReceiveCallback)(const char \*data, size_t length)](#http_ondatareceivecallback) | Http_OnDataReceiveCallback | Callback invoked when data is received. |
 | [typedef void (\*Http_OnProgressCallback)(uint64_t totalSize, uint64_t transferredSize)](#http_onprogresscallback) | Http_OnProgressCallback | Callback invoked during request/response data transmission. |
-| [typedef void (\*Http_OnHeaderReceiveCallback)(Http_Headers *headers)](#http_onheaderreceivecallback) | Http_OnHeaderReceiveCallback | Callback invoked when an HTTP response header is received. |
+| [typedef void (\*Http_OnHeaderReceiveCallback)(Http_Headers \*headers)](#http_onheaderreceivecallback) | Http_OnHeaderReceiveCallback | Callback invoked when an HTTP response header is received. |
 | [typedef void (\*Http_OnVoidCallback)(void)](#http_onvoidcallback) | Http_OnVoidCallback | Callback invoked when a DataEnd or Cancel event is received. |
 
 ## Enum type description
@@ -291,7 +291,7 @@ Callback invoked when an HTTP response is received.
 
 | Parameter | Description |
 | -- | -- |
-| [struct Http_Response](capi-netstack-http-response.md) *response | Pointer to the HTTP response. For details, see [Http_Response](capi-netstack-http-response.md). |
+| [struct Http_Response](capi-netstack-http-response.md) \*response | Pointer to the HTTP response. For details, see [Http_Response](capi-netstack-http-response.md). |
 | uint32_t errCode | Response code. |
 
 ### Http_OnDataReceiveCallback()
@@ -314,7 +314,7 @@ Callback invoked when data is received.
 
 | Parameter | Description |
 | -- | -- |
-| const char *data | Response body. |
+| const char \*data | Response body. |
 | size_t length | Length of the response body. |
 
 ### Http_OnProgressCallback()
@@ -360,7 +360,7 @@ Callback invoked when an HTTP response header is received.
 
 | Parameter | Description |
 | -- | -- |
-| [Http_Headers](capi-netstack-http-headers.md) *headers | Pointer to the received request header. For details, see [Http_Headers](capi-netstack-http-headers.md). |
+| [Http_Headers](capi-netstack-http-headers.md) \*headers | Pointer to the received request header. For details, see [Http_Headers](capi-netstack-http-headers.md). |
 
 ### Http_OnVoidCallback()
 

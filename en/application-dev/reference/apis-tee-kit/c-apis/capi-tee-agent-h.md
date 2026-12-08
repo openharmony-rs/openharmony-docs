@@ -21,7 +21,7 @@ Provides the API about TA agent.
 | [TEE_Result tee_agent_lock(uint32_t agent_id)](#tee_agent_lock) | The TA sends a message to the gtask to lock the agent. |
 | [TEE_Result tee_agent_unlock(uint32_t agent_id)](#tee_agent_unlock) | Unlock the agent. |
 | [TEE_Result tee_send_agent_cmd(uint32_t agent_id)](#tee_send_agent_cmd) | Send agent cmd to gtask. |
-| [TEE_Result tee_get_agent_buffer(uint32_t agent_id, void **buffer, uint32_t *length)](#tee_get_agent_buffer) | Receive messgage in get agent buffer. |
+| [TEE_Result tee_get_agent_buffer(uint32_t agent_id, void \*\*buffer, uint32_t \*length)](#tee_get_agent_buffer) | Receive messgage in get agent buffer. |
 
 ## Function description
 
@@ -130,8 +130,8 @@ Receive messgage in get agent buffer.
 | Parameter | Description |
 | -- | -- |
 | uint32_t agent_id | The agent ID. |
-| void **buffer | The agent buffer. |
-| uint32_t *length | The length of the agent buffer. |
+| void \*\*buffer | The agent buffer. |
+| uint32_t \*length | The length of the agent buffer. |
 
 **Returns**:
 

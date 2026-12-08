@@ -25,26 +25,26 @@
 
 | 名称 | typedef关键字 | 描述 |
 | -- | -- | -- |
-| [typedef void (\*OH_MetadataOutput_OnMetadataObjectAvailable)(Camera_MetadataOutput* metadataOutput, Camera_MetadataObject* metadataObject, uint32_t size)](#oh_metadataoutput_onmetadataobjectavailable) | OH_MetadataOutput_OnMetadataObjectAvailable | 在[MetadataOutput_Callbacks](capi-oh-camera-metadataoutput-callbacks.md)中被调用的元数据输出元数据对象可用回调。 |
-| [typedef void (\*OH_MetadataOutput_OnMetadataObjectExtAvailable)(void* context, OH_Camera_MetadataObjectExt** metadataObjectExt, uint32_t size)](#oh_metadataoutput_onmetadataobjectextavailable) | OH_MetadataOutput_OnMetadataObjectExtAvailable | 用于监听元数据对象上报事件的回调。使用[OH_MetadataOutput_RegisterMetadataObjectExtAvailableCallback](capi-metadata-output-h.md#oh_metadataoutput_registermetadataobjectextavailablecallback)进行注册。 |
-| [typedef void (\*OH_MetadataOutput_OnError)(Camera_MetadataOutput* metadataOutput, Camera_ErrorCode errorCode)](#oh_metadataoutput_onerror) | OH_MetadataOutput_OnError | 在[MetadataOutput_Callbacks](capi-oh-camera-metadataoutput-callbacks.md)中被调用的元数据输出错误回调。 |
-| [typedef void (\*OH_MetadataOutput_OnErrorExt)(void* context, Camera_ErrorCode errorCode)](#oh_metadataoutput_onerrorext) | OH_MetadataOutput_OnErrorExt | 在元数据输出期间，用于监听错误事件的回调。 |
-| [Camera_ErrorCode OH_MetadataOutput_RegisterCallback(Camera_MetadataOutput* metadataOutput, MetadataOutput_Callbacks* callback)](#oh_metadataoutput_registercallback) | - | 注册元数据输出更改事件回调。 |
-| [Camera_ErrorCode OH_MetadataOutput_UnregisterCallback(Camera_MetadataOutput* metadataOutput, MetadataOutput_Callbacks* callback)](#oh_metadataoutput_unregistercallback) | - | 注销元数据输出更改事件回调。 |
-| [Camera_ErrorCode OH_MetadataOutput_RegisterMetadataObjectExtAvailableCallback(Camera_MetadataOutput* metadataOutput, void* context, OH_MetadataOutput_OnMetadataObjectExtAvailable callback)](#oh_metadataoutput_registermetadataobjectextavailablecallback) | - | 注册监听元数据对象上报事件的回调。该回调可通过[OH_MetadataOutput_UnregisterMetadataObjectExtAvailableCallback](capi-metadata-output-h.md#oh_metadataoutput_unregistermetadataobjectextavailablecallback)注销。 |
-| [Camera_ErrorCode OH_MetadataOutput_UnregisterMetadataObjectExtAvailableCallback(Camera_MetadataOutput* metadataOutput, void* context, OH_MetadataOutput_OnMetadataObjectExtAvailable callback)](#oh_metadataoutput_unregistermetadataobjectextavailablecallback) | - | 注销监听元数据对象上报事件的回调。 |
-| [Camera_ErrorCode OH_MetadataOutput_RegisterErrorExtCallback(Camera_MetadataOutput* metadataOutput, void* context, OH_MetadataOutput_OnErrorExt callback)](#oh_metadataoutput_registererrorextcallback) | - | 注册监听错误事件的回调。该回调可通过[OH_MetadataOutput_UnregisterErrorExtCallback](capi-metadata-output-h.md#oh_metadataoutput_unregistererrorextcallback)注销。 |
-| [Camera_ErrorCode OH_MetadataOutput_UnregisterErrorExtCallback(Camera_MetadataOutput* metadataOutput, void* context, OH_MetadataOutput_OnErrorExt callback)](#oh_metadataoutput_unregistererrorextcallback) | - | 注销监听错误事件的回调。 |
-| [Camera_ErrorCode OH_MetadataOutput_Start(Camera_MetadataOutput* metadataOutput)](#oh_metadataoutput_start) | - | 启动元数据输出。 |
-| [Camera_ErrorCode OH_MetadataOutput_Stop(Camera_MetadataOutput* metadataOutput)](#oh_metadataoutput_stop) | - | 停止元数据输出。 |
-| [Camera_ErrorCode OH_MetadataOutput_Release(Camera_MetadataOutput* metadataOutput)](#oh_metadataoutput_release) | - | 释放元数据输出实例。 |
-| [Camera_ErrorCode OH_MetadataOutput_AddMetadataObjectTypes (Camera_MetadataOutput* metadataOutput, Camera_MetadataObjectType* types, uint32_t size)](#) | - | 添加元数据对象类型。 |
-| [Camera_ErrorCode OH_MetadataOutput_RemoveMetadataObjectTypes (Camera_MetadataOutput* metadataOutput, Camera_MetadataObjectType* types, uint32_t size)](#) | - | 移除元数据对象类型。 |
-| [bool OH_MetadataOutput_IsLockMetadataObjectTrackingSupported(const Camera_MetadataOutput* metadataOutput)](#oh_metadataoutput_islockmetadataobjecttrackingsupported) | - | 检查设备是否支持锁定元数据对象（如猫脸、狗脸）追踪功能。 |
-| [Camera_ErrorCode OH_MetadataOutput_LockMetadataObjectTracking(Camera_MetadataOutput* metadataOutput, Camera_Point* pointOfInterest)](#oh_metadataoutput_lockmetadataobjecttracking) | - | 锁定对特定元数据对象（如猫脸、狗脸）的追踪。 <br>该功能以pointOfInterest所指向的点所在的对象为追踪对象，如果该点不存在追踪对象，则功能不生效。 <br>被锁定追踪的对象离开取景范围超过三秒或调用解锁追踪后，锁定追踪自动取消。 |
-| [Camera_ErrorCode OH_MetadataOutput_UnlockMetadataObjectTracking(Camera_MetadataOutput* metadataOutput)](#oh_metadataoutput_unlockmetadataobjecttracking) | - | 解锁元数据对象（如猫脸、狗脸）的追踪。 |
-| [Camera_ErrorCode OH_MetadataOutput_SetInFrameMetadataForEncoderEnabled(Camera_MetadataOutput* metadataOutput, bool enable)](#oh_metadataoutput_setinframemetadataforencoderenabled) | - | 启用或关闭编码器传递帧内元数据。 |
-| [bool OH_MetadataOutput_IsInFrameMetadataForEncoderSupported(const Camera_MetadataOutput* metadataOutput)](#oh_metadataoutput_isinframemetadataforencodersupported) | - | 查询相机设备是否支持编码器帧内元数据。 |
+| [typedef void (\*OH_MetadataOutput_OnMetadataObjectAvailable)(Camera_MetadataOutput\* metadataOutput, Camera_MetadataObject\* metadataObject, uint32_t size)](#oh_metadataoutput_onmetadataobjectavailable) | OH_MetadataOutput_OnMetadataObjectAvailable | 在[MetadataOutput_Callbacks](capi-oh-camera-metadataoutput-callbacks.md)中被调用的元数据输出元数据对象可用回调。 |
+| [typedef void (\*OH_MetadataOutput_OnMetadataObjectExtAvailable)(void\* context, OH_Camera_MetadataObjectExt\*\* metadataObjectExt, uint32_t size)](#oh_metadataoutput_onmetadataobjectextavailable) | OH_MetadataOutput_OnMetadataObjectExtAvailable | 用于监听元数据对象上报事件的回调。使用[OH_MetadataOutput_RegisterMetadataObjectExtAvailableCallback](capi-metadata-output-h.md#oh_metadataoutput_registermetadataobjectextavailablecallback)进行注册。 |
+| [typedef void (\*OH_MetadataOutput_OnError)(Camera_MetadataOutput\* metadataOutput, Camera_ErrorCode errorCode)](#oh_metadataoutput_onerror) | OH_MetadataOutput_OnError | 在[MetadataOutput_Callbacks](capi-oh-camera-metadataoutput-callbacks.md)中被调用的元数据输出错误回调。 |
+| [typedef void (\*OH_MetadataOutput_OnErrorExt)(void\* context, Camera_ErrorCode errorCode)](#oh_metadataoutput_onerrorext) | OH_MetadataOutput_OnErrorExt | 在元数据输出期间，用于监听错误事件的回调。 |
+| [Camera_ErrorCode OH_MetadataOutput_RegisterCallback(Camera_MetadataOutput\* metadataOutput, MetadataOutput_Callbacks\* callback)](#oh_metadataoutput_registercallback) | - | 注册元数据输出更改事件回调。 |
+| [Camera_ErrorCode OH_MetadataOutput_UnregisterCallback(Camera_MetadataOutput\* metadataOutput, MetadataOutput_Callbacks\* callback)](#oh_metadataoutput_unregistercallback) | - | 注销元数据输出更改事件回调。 |
+| [Camera_ErrorCode OH_MetadataOutput_RegisterMetadataObjectExtAvailableCallback(Camera_MetadataOutput\* metadataOutput, void\* context, OH_MetadataOutput_OnMetadataObjectExtAvailable callback)](#oh_metadataoutput_registermetadataobjectextavailablecallback) | - | 注册监听元数据对象上报事件的回调。该回调可通过[OH_MetadataOutput_UnregisterMetadataObjectExtAvailableCallback](capi-metadata-output-h.md#oh_metadataoutput_unregistermetadataobjectextavailablecallback)注销。 |
+| [Camera_ErrorCode OH_MetadataOutput_UnregisterMetadataObjectExtAvailableCallback(Camera_MetadataOutput\* metadataOutput, void\* context, OH_MetadataOutput_OnMetadataObjectExtAvailable callback)](#oh_metadataoutput_unregistermetadataobjectextavailablecallback) | - | 注销监听元数据对象上报事件的回调。 |
+| [Camera_ErrorCode OH_MetadataOutput_RegisterErrorExtCallback(Camera_MetadataOutput\* metadataOutput, void\* context, OH_MetadataOutput_OnErrorExt callback)](#oh_metadataoutput_registererrorextcallback) | - | 注册监听错误事件的回调。该回调可通过[OH_MetadataOutput_UnregisterErrorExtCallback](capi-metadata-output-h.md#oh_metadataoutput_unregistererrorextcallback)注销。 |
+| [Camera_ErrorCode OH_MetadataOutput_UnregisterErrorExtCallback(Camera_MetadataOutput\* metadataOutput, void\* context, OH_MetadataOutput_OnErrorExt callback)](#oh_metadataoutput_unregistererrorextcallback) | - | 注销监听错误事件的回调。 |
+| [Camera_ErrorCode OH_MetadataOutput_Start(Camera_MetadataOutput\* metadataOutput)](#oh_metadataoutput_start) | - | 启动元数据输出。 |
+| [Camera_ErrorCode OH_MetadataOutput_Stop(Camera_MetadataOutput\* metadataOutput)](#oh_metadataoutput_stop) | - | 停止元数据输出。 |
+| [Camera_ErrorCode OH_MetadataOutput_Release(Camera_MetadataOutput\* metadataOutput)](#oh_metadataoutput_release) | - | 释放元数据输出实例。 |
+| Camera_ErrorCode OH_MetadataOutput_AddMetadataObjectTypes (Camera_MetadataOutput\* metadataOutput, Camera_MetadataObjectType\* types, uint32_t size) | - | 添加元数据对象类型。 |
+| Camera_ErrorCode OH_MetadataOutput_RemoveMetadataObjectTypes (Camera_MetadataOutput\* metadataOutput, Camera_MetadataObjectType\* types, uint32_t size) | - | 移除元数据对象类型。 |
+| [bool OH_MetadataOutput_IsLockMetadataObjectTrackingSupported(const Camera_MetadataOutput\* metadataOutput)](#oh_metadataoutput_islockmetadataobjecttrackingsupported) | - | 检查设备是否支持锁定元数据对象（如猫脸、狗脸）追踪功能。 |
+| [Camera_ErrorCode OH_MetadataOutput_LockMetadataObjectTracking(Camera_MetadataOutput\* metadataOutput, Camera_Point\* pointOfInterest)](#oh_metadataoutput_lockmetadataobjecttracking) | - | 锁定对特定元数据对象（如猫脸、狗脸）的追踪。 <br>该功能以pointOfInterest所指向的点所在的对象为追踪对象，如果该点不存在追踪对象，则功能不生效。 <br>被锁定追踪的对象离开取景范围超过三秒或调用解锁追踪后，锁定追踪自动取消。 |
+| [Camera_ErrorCode OH_MetadataOutput_UnlockMetadataObjectTracking(Camera_MetadataOutput\* metadataOutput)](#oh_metadataoutput_unlockmetadataobjecttracking) | - | 解锁元数据对象（如猫脸、狗脸）的追踪。 |
+| [Camera_ErrorCode OH_MetadataOutput_SetInFrameMetadataForEncoderEnabled(Camera_MetadataOutput\* metadataOutput, bool enable)](#oh_metadataoutput_setinframemetadataforencoderenabled) | - | 启用或关闭编码器传递帧内元数据。 |
+| [bool OH_MetadataOutput_IsInFrameMetadataForEncoderSupported(const Camera_MetadataOutput\* metadataOutput)](#oh_metadataoutput_isinframemetadataforencodersupported) | - | 查询相机设备是否支持编码器帧内元数据。 |
 
 ## 函数说明
 
@@ -68,8 +68,8 @@ typedef void (*OH_MetadataOutput_OnMetadataObjectAvailable)(Camera_MetadataOutpu
 
 | 参数项 | 描述 |
 | -- | -- |
-| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)* metadataOutput | 传递回调的元数据输出实例。 |
-| [Camera_MetadataObject](capi-oh-camera-camera-metadataobject.md)* metadataObject | 回调传递的元数据实例信息。 |
+| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)\* metadataOutput | 传递回调的元数据输出实例。 |
+| [Camera_MetadataObject](capi-oh-camera-camera-metadataobject.md)\* metadataObject | 回调传递的元数据实例信息。 |
 | uint32_t size | 元数据对象的大小。 |
 
 ### OH_MetadataOutput_OnMetadataObjectExtAvailable()
@@ -92,8 +92,8 @@ typedef void (*OH_MetadataOutput_OnMetadataObjectExtAvailable)(void* context, OH
 
 | 参数项 | 描述 |
 | -- | -- |
-| void* context | 用户提供的上下文指针。 |
-| [OH_Camera_MetadataObjectExt](capi-oh-camera-oh-camera-metadataobjectext.md)** metadataObjectExt | 指向元数据对象的二级指针。 |
+| void\* context | 用户提供的上下文指针。 |
+| [OH_Camera_MetadataObjectExt](capi-oh-camera-oh-camera-metadataobjectext.md)\*\* metadataObjectExt | 指向元数据对象的二级指针。 |
 | uint32_t size | 元数据对象的数量。 |
 
 ### OH_MetadataOutput_OnError()
@@ -116,7 +116,7 @@ typedef void (*OH_MetadataOutput_OnError)(Camera_MetadataOutput* metadataOutput,
 
 | 参数项 | 描述 |
 | -- | -- |
-| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)* metadataOutput | 传递回调的元数据输出实例。 |
+| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)\* metadataOutput | 传递回调的元数据输出实例。 |
 | [Camera_ErrorCode](capi-camera-h.md#camera_errorcode) errorCode | 元数据输出的错误码。 |
 
 **参考：**
@@ -144,7 +144,7 @@ typedef void (*OH_MetadataOutput_OnErrorExt)(void* context, Camera_ErrorCode err
 
 | 参数项 | 描述 |
 | -- | -- |
-| void* context | 用户提供的上下文指针。 |
+| void\* context | 用户提供的上下文指针。 |
 | [Camera_ErrorCode](capi-camera-h.md#camera_errorcode) errorCode | 元数据输出期间报告的错误码。 |
 
 **参考：**
@@ -172,8 +172,8 @@ Camera_ErrorCode OH_MetadataOutput_RegisterCallback(Camera_MetadataOutput* metad
 
 | 参数项 | 描述 |
 | -- | -- |
-| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)* metadataOutput | 元数据输出实例。 |
-| [MetadataOutput_Callbacks](capi-oh-camera-metadataoutput-callbacks.md)* callback | 要注册的元数据输出回调。 |
+| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)\* metadataOutput | 元数据输出实例。 |
+| [MetadataOutput_Callbacks](capi-oh-camera-metadataoutput-callbacks.md)\* callback | 要注册的元数据输出回调。 |
 
 **返回值：**
 
@@ -201,8 +201,8 @@ Camera_ErrorCode OH_MetadataOutput_UnregisterCallback(Camera_MetadataOutput* met
 
 | 参数项 | 描述 |
 | -- | -- |
-| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)* metadataOutput | 元数据输出实例。 |
-| [MetadataOutput_Callbacks](capi-oh-camera-metadataoutput-callbacks.md)* callback | 要注销的元数据输出回调。 |
+| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)\* metadataOutput | 元数据输出实例。 |
+| [MetadataOutput_Callbacks](capi-oh-camera-metadataoutput-callbacks.md)\* callback | 要注销的元数据输出回调。 |
 
 **返回值：**
 
@@ -230,8 +230,8 @@ Camera_ErrorCode OH_MetadataOutput_RegisterMetadataObjectExtAvailableCallback(Ca
 
 | 参数项 | 描述 |
 | -- | -- |
-| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)* metadataOutput | 元数据输出实例的指针。 |
-| void* context | 用户提供的上下文指针。 |
+| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)\* metadataOutput | 元数据输出实例的指针。 |
+| void\* context | 用户提供的上下文指针。 |
 | [OH_MetadataOutput_OnMetadataObjectExtAvailable](capi-metadata-output-h.md#oh_metadataoutput_onmetadataobjectextavailable) callback | 监听元数据对象上报事件的回调的指针。 |
 
 **返回值：**
@@ -260,8 +260,8 @@ Camera_ErrorCode OH_MetadataOutput_UnregisterMetadataObjectExtAvailableCallback(
 
 | 参数项 | 描述 |
 | -- | -- |
-| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)* metadataOutput | 元数据输出实例的指针。 |
-| void* context | 用户提供的上下文指针。 |
+| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)\* metadataOutput | 元数据输出实例的指针。 |
+| void\* context | 用户提供的上下文指针。 |
 | [OH_MetadataOutput_OnMetadataObjectExtAvailable](capi-metadata-output-h.md#oh_metadataoutput_onmetadataobjectextavailable) callback | 监听元数据对象上报事件的回调的指针。 |
 
 **返回值：**
@@ -290,8 +290,8 @@ Camera_ErrorCode OH_MetadataOutput_RegisterErrorExtCallback(Camera_MetadataOutpu
 
 | 参数项 | 描述 |
 | -- | -- |
-| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)* metadataOutput | 元数据输出实例的指针。 |
-| void* context | 用户提供的上下文指针。 |
+| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)\* metadataOutput | 元数据输出实例的指针。 |
+| void\* context | 用户提供的上下文指针。 |
 | [OH_MetadataOutput_OnErrorExt](capi-metadata-output-h.md#oh_metadataoutput_onerrorext) callback | 监听错误事件的回调的指针。 |
 
 **返回值：**
@@ -320,8 +320,8 @@ Camera_ErrorCode OH_MetadataOutput_UnregisterErrorExtCallback(Camera_MetadataOut
 
 | 参数项 | 描述 |
 | -- | -- |
-| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)* metadataOutput | 元数据输出实例的指针。 |
-| void* context | 用户提供的上下文指针。 |
+| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)\* metadataOutput | 元数据输出实例的指针。 |
+| void\* context | 用户提供的上下文指针。 |
 | [OH_MetadataOutput_OnErrorExt](capi-metadata-output-h.md#oh_metadataoutput_onerrorext) callback | 监听错误事件的回调的指针。 |
 
 **返回值：**
@@ -350,7 +350,7 @@ Camera_ErrorCode OH_MetadataOutput_Start(Camera_MetadataOutput* metadataOutput)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)* metadataOutput | 要启动的元数据输出实例。 |
+| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)\* metadataOutput | 要启动的元数据输出实例。 |
 
 **返回值：**
 
@@ -378,7 +378,7 @@ Camera_ErrorCode OH_MetadataOutput_Stop(Camera_MetadataOutput* metadataOutput)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)* metadataOutput | 要停止的元数据输出实例。 |
+| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)\* metadataOutput | 要停止的元数据输出实例。 |
 
 **返回值：**
 
@@ -406,7 +406,7 @@ Camera_ErrorCode OH_MetadataOutput_Release(Camera_MetadataOutput* metadataOutput
 
 | 参数项 | 描述 |
 | -- | -- |
-| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)* metadataOutput | 要释放的元数据输出实例。 |
+| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)\* metadataOutput | 要释放的元数据输出实例。 |
 
 **返回值：**
 
@@ -434,8 +434,8 @@ Camera_ErrorCode OH_MetadataOutput_AddMetadataObjectTypes (Camera_MetadataOutput
 
 | 参数项 | 描述 |
 | -- | -- |
-| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)* metadataOutput | 元数据输出实例。 |
-| [Camera_MetadataObjectType](capi-camera-h.md#camera_metadataobjecttype)* types | 用于添加到Camera_MetadataOutput实例的元数据对象类型数组。 |
+| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)\* metadataOutput | 元数据输出实例。 |
+| [Camera_MetadataObjectType](capi-camera-h.md#camera_metadataobjecttype)\* types | 用于添加到Camera_MetadataOutput实例的元数据对象类型数组。 |
 | uint32_t size | 元数据对象类型数组长度。 |
 
 **返回值：**
@@ -464,8 +464,8 @@ Camera_ErrorCode OH_MetadataOutput_RemoveMetadataObjectTypes (Camera_MetadataOut
 
 | 参数项 | 描述 |
 | -- | -- |
-| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)* metadataOutput | 元数据输出实例。 |
-| [Camera_MetadataObjectType](capi-camera-h.md#camera_metadataobjecttype)* types | 从Camera_MetadataOutput实例移除的元数据对象类型数组。 |
+| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)\* metadataOutput | 元数据输出实例。 |
+| [Camera_MetadataObjectType](capi-camera-h.md#camera_metadataobjecttype)\* types | 从Camera_MetadataOutput实例移除的元数据对象类型数组。 |
 | uint32_t size | 元数据对象类型数组长度。 |
 
 **返回值：**
@@ -494,7 +494,7 @@ bool OH_MetadataOutput_IsLockMetadataObjectTrackingSupported(const Camera_Metada
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)* metadataOutput | MetadataOutput实例的指针。 |
+| [const Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)\* metadataOutput | MetadataOutput实例的指针。 |
 
 **返回值：**
 
@@ -522,8 +522,8 @@ Camera_ErrorCode OH_MetadataOutput_LockMetadataObjectTracking(Camera_MetadataOut
 
 | 参数项 | 描述 |
 | -- | -- |
-| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)* metadataOutput | 元数据输出实例的指针。 |
-| [Camera_Point](capi-oh-camera-camera-point.md)* pointOfInterest | 期望追踪对应位置对象的点的指针。 |
+| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)\* metadataOutput | 元数据输出实例的指针。 |
+| [Camera_Point](capi-oh-camera-camera-point.md)\* pointOfInterest | 期望追踪对应位置对象的点的指针。 |
 
 **返回值：**
 
@@ -551,7 +551,7 @@ Camera_ErrorCode OH_MetadataOutput_UnlockMetadataObjectTracking(Camera_MetadataO
 
 | 参数项 | 描述 |
 | -- | -- |
-| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)* metadataOutput | 元数据输出实例的指针。 |
+| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)\* metadataOutput | 元数据输出实例的指针。 |
 
 **返回值：**
 
@@ -579,7 +579,7 @@ Camera_ErrorCode OH_MetadataOutput_SetInFrameMetadataForEncoderEnabled(Camera_Me
 
 | 参数项 | 描述 |
 | -- | -- |
-| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)* metadataOutput | [入参] 元数据输出实例的指针。 |
+| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)\* metadataOutput | [入参] 元数据输出实例的指针。 |
 | bool enable | [入参] 是否启用编码器传递帧内元数据。 **true**表示启用，**false**表示禁用。 |
 
 **返回值：**
@@ -608,7 +608,7 @@ bool OH_MetadataOutput_IsInFrameMetadataForEncoderSupported(const Camera_Metadat
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)* metadataOutput | [入参] 元数据输出实例的指针。 |
+| [const Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)\* metadataOutput | [入参] 元数据输出实例的指针。 |
 
 **返回值：**
 

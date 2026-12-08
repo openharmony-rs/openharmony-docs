@@ -32,8 +32,8 @@ Declares the APIs that can lock, access, and unlock a pixel map. Need link <b>li
 
 | Name | Description |
 | -- | -- |
-| [int32_t OH_GetImageInfo(napi_env env, napi_value value, OhosPixelMapInfo *info)](#oh_getimageinfo) | Obtains the information about a <b>PixelMap</b> object and stores the information to the [OhosPixelMapInfo](capi-image-ohospixelmapinfo.md) struct.(Deprecated) |
-| [int32_t OH_AccessPixels(napi_env env, napi_value value, void** addrPtr)](#oh_accesspixels) | Obtains the memory address of a <b>PixelMap</b> object and locks the memory.<br> After the function is executed successfully, <b>*addrPtr</b> is the memory address to be accessed. After the access operation is complete, you must use [OH_UnAccessPixels](capi-image-pixel-map-napi-h.md#oh_unaccesspixels) to unlock the memory. Otherwise, the resources in the memory cannot be released. After the memory is unlocked, its address cannot be accessed or operated.(Deprecated) |
+| [int32_t OH_GetImageInfo(napi_env env, napi_value value, OhosPixelMapInfo \*info)](#oh_getimageinfo) | Obtains the information about a <b>PixelMap</b> object and stores the information to the [OhosPixelMapInfo](capi-image-ohospixelmapinfo.md) struct.(Deprecated) |
+| [int32_t OH_AccessPixels(napi_env env, napi_value value, void\*\* addrPtr)](#oh_accesspixels) | Obtains the memory address of a <b>PixelMap</b> object and locks the memory.<br> After the function is executed successfully, <b>*addrPtr</b> is the memory address to be accessed. After the access operation is complete, you must use [OH_UnAccessPixels](capi-image-pixel-map-napi-h.md#oh_unaccesspixels) to unlock the memory. Otherwise, the resources in the memory cannot be released. After the memory is unlocked, its address cannot be accessed or operated.(Deprecated) |
 | [int32_t OH_UnAccessPixels(napi_env env, napi_value value)](#oh_unaccesspixels) | Unlocks the memory of a <b>PixelMap</b> object. This function is used with [OH_AccessPixels](capi-image-pixel-map-napi-h.md#oh_accesspixels) in pairs.(Deprecated) |
 
 ## Enum type description
@@ -133,7 +133,7 @@ Obtains the information about a <b>PixelMap</b> object and stores the informatio
 | -- | -- |
 | napi_env env | Indicates the NAPI environment pointer. |
 | napi_value value | Indicates the <b>PixelMap</b> object at the application layer. |
-| [OhosPixelMapInfo](capi-image-ohospixelmapinfo.md) *info | Indicates the pointer to the object that stores the information obtained. For details, see [OhosPixelMapInfo](capi-image-ohospixelmapinfo.md). |
+| [OhosPixelMapInfo](capi-image-ohospixelmapinfo.md) \*info | Indicates the pointer to the object that stores the information obtained. For details, see [OhosPixelMapInfo](capi-image-ohospixelmapinfo.md). |
 
 **Returns**:
 
@@ -170,7 +170,7 @@ Obtains the memory address of a <b>PixelMap</b> object and locks the memory.<br>
 | -- | -- |
 | napi_env env | Indicates the NAPI environment pointer. |
 | napi_value value | Indicates the <b>PixelMap</b> object at the application layer. |
-| void** addrPtr | Indicates the double pointer to the memory address. |
+| void\*\* addrPtr | Indicates the double pointer to the memory address. |
 
 **Returns**:
 

@@ -18,9 +18,9 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| [int32_t OH_Http_AddReadOnlyInterceptor(struct OH_Http_Interceptor *interceptor)](#oh_http_addreadonlyinterceptor) | 添加一个HTTP全局只读拦截器。 |
-| [int32_t OH_Http_AddWritableInterceptor(struct OH_Http_Interceptor *interceptor)](#oh_http_addwritableinterceptor) | 添加一个HTTP全局可修改拦截器。 |
-| [int32_t OH_Http_RemoveInterceptor(struct OH_Http_Interceptor *interceptor)](#oh_http_removeinterceptor) | 删除指定的HTTP全局拦截器。 |
+| [int32_t OH_Http_AddReadOnlyInterceptor(struct OH_Http_Interceptor \*interceptor)](#oh_http_addreadonlyinterceptor) | 添加一个HTTP全局只读拦截器。 |
+| [int32_t OH_Http_AddWritableInterceptor(struct OH_Http_Interceptor \*interceptor)](#oh_http_addwritableinterceptor) | 添加一个HTTP全局可修改拦截器。 |
+| [int32_t OH_Http_RemoveInterceptor(struct OH_Http_Interceptor \*interceptor)](#oh_http_removeinterceptor) | 删除指定的HTTP全局拦截器。 |
 | [int32_t OH_Http_RemoveAllInterceptors(int32_t groupId)](#oh_http_removeallinterceptors) | 删除指定组ID的所有HTTP拦截器。 |
 | [int32_t OH_Http_StartAllInterceptors(int32_t groupId)](#oh_http_startallinterceptors) | 启用指定组ID的所有HTTP拦截器。 |
 | [int32_t OH_Http_StopAllInterceptors(int32_t groupId)](#oh_http_stopallinterceptors) | 停用指定组ID的所有HTTP拦截器。 |
@@ -53,7 +53,7 @@ int32_t OH_Http_AddReadOnlyInterceptor(struct OH_Http_Interceptor *interceptor)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [struct OH_Http_Interceptor](capi-netstack-oh-http-interceptor.md) *interceptor | 待添加的拦截器，指向OH_Http_Interceptor结构体的指针。 |
+| [struct OH_Http_Interceptor](capi-netstack-oh-http-interceptor.md) \*interceptor | 待添加的拦截器，指向OH_Http_Interceptor结构体的指针。 |
 
 **返回值：**
 
@@ -87,7 +87,7 @@ int32_t OH_Http_AddWritableInterceptor(struct OH_Http_Interceptor *interceptor)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [struct OH_Http_Interceptor](capi-netstack-oh-http-interceptor.md) *interceptor | 待添加的拦截器，指向OH_Http_Interceptor结构体的指针。 |
+| [struct OH_Http_Interceptor](capi-netstack-oh-http-interceptor.md) \*interceptor | 待添加的拦截器，指向OH_Http_Interceptor结构体的指针。 |
 
 **返回值：**
 
@@ -117,7 +117,7 @@ int32_t OH_Http_RemoveInterceptor(struct OH_Http_Interceptor *interceptor)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [struct OH_Http_Interceptor](capi-netstack-oh-http-interceptor.md) *interceptor | 待删除的拦截器，指向OH_Http_Interceptor结构体的指针。 |
+| [struct OH_Http_Interceptor](capi-netstack-oh-http-interceptor.md) \*interceptor | 待删除的拦截器，指向OH_Http_Interceptor结构体的指针。 |
 
 **返回值：**
 

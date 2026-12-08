@@ -18,14 +18,14 @@ The file declares the APIs of the media asset manager. You can use the functions
 
 | Name | Description |
 | -- | -- |
-| [OH_MediaAssetManager* OH_MediaAssetManager_Create(void)](#oh_mediaassetmanager_create) | Creates an **OH_MediaAssetManager** instance. |
-| [MediaLibrary_RequestId OH_MediaAssetManager_RequestImageForPath(OH_MediaAssetManager* manager, const char* uri, MediaLibrary_RequestOptions requestOptions, const char* destPath, OH_MediaLibrary_OnDataPrepared callback)](#oh_mediaassetmanager_requestimageforpath) | Requests an image in the specified directory. |
-| [MediaLibrary_RequestId OH_MediaAssetManager_RequestVideoForPath(OH_MediaAssetManager* manager, const char* uri, MediaLibrary_RequestOptions requestOptions, const char* destPath, OH_MediaLibrary_OnDataPrepared callback)](#oh_mediaassetmanager_requestvideoforpath) | Requests a video in the specified directory. |
-| [bool OH_MediaAssetManager_CancelRequest(OH_MediaAssetManager* manager, const MediaLibrary_RequestId requestId)](#oh_mediaassetmanager_cancelrequest) | Cancels a request based on the request ID. |
-| [MediaLibrary_ErrorCode OH_MediaAssetManager_RequestMovingPhoto(OH_MediaAssetManager* manager, OH_MediaAsset* mediaAsset, MediaLibrary_RequestOptions requestOptions, MediaLibrary_RequestId* requestId, OH_MediaLibrary_OnMovingPhotoDataPrepared callback)](#oh_mediaassetmanager_requestmovingphoto) | Requests a moving photo based on different policies. |
-| [MediaLibrary_ErrorCode OH_MediaAssetManager_RequestImage(OH_MediaAssetManager* manager, OH_MediaAsset* mediaAsset, MediaLibrary_RequestOptions requestOptions, MediaLibrary_RequestId* requestId, OH_MediaLibrary_OnImageDataPrepared callback)](#oh_mediaassetmanager_requestimage) | Requests an image based on different policies. |
-| [MediaLibrary_ErrorCode OH_MediaAssetManager_Release(OH_MediaAssetManager* manager)](#oh_mediaassetmanager_release) | Releases an [OH_MediaAssetManager](capi-mediaassetmanager-oh-mediaassetmanager.md) instance. |
-| [MediaLibrary_ErrorCode OH_MediaAssetManager_QuickRequestImage(OH_MediaAssetManager* manager, OH_MediaAsset* mediaAsset, MediaLibrary_RequestOptions requestOptions, MediaLibrary_RequestId* requestId, OH_MediaLibrary_OnQuickImageDataPrepared callback)](#oh_mediaassetmanager_quickrequestimage) | Requests an image based on different policies. |
+| [OH_MediaAssetManager\* OH_MediaAssetManager_Create(void)](#oh_mediaassetmanager_create) | Creates an **OH_MediaAssetManager** instance. |
+| [MediaLibrary_RequestId OH_MediaAssetManager_RequestImageForPath(OH_MediaAssetManager\* manager, const char\* uri, MediaLibrary_RequestOptions requestOptions, const char\* destPath, OH_MediaLibrary_OnDataPrepared callback)](#oh_mediaassetmanager_requestimageforpath) | Requests an image in the specified directory. |
+| [MediaLibrary_RequestId OH_MediaAssetManager_RequestVideoForPath(OH_MediaAssetManager\* manager, const char\* uri, MediaLibrary_RequestOptions requestOptions, const char\* destPath, OH_MediaLibrary_OnDataPrepared callback)](#oh_mediaassetmanager_requestvideoforpath) | Requests a video in the specified directory. |
+| [bool OH_MediaAssetManager_CancelRequest(OH_MediaAssetManager\* manager, const MediaLibrary_RequestId requestId)](#oh_mediaassetmanager_cancelrequest) | Cancels a request based on the request ID. |
+| [MediaLibrary_ErrorCode OH_MediaAssetManager_RequestMovingPhoto(OH_MediaAssetManager\* manager, OH_MediaAsset\* mediaAsset, MediaLibrary_RequestOptions requestOptions, MediaLibrary_RequestId\* requestId, OH_MediaLibrary_OnMovingPhotoDataPrepared callback)](#oh_mediaassetmanager_requestmovingphoto) | Requests a moving photo based on different policies. |
+| [MediaLibrary_ErrorCode OH_MediaAssetManager_RequestImage(OH_MediaAssetManager\* manager, OH_MediaAsset\* mediaAsset, MediaLibrary_RequestOptions requestOptions, MediaLibrary_RequestId\* requestId, OH_MediaLibrary_OnImageDataPrepared callback)](#oh_mediaassetmanager_requestimage) | Requests an image based on different policies. |
+| [MediaLibrary_ErrorCode OH_MediaAssetManager_Release(OH_MediaAssetManager\* manager)](#oh_mediaassetmanager_release) | Releases an [OH_MediaAssetManager](capi-mediaassetmanager-oh-mediaassetmanager.md) instance. |
+| [MediaLibrary_ErrorCode OH_MediaAssetManager_QuickRequestImage(OH_MediaAssetManager\* manager, OH_MediaAsset\* mediaAsset, MediaLibrary_RequestOptions requestOptions, MediaLibrary_RequestId\* requestId, OH_MediaLibrary_OnQuickImageDataPrepared callback)](#oh_mediaassetmanager_quickrequestimage) | Requests an image based on different policies. |
 
 ## Function description
 
@@ -49,7 +49,7 @@ Creates an **OH_MediaAssetManager** instance.
 
 | Type | Description |
 | -- | -- |
-| [OH_MediaAssetManager*](capi-mediaassetmanager-oh-mediaassetmanager.md) | Returns a pointer to an OH_MediaAssetManager instance. |
+| [OH_MediaAssetManager\*](capi-mediaassetmanager-oh-mediaassetmanager.md) | Returns a pointer to an OH_MediaAssetManager instance. |
 
 ### OH_MediaAssetManager_RequestImageForPath()
 
@@ -73,10 +73,10 @@ Requests an image in the specified directory.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_MediaAssetManager](capi-mediaassetmanager-oh-mediaassetmanager.md)* manager | Pointer to an **OH_MediaAssetManager** instance. |
-| const char* uri | Pointer to the URI of the requested image. |
+| [OH_MediaAssetManager](capi-mediaassetmanager-oh-mediaassetmanager.md)\* manager | Pointer to an **OH_MediaAssetManager** instance. |
+| const char\* uri | Pointer to the URI of the requested image. |
 | [MediaLibrary_RequestOptions](capi-mediaassetmanager-medialibrary-requestoptions.md) requestOptions | Options related to the media asset quality and delivery mode. |
-| const char* destPath | Pointer to the destination directory of the requested image. |
+| const char\* destPath | Pointer to the destination directory of the requested image. |
 | [OH_MediaLibrary_OnDataPrepared](capi-media-asset-base-capi-h.md#oh_medialibrary_ondataprepared) callback | Callback to be invoked when the requested image is ready. |
 
 **Returns**:
@@ -107,10 +107,10 @@ Requests a video in the specified directory.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_MediaAssetManager](capi-mediaassetmanager-oh-mediaassetmanager.md)* manager | Pointer to an **OH_MediaAssetManager** instance. |
-| const char* uri | Pointer to the URI of the requested video. |
+| [OH_MediaAssetManager](capi-mediaassetmanager-oh-mediaassetmanager.md)\* manager | Pointer to an **OH_MediaAssetManager** instance. |
+| const char\* uri | Pointer to the URI of the requested video. |
 | [MediaLibrary_RequestOptions](capi-mediaassetmanager-medialibrary-requestoptions.md) requestOptions | Options related to the media asset quality and delivery mode. |
-| const char* destPath | Pointer to the destination directory of the requested video. |
+| const char\* destPath | Pointer to the destination directory of the requested video. |
 | [OH_MediaLibrary_OnDataPrepared](capi-media-asset-base-capi-h.md#oh_medialibrary_ondataprepared) callback | Callback to be invoked when the requested video is ready. |
 
 **Returns**:
@@ -141,7 +141,7 @@ Cancels a request based on the request ID.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_MediaAssetManager](capi-mediaassetmanager-oh-mediaassetmanager.md)* manager | Pointer to an **OH_MediaAssetManager** instance. |
+| [OH_MediaAssetManager](capi-mediaassetmanager-oh-mediaassetmanager.md)\* manager | Pointer to an **OH_MediaAssetManager** instance. |
 | [const MediaLibrary_RequestId](capi-mediaassetmanager-medialibrary-requestid.md) requestId | ID of the request to cancel. |
 
 **Returns**:
@@ -172,10 +172,10 @@ Requests a moving photo based on different policies.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_MediaAssetManager](capi-mediaassetmanager-oh-mediaassetmanager.md)* manager | Pointer to an [OH_MediaAssetManager](capi-mediaassetmanager-oh-mediaassetmanager.md) instance. |
-| [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md)* mediaAsset | Pointer to the [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md) instance to be requested. |
+| [OH_MediaAssetManager](capi-mediaassetmanager-oh-mediaassetmanager.md)\* manager | Pointer to an [OH_MediaAssetManager](capi-mediaassetmanager-oh-mediaassetmanager.md) instance. |
+| [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md)\* mediaAsset | Pointer to the [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md) instance to be requested. |
 | [MediaLibrary_RequestOptions](capi-mediaassetmanager-medialibrary-requestoptions.md) requestOptions | Options related to the media asset quality and delivery mode. The options are specified by [MediaLibrary_RequestOptions](capi-mediaassetmanager-medialibrary-requestoptions.md). |
-| [MediaLibrary_RequestId](capi-mediaassetmanager-medialibrary-requestid.md)* requestId | Pointer to the request ID, which is specified by [MediaLibrary_RequestId](capi-mediaassetmanager-medialibrary-requestid.md). |
+| [MediaLibrary_RequestId](capi-mediaassetmanager-medialibrary-requestid.md)\* requestId | Pointer to the request ID, which is specified by [MediaLibrary_RequestId](capi-mediaassetmanager-medialibrary-requestid.md). |
 | [OH_MediaLibrary_OnMovingPhotoDataPrepared](capi-media-asset-base-capi-h.md#oh_medialibrary_onmovingphotodataprepared) callback | Callback to be invoked when the requested moving photo is ready. The callback is specified by [OH_MediaLibrary_OnMovingPhotoDataPrepared](capi-media-asset-base-capi-h.md#oh_medialibrary_onmovingphotodataprepared). |
 
 **Returns**:
@@ -206,10 +206,10 @@ Requests an image based on different policies.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_MediaAssetManager](capi-mediaassetmanager-oh-mediaassetmanager.md)* manager | Pointer to an [OH_MediaAssetManager](capi-mediaassetmanager-oh-mediaassetmanager.md) instance. |
-| [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md)* mediaAsset | Pointer to the [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md) instance to be requested. |
+| [OH_MediaAssetManager](capi-mediaassetmanager-oh-mediaassetmanager.md)\* manager | Pointer to an [OH_MediaAssetManager](capi-mediaassetmanager-oh-mediaassetmanager.md) instance. |
+| [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md)\* mediaAsset | Pointer to the [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md) instance to be requested. |
 | [MediaLibrary_RequestOptions](capi-mediaassetmanager-medialibrary-requestoptions.md) requestOptions | Options related to the media asset quality and delivery mode. The options are specified by [MediaLibrary_RequestOptions](capi-mediaassetmanager-medialibrary-requestoptions.md). |
-| [MediaLibrary_RequestId](capi-mediaassetmanager-medialibrary-requestid.md)* requestId | Pointer to the request ID, which is specified by [MediaLibrary_RequestId](capi-mediaassetmanager-medialibrary-requestid.md). |
+| [MediaLibrary_RequestId](capi-mediaassetmanager-medialibrary-requestid.md)\* requestId | Pointer to the request ID, which is specified by [MediaLibrary_RequestId](capi-mediaassetmanager-medialibrary-requestid.md). |
 | [OH_MediaLibrary_OnImageDataPrepared](capi-media-asset-base-capi-h.md#oh_medialibrary_onimagedataprepared) callback | Callback to be invoked when the requested image is ready. The callback is specified by [OH_MediaLibrary_OnImageDataPrepared](capi-media-asset-base-capi-h.md#oh_medialibrary_onimagedataprepared). |
 
 **Returns**:
@@ -238,7 +238,7 @@ Releases an [OH_MediaAssetManager](capi-mediaassetmanager-oh-mediaassetmanager.m
 
 | Parameter | Description |
 | -- | -- |
-| [OH_MediaAssetManager](capi-mediaassetmanager-oh-mediaassetmanager.md)* manager | Pointer to an [OH_MediaAssetManager](capi-mediaassetmanager-oh-mediaassetmanager.md) instance. |
+| [OH_MediaAssetManager](capi-mediaassetmanager-oh-mediaassetmanager.md)\* manager | Pointer to an [OH_MediaAssetManager](capi-mediaassetmanager-oh-mediaassetmanager.md) instance. |
 
 **Returns**:
 
@@ -268,10 +268,10 @@ Requests an image based on different policies.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_MediaAssetManager](capi-mediaassetmanager-oh-mediaassetmanager.md)* manager | Pointer to an **OH_MediaAssetManager** instance. |
-| [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md)* mediaAsset | Pointer to the **OH_MediaAsset** instance to be requested. |
+| [OH_MediaAssetManager](capi-mediaassetmanager-oh-mediaassetmanager.md)\* manager | Pointer to an **OH_MediaAssetManager** instance. |
+| [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md)\* mediaAsset | Pointer to the **OH_MediaAsset** instance to be requested. |
 | [MediaLibrary_RequestOptions](capi-mediaassetmanager-medialibrary-requestoptions.md) requestOptions | **MediaLibrary_RequestOptions** used for the image request policy mode. |
-| [MediaLibrary_RequestId](capi-mediaassetmanager-medialibrary-requestid.md)* requestId | Pointer to the **MediaLibrary_RequestId** instance of the request. This parameter is an output parameter. |
+| [MediaLibrary_RequestId](capi-mediaassetmanager-medialibrary-requestid.md)\* requestId | Pointer to the **MediaLibrary_RequestId** instance of the request. This parameter is an output parameter. |
 | [OH_MediaLibrary_OnQuickImageDataPrepared](capi-media-asset-base-capi-h.md#oh_medialibrary_onquickimagedataprepared) callback | The **OH_MediaLibrary_OnQuickImageDataPrepared** method called when the requested source data is ready. |
 
 **Returns**:

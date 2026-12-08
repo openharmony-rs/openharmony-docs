@@ -32,12 +32,12 @@ Provides URI-based file and directory authorization and persistence, permission 
 
 | Name | Description |
 | -- | -- |
-| [FileManagement_ErrCode OH_FileShare_PersistPermission(const FileShare_PolicyInfo *policies, unsigned int policyNum, FileShare_PolicyErrorResult **result, unsigned int *resultNum)](#oh_fileshare_persistpermission) | Set persistent permissions for the URI. |
-| [FileManagement_ErrCode OH_FileShare_RevokePermission(const FileShare_PolicyInfo *policies, unsigned int policyNum, FileShare_PolicyErrorResult **result, unsigned int *resultNum)](#oh_fileshare_revokepermission) | Revoke persistent permissions for the URI. |
-| [FileManagement_ErrCode OH_FileShare_ActivatePermission(const FileShare_PolicyInfo *policies, unsigned int policyNum, FileShare_PolicyErrorResult **result, unsigned int *resultNum)](#oh_fileshare_activatepermission) | Enable the URI that have been permanently authorized. |
-| [FileManagement_ErrCode OH_FileShare_DeactivatePermission(const FileShare_PolicyInfo *policies, unsigned int policyNum, FileShare_PolicyErrorResult **result, unsigned int *resultNum)](#oh_fileshare_deactivatepermission) | Stop the authorized URI that has been enabled. |
-| [FileManagement_ErrCode OH_FileShare_CheckPersistentPermission(const FileShare_PolicyInfo *policies, unsigned int policyNum, bool **result, unsigned int *resultNum)](#oh_fileshare_checkpersistentpermission) | Check persistent permissions for the URI. |
-| [void OH_FileShare_ReleasePolicyErrorResult(FileShare_PolicyErrorResult *errorResult, unsigned int resultNum)](#oh_fileshare_releasepolicyerrorresult) | Free FileShare_PolicyErrorResult pointer points to address memory. |
+| [FileManagement_ErrCode OH_FileShare_PersistPermission(const FileShare_PolicyInfo \*policies, unsigned int policyNum, FileShare_PolicyErrorResult \*\*result, unsigned int \*resultNum)](#oh_fileshare_persistpermission) | Set persistent permissions for the URI. |
+| [FileManagement_ErrCode OH_FileShare_RevokePermission(const FileShare_PolicyInfo \*policies, unsigned int policyNum, FileShare_PolicyErrorResult \*\*result, unsigned int \*resultNum)](#oh_fileshare_revokepermission) | Revoke persistent permissions for the URI. |
+| [FileManagement_ErrCode OH_FileShare_ActivatePermission(const FileShare_PolicyInfo \*policies, unsigned int policyNum, FileShare_PolicyErrorResult \*\*result, unsigned int \*resultNum)](#oh_fileshare_activatepermission) | Enable the URI that have been permanently authorized. |
+| [FileManagement_ErrCode OH_FileShare_DeactivatePermission(const FileShare_PolicyInfo \*policies, unsigned int policyNum, FileShare_PolicyErrorResult \*\*result, unsigned int \*resultNum)](#oh_fileshare_deactivatepermission) | Stop the authorized URI that has been enabled. |
+| [FileManagement_ErrCode OH_FileShare_CheckPersistentPermission(const FileShare_PolicyInfo \*policies, unsigned int policyNum, bool \*\*result, unsigned int \*resultNum)](#oh_fileshare_checkpersistentpermission) | Check persistent permissions for the URI. |
+| [void OH_FileShare_ReleasePolicyErrorResult(FileShare_PolicyErrorResult \*errorResult, unsigned int resultNum)](#oh_fileshare_releasepolicyerrorresult) | Free FileShare_PolicyErrorResult pointer points to address memory. |
 
 ## Enum type description
 
@@ -110,16 +110,16 @@ Set persistent permissions for the URI.
 
 | Parameter | Description |
 | -- | -- |
-| [const FileShare_PolicyInfo](capi-fileshare-fileshare-policyinfo.md) *policies | Input a pointer to an [FileShare_PolicyInfo](capi-fileshare-fileshare-policyinfo.md) instance. |
+| [const FileShare_PolicyInfo](capi-fileshare-fileshare-policyinfo.md) \*policies | Input a pointer to an [FileShare_PolicyInfo](capi-fileshare-fileshare-policyinfo.md) instance. |
 | unsigned int policyNum | Indicates the size of the policies array. |
-| [FileShare_PolicyErrorResult](capi-fileshare-fileshare-policyerrorresult.md) **result | Output a pointer to an [FileShare_PolicyErrorResult](capi-fileshare-fileshare-policyerrorresult.md) instance. Please use OH_FileShare_ReleasePolicyErrorResult() to clear Resource. |
-| unsigned int *resultNum | Output the size of the result array. |
+| [FileShare_PolicyErrorResult](capi-fileshare-fileshare-policyerrorresult.md) \*\*result | Output a pointer to an [FileShare_PolicyErrorResult](capi-fileshare-fileshare-policyerrorresult.md) instance. Please use OH_FileShare_ReleasePolicyErrorResult() to clear Resource. |
+| unsigned int \*resultNum | Output the size of the result array. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| FileManagement_ErrCode | Returns the status code of the execution. [ERR_INVALID_PARAMETER](../../apis-arkui/c-apis/capi-error-code-h.md#filemanagement_errcode) 401 - Invalid input parameter. [ERR_DEVICE_NOT_SUPPORTED](../../apis-arkui/c-apis/capi-error-code-h.md#filemanagement_errcode) 801 - Device not supported. [ERR_PERMISSION_ERROR](../../apis-arkui/c-apis/capi-error-code-h.md#filemanagement_errcode) 201 - No permission to perform this operation. [ERR_EPERM](../../apis-arkui/c-apis/capi-error-code-h.md#filemanagement_errcode) 13900001 - operation not permitted. [ERR_ENOMEM](../../apis-arkui/c-apis/capi-error-code-h.md#filemanagement_errcode) 13900011 - Failed to apply for memory or failed to copy memory. [ERR_OK](../../apis-arkui/c-apis/capi-error-code-h.md#filemanagement_errcode) 0 - This operation was successfully executed. |
+| FileManagement_ErrCode | Returns the status code of the execution. [ERR_INVALID_PARAMETER](capi-error-code-h.md#filemanagement_errcode) 401 - Invalid input parameter. [ERR_DEVICE_NOT_SUPPORTED](capi-error-code-h.md#filemanagement_errcode) 801 - Device not supported. [ERR_PERMISSION_ERROR](capi-error-code-h.md#filemanagement_errcode) 201 - No permission to perform this operation. [ERR_EPERM](capi-error-code-h.md#filemanagement_errcode) 13900001 - operation not permitted. [ERR_ENOMEM](capi-error-code-h.md#filemanagement_errcode) 13900011 - Failed to apply for memory or failed to copy memory. [ERR_OK](capi-error-code-h.md#filemanagement_errcode) 0 - This operation was successfully executed. |
 
 ### OH_FileShare_RevokePermission()
 
@@ -143,16 +143,16 @@ Revoke persistent permissions for the URI.
 
 | Parameter | Description |
 | -- | -- |
-| [const FileShare_PolicyInfo](capi-fileshare-fileshare-policyinfo.md) *policies | Input a pointer to an [FileShare_PolicyInfo](capi-fileshare-fileshare-policyinfo.md) instance. |
+| [const FileShare_PolicyInfo](capi-fileshare-fileshare-policyinfo.md) \*policies | Input a pointer to an [FileShare_PolicyInfo](capi-fileshare-fileshare-policyinfo.md) instance. |
 | unsigned int policyNum | Indicates the size of the policies array. |
-| [FileShare_PolicyErrorResult](capi-fileshare-fileshare-policyerrorresult.md) **result | Output a pointer to an [FileShare_PolicyErrorResult](capi-fileshare-fileshare-policyerrorresult.md) instance. Please use OH_FileShare_ReleasePolicyErrorResult() to clear Resource. |
-| unsigned int *resultNum | Output the size of the result array. |
+| [FileShare_PolicyErrorResult](capi-fileshare-fileshare-policyerrorresult.md) \*\*result | Output a pointer to an [FileShare_PolicyErrorResult](capi-fileshare-fileshare-policyerrorresult.md) instance. Please use OH_FileShare_ReleasePolicyErrorResult() to clear Resource. |
+| unsigned int \*resultNum | Output the size of the result array. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| FileManagement_ErrCode | Returns the status code of the execution. [ERR_INVALID_PARAMETER](../../apis-arkui/c-apis/capi-error-code-h.md#filemanagement_errcode) 401 - Invalid input parameter. [ERR_DEVICE_NOT_SUPPORTED](../../apis-arkui/c-apis/capi-error-code-h.md#filemanagement_errcode) 801 - Device not supported. [ERR_PERMISSION_ERROR](../../apis-arkui/c-apis/capi-error-code-h.md#filemanagement_errcode) 201 - No permission to perform this operation. [ERR_EPERM](../../apis-arkui/c-apis/capi-error-code-h.md#filemanagement_errcode) 13900001 - operation not permitted. [ERR_ENOMEM](../../apis-arkui/c-apis/capi-error-code-h.md#filemanagement_errcode) 13900011 - Failed to apply for memory or failed to copy memory. [ERR_OK](../../apis-arkui/c-apis/capi-error-code-h.md#filemanagement_errcode) 0 - This operation was successfully executed. |
+| FileManagement_ErrCode | Returns the status code of the execution. [ERR_INVALID_PARAMETER](capi-error-code-h.md#filemanagement_errcode) 401 - Invalid input parameter. [ERR_DEVICE_NOT_SUPPORTED](capi-error-code-h.md#filemanagement_errcode) 801 - Device not supported. [ERR_PERMISSION_ERROR](capi-error-code-h.md#filemanagement_errcode) 201 - No permission to perform this operation. [ERR_EPERM](capi-error-code-h.md#filemanagement_errcode) 13900001 - operation not permitted. [ERR_ENOMEM](capi-error-code-h.md#filemanagement_errcode) 13900011 - Failed to apply for memory or failed to copy memory. [ERR_OK](capi-error-code-h.md#filemanagement_errcode) 0 - This operation was successfully executed. |
 
 ### OH_FileShare_ActivatePermission()
 
@@ -176,16 +176,16 @@ Enable the URI that have been permanently authorized.
 
 | Parameter | Description |
 | -- | -- |
-| [const FileShare_PolicyInfo](capi-fileshare-fileshare-policyinfo.md) *policies | Input a pointer to an [FileShare_PolicyInfo](capi-fileshare-fileshare-policyinfo.md) instance. |
+| [const FileShare_PolicyInfo](capi-fileshare-fileshare-policyinfo.md) \*policies | Input a pointer to an [FileShare_PolicyInfo](capi-fileshare-fileshare-policyinfo.md) instance. |
 | unsigned int policyNum | Indicates the size of the policies array. |
-| [FileShare_PolicyErrorResult](capi-fileshare-fileshare-policyerrorresult.md) **result | Output a pointer to an [FileShare_PolicyErrorResult](capi-fileshare-fileshare-policyerrorresult.md) instance. Please use OH_FileShare_ReleasePolicyErrorResult() to clear Resource. |
-| unsigned int *resultNum | Output the size of the result array. |
+| [FileShare_PolicyErrorResult](capi-fileshare-fileshare-policyerrorresult.md) \*\*result | Output a pointer to an [FileShare_PolicyErrorResult](capi-fileshare-fileshare-policyerrorresult.md) instance. Please use OH_FileShare_ReleasePolicyErrorResult() to clear Resource. |
+| unsigned int \*resultNum | Output the size of the result array. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| FileManagement_ErrCode | Returns the status code of the execution. [ERR_INVALID_PARAMETER](../../apis-arkui/c-apis/capi-error-code-h.md#filemanagement_errcode) 401 - Invalid input parameter. [ERR_DEVICE_NOT_SUPPORTED](../../apis-arkui/c-apis/capi-error-code-h.md#filemanagement_errcode) 801 - Device not supported. [ERR_PERMISSION_ERROR](../../apis-arkui/c-apis/capi-error-code-h.md#filemanagement_errcode) 201 - No permission to perform this operation. [ERR_EPERM](../../apis-arkui/c-apis/capi-error-code-h.md#filemanagement_errcode) 13900001 - operation not permitted. [ERR_ENOMEM](../../apis-arkui/c-apis/capi-error-code-h.md#filemanagement_errcode) 13900011 - Failed to apply for memory or failed to copy memory. [ERR_OK](../../apis-arkui/c-apis/capi-error-code-h.md#filemanagement_errcode) 0 - This operation was successfully executed. |
+| FileManagement_ErrCode | Returns the status code of the execution. [ERR_INVALID_PARAMETER](capi-error-code-h.md#filemanagement_errcode) 401 - Invalid input parameter. [ERR_DEVICE_NOT_SUPPORTED](capi-error-code-h.md#filemanagement_errcode) 801 - Device not supported. [ERR_PERMISSION_ERROR](capi-error-code-h.md#filemanagement_errcode) 201 - No permission to perform this operation. [ERR_EPERM](capi-error-code-h.md#filemanagement_errcode) 13900001 - operation not permitted. [ERR_ENOMEM](capi-error-code-h.md#filemanagement_errcode) 13900011 - Failed to apply for memory or failed to copy memory. [ERR_OK](capi-error-code-h.md#filemanagement_errcode) 0 - This operation was successfully executed. |
 
 ### OH_FileShare_DeactivatePermission()
 
@@ -209,16 +209,16 @@ Stop the authorized URI that has been enabled.
 
 | Parameter | Description |
 | -- | -- |
-| [const FileShare_PolicyInfo](capi-fileshare-fileshare-policyinfo.md) *policies | Input a pointer to an [FileShare_PolicyInfo](capi-fileshare-fileshare-policyinfo.md) instance. |
+| [const FileShare_PolicyInfo](capi-fileshare-fileshare-policyinfo.md) \*policies | Input a pointer to an [FileShare_PolicyInfo](capi-fileshare-fileshare-policyinfo.md) instance. |
 | unsigned int policyNum | Indicates the size of the policies array. |
-| [FileShare_PolicyErrorResult](capi-fileshare-fileshare-policyerrorresult.md) **result | Output a pointer to an [FileShare_PolicyErrorResult](capi-fileshare-fileshare-policyerrorresult.md) instance. Please use OH_FileShare_ReleasePolicyErrorResult() to clear Resource. |
-| unsigned int *resultNum | Output the size of the result array. |
+| [FileShare_PolicyErrorResult](capi-fileshare-fileshare-policyerrorresult.md) \*\*result | Output a pointer to an [FileShare_PolicyErrorResult](capi-fileshare-fileshare-policyerrorresult.md) instance. Please use OH_FileShare_ReleasePolicyErrorResult() to clear Resource. |
+| unsigned int \*resultNum | Output the size of the result array. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| FileManagement_ErrCode | Returns the status code of the execution. [ERR_INVALID_PARAMETER](../../apis-arkui/c-apis/capi-error-code-h.md#filemanagement_errcode) 401 - Invalid input parameter. [ERR_DEVICE_NOT_SUPPORTED](../../apis-arkui/c-apis/capi-error-code-h.md#filemanagement_errcode) 801 - Device not supported. [ERR_PERMISSION_ERROR](../../apis-arkui/c-apis/capi-error-code-h.md#filemanagement_errcode) 201 - No permission to perform this operation. [ERR_EPERM](../../apis-arkui/c-apis/capi-error-code-h.md#filemanagement_errcode) 13900001 - operation not permitted. [ERR_ENOMEM](../../apis-arkui/c-apis/capi-error-code-h.md#filemanagement_errcode) 13900011 - Failed to apply for memory or failed to copy memory. [ERR_OK](../../apis-arkui/c-apis/capi-error-code-h.md#filemanagement_errcode) 0 - This operation was successfully executed. |
+| FileManagement_ErrCode | Returns the status code of the execution. [ERR_INVALID_PARAMETER](capi-error-code-h.md#filemanagement_errcode) 401 - Invalid input parameter. [ERR_DEVICE_NOT_SUPPORTED](capi-error-code-h.md#filemanagement_errcode) 801 - Device not supported. [ERR_PERMISSION_ERROR](capi-error-code-h.md#filemanagement_errcode) 201 - No permission to perform this operation. [ERR_EPERM](capi-error-code-h.md#filemanagement_errcode) 13900001 - operation not permitted. [ERR_ENOMEM](capi-error-code-h.md#filemanagement_errcode) 13900011 - Failed to apply for memory or failed to copy memory. [ERR_OK](capi-error-code-h.md#filemanagement_errcode) 0 - This operation was successfully executed. |
 
 ### OH_FileShare_CheckPersistentPermission()
 
@@ -242,16 +242,16 @@ Check persistent permissions for the URI.
 
 | Parameter | Description |
 | -- | -- |
-| [const FileShare_PolicyInfo](capi-fileshare-fileshare-policyinfo.md) *policies | Input a pointer to an [FileShare_PolicyInfo](capi-fileshare-fileshare-policyinfo.md) instance. |
+| [const FileShare_PolicyInfo](capi-fileshare-fileshare-policyinfo.md) \*policies | Input a pointer to an [FileShare_PolicyInfo](capi-fileshare-fileshare-policyinfo.md) instance. |
 | unsigned int policyNum | Indicates the size of the policies array. |
-| bool **result | Output a pointer to an bool instance. Please use free() to clear Resource. |
-| unsigned int *resultNum | Output the size of the result array. |
+| bool \*\*result | Output a pointer to an bool instance. Please use free() to clear Resource. |
+| unsigned int \*resultNum | Output the size of the result array. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| FileManagement_ErrCode | Returns the status code of the execution. [ERR_INVALID_PARAMETER](../../apis-arkui/c-apis/capi-error-code-h.md#filemanagement_errcode) 401 - Invalid input parameter. [ERR_DEVICE_NOT_SUPPORTED](../../apis-arkui/c-apis/capi-error-code-h.md#filemanagement_errcode) 801 - Device not supported. [ERR_PERMISSION_ERROR](../../apis-arkui/c-apis/capi-error-code-h.md#filemanagement_errcode) 201 - No permission to perform this operation. [ERR_EPERM](../../apis-arkui/c-apis/capi-error-code-h.md#filemanagement_errcode) 13900001 - operation not permitted. [ERR_ENOMEM](../../apis-arkui/c-apis/capi-error-code-h.md#filemanagement_errcode) 13900011 - Failed to apply for memory or failed to copy memory. [ERR_OK](../../apis-arkui/c-apis/capi-error-code-h.md#filemanagement_errcode) 0 - This operation was successfully executed. |
+| FileManagement_ErrCode | Returns the status code of the execution. [ERR_INVALID_PARAMETER](capi-error-code-h.md#filemanagement_errcode) 401 - Invalid input parameter. [ERR_DEVICE_NOT_SUPPORTED](capi-error-code-h.md#filemanagement_errcode) 801 - Device not supported. [ERR_PERMISSION_ERROR](capi-error-code-h.md#filemanagement_errcode) 201 - No permission to perform this operation. [ERR_EPERM](capi-error-code-h.md#filemanagement_errcode) 13900001 - operation not permitted. [ERR_ENOMEM](capi-error-code-h.md#filemanagement_errcode) 13900011 - Failed to apply for memory or failed to copy memory. [ERR_OK](capi-error-code-h.md#filemanagement_errcode) 0 - This operation was successfully executed. |
 
 ### OH_FileShare_ReleasePolicyErrorResult()
 
@@ -273,7 +273,7 @@ Free FileShare_PolicyErrorResult pointer points to address memory.
 
 | Parameter | Description |
 | -- | -- |
-| [FileShare_PolicyErrorResult](capi-fileshare-fileshare-policyerrorresult.md) *errorResult | Input a pointer to an [FileShare_PolicyErrorResult](capi-fileshare-fileshare-policyerrorresult.md) instance. |
+| [FileShare_PolicyErrorResult](capi-fileshare-fileshare-policyerrorresult.md) \*errorResult | Input a pointer to an [FileShare_PolicyErrorResult](capi-fileshare-fileshare-policyerrorresult.md) instance. |
 | unsigned int resultNum | Indicates the size of the errorResult array. |
 
 

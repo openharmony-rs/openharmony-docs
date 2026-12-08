@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| void* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
+| void\* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
 | [VkSparseImageMemoryRequirements](capi--vksparseimagememoryrequirements.md) memoryRequirements | <!--Device-VkSparseImageMemoryRequirements memoryRequirements--><!--Device-VkSparseImageMemoryRequirements memoryRequirements-End--> |
 
 

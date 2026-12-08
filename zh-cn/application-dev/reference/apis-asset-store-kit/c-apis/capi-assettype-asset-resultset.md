@@ -25,6 +25,6 @@ typedef struct Asset_ResultSet {...} Asset_ResultSet
 | 名称 | 描述 |
 | -- | -- |
 | uint32_t count | 关键资产的条数。<br><!--Device-uint32_t count--><!--Device-uint32_t count-End--> |
-| [Asset_Result](capi-assettype-asset-result.md) *results | 指向关键资产数组的指针。<br><!--Device-Asset_Result *results--><!--Device-Asset_Result *results-End--> |
+| [Asset_Result](capi-assettype-asset-result.md) \*results | 指向关键资产数组的指针。<br><!--Device-Asset_Result *results--><!--Device-Asset_Result *results-End--> |
 
 

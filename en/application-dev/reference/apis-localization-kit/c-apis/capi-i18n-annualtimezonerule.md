@@ -24,7 +24,7 @@ Defines the time zone rule that takes effect annually.
 
 | Name | Description |
 | -- | -- |
-| char* name | Indicates the name of the time zone rule.<br><!--Device-char* name--><!--Device-char* name-End--> |
+| char\* name | Indicates the name of the time zone rule.<br><!--Device-char* name--><!--Device-char* name-End--> |
 | int32_t startYear | Indicates the start year when the rule takes effective.<br><!--Device-int32_t startYear--><!--Device-int32_t startYear-End--> |
 | int32_t endYear | Indicates the end year when the rule takes effective.<br><!--Device-int32_t endYear--><!--Device-int32_t endYear-End--> |
 | int32_t rawOffset | Indicates the raw offset of the time zone, in milliseconds.<br><!--Device-int32_t rawOffset--><!--Device-int32_t rawOffset-End--> |

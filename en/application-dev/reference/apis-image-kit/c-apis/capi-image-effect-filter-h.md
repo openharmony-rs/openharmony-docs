@@ -44,45 +44,45 @@ Declares the functions for setting filter parameters, registering custom filter 
 
 | Name | typedef keyword | Description |
 | -- | -- | -- |
-| [OH_EffectFilterInfo *OH_EffectFilterInfo_Create()](#oh_effectfilterinfo_create) | - | Create an OH_EffectFilterInfo instance. It should be noted that the life cycle of the OH_EffectFilterInfo instance pointed to by the return value * needs to be manually released by [OH_EffectFilterInfo_Release](capi-image-effect-filter-h.md#oh_effectfilterinfo_release) |
-| [ImageEffect_ErrorCode OH_EffectFilterInfo_SetFilterName(OH_EffectFilterInfo *info, const char *name)](#oh_effectfilterinfo_setfiltername) | - | Set the filter name for OH_EffectFilterInfo structure |
-| [ImageEffect_ErrorCode OH_EffectFilterInfo_GetFilterName(OH_EffectFilterInfo *info, char **name)](#oh_effectfilterinfo_getfiltername) | - | Get the filter name from OH_EffectFilterInfo structure |
-| [ImageEffect_ErrorCode OH_EffectFilterInfo_SetSupportedBufferTypes(OH_EffectFilterInfo *info, uint32_t size, ImageEffect_BufferType *bufferTypeArray)](#oh_effectfilterinfo_setsupportedbuffertypes) | - | Set the supported buffer types for OH_EffectFilterInfo structure |
-| [ImageEffect_ErrorCode OH_EffectFilterInfo_GetSupportedBufferTypes(OH_EffectFilterInfo *info, uint32_t *size, ImageEffect_BufferType **bufferTypeArray)](#oh_effectfilterinfo_getsupportedbuffertypes) | - | Get the supported buffer types from OH_EffectFilterInfo structure |
-| [ImageEffect_ErrorCode OH_EffectFilterInfo_SetSupportedFormats(OH_EffectFilterInfo *info, uint32_t size, ImageEffect_Format *formatArray)](#oh_effectfilterinfo_setsupportedformats) | - | Set the supported formats for OH_EffectFilterInfo structure |
-| [ImageEffect_ErrorCode OH_EffectFilterInfo_GetSupportedFormats(OH_EffectFilterInfo *info, uint32_t *size, ImageEffect_Format **formatArray)](#oh_effectfilterinfo_getsupportedformats) | - | Get the supported formats from OH_EffectFilterInfo structure |
-| [ImageEffect_ErrorCode OH_EffectFilterInfo_Release(OH_EffectFilterInfo *info)](#oh_effectfilterinfo_release) | - | Clear the internal resources of the OH_EffectFilterInfo and destroy the OH_EffectFilterInfo instance |
-| [OH_EffectBufferInfo *OH_EffectBufferInfo_Create()](#oh_effectbufferinfo_create) | - | Create an OH_EffectBufferInfo instance. It should be noted that the life cycle of the OH_EffectBufferInfo instance pointed to by the return value * needs to be manually released by [OH_EffectBufferInfo_Release](capi-image-effect-filter-h.md#oh_effectbufferinfo_release) |
-| [ImageEffect_ErrorCode OH_EffectBufferInfo_SetAddr(OH_EffectBufferInfo *info, void *addr)](#oh_effectbufferinfo_setaddr) | - | Set access to the address of the image in memory |
-| [ImageEffect_ErrorCode OH_EffectBufferInfo_GetAddr(OH_EffectBufferInfo *info, void **addr)](#oh_effectbufferinfo_getaddr) | - | Provide direct access to the address of the image in memory for rendering the filter effects |
-| [ImageEffect_ErrorCode OH_EffectBufferInfo_SetWidth(OH_EffectBufferInfo *info, int32_t width)](#oh_effectbufferinfo_setwidth) | - | Set the width of the image in pixels |
-| [ImageEffect_ErrorCode OH_EffectBufferInfo_GetWidth(OH_EffectBufferInfo *info, int32_t *width)](#oh_effectbufferinfo_getwidth) | - | Get the width of the image in pixels |
-| [ImageEffect_ErrorCode OH_EffectBufferInfo_SetHeight(OH_EffectBufferInfo *info, int32_t height)](#oh_effectbufferinfo_setheight) | - | Set the height of the image in pixels |
-| [ImageEffect_ErrorCode OH_EffectBufferInfo_GetHeight(OH_EffectBufferInfo *info, int32_t *height)](#oh_effectbufferinfo_getheight) | - | Get the height of the image in pixels |
-| [ImageEffect_ErrorCode OH_EffectBufferInfo_SetRowSize(OH_EffectBufferInfo *info, int32_t rowSize)](#oh_effectbufferinfo_setrowsize) | - | Set number of bytes per row for the image |
-| [ImageEffect_ErrorCode OH_EffectBufferInfo_GetRowSize(OH_EffectBufferInfo *info, int32_t *rowSize)](#oh_effectbufferinfo_getrowsize) | - | Get number of bytes per row for the image |
-| [ImageEffect_ErrorCode OH_EffectBufferInfo_SetEffectFormat(OH_EffectBufferInfo *info, ImageEffect_Format format)](#oh_effectbufferinfo_seteffectformat) | - | Set the format of the image for OH_EffectBufferInfo |
-| [ImageEffect_ErrorCode OH_EffectBufferInfo_GetEffectFormat(OH_EffectBufferInfo *info, ImageEffect_Format *format)](#oh_effectbufferinfo_geteffectformat) | - | Get the format of the image from OH_EffectBufferInfo |
-| [ImageEffect_ErrorCode OH_EffectBufferInfo_SetTimestamp(OH_EffectBufferInfo *info, int64_t timestamp)](#oh_effectbufferinfo_settimestamp) | - | Set the timestamp of the image for OH_EffectBufferInfo |
-| [ImageEffect_ErrorCode OH_EffectBufferInfo_GetTimestamp(OH_EffectBufferInfo *info, int64_t *timestamp)](#oh_effectbufferinfo_gettimestamp) | - | Get the timestamp of the image from OH_EffectBufferInfo |
-| [ImageEffect_ErrorCode OH_EffectBufferInfo_SetTextureId(OH_EffectBufferInfo *info, int32_t textureId)](#oh_effectbufferinfo_settextureid) | - | Sets the texture ID of the image for an OH_EffectBufferInfo struct. |
-| [ImageEffect_ErrorCode OH_EffectBufferInfo_GetTextureId(OH_EffectBufferInfo *info, int32_t *textureId)](#oh_effectbufferinfo_gettextureid) | - | Obtains the texture ID of an image from an OH_EffectBufferInfo struct. |
-| [ImageEffect_ErrorCode OH_EffectBufferInfo_Release(OH_EffectBufferInfo *info)](#oh_effectbufferinfo_release) | - | Clear the internal resources of the OH_EffectBufferInfo and destroy the OH_EffectBufferInfo instance |
-| [typedef bool (\*OH_EffectFilterDelegate_SetValue)(OH_EffectFilter *filter, const char *key, const ImageEffect_Any *value)](#oh_effectfilterdelegate_setvalue) | OH_EffectFilterDelegate_SetValue | When executing the method of [OH_EffectFilter_SetValue](capi-image-effect-filter-h.md#oh_effectfilter_setvalue) for the delegate filter, the function pointer will be called for checking the parameters is valid for the delegate filter |
-| [typedef void (\*OH_EffectFilterDelegate_PushData)(OH_EffectFilter *filter, OH_EffectBufferInfo *info)](#oh_effectfilterdelegate_pushdata) | OH_EffectFilterDelegate_PushData | Actively execute this callback function at the end of invoking the method of [OH_EffectFilterDelegate_Render](capi-image-effect-filter-h.md#oh_effectfilterdelegate_render) for passing possible new OH_EffectBufferInfo to the next filter. It should be noted that when passing new OH_EffectBufferInfo, the buffer in OH_EffectBufferInfo needs to be manually released after the execution of the function ends |
-| [typedef bool (\*OH_EffectFilterDelegate_Render)(OH_EffectFilter *filter, OH_EffectBufferInfo *info, OH_EffectFilterDelegate_PushData pushData)](#oh_effectfilterdelegate_render) | OH_EffectFilterDelegate_Render | When the method of OH_ImageEffect_Start is executed on delegate filter that is contained in OH_ImageEffect, the function pointer will be called for rendering the delegate filter effects |
-| [typedef bool (\*OH_EffectFilterDelegate_Save)(OH_EffectFilter *filter, char **info)](#oh_effectfilterdelegate_save) | OH_EffectFilterDelegate_Save | When the method of OH_ImageEffect_Save is executed on delegate filter that is contained in OH_ImageEffect, the function pointer will be called for serializing the delegate filter parameters |
-| [typedef OH_EffectFilter *(\*OH_EffectFilterDelegate_Restore)(const char *info)](#oh_effectfilterdelegate_restore) | OH_EffectFilterDelegate_Restore | When the method of OH_ImageEffect_Restore is executed on delegate filter that is contained in OH_ImageEffect, the function pointer will be called for deserializing the delegate filter parameters |
-| [OH_EffectFilter *OH_EffectFilter_Create(const char *name)](#oh_effectfilter_create) | - | Create an OH_EffectFilter instance. It should be noted that the life cycle of the OH_EffectFilter instance pointed to by the return value * needs to be manually released by [OH_EffectFilter_Release](capi-image-effect-filter-h.md#oh_effectfilter_release) |
-| [ImageEffect_ErrorCode OH_EffectFilter_SetValue(OH_EffectFilter *filter, const char *key, const ImageEffect_Any *value)](#oh_effectfilter_setvalue) | - | Set the filter parameter. It can be set multiple parameters by invoking this function multiple times |
-| [ImageEffect_ErrorCode OH_EffectFilter_GetValue(OH_EffectFilter *filter, const char *key, ImageEffect_Any *value)](#oh_effectfilter_getvalue) | - | Get the filter parameter |
-| [ImageEffect_ErrorCode OH_EffectFilter_Register(const OH_EffectFilterInfo *info, const ImageEffect_FilterDelegate *delegate)](#oh_effectfilter_register) | - | Register the delegate filter |
-| [ImageEffect_FilterNames *OH_EffectFilter_LookupFilters(const char *key)](#oh_effectfilter_lookupfilters) | - | Lookup for the filter names that matches the lookup condition. It should be noted that the allocated memory of ImageEffect_FilterNames can be manually released by invoking [OH_EffectFilter_ReleaseFilterNames](capi-image-effect-filter-h.md#oh_effectfilter_releasefilternames) if need |
+| [OH_EffectFilterInfo \*OH_EffectFilterInfo_Create()](#oh_effectfilterinfo_create) | - | Create an OH_EffectFilterInfo instance. It should be noted that the life cycle of the OH_EffectFilterInfo instance pointed to by the return value * needs to be manually released by [OH_EffectFilterInfo_Release](capi-image-effect-filter-h.md#oh_effectfilterinfo_release) |
+| [ImageEffect_ErrorCode OH_EffectFilterInfo_SetFilterName(OH_EffectFilterInfo \*info, const char \*name)](#oh_effectfilterinfo_setfiltername) | - | Set the filter name for OH_EffectFilterInfo structure |
+| [ImageEffect_ErrorCode OH_EffectFilterInfo_GetFilterName(OH_EffectFilterInfo \*info, char \*\*name)](#oh_effectfilterinfo_getfiltername) | - | Get the filter name from OH_EffectFilterInfo structure |
+| [ImageEffect_ErrorCode OH_EffectFilterInfo_SetSupportedBufferTypes(OH_EffectFilterInfo \*info, uint32_t size, ImageEffect_BufferType \*bufferTypeArray)](#oh_effectfilterinfo_setsupportedbuffertypes) | - | Set the supported buffer types for OH_EffectFilterInfo structure |
+| [ImageEffect_ErrorCode OH_EffectFilterInfo_GetSupportedBufferTypes(OH_EffectFilterInfo \*info, uint32_t \*size, ImageEffect_BufferType \*\*bufferTypeArray)](#oh_effectfilterinfo_getsupportedbuffertypes) | - | Get the supported buffer types from OH_EffectFilterInfo structure |
+| [ImageEffect_ErrorCode OH_EffectFilterInfo_SetSupportedFormats(OH_EffectFilterInfo \*info, uint32_t size, ImageEffect_Format \*formatArray)](#oh_effectfilterinfo_setsupportedformats) | - | Set the supported formats for OH_EffectFilterInfo structure |
+| [ImageEffect_ErrorCode OH_EffectFilterInfo_GetSupportedFormats(OH_EffectFilterInfo \*info, uint32_t \*size, ImageEffect_Format \*\*formatArray)](#oh_effectfilterinfo_getsupportedformats) | - | Get the supported formats from OH_EffectFilterInfo structure |
+| [ImageEffect_ErrorCode OH_EffectFilterInfo_Release(OH_EffectFilterInfo \*info)](#oh_effectfilterinfo_release) | - | Clear the internal resources of the OH_EffectFilterInfo and destroy the OH_EffectFilterInfo instance |
+| [OH_EffectBufferInfo \*OH_EffectBufferInfo_Create()](#oh_effectbufferinfo_create) | - | Create an OH_EffectBufferInfo instance. It should be noted that the life cycle of the OH_EffectBufferInfo instance pointed to by the return value * needs to be manually released by [OH_EffectBufferInfo_Release](capi-image-effect-filter-h.md#oh_effectbufferinfo_release) |
+| [ImageEffect_ErrorCode OH_EffectBufferInfo_SetAddr(OH_EffectBufferInfo \*info, void \*addr)](#oh_effectbufferinfo_setaddr) | - | Set access to the address of the image in memory |
+| [ImageEffect_ErrorCode OH_EffectBufferInfo_GetAddr(OH_EffectBufferInfo \*info, void \*\*addr)](#oh_effectbufferinfo_getaddr) | - | Provide direct access to the address of the image in memory for rendering the filter effects |
+| [ImageEffect_ErrorCode OH_EffectBufferInfo_SetWidth(OH_EffectBufferInfo \*info, int32_t width)](#oh_effectbufferinfo_setwidth) | - | Set the width of the image in pixels |
+| [ImageEffect_ErrorCode OH_EffectBufferInfo_GetWidth(OH_EffectBufferInfo \*info, int32_t \*width)](#oh_effectbufferinfo_getwidth) | - | Get the width of the image in pixels |
+| [ImageEffect_ErrorCode OH_EffectBufferInfo_SetHeight(OH_EffectBufferInfo \*info, int32_t height)](#oh_effectbufferinfo_setheight) | - | Set the height of the image in pixels |
+| [ImageEffect_ErrorCode OH_EffectBufferInfo_GetHeight(OH_EffectBufferInfo \*info, int32_t \*height)](#oh_effectbufferinfo_getheight) | - | Get the height of the image in pixels |
+| [ImageEffect_ErrorCode OH_EffectBufferInfo_SetRowSize(OH_EffectBufferInfo \*info, int32_t rowSize)](#oh_effectbufferinfo_setrowsize) | - | Set number of bytes per row for the image |
+| [ImageEffect_ErrorCode OH_EffectBufferInfo_GetRowSize(OH_EffectBufferInfo \*info, int32_t \*rowSize)](#oh_effectbufferinfo_getrowsize) | - | Get number of bytes per row for the image |
+| [ImageEffect_ErrorCode OH_EffectBufferInfo_SetEffectFormat(OH_EffectBufferInfo \*info, ImageEffect_Format format)](#oh_effectbufferinfo_seteffectformat) | - | Set the format of the image for OH_EffectBufferInfo |
+| [ImageEffect_ErrorCode OH_EffectBufferInfo_GetEffectFormat(OH_EffectBufferInfo \*info, ImageEffect_Format \*format)](#oh_effectbufferinfo_geteffectformat) | - | Get the format of the image from OH_EffectBufferInfo |
+| [ImageEffect_ErrorCode OH_EffectBufferInfo_SetTimestamp(OH_EffectBufferInfo \*info, int64_t timestamp)](#oh_effectbufferinfo_settimestamp) | - | Set the timestamp of the image for OH_EffectBufferInfo |
+| [ImageEffect_ErrorCode OH_EffectBufferInfo_GetTimestamp(OH_EffectBufferInfo \*info, int64_t \*timestamp)](#oh_effectbufferinfo_gettimestamp) | - | Get the timestamp of the image from OH_EffectBufferInfo |
+| [ImageEffect_ErrorCode OH_EffectBufferInfo_SetTextureId(OH_EffectBufferInfo \*info, int32_t textureId)](#oh_effectbufferinfo_settextureid) | - | Sets the texture ID of the image for an OH_EffectBufferInfo struct. |
+| [ImageEffect_ErrorCode OH_EffectBufferInfo_GetTextureId(OH_EffectBufferInfo \*info, int32_t \*textureId)](#oh_effectbufferinfo_gettextureid) | - | Obtains the texture ID of an image from an OH_EffectBufferInfo struct. |
+| [ImageEffect_ErrorCode OH_EffectBufferInfo_Release(OH_EffectBufferInfo \*info)](#oh_effectbufferinfo_release) | - | Clear the internal resources of the OH_EffectBufferInfo and destroy the OH_EffectBufferInfo instance |
+| [typedef bool (\*OH_EffectFilterDelegate_SetValue)(OH_EffectFilter \*filter, const char \*key, const ImageEffect_Any \*value)](#oh_effectfilterdelegate_setvalue) | OH_EffectFilterDelegate_SetValue | When executing the method of [OH_EffectFilter_SetValue](capi-image-effect-filter-h.md#oh_effectfilter_setvalue) for the delegate filter, the function pointer will be called for checking the parameters is valid for the delegate filter |
+| [typedef void (\*OH_EffectFilterDelegate_PushData)(OH_EffectFilter \*filter, OH_EffectBufferInfo \*info)](#oh_effectfilterdelegate_pushdata) | OH_EffectFilterDelegate_PushData | Actively execute this callback function at the end of invoking the method of [OH_EffectFilterDelegate_Render](capi-image-effect-filter-h.md#oh_effectfilterdelegate_render) for passing possible new OH_EffectBufferInfo to the next filter. It should be noted that when passing new OH_EffectBufferInfo, the buffer in OH_EffectBufferInfo needs to be manually released after the execution of the function ends |
+| [typedef bool (\*OH_EffectFilterDelegate_Render)(OH_EffectFilter \*filter, OH_EffectBufferInfo \*info, OH_EffectFilterDelegate_PushData pushData)](#oh_effectfilterdelegate_render) | OH_EffectFilterDelegate_Render | When the method of OH_ImageEffect_Start is executed on delegate filter that is contained in OH_ImageEffect, the function pointer will be called for rendering the delegate filter effects |
+| [typedef bool (\*OH_EffectFilterDelegate_Save)(OH_EffectFilter \*filter, char \*\*info)](#oh_effectfilterdelegate_save) | OH_EffectFilterDelegate_Save | When the method of OH_ImageEffect_Save is executed on delegate filter that is contained in OH_ImageEffect, the function pointer will be called for serializing the delegate filter parameters |
+| [typedef OH_EffectFilter \*(\*OH_EffectFilterDelegate_Restore)(const char \*info)](#oh_effectfilterdelegate_restore) | OH_EffectFilterDelegate_Restore | When the method of OH_ImageEffect_Restore is executed on delegate filter that is contained in OH_ImageEffect, the function pointer will be called for deserializing the delegate filter parameters |
+| [OH_EffectFilter \*OH_EffectFilter_Create(const char \*name)](#oh_effectfilter_create) | - | Create an OH_EffectFilter instance. It should be noted that the life cycle of the OH_EffectFilter instance pointed to by the return value * needs to be manually released by [OH_EffectFilter_Release](capi-image-effect-filter-h.md#oh_effectfilter_release) |
+| [ImageEffect_ErrorCode OH_EffectFilter_SetValue(OH_EffectFilter \*filter, const char \*key, const ImageEffect_Any \*value)](#oh_effectfilter_setvalue) | - | Set the filter parameter. It can be set multiple parameters by invoking this function multiple times |
+| [ImageEffect_ErrorCode OH_EffectFilter_GetValue(OH_EffectFilter \*filter, const char \*key, ImageEffect_Any \*value)](#oh_effectfilter_getvalue) | - | Get the filter parameter |
+| [ImageEffect_ErrorCode OH_EffectFilter_Register(const OH_EffectFilterInfo \*info, const ImageEffect_FilterDelegate \*delegate)](#oh_effectfilter_register) | - | Register the delegate filter |
+| [ImageEffect_FilterNames \*OH_EffectFilter_LookupFilters(const char \*key)](#oh_effectfilter_lookupfilters) | - | Lookup for the filter names that matches the lookup condition. It should be noted that the allocated memory of ImageEffect_FilterNames can be manually released by invoking [OH_EffectFilter_ReleaseFilterNames](capi-image-effect-filter-h.md#oh_effectfilter_releasefilternames) if need |
 | [void OH_EffectFilter_ReleaseFilterNames()](#oh_effectfilter_releasefilternames) | - | Clear the internal cached resources of the ImageEffect_FilterNames |
-| [ImageEffect_ErrorCode OH_EffectFilter_LookupFilterInfo(const char *name, OH_EffectFilterInfo *info)](#oh_effectfilter_lookupfilterinfo) | - | Lookup for the capabilities that supported by the filter |
-| [ImageEffect_ErrorCode OH_EffectFilter_Render(OH_EffectFilter *filter, OH_PixelmapNative *inputPixelmap, OH_PixelmapNative *outputPixelmap)](#oh_effectfilter_render) | - | Render the filter effects. The function is designed to support the same input and output image |
-| [ImageEffect_ErrorCode OH_EffectFilter_RenderWithTextureId(OH_EffectFilter *filter, int32_t inputTextureId, int32_t outputTextureId, int32_t colorSpace)](#oh_effectfilter_renderwithtextureid) | - | Applies the filter effect using texture IDs. This function does not support using the same texture for for both input and output. |
-| [ImageEffect_ErrorCode OH_EffectFilter_Release(OH_EffectFilter *filter)](#oh_effectfilter_release) | - | Clear the internal resources of the OH_EffectFilter and destroy the OH_EffectFilter instance |
+| [ImageEffect_ErrorCode OH_EffectFilter_LookupFilterInfo(const char \*name, OH_EffectFilterInfo \*info)](#oh_effectfilter_lookupfilterinfo) | - | Lookup for the capabilities that supported by the filter |
+| [ImageEffect_ErrorCode OH_EffectFilter_Render(OH_EffectFilter \*filter, OH_PixelmapNative \*inputPixelmap, OH_PixelmapNative \*outputPixelmap)](#oh_effectfilter_render) | - | Render the filter effects. The function is designed to support the same input and output image |
+| [ImageEffect_ErrorCode OH_EffectFilter_RenderWithTextureId(OH_EffectFilter \*filter, int32_t inputTextureId, int32_t outputTextureId, int32_t colorSpace)](#oh_effectfilter_renderwithtextureid) | - | Applies the filter effect using texture IDs. This function does not support using the same texture for for both input and output. |
+| [ImageEffect_ErrorCode OH_EffectFilter_Release(OH_EffectFilter \*filter)](#oh_effectfilter_release) | - | Clear the internal resources of the OH_EffectFilter and destroy the OH_EffectFilter instance |
 
 ## Enum type description
 
@@ -184,7 +184,7 @@ Create an OH_EffectFilterInfo instance. It should be noted that the life cycle o
 
 | Type | Description |
 | -- | -- |
-| [OH_EffectFilterInfo *](capi-imageeffect-oh-effectfilterinfo.md) | Returns a pointer to an OH_EffectFilterInfo instance if the execution is successful, otherwise returns nullptr |
+| [OH_EffectFilterInfo \*](capi-imageeffect-oh-effectfilterinfo.md) | Returns a pointer to an OH_EffectFilterInfo instance if the execution is successful, otherwise returns nullptr |
 
 ### OH_EffectFilterInfo_SetFilterName()
 
@@ -206,8 +206,8 @@ Set the filter name for OH_EffectFilterInfo structure
 
 | Parameter | Description |
 | -- | -- |
-| [OH_EffectFilterInfo](capi-imageeffect-oh-effectfilterinfo.md) *info | Encapsulate OH_EffectFilterInfo structure instance pointer |
-| const char *name | Indicates the filter name |
+| [OH_EffectFilterInfo](capi-imageeffect-oh-effectfilterinfo.md) \*info | Encapsulate OH_EffectFilterInfo structure instance pointer |
+| const char \*name | Indicates the filter name |
 
 **Returns**:
 
@@ -235,8 +235,8 @@ Get the filter name from OH_EffectFilterInfo structure
 
 | Parameter | Description |
 | -- | -- |
-| [OH_EffectFilterInfo](capi-imageeffect-oh-effectfilterinfo.md) *info | Encapsulate OH_EffectFilterInfo structure instance pointer |
-| char **name | Indicates the filter name |
+| [OH_EffectFilterInfo](capi-imageeffect-oh-effectfilterinfo.md) \*info | Encapsulate OH_EffectFilterInfo structure instance pointer |
+| char \*\*name | Indicates the filter name |
 
 **Returns**:
 
@@ -264,9 +264,9 @@ Set the supported buffer types for OH_EffectFilterInfo structure
 
 | Parameter | Description |
 | -- | -- |
-| [OH_EffectFilterInfo](capi-imageeffect-oh-effectfilterinfo.md) *info | Encapsulate OH_EffectFilterInfo structure instance pointer |
+| [OH_EffectFilterInfo](capi-imageeffect-oh-effectfilterinfo.md) \*info | Encapsulate OH_EffectFilterInfo structure instance pointer |
 | uint32_t size | The size of [ImageEffect_BufferType](capi-image-effect-filter-h.md#imageeffect_buffertype) that can be supported |
-| [ImageEffect_BufferType](capi-image-effect-filter-h.md#imageeffect_buffertype) *bufferTypeArray | Array of [ImageEffect_BufferType](capi-image-effect-filter-h.md#imageeffect_buffertype) that can be supported |
+| [ImageEffect_BufferType](capi-image-effect-filter-h.md#imageeffect_buffertype) \*bufferTypeArray | Array of [ImageEffect_BufferType](capi-image-effect-filter-h.md#imageeffect_buffertype) that can be supported |
 
 **Returns**:
 
@@ -294,9 +294,9 @@ Get the supported buffer types from OH_EffectFilterInfo structure
 
 | Parameter | Description |
 | -- | -- |
-| [OH_EffectFilterInfo](capi-imageeffect-oh-effectfilterinfo.md) *info | Encapsulate OH_EffectFilterInfo structure instance pointer |
-| uint32_t *size | The size of OH_EffectBufferInfoType that can be supported |
-| [ImageEffect_BufferType](capi-image-effect-filter-h.md#imageeffect_buffertype) **bufferTypeArray | Array of OH_EffectBufferInfoType that can be supported |
+| [OH_EffectFilterInfo](capi-imageeffect-oh-effectfilterinfo.md) \*info | Encapsulate OH_EffectFilterInfo structure instance pointer |
+| uint32_t \*size | The size of OH_EffectBufferInfoType that can be supported |
+| [ImageEffect_BufferType](capi-image-effect-filter-h.md#imageeffect_buffertype) \*\*bufferTypeArray | Array of OH_EffectBufferInfoType that can be supported |
 
 **Returns**:
 
@@ -324,9 +324,9 @@ Set the supported formats for OH_EffectFilterInfo structure
 
 | Parameter | Description |
 | -- | -- |
-| [OH_EffectFilterInfo](capi-imageeffect-oh-effectfilterinfo.md) *info | Encapsulate OH_EffectFilterInfo structure instance pointer |
+| [OH_EffectFilterInfo](capi-imageeffect-oh-effectfilterinfo.md) \*info | Encapsulate OH_EffectFilterInfo structure instance pointer |
 | uint32_t size | The size of [ImageEffect_Format](capi-image-effect-filter-h.md#imageeffect_format) that can be supported |
-| [ImageEffect_Format](capi-image-effect-filter-h.md#imageeffect_format) *formatArray | Array of [ImageEffect_Format](capi-image-effect-filter-h.md#imageeffect_format) that can be supported |
+| [ImageEffect_Format](capi-image-effect-filter-h.md#imageeffect_format) \*formatArray | Array of [ImageEffect_Format](capi-image-effect-filter-h.md#imageeffect_format) that can be supported |
 
 **Returns**:
 
@@ -354,9 +354,9 @@ Get the supported formats from OH_EffectFilterInfo structure
 
 | Parameter | Description |
 | -- | -- |
-| [OH_EffectFilterInfo](capi-imageeffect-oh-effectfilterinfo.md) *info | Encapsulate OH_EffectFilterInfo structure instance pointer |
-| uint32_t *size | The size of [ImageEffect_Format](capi-image-effect-filter-h.md#imageeffect_format) that can be supported |
-| [ImageEffect_Format](capi-image-effect-filter-h.md#imageeffect_format) **formatArray | Array of [ImageEffect_Format](capi-image-effect-filter-h.md#imageeffect_format) that can be supported |
+| [OH_EffectFilterInfo](capi-imageeffect-oh-effectfilterinfo.md) \*info | Encapsulate OH_EffectFilterInfo structure instance pointer |
+| uint32_t \*size | The size of [ImageEffect_Format](capi-image-effect-filter-h.md#imageeffect_format) that can be supported |
+| [ImageEffect_Format](capi-image-effect-filter-h.md#imageeffect_format) \*\*formatArray | Array of [ImageEffect_Format](capi-image-effect-filter-h.md#imageeffect_format) that can be supported |
 
 **Returns**:
 
@@ -384,7 +384,7 @@ Clear the internal resources of the OH_EffectFilterInfo and destroy the OH_Effec
 
 | Parameter | Description |
 | -- | -- |
-| [OH_EffectFilterInfo](capi-imageeffect-oh-effectfilterinfo.md) *info | Encapsulate OH_EffectFilterInfo structure instance pointer |
+| [OH_EffectFilterInfo](capi-imageeffect-oh-effectfilterinfo.md) \*info | Encapsulate OH_EffectFilterInfo structure instance pointer |
 
 **Returns**:
 
@@ -412,7 +412,7 @@ Create an OH_EffectBufferInfo instance. It should be noted that the life cycle o
 
 | Type | Description |
 | -- | -- |
-| [OH_EffectBufferInfo *](capi-imageeffect-oh-effectbufferinfo.md) | Returns a pointer to an OH_EffectBufferInfo instance if the execution is successful, otherwise returns nullptr |
+| [OH_EffectBufferInfo \*](capi-imageeffect-oh-effectbufferinfo.md) | Returns a pointer to an OH_EffectBufferInfo instance if the execution is successful, otherwise returns nullptr |
 
 ### OH_EffectBufferInfo_SetAddr()
 
@@ -434,8 +434,8 @@ Set access to the address of the image in memory
 
 | Parameter | Description |
 | -- | -- |
-| [OH_EffectBufferInfo](capi-imageeffect-oh-effectbufferinfo.md) *info | Encapsulate OH_EffectBufferInfo structure instance pointer |
-| void *addr | Indicates the address of the image in memory |
+| [OH_EffectBufferInfo](capi-imageeffect-oh-effectbufferinfo.md) \*info | Encapsulate OH_EffectBufferInfo structure instance pointer |
+| void \*addr | Indicates the address of the image in memory |
 
 **Returns**:
 
@@ -463,8 +463,8 @@ Provide direct access to the address of the image in memory for rendering the fi
 
 | Parameter | Description |
 | -- | -- |
-| [OH_EffectBufferInfo](capi-imageeffect-oh-effectbufferinfo.md) *info | Encapsulate OH_EffectBufferInfo structure instance pointer |
-| void **addr | Indicates the address of the image in memory |
+| [OH_EffectBufferInfo](capi-imageeffect-oh-effectbufferinfo.md) \*info | Encapsulate OH_EffectBufferInfo structure instance pointer |
+| void \*\*addr | Indicates the address of the image in memory |
 
 **Returns**:
 
@@ -492,7 +492,7 @@ Set the width of the image in pixels
 
 | Parameter | Description |
 | -- | -- |
-| [OH_EffectBufferInfo](capi-imageeffect-oh-effectbufferinfo.md) *info | Encapsulate OH_EffectBufferInfo structure instance pointer |
+| [OH_EffectBufferInfo](capi-imageeffect-oh-effectbufferinfo.md) \*info | Encapsulate OH_EffectBufferInfo structure instance pointer |
 | int32_t width | Indicates the width of the image |
 
 **Returns**:
@@ -521,8 +521,8 @@ Get the width of the image in pixels
 
 | Parameter | Description |
 | -- | -- |
-| [OH_EffectBufferInfo](capi-imageeffect-oh-effectbufferinfo.md) *info | Encapsulate OH_EffectBufferInfo structure instance pointer |
-| int32_t *width | Indicates the width of the image |
+| [OH_EffectBufferInfo](capi-imageeffect-oh-effectbufferinfo.md) \*info | Encapsulate OH_EffectBufferInfo structure instance pointer |
+| int32_t \*width | Indicates the width of the image |
 
 **Returns**:
 
@@ -550,7 +550,7 @@ Set the height of the image in pixels
 
 | Parameter | Description |
 | -- | -- |
-| [OH_EffectBufferInfo](capi-imageeffect-oh-effectbufferinfo.md) *info | Encapsulate OH_EffectBufferInfo structure instance pointer |
+| [OH_EffectBufferInfo](capi-imageeffect-oh-effectbufferinfo.md) \*info | Encapsulate OH_EffectBufferInfo structure instance pointer |
 | int32_t height | Indicates the height of the image |
 
 **Returns**:
@@ -579,8 +579,8 @@ Get the height of the image in pixels
 
 | Parameter | Description |
 | -- | -- |
-| [OH_EffectBufferInfo](capi-imageeffect-oh-effectbufferinfo.md) *info | Encapsulate OH_EffectBufferInfo structure instance pointer |
-| int32_t *height | Indicates the height of the image |
+| [OH_EffectBufferInfo](capi-imageeffect-oh-effectbufferinfo.md) \*info | Encapsulate OH_EffectBufferInfo structure instance pointer |
+| int32_t \*height | Indicates the height of the image |
 
 **Returns**:
 
@@ -608,7 +608,7 @@ Set number of bytes per row for the image
 
 | Parameter | Description |
 | -- | -- |
-| [OH_EffectBufferInfo](capi-imageeffect-oh-effectbufferinfo.md) *info | Encapsulate OH_EffectBufferInfo structure instance pointer |
+| [OH_EffectBufferInfo](capi-imageeffect-oh-effectbufferinfo.md) \*info | Encapsulate OH_EffectBufferInfo structure instance pointer |
 | int32_t rowSize | Indicates number of bytes per row |
 
 **Returns**:
@@ -637,8 +637,8 @@ Get number of bytes per row for the image
 
 | Parameter | Description |
 | -- | -- |
-| [OH_EffectBufferInfo](capi-imageeffect-oh-effectbufferinfo.md) *info | Encapsulate OH_EffectBufferInfo structure instance pointer |
-| int32_t *rowSize | Indicates number of bytes per row |
+| [OH_EffectBufferInfo](capi-imageeffect-oh-effectbufferinfo.md) \*info | Encapsulate OH_EffectBufferInfo structure instance pointer |
+| int32_t \*rowSize | Indicates number of bytes per row |
 
 **Returns**:
 
@@ -666,7 +666,7 @@ Set the format of the image for OH_EffectBufferInfo
 
 | Parameter | Description |
 | -- | -- |
-| [OH_EffectBufferInfo](capi-imageeffect-oh-effectbufferinfo.md) *info | Encapsulate OH_EffectBufferInfo structure instance pointer |
+| [OH_EffectBufferInfo](capi-imageeffect-oh-effectbufferinfo.md) \*info | Encapsulate OH_EffectBufferInfo structure instance pointer |
 | [ImageEffect_Format](capi-image-effect-filter-h.md#imageeffect_format) format | Indicates [ImageEffect_Format](capi-image-effect-filter-h.md#imageeffect_format) of the image |
 
 **Returns**:
@@ -695,8 +695,8 @@ Get the format of the image from OH_EffectBufferInfo
 
 | Parameter | Description |
 | -- | -- |
-| [OH_EffectBufferInfo](capi-imageeffect-oh-effectbufferinfo.md) *info | Encapsulate OH_EffectBufferInfo structure instance pointer |
-| [ImageEffect_Format](capi-image-effect-filter-h.md#imageeffect_format) *format | Indicates [ImageEffect_Format](capi-image-effect-filter-h.md#imageeffect_format) of the image |
+| [OH_EffectBufferInfo](capi-imageeffect-oh-effectbufferinfo.md) \*info | Encapsulate OH_EffectBufferInfo structure instance pointer |
+| [ImageEffect_Format](capi-image-effect-filter-h.md#imageeffect_format) \*format | Indicates [ImageEffect_Format](capi-image-effect-filter-h.md#imageeffect_format) of the image |
 
 **Returns**:
 
@@ -724,7 +724,7 @@ Set the timestamp of the image for OH_EffectBufferInfo
 
 | Parameter | Description |
 | -- | -- |
-| [OH_EffectBufferInfo](capi-imageeffect-oh-effectbufferinfo.md) *info | Encapsulate OH_EffectBufferInfo structure instance pointer |
+| [OH_EffectBufferInfo](capi-imageeffect-oh-effectbufferinfo.md) \*info | Encapsulate OH_EffectBufferInfo structure instance pointer |
 | int64_t timestamp | Indicates the timestamp of the image frame data for the OHNativeWindow input type. |
 
 **Returns**:
@@ -753,8 +753,8 @@ Get the timestamp of the image from OH_EffectBufferInfo
 
 | Parameter | Description |
 | -- | -- |
-| [OH_EffectBufferInfo](capi-imageeffect-oh-effectbufferinfo.md) *info | Encapsulate OH_EffectBufferInfo structure instance pointer |
-| int64_t *timestamp | Indicates the timestamp of the image frame data for the OHNativeWindow input type. |
+| [OH_EffectBufferInfo](capi-imageeffect-oh-effectbufferinfo.md) \*info | Encapsulate OH_EffectBufferInfo structure instance pointer |
+| int64_t \*timestamp | Indicates the timestamp of the image frame data for the OHNativeWindow input type. |
 
 **Returns**:
 
@@ -782,7 +782,7 @@ Sets the texture ID of the image for an OH_EffectBufferInfo struct.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_EffectBufferInfo](capi-imageeffect-oh-effectbufferinfo.md) *info | Pointer to an instance of the OH_EffectBufferInfo struct. |
+| [OH_EffectBufferInfo](capi-imageeffect-oh-effectbufferinfo.md) \*info | Pointer to an instance of the OH_EffectBufferInfo struct. |
 | int32_t textureId | Pointer to the texture ID of the image. |
 
 **Returns**:
@@ -811,8 +811,8 @@ Obtains the texture ID of an image from an OH_EffectBufferInfo struct.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_EffectBufferInfo](capi-imageeffect-oh-effectbufferinfo.md) *info | Pointer to an instance of the OH_EffectBufferInfo struct. |
-| int32_t *textureId | Texture ID of the image. |
+| [OH_EffectBufferInfo](capi-imageeffect-oh-effectbufferinfo.md) \*info | Pointer to an instance of the OH_EffectBufferInfo struct. |
+| int32_t \*textureId | Texture ID of the image. |
 
 **Returns**:
 
@@ -840,7 +840,7 @@ Clear the internal resources of the OH_EffectBufferInfo and destroy the OH_Effec
 
 | Parameter | Description |
 | -- | -- |
-| [OH_EffectBufferInfo](capi-imageeffect-oh-effectbufferinfo.md) *info | Encapsulate OH_EffectBufferInfo structure instance pointer |
+| [OH_EffectBufferInfo](capi-imageeffect-oh-effectbufferinfo.md) \*info | Encapsulate OH_EffectBufferInfo structure instance pointer |
 
 **Returns**:
 
@@ -868,9 +868,9 @@ When executing the method of [OH_EffectFilter_SetValue](capi-image-effect-filter
 
 | Parameter | Description |
 | -- | -- |
-| [OH_EffectFilter](capi-imageeffect-oh-effectfilter.md) *filter | Encapsulate OH_EffectFilter structure instance pointer |
-| const char *key | Indicates the key of the filter |
-| const ImageEffect_Any *value | Indicates the value corresponding to the key of the filter |
+| [OH_EffectFilter](capi-imageeffect-oh-effectfilter.md) \*filter | Encapsulate OH_EffectFilter structure instance pointer |
+| const char \*key | Indicates the key of the filter |
+| const ImageEffect_Any \*value | Indicates the value corresponding to the key of the filter |
 
 **Returns**:
 
@@ -898,8 +898,8 @@ Actively execute this callback function at the end of invoking the method of [OH
 
 | Parameter | Description |
 | -- | -- |
-| [OH_EffectFilter](capi-imageeffect-oh-effectfilter.md) *filter | Encapsulate OH_EffectFilter structure instance pointer |
-| [OH_EffectBufferInfo](capi-imageeffect-oh-effectbufferinfo.md) *info | Indicates the information of the image, such as width, height, etc. See [OH_EffectBufferInfo](capi-imageeffect-oh-effectbufferinfo.md) |
+| [OH_EffectFilter](capi-imageeffect-oh-effectfilter.md) \*filter | Encapsulate OH_EffectFilter structure instance pointer |
+| [OH_EffectBufferInfo](capi-imageeffect-oh-effectbufferinfo.md) \*info | Indicates the information of the image, such as width, height, etc. See [OH_EffectBufferInfo](capi-imageeffect-oh-effectbufferinfo.md) |
 
 ### OH_EffectFilterDelegate_Render()
 
@@ -921,8 +921,8 @@ When the method of OH_ImageEffect_Start is executed on delegate filter that is c
 
 | Parameter | Description |
 | -- | -- |
-| [OH_EffectFilter](capi-imageeffect-oh-effectfilter.md) *filter | Encapsulate OH_EffectFilter structure instance pointer |
-| [OH_EffectBufferInfo](capi-imageeffect-oh-effectbufferinfo.md) *info | Indicates the information of the image, such as width, height, etc. See [OH_EffectBufferInfo](capi-imageeffect-oh-effectbufferinfo.md) |
+| [OH_EffectFilter](capi-imageeffect-oh-effectfilter.md) \*filter | Encapsulate OH_EffectFilter structure instance pointer |
+| [OH_EffectBufferInfo](capi-imageeffect-oh-effectbufferinfo.md) \*info | Indicates the information of the image, such as width, height, etc. See [OH_EffectBufferInfo](capi-imageeffect-oh-effectbufferinfo.md) |
 | [OH_EffectFilterDelegate_PushData](capi-image-effect-filter-h.md#oh_effectfilterdelegate_pushdata) pushData | Indicates the callback function for passing possible new OH_EffectBufferInfo to the next filter. See [OH_EffectFilterDelegate_PushData](capi-image-effect-filter-h.md#oh_effectfilterdelegate_pushdata) |
 
 **Returns**:
@@ -951,8 +951,8 @@ When the method of OH_ImageEffect_Save is executed on delegate filter that is co
 
 | Parameter | Description |
 | -- | -- |
-| [OH_EffectFilter](capi-imageeffect-oh-effectfilter.md) *filter | Encapsulate OH_EffectFilter structure instance pointer |
-| char **info | Indicates the serialized information that is obtained by converting the delegate filter parameters to JSON string |
+| [OH_EffectFilter](capi-imageeffect-oh-effectfilter.md) \*filter | Encapsulate OH_EffectFilter structure instance pointer |
+| char \*\*info | Indicates the serialized information that is obtained by converting the delegate filter parameters to JSON string |
 
 **Returns**:
 
@@ -980,13 +980,13 @@ When the method of OH_ImageEffect_Restore is executed on delegate filter that is
 
 | Parameter | Description |
 | -- | -- |
-| const char *info | Indicates the serialized information that is obtained by converting the delegate filter parameters to JSON string |
+| const char \*info | Indicates the serialized information that is obtained by converting the delegate filter parameters to JSON string |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [OH_EffectFilter *](capi-imageeffect-oh-effectfilter.md) | Returns a pointer to an OH_EffectFilter instance if the execution is successful, otherwise returns nullptr |
+| [OH_EffectFilter \*](capi-imageeffect-oh-effectfilter.md) | Returns a pointer to an OH_EffectFilter instance if the execution is successful, otherwise returns nullptr |
 
 ### OH_EffectFilter_Create()
 
@@ -1008,13 +1008,13 @@ Create an OH_EffectFilter instance. It should be noted that the life cycle of th
 
 | Parameter | Description |
 | -- | -- |
-| const char *name | Indicates the filter name. For example, see [OH_EFFECT_BRIGHTNESS_FILTER](capi-image-effect-filter-h.md#macros) |
+| const char \*name | Indicates the filter name. For example, see [OH_EFFECT_BRIGHTNESS_FILTER](capi-image-effect-filter-h.md#macros) |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [OH_EffectFilter *](capi-imageeffect-oh-effectfilter.md) | Returns a pointer to an OH_EffectFilter instance if the execution is successful, otherwise returns nullptr |
+| [OH_EffectFilter \*](capi-imageeffect-oh-effectfilter.md) | Returns a pointer to an OH_EffectFilter instance if the execution is successful, otherwise returns nullptr |
 
 ### OH_EffectFilter_SetValue()
 
@@ -1036,9 +1036,9 @@ Set the filter parameter. It can be set multiple parameters by invoking this fun
 
 | Parameter | Description |
 | -- | -- |
-| [OH_EffectFilter](capi-imageeffect-oh-effectfilter.md) *filter | Encapsulate OH_EffectFilter structure instance pointer |
-| const char *key | Indicates the key of the filter. For example, see [OH_EFFECT_FILTER_INTENSITY_KEY](capi-image-effect-filter-h.md#macros) |
-| const ImageEffect_Any *value | Indicates the value corresponding to the key of the filter |
+| [OH_EffectFilter](capi-imageeffect-oh-effectfilter.md) \*filter | Encapsulate OH_EffectFilter structure instance pointer |
+| const char \*key | Indicates the key of the filter. For example, see [OH_EFFECT_FILTER_INTENSITY_KEY](capi-image-effect-filter-h.md#macros) |
+| const ImageEffect_Any \*value | Indicates the value corresponding to the key of the filter |
 
 **Returns**:
 
@@ -1066,9 +1066,9 @@ Get the filter parameter
 
 | Parameter | Description |
 | -- | -- |
-| [OH_EffectFilter](capi-imageeffect-oh-effectfilter.md) *filter | Encapsulate OH_EffectFilter structure instance pointer |
-| const char *key | Indicates the key of the filter |
-| ImageEffect_Any *value | Indicates the value corresponding to the key of the filter |
+| [OH_EffectFilter](capi-imageeffect-oh-effectfilter.md) \*filter | Encapsulate OH_EffectFilter structure instance pointer |
+| const char \*key | Indicates the key of the filter |
+| ImageEffect_Any \*value | Indicates the value corresponding to the key of the filter |
 
 **Returns**:
 
@@ -1096,8 +1096,8 @@ Register the delegate filter
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_EffectFilterInfo](capi-imageeffect-oh-effectfilterinfo.md) *info | Indicates the capabilities supported by delegate filter, see [OH_EffectFilterInfo](capi-imageeffect-oh-effectfilterinfo.md) |
-| const ImageEffect_FilterDelegate *delegate | A collection of all callback functions, see ImageEffect_FilterDelegate |
+| [const OH_EffectFilterInfo](capi-imageeffect-oh-effectfilterinfo.md) \*info | Indicates the capabilities supported by delegate filter, see [OH_EffectFilterInfo](capi-imageeffect-oh-effectfilterinfo.md) |
+| const ImageEffect_FilterDelegate \*delegate | A collection of all callback functions, see ImageEffect_FilterDelegate |
 
 **Returns**:
 
@@ -1125,13 +1125,13 @@ Lookup for the filter names that matches the lookup condition. It should be note
 
 | Parameter | Description |
 | -- | -- |
-| const char *key | Indicates the lookup condition |
+| const char \*key | Indicates the lookup condition |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| ImageEffect_FilterNames * | Returns Filter name array that matches the key, see ImageEffect_FilterNames |
+| ImageEffect_FilterNames \* | Returns Filter name array that matches the key, see ImageEffect_FilterNames |
 
 ### OH_EffectFilter_ReleaseFilterNames()
 
@@ -1169,8 +1169,8 @@ Lookup for the capabilities that supported by the filter
 
 | Parameter | Description |
 | -- | -- |
-| const char *name | Indicates the filter name |
-| [OH_EffectFilterInfo](capi-imageeffect-oh-effectfilterinfo.md) *info | Indicates the capabilities supported by the filter, see [OH_EffectFilterInfo](capi-imageeffect-oh-effectfilterinfo.md) |
+| const char \*name | Indicates the filter name |
+| [OH_EffectFilterInfo](capi-imageeffect-oh-effectfilterinfo.md) \*info | Indicates the capabilities supported by the filter, see [OH_EffectFilterInfo](capi-imageeffect-oh-effectfilterinfo.md) |
 
 **Returns**:
 
@@ -1198,9 +1198,9 @@ Render the filter effects. The function is designed to support the same input an
 
 | Parameter | Description |
 | -- | -- |
-| [OH_EffectFilter](capi-imageeffect-oh-effectfilter.md) *filter | Encapsulate OH_EffectFilter structure instance pointer |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *inputPixelmap | Indicates the input image |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *outputPixelmap | Indicates the output image |
+| [OH_EffectFilter](capi-imageeffect-oh-effectfilter.md) \*filter | Encapsulate OH_EffectFilter structure instance pointer |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*inputPixelmap | Indicates the input image |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*outputPixelmap | Indicates the output image |
 
 **Returns**:
 
@@ -1228,7 +1228,7 @@ Applies the filter effect using texture IDs. This function does not support usin
 
 | Parameter | Description |
 | -- | -- |
-| [OH_EffectFilter](capi-imageeffect-oh-effectfilter.md) *filter | Pointer to an instance of the OH_EffectFilter struct. |
+| [OH_EffectFilter](capi-imageeffect-oh-effectfilter.md) \*filter | Pointer to an instance of the OH_EffectFilter struct. |
 | int32_t inputTextureId | ID of the input texture. This ID must be valid and bound to a texture of the GL_TEXTURE_2D GL_TEXTURE_2D type. |
 | int32_t outputTextureId | ID of the output texture. This ID must be valid. If it is not bound to a texture, it will will automatically be bound to a GL_TEXTURE_2D type. If the texture is already bound and the size is inappropriate, inappropriate, the rendered result may be cropped or partially filled into this texture. |
 | int32_t colorSpace | Color space of the image. |
@@ -1259,7 +1259,7 @@ Clear the internal resources of the OH_EffectFilter and destroy the OH_EffectFil
 
 | Parameter | Description |
 | -- | -- |
-| [OH_EffectFilter](capi-imageeffect-oh-effectfilter.md) *filter | Encapsulate OH_EffectFilter structure instance pointer |
+| [OH_EffectFilter](capi-imageeffect-oh-effectfilter.md) \*filter | Encapsulate OH_EffectFilter structure instance pointer |
 
 **Returns**:
 

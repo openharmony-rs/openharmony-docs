@@ -47,8 +47,8 @@ Neural Network Runtime定义的结构体和枚举值。<br> include "neural_netw
 
 | 名称 | typedef关键字 | 描述 |
 | -- | -- | -- |
-| [typedef void (\*NN_OnRunDone)(void *userData, OH_NN_ReturnCode errCode, void *outputTensor[], int32_t outputCount)](#nn_onrundone) | NN_OnRunDone | 异步推理结束后的回调处理函数句柄。 使用参数userData来查询希望获取的那次异步推理执行。 userData与调用异步推理[OH_NNExecutor_RunAsync](capi-neural-network-core-h.md#oh_nnexecutor_runasync)接口时传入的参数userData是一致的。 <br> 使用参数errCode（[OH_NN_ReturnCode](capi-neural-network-runtime-type-h.md#oh_nn_returncode)类型）来获取该次异步推理的返回状态。 |
-| [typedef void (\*NN_OnServiceDied)(void *userData)](#nn_onservicedied) | NN_OnServiceDied | 异步推理执行期间设备驱动服务异常终止时的回调处理函数句柄。<br> 如果该回调函数被调用，您需要重新编译模型。 <br> 使用参数userData来查询希望获取的那次异步推理执行。 userData与调用异步推理[OH_NNExecutor_RunAsync](capi-neural-network-core-h.md#oh_nnexecutor_runasync)接口时传入的参数userData是一致的。 |
+| [typedef void (\*NN_OnRunDone)(void \*userData, OH_NN_ReturnCode errCode, void \*outputTensor[], int32_t outputCount)](#nn_onrundone) | NN_OnRunDone | 异步推理结束后的回调处理函数句柄。 使用参数userData来查询希望获取的那次异步推理执行。 userData与调用异步推理[OH_NNExecutor_RunAsync](capi-neural-network-core-h.md#oh_nnexecutor_runasync)接口时传入的参数userData是一致的。 <br> 使用参数errCode（[OH_NN_ReturnCode](capi-neural-network-runtime-type-h.md#oh_nn_returncode)类型）来获取该次异步推理的返回状态。 |
+| [typedef void (\*NN_OnServiceDied)(void \*userData)](#nn_onservicedied) | NN_OnServiceDied | 异步推理执行期间设备驱动服务异常终止时的回调处理函数句柄。<br> 如果该回调函数被调用，您需要重新编译模型。 <br> 使用参数userData来查询希望获取的那次异步推理执行。 userData与调用异步推理[OH_NNExecutor_RunAsync](capi-neural-network-core-h.md#oh_nnexecutor_runasync)接口时传入的参数userData是一致的。 |
 
 ## 枚举类型说明
 
@@ -565,9 +565,9 @@ typedef void (*NN_OnRunDone)(void *userData, OH_NN_ReturnCode errCode, void *out
 
 | 参数项 | 描述 |
 | -- | -- |
-| void *userData | 异步推理执行的标识符，与调用异步推理[OH_NNExecutor_RunAsync](capi-neural-network-core-h.md#oh_nnexecutor_runasync)接口时传入的参数userData一致。 |
+| void \*userData | 异步推理执行的标识符，与调用异步推理[OH_NNExecutor_RunAsync](capi-neural-network-core-h.md#oh_nnexecutor_runasync)接口时传入的参数userData一致。 |
 | [OH_NN_ReturnCode](capi-neural-network-runtime-type-h.md#oh_nn_returncode) errCode | 该次异步推理的返回状态（[OH_NN_ReturnCode](capi-neural-network-runtime-type-h.md#oh_nn_returncode)类型）。 |
-| void *outputTensor[] | 异步推理的输出张量，与调用异步推理[OH_NNExecutor_RunAsync](capi-neural-network-core-h.md#oh_nnexecutor_runasync)接口时传入的参数outputTensor一致。 |
+| void \*outputTensor[] | 异步推理的输出张量，与调用异步推理[OH_NNExecutor_RunAsync](capi-neural-network-core-h.md#oh_nnexecutor_runasync)接口时传入的参数outputTensor一致。 |
 | int32_t outputCount | 异步推理输出张量的数量，与调用异步推理[OH_NNExecutor_RunAsync](capi-neural-network-core-h.md#oh_nnexecutor_runasync)接口时传入的参数outputCount一致。 |
 
 ### NN_OnServiceDied()
@@ -590,6 +590,6 @@ typedef void (*NN_OnServiceDied)(void *userData)
 
 | 参数项 | 描述 |
 | -- | -- |
-| void *userData | 异步推理执行的标识符，与调用异步推理[OH_NNExecutor_RunAsync](capi-neural-network-core-h.md#oh_nnexecutor_runasync)接口时传入的参数 userData 一致。 |
+| void \*userData | 异步推理执行的标识符，与调用异步推理[OH_NNExecutor_RunAsync](capi-neural-network-core-h.md#oh_nnexecutor_runasync)接口时传入的参数 userData 一致。 |
 
 

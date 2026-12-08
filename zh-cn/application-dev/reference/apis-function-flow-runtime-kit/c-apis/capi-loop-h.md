@@ -28,15 +28,15 @@
 | [FFRT_C_API int ffrt_loop_destroy(ffrt_loop_t loop)](#ffrt_loop_destroy) | 销毁loop。<br> 调用该接口可释放与loop关联的资源。 |
 | [FFRT_C_API int ffrt_loop_run(ffrt_loop_t loop)](#ffrt_loop_run) | 启动一次loop循环。<br> 该函数会独占调用线程，在当前调用线程中同步运行事件循环，直到调用[ffrt_loop_stop](capi-loop-h.md#ffrt_loop_stop)后才会返回。 |
 | [FFRT_C_API void ffrt_loop_stop(ffrt_loop_t loop)](#ffrt_loop_stop) | 停止loop循环。<br> 调用后，正在执行[ffrt_loop_run](capi-loop-h.md#ffrt_loop_run)的线程将停止循环并返回。 |
-| [FFRT_C_API int ffrt_loop_epoll_ctl(ffrt_loop_t loop, int op, int fd, uint32_t events, void* data, ffrt_poller_cb cb)](#ffrt_loop_epoll_ctl) | 在ffrt loop上控制epoll文件描述符。<br> 在目标文件描述符上添加、修改或删除监听的事件。 |
-| [FFRT_C_API ffrt_timer_t ffrt_loop_timer_start(ffrt_loop_t loop, uint64_t timeout, void* data, ffrt_timer_cb cb, bool repeat)](#ffrt_loop_timer_start) | 在ffrt loop上启动定时器。<br> 超时后调用回调函数；若`repeat`为`true`，则周期性重复触发。 |
+| [FFRT_C_API int ffrt_loop_epoll_ctl(ffrt_loop_t loop, int op, int fd, uint32_t events, void\* data, ffrt_poller_cb cb)](#ffrt_loop_epoll_ctl) | 在ffrt loop上控制epoll文件描述符。<br> 在目标文件描述符上添加、修改或删除监听的事件。 |
+| [FFRT_C_API ffrt_timer_t ffrt_loop_timer_start(ffrt_loop_t loop, uint64_t timeout, void\* data, ffrt_timer_cb cb, bool repeat)](#ffrt_loop_timer_start) | 在ffrt loop上启动定时器。<br> 超时后调用回调函数；若`repeat`为`true`，则周期性重复触发。 |
 | [FFRT_C_API int ffrt_loop_timer_stop(ffrt_loop_t loop, ffrt_timer_t handle)](#ffrt_loop_timer_stop) | 在ffrt loop上停止定时器。<br> 调用后，该定时器不再触发。 |
 
 ### 变量
 
 | 名称 | 描述 |
 | -- | -- |
-| void* ffrt_loop_t | loop句柄，用于标识不同的loop。<br>**起始版本：** 12<br>**系统能力：** SystemCapability.Resourceschedule.Ffrt.Core<br><!--Device-void* ffrt_loop_t--><!--Device-void* ffrt_loop_t-End--> |
+| void\* ffrt_loop_t | loop句柄，用于标识不同的loop。<br>**起始版本：** 12<br>**系统能力：** SystemCapability.Resourceschedule.Ffrt.Core<br><!--Device-void* ffrt_loop_t--><!--Device-void* ffrt_loop_t-End--> |
 
 ## 函数说明
 
@@ -180,7 +180,7 @@ FFRT_C_API int ffrt_loop_epoll_ctl(ffrt_loop_t loop, int op, int fd, uint32_t ev
 | int op | 在目标文件描述符上执行的操作类型，如添加、修改或删除。 |
 | int fd | 执行操作的目标文件描述符。 |
 | uint32_t events | 监听的事件类型（如可读、可写等），支持按位或组合。 |
-| void* data | 传递给`cb`的用户数据。 |
+| void\* data | 传递给`cb`的用户数据。 |
 | [ffrt_poller_cb](capi-type-def-h.md#ffrt_poller_cb) cb | 当目标fd被轮询到时执行的用户回调函数。 |
 
 **返回值：**
@@ -211,7 +211,7 @@ FFRT_C_API ffrt_timer_t ffrt_loop_timer_start(ffrt_loop_t loop, uint64_t timeout
 | -- | -- |
 | [ffrt_loop_t](capi-ffrt-ffrt-loop-t.md) loop | loop句柄。 |
 | uint64_t timeout | 超时时间，单位是毫秒，取值范围为[0, +∞)。 |
-| void* data | 传递给`cb`的用户数据。 |
+| void\* data | 传递给`cb`的用户数据。 |
 | [ffrt_timer_cb](capi-type-def-h.md#ffrt_timer_cb) cb | 超时后执行的用户回调函数。 |
 | bool repeat | 是否重复执行该定时器。`true`表示重复，`false`表示只执行一次。 |
 

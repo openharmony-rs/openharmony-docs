@@ -18,8 +18,8 @@ Provides C APIs for the Ethernet NIC module.
 
 | Name | Description |
 | -- | -- |
-| [int32_t OH_Ethernet_GetMacAddress(Ethernet_MacAddrInfoList *macAddrList)](#oh_ethernet_getmacaddress) | Obtains the MAC address list of Ethernet NICs. |
-| [int32_t OH_Ethernet_GetNetAddress(Ethernet_NetAddrList *netAddrList)](#oh_ethernet_getnetaddress) | Obtains the IP address list of Ethernet NICs. |
+| [int32_t OH_Ethernet_GetMacAddress(Ethernet_MacAddrInfoList \*macAddrList)](#oh_ethernet_getmacaddress) | Obtains the MAC address list of Ethernet NICs. |
+| [int32_t OH_Ethernet_GetNetAddress(Ethernet_NetAddrList \*netAddrList)](#oh_ethernet_getnetaddress) | Obtains the IP address list of Ethernet NICs. |
 
 ## Function description
 
@@ -45,7 +45,7 @@ Obtains the MAC address list of Ethernet NICs.
 
 | Parameter | Description |
 | -- | -- |
-| [Ethernet_MacAddrInfoList](capi-netethernet-ethernet-macaddrinfolist.md) *macAddrList | Pointer to the MAC address list of NICs. |
+| [Ethernet_MacAddrInfoList](capi-netethernet-ethernet-macaddrinfolist.md) \*macAddrList | Pointer to the MAC address list of NICs. |
 
 **Returns**:
 
@@ -75,7 +75,7 @@ Obtains the IP address list of Ethernet NICs.
 
 | Parameter | Description |
 | -- | -- |
-| [Ethernet_NetAddrList](capi-netethernet-ethernet-netaddrlist.md) *netAddrList | Pointer to the IP address list of NICs. |
+| [Ethernet_NetAddrList](capi-netethernet-ethernet-netaddrlist.md) \*netAddrList | Pointer to the IP address list of NICs. |
 
 **Returns**:
 

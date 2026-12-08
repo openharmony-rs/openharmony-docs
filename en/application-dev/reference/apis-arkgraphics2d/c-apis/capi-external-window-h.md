@@ -41,43 +41,43 @@ Defines the functions for obtaining and using a native window.
 
 | Name | Description |
 | -- | -- |
-| [OHNativeWindow* OH_NativeWindow_CreateNativeWindow(void* pSurface)](#oh_nativewindow_createnativewindow) | Creates a <b>OHNativeWindow</b> instance. A new <b>OHNativeWindow</b> instance is created each time this function is called.(Deprecated) |
-| [void OH_NativeWindow_DestroyNativeWindow(OHNativeWindow* window)](#oh_nativewindow_destroynativewindow) | Decreases the reference count of a <b>OHNativeWindow</b> instance by 1, and when the reference count reaches 0, destroys the instance. This interface is a non-thread-safe type interface. |
-| [OHNativeWindowBuffer* OH_NativeWindow_CreateNativeWindowBufferFromSurfaceBuffer(void* pSurfaceBuffer)](#oh_nativewindow_createnativewindowbufferfromsurfacebuffer) | Creates a <b>OHNativeWindowBuffer</b> instance. A new <b>OHNativeWindowBuffer</b> instance is created each time this function is called.(Deprecated) |
-| [OHNativeWindowBuffer* OH_NativeWindow_CreateNativeWindowBufferFromNativeBuffer(OH_NativeBuffer* nativeBuffer)](#oh_nativewindow_createnativewindowbufferfromnativebuffer) | Creates a <b>OHNativeWindowBuffer</b> instance. A new <b>OHNativeWindowBuffer</b> instance is created each time this function is called. This interface needs to be used in conjunction with <b>OH_NativeWindow_DestroyNativeWindowBuffer</b>, otherwise memory leaks will occur. This interface is a non-thread-safe type interface. |
-| [void OH_NativeWindow_DestroyNativeWindowBuffer(OHNativeWindowBuffer* buffer)](#oh_nativewindow_destroynativewindowbuffer) | Decreases the reference count of a <b>OHNativeWindowBuffer</b> instance by 1 and, when the reference count reaches 0, destroys the instance. This interface is a non-thread-safe type interface. |
-| [int32_t OH_NativeWindow_NativeWindowRequestBuffer(OHNativeWindow *window, OHNativeWindowBuffer **buffer, int *fenceFd)](#oh_nativewindow_nativewindowrequestbuffer) | Requests a <b>OHNativeWindowBuffer</b> through a <b>OHNativeWindow</b> instance for content production. Before calling this interface, you need to set the width and height of <b>OHNativeWindow</b> through <b>SET_BUFFER_GEOMETRY</b>. This interface needs to be used in conjunction with <b>OH_NativeWindow_NativeWindowFlushBuffer</b>, otherwise buffer will be exhausted. When the fenceFd is used up, you need to close it. This interface is a non-thread-safe type interface. |
-| [int32_t OH_NativeWindow_NativeWindowFlushBuffer(OHNativeWindow *window, OHNativeWindowBuffer *buffer, int fenceFd, Region region)](#oh_nativewindow_nativewindowflushbuffer) | Flushes the <b>OHNativeWindowBuffer</b> filled with the content to the buffer queue through a <b>OHNativeWindow</b> instance for content consumption. The fenceFd will be close by system. This interface is a non-thread-safe type interface. |
-| [int32_t OH_NativeWindow_GetLastFlushedBuffer(OHNativeWindow *window, OHNativeWindowBuffer **buffer, int *fenceFd, float matrix[16])](#oh_nativewindow_getlastflushedbuffer) | Get the last flushed <b>OHNativeWindowBuffer</b> from a <b>OHNativeWindow</b> instance.(Deprecated) |
-| [int32_t OH_NativeWindow_NativeWindowAbortBuffer(OHNativeWindow *window, OHNativeWindowBuffer *buffer)](#oh_nativewindow_nativewindowabortbuffer) | Returns the <b>OHNativeWindowBuffer</b> to the buffer queue through a <b>OHNativeWindow</b> instance, without filling in any content. The <b>OHNativeWindowBuffer</b> can be used for another request. This interface is a non-thread-safe type interface. |
-| [int32_t OH_NativeWindow_NativeWindowHandleOpt(OHNativeWindow *window, int code, ...)](#oh_nativewindow_nativewindowhandleopt) | Sets or obtains the attributes of a native window, including the width, height, and content format. This interface is a non-thread-safe type interface.<br> <p><strong>API Note</strong><br> <strong>Performance Note</strong> <p>By default, the window buffer in the current operating system is accessed via the CPU. If an application does not need to access the window buffer data using the CPU, it can proactively disable CPU access to enhance energy efficiency and reduce power consumption. </p> <p>For details about how to optimize power consumption for data read/write operations in data buffers, see [How do I proactively disable CPU access to window buffers to reduce power consumption?]https://developer.huawei.com/consumer/en/doc/harmonyos-faqs/faqs-arkgraphics-2d-14.</p> </p> |
-| [BufferHandle *OH_NativeWindow_GetBufferHandleFromNative(OHNativeWindowBuffer *buffer)](#oh_nativewindow_getbufferhandlefromnative) | Obtains the pointer to a <b>BufferHandle</b> of a <b>OHNativeWindowBuffer</b> instance. This interface is a non-thread-safe type interface. |
-| [int32_t OH_NativeWindow_NativeObjectReference(void *obj)](#oh_nativewindow_nativeobjectreference) | Adds the reference count of a native object. This interface needs to be used in conjunction with <b>OH_NativeWindow_NativeObjectUnreference</b>, otherwise memory leaks will occur. This interface is a non-thread-safe type interface. |
-| [int32_t OH_NativeWindow_NativeObjectUnreference(void *obj)](#oh_nativewindow_nativeobjectunreference) | Decreases the reference count of a native object and, when the reference count reaches 0, destroys this object. This interface is a non-thread-safe type interface. |
-| [int32_t OH_NativeWindow_GetNativeObjectMagic(void *obj)](#oh_nativewindow_getnativeobjectmagic) | Obtains the magic ID of a native object. This interface is a non-thread-safe type interface. |
-| [int32_t OH_NativeWindow_NativeWindowSetScalingMode(OHNativeWindow *window, uint32_t sequence, OHScalingMode scalingMode)](#oh_nativewindow_nativewindowsetscalingmode) | Sets scalingMode of a native window.(Deprecated) |
-| [int32_t OH_NativeWindow_NativeWindowSetMetaData(OHNativeWindow *window, uint32_t sequence, int32_t size, const OHHDRMetaData *metaData)](#oh_nativewindow_nativewindowsetmetadata) | Sets metaData of a native window.(Deprecated) |
-| [int32_t OH_NativeWindow_NativeWindowSetMetaDataSet(OHNativeWindow *window, uint32_t sequence, OHHDRMetadataKey key, int32_t size, const uint8_t *metaData)](#oh_nativewindow_nativewindowsetmetadataset) | Sets metaDataSet of a native window.(Deprecated) |
-| [int32_t OH_NativeWindow_NativeWindowSetTunnelHandle(OHNativeWindow *window, const OHExtDataHandle *handle)](#oh_nativewindow_nativewindowsettunnelhandle) | Sets tunnel handle of a native window.(Deprecated) |
-| [int32_t OH_NativeWindow_NativeWindowAttachBuffer(OHNativeWindow *window, OHNativeWindowBuffer *buffer)](#oh_nativewindow_nativewindowattachbuffer) | Attach a buffer to an <b>OHNativeWindow</b> instance. This interface needs to be used in conjunction with <b>OH_NativeWindow_NativeWindowDetachBuffer</b>, otherwise buffer management will be chaotic. This interface is a non-thread-safe type interface. |
-| [int32_t OH_NativeWindow_NativeWindowDetachBuffer(OHNativeWindow *window, OHNativeWindowBuffer *buffer)](#oh_nativewindow_nativewindowdetachbuffer) | Detach a buffer from an <b>OHNativeWindow</b> instance. This interface is a non-thread-safe type interface. |
-| [int32_t OH_NativeWindow_GetSurfaceId(OHNativeWindow *window, uint64_t *surfaceId)](#oh_nativewindow_getsurfaceid) | Get surfaceId from native window. This interface is a non-thread-safe type interface. |
-| [int32_t OH_NativeWindow_CreateNativeWindowFromSurfaceId(uint64_t surfaceId, OHNativeWindow **window)](#oh_nativewindow_createnativewindowfromsurfaceid) | Creates an <b>OHNativeWindow</b> instance. This interface needs to be used in conjunction with <b>OH_NativeWindow_DestroyNativeWindow</b>, otherwise memory leaks will occur. If there is a concurrent destroy OHNativeWindow, you need to add once and decrement once to the OHNativeWindow reference count through <b>OH_NativeWindow_NativeObjectReference</b> and <b>OH_NativeWindow_NativeObjectUnreference</b>. If the surface obtained through surfaceId is created in this process, the surface cannot be obtained across processes. This interface is a non-thread-safe type interface. |
-| [int32_t OH_NativeWindow_NativeWindowSetScalingModeV2(OHNativeWindow *window, OHScalingModeV2 scalingMode)](#oh_nativewindow_nativewindowsetscalingmodev2) | Sets scalingMode of a native window. This interface is a non-thread-safe type interface. |
-| [void OH_NativeWindow_SetBufferHold(OHNativeWindow *window)](#oh_nativewindow_setbufferhold) | Set native window buffer hold. This interface is a non-thread-safe type interface. |
-| [int32_t OH_NativeWindow_WriteToParcel(OHNativeWindow *window, OHIPCParcel *parcel)](#oh_nativewindow_writetoparcel) | Write an OHNativeWindow to an OHIPCParcel. This interface is a non-thread-safe type interface. |
-| [int32_t OH_NativeWindow_ReadFromParcel(OHIPCParcel *parcel, OHNativeWindow **window)](#oh_nativewindow_readfromparcel) | Read an OHNativeWindow from an OHIPCParcel. This interface is a non-thread-safe type interface. |
-| [int32_t OH_NativeWindow_GetLastFlushedBufferV2(OHNativeWindow *window, OHNativeWindowBuffer **buffer, int *fenceFd, float matrix[16])](#oh_nativewindow_getlastflushedbufferv2) | Get the last flushed <b>OHNativeWindowBuffer</b> from an <b>OHNativeWindow</b> instance. When the fenceFd is used up, you need to close it. This interface needs to be used in conjunction with <b>OH_NativeWindow_NativeObjectUnreference</b>, otherwise memory leaks will occur. This interface is a non-thread-safe type interface. |
-| [int32_t OH_NativeWindow_SetColorSpace(OHNativeWindow *window, OH_NativeBuffer_ColorSpace colorSpace)](#oh_nativewindow_setcolorspace) | Set the color space of the native window. This interface is a non-thread-safe type interface. |
-| [int32_t OH_NativeWindow_GetColorSpace(OHNativeWindow *window, OH_NativeBuffer_ColorSpace *colorSpace)](#oh_nativewindow_getcolorspace) | Get the color space of the native window. This interface is a non-thread-safe type interface. |
-| [int32_t OH_NativeWindow_SetMetadataValue(OHNativeWindow *window, OH_NativeBuffer_MetadataKey metadataKey, int32_t size, uint8_t *metadata)](#oh_nativewindow_setmetadatavalue) | Set the metadata type of the native window. This interface is a non-thread-safe type interface. |
-| [int32_t OH_NativeWindow_GetMetadataValue(OHNativeWindow *window, OH_NativeBuffer_MetadataKey metadataKey, int32_t *size, uint8_t **metadata)](#oh_nativewindow_getmetadatavalue) | Set the metadata type of the native window. This interface is a non-thread-safe type interface. |
-| [int32_t OH_NativeWindow_CleanCache(OHNativeWindow *window)](#oh_nativewindow_cleancache) | Clean all <b>OHNativeWindowBuffer</b> caches of this <b>OHNativeWindow</b> This interface is a non-thread-safe type interface. |
-| [int32_t OH_NativeWindow_PreAllocBuffers(OHNativeWindow *window, uint32_t allocBufferCnt)](#oh_nativewindow_preallocbuffers) | PreAlloc <b>OHNativeWindowBuffer</b> of this <b>OHNativeWindow</b> This interface is a non-thread-safe type interface. |
-| [int32_t OH_NativeWindow_LockBuffer(OHNativeWindow* window, Region region, OHNativeWindowBuffer** buffer)](#oh_nativewindow_lockbuffer) | Requests an <b>OHNativeWindowBuffer</b> through an <b>OHNativeWindow</b> instance for content production, and lock the <b>OHNativeWindowBuffer</b>, the interface needs to be paired with <b>OH_NativeWindow_UnlockAndFlushBuffer</b> for use, after lock, it must be unlocked in order to relock, repeatedly lock or unlock will return an illegal operation error code, the interface supports rendering images directly through memory read and write on the CPU. This interface is a non-thread-safe type interface. |
-| [int32_t OH_NativeWindow_UnlockAndFlushBuffer(OHNativeWindow* window)](#oh_nativewindow_unlockandflushbuffer) | Flushes the <b>OHNativeWindowBuffer</b> filled with the content to the buffer queue through an <b>OHNativeWindow</b> instance for content consumption, and unlock the <b>OHNativeWindowBuffer</b>. This interface is a non-thread-safe type interface. |
-| [int32_t OH_NativeWindow_Set3DMetadataValue(OHNativeWindow *window, OH_NativeBuffer_3D_MetadataKey metadataKey, int32_t size, uint8_t *metadata)](#oh_nativewindow_set3dmetadatavalue) | Set the 3D metadata of the native window. This interface is a non-thread-safe type interface. |
-| [int32_t OH_NativeWindow_Get3DMetadataValue(OHNativeWindow *window, OH_NativeBuffer_3D_MetadataKey metadataKey, int32_t *size, uint8_t **metadata)](#oh_nativewindow_get3dmetadatavalue) | Get the 3D metadata of the native window. This interface is a non-thread-safe type interface. |
+| [OHNativeWindow\* OH_NativeWindow_CreateNativeWindow(void\* pSurface)](#oh_nativewindow_createnativewindow) | Creates a <b>OHNativeWindow</b> instance. A new <b>OHNativeWindow</b> instance is created each time this function is called.(Deprecated) |
+| [void OH_NativeWindow_DestroyNativeWindow(OHNativeWindow\* window)](#oh_nativewindow_destroynativewindow) | Decreases the reference count of a <b>OHNativeWindow</b> instance by 1, and when the reference count reaches 0, destroys the instance. This interface is a non-thread-safe type interface. |
+| [OHNativeWindowBuffer\* OH_NativeWindow_CreateNativeWindowBufferFromSurfaceBuffer(void\* pSurfaceBuffer)](#oh_nativewindow_createnativewindowbufferfromsurfacebuffer) | Creates a <b>OHNativeWindowBuffer</b> instance. A new <b>OHNativeWindowBuffer</b> instance is created each time this function is called.(Deprecated) |
+| [OHNativeWindowBuffer\* OH_NativeWindow_CreateNativeWindowBufferFromNativeBuffer(OH_NativeBuffer\* nativeBuffer)](#oh_nativewindow_createnativewindowbufferfromnativebuffer) | Creates a <b>OHNativeWindowBuffer</b> instance. A new <b>OHNativeWindowBuffer</b> instance is created each time this function is called. This interface needs to be used in conjunction with <b>OH_NativeWindow_DestroyNativeWindowBuffer</b>, otherwise memory leaks will occur. This interface is a non-thread-safe type interface. |
+| [void OH_NativeWindow_DestroyNativeWindowBuffer(OHNativeWindowBuffer\* buffer)](#oh_nativewindow_destroynativewindowbuffer) | Decreases the reference count of a <b>OHNativeWindowBuffer</b> instance by 1 and, when the reference count reaches 0, destroys the instance. This interface is a non-thread-safe type interface. |
+| [int32_t OH_NativeWindow_NativeWindowRequestBuffer(OHNativeWindow \*window, OHNativeWindowBuffer \*\*buffer, int \*fenceFd)](#oh_nativewindow_nativewindowrequestbuffer) | Requests a <b>OHNativeWindowBuffer</b> through a <b>OHNativeWindow</b> instance for content production. Before calling this interface, you need to set the width and height of <b>OHNativeWindow</b> through <b>SET_BUFFER_GEOMETRY</b>. This interface needs to be used in conjunction with <b>OH_NativeWindow_NativeWindowFlushBuffer</b>, otherwise buffer will be exhausted. When the fenceFd is used up, you need to close it. This interface is a non-thread-safe type interface. |
+| [int32_t OH_NativeWindow_NativeWindowFlushBuffer(OHNativeWindow \*window, OHNativeWindowBuffer \*buffer, int fenceFd, Region region)](#oh_nativewindow_nativewindowflushbuffer) | Flushes the <b>OHNativeWindowBuffer</b> filled with the content to the buffer queue through a <b>OHNativeWindow</b> instance for content consumption. The fenceFd will be close by system. This interface is a non-thread-safe type interface. |
+| [int32_t OH_NativeWindow_GetLastFlushedBuffer(OHNativeWindow \*window, OHNativeWindowBuffer \*\*buffer, int \*fenceFd, float matrix[16])](#oh_nativewindow_getlastflushedbuffer) | Get the last flushed <b>OHNativeWindowBuffer</b> from a <b>OHNativeWindow</b> instance.(Deprecated) |
+| [int32_t OH_NativeWindow_NativeWindowAbortBuffer(OHNativeWindow \*window, OHNativeWindowBuffer \*buffer)](#oh_nativewindow_nativewindowabortbuffer) | Returns the <b>OHNativeWindowBuffer</b> to the buffer queue through a <b>OHNativeWindow</b> instance, without filling in any content. The <b>OHNativeWindowBuffer</b> can be used for another request. This interface is a non-thread-safe type interface. |
+| [int32_t OH_NativeWindow_NativeWindowHandleOpt(OHNativeWindow \*window, int code, ...)](#oh_nativewindow_nativewindowhandleopt) | Sets or obtains the attributes of a native window, including the width, height, and content format. This interface is a non-thread-safe type interface.<br> <p><strong>API Note</strong><br> <strong>Performance Note</strong> <p>By default, the window buffer in the current operating system is accessed via the CPU. If an application does not need to access the window buffer data using the CPU, it can proactively disable CPU access to enhance energy efficiency and reduce power consumption. </p> <p>For details about how to optimize power consumption for data read/write operations in data buffers, see [How do I proactively disable CPU access to window buffers to reduce power consumption?]https://developer.huawei.com/consumer/en/doc/harmonyos-faqs/faqs-arkgraphics-2d-14.</p> </p> |
+| [BufferHandle \*OH_NativeWindow_GetBufferHandleFromNative(OHNativeWindowBuffer \*buffer)](#oh_nativewindow_getbufferhandlefromnative) | Obtains the pointer to a <b>BufferHandle</b> of a <b>OHNativeWindowBuffer</b> instance. This interface is a non-thread-safe type interface. |
+| [int32_t OH_NativeWindow_NativeObjectReference(void \*obj)](#oh_nativewindow_nativeobjectreference) | Adds the reference count of a native object. This interface needs to be used in conjunction with <b>OH_NativeWindow_NativeObjectUnreference</b>, otherwise memory leaks will occur. This interface is a non-thread-safe type interface. |
+| [int32_t OH_NativeWindow_NativeObjectUnreference(void \*obj)](#oh_nativewindow_nativeobjectunreference) | Decreases the reference count of a native object and, when the reference count reaches 0, destroys this object. This interface is a non-thread-safe type interface. |
+| [int32_t OH_NativeWindow_GetNativeObjectMagic(void \*obj)](#oh_nativewindow_getnativeobjectmagic) | Obtains the magic ID of a native object. This interface is a non-thread-safe type interface. |
+| [int32_t OH_NativeWindow_NativeWindowSetScalingMode(OHNativeWindow \*window, uint32_t sequence, OHScalingMode scalingMode)](#oh_nativewindow_nativewindowsetscalingmode) | Sets scalingMode of a native window.(Deprecated) |
+| [int32_t OH_NativeWindow_NativeWindowSetMetaData(OHNativeWindow \*window, uint32_t sequence, int32_t size, const OHHDRMetaData \*metaData)](#oh_nativewindow_nativewindowsetmetadata) | Sets metaData of a native window.(Deprecated) |
+| [int32_t OH_NativeWindow_NativeWindowSetMetaDataSet(OHNativeWindow \*window, uint32_t sequence, OHHDRMetadataKey key, int32_t size, const uint8_t \*metaData)](#oh_nativewindow_nativewindowsetmetadataset) | Sets metaDataSet of a native window.(Deprecated) |
+| [int32_t OH_NativeWindow_NativeWindowSetTunnelHandle(OHNativeWindow \*window, const OHExtDataHandle \*handle)](#oh_nativewindow_nativewindowsettunnelhandle) | Sets tunnel handle of a native window.(Deprecated) |
+| [int32_t OH_NativeWindow_NativeWindowAttachBuffer(OHNativeWindow \*window, OHNativeWindowBuffer \*buffer)](#oh_nativewindow_nativewindowattachbuffer) | Attach a buffer to an <b>OHNativeWindow</b> instance. This interface needs to be used in conjunction with <b>OH_NativeWindow_NativeWindowDetachBuffer</b>, otherwise buffer management will be chaotic. This interface is a non-thread-safe type interface. |
+| [int32_t OH_NativeWindow_NativeWindowDetachBuffer(OHNativeWindow \*window, OHNativeWindowBuffer \*buffer)](#oh_nativewindow_nativewindowdetachbuffer) | Detach a buffer from an <b>OHNativeWindow</b> instance. This interface is a non-thread-safe type interface. |
+| [int32_t OH_NativeWindow_GetSurfaceId(OHNativeWindow \*window, uint64_t \*surfaceId)](#oh_nativewindow_getsurfaceid) | Get surfaceId from native window. This interface is a non-thread-safe type interface. |
+| [int32_t OH_NativeWindow_CreateNativeWindowFromSurfaceId(uint64_t surfaceId, OHNativeWindow \*\*window)](#oh_nativewindow_createnativewindowfromsurfaceid) | Creates an <b>OHNativeWindow</b> instance. This interface needs to be used in conjunction with <b>OH_NativeWindow_DestroyNativeWindow</b>, otherwise memory leaks will occur. If there is a concurrent destroy OHNativeWindow, you need to add once and decrement once to the OHNativeWindow reference count through <b>OH_NativeWindow_NativeObjectReference</b> and <b>OH_NativeWindow_NativeObjectUnreference</b>. If the surface obtained through surfaceId is created in this process, the surface cannot be obtained across processes. This interface is a non-thread-safe type interface. |
+| [int32_t OH_NativeWindow_NativeWindowSetScalingModeV2(OHNativeWindow \*window, OHScalingModeV2 scalingMode)](#oh_nativewindow_nativewindowsetscalingmodev2) | Sets scalingMode of a native window. This interface is a non-thread-safe type interface. |
+| [void OH_NativeWindow_SetBufferHold(OHNativeWindow \*window)](#oh_nativewindow_setbufferhold) | Set native window buffer hold. This interface is a non-thread-safe type interface. |
+| [int32_t OH_NativeWindow_WriteToParcel(OHNativeWindow \*window, OHIPCParcel \*parcel)](#oh_nativewindow_writetoparcel) | Write an OHNativeWindow to an OHIPCParcel. This interface is a non-thread-safe type interface. |
+| [int32_t OH_NativeWindow_ReadFromParcel(OHIPCParcel \*parcel, OHNativeWindow \*\*window)](#oh_nativewindow_readfromparcel) | Read an OHNativeWindow from an OHIPCParcel. This interface is a non-thread-safe type interface. |
+| [int32_t OH_NativeWindow_GetLastFlushedBufferV2(OHNativeWindow \*window, OHNativeWindowBuffer \*\*buffer, int \*fenceFd, float matrix[16])](#oh_nativewindow_getlastflushedbufferv2) | Get the last flushed <b>OHNativeWindowBuffer</b> from an <b>OHNativeWindow</b> instance. When the fenceFd is used up, you need to close it. This interface needs to be used in conjunction with <b>OH_NativeWindow_NativeObjectUnreference</b>, otherwise memory leaks will occur. This interface is a non-thread-safe type interface. |
+| [int32_t OH_NativeWindow_SetColorSpace(OHNativeWindow \*window, OH_NativeBuffer_ColorSpace colorSpace)](#oh_nativewindow_setcolorspace) | Set the color space of the native window. This interface is a non-thread-safe type interface. |
+| [int32_t OH_NativeWindow_GetColorSpace(OHNativeWindow \*window, OH_NativeBuffer_ColorSpace \*colorSpace)](#oh_nativewindow_getcolorspace) | Get the color space of the native window. This interface is a non-thread-safe type interface. |
+| [int32_t OH_NativeWindow_SetMetadataValue(OHNativeWindow \*window, OH_NativeBuffer_MetadataKey metadataKey, int32_t size, uint8_t \*metadata)](#oh_nativewindow_setmetadatavalue) | Set the metadata type of the native window. This interface is a non-thread-safe type interface. |
+| [int32_t OH_NativeWindow_GetMetadataValue(OHNativeWindow \*window, OH_NativeBuffer_MetadataKey metadataKey, int32_t \*size, uint8_t \*\*metadata)](#oh_nativewindow_getmetadatavalue) | Set the metadata type of the native window. This interface is a non-thread-safe type interface. |
+| [int32_t OH_NativeWindow_CleanCache(OHNativeWindow \*window)](#oh_nativewindow_cleancache) | Clean all <b>OHNativeWindowBuffer</b> caches of this <b>OHNativeWindow</b> This interface is a non-thread-safe type interface. |
+| [int32_t OH_NativeWindow_PreAllocBuffers(OHNativeWindow \*window, uint32_t allocBufferCnt)](#oh_nativewindow_preallocbuffers) | PreAlloc <b>OHNativeWindowBuffer</b> of this <b>OHNativeWindow</b> This interface is a non-thread-safe type interface. |
+| [int32_t OH_NativeWindow_LockBuffer(OHNativeWindow\* window, Region region, OHNativeWindowBuffer\*\* buffer)](#oh_nativewindow_lockbuffer) | Requests an <b>OHNativeWindowBuffer</b> through an <b>OHNativeWindow</b> instance for content production, and lock the <b>OHNativeWindowBuffer</b>, the interface needs to be paired with <b>OH_NativeWindow_UnlockAndFlushBuffer</b> for use, after lock, it must be unlocked in order to relock, repeatedly lock or unlock will return an illegal operation error code, the interface supports rendering images directly through memory read and write on the CPU. This interface is a non-thread-safe type interface. |
+| [int32_t OH_NativeWindow_UnlockAndFlushBuffer(OHNativeWindow\* window)](#oh_nativewindow_unlockandflushbuffer) | Flushes the <b>OHNativeWindowBuffer</b> filled with the content to the buffer queue through an <b>OHNativeWindow</b> instance for content consumption, and unlock the <b>OHNativeWindowBuffer</b>. This interface is a non-thread-safe type interface. |
+| [int32_t OH_NativeWindow_Set3DMetadataValue(OHNativeWindow \*window, OH_NativeBuffer_3D_MetadataKey metadataKey, int32_t size, uint8_t \*metadata)](#oh_nativewindow_set3dmetadatavalue) | Set the 3D metadata of the native window. This interface is a non-thread-safe type interface. |
+| [int32_t OH_NativeWindow_Get3DMetadataValue(OHNativeWindow \*window, OH_NativeBuffer_3D_MetadataKey metadataKey, int32_t \*size, uint8_t \*\*metadata)](#oh_nativewindow_get3dmetadatavalue) | Get the 3D metadata of the native window. This interface is a non-thread-safe type interface. |
 
 ## Enum type description
 
@@ -263,13 +263,13 @@ Creates a <b>OHNativeWindow</b> instance. A new <b>OHNativeWindow</b> instance i
 
 | Parameter | Description |
 | -- | -- |
-| void* pSurface | Indicates the pointer to a <b>ProduceSurface</b>. The type is a pointer to <b>sptr<OHOS::Surface></b>. |
+| void\* pSurface | Indicates the pointer to a <b>ProduceSurface</b>. The type is a pointer to <b>sptr<OHOS::Surface></b>. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [OHNativeWindow*](capi-nativewindow-nativewindow.md) | Returns the pointer to the <b>OHNativeWindow</b> instance created. |
+| [OHNativeWindow\*](capi-nativewindow-nativewindow.md) | Returns the pointer to the <b>OHNativeWindow</b> instance created. |
 
 ### OH_NativeWindow_DestroyNativeWindow()
 
@@ -291,7 +291,7 @@ Decreases the reference count of a <b>OHNativeWindow</b> instance by 1, and when
 
 | Parameter | Description |
 | -- | -- |
-| [OHNativeWindow](capi-nativewindow-nativewindow.md)* window | Indicates the pointer to a <b>OHNativeWindow</b> instance. |
+| [OHNativeWindow](capi-nativewindow-nativewindow.md)\* window | Indicates the pointer to a <b>OHNativeWindow</b> instance. |
 
 ### OH_NativeWindow_CreateNativeWindowBufferFromSurfaceBuffer()
 
@@ -317,13 +317,13 @@ Creates a <b>OHNativeWindowBuffer</b> instance. A new <b>OHNativeWindowBuffer</b
 
 | Parameter | Description |
 | -- | -- |
-| void* pSurfaceBuffer | Indicates the pointer to a produce buffer. The type is <b>sptr<OHOS::SurfaceBuffer></b>. |
+| void\* pSurfaceBuffer | Indicates the pointer to a produce buffer. The type is <b>sptr<OHOS::SurfaceBuffer></b>. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [OHNativeWindowBuffer*](capi-nativewindow-nativewindowbuffer.md) | Returns the pointer to the <b>OHNativeWindowBuffer</b> instance created. |
+| [OHNativeWindowBuffer\*](capi-nativewindow-nativewindowbuffer.md) | Returns the pointer to the <b>OHNativeWindowBuffer</b> instance created. |
 
 ### OH_NativeWindow_CreateNativeWindowBufferFromNativeBuffer()
 
@@ -345,13 +345,13 @@ Creates a <b>OHNativeWindowBuffer</b> instance. A new <b>OHNativeWindowBuffer</b
 
 | Parameter | Description |
 | -- | -- |
-| [OH_NativeBuffer](capi-nativewindow-oh-nativebuffer.md)* nativeBuffer | Indicates the pointer to a native buffer. The type is <b>OH_NativeBuffer*</b>. |
+| [OH_NativeBuffer](capi-nativewindow-oh-nativebuffer.md)\* nativeBuffer | Indicates the pointer to a native buffer. The type is <b>OH_NativeBuffer*</b>. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [OHNativeWindowBuffer*](capi-nativewindow-nativewindowbuffer.md) | Returns the pointer to the <b>OHNativeWindowBuffer</b> instance created. |
+| [OHNativeWindowBuffer\*](capi-nativewindow-nativewindowbuffer.md) | Returns the pointer to the <b>OHNativeWindowBuffer</b> instance created. |
 
 ### OH_NativeWindow_DestroyNativeWindowBuffer()
 
@@ -373,7 +373,7 @@ Decreases the reference count of a <b>OHNativeWindowBuffer</b> instance by 1 and
 
 | Parameter | Description |
 | -- | -- |
-| [OHNativeWindowBuffer](capi-nativewindow-nativewindowbuffer.md)* buffer | Indicates the pointer to a <b>OHNativeWindowBuffer</b> instance. |
+| [OHNativeWindowBuffer](capi-nativewindow-nativewindowbuffer.md)\* buffer | Indicates the pointer to a <b>OHNativeWindowBuffer</b> instance. |
 
 ### OH_NativeWindow_NativeWindowRequestBuffer()
 
@@ -395,9 +395,9 @@ Requests a <b>OHNativeWindowBuffer</b> through a <b>OHNativeWindow</b> instance 
 
 | Parameter | Description |
 | -- | -- |
-| [OHNativeWindow](capi-nativewindow-nativewindow.md) *window | Indicates the pointer to a <b>OHNativeWindow</b> instance. |
-| [OHNativeWindowBuffer](capi-nativewindow-nativewindowbuffer.md) **buffer | Indicates the double pointer to a <b>OHNativeWindowBuffer</b> instance. |
-| int *fenceFd | Indicates the pointer to a file descriptor handle. |
+| [OHNativeWindow](capi-nativewindow-nativewindow.md) \*window | Indicates the pointer to a <b>OHNativeWindow</b> instance. |
+| [OHNativeWindowBuffer](capi-nativewindow-nativewindowbuffer.md) \*\*buffer | Indicates the double pointer to a <b>OHNativeWindowBuffer</b> instance. |
+| int \*fenceFd | Indicates the pointer to a file descriptor handle. |
 
 **Returns**:
 
@@ -425,8 +425,8 @@ Flushes the <b>OHNativeWindowBuffer</b> filled with the content to the buffer qu
 
 | Parameter | Description |
 | -- | -- |
-| [OHNativeWindow](capi-nativewindow-nativewindow.md) *window | Indicates the pointer to a <b>OHNativeWindow</b> instance. |
-| [OHNativeWindowBuffer](capi-nativewindow-nativewindowbuffer.md) *buffer | Indicates the pointer to a <b>OHNativeWindowBuffer</b> instance. |
+| [OHNativeWindow](capi-nativewindow-nativewindow.md) \*window | Indicates the pointer to a <b>OHNativeWindow</b> instance. |
+| [OHNativeWindowBuffer](capi-nativewindow-nativewindowbuffer.md) \*buffer | Indicates the pointer to a <b>OHNativeWindowBuffer</b> instance. |
 | int fenceFd | Indicates a file descriptor handle, which is used for timing synchronization. |
 | [Region](capi-nativewindow-region.md) region | Indicates a dirty region where content is updated. |
 
@@ -460,9 +460,9 @@ Get the last flushed <b>OHNativeWindowBuffer</b> from a <b>OHNativeWindow</b> in
 
 | Parameter | Description |
 | -- | -- |
-| [OHNativeWindow](capi-nativewindow-nativewindow.md) *window | Indicates the pointer to a <b>OHNativeWindow</b> instance. |
-| [OHNativeWindowBuffer](capi-nativewindow-nativewindowbuffer.md) **buffer | Indicates the pointer to a <b>OHNativeWindowBuffer</b> pointer. |
-| int *fenceFd | Indicates the pointer to a file descriptor handle. |
+| [OHNativeWindow](capi-nativewindow-nativewindow.md) \*window | Indicates the pointer to a <b>OHNativeWindow</b> instance. |
+| [OHNativeWindowBuffer](capi-nativewindow-nativewindowbuffer.md) \*\*buffer | Indicates the pointer to a <b>OHNativeWindowBuffer</b> pointer. |
+| int \*fenceFd | Indicates the pointer to a file descriptor handle. |
 | float matrix[16] | Indicates the retrieved 4*4 transform matrix. |
 
 **Returns**:
@@ -491,8 +491,8 @@ Returns the <b>OHNativeWindowBuffer</b> to the buffer queue through a <b>OHNativ
 
 | Parameter | Description |
 | -- | -- |
-| [OHNativeWindow](capi-nativewindow-nativewindow.md) *window | Indicates the pointer to a <b>OHNativeWindow</b> instance. |
-| [OHNativeWindowBuffer](capi-nativewindow-nativewindowbuffer.md) *buffer | Indicates the pointer to a <b>OHNativeWindowBuffer</b> instance. |
+| [OHNativeWindow](capi-nativewindow-nativewindow.md) \*window | Indicates the pointer to a <b>OHNativeWindow</b> instance. |
+| [OHNativeWindowBuffer](capi-nativewindow-nativewindowbuffer.md) \*buffer | Indicates the pointer to a <b>OHNativeWindowBuffer</b> instance. |
 
 **Returns**:
 
@@ -520,7 +520,7 @@ Sets or obtains the attributes of a native window, including the width, height, 
 
 | Parameter | Description |
 | -- | -- |
-| [OHNativeWindow](capi-nativewindow-nativewindow.md) *window | Indicates the pointer to a <b>OHNativeWindow</b> instance. |
+| [OHNativeWindow](capi-nativewindow-nativewindow.md) \*window | Indicates the pointer to a <b>OHNativeWindow</b> instance. |
 | int code | Indicates the operation code, pointer to <b>NativeWindowOperation</b>. |
 | [](capi-nativewindow-nativewindow.md).[](capi-nativewindow-nativewindow.md).[](capi-nativewindow-nativewindow.md).[](capi-nativewindow-nativewindow.md) | variable parameter, must correspond to code one-to-one. |
 
@@ -550,13 +550,13 @@ Obtains the pointer to a <b>BufferHandle</b> of a <b>OHNativeWindowBuffer</b> in
 
 | Parameter | Description |
 | -- | -- |
-| [OHNativeWindowBuffer](capi-nativewindow-nativewindowbuffer.md) *buffer | Indicates the pointer to a <b>OHNativeWindowBuffer</b> instance. |
+| [OHNativeWindowBuffer](capi-nativewindow-nativewindowbuffer.md) \*buffer | Indicates the pointer to a <b>OHNativeWindowBuffer</b> instance. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [BufferHandle *](capi-nativewindow-bufferhandle.md) | Returns the pointer to the <b>BufferHandle</b> instance obtained. |
+| [BufferHandle \*](capi-nativewindow-bufferhandle.md) | Returns the pointer to the <b>BufferHandle</b> instance obtained. |
 
 ### OH_NativeWindow_NativeObjectReference()
 
@@ -578,7 +578,7 @@ Adds the reference count of a native object. This interface needs to be used in 
 
 | Parameter | Description |
 | -- | -- |
-| void *obj | Indicates the pointer to a <b>OHNativeWindow</b> or <b>OHNativeWindowBuffer</b> instance. |
+| void \*obj | Indicates the pointer to a <b>OHNativeWindow</b> or <b>OHNativeWindowBuffer</b> instance. |
 
 **Returns**:
 
@@ -606,7 +606,7 @@ Decreases the reference count of a native object and, when the reference count r
 
 | Parameter | Description |
 | -- | -- |
-| void *obj | Indicates the pointer to a <b>OHNativeWindow</b> or <b>OHNativeWindowBuffer</b> instance. |
+| void \*obj | Indicates the pointer to a <b>OHNativeWindow</b> or <b>OHNativeWindowBuffer</b> instance. |
 
 **Returns**:
 
@@ -634,7 +634,7 @@ Obtains the magic ID of a native object. This interface is a non-thread-safe typ
 
 | Parameter | Description |
 | -- | -- |
-| void *obj | Indicates the pointer to a <b>OHNativeWindow</b> or <b>OHNativeWindowBuffer</b> instance. |
+| void \*obj | Indicates the pointer to a <b>OHNativeWindow</b> or <b>OHNativeWindowBuffer</b> instance. |
 
 **Returns**:
 
@@ -666,7 +666,7 @@ Sets scalingMode of a native window.
 
 | Parameter | Description |
 | -- | -- |
-| [OHNativeWindow](capi-nativewindow-nativewindow.md) *window | Indicates the pointer to a <b>OHNativeWindow</b> instance. |
+| [OHNativeWindow](capi-nativewindow-nativewindow.md) \*window | Indicates the pointer to a <b>OHNativeWindow</b> instance. |
 | uint32_t sequence | Indicates the sequence to a produce buffer. |
 | [OHScalingMode](capi-external-window-h.md#ohscalingmode) scalingMode | Indicates the enum value to <b>OHScalingMode</b> |
 
@@ -698,10 +698,10 @@ Sets metaData of a native window.
 
 | Parameter | Description |
 | -- | -- |
-| [OHNativeWindow](capi-nativewindow-nativewindow.md) *window | Indicates the pointer to a <b>OHNativeWindow</b> instance. |
+| [OHNativeWindow](capi-nativewindow-nativewindow.md) \*window | Indicates the pointer to a <b>OHNativeWindow</b> instance. |
 | uint32_t sequence | Indicates the sequence to a produce buffer. |
 | int32_t size | Indicates the size of a <b>OHHDRMetaData</b> vector. |
-| [const OHHDRMetaData](capi-nativewindow-ohhdrmetadata.md) *metaData | Indicates the pointer to a <b>OHHDRMetaData</b> vector. |
+| [const OHHDRMetaData](capi-nativewindow-ohhdrmetadata.md) \*metaData | Indicates the pointer to a <b>OHHDRMetaData</b> vector. |
 
 **Returns**:
 
@@ -731,7 +731,7 @@ Sets metaDataSet of a native window.
 
 | Parameter | Description |
 | -- | -- |
-| [OHNativeWindow](capi-nativewindow-nativewindow.md) *window | Indicates the pointer to a <b>OHNativeWindow</b> instance. |
+| [OHNativeWindow](capi-nativewindow-nativewindow.md) \*window | Indicates the pointer to a <b>OHNativeWindow</b> instance. |
 | uint32_t sequence | Indicates the sequence to a produce buffer. |
 | [OHHDRMetadataKey](capi-external-window-h.md#ohhdrmetadatakey) key | Indicates the enum value to <b>OHHDRMetadataKey</b> |
 | int32_t size | Indicates the size of a uint8_t vector. |
@@ -765,8 +765,8 @@ Sets tunnel handle of a native window.
 
 | Parameter | Description |
 | -- | -- |
-| [OHNativeWindow](capi-nativewindow-nativewindow.md) *window | Indicates the pointer to a <b>OHNativeWindow</b> instance. |
-| [const OHExtDataHandle](capi-nativewindow-ohextdatahandle.md) *handle | Indicates the pointer to a <b>OHExtDataHandle</b>. |
+| [OHNativeWindow](capi-nativewindow-nativewindow.md) \*window | Indicates the pointer to a <b>OHNativeWindow</b> instance. |
+| [const OHExtDataHandle](capi-nativewindow-ohextdatahandle.md) \*handle | Indicates the pointer to a <b>OHExtDataHandle</b>. |
 
 **Returns**:
 
@@ -794,8 +794,8 @@ Attach a buffer to an <b>OHNativeWindow</b> instance. This interface needs to be
 
 | Parameter | Description |
 | -- | -- |
-| [OHNativeWindow](capi-nativewindow-nativewindow.md) *window | Indicates the pointer to an <b>OHNativeWindow</b> instance. |
-| [OHNativeWindowBuffer](capi-nativewindow-nativewindowbuffer.md) *buffer | Indicates the pointer to a <b>OHNativeWindowBuffer</b> instance. |
+| [OHNativeWindow](capi-nativewindow-nativewindow.md) \*window | Indicates the pointer to an <b>OHNativeWindow</b> instance. |
+| [OHNativeWindowBuffer](capi-nativewindow-nativewindowbuffer.md) \*buffer | Indicates the pointer to a <b>OHNativeWindowBuffer</b> instance. |
 
 **Returns**:
 
@@ -823,8 +823,8 @@ Detach a buffer from an <b>OHNativeWindow</b> instance. This interface is a non-
 
 | Parameter | Description |
 | -- | -- |
-| [OHNativeWindow](capi-nativewindow-nativewindow.md) *window | Indicates the pointer to an <b>OHNativeWindow</b> instance. |
-| [OHNativeWindowBuffer](capi-nativewindow-nativewindowbuffer.md) *buffer | Indicates the pointer to a <b>OHNativeWindowBuffer</b> instance. |
+| [OHNativeWindow](capi-nativewindow-nativewindow.md) \*window | Indicates the pointer to an <b>OHNativeWindow</b> instance. |
+| [OHNativeWindowBuffer](capi-nativewindow-nativewindowbuffer.md) \*buffer | Indicates the pointer to a <b>OHNativeWindowBuffer</b> instance. |
 
 **Returns**:
 
@@ -852,8 +852,8 @@ Get surfaceId from native window. This interface is a non-thread-safe type inter
 
 | Parameter | Description |
 | -- | -- |
-| [OHNativeWindow](capi-nativewindow-nativewindow.md) *window | Indicates the pointer to an <b>OHNativeWindow</b> instance. |
-| uint64_t *surfaceId | Indicates the pointer to a surfaceId. |
+| [OHNativeWindow](capi-nativewindow-nativewindow.md) \*window | Indicates the pointer to an <b>OHNativeWindow</b> instance. |
+| uint64_t \*surfaceId | Indicates the pointer to a surfaceId. |
 
 **Returns**:
 
@@ -882,7 +882,7 @@ Creates an <b>OHNativeWindow</b> instance. This interface needs to be used in co
 | Parameter | Description |
 | -- | -- |
 | uint64_t surfaceId | Indicates the surfaceId to a surface. |
-| [OHNativeWindow](capi-nativewindow-nativewindow.md) **window | indicates the pointer to an <b>OHNativeWindow</b> instance. |
+| [OHNativeWindow](capi-nativewindow-nativewindow.md) \*\*window | indicates the pointer to an <b>OHNativeWindow</b> instance. |
 
 **Returns**:
 
@@ -910,7 +910,7 @@ Sets scalingMode of a native window. This interface is a non-thread-safe type in
 
 | Parameter | Description |
 | -- | -- |
-| [OHNativeWindow](capi-nativewindow-nativewindow.md) *window | indicates the pointer to an <b>OHNativeWindow</b> instance. |
+| [OHNativeWindow](capi-nativewindow-nativewindow.md) \*window | indicates the pointer to an <b>OHNativeWindow</b> instance. |
 | [OHScalingModeV2](capi-external-window-h.md#ohscalingmodev2) scalingMode | Indicates the enum value to <b>OHScalingModeV2</b> |
 
 **Returns**:
@@ -939,7 +939,7 @@ Set native window buffer hold. This interface is a non-thread-safe type interfac
 
 | Parameter | Description |
 | -- | -- |
-| [OHNativeWindow](capi-nativewindow-nativewindow.md) *window | Indicates the pointer to an <b>OHNativeWindow</b> instance. |
+| [OHNativeWindow](capi-nativewindow-nativewindow.md) \*window | Indicates the pointer to an <b>OHNativeWindow</b> instance. |
 
 ### OH_NativeWindow_WriteToParcel()
 
@@ -961,8 +961,8 @@ Write an OHNativeWindow to an OHIPCParcel. This interface is a non-thread-safe t
 
 | Parameter | Description |
 | -- | -- |
-| [OHNativeWindow](capi-nativewindow-nativewindow.md) *window | Indicates the pointer to an <b>OHNativeWindow</b> instance. |
-| [OHIPCParcel](capi-nativewindow-ohipcparcel.md) *parcel | Indicates the pointer to an <b>OHIPCParcel</b> instance. |
+| [OHNativeWindow](capi-nativewindow-nativewindow.md) \*window | Indicates the pointer to an <b>OHNativeWindow</b> instance. |
+| [OHIPCParcel](capi-nativewindow-ohipcparcel.md) \*parcel | Indicates the pointer to an <b>OHIPCParcel</b> instance. |
 
 **Returns**:
 
@@ -990,8 +990,8 @@ Read an OHNativeWindow from an OHIPCParcel. This interface is a non-thread-safe 
 
 | Parameter | Description |
 | -- | -- |
-| [OHIPCParcel](capi-nativewindow-ohipcparcel.md) *parcel | Indicates the pointer to an <b>OHIPCParcel</b> instance. |
-| [OHNativeWindow](capi-nativewindow-nativewindow.md) **window | Indicates the pointer to an <b>OHNativeWindow</b> instance. |
+| [OHIPCParcel](capi-nativewindow-ohipcparcel.md) \*parcel | Indicates the pointer to an <b>OHIPCParcel</b> instance. |
+| [OHNativeWindow](capi-nativewindow-nativewindow.md) \*\*window | Indicates the pointer to an <b>OHNativeWindow</b> instance. |
 
 **Returns**:
 
@@ -1019,9 +1019,9 @@ Get the last flushed <b>OHNativeWindowBuffer</b> from an <b>OHNativeWindow</b> i
 
 | Parameter | Description |
 | -- | -- |
-| [OHNativeWindow](capi-nativewindow-nativewindow.md) *window | Indicates the pointer to an <b>OHNativeWindow</b> instance. |
-| [OHNativeWindowBuffer](capi-nativewindow-nativewindowbuffer.md) **buffer | Indicates the pointer to an <b>OHNativeWindowBuffer</b> pointer. |
-| int *fenceFd | Indicates the pointer to a file descriptor handle. |
+| [OHNativeWindow](capi-nativewindow-nativewindow.md) \*window | Indicates the pointer to an <b>OHNativeWindow</b> instance. |
+| [OHNativeWindowBuffer](capi-nativewindow-nativewindowbuffer.md) \*\*buffer | Indicates the pointer to an <b>OHNativeWindowBuffer</b> pointer. |
+| int \*fenceFd | Indicates the pointer to a file descriptor handle. |
 | float matrix[16] | Indicates the retrieved 4*4 transform matrix. |
 
 **Returns**:
@@ -1050,7 +1050,7 @@ Set the color space of the native window. This interface is a non-thread-safe ty
 
 | Parameter | Description |
 | -- | -- |
-| [OHNativeWindow](capi-nativewindow-nativewindow.md) *window | Indicates the pointer to a <b>OHNativeWindow</b> instance. |
+| [OHNativeWindow](capi-nativewindow-nativewindow.md) \*window | Indicates the pointer to a <b>OHNativeWindow</b> instance. |
 | [OH_NativeBuffer_ColorSpace](capi-buffer-common-h.md#oh_nativebuffer_colorspace) colorSpace | Indicates the color space of native window, see <b>OH_NativeBuffer_ColorSpace</b>. |
 
 **Returns**:
@@ -1079,8 +1079,8 @@ Get the color space of the native window. This interface is a non-thread-safe ty
 
 | Parameter | Description |
 | -- | -- |
-| [OHNativeWindow](capi-nativewindow-nativewindow.md) *window | Indicates the pointer to a <b>OHNativeWindow</b> instance. |
-| [OH_NativeBuffer_ColorSpace](capi-buffer-common-h.md#oh_nativebuffer_colorspace) *colorSpace | Indicates the color space of native window, see <b>OH_NativeBuffer_ColorSpace</b>. |
+| [OHNativeWindow](capi-nativewindow-nativewindow.md) \*window | Indicates the pointer to a <b>OHNativeWindow</b> instance. |
+| [OH_NativeBuffer_ColorSpace](capi-buffer-common-h.md#oh_nativebuffer_colorspace) \*colorSpace | Indicates the color space of native window, see <b>OH_NativeBuffer_ColorSpace</b>. |
 
 **Returns**:
 
@@ -1108,10 +1108,10 @@ Set the metadata type of the native window. This interface is a non-thread-safe 
 
 | Parameter | Description |
 | -- | -- |
-| [OHNativeWindow](capi-nativewindow-nativewindow.md) *window | Indicates the pointer to a <b>OHNativeWindow</b> instance. |
+| [OHNativeWindow](capi-nativewindow-nativewindow.md) \*window | Indicates the pointer to a <b>OHNativeWindow</b> instance. |
 | [OH_NativeBuffer_MetadataKey](capi-buffer-common-h.md#oh_nativebuffer_metadatakey) metadataKey | Indicates the metadata type of native window, see <b>OH_NativeBuffer_MetadataKey</b>. |
 | int32_t size | Indicates the size of a uint8_t vector. |
-| uint8_t *metadata | Indicates the pointer to a uint8_t vector. |
+| uint8_t \*metadata | Indicates the pointer to a uint8_t vector. |
 
 **Returns**:
 
@@ -1139,10 +1139,10 @@ Set the metadata type of the native window. This interface is a non-thread-safe 
 
 | Parameter | Description |
 | -- | -- |
-| [OHNativeWindow](capi-nativewindow-nativewindow.md) *window | Indicates the pointer to a <b>OHNativeWindow</b> instance. |
+| [OHNativeWindow](capi-nativewindow-nativewindow.md) \*window | Indicates the pointer to a <b>OHNativeWindow</b> instance. |
 | [OH_NativeBuffer_MetadataKey](capi-buffer-common-h.md#oh_nativebuffer_metadatakey) metadataKey | Indicates the metadata type of native window, see <b>OH_NativeBuffer_MetadataKey</b>. |
-| int32_t *size | Indicates the size of a uint8_t vector. |
-| uint8_t **metadata | Indicates the pointer to a uint8_t vector. |
+| int32_t \*size | Indicates the size of a uint8_t vector. |
+| uint8_t \*\*metadata | Indicates the pointer to a uint8_t vector. |
 
 **Returns**:
 
@@ -1170,7 +1170,7 @@ Clean all <b>OHNativeWindowBuffer</b> caches of this <b>OHNativeWindow</b> This 
 
 | Parameter | Description |
 | -- | -- |
-| [OHNativeWindow](capi-nativewindow-nativewindow.md) *window | Indicates the pointer to a <b>OHNativeWindow</b> instance. |
+| [OHNativeWindow](capi-nativewindow-nativewindow.md) \*window | Indicates the pointer to a <b>OHNativeWindow</b> instance. |
 
 **Returns**:
 
@@ -1198,7 +1198,7 @@ PreAlloc <b>OHNativeWindowBuffer</b> of this <b>OHNativeWindow</b> This interfac
 
 | Parameter | Description |
 | -- | -- |
-| [OHNativeWindow](capi-nativewindow-nativewindow.md) *window | Indicates the pointer to a <b>OHNativeWindow</b> instance. |
+| [OHNativeWindow](capi-nativewindow-nativewindow.md) \*window | Indicates the pointer to a <b>OHNativeWindow</b> instance. |
 | uint32_t allocBufferCnt | Indicates the count of <b>OHNativeWindowBuffers</b>. |
 
 **Returns**:
@@ -1227,9 +1227,9 @@ Requests an <b>OHNativeWindowBuffer</b> through an <b>OHNativeWindow</b> instanc
 
 | Parameter | Description |
 | -- | -- |
-| [OHNativeWindow](capi-nativewindow-nativewindow.md)* window | Indicates the pointer to a <b>OHNativeWindow</b> instance. |
+| [OHNativeWindow](capi-nativewindow-nativewindow.md)\* window | Indicates the pointer to a <b>OHNativeWindow</b> instance. |
 | [Region](capi-nativewindow-region.md) region | Indicates the info of the dirty region. |
-| [OHNativeWindowBuffer](capi-nativewindow-nativewindowbuffer.md)** buffer | Indicates the pointer to an <b>OHNativeWindowBuffer</b> pointer. |
+| [OHNativeWindowBuffer](capi-nativewindow-nativewindowbuffer.md)\*\* buffer | Indicates the pointer to an <b>OHNativeWindowBuffer</b> pointer. |
 
 **Returns**:
 
@@ -1257,7 +1257,7 @@ Flushes the <b>OHNativeWindowBuffer</b> filled with the content to the buffer qu
 
 | Parameter | Description |
 | -- | -- |
-| [OHNativeWindow](capi-nativewindow-nativewindow.md)* window | Indicates the pointer to a <b>OHNativeWindow</b> instance. |
+| [OHNativeWindow](capi-nativewindow-nativewindow.md)\* window | Indicates the pointer to a <b>OHNativeWindow</b> instance. |
 
 **Returns**:
 
@@ -1285,10 +1285,10 @@ Set the 3D metadata of the native window. This interface is a non-thread-safe ty
 
 | Parameter | Description |
 | -- | -- |
-| [OHNativeWindow](capi-nativewindow-nativewindow.md) *window | Indicates the pointer to a <b>OHNativeWindow</b> instance. |
+| [OHNativeWindow](capi-nativewindow-nativewindow.md) \*window | Indicates the pointer to a <b>OHNativeWindow</b> instance. |
 | [OH_NativeBuffer_3D_MetadataKey](capi-buffer-common-h.md#oh_nativebuffer_3d_metadatakey) metadataKey | Indicates the 3D metadata type of native window, see <b>OH_NativeBuffer_3D_MetadataKey</b>. |
 | int32_t size | Indicates the size of a uint8_t vector. |
-| uint8_t *metadata | Indicates the pointer to a uint8_t vector. |
+| uint8_t \*metadata | Indicates the pointer to a uint8_t vector. |
 
 **Returns**:
 
@@ -1316,10 +1316,10 @@ Get the 3D metadata of the native window. This interface is a non-thread-safe ty
 
 | Parameter | Description |
 | -- | -- |
-| [OHNativeWindow](capi-nativewindow-nativewindow.md) *window | Indicates the pointer to a <b>OHNativeWindow</b> instance. |
+| [OHNativeWindow](capi-nativewindow-nativewindow.md) \*window | Indicates the pointer to a <b>OHNativeWindow</b> instance. |
 | [OH_NativeBuffer_3D_MetadataKey](capi-buffer-common-h.md#oh_nativebuffer_3d_metadatakey) metadataKey | Indicates the 3D metadata type of native window, see <b>OH_NativeBuffer_3D_MetadataKey</b>. |
-| int32_t *size | Indicates the size of a uint8_t vector. |
-| uint8_t **metadata | Indicates the pointer to a uint8_t vector. |
+| int32_t \*size | Indicates the size of a uint8_t vector. |
+| uint8_t \*\*metadata | Indicates the pointer to a uint8_t vector. |
 
 **Returns**:
 

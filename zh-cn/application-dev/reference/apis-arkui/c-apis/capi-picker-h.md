@@ -42,24 +42,24 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| [ArkUI_TextPickerRangeContentArray* OH_ArkUI_TextPickerRangeContentArray_Create(int32_t length)](#oh_arkui_textpickerrangecontentarray_create) | 创建[ArkUI_TextPickerRangeContentArray](capi-arkui-nativemodule-arkui-textpickerrangecontentarray.md)数组的对象，用于构建单列滑动数据选择器的数据列表，常见于日期选择、时间选择、列表选择等场景。 创建后必须在使用完毕后调用OH_ArkUI_TextPickerRangeContentArray_Destroy释放资源，否则会导致内存泄漏。 |
-| [void OH_ArkUI_TextPickerRangeContentArray_SetIconAtIndex(ArkUI_TextPickerRangeContentArray* handle, char* icon, int32_t index)](#oh_arkui_textpickerrangecontentarray_seticonatindex) | 设置ArkUI_TextPickerRangeContentArray数组指定位置的icon数据，用于在单列文本选择器中设置带图标的选项，常见于图文混排列表、带图标提示的选项列表等场景。 |
-| [void OH_ArkUI_TextPickerRangeContentArray_SetTextAtIndex(ArkUI_TextPickerRangeContentArray* handle, char* text, int32_t index)](#oh_arkui_textpickerrangecontentarray_settextatindex) | 设置ArkUI_TextPickerRangeContentArray数组指定位置的text数据，用于在数据选择器中设置文本内容，是构建选择器选项的必备步骤。常见于日期选择器设置日期文本、城市选择器设置城市名称、 产品分类选择器设置分类名称等场景。 |
-| [void OH_ArkUI_TextPickerRangeContentArray_Destroy(ArkUI_TextPickerRangeContentArray* handle)](#oh_arkui_textpickerrangecontentarray_destroy) | 销毁ArkUI_TextPickerRangeContentArray数组对象。此方法必须与OH_ArkUI_TextPickerRangeContentArray_Create配对使用，用于释放创建的数组对象资源。 |
-| [ArkUI_TextCascadePickerRangeContentArray* OH_ArkUI_TextCascadePickerRangeContentArray_Create(int32_t length)](#oh_arkui_textcascadepickerrangecontentarray_create) | 创建[ArkUI_TextCascadePickerRangeContentArray](capi-arkui-nativemodule-arkui-textcascadepickerrangecontentarray.md)数组对象，用于构建多列联动数据选择器，常见于年月日联动选择、省市区三级联动选择等场景。 创建后必须在使用完毕后调用OH_ArkUI_TextCascadePickerRangeContentArray_Destroy释放资源，否则会导致内存泄漏。 |
-| [void OH_ArkUI_TextCascadePickerRangeContentArray_SetTextAtIndex(ArkUI_TextCascadePickerRangeContentArray* handle, char* text, int32_t index)](#oh_arkui_textcascadepickerrangecontentarray_settextatindex) | 设置ArkUI_TextCascadePickerRangeContentArray数组指定位置的text数据，用于设置多列联动选择器的文本内容。常见于省市区三级联动选择器设置省份名称、年月日联动选择器设置年份、 品牌车型联动选择器设置品牌名称等场景。 |
-| [void OH_ArkUI_TextCascadePickerRangeContentArray_SetChildAtIndex(ArkUI_TextCascadePickerRangeContentArray* handle, ArkUI_TextCascadePickerRangeContentArray* child, int32_t index)](#oh_arkui_textcascadepickerrangecontentarray_setchildatindex) | 设置ArkUI_TextCascadePickerRangeContentArray数组指定位置的child数据，用于设置多列联动选择器的子级数据，实现联动效果。常见于省市区三级联动选择器设置省份对应的市级数据、 年月日联动选择器设置月份对应的日期数据、品牌车型联动选择器设置品牌对应的车型列表等场景。 |
-| [void OH_ArkUI_TextCascadePickerRangeContentArray_Destroy(ArkUI_TextCascadePickerRangeContentArray* handle)](#oh_arkui_textcascadepickerrangecontentarray_destroy) | 销毁ArkUI_TextCascadePickerRangeContentArray数组对象。此方法必须与OH_ArkUI_TextCascadePickerRangeContentArray_Create配对使用， 用于释放创建的数组对象资源。 |
-| [ArkUI_PickerIndicatorStyle* OH_ArkUI_PickerIndicatorStyle_Create(ArkUI_PickerIndicatorType type)](#oh_arkui_pickerindicatorstyle_create) | 创建选中项指示器的样式实例，用于高亮显示用户当前选中的选项，提升用户交互体验。创建后必须在使用完毕后调用OH_ArkUI_PickerIndicatorStyle_Dispose释放资源，否则会导致内存泄漏。 |
-| [void OH_ArkUI_PickerIndicatorStyle_Dispose(ArkUI_PickerIndicatorStyle* style)](#oh_arkui_pickerindicatorstyle_dispose) | 销毁选中项指示器的样式实例。此方法必须与OH_ArkUI_PickerIndicatorStyle_Create配对使用，用于释放创建的样式实例资源。 |
-| [ArkUI_PickerComponentTextStyle* OH_ArkUI_PickerComponentTextStyle_Create(void)](#oh_arkui_pickercomponenttextstyle_create) | 创建选择器组件的文本样式实例。使用完毕后，请调用[OH_ArkUI_PickerComponentTextStyle_Dispose](capi-picker-h.md#oh_arkui_pickercomponenttextstyle_dispose)销毁实例。 |
-| [void OH_ArkUI_PickerComponentTextStyle_Dispose(ArkUI_PickerComponentTextStyle* style)](#oh_arkui_pickercomponenttextstyle_dispose) | 销毁选择器组件的文本样式实例。与[OH_ArkUI_PickerComponentTextStyle_Create](capi-picker-h.md#oh_arkui_pickercomponenttextstyle_create)成对使用，否则会导致内存泄漏。 |
-| [ArkUI_ErrorCode OH_ArkUI_PickerComponentTextStyle_SetColor(ArkUI_PickerComponentTextStyle* style, uint32_t color)](#oh_arkui_pickercomponenttextstyle_setcolor) | 设置选择器组件文本样式的字体颜色。 |
-| [ArkUI_ErrorCode OH_ArkUI_PickerComponentTextStyle_SetFontSize(ArkUI_PickerComponentTextStyle* style, float fontSize)](#oh_arkui_pickercomponenttextstyle_setfontsize) | 设置选择器组件文本样式的字号。 |
-| [ArkUI_ErrorCode OH_ArkUI_PickerComponentTextStyle_SetFontWeight(ArkUI_PickerComponentTextStyle* style, ArkUI_FontWeight fontWeight)](#oh_arkui_pickercomponenttextstyle_setfontweight) | 设置选择器组件文本样式的字体粗细。 |
-| [ArkUI_ErrorCode OH_ArkUI_PickerComponentTextStyle_SetMinFontSize(ArkUI_PickerComponentTextStyle* style, float minFontSize)](#oh_arkui_pickercomponenttextstyle_setminfontsize) | 设置选择器组件文本样式的最小字号。与**maxFontSize**配合使用以启用字号缩放。当**minFontSize**与 **maxFontSize**同时设置时，**fontSize**不生效。 |
-| [ArkUI_ErrorCode OH_ArkUI_PickerComponentTextStyle_SetMaxFontSize(ArkUI_PickerComponentTextStyle* style, float maxFontSize)](#oh_arkui_pickercomponenttextstyle_setmaxfontsize) | 设置选择器组件文本样式的最大字号。与**minFontSize**配合使用以启用字号缩放。当**minFontSize**与 **maxFontSize**同时设置时，**fontSize**不生效。 |
-| [ArkUI_ErrorCode OH_ArkUI_PickerComponentTextStyle_SetOverflow(ArkUI_PickerComponentTextStyle* style, ArkUI_TextOverflow overflow)](#oh_arkui_pickercomponenttextstyle_setoverflow) | 设置选择器组件文本样式的文本溢出处理方式。设置为<b>ARKUI_TEXT_OVERFLOW_MARQUEE</b>时不生效。 |
+| [ArkUI_TextPickerRangeContentArray\* OH_ArkUI_TextPickerRangeContentArray_Create(int32_t length)](#oh_arkui_textpickerrangecontentarray_create) | 创建[ArkUI_TextPickerRangeContentArray](capi-arkui-nativemodule-arkui-textpickerrangecontentarray.md)数组的对象，用于构建单列滑动数据选择器的数据列表，常见于日期选择、时间选择、列表选择等场景。 创建后必须在使用完毕后调用OH_ArkUI_TextPickerRangeContentArray_Destroy释放资源，否则会导致内存泄漏。 |
+| [void OH_ArkUI_TextPickerRangeContentArray_SetIconAtIndex(ArkUI_TextPickerRangeContentArray\* handle, char\* icon, int32_t index)](#oh_arkui_textpickerrangecontentarray_seticonatindex) | 设置ArkUI_TextPickerRangeContentArray数组指定位置的icon数据，用于在单列文本选择器中设置带图标的选项，常见于图文混排列表、带图标提示的选项列表等场景。 |
+| [void OH_ArkUI_TextPickerRangeContentArray_SetTextAtIndex(ArkUI_TextPickerRangeContentArray\* handle, char\* text, int32_t index)](#oh_arkui_textpickerrangecontentarray_settextatindex) | 设置ArkUI_TextPickerRangeContentArray数组指定位置的text数据，用于在数据选择器中设置文本内容，是构建选择器选项的必备步骤。常见于日期选择器设置日期文本、城市选择器设置城市名称、 产品分类选择器设置分类名称等场景。 |
+| [void OH_ArkUI_TextPickerRangeContentArray_Destroy(ArkUI_TextPickerRangeContentArray\* handle)](#oh_arkui_textpickerrangecontentarray_destroy) | 销毁ArkUI_TextPickerRangeContentArray数组对象。此方法必须与OH_ArkUI_TextPickerRangeContentArray_Create配对使用，用于释放创建的数组对象资源。 |
+| [ArkUI_TextCascadePickerRangeContentArray\* OH_ArkUI_TextCascadePickerRangeContentArray_Create(int32_t length)](#oh_arkui_textcascadepickerrangecontentarray_create) | 创建[ArkUI_TextCascadePickerRangeContentArray](capi-arkui-nativemodule-arkui-textcascadepickerrangecontentarray.md)数组对象，用于构建多列联动数据选择器，常见于年月日联动选择、省市区三级联动选择等场景。 创建后必须在使用完毕后调用OH_ArkUI_TextCascadePickerRangeContentArray_Destroy释放资源，否则会导致内存泄漏。 |
+| [void OH_ArkUI_TextCascadePickerRangeContentArray_SetTextAtIndex(ArkUI_TextCascadePickerRangeContentArray\* handle, char\* text, int32_t index)](#oh_arkui_textcascadepickerrangecontentarray_settextatindex) | 设置ArkUI_TextCascadePickerRangeContentArray数组指定位置的text数据，用于设置多列联动选择器的文本内容。常见于省市区三级联动选择器设置省份名称、年月日联动选择器设置年份、 品牌车型联动选择器设置品牌名称等场景。 |
+| [void OH_ArkUI_TextCascadePickerRangeContentArray_SetChildAtIndex(ArkUI_TextCascadePickerRangeContentArray\* handle, ArkUI_TextCascadePickerRangeContentArray\* child, int32_t index)](#oh_arkui_textcascadepickerrangecontentarray_setchildatindex) | 设置ArkUI_TextCascadePickerRangeContentArray数组指定位置的child数据，用于设置多列联动选择器的子级数据，实现联动效果。常见于省市区三级联动选择器设置省份对应的市级数据、 年月日联动选择器设置月份对应的日期数据、品牌车型联动选择器设置品牌对应的车型列表等场景。 |
+| [void OH_ArkUI_TextCascadePickerRangeContentArray_Destroy(ArkUI_TextCascadePickerRangeContentArray\* handle)](#oh_arkui_textcascadepickerrangecontentarray_destroy) | 销毁ArkUI_TextCascadePickerRangeContentArray数组对象。此方法必须与OH_ArkUI_TextCascadePickerRangeContentArray_Create配对使用， 用于释放创建的数组对象资源。 |
+| [ArkUI_PickerIndicatorStyle\* OH_ArkUI_PickerIndicatorStyle_Create(ArkUI_PickerIndicatorType type)](#oh_arkui_pickerindicatorstyle_create) | 创建选中项指示器的样式实例，用于高亮显示用户当前选中的选项，提升用户交互体验。创建后必须在使用完毕后调用OH_ArkUI_PickerIndicatorStyle_Dispose释放资源，否则会导致内存泄漏。 |
+| [void OH_ArkUI_PickerIndicatorStyle_Dispose(ArkUI_PickerIndicatorStyle\* style)](#oh_arkui_pickerindicatorstyle_dispose) | 销毁选中项指示器的样式实例。此方法必须与OH_ArkUI_PickerIndicatorStyle_Create配对使用，用于释放创建的样式实例资源。 |
+| [ArkUI_PickerComponentTextStyle\* OH_ArkUI_PickerComponentTextStyle_Create(void)](#oh_arkui_pickercomponenttextstyle_create) | 创建选择器组件的文本样式实例。使用完毕后，请调用[OH_ArkUI_PickerComponentTextStyle_Dispose](capi-picker-h.md#oh_arkui_pickercomponenttextstyle_dispose)销毁实例。 |
+| [void OH_ArkUI_PickerComponentTextStyle_Dispose(ArkUI_PickerComponentTextStyle\* style)](#oh_arkui_pickercomponenttextstyle_dispose) | 销毁选择器组件的文本样式实例。与[OH_ArkUI_PickerComponentTextStyle_Create](capi-picker-h.md#oh_arkui_pickercomponenttextstyle_create)成对使用，否则会导致内存泄漏。 |
+| [ArkUI_ErrorCode OH_ArkUI_PickerComponentTextStyle_SetColor(ArkUI_PickerComponentTextStyle\* style, uint32_t color)](#oh_arkui_pickercomponenttextstyle_setcolor) | 设置选择器组件文本样式的字体颜色。 |
+| [ArkUI_ErrorCode OH_ArkUI_PickerComponentTextStyle_SetFontSize(ArkUI_PickerComponentTextStyle\* style, float fontSize)](#oh_arkui_pickercomponenttextstyle_setfontsize) | 设置选择器组件文本样式的字号。 |
+| [ArkUI_ErrorCode OH_ArkUI_PickerComponentTextStyle_SetFontWeight(ArkUI_PickerComponentTextStyle\* style, ArkUI_FontWeight fontWeight)](#oh_arkui_pickercomponenttextstyle_setfontweight) | 设置选择器组件文本样式的字体粗细。 |
+| [ArkUI_ErrorCode OH_ArkUI_PickerComponentTextStyle_SetMinFontSize(ArkUI_PickerComponentTextStyle\* style, float minFontSize)](#oh_arkui_pickercomponenttextstyle_setminfontsize) | 设置选择器组件文本样式的最小字号。与**maxFontSize**配合使用以启用字号缩放。当**minFontSize**与 **maxFontSize**同时设置时，**fontSize**不生效。 |
+| [ArkUI_ErrorCode OH_ArkUI_PickerComponentTextStyle_SetMaxFontSize(ArkUI_PickerComponentTextStyle\* style, float maxFontSize)](#oh_arkui_pickercomponenttextstyle_setmaxfontsize) | 设置选择器组件文本样式的最大字号。与**minFontSize**配合使用以启用字号缩放。当**minFontSize**与 **maxFontSize**同时设置时，**fontSize**不生效。 |
+| [ArkUI_ErrorCode OH_ArkUI_PickerComponentTextStyle_SetOverflow(ArkUI_PickerComponentTextStyle\* style, ArkUI_TextOverflow overflow)](#oh_arkui_pickercomponenttextstyle_setoverflow) | 设置选择器组件文本样式的文本溢出处理方式。设置为<b>ARKUI_TEXT_OVERFLOW_MARQUEE</b>时不生效。 |
 
 ## 枚举类型说明
 
@@ -182,7 +182,7 @@ ArkUI_TextPickerRangeContentArray* OH_ArkUI_TextPickerRangeContentArray_Create(i
 
 | 类型 | 说明 |
 | -- | -- |
-| [ArkUI_TextPickerRangeContentArray*](capi-arkui-nativemodule-arkui-textpickerrangecontentarray.md) | 返回指向ArkUI_TextPickerRangeContentArray数组对象的指针（数组长度由length参数指定）。如果返回空指针，表示创建失败。 |
+| [ArkUI_TextPickerRangeContentArray\*](capi-arkui-nativemodule-arkui-textpickerrangecontentarray.md) | 返回指向ArkUI_TextPickerRangeContentArray数组对象的指针（数组长度由length参数指定）。如果返回空指针，表示创建失败。 |
 
 ### OH_ArkUI_TextPickerRangeContentArray_SetIconAtIndex()
 
@@ -204,8 +204,8 @@ void OH_ArkUI_TextPickerRangeContentArray_SetIconAtIndex(ArkUI_TextPickerRangeCo
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_TextPickerRangeContentArray](capi-arkui-nativemodule-arkui-textpickerrangecontentarray.md)* handle | 指向ArkUI_TextPickerRangeContentArray数组的指针，需先通过OH_ArkUI_TextPickerRangeContentArray_Create创建。 |
-| char* icon | 图标路径，支持相对路径或绝对路径。相对路径相对于应用资源目录。路径必须指向有效的图标资源文件。 |
+| [ArkUI_TextPickerRangeContentArray](capi-arkui-nativemodule-arkui-textpickerrangecontentarray.md)\* handle | 指向ArkUI_TextPickerRangeContentArray数组的指针，需先通过OH_ArkUI_TextPickerRangeContentArray_Create创建。 |
+| char\* icon | 图标路径，支持相对路径或绝对路径。相对路径相对于应用资源目录。路径必须指向有效的图标资源文件。 |
 | int32_t index | 数组索引，取值范围为[0, 数组长度-1]，从0开始。超出范围时不生效。 |
 
 ### OH_ArkUI_TextPickerRangeContentArray_SetTextAtIndex()
@@ -228,8 +228,8 @@ void OH_ArkUI_TextPickerRangeContentArray_SetTextAtIndex(ArkUI_TextPickerRangeCo
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_TextPickerRangeContentArray](capi-arkui-nativemodule-arkui-textpickerrangecontentarray.md)* handle | 指向ArkUI_TextPickerRangeContentArray数组的指针，需先通过OH_ArkUI_TextPickerRangeContentArray_Create创建。 |
-| char* text | 文本内容。 |
+| [ArkUI_TextPickerRangeContentArray](capi-arkui-nativemodule-arkui-textpickerrangecontentarray.md)\* handle | 指向ArkUI_TextPickerRangeContentArray数组的指针，需先通过OH_ArkUI_TextPickerRangeContentArray_Create创建。 |
+| char\* text | 文本内容。 |
 | int32_t index | 数组索引，取值范围为[0, 数组长度-1]，从0开始。超出范围时不生效。 |
 
 ### OH_ArkUI_TextPickerRangeContentArray_Destroy()
@@ -252,7 +252,7 @@ void OH_ArkUI_TextPickerRangeContentArray_Destroy(ArkUI_TextPickerRangeContentAr
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_TextPickerRangeContentArray](capi-arkui-nativemodule-arkui-textpickerrangecontentarray.md)* handle | 指向ArkUI_TextPickerRangeContentArray数组的指针。 |
+| [ArkUI_TextPickerRangeContentArray](capi-arkui-nativemodule-arkui-textpickerrangecontentarray.md)\* handle | 指向ArkUI_TextPickerRangeContentArray数组的指针。 |
 
 ### OH_ArkUI_TextCascadePickerRangeContentArray_Create()
 
@@ -282,7 +282,7 @@ ArkUI_TextCascadePickerRangeContentArray* OH_ArkUI_TextCascadePickerRangeContent
 
 | 类型 | 说明 |
 | -- | -- |
-| [ArkUI_TextCascadePickerRangeContentArray*](capi-arkui-nativemodule-arkui-textcascadepickerrangecontentarray.md) | 返回指向ArkUI_TextCascadePickerRangeContentArray数组对象的指针（数组长度由length参数指定）。如果返回空指针，表示创建失败。 |
+| [ArkUI_TextCascadePickerRangeContentArray\*](capi-arkui-nativemodule-arkui-textcascadepickerrangecontentarray.md) | 返回指向ArkUI_TextCascadePickerRangeContentArray数组对象的指针（数组长度由length参数指定）。如果返回空指针，表示创建失败。 |
 
 ### OH_ArkUI_TextCascadePickerRangeContentArray_SetTextAtIndex()
 
@@ -304,8 +304,8 @@ void OH_ArkUI_TextCascadePickerRangeContentArray_SetTextAtIndex(ArkUI_TextCascad
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_TextCascadePickerRangeContentArray](capi-arkui-nativemodule-arkui-textcascadepickerrangecontentarray.md)* handle | 指向ArkUI_TextCascadePickerRangeContentArray数组的指针， 需先通过OH_ArkUI_TextCascadePickerRangeContentArray_Create创建。 |
-| char* text | 文本内容。 |
+| [ArkUI_TextCascadePickerRangeContentArray](capi-arkui-nativemodule-arkui-textcascadepickerrangecontentarray.md)\* handle | 指向ArkUI_TextCascadePickerRangeContentArray数组的指针， 需先通过OH_ArkUI_TextCascadePickerRangeContentArray_Create创建。 |
+| char\* text | 文本内容。 |
 | int32_t index | 数组索引，取值范围为[0, 数组长度-1]，从0开始。超出范围时不生效。 |
 
 ### OH_ArkUI_TextCascadePickerRangeContentArray_SetChildAtIndex()
@@ -328,8 +328,8 @@ void OH_ArkUI_TextCascadePickerRangeContentArray_SetChildAtIndex(ArkUI_TextCasca
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_TextCascadePickerRangeContentArray](capi-arkui-nativemodule-arkui-textcascadepickerrangecontentarray.md)* handle | 指向ArkUI_TextCascadePickerRangeContentArray数组的指针， 需先通过OH_ArkUI_TextCascadePickerRangeContentArray_Create创建。 |
-| [ArkUI_TextCascadePickerRangeContentArray](capi-arkui-nativemodule-arkui-textcascadepickerrangecontentarray.md)* child | 指向级联选择器指定位置子级数据列表的指针，需先通过OH_ArkUI_TextCascadePickerRangeContentArray_Create创建。 |
+| [ArkUI_TextCascadePickerRangeContentArray](capi-arkui-nativemodule-arkui-textcascadepickerrangecontentarray.md)\* handle | 指向ArkUI_TextCascadePickerRangeContentArray数组的指针， 需先通过OH_ArkUI_TextCascadePickerRangeContentArray_Create创建。 |
+| [ArkUI_TextCascadePickerRangeContentArray](capi-arkui-nativemodule-arkui-textcascadepickerrangecontentarray.md)\* child | 指向级联选择器指定位置子级数据列表的指针，需先通过OH_ArkUI_TextCascadePickerRangeContentArray_Create创建。 |
 | int32_t index | 数组索引，取值范围为[0, 数组长度-1]，从0开始。超出范围时不生效。 |
 
 ### OH_ArkUI_TextCascadePickerRangeContentArray_Destroy()
@@ -352,7 +352,7 @@ void OH_ArkUI_TextCascadePickerRangeContentArray_Destroy(ArkUI_TextCascadePicker
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_TextCascadePickerRangeContentArray](capi-arkui-nativemodule-arkui-textcascadepickerrangecontentarray.md)* handle | 指向ArkUI_TextCascadePickerRangeContentArray数组的指针。 |
+| [ArkUI_TextCascadePickerRangeContentArray](capi-arkui-nativemodule-arkui-textcascadepickerrangecontentarray.md)\* handle | 指向ArkUI_TextCascadePickerRangeContentArray数组的指针。 |
 
 ### OH_ArkUI_PickerIndicatorStyle_Create()
 
@@ -380,7 +380,7 @@ ArkUI_PickerIndicatorStyle* OH_ArkUI_PickerIndicatorStyle_Create(ArkUI_PickerInd
 
 | 类型 | 说明 |
 | -- | -- |
-| [ArkUI_PickerIndicatorStyle*](capi-arkui-nativemodule-arkui-pickerindicatorstyle.md) | ArkUI_PickerIndicatorStyle实例的指针。如果返回空指针，表示创建失败，失败原因可能是地址空间已满或类型不支持。 |
+| [ArkUI_PickerIndicatorStyle\*](capi-arkui-nativemodule-arkui-pickerindicatorstyle.md) | ArkUI_PickerIndicatorStyle实例的指针。如果返回空指针，表示创建失败，失败原因可能是地址空间已满或类型不支持。 |
 
 ### OH_ArkUI_PickerIndicatorStyle_Dispose()
 
@@ -402,7 +402,7 @@ void OH_ArkUI_PickerIndicatorStyle_Dispose(ArkUI_PickerIndicatorStyle* style)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_PickerIndicatorStyle](capi-arkui-nativemodule-arkui-pickerindicatorstyle.md)* style | 要销毁的[ArkUI_PickerIndicatorStyle](capi-arkui-nativemodule-arkui-pickerindicatorstyle.md)实例。 |
+| [ArkUI_PickerIndicatorStyle](capi-arkui-nativemodule-arkui-pickerindicatorstyle.md)\* style | 要销毁的[ArkUI_PickerIndicatorStyle](capi-arkui-nativemodule-arkui-pickerindicatorstyle.md)实例。 |
 
 ### OH_ArkUI_PickerComponentTextStyle_Create()
 
@@ -426,7 +426,7 @@ ArkUI_PickerComponentTextStyle* OH_ArkUI_PickerComponentTextStyle_Create(void)
 
 | 类型 | 说明 |
 | -- | -- |
-| [ArkUI_PickerComponentTextStyle*](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md) | 指向[ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md)实例的指针。如果返回空指针，表示创建失败。 |
+| [ArkUI_PickerComponentTextStyle\*](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md) | 指向[ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md)实例的指针。如果返回空指针，表示创建失败。 |
 
 ### OH_ArkUI_PickerComponentTextStyle_Dispose()
 
@@ -448,7 +448,7 @@ void OH_ArkUI_PickerComponentTextStyle_Dispose(ArkUI_PickerComponentTextStyle* s
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md)* style | [in] 指向要销毁的[ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md)实例的指针。如果传入空指针，则不执行任何操作。 |
+| [ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md)\* style | [in] 指向要销毁的[ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md)实例的指针。如果传入空指针，则不执行任何操作。 |
 
 ### OH_ArkUI_PickerComponentTextStyle_SetColor()
 
@@ -470,7 +470,7 @@ ArkUI_ErrorCode OH_ArkUI_PickerComponentTextStyle_SetColor(ArkUI_PickerComponent
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md)* style | [in] 指向[ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md)实例的指针， 通过{@OH_ArkUI_PickerComponentTextStyle_Create}获取。如果传入空指针，则不执行任何操作。 |
+| [ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md)\* style | [in] 指向[ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md)实例的指针， 通过{@OH_ArkUI_PickerComponentTextStyle_Create}获取。如果传入空指针，则不执行任何操作。 |
 | uint32_t color | [in] 字体颜色，采用0xARGB格式，例如<b>0xFF182431</b>。默认值：sys.color.font_primary。 |
 
 **返回值：**
@@ -499,7 +499,7 @@ ArkUI_ErrorCode OH_ArkUI_PickerComponentTextStyle_SetFontSize(ArkUI_PickerCompon
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md)* style | [in] 指向[ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md)实例的指针， 通过{@OH_ArkUI_PickerComponentTextStyle_Create}获取。如果传入空指针，则不执行任何操作。 |
+| [ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md)\* style | [in] 指向[ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md)实例的指针， 通过{@OH_ArkUI_PickerComponentTextStyle_Create}获取。如果传入空指针，则不执行任何操作。 |
 | float fontSize | [in] 字号，单位为fp。默认值：20.0。 |
 
 **返回值：**
@@ -528,7 +528,7 @@ ArkUI_ErrorCode OH_ArkUI_PickerComponentTextStyle_SetFontWeight(ArkUI_PickerComp
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md)* style | [in] 指向[ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md)实例的指针， 通过{@OH_ArkUI_PickerComponentTextStyle_Create}获取。如果传入空指针，则不执行任何操作。 |
+| [ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md)\* style | [in] 指向[ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md)实例的指针， 通过{@OH_ArkUI_PickerComponentTextStyle_Create}获取。如果传入空指针，则不执行任何操作。 |
 | [ArkUI_FontWeight](capi-text-h.md#arkui_fontweight) fontWeight | [in] 字体粗细。取值为[ArkUI_FontWeight](capi-text-h.md#arkui_fontweight)的枚举值。默认值：ArkUI_FontWeight.Normal。 |
 
 **返回值：**
@@ -557,7 +557,7 @@ ArkUI_ErrorCode OH_ArkUI_PickerComponentTextStyle_SetMinFontSize(ArkUI_PickerCom
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md)* style | [in] 指向[ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md)实例的指针， 通过{@OH_ArkUI_PickerComponentTextStyle_Create}获取。如果传入空指针，则不执行任何操作。 |
+| [ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md)\* style | [in] 指向[ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md)实例的指针， 通过{@OH_ArkUI_PickerComponentTextStyle_Create}获取。如果传入空指针，则不执行任何操作。 |
 | float minFontSize | [in] 最小字号，单位为fp。 |
 
 **返回值：**
@@ -586,7 +586,7 @@ ArkUI_ErrorCode OH_ArkUI_PickerComponentTextStyle_SetMaxFontSize(ArkUI_PickerCom
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md)* style | [in] 指向[ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md)实例的指针， 通过{@OH_ArkUI_PickerComponentTextStyle_Create}获取。如果传入空指针，则不执行任何操作。 |
+| [ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md)\* style | [in] 指向[ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md)实例的指针， 通过{@OH_ArkUI_PickerComponentTextStyle_Create}获取。如果传入空指针，则不执行任何操作。 |
 | float maxFontSize | [in] 最大字号，单位为fp。 |
 
 **返回值：**
@@ -615,7 +615,7 @@ ArkUI_ErrorCode OH_ArkUI_PickerComponentTextStyle_SetOverflow(ArkUI_PickerCompon
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md)* style | [in] 指向[ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md)实例的指针， 通过{@OH_ArkUI_PickerComponentTextStyle_Create}获取。如果传入空指针，则不执行任何操作。 |
+| [ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md)\* style | [in] 指向[ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md)实例的指针， 通过{@OH_ArkUI_PickerComponentTextStyle_Create}获取。如果传入空指针，则不执行任何操作。 |
 | [ArkUI_TextOverflow](capi-text-common-h.md#arkui_textoverflow) overflow | [in] 文本溢出处理方式。取值为[ArkUI_TextOverflow](capi-text-common-h.md#arkui_textoverflow)的枚举值。 |
 
 **返回值：**

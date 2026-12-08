@@ -26,6 +26,6 @@ The struct describes the camera metadata.
 | -- | -- |
 | [Camera_MetadataObjectType](capi-camera-h.md#camera_metadataobjecttype) type | Type of the metadata object.<br><!--Device-Camera_MetadataObjectType type--><!--Device-Camera_MetadataObjectType type-End--> |
 | int64_t timestamp | Timestamp of the metadata object, in nanoseconds (ns).<br><!--Device-int64_t timestamp--><!--Device-int64_t timestamp-End--> |
-| [Camera_Rect*](capi-oh-camera-camera-rect.md) boundingBox | Pointer to the axis aligned bounding box of the metadata object.<br><!--Device-Camera_Rect* boundingBox--><!--Device-Camera_Rect* boundingBox-End--> |
+| [Camera_Rect\*](capi-oh-camera-camera-rect.md) boundingBox | Pointer to the axis aligned bounding box of the metadata object.<br><!--Device-Camera_Rect* boundingBox--><!--Device-Camera_Rect* boundingBox-End--> |
 
 

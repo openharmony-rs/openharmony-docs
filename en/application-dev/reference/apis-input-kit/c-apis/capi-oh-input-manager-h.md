@@ -67,125 +67,125 @@ Provides functions such as input event injection, key state query, device hot sw
 
 | Name | typedef keyword | Description |
 | -- | -- | -- |
-| [typedef void (\*Input_HotkeyCallback)(Input_Hotkey* hotkey)](#input_hotkeycallback) | Input_HotkeyCallback | Defines the callback used to return hotkey events. |
-| [typedef void (\*Input_KeyEventCallback)(const Input_KeyEvent* keyEvent)](#input_keyeventcallback) | Input_KeyEventCallback | Defines a lifecycle callback for **keyEvent**. If the callback is triggered, **keyEvent** will be destroyed. |
-| [typedef void (\*Input_MouseEventCallback)(const Input_MouseEvent* mouseEvent)](#input_mouseeventcallback) | Input_MouseEventCallback | Defines a lifecycle callback for **mouseEvent**. The lifecycle of the mouseEvent is limited to the callback function. |
-| [typedef void (\*Input_TouchEventCallback)(const Input_TouchEvent* touchEvent)](#input_toucheventcallback) | Input_TouchEventCallback | Defines the lifecycle callback for **TouchEvent**. The lifecycle of the touchEvent is limited to the callback function. |
-| [typedef void (\*Input_AxisEventCallback)(const Input_AxisEvent* axisEvent)](#input_axiseventcallback) | Input_AxisEventCallback | Defines a lifecycle callback for **axisEvent**. The lifecycle of the axisEvent is limited to the callback function. |
+| [typedef void (\*Input_HotkeyCallback)(Input_Hotkey\* hotkey)](#input_hotkeycallback) | Input_HotkeyCallback | Defines the callback used to return hotkey events. |
+| [typedef void (\*Input_KeyEventCallback)(const Input_KeyEvent\* keyEvent)](#input_keyeventcallback) | Input_KeyEventCallback | Defines a lifecycle callback for **keyEvent**. If the callback is triggered, **keyEvent** will be destroyed. |
+| [typedef void (\*Input_MouseEventCallback)(const Input_MouseEvent\* mouseEvent)](#input_mouseeventcallback) | Input_MouseEventCallback | Defines a lifecycle callback for **mouseEvent**. The lifecycle of the mouseEvent is limited to the callback function. |
+| [typedef void (\*Input_TouchEventCallback)(const Input_TouchEvent\* touchEvent)](#input_toucheventcallback) | Input_TouchEventCallback | Defines the lifecycle callback for **TouchEvent**. The lifecycle of the touchEvent is limited to the callback function. |
+| [typedef void (\*Input_AxisEventCallback)(const Input_AxisEvent\* axisEvent)](#input_axiseventcallback) | Input_AxisEventCallback | Defines a lifecycle callback for **axisEvent**. The lifecycle of the axisEvent is limited to the callback function. |
 | [typedef void (\*Input_DeviceAddedCallback)(int32_t deviceId)](#input_deviceaddedcallback) | Input_DeviceAddedCallback | Callback used to receive input device hot-plug events. |
 | [typedef void (\*Input_DeviceRemovedCallback)(int32_t deviceId)](#input_deviceremovedcallback) | Input_DeviceRemovedCallback | Callback used to receive input device hot-unplug events. |
 | [typedef void (\*Input_InjectAuthorizeCallback)(Input_InjectionStatus authorizedStatus)](#input_injectauthorizecallback) | Input_InjectAuthorizeCallback | Defines a callback used to receive the injection permission authorization status. |
-| [Input_Result OH_Input_GetKeyState(struct Input_KeyState* keyState)](#oh_input_getkeystate) | - | Queries the key state struct object. |
-| [struct Input_KeyState* OH_Input_CreateKeyState()](#oh_input_createkeystate) | - | Creates a key state struct object. You can call [OH_Input_DestroyKeyState](capi-oh-input-manager-h.md#oh_input_destroykeystate) to destroy a key state struct object. |
-| [void OH_Input_DestroyKeyState(struct Input_KeyState** keyState)](#oh_input_destroykeystate) | - | Destroys a key state struct object. |
-| [void OH_Input_SetKeyCode(struct Input_KeyState* keyState, int32_t keyCode)](#oh_input_setkeycode) | - | Sets the key value of a key state object. |
-| [int32_t OH_Input_GetKeyCode(const struct Input_KeyState* keyState)](#oh_input_getkeycode) | - | Obtains the key value of a key state object. |
-| [void OH_Input_SetKeyPressed(struct Input_KeyState* keyState, int32_t keyAction)](#oh_input_setkeypressed) | - | Sets whether the key specific to a key state object is pressed. |
-| [int32_t OH_Input_GetKeyPressed(const struct Input_KeyState* keyState)](#oh_input_getkeypressed) | - | Checks whether the key specific to a key state object is pressed. |
-| [void OH_Input_SetKeySwitch(struct Input_KeyState* keyState, int32_t keySwitch)](#oh_input_setkeyswitch) | - | Sets the key switch of the key state object. |
-| [int32_t OH_Input_InjectKeyEvent(const struct Input_KeyEvent* keyEvent)](#oh_input_injectkeyevent) | - | Injects a key event. <br>This API does not take effect if the user has not granted authorization and the caller does not have ohos.permission.CONTROL_DEVICE or ohos.permission.ENTERPRISE_CONTROL_DEVICE permission. Since API version 20, you are advised to use [OH_Input_RequestInjection](capi-oh-input-manager-h.md#oh_input_requestinjection) to request the required permission before calling this API. If the status returned by [OH_Input_QueryAuthorizedStatus](capi-oh-input-manager-h.md#oh_input_queryauthorizedstatus) is [AUTHORIZED](capi-oh-input-manager-h.md#input_injectionstatus), then you can call this API. <br>Since API version 22, if the key press event (KEY_ACTION_DOWN) of a modifier key (KEYCODE_META_LEFT, KEYCODE_META_RIGHT, KEYCODE_CTRL_LEFT, KEYCODE_CTRL_RIGHT, KEYCODE_ALT_LEFT, KEYCODE_ALT_RIGHT, KEYCODE_SHIFT_LEFT, KEYCODE_SHIFT_RIGHT, KEYCODE_CAPS_LOCK, KEYCODE_SCROLL_LOCK, or KEYCODE_NUM_LOCK) is injected, the release event (KEY_ACTION_UP) of the key needs to be injected in a timely manner to avoid the key being pressed for a long time. <br>Since API version 26.0.0, callers that have the ohos.permission.CONTROL_DEVICE permission can use this API directly. <br>Since API version 26.1.0, callers that have ohos.permission.CONTROL_DEVICE or ohos.permission.ENTERPRISE_CONTROL_DEVICE permission can use this API. directly. |
-| [int32_t OH_Input_GetKeySwitch(const struct Input_KeyState* keyState)](#oh_input_getkeyswitch) | - | Obtains the key switch of the key state object. |
-| [struct Input_KeyEvent* OH_Input_CreateKeyEvent()](#oh_input_createkeyevent) | - | Creates a key event object. You can call [OH_Input_DestroyKeyEvent](capi-oh-input-manager-h.md#oh_input_destroykeyevent) to destroy a key event object. |
-| [void OH_Input_DestroyKeyEvent(struct Input_KeyEvent** keyEvent)](#oh_input_destroykeyevent) | - | Destroys a key event object. |
-| [void OH_Input_SetKeyEventAction(struct Input_KeyEvent* keyEvent, int32_t action)](#oh_input_setkeyeventaction) | - | Sets the key event type. |
-| [int32_t OH_Input_GetKeyEventAction(const struct Input_KeyEvent* keyEvent)](#oh_input_getkeyeventaction) | - | Obtains the key event action. |
-| [void OH_Input_SetKeyEventKeyCode(struct Input_KeyEvent* keyEvent, int32_t keyCode)](#oh_input_setkeyeventkeycode) | - | Sets the key code value for a key event. |
-| [int32_t OH_Input_GetKeyEventKeyCode(const struct Input_KeyEvent* keyEvent)](#oh_input_getkeyeventkeycode) | - | Obtains the key code value of a key event. |
-| [void OH_Input_SetKeyEventActionTime(struct Input_KeyEvent* keyEvent, int64_t actionTime)](#oh_input_setkeyeventactiontime) | - | Sets the time when a key event occurs. |
-| [int64_t OH_Input_GetKeyEventActionTime(const struct Input_KeyEvent* keyEvent)](#oh_input_getkeyeventactiontime) | - | Obtains the time when a key event occurs. |
-| [void OH_Input_SetKeyEventWindowId(struct Input_KeyEvent* keyEvent, int32_t windowId)](#oh_input_setkeyeventwindowid) | - | Sets the window ID of a key event. |
-| [int32_t OH_Input_GetKeyEventWindowId(const struct Input_KeyEvent* keyEvent)](#oh_input_getkeyeventwindowid) | - | Obtains the window ID of a key event. |
-| [void OH_Input_SetKeyEventDisplayId(struct Input_KeyEvent* keyEvent, int32_t displayId)](#oh_input_setkeyeventdisplayid) | - | Sets the screen ID of a key event. |
-| [int32_t OH_Input_GetKeyEventDisplayId(const struct Input_KeyEvent* keyEvent)](#oh_input_getkeyeventdisplayid) | - | Obtains the screen ID of a key event. |
-| [Input_Result OH_Input_GetKeyEventId(const struct Input_KeyEvent* keyEvent, int32_t* eventId)](#oh_input_getkeyeventid) | - | Obtains the ID of a key event. |
+| [Input_Result OH_Input_GetKeyState(struct Input_KeyState\* keyState)](#oh_input_getkeystate) | - | Queries the key state struct object. |
+| [struct Input_KeyState\* OH_Input_CreateKeyState()](#oh_input_createkeystate) | - | Creates a key state struct object. You can call [OH_Input_DestroyKeyState](capi-oh-input-manager-h.md#oh_input_destroykeystate) to destroy a key state struct object. |
+| [void OH_Input_DestroyKeyState(struct Input_KeyState\*\* keyState)](#oh_input_destroykeystate) | - | Destroys a key state struct object. |
+| [void OH_Input_SetKeyCode(struct Input_KeyState\* keyState, int32_t keyCode)](#oh_input_setkeycode) | - | Sets the key value of a key state object. |
+| [int32_t OH_Input_GetKeyCode(const struct Input_KeyState\* keyState)](#oh_input_getkeycode) | - | Obtains the key value of a key state object. |
+| [void OH_Input_SetKeyPressed(struct Input_KeyState\* keyState, int32_t keyAction)](#oh_input_setkeypressed) | - | Sets whether the key specific to a key state object is pressed. |
+| [int32_t OH_Input_GetKeyPressed(const struct Input_KeyState\* keyState)](#oh_input_getkeypressed) | - | Checks whether the key specific to a key state object is pressed. |
+| [void OH_Input_SetKeySwitch(struct Input_KeyState\* keyState, int32_t keySwitch)](#oh_input_setkeyswitch) | - | Sets the key switch of the key state object. |
+| [int32_t OH_Input_InjectKeyEvent(const struct Input_KeyEvent\* keyEvent)](#oh_input_injectkeyevent) | - | Injects a key event. <br>This API does not take effect if the user has not granted authorization and the caller does not have ohos.permission.CONTROL_DEVICE or ohos.permission.ENTERPRISE_CONTROL_DEVICE permission. Since API version 20, you are advised to use [OH_Input_RequestInjection](capi-oh-input-manager-h.md#oh_input_requestinjection) to request the required permission before calling this API. If the status returned by [OH_Input_QueryAuthorizedStatus](capi-oh-input-manager-h.md#oh_input_queryauthorizedstatus) is [AUTHORIZED](capi-oh-input-manager-h.md#input_injectionstatus), then you can call this API. <br>Since API version 22, if the key press event (KEY_ACTION_DOWN) of a modifier key (KEYCODE_META_LEFT, KEYCODE_META_RIGHT, KEYCODE_CTRL_LEFT, KEYCODE_CTRL_RIGHT, KEYCODE_ALT_LEFT, KEYCODE_ALT_RIGHT, KEYCODE_SHIFT_LEFT, KEYCODE_SHIFT_RIGHT, KEYCODE_CAPS_LOCK, KEYCODE_SCROLL_LOCK, or KEYCODE_NUM_LOCK) is injected, the release event (KEY_ACTION_UP) of the key needs to be injected in a timely manner to avoid the key being pressed for a long time. <br>Since API version 26.0.0, callers that have the ohos.permission.CONTROL_DEVICE permission can use this API directly. <br>Since API version 26.1.0, callers that have ohos.permission.CONTROL_DEVICE or ohos.permission.ENTERPRISE_CONTROL_DEVICE permission can use this API. directly. |
+| [int32_t OH_Input_GetKeySwitch(const struct Input_KeyState\* keyState)](#oh_input_getkeyswitch) | - | Obtains the key switch of the key state object. |
+| [struct Input_KeyEvent\* OH_Input_CreateKeyEvent()](#oh_input_createkeyevent) | - | Creates a key event object. You can call [OH_Input_DestroyKeyEvent](capi-oh-input-manager-h.md#oh_input_destroykeyevent) to destroy a key event object. |
+| [void OH_Input_DestroyKeyEvent(struct Input_KeyEvent\*\* keyEvent)](#oh_input_destroykeyevent) | - | Destroys a key event object. |
+| [void OH_Input_SetKeyEventAction(struct Input_KeyEvent\* keyEvent, int32_t action)](#oh_input_setkeyeventaction) | - | Sets the key event type. |
+| [int32_t OH_Input_GetKeyEventAction(const struct Input_KeyEvent\* keyEvent)](#oh_input_getkeyeventaction) | - | Obtains the key event action. |
+| [void OH_Input_SetKeyEventKeyCode(struct Input_KeyEvent\* keyEvent, int32_t keyCode)](#oh_input_setkeyeventkeycode) | - | Sets the key code value for a key event. |
+| [int32_t OH_Input_GetKeyEventKeyCode(const struct Input_KeyEvent\* keyEvent)](#oh_input_getkeyeventkeycode) | - | Obtains the key code value of a key event. |
+| [void OH_Input_SetKeyEventActionTime(struct Input_KeyEvent\* keyEvent, int64_t actionTime)](#oh_input_setkeyeventactiontime) | - | Sets the time when a key event occurs. |
+| [int64_t OH_Input_GetKeyEventActionTime(const struct Input_KeyEvent\* keyEvent)](#oh_input_getkeyeventactiontime) | - | Obtains the time when a key event occurs. |
+| [void OH_Input_SetKeyEventWindowId(struct Input_KeyEvent\* keyEvent, int32_t windowId)](#oh_input_setkeyeventwindowid) | - | Sets the window ID of a key event. |
+| [int32_t OH_Input_GetKeyEventWindowId(const struct Input_KeyEvent\* keyEvent)](#oh_input_getkeyeventwindowid) | - | Obtains the window ID of a key event. |
+| [void OH_Input_SetKeyEventDisplayId(struct Input_KeyEvent\* keyEvent, int32_t displayId)](#oh_input_setkeyeventdisplayid) | - | Sets the screen ID of a key event. |
+| [int32_t OH_Input_GetKeyEventDisplayId(const struct Input_KeyEvent\* keyEvent)](#oh_input_getkeyeventdisplayid) | - | Obtains the screen ID of a key event. |
+| [Input_Result OH_Input_GetKeyEventId(const struct Input_KeyEvent\* keyEvent, int32_t\* eventId)](#oh_input_getkeyeventid) | - | Obtains the ID of a key event. |
 | [Input_Result OH_Input_AddKeyEventHook(Input_KeyEventCallback callback)](#oh_input_addkeyeventhook) | - | Adds a hook function for key event interception. <br>You can call [OH_Input_RemoveKeyEventHook](capi-oh-input-manager-h.md#oh_input_removekeyeventhook) to remove a hook function that has been added. Multiple hook functions can be set for an application, but only one hook function can be set for a process. The most recently added hook function has a higher priority. |
 | [Input_Result OH_Input_RemoveKeyEventHook(Input_KeyEventCallback callback)](#oh_input_removekeyeventhook) | - | Removes the hook function for key event interception. <br>This API is usually used together with [OH_Input_AddKeyEventHook](capi-oh-input-manager-h.md#oh_input_addkeyeventhook). |
 | [Input_Result OH_Input_DispatchToNextHandler(int32_t eventId)](#oh_input_dispatchtonexthandler) | - | Redispatches key events. <br>Only key events intercepted by the hook function can be redispatched, and these events must maintain the original priority sequence. <br>After this API is called, key events will be redispatched within 3 seconds. If the redispatch is not completed within 3 seconds, [INPUT_PARAMETER_ERROR](capi-oh-input-manager-h.md#input_result) is reported. <br>Successful redispatch requires correct mapping of events. If one or more [KEY_ACTION_DOWN](capi-oh-input-manager-h.md#input_keyeventaction) events are redispatched, the [KEY_ACTION_UP](capi-oh-input-manager-h.md#input_keyeventaction) or [KEY_ACTION_CANCEL](capi-oh-input-manager-h.md#input_keyeventaction) event can be redispatched. <br>If only the [KEY_ACTION_UP](capi-oh-input-manager-h.md#input_keyeventaction) or [KEY_ACTION_CANCEL](capi-oh-input-manager-h.md#input_keyeventaction) key events are redispatched, the API call is successful, but the dispatch is not actually performed. <br>If the redispatched event is not intercepted by the hook function, the API call is successful, but the dispatch is not actually performed. |
-| [int32_t OH_Input_InjectMouseEvent(const struct Input_MouseEvent* mouseEvent)](#oh_input_injectmouseevent) | - | Injects a mouse event by using coordinates in the relative coordinate system with the upper-left corner of the specified screen as the origin. <br>This API does not take effect if the user has not granted authorization and the caller does not have ohos.permission.CONTROL_DEVICE or ohos.permission.ENTERPRISE_CONTROL_DEVICE permission. <br>Since API version 20, you are advised to use [OH_Input_RequestInjection](capi-oh-input-manager-h.md#oh_input_requestinjection) to request the required permission before calling this API. If the status returned by [OH_Input_QueryAuthorizedStatus](capi-oh-input-manager-h.md#oh_input_queryauthorizedstatus) is [AUTHORIZED](capi-oh-input-manager-h.md#input_injectionstatus), then you can call this API. <br>Since API version 26.0.0, callers that have the ohos.permission.CONTROL_DEVICE permission can use this API directly. <br>Since API version 26.1.0, callers that have ohos.permission.CONTROL_DEVICE or ohos.permission.ENTERPRISE_CONTROL_DEVICE permission can use this API. |
-| [int32_t OH_Input_InjectMouseEventGlobal(const struct Input_MouseEvent* mouseEvent)](#oh_input_injectmouseeventglobal) | - | Injects a mouse event by using coordinates in the global coordinate system with the upper-left corner of the primary screen as the origin. <br>This API does not take effect if the user has not granted authorization and the caller does not have ohos.permission.CONTROL_DEVICE or ohos.permission.ENTERPRISE_CONTROL_DEVICE permission. <br>Since API version 20, you are advised to use [OH_Input_RequestInjection](capi-oh-input-manager-h.md#oh_input_requestinjection) to request the required permission before calling this API. If the status returned by [OH_Input_QueryAuthorizedStatus](capi-oh-input-manager-h.md#oh_input_queryauthorizedstatus) is [AUTHORIZED](capi-oh-input-manager-h.md#input_injectionstatus), then you can call this API. <br>Since API version 26.0.0, callers that have the ohos.permission.CONTROL_DEVICE permission can use this API directly. <br>Since API version 26.1.0, callers that have ohos.permission.CONTROL_DEVICE or ohos.permission.ENTERPRISE_CONTROL_DEVICE permission can use this API. |
-| [struct Input_MouseEvent* OH_Input_CreateMouseEvent()](#oh_input_createmouseevent) | - | Creates a mouse event object. You can call [OH_Input_DestroyMouseEvent](capi-oh-input-manager-h.md#oh_input_destroymouseevent) to destroy a mouse event object. |
-| [void OH_Input_DestroyMouseEvent(struct Input_MouseEvent** mouseEvent)](#oh_input_destroymouseevent) | - | Destroys a mouse event object. |
-| [void OH_Input_SetMouseEventAction(struct Input_MouseEvent* mouseEvent, int32_t action)](#oh_input_setmouseeventaction) | - | Sets the action for a mouse event. |
-| [int32_t OH_Input_GetMouseEventAction(const struct Input_MouseEvent* mouseEvent)](#oh_input_getmouseeventaction) | - | Obtains the action of a mouse event. |
-| [void OH_Input_SetMouseEventDisplayX(struct Input_MouseEvent* mouseEvent, int32_t displayX)](#oh_input_setmouseeventdisplayx) | - | Sets the X coordinate of the mouse event in the relative coordinate system with the upper-left corner of the specified screen as the origin. |
-| [int32_t OH_Input_GetMouseEventDisplayX(const struct Input_MouseEvent* mouseEvent)](#oh_input_getmouseeventdisplayx) | - | Obtains the X coordinate of the mouse event in the relative coordinate system with the upper-left corner of the specified screen as the origin. |
-| [void OH_Input_SetMouseEventDisplayY(struct Input_MouseEvent* mouseEvent, int32_t displayY)](#oh_input_setmouseeventdisplayy) | - | Sets the Y coordinate of the mouse event in the relative coordinate system with the upper-left corner of the specified screen as the origin. |
-| [int32_t OH_Input_GetMouseEventDisplayY(const struct Input_MouseEvent* mouseEvent)](#oh_input_getmouseeventdisplayy) | - | Obtains the Y coordinate of the mouse event in the relative coordinate system with the upper-left corner of the specified screen as the origin. |
-| [void OH_Input_SetMouseEventButton(struct Input_MouseEvent* mouseEvent, int32_t button)](#oh_input_setmouseeventbutton) | - | Sets the button for a mouse event. |
-| [int32_t OH_Input_GetMouseEventButton(const struct Input_MouseEvent* mouseEvent)](#oh_input_getmouseeventbutton) | - | Obtains the button of a mouse event. |
-| [void OH_Input_SetMouseEventAxisType(struct Input_MouseEvent* mouseEvent, int32_t axisType)](#oh_input_setmouseeventaxistype) | - | Sets the axis type for a mouse event. |
-| [int32_t OH_Input_GetMouseEventAxisType(const struct Input_MouseEvent* mouseEvent)](#oh_input_getmouseeventaxistype) | - | Obtains the axis type of a mouse event. |
-| [void OH_Input_SetMouseEventAxisValue(struct Input_MouseEvent* mouseEvent, float axisValue)](#oh_input_setmouseeventaxisvalue) | - | Sets the axis value for a mouse axis event. |
-| [float OH_Input_GetMouseEventAxisValue(const struct Input_MouseEvent* mouseEvent)](#oh_input_getmouseeventaxisvalue) | - | Obtains the axis value of a mouse axis event. |
-| [void OH_Input_SetMouseEventActionTime(struct Input_MouseEvent* mouseEvent, int64_t actionTime)](#oh_input_setmouseeventactiontime) | - | Sets the time when a mouse event occurs. |
-| [int64_t OH_Input_GetMouseEventActionTime(const struct Input_MouseEvent* mouseEvent)](#oh_input_getmouseeventactiontime) | - | Obtains the time when a mouse event occurs. |
-| [void OH_Input_SetMouseEventWindowId(struct Input_MouseEvent* mouseEvent, int32_t windowId)](#oh_input_setmouseeventwindowid) | - | Sets the window ID of a mouse event. |
-| [int32_t OH_Input_GetMouseEventWindowId(const struct Input_MouseEvent* mouseEvent)](#oh_input_getmouseeventwindowid) | - | Obtains the window ID of a mouse event. |
-| [void OH_Input_SetMouseEventDisplayId(struct Input_MouseEvent* mouseEvent, int32_t displayId)](#oh_input_setmouseeventdisplayid) | - | Sets the screen ID of a mouse event. |
-| [int32_t OH_Input_GetMouseEventDisplayId(const struct Input_MouseEvent* mouseEvent)](#oh_input_getmouseeventdisplayid) | - | Obtains the screen ID of a mouse event. |
-| [void OH_Input_SetMouseEventGlobalX(struct Input_MouseEvent* mouseEvent, int32_t globalX)](#oh_input_setmouseeventglobalx) | - | Sets the X coordinate of the mouse event in the global coordinate system with the upper-left corner of the primary screen as the origin. |
-| [int32_t OH_Input_GetMouseEventGlobalX(const struct Input_MouseEvent* mouseEvent)](#oh_input_getmouseeventglobalx) | - | Obtains the X coordinate of the mouse event in the global coordinate system with the upper-left corner of the primary screen as the origin. |
-| [void OH_Input_SetMouseEventGlobalY(struct Input_MouseEvent* mouseEvent, int32_t globalY)](#oh_input_setmouseeventglobaly) | - | Sets the Y coordinate of the mouse event in the global coordinate system with the upper-left corner of the primary screen as the origin. |
-| [int32_t OH_Input_GetMouseEventGlobalY(const struct Input_MouseEvent* mouseEvent)](#oh_input_getmouseeventglobaly) | - | Obtains the Y coordinate of the mouse event in the global coordinate system with the upper-left corner of the primary screen as the origin. |
-| [int32_t OH_Input_InjectTouchEvent(const struct Input_TouchEvent* touchEvent)](#oh_input_injecttouchevent) | - | Injects a touch event by using coordinates in the relative coordinate system with the upper-left corner of the specified screen as the origin. <br>This API does not take effect if the user has not granted authorization and the caller does not have ohos.permission.CONTROL_DEVICE or ohos.permission.ENTERPRISE_CONTROL_DEVICE permission. <br>Since API version 20, you are advised to use [OH_Input_RequestInjection](capi-oh-input-manager-h.md#oh_input_requestinjection) to request the required permission before calling this API. If the status returned by [OH_Input_QueryAuthorizedStatus](capi-oh-input-manager-h.md#oh_input_queryauthorizedstatus) is [AUTHORIZED](capi-oh-input-manager-h.md#input_injectionstatus), then you can call this API. <br>Since API version 26.0.0, callers that have the ohos.permission.CONTROL_DEVICE permission can use this API directly. <br>Since API version 26.1.0, callers that have ohos.permission.CONTROL_DEVICE or ohos.permission.ENTERPRISE_CONTROL_DEVICE permission can use this API. |
-| [int32_t OH_Input_InjectTouchEventGlobal(const struct Input_TouchEvent* touchEvent)](#oh_input_injecttoucheventglobal) | - | Injects a touch event by using coordinates in the global coordinate system with the upper-left corner of the primary screen as the origin. <br>This API does not take effect if the event injection authorization is not granted and the caller does not have ohos.permission.CONTROL_DEVICE or ohos.permission.ENTERPRISE_CONTROL_DEVICE permission. <br>Since API version 20, you are advised to use [OH_Input_RequestInjection](capi-oh-input-manager-h.md#oh_input_requestinjection) to request the required permission before calling this API. If the status returned by [OH_Input_QueryAuthorizedStatus](capi-oh-input-manager-h.md#oh_input_queryauthorizedstatus) is [AUTHORIZED](capi-oh-input-manager-h.md#input_injectionstatus), then you can call this API. <br>Since API version 26.0.0, callers that have the ohos.permission.CONTROL_DEVICE permission can use this API directly. <br>Since API version 26.1.0, callers that have ohos.permission.CONTROL_DEVICE or ohos.permission.ENTERPRISE_CONTROL_DEVICE permission can use this API. |
-| [struct Input_TouchEvent* OH_Input_CreateTouchEvent()](#oh_input_createtouchevent) | - | Creates a **TouchEvent** object. You can call [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent) to destroy a touch event object. |
-| [void OH_Input_DestroyTouchEvent(struct Input_TouchEvent** touchEvent)](#oh_input_destroytouchevent) | - | Destroys a **TouchEvent** object. |
-| [void OH_Input_SetTouchEventAction(struct Input_TouchEvent* touchEvent, int32_t action)](#oh_input_settoucheventaction) | - | Sets the action of a touch event. |
-| [int32_t OH_Input_GetTouchEventAction(const struct Input_TouchEvent* touchEvent)](#oh_input_gettoucheventaction) | - | Obtains the action of a touch event. |
-| [void OH_Input_SetTouchEventFingerId(struct Input_TouchEvent* touchEvent, int32_t id)](#oh_input_settoucheventfingerid) | - | Sets the finger ID of a touch event. |
-| [int32_t OH_Input_GetTouchEventFingerId(const struct Input_TouchEvent* touchEvent)](#oh_input_gettoucheventfingerid) | - | Obtains the finger ID of a touch event. |
-| [void OH_Input_SetTouchEventDisplayX(struct Input_TouchEvent* touchEvent, int32_t displayX)](#oh_input_settoucheventdisplayx) | - | Sets the X coordinate of the touch event in the relative coordinate system with the upper-left corner of the specified screen as the origin. |
-| [int32_t OH_Input_GetTouchEventDisplayX(const struct Input_TouchEvent* touchEvent)](#oh_input_gettoucheventdisplayx) | - | Obtains the X coordinate of the touch event in the relative coordinate system with the upper-left corner of the specified screen as the origin. |
-| [void OH_Input_SetTouchEventDisplayY(struct Input_TouchEvent* touchEvent, int32_t displayY)](#oh_input_settoucheventdisplayy) | - | Sets the Y coordinate of the touch event in the relative coordinate system with the upper-left corner of the specified screen as the origin. |
-| [int32_t OH_Input_GetTouchEventDisplayY(const struct Input_TouchEvent* touchEvent)](#oh_input_gettoucheventdisplayy) | - | Obtains the Y coordinate of the touch event in the relative coordinate system with the upper-left corner of the specified screen as the origin. |
-| [void OH_Input_SetTouchEventActionTime(struct Input_TouchEvent* touchEvent, int64_t actionTime)](#oh_input_settoucheventactiontime) | - | Sets the time when the touch event occurs. |
-| [int64_t OH_Input_GetTouchEventActionTime(const struct Input_TouchEvent* touchEvent)](#oh_input_gettoucheventactiontime) | - | Obtains the time when the touch event occurs. |
-| [void OH_Input_SetTouchEventWindowId(struct Input_TouchEvent* touchEvent, int32_t windowId)](#oh_input_settoucheventwindowid) | - | Sets the window ID of a touch event. |
-| [int32_t OH_Input_GetTouchEventWindowId(const struct Input_TouchEvent* touchEvent)](#oh_input_gettoucheventwindowid) | - | Obtains the window ID of a touch event. |
-| [void OH_Input_SetTouchEventDisplayId(struct Input_TouchEvent* touchEvent, int32_t displayId)](#oh_input_settoucheventdisplayid) | - | Sets the screen ID of a touch event. |
-| [int32_t OH_Input_GetTouchEventDisplayId(const struct Input_TouchEvent* touchEvent)](#oh_input_gettoucheventdisplayid) | - | Obtains the screen ID of a touch event. |
-| [void OH_Input_SetTouchEventGlobalX(struct Input_TouchEvent* touchEvent, int32_t globalX)](#oh_input_settoucheventglobalx) | - | Sets the X coordinate of the touch event in the global coordinate system with the upper-left corner of the primary screen as the origin. |
-| [int32_t OH_Input_GetTouchEventGlobalX(const struct Input_TouchEvent* touchEvent)](#oh_input_gettoucheventglobalx) | - | Obtains the X coordinate of the touch event in the global coordinate system with the upper-left corner of the primary screen as the origin. |
-| [void OH_Input_SetTouchEventGlobalY(struct Input_TouchEvent* touchEvent, int32_t globalY)](#oh_input_settoucheventglobaly) | - | Sets the Y coordinate of the touch event in the global coordinate system with the upper-left corner of the primary screen as the origin. |
-| [int32_t OH_Input_GetTouchEventGlobalY(const struct Input_TouchEvent* touchEvent)](#oh_input_gettoucheventglobaly) | - | Obtains the Y coordinate of the touch event in the global coordinate system with the upper-left corner of the primary screen as the origin. |
-| [Input_Result OH_Input_SetTouchEventPressure(struct Input_TouchEvent* touchEvent, double pressure)](#oh_input_settoucheventpressure) | - | Sets the pressure of a touchscreen input event. If the pressure is not set, or the set value is not within [0.0, 1.0], the default value is **0.0**. |
-| [double OH_Input_GetTouchEventPressure(const struct Input_TouchEvent* touchEvent)](#oh_input_gettoucheventpressure) | - | Obtains the pressure of a touchscreen input event. |
-| [void OH_Input_SetTouchEventWindowX(struct Input_TouchEvent* touchEvent, int32_t windowX)](#oh_input_settoucheventwindowx) | - | Sets the X coordinate of the touch event in the relative coordinate system with the upper-left corner of the specified window as the origin. If the X coordinate is not set, the default value **0** is used. |
-| [int32_t OH_Input_GetTouchEventWindowX(const struct Input_TouchEvent* touchEvent)](#oh_input_gettoucheventwindowx) | - | Obtains the X coordinate of the touch event in the relative coordinate system with the upper-left corner of the specified window as the origin. |
-| [void OH_Input_SetTouchEventWindowY(struct Input_TouchEvent* touchEvent, int32_t windowY)](#oh_input_settoucheventwindowy) | - | Sets the Y coordinate of the touch event in the relative coordinate system with the upper-left corner of the specified window as the origin. If the Y coordinate is not set, the default value **0** is used. |
-| [int32_t OH_Input_GetTouchEventWindowY(const struct Input_TouchEvent* touchEvent)](#oh_input_gettoucheventwindowy) | - | Obtains the Y coordinate of the touch event in the relative coordinate system with the upper-left corner of the specified window as the origin. |
-| [void OH_Input_SetTouchEventDownTime(struct Input_TouchEvent* touchEvent, int64_t downTime)](#oh_input_settoucheventdowntime) | - | Sets the time when the most recent down event occurred for the finger or other touchscreen devices associated with the current touchscreen event. If the time is not set, the default value **0** is used. |
-| [int64_t OH_Input_GetTouchEventDownTime(const struct Input_TouchEvent* touchEvent)](#oh_input_gettoucheventdowntime) | - | Obtains the time when the most recent down event occurred for the finger or other touchscreen devices associated with the current touchscreen event. |
-| [Input_Result OH_Input_SetTouchEventToolType(struct Input_TouchEvent* touchEvent, Input_TouchEventToolType toolType)](#oh_input_settoucheventtooltype) | - | Sets the tool type for a touchscreen input event. If **toolType** is not set, the default value **Input_TouchEventToolType.TOOL_TYPE_FINGER** is used. |
-| [Input_TouchEventToolType OH_Input_GetTouchEventToolType(const struct Input_TouchEvent* touchEvent)](#oh_input_gettoucheventtooltype) | - | Obtains the tool type of a touchscreen input event. |
+| [int32_t OH_Input_InjectMouseEvent(const struct Input_MouseEvent\* mouseEvent)](#oh_input_injectmouseevent) | - | Injects a mouse event by using coordinates in the relative coordinate system with the upper-left corner of the specified screen as the origin. <br>This API does not take effect if the user has not granted authorization and the caller does not have ohos.permission.CONTROL_DEVICE or ohos.permission.ENTERPRISE_CONTROL_DEVICE permission. <br>Since API version 20, you are advised to use [OH_Input_RequestInjection](capi-oh-input-manager-h.md#oh_input_requestinjection) to request the required permission before calling this API. If the status returned by [OH_Input_QueryAuthorizedStatus](capi-oh-input-manager-h.md#oh_input_queryauthorizedstatus) is [AUTHORIZED](capi-oh-input-manager-h.md#input_injectionstatus), then you can call this API. <br>Since API version 26.0.0, callers that have the ohos.permission.CONTROL_DEVICE permission can use this API directly. <br>Since API version 26.1.0, callers that have ohos.permission.CONTROL_DEVICE or ohos.permission.ENTERPRISE_CONTROL_DEVICE permission can use this API. |
+| [int32_t OH_Input_InjectMouseEventGlobal(const struct Input_MouseEvent\* mouseEvent)](#oh_input_injectmouseeventglobal) | - | Injects a mouse event by using coordinates in the global coordinate system with the upper-left corner of the primary screen as the origin. <br>This API does not take effect if the user has not granted authorization and the caller does not have ohos.permission.CONTROL_DEVICE or ohos.permission.ENTERPRISE_CONTROL_DEVICE permission. <br>Since API version 20, you are advised to use [OH_Input_RequestInjection](capi-oh-input-manager-h.md#oh_input_requestinjection) to request the required permission before calling this API. If the status returned by [OH_Input_QueryAuthorizedStatus](capi-oh-input-manager-h.md#oh_input_queryauthorizedstatus) is [AUTHORIZED](capi-oh-input-manager-h.md#input_injectionstatus), then you can call this API. <br>Since API version 26.0.0, callers that have the ohos.permission.CONTROL_DEVICE permission can use this API directly. <br>Since API version 26.1.0, callers that have ohos.permission.CONTROL_DEVICE or ohos.permission.ENTERPRISE_CONTROL_DEVICE permission can use this API. |
+| [struct Input_MouseEvent\* OH_Input_CreateMouseEvent()](#oh_input_createmouseevent) | - | Creates a mouse event object. You can call [OH_Input_DestroyMouseEvent](capi-oh-input-manager-h.md#oh_input_destroymouseevent) to destroy a mouse event object. |
+| [void OH_Input_DestroyMouseEvent(struct Input_MouseEvent\*\* mouseEvent)](#oh_input_destroymouseevent) | - | Destroys a mouse event object. |
+| [void OH_Input_SetMouseEventAction(struct Input_MouseEvent\* mouseEvent, int32_t action)](#oh_input_setmouseeventaction) | - | Sets the action for a mouse event. |
+| [int32_t OH_Input_GetMouseEventAction(const struct Input_MouseEvent\* mouseEvent)](#oh_input_getmouseeventaction) | - | Obtains the action of a mouse event. |
+| [void OH_Input_SetMouseEventDisplayX(struct Input_MouseEvent\* mouseEvent, int32_t displayX)](#oh_input_setmouseeventdisplayx) | - | Sets the X coordinate of the mouse event in the relative coordinate system with the upper-left corner of the specified screen as the origin. |
+| [int32_t OH_Input_GetMouseEventDisplayX(const struct Input_MouseEvent\* mouseEvent)](#oh_input_getmouseeventdisplayx) | - | Obtains the X coordinate of the mouse event in the relative coordinate system with the upper-left corner of the specified screen as the origin. |
+| [void OH_Input_SetMouseEventDisplayY(struct Input_MouseEvent\* mouseEvent, int32_t displayY)](#oh_input_setmouseeventdisplayy) | - | Sets the Y coordinate of the mouse event in the relative coordinate system with the upper-left corner of the specified screen as the origin. |
+| [int32_t OH_Input_GetMouseEventDisplayY(const struct Input_MouseEvent\* mouseEvent)](#oh_input_getmouseeventdisplayy) | - | Obtains the Y coordinate of the mouse event in the relative coordinate system with the upper-left corner of the specified screen as the origin. |
+| [void OH_Input_SetMouseEventButton(struct Input_MouseEvent\* mouseEvent, int32_t button)](#oh_input_setmouseeventbutton) | - | Sets the button for a mouse event. |
+| [int32_t OH_Input_GetMouseEventButton(const struct Input_MouseEvent\* mouseEvent)](#oh_input_getmouseeventbutton) | - | Obtains the button of a mouse event. |
+| [void OH_Input_SetMouseEventAxisType(struct Input_MouseEvent\* mouseEvent, int32_t axisType)](#oh_input_setmouseeventaxistype) | - | Sets the axis type for a mouse event. |
+| [int32_t OH_Input_GetMouseEventAxisType(const struct Input_MouseEvent\* mouseEvent)](#oh_input_getmouseeventaxistype) | - | Obtains the axis type of a mouse event. |
+| [void OH_Input_SetMouseEventAxisValue(struct Input_MouseEvent\* mouseEvent, float axisValue)](#oh_input_setmouseeventaxisvalue) | - | Sets the axis value for a mouse axis event. |
+| [float OH_Input_GetMouseEventAxisValue(const struct Input_MouseEvent\* mouseEvent)](#oh_input_getmouseeventaxisvalue) | - | Obtains the axis value of a mouse axis event. |
+| [void OH_Input_SetMouseEventActionTime(struct Input_MouseEvent\* mouseEvent, int64_t actionTime)](#oh_input_setmouseeventactiontime) | - | Sets the time when a mouse event occurs. |
+| [int64_t OH_Input_GetMouseEventActionTime(const struct Input_MouseEvent\* mouseEvent)](#oh_input_getmouseeventactiontime) | - | Obtains the time when a mouse event occurs. |
+| [void OH_Input_SetMouseEventWindowId(struct Input_MouseEvent\* mouseEvent, int32_t windowId)](#oh_input_setmouseeventwindowid) | - | Sets the window ID of a mouse event. |
+| [int32_t OH_Input_GetMouseEventWindowId(const struct Input_MouseEvent\* mouseEvent)](#oh_input_getmouseeventwindowid) | - | Obtains the window ID of a mouse event. |
+| [void OH_Input_SetMouseEventDisplayId(struct Input_MouseEvent\* mouseEvent, int32_t displayId)](#oh_input_setmouseeventdisplayid) | - | Sets the screen ID of a mouse event. |
+| [int32_t OH_Input_GetMouseEventDisplayId(const struct Input_MouseEvent\* mouseEvent)](#oh_input_getmouseeventdisplayid) | - | Obtains the screen ID of a mouse event. |
+| [void OH_Input_SetMouseEventGlobalX(struct Input_MouseEvent\* mouseEvent, int32_t globalX)](#oh_input_setmouseeventglobalx) | - | Sets the X coordinate of the mouse event in the global coordinate system with the upper-left corner of the primary screen as the origin. |
+| [int32_t OH_Input_GetMouseEventGlobalX(const struct Input_MouseEvent\* mouseEvent)](#oh_input_getmouseeventglobalx) | - | Obtains the X coordinate of the mouse event in the global coordinate system with the upper-left corner of the primary screen as the origin. |
+| [void OH_Input_SetMouseEventGlobalY(struct Input_MouseEvent\* mouseEvent, int32_t globalY)](#oh_input_setmouseeventglobaly) | - | Sets the Y coordinate of the mouse event in the global coordinate system with the upper-left corner of the primary screen as the origin. |
+| [int32_t OH_Input_GetMouseEventGlobalY(const struct Input_MouseEvent\* mouseEvent)](#oh_input_getmouseeventglobaly) | - | Obtains the Y coordinate of the mouse event in the global coordinate system with the upper-left corner of the primary screen as the origin. |
+| [int32_t OH_Input_InjectTouchEvent(const struct Input_TouchEvent\* touchEvent)](#oh_input_injecttouchevent) | - | Injects a touch event by using coordinates in the relative coordinate system with the upper-left corner of the specified screen as the origin. <br>This API does not take effect if the user has not granted authorization and the caller does not have ohos.permission.CONTROL_DEVICE or ohos.permission.ENTERPRISE_CONTROL_DEVICE permission. <br>Since API version 20, you are advised to use [OH_Input_RequestInjection](capi-oh-input-manager-h.md#oh_input_requestinjection) to request the required permission before calling this API. If the status returned by [OH_Input_QueryAuthorizedStatus](capi-oh-input-manager-h.md#oh_input_queryauthorizedstatus) is [AUTHORIZED](capi-oh-input-manager-h.md#input_injectionstatus), then you can call this API. <br>Since API version 26.0.0, callers that have the ohos.permission.CONTROL_DEVICE permission can use this API directly. <br>Since API version 26.1.0, callers that have ohos.permission.CONTROL_DEVICE or ohos.permission.ENTERPRISE_CONTROL_DEVICE permission can use this API. |
+| [int32_t OH_Input_InjectTouchEventGlobal(const struct Input_TouchEvent\* touchEvent)](#oh_input_injecttoucheventglobal) | - | Injects a touch event by using coordinates in the global coordinate system with the upper-left corner of the primary screen as the origin. <br>This API does not take effect if the event injection authorization is not granted and the caller does not have ohos.permission.CONTROL_DEVICE or ohos.permission.ENTERPRISE_CONTROL_DEVICE permission. <br>Since API version 20, you are advised to use [OH_Input_RequestInjection](capi-oh-input-manager-h.md#oh_input_requestinjection) to request the required permission before calling this API. If the status returned by [OH_Input_QueryAuthorizedStatus](capi-oh-input-manager-h.md#oh_input_queryauthorizedstatus) is [AUTHORIZED](capi-oh-input-manager-h.md#input_injectionstatus), then you can call this API. <br>Since API version 26.0.0, callers that have the ohos.permission.CONTROL_DEVICE permission can use this API directly. <br>Since API version 26.1.0, callers that have ohos.permission.CONTROL_DEVICE or ohos.permission.ENTERPRISE_CONTROL_DEVICE permission can use this API. |
+| [struct Input_TouchEvent\* OH_Input_CreateTouchEvent()](#oh_input_createtouchevent) | - | Creates a **TouchEvent** object. You can call [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent) to destroy a touch event object. |
+| [void OH_Input_DestroyTouchEvent(struct Input_TouchEvent\*\* touchEvent)](#oh_input_destroytouchevent) | - | Destroys a **TouchEvent** object. |
+| [void OH_Input_SetTouchEventAction(struct Input_TouchEvent\* touchEvent, int32_t action)](#oh_input_settoucheventaction) | - | Sets the action of a touch event. |
+| [int32_t OH_Input_GetTouchEventAction(const struct Input_TouchEvent\* touchEvent)](#oh_input_gettoucheventaction) | - | Obtains the action of a touch event. |
+| [void OH_Input_SetTouchEventFingerId(struct Input_TouchEvent\* touchEvent, int32_t id)](#oh_input_settoucheventfingerid) | - | Sets the finger ID of a touch event. |
+| [int32_t OH_Input_GetTouchEventFingerId(const struct Input_TouchEvent\* touchEvent)](#oh_input_gettoucheventfingerid) | - | Obtains the finger ID of a touch event. |
+| [void OH_Input_SetTouchEventDisplayX(struct Input_TouchEvent\* touchEvent, int32_t displayX)](#oh_input_settoucheventdisplayx) | - | Sets the X coordinate of the touch event in the relative coordinate system with the upper-left corner of the specified screen as the origin. |
+| [int32_t OH_Input_GetTouchEventDisplayX(const struct Input_TouchEvent\* touchEvent)](#oh_input_gettoucheventdisplayx) | - | Obtains the X coordinate of the touch event in the relative coordinate system with the upper-left corner of the specified screen as the origin. |
+| [void OH_Input_SetTouchEventDisplayY(struct Input_TouchEvent\* touchEvent, int32_t displayY)](#oh_input_settoucheventdisplayy) | - | Sets the Y coordinate of the touch event in the relative coordinate system with the upper-left corner of the specified screen as the origin. |
+| [int32_t OH_Input_GetTouchEventDisplayY(const struct Input_TouchEvent\* touchEvent)](#oh_input_gettoucheventdisplayy) | - | Obtains the Y coordinate of the touch event in the relative coordinate system with the upper-left corner of the specified screen as the origin. |
+| [void OH_Input_SetTouchEventActionTime(struct Input_TouchEvent\* touchEvent, int64_t actionTime)](#oh_input_settoucheventactiontime) | - | Sets the time when the touch event occurs. |
+| [int64_t OH_Input_GetTouchEventActionTime(const struct Input_TouchEvent\* touchEvent)](#oh_input_gettoucheventactiontime) | - | Obtains the time when the touch event occurs. |
+| [void OH_Input_SetTouchEventWindowId(struct Input_TouchEvent\* touchEvent, int32_t windowId)](#oh_input_settoucheventwindowid) | - | Sets the window ID of a touch event. |
+| [int32_t OH_Input_GetTouchEventWindowId(const struct Input_TouchEvent\* touchEvent)](#oh_input_gettoucheventwindowid) | - | Obtains the window ID of a touch event. |
+| [void OH_Input_SetTouchEventDisplayId(struct Input_TouchEvent\* touchEvent, int32_t displayId)](#oh_input_settoucheventdisplayid) | - | Sets the screen ID of a touch event. |
+| [int32_t OH_Input_GetTouchEventDisplayId(const struct Input_TouchEvent\* touchEvent)](#oh_input_gettoucheventdisplayid) | - | Obtains the screen ID of a touch event. |
+| [void OH_Input_SetTouchEventGlobalX(struct Input_TouchEvent\* touchEvent, int32_t globalX)](#oh_input_settoucheventglobalx) | - | Sets the X coordinate of the touch event in the global coordinate system with the upper-left corner of the primary screen as the origin. |
+| [int32_t OH_Input_GetTouchEventGlobalX(const struct Input_TouchEvent\* touchEvent)](#oh_input_gettoucheventglobalx) | - | Obtains the X coordinate of the touch event in the global coordinate system with the upper-left corner of the primary screen as the origin. |
+| [void OH_Input_SetTouchEventGlobalY(struct Input_TouchEvent\* touchEvent, int32_t globalY)](#oh_input_settoucheventglobaly) | - | Sets the Y coordinate of the touch event in the global coordinate system with the upper-left corner of the primary screen as the origin. |
+| [int32_t OH_Input_GetTouchEventGlobalY(const struct Input_TouchEvent\* touchEvent)](#oh_input_gettoucheventglobaly) | - | Obtains the Y coordinate of the touch event in the global coordinate system with the upper-left corner of the primary screen as the origin. |
+| [Input_Result OH_Input_SetTouchEventPressure(struct Input_TouchEvent\* touchEvent, double pressure)](#oh_input_settoucheventpressure) | - | Sets the pressure of a touchscreen input event. If the pressure is not set, or the set value is not within [0.0, 1.0], the default value is **0.0**. |
+| [double OH_Input_GetTouchEventPressure(const struct Input_TouchEvent\* touchEvent)](#oh_input_gettoucheventpressure) | - | Obtains the pressure of a touchscreen input event. |
+| [void OH_Input_SetTouchEventWindowX(struct Input_TouchEvent\* touchEvent, int32_t windowX)](#oh_input_settoucheventwindowx) | - | Sets the X coordinate of the touch event in the relative coordinate system with the upper-left corner of the specified window as the origin. If the X coordinate is not set, the default value **0** is used. |
+| [int32_t OH_Input_GetTouchEventWindowX(const struct Input_TouchEvent\* touchEvent)](#oh_input_gettoucheventwindowx) | - | Obtains the X coordinate of the touch event in the relative coordinate system with the upper-left corner of the specified window as the origin. |
+| [void OH_Input_SetTouchEventWindowY(struct Input_TouchEvent\* touchEvent, int32_t windowY)](#oh_input_settoucheventwindowy) | - | Sets the Y coordinate of the touch event in the relative coordinate system with the upper-left corner of the specified window as the origin. If the Y coordinate is not set, the default value **0** is used. |
+| [int32_t OH_Input_GetTouchEventWindowY(const struct Input_TouchEvent\* touchEvent)](#oh_input_gettoucheventwindowy) | - | Obtains the Y coordinate of the touch event in the relative coordinate system with the upper-left corner of the specified window as the origin. |
+| [void OH_Input_SetTouchEventDownTime(struct Input_TouchEvent\* touchEvent, int64_t downTime)](#oh_input_settoucheventdowntime) | - | Sets the time when the most recent down event occurred for the finger or other touchscreen devices associated with the current touchscreen event. If the time is not set, the default value **0** is used. |
+| [int64_t OH_Input_GetTouchEventDownTime(const struct Input_TouchEvent\* touchEvent)](#oh_input_gettoucheventdowntime) | - | Obtains the time when the most recent down event occurred for the finger or other touchscreen devices associated with the current touchscreen event. |
+| [Input_Result OH_Input_SetTouchEventToolType(struct Input_TouchEvent\* touchEvent, Input_TouchEventToolType toolType)](#oh_input_settoucheventtooltype) | - | Sets the tool type for a touchscreen input event. If **toolType** is not set, the default value **Input_TouchEventToolType.TOOL_TYPE_FINGER** is used. |
+| [Input_TouchEventToolType OH_Input_GetTouchEventToolType(const struct Input_TouchEvent\* touchEvent)](#oh_input_gettoucheventtooltype) | - | Obtains the tool type of a touchscreen input event. |
 | [Input_Result OH_Input_RequestInjection(Input_InjectAuthorizeCallback callback)](#oh_input_requestinjection) | - | Requests the permission for [OH_Input_InjectKeyEvent](capi-oh-input-manager-h.md#oh_input_injectkeyevent), [OH_Input_InjectTouchEvent](capi-oh-input-manager-h.md#oh_input_injecttouchevent), and [OH_Input_InjectMouseEvent](capi-oh-input-manager-h.md#oh_input_injectmouseevent). <br>Since API version 26.0.0, if the ohos.permission.CONTROL_DEVICE permission has been granted, you do not need to request the injection permission. The behavior of this API is independent of the ohos.permission.CONTROL_DEVICE permission. <br>Since API version 26.1.0, if ohos.permission.CONTROL_DEVICE or ohos.permission.ENTERPRISE_CONTROL_DEVICE permission has been granted, you do not need to request the injection permission. The behavior of this API is independent of ohos.permission.CONTROL_DEVICE or ohos.permission.ENTERPRISE_CONTROL_DEVICE permission. |
 | [void OH_Input_CancelInjection()](#oh_input_cancelinjection) | - | Stops event injection and revokes authorization. |
-| [Input_Result OH_Input_QueryAuthorizedStatus(Input_InjectionStatus* status)](#oh_input_queryauthorizedstatus) | - | Queries the injection permission authorization status of the current application. <br>Since API version 26.0.0, this API returns only the dialog authorization status. It does not indicate whether the caller has injection capability due to holding the ohos.permission.CONTROL_DEVICE permission. <br>Since API version 26.1.0, this API returns only the dialog authorization status. It does not indicate whether the caller has injection capability due to holding the ohos.permission.CONTROL_DEVICE permission or ohos.permission.ENTERPRISE_CONTROL_DEVICE. |
-| [Input_AxisEvent* OH_Input_CreateAxisEvent(void)](#oh_input_createaxisevent) | - | Creates an axis event object. You can call [OH_Input_DestroyAxisEvent](capi-oh-input-manager-h.md#oh_input_destroyaxisevent) to destroy an axis event object. |
-| [Input_Result OH_Input_DestroyAxisEvent(Input_AxisEvent** axisEvent)](#oh_input_destroyaxisevent) | - | Destroys an axis event object. |
-| [Input_Result OH_Input_SetAxisEventAction(Input_AxisEvent* axisEvent, InputEvent_AxisAction action)](#oh_input_setaxiseventaction) | - | Sets the action for an axis event. |
-| [Input_Result OH_Input_GetAxisEventAction(const Input_AxisEvent* axisEvent, InputEvent_AxisAction *action)](#oh_input_getaxiseventaction) | - | Obtains the action of an axis event. |
-| [Input_Result OH_Input_SetAxisEventDisplayX(Input_AxisEvent* axisEvent, float displayX)](#oh_input_setaxiseventdisplayx) | - | Sets the X coordinate of the axis event in the relative coordinate system with the upper-left corner of the specified screen as the origin. |
-| [Input_Result OH_Input_GetAxisEventDisplayX(const Input_AxisEvent* axisEvent, float* displayX)](#oh_input_getaxiseventdisplayx) | - | Obtains the X coordinate of the axis event in the relative coordinate system with the upper-left corner of the specified screen as the origin. |
-| [Input_Result OH_Input_SetAxisEventDisplayY(Input_AxisEvent* axisEvent, float displayY)](#oh_input_setaxiseventdisplayy) | - | Sets the Y coordinate of the axis event in the relative coordinate system with the upper-left corner of the specified screen as the origin. |
-| [Input_Result OH_Input_GetAxisEventDisplayY(const Input_AxisEvent* axisEvent, float* displayY)](#oh_input_getaxiseventdisplayy) | - | Obtains the Y coordinate of the axis event in the relative coordinate system with the upper-left corner of the specified screen as the origin. |
-| [Input_Result OH_Input_SetAxisEventAxisValue(Input_AxisEvent* axisEvent, InputEvent_AxisType axisType, double axisValue)](#oh_input_setaxiseventaxisvalue) | - | Sets the axis value of the axis type specified by the axis event. |
-| [Input_Result OH_Input_GetAxisEventAxisValue(const Input_AxisEvent* axisEvent, InputEvent_AxisType axisType, double* axisValue)](#oh_input_getaxiseventaxisvalue) | - | Obtains the axis value for the specified axis type of the axis event. |
-| [Input_Result OH_Input_SetAxisEventActionTime(Input_AxisEvent* axisEvent, int64_t actionTime)](#oh_input_setaxiseventactiontime) | - | Sets the time when an axis event occurs. |
-| [Input_Result OH_Input_GetAxisEventActionTime(const Input_AxisEvent* axisEvent, int64_t* actionTime)](#oh_input_getaxiseventactiontime) | - | Obtains the time when an axis event occurs. |
-| [Input_Result OH_Input_SetAxisEventType(Input_AxisEvent* axisEvent, InputEvent_AxisEventType axisEventType)](#oh_input_setaxiseventtype) | - | Sets the axis event type. |
-| [Input_Result OH_Input_GetAxisEventType(const Input_AxisEvent* axisEvent, InputEvent_AxisEventType* axisEventType)](#oh_input_getaxiseventtype) | - | Obtains the axis event type. |
-| [Input_Result OH_Input_SetAxisEventSourceType(Input_AxisEvent* axisEvent, InputEvent_SourceType sourceType)](#oh_input_setaxiseventsourcetype) | - | Sets the axis event source type. |
-| [Input_Result OH_Input_GetAxisEventSourceType(const Input_AxisEvent* axisEvent, InputEvent_SourceType* sourceType)](#oh_input_getaxiseventsourcetype) | - | Obtains the axis event source type. |
-| [Input_Result OH_Input_SetAxisEventWindowId(Input_AxisEvent* axisEvent, int32_t windowId)](#oh_input_setaxiseventwindowid) | - | Sets the window ID of an axis event. |
-| [Input_Result OH_Input_GetAxisEventWindowId(const Input_AxisEvent* axisEvent, int32_t* windowId)](#oh_input_getaxiseventwindowid) | - | Obtains the window ID of an axis event. |
-| [Input_Result OH_Input_SetAxisEventDisplayId(Input_AxisEvent* axisEvent, int32_t displayId)](#oh_input_setaxiseventdisplayid) | - | Sets the screen ID of an axis event. |
-| [Input_Result OH_Input_GetAxisEventDisplayId(const Input_AxisEvent* axisEvent, int32_t* displayId)](#oh_input_getaxiseventdisplayid) | - | Obtains the screen ID of an axis event. |
-| [Input_Result OH_Input_SetAxisEventGlobalX(struct Input_AxisEvent* axisEvent, int32_t globalX)](#oh_input_setaxiseventglobalx) | - | Sets the X coordinate of the axis event in the global coordinate system with the upper-left corner of the primary screen as the origin. |
-| [Input_Result OH_Input_GetAxisEventGlobalX(const Input_AxisEvent* axisEvent, int32_t* globalX)](#oh_input_getaxiseventglobalx) | - | Obtains the X coordinate of the axis event in the global coordinate system with the upper-left corner of the primary screen as the origin. |
-| [Input_Result OH_Input_SetAxisEventGlobalY(struct Input_AxisEvent* axisEvent, int32_t globalY)](#oh_input_setaxiseventglobaly) | - | Sets the Y coordinate of the axis event in the global coordinate system with the upper-left corner of the primary screen as the origin. |
-| [Input_Result OH_Input_GetAxisEventGlobalY(const Input_AxisEvent* axisEvent, int32_t* globalY)](#oh_input_getaxiseventglobaly) | - | Obtains the Y coordinate of the axis event in the global coordinate system with the upper-left corner of the primary screen as the origin. |
+| [Input_Result OH_Input_QueryAuthorizedStatus(Input_InjectionStatus\* status)](#oh_input_queryauthorizedstatus) | - | Queries the injection permission authorization status of the current application. <br>Since API version 26.0.0, this API returns only the dialog authorization status. It does not indicate whether the caller has injection capability due to holding the ohos.permission.CONTROL_DEVICE permission. <br>Since API version 26.1.0, this API returns only the dialog authorization status. It does not indicate whether the caller has injection capability due to holding the ohos.permission.CONTROL_DEVICE permission or ohos.permission.ENTERPRISE_CONTROL_DEVICE. |
+| [Input_AxisEvent\* OH_Input_CreateAxisEvent(void)](#oh_input_createaxisevent) | - | Creates an axis event object. You can call [OH_Input_DestroyAxisEvent](capi-oh-input-manager-h.md#oh_input_destroyaxisevent) to destroy an axis event object. |
+| [Input_Result OH_Input_DestroyAxisEvent(Input_AxisEvent\*\* axisEvent)](#oh_input_destroyaxisevent) | - | Destroys an axis event object. |
+| [Input_Result OH_Input_SetAxisEventAction(Input_AxisEvent\* axisEvent, InputEvent_AxisAction action)](#oh_input_setaxiseventaction) | - | Sets the action for an axis event. |
+| [Input_Result OH_Input_GetAxisEventAction(const Input_AxisEvent\* axisEvent, InputEvent_AxisAction \*action)](#oh_input_getaxiseventaction) | - | Obtains the action of an axis event. |
+| [Input_Result OH_Input_SetAxisEventDisplayX(Input_AxisEvent\* axisEvent, float displayX)](#oh_input_setaxiseventdisplayx) | - | Sets the X coordinate of the axis event in the relative coordinate system with the upper-left corner of the specified screen as the origin. |
+| [Input_Result OH_Input_GetAxisEventDisplayX(const Input_AxisEvent\* axisEvent, float\* displayX)](#oh_input_getaxiseventdisplayx) | - | Obtains the X coordinate of the axis event in the relative coordinate system with the upper-left corner of the specified screen as the origin. |
+| [Input_Result OH_Input_SetAxisEventDisplayY(Input_AxisEvent\* axisEvent, float displayY)](#oh_input_setaxiseventdisplayy) | - | Sets the Y coordinate of the axis event in the relative coordinate system with the upper-left corner of the specified screen as the origin. |
+| [Input_Result OH_Input_GetAxisEventDisplayY(const Input_AxisEvent\* axisEvent, float\* displayY)](#oh_input_getaxiseventdisplayy) | - | Obtains the Y coordinate of the axis event in the relative coordinate system with the upper-left corner of the specified screen as the origin. |
+| [Input_Result OH_Input_SetAxisEventAxisValue(Input_AxisEvent\* axisEvent, InputEvent_AxisType axisType, double axisValue)](#oh_input_setaxiseventaxisvalue) | - | Sets the axis value of the axis type specified by the axis event. |
+| [Input_Result OH_Input_GetAxisEventAxisValue(const Input_AxisEvent\* axisEvent, InputEvent_AxisType axisType, double\* axisValue)](#oh_input_getaxiseventaxisvalue) | - | Obtains the axis value for the specified axis type of the axis event. |
+| [Input_Result OH_Input_SetAxisEventActionTime(Input_AxisEvent\* axisEvent, int64_t actionTime)](#oh_input_setaxiseventactiontime) | - | Sets the time when an axis event occurs. |
+| [Input_Result OH_Input_GetAxisEventActionTime(const Input_AxisEvent\* axisEvent, int64_t\* actionTime)](#oh_input_getaxiseventactiontime) | - | Obtains the time when an axis event occurs. |
+| [Input_Result OH_Input_SetAxisEventType(Input_AxisEvent\* axisEvent, InputEvent_AxisEventType axisEventType)](#oh_input_setaxiseventtype) | - | Sets the axis event type. |
+| [Input_Result OH_Input_GetAxisEventType(const Input_AxisEvent\* axisEvent, InputEvent_AxisEventType\* axisEventType)](#oh_input_getaxiseventtype) | - | Obtains the axis event type. |
+| [Input_Result OH_Input_SetAxisEventSourceType(Input_AxisEvent\* axisEvent, InputEvent_SourceType sourceType)](#oh_input_setaxiseventsourcetype) | - | Sets the axis event source type. |
+| [Input_Result OH_Input_GetAxisEventSourceType(const Input_AxisEvent\* axisEvent, InputEvent_SourceType\* sourceType)](#oh_input_getaxiseventsourcetype) | - | Obtains the axis event source type. |
+| [Input_Result OH_Input_SetAxisEventWindowId(Input_AxisEvent\* axisEvent, int32_t windowId)](#oh_input_setaxiseventwindowid) | - | Sets the window ID of an axis event. |
+| [Input_Result OH_Input_GetAxisEventWindowId(const Input_AxisEvent\* axisEvent, int32_t\* windowId)](#oh_input_getaxiseventwindowid) | - | Obtains the window ID of an axis event. |
+| [Input_Result OH_Input_SetAxisEventDisplayId(Input_AxisEvent\* axisEvent, int32_t displayId)](#oh_input_setaxiseventdisplayid) | - | Sets the screen ID of an axis event. |
+| [Input_Result OH_Input_GetAxisEventDisplayId(const Input_AxisEvent\* axisEvent, int32_t\* displayId)](#oh_input_getaxiseventdisplayid) | - | Obtains the screen ID of an axis event. |
+| [Input_Result OH_Input_SetAxisEventGlobalX(struct Input_AxisEvent\* axisEvent, int32_t globalX)](#oh_input_setaxiseventglobalx) | - | Sets the X coordinate of the axis event in the global coordinate system with the upper-left corner of the primary screen as the origin. |
+| [Input_Result OH_Input_GetAxisEventGlobalX(const Input_AxisEvent\* axisEvent, int32_t\* globalX)](#oh_input_getaxiseventglobalx) | - | Obtains the X coordinate of the axis event in the global coordinate system with the upper-left corner of the primary screen as the origin. |
+| [Input_Result OH_Input_SetAxisEventGlobalY(struct Input_AxisEvent\* axisEvent, int32_t globalY)](#oh_input_setaxiseventglobaly) | - | Sets the Y coordinate of the axis event in the global coordinate system with the upper-left corner of the primary screen as the origin. |
+| [Input_Result OH_Input_GetAxisEventGlobalY(const Input_AxisEvent\* axisEvent, int32_t\* globalY)](#oh_input_getaxiseventglobaly) | - | Obtains the Y coordinate of the axis event in the global coordinate system with the upper-left corner of the primary screen as the origin. |
 | [Input_Result OH_Input_AddKeyEventMonitor(Input_KeyEventCallback callback)](#oh_input_addkeyeventmonitor) | - | Adds a listener for key events. Only the initial addition takes effect. Subsequent attempts will be ignored. |
 | [Input_Result OH_Input_AddMouseEventMonitor(Input_MouseEventCallback callback)](#oh_input_addmouseeventmonitor) | - | Adds a listener for mouse events, including mouse click and movement events, but not scroll wheel events. Scroll wheel events are axis events. <br>This API can be called only when the application is in a screen recording scenario. Otherwise, the call does not take effect. |
 | [Input_Result OH_Input_AddTouchEventMonitor(Input_TouchEventCallback callback)](#oh_input_addtoucheventmonitor) | - | Adds a listener for touch input events. |
@@ -196,74 +196,74 @@ Provides functions such as input event injection, key state query, device hot sw
 | [Input_Result OH_Input_RemoveTouchEventMonitor(Input_TouchEventCallback callback)](#oh_input_removetoucheventmonitor) | - | Removes the listener for touch events. |
 | [Input_Result OH_Input_RemoveAxisEventMonitorForAll(Input_AxisEventCallback callback)](#oh_input_removeaxiseventmonitorforall) | - | Removes the listener for all types of axis events. |
 | [Input_Result OH_Input_RemoveAxisEventMonitor(InputEvent_AxisEventType axisEventType, Input_AxisEventCallback callback)](#oh_input_removeaxiseventmonitor) | - | Removes the listener for the specified type of axis events, which are defined in [InputEvent_AxisEventType](capi-oh-axis-type-h.md#inputevent_axiseventtype). |
-| [Input_Result OH_Input_AddKeyEventInterceptor(Input_KeyEventCallback callback, Input_InterceptorOptions *option)](#oh_input_addkeyeventinterceptor) | - | Adds a key event interceptor. Only the first addition takes effect. Subsequent requests will return error code [INPUT_REPEAT_INTERCEPTOR](capi-oh-input-manager-h.md#input_result). Key events are intercepted only when the application gains focus. |
-| [Input_Result OH_Input_AddInputEventInterceptor(Input_InterceptorEventCallback *callback, Input_InterceptorOptions *option)](#oh_input_addinputeventinterceptor) | - | Adds an interceptor for input events, including mouse, touch, and axis events. Only the first addition takes effect. Subsequent requests will return error code [INPUT_REPEAT_INTERCEPTOR](capi-oh-input-manager-h.md#input_result). Input events are intercepted only when the application window is hit. |
+| [Input_Result OH_Input_AddKeyEventInterceptor(Input_KeyEventCallback callback, Input_InterceptorOptions \*option)](#oh_input_addkeyeventinterceptor) | - | Adds a key event interceptor. Only the first addition takes effect. Subsequent requests will return error code [INPUT_REPEAT_INTERCEPTOR](capi-oh-input-manager-h.md#input_result). Key events are intercepted only when the application gains focus. |
+| [Input_Result OH_Input_AddInputEventInterceptor(Input_InterceptorEventCallback \*callback, Input_InterceptorOptions \*option)](#oh_input_addinputeventinterceptor) | - | Adds an interceptor for input events, including mouse, touch, and axis events. Only the first addition takes effect. Subsequent requests will return error code [INPUT_REPEAT_INTERCEPTOR](capi-oh-input-manager-h.md#input_result). Input events are intercepted only when the application window is hit. |
 | [Input_Result OH_Input_RemoveKeyEventInterceptor(void)](#oh_input_removekeyeventinterceptor) | - | Removes the interceptor for key events. |
 | [Input_Result OH_Input_RemoveInputEventInterceptor(void)](#oh_input_removeinputeventinterceptor) | - | Removes the interceptor for input events, including mouse, touch, and axis events. |
-| [Input_Result OH_Input_GetIntervalSinceLastInput(int64_t *timeInterval)](#oh_input_getintervalsincelastinput) | - | Obtains the interval since the last system input event. |
-| [Input_Hotkey *OH_Input_CreateHotkey(void)](#oh_input_createhotkey) | - | Creates a hotkey object. You can call [OH_Input_DestroyHotkey](capi-oh-input-manager-h.md#oh_input_destroyhotkey) to destroy a hotkey object. |
-| [void OH_Input_DestroyHotkey(Input_Hotkey **hotkey)](#oh_input_destroyhotkey) | - | Destroys a hotkey object. |
-| [void OH_Input_SetPreKeys(Input_Hotkey *hotkey, int32_t *preKeys, int32_t size)](#oh_input_setprekeys) | - | Sets the modifier keys. |
-| [Input_Result OH_Input_GetPreKeys(const Input_Hotkey *hotkey, int32_t **preKeys, int32_t *preKeyCount)](#oh_input_getprekeys) | - | Obtains the modifier key. |
-| [void OH_Input_SetFinalKey(Input_Hotkey *hotkey, int32_t finalKey)](#oh_input_setfinalkey) | - | Sets the modified key. |
-| [Input_Result OH_Input_GetFinalKey(const Input_Hotkey *hotkey, int32_t *finalKeyCode)](#oh_input_getfinalkey) | - | Obtains the modified key. |
-| [Input_Hotkey **OH_Input_CreateAllSystemHotkeys(int32_t count)](#oh_input_createallsystemhotkeys) | - | Creates an [Input_Hotkey](capi-input-input-hotkey.md) array. You can call [OH_Input_GetAllSystemHotkeys](capi-oh-input-manager-h.md#oh_input_getallsystemhotkeys) to obtain a valid **count** parameter. You can call [OH_Input_DestroyAllSystemHotkeys](capi-oh-input-manager-h.md#oh_input_destroyallsystemhotkeys) to destroy the array of the [Input_Hotkey](capi-input-input-hotkey.md) instance and reclaim the memory. |
-| [void OH_Input_DestroyAllSystemHotkeys(Input_Hotkey **hotkeys, int32_t count)](#oh_input_destroyallsystemhotkeys) | - | Destroys an [Input_Hotkey](capi-input-input-hotkey.md) array and reclaims the memory. |
-| [Input_Result OH_Input_GetAllSystemHotkeys(Input_Hotkey **hotkey, int32_t *count)](#oh_input_getallsystemhotkeys) | - | Obtains all configured hotkeys. |
-| [void OH_Input_SetRepeat(Input_Hotkey* hotkey, bool isRepeat)](#oh_input_setrepeat) | - | Specifies whether to report repeated key events. |
-| [Input_Result OH_Input_GetRepeat(const Input_Hotkey* hotkey, bool *isRepeat)](#oh_input_getrepeat) | - | Checks whether to report repeated key events. |
-| [Input_Result OH_Input_AddHotkeyMonitor(const Input_Hotkey* hotkey, Input_HotkeyCallback callback)](#oh_input_addhotkeymonitor) | - | Subscribes to hotkey events. <br> > **NOTE**<br>> > When subscribing to hotkey events, pay attention to the following restrictions on **preKeys** and **finalKey**: > 1. **preKeys**: Modifier key set (including Ctrl, Shift, and Alt) containing 1-4 keys. There is no requirement on the key order. For example, in **Ctrl+Shift+Esc**, **Ctrl** and **Shift** are modifier keys. > 2. **finalKey**: Modified key, which can be any key except the modifier keys and Meta key. For details about the keys, see [Input_KeyCode](capi-oh-key-code-h.md#input_keycode). For example, in **Ctrl+Shift+Esc**, **Esc** is the modified key. |
-| [Input_Result OH_Input_RemoveHotkeyMonitor(const Input_Hotkey* hotkey, Input_HotkeyCallback callback)](#oh_input_removehotkeymonitor) | - | Unsubscribes from hotkey events. |
-| [Input_Result OH_Input_GetDeviceIds(int32_t *deviceIds, int32_t inSize, int32_t *outSize)](#oh_input_getdeviceids) | - | Obtains the IDs of all input devices. |
-| [Input_Result OH_Input_GetDevice(int32_t deviceId, Input_DeviceInfo **deviceInfo)](#oh_input_getdevice) | - | Obtains information about the input device. |
-| [Input_DeviceInfo* OH_Input_CreateDeviceInfo(void)](#oh_input_createdeviceinfo) | - | Creates a **deviceInfo** object. You can call [OH_Input_DestroyDeviceInfo](capi-oh-input-manager-h.md#oh_input_destroydeviceinfo) to destroy an input device information object. |
-| [void OH_Input_DestroyDeviceInfo(Input_DeviceInfo **deviceInfo)](#oh_input_destroydeviceinfo) | - | Destroys a **deviceInfo** object. |
-| [Input_Result OH_Input_GetKeyboardType(int32_t deviceId, int32_t *keyboardType)](#oh_input_getkeyboardtype) | - | Obtains the keyboard type of the input device. |
-| [Input_Result OH_Input_GetDeviceId(Input_DeviceInfo *deviceInfo, int32_t *id)](#oh_input_getdeviceid) | - | Obtains the ID of an input device. |
-| [Input_Result OH_Input_GetDeviceName(Input_DeviceInfo *deviceInfo, char **name)](#oh_input_getdevicename) | - | Obtains the name of an input device. |
-| [Input_Result OH_Input_GetCapabilities(Input_DeviceInfo *deviceInfo, int32_t *capabilities)](#oh_input_getcapabilities) | - | Obtains the capabilities of an input device, for example, a touchscreen, touchpad, or keyboard. |
-| [Input_Result OH_Input_GetDeviceVersion(Input_DeviceInfo *deviceInfo, int32_t *version)](#oh_input_getdeviceversion) | - | Obtains the version information of an input device. |
-| [Input_Result OH_Input_GetDeviceProduct(Input_DeviceInfo *deviceInfo, int32_t *product)](#oh_input_getdeviceproduct) | - | Obtains the product information of an input device. |
-| [Input_Result OH_Input_GetDeviceVendor(Input_DeviceInfo *deviceInfo, int32_t *vendor)](#oh_input_getdevicevendor) | - | Obtains the vendor information of an input device. |
-| [Input_Result OH_Input_GetDeviceAddress(Input_DeviceInfo *deviceInfo, char **address)](#oh_input_getdeviceaddress) | - | Obtains the physical address of an input device. |
-| [Input_Result OH_Input_RegisterDeviceListener(Input_DeviceListener* listener)](#oh_input_registerdevicelistener) | - | Registers a listener for device hot swap events. |
-| [Input_Result OH_Input_UnregisterDeviceListener(Input_DeviceListener* listener)](#oh_input_unregisterdevicelistener) | - | Unregisters the listener for device hot swap events. |
+| [Input_Result OH_Input_GetIntervalSinceLastInput(int64_t \*timeInterval)](#oh_input_getintervalsincelastinput) | - | Obtains the interval since the last system input event. |
+| [Input_Hotkey \*OH_Input_CreateHotkey(void)](#oh_input_createhotkey) | - | Creates a hotkey object. You can call [OH_Input_DestroyHotkey](capi-oh-input-manager-h.md#oh_input_destroyhotkey) to destroy a hotkey object. |
+| [void OH_Input_DestroyHotkey(Input_Hotkey \*\*hotkey)](#oh_input_destroyhotkey) | - | Destroys a hotkey object. |
+| [void OH_Input_SetPreKeys(Input_Hotkey \*hotkey, int32_t \*preKeys, int32_t size)](#oh_input_setprekeys) | - | Sets the modifier keys. |
+| [Input_Result OH_Input_GetPreKeys(const Input_Hotkey \*hotkey, int32_t \*\*preKeys, int32_t \*preKeyCount)](#oh_input_getprekeys) | - | Obtains the modifier key. |
+| [void OH_Input_SetFinalKey(Input_Hotkey \*hotkey, int32_t finalKey)](#oh_input_setfinalkey) | - | Sets the modified key. |
+| [Input_Result OH_Input_GetFinalKey(const Input_Hotkey \*hotkey, int32_t \*finalKeyCode)](#oh_input_getfinalkey) | - | Obtains the modified key. |
+| [Input_Hotkey \*\*OH_Input_CreateAllSystemHotkeys(int32_t count)](#oh_input_createallsystemhotkeys) | - | Creates an [Input_Hotkey](capi-input-input-hotkey.md) array. You can call [OH_Input_GetAllSystemHotkeys](capi-oh-input-manager-h.md#oh_input_getallsystemhotkeys) to obtain a valid **count** parameter. You can call [OH_Input_DestroyAllSystemHotkeys](capi-oh-input-manager-h.md#oh_input_destroyallsystemhotkeys) to destroy the array of the [Input_Hotkey](capi-input-input-hotkey.md) instance and reclaim the memory. |
+| [void OH_Input_DestroyAllSystemHotkeys(Input_Hotkey \*\*hotkeys, int32_t count)](#oh_input_destroyallsystemhotkeys) | - | Destroys an [Input_Hotkey](capi-input-input-hotkey.md) array and reclaims the memory. |
+| [Input_Result OH_Input_GetAllSystemHotkeys(Input_Hotkey \*\*hotkey, int32_t \*count)](#oh_input_getallsystemhotkeys) | - | Obtains all configured hotkeys. |
+| [void OH_Input_SetRepeat(Input_Hotkey\* hotkey, bool isRepeat)](#oh_input_setrepeat) | - | Specifies whether to report repeated key events. |
+| [Input_Result OH_Input_GetRepeat(const Input_Hotkey\* hotkey, bool \*isRepeat)](#oh_input_getrepeat) | - | Checks whether to report repeated key events. |
+| [Input_Result OH_Input_AddHotkeyMonitor(const Input_Hotkey\* hotkey, Input_HotkeyCallback callback)](#oh_input_addhotkeymonitor) | - | Subscribes to hotkey events. <br> > **NOTE**<br>> > When subscribing to hotkey events, pay attention to the following restrictions on **preKeys** and **finalKey**: > 1. **preKeys**: Modifier key set (including Ctrl, Shift, and Alt) containing 1-4 keys. There is no requirement on the key order. For example, in **Ctrl+Shift+Esc**, **Ctrl** and **Shift** are modifier keys. > 2. **finalKey**: Modified key, which can be any key except the modifier keys and Meta key. For details about the keys, see [Input_KeyCode](capi-oh-key-code-h.md#input_keycode). For example, in **Ctrl+Shift+Esc**, **Esc** is the modified key. |
+| [Input_Result OH_Input_RemoveHotkeyMonitor(const Input_Hotkey\* hotkey, Input_HotkeyCallback callback)](#oh_input_removehotkeymonitor) | - | Unsubscribes from hotkey events. |
+| [Input_Result OH_Input_GetDeviceIds(int32_t \*deviceIds, int32_t inSize, int32_t \*outSize)](#oh_input_getdeviceids) | - | Obtains the IDs of all input devices. |
+| [Input_Result OH_Input_GetDevice(int32_t deviceId, Input_DeviceInfo \*\*deviceInfo)](#oh_input_getdevice) | - | Obtains information about the input device. |
+| [Input_DeviceInfo\* OH_Input_CreateDeviceInfo(void)](#oh_input_createdeviceinfo) | - | Creates a **deviceInfo** object. You can call [OH_Input_DestroyDeviceInfo](capi-oh-input-manager-h.md#oh_input_destroydeviceinfo) to destroy an input device information object. |
+| [void OH_Input_DestroyDeviceInfo(Input_DeviceInfo \*\*deviceInfo)](#oh_input_destroydeviceinfo) | - | Destroys a **deviceInfo** object. |
+| [Input_Result OH_Input_GetKeyboardType(int32_t deviceId, int32_t \*keyboardType)](#oh_input_getkeyboardtype) | - | Obtains the keyboard type of the input device. |
+| [Input_Result OH_Input_GetDeviceId(Input_DeviceInfo \*deviceInfo, int32_t \*id)](#oh_input_getdeviceid) | - | Obtains the ID of an input device. |
+| [Input_Result OH_Input_GetDeviceName(Input_DeviceInfo \*deviceInfo, char \*\*name)](#oh_input_getdevicename) | - | Obtains the name of an input device. |
+| [Input_Result OH_Input_GetCapabilities(Input_DeviceInfo \*deviceInfo, int32_t \*capabilities)](#oh_input_getcapabilities) | - | Obtains the capabilities of an input device, for example, a touchscreen, touchpad, or keyboard. |
+| [Input_Result OH_Input_GetDeviceVersion(Input_DeviceInfo \*deviceInfo, int32_t \*version)](#oh_input_getdeviceversion) | - | Obtains the version information of an input device. |
+| [Input_Result OH_Input_GetDeviceProduct(Input_DeviceInfo \*deviceInfo, int32_t \*product)](#oh_input_getdeviceproduct) | - | Obtains the product information of an input device. |
+| [Input_Result OH_Input_GetDeviceVendor(Input_DeviceInfo \*deviceInfo, int32_t \*vendor)](#oh_input_getdevicevendor) | - | Obtains the vendor information of an input device. |
+| [Input_Result OH_Input_GetDeviceAddress(Input_DeviceInfo \*deviceInfo, char \*\*address)](#oh_input_getdeviceaddress) | - | Obtains the physical address of an input device. |
+| [Input_Result OH_Input_RegisterDeviceListener(Input_DeviceListener\* listener)](#oh_input_registerdevicelistener) | - | Registers a listener for device hot swap events. |
+| [Input_Result OH_Input_UnregisterDeviceListener(Input_DeviceListener\* listener)](#oh_input_unregisterdevicelistener) | - | Unregisters the listener for device hot swap events. |
 | [Input_Result OH_Input_UnregisterDeviceListeners()](#oh_input_unregisterdevicelisteners) | - | Unregisters all listeners for device hot swap events. |
-| [Input_Result OH_Input_GetFunctionKeyState(int32_t keyCode, int32_t *state)](#oh_input_getfunctionkeystate) | - | Obtains the function key status. |
-| [Input_Result OH_Input_QueryMaxTouchPoints(int32_t *count)](#oh_input_querymaxtouchpoints) | - | Queries the maximum number of touch points supported by the device. |
-| [Input_Result OH_Input_GetPointerLocation(int32_t *displayId, double *displayX, double *displayY)](#oh_input_getpointerlocation) | - | Obtains the coordinates of the mouse pointer on the current screen. <br>Since API version 26.0.0, non-focused applications that have the ohos.permission.INPUT_DEVICE_CONFIGURATOR permission can call this API. <br>Since API version 26.1.0, on PC devices, there are no longer focus or permission requirements for applications. |
-| [struct Input_CursorInfo* OH_Input_CursorInfo_Create()](#oh_input_cursorinfo_create) | - | Creates a mouse pointer information object. You can call [OH_Input_CursorInfo_Destroy](capi-oh-input-manager-h.md#oh_input_cursorinfo_destroy) to destroy a mouse pointer information object. |
-| [void OH_Input_CursorInfo_Destroy(Input_CursorInfo** cursorInfo)](#oh_input_cursorinfo_destroy) | - | Destroys the mouse pointer information object. |
-| [Input_Result OH_Input_CursorInfo_IsVisible(Input_CursorInfo* cursorInfo, bool* visible)](#oh_input_cursorinfo_isvisible) | - | Obtains the pointer visible status of the specified mouse pointer information object. |
-| [Input_Result OH_Input_CursorInfo_GetStyle(Input_CursorInfo* cursorInfo, Input_PointerStyle* style)](#oh_input_cursorinfo_getstyle) | - | Obtains the pointer style of the specified mouse pointer information object. |
-| [Input_Result OH_Input_CursorInfo_GetSizeLevel(Input_CursorInfo* cursorInfo, int32_t* sizeLevel)](#oh_input_cursorinfo_getsizelevel) | - | Obtains the cursor size level of the specified mouse pointer information object. |
-| [Input_Result OH_Input_CursorInfo_GetColor(Input_CursorInfo* cursorInfo, uint32_t* color)](#oh_input_cursorinfo_getcolor) | - | Obtains the cursor color corresponding to a specified mouse cursor info object, represented as a 32-bit ARGB integer. |
-| [Input_Result OH_Input_GetMouseEventCursorInfo(const struct Input_MouseEvent* mouseEvent, Input_CursorInfo* cursorInfo)](#oh_input_getmouseeventcursorinfo) | - | Obtains the mouse cursor information of the mouse event, including the cursor visible status, cursor style, cursor size level, and cursor color. |
-| [Input_Result OH_Input_GetCursorInfo(Input_CursorInfo* cursorInfo, OH_PixelmapNative** pixelmap)](#oh_input_getcursorinfo) | - | Obtains the mouse cursor information, including the cursor visible status, cursor style, cursor size level, and cursor color. If the **pixelmap** parameter is not empty and the cursor style is [DEVELOPER_DEFINED_ICON](capi-oh-pointer-style-h.md#input_pointerstyle), the **PixelMap** object of the cursor is returned. |
+| [Input_Result OH_Input_GetFunctionKeyState(int32_t keyCode, int32_t \*state)](#oh_input_getfunctionkeystate) | - | Obtains the function key status. |
+| [Input_Result OH_Input_QueryMaxTouchPoints(int32_t \*count)](#oh_input_querymaxtouchpoints) | - | Queries the maximum number of touch points supported by the device. |
+| [Input_Result OH_Input_GetPointerLocation(int32_t \*displayId, double \*displayX, double \*displayY)](#oh_input_getpointerlocation) | - | Obtains the coordinates of the mouse pointer on the current screen. <br>Since API version 26.0.0, non-focused applications that have the ohos.permission.INPUT_DEVICE_CONFIGURATOR permission can call this API. <br>Since API version 26.1.0, on PC devices, there are no longer focus or permission requirements for applications. |
+| [struct Input_CursorInfo\* OH_Input_CursorInfo_Create()](#oh_input_cursorinfo_create) | - | Creates a mouse pointer information object. You can call [OH_Input_CursorInfo_Destroy](capi-oh-input-manager-h.md#oh_input_cursorinfo_destroy) to destroy a mouse pointer information object. |
+| [void OH_Input_CursorInfo_Destroy(Input_CursorInfo\*\* cursorInfo)](#oh_input_cursorinfo_destroy) | - | Destroys the mouse pointer information object. |
+| [Input_Result OH_Input_CursorInfo_IsVisible(Input_CursorInfo\* cursorInfo, bool\* visible)](#oh_input_cursorinfo_isvisible) | - | Obtains the pointer visible status of the specified mouse pointer information object. |
+| [Input_Result OH_Input_CursorInfo_GetStyle(Input_CursorInfo\* cursorInfo, Input_PointerStyle\* style)](#oh_input_cursorinfo_getstyle) | - | Obtains the pointer style of the specified mouse pointer information object. |
+| [Input_Result OH_Input_CursorInfo_GetSizeLevel(Input_CursorInfo\* cursorInfo, int32_t\* sizeLevel)](#oh_input_cursorinfo_getsizelevel) | - | Obtains the cursor size level of the specified mouse pointer information object. |
+| [Input_Result OH_Input_CursorInfo_GetColor(Input_CursorInfo\* cursorInfo, uint32_t\* color)](#oh_input_cursorinfo_getcolor) | - | Obtains the cursor color corresponding to a specified mouse cursor info object, represented as a 32-bit ARGB integer. |
+| [Input_Result OH_Input_GetMouseEventCursorInfo(const struct Input_MouseEvent\* mouseEvent, Input_CursorInfo\* cursorInfo)](#oh_input_getmouseeventcursorinfo) | - | Obtains the mouse cursor information of the mouse event, including the cursor visible status, cursor style, cursor size level, and cursor color. |
+| [Input_Result OH_Input_GetCursorInfo(Input_CursorInfo\* cursorInfo, OH_PixelmapNative\*\* pixelmap)](#oh_input_getcursorinfo) | - | Obtains the mouse cursor information, including the cursor visible status, cursor style, cursor size level, and cursor color. If the **pixelmap** parameter is not empty and the cursor style is [DEVELOPER_DEFINED_ICON](capi-oh-pointer-style-h.md#input_pointerstyle), the **PixelMap** object of the cursor is returned. |
 | [Input_Result OH_Input_SetPointerVisible(bool visible)](#oh_input_setpointervisible) | - | Sets the visible status of the mouse pointer in the current window. |
-| [Input_Result OH_Input_GetPointerStyle(int32_t windowId, int32_t *pointerStyle)](#oh_input_getpointerstyle) | - | Obtains the mouse cursor style of a specified window. This API only supports getting the mouse cursor style of windows within the current application process. |
+| [Input_Result OH_Input_GetPointerStyle(int32_t windowId, int32_t \*pointerStyle)](#oh_input_getpointerstyle) | - | Obtains the mouse cursor style of a specified window. This API only supports getting the mouse cursor style of windows within the current application process. |
 | [Input_Result OH_Input_SetPointerStyle(int32_t windowId, int32_t pointerStyle)](#oh_input_setpointerstyle) | - | Sets the mouse cursor style for a specified window. This API only supports setting the mouse cursor style for windows within the current application process. |
-| [Input_CustomCursor* OH_Input_CustomCursor_Create(OH_PixelmapNative* pixelMap, int32_t anchorX, int32_t anchorY)](#oh_input_customcursor_create) | - | Creates a custom mouse pointer resource object. You can call [OH_Input_CustomCursor_Destroy](capi-oh-input-manager-h.md#oh_input_customcursor_destroy) to destroy a custom mouse pointer resource object. |
-| [void OH_Input_CustomCursor_Destroy(Input_CustomCursor** customCursor)](#oh_input_customcursor_destroy) | - | Destroys a custom mouse pointer resource object. |
-| [Input_Result OH_Input_CustomCursor_GetPixelMap(Input_CustomCursor* customCursor, OH_PixelmapNative** pixelMap)](#oh_input_customcursor_getpixelmap) | - | Obtains the pixel map of a custom mouse pointer object. |
-| [Input_Result OH_Input_CustomCursor_GetAnchor(Input_CustomCursor* customCursor, int32_t* anchorX, int32_t* anchorY)](#oh_input_customcursor_getanchor) | - | Obtains the focus coordinates of a custom mouse pointer object. |
-| [Input_CursorConfig* OH_Input_CursorConfig_Create(bool followSystem)](#oh_input_cursorconfig_create) | - | Creates a custom mouse pointer configuration object. You can call [OH_Input_CursorConfig_Destroy](capi-oh-input-manager-h.md#oh_input_cursorconfig_destroy) to destroy a custom mouse pointer configuration object. |
-| [void OH_Input_CursorConfig_Destroy(Input_CursorConfig** cursorConfig)](#oh_input_cursorconfig_destroy) | - | Destroys a custom mouse pointer configuration object. |
-| [Input_Result OH_Input_CursorConfig_IsFollowSystem(Input_CursorConfig *cursorConfig, bool *followSystem)](#oh_input_cursorconfig_isfollowsystem) | - | Queries whether the custom mouse pointer configuration follows the system setting to adjust the pointer size. |
-| [Input_Result OH_Input_SetCustomCursor(int32_t windowId, Input_CustomCursor* customCursor, Input_CursorConfig* cursorConfig)](#oh_input_setcustomcursor) | - | Sets the custom mouse pointer style. <br>The cursor may revert to the system style in the following scenarios: application window layout changes, hotspot switching, page navigation, the cursor leaving and re-entering the window, or the cursor moving between different areas of the window. In these cases, the developer needs to set the cursor style again. This API only supports setting the custom mouse cursor style for windows within the current application process. |
+| [Input_CustomCursor\* OH_Input_CustomCursor_Create(OH_PixelmapNative\* pixelMap, int32_t anchorX, int32_t anchorY)](#oh_input_customcursor_create) | - | Creates a custom mouse pointer resource object. You can call [OH_Input_CustomCursor_Destroy](capi-oh-input-manager-h.md#oh_input_customcursor_destroy) to destroy a custom mouse pointer resource object. |
+| [void OH_Input_CustomCursor_Destroy(Input_CustomCursor\*\* customCursor)](#oh_input_customcursor_destroy) | - | Destroys a custom mouse pointer resource object. |
+| [Input_Result OH_Input_CustomCursor_GetPixelMap(Input_CustomCursor\* customCursor, OH_PixelmapNative\*\* pixelMap)](#oh_input_customcursor_getpixelmap) | - | Obtains the pixel map of a custom mouse pointer object. |
+| [Input_Result OH_Input_CustomCursor_GetAnchor(Input_CustomCursor\* customCursor, int32_t\* anchorX, int32_t\* anchorY)](#oh_input_customcursor_getanchor) | - | Obtains the focus coordinates of a custom mouse pointer object. |
+| [Input_CursorConfig\* OH_Input_CursorConfig_Create(bool followSystem)](#oh_input_cursorconfig_create) | - | Creates a custom mouse pointer configuration object. You can call [OH_Input_CursorConfig_Destroy](capi-oh-input-manager-h.md#oh_input_cursorconfig_destroy) to destroy a custom mouse pointer configuration object. |
+| [void OH_Input_CursorConfig_Destroy(Input_CursorConfig\*\* cursorConfig)](#oh_input_cursorconfig_destroy) | - | Destroys a custom mouse pointer configuration object. |
+| [Input_Result OH_Input_CursorConfig_IsFollowSystem(Input_CursorConfig \*cursorConfig, bool \*followSystem)](#oh_input_cursorconfig_isfollowsystem) | - | Queries whether the custom mouse pointer configuration follows the system setting to adjust the pointer size. |
+| [Input_Result OH_Input_SetCustomCursor(int32_t windowId, Input_CustomCursor\* customCursor, Input_CursorConfig\* cursorConfig)](#oh_input_setcustomcursor) | - | Sets the custom mouse pointer style. <br>The cursor may revert to the system style in the following scenarios: application window layout changes, hotspot switching, page navigation, the cursor leaving and re-entering the window, or the cursor moving between different areas of the window. In these cases, the developer needs to set the cursor style again. This API only supports setting the custom mouse cursor style for windows within the current application process. |
 | [Input_Result OH_Input_BindInputDeviceToDisplay(int32_t inputDeviceId, int32_t displayId)](#oh_input_bindinputdevicetodisplay) | - | Binds a specified input device to a specified screen. |
-| [typedef const OH_Input_Event *(\*OH_Input_EventHandler_OnEventFunc)(OH_Input_EventHandler *handler, const OH_Input_Event *event)](#oh_input_eventhandler_oneventfunc) | OH_Input_EventHandler_OnEventFunc | Defines the function that the handler invokes when receiving an input event. |
-| [typedef void (\*OH_Input_EventHandler_OnDisabledFunc)(OH_Input_EventHandler* handler)](#oh_input_eventhandler_ondisabledfunc) | OH_Input_EventHandler_OnDisabledFunc | Defines the function invoked when the handler is disabled. When this function is invoked, the handler has already been disabled and input events are no longer intercepted. |
-| [Input_Result OH_Input_EventHandler_Create(OH_Input_EventTypeMask mask, OH_Input_EventHandler_OnEventFunc onEventFunc, OH_Input_EventHandler_OnDisabledFunc onDisabledFunc, OH_Input_EventHandler** handler)](#oh_input_eventhandler_create) | - | Creates an input event handler. |
-| [void OH_Input_EventHandler_Destroy(OH_Input_EventHandler* handler)](#oh_input_eventhandler_destroy) | - | Destroys an input event handler and releases resources. |
-| [Input_Result OH_Input_EventHandler_Enable(OH_Input_EventHandler* handler, bool enable)](#oh_input_eventhandler_enable) | - | Enables or disables the input event handler. Only one handler can be enabled for each process. |
-| [Input_Result OH_Input_EventHandler_IsEnabled(const OH_Input_EventHandler* handler, bool* enabled)](#oh_input_eventhandler_isenabled) | - | Queries whether an input event handler is enabled. |
-| [Input_Result OH_Input_EventHandler_GetMask(const OH_Input_EventHandler* handler, OH_Input_EventTypeMask* mask)](#oh_input_eventhandler_getmask) | - | Queries the event type mask of an input event handler. |
-| [Input_Result OH_Input_Event_GetType(const OH_Input_Event* event, OH_Input_EventType* type)](#oh_input_event_gettype) | - | Obtains the type of an input event. |
-| [Input_Result OH_Input_Event_AsKeyEvent(const OH_Input_Event* event, const Input_KeyEvent** keyEvent)](#oh_input_event_askeyevent) | - | Gets the read-only [Input_KeyEvent](capi-input-input-keyevent.md) from the input event. This parameter is valid only when the event type is [OH_INPUT_EVENT_KEY](capi-oh-input-manager-h.md#oh_input_eventtype). The returned pointer is a non-owned, read-only pointer whose lifetime is dependent on the event. This parameter is valid only during the current call(that is, during the event validity period). Do not use [OH_Input_DestroyKeyEvent](capi-oh-input-manager-h.md#oh_input_destroykeyevent) to release the pointer, and do not call Set* functions on it. Use an existing Get* accessor(e.g. [OH_Input_GetKeyEventKeyCode](capi-oh-input-manager-h.md#oh_input_getkeyeventkeycode)) to read the key event field. |
-| [Input_Result OH_Input_Event_AsMouseEvent(const OH_Input_Event* event, const Input_MouseEvent** mouseEvent)](#oh_input_event_asmouseevent) | - | Gets the read-only [Input_MouseEvent](capi-input-input-mouseevent.md) from the input event. This parameter is valid only when the event type is [OH_INPUT_EVENT_MOUSE](capi-oh-input-manager-h.md#oh_input_eventtype). The returned pointer is a non-owned, read-only pointer whose lifetime is dependent on the event. This parameter is valid only during the current call(that is, during the event validity period). Do not use [OH_Input_DestroyMouseEvent](capi-oh-input-manager-h.md#oh_input_destroymouseevent) to release the pointer, and do not call Set* functions on it. Use an existing Get* accessor(for example, [OH_Input_GetMouseEventAction](capi-oh-input-manager-h.md#oh_input_getmouseeventaction)) to read the mouse event field. |
-| [Input_Result OH_Input_Event_AsTouchEvent(const OH_Input_Event* event, const Input_TouchEvent** touchEvent)](#oh_input_event_astouchevent) | - | Gets the read-only [Input_TouchEvent](capi-input-input-touchevent.md) from the input event. This parameter is valid only when the event type is [OH_INPUT_EVENT_TOUCH](capi-oh-input-manager-h.md#oh_input_eventtype). The returned pointer is a non-owned, read-only pointer whose lifetime is dependent on the event. This parameter is valid only during the current call(that is, during the event validity period). Do not use [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent) to release the pointer, and do not call Set* functions on it. Use an existing Get* accessor(e.g. [OH_Input_GetTouchEventAction](capi-oh-input-manager-h.md#oh_input_gettoucheventaction)) to read the touch event field. |
-| [Input_Result OH_Input_Event_AsAxisEvent(const OH_Input_Event* event, const Input_AxisEvent** axisEvent)](#oh_input_event_asaxisevent) | - | Gets the read-only [Input_AxisEvent](capi-input-input-axisevent.md) from the input event. This parameter is valid only when the event type is [OH_INPUT_EVENT_AXIS](capi-oh-input-manager-h.md#oh_input_eventtype). The returned pointer is a non-owned, read-only pointer whose lifetime is dependent on the event. This parameter is valid only during the current call(that is, during the event validity period). Do not use [OH_Input_DestroyAxisEvent](capi-oh-input-manager-h.md#oh_input_destroyaxisevent) to release the pointer, and do not call Set* functions on it. Use an existing Get* accessor(for example, [OH_Input_GetAxisEventAction](capi-oh-input-manager-h.md#oh_input_getaxiseventaction)) to read the axis event field. |
+| [typedef const OH_Input_Event \*(\*OH_Input_EventHandler_OnEventFunc)(OH_Input_EventHandler \*handler, const OH_Input_Event \*event)](#oh_input_eventhandler_oneventfunc) | OH_Input_EventHandler_OnEventFunc | Defines the function that the handler invokes when receiving an input event. |
+| [typedef void (\*OH_Input_EventHandler_OnDisabledFunc)(OH_Input_EventHandler\* handler)](#oh_input_eventhandler_ondisabledfunc) | OH_Input_EventHandler_OnDisabledFunc | Defines the function invoked when the handler is disabled. When this function is invoked, the handler has already been disabled and input events are no longer intercepted. |
+| [Input_Result OH_Input_EventHandler_Create(OH_Input_EventTypeMask mask, OH_Input_EventHandler_OnEventFunc onEventFunc, OH_Input_EventHandler_OnDisabledFunc onDisabledFunc, OH_Input_EventHandler\*\* handler)](#oh_input_eventhandler_create) | - | Creates an input event handler. |
+| [void OH_Input_EventHandler_Destroy(OH_Input_EventHandler\* handler)](#oh_input_eventhandler_destroy) | - | Destroys an input event handler and releases resources. |
+| [Input_Result OH_Input_EventHandler_Enable(OH_Input_EventHandler\* handler, bool enable)](#oh_input_eventhandler_enable) | - | Enables or disables the input event handler. Only one handler can be enabled for each process. |
+| [Input_Result OH_Input_EventHandler_IsEnabled(const OH_Input_EventHandler\* handler, bool\* enabled)](#oh_input_eventhandler_isenabled) | - | Queries whether an input event handler is enabled. |
+| [Input_Result OH_Input_EventHandler_GetMask(const OH_Input_EventHandler\* handler, OH_Input_EventTypeMask\* mask)](#oh_input_eventhandler_getmask) | - | Queries the event type mask of an input event handler. |
+| [Input_Result OH_Input_Event_GetType(const OH_Input_Event\* event, OH_Input_EventType\* type)](#oh_input_event_gettype) | - | Obtains the type of an input event. |
+| [Input_Result OH_Input_Event_AsKeyEvent(const OH_Input_Event\* event, const Input_KeyEvent\*\* keyEvent)](#oh_input_event_askeyevent) | - | Gets the read-only [Input_KeyEvent](capi-input-input-keyevent.md) from the input event. This parameter is valid only when the event type is [OH_INPUT_EVENT_KEY](capi-oh-input-manager-h.md#oh_input_eventtype). The returned pointer is a non-owned, read-only pointer whose lifetime is dependent on the event. This parameter is valid only during the current call(that is, during the event validity period). Do not use [OH_Input_DestroyKeyEvent](capi-oh-input-manager-h.md#oh_input_destroykeyevent) to release the pointer, and do not call Set* functions on it. Use an existing Get* accessor(e.g. [OH_Input_GetKeyEventKeyCode](capi-oh-input-manager-h.md#oh_input_getkeyeventkeycode)) to read the key event field. |
+| [Input_Result OH_Input_Event_AsMouseEvent(const OH_Input_Event\* event, const Input_MouseEvent\*\* mouseEvent)](#oh_input_event_asmouseevent) | - | Gets the read-only [Input_MouseEvent](capi-input-input-mouseevent.md) from the input event. This parameter is valid only when the event type is [OH_INPUT_EVENT_MOUSE](capi-oh-input-manager-h.md#oh_input_eventtype). The returned pointer is a non-owned, read-only pointer whose lifetime is dependent on the event. This parameter is valid only during the current call(that is, during the event validity period). Do not use [OH_Input_DestroyMouseEvent](capi-oh-input-manager-h.md#oh_input_destroymouseevent) to release the pointer, and do not call Set* functions on it. Use an existing Get* accessor(for example, [OH_Input_GetMouseEventAction](capi-oh-input-manager-h.md#oh_input_getmouseeventaction)) to read the mouse event field. |
+| [Input_Result OH_Input_Event_AsTouchEvent(const OH_Input_Event\* event, const Input_TouchEvent\*\* touchEvent)](#oh_input_event_astouchevent) | - | Gets the read-only [Input_TouchEvent](capi-input-input-touchevent.md) from the input event. This parameter is valid only when the event type is [OH_INPUT_EVENT_TOUCH](capi-oh-input-manager-h.md#oh_input_eventtype). The returned pointer is a non-owned, read-only pointer whose lifetime is dependent on the event. This parameter is valid only during the current call(that is, during the event validity period). Do not use [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent) to release the pointer, and do not call Set* functions on it. Use an existing Get* accessor(e.g. [OH_Input_GetTouchEventAction](capi-oh-input-manager-h.md#oh_input_gettoucheventaction)) to read the touch event field. |
+| [Input_Result OH_Input_Event_AsAxisEvent(const OH_Input_Event\* event, const Input_AxisEvent\*\* axisEvent)](#oh_input_event_asaxisevent) | - | Gets the read-only [Input_AxisEvent](capi-input-input-axisevent.md) from the input event. This parameter is valid only when the event type is [OH_INPUT_EVENT_AXIS](capi-oh-input-manager-h.md#oh_input_eventtype). The returned pointer is a non-owned, read-only pointer whose lifetime is dependent on the event. This parameter is valid only during the current call(that is, during the event validity period). Do not use [OH_Input_DestroyAxisEvent](capi-oh-input-manager-h.md#oh_input_destroyaxisevent) to release the pointer, and do not call Set* functions on it. Use an existing Get* accessor(for example, [OH_Input_GetAxisEventAction](capi-oh-input-manager-h.md#oh_input_getaxiseventaction)) to read the axis event field. |
 
 ### Variables
 
@@ -593,7 +593,7 @@ Defines the callback used to return hotkey events.
 
 | Parameter | Description |
 | -- | -- |
-| [Input_Hotkey](capi-input-input-hotkey.md)* hotkey | [in] Hotkey object. |
+| [Input_Hotkey](capi-input-input-hotkey.md)\* hotkey | [in] Hotkey object. |
 
 ### Input_KeyEventCallback()
 
@@ -615,7 +615,7 @@ Defines a lifecycle callback for **keyEvent**. If the callback is triggered, **k
 
 | Parameter | Description |
 | -- | -- |
-| [const Input_KeyEvent](capi-input-input-keyevent.md)* keyEvent | [in] **KeyEvent** object, which can be created through [OH_Input_CreateKeyEvent](capi-oh-input-manager-h.md#oh_input_createkeyevent). <br>If the key event object is no longer needed, destroy it by calling [OH_Input_DestroyKeyEvent](capi-oh-input-manager-h.md#oh_input_destroykeyevent). |
+| [const Input_KeyEvent](capi-input-input-keyevent.md)\* keyEvent | [in] **KeyEvent** object, which can be created through [OH_Input_CreateKeyEvent](capi-oh-input-manager-h.md#oh_input_createkeyevent). <br>If the key event object is no longer needed, destroy it by calling [OH_Input_DestroyKeyEvent](capi-oh-input-manager-h.md#oh_input_destroykeyevent). |
 
 ### Input_MouseEventCallback()
 
@@ -637,7 +637,7 @@ Defines a lifecycle callback for **mouseEvent**. The lifecycle of the mouseEvent
 
 | Parameter | Description |
 | -- | -- |
-| [const Input_MouseEvent](capi-input-input-mouseevent.md)* mouseEvent | [in] Mouse event object. You can call [OH_Input_CreateMouseEvent](capi-oh-input-manager-h.md#oh_input_createmouseevent) to create a mouse event object. <br>If the mouse event object is no longer needed, destroy it by calling [OH_Input_DestroyMouseEvent](capi-oh-input-manager-h.md#oh_input_destroymouseevent). |
+| [const Input_MouseEvent](capi-input-input-mouseevent.md)\* mouseEvent | [in] Mouse event object. You can call [OH_Input_CreateMouseEvent](capi-oh-input-manager-h.md#oh_input_createmouseevent) to create a mouse event object. <br>If the mouse event object is no longer needed, destroy it by calling [OH_Input_DestroyMouseEvent](capi-oh-input-manager-h.md#oh_input_destroymouseevent). |
 
 ### Input_TouchEventCallback()
 
@@ -659,7 +659,7 @@ Defines the lifecycle callback for **TouchEvent**. The lifecycle of the touchEve
 
 | Parameter | Description |
 | -- | -- |
-| [const Input_TouchEvent](capi-input-input-touchevent.md)* touchEvent | [in] **TouchEvent** object, which can be created through [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent). <br>If the **TouchEvent** object is no longer needed, destroy it by calling [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent). |
+| [const Input_TouchEvent](capi-input-input-touchevent.md)\* touchEvent | [in] **TouchEvent** object, which can be created through [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent). <br>If the **TouchEvent** object is no longer needed, destroy it by calling [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent). |
 
 ### Input_AxisEventCallback()
 
@@ -681,7 +681,7 @@ Defines a lifecycle callback for **axisEvent**. The lifecycle of the axisEvent i
 
 | Parameter | Description |
 | -- | -- |
-| [const Input_AxisEvent](capi-input-input-axisevent.md)* axisEvent | [in] Axis event object. You can call [OH_Input_CreateAxisEvent](capi-oh-input-manager-h.md#oh_input_createaxisevent) to create an axis event object. <br>If the axis event object is no longer needed, destroy it by calling [OH_Input_DestroyAxisEvent](capi-oh-input-manager-h.md#oh_input_destroyaxisevent). |
+| [const Input_AxisEvent](capi-input-input-axisevent.md)\* axisEvent | [in] Axis event object. You can call [OH_Input_CreateAxisEvent](capi-oh-input-manager-h.md#oh_input_createaxisevent) to create an axis event object. <br>If the axis event object is no longer needed, destroy it by calling [OH_Input_DestroyAxisEvent](capi-oh-input-manager-h.md#oh_input_destroyaxisevent). |
 
 ### Input_DeviceAddedCallback()
 
@@ -769,7 +769,7 @@ Queries the key state struct object.
 
 | Parameter | Description |
 | -- | -- |
-| [struct Input_KeyState](capi-input-input-keystate.md)* keyState | [in,out] Key state struct object. For details, see [Input_KeyStateAction](capi-oh-input-manager-h.md#input_keystateaction). |
+| [struct Input_KeyState](capi-input-input-keystate.md)\* keyState | [in,out] Key state struct object. For details, see [Input_KeyStateAction](capi-oh-input-manager-h.md#input_keystateaction). |
 
 **Returns**:
 
@@ -799,7 +799,7 @@ Creates a key state struct object. You can call [OH_Input_DestroyKeyState](capi-
 
 | Type | Description |
 | -- | -- |
-| [struct Input_KeyState*](capi-input-input-keystate.md) | <ul> <li>If the operation is successful, [Input_KeyState](capi-input-input-keystate.md) is returned.</li> <li>Otherwise, a null pointer is returned.</li> </ul> |
+| [struct Input_KeyState\*](capi-input-input-keystate.md) | <ul> <li>If the operation is successful, [Input_KeyState](capi-input-input-keystate.md) is returned.</li> <li>Otherwise, a null pointer is returned.</li> </ul> |
 
 ### OH_Input_DestroyKeyState()
 
@@ -821,7 +821,7 @@ Destroys a key state struct object.
 
 | Parameter | Description |
 | -- | -- |
-| [struct Input_KeyState](capi-input-input-keystate.md)** keyState | [in] Key state struct object. For details, see [Input_KeyStateAction](capi-oh-input-manager-h.md#input_keystateaction). |
+| [struct Input_KeyState](capi-input-input-keystate.md)\*\* keyState | [in] Key state struct object. For details, see [Input_KeyStateAction](capi-oh-input-manager-h.md#input_keystateaction). |
 
 ### OH_Input_SetKeyCode()
 
@@ -843,7 +843,7 @@ Sets the key value of a key state object.
 
 | Parameter | Description |
 | -- | -- |
-| [struct Input_KeyState](capi-input-input-keystate.md)* keyState | [in] Pointer to the key state struct object. For details, see [Input_KeyStateAction](capi-oh-input-manager-h.md#input_keystateaction). |
+| [struct Input_KeyState](capi-input-input-keystate.md)\* keyState | [in] Pointer to the key state struct object. For details, see [Input_KeyStateAction](capi-oh-input-manager-h.md#input_keystateaction). |
 | int32_t keyCode | [in] Key code. For details, see [Input_KeyCode](capi-oh-key-code-h.md#input_keycode). |
 
 ### OH_Input_GetKeyCode()
@@ -866,7 +866,7 @@ Obtains the key value of a key state object.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct Input_KeyState](capi-input-input-keystate.md)* keyState | [in] Key state struct object. For details, see [Input_KeyStateAction](capi-oh-input-manager-h.md#input_keystateaction). |
+| [const struct Input_KeyState](capi-input-input-keystate.md)\* keyState | [in] Key state struct object. For details, see [Input_KeyStateAction](capi-oh-input-manager-h.md#input_keystateaction). |
 
 **Returns**:
 
@@ -894,7 +894,7 @@ Sets whether the key specific to a key state object is pressed.
 
 | Parameter | Description |
 | -- | -- |
-| [struct Input_KeyState](capi-input-input-keystate.md)* keyState | [in] Key state struct object. For details, see [Input_KeyStateAction](capi-oh-input-manager-h.md#input_keystateaction). |
+| [struct Input_KeyState](capi-input-input-keystate.md)\* keyState | [in] Key state struct object. For details, see [Input_KeyStateAction](capi-oh-input-manager-h.md#input_keystateaction). |
 | int32_t keyAction | [in] Whether a key is pressed. For details, see [Input_KeyEventAction](capi-oh-input-manager-h.md#input_keyeventaction). |
 
 ### OH_Input_GetKeyPressed()
@@ -917,7 +917,7 @@ Checks whether the key specific to a key state object is pressed.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct Input_KeyState](capi-input-input-keystate.md)* keyState | [in] Pointer to the key state struct object. For details, see [Input_KeyStateAction](capi-oh-input-manager-h.md#input_keystateaction). |
+| [const struct Input_KeyState](capi-input-input-keystate.md)\* keyState | [in] Pointer to the key state struct object. For details, see [Input_KeyStateAction](capi-oh-input-manager-h.md#input_keystateaction). |
 
 **Returns**:
 
@@ -945,7 +945,7 @@ Sets the key switch of the key state object.
 
 | Parameter | Description |
 | -- | -- |
-| [struct Input_KeyState](capi-input-input-keystate.md)* keyState | [in] Key state struct object. For details, see [Input_KeyStateAction](capi-oh-input-manager-h.md#input_keystateaction). |
+| [struct Input_KeyState](capi-input-input-keystate.md)\* keyState | [in] Key state struct object. For details, see [Input_KeyStateAction](capi-oh-input-manager-h.md#input_keystateaction). |
 | int32_t keySwitch | [in] Key switch. |
 
 ### OH_Input_InjectKeyEvent()
@@ -970,7 +970,7 @@ Injects a key event. <br>This API does not take effect if the user has not grant
 
 | Parameter | Description |
 | -- | -- |
-| [const struct Input_KeyEvent](capi-input-input-keyevent.md)* keyEvent | [in] KeyEvent object, which can be created through [OH_Input_CreateKeyEvent](capi-oh-input-manager-h.md#oh_input_createkeyevent). You can call [OH_Input_SetKeyEventKeyCode](capi-oh-input-manager-h.md#oh_input_setkeyeventkeycode) and [OH_Input_SetKeyEventAction](capi-oh-input-manager-h.md#oh_input_setkeyeventaction) to set the key value and key event type of the key event object. <br>If the key event object is no longer needed, destroy it by calling [OH_Input_DestroyKeyEvent](capi-oh-input-manager-h.md#oh_input_destroykeyevent). |
+| [const struct Input_KeyEvent](capi-input-input-keyevent.md)\* keyEvent | [in] KeyEvent object, which can be created through [OH_Input_CreateKeyEvent](capi-oh-input-manager-h.md#oh_input_createkeyevent). You can call [OH_Input_SetKeyEventKeyCode](capi-oh-input-manager-h.md#oh_input_setkeyeventkeycode) and [OH_Input_SetKeyEventAction](capi-oh-input-manager-h.md#oh_input_setkeyeventaction) to set the key value and key event type of the key event object. <br>If the key event object is no longer needed, destroy it by calling [OH_Input_DestroyKeyEvent](capi-oh-input-manager-h.md#oh_input_destroykeyevent). |
 
 **Returns**:
 
@@ -998,7 +998,7 @@ Obtains the key switch of the key state object.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct Input_KeyState](capi-input-input-keystate.md)* keyState | [in] Pointer to the key state struct object. For details, see [Input_KeyStateAction](capi-oh-input-manager-h.md#input_keystateaction). |
+| [const struct Input_KeyState](capi-input-input-keystate.md)\* keyState | [in] Pointer to the key state struct object. For details, see [Input_KeyStateAction](capi-oh-input-manager-h.md#input_keystateaction). |
 
 **Returns**:
 
@@ -1026,7 +1026,7 @@ Creates a key event object. You can call [OH_Input_DestroyKeyEvent](capi-oh-inpu
 
 | Type | Description |
 | -- | -- |
-| [struct Input_KeyEvent*](capi-input-input-keyevent.md) | [Input_KeyEvent](capi-input-input-keyevent.md) pointer object if the operation is successful; a null pointer otherwise. |
+| [struct Input_KeyEvent\*](capi-input-input-keyevent.md) | [Input_KeyEvent](capi-input-input-keyevent.md) pointer object if the operation is successful; a null pointer otherwise. |
 
 ### OH_Input_DestroyKeyEvent()
 
@@ -1048,7 +1048,7 @@ Destroys a key event object.
 
 | Parameter | Description |
 | -- | -- |
-| [struct Input_KeyEvent](capi-input-input-keyevent.md)** keyEvent | [in] Key event object. |
+| [struct Input_KeyEvent](capi-input-input-keyevent.md)\*\* keyEvent | [in] Key event object. |
 
 ### OH_Input_SetKeyEventAction()
 
@@ -1070,7 +1070,7 @@ Sets the key event type.
 
 | Parameter | Description |
 | -- | -- |
-| [struct Input_KeyEvent](capi-input-input-keyevent.md)* keyEvent | [in] **KeyEvent** object, which can be created through [OH_Input_CreateKeyEvent](capi-oh-input-manager-h.md#oh_input_createkeyevent). <br>If the key event object is no longer needed, destroy it by calling [OH_Input_DestroyKeyEvent](capi-oh-input-manager-h.md#oh_input_destroykeyevent). |
+| [struct Input_KeyEvent](capi-input-input-keyevent.md)\* keyEvent | [in] **KeyEvent** object, which can be created through [OH_Input_CreateKeyEvent](capi-oh-input-manager-h.md#oh_input_createkeyevent). <br>If the key event object is no longer needed, destroy it by calling [OH_Input_DestroyKeyEvent](capi-oh-input-manager-h.md#oh_input_destroykeyevent). |
 | int32_t action | [in] Key event type. For details, see [Input_KeyEventAction](capi-oh-input-manager-h.md#input_keyeventaction). |
 
 ### OH_Input_GetKeyEventAction()
@@ -1093,7 +1093,7 @@ Obtains the key event action.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct Input_KeyEvent](capi-input-input-keyevent.md)* keyEvent | [in] **KeyEvent** object, which can be created through [OH_Input_CreateKeyEvent](capi-oh-input-manager-h.md#oh_input_createkeyevent). <br>If the key event object is no longer needed, destroy it by calling [OH_Input_DestroyKeyEvent](capi-oh-input-manager-h.md#oh_input_destroykeyevent). |
+| [const struct Input_KeyEvent](capi-input-input-keyevent.md)\* keyEvent | [in] **KeyEvent** object, which can be created through [OH_Input_CreateKeyEvent](capi-oh-input-manager-h.md#oh_input_createkeyevent). <br>If the key event object is no longer needed, destroy it by calling [OH_Input_DestroyKeyEvent](capi-oh-input-manager-h.md#oh_input_destroykeyevent). |
 
 **Returns**:
 
@@ -1121,7 +1121,7 @@ Sets the key code value for a key event.
 
 | Parameter | Description |
 | -- | -- |
-| [struct Input_KeyEvent](capi-input-input-keyevent.md)* keyEvent | [in] **KeyEvent** object, which can be created through [OH_Input_CreateKeyEvent](capi-oh-input-manager-h.md#oh_input_createkeyevent). <br>If the key event object is no longer needed, destroy it by calling [OH_Input_DestroyKeyEvent](capi-oh-input-manager-h.md#oh_input_destroykeyevent). |
+| [struct Input_KeyEvent](capi-input-input-keyevent.md)\* keyEvent | [in] **KeyEvent** object, which can be created through [OH_Input_CreateKeyEvent](capi-oh-input-manager-h.md#oh_input_createkeyevent). <br>If the key event object is no longer needed, destroy it by calling [OH_Input_DestroyKeyEvent](capi-oh-input-manager-h.md#oh_input_destroykeyevent). |
 | int32_t keyCode | [in] Key value. For details, see [Input_KeyCode](capi-oh-key-code-h.md#input_keycode). |
 
 ### OH_Input_GetKeyEventKeyCode()
@@ -1144,7 +1144,7 @@ Obtains the key code value of a key event.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct Input_KeyEvent](capi-input-input-keyevent.md)* keyEvent | [in] **KeyEvent** object, which can be created through [OH_Input_CreateKeyEvent](capi-oh-input-manager-h.md#oh_input_createkeyevent). <br>If the key event object is no longer needed, destroy it by calling [OH_Input_DestroyKeyEvent](capi-oh-input-manager-h.md#oh_input_destroykeyevent). |
+| [const struct Input_KeyEvent](capi-input-input-keyevent.md)\* keyEvent | [in] **KeyEvent** object, which can be created through [OH_Input_CreateKeyEvent](capi-oh-input-manager-h.md#oh_input_createkeyevent). <br>If the key event object is no longer needed, destroy it by calling [OH_Input_DestroyKeyEvent](capi-oh-input-manager-h.md#oh_input_destroykeyevent). |
 
 **Returns**:
 
@@ -1172,7 +1172,7 @@ Sets the time when a key event occurs.
 
 | Parameter | Description |
 | -- | -- |
-| [struct Input_KeyEvent](capi-input-input-keyevent.md)* keyEvent | [in] **KeyEvent** object, which can be created through [OH_Input_CreateKeyEvent](capi-oh-input-manager-h.md#oh_input_createkeyevent). <br>If the key event object is no longer needed, destroy it by calling [OH_Input_DestroyKeyEvent](capi-oh-input-manager-h.md#oh_input_destroykeyevent). |
+| [struct Input_KeyEvent](capi-input-input-keyevent.md)\* keyEvent | [in] **KeyEvent** object, which can be created through [OH_Input_CreateKeyEvent](capi-oh-input-manager-h.md#oh_input_createkeyevent). <br>If the key event object is no longer needed, destroy it by calling [OH_Input_DestroyKeyEvent](capi-oh-input-manager-h.md#oh_input_destroykeyevent). |
 | int64_t actionTime | [in] Time when the key event occurred, representing the number of microseconds elapsed since system startup, in microseconds (μs). |
 
 ### OH_Input_GetKeyEventActionTime()
@@ -1195,7 +1195,7 @@ Obtains the time when a key event occurs.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct Input_KeyEvent](capi-input-input-keyevent.md)* keyEvent | [in] **KeyEvent** object, which can be created through [OH_Input_CreateKeyEvent](capi-oh-input-manager-h.md#oh_input_createkeyevent). <br>If the key event object is no longer needed, destroy it by calling [OH_Input_DestroyKeyEvent](capi-oh-input-manager-h.md#oh_input_destroykeyevent). |
+| [const struct Input_KeyEvent](capi-input-input-keyevent.md)\* keyEvent | [in] **KeyEvent** object, which can be created through [OH_Input_CreateKeyEvent](capi-oh-input-manager-h.md#oh_input_createkeyevent). <br>If the key event object is no longer needed, destroy it by calling [OH_Input_DestroyKeyEvent](capi-oh-input-manager-h.md#oh_input_destroykeyevent). |
 
 **Returns**:
 
@@ -1223,7 +1223,7 @@ Sets the window ID of a key event.
 
 | Parameter | Description |
 | -- | -- |
-| [struct Input_KeyEvent](capi-input-input-keyevent.md)* keyEvent | [in] **KeyEvent** object, which can be created through [OH_Input_CreateKeyEvent](capi-oh-input-manager-h.md#oh_input_createkeyevent). <br>If the key event object is no longer needed, destroy it by calling [OH_Input_DestroyKeyEvent](capi-oh-input-manager-h.md#oh_input_destroykeyevent). |
+| [struct Input_KeyEvent](capi-input-input-keyevent.md)\* keyEvent | [in] **KeyEvent** object, which can be created through [OH_Input_CreateKeyEvent](capi-oh-input-manager-h.md#oh_input_createkeyevent). <br>If the key event object is no longer needed, destroy it by calling [OH_Input_DestroyKeyEvent](capi-oh-input-manager-h.md#oh_input_destroykeyevent). |
 | int32_t windowId | [in] Window ID of the key event. |
 
 ### OH_Input_GetKeyEventWindowId()
@@ -1246,7 +1246,7 @@ Obtains the window ID of a key event.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct Input_KeyEvent](capi-input-input-keyevent.md)* keyEvent | [in] **KeyEvent** object, which can be created through [OH_Input_CreateKeyEvent](capi-oh-input-manager-h.md#oh_input_createkeyevent). <br>If the key event object is no longer needed, destroy it by calling [OH_Input_DestroyKeyEvent](capi-oh-input-manager-h.md#oh_input_destroykeyevent). |
+| [const struct Input_KeyEvent](capi-input-input-keyevent.md)\* keyEvent | [in] **KeyEvent** object, which can be created through [OH_Input_CreateKeyEvent](capi-oh-input-manager-h.md#oh_input_createkeyevent). <br>If the key event object is no longer needed, destroy it by calling [OH_Input_DestroyKeyEvent](capi-oh-input-manager-h.md#oh_input_destroykeyevent). |
 
 **Returns**:
 
@@ -1274,7 +1274,7 @@ Sets the screen ID of a key event.
 
 | Parameter | Description |
 | -- | -- |
-| [struct Input_KeyEvent](capi-input-input-keyevent.md)* keyEvent | [in] **KeyEvent** object, which can be created through [OH_Input_CreateKeyEvent](capi-oh-input-manager-h.md#oh_input_createkeyevent). <br>If the key event object is no longer needed, destroy it by calling [OH_Input_DestroyKeyEvent](capi-oh-input-manager-h.md#oh_input_destroykeyevent). |
+| [struct Input_KeyEvent](capi-input-input-keyevent.md)\* keyEvent | [in] **KeyEvent** object, which can be created through [OH_Input_CreateKeyEvent](capi-oh-input-manager-h.md#oh_input_createkeyevent). <br>If the key event object is no longer needed, destroy it by calling [OH_Input_DestroyKeyEvent](capi-oh-input-manager-h.md#oh_input_destroykeyevent). |
 | int32_t displayId | [in] Screen ID of the key event. |
 
 ### OH_Input_GetKeyEventDisplayId()
@@ -1297,7 +1297,7 @@ Obtains the screen ID of a key event.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct Input_KeyEvent](capi-input-input-keyevent.md)* keyEvent | [in] **KeyEvent** object, which can be created through [OH_Input_CreateKeyEvent](capi-oh-input-manager-h.md#oh_input_createkeyevent). <br>If the key event object is no longer needed, destroy it by calling [OH_Input_DestroyKeyEvent](capi-oh-input-manager-h.md#oh_input_destroykeyevent). |
+| [const struct Input_KeyEvent](capi-input-input-keyevent.md)\* keyEvent | [in] **KeyEvent** object, which can be created through [OH_Input_CreateKeyEvent](capi-oh-input-manager-h.md#oh_input_createkeyevent). <br>If the key event object is no longer needed, destroy it by calling [OH_Input_DestroyKeyEvent](capi-oh-input-manager-h.md#oh_input_destroykeyevent). |
 
 **Returns**:
 
@@ -1325,8 +1325,8 @@ Obtains the ID of a key event.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct Input_KeyEvent](capi-input-input-keyevent.md)* keyEvent | [in] Key event object. You can create a key event object by calling [OH_Input_CreateKeyEvent](capi-oh-input-manager-h.md#oh_input_createkeyevent). <br>After using it, destroy the key event object by calling [OH_Input_DestroyKeyEvent](capi-oh-input-manager-h.md#oh_input_destroykeyevent). |
-| int32_t* eventId | [out] ID of the key event. |
+| [const struct Input_KeyEvent](capi-input-input-keyevent.md)\* keyEvent | [in] Key event object. You can create a key event object by calling [OH_Input_CreateKeyEvent](capi-oh-input-manager-h.md#oh_input_createkeyevent). <br>After using it, destroy the key event object by calling [OH_Input_DestroyKeyEvent](capi-oh-input-manager-h.md#oh_input_destroykeyevent). |
+| int32_t\* eventId | [out] ID of the key event. |
 
 **Returns**:
 
@@ -1442,7 +1442,7 @@ Injects a mouse event by using coordinates in the relative coordinate system wit
 
 | Parameter | Description |
 | -- | -- |
-| [const struct Input_MouseEvent](capi-input-input-mouseevent.md)* mouseEvent | [in] Mouse event object. You can call [OH_Input_CreateMouseEvent](capi-oh-input-manager-h.md#oh_input_createmouseevent) to create a mouse event object. <br>If the mouse event object is no longer needed, destroy it by calling [OH_Input_DestroyMouseEvent](capi-oh-input-manager-h.md#oh_input_destroymouseevent). |
+| [const struct Input_MouseEvent](capi-input-input-mouseevent.md)\* mouseEvent | [in] Mouse event object. You can call [OH_Input_CreateMouseEvent](capi-oh-input-manager-h.md#oh_input_createmouseevent) to create a mouse event object. <br>If the mouse event object is no longer needed, destroy it by calling [OH_Input_DestroyMouseEvent](capi-oh-input-manager-h.md#oh_input_destroymouseevent). |
 
 **Returns**:
 
@@ -1472,7 +1472,7 @@ Injects a mouse event by using coordinates in the global coordinate system with 
 
 | Parameter | Description |
 | -- | -- |
-| [const struct Input_MouseEvent](capi-input-input-mouseevent.md)* mouseEvent | [in] Mouse event object. You can call [OH_Input_CreateMouseEvent](capi-oh-input-manager-h.md#oh_input_createmouseevent) to create a mouse event object. <br>If the mouse event object is no longer needed, destroy it by calling [OH_Input_DestroyMouseEvent](capi-oh-input-manager-h.md#oh_input_destroymouseevent). |
+| [const struct Input_MouseEvent](capi-input-input-mouseevent.md)\* mouseEvent | [in] Mouse event object. You can call [OH_Input_CreateMouseEvent](capi-oh-input-manager-h.md#oh_input_createmouseevent) to create a mouse event object. <br>If the mouse event object is no longer needed, destroy it by calling [OH_Input_DestroyMouseEvent](capi-oh-input-manager-h.md#oh_input_destroymouseevent). |
 
 **Returns**:
 
@@ -1500,7 +1500,7 @@ Creates a mouse event object. You can call [OH_Input_DestroyMouseEvent](capi-oh-
 
 | Type | Description |
 | -- | -- |
-| [struct Input_MouseEvent*](capi-input-input-mouseevent.md) | [Input_MouseEvent](capi-input-input-mouseevent.md) pointer object if the operation is successful; a null pointer otherwise. |
+| [struct Input_MouseEvent\*](capi-input-input-mouseevent.md) | [Input_MouseEvent](capi-input-input-mouseevent.md) pointer object if the operation is successful; a null pointer otherwise. |
 
 ### OH_Input_DestroyMouseEvent()
 
@@ -1522,7 +1522,7 @@ Destroys a mouse event object.
 
 | Parameter | Description |
 | -- | -- |
-| [struct Input_MouseEvent](capi-input-input-mouseevent.md)** mouseEvent | [in] Mouse event object. |
+| [struct Input_MouseEvent](capi-input-input-mouseevent.md)\*\* mouseEvent | [in] Mouse event object. |
 
 ### OH_Input_SetMouseEventAction()
 
@@ -1544,7 +1544,7 @@ Sets the action for a mouse event.
 
 | Parameter | Description |
 | -- | -- |
-| [struct Input_MouseEvent](capi-input-input-mouseevent.md)* mouseEvent | [in] Mouse event object. You can call [OH_Input_CreateMouseEvent](capi-oh-input-manager-h.md#oh_input_createmouseevent) to create a mouse event object. <br>If the mouse event object is no longer needed, destroy it by calling [OH_Input_DestroyMouseEvent](capi-oh-input-manager-h.md#oh_input_destroymouseevent). |
+| [struct Input_MouseEvent](capi-input-input-mouseevent.md)\* mouseEvent | [in] Mouse event object. You can call [OH_Input_CreateMouseEvent](capi-oh-input-manager-h.md#oh_input_createmouseevent) to create a mouse event object. <br>If the mouse event object is no longer needed, destroy it by calling [OH_Input_DestroyMouseEvent](capi-oh-input-manager-h.md#oh_input_destroymouseevent). |
 | int32_t action | [in] Mouse action. For details, see [Input_MouseEventAction](capi-oh-input-manager-h.md#input_mouseeventaction). |
 
 ### OH_Input_GetMouseEventAction()
@@ -1567,7 +1567,7 @@ Obtains the action of a mouse event.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct Input_MouseEvent](capi-input-input-mouseevent.md)* mouseEvent | [in] Mouse event object. You can call [OH_Input_CreateMouseEvent](capi-oh-input-manager-h.md#oh_input_createmouseevent) to create a mouse event object. <br>If the mouse event object is no longer needed, destroy it by calling [OH_Input_DestroyMouseEvent](capi-oh-input-manager-h.md#oh_input_destroymouseevent). |
+| [const struct Input_MouseEvent](capi-input-input-mouseevent.md)\* mouseEvent | [in] Mouse event object. You can call [OH_Input_CreateMouseEvent](capi-oh-input-manager-h.md#oh_input_createmouseevent) to create a mouse event object. <br>If the mouse event object is no longer needed, destroy it by calling [OH_Input_DestroyMouseEvent](capi-oh-input-manager-h.md#oh_input_destroymouseevent). |
 
 **Returns**:
 
@@ -1595,7 +1595,7 @@ Sets the X coordinate of the mouse event in the relative coordinate system with 
 
 | Parameter | Description |
 | -- | -- |
-| [struct Input_MouseEvent](capi-input-input-mouseevent.md)* mouseEvent | [in] Mouse event object. You can call [OH_Input_CreateMouseEvent](capi-oh-input-manager-h.md#oh_input_createmouseevent) to create a mouse event object. <br>If the mouse event object is no longer needed, destroy it by calling [OH_Input_DestroyMouseEvent](capi-oh-input-manager-h.md#oh_input_destroymouseevent). |
+| [struct Input_MouseEvent](capi-input-input-mouseevent.md)\* mouseEvent | [in] Mouse event object. You can call [OH_Input_CreateMouseEvent](capi-oh-input-manager-h.md#oh_input_createmouseevent) to create a mouse event object. <br>If the mouse event object is no longer needed, destroy it by calling [OH_Input_DestroyMouseEvent](capi-oh-input-manager-h.md#oh_input_destroymouseevent). |
 | int32_t displayX | [in] X-coordinate in the relative coordinate system with the upper-left corner of the specified screen as the origin, in px. |
 
 ### OH_Input_GetMouseEventDisplayX()
@@ -1618,7 +1618,7 @@ Obtains the X coordinate of the mouse event in the relative coordinate system wi
 
 | Parameter | Description |
 | -- | -- |
-| [const struct Input_MouseEvent](capi-input-input-mouseevent.md)* mouseEvent | [in] Mouse event object. You can call [OH_Input_CreateMouseEvent](capi-oh-input-manager-h.md#oh_input_createmouseevent) to create a mouse event object. <br>If the mouse event object is no longer needed, destroy it by calling [OH_Input_DestroyMouseEvent](capi-oh-input-manager-h.md#oh_input_destroymouseevent). |
+| [const struct Input_MouseEvent](capi-input-input-mouseevent.md)\* mouseEvent | [in] Mouse event object. You can call [OH_Input_CreateMouseEvent](capi-oh-input-manager-h.md#oh_input_createmouseevent) to create a mouse event object. <br>If the mouse event object is no longer needed, destroy it by calling [OH_Input_DestroyMouseEvent](capi-oh-input-manager-h.md#oh_input_destroymouseevent). |
 
 **Returns**:
 
@@ -1646,7 +1646,7 @@ Sets the Y coordinate of the mouse event in the relative coordinate system with 
 
 | Parameter | Description |
 | -- | -- |
-| [struct Input_MouseEvent](capi-input-input-mouseevent.md)* mouseEvent | [in] Mouse event object. You can call [OH_Input_CreateMouseEvent](capi-oh-input-manager-h.md#oh_input_createmouseevent) to create a mouse event object. <br>If the mouse event object is no longer needed, destroy it by calling [OH_Input_DestroyMouseEvent](capi-oh-input-manager-h.md#oh_input_destroymouseevent). |
+| [struct Input_MouseEvent](capi-input-input-mouseevent.md)\* mouseEvent | [in] Mouse event object. You can call [OH_Input_CreateMouseEvent](capi-oh-input-manager-h.md#oh_input_createmouseevent) to create a mouse event object. <br>If the mouse event object is no longer needed, destroy it by calling [OH_Input_DestroyMouseEvent](capi-oh-input-manager-h.md#oh_input_destroymouseevent). |
 | int32_t displayY | [in] Y coordinate of the mouse event in the relative coordinate system with the upper-left corner of the specified screen as the origin, in px. |
 
 ### OH_Input_GetMouseEventDisplayY()
@@ -1669,7 +1669,7 @@ Obtains the Y coordinate of the mouse event in the relative coordinate system wi
 
 | Parameter | Description |
 | -- | -- |
-| [const struct Input_MouseEvent](capi-input-input-mouseevent.md)* mouseEvent | [in] Mouse event object. You can call [OH_Input_CreateMouseEvent](capi-oh-input-manager-h.md#oh_input_createmouseevent) to create a mouse event object. <br>If the mouse event object is no longer needed, destroy it by calling [OH_Input_DestroyMouseEvent](capi-oh-input-manager-h.md#oh_input_destroymouseevent). |
+| [const struct Input_MouseEvent](capi-input-input-mouseevent.md)\* mouseEvent | [in] Mouse event object. You can call [OH_Input_CreateMouseEvent](capi-oh-input-manager-h.md#oh_input_createmouseevent) to create a mouse event object. <br>If the mouse event object is no longer needed, destroy it by calling [OH_Input_DestroyMouseEvent](capi-oh-input-manager-h.md#oh_input_destroymouseevent). |
 
 **Returns**:
 
@@ -1697,7 +1697,7 @@ Sets the button for a mouse event.
 
 | Parameter | Description |
 | -- | -- |
-| [struct Input_MouseEvent](capi-input-input-mouseevent.md)* mouseEvent | [in] Mouse event object. You can call [OH_Input_CreateMouseEvent](capi-oh-input-manager-h.md#oh_input_createmouseevent) to create a mouse event object. <br>If the mouse event object is no longer needed, destroy it by calling [OH_Input_DestroyMouseEvent](capi-oh-input-manager-h.md#oh_input_destroymouseevent). |
+| [struct Input_MouseEvent](capi-input-input-mouseevent.md)\* mouseEvent | [in] Mouse event object. You can call [OH_Input_CreateMouseEvent](capi-oh-input-manager-h.md#oh_input_createmouseevent) to create a mouse event object. <br>If the mouse event object is no longer needed, destroy it by calling [OH_Input_DestroyMouseEvent](capi-oh-input-manager-h.md#oh_input_destroymouseevent). |
 | int32_t button | [in] Mouse button. For details, see [Input_MouseEventButton](capi-oh-input-manager-h.md#input_mouseeventbutton). |
 
 ### OH_Input_GetMouseEventButton()
@@ -1720,7 +1720,7 @@ Obtains the button of a mouse event.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct Input_MouseEvent](capi-input-input-mouseevent.md)* mouseEvent | [in] Mouse event object. You can call [OH_Input_CreateMouseEvent](capi-oh-input-manager-h.md#oh_input_createmouseevent) to create a mouse event object. <br>If the mouse event object is no longer needed, destroy it by calling [OH_Input_DestroyMouseEvent](capi-oh-input-manager-h.md#oh_input_destroymouseevent). |
+| [const struct Input_MouseEvent](capi-input-input-mouseevent.md)\* mouseEvent | [in] Mouse event object. You can call [OH_Input_CreateMouseEvent](capi-oh-input-manager-h.md#oh_input_createmouseevent) to create a mouse event object. <br>If the mouse event object is no longer needed, destroy it by calling [OH_Input_DestroyMouseEvent](capi-oh-input-manager-h.md#oh_input_destroymouseevent). |
 
 **Returns**:
 
@@ -1748,7 +1748,7 @@ Sets the axis type for a mouse event.
 
 | Parameter | Description |
 | -- | -- |
-| [struct Input_MouseEvent](capi-input-input-mouseevent.md)* mouseEvent | [in] Mouse event object. You can call [OH_Input_CreateMouseEvent](capi-oh-input-manager-h.md#oh_input_createmouseevent) to create a mouse event object. <br>If the mouse event object is no longer needed, destroy it by calling [OH_Input_DestroyMouseEvent](capi-oh-input-manager-h.md#oh_input_destroymouseevent). |
+| [struct Input_MouseEvent](capi-input-input-mouseevent.md)\* mouseEvent | [in] Mouse event object. You can call [OH_Input_CreateMouseEvent](capi-oh-input-manager-h.md#oh_input_createmouseevent) to create a mouse event object. <br>If the mouse event object is no longer needed, destroy it by calling [OH_Input_DestroyMouseEvent](capi-oh-input-manager-h.md#oh_input_destroymouseevent). |
 | int32_t axisType | [in] Mouse axis type, such as vertical axis and horizontal axis. For details, see [InputEvent_MouseAxis](capi-oh-input-manager-h.md#inputevent_mouseaxis). |
 
 ### OH_Input_GetMouseEventAxisType()
@@ -1771,7 +1771,7 @@ Obtains the axis type of a mouse event.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct Input_MouseEvent](capi-input-input-mouseevent.md)* mouseEvent | [in] Mouse event object. You can call [OH_Input_CreateMouseEvent](capi-oh-input-manager-h.md#oh_input_createmouseevent) to create a mouse event object. <br>If the mouse event object is no longer needed, destroy it by calling [OH_Input_DestroyMouseEvent](capi-oh-input-manager-h.md#oh_input_destroymouseevent). |
+| [const struct Input_MouseEvent](capi-input-input-mouseevent.md)\* mouseEvent | [in] Mouse event object. You can call [OH_Input_CreateMouseEvent](capi-oh-input-manager-h.md#oh_input_createmouseevent) to create a mouse event object. <br>If the mouse event object is no longer needed, destroy it by calling [OH_Input_DestroyMouseEvent](capi-oh-input-manager-h.md#oh_input_destroymouseevent). |
 
 **Returns**:
 
@@ -1799,7 +1799,7 @@ Sets the axis value for a mouse axis event.
 
 | Parameter | Description |
 | -- | -- |
-| [struct Input_MouseEvent](capi-input-input-mouseevent.md)* mouseEvent | [in] Mouse event object. You can call [OH_Input_CreateMouseEvent](capi-oh-input-manager-h.md#oh_input_createmouseevent) to create a mouse event object. <br>If the mouse event object is no longer needed, destroy it by calling [OH_Input_DestroyMouseEvent](capi-oh-input-manager-h.md#oh_input_destroymouseevent). |
+| [struct Input_MouseEvent](capi-input-input-mouseevent.md)\* mouseEvent | [in] Mouse event object. You can call [OH_Input_CreateMouseEvent](capi-oh-input-manager-h.md#oh_input_createmouseevent) to create a mouse event object. <br>If the mouse event object is no longer needed, destroy it by calling [OH_Input_DestroyMouseEvent](capi-oh-input-manager-h.md#oh_input_destroymouseevent). |
 | float axisValue | [in] Value of the axis event. A positive value indicates scrolling forward (for example, 1.0 indicates scrolling forward by one unit), a negative value indicates scrolling backward (for example, -1.0 indicates scrolling backward by one unit), and zero indicates no scrolling. |
 
 ### OH_Input_GetMouseEventAxisValue()
@@ -1822,7 +1822,7 @@ Obtains the axis value of a mouse axis event.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct Input_MouseEvent](capi-input-input-mouseevent.md)* mouseEvent | [in] Mouse event object. You can call [OH_Input_CreateMouseEvent](capi-oh-input-manager-h.md#oh_input_createmouseevent) to create a mouse event object. <br>If the mouse event object is no longer needed, destroy it by calling [OH_Input_DestroyMouseEvent](capi-oh-input-manager-h.md#oh_input_destroymouseevent). |
+| [const struct Input_MouseEvent](capi-input-input-mouseevent.md)\* mouseEvent | [in] Mouse event object. You can call [OH_Input_CreateMouseEvent](capi-oh-input-manager-h.md#oh_input_createmouseevent) to create a mouse event object. <br>If the mouse event object is no longer needed, destroy it by calling [OH_Input_DestroyMouseEvent](capi-oh-input-manager-h.md#oh_input_destroymouseevent). |
 
 **Returns**:
 
@@ -1850,7 +1850,7 @@ Sets the time when a mouse event occurs.
 
 | Parameter | Description |
 | -- | -- |
-| [struct Input_MouseEvent](capi-input-input-mouseevent.md)* mouseEvent | [in] Mouse event object. You can call [OH_Input_CreateMouseEvent](capi-oh-input-manager-h.md#oh_input_createmouseevent) to create a mouse event object. <br>If the mouse event object is no longer needed, destroy it by calling [OH_Input_DestroyMouseEvent](capi-oh-input-manager-h.md#oh_input_destroymouseevent). |
+| [struct Input_MouseEvent](capi-input-input-mouseevent.md)\* mouseEvent | [in] Mouse event object. You can call [OH_Input_CreateMouseEvent](capi-oh-input-manager-h.md#oh_input_createmouseevent) to create a mouse event object. <br>If the mouse event object is no longer needed, destroy it by calling [OH_Input_DestroyMouseEvent](capi-oh-input-manager-h.md#oh_input_destroymouseevent). |
 | int64_t actionTime | [in] Time when the mouse event occurred, representing the number of microseconds elapsed since system startup, in microseconds (μs). |
 
 ### OH_Input_GetMouseEventActionTime()
@@ -1873,7 +1873,7 @@ Obtains the time when a mouse event occurs.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct Input_MouseEvent](capi-input-input-mouseevent.md)* mouseEvent | [in] Mouse event object. You can call [OH_Input_CreateMouseEvent](capi-oh-input-manager-h.md#oh_input_createmouseevent) to create a mouse event object. <br>If the mouse event object is no longer needed, destroy it by calling [OH_Input_DestroyMouseEvent](capi-oh-input-manager-h.md#oh_input_destroymouseevent). |
+| [const struct Input_MouseEvent](capi-input-input-mouseevent.md)\* mouseEvent | [in] Mouse event object. You can call [OH_Input_CreateMouseEvent](capi-oh-input-manager-h.md#oh_input_createmouseevent) to create a mouse event object. <br>If the mouse event object is no longer needed, destroy it by calling [OH_Input_DestroyMouseEvent](capi-oh-input-manager-h.md#oh_input_destroymouseevent). |
 
 **Returns**:
 
@@ -1901,7 +1901,7 @@ Sets the window ID of a mouse event.
 
 | Parameter | Description |
 | -- | -- |
-| [struct Input_MouseEvent](capi-input-input-mouseevent.md)* mouseEvent | [in] Mouse event object. You can call [OH_Input_CreateMouseEvent](capi-oh-input-manager-h.md#oh_input_createmouseevent) to create a mouse event object. <br>If the mouse event object is no longer needed, destroy it by calling [OH_Input_DestroyMouseEvent](capi-oh-input-manager-h.md#oh_input_destroymouseevent). |
+| [struct Input_MouseEvent](capi-input-input-mouseevent.md)\* mouseEvent | [in] Mouse event object. You can call [OH_Input_CreateMouseEvent](capi-oh-input-manager-h.md#oh_input_createmouseevent) to create a mouse event object. <br>If the mouse event object is no longer needed, destroy it by calling [OH_Input_DestroyMouseEvent](capi-oh-input-manager-h.md#oh_input_destroymouseevent). |
 | int32_t windowId | [in] Window ID of the mouse event. |
 
 ### OH_Input_GetMouseEventWindowId()
@@ -1924,7 +1924,7 @@ Obtains the window ID of a mouse event.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct Input_MouseEvent](capi-input-input-mouseevent.md)* mouseEvent | [in] Mouse event object. You can call [OH_Input_CreateMouseEvent](capi-oh-input-manager-h.md#oh_input_createmouseevent) to create a mouse event object. <br>If the mouse event object is no longer needed, destroy it by calling [OH_Input_DestroyMouseEvent](capi-oh-input-manager-h.md#oh_input_destroymouseevent). |
+| [const struct Input_MouseEvent](capi-input-input-mouseevent.md)\* mouseEvent | [in] Mouse event object. You can call [OH_Input_CreateMouseEvent](capi-oh-input-manager-h.md#oh_input_createmouseevent) to create a mouse event object. <br>If the mouse event object is no longer needed, destroy it by calling [OH_Input_DestroyMouseEvent](capi-oh-input-manager-h.md#oh_input_destroymouseevent). |
 
 **Returns**:
 
@@ -1952,7 +1952,7 @@ Sets the screen ID of a mouse event.
 
 | Parameter | Description |
 | -- | -- |
-| [struct Input_MouseEvent](capi-input-input-mouseevent.md)* mouseEvent | [in] Mouse event object. You can call [OH_Input_CreateMouseEvent](capi-oh-input-manager-h.md#oh_input_createmouseevent) to create a mouse event object. <br>If the mouse event object is no longer needed, destroy it by calling [OH_Input_DestroyMouseEvent](capi-oh-input-manager-h.md#oh_input_destroymouseevent). |
+| [struct Input_MouseEvent](capi-input-input-mouseevent.md)\* mouseEvent | [in] Mouse event object. You can call [OH_Input_CreateMouseEvent](capi-oh-input-manager-h.md#oh_input_createmouseevent) to create a mouse event object. <br>If the mouse event object is no longer needed, destroy it by calling [OH_Input_DestroyMouseEvent](capi-oh-input-manager-h.md#oh_input_destroymouseevent). |
 | int32_t displayId | [in] Screen ID of the mouse event. |
 
 ### OH_Input_GetMouseEventDisplayId()
@@ -1975,7 +1975,7 @@ Obtains the screen ID of a mouse event.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct Input_MouseEvent](capi-input-input-mouseevent.md)* mouseEvent | [in] Mouse event object. You can call [OH_Input_CreateMouseEvent](capi-oh-input-manager-h.md#oh_input_createmouseevent) to create a mouse event object. <br>If the mouse event object is no longer needed, destroy it by calling [OH_Input_DestroyMouseEvent](capi-oh-input-manager-h.md#oh_input_destroymouseevent). |
+| [const struct Input_MouseEvent](capi-input-input-mouseevent.md)\* mouseEvent | [in] Mouse event object. You can call [OH_Input_CreateMouseEvent](capi-oh-input-manager-h.md#oh_input_createmouseevent) to create a mouse event object. <br>If the mouse event object is no longer needed, destroy it by calling [OH_Input_DestroyMouseEvent](capi-oh-input-manager-h.md#oh_input_destroymouseevent). |
 
 **Returns**:
 
@@ -2003,7 +2003,7 @@ Sets the X coordinate of the mouse event in the global coordinate system with th
 
 | Parameter | Description |
 | -- | -- |
-| [struct Input_MouseEvent](capi-input-input-mouseevent.md)* mouseEvent | [in] Mouse Event object, which can be created through the [OH_Input_CreateMouseEvent](capi-oh-input-manager-h.md#oh_input_createmouseevent) API. <br>After use, the Mouse Event object must be destroyed through the [OH_Input_DestroyMouseEvent](capi-oh-input-manager-h.md#oh_input_destroymouseevent) API. |
+| [struct Input_MouseEvent](capi-input-input-mouseevent.md)\* mouseEvent | [in] Mouse Event object, which can be created through the [OH_Input_CreateMouseEvent](capi-oh-input-manager-h.md#oh_input_createmouseevent) API. <br>After use, the Mouse Event object must be destroyed through the [OH_Input_DestroyMouseEvent](capi-oh-input-manager-h.md#oh_input_destroymouseevent) API. |
 | int32_t globalX | [in] X coordinate of the Mouse Event in the global coordinate system with the origin at the upper left corner of the primary screen, in px. |
 
 ### OH_Input_GetMouseEventGlobalX()
@@ -2026,7 +2026,7 @@ Obtains the X coordinate of the mouse event in the global coordinate system with
 
 | Parameter | Description |
 | -- | -- |
-| [const struct Input_MouseEvent](capi-input-input-mouseevent.md)* mouseEvent | [in] Mouse event object. You can call [OH_Input_CreateMouseEvent](capi-oh-input-manager-h.md#oh_input_createmouseevent) to create a mouse event object. <br>If the mouse event object is no longer needed, destroy it by calling [OH_Input_DestroyMouseEvent](capi-oh-input-manager-h.md#oh_input_destroymouseevent). |
+| [const struct Input_MouseEvent](capi-input-input-mouseevent.md)\* mouseEvent | [in] Mouse event object. You can call [OH_Input_CreateMouseEvent](capi-oh-input-manager-h.md#oh_input_createmouseevent) to create a mouse event object. <br>If the mouse event object is no longer needed, destroy it by calling [OH_Input_DestroyMouseEvent](capi-oh-input-manager-h.md#oh_input_destroymouseevent). |
 
 **Returns**:
 
@@ -2054,7 +2054,7 @@ Sets the Y coordinate of the mouse event in the global coordinate system with th
 
 | Parameter | Description |
 | -- | -- |
-| [struct Input_MouseEvent](capi-input-input-mouseevent.md)* mouseEvent | [in] Mouse Event object, which can be created through the [OH_Input_CreateMouseEvent](capi-oh-input-manager-h.md#oh_input_createmouseevent) API. <br>After use, the Mouse Event object must be destroyed through the [OH_Input_DestroyMouseEvent](capi-oh-input-manager-h.md#oh_input_destroymouseevent) API. |
+| [struct Input_MouseEvent](capi-input-input-mouseevent.md)\* mouseEvent | [in] Mouse Event object, which can be created through the [OH_Input_CreateMouseEvent](capi-oh-input-manager-h.md#oh_input_createmouseevent) API. <br>After use, the Mouse Event object must be destroyed through the [OH_Input_DestroyMouseEvent](capi-oh-input-manager-h.md#oh_input_destroymouseevent) API. |
 | int32_t globalY | [in] Y-coordinate of the mouse event in the global coordinate system with the origin at the upper left corner of the primary screen, in px. |
 
 ### OH_Input_GetMouseEventGlobalY()
@@ -2077,7 +2077,7 @@ Obtains the Y coordinate of the mouse event in the global coordinate system with
 
 | Parameter | Description |
 | -- | -- |
-| [const struct Input_MouseEvent](capi-input-input-mouseevent.md)* mouseEvent | [in] Mouse event object. You can call [OH_Input_CreateMouseEvent](capi-oh-input-manager-h.md#oh_input_createmouseevent) to create a mouse event object. <br>If the mouse event object is no longer needed, destroy it by calling [OH_Input_DestroyMouseEvent](capi-oh-input-manager-h.md#oh_input_destroymouseevent). |
+| [const struct Input_MouseEvent](capi-input-input-mouseevent.md)\* mouseEvent | [in] Mouse event object. You can call [OH_Input_CreateMouseEvent](capi-oh-input-manager-h.md#oh_input_createmouseevent) to create a mouse event object. <br>If the mouse event object is no longer needed, destroy it by calling [OH_Input_DestroyMouseEvent](capi-oh-input-manager-h.md#oh_input_destroymouseevent). |
 
 **Returns**:
 
@@ -2107,7 +2107,7 @@ Injects a touch event by using coordinates in the relative coordinate system wit
 
 | Parameter | Description |
 | -- | -- |
-| [const struct Input_TouchEvent](capi-input-input-touchevent.md)* touchEvent | [in] **TouchEvent** object, which can be created through [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent). <br>If the **TouchEvent** object is no longer needed, destroy it by calling [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent). |
+| [const struct Input_TouchEvent](capi-input-input-touchevent.md)\* touchEvent | [in] **TouchEvent** object, which can be created through [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent). <br>If the **TouchEvent** object is no longer needed, destroy it by calling [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent). |
 
 **Returns**:
 
@@ -2137,7 +2137,7 @@ Injects a touch event by using coordinates in the global coordinate system with 
 
 | Parameter | Description |
 | -- | -- |
-| [const struct Input_TouchEvent](capi-input-input-touchevent.md)* touchEvent | [in] TouchEvent object, which can be created through [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent). <br>If the **TouchEvent** object is no longer needed, destroy it by calling [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent). |
+| [const struct Input_TouchEvent](capi-input-input-touchevent.md)\* touchEvent | [in] TouchEvent object, which can be created through [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent). <br>If the **TouchEvent** object is no longer needed, destroy it by calling [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent). |
 
 **Returns**:
 
@@ -2165,7 +2165,7 @@ Creates a **TouchEvent** object. You can call [OH_Input_DestroyTouchEvent](capi-
 
 | Type | Description |
 | -- | -- |
-| [struct Input_TouchEvent*](capi-input-input-touchevent.md) | [Input_TouchEvent](capi-input-input-touchevent.md) pointer object if the operation is successful; a null pointer otherwise. |
+| [struct Input_TouchEvent\*](capi-input-input-touchevent.md) | [Input_TouchEvent](capi-input-input-touchevent.md) pointer object if the operation is successful; a null pointer otherwise. |
 
 ### OH_Input_DestroyTouchEvent()
 
@@ -2187,7 +2187,7 @@ Destroys a **TouchEvent** object.
 
 | Parameter | Description |
 | -- | -- |
-| [struct Input_TouchEvent](capi-input-input-touchevent.md)** touchEvent | [in] **TouchEvent** object. |
+| [struct Input_TouchEvent](capi-input-input-touchevent.md)\*\* touchEvent | [in] **TouchEvent** object. |
 
 ### OH_Input_SetTouchEventAction()
 
@@ -2209,7 +2209,7 @@ Sets the action of a touch event.
 
 | Parameter | Description |
 | -- | -- |
-| [struct Input_TouchEvent](capi-input-input-touchevent.md)* touchEvent | [in] **TouchEvent** object, which can be created through [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent). <br>If the **TouchEvent** object is no longer needed, destroy it by calling [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent). |
+| [struct Input_TouchEvent](capi-input-input-touchevent.md)\* touchEvent | [in] **TouchEvent** object, which can be created through [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent). <br>If the **TouchEvent** object is no longer needed, destroy it by calling [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent). |
 | int32_t action | [in] Action of the touch event. For details, see [Input_TouchEventAction](capi-oh-input-manager-h.md#input_toucheventaction). |
 
 ### OH_Input_GetTouchEventAction()
@@ -2232,7 +2232,7 @@ Obtains the action of a touch event.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct Input_TouchEvent](capi-input-input-touchevent.md)* touchEvent | [in] **TouchEvent** object, which can be created through [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent). <br>If the **TouchEvent** object is no longer needed, destroy it by calling [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent). |
+| [const struct Input_TouchEvent](capi-input-input-touchevent.md)\* touchEvent | [in] **TouchEvent** object, which can be created through [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent). <br>If the **TouchEvent** object is no longer needed, destroy it by calling [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent). |
 
 **Returns**:
 
@@ -2260,7 +2260,7 @@ Sets the finger ID of a touch event.
 
 | Parameter | Description |
 | -- | -- |
-| [struct Input_TouchEvent](capi-input-input-touchevent.md)* touchEvent | [in] **TouchEvent** object, which can be created through [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent). <br>If the **TouchEvent** object is no longer needed, destroy it by calling [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent). |
+| [struct Input_TouchEvent](capi-input-input-touchevent.md)\* touchEvent | [in] **TouchEvent** object, which can be created through [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent). <br>If the **TouchEvent** object is no longer needed, destroy it by calling [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent). |
 | int32_t id | [in] Finger ID of a touch event. The ID of the first finger touching the screen is 0, the second is 1, and so on incrementally. |
 
 ### OH_Input_GetTouchEventFingerId()
@@ -2283,7 +2283,7 @@ Obtains the finger ID of a touch event.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct Input_TouchEvent](capi-input-input-touchevent.md)* touchEvent | [in] **TouchEvent** object, which can be created through [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent). <br>If the **TouchEvent** object is no longer needed, destroy it by calling [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent). |
+| [const struct Input_TouchEvent](capi-input-input-touchevent.md)\* touchEvent | [in] **TouchEvent** object, which can be created through [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent). <br>If the **TouchEvent** object is no longer needed, destroy it by calling [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent). |
 
 **Returns**:
 
@@ -2311,7 +2311,7 @@ Sets the X coordinate of the touch event in the relative coordinate system with 
 
 | Parameter | Description |
 | -- | -- |
-| [struct Input_TouchEvent](capi-input-input-touchevent.md)* touchEvent | [in] **TouchEvent** object, which can be created through [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent). <br>If the **TouchEvent** object is no longer needed, destroy it by calling [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent). |
+| [struct Input_TouchEvent](capi-input-input-touchevent.md)\* touchEvent | [in] **TouchEvent** object, which can be created through [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent). <br>If the **TouchEvent** object is no longer needed, destroy it by calling [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent). |
 | int32_t displayX | [in] X coordinate of the touch screen input event in the relative coordinate system with the upper-left corner of the specified screen as the origin, in px. |
 
 ### OH_Input_GetTouchEventDisplayX()
@@ -2334,7 +2334,7 @@ Obtains the X coordinate of the touch event in the relative coordinate system wi
 
 | Parameter | Description |
 | -- | -- |
-| [const struct Input_TouchEvent](capi-input-input-touchevent.md)* touchEvent | [in] **TouchEvent** object, which can be created through [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent). <br>If the **TouchEvent** object is no longer needed, destroy it by calling [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent). |
+| [const struct Input_TouchEvent](capi-input-input-touchevent.md)\* touchEvent | [in] **TouchEvent** object, which can be created through [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent). <br>If the **TouchEvent** object is no longer needed, destroy it by calling [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent). |
 
 **Returns**:
 
@@ -2362,7 +2362,7 @@ Sets the Y coordinate of the touch event in the relative coordinate system with 
 
 | Parameter | Description |
 | -- | -- |
-| [struct Input_TouchEvent](capi-input-input-touchevent.md)* touchEvent | [in] **TouchEvent** object, which can be created through [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent). <br>If the **TouchEvent** object is no longer needed, destroy it by calling [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent). |
+| [struct Input_TouchEvent](capi-input-input-touchevent.md)\* touchEvent | [in] **TouchEvent** object, which can be created through [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent). <br>If the **TouchEvent** object is no longer needed, destroy it by calling [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent). |
 | int32_t displayY | [in] Y-coordinate of the touch screen input event in the relative coordinate system with the upper-left corner of the specified screen as the origin, in px. |
 
 ### OH_Input_GetTouchEventDisplayY()
@@ -2385,7 +2385,7 @@ Obtains the Y coordinate of the touch event in the relative coordinate system wi
 
 | Parameter | Description |
 | -- | -- |
-| [const struct Input_TouchEvent](capi-input-input-touchevent.md)* touchEvent | [in] **TouchEvent** object, which can be created through [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent). <br>If the **TouchEvent** object is no longer needed, destroy it by calling [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent). |
+| [const struct Input_TouchEvent](capi-input-input-touchevent.md)\* touchEvent | [in] **TouchEvent** object, which can be created through [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent). <br>If the **TouchEvent** object is no longer needed, destroy it by calling [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent). |
 
 **Returns**:
 
@@ -2413,7 +2413,7 @@ Sets the time when the touch event occurs.
 
 | Parameter | Description |
 | -- | -- |
-| [struct Input_TouchEvent](capi-input-input-touchevent.md)* touchEvent | [in] **TouchEvent** object, which can be created through [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent). <br>If the **TouchEvent** object is no longer needed, destroy it by calling [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent). |
+| [struct Input_TouchEvent](capi-input-input-touchevent.md)\* touchEvent | [in] **TouchEvent** object, which can be created through [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent). <br>If the **TouchEvent** object is no longer needed, destroy it by calling [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent). |
 | int64_t actionTime | [in] Time when the touch screen input event occurred, indicating the number of microseconds elapsed since system startup, in microseconds (μs). |
 
 ### OH_Input_GetTouchEventActionTime()
@@ -2436,7 +2436,7 @@ Obtains the time when the touch event occurs.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct Input_TouchEvent](capi-input-input-touchevent.md)* touchEvent | [in] **TouchEvent** object, which can be created through [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent). <br>If the **TouchEvent** object is no longer needed, destroy it by calling [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent). |
+| [const struct Input_TouchEvent](capi-input-input-touchevent.md)\* touchEvent | [in] **TouchEvent** object, which can be created through [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent). <br>If the **TouchEvent** object is no longer needed, destroy it by calling [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent). |
 
 **Returns**:
 
@@ -2464,7 +2464,7 @@ Sets the window ID of a touch event.
 
 | Parameter | Description |
 | -- | -- |
-| [struct Input_TouchEvent](capi-input-input-touchevent.md)* touchEvent | [in] **TouchEvent** object, which can be created through [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent). <br>If the **TouchEvent** object is no longer needed, destroy it by calling [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent). |
+| [struct Input_TouchEvent](capi-input-input-touchevent.md)\* touchEvent | [in] **TouchEvent** object, which can be created through [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent). <br>If the **TouchEvent** object is no longer needed, destroy it by calling [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent). |
 | int32_t windowId | [in] Window ID of a touch event. |
 
 ### OH_Input_GetTouchEventWindowId()
@@ -2487,7 +2487,7 @@ Obtains the window ID of a touch event.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct Input_TouchEvent](capi-input-input-touchevent.md)* touchEvent | [in] **TouchEvent** object, which can be created through [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent). <br>If the **TouchEvent** object is no longer needed, destroy it by calling [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent). |
+| [const struct Input_TouchEvent](capi-input-input-touchevent.md)\* touchEvent | [in] **TouchEvent** object, which can be created through [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent). <br>If the **TouchEvent** object is no longer needed, destroy it by calling [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent). |
 
 **Returns**:
 
@@ -2515,7 +2515,7 @@ Sets the screen ID of a touch event.
 
 | Parameter | Description |
 | -- | -- |
-| [struct Input_TouchEvent](capi-input-input-touchevent.md)* touchEvent | [in] **TouchEvent** object, which can be created through [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent). <br>If the **TouchEvent** object is no longer needed, destroy it by calling [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent). |
+| [struct Input_TouchEvent](capi-input-input-touchevent.md)\* touchEvent | [in] **TouchEvent** object, which can be created through [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent). <br>If the **TouchEvent** object is no longer needed, destroy it by calling [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent). |
 | int32_t displayId | [in] Screen ID of a touch event. |
 
 ### OH_Input_GetTouchEventDisplayId()
@@ -2538,7 +2538,7 @@ Obtains the screen ID of a touch event.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct Input_TouchEvent](capi-input-input-touchevent.md)* touchEvent | [in] **TouchEvent** object, which can be created through [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent). <br>If the **TouchEvent** object is no longer needed, destroy it by calling [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent). |
+| [const struct Input_TouchEvent](capi-input-input-touchevent.md)\* touchEvent | [in] **TouchEvent** object, which can be created through [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent). <br>If the **TouchEvent** object is no longer needed, destroy it by calling [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent). |
 
 **Returns**:
 
@@ -2566,7 +2566,7 @@ Sets the X coordinate of the touch event in the global coordinate system with th
 
 | Parameter | Description |
 | -- | -- |
-| [struct Input_TouchEvent](capi-input-input-touchevent.md)* touchEvent | [in] Touch screen input event object, which can be created through the [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent) API. <br>After use, the touch screen input event object must be destroyed using the [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent) API. |
+| [struct Input_TouchEvent](capi-input-input-touchevent.md)\* touchEvent | [in] Touch screen input event object, which can be created through the [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent) API. <br>After use, the touch screen input event object must be destroyed using the [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent) API. |
 | int32_t globalX | [in] X coordinate of the touch screen input event in the global coordinate system with the upper left corner of the primary screen as the origin, in px. |
 
 ### OH_Input_GetTouchEventGlobalX()
@@ -2589,7 +2589,7 @@ Obtains the X coordinate of the touch event in the global coordinate system with
 
 | Parameter | Description |
 | -- | -- |
-| [const struct Input_TouchEvent](capi-input-input-touchevent.md)* touchEvent | [in] **TouchEvent** object, which can be created through [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent). <br>If the **TouchEvent** object is no longer needed, destroy it by calling [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent). |
+| [const struct Input_TouchEvent](capi-input-input-touchevent.md)\* touchEvent | [in] **TouchEvent** object, which can be created through [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent). <br>If the **TouchEvent** object is no longer needed, destroy it by calling [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent). |
 
 **Returns**:
 
@@ -2617,7 +2617,7 @@ Sets the Y coordinate of the touch event in the global coordinate system with th
 
 | Parameter | Description |
 | -- | -- |
-| [struct Input_TouchEvent](capi-input-input-touchevent.md)* touchEvent | [in] Touch screen input event object, which can be created through the [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent) API. <br>After use, the touch screen input event object must be destroyed using the [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent) API. |
+| [struct Input_TouchEvent](capi-input-input-touchevent.md)\* touchEvent | [in] Touch screen input event object, which can be created through the [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent) API. <br>After use, the touch screen input event object must be destroyed using the [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent) API. |
 | int32_t globalY | [in] Y coordinate of the touch screen input event in the global coordinate system with the upper left corner of the primary screen as the origin, in px. |
 
 ### OH_Input_GetTouchEventGlobalY()
@@ -2640,7 +2640,7 @@ Obtains the Y coordinate of the touch event in the global coordinate system with
 
 | Parameter | Description |
 | -- | -- |
-| [const struct Input_TouchEvent](capi-input-input-touchevent.md)* touchEvent | [in] **TouchEvent** object, which can be created through [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent). <br>If the **TouchEvent** object is no longer needed, destroy it by calling [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent). |
+| [const struct Input_TouchEvent](capi-input-input-touchevent.md)\* touchEvent | [in] **TouchEvent** object, which can be created through [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent). <br>If the **TouchEvent** object is no longer needed, destroy it by calling [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent). |
 
 **Returns**:
 
@@ -2668,7 +2668,7 @@ Sets the pressure of a touchscreen input event. If the pressure is not set, or t
 
 | Parameter | Description |
 | -- | -- |
-| [struct Input_TouchEvent](capi-input-input-touchevent.md)* touchEvent | [in] **TouchEvent** object, which can be created through [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent). <br>If the **TouchEvent** object is no longer needed, destroy it by calling [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent). |
+| [struct Input_TouchEvent](capi-input-input-touchevent.md)\* touchEvent | [in] **TouchEvent** object, which can be created through [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent). <br>If the **TouchEvent** object is no longer needed, destroy it by calling [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent). |
 | double pressure | [in] Pressure value. The value range is [0.0, 1.0]. Currently, the minimum pressure that can be sensed by the touchscreen is 0.0, and the maximum pressure is 1.0. This value has no unit. |
 
 **Returns**:
@@ -2697,7 +2697,7 @@ Obtains the pressure of a touchscreen input event.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct Input_TouchEvent](capi-input-input-touchevent.md)* touchEvent | [in] **TouchEvent** object, which can be created through [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent). <br>If the **TouchEvent** object is no longer needed, destroy it by calling [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent). |
+| [const struct Input_TouchEvent](capi-input-input-touchevent.md)\* touchEvent | [in] **TouchEvent** object, which can be created through [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent). <br>If the **TouchEvent** object is no longer needed, destroy it by calling [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent). |
 
 **Returns**:
 
@@ -2725,7 +2725,7 @@ Sets the X coordinate of the touch event in the relative coordinate system with 
 
 | Parameter | Description |
 | -- | -- |
-| [struct Input_TouchEvent](capi-input-input-touchevent.md)* touchEvent | [in] **TouchEvent** object, which can be created through [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent). <br>If the **TouchEvent** object is no longer needed, destroy it by calling [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent). |
+| [struct Input_TouchEvent](capi-input-input-touchevent.md)\* touchEvent | [in] **TouchEvent** object, which can be created through [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent). <br>If the **TouchEvent** object is no longer needed, destroy it by calling [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent). |
 | int32_t windowX | [in] X-coordinate in the relative coordinate system with the origin at the upper left corner of the specified window, in px. |
 
 ### OH_Input_GetTouchEventWindowX()
@@ -2748,7 +2748,7 @@ Obtains the X coordinate of the touch event in the relative coordinate system wi
 
 | Parameter | Description |
 | -- | -- |
-| [const struct Input_TouchEvent](capi-input-input-touchevent.md)* touchEvent | [in] **TouchEvent** object, which can be created through [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent). <br>If the **TouchEvent** object is no longer needed, destroy it by calling [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent). |
+| [const struct Input_TouchEvent](capi-input-input-touchevent.md)\* touchEvent | [in] **TouchEvent** object, which can be created through [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent). <br>If the **TouchEvent** object is no longer needed, destroy it by calling [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent). |
 
 **Returns**:
 
@@ -2776,7 +2776,7 @@ Sets the Y coordinate of the touch event in the relative coordinate system with 
 
 | Parameter | Description |
 | -- | -- |
-| [struct Input_TouchEvent](capi-input-input-touchevent.md)* touchEvent | [in] **TouchEvent** object, which can be created through [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent). <br>If the **TouchEvent** object is no longer needed, destroy it by calling [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent). |
+| [struct Input_TouchEvent](capi-input-input-touchevent.md)\* touchEvent | [in] **TouchEvent** object, which can be created through [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent). <br>If the **TouchEvent** object is no longer needed, destroy it by calling [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent). |
 | int32_t windowY | [in] Y-coordinate in the relative coordinate system with the origin at the upper left corner of the window, in px. |
 
 ### OH_Input_GetTouchEventWindowY()
@@ -2799,7 +2799,7 @@ Obtains the Y coordinate of the touch event in the relative coordinate system wi
 
 | Parameter | Description |
 | -- | -- |
-| [const struct Input_TouchEvent](capi-input-input-touchevent.md)* touchEvent | [in] **TouchEvent** object, which can be created through [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent). <br>If the **TouchEvent** object is no longer needed, destroy it by calling [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent). |
+| [const struct Input_TouchEvent](capi-input-input-touchevent.md)\* touchEvent | [in] **TouchEvent** object, which can be created through [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent). <br>If the **TouchEvent** object is no longer needed, destroy it by calling [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent). |
 
 **Returns**:
 
@@ -2827,7 +2827,7 @@ Sets the time when the most recent down event occurred for the finger or other t
 
 | Parameter | Description |
 | -- | -- |
-| [struct Input_TouchEvent](capi-input-input-touchevent.md)* touchEvent | [in] **TouchEvent** object, which can be created through [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent). <br>If the **TouchEvent** object is no longer needed, destroy it by calling [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent). |
+| [struct Input_TouchEvent](capi-input-input-touchevent.md)\* touchEvent | [in] **TouchEvent** object, which can be created through [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent). <br>If the **TouchEvent** object is no longer needed, destroy it by calling [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent). |
 | int64_t downTime | [in] The time when the most recent press event of the finger or other touch screen peripheral corresponding to the current touch event occurred, representing the number of microseconds elapsed since system startup, in microseconds (μs). |
 
 ### OH_Input_GetTouchEventDownTime()
@@ -2850,7 +2850,7 @@ Obtains the time when the most recent down event occurred for the finger or othe
 
 | Parameter | Description |
 | -- | -- |
-| [const struct Input_TouchEvent](capi-input-input-touchevent.md)* touchEvent | [in] **TouchEvent** object, which can be created through [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent). <br>If the **TouchEvent** object is no longer needed, destroy it by calling [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent). |
+| [const struct Input_TouchEvent](capi-input-input-touchevent.md)\* touchEvent | [in] **TouchEvent** object, which can be created through [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent). <br>If the **TouchEvent** object is no longer needed, destroy it by calling [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent). |
 
 **Returns**:
 
@@ -2878,7 +2878,7 @@ Sets the tool type for a touchscreen input event. If **toolType** is not set, th
 
 | Parameter | Description |
 | -- | -- |
-| [struct Input_TouchEvent](capi-input-input-touchevent.md)* touchEvent | [in] **TouchEvent** object, which can be created through [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent). <br>If the **TouchEvent** object is no longer needed, destroy it by calling [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent). |
+| [struct Input_TouchEvent](capi-input-input-touchevent.md)\* touchEvent | [in] **TouchEvent** object, which can be created through [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent). <br>If the **TouchEvent** object is no longer needed, destroy it by calling [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent). |
 | [Input_TouchEventToolType](capi-oh-input-manager-h.md#input_toucheventtooltype) toolType | [in] Tool type. |
 
 **Returns**:
@@ -2907,7 +2907,7 @@ Obtains the tool type of a touchscreen input event.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct Input_TouchEvent](capi-input-input-touchevent.md)* touchEvent | [in] **TouchEvent** object, which can be created through [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent). <br>If the **TouchEvent** object is no longer needed, destroy it by calling [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent). |
+| [const struct Input_TouchEvent](capi-input-input-touchevent.md)\* touchEvent | [in] **TouchEvent** object, which can be created through [OH_Input_CreateTouchEvent](capi-oh-input-manager-h.md#oh_input_createtouchevent). <br>If the **TouchEvent** object is no longer needed, destroy it by calling [OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent). |
 
 **Returns**:
 
@@ -2979,7 +2979,7 @@ Queries the injection permission authorization status of the current application
 
 | Parameter | Description |
 | -- | -- |
-| [Input_InjectionStatus](capi-oh-input-manager-h.md#input_injectionstatus)* status | [out] Injection permission authorization status of the current application. See [Input_InjectionStatus](capi-oh-input-manager-h.md#input_injectionstatus). |
+| [Input_InjectionStatus](capi-oh-input-manager-h.md#input_injectionstatus)\* status | [out] Injection permission authorization status of the current application. See [Input_InjectionStatus](capi-oh-input-manager-h.md#input_injectionstatus). |
 
 **Returns**:
 
@@ -3007,7 +3007,7 @@ Creates an axis event object. You can call [OH_Input_DestroyAxisEvent](capi-oh-i
 
 | Type | Description |
 | -- | -- |
-| [Input_AxisEvent*](capi-input-input-axisevent.md) | [Input_AxisEvent](capi-input-input-axisevent.md) object if the operation is successful; **null** otherwise. |
+| [Input_AxisEvent\*](capi-input-input-axisevent.md) | [Input_AxisEvent](capi-input-input-axisevent.md) object if the operation is successful; **null** otherwise. |
 
 ### OH_Input_DestroyAxisEvent()
 
@@ -3029,7 +3029,7 @@ Destroys an axis event object.
 
 | Parameter | Description |
 | -- | -- |
-| [Input_AxisEvent](capi-input-input-axisevent.md)** axisEvent | [in] Pointer to the axis event object. |
+| [Input_AxisEvent](capi-input-input-axisevent.md)\*\* axisEvent | [in] Pointer to the axis event object. |
 
 **Returns**:
 
@@ -3057,7 +3057,7 @@ Sets the action for an axis event.
 
 | Parameter | Description |
 | -- | -- |
-| [Input_AxisEvent](capi-input-input-axisevent.md)* axisEvent | [in] Axis event object. You can call [OH_Input_CreateAxisEvent](capi-oh-input-manager-h.md#oh_input_createaxisevent) to create an axis event object. <br>If the axis event object is no longer needed, destroy it by calling [OH_Input_DestroyAxisEvent](capi-oh-input-manager-h.md#oh_input_destroyaxisevent). |
+| [Input_AxisEvent](capi-input-input-axisevent.md)\* axisEvent | [in] Axis event object. You can call [OH_Input_CreateAxisEvent](capi-oh-input-manager-h.md#oh_input_createaxisevent) to create an axis event object. <br>If the axis event object is no longer needed, destroy it by calling [OH_Input_DestroyAxisEvent](capi-oh-input-manager-h.md#oh_input_destroyaxisevent). |
 | [InputEvent_AxisAction](capi-oh-axis-type-h.md#inputevent_axisaction) action | [in] Axis event action. For details, see [InputEvent_AxisAction](capi-oh-axis-type-h.md#inputevent_axisaction). |
 
 **Returns**:
@@ -3086,8 +3086,8 @@ Obtains the action of an axis event.
 
 | Parameter | Description |
 | -- | -- |
-| [const Input_AxisEvent](capi-input-input-axisevent.md)* axisEvent | [in] Axis event object. You can call [OH_Input_CreateAxisEvent](capi-oh-input-manager-h.md#oh_input_createaxisevent) to create an axis event object. <br>If the axis event object is no longer needed, destroy it by calling [OH_Input_DestroyAxisEvent](capi-oh-input-manager-h.md#oh_input_destroyaxisevent). |
-| [InputEvent_AxisAction](capi-oh-axis-type-h.md#inputevent_axisaction) *action | [out] Output parameter, which returns the axis event action. For details, see [InputEvent_AxisAction](capi-oh-axis-type-h.md#inputevent_axisaction). |
+| [const Input_AxisEvent](capi-input-input-axisevent.md)\* axisEvent | [in] Axis event object. You can call [OH_Input_CreateAxisEvent](capi-oh-input-manager-h.md#oh_input_createaxisevent) to create an axis event object. <br>If the axis event object is no longer needed, destroy it by calling [OH_Input_DestroyAxisEvent](capi-oh-input-manager-h.md#oh_input_destroyaxisevent). |
+| [InputEvent_AxisAction](capi-oh-axis-type-h.md#inputevent_axisaction) \*action | [out] Output parameter, which returns the axis event action. For details, see [InputEvent_AxisAction](capi-oh-axis-type-h.md#inputevent_axisaction). |
 
 **Returns**:
 
@@ -3115,7 +3115,7 @@ Sets the X coordinate of the axis event in the relative coordinate system with t
 
 | Parameter | Description |
 | -- | -- |
-| [Input_AxisEvent](capi-input-input-axisevent.md)* axisEvent | [in] Axis event object. You can call [OH_Input_CreateAxisEvent](capi-oh-input-manager-h.md#oh_input_createaxisevent) to create an axis event object. <br>If the axis event object is no longer needed, destroy it by calling [OH_Input_DestroyAxisEvent](capi-oh-input-manager-h.md#oh_input_destroyaxisevent). |
+| [Input_AxisEvent](capi-input-input-axisevent.md)\* axisEvent | [in] Axis event object. You can call [OH_Input_CreateAxisEvent](capi-oh-input-manager-h.md#oh_input_createaxisevent) to create an axis event object. <br>If the axis event object is no longer needed, destroy it by calling [OH_Input_DestroyAxisEvent](capi-oh-input-manager-h.md#oh_input_destroyaxisevent). |
 | float displayX | [in] X coordinate in the relative coordinate system with the upper-left corner of the specified screen as the origin, in px. |
 
 **Returns**:
@@ -3144,8 +3144,8 @@ Obtains the X coordinate of the axis event in the relative coordinate system wit
 
 | Parameter | Description |
 | -- | -- |
-| [const Input_AxisEvent](capi-input-input-axisevent.md)* axisEvent | [in] Axis event object. You can call [OH_Input_CreateAxisEvent](capi-oh-input-manager-h.md#oh_input_createaxisevent) to create an axis event object. <br>If the axis event object is no longer needed, destroy it by calling [OH_Input_DestroyAxisEvent](capi-oh-input-manager-h.md#oh_input_destroyaxisevent). |
-| float* displayX | [out] Output parameter, returns the X coordinate of the axis event in the relative coordinate system with the upper-left corner of the specified screen as the origin, in px. |
+| [const Input_AxisEvent](capi-input-input-axisevent.md)\* axisEvent | [in] Axis event object. You can call [OH_Input_CreateAxisEvent](capi-oh-input-manager-h.md#oh_input_createaxisevent) to create an axis event object. <br>If the axis event object is no longer needed, destroy it by calling [OH_Input_DestroyAxisEvent](capi-oh-input-manager-h.md#oh_input_destroyaxisevent). |
+| float\* displayX | [out] Output parameter, returns the X coordinate of the axis event in the relative coordinate system with the upper-left corner of the specified screen as the origin, in px. |
 
 **Returns**:
 
@@ -3173,7 +3173,7 @@ Sets the Y coordinate of the axis event in the relative coordinate system with t
 
 | Parameter | Description |
 | -- | -- |
-| [Input_AxisEvent](capi-input-input-axisevent.md)* axisEvent | [in] Axis event object. You can call [OH_Input_CreateAxisEvent](capi-oh-input-manager-h.md#oh_input_createaxisevent) to create an axis event object. <br>If the axis event object is no longer needed, destroy it by calling [OH_Input_DestroyAxisEvent](capi-oh-input-manager-h.md#oh_input_destroyaxisevent). |
+| [Input_AxisEvent](capi-input-input-axisevent.md)\* axisEvent | [in] Axis event object. You can call [OH_Input_CreateAxisEvent](capi-oh-input-manager-h.md#oh_input_createaxisevent) to create an axis event object. <br>If the axis event object is no longer needed, destroy it by calling [OH_Input_DestroyAxisEvent](capi-oh-input-manager-h.md#oh_input_destroyaxisevent). |
 | float displayY | [in] Y coordinate in the relative coordinate system with the upper-left corner of the specified screen as the origin, in px. |
 
 **Returns**:
@@ -3202,8 +3202,8 @@ Obtains the Y coordinate of the axis event in the relative coordinate system wit
 
 | Parameter | Description |
 | -- | -- |
-| [const Input_AxisEvent](capi-input-input-axisevent.md)* axisEvent | [in] Axis event object. You can call [OH_Input_CreateAxisEvent](capi-oh-input-manager-h.md#oh_input_createaxisevent) to create an axis event object. <br>If the axis event object is no longer needed, destroy it by calling [OH_Input_DestroyAxisEvent](capi-oh-input-manager-h.md#oh_input_destroyaxisevent). |
-| float* displayY | [out] Output parameter, returns the Y coordinate of the axis event in the relative coordinate system with the upper-left corner of the specified screen as the origin, in px. |
+| [const Input_AxisEvent](capi-input-input-axisevent.md)\* axisEvent | [in] Axis event object. You can call [OH_Input_CreateAxisEvent](capi-oh-input-manager-h.md#oh_input_createaxisevent) to create an axis event object. <br>If the axis event object is no longer needed, destroy it by calling [OH_Input_DestroyAxisEvent](capi-oh-input-manager-h.md#oh_input_destroyaxisevent). |
+| float\* displayY | [out] Output parameter, returns the Y coordinate of the axis event in the relative coordinate system with the upper-left corner of the specified screen as the origin, in px. |
 
 **Returns**:
 
@@ -3231,7 +3231,7 @@ Sets the axis value of the axis type specified by the axis event.
 
 | Parameter | Description |
 | -- | -- |
-| [Input_AxisEvent](capi-input-input-axisevent.md)* axisEvent | [in] Axis event object. You can call [OH_Input_CreateAxisEvent](capi-oh-input-manager-h.md#oh_input_createaxisevent) to create an axis event object. <br>If the axis event object is no longer needed, destroy it by calling [OH_Input_DestroyAxisEvent](capi-oh-input-manager-h.md#oh_input_destroyaxisevent). |
+| [Input_AxisEvent](capi-input-input-axisevent.md)\* axisEvent | [in] Axis event object. You can call [OH_Input_CreateAxisEvent](capi-oh-input-manager-h.md#oh_input_createaxisevent) to create an axis event object. <br>If the axis event object is no longer needed, destroy it by calling [OH_Input_DestroyAxisEvent](capi-oh-input-manager-h.md#oh_input_destroyaxisevent). |
 | [InputEvent_AxisType](capi-oh-axis-type-h.md#inputevent_axistype) axisType | [in] Axis type. For details, see [InputEvent_AxisType](capi-oh-axis-type-h.md#inputevent_axistype). |
 | double axisValue | [in] Value of the axis event. A positive value indicates scrolling forward (for example, 1.0 means scrolling forward by one unit), a negative value indicates scrolling backward (for example, -1.0 means scrolling backward by one unit), and zero indicates no scrolling. |
 
@@ -3261,9 +3261,9 @@ Obtains the axis value for the specified axis type of the axis event.
 
 | Parameter | Description |
 | -- | -- |
-| [const Input_AxisEvent](capi-input-input-axisevent.md)* axisEvent | [in] Axis event object. You can call [OH_Input_CreateAxisEvent](capi-oh-input-manager-h.md#oh_input_createaxisevent) to create an axis event object. <br>If the axis event object is no longer needed, destroy it by calling [OH_Input_DestroyAxisEvent](capi-oh-input-manager-h.md#oh_input_destroyaxisevent). |
+| [const Input_AxisEvent](capi-input-input-axisevent.md)\* axisEvent | [in] Axis event object. You can call [OH_Input_CreateAxisEvent](capi-oh-input-manager-h.md#oh_input_createaxisevent) to create an axis event object. <br>If the axis event object is no longer needed, destroy it by calling [OH_Input_DestroyAxisEvent](capi-oh-input-manager-h.md#oh_input_destroyaxisevent). |
 | [InputEvent_AxisType](capi-oh-axis-type-h.md#inputevent_axistype) axisType | [in] Axis type. For details, see [InputEvent_AxisType](capi-oh-axis-type-h.md#inputevent_axistype). |
-| double* axisValue | [out] Output parameter, which returns the value of the axis event. A positive value indicates scrolling forward (for example, 1.0 indicates scrolling forward by one unit), a negative value indicates scrolling backward (for example, -1.0 indicates scrolling backward by one unit), and zero indicates no scrolling. |
+| double\* axisValue | [out] Output parameter, which returns the value of the axis event. A positive value indicates scrolling forward (for example, 1.0 indicates scrolling forward by one unit), a negative value indicates scrolling backward (for example, -1.0 indicates scrolling backward by one unit), and zero indicates no scrolling. |
 
 **Returns**:
 
@@ -3291,7 +3291,7 @@ Sets the time when an axis event occurs.
 
 | Parameter | Description |
 | -- | -- |
-| [Input_AxisEvent](capi-input-input-axisevent.md)* axisEvent | [in] Axis event object. You can call [OH_Input_CreateAxisEvent](capi-oh-input-manager-h.md#oh_input_createaxisevent) to create an axis event object. <br>If the axis event object is no longer needed, destroy it by calling [OH_Input_DestroyAxisEvent](capi-oh-input-manager-h.md#oh_input_destroyaxisevent). |
+| [Input_AxisEvent](capi-input-input-axisevent.md)\* axisEvent | [in] Axis event object. You can call [OH_Input_CreateAxisEvent](capi-oh-input-manager-h.md#oh_input_createaxisevent) to create an axis event object. <br>If the axis event object is no longer needed, destroy it by calling [OH_Input_DestroyAxisEvent](capi-oh-input-manager-h.md#oh_input_destroyaxisevent). |
 | int64_t actionTime | [in] Time when the axis event occurred, representing the number of microseconds elapsed since system startup, in microseconds (μs). |
 
 **Returns**:
@@ -3320,8 +3320,8 @@ Obtains the time when an axis event occurs.
 
 | Parameter | Description |
 | -- | -- |
-| [const Input_AxisEvent](capi-input-input-axisevent.md)* axisEvent | [in] Axis event object. You can call [OH_Input_CreateAxisEvent](capi-oh-input-manager-h.md#oh_input_createaxisevent) to create an axis event object. <br>If the axis event object is no longer needed, destroy it by calling [OH_Input_DestroyAxisEvent](capi-oh-input-manager-h.md#oh_input_destroyaxisevent). |
-| int64_t* actionTime | [out] Output parameter, returns the time when the axis event occurred, representing the number of microseconds elapsed since system startup, in microseconds (μs). |
+| [const Input_AxisEvent](capi-input-input-axisevent.md)\* axisEvent | [in] Axis event object. You can call [OH_Input_CreateAxisEvent](capi-oh-input-manager-h.md#oh_input_createaxisevent) to create an axis event object. <br>If the axis event object is no longer needed, destroy it by calling [OH_Input_DestroyAxisEvent](capi-oh-input-manager-h.md#oh_input_destroyaxisevent). |
+| int64_t\* actionTime | [out] Output parameter, returns the time when the axis event occurred, representing the number of microseconds elapsed since system startup, in microseconds (μs). |
 
 **Returns**:
 
@@ -3349,7 +3349,7 @@ Sets the axis event type.
 
 | Parameter | Description |
 | -- | -- |
-| [Input_AxisEvent](capi-input-input-axisevent.md)* axisEvent | [in] Axis event object. You can call [OH_Input_CreateAxisEvent](capi-oh-input-manager-h.md#oh_input_createaxisevent) to create an axis event object. <br>If the axis event object is no longer needed, destroy it by calling [OH_Input_DestroyAxisEvent](capi-oh-input-manager-h.md#oh_input_destroyaxisevent). |
+| [Input_AxisEvent](capi-input-input-axisevent.md)\* axisEvent | [in] Axis event object. You can call [OH_Input_CreateAxisEvent](capi-oh-input-manager-h.md#oh_input_createaxisevent) to create an axis event object. <br>If the axis event object is no longer needed, destroy it by calling [OH_Input_DestroyAxisEvent](capi-oh-input-manager-h.md#oh_input_destroyaxisevent). |
 | [InputEvent_AxisEventType](capi-oh-axis-type-h.md#inputevent_axiseventtype) axisEventType | [in] Axis event type. For details, see [InputEvent_AxisEventType](capi-oh-axis-type-h.md#inputevent_axiseventtype). |
 
 **Returns**:
@@ -3378,8 +3378,8 @@ Obtains the axis event type.
 
 | Parameter | Description |
 | -- | -- |
-| [const Input_AxisEvent](capi-input-input-axisevent.md)* axisEvent | [in] Axis event object. You can call [OH_Input_CreateAxisEvent](capi-oh-input-manager-h.md#oh_input_createaxisevent) to create an axis event object. <br>If the axis event object is no longer needed, destroy it by calling [OH_Input_DestroyAxisEvent](capi-oh-input-manager-h.md#oh_input_destroyaxisevent). |
-| [InputEvent_AxisEventType](capi-oh-axis-type-h.md#inputevent_axiseventtype)* axisEventType | [out] Axis event type. For details, see [InputEvent_AxisEventType](capi-oh-axis-type-h.md#inputevent_axiseventtype). |
+| [const Input_AxisEvent](capi-input-input-axisevent.md)\* axisEvent | [in] Axis event object. You can call [OH_Input_CreateAxisEvent](capi-oh-input-manager-h.md#oh_input_createaxisevent) to create an axis event object. <br>If the axis event object is no longer needed, destroy it by calling [OH_Input_DestroyAxisEvent](capi-oh-input-manager-h.md#oh_input_destroyaxisevent). |
+| [InputEvent_AxisEventType](capi-oh-axis-type-h.md#inputevent_axiseventtype)\* axisEventType | [out] Axis event type. For details, see [InputEvent_AxisEventType](capi-oh-axis-type-h.md#inputevent_axiseventtype). |
 
 **Returns**:
 
@@ -3407,7 +3407,7 @@ Sets the axis event source type.
 
 | Parameter | Description |
 | -- | -- |
-| [Input_AxisEvent](capi-input-input-axisevent.md)* axisEvent | [in] Axis event object. You can call [OH_Input_CreateAxisEvent](capi-oh-input-manager-h.md#oh_input_createaxisevent) to create an axis event object. <br>If the axis event object is no longer needed, destroy it by calling [OH_Input_DestroyAxisEvent](capi-oh-input-manager-h.md#oh_input_destroyaxisevent). |
+| [Input_AxisEvent](capi-input-input-axisevent.md)\* axisEvent | [in] Axis event object. You can call [OH_Input_CreateAxisEvent](capi-oh-input-manager-h.md#oh_input_createaxisevent) to create an axis event object. <br>If the axis event object is no longer needed, destroy it by calling [OH_Input_DestroyAxisEvent](capi-oh-input-manager-h.md#oh_input_destroyaxisevent). |
 | [InputEvent_SourceType](capi-oh-input-manager-h.md#inputevent_sourcetype) sourceType | [in] Axis event source type. For details, see [InputEvent_SourceType](capi-oh-input-manager-h.md#inputevent_sourcetype). |
 
 **Returns**:
@@ -3436,8 +3436,8 @@ Obtains the axis event source type.
 
 | Parameter | Description |
 | -- | -- |
-| [const Input_AxisEvent](capi-input-input-axisevent.md)* axisEvent | [in] Axis event object. You can call [OH_Input_CreateAxisEvent](capi-oh-input-manager-h.md#oh_input_createaxisevent) to create an axis event object. <br>If the axis event object is no longer needed, destroy it by calling [OH_Input_DestroyAxisEvent](capi-oh-input-manager-h.md#oh_input_destroyaxisevent). |
-| [InputEvent_SourceType](capi-oh-input-manager-h.md#inputevent_sourcetype)* sourceType | [out] Axis event source type. For details, see [InputEvent_SourceType](capi-oh-input-manager-h.md#inputevent_sourcetype). |
+| [const Input_AxisEvent](capi-input-input-axisevent.md)\* axisEvent | [in] Axis event object. You can call [OH_Input_CreateAxisEvent](capi-oh-input-manager-h.md#oh_input_createaxisevent) to create an axis event object. <br>If the axis event object is no longer needed, destroy it by calling [OH_Input_DestroyAxisEvent](capi-oh-input-manager-h.md#oh_input_destroyaxisevent). |
+| [InputEvent_SourceType](capi-oh-input-manager-h.md#inputevent_sourcetype)\* sourceType | [out] Axis event source type. For details, see [InputEvent_SourceType](capi-oh-input-manager-h.md#inputevent_sourcetype). |
 
 **Returns**:
 
@@ -3465,7 +3465,7 @@ Sets the window ID of an axis event.
 
 | Parameter | Description |
 | -- | -- |
-| [Input_AxisEvent](capi-input-input-axisevent.md)* axisEvent | [in] Axis event object. You can call [OH_Input_CreateAxisEvent](capi-oh-input-manager-h.md#oh_input_createaxisevent) to create an axis event object. <br>If the axis event object is no longer needed, destroy it by calling [OH_Input_DestroyAxisEvent](capi-oh-input-manager-h.md#oh_input_destroyaxisevent). |
+| [Input_AxisEvent](capi-input-input-axisevent.md)\* axisEvent | [in] Axis event object. You can call [OH_Input_CreateAxisEvent](capi-oh-input-manager-h.md#oh_input_createaxisevent) to create an axis event object. <br>If the axis event object is no longer needed, destroy it by calling [OH_Input_DestroyAxisEvent](capi-oh-input-manager-h.md#oh_input_destroyaxisevent). |
 | int32_t windowId | [in] Window ID of an axis event. |
 
 **Returns**:
@@ -3494,8 +3494,8 @@ Obtains the window ID of an axis event.
 
 | Parameter | Description |
 | -- | -- |
-| [const Input_AxisEvent](capi-input-input-axisevent.md)* axisEvent | [in] Axis event object. You can call [OH_Input_CreateAxisEvent](capi-oh-input-manager-h.md#oh_input_createaxisevent) to create an axis event object. <br>If the axis event object is no longer needed, destroy it by calling [OH_Input_DestroyAxisEvent](capi-oh-input-manager-h.md#oh_input_destroyaxisevent). |
-| int32_t* windowId | [out] Window ID of the axis event. This is an output parameter. |
+| [const Input_AxisEvent](capi-input-input-axisevent.md)\* axisEvent | [in] Axis event object. You can call [OH_Input_CreateAxisEvent](capi-oh-input-manager-h.md#oh_input_createaxisevent) to create an axis event object. <br>If the axis event object is no longer needed, destroy it by calling [OH_Input_DestroyAxisEvent](capi-oh-input-manager-h.md#oh_input_destroyaxisevent). |
+| int32_t\* windowId | [out] Window ID of the axis event. This is an output parameter. |
 
 **Returns**:
 
@@ -3523,7 +3523,7 @@ Sets the screen ID of an axis event.
 
 | Parameter | Description |
 | -- | -- |
-| [Input_AxisEvent](capi-input-input-axisevent.md)* axisEvent | [in] Axis event object. You can call [OH_Input_CreateAxisEvent](capi-oh-input-manager-h.md#oh_input_createaxisevent) to create an axis event object. <br>If the axis event object is no longer needed, destroy it by calling [OH_Input_DestroyAxisEvent](capi-oh-input-manager-h.md#oh_input_destroyaxisevent). |
+| [Input_AxisEvent](capi-input-input-axisevent.md)\* axisEvent | [in] Axis event object. You can call [OH_Input_CreateAxisEvent](capi-oh-input-manager-h.md#oh_input_createaxisevent) to create an axis event object. <br>If the axis event object is no longer needed, destroy it by calling [OH_Input_DestroyAxisEvent](capi-oh-input-manager-h.md#oh_input_destroyaxisevent). |
 | int32_t displayId | [in] Screen ID of an axis event. |
 
 **Returns**:
@@ -3552,8 +3552,8 @@ Obtains the screen ID of an axis event.
 
 | Parameter | Description |
 | -- | -- |
-| [const Input_AxisEvent](capi-input-input-axisevent.md)* axisEvent | [in] Axis event object. You can call [OH_Input_CreateAxisEvent](capi-oh-input-manager-h.md#oh_input_createaxisevent) to create an axis event object. <br>If the axis event object is no longer needed, destroy it by calling [OH_Input_DestroyAxisEvent](capi-oh-input-manager-h.md#oh_input_destroyaxisevent). |
-| int32_t* displayId | [out] Screen ID of the axis event. |
+| [const Input_AxisEvent](capi-input-input-axisevent.md)\* axisEvent | [in] Axis event object. You can call [OH_Input_CreateAxisEvent](capi-oh-input-manager-h.md#oh_input_createaxisevent) to create an axis event object. <br>If the axis event object is no longer needed, destroy it by calling [OH_Input_DestroyAxisEvent](capi-oh-input-manager-h.md#oh_input_destroyaxisevent). |
+| int32_t\* displayId | [out] Screen ID of the axis event. |
 
 **Returns**:
 
@@ -3581,7 +3581,7 @@ Sets the X coordinate of the axis event in the global coordinate system with the
 
 | Parameter | Description |
 | -- | -- |
-| [struct Input_AxisEvent](capi-input-input-axisevent.md)* axisEvent | [in] Axis event object, which can be created through the [OH_Input_CreateAxisEvent](capi-oh-input-manager-h.md#oh_input_createaxisevent) API. <br>After use, the axis event object must be destroyed through the [OH_Input_DestroyAxisEvent](capi-oh-input-manager-h.md#oh_input_destroyaxisevent) API. |
+| [struct Input_AxisEvent](capi-input-input-axisevent.md)\* axisEvent | [in] Axis event object, which can be created through the [OH_Input_CreateAxisEvent](capi-oh-input-manager-h.md#oh_input_createaxisevent) API. <br>After use, the axis event object must be destroyed through the [OH_Input_DestroyAxisEvent](capi-oh-input-manager-h.md#oh_input_destroyaxisevent) API. |
 | int32_t globalX | [in] X coordinate of the axis event in the global coordinate system with the upper left corner of the primary screen as the origin, in px. |
 
 **Returns**:
@@ -3610,8 +3610,8 @@ Obtains the X coordinate of the axis event in the global coordinate system with 
 
 | Parameter | Description |
 | -- | -- |
-| [const Input_AxisEvent](capi-input-input-axisevent.md)* axisEvent | [in] Axis event object. You can call [OH_Input_CreateAxisEvent](capi-oh-input-manager-h.md#oh_input_createaxisevent) to create an axis event object. <br>If the axis event object is no longer needed, destroy it by calling [OH_Input_DestroyAxisEvent](capi-oh-input-manager-h.md#oh_input_destroyaxisevent). |
-| int32_t* globalX | [out] X-coordinate of the axis event in the global coordinate system with the upper left corner of the primary screen as the origin, in px. |
+| [const Input_AxisEvent](capi-input-input-axisevent.md)\* axisEvent | [in] Axis event object. You can call [OH_Input_CreateAxisEvent](capi-oh-input-manager-h.md#oh_input_createaxisevent) to create an axis event object. <br>If the axis event object is no longer needed, destroy it by calling [OH_Input_DestroyAxisEvent](capi-oh-input-manager-h.md#oh_input_destroyaxisevent). |
+| int32_t\* globalX | [out] X-coordinate of the axis event in the global coordinate system with the upper left corner of the primary screen as the origin, in px. |
 
 **Returns**:
 
@@ -3639,7 +3639,7 @@ Sets the Y coordinate of the axis event in the global coordinate system with the
 
 | Parameter | Description |
 | -- | -- |
-| [struct Input_AxisEvent](capi-input-input-axisevent.md)* axisEvent | [in] Axis event object, which can be created using the [OH_Input_CreateAxisEvent](capi-oh-input-manager-h.md#oh_input_createaxisevent) API. <br>After use, the axis event object must be destroyed using the [OH_Input_DestroyAxisEvent](capi-oh-input-manager-h.md#oh_input_destroyaxisevent) API. |
+| [struct Input_AxisEvent](capi-input-input-axisevent.md)\* axisEvent | [in] Axis event object, which can be created using the [OH_Input_CreateAxisEvent](capi-oh-input-manager-h.md#oh_input_createaxisevent) API. <br>After use, the axis event object must be destroyed using the [OH_Input_DestroyAxisEvent](capi-oh-input-manager-h.md#oh_input_destroyaxisevent) API. |
 | int32_t globalY | [in] Y-coordinate of the axis event in the global coordinate system with the origin at the upper left corner of the primary screen, in px. |
 
 **Returns**:
@@ -3668,8 +3668,8 @@ Obtains the Y coordinate of the axis event in the global coordinate system with 
 
 | Parameter | Description |
 | -- | -- |
-| [const Input_AxisEvent](capi-input-input-axisevent.md)* axisEvent | [in] Axis event object. You can call [OH_Input_CreateAxisEvent](capi-oh-input-manager-h.md#oh_input_createaxisevent) to create an axis event object. <br>If the axis event object is no longer needed, destroy it by calling [OH_Input_DestroyAxisEvent](capi-oh-input-manager-h.md#oh_input_destroyaxisevent). |
-| int32_t* globalY | [out] Y-coordinate of the axis event in the global coordinate system with the upper left corner of the primary screen as the origin, in px. |
+| [const Input_AxisEvent](capi-input-input-axisevent.md)\* axisEvent | [in] Axis event object. You can call [OH_Input_CreateAxisEvent](capi-oh-input-manager-h.md#oh_input_createaxisevent) to create an axis event object. <br>If the axis event object is no longer needed, destroy it by calling [OH_Input_DestroyAxisEvent](capi-oh-input-manager-h.md#oh_input_destroyaxisevent). |
+| int32_t\* globalY | [out] Y-coordinate of the axis event in the global coordinate system with the upper left corner of the primary screen as the origin, in px. |
 
 **Returns**:
 
@@ -4002,7 +4002,7 @@ Adds a key event interceptor. Only the first addition takes effect. Subsequent r
 | Parameter | Description |
 | -- | -- |
 | [Input_KeyEventCallback](capi-oh-input-manager-h.md#input_keyeventcallback) callback | [in] Callback used to receive key events. |
-| [Input_InterceptorOptions](capi-input-input-interceptoroptions.md) *option | [in] Options for event interception. If **null** is passed, the default value is used. |
+| [Input_InterceptorOptions](capi-input-input-interceptoroptions.md) \*option | [in] Options for event interception. If **null** is passed, the default value is used. |
 
 **Returns**:
 
@@ -4032,8 +4032,8 @@ Adds an interceptor for input events, including mouse, touch, and axis events. O
 
 | Parameter | Description |
 | -- | -- |
-| [Input_InterceptorEventCallback](capi-input-input-interceptoreventcallback.md) *callback | [in] Pointer to the structure of the interceptor event callback. For details, see [Input_InterceptorEventCallback](capi-input-input-interceptoreventcallback.md). |
-| [Input_InterceptorOptions](capi-input-input-interceptoroptions.md) *option | [in] Options for event interception. If **null** is passed, the default value is used. |
+| [Input_InterceptorEventCallback](capi-input-input-interceptoreventcallback.md) \*callback | [in] Pointer to the structure of the interceptor event callback. For details, see [Input_InterceptorEventCallback](capi-input-input-interceptoreventcallback.md). |
+| [Input_InterceptorOptions](capi-input-input-interceptoroptions.md) \*option | [in] Options for event interception. If **null** is passed, the default value is used. |
 
 **Returns**:
 
@@ -4109,7 +4109,7 @@ Obtains the interval since the last system input event.
 
 | Parameter | Description |
 | -- | -- |
-| int64_t *timeInterval | [out] Time interval, in microseconds (μs). |
+| int64_t \*timeInterval | [out] Time interval, in microseconds (μs). |
 
 **Returns**:
 
@@ -4137,7 +4137,7 @@ Creates a hotkey object. You can call [OH_Input_DestroyHotkey](capi-oh-input-man
 
 | Type | Description |
 | -- | -- |
-| [Input_Hotkey *](capi-input-input-hotkey.md) | Pointer to the [Input_Hotkey](capi-input-input-hotkey.md) object if the operation is successful. Otherwise, a null pointer is returned, possibly because memory allocation fails. |
+| [Input_Hotkey \*](capi-input-input-hotkey.md) | Pointer to the [Input_Hotkey](capi-input-input-hotkey.md) object if the operation is successful. Otherwise, a null pointer is returned, possibly because memory allocation fails. |
 
 ### OH_Input_DestroyHotkey()
 
@@ -4159,7 +4159,7 @@ Destroys a hotkey object.
 
 | Parameter | Description |
 | -- | -- |
-| [Input_Hotkey](capi-input-input-hotkey.md) **hotkey | [in] Hotkey object. |
+| [Input_Hotkey](capi-input-input-hotkey.md) \*\*hotkey | [in] Hotkey object. |
 
 ### OH_Input_SetPreKeys()
 
@@ -4181,8 +4181,8 @@ Sets the modifier keys.
 
 | Parameter | Description |
 | -- | -- |
-| [Input_Hotkey](capi-input-input-hotkey.md) *hotkey | [in] Hotkey object. |
-| int32_t *preKeys | [in] List of modifier keys. |
+| [Input_Hotkey](capi-input-input-hotkey.md) \*hotkey | [in] Hotkey object. |
+| int32_t \*preKeys | [in] List of modifier keys. |
 | int32_t size | [in] Number of modifier keys. The value ranges from 1 to 4. |
 
 ### OH_Input_GetPreKeys()
@@ -4205,9 +4205,9 @@ Obtains the modifier key.
 
 | Parameter | Description |
 | -- | -- |
-| [const Input_Hotkey](capi-input-input-hotkey.md) *hotkey | [in] Hotkey object. |
-| int32_t **preKeys | [out] List of modifier keys. |
-| int32_t *preKeyCount | [out] Number of modifier keys. |
+| [const Input_Hotkey](capi-input-input-hotkey.md) \*hotkey | [in] Hotkey object. |
+| int32_t \*\*preKeys | [out] List of modifier keys. |
+| int32_t \*preKeyCount | [out] Number of modifier keys. |
 
 **Returns**:
 
@@ -4235,7 +4235,7 @@ Sets the modified key.
 
 | Parameter | Description |
 | -- | -- |
-| [Input_Hotkey](capi-input-input-hotkey.md) *hotkey | [in] Hotkey object. |
+| [Input_Hotkey](capi-input-input-hotkey.md) \*hotkey | [in] Hotkey object. |
 | int32_t finalKey | [in] Modifier key value. Only one modifier key value is allowed. |
 
 ### OH_Input_GetFinalKey()
@@ -4258,8 +4258,8 @@ Obtains the modified key.
 
 | Parameter | Description |
 | -- | -- |
-| [const Input_Hotkey](capi-input-input-hotkey.md) *hotkey | [in] Hotkey object. |
-| int32_t *finalKeyCode | [out] Modified key. |
+| [const Input_Hotkey](capi-input-input-hotkey.md) \*hotkey | [in] Hotkey object. |
+| int32_t \*finalKeyCode | [out] Modified key. |
 
 **Returns**:
 
@@ -4295,7 +4295,7 @@ Creates an [Input_Hotkey](capi-input-input-hotkey.md) array. You can call [OH_In
 
 | Type | Description |
 | -- | -- |
-| [Input_Hotkey **](capi-input-input-hotkey.md) | <ul> <li>Pointer to the array of [Input_Hotkey](capi-input-input-hotkey.md) instances if the operation is successful.</li> <li>If the operation fails, a null pointer is returned, possibly due to memory allocation failure.</li> </ul> |
+| [Input_Hotkey \*\*](capi-input-input-hotkey.md) | <ul> <li>Pointer to the array of [Input_Hotkey](capi-input-input-hotkey.md) instances if the operation is successful.</li> <li>If the operation fails, a null pointer is returned, possibly due to memory allocation failure.</li> </ul> |
 
 ### OH_Input_DestroyAllSystemHotkeys()
 
@@ -4317,7 +4317,7 @@ Destroys an [Input_Hotkey](capi-input-input-hotkey.md) array and reclaims the me
 
 | Parameter | Description |
 | -- | -- |
-| [Input_Hotkey](capi-input-input-hotkey.md) **hotkeys | [in] Double pointer to the [Input_Hotkey](capi-input-input-hotkey.md) array. |
+| [Input_Hotkey](capi-input-input-hotkey.md) \*\*hotkeys | [in] Double pointer to the [Input_Hotkey](capi-input-input-hotkey.md) array. |
 | int32_t count | [in] Number of [Input_Hotkey](capi-input-input-hotkey.md) instances. |
 
 ### OH_Input_GetAllSystemHotkeys()
@@ -4340,8 +4340,8 @@ Obtains all configured hotkeys.
 
 | Parameter | Description |
 | -- | -- |
-| [Input_Hotkey](capi-input-input-hotkey.md) **hotkey | [out] [Input_Hotkey](capi-input-input-hotkey.md) array. When calling this API for the first time, you can pass **NULL** to obtain the array length. |
-| int32_t *count | [out] Number of supported hotkeys. |
+| [Input_Hotkey](capi-input-input-hotkey.md) \*\*hotkey | [out] [Input_Hotkey](capi-input-input-hotkey.md) array. When calling this API for the first time, you can pass **NULL** to obtain the array length. |
+| int32_t \*count | [out] Number of supported hotkeys. |
 
 **Returns**:
 
@@ -4369,7 +4369,7 @@ Specifies whether to report repeated key events.
 
 | Parameter | Description |
 | -- | -- |
-| [Input_Hotkey](capi-input-input-hotkey.md)* hotkey | [in] Hotkey object. |
+| [Input_Hotkey](capi-input-input-hotkey.md)\* hotkey | [in] Hotkey object. |
 | bool isRepeat | [in] Whether to report repeated key events. The value **true** means to report repeated key events, and the value **false** means the opposite. |
 
 ### OH_Input_GetRepeat()
@@ -4392,8 +4392,8 @@ Checks whether to report repeated key events.
 
 | Parameter | Description |
 | -- | -- |
-| [const Input_Hotkey](capi-input-input-hotkey.md)* hotkey | [in] Hotkey object. |
-| bool *isRepeat | [out] Whether the reported key event is repeated. The value **true** indicates that the key event is repeated, and the value **false** indicates that the key event is not repeated. |
+| [const Input_Hotkey](capi-input-input-hotkey.md)\* hotkey | [in] Hotkey object. |
+| bool \*isRepeat | [out] Whether the reported key event is repeated. The value **true** indicates that the key event is repeated, and the value **false** indicates that the key event is not repeated. |
 
 **Returns**:
 
@@ -4409,7 +4409,9 @@ Input_Result OH_Input_AddHotkeyMonitor(const Input_Hotkey* hotkey, Input_HotkeyC
 
 **Description**
 
-Subscribes to hotkey events. <br> > **NOTE**
+Subscribes to hotkey events.
+
+> **NOTE**
 >
 > When subscribing to hotkey events, pay attention to the following restrictions on **preKeys** and **finalKey**:
 > 1. **preKeys**: Modifier key set (including Ctrl, Shift, and Alt) containing 1-4 keys. There is no requirement on the key order. For example, in **Ctrl+Shift+Esc**, **Ctrl** and **Shift** are modifier keys.
@@ -4425,7 +4427,7 @@ Subscribes to hotkey events. <br> > **NOTE**
 
 | Parameter | Description |
 | -- | -- |
-| [const Input_Hotkey](capi-input-input-hotkey.md)* hotkey | [in] Hotkey object. |
+| [const Input_Hotkey](capi-input-input-hotkey.md)\* hotkey | [in] Hotkey object. |
 | [Input_HotkeyCallback](capi-oh-input-manager-h.md#input_hotkeycallback) callback | [in] Defines the callback used to return hotkey events. |
 
 **Returns**:
@@ -4454,7 +4456,7 @@ Unsubscribes from hotkey events.
 
 | Parameter | Description |
 | -- | -- |
-| [const Input_Hotkey](capi-input-input-hotkey.md)* hotkey | [in] Hotkey object. |
+| [const Input_Hotkey](capi-input-input-hotkey.md)\* hotkey | [in] Hotkey object. |
 | [Input_HotkeyCallback](capi-oh-input-manager-h.md#input_hotkeycallback) callback | [in] Defines the callback used to return hotkey events. |
 
 **Returns**:
@@ -4483,9 +4485,9 @@ Obtains the IDs of all input devices.
 
 | Parameter | Description |
 | -- | -- |
-| int32_t *deviceIds | [out] List of input device IDs. |
+| int32_t \*deviceIds | [out] List of input device IDs. |
 | int32_t inSize | [in] Size of the input device ID list. |
-| int32_t *outSize | [out] Length of the output device ID list. The value must be less than or equal to the value of **inSize**. |
+| int32_t \*outSize | [out] Length of the output device ID list. The value must be less than or equal to the value of **inSize**. |
 
 **Returns**:
 
@@ -4514,7 +4516,7 @@ Obtains information about the input device.
 | Parameter | Description |
 | -- | -- |
 | int32_t deviceId | [in] Unique identifier of the input device. The device ID may change when the same physical device is repeatedly plugged in and out or restarted. You can query the device IDs supported by the system through the [OH_Input_GetDeviceIds](capi-oh-input-manager-h.md#oh_input_getdeviceids) API. |
-| [Input_DeviceInfo](capi-input-input-deviceinfo.md) **deviceInfo | [out] Pointer to the [Input_DeviceInfo](capi-input-input-deviceinfo.md) object. |
+| [Input_DeviceInfo](capi-input-input-deviceinfo.md) \*\*deviceInfo | [out] Pointer to the [Input_DeviceInfo](capi-input-input-deviceinfo.md) object. |
 
 **Returns**:
 
@@ -4542,7 +4544,7 @@ Creates a **deviceInfo** object. You can call [OH_Input_DestroyDeviceInfo](capi-
 
 | Type | Description |
 | -- | -- |
-| [Input_DeviceInfo*](capi-input-input-deviceinfo.md) | Pointer to the [Input_DeviceInfo](capi-input-input-deviceinfo.md) object if the operation is successful; a null pointer otherwise ( possibly because of a memory allocation failure). |
+| [Input_DeviceInfo\*](capi-input-input-deviceinfo.md) | Pointer to the [Input_DeviceInfo](capi-input-input-deviceinfo.md) object if the operation is successful; a null pointer otherwise ( possibly because of a memory allocation failure). |
 
 ### OH_Input_DestroyDeviceInfo()
 
@@ -4564,7 +4566,7 @@ Destroys a **deviceInfo** object.
 
 | Parameter | Description |
 | -- | -- |
-| [Input_DeviceInfo](capi-input-input-deviceinfo.md) **deviceInfo | [in] **deviceInfo** object. |
+| [Input_DeviceInfo](capi-input-input-deviceinfo.md) \*\*deviceInfo | [in] **deviceInfo** object. |
 
 ### OH_Input_GetKeyboardType()
 
@@ -4587,7 +4589,7 @@ Obtains the keyboard type of the input device.
 | Parameter | Description |
 | -- | -- |
 | int32_t deviceId | [in] Unique ID of the input device. If a physical device is repeatedly reinstalled or restarted, its ID may change. |
-| int32_t *keyboardType | [out] Pointer to the keyboard type of the input device. |
+| int32_t \*keyboardType | [out] Pointer to the keyboard type of the input device. |
 
 **Returns**:
 
@@ -4615,8 +4617,8 @@ Obtains the ID of an input device.
 
 | Parameter | Description |
 | -- | -- |
-| [Input_DeviceInfo](capi-input-input-deviceinfo.md) *deviceInfo | [in] Input device information. For details, see [Input_DeviceInfo](capi-input-input-deviceinfo.md). |
-| int32_t *id | [out] Pointer to the input device ID. |
+| [Input_DeviceInfo](capi-input-input-deviceinfo.md) \*deviceInfo | [in] Input device information. For details, see [Input_DeviceInfo](capi-input-input-deviceinfo.md). |
+| int32_t \*id | [out] Pointer to the input device ID. |
 
 **Returns**:
 
@@ -4644,8 +4646,8 @@ Obtains the name of an input device.
 
 | Parameter | Description |
 | -- | -- |
-| [Input_DeviceInfo](capi-input-input-deviceinfo.md) *deviceInfo | [in] Input device information. For details, see [Input_DeviceInfo](capi-input-input-deviceinfo.md). |
-| char **name | [out] Pointer to the input device name. |
+| [Input_DeviceInfo](capi-input-input-deviceinfo.md) \*deviceInfo | [in] Input device information. For details, see [Input_DeviceInfo](capi-input-input-deviceinfo.md). |
+| char \*\*name | [out] Pointer to the input device name. |
 
 **Returns**:
 
@@ -4673,8 +4675,8 @@ Obtains the capabilities of an input device, for example, a touchscreen, touchpa
 
 | Parameter | Description |
 | -- | -- |
-| [Input_DeviceInfo](capi-input-input-deviceinfo.md) *deviceInfo | [in] Input device information. For details, see [Input_DeviceInfo](capi-input-input-deviceinfo.md). |
-| int32_t *capabilities | [out] Pointer to the capability information of the input device. |
+| [Input_DeviceInfo](capi-input-input-deviceinfo.md) \*deviceInfo | [in] Input device information. For details, see [Input_DeviceInfo](capi-input-input-deviceinfo.md). |
+| int32_t \*capabilities | [out] Pointer to the capability information of the input device. |
 
 **Returns**:
 
@@ -4702,8 +4704,8 @@ Obtains the version information of an input device.
 
 | Parameter | Description |
 | -- | -- |
-| [Input_DeviceInfo](capi-input-input-deviceinfo.md) *deviceInfo | [in] Input device information. For details, see [Input_DeviceInfo](capi-input-input-deviceinfo.md). |
-| int32_t *version | [out] Pointer to the version information of the input device. |
+| [Input_DeviceInfo](capi-input-input-deviceinfo.md) \*deviceInfo | [in] Input device information. For details, see [Input_DeviceInfo](capi-input-input-deviceinfo.md). |
+| int32_t \*version | [out] Pointer to the version information of the input device. |
 
 **Returns**:
 
@@ -4731,8 +4733,8 @@ Obtains the product information of an input device.
 
 | Parameter | Description |
 | -- | -- |
-| [Input_DeviceInfo](capi-input-input-deviceinfo.md) *deviceInfo | [in] Input device information. For details, see [Input_DeviceInfo](capi-input-input-deviceinfo.md). |
-| int32_t *product | [out] Pointer to the product information of the input device. |
+| [Input_DeviceInfo](capi-input-input-deviceinfo.md) \*deviceInfo | [in] Input device information. For details, see [Input_DeviceInfo](capi-input-input-deviceinfo.md). |
+| int32_t \*product | [out] Pointer to the product information of the input device. |
 
 **Returns**:
 
@@ -4760,8 +4762,8 @@ Obtains the vendor information of an input device.
 
 | Parameter | Description |
 | -- | -- |
-| [Input_DeviceInfo](capi-input-input-deviceinfo.md) *deviceInfo | [in] Input device information. For details, see [Input_DeviceInfo](capi-input-input-deviceinfo.md). |
-| int32_t *vendor | [out] Pointer to the vendor information of the input device. |
+| [Input_DeviceInfo](capi-input-input-deviceinfo.md) \*deviceInfo | [in] Input device information. For details, see [Input_DeviceInfo](capi-input-input-deviceinfo.md). |
+| int32_t \*vendor | [out] Pointer to the vendor information of the input device. |
 
 **Returns**:
 
@@ -4789,8 +4791,8 @@ Obtains the physical address of an input device.
 
 | Parameter | Description |
 | -- | -- |
-| [Input_DeviceInfo](capi-input-input-deviceinfo.md) *deviceInfo | [in] Input device information. For details, see [Input_DeviceInfo](capi-input-input-deviceinfo.md). |
-| char **address | [out] Pointer to the physical address of the input device. |
+| [Input_DeviceInfo](capi-input-input-deviceinfo.md) \*deviceInfo | [in] Input device information. For details, see [Input_DeviceInfo](capi-input-input-deviceinfo.md). |
+| char \*\*address | [out] Pointer to the physical address of the input device. |
 
 **Returns**:
 
@@ -4818,7 +4820,7 @@ Registers a listener for device hot swap events.
 
 | Parameter | Description |
 | -- | -- |
-| [Input_DeviceListener](capi-input-input-devicelistener.md)* listener | [in] Pointer to the [Input_DeviceListener](capi-input-input-devicelistener.md) object. |
+| [Input_DeviceListener](capi-input-input-devicelistener.md)\* listener | [in] Pointer to the [Input_DeviceListener](capi-input-input-devicelistener.md) object. |
 
 **Returns**:
 
@@ -4846,7 +4848,7 @@ Unregisters the listener for device hot swap events.
 
 | Parameter | Description |
 | -- | -- |
-| [Input_DeviceListener](capi-input-input-devicelistener.md)* listener | [in] Pointer to the [Input_DeviceListener](capi-input-input-devicelistener.md) listener. |
+| [Input_DeviceListener](capi-input-input-devicelistener.md)\* listener | [in] Pointer to the [Input_DeviceListener](capi-input-input-devicelistener.md) listener. |
 
 **Returns**:
 
@@ -4897,7 +4899,7 @@ Obtains the function key status.
 | Parameter | Description |
 | -- | -- |
 | int32_t keyCode | [in] Function key. Currently, only the **CapsLock** key is supported. The key value is **1**. |
-| int32_t *state | [out] Function key status. The value **0** indicates that the function key is disabled, and the value **1** indicates that the function key is enabled. |
+| int32_t \*state | [out] Function key status. The value **0** indicates that the function key is disabled, and the value **1** indicates that the function key is enabled. |
 
 **Returns**:
 
@@ -4925,7 +4927,7 @@ Queries the maximum number of touch points supported by the device.
 
 | Parameter | Description |
 | -- | -- |
-| int32_t *count | [out] Maximum number of touch points supported by the device. The value ranges from 0 to 10, and -1 indicates unknown. |
+| int32_t \*count | [out] Maximum number of touch points supported by the device. The value ranges from 0 to 10, and -1 indicates unknown. |
 
 **Returns**:
 
@@ -4953,9 +4955,9 @@ Obtains the coordinates of the mouse pointer on the current screen. <br>Since AP
 
 | Parameter | Description |
 | -- | -- |
-| int32_t *displayId | [out] Screen ID of the current screen. |
-| double *displayX | [out] X coordinate of the mouse on the current screen, in px. |
-| double *displayY | [out] Y coordinate of the mouse on the current screen, in px. |
+| int32_t \*displayId | [out] Screen ID of the current screen. |
+| double \*displayX | [out] X coordinate of the mouse on the current screen, in px. |
+| double \*displayY | [out] Y coordinate of the mouse on the current screen, in px. |
 
 **Returns**:
 
@@ -4983,7 +4985,7 @@ Creates a mouse pointer information object. You can call [OH_Input_CursorInfo_De
 
 | Type | Description |
 | -- | -- |
-| [struct Input_CursorInfo*](capi-input-input-cursorinfo.md) | An [Input_CursorInfo](capi-input-input-cursorinfo.md) object if the operation is successful; a null pointer otherwise (possibly because of a memory allocation failure). |
+| [struct Input_CursorInfo\*](capi-input-input-cursorinfo.md) | An [Input_CursorInfo](capi-input-input-cursorinfo.md) object if the operation is successful; a null pointer otherwise (possibly because of a memory allocation failure). |
 
 ### OH_Input_CursorInfo_Destroy()
 
@@ -5005,7 +5007,7 @@ Destroys the mouse pointer information object.
 
 | Parameter | Description |
 | -- | -- |
-| [Input_CursorInfo](capi-input-input-cursorinfo.md)** cursorInfo | [in] Mouse pointer information object. |
+| [Input_CursorInfo](capi-input-input-cursorinfo.md)\*\* cursorInfo | [in] Mouse pointer information object. |
 
 ### OH_Input_CursorInfo_IsVisible()
 
@@ -5027,8 +5029,8 @@ Obtains the pointer visible status of the specified mouse pointer information ob
 
 | Parameter | Description |
 | -- | -- |
-| [Input_CursorInfo](capi-input-input-cursorinfo.md)* cursorInfo | [in] Mouse pointer information object. You can call [OH_Input_GetMouseEventCursorInfo](capi-oh-input-manager-h.md#oh_input_getmouseeventcursorinfo) to query the mouse pointer information of a specified mouse event, or call [OH_Input_GetCursorInfo](capi-oh-input-manager-h.md#oh_input_getcursorinfo) to query the current mouse pointer information. |
-| bool* visible | [in] Visible status of the mouse pointer. The value **true** indicates that the mouse pointer is visible, and the value **false** indicates the opposite. |
+| [Input_CursorInfo](capi-input-input-cursorinfo.md)\* cursorInfo | [in] Mouse pointer information object. You can call [OH_Input_GetMouseEventCursorInfo](capi-oh-input-manager-h.md#oh_input_getmouseeventcursorinfo) to query the mouse pointer information of a specified mouse event, or call [OH_Input_GetCursorInfo](capi-oh-input-manager-h.md#oh_input_getcursorinfo) to query the current mouse pointer information. |
+| bool\* visible | [in] Visible status of the mouse pointer. The value **true** indicates that the mouse pointer is visible, and the value **false** indicates the opposite. |
 
 **Returns**:
 
@@ -5056,8 +5058,8 @@ Obtains the pointer style of the specified mouse pointer information object.
 
 | Parameter | Description |
 | -- | -- |
-| [Input_CursorInfo](capi-input-input-cursorinfo.md)* cursorInfo | [in] Mouse pointer information object. You can call [OH_Input_GetMouseEventCursorInfo](capi-oh-input-manager-h.md#oh_input_getmouseeventcursorinfo) to query the mouse pointer information of a specified mouse event, or call [OH_Input_GetCursorInfo](capi-oh-input-manager-h.md#oh_input_getcursorinfo) to query the current mouse pointer information. |
-| [Input_PointerStyle](capi-oh-pointer-style-h.md#input_pointerstyle)* style | [in] Cursor style enum of the mouse cursor information. For details, see [Input_PointerStyle](capi-oh-pointer-style-h.md#input_pointerstyle). |
+| [Input_CursorInfo](capi-input-input-cursorinfo.md)\* cursorInfo | [in] Mouse pointer information object. You can call [OH_Input_GetMouseEventCursorInfo](capi-oh-input-manager-h.md#oh_input_getmouseeventcursorinfo) to query the mouse pointer information of a specified mouse event, or call [OH_Input_GetCursorInfo](capi-oh-input-manager-h.md#oh_input_getcursorinfo) to query the current mouse pointer information. |
+| [Input_PointerStyle](capi-oh-pointer-style-h.md#input_pointerstyle)\* style | [in] Cursor style enum of the mouse cursor information. For details, see [Input_PointerStyle](capi-oh-pointer-style-h.md#input_pointerstyle). |
 
 **Returns**:
 
@@ -5085,8 +5087,8 @@ Obtains the cursor size level of the specified mouse pointer information object.
 
 | Parameter | Description |
 | -- | -- |
-| [Input_CursorInfo](capi-input-input-cursorinfo.md)* cursorInfo | [in] Mouse pointer information object. You can call [OH_Input_GetMouseEventCursorInfo](capi-oh-input-manager-h.md#oh_input_getmouseeventcursorinfo) to query the mouse pointer information of a specified mouse event, or call [OH_Input_GetCursorInfo](capi-oh-input-manager-h.md#oh_input_getcursorinfo) to query the current mouse pointer information. |
-| int32_t* sizeLevel | [in] Cursor size level of the mouse cursor information. The value ranges from 1 to 7, and a larger value indicates a larger cursor. For an app custom cursor [DEVELOPER_DEFINED_ICON](capi-oh-pointer-style-h.md#input_pointerstyle), the actual bitmap size prevails. |
+| [Input_CursorInfo](capi-input-input-cursorinfo.md)\* cursorInfo | [in] Mouse pointer information object. You can call [OH_Input_GetMouseEventCursorInfo](capi-oh-input-manager-h.md#oh_input_getmouseeventcursorinfo) to query the mouse pointer information of a specified mouse event, or call [OH_Input_GetCursorInfo](capi-oh-input-manager-h.md#oh_input_getcursorinfo) to query the current mouse pointer information. |
+| int32_t\* sizeLevel | [in] Cursor size level of the mouse cursor information. The value ranges from 1 to 7, and a larger value indicates a larger cursor. For an app custom cursor [DEVELOPER_DEFINED_ICON](capi-oh-pointer-style-h.md#input_pointerstyle), the actual bitmap size prevails. |
 
 **Returns**:
 
@@ -5114,8 +5116,8 @@ Obtains the cursor color corresponding to a specified mouse cursor info object, 
 
 | Parameter | Description |
 | -- | -- |
-| [Input_CursorInfo](capi-input-input-cursorinfo.md)* cursorInfo | [in] Mouse pointer information object. You can call [OH_Input_GetMouseEventCursorInfo](capi-oh-input-manager-h.md#oh_input_getmouseeventcursorinfo) to query the mouse pointer information of a specified mouse event, or call [OH_Input_GetCursorInfo](capi-oh-input-manager-h.md#oh_input_getcursorinfo) to query the current mouse pointer information. |
-| uint32_t* color | [in] Cursor color of the mouse cursor info, represented by a 32-bit ARGB integer. For application-defined custom cursors [DEVELOPER_DEFINED_ICON](capi-oh-pointer-style-h.md#input_pointerstyle), the actual bitmap color shall prevail. |
+| [Input_CursorInfo](capi-input-input-cursorinfo.md)\* cursorInfo | [in] Mouse pointer information object. You can call [OH_Input_GetMouseEventCursorInfo](capi-oh-input-manager-h.md#oh_input_getmouseeventcursorinfo) to query the mouse pointer information of a specified mouse event, or call [OH_Input_GetCursorInfo](capi-oh-input-manager-h.md#oh_input_getcursorinfo) to query the current mouse pointer information. |
+| uint32_t\* color | [in] Cursor color of the mouse cursor info, represented by a 32-bit ARGB integer. For application-defined custom cursors [DEVELOPER_DEFINED_ICON](capi-oh-pointer-style-h.md#input_pointerstyle), the actual bitmap color shall prevail. |
 
 **Returns**:
 
@@ -5143,8 +5145,8 @@ Obtains the mouse cursor information of the mouse event, including the cursor vi
 
 | Parameter | Description |
 | -- | -- |
-| [const struct Input_MouseEvent](capi-input-input-mouseevent.md)* mouseEvent | [in] Pointer to the mouse event object. The mouse event object can be obtained from the callback function of the [OH_Input_AddMouseEventMonitor](capi-oh-input-manager-h.md#oh_input_addmouseeventmonitor) or [OH_Input_AddInputEventInterceptor](capi-oh-input-manager-h.md#oh_input_addinputeventinterceptor) API. |
-| [Input_CursorInfo](capi-input-input-cursorinfo.md)* cursorInfo | [out] Mouse pointer information object. You can call [OH_Input_CursorInfo_Create](capi-oh-input-manager-h.md#oh_input_cursorinfo_create) to create a mouse pointer information object. |
+| [const struct Input_MouseEvent](capi-input-input-mouseevent.md)\* mouseEvent | [in] Pointer to the mouse event object. The mouse event object can be obtained from the callback function of the [OH_Input_AddMouseEventMonitor](capi-oh-input-manager-h.md#oh_input_addmouseeventmonitor) or [OH_Input_AddInputEventInterceptor](capi-oh-input-manager-h.md#oh_input_addinputeventinterceptor) API. |
+| [Input_CursorInfo](capi-input-input-cursorinfo.md)\* cursorInfo | [out] Mouse pointer information object. You can call [OH_Input_CursorInfo_Create](capi-oh-input-manager-h.md#oh_input_cursorinfo_create) to create a mouse pointer information object. |
 
 **Returns**:
 
@@ -5172,8 +5174,8 @@ Obtains the mouse cursor information, including the cursor visible status, curso
 
 | Parameter | Description |
 | -- | -- |
-| [Input_CursorInfo](capi-input-input-cursorinfo.md)* cursorInfo | [out] Mouse pointer information object. You can call [OH_Input_CursorInfo_Create](capi-oh-input-manager-h.md#oh_input_cursorinfo_create) to create a mouse pointer information object. |
-| [OH_PixelmapNative](capi-input-oh-pixelmapnative.md)** pixelmap | [out] **PixelMap** object. If this parameter is not empty and the pointer is a custom one, the **PixelMap** object of the pointer is returned. Otherwise, the **PixelMap** object is not returned. Firstly, create an **OH_PixelmapInitializationOptions** object through [OH_PixelmapInitializationOptions_Create](../../apis-image-kit/c-apis/capi-pixelmap-native-h.md#oh_pixelmapinitializationoptions_create). Then, set the width to a value greater than **0** through [OH_PixelmapInitializationOptions_SetWidth](../../apis-image-kit/c-apis/capi-pixelmap-native-h.md#oh_pixelmapinitializationoptions_setwidth), set the height to a value greater than **0** through [OH_PixelmapInitializationOptions_SetHeight](../../apis-image-kit/c-apis/capi-pixelmap-native-h.md#oh_pixelmapinitializationoptions_setheight). Finally, create a **PixelMap** object by calling [OH_PixelmapNative_CreateEmptyPixelmap](../../apis-image-kit/c-apis/capi-pixelmap-native-h.md#oh_pixelmapnative_createemptypixelmap) with the **OH_PixelmapInitializationOptions** object passed in. <br>When the **PixelMap** object is no longer needed, you need to call [OH_PixelmapNative_Release](../../apis-image-kit/c-apis/capi-pixelmap-native-h.md#oh_pixelmapnative_release) to release the object and then call [OH_PixelmapNative_Destroy](../../apis-image-kit/c-apis/capi-pixelmap-native-h.md#oh_pixelmapnative_destroy) to destroy it. |
+| [Input_CursorInfo](capi-input-input-cursorinfo.md)\* cursorInfo | [out] Mouse pointer information object. You can call [OH_Input_CursorInfo_Create](capi-oh-input-manager-h.md#oh_input_cursorinfo_create) to create a mouse pointer information object. |
+| [OH_PixelmapNative](capi-input-oh-pixelmapnative.md)\*\* pixelmap | [out] **PixelMap** object. If this parameter is not empty and the pointer is a custom one, the **PixelMap** object of the pointer is returned. Otherwise, the **PixelMap** object is not returned. Firstly, create an **OH_PixelmapInitializationOptions** object through [OH_PixelmapInitializationOptions_Create](../../apis-image-kit/c-apis/capi-pixelmap-native-h.md#oh_pixelmapinitializationoptions_create). Then, set the width to a value greater than **0** through [OH_PixelmapInitializationOptions_SetWidth](../../apis-image-kit/c-apis/capi-pixelmap-native-h.md#oh_pixelmapinitializationoptions_setwidth), set the height to a value greater than **0** through [OH_PixelmapInitializationOptions_SetHeight](../../apis-image-kit/c-apis/capi-pixelmap-native-h.md#oh_pixelmapinitializationoptions_setheight). Finally, create a **PixelMap** object by calling [OH_PixelmapNative_CreateEmptyPixelmap](../../apis-image-kit/c-apis/capi-pixelmap-native-h.md#oh_pixelmapnative_createemptypixelmap) with the **OH_PixelmapInitializationOptions** object passed in. <br>When the **PixelMap** object is no longer needed, you need to call [OH_PixelmapNative_Release](../../apis-image-kit/c-apis/capi-pixelmap-native-h.md#oh_pixelmapnative_release) to release the object and then call [OH_PixelmapNative_Destroy](../../apis-image-kit/c-apis/capi-pixelmap-native-h.md#oh_pixelmapnative_destroy) to destroy it. |
 
 **Returns**:
 
@@ -5230,7 +5232,7 @@ Obtains the mouse cursor style of a specified window. This API only supports get
 | Parameter | Description |
 | -- | -- |
 | int32_t windowId | [in] Window ID. The value is an integer greater than or equal to **-1**. The value **-1** indicates the global window. <br>Only the ID of the current window or global window can be specified. If any other ID is specified, the default pointer style of the global window is returned. |
-| int32_t *pointerStyle | [out] Mouse cursor style, which is an enum value of [Input_PointerStyle](capi-oh-pointer-style-h.md#input_pointerstyle). |
+| int32_t \*pointerStyle | [out] Mouse cursor style, which is an enum value of [Input_PointerStyle](capi-oh-pointer-style-h.md#input_pointerstyle). |
 
 **Returns**:
 
@@ -5289,7 +5291,7 @@ Creates a custom mouse pointer resource object. You can call [OH_Input_CustomCur
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PixelmapNative](capi-input-oh-pixelmapnative.md)* pixelMap | [in] Pixel map of the custom mouse pointer object. For details, see [OH_PixelmapNative](../../apis-image-kit/c-apis/capi-image-nativemodule-oh-pixelmapnative.md). The minimum value is the minimum size of the resource image. The maximum value is 256 x 256 px. |
+| [OH_PixelmapNative](capi-input-oh-pixelmapnative.md)\* pixelMap | [in] Pixel map of the custom mouse pointer object. For details, see [OH_PixelmapNative](../../apis-image-kit/c-apis/capi-image-nativemodule-oh-pixelmapnative.md). The minimum value is the minimum size of the resource image. The maximum value is 256 x 256 px. |
 | int32_t anchorX | [in] Horizontal coordinate of the custom mouse cursor focus. This coordinate is limited by the size of the custom mouse cursor. The minimum value is 0, and the maximum value is the maximum width of the resource image, in px. |
 | int32_t anchorY | [in] Vertical coordinate of the custom mouse cursor focus. This coordinate is limited by the size of the custom mouse cursor. The minimum value is 0, and the maximum value is the maximum height of the resource image, in px. |
 
@@ -5297,7 +5299,7 @@ Creates a custom mouse pointer resource object. You can call [OH_Input_CustomCur
 
 | Type | Description |
 | -- | -- |
-| [Input_CustomCursor*](capi-input-input-customcursor.md) | <ul> <li>[Input_CustomCursor](capi-input-input-customcursor.md) object. The pointer to the custom mouse pointer object is returned if the operation is successful,</li> <li>and a null pointer is returned if an exception occurs.</li> </ul> |
+| [Input_CustomCursor\*](capi-input-input-customcursor.md) | <ul> <li>[Input_CustomCursor](capi-input-input-customcursor.md) object. The pointer to the custom mouse pointer object is returned if the operation is successful,</li> <li>and a null pointer is returned if an exception occurs.</li> </ul> |
 
 ### OH_Input_CustomCursor_Destroy()
 
@@ -5319,7 +5321,7 @@ Destroys a custom mouse pointer resource object.
 
 | Parameter | Description |
 | -- | -- |
-| [Input_CustomCursor](capi-input-input-customcursor.md)** customCursor | [in] Custom mouse pointer object. For details, see [Input_CustomCursor](capi-input-input-customcursor.md). |
+| [Input_CustomCursor](capi-input-input-customcursor.md)\*\* customCursor | [in] Custom mouse pointer object. For details, see [Input_CustomCursor](capi-input-input-customcursor.md). |
 
 ### OH_Input_CustomCursor_GetPixelMap()
 
@@ -5341,8 +5343,8 @@ Obtains the pixel map of a custom mouse pointer object.
 
 | Parameter | Description |
 | -- | -- |
-| [Input_CustomCursor](capi-input-input-customcursor.md)* customCursor | [in] Custom mouse pointer object. For details, see [Input_CustomCursor](capi-input-input-customcursor.md). |
-| [OH_PixelmapNative](capi-input-oh-pixelmapnative.md)** pixelMap | [in] Pixel map of the custom mouse pointer object. For details, see [OH_PixelmapNative](../../apis-image-kit/c-apis/capi-image-nativemodule-oh-pixelmapnative.md). |
+| [Input_CustomCursor](capi-input-input-customcursor.md)\* customCursor | [in] Custom mouse pointer object. For details, see [Input_CustomCursor](capi-input-input-customcursor.md). |
+| [OH_PixelmapNative](capi-input-oh-pixelmapnative.md)\*\* pixelMap | [in] Pixel map of the custom mouse pointer object. For details, see [OH_PixelmapNative](../../apis-image-kit/c-apis/capi-image-nativemodule-oh-pixelmapnative.md). |
 
 **Returns**:
 
@@ -5370,9 +5372,9 @@ Obtains the focus coordinates of a custom mouse pointer object.
 
 | Parameter | Description |
 | -- | -- |
-| [Input_CustomCursor](capi-input-input-customcursor.md)* customCursor | [in] Custom mouse pointer object. For details, see [Input_CustomCursor](capi-input-input-customcursor.md). |
-| int32_t* anchorX | [in] Horizontal coordinate of the focus point of the custom mouse cursor resource, in px. |
-| int32_t* anchorY | [in] Vertical coordinate of the focus point of the custom mouse cursor resource, in px. |
+| [Input_CustomCursor](capi-input-input-customcursor.md)\* customCursor | [in] Custom mouse pointer object. For details, see [Input_CustomCursor](capi-input-input-customcursor.md). |
+| int32_t\* anchorX | [in] Horizontal coordinate of the focus point of the custom mouse cursor resource, in px. |
+| int32_t\* anchorY | [in] Vertical coordinate of the focus point of the custom mouse cursor resource, in px. |
 
 **Returns**:
 
@@ -5408,7 +5410,7 @@ Creates a custom mouse pointer configuration object. You can call [OH_Input_Curs
 
 | Type | Description |
 | -- | -- |
-| [Input_CursorConfig*](capi-input-input-cursorconfig.md) | Custom mouse pointer configuration object. For details, see [Input_CursorConfig](capi-input-input-cursorconfig.md). |
+| [Input_CursorConfig\*](capi-input-input-cursorconfig.md) | Custom mouse pointer configuration object. For details, see [Input_CursorConfig](capi-input-input-cursorconfig.md). |
 
 ### OH_Input_CursorConfig_Destroy()
 
@@ -5430,7 +5432,7 @@ Destroys a custom mouse pointer configuration object.
 
 | Parameter | Description |
 | -- | -- |
-| [Input_CursorConfig](capi-input-input-cursorconfig.md)** cursorConfig | [in] Custom mouse pointer configuration object. For details, see [Input_CursorConfig](capi-input-input-cursorconfig.md). |
+| [Input_CursorConfig](capi-input-input-cursorconfig.md)\*\* cursorConfig | [in] Custom mouse pointer configuration object. For details, see [Input_CursorConfig](capi-input-input-cursorconfig.md). |
 
 ### OH_Input_CursorConfig_IsFollowSystem()
 
@@ -5452,8 +5454,8 @@ Queries whether the custom mouse pointer configuration follows the system settin
 
 | Parameter | Description |
 | -- | -- |
-| [Input_CursorConfig](capi-input-input-cursorconfig.md) *cursorConfig | [in] Custom mouse pointer configuration object. For details, see [Input_CursorConfig](capi-input-input-cursorconfig.md). |
-| bool *followSystem | [in] Whether to adjust the pointer size based on the system setting. The value **true** means to adjust the pointer size based on the system setting, and the value **false** means to use the size of custom mouse pointer. |
+| [Input_CursorConfig](capi-input-input-cursorconfig.md) \*cursorConfig | [in] Custom mouse pointer configuration object. For details, see [Input_CursorConfig](capi-input-input-cursorconfig.md). |
+| bool \*followSystem | [in] Whether to adjust the pointer size based on the system setting. The value **true** means to adjust the pointer size based on the system setting, and the value **false** means to use the size of custom mouse pointer. |
 
 **Returns**:
 
@@ -5482,8 +5484,8 @@ Sets the custom mouse pointer style. <br>The cursor may revert to the system sty
 | Parameter | Description |
 | -- | -- |
 | int32_t windowId | [in] Window ID. The value must be an integer greater than or equal to **0**. Only the pointer style of the current window can be specified. |
-| [Input_CustomCursor](capi-input-input-customcursor.md)* customCursor | [in] Custom mouse pointer object. For details, see [Input_CustomCursor](capi-input-input-customcursor.md). |
-| [Input_CursorConfig](capi-input-input-cursorconfig.md)* cursorConfig | [in] Custom mouse pointer configuration object. For details, see [Input_CursorConfig](capi-input-input-cursorconfig.md). |
+| [Input_CustomCursor](capi-input-input-customcursor.md)\* customCursor | [in] Custom mouse pointer object. For details, see [Input_CustomCursor](capi-input-input-customcursor.md). |
+| [Input_CursorConfig](capi-input-input-cursorconfig.md)\* cursorConfig | [in] Custom mouse pointer configuration object. For details, see [Input_CursorConfig](capi-input-input-cursorconfig.md). |
 
 **Returns**:
 
@@ -5542,14 +5544,14 @@ Defines the function that the handler invokes when receiving an input event.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Input_EventHandler](capi-input-oh-input-eventhandler.md) *handler | [in] The handler object that receives the event. |
-| [const OH_Input_Event](capi-input-oh-input-event.md) *event | [in] The incoming event. Always non-NULL. |
+| [OH_Input_EventHandler](capi-input-oh-input-eventhandler.md) \*handler | [in] The handler object that receives the event. |
+| [const OH_Input_Event](capi-input-oh-input-event.md) \*event | [in] The incoming event. Always non-NULL. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [const OH_Input_Event *](capi-input-oh-input-event.md) | If this event is returned, it is passed to subsequent processing. If NULL is returned, it is intercepted. |
+| [const OH_Input_Event \*](capi-input-oh-input-event.md) | If this event is returned, it is passed to subsequent processing. If NULL is returned, it is intercepted. |
 
 ### OH_Input_EventHandler_OnDisabledFunc()
 
@@ -5571,7 +5573,7 @@ Defines the function invoked when the handler is disabled. When this function is
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Input_EventHandler](capi-input-oh-input-eventhandler.md)* handler | [in] The handler object that was disabled. |
+| [OH_Input_EventHandler](capi-input-oh-input-eventhandler.md)\* handler | [in] The handler object that was disabled. |
 
 ### OH_Input_EventHandler_Create()
 
@@ -5600,7 +5602,7 @@ Creates an input event handler.
 | OH_Input_EventTypeMask mask | [in] Bit mask that specifies the set of input event types to be observed. See OH_Input_EventTypeMask. |
 | [OH_Input_EventHandler_OnEventFunc](capi-oh-input-manager-h.md#oh_input_eventhandler_oneventfunc) onEventFunc | [in] Function invoked when an observed event is received. See [OH_Input_EventHandler_OnEventFunc](capi-oh-input-manager-h.md#oh_input_eventhandler_oneventfunc). |
 | [OH_Input_EventHandler_OnDisabledFunc](capi-oh-input-manager-h.md#oh_input_eventhandler_ondisabledfunc) onDisabledFunc | [in] Function invoked when the handler is disabled due to timeout. See [OH_Input_EventHandler_OnDisabledFunc](capi-oh-input-manager-h.md#oh_input_eventhandler_ondisabledfunc). |
-| [OH_Input_EventHandler](capi-input-oh-input-eventhandler.md)** handler | [out] Pointer to the [OH_Input_EventHandler](capi-input-oh-input-eventhandler.md) object. If the operation is successful, the handler points to the newly created handler. |
+| [OH_Input_EventHandler](capi-input-oh-input-eventhandler.md)\*\* handler | [out] Pointer to the [OH_Input_EventHandler](capi-input-oh-input-eventhandler.md) object. If the operation is successful, the handler points to the newly created handler. |
 
 **Returns**:
 
@@ -5628,7 +5630,7 @@ Destroys an input event handler and releases resources.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Input_EventHandler](capi-input-oh-input-eventhandler.md)* handler | [in] [OH_Input_EventHandler](capi-input-oh-input-eventhandler.md) object to be destroyed. No action is performed when NULL is passed in. |
+| [OH_Input_EventHandler](capi-input-oh-input-eventhandler.md)\* handler | [in] [OH_Input_EventHandler](capi-input-oh-input-eventhandler.md) object to be destroyed. No action is performed when NULL is passed in. |
 
 ### OH_Input_EventHandler_Enable()
 
@@ -5652,7 +5654,7 @@ Enables or disables the input event handler. Only one handler can be enabled for
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Input_EventHandler](capi-input-oh-input-eventhandler.md)* handler | [in] The [OH_Input_EventHandler](capi-input-oh-input-eventhandler.md) object. |
+| [OH_Input_EventHandler](capi-input-oh-input-eventhandler.md)\* handler | [in] The [OH_Input_EventHandler](capi-input-oh-input-eventhandler.md) object. |
 | bool enable | [in] Whether to enable the handler. The value true means to enable the handler, and false means to disable it. |
 
 **Returns**:
@@ -5681,8 +5683,8 @@ Queries whether an input event handler is enabled.
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_Input_EventHandler](capi-input-oh-input-eventhandler.md)* handler | [in] The [OH_Input_EventHandler](capi-input-oh-input-eventhandler.md) object. |
-| bool* enabled | [out] Pointer to the enabled state. true indicates that the handler is enabled, and false indicates that the handler is disabled. |
+| [const OH_Input_EventHandler](capi-input-oh-input-eventhandler.md)\* handler | [in] The [OH_Input_EventHandler](capi-input-oh-input-eventhandler.md) object. |
+| bool\* enabled | [out] Pointer to the enabled state. true indicates that the handler is enabled, and false indicates that the handler is disabled. |
 
 **Returns**:
 
@@ -5710,8 +5712,8 @@ Queries the event type mask of an input event handler.
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_Input_EventHandler](capi-input-oh-input-eventhandler.md)* handler | [in] The [OH_Input_EventHandler](capi-input-oh-input-eventhandler.md) object. |
-| OH_Input_EventTypeMask* mask | [out] Pointer to the event type mask. On success, Its value is the value passed to [OH_Input_EventHandler_Create](capi-oh-input-manager-h.md#oh_input_eventhandler_create). See OH_Input_EventTypeMask. |
+| [const OH_Input_EventHandler](capi-input-oh-input-eventhandler.md)\* handler | [in] The [OH_Input_EventHandler](capi-input-oh-input-eventhandler.md) object. |
+| OH_Input_EventTypeMask\* mask | [out] Pointer to the event type mask. On success, Its value is the value passed to [OH_Input_EventHandler_Create](capi-oh-input-manager-h.md#oh_input_eventhandler_create). See OH_Input_EventTypeMask. |
 
 **Returns**:
 
@@ -5739,8 +5741,8 @@ Obtains the type of an input event.
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_Input_Event](capi-input-oh-input-event.md)* event | [in] The [OH_Input_Event](capi-input-oh-input-event.md) object. |
-| [OH_Input_EventType](capi-oh-input-manager-h.md#oh_input_eventtype)* type | [out] Pointer to the event type. See [OH_Input_EventType](capi-oh-input-manager-h.md#oh_input_eventtype). |
+| [const OH_Input_Event](capi-input-oh-input-event.md)\* event | [in] The [OH_Input_Event](capi-input-oh-input-event.md) object. |
+| [OH_Input_EventType](capi-oh-input-manager-h.md#oh_input_eventtype)\* type | [out] Pointer to the event type. See [OH_Input_EventType](capi-oh-input-manager-h.md#oh_input_eventtype). |
 
 **Returns**:
 
@@ -5768,8 +5770,8 @@ Gets the read-only [Input_KeyEvent](capi-input-input-keyevent.md) from the input
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_Input_Event](capi-input-oh-input-event.md)* event | [in] The [OH_Input_Event](capi-input-oh-input-event.md) object obtained in the handler function. |
-| [const Input_KeyEvent](capi-input-input-keyevent.md)** keyEvent | [out] Pointer to the borrowed [Input_KeyEvent](capi-input-input-keyevent.md) view. |
+| [const OH_Input_Event](capi-input-oh-input-event.md)\* event | [in] The [OH_Input_Event](capi-input-oh-input-event.md) object obtained in the handler function. |
+| [const Input_KeyEvent](capi-input-input-keyevent.md)\*\* keyEvent | [out] Pointer to the borrowed [Input_KeyEvent](capi-input-input-keyevent.md) view. |
 
 **Returns**:
 
@@ -5797,8 +5799,8 @@ Gets the read-only [Input_MouseEvent](capi-input-input-mouseevent.md) from the i
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_Input_Event](capi-input-oh-input-event.md)* event | [in] The [OH_Input_Event](capi-input-oh-input-event.md) object obtained in the handler function. |
-| [const Input_MouseEvent](capi-input-input-mouseevent.md)** mouseEvent | [out] Pointer to the borrowed [Input_MouseEvent](capi-input-input-mouseevent.md) view. |
+| [const OH_Input_Event](capi-input-oh-input-event.md)\* event | [in] The [OH_Input_Event](capi-input-oh-input-event.md) object obtained in the handler function. |
+| [const Input_MouseEvent](capi-input-input-mouseevent.md)\*\* mouseEvent | [out] Pointer to the borrowed [Input_MouseEvent](capi-input-input-mouseevent.md) view. |
 
 **Returns**:
 
@@ -5826,8 +5828,8 @@ Gets the read-only [Input_TouchEvent](capi-input-input-touchevent.md) from the i
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_Input_Event](capi-input-oh-input-event.md)* event | [in] The [OH_Input_Event](capi-input-oh-input-event.md) object obtained in the handler function. |
-| [const Input_TouchEvent](capi-input-input-touchevent.md)** touchEvent | [out] Pointer to the borrowed [Input_TouchEvent](capi-input-input-touchevent.md) view. |
+| [const OH_Input_Event](capi-input-oh-input-event.md)\* event | [in] The [OH_Input_Event](capi-input-oh-input-event.md) object obtained in the handler function. |
+| [const Input_TouchEvent](capi-input-input-touchevent.md)\*\* touchEvent | [out] Pointer to the borrowed [Input_TouchEvent](capi-input-input-touchevent.md) view. |
 
 **Returns**:
 
@@ -5855,8 +5857,8 @@ Gets the read-only [Input_AxisEvent](capi-input-input-axisevent.md) from the inp
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_Input_Event](capi-input-oh-input-event.md)* event | [in] The [OH_Input_Event](capi-input-oh-input-event.md) object obtained in the handler function. |
-| [const Input_AxisEvent](capi-input-input-axisevent.md)** axisEvent | [out] Pointer to the borrowed [Input_AxisEvent](capi-input-input-axisevent.md) view. |
+| [const OH_Input_Event](capi-input-oh-input-event.md)\* event | [in] The [OH_Input_Event](capi-input-oh-input-event.md) object obtained in the handler function. |
+| [const Input_AxisEvent](capi-input-input-axisevent.md)\*\* axisEvent | [out] Pointer to the borrowed [Input_AxisEvent](capi-input-input-axisevent.md) view. |
 
 **Returns**:
 

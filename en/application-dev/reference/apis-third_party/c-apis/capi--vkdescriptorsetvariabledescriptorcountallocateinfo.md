@@ -11,8 +11,8 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| const void* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
+| const void\* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
 | uint32_t descriptorSetCount | <!--Device-uint32_t descriptorSetCount--><!--Device-uint32_t descriptorSetCount-End--> |
-| const uint32_t* pDescriptorCounts | <!--Device-const uint32_t* pDescriptorCounts--><!--Device-const uint32_t* pDescriptorCounts-End--> |
+| const uint32_t\* pDescriptorCounts | <!--Device-const uint32_t* pDescriptorCounts--><!--Device-const uint32_t* pDescriptorCounts-End--> |
 
 

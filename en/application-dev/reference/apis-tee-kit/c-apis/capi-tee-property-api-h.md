@@ -24,18 +24,18 @@ Reference of TEE object api definitions.
 
 | Name | Description |
 | -- | -- |
-| [TEE_Result TEE_GetPropertyAsString(TEE_PropSetHandle propsetOrEnumerator, const char *name, char *valueBuffer, size_t *valueBufferLen)](#tee_getpropertyasstring) | Obtains a property from a property set and converts its value into a printable string.<br> * |
-| [TEE_Result TEE_GetPropertyAsBool(TEE_PropSetHandle propsetOrEnumerator, const char *name, bool *value)](#tee_getpropertyasbool) | Obtains a property from a property set and converts its value into a Boolean value. |
-| [TEE_Result TEE_GetPropertyAsU32(TEE_PropSetHandle propsetOrEnumerator, const char *name, uint32_t *value)](#tee_getpropertyasu32) | Obtains a property from a property set and converts its value into a 32-bit unsigned integer. |
-| [TEE_Result TEE_GetPropertyAsU64(TEE_PropSetHandle propsetOrEnumerator, const char *name, uint64_t *value)](#tee_getpropertyasu64) | Obtains a property from a property set and converts its value into a 64-bit unsigned integer. |
-| [TEE_Result TEE_GetPropertyAsBinaryBlock(TEE_PropSetHandle propsetOrEnumerator, const char *name, void *valueBuffer, size_t *valueBufferLen)](#tee_getpropertyasbinaryblock) | Obtains a property from a property set and converts its value into a binary block. |
-| [TEE_Result TEE_GetPropertyAsUUID(TEE_PropSetHandle propsetOrEnumerator, const char *name, TEE_UUID *value)](#tee_getpropertyasuuid) | Obtains a property from a property set and converts its value to the <b>TEE_UUID</b> struct. |
-| [TEE_Result TEE_GetPropertyAsIdentity(TEE_PropSetHandle propsetOrEnumerator, const char *name, TEE_Identity *value)](#tee_getpropertyasidentity) | Obtains a property from a property set and converts its value to the <b>TEE_Identity</b> struct. |
-| [TEE_Result TEE_AllocatePropertyEnumerator(TEE_PropSetHandle *enumerator)](#tee_allocatepropertyenumerator) | Allocates a property enumerator object. |
+| [TEE_Result TEE_GetPropertyAsString(TEE_PropSetHandle propsetOrEnumerator, const char \*name, char \*valueBuffer, size_t \*valueBufferLen)](#tee_getpropertyasstring) | Obtains a property from a property set and converts its value into a printable string.<br> * |
+| [TEE_Result TEE_GetPropertyAsBool(TEE_PropSetHandle propsetOrEnumerator, const char \*name, bool \*value)](#tee_getpropertyasbool) | Obtains a property from a property set and converts its value into a Boolean value. |
+| [TEE_Result TEE_GetPropertyAsU32(TEE_PropSetHandle propsetOrEnumerator, const char \*name, uint32_t \*value)](#tee_getpropertyasu32) | Obtains a property from a property set and converts its value into a 32-bit unsigned integer. |
+| [TEE_Result TEE_GetPropertyAsU64(TEE_PropSetHandle propsetOrEnumerator, const char \*name, uint64_t \*value)](#tee_getpropertyasu64) | Obtains a property from a property set and converts its value into a 64-bit unsigned integer. |
+| [TEE_Result TEE_GetPropertyAsBinaryBlock(TEE_PropSetHandle propsetOrEnumerator, const char \*name, void \*valueBuffer, size_t \*valueBufferLen)](#tee_getpropertyasbinaryblock) | Obtains a property from a property set and converts its value into a binary block. |
+| [TEE_Result TEE_GetPropertyAsUUID(TEE_PropSetHandle propsetOrEnumerator, const char \*name, TEE_UUID \*value)](#tee_getpropertyasuuid) | Obtains a property from a property set and converts its value to the <b>TEE_UUID</b> struct. |
+| [TEE_Result TEE_GetPropertyAsIdentity(TEE_PropSetHandle propsetOrEnumerator, const char \*name, TEE_Identity \*value)](#tee_getpropertyasidentity) | Obtains a property from a property set and converts its value to the <b>TEE_Identity</b> struct. |
+| [TEE_Result TEE_AllocatePropertyEnumerator(TEE_PropSetHandle \*enumerator)](#tee_allocatepropertyenumerator) | Allocates a property enumerator object. |
 | [void TEE_FreePropertyEnumerator(TEE_PropSetHandle enumerator)](#tee_freepropertyenumerator) | Releases a property enumerator object. |
 | [void TEE_StartPropertyEnumerator(TEE_PropSetHandle enumerator, TEE_PropSetHandle propSet)](#tee_startpropertyenumerator) | Starts to enumerate the properties in an enumerator. |
 | [void TEE_ResetPropertyEnumerator(TEE_PropSetHandle enumerator)](#tee_resetpropertyenumerator) | Resets a property enumerator immediately after allocation. |
-| [TEE_Result TEE_GetPropertyName(TEE_PropSetHandle enumerator, void *nameBuffer, size_t *nameBufferLen)](#tee_getpropertyname) | Obtains the name of this property in an enumerator. |
+| [TEE_Result TEE_GetPropertyName(TEE_PropSetHandle enumerator, void \*nameBuffer, size_t \*nameBufferLen)](#tee_getpropertyname) | Obtains the name of this property in an enumerator. |
 | [TEE_Result TEE_GetNextProperty(TEE_PropSetHandle enumerator)](#tee_getnextproperty) | Obtains the next property in an enumerator. |
 
 ### Variables
@@ -94,9 +94,9 @@ Obtains a property from a property set and converts its value into a printable s
 | Parameter | Description |
 | -- | -- |
 | TEE_PropSetHandle propsetOrEnumerator | Indicates one of the TEE_PROPSET_XXX pseudo-handles or a handle on a property enumerator. |
-| const char *name | Indicates the pointer to the zero-terminated string containing the name of the property to obtain. |
-| char *valueBuffer | Indicates the pointer to the buffer for holding the property value obtained. |
-| size_t *valueBufferLen | Indicates the pointer to the buffer length. |
+| const char \*name | Indicates the pointer to the zero-terminated string containing the name of the property to obtain. |
+| char \*valueBuffer | Indicates the pointer to the buffer for holding the property value obtained. |
+| size_t \*valueBufferLen | Indicates the pointer to the buffer length. |
 
 **Returns**:
 
@@ -125,8 +125,8 @@ Obtains a property from a property set and converts its value into a Boolean val
 | Parameter | Description |
 | -- | -- |
 | TEE_PropSetHandle propsetOrEnumerator | Indicates one of the TEE_PROPSET_XXX pseudo-handles or a handle on a property enumerator. |
-| const char *name | Indicates the pointer to the zero-terminated string containing the name of the property to obtain. |
-| bool *value | Indicates the pointer to the variable that holds the property value obtained. |
+| const char \*name | Indicates the pointer to the zero-terminated string containing the name of the property to obtain. |
+| bool \*value | Indicates the pointer to the variable that holds the property value obtained. |
 
 **Returns**:
 
@@ -155,8 +155,8 @@ Obtains a property from a property set and converts its value into a 32-bit unsi
 | Parameter | Description |
 | -- | -- |
 | TEE_PropSetHandle propsetOrEnumerator | Indicates one of the TEE_PROPSET_XXX pseudo-handles or a handle on a property enumerator. |
-| const char *name | Indicates the pointer to the zero-terminated string containing the name of the property to obtain. |
-| uint32_t *value | Indicates the pointer to the variable that holds the property value obtained. |
+| const char \*name | Indicates the pointer to the zero-terminated string containing the name of the property to obtain. |
+| uint32_t \*value | Indicates the pointer to the variable that holds the property value obtained. |
 
 **Returns**:
 
@@ -185,8 +185,8 @@ Obtains a property from a property set and converts its value into a 64-bit unsi
 | Parameter | Description |
 | -- | -- |
 | TEE_PropSetHandle propsetOrEnumerator | Indicates one of the TEE_PROPSET_XXX pseudo-handles or a handle on a property enumerator. |
-| const char *name | Indicates the pointer to the zero-terminated string containing the name of the property to obtain. |
-| uint64_t *value | Indicates the pointer to the variable that holds the property value obtained. |
+| const char \*name | Indicates the pointer to the zero-terminated string containing the name of the property to obtain. |
+| uint64_t \*value | Indicates the pointer to the variable that holds the property value obtained. |
 
 **Returns**:
 
@@ -215,9 +215,9 @@ Obtains a property from a property set and converts its value into a binary bloc
 | Parameter | Description |
 | -- | -- |
 | TEE_PropSetHandle propsetOrEnumerator | Indicates one of the TEE_PROPSET_XXX pseudo-handles or a handle on a property enumerator. |
-| const char *name | Indicates the pointer to the zero-terminated string containing the name of the property to obtain. |
-| void *valueBuffer | Indicates the pointer to the buffer for holding the property value obtained. |
-| size_t *valueBufferLen | Indicates the pointer to the buffer length. |
+| const char \*name | Indicates the pointer to the zero-terminated string containing the name of the property to obtain. |
+| void \*valueBuffer | Indicates the pointer to the buffer for holding the property value obtained. |
+| size_t \*valueBufferLen | Indicates the pointer to the buffer length. |
 
 **Returns**:
 
@@ -246,8 +246,8 @@ Obtains a property from a property set and converts its value to the <b>TEE_UUID
 | Parameter | Description |
 | -- | -- |
 | TEE_PropSetHandle propsetOrEnumerator | Indicates one of the TEE_PROPSET_XXX pseudo-handles or a handle on a property enumerator. |
-| const char *name | Indicates the pointer to the zero-terminated string containing the name of the property to obtain. |
-| [TEE_UUID](capi-teetrusted-tee-uuid.md) *value | Indicates the pointer to the variable that holds the property value obtained. |
+| const char \*name | Indicates the pointer to the zero-terminated string containing the name of the property to obtain. |
+| [TEE_UUID](capi-teetrusted-tee-uuid.md) \*value | Indicates the pointer to the variable that holds the property value obtained. |
 
 **Returns**:
 
@@ -276,8 +276,8 @@ Obtains a property from a property set and converts its value to the <b>TEE_Iden
 | Parameter | Description |
 | -- | -- |
 | TEE_PropSetHandle propsetOrEnumerator | Indicates one of the TEE_PROPSET_XXX pseudo-handles or a handle on a property enumerator. |
-| const char *name | Indicates the pointer to the zero-terminated string containing the name of the property to obtain. |
-| [TEE_Identity](capi-teetrusted-tee-identity.md) *value | Indicates the pointer to the variable that holds the property value obtained. |
+| const char \*name | Indicates the pointer to the zero-terminated string containing the name of the property to obtain. |
+| [TEE_Identity](capi-teetrusted-tee-identity.md) \*value | Indicates the pointer to the variable that holds the property value obtained. |
 
 **Returns**:
 
@@ -305,7 +305,7 @@ Allocates a property enumerator object.
 
 | Parameter | Description |
 | -- | -- |
-| TEE_PropSetHandle *enumerator | Indicates the pointer to the property enumerator filled with an opaque handle. |
+| TEE_PropSetHandle \*enumerator | Indicates the pointer to the property enumerator filled with an opaque handle. |
 
 **Returns**:
 
@@ -401,8 +401,8 @@ Obtains the name of this property in an enumerator.
 | Parameter | Description |
 | -- | -- |
 | TEE_PropSetHandle enumerator | Indicates the handle on the enumerator. |
-| void *nameBuffer | Indicates the pointer to the buffer that stores the property name obtained. |
-| size_t *nameBufferLen | Indicates the pointer to the buffer length. |
+| void \*nameBuffer | Indicates the pointer to the buffer that stores the property name obtained. |
+| size_t \*nameBufferLen | Indicates the pointer to the buffer length. |
 
 **Returns**:
 

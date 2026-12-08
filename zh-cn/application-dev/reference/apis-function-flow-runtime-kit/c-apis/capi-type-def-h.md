@@ -49,9 +49,9 @@
 
 | 名称 | typedef关键字 | 描述 |
 | -- | -- | -- |
-| [typedef void (\*ffrt_function_t)(void*)](#ffrt_function_t) | ffrt_function_t | 任务执行函数指针类型。<br> 函数指针定义了FFRT任务的入口点。FFRT在调度执行任务时调用该函数，并通过唯一的`void*`参数传入用户数据指针。 |
-| [typedef void (\*ffrt_poller_cb)(void* data, uint32_t event)](#ffrt_poller_cb) | ffrt_poller_cb | poller回调函数类型。<br> 当poller检测到已注册事件时调用该回调。`data`指针携带注册时传入的用户数据，`event`值标识触发的事件类型。 |
-| [typedef void (\*ffrt_timer_cb)(void* data)](#ffrt_timer_cb) | ffrt_timer_cb | 定时器回调函数类型。<br> 当定时器到期时调用该回调。`data`指针携带定时器注册时传入的用户数据。 |
+| [typedef void (\*ffrt_function_t)(void\*)](#ffrt_function_t) | ffrt_function_t | 任务执行函数指针类型。<br> 函数指针定义了FFRT任务的入口点。FFRT在调度执行任务时调用该函数，并通过唯一的`void*`参数传入用户数据指针。 |
+| [typedef void (\*ffrt_poller_cb)(void\* data, uint32_t event)](#ffrt_poller_cb) | ffrt_poller_cb | poller回调函数类型。<br> 当poller检测到已注册事件时调用该回调。`data`指针携带注册时传入的用户数据，`event`值标识触发的事件类型。 |
+| [typedef void (\*ffrt_timer_cb)(void\* data)](#ffrt_timer_cb) | ffrt_timer_cb | 定时器回调函数类型。<br> 当定时器到期时调用该回调。`data`指针携带定时器注册时传入的用户数据。 |
 
 ### 变量
 
@@ -59,7 +59,7 @@
 | -- | -- |
 | using qos = int | QoS类型。<br>**起始版本：** 10<br>**系统能力：** SystemCapability.Resourceschedule.Ffrt.Core<br><!--Device-using qos = int--><!--Device-using qos = int-End--> |
 | int ffrt_qos_t | QoS类型，用于设置任务的QoS等级。<br>**起始版本：** 10<br>**系统能力：** SystemCapability.Resourceschedule.Ffrt.Core<br><!--Device-int ffrt_qos_t--><!--Device-int ffrt_qos_t-End--> |
-| void* ffrt_task_handle_t | 任务句柄，用于标识不同的任务。<br>**起始版本：** 10<br>**系统能力：** SystemCapability.Resourceschedule.Ffrt.Core<br><!--Device-void* ffrt_task_handle_t--><!--Device-void* ffrt_task_handle_t-End--> |
+| void\* ffrt_task_handle_t | 任务句柄，用于标识不同的任务。<br>**起始版本：** 10<br>**系统能力：** SystemCapability.Resourceschedule.Ffrt.Core<br><!--Device-void* ffrt_task_handle_t--><!--Device-void* ffrt_task_handle_t-End--> |
 | int ffrt_timer_t | 定时器句柄，用于标识已创建的定时器。<br>**起始版本：** 12<br>**系统能力：** SystemCapability.Resourceschedule.Ffrt.Core<br><!--Device-int ffrt_timer_t--><!--Device-int ffrt_timer_t-End--> |
 | typedef int ffrt_qos_t | QoS类型，用于设置任务的QoS等级。<br>**起始版本：** 10<br>**系统能力：** SystemCapability.Resourceschedule.Ffrt.Core<br><!--Device-typedef int ffrt_qos_t--><!--Device-typedef int ffrt_qos_t-End--> |
 | typedef int ffrt_timer_t | 定时器句柄，用于标识已创建的定时器。<br>**起始版本：** 12<br>**系统能力：** SystemCapability.Resourceschedule.Ffrt.Core<br><!--Device-typedef int ffrt_timer_t--><!--Device-typedef int ffrt_timer_t-End--> |
@@ -299,7 +299,7 @@ poller回调函数类型。<br> 当poller检测到已注册事件时调用该回
 
 | 参数项 | 描述 |
 | -- | -- |
-| void* data | 指向poller注册时传入的用户数据指针。 |
+| void\* data | 指向poller注册时传入的用户数据指针。 |
 | uint32_t event | 触发回调的事件类型。 |
 
 ### ffrt_timer_cb()
@@ -322,6 +322,6 @@ typedef void (*ffrt_timer_cb)(void* data)
 
 | 参数项 | 描述 |
 | -- | -- |
-| void* data | 指向定时器注册时传入的用户数据指针。 |
+| void\* data | 指向定时器注册时传入的用户数据指针。 |
 
 

@@ -25,9 +25,9 @@ Provides APIs for managing trusted application (TA) sessions.
 | Name | Description |
 | -- | -- |
 | [void TEE_Panic(TEE_Result panicCode)](#tee_panic) | Raises a panic in the TA instance. |
-| [TEE_Result TEE_OpenTASession(const TEE_UUID *destination, uint32_t cancellationRequestTimeout, uint32_t paramTypes, TEE_Param params[TEE_PARAMS_NUM], TEE_TASessionHandle *session, uint32_t *returnOrigin)](#tee_opentasession) | Opens a new session with a TA. |
+| [TEE_Result TEE_OpenTASession(const TEE_UUID \*destination, uint32_t cancellationRequestTimeout, uint32_t paramTypes, TEE_Param params[TEE_PARAMS_NUM], TEE_TASessionHandle \*session, uint32_t \*returnOrigin)](#tee_opentasession) | Opens a new session with a TA. |
 | [void TEE_CloseTASession(TEE_TASessionHandle session)](#tee_closetasession) | Closes a client session. |
-| [TEE_Result TEE_InvokeTACommand(TEE_TASessionHandle session, uint32_t cancellationRequestTimeout, uint32_t commandID, uint32_t paramTypes, TEE_Param params[TEE_PARAMS_NUM], uint32_t *returnOrigin)](#tee_invoketacommand) | Invokes a command in a session opened between this client TA instance and a target TA instance. |
+| [TEE_Result TEE_InvokeTACommand(TEE_TASessionHandle session, uint32_t cancellationRequestTimeout, uint32_t commandID, uint32_t paramTypes, TEE_Param params[TEE_PARAMS_NUM], uint32_t \*returnOrigin)](#tee_invoketacommand) | Invokes a command in a session opened between this client TA instance and a target TA instance. |
 
 ### Variables
 
@@ -80,12 +80,12 @@ Opens a new session with a TA.
 
 | Parameter | Description |
 | -- | -- |
-| [const TEE_UUID](capi-teetrusted-tee-uuid.md) *destination | Indicates the pointer to the <b>TEE_UUID</b> structure that contains the Universal Unique Identifier (UUID) of the target TA. |
+| [const TEE_UUID](capi-teetrusted-tee-uuid.md) \*destination | Indicates the pointer to the <b>TEE_UUID</b> structure that contains the Universal Unique Identifier (UUID) of the target TA. |
 | uint32_t cancellationRequestTimeout | Indicates the timeout period in milliseconds or a special value if there is no timeout. |
 | uint32_t paramTypes | Indicates the types of all parameters passed in the operation. |
 | params | Indicates the parameters passed in the operation. |
-| TEE_TASessionHandle *session | Indicates the pointer to the variable that will receive the client session handle. |
-| uint32_t *returnOrigin | Indicates the pointer to the variable that holds the return origin. |
+| TEE_TASessionHandle \*session | Indicates the pointer to the variable that will receive the client session handle. |
+| uint32_t \*returnOrigin | Indicates the pointer to the variable that holds the return origin. |
 
 **Returns**:
 
@@ -140,7 +140,7 @@ Invokes a command in a session opened between this client TA instance and a targ
 | uint32_t commandID | Indicates the identifier of the command to invoke. |
 | uint32_t paramTypes | Indicates the types of all parameters passed in the operation. |
 | params | Indicates the parameters passed in the operation. |
-| uint32_t *returnOrigin | Indicates the pointer to the variable that holds the return origin. |
+| uint32_t \*returnOrigin | Indicates the pointer to the variable that holds the return origin. |
 
 **Returns**:
 

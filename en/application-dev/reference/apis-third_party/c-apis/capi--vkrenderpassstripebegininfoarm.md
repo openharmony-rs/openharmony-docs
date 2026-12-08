@@ -11,8 +11,8 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| const void* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
+| const void\* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
 | uint32_t stripeInfoCount | <!--Device-uint32_t stripeInfoCount--><!--Device-uint32_t stripeInfoCount-End--> |
-| [const VkRenderPassStripeInfoARM*](capi--vkrenderpassstripeinfoarm.md) pStripeInfos | <!--Device-const VkRenderPassStripeInfoARM* pStripeInfos--><!--Device-const VkRenderPassStripeInfoARM* pStripeInfos-End--> |
+| [const VkRenderPassStripeInfoARM\*](capi--vkrenderpassstripeinfoarm.md) pStripeInfos | <!--Device-const VkRenderPassStripeInfoARM* pStripeInfos--><!--Device-const VkRenderPassStripeInfoARM* pStripeInfos-End--> |
 
 

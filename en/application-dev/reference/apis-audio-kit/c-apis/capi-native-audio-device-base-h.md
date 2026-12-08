@@ -37,16 +37,16 @@ Declare audio device related interfaces for audio device descriptor.<br> Defines
 
 | Name | Description |
 | -- | -- |
-| [OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceRole(OH_AudioDeviceDescriptor *audioDeviceDescriptor, OH_AudioDevice_Role *deviceRole)](#oh_audiodevicedescriptor_getdevicerole) | Query the device role of the target audio device descriptor. |
-| [OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceType(OH_AudioDeviceDescriptor *audioDeviceDescriptor, OH_AudioDevice_Type *deviceType)](#oh_audiodevicedescriptor_getdevicetype) | Query the device type of the target audio device descriptor. |
-| [OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetUsbHeadsetType(OH_AudioDeviceDescriptor *audioDeviceDescriptor, OH_AudioDevice_UsbHeadsetType *usbHeadsetType)](#oh_audiodevicedescriptor_getusbheadsettype) | Queries the USB headset subtype of the USB headset device descriptor. <br>The caller should first confirm through [OH_AudioDeviceDescriptor_GetDeviceType](capi-native-audio-device-base-h.md#oh_audiodevicedescriptor_getdevicetype) that the device type is [AUDIO_DEVICE_TYPE_USB_HEADSET](capi-native-audio-device-base-h.md#oh_audiodevice_type) and then call this API. <br>When the device type is Audio Device Type USB Headset, this interface returns the HiFi USB headset, ARM USB headset. Otherwise, an invalid value is returned. |
-| [OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceId(OH_AudioDeviceDescriptor *audioDeviceDescriptor, uint32_t *id)](#oh_audiodevicedescriptor_getdeviceid) | Query the device id of the target audio device descriptor. |
-| [OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceName(OH_AudioDeviceDescriptor *audioDeviceDescriptor, char **name)](#oh_audiodevicedescriptor_getdevicename) | Query the device name of the target audio device descriptor. |
-| [OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceAddress(OH_AudioDeviceDescriptor *audioDeviceDescriptor, char **address)](#oh_audiodevicedescriptor_getdeviceaddress) | Query the device address of the target audio device descriptor. |
-| [OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceSampleRates(OH_AudioDeviceDescriptor *audioDeviceDescriptor, uint32_t **sampleRates, uint32_t *size)](#oh_audiodevicedescriptor_getdevicesamplerates) | Query the sample rate array of the target audio device descriptor. |
-| [OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceChannelCounts(OH_AudioDeviceDescriptor *audioDeviceDescriptor, uint32_t **channelCounts, uint32_t *size)](#oh_audiodevicedescriptor_getdevicechannelcounts) | Query the device channel count array of the target audio device descriptor. |
-| [OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceDisplayName(OH_AudioDeviceDescriptor *audioDeviceDescriptor, char **displayName)](#oh_audiodevicedescriptor_getdevicedisplayname) | Query the display name of the target audio device descriptor. |
-| [OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceEncodingTypes(OH_AudioDeviceDescriptor *audioDeviceDescriptor, OH_AudioStream_EncodingType **encodingTypes, uint32_t *size)](#oh_audiodevicedescriptor_getdeviceencodingtypes) | Query the encoding type array of the target audio device descriptor. |
+| [OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceRole(OH_AudioDeviceDescriptor \*audioDeviceDescriptor, OH_AudioDevice_Role \*deviceRole)](#oh_audiodevicedescriptor_getdevicerole) | Query the device role of the target audio device descriptor. |
+| [OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceType(OH_AudioDeviceDescriptor \*audioDeviceDescriptor, OH_AudioDevice_Type \*deviceType)](#oh_audiodevicedescriptor_getdevicetype) | Query the device type of the target audio device descriptor. |
+| [OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetUsbHeadsetType(OH_AudioDeviceDescriptor \*audioDeviceDescriptor, OH_AudioDevice_UsbHeadsetType \*usbHeadsetType)](#oh_audiodevicedescriptor_getusbheadsettype) | Queries the USB headset subtype of the USB headset device descriptor. <br>The caller should first confirm through [OH_AudioDeviceDescriptor_GetDeviceType](capi-native-audio-device-base-h.md#oh_audiodevicedescriptor_getdevicetype) that the device type is [AUDIO_DEVICE_TYPE_USB_HEADSET](capi-native-audio-device-base-h.md#oh_audiodevice_type) and then call this API. <br>When the device type is Audio Device Type USB Headset, this interface returns the HiFi USB headset, ARM USB headset. Otherwise, an invalid value is returned. |
+| [OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceId(OH_AudioDeviceDescriptor \*audioDeviceDescriptor, uint32_t \*id)](#oh_audiodevicedescriptor_getdeviceid) | Query the device id of the target audio device descriptor. |
+| [OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceName(OH_AudioDeviceDescriptor \*audioDeviceDescriptor, char \*\*name)](#oh_audiodevicedescriptor_getdevicename) | Query the device name of the target audio device descriptor. |
+| [OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceAddress(OH_AudioDeviceDescriptor \*audioDeviceDescriptor, char \*\*address)](#oh_audiodevicedescriptor_getdeviceaddress) | Query the device address of the target audio device descriptor. |
+| [OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceSampleRates(OH_AudioDeviceDescriptor \*audioDeviceDescriptor, uint32_t \*\*sampleRates, uint32_t \*size)](#oh_audiodevicedescriptor_getdevicesamplerates) | Query the sample rate array of the target audio device descriptor. |
+| [OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceChannelCounts(OH_AudioDeviceDescriptor \*audioDeviceDescriptor, uint32_t \*\*channelCounts, uint32_t \*size)](#oh_audiodevicedescriptor_getdevicechannelcounts) | Query the device channel count array of the target audio device descriptor. |
+| [OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceDisplayName(OH_AudioDeviceDescriptor \*audioDeviceDescriptor, char \*\*displayName)](#oh_audiodevicedescriptor_getdevicedisplayname) | Query the display name of the target audio device descriptor. |
+| [OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceEncodingTypes(OH_AudioDeviceDescriptor \*audioDeviceDescriptor, OH_AudioStream_EncodingType \*\*encodingTypes, uint32_t \*size)](#oh_audiodevicedescriptor_getdeviceencodingtypes) | Query the encoding type array of the target audio device descriptor. |
 
 ## Enum type description
 
@@ -243,8 +243,8 @@ Query the device role of the target audio device descriptor.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioDeviceDescriptor](capi-ohaudio-oh-audiodevicedescriptor.md) *audioDeviceDescriptor | reference returned by [OH_AudioRoutingManager_GetDevices](capi-native-audio-routing-manager-h.md#oh_audioroutingmanager_getdevices) or OH_AudioRouterManager_OnDeviceChangedCallback. |
-| [OH_AudioDevice_Role](capi-native-audio-device-base-h.md#oh_audiodevice_role) *deviceRole | the pointer [OH_AudioDevice_Role](capi-native-audio-device-base-h.md#oh_audiodevice_role) variable that will be set the device role value. |
+| [OH_AudioDeviceDescriptor](capi-ohaudio-oh-audiodevicedescriptor.md) \*audioDeviceDescriptor | reference returned by [OH_AudioRoutingManager_GetDevices](capi-native-audio-routing-manager-h.md#oh_audioroutingmanager_getdevices) or OH_AudioRouterManager_OnDeviceChangedCallback. |
+| [OH_AudioDevice_Role](capi-native-audio-device-base-h.md#oh_audiodevice_role) \*deviceRole | the pointer [OH_AudioDevice_Role](capi-native-audio-device-base-h.md#oh_audiodevice_role) variable that will be set the device role value. |
 
 **Returns**:
 
@@ -272,8 +272,8 @@ Query the device type of the target audio device descriptor.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioDeviceDescriptor](capi-ohaudio-oh-audiodevicedescriptor.md) *audioDeviceDescriptor | reference returned by [OH_AudioRoutingManager_GetDevices](capi-native-audio-routing-manager-h.md#oh_audioroutingmanager_getdevices) or OH_AudioRouterManager_OnDeviceChangedCallback. |
-| [OH_AudioDevice_Type](capi-native-audio-device-base-h.md#oh_audiodevice_type) *deviceType | the pointer [OH_AudioDevice_Type](capi-native-audio-device-base-h.md#oh_audiodevice_type) pointer variable that will be set the device type value. |
+| [OH_AudioDeviceDescriptor](capi-ohaudio-oh-audiodevicedescriptor.md) \*audioDeviceDescriptor | reference returned by [OH_AudioRoutingManager_GetDevices](capi-native-audio-routing-manager-h.md#oh_audioroutingmanager_getdevices) or OH_AudioRouterManager_OnDeviceChangedCallback. |
+| [OH_AudioDevice_Type](capi-native-audio-device-base-h.md#oh_audiodevice_type) \*deviceType | the pointer [OH_AudioDevice_Type](capi-native-audio-device-base-h.md#oh_audiodevice_type) pointer variable that will be set the device type value. |
 
 **Returns**:
 
@@ -301,8 +301,8 @@ Queries the USB headset subtype of the USB headset device descriptor. <br>The ca
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioDeviceDescriptor](capi-ohaudio-oh-audiodevicedescriptor.md) *audioDeviceDescriptor | [in] USB headset device descriptor. [OH_AudioRoutingManager_GetDevices](capi-native-audio-routing-manager-h.md#oh_audioroutingmanager_getdevices) or to OH_AudioRoutingManager_OnDeviceChangedCallback. |
-| [OH_AudioDevice_UsbHeadsetType](capi-native-audio-device-base-h.md#oh_audiodevice_usbheadsettype) *usbHeadsetType | [out] Point to the variable used to receive the USB headset subtype. |
+| [OH_AudioDeviceDescriptor](capi-ohaudio-oh-audiodevicedescriptor.md) \*audioDeviceDescriptor | [in] USB headset device descriptor. [OH_AudioRoutingManager_GetDevices](capi-native-audio-routing-manager-h.md#oh_audioroutingmanager_getdevices) or to OH_AudioRoutingManager_OnDeviceChangedCallback. |
+| [OH_AudioDevice_UsbHeadsetType](capi-native-audio-device-base-h.md#oh_audiodevice_usbheadsettype) \*usbHeadsetType | [out] Point to the variable used to receive the USB headset subtype. |
 
 **Returns**:
 
@@ -330,8 +330,8 @@ Query the device id of the target audio device descriptor.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioDeviceDescriptor](capi-ohaudio-oh-audiodevicedescriptor.md) *audioDeviceDescriptor | reference returned by [OH_AudioRoutingManager_GetDevices](capi-native-audio-routing-manager-h.md#oh_audioroutingmanager_getdevices) or OH_AudioRouterManager_OnDeviceChangedCallback. |
-| uint32_t *id | pointer variable that will be set the device id value. |
+| [OH_AudioDeviceDescriptor](capi-ohaudio-oh-audiodevicedescriptor.md) \*audioDeviceDescriptor | reference returned by [OH_AudioRoutingManager_GetDevices](capi-native-audio-routing-manager-h.md#oh_audioroutingmanager_getdevices) or OH_AudioRouterManager_OnDeviceChangedCallback. |
+| uint32_t \*id | pointer variable that will be set the device id value. |
 
 **Returns**:
 
@@ -359,8 +359,8 @@ Query the device name of the target audio device descriptor.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioDeviceDescriptor](capi-ohaudio-oh-audiodevicedescriptor.md) *audioDeviceDescriptor | reference returned by [OH_AudioRoutingManager_GetDevices](capi-native-audio-routing-manager-h.md#oh_audioroutingmanager_getdevices) or OH_AudioRouterManager_OnDeviceChangedCallback. |
-| char **name | pointer variable that will be set the device name value. Do not release the name pointer separately instead call [OH_AudioRoutingManager_ReleaseDevices](capi-native-audio-routing-manager-h.md#oh_audioroutingmanager_releasedevices) to release the DeviceDescriptor array when it is no use anymore. |
+| [OH_AudioDeviceDescriptor](capi-ohaudio-oh-audiodevicedescriptor.md) \*audioDeviceDescriptor | reference returned by [OH_AudioRoutingManager_GetDevices](capi-native-audio-routing-manager-h.md#oh_audioroutingmanager_getdevices) or OH_AudioRouterManager_OnDeviceChangedCallback. |
+| char \*\*name | pointer variable that will be set the device name value. Do not release the name pointer separately instead call [OH_AudioRoutingManager_ReleaseDevices](capi-native-audio-routing-manager-h.md#oh_audioroutingmanager_releasedevices) to release the DeviceDescriptor array when it is no use anymore. |
 
 **Returns**:
 
@@ -388,8 +388,8 @@ Query the device address of the target audio device descriptor.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioDeviceDescriptor](capi-ohaudio-oh-audiodevicedescriptor.md) *audioDeviceDescriptor | reference returned by [OH_AudioRoutingManager_GetDevices](capi-native-audio-routing-manager-h.md#oh_audioroutingmanager_getdevices) or OH_AudioRouterManager_OnDeviceChangedCallback. |
-| char **address | pointer variable that will be set the device address value. Do not release the address pointer separately instead call [OH_AudioRoutingManager_ReleaseDevices](capi-native-audio-routing-manager-h.md#oh_audioroutingmanager_releasedevices) to release the DeviceDescriptor array when it is no use anymore. |
+| [OH_AudioDeviceDescriptor](capi-ohaudio-oh-audiodevicedescriptor.md) \*audioDeviceDescriptor | reference returned by [OH_AudioRoutingManager_GetDevices](capi-native-audio-routing-manager-h.md#oh_audioroutingmanager_getdevices) or OH_AudioRouterManager_OnDeviceChangedCallback. |
+| char \*\*address | pointer variable that will be set the device address value. Do not release the address pointer separately instead call [OH_AudioRoutingManager_ReleaseDevices](capi-native-audio-routing-manager-h.md#oh_audioroutingmanager_releasedevices) to release the DeviceDescriptor array when it is no use anymore. |
 
 **Returns**:
 
@@ -417,9 +417,9 @@ Query the sample rate array of the target audio device descriptor.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioDeviceDescriptor](capi-ohaudio-oh-audiodevicedescriptor.md) *audioDeviceDescriptor | reference returned by [OH_AudioRoutingManager_GetDevices](capi-native-audio-routing-manager-h.md#oh_audioroutingmanager_getdevices) or OH_AudioRouterManager_OnDeviceChangedCallback. |
-| uint32_t **sampleRates | array pointer variable that will be set the sample rate array value. Do not release the sampleRates pointer separately instead call [OH_AudioRoutingManager_ReleaseDevices](capi-native-audio-routing-manager-h.md#oh_audioroutingmanager_releasedevices) to release the DeviceDescriptor array when it is no use anymore. |
-| uint32_t *size | pointer variable that will be set the sample rate size value. |
+| [OH_AudioDeviceDescriptor](capi-ohaudio-oh-audiodevicedescriptor.md) \*audioDeviceDescriptor | reference returned by [OH_AudioRoutingManager_GetDevices](capi-native-audio-routing-manager-h.md#oh_audioroutingmanager_getdevices) or OH_AudioRouterManager_OnDeviceChangedCallback. |
+| uint32_t \*\*sampleRates | array pointer variable that will be set the sample rate array value. Do not release the sampleRates pointer separately instead call [OH_AudioRoutingManager_ReleaseDevices](capi-native-audio-routing-manager-h.md#oh_audioroutingmanager_releasedevices) to release the DeviceDescriptor array when it is no use anymore. |
+| uint32_t \*size | pointer variable that will be set the sample rate size value. |
 
 **Returns**:
 
@@ -447,9 +447,9 @@ Query the device channel count array of the target audio device descriptor.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioDeviceDescriptor](capi-ohaudio-oh-audiodevicedescriptor.md) *audioDeviceDescriptor | reference returned by [OH_AudioRoutingManager_GetDevices](capi-native-audio-routing-manager-h.md#oh_audioroutingmanager_getdevices) or OH_AudioRouterManager_OnDeviceChangedCallback. |
-| uint32_t **channelCounts | array pointer variable that will be set the channel count array value. Do not release the channelCounts pointer separately instead call [OH_AudioRoutingManager_ReleaseDevices](capi-native-audio-routing-manager-h.md#oh_audioroutingmanager_releasedevices) to release the DeviceDescriptor array when it is no use anymore. |
-| uint32_t *size | pointer variable that will be set the channel count size value. |
+| [OH_AudioDeviceDescriptor](capi-ohaudio-oh-audiodevicedescriptor.md) \*audioDeviceDescriptor | reference returned by [OH_AudioRoutingManager_GetDevices](capi-native-audio-routing-manager-h.md#oh_audioroutingmanager_getdevices) or OH_AudioRouterManager_OnDeviceChangedCallback. |
+| uint32_t \*\*channelCounts | array pointer variable that will be set the channel count array value. Do not release the channelCounts pointer separately instead call [OH_AudioRoutingManager_ReleaseDevices](capi-native-audio-routing-manager-h.md#oh_audioroutingmanager_releasedevices) to release the DeviceDescriptor array when it is no use anymore. |
+| uint32_t \*size | pointer variable that will be set the channel count size value. |
 
 **Returns**:
 
@@ -477,8 +477,8 @@ Query the display name of the target audio device descriptor.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioDeviceDescriptor](capi-ohaudio-oh-audiodevicedescriptor.md) *audioDeviceDescriptor | reference returned by [OH_AudioRoutingManager_GetDevices](capi-native-audio-routing-manager-h.md#oh_audioroutingmanager_getdevices) or OH_AudioRouterManager_OnDeviceChangedCallback. |
-| char **displayName | pointer variable that will be set the display name value. Do not release the displayName pointer separately instead call [OH_AudioRoutingManager_ReleaseDevices](capi-native-audio-routing-manager-h.md#oh_audioroutingmanager_releasedevices) to release the DeviceDescriptor array when it is no use anymore. |
+| [OH_AudioDeviceDescriptor](capi-ohaudio-oh-audiodevicedescriptor.md) \*audioDeviceDescriptor | reference returned by [OH_AudioRoutingManager_GetDevices](capi-native-audio-routing-manager-h.md#oh_audioroutingmanager_getdevices) or OH_AudioRouterManager_OnDeviceChangedCallback. |
+| char \*\*displayName | pointer variable that will be set the display name value. Do not release the displayName pointer separately instead call [OH_AudioRoutingManager_ReleaseDevices](capi-native-audio-routing-manager-h.md#oh_audioroutingmanager_releasedevices) to release the DeviceDescriptor array when it is no use anymore. |
 
 **Returns**:
 
@@ -506,9 +506,9 @@ Query the encoding type array of the target audio device descriptor.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioDeviceDescriptor](capi-ohaudio-oh-audiodevicedescriptor.md) *audioDeviceDescriptor | reference returned by [OH_AudioRoutingManager_GetDevices](capi-native-audio-routing-manager-h.md#oh_audioroutingmanager_getdevices) or OH_AudioRouterManager_OnDeviceChangedCallback. |
-| [OH_AudioStream_EncodingType](capi-native-audiostream-base-h.md#oh_audiostream_encodingtype) **encodingTypes | the [OH_AudioStream_EncodingType](capi-native-audiostream-base-h.md#oh_audiostream_encodingtype) Do not release the encodingTypes pointer separately instead call [OH_AudioRoutingManager_ReleaseDevices](capi-native-audio-routing-manager-h.md#oh_audioroutingmanager_releasedevices) to release the DeviceDescriptor array when it is no use anymore. |
-| uint32_t *size | pointer variable that will be set the encoding type size value. |
+| [OH_AudioDeviceDescriptor](capi-ohaudio-oh-audiodevicedescriptor.md) \*audioDeviceDescriptor | reference returned by [OH_AudioRoutingManager_GetDevices](capi-native-audio-routing-manager-h.md#oh_audioroutingmanager_getdevices) or OH_AudioRouterManager_OnDeviceChangedCallback. |
+| [OH_AudioStream_EncodingType](capi-native-audiostream-base-h.md#oh_audiostream_encodingtype) \*\*encodingTypes | the [OH_AudioStream_EncodingType](capi-native-audiostream-base-h.md#oh_audiostream_encodingtype) Do not release the encodingTypes pointer separately instead call [OH_AudioRoutingManager_ReleaseDevices](capi-native-audio-routing-manager-h.md#oh_audioroutingmanager_releasedevices) to release the DeviceDescriptor array when it is no use anymore. |
+| uint32_t \*size | pointer variable that will be set the encoding type size value. |
 
 **Returns**:
 

@@ -15,6 +15,6 @@
 | uint16_t rr_class | <!--Device-uint16_t rr_class--><!--Device-uint16_t rr_class-End--> |
 | uint32_t ttl | <!--Device-uint32_t ttl--><!--Device-uint32_t ttl-End--> |
 | uint16_t rdlength | <!--Device-uint16_t rdlength--><!--Device-uint16_t rdlength-End--> |
-| const unsigned char *rdata | <!--Device-const unsigned char *rdata--><!--Device-const unsigned char *rdata-End--> |
+| const unsigned char \*rdata | <!--Device-const unsigned char *rdata--><!--Device-const unsigned char *rdata-End--> |
 
 

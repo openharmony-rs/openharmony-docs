@@ -30,9 +30,9 @@
 | [ArkWeb_WebMessageAPI](capi-web-arkweb-webmessageapi.md) | ArkWeb_WebMessageAPI | ArkWeb_WebMessageAPI是Web消息相关Native API结构体。该结构体提供了创建和销毁消息、设置和获取消息类型、管理消息数据缓冲区等函数。此API是postMessage桥接的一部分， 支持Native代码与HTML页面之间的双向通信。<br>Web消息相关接口需在UI线程中调用OH_ArkWeb_GetNativeAPI方法获取，调用前建议通过[ARKWEB_MEMBER_MISSING](capi-arkweb-type-h.md#宏定义) 校验函数指针的可用性，避免SDK与设备ROM不匹配导致崩溃。 |
 | [ArkWeb_CookieManagerAPI](capi-web-arkweb-cookiemanagerapi.md) | ArkWeb_CookieManagerAPI | ArkWeb_CookieManagerAPI是Cookie管理相关Native API结构体。该结构体提供了Cookie的读取、设置、清除和同步等操作能力，适用于需要在WebView组件中管理用户会话、 跟踪用户首选项等场景，能够帮助开发者便捷地实现数据持久化和状态同步。<br>CookieManager相关接口需在UI线程中调用OH_ArkWeb_GetNativeAPI方法获取，调用前建议通过 [ARKWEB_MEMBER_MISSING](capi-arkweb-type-h.md#宏定义)校验函数指针的可用性，避免SDK与设备ROM不匹配导致崩溃。从API版本26.0.1开始， 调用[OH_NativeArkWeb_LazyInitializeWebEngineInCookieManager](capi-native-interface-arkweb-h.md#oh_nativearkweb_lazyinitializewebengineincookiemanager)设置为true后，CookieManager相关接口支持在非UI线程使用。 |
 | [ArkWeb_JavaScriptValueAPI](capi-web-arkweb-javascriptvalueapi.md) | ArkWeb_JavaScriptValueAPI | ArkWeb_JavaScriptValueAPI是JavaScript相关Native API结构体。该结构体提供了创建JavaScript值的函数， 支持将Native数据转换为JavaScript可识别的格式并返回给HTML。该转换机制根据指定的JavaScript值类型对Native数据缓冲区进行解析和封装，生成对应的JavaScript值对象。 适用于需要从Native层向Web层传递数据的应用场景，能够实现Native与Web之间的双向数据交互，提升应用开发灵活性。<br>在UI线程中调用OH_ArkWeb_GetNativeAPI方法获取JavaScript相关接口。 调用前建议通过[ARKWEB_MEMBER_MISSING](capi-arkweb-type-h.md#宏定义)校验函数指针的可用性，避免SDK与设备ROM不匹配导致崩溃。 |
-| [ArkWeb_WebMessage*](capi-web-arkweb-webmessage8h.md) | ArkWeb_WebMessagePtr | ArkWeb_WebMessage是用于跨上下文消息通信的Web消息结构体，定义了消息的基本格式和数据承载能力。该结构体是Web消息通信的基础数据单元，支持在Native代码和Web页面之间传递字符串和二进制数据。<br> **使用场景：**<br>用于在Native端和Web页面之间进行消息通信，例如： - Native端向Web页面发送控制指令或数据。 - Web页面向Native端发送用户操作结果或请求数据。 - 跨上下文的异步消息传递和数据同步。 |
-| [ArkWeb_JavaScriptValue*](capi-web-arkweb-javascriptvalue8h.md) | ArkWeb_JavaScriptValuePtr | ArkWeb_JavaScriptValue是用于在Native代码中封装JavaScript值的结构体，提供了JavaScript值的基本创建和操作能力。 该结构体支持将Native数据转换为JavaScript可识别的格式，解决Native与JavaScript双向数据传递的类型安全与格式兼容问题，是JavaScript桥接通信中的数据传递基础类型，有助于减少手动转换成本、 提升桥接通信效率并增强可维护性。 |
-| [ArkWeb_WebMessagePort*](capi-web-arkweb-webmessageport8h.md) | ArkWeb_WebMessagePortPtr | ArkWeb_WebMessagePort是Web消息端口结构体，表示MessageChannel的两个端口之一，用于发送和接收消息。该结构体支持在Native代码和Web页面之间进行双向消息通信。 |
+| [ArkWeb_WebMessage\*](capi-web-arkweb-webmessage8h.md) | ArkWeb_WebMessagePtr | ArkWeb_WebMessage是用于跨上下文消息通信的Web消息结构体，定义了消息的基本格式和数据承载能力。该结构体是Web消息通信的基础数据单元，支持在Native代码和Web页面之间传递字符串和二进制数据。<br> **使用场景：**<br>用于在Native端和Web页面之间进行消息通信，例如： - Native端向Web页面发送控制指令或数据。 - Web页面向Native端发送用户操作结果或请求数据。 - 跨上下文的异步消息传递和数据同步。 |
+| [ArkWeb_JavaScriptValue\*](capi-web-arkweb-javascriptvalue8h.md) | ArkWeb_JavaScriptValuePtr | ArkWeb_JavaScriptValue是用于在Native代码中封装JavaScript值的结构体，提供了JavaScript值的基本创建和操作能力。 该结构体支持将Native数据转换为JavaScript可识别的格式，解决Native与JavaScript双向数据传递的类型安全与格式兼容问题，是JavaScript桥接通信中的数据传递基础类型，有助于减少手动转换成本、 提升桥接通信效率并增强可维护性。 |
+| [ArkWeb_WebMessagePort\*](capi-web-arkweb-webmessageport8h.md) | ArkWeb_WebMessagePortPtr | ArkWeb_WebMessagePort是Web消息端口结构体，表示MessageChannel的两个端口之一，用于发送和接收消息。该结构体支持在Native代码和Web页面之间进行双向消息通信。 |
 
 ### 枚举
 
@@ -45,19 +45,19 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| ARKWEB_MEMBER_EXISTS(s, f)  ((intptr_t) & ((s)->f) - (intptr_t)(s) + sizeof((s)->f) <= *(size_t *)(s)) | 检查结构体中是否存在该成员变量。<br>**起始版本：** 12 |
+| ARKWEB_MEMBER_EXISTS(s, f)  ((intptr_t) & ((s)->f) - (intptr_t)(s) + sizeof((s)->f) <= \*(size_t \*)(s)) | 检查结构体中是否存在该成员变量。<br>**起始版本：** 12 |
 | ARKWEB_MEMBER_MISSING(s, f) (!ARKWEB_MEMBER_EXISTS(s, f) \|\| !((s)->f)) | 当前结构体存在该成员变量则返回false，否则返回true。<br>**起始版本：** 12 |
 
 ### 函数
 
 | 名称 | typedef关键字 | 描述 |
 | -- | -- | -- |
-| [typedef void (\*ArkWeb_OnJavaScriptCallback)(const char* webTag, const ArkWeb_JavaScriptBridgeData* data, void* userData)](#arkweb_onjavascriptcallback) | ArkWeb_OnJavaScriptCallback | 注入的JavaScript执行完成的回调。用于获取JavaScript代码在Web组件中的执行结果，例如在需要根据JavaScript返回的数据更新原生UI或执行后续逻辑的场景中使用。 |
-| [typedef void (\*ArkWeb_OnJavaScriptProxyCallback)(const char* webTag, const ArkWeb_JavaScriptBridgeData* dataArray, size_t arraySize, void* userData)](#arkweb_onjavascriptproxycallback) | ArkWeb_OnJavaScriptProxyCallback | Proxy方法被执行的回调。Proxy方法用于Native侧与JavaScript侧的对象交互和自定义操作。 |
-| [typedef ArkWeb_JavaScriptValuePtr (\*ArkWeb_OnJavaScriptProxyCallbackWithResult)(const char* webTag, const ArkWeb_JavaScriptBridgeData* dataArray, size_t arraySize, void* userData)](#arkweb_onjavascriptproxycallbackwithresult) | ArkWeb_OnJavaScriptProxyCallbackWithResult | Proxy方法被执行的回调（有返回值）。用于在JavaScript调用注入的Proxy方法时接收通知并返回执行结果，适用于实现JavaScript与原生代码的桥接通信场景，例如拦截JavaScript调用、执行原生逻辑、 计算结果并将结果返回给JavaScript。 |
-| [typedef void (\*ArkWeb_OnComponentCallback)(const char* webTag, void* userData)](#arkweb_oncomponentcallback) | ArkWeb_OnComponentCallback | 接收Web组件事件通知的回调。用于接收Web组件生命周期事件通知，例如页面加载完成、页面销毁、组件可见性变化等场景下的状态变更通知。 |
-| [typedef void (\*ArkWeb_OnScrollCallback)(const char* webTag, void* userData, double x, double y)](#arkweb_onscrollcallback) | ArkWeb_OnScrollCallback | Web组件滚动时的回调函数。 |
-| [typedef void (\*ArkWeb_OnMessageEventHandler)(const char* webTag, const ArkWeb_WebMessagePortPtr port, const ArkWeb_WebMessagePtr message, void* userData)](#arkweb_onmessageeventhandler) | ArkWeb_OnMessageEventHandler | 处理HTML发送过来的Post Message数据。 |
+| [typedef void (\*ArkWeb_OnJavaScriptCallback)(const char\* webTag, const ArkWeb_JavaScriptBridgeData\* data, void\* userData)](#arkweb_onjavascriptcallback) | ArkWeb_OnJavaScriptCallback | 注入的JavaScript执行完成的回调。用于获取JavaScript代码在Web组件中的执行结果，例如在需要根据JavaScript返回的数据更新原生UI或执行后续逻辑的场景中使用。 |
+| [typedef void (\*ArkWeb_OnJavaScriptProxyCallback)(const char\* webTag, const ArkWeb_JavaScriptBridgeData\* dataArray, size_t arraySize, void\* userData)](#arkweb_onjavascriptproxycallback) | ArkWeb_OnJavaScriptProxyCallback | Proxy方法被执行的回调。Proxy方法用于Native侧与JavaScript侧的对象交互和自定义操作。 |
+| [typedef ArkWeb_JavaScriptValuePtr (\*ArkWeb_OnJavaScriptProxyCallbackWithResult)(const char\* webTag, const ArkWeb_JavaScriptBridgeData\* dataArray, size_t arraySize, void\* userData)](#arkweb_onjavascriptproxycallbackwithresult) | ArkWeb_OnJavaScriptProxyCallbackWithResult | Proxy方法被执行的回调（有返回值）。用于在JavaScript调用注入的Proxy方法时接收通知并返回执行结果，适用于实现JavaScript与原生代码的桥接通信场景，例如拦截JavaScript调用、执行原生逻辑、 计算结果并将结果返回给JavaScript。 |
+| [typedef void (\*ArkWeb_OnComponentCallback)(const char\* webTag, void\* userData)](#arkweb_oncomponentcallback) | ArkWeb_OnComponentCallback | 接收Web组件事件通知的回调。用于接收Web组件生命周期事件通知，例如页面加载完成、页面销毁、组件可见性变化等场景下的状态变更通知。 |
+| [typedef void (\*ArkWeb_OnScrollCallback)(const char\* webTag, void\* userData, double x, double y)](#arkweb_onscrollcallback) | ArkWeb_OnScrollCallback | Web组件滚动时的回调函数。 |
+| [typedef void (\*ArkWeb_OnMessageEventHandler)(const char\* webTag, const ArkWeb_WebMessagePortPtr port, const ArkWeb_WebMessagePtr message, void\* userData)](#arkweb_onmessageeventhandler) | ArkWeb_OnMessageEventHandler | 处理HTML发送过来的Post Message数据。 |
 
 ## 枚举类型说明
 
@@ -128,9 +128,9 @@ typedef void (*ArkWeb_OnJavaScriptCallback)(const char* webTag, const ArkWeb_Jav
 
 | 参数项 | 描述 |
 | -- | -- |
-| const char* webTag | [in] Web组件名称。 |
-| [const ArkWeb_JavaScriptBridgeData](capi-web-arkweb-javascriptbridgedata.md)* data | [in] JavaScriptBridge数据。 |
-| void* userData | [in] 用户自定义的数据。 |
+| const char\* webTag | [in] Web组件名称。 |
+| [const ArkWeb_JavaScriptBridgeData](capi-web-arkweb-javascriptbridgedata.md)\* data | [in] JavaScriptBridge数据。 |
+| void\* userData | [in] 用户自定义的数据。 |
 
 ### ArkWeb_OnJavaScriptProxyCallback()
 
@@ -152,10 +152,10 @@ Proxy方法被执行的回调。Proxy方法用于Native侧与JavaScript侧的对
 
 | 参数项 | 描述 |
 | -- | -- |
-| const char* webTag | [in] Web组件名称。 |
-| [const ArkWeb_JavaScriptBridgeData](capi-web-arkweb-javascriptbridgedata.md)* dataArray | [in] 数组数据。 |
+| const char\* webTag | [in] Web组件名称。 |
+| [const ArkWeb_JavaScriptBridgeData](capi-web-arkweb-javascriptbridgedata.md)\* dataArray | [in] 数组数据。 |
 | size_t arraySize | [in] 数组大小。 |
-| void* userData | [in] 用户自定义的数据。 |
+| void\* userData | [in] 用户自定义的数据。 |
 
 ### ArkWeb_OnJavaScriptProxyCallbackWithResult()
 
@@ -177,10 +177,10 @@ Proxy方法被执行的回调（有返回值）。用于在JavaScript调用注�
 
 | 参数项 | 描述 |
 | -- | -- |
-| const char* webTag | Web组件名称。 |
-| [const ArkWeb_JavaScriptBridgeData](capi-web-arkweb-javascriptbridgedata.md)* dataArray | 数组数据。 |
+| const char\* webTag | Web组件名称。 |
+| [const ArkWeb_JavaScriptBridgeData](capi-web-arkweb-javascriptbridgedata.md)\* dataArray | 数组数据。 |
 | size_t arraySize | 数组大小。 |
-| void* userData | 用户自定义的数据。 |
+| void\* userData | 用户自定义的数据。 |
 
 ### ArkWeb_OnComponentCallback()
 
@@ -202,8 +202,8 @@ typedef void (*ArkWeb_OnComponentCallback)(const char* webTag, void* userData)
 
 | 参数项 | 描述 |
 | -- | -- |
-| const char* webTag | [in] Web组件名称。 |
-| void* userData | [in] 用户自定义的数据。 |
+| const char\* webTag | [in] Web组件名称。 |
+| void\* userData | [in] 用户自定义的数据。 |
 
 ### ArkWeb_OnScrollCallback()
 
@@ -225,8 +225,8 @@ Web组件滚动时的回调函数。
 
 | 参数项 | 描述 |
 | -- | -- |
-| const char* webTag | Web组件名称。 |
-| void* userData | 用户自定义的数据。 |
+| const char\* webTag | Web组件名称。 |
+| void\* userData | 用户自定义的数据。 |
 | double x | X轴滚动偏移。单位：vp。 |
 | double y | Y轴滚动偏移。单位：vp。 |
 
@@ -250,9 +250,9 @@ typedef void (*ArkWeb_OnMessageEventHandler)(const char* webTag, const ArkWeb_We
 
 | 参数项 | 描述 |
 | -- | -- |
-| const char* webTag | Web组件名称。 |
+| const char\* webTag | Web组件名称。 |
 | [const ArkWeb_WebMessagePortPtr](capi-web-arkweb-webmessageport8h.md) port | Post Message端口。 |
 | [const ArkWeb_WebMessagePtr](capi-web-arkweb-webmessage8h.md) message | Post Message数据。 |
-| void* userData | 用户自定义的数据。 |
+| void\* userData | 用户自定义的数据。 |
 
 

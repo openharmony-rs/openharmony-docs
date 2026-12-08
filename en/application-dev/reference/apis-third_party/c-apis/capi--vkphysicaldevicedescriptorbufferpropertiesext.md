@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| void* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
+| void\* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
 | VkBool32 combinedImageSamplerDescriptorSingleArray | <!--Device-VkBool32 combinedImageSamplerDescriptorSingleArray--><!--Device-VkBool32 combinedImageSamplerDescriptorSingleArray-End--> |
 | VkBool32 bufferlessPushDescriptors | <!--Device-VkBool32 bufferlessPushDescriptors--><!--Device-VkBool32 bufferlessPushDescriptors-End--> |
 | VkBool32 allowSamplerImageViewPostSubmitCreation | <!--Device-VkBool32 allowSamplerImageViewPostSubmitCreation--><!--Device-VkBool32 allowSamplerImageViewPostSubmitCreation-End--> |

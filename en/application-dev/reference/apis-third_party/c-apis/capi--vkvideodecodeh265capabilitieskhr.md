@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| void* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
+| void\* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
 | StdVideoH265LevelIdc maxLevelIdc | <!--Device-StdVideoH265LevelIdc maxLevelIdc--><!--Device-StdVideoH265LevelIdc maxLevelIdc-End--> |
 
 

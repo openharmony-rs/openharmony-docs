@@ -37,23 +37,23 @@ Provides model-related APIs for model creation and inference.
 | -- | -- | -- |
 | [typedef bool (\*OH_AI_KernelCallBack)(const OH_AI_TensorHandleArray inputs, const OH_AI_TensorHandleArray outputs, const OH_AI_CallBackParam kernel_Info)](#oh_ai_kernelcallback) | OH_AI_KernelCallBack | Defines the callback function for kernel execution.<br> This callback is invoked during kernel execution. |
 | [OH_AI_API OH_AI_ModelHandle OH_AI_ModelCreate(void)](#oh_ai_modelcreate) | - | Create a model object. |
-| [OH_AI_API void OH_AI_ModelDestroy(OH_AI_ModelHandle *model)](#oh_ai_modeldestroy) | - | Destroy the model object. |
-| [OH_AI_API OH_AI_Status OH_AI_ModelBuild(OH_AI_ModelHandle model, const void *model_data, size_t data_size, OH_AI_ModelType model_type, const OH_AI_ContextHandle model_context)](#oh_ai_modelbuild) | - | Build the model from model file buffer so that it can run on a device. |
-| [OH_AI_API OH_AI_Status OH_AI_ModelBuildFromFile(OH_AI_ModelHandle model, const char *model_path, OH_AI_ModelType model_type, const OH_AI_ContextHandle model_context)](#oh_ai_modelbuildfromfile) | - | Load and build the model from model path so that it can run on a device. |
-| [OH_AI_API OH_AI_Status OH_AI_ModelResize(OH_AI_ModelHandle model, const OH_AI_TensorHandleArray inputs, OH_AI_ShapeInfo *shape_infos, size_t shape_info_num)](#oh_ai_modelresize) | - | Resizes the shapes of inputs. |
-| [OH_AI_API OH_AI_Status OH_AI_ModelPredict(OH_AI_ModelHandle model, const OH_AI_TensorHandleArray inputs, OH_AI_TensorHandleArray *outputs, const OH_AI_KernelCallBack before, const OH_AI_KernelCallBack after)](#oh_ai_modelpredict) | - | Inference model. |
+| [OH_AI_API void OH_AI_ModelDestroy(OH_AI_ModelHandle \*model)](#oh_ai_modeldestroy) | - | Destroy the model object. |
+| [OH_AI_API OH_AI_Status OH_AI_ModelBuild(OH_AI_ModelHandle model, const void \*model_data, size_t data_size, OH_AI_ModelType model_type, const OH_AI_ContextHandle model_context)](#oh_ai_modelbuild) | - | Build the model from model file buffer so that it can run on a device. |
+| [OH_AI_API OH_AI_Status OH_AI_ModelBuildFromFile(OH_AI_ModelHandle model, const char \*model_path, OH_AI_ModelType model_type, const OH_AI_ContextHandle model_context)](#oh_ai_modelbuildfromfile) | - | Load and build the model from model path so that it can run on a device. |
+| [OH_AI_API OH_AI_Status OH_AI_ModelResize(OH_AI_ModelHandle model, const OH_AI_TensorHandleArray inputs, OH_AI_ShapeInfo \*shape_infos, size_t shape_info_num)](#oh_ai_modelresize) | - | Resizes the shapes of inputs. |
+| [OH_AI_API OH_AI_Status OH_AI_ModelPredict(OH_AI_ModelHandle model, const OH_AI_TensorHandleArray inputs, OH_AI_TensorHandleArray \*outputs, const OH_AI_KernelCallBack before, const OH_AI_KernelCallBack after)](#oh_ai_modelpredict) | - | Inference model. |
 | [OH_AI_API OH_AI_TensorHandleArray OH_AI_ModelGetInputs(const OH_AI_ModelHandle model)](#oh_ai_modelgetinputs) | - | Obtains all input tensor handles of the model. |
 | [OH_AI_API OH_AI_TensorHandleArray OH_AI_ModelGetOutputs(const OH_AI_ModelHandle model)](#oh_ai_modelgetoutputs) | - | Obtains all output tensor handles of the model. |
-| [OH_AI_API OH_AI_TensorHandle OH_AI_ModelGetInputByTensorName(const OH_AI_ModelHandle model, const char *tensor_name)](#oh_ai_modelgetinputbytensorname) | - | Obtains the input tensor handle of the model by name. |
-| [OH_AI_API OH_AI_TensorHandle OH_AI_ModelGetOutputByTensorName(const OH_AI_ModelHandle model, const char *tensor_name)](#oh_ai_modelgetoutputbytensorname) | - | Obtains the output tensor handle of the model by name. |
+| [OH_AI_API OH_AI_TensorHandle OH_AI_ModelGetInputByTensorName(const OH_AI_ModelHandle model, const char \*tensor_name)](#oh_ai_modelgetinputbytensorname) | - | Obtains the input tensor handle of the model by name. |
+| [OH_AI_API OH_AI_TensorHandle OH_AI_ModelGetOutputByTensorName(const OH_AI_ModelHandle model, const char \*tensor_name)](#oh_ai_modelgetoutputbytensorname) | - | Obtains the output tensor handle of the model by name. |
 | [OH_AI_API OH_AI_TrainCfgHandle OH_AI_TrainCfgCreate(void)](#oh_ai_traincfgcreate) | - | Create a TrainCfg object. Only valid for Lite Train. |
-| [OH_AI_API void OH_AI_TrainCfgDestroy(OH_AI_TrainCfgHandle *train_cfg)](#oh_ai_traincfgdestroy) | - | Destroy the train_cfg object. Only valid for Lite Train. |
-| [OH_AI_API char **OH_AI_TrainCfgGetLossName(OH_AI_TrainCfgHandle train_cfg, size_t *num)](#oh_ai_traincfggetlossname) | - | Obtains part of the name that identify a loss kernel. Only valid for Lite Train. |
-| [OH_AI_API void OH_AI_TrainCfgSetLossName(OH_AI_TrainCfgHandle train_cfg, const char **loss_name, size_t num)](#oh_ai_traincfgsetlossname) | - | Set part of the name that identify a loss kernel. Only valid for Lite Train. |
+| [OH_AI_API void OH_AI_TrainCfgDestroy(OH_AI_TrainCfgHandle \*train_cfg)](#oh_ai_traincfgdestroy) | - | Destroy the train_cfg object. Only valid for Lite Train. |
+| [OH_AI_API char \*\*OH_AI_TrainCfgGetLossName(OH_AI_TrainCfgHandle train_cfg, size_t \*num)](#oh_ai_traincfggetlossname) | - | Obtains part of the name that identify a loss kernel. Only valid for Lite Train. |
+| [OH_AI_API void OH_AI_TrainCfgSetLossName(OH_AI_TrainCfgHandle train_cfg, const char \*\*loss_name, size_t num)](#oh_ai_traincfgsetlossname) | - | Set part of the name that identify a loss kernel. Only valid for Lite Train. |
 | [OH_AI_API OH_AI_OptimizationLevel OH_AI_TrainCfgGetOptimizationLevel(OH_AI_TrainCfgHandle train_cfg)](#oh_ai_traincfggetoptimizationlevel) | - | Obtains optimization level of the train_cfg. Only valid for Lite Train. |
 | [OH_AI_API void OH_AI_TrainCfgSetOptimizationLevel(OH_AI_TrainCfgHandle train_cfg, OH_AI_OptimizationLevel level)](#oh_ai_traincfgsetoptimizationlevel) | - | Set optimization level of the train_cfg. Only valid for Lite Train. |
-| [OH_AI_API OH_AI_Status OH_AI_TrainModelBuild(OH_AI_ModelHandle model, const void *model_data, size_t data_size, OH_AI_ModelType model_type, const OH_AI_ContextHandle model_context, const OH_AI_TrainCfgHandle train_cfg)](#oh_ai_trainmodelbuild) | - | Build the train model from model buffer so that it can run on a device. Only valid for Lite Train. |
-| [OH_AI_API OH_AI_Status OH_AI_TrainModelBuildFromFile(OH_AI_ModelHandle model, const char *model_path, OH_AI_ModelType model_type, const OH_AI_ContextHandle model_context, const OH_AI_TrainCfgHandle train_cfg)](#oh_ai_trainmodelbuildfromfile) | - | Load and build the training model from a model file path so that it can run on a device. Only valid for Lite Train. |
+| [OH_AI_API OH_AI_Status OH_AI_TrainModelBuild(OH_AI_ModelHandle model, const void \*model_data, size_t data_size, OH_AI_ModelType model_type, const OH_AI_ContextHandle model_context, const OH_AI_TrainCfgHandle train_cfg)](#oh_ai_trainmodelbuild) | - | Build the train model from model buffer so that it can run on a device. Only valid for Lite Train. |
+| [OH_AI_API OH_AI_Status OH_AI_TrainModelBuildFromFile(OH_AI_ModelHandle model, const char \*model_path, OH_AI_ModelType model_type, const OH_AI_ContextHandle model_context, const OH_AI_TrainCfgHandle train_cfg)](#oh_ai_trainmodelbuildfromfile) | - | Load and build the training model from a model file path so that it can run on a device. Only valid for Lite Train. |
 | [OH_AI_API OH_AI_Status OH_AI_RunStep(OH_AI_ModelHandle model, const OH_AI_KernelCallBack before, const OH_AI_KernelCallBack after)](#oh_ai_runstep) | - | Train model by step. Only valid for Lite Train. |
 | [OH_AI_API OH_AI_Status OH_AI_ModelSetLearningRate(OH_AI_ModelHandle model, float learning_rate)](#oh_ai_modelsetlearningrate) | - | Sets the Learning Rate of the training. Only valid for Lite Train. |
 | [OH_AI_API float OH_AI_ModelGetLearningRate(OH_AI_ModelHandle model)](#oh_ai_modelgetlearningrate) | - | Obtains the Learning Rate of the optimizer. Only valid for Lite Train. |
@@ -62,18 +62,18 @@ Provides model-related APIs for model creation and inference.
 | [OH_AI_API bool OH_AI_ModelGetTrainMode(OH_AI_ModelHandle model)](#oh_ai_modelgettrainmode) | - | Get the model running mode. |
 | [OH_AI_API OH_AI_Status OH_AI_ModelSetTrainMode(OH_AI_ModelHandle model, bool train)](#oh_ai_modelsettrainmode) | - | Set the model running mode. Only valid for Lite Train. |
 | [OH_AI_API OH_AI_Status OH_AI_ModelSetupVirtualBatch(OH_AI_ModelHandle model, int virtual_batch_multiplier, float lr, float momentum)](#oh_ai_modelsetupvirtualbatch) | - | Setup training with virtual batches. Only valid for Lite Train. |
-| [OH_AI_API OH_AI_Status OH_AI_ExportModel(OH_AI_ModelHandle model, OH_AI_ModelType model_type, const char *model_file, OH_AI_QuantizationType quantization_type, bool export_inference_only, char **output_tensor_name, size_t num)](#oh_ai_exportmodel) | - | Export a training model to a file. Only valid for Lite Train. |
-| [OH_AI_API OH_AI_Status OH_AI_ExportModelBuffer(OH_AI_ModelHandle model, OH_AI_ModelType model_type, void *model_data, size_t *data_size, OH_AI_QuantizationType quantization_type, bool export_inference_only, char **output_tensor_name, size_t num)](#oh_ai_exportmodelbuffer) | - | Export a training model to a memory buffer. Only valid for Lite Train. |
-| [OH_AI_API OH_AI_Status OH_AI_ExportWeightsCollaborateWithMicro(OH_AI_ModelHandle model, OH_AI_ModelType model_type, const char *weight_file, bool is_inference, bool enable_fp16, char **changeable_weights_name, size_t num)](#oh_ai_exportweightscollaboratewithmicro) | - | Export model's weights, which can be used in micro only. Only valid for Lite Train. |
-| [OH_AI_API OH_AI_Status OH_AI_ModelLoadConfig(OH_AI_ModelHandle model, const char *config_path)](#oh_ai_modelloadconfig) | - | Load the config file of the model. |
-| [OH_AI_API OH_AI_Status OH_AI_ModelPredictWithConfig(OH_AI_ModelHandle model, const OH_AI_TensorHandleArray inputs, OH_AI_TensorHandleArray *outputs, const char *config, const OH_AI_KernelCallBack before, const OH_AI_KernelCallBack after)](#oh_ai_modelpredictwithconfig) | - | Run model inference with configuration. |
+| [OH_AI_API OH_AI_Status OH_AI_ExportModel(OH_AI_ModelHandle model, OH_AI_ModelType model_type, const char \*model_file, OH_AI_QuantizationType quantization_type, bool export_inference_only, char \*\*output_tensor_name, size_t num)](#oh_ai_exportmodel) | - | Export a training model to a file. Only valid for Lite Train. |
+| [OH_AI_API OH_AI_Status OH_AI_ExportModelBuffer(OH_AI_ModelHandle model, OH_AI_ModelType model_type, void \*model_data, size_t \*data_size, OH_AI_QuantizationType quantization_type, bool export_inference_only, char \*\*output_tensor_name, size_t num)](#oh_ai_exportmodelbuffer) | - | Export a training model to a memory buffer. Only valid for Lite Train. |
+| [OH_AI_API OH_AI_Status OH_AI_ExportWeightsCollaborateWithMicro(OH_AI_ModelHandle model, OH_AI_ModelType model_type, const char \*weight_file, bool is_inference, bool enable_fp16, char \*\*changeable_weights_name, size_t num)](#oh_ai_exportweightscollaboratewithmicro) | - | Export model's weights, which can be used in micro only. Only valid for Lite Train. |
+| [OH_AI_API OH_AI_Status OH_AI_ModelLoadConfig(OH_AI_ModelHandle model, const char \*config_path)](#oh_ai_modelloadconfig) | - | Load the config file of the model. |
+| [OH_AI_API OH_AI_Status OH_AI_ModelPredictWithConfig(OH_AI_ModelHandle model, const OH_AI_TensorHandleArray inputs, OH_AI_TensorHandleArray \*outputs, const char \*config, const OH_AI_KernelCallBack before, const OH_AI_KernelCallBack after)](#oh_ai_modelpredictwithconfig) | - | Run model inference with configuration. |
 
 ### Variables
 
 | Name | Description |
 | -- | -- |
-| void *OH_AI_ModelHandle | Defines a pointer to a model object.<br>**Since**: 9<br>**System capability**: SystemCapability.Ai.MindSpore<br><!--Device-void *OH_AI_ModelHandle--><!--Device-void *OH_AI_ModelHandle-End--> |
-| void *OH_AI_TrainCfgHandle | Defines a pointer to a training configuration object.<br>**Since**: 11<br>**System capability**: SystemCapability.Ai.MindSpore<br><!--Device-void *OH_AI_TrainCfgHandle--><!--Device-void *OH_AI_TrainCfgHandle-End--> |
+| void \*OH_AI_ModelHandle | Defines a pointer to a model object.<br>**Since**: 9<br>**System capability**: SystemCapability.Ai.MindSpore<br><!--Device-void *OH_AI_ModelHandle--><!--Device-void *OH_AI_ModelHandle-End--> |
+| void \*OH_AI_TrainCfgHandle | Defines a pointer to a training configuration object.<br>**Since**: 11<br>**System capability**: SystemCapability.Ai.MindSpore<br><!--Device-void *OH_AI_TrainCfgHandle--><!--Device-void *OH_AI_TrainCfgHandle-End--> |
 
 ## Function description
 
@@ -149,7 +149,7 @@ Destroy the model object.
 
 | Parameter | Description |
 | -- | -- |
-| OH_AI_ModelHandle *model | [in,out] Model object handle address. |
+| OH_AI_ModelHandle \*model | [in,out] Model object handle address. |
 
 ### OH_AI_ModelBuild()
 
@@ -172,7 +172,7 @@ Build the model from model file buffer so that it can run on a device.
 | Parameter | Description |
 | -- | -- |
 | OH_AI_ModelHandle model | [in] Model object handle. |
-| const void *model_data | [in] Define the buffer read from a model file. |
+| const void \*model_data | [in] Define the buffer read from a model file. |
 | size_t data_size | [in] Define bytes number of model file buffer. |
 | OH_AI_ModelType model_type | [in] Define The type of model file. |
 | const OH_AI_ContextHandle model_context | [in] Define the context used to store options during execution. |
@@ -204,7 +204,7 @@ Load and build the model from model path so that it can run on a device.
 | Parameter | Description |
 | -- | -- |
 | OH_AI_ModelHandle model | [in] Model object handle. |
-| const char *model_path | [in] Define the model file path. |
+| const char \*model_path | [in] Define the model file path. |
 | OH_AI_ModelType model_type | [in] Define The type of model file. |
 | const OH_AI_ContextHandle model_context | [in] Define the context used to store options during execution. |
 
@@ -236,7 +236,7 @@ Resizes the shapes of inputs.
 | -- | -- |
 | OH_AI_ModelHandle model | [in] Model object handle. |
 | [const OH_AI_TensorHandleArray](capi-mindspore-oh-ai-tensorhandlearray.md) inputs | [in] The array that includes all input tensor handles. |
-| [OH_AI_ShapeInfo](capi-mindspore-oh-ai-shapeinfo.md) *shape_infos | [in] Defines the new shapes of inputs, should be consistent with inputs. |
+| [OH_AI_ShapeInfo](capi-mindspore-oh-ai-shapeinfo.md) \*shape_infos | [in] Defines the new shapes of inputs, should be consistent with inputs. |
 | size_t shape_info_num | [in] The num of shape_infos. |
 
 **Returns**:
@@ -267,7 +267,7 @@ Inference model.
 | -- | -- |
 | OH_AI_ModelHandle model | [in] Model object handle. |
 | [const OH_AI_TensorHandleArray](capi-mindspore-oh-ai-tensorhandlearray.md) inputs | [in] The array that includes all input tensor handles. |
-| [OH_AI_TensorHandleArray](capi-mindspore-oh-ai-tensorhandlearray.md) *outputs | [out] The array that includes all output tensor handles. |
+| [OH_AI_TensorHandleArray](capi-mindspore-oh-ai-tensorhandlearray.md) \*outputs | [out] The array that includes all output tensor handles. |
 | [const OH_AI_KernelCallBack](capi-model-h.md#oh_ai_kernelcallback) before | [in] Callback invoked before each kernel execution. |
 | [const OH_AI_KernelCallBack](capi-model-h.md#oh_ai_kernelcallback) after | [in] Callback invoked after each kernel execution. |
 
@@ -354,7 +354,7 @@ Obtains the input tensor handle of the model by name.
 | Parameter | Description |
 | -- | -- |
 | const OH_AI_ModelHandle model | [in] Model object handle. |
-| const char *tensor_name | [in] The name of tensor. |
+| const char \*tensor_name | [in] The name of tensor. |
 
 **Returns**:
 
@@ -383,7 +383,7 @@ Obtains the output tensor handle of the model by name.
 | Parameter | Description |
 | -- | -- |
 | const OH_AI_ModelHandle model | [in] Model object handle. |
-| const char *tensor_name | [in] The name of tensor. |
+| const char \*tensor_name | [in] The name of tensor. |
 
 **Returns**:
 
@@ -433,7 +433,7 @@ Destroy the train_cfg object. Only valid for Lite Train.
 
 | Parameter | Description |
 | -- | -- |
-| OH_AI_TrainCfgHandle *train_cfg | [in,out] TrainCfg object handle. |
+| OH_AI_TrainCfgHandle \*train_cfg | [in,out] TrainCfg object handle. |
 
 ### OH_AI_TrainCfgGetLossName()
 
@@ -456,13 +456,13 @@ Obtains part of the name that identify a loss kernel. Only valid for Lite Train.
 | Parameter | Description |
 | -- | -- |
 | OH_AI_TrainCfgHandle train_cfg | [in] TrainCfg object handle. |
-| size_t *num | [out] The num of loss_name. |
+| size_t \*num | [out] The num of loss_name. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| OH_AI_API char ** | loss_name. |
+| OH_AI_API char \*\* | loss_name. |
 
 ### OH_AI_TrainCfgSetLossName()
 
@@ -485,7 +485,7 @@ Set part of the name that identify a loss kernel. Only valid for Lite Train.
 | Parameter | Description |
 | -- | -- |
 | OH_AI_TrainCfgHandle train_cfg | [in] TrainCfg object handle. |
-| const char **loss_name | [in] Define part of the name that identify a loss kernel. |
+| const char \*\*loss_name | [in] Define part of the name that identify a loss kernel. |
 | size_t num | [in] The num of loss_name. |
 
 ### OH_AI_TrainCfgGetOptimizationLevel()
@@ -560,7 +560,7 @@ Build the train model from model buffer so that it can run on a device. Only val
 | Parameter | Description |
 | -- | -- |
 | OH_AI_ModelHandle model | [in] Model object handle. |
-| const void *model_data | [in] Define the buffer read from a model file. |
+| const void \*model_data | [in] Define the buffer read from a model file. |
 | size_t data_size | [in] Define bytes number of model file buffer. |
 | OH_AI_ModelType model_type | [in] Define The type of model file. |
 | const OH_AI_ContextHandle model_context | [in] Define the context used to store options during execution. |
@@ -593,7 +593,7 @@ Load and build the training model from a model file path so that it can run on a
 | Parameter | Description |
 | -- | -- |
 | OH_AI_ModelHandle model | [in] Model object handle. |
-| const char *model_path | [in] Define the model path. |
+| const char \*model_path | [in] Define the model path. |
 | OH_AI_ModelType model_type | [in] Define The type of model file. |
 | const OH_AI_ContextHandle model_context | [in] Define the context used to store options during execution. |
 | const OH_AI_TrainCfgHandle train_cfg | [in] Define the config used by training. |
@@ -858,10 +858,10 @@ Export a training model to a file. Only valid for Lite Train.
 | -- | -- |
 | OH_AI_ModelHandle model | [in] Model object handle. |
 | OH_AI_ModelType model_type | [in] The model file type. |
-| const char *model_file | [in] The exported model file. |
+| const char \*model_file | [in] The exported model file. |
 | OH_AI_QuantizationType quantization_type | [in] The quantization type. |
 | bool export_inference_only | [in] Whether to export an inference-only model. |
-| char **output_tensor_name | [in] The set the name of the output tensor of the exported inference model, default as empty, and export the complete inference model. |
+| char \*\*output_tensor_name | [in] The set the name of the output tensor of the exported inference model, default as empty, and export the complete inference model. |
 | size_t num | [in] The number of output_tensor_name. |
 
 **Returns**:
@@ -892,11 +892,11 @@ Export a training model to a memory buffer. Only valid for Lite Train.
 | -- | -- |
 | OH_AI_ModelHandle model | [in] Model object handle. |
 | OH_AI_ModelType model_type | [in] The model file type. |
-| void *model_data | [out] Output address that receives the exported model buffer pointer. |
-| size_t *data_size | [out] Output parameter that receives the exported buffer size, in bytes. |
+| void \*model_data | [out] Output address that receives the exported model buffer pointer. |
+| size_t \*data_size | [out] Output parameter that receives the exported buffer size, in bytes. |
 | OH_AI_QuantizationType quantization_type | [in] The quantization type. |
 | bool export_inference_only | [in] Whether to export an inference-only model. |
-| char **output_tensor_name | [in] The set the name of the output tensor of the exported inference model, default as empty, and export the complete inference model. |
+| char \*\*output_tensor_name | [in] The set the name of the output tensor of the exported inference model, default as empty, and export the complete inference model. |
 | size_t num | [in] The number of output_tensor_name. |
 
 **Returns**:
@@ -927,10 +927,10 @@ Export model's weights, which can be used in micro only. Only valid for Lite Tra
 | -- | -- |
 | OH_AI_ModelHandle model | [in] Model object handle. |
 | OH_AI_ModelType model_type | [in] The model file type. |
-| const char *weight_file | [in] The path of exported weight file. |
+| const char \*weight_file | [in] The path of exported weight file. |
 | bool is_inference | [in] Whether to export weights from an inference model. Currently, only support this is `true`. |
 | bool enable_fp16 | [in] Float-weight is whether to be saved in float16 format. |
-| char **changeable_weights_name | [in] The set the name of these weight tensors, whose shape is changeable. |
+| char \*\*changeable_weights_name | [in] The set the name of these weight tensors, whose shape is changeable. |
 | size_t num | [in] The number of changeable_weights_name. |
 
 **Returns**:
@@ -960,7 +960,7 @@ Load the config file of the model.
 | Parameter | Description |
 | -- | -- |
 | OH_AI_ModelHandle model | [in] Model object handle. |
-| const char *config_path | [in] The config file path. |
+| const char \*config_path | [in] The config file path. |
 
 **Returns**:
 
@@ -990,8 +990,8 @@ Run model inference with configuration.
 | -- | -- |
 | OH_AI_ModelHandle model | [in] Model object handle. |
 | [const OH_AI_TensorHandleArray](capi-mindspore-oh-ai-tensorhandlearray.md) inputs | [in] The array that includes all input tensor handles. |
-| [OH_AI_TensorHandleArray](capi-mindspore-oh-ai-tensorhandlearray.md) *outputs | [out] The array that includes all output tensor handles. |
-| const char *config | [in] The config buffer of prediction, as format of key-values. |
+| [OH_AI_TensorHandleArray](capi-mindspore-oh-ai-tensorhandlearray.md) \*outputs | [out] The array that includes all output tensor handles. |
+| const char \*config | [in] The config buffer of prediction, as format of key-values. |
 | [const OH_AI_KernelCallBack](capi-model-h.md#oh_ai_kernelcallback) before | [in] Callback invoked before each kernel execution. |
 | [const OH_AI_KernelCallBack](capi-model-h.md#oh_ai_kernelcallback) after | [in] Callback invoked after each kernel execution. |
 

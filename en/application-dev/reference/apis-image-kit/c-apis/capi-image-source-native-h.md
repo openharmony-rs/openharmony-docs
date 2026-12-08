@@ -30,78 +30,81 @@ The file declares the APIs for image decoding.
 | -- | -- | -- |
 | [IMAGE_DYNAMIC_RANGE](#image_dynamic_range) | IMAGE_DYNAMIC_RANGE | Enumerates the desired dynamic range for decoding. |
 | [IMAGE_ALLOCATOR_TYPE](#image_allocator_type) | IMAGE_ALLOCATOR_TYPE | Enumerates the types of allocators used to allocate PixelMap memory. |
+| [OH_ImageSource_PurgeableMode](#oh_imagesource_purgeablemode) | OH_ImageSource_PurgeableMode | Decode the recyclable memory mode requested when creating a PixelMap object. |
 | [Image_CropAndScaleStrategy](#image_cropandscalestrategy) | Image_CropAndScaleStrategy | Enumerates the cropping and scaling strategies when **desiredSize** and **desiredRegion** are both specified.<br> If the **ImageCropAndScaleStrategy** parameter is not specified in [OH_DecodingOptions](capi-image-nativemodule-oh-decodingoptions.md) and both **desiredRegion** and **desiredSize** are set, the final decoding result may vary slightly due to differences in decoding algorithms used for different image formats.<br> For example, if the original image size is 200x200, and you specify **desiredSize:{width: 150, height: 150}, desiredRegion:{x: 0, y: 0, width: 100, height: 100}**, the expectation is to decode the top-left 1/4 region of the original image and then scale the pixelMap size to 150x150.<br> For JPEG and WebP images (as well as some DNG images that decode a JPEG preview within the file and therefore are treated as JPEG format), the system first performs downsampling. For instance, it might downsample by 7/8 and then crop the region based on a 175x175 image size. As a result, the final cropped region will be slightly larger than the top-left 1/4 of the original image.<br> For SVG images, which are vector-based and can be scaled without losing clarity, the system scales the image based on the ratio of **desiredSize** to the original image size and then crops the region. This results in a decoded region that may differ from the exact 1/4 region of the original image.<br> To ensure consistent results when both **desiredRegion** and **desiredSize** are set, set the **ImageCropAndScaleStrategy**<br>parameter to **CROP_FIRST**. |
 
 ### Functions
 
 | Name | Description |
 | -- | -- |
-| [Image_ErrorCode OH_ImageSourceInfo_Create(OH_ImageSource_Info **info)](#oh_imagesourceinfo_create) | Creates the pointer to an OH_ImageSource_Info object. |
-| [Image_ErrorCode OH_ImageSourceInfo_GetWidth(OH_ImageSource_Info *info, uint32_t *width)](#oh_imagesourceinfo_getwidth) | Obtains the image width. |
-| [Image_ErrorCode OH_ImageSourceInfo_GetHeight(OH_ImageSource_Info *info, uint32_t *height)](#oh_imagesourceinfo_getheight) | Obtains the image height. |
-| [Image_ErrorCode OH_ImageSourceInfo_GetDynamicRange(OH_ImageSource_Info *info, bool *isHdr)](#oh_imagesourceinfo_getdynamicrange) | Obtains the dynamic range of an image. |
-| [Image_ErrorCode OH_ImageSourceInfo_GetMimeType(OH_ImageSource_Info *info, Image_MimeType *mimetype)](#oh_imagesourceinfo_getmimetype) | Obtains the MIME type of an image source. |
-| [Image_ErrorCode OH_ImageSourceInfo_Release(OH_ImageSource_Info *info)](#oh_imagesourceinfo_release) | Releases the pointer to an OH_ImageSource_Info object. |
-| [Image_ErrorCode OH_DecodingOptions_Create(OH_DecodingOptions **options)](#oh_decodingoptions_create) | Creates the pointer to an OH_DecodingOptions object. |
-| [Image_ErrorCode OH_DecodingOptions_GetPixelFormat(OH_DecodingOptions *options, int32_t *pixelFormat)](#oh_decodingoptions_getpixelformat) | Obtains the pixel format. |
-| [Image_ErrorCode OH_DecodingOptions_SetPixelFormat(OH_DecodingOptions *options, int32_t pixelFormat)](#oh_decodingoptions_setpixelformat) | Sets the pixel format. |
-| [Image_ErrorCode OH_DecodingOptions_GetIndex(OH_DecodingOptions *options, uint32_t *index)](#oh_decodingoptions_getindex) | Obtains the index of an image. |
-| [Image_ErrorCode OH_DecodingOptions_SetIndex(OH_DecodingOptions *options, uint32_t index)](#oh_decodingoptions_setindex) | Sets the index for an image. |
-| [Image_ErrorCode OH_DecodingOptions_GetRotate(OH_DecodingOptions *options, float *rotate)](#oh_decodingoptions_getrotate) | Obtains the rotation degree. |
-| [Image_ErrorCode OH_DecodingOptions_SetRotate(OH_DecodingOptions *options, float rotate)](#oh_decodingoptions_setrotate) | Sets the rotation angle. |
-| [Image_ErrorCode OH_DecodingOptions_GetDesiredSize(OH_DecodingOptions *options, Image_Size *desiredSize)](#oh_decodingoptions_getdesiredsize) | Obtains the desired output size. |
-| [Image_ErrorCode OH_DecodingOptions_SetDesiredSize(OH_DecodingOptions *options, Image_Size *desiredSize)](#oh_decodingoptions_setdesiredsize) | Sets the desired output size. |
-| [Image_ErrorCode OH_DecodingOptions_GetDesiredRegion(OH_DecodingOptions *options, Image_Region *desiredRegion)](#oh_decodingoptions_getdesiredregion) | Obtains the region to decode. Since the corresponding **SetDesiredRegion** function cannot meet the regional decoding requirements, starting from API version 19, you are advised to use [OH_DecodingOptions_GetCropRegion](capi-image-source-native-h.md#oh_decodingoptions_getcropregion) instead. |
-| [Image_ErrorCode OH_DecodingOptions_SetDesiredRegion(OH_DecodingOptions *options, Image_Region *desiredRegion)](#oh_decodingoptions_setdesiredregion) | Sets the region to decode. The actual decoding will process the entire original image, without any regional decoding effect. Starting from API version 19, you are advised to use [OH_DecodingOptions_SetCropRegion](capi-image-source-native-h.md#oh_decodingoptions_setcropregion) instead. |
-| [Image_ErrorCode OH_DecodingOptions_GetDesiredDynamicRange(OH_DecodingOptions *options, int32_t *desiredDynamicRange)](#oh_decodingoptions_getdesireddynamicrange) | Obtains the desired dynamic range configured during decoding. |
-| [Image_ErrorCode OH_DecodingOptions_SetDesiredDynamicRange(OH_DecodingOptions *options, int32_t desiredDynamicRange)](#oh_decodingoptions_setdesireddynamicrange) | Sets the desired dynamic range during decoding. |
-| [Image_ErrorCode OH_DecodingOptions_GetCropAndScaleStrategy(OH_DecodingOptions *options, int32_t *cropAndScaleStrategy)](#oh_decodingoptions_getcropandscalestrategy) | Obtains the cropping and scaling strategy used during decoding. |
-| [Image_ErrorCode OH_DecodingOptions_SetCropAndScaleStrategy(OH_DecodingOptions *options, int32_t cropAndScaleStrategy)](#oh_decodingoptions_setcropandscalestrategy) | Sets the cropping and scaling strategy used during decoding. |
-| [Image_ErrorCode OH_DecodingOptions_SetDesiredColorSpace(OH_DecodingOptions *options, int32_t colorSpace)](#oh_decodingoptions_setdesiredcolorspace) | Sets the desired color space for the decoding options. |
-| [Image_ErrorCode OH_DecodingOptions_GetDesiredColorSpace(OH_DecodingOptions *options, int32_t *colorSpace)](#oh_decodingoptions_getdesiredcolorspace) | Obtains the color space set in the decoding options. |
-| [Image_ErrorCode OH_DecodingOptions_SetCropRegion(OH_DecodingOptions *options, Image_Region *cropRegion)](#oh_decodingoptions_setcropregion) | Sets the cropping region in the decoding options. |
-| [Image_ErrorCode OH_DecodingOptions_GetCropRegion(OH_DecodingOptions *options, Image_Region *cropRegion)](#oh_decodingoptions_getcropregion) | Obtains the cropping region in the decoding options. |
-| [Image_ErrorCode OH_DecodingOptions_Release(OH_DecodingOptions *options)](#oh_decodingoptions_release) | Releases the pointer to an OH_DecodingOptions object. |
-| [Image_ErrorCode OH_ImageSourceNative_CreateFromUri(char *uri, size_t uriSize, OH_ImageSourceNative **res)](#oh_imagesourcenative_createfromuri) | Creates the pointer to an OH_ImageSourceNative object based on a URI. |
-| [Image_ErrorCode OH_ImageSourceNative_CreateFromFd(int32_t fd, OH_ImageSourceNative **res)](#oh_imagesourcenative_createfromfd) | Creates the pointer to an OH_ImageSourceNative object based on a file descriptor. |
-| [Image_ErrorCode OH_ImageSourceNative_CreateFromData(uint8_t *data, size_t dataSize, OH_ImageSourceNative **res)](#oh_imagesourcenative_createfromdata) | Creates the pointer to an OH_ImageSourceNative object based on buffer data. The buffer data must be undecoded. Do not pass the pixel buffer data such as RBGA and YUV. If you want to create a PixelMap based on the pixel buffer data, call [OH_PixelmapNative_CreatePixelmap](capi-pixelmap-native-h.md#oh_pixelmapnative_createpixelmap). |
-| [Image_ErrorCode OH_ImageSourceNative_CreateFromDataWithUserBuffer(uint8_t *data, size_t datalength, OH_ImageSourceNative **imageSource)](#oh_imagesourcenative_createfromdatawithuserbuffer) | Creates an image source from data buffer. The data buffer is directly accessed by the image source object, and therefore the data buffer must remain accessible within the lifecycle of the image source object. |
-| [Image_ErrorCode OH_ImageSourceNative_CreateFromRawFile(RawFileDescriptor *rawFile, OH_ImageSourceNative **res)](#oh_imagesourcenative_createfromrawfile) | Creates the pointer to an OH_ImageSourceNative object by using the raw file descriptor of an image resource file. |
-| [Image_ErrorCode OH_ImageSourceNative_CreatePixelmap(OH_ImageSourceNative *source, OH_DecodingOptions *options, OH_PixelmapNative **pixelmap)](#oh_imagesourcenative_createpixelmap) | Creates the pointer to an OH_PixelmapNative object based on decoding options. |
-| [Image_ErrorCode OH_ImageSourceNative_CreatePixelmapUsingAllocator(OH_ImageSourceNative *source, OH_DecodingOptions *options, IMAGE_ALLOCATOR_TYPE allocator, OH_PixelmapNative **pixelmap)](#oh_imagesourcenative_createpixelmapusingallocator) | Creates an OH_PixelmapNative object based on decoding options and memory type, where **allocatorType**<br>specifies the memory type of the PixelMap. By default, the system selects an appropriate memory type based on the image type, image size, and platform capability. When processing the returned PixelMap object, consider the impact of stride. |
-| [Image_ErrorCode OH_ImageSourceNative_CreatePixelmapList(OH_ImageSourceNative *source, OH_DecodingOptions *options, OH_PixelmapNative *resVecPixMap[], size_t size)](#oh_imagesourcenative_createpixelmaplist) | Creates an array of OH_PixelmapNative objects based on decoding options. This function decodes all frames at once. If the number of frames is high or the size of individual frames is large, it can lead to significant memory usage. In these cases, you are advised to use the **Image** component for displaying animations. The **Image** component decodes frames one by one, which uses less memory than this function. |
-| [Image_ErrorCode OH_ImageSourceNative_CreatePicture(OH_ImageSourceNative *source, OH_DecodingOptionsForPicture *options, OH_PictureNative **picture)](#oh_imagesourcenative_createpicture) | Creates the pointer to an OH_PictureNative object based on decoding options. |
-| [Image_ErrorCode OH_ImageSourceNative_CreatePictureAtIndex(OH_ImageSourceNative *source, uint32_t index, OH_PictureNative **picture)](#oh_imagesourcenative_createpictureatindex) | Creates the pointer to an OH_PictureNative object at the specified index. |
-| [Image_ErrorCode OH_ImageSourceNative_GetDelayTimeList(OH_ImageSourceNative *source, int32_t *delayTimeList, size_t size)](#oh_imagesourcenative_getdelaytimelist) | Obtains the image delay time list. |
-| [Image_ErrorCode OH_ImageSourceNative_GetImageInfo(OH_ImageSourceNative *source, int32_t index, OH_ImageSource_Info *info)](#oh_imagesourcenative_getimageinfo) | Obtains the information about an image with a given index. |
-| [Image_ErrorCode OH_ImageSourceNative_GetImageProperty(OH_ImageSourceNative *source, Image_String *key, Image_String *value)](#oh_imagesourcenative_getimageproperty) | Obtains the value of an image property. |
-| [Image_ErrorCode OH_ImageSourceNative_GetImagePropertyWithNull(OH_ImageSourceNative *source, Image_String *key, Image_String *value)](#oh_imagesourcenative_getimagepropertywithnull) | Obtains the value of an image property from an <b>ImageSource</b> object. The output value.data is null-terminated. |
-| [Image_ErrorCode OH_ImageSourceNative_ModifyImageProperty(OH_ImageSourceNative *source, Image_String *key, Image_String *value)](#oh_imagesourcenative_modifyimageproperty) | Obtains the value of an image property. The output **value.data** is terminated with a string terminator. |
-| [Image_ErrorCode OH_ImageSourceNative_GetFrameCount(OH_ImageSourceNative *source, uint32_t *frameCount)](#oh_imagesourcenative_getframecount) | Obtains the number of image frames. |
-| [Image_ErrorCode OH_ImageSourceNative_Release(OH_ImageSourceNative *source)](#oh_imagesourcenative_release) | Releases the pointer to an OH_ImageSourceNative object. |
-| [Image_ErrorCode OH_DecodingOptionsForPicture_Create(OH_DecodingOptionsForPicture **options)](#oh_decodingoptionsforpicture_create) | Creates the pointer to an OH_DecodingOptionsForPicture object. |
-| [Image_ErrorCode OH_DecodingOptionsForPicture_GetDesiredAuxiliaryPictures(OH_DecodingOptionsForPicture *options, Image_AuxiliaryPictureType **desiredAuxiliaryPictures, size_t *length)](#oh_decodingoptionsforpicture_getdesiredauxiliarypictures) | Obtains desired auxiliary pictures in the decoding options (auxiliary pictures contained in **picture**<br>expected to be decoded.) |
-| [Image_ErrorCode OH_DecodingOptionsForPicture_SetDesiredAuxiliaryPictures(OH_DecodingOptionsForPicture *options, Image_AuxiliaryPictureType *desiredAuxiliaryPictures, size_t length)](#oh_decodingoptionsforpicture_setdesiredauxiliarypictures) | Sets desired auxiliary pictures in the decoding options. |
-| [Image_ErrorCode OH_DecodingOptionsForPicture_Release(OH_DecodingOptionsForPicture *options)](#oh_decodingoptionsforpicture_release) | Releases the pointer to an OH_DecodingOptionsForPicture object. |
-| [Image_ErrorCode OH_ImageSourceNative_GetSupportedFormats(Image_MimeType** supportedFormats, size_t* length)](#oh_imagesourcenative_getsupportedformats) | Obtains the supported image formats that can be decoded. |
-| [Image_ErrorCode OH_ImageSourceNative_GetImagePropertyShort(OH_ImageSourceNative *source, Image_String *key, uint16_t *value)](#oh_imagesourcenative_getimagepropertyshort) | Obtains the value of an image property as short int type. |
-| [Image_ErrorCode OH_ImageSourceNative_GetImagePropertyLong(OH_ImageSourceNative *source, Image_String *key, uint32_t *value)](#oh_imagesourcenative_getimagepropertylong) | Obtains the value of an image property as long int type. |
-| [Image_ErrorCode OH_ImageSourceNative_GetImagePropertyDouble(OH_ImageSourceNative *source, Image_String *key, double *value)](#oh_imagesourcenative_getimagepropertydouble) | Obtains the value of an image property as double type. |
-| [Image_ErrorCode OH_ImageSourceNative_GetImagePropertyArraySize(OH_ImageSourceNative *source, Image_String *key, size_t *size)](#oh_imagesourcenative_getimagepropertyarraysize) | Gets the array length of an array type property or the string length of a string type property. |
-| [Image_ErrorCode OH_ImageSourceNative_GetImagePropertyString(OH_ImageSourceNative *source, Image_String *key, char *value, size_t size)](#oh_imagesourcenative_getimagepropertystring) | Obtains the value of an image property as string type. |
-| [Image_ErrorCode OH_ImageSourceNative_GetImagePropertyIntArray(OH_ImageSourceNative *source, Image_String *key, int32_t *value, size_t size)](#oh_imagesourcenative_getimagepropertyintarray) | Obtains the value of an image property as int array. |
-| [Image_ErrorCode OH_ImageSourceNative_GetImagePropertyDoubleArray(OH_ImageSourceNative *source, Image_String *key, double *value, size_t size)](#oh_imagesourcenative_getimagepropertydoublearray) | Obtains the value of an image property as double array. |
-| [Image_ErrorCode OH_ImageSourceNative_GetImagePropertyBlob(OH_ImageSourceNative *source, Image_String *key, void *value, size_t size)](#oh_imagesourcenative_getimagepropertyblob) | Obtains the value of an image property as blob. |
-| [Image_ErrorCode OH_ImageSourceNative_ModifyImagePropertyShort(OH_ImageSourceNative *source, Image_String *key, uint16_t value)](#oh_imagesourcenative_modifyimagepropertyshort) | Modify the value of an image property as short int. |
-| [Image_ErrorCode OH_ImageSourceNative_ModifyImagePropertyLong(OH_ImageSourceNative *source, Image_String *key, uint32_t value)](#oh_imagesourcenative_modifyimagepropertylong) | Modify the value of an image property as long int. |
-| [Image_ErrorCode OH_ImageSourceNative_ModifyImagePropertyDouble(OH_ImageSourceNative *source, Image_String *key, double value)](#oh_imagesourcenative_modifyimagepropertydouble) | Modify the value of an image property as double. |
-| [Image_ErrorCode OH_ImageSourceNative_ModifyImagePropertyIntArray(OH_ImageSourceNative *source, Image_String *key, int32_t *value, size_t size)](#oh_imagesourcenative_modifyimagepropertyintarray) | Modify the value of an image property as int array. |
-| [Image_ErrorCode OH_ImageSourceNative_ModifyImagePropertyDoubleArray(OH_ImageSourceNative *source, Image_String *key, double *value, size_t size)](#oh_imagesourcenative_modifyimagepropertydoublearray) | Modify the value of an image property as double array. |
-| [Image_ErrorCode OH_ImageSourceNative_ModifyImagePropertyBlob(OH_ImageSourceNative *source, Image_String *key, void *value, size_t size)](#oh_imagesourcenative_modifyimagepropertyblob) | Modify the value of an image property as blob. |
-| [Image_ErrorCode OH_ImageSourceNative_CreateImageRawData(const OH_ImageSourceNative *source, OH_ImageRawData **rawData)](#oh_imagesourcenative_createimagerawdata) | Obtains rawData object from an image. The rawData object usually occupies a large amount of memory because it contains raw data from the camera. When the rawData object and the data it contains are not used, call the [OH_ImageSourceNative_DestroyImageRawData](capi-image-source-native-h.md#oh_imagesourcenative_destroyimagerawdata) method to destroy them in a timely manner. |
-| [Image_ErrorCode OH_ImageSourceNative_GetBufferFromRawData(const OH_ImageRawData *rawData, uint8_t **data, size_t *length)](#oh_imagesourcenative_getbufferfromrawdata) | Gets binary data from the rawData object. |
-| [Image_ErrorCode OH_ImageSourceNative_GetBitsPerPixelFromRawData(const OH_ImageRawData *rawData, uint8_t *bitsPerPixel)](#oh_imagesourcenative_getbitsperpixelfromrawdata) | Gets number of bits that each pixel actually occupies in the buffer data. |
-| [Image_ErrorCode OH_ImageSourceNative_DestroyImageRawData(OH_ImageRawData *rawData)](#oh_imagesourcenative_destroyimagerawdata) | Destroys the rawData object. |
+| [Image_ErrorCode OH_ImageSourceInfo_Create(OH_ImageSource_Info \*\*info)](#oh_imagesourceinfo_create) | Creates the pointer to an OH_ImageSource_Info object. |
+| [Image_ErrorCode OH_ImageSourceInfo_GetWidth(OH_ImageSource_Info \*info, uint32_t \*width)](#oh_imagesourceinfo_getwidth) | Obtains the image width. |
+| [Image_ErrorCode OH_ImageSourceInfo_GetHeight(OH_ImageSource_Info \*info, uint32_t \*height)](#oh_imagesourceinfo_getheight) | Obtains the image height. |
+| [Image_ErrorCode OH_ImageSourceInfo_GetDynamicRange(OH_ImageSource_Info \*info, bool \*isHdr)](#oh_imagesourceinfo_getdynamicrange) | Obtains the dynamic range of an image. |
+| [Image_ErrorCode OH_ImageSourceInfo_GetMimeType(OH_ImageSource_Info \*info, Image_MimeType \*mimetype)](#oh_imagesourceinfo_getmimetype) | Obtains the MIME type of an image source. |
+| [Image_ErrorCode OH_ImageSourceInfo_Release(OH_ImageSource_Info \*info)](#oh_imagesourceinfo_release) | Releases the pointer to an OH_ImageSource_Info object. |
+| [Image_ErrorCode OH_DecodingOptions_Create(OH_DecodingOptions \*\*options)](#oh_decodingoptions_create) | Creates the pointer to an OH_DecodingOptions object. |
+| [Image_ErrorCode OH_DecodingOptions_GetPixelFormat(OH_DecodingOptions \*options, int32_t \*pixelFormat)](#oh_decodingoptions_getpixelformat) | Obtains the pixel format. |
+| [Image_ErrorCode OH_DecodingOptions_SetPixelFormat(OH_DecodingOptions \*options, int32_t pixelFormat)](#oh_decodingoptions_setpixelformat) | Sets the pixel format. |
+| [Image_ErrorCode OH_DecodingOptions_GetIndex(OH_DecodingOptions \*options, uint32_t \*index)](#oh_decodingoptions_getindex) | Obtains the index of an image. |
+| [Image_ErrorCode OH_DecodingOptions_SetIndex(OH_DecodingOptions \*options, uint32_t index)](#oh_decodingoptions_setindex) | Sets the index for an image. |
+| [Image_ErrorCode OH_DecodingOptions_GetRotate(OH_DecodingOptions \*options, float \*rotate)](#oh_decodingoptions_getrotate) | Obtains the rotation degree. |
+| [Image_ErrorCode OH_DecodingOptions_SetRotate(OH_DecodingOptions \*options, float rotate)](#oh_decodingoptions_setrotate) | Sets the rotation angle. |
+| [Image_ErrorCode OH_DecodingOptions_GetDesiredSize(OH_DecodingOptions \*options, Image_Size \*desiredSize)](#oh_decodingoptions_getdesiredsize) | Obtains the desired output size. |
+| [Image_ErrorCode OH_DecodingOptions_SetDesiredSize(OH_DecodingOptions \*options, Image_Size \*desiredSize)](#oh_decodingoptions_setdesiredsize) | Sets the desired output size. |
+| [Image_ErrorCode OH_DecodingOptions_GetDesiredRegion(OH_DecodingOptions \*options, Image_Region \*desiredRegion)](#oh_decodingoptions_getdesiredregion) | Obtains the region to decode. Since the corresponding **SetDesiredRegion** function cannot meet the regional decoding requirements, starting from API version 19, you are advised to use [OH_DecodingOptions_GetCropRegion](capi-image-source-native-h.md#oh_decodingoptions_getcropregion) instead. |
+| [Image_ErrorCode OH_DecodingOptions_SetDesiredRegion(OH_DecodingOptions \*options, Image_Region \*desiredRegion)](#oh_decodingoptions_setdesiredregion) | Sets the region to decode. The actual decoding will process the entire original image, without any regional decoding effect. Starting from API version 19, you are advised to use [OH_DecodingOptions_SetCropRegion](capi-image-source-native-h.md#oh_decodingoptions_setcropregion) instead. |
+| [Image_ErrorCode OH_DecodingOptions_GetDesiredDynamicRange(OH_DecodingOptions \*options, int32_t \*desiredDynamicRange)](#oh_decodingoptions_getdesireddynamicrange) | Obtains the desired dynamic range configured during decoding. |
+| [Image_ErrorCode OH_DecodingOptions_SetDesiredDynamicRange(OH_DecodingOptions \*options, int32_t desiredDynamicRange)](#oh_decodingoptions_setdesireddynamicrange) | Sets the desired dynamic range during decoding. |
+| [Image_ErrorCode OH_DecodingOptions_GetCropAndScaleStrategy(OH_DecodingOptions \*options, int32_t \*cropAndScaleStrategy)](#oh_decodingoptions_getcropandscalestrategy) | Obtains the cropping and scaling strategy used during decoding. |
+| [Image_ErrorCode OH_DecodingOptions_SetCropAndScaleStrategy(OH_DecodingOptions \*options, int32_t cropAndScaleStrategy)](#oh_decodingoptions_setcropandscalestrategy) | Sets the cropping and scaling strategy used during decoding. |
+| [Image_ErrorCode OH_DecodingOptions_SetDesiredColorSpace(OH_DecodingOptions \*options, int32_t colorSpace)](#oh_decodingoptions_setdesiredcolorspace) | Sets the desired color space for the decoding options. |
+| [Image_ErrorCode OH_DecodingOptions_GetPurgeableMode(OH_DecodingOptions \*options, OH_ImageSource_PurgeableMode \*mode)](#oh_decodingoptions_getpurgeablemode) | Gets the recyclable memory mode requested when the PixelMap is created during decoding. |
+| [Image_ErrorCode OH_DecodingOptions_SetPurgeableMode(OH_DecodingOptions \*options, OH_ImageSource_PurgeableMode mode)](#oh_decodingoptions_setpurgeablemode) | Sets the recyclable memory mode requested when a PixelMap is created during decoding. |
+| [Image_ErrorCode OH_DecodingOptions_GetDesiredColorSpace(OH_DecodingOptions \*options, int32_t \*colorSpace)](#oh_decodingoptions_getdesiredcolorspace) | Obtains the color space set in the decoding options. |
+| [Image_ErrorCode OH_DecodingOptions_SetCropRegion(OH_DecodingOptions \*options, Image_Region \*cropRegion)](#oh_decodingoptions_setcropregion) | Sets the cropping region in the decoding options. |
+| [Image_ErrorCode OH_DecodingOptions_GetCropRegion(OH_DecodingOptions \*options, Image_Region \*cropRegion)](#oh_decodingoptions_getcropregion) | Obtains the cropping region in the decoding options. |
+| [Image_ErrorCode OH_DecodingOptions_Release(OH_DecodingOptions \*options)](#oh_decodingoptions_release) | Releases the pointer to an OH_DecodingOptions object. |
+| [Image_ErrorCode OH_ImageSourceNative_CreateFromUri(char \*uri, size_t uriSize, OH_ImageSourceNative \*\*res)](#oh_imagesourcenative_createfromuri) | Creates the pointer to an OH_ImageSourceNative object based on a URI. |
+| [Image_ErrorCode OH_ImageSourceNative_CreateFromFd(int32_t fd, OH_ImageSourceNative \*\*res)](#oh_imagesourcenative_createfromfd) | Creates the pointer to an OH_ImageSourceNative object based on a file descriptor. |
+| [Image_ErrorCode OH_ImageSourceNative_CreateFromData(uint8_t \*data, size_t dataSize, OH_ImageSourceNative \*\*res)](#oh_imagesourcenative_createfromdata) | Creates the pointer to an OH_ImageSourceNative object based on buffer data. The buffer data must be undecoded. Do not pass the pixel buffer data such as RBGA and YUV. If you want to create a PixelMap based on the pixel buffer data, call [OH_PixelmapNative_CreatePixelmap](capi-pixelmap-native-h.md#oh_pixelmapnative_createpixelmap). |
+| [Image_ErrorCode OH_ImageSourceNative_CreateFromDataWithUserBuffer(uint8_t \*data, size_t datalength, OH_ImageSourceNative \*\*imageSource)](#oh_imagesourcenative_createfromdatawithuserbuffer) | Creates an image source from data buffer. The data buffer is directly accessed by the image source object, and therefore the data buffer must remain accessible within the lifecycle of the image source object. |
+| [Image_ErrorCode OH_ImageSourceNative_CreateFromRawFile(RawFileDescriptor \*rawFile, OH_ImageSourceNative \*\*res)](#oh_imagesourcenative_createfromrawfile) | Creates the pointer to an OH_ImageSourceNative object by using the raw file descriptor of an image resource file. |
+| [Image_ErrorCode OH_ImageSourceNative_CreatePixelmap(OH_ImageSourceNative \*source, OH_DecodingOptions \*options, OH_PixelmapNative \*\*pixelmap)](#oh_imagesourcenative_createpixelmap) | Creates the pointer to an OH_PixelmapNative object based on decoding options. |
+| [Image_ErrorCode OH_ImageSourceNative_CreatePixelmapUsingAllocator(OH_ImageSourceNative \*source, OH_DecodingOptions \*options, IMAGE_ALLOCATOR_TYPE allocator, OH_PixelmapNative \*\*pixelmap)](#oh_imagesourcenative_createpixelmapusingallocator) | Creates an OH_PixelmapNative object based on decoding options and memory type, where **allocatorType**<br>specifies the memory type of the PixelMap. By default, the system selects an appropriate memory type based on the image type, image size, and platform capability. When processing the returned PixelMap object, consider the impact of stride. |
+| [Image_ErrorCode OH_ImageSourceNative_CreatePixelmapList(OH_ImageSourceNative \*source, OH_DecodingOptions \*options, OH_PixelmapNative \*resVecPixMap[], size_t size)](#oh_imagesourcenative_createpixelmaplist) | Creates an array of OH_PixelmapNative objects based on decoding options. This function decodes all frames at once. If the number of frames is high or the size of individual frames is large, it can lead to significant memory usage. In these cases, you are advised to use the **Image** component for displaying animations. The **Image** component decodes frames one by one, which uses less memory than this function. |
+| [Image_ErrorCode OH_ImageSourceNative_CreatePicture(OH_ImageSourceNative \*source, OH_DecodingOptionsForPicture \*options, OH_PictureNative \*\*picture)](#oh_imagesourcenative_createpicture) | Creates the pointer to an OH_PictureNative object based on decoding options. |
+| [Image_ErrorCode OH_ImageSourceNative_CreatePictureAtIndex(OH_ImageSourceNative \*source, uint32_t index, OH_PictureNative \*\*picture)](#oh_imagesourcenative_createpictureatindex) | Creates the pointer to an OH_PictureNative object at the specified index. |
+| [Image_ErrorCode OH_ImageSourceNative_GetDelayTimeList(OH_ImageSourceNative \*source, int32_t \*delayTimeList, size_t size)](#oh_imagesourcenative_getdelaytimelist) | Obtains the image delay time list. |
+| [Image_ErrorCode OH_ImageSourceNative_GetImageInfo(OH_ImageSourceNative \*source, int32_t index, OH_ImageSource_Info \*info)](#oh_imagesourcenative_getimageinfo) | Obtains the information about an image with a given index. |
+| [Image_ErrorCode OH_ImageSourceNative_GetImageProperty(OH_ImageSourceNative \*source, Image_String \*key, Image_String \*value)](#oh_imagesourcenative_getimageproperty) | Obtains the value of an image property. |
+| [Image_ErrorCode OH_ImageSourceNative_GetImagePropertyWithNull(OH_ImageSourceNative \*source, Image_String \*key, Image_String \*value)](#oh_imagesourcenative_getimagepropertywithnull) | Obtains the value of an image property from an <b>ImageSource</b> object. The output value.data is null-terminated. |
+| [Image_ErrorCode OH_ImageSourceNative_ModifyImageProperty(OH_ImageSourceNative \*source, Image_String \*key, Image_String \*value)](#oh_imagesourcenative_modifyimageproperty) | Obtains the value of an image property. The output **value.data** is terminated with a string terminator. |
+| [Image_ErrorCode OH_ImageSourceNative_GetFrameCount(OH_ImageSourceNative \*source, uint32_t \*frameCount)](#oh_imagesourcenative_getframecount) | Obtains the number of image frames. |
+| [Image_ErrorCode OH_ImageSourceNative_Release(OH_ImageSourceNative \*source)](#oh_imagesourcenative_release) | Releases the pointer to an OH_ImageSourceNative object. |
+| [Image_ErrorCode OH_DecodingOptionsForPicture_Create(OH_DecodingOptionsForPicture \*\*options)](#oh_decodingoptionsforpicture_create) | Creates the pointer to an OH_DecodingOptionsForPicture object. |
+| [Image_ErrorCode OH_DecodingOptionsForPicture_GetDesiredAuxiliaryPictures(OH_DecodingOptionsForPicture \*options, Image_AuxiliaryPictureType \*\*desiredAuxiliaryPictures, size_t \*length)](#oh_decodingoptionsforpicture_getdesiredauxiliarypictures) | Obtains desired auxiliary pictures in the decoding options (auxiliary pictures contained in **picture**<br>expected to be decoded.) |
+| [Image_ErrorCode OH_DecodingOptionsForPicture_SetDesiredAuxiliaryPictures(OH_DecodingOptionsForPicture \*options, Image_AuxiliaryPictureType \*desiredAuxiliaryPictures, size_t length)](#oh_decodingoptionsforpicture_setdesiredauxiliarypictures) | Sets desired auxiliary pictures in the decoding options. |
+| [Image_ErrorCode OH_DecodingOptionsForPicture_Release(OH_DecodingOptionsForPicture \*options)](#oh_decodingoptionsforpicture_release) | Releases the pointer to an OH_DecodingOptionsForPicture object. |
+| [Image_ErrorCode OH_ImageSourceNative_GetSupportedFormats(Image_MimeType\*\* supportedFormats, size_t\* length)](#oh_imagesourcenative_getsupportedformats) | Obtains the supported image formats that can be decoded. |
+| [Image_ErrorCode OH_ImageSourceNative_GetImagePropertyShort(OH_ImageSourceNative \*source, Image_String \*key, uint16_t \*value)](#oh_imagesourcenative_getimagepropertyshort) | Obtains the value of an image property as short int type. |
+| [Image_ErrorCode OH_ImageSourceNative_GetImagePropertyLong(OH_ImageSourceNative \*source, Image_String \*key, uint32_t \*value)](#oh_imagesourcenative_getimagepropertylong) | Obtains the value of an image property as long int type. |
+| [Image_ErrorCode OH_ImageSourceNative_GetImagePropertyDouble(OH_ImageSourceNative \*source, Image_String \*key, double \*value)](#oh_imagesourcenative_getimagepropertydouble) | Obtains the value of an image property as double type. |
+| [Image_ErrorCode OH_ImageSourceNative_GetImagePropertyArraySize(OH_ImageSourceNative \*source, Image_String \*key, size_t \*size)](#oh_imagesourcenative_getimagepropertyarraysize) | Gets the array length of an array type property or the string length of a string type property. |
+| [Image_ErrorCode OH_ImageSourceNative_GetImagePropertyString(OH_ImageSourceNative \*source, Image_String \*key, char \*value, size_t size)](#oh_imagesourcenative_getimagepropertystring) | Obtains the value of an image property as string type. |
+| [Image_ErrorCode OH_ImageSourceNative_GetImagePropertyIntArray(OH_ImageSourceNative \*source, Image_String \*key, int32_t \*value, size_t size)](#oh_imagesourcenative_getimagepropertyintarray) | Obtains the value of an image property as int array. |
+| [Image_ErrorCode OH_ImageSourceNative_GetImagePropertyDoubleArray(OH_ImageSourceNative \*source, Image_String \*key, double \*value, size_t size)](#oh_imagesourcenative_getimagepropertydoublearray) | Obtains the value of an image property as double array. |
+| [Image_ErrorCode OH_ImageSourceNative_GetImagePropertyBlob(OH_ImageSourceNative \*source, Image_String \*key, void \*value, size_t size)](#oh_imagesourcenative_getimagepropertyblob) | Obtains the value of an image property as blob. |
+| [Image_ErrorCode OH_ImageSourceNative_ModifyImagePropertyShort(OH_ImageSourceNative \*source, Image_String \*key, uint16_t value)](#oh_imagesourcenative_modifyimagepropertyshort) | Modify the value of an image property as short int. |
+| [Image_ErrorCode OH_ImageSourceNative_ModifyImagePropertyLong(OH_ImageSourceNative \*source, Image_String \*key, uint32_t value)](#oh_imagesourcenative_modifyimagepropertylong) | Modify the value of an image property as long int. |
+| [Image_ErrorCode OH_ImageSourceNative_ModifyImagePropertyDouble(OH_ImageSourceNative \*source, Image_String \*key, double value)](#oh_imagesourcenative_modifyimagepropertydouble) | Modify the value of an image property as double. |
+| [Image_ErrorCode OH_ImageSourceNative_ModifyImagePropertyIntArray(OH_ImageSourceNative \*source, Image_String \*key, int32_t \*value, size_t size)](#oh_imagesourcenative_modifyimagepropertyintarray) | Modify the value of an image property as int array. |
+| [Image_ErrorCode OH_ImageSourceNative_ModifyImagePropertyDoubleArray(OH_ImageSourceNative \*source, Image_String \*key, double \*value, size_t size)](#oh_imagesourcenative_modifyimagepropertydoublearray) | Modify the value of an image property as double array. |
+| [Image_ErrorCode OH_ImageSourceNative_ModifyImagePropertyBlob(OH_ImageSourceNative \*source, Image_String \*key, void \*value, size_t size)](#oh_imagesourcenative_modifyimagepropertyblob) | Modify the value of an image property as blob. |
+| [Image_ErrorCode OH_ImageSourceNative_CreateImageRawData(const OH_ImageSourceNative \*source, OH_ImageRawData \*\*rawData)](#oh_imagesourcenative_createimagerawdata) | Obtains rawData object from an image. The rawData object usually occupies a large amount of memory because it contains raw data from the camera. When the rawData object and the data it contains are not used, call the [OH_ImageSourceNative_DestroyImageRawData](capi-image-source-native-h.md#oh_imagesourcenative_destroyimagerawdata) method to destroy them in a timely manner. |
+| [Image_ErrorCode OH_ImageSourceNative_GetBufferFromRawData(const OH_ImageRawData \*rawData, uint8_t \*\*data, size_t \*length)](#oh_imagesourcenative_getbufferfromrawdata) | Gets binary data from the rawData object. |
+| [Image_ErrorCode OH_ImageSourceNative_GetBitsPerPixelFromRawData(const OH_ImageRawData \*rawData, uint8_t \*bitsPerPixel)](#oh_imagesourcenative_getbitsperpixelfromrawdata) | Gets number of bits that each pixel actually occupies in the buffer data. |
+| [Image_ErrorCode OH_ImageSourceNative_DestroyImageRawData(OH_ImageRawData \*rawData)](#oh_imagesourcenative_destroyimagerawdata) | Destroys the rawData object. |
 
 ## Enum type description
 
@@ -149,6 +152,27 @@ Enumerates the types of allocators used to allocate PixelMap memory.
 | IMAGE_ALLOCATOR_TYPE_DMA = 1 | Use DMA buffer to create the PixelMap.<br><!--Device-IMAGE_ALLOCATOR_TYPE_DMA = 1--><!--Device-IMAGE_ALLOCATOR_TYPE_DMA = 1-End--> |
 | IMAGE_ALLOCATOR_TYPE_SHARE_MEMORY = 2 | Use share memory to create the PixelMap.<br><!--Device-IMAGE_ALLOCATOR_TYPE_SHARE_MEMORY = 2--><!--Device-IMAGE_ALLOCATOR_TYPE_SHARE_MEMORY = 2-End--> |
 
+### OH_ImageSource_PurgeableMode
+
+```c
+enum OH_ImageSource_PurgeableMode
+```
+
+**Description**
+
+Decode the recyclable memory mode requested when creating a PixelMap object.
+
+<!--Device-enum OH_ImageSource_PurgeableMode--><!--Device-enum OH_ImageSource_PurgeableMode-End-->
+
+**System capability**: SystemCapability.Multimedia.Image.ImageSource
+
+**Since**: 26.1.0
+
+| Enum item | Description |
+| -- | -- |
+| OH_IMAGESOURCE_PURGEABLE_MODE_NONE = 0 | Associated recyclable memory is not requested.<br>**Since**: 26.1.0<br><!--Device-OH_IMAGESOURCE_PURGEABLE_MODE_NONE = 0--><!--Device-OH_IMAGESOURCE_PURGEABLE_MODE_NONE = 0-End--> |
+| OH_IMAGESOURCE_PURGEABLE_MODE_REBUILD = 1 | Recyclable memory is associated with the request. The memory can be rebuilt after being reclaimed. The association failure does not affect the decoding success. The common PixelMap object is still returned. Provides a memory-resident count for the caller once on a successful association.<br>**Since**: 26.1.0<br><!--Device-OH_IMAGESOURCE_PURGEABLE_MODE_REBUILD = 1--><!--Device-OH_IMAGESOURCE_PURGEABLE_MODE_REBUILD = 1-End--> |
+
 ### Image_CropAndScaleStrategy
 
 ```c
@@ -195,7 +219,7 @@ Creates the pointer to an OH_ImageSource_Info object.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageSource_Info](capi-image-nativemodule-oh-imagesource-info.md) **info | Double pointer to the OH_ImageSource_Info object created. |
+| [OH_ImageSource_Info](capi-image-nativemodule-oh-imagesource-info.md) \*\*info | Double pointer to the OH_ImageSource_Info object created. |
 
 **Returns**:
 
@@ -223,8 +247,8 @@ Obtains the image width.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageSource_Info](capi-image-nativemodule-oh-imagesource-info.md) *info | Pointer to an OH_ImageSource_Info object. |
-| uint32_t *width | Pointer to the image width, in px. |
+| [OH_ImageSource_Info](capi-image-nativemodule-oh-imagesource-info.md) \*info | Pointer to an OH_ImageSource_Info object. |
+| uint32_t \*width | Pointer to the image width, in px. |
 
 **Returns**:
 
@@ -252,8 +276,8 @@ Obtains the image height.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageSource_Info](capi-image-nativemodule-oh-imagesource-info.md) *info | Pointer to an OH_ImageSource_Info object. |
-| uint32_t *height | Pointer to the image height, in px. |
+| [OH_ImageSource_Info](capi-image-nativemodule-oh-imagesource-info.md) \*info | Pointer to an OH_ImageSource_Info object. |
+| uint32_t \*height | Pointer to the image height, in px. |
 
 **Returns**:
 
@@ -281,8 +305,8 @@ Obtains the dynamic range of an image.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageSource_Info](capi-image-nativemodule-oh-imagesource-info.md) *info | Pointer to an OH_ImageSource_Info object. |
-| bool *isHdr | Pointer to a Boolean that specifies whether the HDR is used. |
+| [OH_ImageSource_Info](capi-image-nativemodule-oh-imagesource-info.md) \*info | Pointer to an OH_ImageSource_Info object. |
+| bool \*isHdr | Pointer to a Boolean that specifies whether the HDR is used. |
 
 **Returns**:
 
@@ -310,8 +334,8 @@ Obtains the MIME type of an image source.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageSource_Info](capi-image-nativemodule-oh-imagesource-info.md) *info | Pointer to the OH_ImageSource_Info struct. |
-| [Image_MimeType](capi-image-nativemodule-image-string.md) *mimetype | Pointer to the MIME type of the image source. |
+| [OH_ImageSource_Info](capi-image-nativemodule-oh-imagesource-info.md) \*info | Pointer to the OH_ImageSource_Info struct. |
+| [Image_MimeType](capi-image-nativemodule-image-string.md) \*mimetype | Pointer to the MIME type of the image source. |
 
 **Returns**:
 
@@ -339,7 +363,7 @@ Releases the pointer to an OH_ImageSource_Info object.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageSource_Info](capi-image-nativemodule-oh-imagesource-info.md) *info | Pointer to an OH_ImageSource_Info object. |
+| [OH_ImageSource_Info](capi-image-nativemodule-oh-imagesource-info.md) \*info | Pointer to an OH_ImageSource_Info object. |
 
 **Returns**:
 
@@ -369,7 +393,7 @@ Creates the pointer to an OH_DecodingOptions object.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_DecodingOptions](capi-image-nativemodule-oh-decodingoptions.md) **options | Double pointer to the OH_DecodingOptions object created. |
+| [OH_DecodingOptions](capi-image-nativemodule-oh-decodingoptions.md) \*\*options | Double pointer to the OH_DecodingOptions object created. |
 
 **Returns**:
 
@@ -397,8 +421,8 @@ Obtains the pixel format.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_DecodingOptions](capi-image-nativemodule-oh-decodingoptions.md) *options | Pointer to an OH_DecodingOptions object. |
-| int32_t *pixelFormat | Pointer to the pixel format. For details about the available options, see [PIXEL_FORMAT](capi-pixelmap-native-h.md#pixel_format). |
+| [OH_DecodingOptions](capi-image-nativemodule-oh-decodingoptions.md) \*options | Pointer to an OH_DecodingOptions object. |
+| int32_t \*pixelFormat | Pointer to the pixel format. For details about the available options, see [PIXEL_FORMAT](capi-pixelmap-native-h.md#pixel_format). |
 
 **Returns**:
 
@@ -426,7 +450,7 @@ Sets the pixel format.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_DecodingOptions](capi-image-nativemodule-oh-decodingoptions.md) *options | Pointer to an OH_DecodingOptions object. |
+| [OH_DecodingOptions](capi-image-nativemodule-oh-decodingoptions.md) \*options | Pointer to an OH_DecodingOptions object. |
 | int32_t pixelFormat | Pixel format. For details about the available options, see [PIXEL_FORMAT](capi-pixelmap-native-h.md#pixel_format). |
 
 **Returns**:
@@ -455,8 +479,8 @@ Obtains the index of an image.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_DecodingOptions](capi-image-nativemodule-oh-decodingoptions.md) *options | Pointer to an OH_DecodingOptions object. |
-| uint32_t *index | Pointer to the index of the image. |
+| [OH_DecodingOptions](capi-image-nativemodule-oh-decodingoptions.md) \*options | Pointer to an OH_DecodingOptions object. |
+| uint32_t \*index | Pointer to the index of the image. |
 
 **Returns**:
 
@@ -484,7 +508,7 @@ Sets the index for an image.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_DecodingOptions](capi-image-nativemodule-oh-decodingoptions.md) *options | Pointer to an OH_DecodingOptions object. |
+| [OH_DecodingOptions](capi-image-nativemodule-oh-decodingoptions.md) \*options | Pointer to an OH_DecodingOptions object. |
 | uint32_t index | Index of the image. |
 
 **Returns**:
@@ -513,8 +537,8 @@ Obtains the rotation degree.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_DecodingOptions](capi-image-nativemodule-oh-decodingoptions.md) *options | Pointer to an OH_DecodingOptions object. |
-| float *rotate | Pointer to the angle to rotate, in degrees. |
+| [OH_DecodingOptions](capi-image-nativemodule-oh-decodingoptions.md) \*options | Pointer to an OH_DecodingOptions object. |
+| float \*rotate | Pointer to the angle to rotate, in degrees. |
 
 **Returns**:
 
@@ -542,7 +566,7 @@ Sets the rotation angle.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_DecodingOptions](capi-image-nativemodule-oh-decodingoptions.md) *options | Pointer to an OH_DecodingOptions object. |
+| [OH_DecodingOptions](capi-image-nativemodule-oh-decodingoptions.md) \*options | Pointer to an OH_DecodingOptions object. |
 | float rotate | Angle to rotate, in degrees. |
 
 **Returns**:
@@ -571,8 +595,8 @@ Obtains the desired output size.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_DecodingOptions](capi-image-nativemodule-oh-decodingoptions.md) *options | Pointer to an OH_DecodingOptions object. |
-| [Image_Size](capi-image-nativemodule-image-size.md) *desiredSize | Pointer to the desired output size. |
+| [OH_DecodingOptions](capi-image-nativemodule-oh-decodingoptions.md) \*options | Pointer to an OH_DecodingOptions object. |
+| [Image_Size](capi-image-nativemodule-image-size.md) \*desiredSize | Pointer to the desired output size. |
 
 **Returns**:
 
@@ -600,8 +624,8 @@ Sets the desired output size.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_DecodingOptions](capi-image-nativemodule-oh-decodingoptions.md) *options | Pointer to an OH_DecodingOptions object. |
-| [Image_Size](capi-image-nativemodule-image-size.md) *desiredSize | Pointer to the desired output size. |
+| [OH_DecodingOptions](capi-image-nativemodule-oh-decodingoptions.md) \*options | Pointer to an OH_DecodingOptions object. |
+| [Image_Size](capi-image-nativemodule-image-size.md) \*desiredSize | Pointer to the desired output size. |
 
 **Returns**:
 
@@ -629,8 +653,8 @@ Obtains the region to decode. Since the corresponding **SetDesiredRegion** funct
 
 | Parameter | Description |
 | -- | -- |
-| [OH_DecodingOptions](capi-image-nativemodule-oh-decodingoptions.md) *options | Pointer to an OH_DecodingOptions object. |
-| [Image_Region](capi-image-nativemodule-image-region.md) *desiredRegion | Pointer to the region to decode. |
+| [OH_DecodingOptions](capi-image-nativemodule-oh-decodingoptions.md) \*options | Pointer to an OH_DecodingOptions object. |
+| [Image_Region](capi-image-nativemodule-image-region.md) \*desiredRegion | Pointer to the region to decode. |
 
 **Returns**:
 
@@ -658,8 +682,8 @@ Sets the region to decode. The actual decoding will process the entire original 
 
 | Parameter | Description |
 | -- | -- |
-| [OH_DecodingOptions](capi-image-nativemodule-oh-decodingoptions.md) *options | Pointer to an OH_DecodingOptions object. |
-| [Image_Region](capi-image-nativemodule-image-region.md) *desiredRegion | Pointer to the region to decode. |
+| [OH_DecodingOptions](capi-image-nativemodule-oh-decodingoptions.md) \*options | Pointer to an OH_DecodingOptions object. |
+| [Image_Region](capi-image-nativemodule-image-region.md) \*desiredRegion | Pointer to the region to decode. |
 
 **Returns**:
 
@@ -687,8 +711,8 @@ Obtains the desired dynamic range configured during decoding.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_DecodingOptions](capi-image-nativemodule-oh-decodingoptions.md) *options | Pointer to an OH_DecodingOptions object. |
-| int32_t *desiredDynamicRange | Pointer to the desired dynamic range. For details about the available options, see [IMAGE_DYNAMIC_RANGE](capi-image-source-native-h.md#image_dynamic_range). |
+| [OH_DecodingOptions](capi-image-nativemodule-oh-decodingoptions.md) \*options | Pointer to an OH_DecodingOptions object. |
+| int32_t \*desiredDynamicRange | Pointer to the desired dynamic range. For details about the available options, see [IMAGE_DYNAMIC_RANGE](capi-image-source-native-h.md#image_dynamic_range). |
 
 **Returns**:
 
@@ -716,7 +740,7 @@ Sets the desired dynamic range during decoding.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_DecodingOptions](capi-image-nativemodule-oh-decodingoptions.md) *options | Pointer to an OH_DecodingOptions object. |
+| [OH_DecodingOptions](capi-image-nativemodule-oh-decodingoptions.md) \*options | Pointer to an OH_DecodingOptions object. |
 | int32_t desiredDynamicRange | Desired dynamic range. For details about the available options, see [IMAGE_DYNAMIC_RANGE](capi-image-source-native-h.md#image_dynamic_range). |
 
 **Returns**:
@@ -745,8 +769,8 @@ Obtains the cropping and scaling strategy used during decoding.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_DecodingOptions](capi-image-nativemodule-oh-decodingoptions.md) *options | Pointer to an OH_DecodingOptions object. |
-| int32_t *cropAndScaleStrategy | Pointer to the cropping and scaling strategy that is executed when **desiredSize** and **desiredRegion** are both specified. |
+| [OH_DecodingOptions](capi-image-nativemodule-oh-decodingoptions.md) \*options | Pointer to an OH_DecodingOptions object. |
+| int32_t \*cropAndScaleStrategy | Pointer to the cropping and scaling strategy that is executed when **desiredSize** and **desiredRegion** are both specified. |
 
 **Returns**:
 
@@ -774,7 +798,7 @@ Sets the cropping and scaling strategy used during decoding.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_DecodingOptions](capi-image-nativemodule-oh-decodingoptions.md) *options | Pointer to an OH_DecodingOptions object. |
+| [OH_DecodingOptions](capi-image-nativemodule-oh-decodingoptions.md) \*options | Pointer to an OH_DecodingOptions object. |
 | int32_t cropAndScaleStrategy | Cropping and scaling strategy that is executed when **desiredSize** and **desiredRegion**<br>are both specified. |
 
 **Returns**:
@@ -803,7 +827,7 @@ Sets the desired color space for the decoding options.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_DecodingOptions](capi-image-nativemodule-oh-decodingoptions.md) *options | Pointer to the decoding options. |
+| [OH_DecodingOptions](capi-image-nativemodule-oh-decodingoptions.md) \*options | Pointer to the decoding options. |
 | int32_t colorSpace | Color space. For details, see [ColorSpaceName](../../apis-arkgraphics2d/c-apis/capi-native-color-space-manager-h.md#colorspacename). |
 
 **Returns**:
@@ -811,6 +835,64 @@ Sets the desired color space for the decoding options.
 | Type | Description |
 | -- | -- |
 | [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | [IMAGE_SUCCESS](capi-image-common-h.md#image_errorcode) if the execution is successful. <br>[IMAGE_SOURCE_INVALID_PARAMETER](capi-image-common-h.md#image_errorcode) if options is a null pointer or colorSpace is not supported. |
+
+### OH_DecodingOptions_GetPurgeableMode()
+
+```c
+Image_ErrorCode OH_DecodingOptions_GetPurgeableMode(OH_DecodingOptions *options, OH_ImageSource_PurgeableMode *mode)
+```
+
+**Description**
+
+Gets the recyclable memory mode requested when the PixelMap is created during decoding.
+
+<!--Device-Image_ErrorCode OH_DecodingOptions_GetPurgeableMode(OH_DecodingOptions *options, OH_ImageSource_PurgeableMode *mode)--><!--Device-Image_ErrorCode OH_DecodingOptions_GetPurgeableMode(OH_DecodingOptions *options, OH_ImageSource_PurgeableMode *mode)-End-->
+
+**System capability**: SystemCapability.Multimedia.Image.ImageSource
+
+**Since**: 26.1.0
+
+**Parameters**:
+
+| Parameter | Description |
+| -- | -- |
+| [OH_DecodingOptions](capi-image-nativemodule-oh-decodingoptions.md) \*options | Decoding parameters. |
+| [OH_ImageSource_PurgeableMode](capi-image-source-native-h.md#oh_imagesource_purgeablemode) \*mode | Recyclable memory mode set in decoding parameters. |
+
+**Returns**:
+
+| Type | Description |
+| -- | -- |
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | <ul> <li>[IMAGE_SUCCESS](capi-image-common-h.md#image_errorcode): Operation succeeded. </li> <li>[IMAGE_SOURCE_INVALID_PARAMETER](capi-image-common-h.md#image_errorcode): The parameter is incorrect. Options or mode is empty. </li> </ul> |
+
+### OH_DecodingOptions_SetPurgeableMode()
+
+```c
+Image_ErrorCode OH_DecodingOptions_SetPurgeableMode(OH_DecodingOptions *options, OH_ImageSource_PurgeableMode mode)
+```
+
+**Description**
+
+Sets the recyclable memory mode requested when a PixelMap is created during decoding.
+
+<!--Device-Image_ErrorCode OH_DecodingOptions_SetPurgeableMode(OH_DecodingOptions *options, OH_ImageSource_PurgeableMode mode)--><!--Device-Image_ErrorCode OH_DecodingOptions_SetPurgeableMode(OH_DecodingOptions *options, OH_ImageSource_PurgeableMode mode)-End-->
+
+**System capability**: SystemCapability.Multimedia.Image.ImageSource
+
+**Since**: 26.1.0
+
+**Parameters**:
+
+| Parameter | Description |
+| -- | -- |
+| [OH_DecodingOptions](capi-image-nativemodule-oh-decodingoptions.md) \*options | Decoding parameters. |
+| [OH_ImageSource_PurgeableMode](capi-image-source-native-h.md#oh_imagesource_purgeablemode) mode | The desired recyclable memory mode. |
+
+**Returns**:
+
+| Type | Description |
+| -- | -- |
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | <ul> <li>[IMAGE_SUCCESS](capi-image-common-h.md#image_errorcode): Operation succeeded. </li> <li>[IMAGE_SOURCE_INVALID_PARAMETER](capi-image-common-h.md#image_errorcode): The parameter is incorrect. Options is empty, or an unsupported mode is transferred. </li> </ul> |
 
 ### OH_DecodingOptions_GetDesiredColorSpace()
 
@@ -832,8 +914,8 @@ Obtains the color space set in the decoding options.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_DecodingOptions](capi-image-nativemodule-oh-decodingoptions.md) *options | Pointer to the decoding options. |
-| int32_t *colorSpace | Pointer to the color space. For details, see [ColorSpaceName](../../apis-arkgraphics2d/c-apis/capi-native-color-space-manager-h.md#colorspacename). |
+| [OH_DecodingOptions](capi-image-nativemodule-oh-decodingoptions.md) \*options | Pointer to the decoding options. |
+| int32_t \*colorSpace | Pointer to the color space. For details, see [ColorSpaceName](../../apis-arkgraphics2d/c-apis/capi-native-color-space-manager-h.md#colorspacename). |
 
 **Returns**:
 
@@ -861,8 +943,8 @@ Sets the cropping region in the decoding options.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_DecodingOptions](capi-image-nativemodule-oh-decodingoptions.md) *options | Pointer to the decoding options. |
-| [Image_Region](capi-image-nativemodule-image-region.md) *cropRegion | Pointer to the cropping region. |
+| [OH_DecodingOptions](capi-image-nativemodule-oh-decodingoptions.md) \*options | Pointer to the decoding options. |
+| [Image_Region](capi-image-nativemodule-image-region.md) \*cropRegion | Pointer to the cropping region. |
 
 **Returns**:
 
@@ -890,8 +972,8 @@ Obtains the cropping region in the decoding options.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_DecodingOptions](capi-image-nativemodule-oh-decodingoptions.md) *options | Pointer to the decoding options. |
-| [Image_Region](capi-image-nativemodule-image-region.md) *cropRegion | Pointer to the cropping region. |
+| [OH_DecodingOptions](capi-image-nativemodule-oh-decodingoptions.md) \*options | Pointer to the decoding options. |
+| [Image_Region](capi-image-nativemodule-image-region.md) \*cropRegion | Pointer to the cropping region. |
 
 **Returns**:
 
@@ -919,7 +1001,7 @@ Releases the pointer to an OH_DecodingOptions object.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_DecodingOptions](capi-image-nativemodule-oh-decodingoptions.md) *options | Pointer to an OH_DecodingOptions object. |
+| [OH_DecodingOptions](capi-image-nativemodule-oh-decodingoptions.md) \*options | Pointer to an OH_DecodingOptions object. |
 
 **Returns**:
 
@@ -947,9 +1029,9 @@ Creates the pointer to an OH_ImageSourceNative object based on a URI.
 
 | Parameter | Description |
 | -- | -- |
-| char *uri | Pointer to the URI of the image source. Only file URIs or Base64 URIs are accepted. Currently, only absolute paths are supported. |
+| char \*uri | Pointer to the URI of the image source. Only file URIs or Base64 URIs are accepted. Currently, only absolute paths are supported. |
 | size_t uriSize | URI length. |
-| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) **res | Double pointer to the OH_ImageSourceNative object created at the C++ local layer. |
+| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) \*\*res | Double pointer to the OH_ImageSourceNative object created at the C++ local layer. |
 
 **Returns**:
 
@@ -978,7 +1060,7 @@ Creates the pointer to an OH_ImageSourceNative object based on a file descriptor
 | Parameter | Description |
 | -- | -- |
 | int32_t fd | File descriptor. |
-| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) **res | Double pointer to the OH_ImageSourceNative object created at the C++ local layer. |
+| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) \*\*res | Double pointer to the OH_ImageSourceNative object created at the C++ local layer. |
 
 **Returns**:
 
@@ -1006,9 +1088,9 @@ Creates the pointer to an OH_ImageSourceNative object based on buffer data. The 
 
 | Parameter | Description |
 | -- | -- |
-| uint8_t *data | Pointer to the buffer data. |
+| uint8_t \*data | Pointer to the buffer data. |
 | size_t dataSize | Size of the buffer. |
-| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) **res | Double pointer to the OH_ImageSourceNative object created at the C++ local layer. |
+| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) \*\*res | Double pointer to the OH_ImageSourceNative object created at the C++ local layer. |
 
 **Returns**:
 
@@ -1036,9 +1118,9 @@ Creates an image source from data buffer. The data buffer is directly accessed b
 
 | Parameter | Description |
 | -- | -- |
-| uint8_t *data | Pointer to the data buffer. |
+| uint8_t \*data | Pointer to the data buffer. |
 | size_t datalength | Size of the data buffer. |
-| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) **imageSource | Double pointer to the image source. |
+| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) \*\*imageSource | Double pointer to the image source. |
 
 **Returns**:
 
@@ -1066,8 +1148,8 @@ Creates the pointer to an OH_ImageSourceNative object by using the raw file desc
 
 | Parameter | Description |
 | -- | -- |
-| [RawFileDescriptor](../../apis-localization-kit/c-apis/capi-rawfile-rawfiledescriptor.md) *rawFile | Pointer to the file descriptor of the raw file. |
-| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) **res | Double pointer to the OH_ImageSourceNative object created at the C++ local layer. |
+| [RawFileDescriptor](../../apis-localization-kit/c-apis/capi-rawfile-rawfiledescriptor.md) \*rawFile | Pointer to the file descriptor of the raw file. |
+| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) \*\*res | Double pointer to the OH_ImageSourceNative object created at the C++ local layer. |
 
 **Returns**:
 
@@ -1095,9 +1177,9 @@ Creates the pointer to an OH_PixelmapNative object based on decoding options.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) *source | Pointer to an OH_ImageSourceNative object. |
-| [OH_DecodingOptions](capi-image-nativemodule-oh-decodingoptions.md) *options | Pointer to the decoding options. |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) **pixelmap | Double pointer to the OH_PixelmapNative object created at the C++ local layer. |
+| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) \*source | Pointer to an OH_ImageSourceNative object. |
+| [OH_DecodingOptions](capi-image-nativemodule-oh-decodingoptions.md) \*options | Pointer to the decoding options. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*\*pixelmap | Double pointer to the OH_PixelmapNative object created at the C++ local layer. |
 
 **Returns**:
 
@@ -1125,10 +1207,10 @@ Creates an OH_PixelmapNative object based on decoding options and memory type, w
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) *source | Pointer to an OH_ImageSourceNative object. |
-| [OH_DecodingOptions](capi-image-nativemodule-oh-decodingoptions.md) *options | Pointer to the decoding options. |
+| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) \*source | Pointer to an OH_ImageSourceNative object. |
+| [OH_DecodingOptions](capi-image-nativemodule-oh-decodingoptions.md) \*options | Pointer to the decoding options. |
 | [IMAGE_ALLOCATOR_TYPE](capi-image-source-native-h.md#image_allocator_type) allocator | Memory type used by the returned PixelMap. |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) **pixelmap | Double pointer to the OH_PixelmapNative object created at the C++ local layer. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*\*pixelmap | Double pointer to the OH_PixelmapNative object created at the C++ local layer. |
 
 **Returns**:
 
@@ -1156,9 +1238,9 @@ Creates an array of OH_PixelmapNative objects based on decoding options. This fu
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) *source | Pointer to an OH_ImageSourceNative object. |
-| [OH_DecodingOptions](capi-image-nativemodule-oh-decodingoptions.md) *options | Pointer to the decoding options. |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *resVecPixMap[] | Indicates a pointer array to the <b>Pixelmap</b> objects obtained at the C++ native layer. It cannot be a null pointer. |
+| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) \*source | Pointer to an OH_ImageSourceNative object. |
+| [OH_DecodingOptions](capi-image-nativemodule-oh-decodingoptions.md) \*options | Pointer to the decoding options. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*resVecPixMap[] | Indicates a pointer array to the <b>Pixelmap</b> objects obtained at the C++ native layer. It cannot be a null pointer. |
 | size_t size | Size of the array. You can use [OH_ImageSourceNative_GetFrameCount](capi-image-source-native-h.md#oh_imagesourcenative_getframecount) to obtain the size. |
 
 **Returns**:
@@ -1187,9 +1269,9 @@ Creates the pointer to an OH_PictureNative object based on decoding options.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) *source | Pointer to an OH_ImageSourceNative object. |
-| [OH_DecodingOptionsForPicture](capi-image-nativemodule-oh-decodingoptionsforpicture.md) *options | Pointer to the decoding options. |
-| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) **picture | Double pointer to the OH_PictureNative object created at the C++ local layer. |
+| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) \*source | Pointer to an OH_ImageSourceNative object. |
+| [OH_DecodingOptionsForPicture](capi-image-nativemodule-oh-decodingoptionsforpicture.md) \*options | Pointer to the decoding options. |
+| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) \*\*picture | Double pointer to the OH_PictureNative object created at the C++ local layer. |
 
 **Returns**:
 
@@ -1217,9 +1299,9 @@ Creates the pointer to an OH_PictureNative object at the specified index.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) *source | Pointer to an OH_ImageSourceNative object. |
+| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) \*source | Pointer to an OH_ImageSourceNative object. |
 | uint32_t index | Index of the image. |
-| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) **picture | Double pointer to the OH_PictureNative object created at the C++ local layer. |
+| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) \*\*picture | Double pointer to the OH_PictureNative object created at the C++ local layer. |
 
 **Returns**:
 
@@ -1247,8 +1329,8 @@ Obtains the image delay time list.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) *source | Pointer to an OH_ImageSourceNative object. |
-| int32_t *delayTimeList | Pointer to the delay time list obtained. It cannot be a null pointer. |
+| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) \*source | Pointer to an OH_ImageSourceNative object. |
+| int32_t \*delayTimeList | Pointer to the delay time list obtained. It cannot be a null pointer. |
 | size_t size | Size of the delay time list. You can use [OH_ImageSourceNative_GetFrameCount](capi-image-source-native-h.md#oh_imagesourcenative_getframecount) to obtain the size. |
 
 **Returns**:
@@ -1277,9 +1359,9 @@ Obtains the information about an image with a given index.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) *source | Pointer to an OH_ImageSourceNative object. |
+| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) \*source | Pointer to an OH_ImageSourceNative object. |
 | int32_t index | Index of an image. For a GIF image, the value range is [0, N-1], where N indicates the number of GIF frames. For an image with only one frame, you can pass in **0**. |
-| [OH_ImageSource_Info](capi-image-nativemodule-oh-imagesource-info.md) *info | Pointer to the image information obtained, which is an OH_ImageSource_Info struct. For details, see [OH_ImageSource_Info](capi-image-nativemodule-oh-imagesource-info.md). |
+| [OH_ImageSource_Info](capi-image-nativemodule-oh-imagesource-info.md) \*info | Pointer to the image information obtained, which is an OH_ImageSource_Info struct. For details, see [OH_ImageSource_Info](capi-image-nativemodule-oh-imagesource-info.md). |
 
 **Returns**:
 
@@ -1307,9 +1389,9 @@ Obtains the value of an image property.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) *source | Pointer to an OH_ImageSourceNative object. |
-| [Image_String](capi-image-nativemodule-image-string.md) *key | Pointer to the property key. For details, see [Image_String](capi-image-nativemodule-image-string.md). For details about the value range of **key**, see the definition of OHOS_IMAGE_PROPERTY_XXX . The memory must be released after the image source is used. For details, see [OH_ImageSourceNative_Release](capi-image-source-native-h.md#oh_imagesourcenative_release). |
-| [Image_String](capi-image-nativemodule-image-string.md) *value | Pointer to the value obtained. You can pass in a null pointer with the size set to zero. In this case, the system will allocate memory, but you must release the memory after use. |
+| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) \*source | Pointer to an OH_ImageSourceNative object. |
+| [Image_String](capi-image-nativemodule-image-string.md) \*key | Pointer to the property key. For details, see [Image_String](capi-image-nativemodule-image-string.md). For details about the value range of **key**, see the definition of OHOS_IMAGE_PROPERTY_XXX . The memory must be released after the image source is used. For details, see [OH_ImageSourceNative_Release](capi-image-source-native-h.md#oh_imagesourcenative_release). |
+| [Image_String](capi-image-nativemodule-image-string.md) \*value | Pointer to the value obtained. You can pass in a null pointer with the size set to zero. In this case, the system will allocate memory, but you must release the memory after use. |
 
 **Returns**:
 
@@ -1337,9 +1419,9 @@ Obtains the value of an image property from an <b>ImageSource</b> object. The ou
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) *source | Pointer to ImageSource. |
-| [Image_String](capi-image-nativemodule-image-string.md) *key | Pointer to the property key. |
-| [Image_String](capi-image-nativemodule-image-string.md) *value | Pointer to the property value. Output Parameter. |
+| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) \*source | Pointer to ImageSource. |
+| [Image_String](capi-image-nativemodule-image-string.md) \*key | Pointer to the property key. |
+| [Image_String](capi-image-nativemodule-image-string.md) \*value | Pointer to the property value. Output Parameter. |
 
 **Returns**:
 
@@ -1367,9 +1449,9 @@ Obtains the value of an image property. The output **value.data** is terminated 
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) *source | Pointer to an OH_ImageSourceNative object. |
-| [Image_String](capi-image-nativemodule-image-string.md) *key | Pointer to the property key. |
-| [Image_String](capi-image-nativemodule-image-string.md) *value | Pointer to the value obtained. |
+| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) \*source | Pointer to an OH_ImageSourceNative object. |
+| [Image_String](capi-image-nativemodule-image-string.md) \*key | Pointer to the property key. |
+| [Image_String](capi-image-nativemodule-image-string.md) \*value | Pointer to the value obtained. |
 
 **Returns**:
 
@@ -1397,8 +1479,8 @@ Obtains the number of image frames.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) *source | Pointer to an OH_ImageSourceNative object. |
-| uint32_t *frameCount | Indicates a pointer to the number of frames obtained. |
+| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) \*source | Pointer to an OH_ImageSourceNative object. |
+| uint32_t \*frameCount | Indicates a pointer to the number of frames obtained. |
 
 **Returns**:
 
@@ -1426,7 +1508,7 @@ Releases the pointer to an OH_ImageSourceNative object.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) *source | Pointer to an OH_ImageSourceNative object. |
+| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) \*source | Pointer to an OH_ImageSourceNative object. |
 
 **Returns**:
 
@@ -1454,7 +1536,7 @@ Creates the pointer to an OH_DecodingOptionsForPicture object.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_DecodingOptionsForPicture](capi-image-nativemodule-oh-decodingoptionsforpicture.md) **options | Double pointer to the OH_DecodingOptionsForPicture object created. |
+| [OH_DecodingOptionsForPicture](capi-image-nativemodule-oh-decodingoptionsforpicture.md) \*\*options | Double pointer to the OH_DecodingOptionsForPicture object created. |
 
 **Returns**:
 
@@ -1482,9 +1564,9 @@ Obtains desired auxiliary pictures in the decoding options (auxiliary pictures c
 
 | Parameter | Description |
 | -- | -- |
-| [OH_DecodingOptionsForPicture](capi-image-nativemodule-oh-decodingoptionsforpicture.md) *options | Pointer to an OH_DecodingOptionsForPicture object. |
-| [Image_AuxiliaryPictureType](capi-picture-native-h.md#image_auxiliarypicturetype) **desiredAuxiliaryPictures | Double pointer to the desired auxiliary pictures. |
-| size_t *length | Length of the desired auxiliary pictures. |
+| [OH_DecodingOptionsForPicture](capi-image-nativemodule-oh-decodingoptionsforpicture.md) \*options | Pointer to an OH_DecodingOptionsForPicture object. |
+| [Image_AuxiliaryPictureType](capi-picture-native-h.md#image_auxiliarypicturetype) \*\*desiredAuxiliaryPictures | Double pointer to the desired auxiliary pictures. |
+| size_t \*length | Length of the desired auxiliary pictures. |
 
 **Returns**:
 
@@ -1512,8 +1594,8 @@ Sets desired auxiliary pictures in the decoding options.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_DecodingOptionsForPicture](capi-image-nativemodule-oh-decodingoptionsforpicture.md) *options | Pointer to an OH_DecodingOptionsForPicture object. |
-| [Image_AuxiliaryPictureType](capi-picture-native-h.md#image_auxiliarypicturetype) *desiredAuxiliaryPictures | Pointer to the desired auxiliary pictures. |
+| [OH_DecodingOptionsForPicture](capi-image-nativemodule-oh-decodingoptionsforpicture.md) \*options | Pointer to an OH_DecodingOptionsForPicture object. |
+| [Image_AuxiliaryPictureType](capi-picture-native-h.md#image_auxiliarypicturetype) \*desiredAuxiliaryPictures | Pointer to the desired auxiliary pictures. |
 | size_t length | Length of the desired auxiliary pictures. |
 
 **Returns**:
@@ -1542,7 +1624,7 @@ Releases the pointer to an OH_DecodingOptionsForPicture object.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_DecodingOptionsForPicture](capi-image-nativemodule-oh-decodingoptionsforpicture.md) *options | Pointer to an OH_DecodingOptionsForPicture object. |
+| [OH_DecodingOptionsForPicture](capi-image-nativemodule-oh-decodingoptionsforpicture.md) \*options | Pointer to an OH_DecodingOptionsForPicture object. |
 
 **Returns**:
 
@@ -1570,8 +1652,8 @@ Obtains the supported image formats that can be decoded.
 
 | Parameter | Description |
 | -- | -- |
-| [Image_MimeType](capi-image-nativemodule-image-string.md)** supportedFormats | Double pointer to the supported image formats. |
-| size_t* length | Pointer to the size of the array. |
+| [Image_MimeType](capi-image-nativemodule-image-string.md)\*\* supportedFormats | Double pointer to the supported image formats. |
+| size_t\* length | Pointer to the size of the array. |
 
 **Returns**:
 
@@ -1599,9 +1681,9 @@ Obtains the value of an image property as short int type.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) *source | ImageSource from which the property is queried. |
-| [Image_String](capi-image-nativemodule-image-string.md) *key | The property to be queried. |
-| uint16_t *value | Query result. Output Parameter. |
+| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) \*source | ImageSource from which the property is queried. |
+| [Image_String](capi-image-nativemodule-image-string.md) \*key | The property to be queried. |
+| uint16_t \*value | Query result. Output Parameter. |
 
 **Returns**:
 
@@ -1629,9 +1711,9 @@ Obtains the value of an image property as long int type.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) *source | ImageSource from which the property is queried. |
-| [Image_String](capi-image-nativemodule-image-string.md) *key | The property to be queried. |
-| uint32_t *value | Query result. Output Parameter. |
+| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) \*source | ImageSource from which the property is queried. |
+| [Image_String](capi-image-nativemodule-image-string.md) \*key | The property to be queried. |
+| uint32_t \*value | Query result. Output Parameter. |
 
 **Returns**:
 
@@ -1659,9 +1741,9 @@ Obtains the value of an image property as double type.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) *source | ImageSource from which the property is queried. |
-| [Image_String](capi-image-nativemodule-image-string.md) *key | The property to be queried. |
-| double *value | Query result. Output Parameter. |
+| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) \*source | ImageSource from which the property is queried. |
+| [Image_String](capi-image-nativemodule-image-string.md) \*key | The property to be queried. |
+| double \*value | Query result. Output Parameter. |
 
 **Returns**:
 
@@ -1689,9 +1771,9 @@ Gets the array length of an array type property or the string length of a string
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) *source | ImageSource from which the property is queried. |
-| [Image_String](capi-image-nativemodule-image-string.md) *key | The property to be queried. |
-| size_t *size | Array length for an array type property, string length for a string type property. Output Parameter. |
+| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) \*source | ImageSource from which the property is queried. |
+| [Image_String](capi-image-nativemodule-image-string.md) \*key | The property to be queried. |
+| size_t \*size | Array length for an array type property, string length for a string type property. Output Parameter. |
 
 **Returns**:
 
@@ -1719,9 +1801,9 @@ Obtains the value of an image property as string type.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) *source | ImageSource from which the property is queried. |
-| [Image_String](capi-image-nativemodule-image-string.md) *key | The property to be queried. |
-| char *value | Query result. Output Parameter. The caller needs to manage memory application and release. |
+| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) \*source | ImageSource from which the property is queried. |
+| [Image_String](capi-image-nativemodule-image-string.md) \*key | The property to be queried. |
+| char \*value | Query result. Output Parameter. The caller needs to manage memory application and release. |
 | size_t size | String length. |
 
 **Returns**:
@@ -1750,9 +1832,9 @@ Obtains the value of an image property as int array.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) *source | ImageSource from which the property is queried. |
-| [Image_String](capi-image-nativemodule-image-string.md) *key | The property to be queried. |
-| int32_t *value | Query result. Output Parameter. The caller needs to manage memory application and release. |
+| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) \*source | ImageSource from which the property is queried. |
+| [Image_String](capi-image-nativemodule-image-string.md) \*key | The property to be queried. |
+| int32_t \*value | Query result. Output Parameter. The caller needs to manage memory application and release. |
 | size_t size | Array length. |
 
 **Returns**:
@@ -1781,9 +1863,9 @@ Obtains the value of an image property as double array.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) *source | ImageSource from which the property is queried. |
-| [Image_String](capi-image-nativemodule-image-string.md) *key | The property to be queried. |
-| double *value | Query result. Output Parameter. The caller needs to manage memory application and release. |
+| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) \*source | ImageSource from which the property is queried. |
+| [Image_String](capi-image-nativemodule-image-string.md) \*key | The property to be queried. |
+| double \*value | Query result. Output Parameter. The caller needs to manage memory application and release. |
 | size_t size | Array length. |
 
 **Returns**:
@@ -1812,9 +1894,9 @@ Obtains the value of an image property as blob.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) *source | ImageSource from which the property is queried. |
-| [Image_String](capi-image-nativemodule-image-string.md) *key | The property to be queried. |
-| void *value | Query result. Output Parameter. The caller needs to manage memory application and release. |
+| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) \*source | ImageSource from which the property is queried. |
+| [Image_String](capi-image-nativemodule-image-string.md) \*key | The property to be queried. |
+| void \*value | Query result. Output Parameter. The caller needs to manage memory application and release. |
 | size_t size | Array length. |
 
 **Returns**:
@@ -1843,8 +1925,8 @@ Modify the value of an image property as short int.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) *source | ImageSource from which the property is modified. |
-| [Image_String](capi-image-nativemodule-image-string.md) *key | The property to be modified. |
+| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) \*source | ImageSource from which the property is modified. |
+| [Image_String](capi-image-nativemodule-image-string.md) \*key | The property to be modified. |
 | uint16_t value | The value set to the property. |
 
 **Returns**:
@@ -1873,8 +1955,8 @@ Modify the value of an image property as long int.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) *source | ImageSource from which the property is modified. |
-| [Image_String](capi-image-nativemodule-image-string.md) *key | The property to be modified. |
+| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) \*source | ImageSource from which the property is modified. |
+| [Image_String](capi-image-nativemodule-image-string.md) \*key | The property to be modified. |
 | uint32_t value | The value set to the property. |
 
 **Returns**:
@@ -1903,8 +1985,8 @@ Modify the value of an image property as double.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) *source | ImageSource from which the property is modified. |
-| [Image_String](capi-image-nativemodule-image-string.md) *key | The property to be modified. |
+| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) \*source | ImageSource from which the property is modified. |
+| [Image_String](capi-image-nativemodule-image-string.md) \*key | The property to be modified. |
 | double value | The value set to the property. |
 
 **Returns**:
@@ -1933,9 +2015,9 @@ Modify the value of an image property as int array.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) *source | ImageSource from which the property is modified. |
-| [Image_String](capi-image-nativemodule-image-string.md) *key | The property to be modified. |
-| int32_t *value | The value set to the property. |
+| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) \*source | ImageSource from which the property is modified. |
+| [Image_String](capi-image-nativemodule-image-string.md) \*key | The property to be modified. |
+| int32_t \*value | The value set to the property. |
 | size_t size | Array length. |
 
 **Returns**:
@@ -1964,9 +2046,9 @@ Modify the value of an image property as double array.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) *source | ImageSource from which the property is modified. |
-| [Image_String](capi-image-nativemodule-image-string.md) *key | The property to be modified. |
-| double *value | The value set to the property. |
+| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) \*source | ImageSource from which the property is modified. |
+| [Image_String](capi-image-nativemodule-image-string.md) \*key | The property to be modified. |
+| double \*value | The value set to the property. |
 | size_t size | Array length. |
 
 **Returns**:
@@ -1995,9 +2077,9 @@ Modify the value of an image property as blob.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) *source | ImageSource from which the property is modified. |
-| [Image_String](capi-image-nativemodule-image-string.md) *key | The property to be modified. |
-| void *value | The value set to the property. |
+| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) \*source | ImageSource from which the property is modified. |
+| [Image_String](capi-image-nativemodule-image-string.md) \*key | The property to be modified. |
+| void \*value | The value set to the property. |
 | size_t size | Array length. |
 
 **Returns**:
@@ -2026,8 +2108,8 @@ Obtains rawData object from an image. The rawData object usually occupies a larg
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) *source | Pointer to the image source. |
-| [OH_ImageRawData](capi-image-nativemodule-oh-imagerawdata.md) **rawData | Double pointer to the rawData object obtained after decoding. |
+| [const OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) \*source | Pointer to the image source. |
+| [OH_ImageRawData](capi-image-nativemodule-oh-imagerawdata.md) \*\*rawData | Double pointer to the rawData object obtained after decoding. |
 
 **Returns**:
 
@@ -2055,9 +2137,9 @@ Gets binary data from the rawData object.
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_ImageRawData](capi-image-nativemodule-oh-imagerawdata.md) *rawData | Pointer to the rawData object. |
-| uint8_t **data | Pointer to the binary buffer data. |
-| size_t *length | Pointer to the length of data obtained. |
+| [const OH_ImageRawData](capi-image-nativemodule-oh-imagerawdata.md) \*rawData | Pointer to the rawData object. |
+| uint8_t \*\*data | Pointer to the binary buffer data. |
+| size_t \*length | Pointer to the length of data obtained. |
 
 **Returns**:
 
@@ -2085,8 +2167,8 @@ Gets number of bits that each pixel actually occupies in the buffer data.
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_ImageRawData](capi-image-nativemodule-oh-imagerawdata.md) *rawData | Pointer to the rawData object. |
-| uint8_t *bitsPerPixel | Pointer to the bitsPerPixel obtained. |
+| [const OH_ImageRawData](capi-image-nativemodule-oh-imagerawdata.md) \*rawData | Pointer to the rawData object. |
+| uint8_t \*bitsPerPixel | Pointer to the bitsPerPixel obtained. |
 
 **Returns**:
 
@@ -2114,7 +2196,7 @@ Destroys the rawData object.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageRawData](capi-image-nativemodule-oh-imagerawdata.md) *rawData | Pointer to the rawData object. |
+| [OH_ImageRawData](capi-image-nativemodule-oh-imagerawdata.md) \*rawData | Pointer to the rawData object. |
 
 **Returns**:
 

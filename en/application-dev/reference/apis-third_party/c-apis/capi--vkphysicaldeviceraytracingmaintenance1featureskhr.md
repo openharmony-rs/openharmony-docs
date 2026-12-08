@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| void* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
+| void\* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
 | VkBool32 rayTracingMaintenance1 | <!--Device-VkBool32 rayTracingMaintenance1--><!--Device-VkBool32 rayTracingMaintenance1-End--> |
 | VkBool32 rayTracingPipelineTraceRaysIndirect2 | <!--Device-VkBool32 rayTracingPipelineTraceRaysIndirect2--><!--Device-VkBool32 rayTracingPipelineTraceRaysIndirect2-End--> |
 

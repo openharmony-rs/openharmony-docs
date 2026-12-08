@@ -26,16 +26,16 @@ The file declares the APIs for obtaining picture data and information.
 
 | Name | Description |
 | -- | -- |
-| [Image_ErrorCode OH_AuxiliaryPictureNative_CreateUsingAllocator(uint8_t *data, uint32_t dataLength, OH_AuxiliaryPictureInfo *info, IMAGE_ALLOCATOR_MODE allocator, OH_AuxiliaryPictureNative **auxiliaryPicture)(System API)](#oh_auxiliarypicturenative_createusingallocator) | Creates an OH_AuxiliaryPictureNative object with a specified memory type. By default, the system selects the memory type based on the image type, image size, platform capability, and other factors. When processing the auxiliary picture returned by this API, always consider the impact of stride. If **data** is null or **dataLength**<br>is less than or equal to 0, the auxiliary picture will not be initialized.<br>**System API:** This is a system API. |
-| [Image_ErrorCode OH_DecomposeOptions_Create(OH_DecomposeOptions **outOwnedOptions)(System API)](#oh_decomposeoptions_create) | Creates an OH_DecomposeOptions object.<br>**System API:** This is a system API. |
-| [Image_ErrorCode OH_DecomposeOptions_SetIsFullSizeGainmap(OH_DecomposeOptions *options, bool isFullSizeGainmap)(System API)](#oh_decomposeoptions_setisfullsizegainmap) | Sets whether to generate a full-size gainmap.<br>**System API:** This is a system API. |
-| [Image_ErrorCode OH_DecomposeOptions_GetIsFullSizeGainmap(OH_DecomposeOptions *options, bool *isFullSizeGainmap)(System API)](#oh_decomposeoptions_getisfullsizegainmap) | Gets whether to generate a full-size gainmap.<br>**System API:** This is a system API. |
-| [Image_ErrorCode OH_DecomposeOptions_SetDesiredPixelFormat(OH_DecomposeOptions *options, int32_t desiredPixelFormat)(System API)](#oh_decomposeoptions_setdesiredpixelformat) | Sets the desired pixel format of the SDR pixel map generated after HDR decomposition.<br>**System API:** This is a system API. |
-| [Image_ErrorCode OH_DecomposeOptions_GetDesiredPixelFormat(OH_DecomposeOptions *options, int32_t *desiredPixelFormat)(System API)](#oh_decomposeoptions_getdesiredpixelformat) | Gets the desired pixel format of the SDR pixel map generated after HDR decomposition.<br>**System API:** This is a system API. |
-| [Image_ErrorCode OH_DecomposeOptions_Release(OH_DecomposeOptions *options)(System API)](#oh_decomposeoptions_release) | Releases an OH_DecomposeOptions object.<br>**System API:** This is a system API. |
-| [Image_ErrorCode OH_PictureNative_DecomposeToPicture(OH_PixelmapNative *hdrPixelmap, OH_DecomposeOptions *options, OH_PictureNative **outOwnedPicture)(System API)](#oh_picturenative_decomposetopicture) | Decomposes an HDR pixel map into a Picture object which contains an SDR pixel map and a gainmap.<br>**System API:** This is a system API. |
-| [Image_ErrorCode OH_PictureNative_ConvertPictureNativeToNapi(napi_env env, OH_PictureNative *pictureNative, napi_value *outPictureNapi)(System API)](#oh_picturenative_convertpicturenativetonapi) | Converts an [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) object to an ArkTS <b>Picture</b> object represented by a napi_value. The returned ArkTS Picture object holds its own strong reference to the same underlying Picture as pictureNative. This function does not copy the main image, auxiliary pictures, or metadata.<br>**System API:** This is a system API. |
-| [Image_ErrorCode OH_PictureNative_ConvertPictureNativeFromNapi(napi_env env, napi_value pictureNapi, OH_PictureNative **outOwnedPictureNative)(System API)](#oh_picturenative_convertpicturenativefromnapi) | Converts an ArkTS <b>Picture</b> object represented by a napi_value to an [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) object. The returned OH_PictureNative object and pictureNapi share the same underlying Picture object. This function does not copy the main image, auxiliary pictures, or metadata.<br>**System API:** This is a system API. |
+| [Image_ErrorCode OH_AuxiliaryPictureNative_CreateUsingAllocator(uint8_t \*data, uint32_t dataLength, OH_AuxiliaryPictureInfo \*info, IMAGE_ALLOCATOR_MODE allocator, OH_AuxiliaryPictureNative \*\*auxiliaryPicture)(System API)](#oh_auxiliarypicturenative_createusingallocator) | Creates an OH_AuxiliaryPictureNative object with a specified memory type. By default, the system selects the memory type based on the image type, image size, platform capability, and other factors. When processing the auxiliary picture returned by this API, always consider the impact of stride. If **data** is null or **dataLength**<br>is less than or equal to 0, the auxiliary picture will not be initialized.<br>**System API:** This is a system API. |
+| [Image_ErrorCode OH_DecomposeOptions_Create(OH_DecomposeOptions \*\*outOwnedOptions)(System API)](#oh_decomposeoptions_create) | Creates an OH_DecomposeOptions object.<br>**System API:** This is a system API. |
+| [Image_ErrorCode OH_DecomposeOptions_SetIsFullSizeGainmap(OH_DecomposeOptions \*options, bool isFullSizeGainmap)(System API)](#oh_decomposeoptions_setisfullsizegainmap) | Sets whether to generate a full-size gainmap.<br>**System API:** This is a system API. |
+| [Image_ErrorCode OH_DecomposeOptions_GetIsFullSizeGainmap(OH_DecomposeOptions \*options, bool \*isFullSizeGainmap)(System API)](#oh_decomposeoptions_getisfullsizegainmap) | Gets whether to generate a full-size gainmap.<br>**System API:** This is a system API. |
+| [Image_ErrorCode OH_DecomposeOptions_SetDesiredPixelFormat(OH_DecomposeOptions \*options, int32_t desiredPixelFormat)(System API)](#oh_decomposeoptions_setdesiredpixelformat) | Sets the desired pixel format of the SDR pixel map generated after HDR decomposition.<br>**System API:** This is a system API. |
+| [Image_ErrorCode OH_DecomposeOptions_GetDesiredPixelFormat(OH_DecomposeOptions \*options, int32_t \*desiredPixelFormat)(System API)](#oh_decomposeoptions_getdesiredpixelformat) | Gets the desired pixel format of the SDR pixel map generated after HDR decomposition.<br>**System API:** This is a system API. |
+| [Image_ErrorCode OH_DecomposeOptions_Release(OH_DecomposeOptions \*options)(System API)](#oh_decomposeoptions_release) | Releases an OH_DecomposeOptions object.<br>**System API:** This is a system API. |
+| [Image_ErrorCode OH_PictureNative_DecomposeToPicture(OH_PixelmapNative \*hdrPixelmap, OH_DecomposeOptions \*options, OH_PictureNative \*\*outOwnedPicture)(System API)](#oh_picturenative_decomposetopicture) | Decomposes an HDR pixel map into a Picture object which contains an SDR pixel map and a gainmap.<br>**System API:** This is a system API. |
+| [Image_ErrorCode OH_PictureNative_ConvertPictureNativeToNapi(napi_env env, OH_PictureNative \*pictureNative, napi_value \*outPictureNapi)(System API)](#oh_picturenative_convertpicturenativetonapi) | Converts an [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) object to an ArkTS <b>Picture</b> object represented by a napi_value. The returned ArkTS Picture object holds its own strong reference to the same underlying Picture as pictureNative. This function does not copy the main image, auxiliary pictures, or metadata.<br>**System API:** This is a system API. |
+| [Image_ErrorCode OH_PictureNative_ConvertPictureNativeFromNapi(napi_env env, napi_value pictureNapi, OH_PictureNative \*\*outOwnedPictureNative)(System API)](#oh_picturenative_convertpicturenativefromnapi) | Converts an ArkTS <b>Picture</b> object represented by a napi_value to an [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) object. The returned OH_PictureNative object and pictureNapi share the same underlying Picture object. This function does not copy the main image, auxiliary pictures, or metadata.<br>**System API:** This is a system API. |
 
 ## Function description
 
@@ -55,7 +55,7 @@ Creates an OH_AuxiliaryPictureNative object with a specified memory type. By def
 
 **Since**: 26.0.0
 
-**Resource release**: [OH_AuxiliaryPictureNative_Release](#oh_auxiliarypicturenative_release)
+**Resource release**: [OH_AuxiliaryPictureNative_Release](capi-picture-native-h.md#oh_auxiliarypicturenative_release)
 
 **System API:** This is a system API.
 
@@ -63,11 +63,11 @@ Creates an OH_AuxiliaryPictureNative object with a specified memory type. By def
 
 | Parameter | Description |
 | -- | -- |
-| uint8_t *data | Pointer to the image data. |
+| uint8_t \*data | Pointer to the image data. |
 | uint32_t dataLength | Length of the image data. |
-| [OH_AuxiliaryPictureInfo](capi-image-nativemodule-oh-auxiliarypictureinfo.md) *info | Pointer to the basic information of the auxiliary picture. |
+| [OH_AuxiliaryPictureInfo](capi-image-nativemodule-oh-auxiliarypictureinfo.md) \*info | Pointer to the basic information of the auxiliary picture. |
 | [IMAGE_ALLOCATOR_MODE](capi-image-common-h.md#image_allocator_mode) allocator | Memory type used by the auxiliary picture. For details about the available options, see [IMAGE_ALLOCATOR_MODE](capi-image-common-h.md#image_allocator_mode). |
-| [OH_AuxiliaryPictureNative](capi-image-nativemodule-oh-auxiliarypicturenative.md) **auxiliaryPicture | Double pointer to the OH_AuxiliaryPictureNative object created. |
+| [OH_AuxiliaryPictureNative](capi-image-nativemodule-oh-auxiliarypicturenative.md) \*\*auxiliaryPicture | Double pointer to the OH_AuxiliaryPictureNative object created. |
 
 **Returns**:
 
@@ -99,7 +99,7 @@ Creates an OH_DecomposeOptions object.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_DecomposeOptions](capi-image-nativemodule-oh-decomposeoptions-sys.md) **outOwnedOptions | The pointer to an OH_DecomposeOptions object. |
+| [OH_DecomposeOptions](capi-image-nativemodule-oh-decomposeoptions-sys.md) \*\*outOwnedOptions | The pointer to an OH_DecomposeOptions object. |
 
 **Returns**:
 
@@ -129,7 +129,7 @@ Sets whether to generate a full-size gainmap.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_DecomposeOptions](capi-image-nativemodule-oh-decomposeoptions-sys.md) *options | The pointer to an OH_DecomposeOptions object. |
+| [OH_DecomposeOptions](capi-image-nativemodule-oh-decomposeoptions-sys.md) \*options | The pointer to an OH_DecomposeOptions object. |
 | bool isFullSizeGainmap | Whether to generate a full-size gainmap. |
 
 **Returns**:
@@ -160,8 +160,8 @@ Gets whether to generate a full-size gainmap.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_DecomposeOptions](capi-image-nativemodule-oh-decomposeoptions-sys.md) *options | The pointer to an OH_DecomposeOptions object. |
-| bool *isFullSizeGainmap | Pointer to the value indicating whether to generate a full-size gainmap. |
+| [OH_DecomposeOptions](capi-image-nativemodule-oh-decomposeoptions-sys.md) \*options | The pointer to an OH_DecomposeOptions object. |
+| bool \*isFullSizeGainmap | Pointer to the value indicating whether to generate a full-size gainmap. |
 
 **Returns**:
 
@@ -191,7 +191,7 @@ Sets the desired pixel format of the SDR pixel map generated after HDR decomposi
 
 | Parameter | Description |
 | -- | -- |
-| [OH_DecomposeOptions](capi-image-nativemodule-oh-decomposeoptions-sys.md) *options | The pointer to an OH_DecomposeOptions object. |
+| [OH_DecomposeOptions](capi-image-nativemodule-oh-decomposeoptions-sys.md) \*options | The pointer to an OH_DecomposeOptions object. |
 | int32_t desiredPixelFormat | The desired pixel format of the generated SDR pixel map, which can be set to RGBA_8888, NV12, or NV21. |
 
 **Returns**:
@@ -222,8 +222,8 @@ Gets the desired pixel format of the SDR pixel map generated after HDR decomposi
 
 | Parameter | Description |
 | -- | -- |
-| [OH_DecomposeOptions](capi-image-nativemodule-oh-decomposeoptions-sys.md) *options | The pointer to an OH_DecomposeOptions object. |
-| int32_t *desiredPixelFormat | Pointer to the desired pixel format of the generated SDR pixel map. |
+| [OH_DecomposeOptions](capi-image-nativemodule-oh-decomposeoptions-sys.md) \*options | The pointer to an OH_DecomposeOptions object. |
+| int32_t \*desiredPixelFormat | Pointer to the desired pixel format of the generated SDR pixel map. |
 
 **Returns**:
 
@@ -253,7 +253,7 @@ Releases an OH_DecomposeOptions object.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_DecomposeOptions](capi-image-nativemodule-oh-decomposeoptions-sys.md) *options | The pointer to an OH_DecomposeOptions object. |
+| [OH_DecomposeOptions](capi-image-nativemodule-oh-decomposeoptions-sys.md) \*options | The pointer to an OH_DecomposeOptions object. |
 
 **Returns**:
 
@@ -277,7 +277,7 @@ Decomposes an HDR pixel map into a Picture object which contains an SDR pixel ma
 
 **Since**: 26.0.0
 
-**Resource release**: [OH_PictureNative_Release](#oh_picturenative_release)
+**Resource release**: [OH_PictureNative_Release](capi-picture-native-h.md#oh_picturenative_release)
 
 **System API:** This is a system API.
 
@@ -285,9 +285,9 @@ Decomposes an HDR pixel map into a Picture object which contains an SDR pixel ma
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *hdrPixelmap | The HDR pixel map to be decomposed. |
-| [OH_DecomposeOptions](capi-image-nativemodule-oh-decomposeoptions-sys.md) *options | Options used to control HDR decomposition. This parameter is mandatory. |
-| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) **outOwnedPicture | Pointer to the created Picture object. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*hdrPixelmap | The HDR pixel map to be decomposed. |
+| [OH_DecomposeOptions](capi-image-nativemodule-oh-decomposeoptions-sys.md) \*options | Options used to control HDR decomposition. This parameter is mandatory. |
+| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) \*\*outOwnedPicture | Pointer to the created Picture object. |
 
 **Returns**:
 
@@ -318,8 +318,8 @@ Converts an [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) obje
 | Parameter | Description |
 | -- | -- |
 | napi_env env | [in] The N-API environment in which the ArkTS Picture object is created. This parameter must not be nullptr. This function must be called on the thread associated with env. |
-| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) *pictureNative | [in] Pointer to the OH_PictureNative object to convert. The pointer must not be nullptr, and the object must contain a valid underlying Picture. This function does not release or take ownership of pictureNative. Releasing pictureNative after a successful conversion does not invalidate the created ArkTS Picture object. |
-| napi_value *outPictureNapi | [out] Pointer to a napi_value that receives a handle to the created ArkTS Picture object. The pointer must not be nullptr. The output value is valid only when IMAGE_SUCCESS is returned. Do not use the output value if the conversion fails. The handle is subject to N-API handle-scope rules. The lifetime of the ArkTS Picture object is governed by its release API and the runtime's garbage collection. |
+| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) \*pictureNative | [in] Pointer to the OH_PictureNative object to convert. The pointer must not be nullptr, and the object must contain a valid underlying Picture. This function does not release or take ownership of pictureNative. Releasing pictureNative after a successful conversion does not invalidate the created ArkTS Picture object. |
+| napi_value \*outPictureNapi | [out] Pointer to a napi_value that receives a handle to the created ArkTS Picture object. The pointer must not be nullptr. The output value is valid only when IMAGE_SUCCESS is returned. Do not use the output value if the conversion fails. The handle is subject to N-API handle-scope rules. The lifetime of the ArkTS Picture object is governed by its release API and the runtime's garbage collection. |
 
 **Returns**:
 
@@ -343,7 +343,7 @@ Converts an ArkTS <b>Picture</b> object represented by a napi_value to an [OH_Pi
 
 **Since**: 26.0.1
 
-**Resource release**: [OH_PictureNative_Release](#oh_picturenative_release)
+**Resource release**: [OH_PictureNative_Release](capi-picture-native-h.md#oh_picturenative_release)
 
 **System API:** This is a system API.
 
@@ -353,7 +353,7 @@ Converts an ArkTS <b>Picture</b> object represented by a napi_value to an [OH_Pi
 | -- | -- |
 | napi_env env | [in] The N-API environment to which pictureNapi belongs. This parameter must not be nullptr. This function must be called on the thread associated with env. |
 | napi_value pictureNapi | [in] A valid napi_value handle to the ArkTS Picture object to convert. The object must belong to env and must not have been explicitly released. This function does not release or take ownership of the input ArkTS Picture object. |
-| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) **outOwnedPictureNative | [out] Pointer to an OH_PictureNative pointer variable that receives the newly created native object. The pointer must not be nullptr. The output variable is left unchanged on failure. The caller owns the OH_PictureNative object and must release it by calling [OH_PictureNative_Release](capi-picture-native-h.md#oh_picturenative_release) when it is no longer needed. Explicit release or garbage collection of the input ArkTS Picture object after a successful conversion does not invalidate the created OH_PictureNative object. |
+| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) \*\*outOwnedPictureNative | [out] Pointer to an OH_PictureNative pointer variable that receives the newly created native object. The pointer must not be nullptr. The output variable is left unchanged on failure. The caller owns the OH_PictureNative object and must release it by calling [OH_PictureNative_Release](capi-picture-native-h.md#oh_picturenative_release) when it is no longer needed. Explicit release or garbage collection of the input ArkTS Picture object after a successful conversion does not invalidate the created OH_PictureNative object. |
 
 **Returns**:
 

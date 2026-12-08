@@ -24,6 +24,6 @@
 | int8_t slice_act_cr_qp_offset | <!--Device-int8_t slice_act_cr_qp_offset--><!--Device-int8_t slice_act_cr_qp_offset-End--> |
 | int8_t slice_qp_delta | <!--Device-int8_t slice_qp_delta--><!--Device-int8_t slice_qp_delta-End--> |
 | uint16_t reserved1 | <!--Device-uint16_t reserved1--><!--Device-uint16_t reserved1-End--> |
-| [const StdVideoEncodeH265WeightTable*](capi--stdvideoencodeh265weighttable.md) pWeightTable | <!--Device-const StdVideoEncodeH265WeightTable* pWeightTable--><!--Device-const StdVideoEncodeH265WeightTable* pWeightTable-End--> |
+| [const StdVideoEncodeH265WeightTable\*](capi--stdvideoencodeh265weighttable.md) pWeightTable | <!--Device-const StdVideoEncodeH265WeightTable* pWeightTable--><!--Device-const StdVideoEncodeH265WeightTable* pWeightTable-End--> |
 
 

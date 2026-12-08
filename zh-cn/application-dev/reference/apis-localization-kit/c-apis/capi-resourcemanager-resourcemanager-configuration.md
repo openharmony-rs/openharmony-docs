@@ -25,7 +25,7 @@ typedef struct ResourceManager_Configuration {...} ResourceManager_Configuration
 | 名称 | 描述 |
 | -- | -- |
 | [ResourceManager_Direction](capi-resmgr-common-h.md#resourcemanager_direction) direction | 表示屏幕方向。<br><!--Device-ResourceManager_Direction direction--><!--Device-ResourceManager_Direction direction-End--> |
-| char* locale | 表示语言、文字、国家或地区，如zh_Hans_CN。<br><!--Device-char* locale--><!--Device-char* locale-End--> |
+| char\* locale | 表示语言、文字、国家或地区，如zh_Hans_CN。<br><!--Device-char* locale--><!--Device-char* locale-End--> |
 | [ResourceManager_DeviceType](capi-resmgr-common-h.md#resourcemanager_devicetype) deviceType | 表示设备类型。<br><!--Device-ResourceManager_DeviceType deviceType--><!--Device-ResourceManager_DeviceType deviceType-End--> |
 | [ScreenDensity](capi-resmgr-common-h.md#screendensity) screenDensity | 表示屏幕密度。<br><!--Device-ScreenDensity screenDensity--><!--Device-ScreenDensity screenDensity-End--> |
 | [ResourceManager_ColorMode](capi-resmgr-common-h.md#resourcemanager_colormode) colorMode | 表示颜色模式。<br><!--Device-ResourceManager_ColorMode colorMode--><!--Device-ResourceManager_ColorMode colorMode-End--> |

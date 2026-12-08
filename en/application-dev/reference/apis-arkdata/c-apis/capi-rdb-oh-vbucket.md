@@ -32,13 +32,13 @@ Define the OH_VBucket structure type.
 
 | Name | Description |
 | -- | -- |
-| [int (\*putText)(OH_VBucket *bucket, const char *field, const char *value)](#puttext) | Put the const char * value to this [OH_VBucket](capi-rdb-oh-vbucket.md) object for the given column name. |
-| [int (\*putInt64)(OH_VBucket *bucket, const char *field, int64_t value)](#putint64) | Put the int64 value to this [OH_VBucket](capi-rdb-oh-vbucket.md) object for the given column name. |
-| [int (\*putReal)(OH_VBucket *bucket, const char *field, double value)](#putreal) | Put the double value to this [OH_VBucket](capi-rdb-oh-vbucket.md) object for the given column name. |
-| [int (\*putBlob)(OH_VBucket *bucket, const char *field, const uint8_t *value, uint32_t size)](#putblob) | Put the const uint8_t * value to this [OH_VBucket](capi-rdb-oh-vbucket.md) object for the given column name. |
-| [int (\*putNull)(OH_VBucket *bucket, const char *field)](#putnull) | Put NULL to this [OH_VBucket](capi-rdb-oh-vbucket.md) object for the given column name. |
-| [int (\*clear)(OH_VBucket *bucket)](#clear) | Clear the [OH_VBucket](capi-rdb-oh-vbucket.md) object's values. |
-| [int (\*destroy)(OH_VBucket *bucket)](#destroy) | Destroy the [OH_VBucket](capi-rdb-oh-vbucket.md) object and reclaim the memory occupied by the object. |
+| [int (\*putText)(OH_VBucket \*bucket, const char \*field, const char \*value)](#puttext) | Put the const char * value to this [OH_VBucket](capi-rdb-oh-vbucket.md) object for the given column name. |
+| [int (\*putInt64)(OH_VBucket \*bucket, const char \*field, int64_t value)](#putint64) | Put the int64 value to this [OH_VBucket](capi-rdb-oh-vbucket.md) object for the given column name. |
+| [int (\*putReal)(OH_VBucket \*bucket, const char \*field, double value)](#putreal) | Put the double value to this [OH_VBucket](capi-rdb-oh-vbucket.md) object for the given column name. |
+| [int (\*putBlob)(OH_VBucket \*bucket, const char \*field, const uint8_t \*value, uint32_t size)](#putblob) | Put the const uint8_t * value to this [OH_VBucket](capi-rdb-oh-vbucket.md) object for the given column name. |
+| [int (\*putNull)(OH_VBucket \*bucket, const char \*field)](#putnull) | Put NULL to this [OH_VBucket](capi-rdb-oh-vbucket.md) object for the given column name. |
+| [int (\*clear)(OH_VBucket \*bucket)](#clear) | Clear the [OH_VBucket](capi-rdb-oh-vbucket.md) object's values. |
+| [int (\*destroy)(OH_VBucket \*bucket)](#destroy) | Destroy the [OH_VBucket](capi-rdb-oh-vbucket.md) object and reclaim the memory occupied by the object. |
 
 ## Member function description
 
@@ -60,9 +60,9 @@ Put the const char * value to this [OH_VBucket](capi-rdb-oh-vbucket.md) object f
 
 | Parameter | Description |
 | -- | -- |
-| [OH_VBucket](capi-rdb-oh-vbucket.md) *bucket | Represents a pointer to an [OH_VBucket](capi-rdb-oh-vbucket.md) instance. |
-|  const char *field | Indicates the name of the column. |
-|  const char *value | Indicates the const char * value. |
+| [OH_VBucket](capi-rdb-oh-vbucket.md) \*bucket | Represents a pointer to an [OH_VBucket](capi-rdb-oh-vbucket.md) instance. |
+| const char \*field | Indicates the name of the column. |
+| const char \*value | Indicates the const char * value. |
 
 **Returns**:
 
@@ -93,9 +93,9 @@ Put the int64 value to this [OH_VBucket](capi-rdb-oh-vbucket.md) object for the 
 
 | Parameter | Description |
 | -- | -- |
-| [OH_VBucket](capi-rdb-oh-vbucket.md) *bucket | Represents a pointer to an [OH_VBucket](capi-rdb-oh-vbucket.md) instance. |
-|  const char *field | Indicates the name of the column. |
-|  int64_t value | Indicates the int64 value. |
+| [OH_VBucket](capi-rdb-oh-vbucket.md) \*bucket | Represents a pointer to an [OH_VBucket](capi-rdb-oh-vbucket.md) instance. |
+| const char \*field | Indicates the name of the column. |
+| int64_t value | Indicates the int64 value. |
 
 **Returns**:
 
@@ -126,9 +126,9 @@ Put the double value to this [OH_VBucket](capi-rdb-oh-vbucket.md) object for the
 
 | Parameter | Description |
 | -- | -- |
-| [OH_VBucket](capi-rdb-oh-vbucket.md) *bucket | Represents a pointer to an [OH_VBucket](capi-rdb-oh-vbucket.md) instance. |
-|  const char *field | Indicates the name of the column. |
-|  double value | Indicates the double value. |
+| [OH_VBucket](capi-rdb-oh-vbucket.md) \*bucket | Represents a pointer to an [OH_VBucket](capi-rdb-oh-vbucket.md) instance. |
+| const char \*field | Indicates the name of the column. |
+| double value | Indicates the double value. |
 
 **Returns**:
 
@@ -159,10 +159,10 @@ Put the const uint8_t * value to this [OH_VBucket](capi-rdb-oh-vbucket.md) objec
 
 | Parameter | Description |
 | -- | -- |
-| [OH_VBucket](capi-rdb-oh-vbucket.md) *bucket | Represents a pointer to an [OH_VBucket](capi-rdb-oh-vbucket.md) instance. |
-|  const char *field | Indicates the name of the column. |
-|  const uint8_t *value | Indicates the const uint8_t * value. |
-|  uint32_t size | Indicates the size of value. |
+| [OH_VBucket](capi-rdb-oh-vbucket.md) \*bucket | Represents a pointer to an [OH_VBucket](capi-rdb-oh-vbucket.md) instance. |
+| const char \*field | Indicates the name of the column. |
+| const uint8_t \*value | Indicates the const uint8_t * value. |
+| uint32_t size | Indicates the size of value. |
 
 **Returns**:
 
@@ -193,8 +193,8 @@ Put NULL to this [OH_VBucket](capi-rdb-oh-vbucket.md) object for the given colum
 
 | Parameter | Description |
 | -- | -- |
-| [OH_VBucket](capi-rdb-oh-vbucket.md) *bucket | Represents a pointer to an [OH_VBucket](capi-rdb-oh-vbucket.md) instance. |
-|  const char *field | Indicates the name of the column. |
+| [OH_VBucket](capi-rdb-oh-vbucket.md) \*bucket | Represents a pointer to an [OH_VBucket](capi-rdb-oh-vbucket.md) instance. |
+| const char \*field | Indicates the name of the column. |
 
 **Returns**:
 
@@ -225,7 +225,7 @@ Clear the [OH_VBucket](capi-rdb-oh-vbucket.md) object's values.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_VBucket](capi-rdb-oh-vbucket.md) *bucket | Represents a pointer to an [OH_VBucket](capi-rdb-oh-vbucket.md) instance. |
+| [OH_VBucket](capi-rdb-oh-vbucket.md) \*bucket | Represents a pointer to an [OH_VBucket](capi-rdb-oh-vbucket.md) instance. |
 
 **Returns**:
 
@@ -256,7 +256,7 @@ Destroy the [OH_VBucket](capi-rdb-oh-vbucket.md) object and reclaim the memory o
 
 | Parameter | Description |
 | -- | -- |
-| [OH_VBucket](capi-rdb-oh-vbucket.md) *bucket | Represents a pointer to an [OH_VBucket](capi-rdb-oh-vbucket.md) instance. |
+| [OH_VBucket](capi-rdb-oh-vbucket.md) \*bucket | Represents a pointer to an [OH_VBucket](capi-rdb-oh-vbucket.md) instance. |
 
 **Returns**:
 

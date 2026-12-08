@@ -25,6 +25,6 @@ WebSocket客户端主动关闭的参数。
 | 名称 | 描述 |
 | -- | -- |
 | uint32_t code | 错误值。<br><!--Device-uint32_t code--><!--Device-uint32_t code-End--> |
-| const char *reason | 错误原因。<br><!--Device-const char *reason--><!--Device-const char *reason-End--> |
+| const char \*reason | 错误原因。<br><!--Device-const char *reason--><!--Device-const char *reason-End--> |
 
 

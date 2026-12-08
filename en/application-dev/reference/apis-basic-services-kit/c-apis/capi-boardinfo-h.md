@@ -20,8 +20,8 @@ Declares the APIs for query hardware device information.
 
 | Name | Description |
 | -- | -- |
-| [const char *OH_BoardInfo_GetCpuId(void)](#oh_boardinfo_getcpuid) | Obtains the device CPUID. |
-| [int32_t OH_BoardInfo_GetBoardSn(char *boardSn)](#oh_boardinfo_getboardsn) | The value of Sn.value len of the obtained device is 16. The size of the parameter buffer cannot be less than 17 bytes(including the terminator). ** Required Permissions **:ohos.permission.ACCESS_BOARD_INFO |
+| [const char \*OH_BoardInfo_GetCpuId(void)](#oh_boardinfo_getcpuid) | Obtains the device CPUID. |
+| [int32_t OH_BoardInfo_GetBoardSn(char \*boardSn)](#oh_boardinfo_getboardsn) | The value of Sn.value len of the obtained device is 16. The size of the parameter buffer cannot be less than 17 bytes(including the terminator). ** Required Permissions **:ohos.permission.ACCESS_BOARD_INFO |
 
 ## Function description
 
@@ -45,7 +45,7 @@ Obtains the device CPUID.
 
 | Type | Description |
 | -- | -- |
-| const char * | Returns a device CPUID. The value is of the string type. |
+| const char \* | Returns a device CPUID. The value is of the string type. |
 
 ### OH_BoardInfo_GetBoardSn()
 
@@ -69,7 +69,7 @@ The value of Sn.value len of the obtained device is 16. The size of the paramete
 
 | Parameter | Description |
 | -- | -- |
-| char *boardSn | [out] Serial number of the board. The buffer size cannot be less than 17 bytes(including the terminator). |
+| char \*boardSn | [out] Serial number of the board. The buffer size cannot be less than 17 bytes(including the terminator). |
 
 **Returns**:
 

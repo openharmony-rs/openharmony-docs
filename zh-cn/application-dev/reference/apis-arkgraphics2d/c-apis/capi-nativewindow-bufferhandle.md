@@ -31,7 +31,7 @@ typedef struct BufferHandle {...} BufferHandle
 | int32_t size | 缓冲区内存的大小，单位为字节<br><!--Device-int32_t size--><!--Device-int32_t size-End--> |
 | int32_t format | 缓冲区内存的格式，取值具体可见OH_NativeBuffer_Format枚举值<br><!--Device-int32_t format--><!--Device-int32_t format-End--> |
 | uint64_t usage | 缓冲区内存的用途，按位标志位，取值具体可见OH_NativeBuffer_Usage枚举值<br><!--Device-uint64_t usage--><!--Device-uint64_t usage-End--> |
-| void *virAddr | 缓冲区内存的虚拟地址<br><!--Device-void *virAddr--><!--Device-void *virAddr-End--> |
+| void \*virAddr | 缓冲区内存的虚拟地址<br><!--Device-void *virAddr--><!--Device-void *virAddr-End--> |
 | int32_t key | 缓冲区共享内存键值<br><!--Device-int32_t key--><!--Device-int32_t key-End--> |
 | uint64_t phyAddr | 缓冲区内存的物理地址<br><!--Device-uint64_t phyAddr--><!--Device-uint64_t phyAddr-End--> |
 | uint32_t reserveFds | 额外数据的文件描述符数量<br><!--Device-uint32_t reserveFds--><!--Device-uint32_t reserveFds-End--> |

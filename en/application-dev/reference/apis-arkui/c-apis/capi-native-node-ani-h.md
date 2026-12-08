@@ -20,12 +20,12 @@ Declares APIs for converting <b>FrameNode</b> objects on the ArkTS side to <b>Ar
 
 | Name | Description |
 | -- | -- |
-| [int32_t OH_ArkUI_NativeModule_GetNodeHandleFromAniValue(ani_env* env, ani_object frameNode, ArkUI_NodeHandle* handle)](#oh_arkui_nativemodule_getnodehandlefromanivalue) | Obtains a <b>FrameNode</b> object on the ArkTS side and maps it to an <b>ArkUI_NodeHandle</b> object on the native side. |
-| [int32_t OH_ArkUI_NativeModule_GetContextFromAniValue(ani_env* env, ani_object context, ArkUI_ContextHandle* handle)](#oh_arkui_nativemodule_getcontextfromanivalue) | Obtains a <b>UIContext</b> object on the ArkTS side and maps it to an <b>ArkUI_ContextHandle</b> object on the native side. |
-| [int32_t OH_ArkUI_NativeModule_GetNodeContentFromAniValue(ani_env *env, ani_object nodeContent, ArkUI_NodeContentHandle *content)](#oh_arkui_nativemodule_getnodecontentfromanivalue) | Obtains a <b>NodeContent</b> object on the ArkTS side and maps it to an <b>ArkUI_NodeContentHandle</b> object on the native side. |
-| [ArkUI_ErrorCode OH_ArkUI_NativeModule_GetNavDestinationAniParam(ArkUI_NodeHandle node, ani_env* env, ani_value* param)](#oh_arkui_nativemodule_getnavdestinationaniparam) | Obtains the parameters of the NavDestination component where the node is located. |
-| [int32_t OH_ArkUI_NativeModule_GetDrawableDescriptorFromAniValue(ani_env *env, ani_object drawable, ArkUI_DrawableDescriptor **drawableDescriptor)](#oh_arkui_nativemodule_getdrawabledescriptorfromanivalue) | Obtains a <b>DrawableDescriptor</b> object on the ArkTS side and maps it to an <b>ArkUI_DrawableDescriptro</b> object on the native side. |
-| [int32_t OH_ArkUI_NativeModule_GetDrawableDescriptorFromResourceAniValue(ani_env *env, ani_object resource, ArkUI_DrawableDescriptor **drawableDescriptor)](#oh_arkui_nativemodule_getdrawabledescriptorfromresourceanivalue) | Obtains a <b>Resource</b> object on the ArkTS side and maps it to an <b>ArkUI_DrawableDescriptro</b> object on the native side. |
+| [int32_t OH_ArkUI_NativeModule_GetNodeHandleFromAniValue(ani_env\* env, ani_object frameNode, ArkUI_NodeHandle\* handle)](#oh_arkui_nativemodule_getnodehandlefromanivalue) | Obtains a <b>FrameNode</b> object on the ArkTS side and maps it to an <b>ArkUI_NodeHandle</b> object on the native side. |
+| [int32_t OH_ArkUI_NativeModule_GetContextFromAniValue(ani_env\* env, ani_object context, ArkUI_ContextHandle\* handle)](#oh_arkui_nativemodule_getcontextfromanivalue) | Obtains a <b>UIContext</b> object on the ArkTS side and maps it to an <b>ArkUI_ContextHandle</b> object on the native side. |
+| [int32_t OH_ArkUI_NativeModule_GetNodeContentFromAniValue(ani_env \*env, ani_object nodeContent, ArkUI_NodeContentHandle \*content)](#oh_arkui_nativemodule_getnodecontentfromanivalue) | Obtains a <b>NodeContent</b> object on the ArkTS side and maps it to an <b>ArkUI_NodeContentHandle</b> object on the native side. |
+| [ArkUI_ErrorCode OH_ArkUI_NativeModule_GetNavDestinationAniParam(ArkUI_NodeHandle node, ani_env\* env, ani_value\* param)](#oh_arkui_nativemodule_getnavdestinationaniparam) | Obtains the parameters of the NavDestination component where the node is located. |
+| [int32_t OH_ArkUI_NativeModule_GetDrawableDescriptorFromAniValue(ani_env \*env, ani_object drawable, ArkUI_DrawableDescriptor \*\*drawableDescriptor)](#oh_arkui_nativemodule_getdrawabledescriptorfromanivalue) | Obtains a <b>DrawableDescriptor</b> object on the ArkTS side and maps it to an <b>ArkUI_DrawableDescriptro</b> object on the native side. |
+| [int32_t OH_ArkUI_NativeModule_GetDrawableDescriptorFromResourceAniValue(ani_env \*env, ani_object resource, ArkUI_DrawableDescriptor \*\*drawableDescriptor)](#oh_arkui_nativemodule_getdrawabledescriptorfromresourceanivalue) | Obtains a <b>Resource</b> object on the ArkTS side and maps it to an <b>ArkUI_DrawableDescriptro</b> object on the native side. |
 
 ## Function description
 
@@ -49,15 +49,15 @@ Obtains a <b>FrameNode</b> object on the ArkTS side and maps it to an <b>ArkUI_N
 
 | Parameter | Description |
 | -- | -- |
-| ani_env* env | Indicates the ANI environment pointer. |
+| ani_env\* env | Indicates the ANI environment pointer. |
 | ani_object frameNode | Indicates the <b>FrameNode</b> object created on the ArkTS side. |
-| ArkUI_NodeHandle* handle | Indicates the pointer to the <b>ArkUI_NodeHandle</b> object. |
+| ArkUI_NodeHandle\* handle | Indicates the pointer to the <b>ArkUI_NodeHandle</b> object. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| int32_t | Returns the error code. Returns ARKUI_ERROR_CODE_NO_ERROR if the operation is successful. Returns ARKUI_ERROR_CODE_PARAM_INVALID if a parameter error occurs. |
+| int32_t | Returns the error code. Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) if the operation is successful. Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-error-code-h.md#arkui_errorcode) if a parameter error occurs. |
 
 ### OH_ArkUI_NativeModule_GetContextFromAniValue()
 
@@ -79,15 +79,15 @@ Obtains a <b>UIContext</b> object on the ArkTS side and maps it to an <b>ArkUI_C
 
 | Parameter | Description |
 | -- | -- |
-| ani_env* env | ndicates the ANI environment pointer. |
+| ani_env\* env | ndicates the ANI environment pointer. |
 | ani_object context | Indicates the <b>UIContext</b> object created on the ArkTS side. |
-| ArkUI_ContextHandle* handle | Indicates the pointer to the <b>ArkUI_ContextHandle</b> object. |
+| ArkUI_ContextHandle\* handle | Indicates the pointer to the <b>ArkUI_ContextHandle</b> object. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| int32_t | Returns the error code. Returns ARKUI_ERROR_CODE_NO_ERROR if the operation is successful. Returns ARKUI_ERROR_CODE_PARAM_INVALID if a parameter error occurs. |
+| int32_t | Returns the error code. Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) if the operation is successful. Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-error-code-h.md#arkui_errorcode) if a parameter error occurs. |
 
 ### OH_ArkUI_NativeModule_GetNodeContentFromAniValue()
 
@@ -109,15 +109,15 @@ Obtains a <b>NodeContent</b> object on the ArkTS side and maps it to an <b>ArkUI
 
 | Parameter | Description |
 | -- | -- |
-| ani_env *env | Indicates the ANI environment pointer. |
+| ani_env \*env | Indicates the ANI environment pointer. |
 | ani_object nodeContent | Indicates the <b>NodeContent</b> object created on the ArkTS side. |
-| ArkUI_NodeContentHandle *content | Indicates the pointer to the <b>ArkUI_NodeContentHandle</b> object. |
+| ArkUI_NodeContentHandle \*content | Indicates the pointer to the <b>ArkUI_NodeContentHandle</b> object. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| int32_t | Returns the error code. Returns ARKUI_ERROR_CODE_NO_ERROR if the operation is successful. Returns ARKUI_ERROR_CODE_PARAM_INVALID if a parameter error occurs. |
+| int32_t | Returns the error code. Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) if the operation is successful. Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-error-code-h.md#arkui_errorcode) if a parameter error occurs. |
 
 ### OH_ArkUI_NativeModule_GetNavDestinationAniParam()
 
@@ -140,14 +140,14 @@ Obtains the parameters of the NavDestination component where the node is located
 | Parameter | Description |
 | -- | -- |
 | ArkUI_NodeHandle node | The node. |
-| ani_env* env | The ANI environment. |
-| [ani_value](../../apis-arkts/c-apis/capi--ani-value.md)* param | The parameter of NavDestination. |
+| ani_env\* env | The ANI environment. |
+| [ani_value](../../apis-arkts/c-apis/capi--ani-value.md)\* param | The parameter of NavDestination. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| ArkUI_ErrorCode | Returns the error code. Returns ARKUI_ERROR_CODE_NO_ERROR if the operation is successful. Returns ARKUI_ERROR_CODE_PARAM_INVALID if a parameter error occurs. Returns ARKUI_ERROR_CODE_GET_INFO_FAILED if query information failed, this may be because the node is not in NavDestination. |
+| ArkUI_ErrorCode | Returns the error code. Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) if the operation is successful. Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-error-code-h.md#arkui_errorcode) if a parameter error occurs. Returns [ARKUI_ERROR_CODE_GET_INFO_FAILED](capi-error-code-h.md#arkui_errorcode) if query information failed, this may be because the node is not in NavDestination. |
 
 ### OH_ArkUI_NativeModule_GetDrawableDescriptorFromAniValue()
 
@@ -169,15 +169,15 @@ Obtains a <b>DrawableDescriptor</b> object on the ArkTS side and maps it to an <
 
 | Parameter | Description |
 | -- | -- |
-| ani_env *env | Indicates the ANI environment pointer. |
+| ani_env \*env | Indicates the ANI environment pointer. |
 | ani_object drawable | Indicates the <b>DrawableDescriptor</b> object created on the ArkTS side. |
-| ArkUI_DrawableDescriptor **drawableDescriptor | Indicates the pointer to the <b>ArkUI_DrawableDescriptro</b> object. |
+| ArkUI_DrawableDescriptor \*\*drawableDescriptor | Indicates the pointer to the <b>ArkUI_DrawableDescriptro</b> object. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| int32_t | Returns the error code. Returns ARKUI_ERROR_CODE_NO_ERROR if the operation is successful. Returns ARKUI_ERROR_CODE_PARAM_INVALID if a parameter error occurs. |
+| int32_t | Returns the error code. Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) if the operation is successful. Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-error-code-h.md#arkui_errorcode) if a parameter error occurs. |
 
 ### OH_ArkUI_NativeModule_GetDrawableDescriptorFromResourceAniValue()
 
@@ -199,14 +199,14 @@ Obtains a <b>Resource</b> object on the ArkTS side and maps it to an <b>ArkUI_Dr
 
 | Parameter | Description |
 | -- | -- |
-| ani_env *env | Indicates the ANI environment pointer. |
+| ani_env \*env | Indicates the ANI environment pointer. |
 | ani_object resource | Indicates the <b>Resource</b> object created on the ArkTS side. |
-| ArkUI_DrawableDescriptor **drawableDescriptor | Indicates the pointer to the <b>ArkUI_DrawableDescriptro</b> object. |
+| ArkUI_DrawableDescriptor \*\*drawableDescriptor | Indicates the pointer to the <b>ArkUI_DrawableDescriptro</b> object. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| int32_t | Returns the error code. Returns ARKUI_ERROR_CODE_NO_ERROR if the operation is successful. Returns ARKUI_ERROR_CODE_PARAM_INVALID if a parameter error occurs. |
+| int32_t | Returns the error code. Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) if the operation is successful. Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-error-code-h.md#arkui_errorcode) if a parameter error occurs. |
 
 

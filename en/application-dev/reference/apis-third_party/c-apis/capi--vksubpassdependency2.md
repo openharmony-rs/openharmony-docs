@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| const void* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
+| const void\* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
 | uint32_t srcSubpass | <!--Device-uint32_t srcSubpass--><!--Device-uint32_t srcSubpass-End--> |
 | uint32_t dstSubpass | <!--Device-uint32_t dstSubpass--><!--Device-uint32_t dstSubpass-End--> |
 | VkPipelineStageFlags srcStageMask | <!--Device-VkPipelineStageFlags srcStageMask--><!--Device-VkPipelineStageFlags srcStageMask-End--> |

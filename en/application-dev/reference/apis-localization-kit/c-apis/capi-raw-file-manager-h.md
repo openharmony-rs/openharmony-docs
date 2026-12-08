@@ -30,12 +30,12 @@ This module allows you to create and release `NativeResourceManager` objects, an
 
 | Name | Description |
 | -- | -- |
-| [NativeResourceManager *OH_ResourceManager_InitNativeResourceManager(napi_env env, napi_value jsResMgr)](#oh_resourcemanager_initnativeresourcemanager) | Initializes a `NativeResourceManager` object. |
-| [void OH_ResourceManager_ReleaseNativeResourceManager(NativeResourceManager *resMgr)](#oh_resourcemanager_releasenativeresourcemanager) | Releases a `NativeResourceManager` object and its associated resources. |
-| [RawDir *OH_ResourceManager_OpenRawDir(const NativeResourceManager *mgr, const char *dirName)](#oh_resourcemanager_openrawdir) | Opens the `rawfile` directory. |
-| [RawFile *OH_ResourceManager_OpenRawFile(const NativeResourceManager *mgr, const char *fileName)](#oh_resourcemanager_openrawfile) | Opens a rawfile and returns a `RawFile` object for reading the rawfile content. |
-| [RawFile64 *OH_ResourceManager_OpenRawFile64(const NativeResourceManager *mgr, const char *fileName)](#oh_resourcemanager_openrawfile64) | Opens a rawfile and returns a `RawFile` object for reading the rawfile content. Files larger than 2 GB are supported. |
-| [bool OH_ResourceManager_IsRawDir(const NativeResourceManager *mgr, const char *path)](#oh_resourcemanager_israwdir) | Checks whether the specified path is a subdirectory of `rawfile`. It is used to determine whether the specified path is a directory before traversing it, or whether the specified path is a file before opening it. |
+| [NativeResourceManager \*OH_ResourceManager_InitNativeResourceManager(napi_env env, napi_value jsResMgr)](#oh_resourcemanager_initnativeresourcemanager) | Initializes a `NativeResourceManager` object. |
+| [void OH_ResourceManager_ReleaseNativeResourceManager(NativeResourceManager \*resMgr)](#oh_resourcemanager_releasenativeresourcemanager) | Releases a `NativeResourceManager` object and its associated resources. |
+| [RawDir \*OH_ResourceManager_OpenRawDir(const NativeResourceManager \*mgr, const char \*dirName)](#oh_resourcemanager_openrawdir) | Opens the `rawfile` directory. |
+| [RawFile \*OH_ResourceManager_OpenRawFile(const NativeResourceManager \*mgr, const char \*fileName)](#oh_resourcemanager_openrawfile) | Opens a rawfile and returns a `RawFile` object for reading the rawfile content. |
+| [RawFile64 \*OH_ResourceManager_OpenRawFile64(const NativeResourceManager \*mgr, const char \*fileName)](#oh_resourcemanager_openrawfile64) | Opens a rawfile and returns a `RawFile` object for reading the rawfile content. Files larger than 2 GB are supported. |
+| [bool OH_ResourceManager_IsRawDir(const NativeResourceManager \*mgr, const char \*path)](#oh_resourcemanager_israwdir) | Checks whether the specified path is a subdirectory of `rawfile`. It is used to determine whether the specified path is a directory before traversing it, or whether the specified path is a file before opening it. |
 
 ## Function description
 
@@ -66,7 +66,7 @@ Initializes a `NativeResourceManager` object.
 
 | Type | Description |
 | -- | -- |
-| [NativeResourceManager *](capi-rawfile-nativeresourcemanager.md) | Pointer to the `NativeResourceManager` object. If the initialization fails, `NULL` is returned. The possible cause is that the `env` or `jsResMgr` parameter is invalid. <br>The memory is allocated by this function and must be released through [OH_ResourceManager_ReleaseNativeResourceManager](capi-raw-file-manager-h.md#oh_resourcemanager_releasenativeresourcemanager) after use. |
+| [NativeResourceManager \*](capi-rawfile-nativeresourcemanager.md) | Pointer to the `NativeResourceManager` object. If the initialization fails, `NULL` is returned. The possible cause is that the `env` or `jsResMgr` parameter is invalid. <br>The memory is allocated by this function and must be released through [OH_ResourceManager_ReleaseNativeResourceManager](capi-raw-file-manager-h.md#oh_resourcemanager_releasenativeresourcemanager) after use. |
 
 ### OH_ResourceManager_ReleaseNativeResourceManager()
 
@@ -88,7 +88,7 @@ Releases a `NativeResourceManager` object and its associated resources.
 
 | Parameter | Description |
 | -- | -- |
-| [NativeResourceManager](capi-rawfile-nativeresourcemanager.md) *resMgr | Input parameter. Pointer to the `NativeResourceManager` object to be released. After the release, the `resMgr` pointer becomes invalid and cannot be used for other operations. |
+| [NativeResourceManager](capi-rawfile-nativeresourcemanager.md) \*resMgr | Input parameter. Pointer to the `NativeResourceManager` object to be released. After the release, the `resMgr` pointer becomes invalid and cannot be used for other operations. |
 
 ### OH_ResourceManager_OpenRawDir()
 
@@ -110,14 +110,14 @@ Opens the `rawfile` directory.
 
 | Parameter | Description |
 | -- | -- |
-| [const NativeResourceManager](capi-rawfile-nativeresourcemanager.md) *mgr | Input parameter. Pointer to the `NativeResourceManager` object. |
-| const char *dirName | Input parameter. Path of the directory to be opened. Path relative to the `rawfile` root directory, for example, `images/icons`. If the value is an empty string, the `rawfile` root directory is opened. |
+| [const NativeResourceManager](capi-rawfile-nativeresourcemanager.md) \*mgr | Input parameter. Pointer to the `NativeResourceManager` object. |
+| const char \*dirName | Input parameter. Path of the directory to be opened. Path relative to the `rawfile` root directory, for example, `images/icons`. If the value is an empty string, the `rawfile` root directory is opened. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [RawDir *](capi-rawfile-rawdir.md) | Pointer to the `RawDir` object. If the call fails or `mgr` is null, `NULL` is returned. After use, call [OH_ResourceManager_CloseRawDir](capi-raw-dir-h.md#oh_resourcemanager_closerawdir) to release it. |
+| [RawDir \*](capi-rawfile-rawdir.md) | Pointer to the `RawDir` object. If the call fails or `mgr` is null, `NULL` is returned. After use, call [OH_ResourceManager_CloseRawDir](capi-raw-dir-h.md#oh_resourcemanager_closerawdir) to release it. |
 
 **Reference**:
 
@@ -145,14 +145,14 @@ Opens a rawfile and returns a `RawFile` object for reading the rawfile content.
 
 | Parameter | Description |
 | -- | -- |
-| [const NativeResourceManager](capi-rawfile-nativeresourcemanager.md) *mgr | Input parameter. Pointer to the `NativeResourceManager` object. |
-| const char *fileName | Input parameter. Path of the file to be opened. Path relative to the `rawfile` root directory, for example, `images/icons/1.png`. |
+| [const NativeResourceManager](capi-rawfile-nativeresourcemanager.md) \*mgr | Input parameter. Pointer to the `NativeResourceManager` object. |
+| const char \*fileName | Input parameter. Path of the file to be opened. Path relative to the `rawfile` root directory, for example, `images/icons/1.png`. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [RawFile *](capi-rawfile-rawfile.md) | Pointer to the `RawFile` object. If the call fails or the input parameter is null, `NULL` is returned. After use, call [OH_ResourceManager_CloseRawFile](capi-raw-file-h.md#oh_resourcemanager_closerawfile) to release it. |
+| [RawFile \*](capi-rawfile-rawfile.md) | Pointer to the `RawFile` object. If the call fails or the input parameter is null, `NULL` is returned. After use, call [OH_ResourceManager_CloseRawFile](capi-raw-file-h.md#oh_resourcemanager_closerawfile) to release it. |
 
 **Reference**:
 
@@ -180,14 +180,14 @@ Opens a rawfile and returns a `RawFile` object for reading the rawfile content. 
 
 | Parameter | Description |
 | -- | -- |
-| [const NativeResourceManager](capi-rawfile-nativeresourcemanager.md) *mgr | Input parameter. Pointer to the `NativeResourceManager` object. |
-| const char *fileName | Input parameter. Path of the file to be opened. Path relative to the `rawfile` root directory, for example, `images/icons/1.png`. |
+| [const NativeResourceManager](capi-rawfile-nativeresourcemanager.md) \*mgr | Input parameter. Pointer to the `NativeResourceManager` object. |
+| const char \*fileName | Input parameter. Path of the file to be opened. Path relative to the `rawfile` root directory, for example, `images/icons/1.png`. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [RawFile64 *](capi-rawfile-rawfile64.md) | Pointer to the `RawFile` object. If the call fails or the input parameter is null, `NULL` is returned. After use, call [OH_ResourceManager_CloseRawFile64](capi-raw-file-h.md#oh_resourcemanager_closerawfile64) to release it. |
+| [RawFile64 \*](capi-rawfile-rawfile64.md) | Pointer to the `RawFile` object. If the call fails or the input parameter is null, `NULL` is returned. After use, call [OH_ResourceManager_CloseRawFile64](capi-raw-file-h.md#oh_resourcemanager_closerawfile64) to release it. |
 
 **Reference**:
 
@@ -215,8 +215,8 @@ Checks whether the specified path is a subdirectory of `rawfile`. It is used to 
 
 | Parameter | Description |
 | -- | -- |
-| [const NativeResourceManager](capi-rawfile-nativeresourcemanager.md) *mgr | Input parameter. Pointer to the `NativeResourceManager` object. |
-| const char *path | Path to be checked. Path relative to the `rawfile` root directory, for example, `images/icons`. |
+| [const NativeResourceManager](capi-rawfile-nativeresourcemanager.md) \*mgr | Input parameter. Pointer to the `NativeResourceManager` object. |
+| const char \*path | Path to be checked. Path relative to the `rawfile` root directory, for example, `images/icons`. |
 
 **Returns**:
 

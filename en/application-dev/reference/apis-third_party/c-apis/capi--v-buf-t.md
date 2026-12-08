@@ -13,6 +13,6 @@ It should be possible to cast uv_buf_t[] to WSABUF[] see http://msdn.microsoft.c
 | Name | Description |
 | -- | -- |
 | ULONG len | <!--Device-ULONG len--><!--Device-ULONG len-End--> |
-| char* base | <!--Device-char* base--><!--Device-char* base-End--> |
+| char\* base | <!--Device-char* base--><!--Device-char* base-End--> |
 
 

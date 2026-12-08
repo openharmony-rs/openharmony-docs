@@ -25,7 +25,7 @@ Defines the format properties of a <b>OH_NativeBuffer</b>.
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | Struct type.<br><!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| void* pNext | Pointer to the next-level struct.<br><!--Device-void* pNext--><!--Device-void* pNext-End--> |
+| void\* pNext | Pointer to the next-level struct.<br><!--Device-void* pNext--><!--Device-void* pNext-End--> |
 | VkFormat format | Format properties.<br><!--Device-VkFormat format--><!--Device-VkFormat format-End--> |
 | uint64_t externalFormat | Externally defined format.<br><!--Device-uint64_t externalFormat--><!--Device-uint64_t externalFormat-End--> |
 | VkFormatFeatureFlags formatFeatures | Features of the externally defined format.<br><!--Device-VkFormatFeatureFlags formatFeatures--><!--Device-VkFormatFeatureFlags formatFeatures-End--> |

@@ -11,6 +11,6 @@
 | Name | Description |
 | -- | -- |
 | VkDeviceAddress deviceAddress | <!--Device-VkDeviceAddress deviceAddress--><!--Device-VkDeviceAddress deviceAddress-End--> |
-| const void* hostAddress | <!--Device-const void* hostAddress--><!--Device-const void* hostAddress-End--> |
+| const void\* hostAddress | <!--Device-const void* hostAddress--><!--Device-const void* hostAddress-End--> |
 
 

@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| const void* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
+| const void\* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
 | VkBool32 useMinQp | <!--Device-VkBool32 useMinQp--><!--Device-VkBool32 useMinQp-End--> |
 | [VkVideoEncodeH265QpKHR](capi--vkvideoencodeh265qpkhr.md) minQp | <!--Device-VkVideoEncodeH265QpKHR minQp--><!--Device-VkVideoEncodeH265QpKHR minQp-End--> |
 | VkBool32 useMaxQp | <!--Device-VkBool32 useMaxQp--><!--Device-VkBool32 useMaxQp-End--> |

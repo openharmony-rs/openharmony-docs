@@ -24,8 +24,8 @@ typedef struct OH_NativeXComponent_MouseEvent_Callback {...} OH_NativeXComponent
 
 | 名称 | 描述 |
 | -- | -- |
-| [void (\*DispatchMouseEvent)(OH_NativeXComponent* component, void* window)](#dispatchmouseevent) | 当鼠标事件（例如鼠标按键按下、释放、移动等操作）被触发时调用。 |
-| [void (\*DispatchHoverEvent)(OH_NativeXComponent* component, bool isHover)](#dispatchhoverevent) | 当悬停事件被触发时调用。 该函数在鼠标或手写笔进入或离开组件时触发。 |
+| [void (\*DispatchMouseEvent)(OH_NativeXComponent\* component, void\* window)](#dispatchmouseevent) | 当鼠标事件（例如鼠标按键按下、释放、移动等操作）被触发时调用。 |
+| [void (\*DispatchHoverEvent)(OH_NativeXComponent\* component, bool isHover)](#dispatchhoverevent) | 当悬停事件被触发时调用。 该函数在鼠标或手写笔进入或离开组件时触发。 |
 
 ## 成员函数说明
 
@@ -47,8 +47,8 @@ void (*DispatchMouseEvent)(OH_NativeXComponent* component, void* window)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_NativeXComponent](capi-oh-nativexcomponent-native-xcomponent-oh-nativexcomponent.md)* component | 表示指向[OH_NativeXComponent](capi-oh-nativexcomponent-native-xcomponent-oh-nativexcomponent.md)实例的指针。 |
-|  void* window | 表示触发鼠标事件时关联的NativeWindow句柄。 |
+| [OH_NativeXComponent](capi-oh-nativexcomponent-native-xcomponent-oh-nativexcomponent.md)\* component | 表示指向[OH_NativeXComponent](capi-oh-nativexcomponent-native-xcomponent-oh-nativexcomponent.md)实例的指针。 |
+| void\* window | 表示触发鼠标事件时关联的NativeWindow句柄。 |
 
 ### DispatchHoverEvent()
 
@@ -68,7 +68,7 @@ void (*DispatchHoverEvent)(OH_NativeXComponent* component, bool isHover)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_NativeXComponent](capi-oh-nativexcomponent-native-xcomponent-oh-nativexcomponent.md)* component | 表示指向[OH_NativeXComponent](capi-oh-nativexcomponent-native-xcomponent-oh-nativexcomponent.md)实例的指针。 |
-|  bool isHover | 表示鼠标或手写笔是否悬停在组件上，进入时为true，离开时为false。 |
+| [OH_NativeXComponent](capi-oh-nativexcomponent-native-xcomponent-oh-nativexcomponent.md)\* component | 表示指向[OH_NativeXComponent](capi-oh-nativexcomponent-native-xcomponent-oh-nativexcomponent.md)实例的指针。 |
+| bool isHover | 表示鼠标或手写笔是否悬停在组件上，进入时为true，离开时为false。 |
 
 

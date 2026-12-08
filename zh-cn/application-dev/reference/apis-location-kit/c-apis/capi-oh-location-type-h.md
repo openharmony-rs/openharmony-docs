@@ -35,16 +35,16 @@
 
 | 名称 | typedef关键字 | 描述 |
 | -- | -- | -- |
-| [bool OH_LocationInfo_IsFromMock(Location_Info* location)](#oh_locationinfo_isfrommock) | - | 判断定位信息是否来自模拟位置功能。 |
-| [Location_BasicInfo OH_LocationInfo_GetBasicInfo(Location_Info* location)](#oh_locationinfo_getbasicinfo) | - | 获取位置基本信息。 |
-| [Location_ResultCode OH_LocationInfo_GetAdditionalInfo(Location_Info* location, char* additionalInfo, uint32_t length)](#oh_locationinfo_getadditionalinfo) | - | 获取位置信息中的附加信息。 |
-| [typedef void (\*Location_InfoCallback)(Location_Info* location, void* userData)](#location_infocallback) | Location_InfoCallback | 用于接收位置上报的回调函数。<br>指向Location_Info实例的指针，携带最新的位置信息。<br>location实例的内存会在Location_InfoCallback结束时回收，请在此之前调用OH_LocationInfo_GetBasicInfo等接口获取位置信息。 |
-| [Location_RequestConfig* OH_Location_CreateRequestConfig(void)](#oh_location_createrequestconfig) | - | 创建一个位置请求参数结构体实例。 |
-| [void OH_Location_DestroyRequestConfig(Location_RequestConfig* requestConfig)](#oh_location_destroyrequestconfig) | - | 销毁位置请求参数实例并回收内存。 |
-| [void OH_LocationRequestConfig_SetUseScene(Location_RequestConfig* requestConfig, Location_UseScene useScene)](#oh_locationrequestconfig_setusescene) | - | 设置位置请求参数中的用户活动场景。 位置请求参数[Location_RequestConfig](capi-location-location-requestconfig.md)中以useScene优先。 如果设置了useScene，则powerConsumptionScene参数无效。 如果未设置useScene，设置了powerConsumptionScene则该参数生效。 如果两个参数都未设置，则默认useScene为[LOCATION_USE_SCENE_DAILY_LIFE_SERVICE](capi-oh-location-type-h.md#location_usescene)， powerConsumptionScene参数无效。 |
-| [void OH_LocationRequestConfig_SetPowerConsumptionScene(Location_RequestConfig* requestConfig, Location_PowerConsumptionScene powerConsumptionScene)](#oh_locationrequestconfig_setpowerconsumptionscene) | - | 设置位置请求参数中的功耗场景。 |
-| [void OH_LocationRequestConfig_SetInterval(Location_RequestConfig* requestConfig, int interval)](#oh_locationrequestconfig_setinterval) | - | 设置位置请求参数中的位置上报间隔。 |
-| [void OH_LocationRequestConfig_SetCallback(Location_RequestConfig* requestConfig, Location_InfoCallback callback, void* userData)](#oh_locationrequestconfig_setcallback) | - | 设置回调函数。 |
+| [bool OH_LocationInfo_IsFromMock(Location_Info\* location)](#oh_locationinfo_isfrommock) | - | 判断定位信息是否来自模拟位置功能。 |
+| [Location_BasicInfo OH_LocationInfo_GetBasicInfo(Location_Info\* location)](#oh_locationinfo_getbasicinfo) | - | 获取位置基本信息。 |
+| [Location_ResultCode OH_LocationInfo_GetAdditionalInfo(Location_Info\* location, char\* additionalInfo, uint32_t length)](#oh_locationinfo_getadditionalinfo) | - | 获取位置信息中的附加信息。 |
+| [typedef void (\*Location_InfoCallback)(Location_Info\* location, void\* userData)](#location_infocallback) | Location_InfoCallback | 用于接收位置上报的回调函数。<br>指向Location_Info实例的指针，携带最新的位置信息。<br>location实例的内存会在Location_InfoCallback结束时回收，请在此之前调用OH_LocationInfo_GetBasicInfo等接口获取位置信息。 |
+| [Location_RequestConfig\* OH_Location_CreateRequestConfig(void)](#oh_location_createrequestconfig) | - | 创建一个位置请求参数结构体实例。 |
+| [void OH_Location_DestroyRequestConfig(Location_RequestConfig\* requestConfig)](#oh_location_destroyrequestconfig) | - | 销毁位置请求参数实例并回收内存。 |
+| [void OH_LocationRequestConfig_SetUseScene(Location_RequestConfig\* requestConfig, Location_UseScene useScene)](#oh_locationrequestconfig_setusescene) | - | 设置位置请求参数中的用户活动场景。 位置请求参数[Location_RequestConfig](capi-location-location-requestconfig.md)中以useScene优先。 如果设置了useScene，则powerConsumptionScene参数无效。 如果未设置useScene，设置了powerConsumptionScene则该参数生效。 如果两个参数都未设置，则默认useScene为[LOCATION_USE_SCENE_DAILY_LIFE_SERVICE](capi-oh-location-type-h.md#location_usescene)， powerConsumptionScene参数无效。 |
+| [void OH_LocationRequestConfig_SetPowerConsumptionScene(Location_RequestConfig\* requestConfig, Location_PowerConsumptionScene powerConsumptionScene)](#oh_locationrequestconfig_setpowerconsumptionscene) | - | 设置位置请求参数中的功耗场景。 |
+| [void OH_LocationRequestConfig_SetInterval(Location_RequestConfig\* requestConfig, int interval)](#oh_locationrequestconfig_setinterval) | - | 设置位置请求参数中的位置上报间隔。 |
+| [void OH_LocationRequestConfig_SetCallback(Location_RequestConfig\* requestConfig, Location_InfoCallback callback, void\* userData)](#oh_locationrequestconfig_setcallback) | - | 设置回调函数。 |
 
 ## 枚举类型说明
 
@@ -164,7 +164,7 @@ bool OH_LocationInfo_IsFromMock(Location_Info* location)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [Location_Info](capi-location-location-info.md)* location | - 指向位置信息结构体的指针。 需要传入非空指针，该指针可以在[Location_InfoCallback](capi-oh-location-type-h.md#location_infocallback)中获取。 |
+| [Location_Info](capi-location-location-info.md)\* location | - 指向位置信息结构体的指针。 需要传入非空指针，该指针可以在[Location_InfoCallback](capi-oh-location-type-h.md#location_infocallback)中获取。 |
 
 **返回值：**
 
@@ -192,7 +192,7 @@ Location_BasicInfo OH_LocationInfo_GetBasicInfo(Location_Info* location)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [Location_Info](capi-location-location-info.md)* location | - 指向位置信息结构体的指针。 需要传入非空指针，该指针可以在[Location_InfoCallback](capi-oh-location-type-h.md#location_infocallback)中获取。 |
+| [Location_Info](capi-location-location-info.md)\* location | - 指向位置信息结构体的指针。 需要传入非空指针，该指针可以在[Location_InfoCallback](capi-oh-location-type-h.md#location_infocallback)中获取。 |
 
 **返回值：**
 
@@ -220,8 +220,8 @@ Location_ResultCode OH_LocationInfo_GetAdditionalInfo(Location_Info* location, c
 
 | 参数项 | 描述 |
 | -- | -- |
-| [Location_Info](capi-location-location-info.md)* location | - 指向位置信息结构体的指针。 需要传入非空指针，该指针可以在 [Location_InfoCallback](capi-oh-location-type-h.md#location_infocallback)中获取。 |
-| char* additionalInfo | - char类型的非空指针；该变量用于保存附加信息字符串，该字符串是JSON格式。 该指针和对应的内存由调用者创建，建议申请大于等于256字节的内存。 如果传入空指针，会返回错误码。 |
+| [Location_Info](capi-location-location-info.md)\* location | - 指向位置信息结构体的指针。 需要传入非空指针，该指针可以在 [Location_InfoCallback](capi-oh-location-type-h.md#location_infocallback)中获取。 |
+| char\* additionalInfo | - char类型的非空指针；该变量用于保存附加信息字符串，该字符串是JSON格式。 该指针和对应的内存由调用者创建，建议申请大于等于256字节的内存。 如果传入空指针，会返回错误码。 |
 | uint32_t length | - 表示additionalInfo的内存大小。 |
 
 **返回值：**
@@ -250,8 +250,8 @@ typedef void (*Location_InfoCallback)(Location_Info* location, void* userData)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [Location_Info](capi-location-location-info.md)* location | - 指向[Location_Info](capi-location-location-info.md) 实例的指针，携带最新的位置信息。 location实例的内存会在[Location_InfoCallback](capi-oh-location-type-h.md#location_infocallback)结束时回收， 请在此之前调用[OH_LocationInfo_GetBasicInfo](capi-oh-location-type-h.md#oh_locationinfo_getbasicinfo)等接口获取位置信息。 |
-| void* userData | - 指向调用者数据结构或对象的指针，该参数是通过[OH_LocationRequestConfig_SetCallback](capi-oh-location-type-h.md#oh_locationrequestconfig_setcallback)传入的。 |
+| [Location_Info](capi-location-location-info.md)\* location | - 指向[Location_Info](capi-location-location-info.md) 实例的指针，携带最新的位置信息。 location实例的内存会在[Location_InfoCallback](capi-oh-location-type-h.md#location_infocallback)结束时回收， 请在此之前调用[OH_LocationInfo_GetBasicInfo](capi-oh-location-type-h.md#oh_locationinfo_getbasicinfo)等接口获取位置信息。 |
+| void\* userData | - 指向调用者数据结构或对象的指针，该参数是通过[OH_LocationRequestConfig_SetCallback](capi-oh-location-type-h.md#oh_locationrequestconfig_setcallback)传入的。 |
 
 ### OH_Location_CreateRequestConfig()
 
@@ -273,7 +273,7 @@ Location_RequestConfig* OH_Location_CreateRequestConfig(void)
 
 | 类型 | 说明 |
 | -- | -- |
-| [Location_RequestConfig*](capi-location-location-requestconfig.md) | 返回指向[Location_RequestConfig](capi-location-location-requestconfig.md)实例的指针。如果返回NULL表示创建失败，可能的原因是应用地址空间满，导致空间分配不出来。 |
+| [Location_RequestConfig\*](capi-location-location-requestconfig.md) | 返回指向[Location_RequestConfig](capi-location-location-requestconfig.md)实例的指针。如果返回NULL表示创建失败，可能的原因是应用地址空间满，导致空间分配不出来。 |
 
 ### OH_Location_DestroyRequestConfig()
 
@@ -295,7 +295,7 @@ void OH_Location_DestroyRequestConfig(Location_RequestConfig* requestConfig)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [Location_RequestConfig](capi-location-location-requestconfig.md)* requestConfig | - 指向[Location_RequestConfig](capi-location-location-requestconfig.md)实例的指针。 该实例是由[OH_Location_CreateRequestConfig](capi-oh-location-type-h.md#oh_location_createrequestconfig)创建的。 |
+| [Location_RequestConfig](capi-location-location-requestconfig.md)\* requestConfig | - 指向[Location_RequestConfig](capi-location-location-requestconfig.md)实例的指针。 该实例是由[OH_Location_CreateRequestConfig](capi-oh-location-type-h.md#oh_location_createrequestconfig)创建的。 |
 
 ### OH_LocationRequestConfig_SetUseScene()
 
@@ -317,7 +317,7 @@ void OH_LocationRequestConfig_SetUseScene(Location_RequestConfig* requestConfig,
 
 | 参数项 | 描述 |
 | -- | -- |
-| [Location_RequestConfig](capi-location-location-requestconfig.md)* requestConfig | - 指向[Location_RequestConfig](capi-location-location-requestconfig.md)实例的指针。 该实例是由[OH_Location_CreateRequestConfig](capi-oh-location-type-h.md#oh_location_createrequestconfig)创建的。 |
+| [Location_RequestConfig](capi-location-location-requestconfig.md)\* requestConfig | - 指向[Location_RequestConfig](capi-location-location-requestconfig.md)实例的指针。 该实例是由[OH_Location_CreateRequestConfig](capi-oh-location-type-h.md#oh_location_createrequestconfig)创建的。 |
 | [Location_UseScene](capi-oh-location-type-h.md#location_usescene) useScene | - 表示位置请求时的用户活动场景。 默认值是[LOCATION_USE_SCENE_DAILY_LIFE_SERVICE](capi-oh-location-type-h.md#location_usescene)。 详细定义见[Location_UseScene](capi-oh-location-type-h.md#location_usescene)。 |
 
 ### OH_LocationRequestConfig_SetPowerConsumptionScene()
@@ -340,7 +340,7 @@ void OH_LocationRequestConfig_SetPowerConsumptionScene(Location_RequestConfig* r
 
 | 参数项 | 描述 |
 | -- | -- |
-| [Location_RequestConfig](capi-location-location-requestconfig.md)* requestConfig | - 指向[Location_RequestConfig](capi-location-location-requestconfig.md)实例的指针。 该实例是由[OH_Location_CreateRequestConfig](capi-oh-location-type-h.md#oh_location_createrequestconfig)创建的。 |
+| [Location_RequestConfig](capi-location-location-requestconfig.md)\* requestConfig | - 指向[Location_RequestConfig](capi-location-location-requestconfig.md)实例的指针。 该实例是由[OH_Location_CreateRequestConfig](capi-oh-location-type-h.md#oh_location_createrequestconfig)创建的。 |
 | [Location_PowerConsumptionScene](capi-oh-location-type-h.md#location_powerconsumptionscene) powerConsumptionScene | - 表示位置请求的功耗场景。 默认值是[LOCATION_LOW_POWER_CONSUMPTION](capi-oh-location-type-h.md#location_powerconsumptionscene)。 详细定义见[Location_PowerConsumptionScene](capi-oh-location-type-h.md#location_powerconsumptionscene)。 |
 
 ### OH_LocationRequestConfig_SetInterval()
@@ -363,7 +363,7 @@ void OH_LocationRequestConfig_SetInterval(Location_RequestConfig* requestConfig,
 
 | 参数项 | 描述 |
 | -- | -- |
-| [Location_RequestConfig](capi-location-location-requestconfig.md)* requestConfig | - 指向[Location_RequestConfig](capi-location-location-requestconfig.md)实例的指针。 该实例是由[OH_Location_CreateRequestConfig](capi-oh-location-type-h.md#oh_location_createrequestconfig)创建的。 |
+| [Location_RequestConfig](capi-location-location-requestconfig.md)\* requestConfig | - 指向[Location_RequestConfig](capi-location-location-requestconfig.md)实例的指针。 该实例是由[OH_Location_CreateRequestConfig](capi-oh-location-type-h.md#oh_location_createrequestconfig)创建的。 |
 | int interval | - 表示位置上报时间间隔，单位是“秒”。取值范围为大于等于1，默认值为1。 |
 
 ### OH_LocationRequestConfig_SetCallback()
@@ -386,8 +386,8 @@ void OH_LocationRequestConfig_SetCallback(Location_RequestConfig* requestConfig,
 
 | 参数项 | 描述 |
 | -- | -- |
-| [Location_RequestConfig](capi-location-location-requestconfig.md)* requestConfig | - 指向[Location_RequestConfig](capi-location-location-requestconfig.md)实例的指针。 该实例是由[OH_Location_CreateRequestConfig](capi-oh-location-type-h.md#oh_location_createrequestconfig)创建的。 |
+| [Location_RequestConfig](capi-location-location-requestconfig.md)\* requestConfig | - 指向[Location_RequestConfig](capi-location-location-requestconfig.md)实例的指针。 该实例是由[OH_Location_CreateRequestConfig](capi-oh-location-type-h.md#oh_location_createrequestconfig)创建的。 |
 | [Location_InfoCallback](capi-oh-location-type-h.md#location_infocallback) callback | - 指向回调函数的指针，该回调函数用于接收位置信息变化。 详细定义请参考[Location_InfoCallback](capi-oh-location-type-h.md#location_infocallback)。 |
-| void* userData | - 指向调用者数据结构或对象的指针。这个指针会在回调函数执行时作为入参回传给调用者。 |
+| void\* userData | - 指向调用者数据结构或对象的指针。这个指针会在回调函数执行时作为入参回传给调用者。 |
 
 

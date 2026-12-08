@@ -33,7 +33,7 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| [void OH_Crypto_FreeDataBlob(Crypto_DataBlob *dataBlob)](#oh_crypto_freedatablob) | 释放数据Blob的内存。 |
+| [void OH_Crypto_FreeDataBlob(Crypto_DataBlob \*dataBlob)](#oh_crypto_freedatablob) | 释放数据Blob的内存。 |
 
 ## 枚举类型说明
 
@@ -107,6 +107,6 @@ void OH_Crypto_FreeDataBlob(Crypto_DataBlob *dataBlob)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *dataBlob | [in] 待释放的数据Blob。 |
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) \*dataBlob | [in] 待释放的数据Blob。 |
 
 

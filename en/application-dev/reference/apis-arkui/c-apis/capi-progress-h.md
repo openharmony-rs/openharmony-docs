@@ -32,16 +32,16 @@ Defines enumerations and APIs related to **Progress**, supporting multiple progr
 
 | Name | Description |
 | -- | -- |
-| [ArkUI_ProgressLinearStyleOption* OH_ArkUI_ProgressLinearStyleOption_Create(void)](#oh_arkui_progresslinearstyleoption_create) | Creates a **ProgressLinearStyleOption** instance. After use, you must call [OH_ArkUI_ProgressLinearStyleOption_Destroy](capi-progress-h.md#oh_arkui_progresslinearstyleoption_destroy) to release resources to avoid memory leaks. |
-| [void OH_ArkUI_ProgressLinearStyleOption_Destroy(ArkUI_ProgressLinearStyleOption* option)](#oh_arkui_progresslinearstyleoption_destroy) | Destroys a **ProgressLinearStyleOption** instance. This API must be used in pair with [OH_ArkUI_ProgressLinearStyleOption_Create](capi-progress-h.md#oh_arkui_progresslinearstyleoption_create). The **option** parameter should be obtained through **<br>OH_ArkUI_ProgressLinearStyleOption_Create()**, and the object should not be used after **<br>OH_ArkUI_ProgressLinearStyleOption_Destroy()** is called. |
-| [void OH_ArkUI_ProgressLinearStyleOption_SetScanEffectEnabled(ArkUI_ProgressLinearStyleOption* option, bool enabled)](#oh_arkui_progresslinearstyleoption_setscaneffectenabled) | Sets whether to enable the scan effect. It is suitable for loading scenarios that require enhanced visual feedback of the progress indicator, such as data loading and file upload. The scan effect refers to the dynamic visual effect of a light beam scanning across the progress indicator. |
-| [void OH_ArkUI_ProgressLinearStyleOption_SetSmoothEffectEnabled(ArkUI_ProgressLinearStyleOption* option, bool enabled)](#oh_arkui_progresslinearstyleoption_setsmootheffectenabled) | Sets whether to enable the smooth effect. |
-| [void OH_ArkUI_ProgressLinearStyleOption_SetStrokeWidth(ArkUI_ProgressLinearStyleOption* option, float strokeWidth)](#oh_arkui_progresslinearstyleoption_setstrokewidth) | Sets the stroke width for a progress indicator. |
-| [void OH_ArkUI_ProgressLinearStyleOption_SetStrokeRadius(ArkUI_ProgressLinearStyleOption* option, float strokeRadius)](#oh_arkui_progresslinearstyleoption_setstrokeradius) | Sets the corner radius for a progress indicator. |
-| [bool OH_ArkUI_ProgressLinearStyleOption_GetScanEffectEnabled(ArkUI_ProgressLinearStyleOption* option)](#oh_arkui_progresslinearstyleoption_getscaneffectenabled) | Obtains the enabled status of the scan effect. |
-| [bool OH_ArkUI_ProgressLinearStyleOption_GetSmoothEffectEnabled(ArkUI_ProgressLinearStyleOption* option)](#oh_arkui_progresslinearstyleoption_getsmootheffectenabled) | Obtains the enabled status of the smooth effect. |
-| [float OH_ArkUI_ProgressLinearStyleOption_GetStrokeWidth(ArkUI_ProgressLinearStyleOption* option)](#oh_arkui_progresslinearstyleoption_getstrokewidth) | Obtains the stroke width of the progress indicator. |
-| [float OH_ArkUI_ProgressLinearStyleOption_GetStrokeRadius(ArkUI_ProgressLinearStyleOption* option)](#oh_arkui_progresslinearstyleoption_getstrokeradius) | Obtains the corner radius of the progress indicator. |
+| [ArkUI_ProgressLinearStyleOption\* OH_ArkUI_ProgressLinearStyleOption_Create(void)](#oh_arkui_progresslinearstyleoption_create) | Creates a **ProgressLinearStyleOption** instance. After use, you must call [OH_ArkUI_ProgressLinearStyleOption_Destroy](capi-progress-h.md#oh_arkui_progresslinearstyleoption_destroy) to release resources to avoid memory leaks. |
+| [void OH_ArkUI_ProgressLinearStyleOption_Destroy(ArkUI_ProgressLinearStyleOption\* option)](#oh_arkui_progresslinearstyleoption_destroy) | Destroys a **ProgressLinearStyleOption** instance. This API must be used in pair with [OH_ArkUI_ProgressLinearStyleOption_Create](capi-progress-h.md#oh_arkui_progresslinearstyleoption_create). The **option** parameter should be obtained through **<br>OH_ArkUI_ProgressLinearStyleOption_Create()**, and the object should not be used after **<br>OH_ArkUI_ProgressLinearStyleOption_Destroy()** is called. |
+| [void OH_ArkUI_ProgressLinearStyleOption_SetScanEffectEnabled(ArkUI_ProgressLinearStyleOption\* option, bool enabled)](#oh_arkui_progresslinearstyleoption_setscaneffectenabled) | Sets whether to enable the scan effect. It is suitable for loading scenarios that require enhanced visual feedback of the progress indicator, such as data loading and file upload. The scan effect refers to the dynamic visual effect of a light beam scanning across the progress indicator. |
+| [void OH_ArkUI_ProgressLinearStyleOption_SetSmoothEffectEnabled(ArkUI_ProgressLinearStyleOption\* option, bool enabled)](#oh_arkui_progresslinearstyleoption_setsmootheffectenabled) | Sets whether to enable the smooth effect. |
+| [void OH_ArkUI_ProgressLinearStyleOption_SetStrokeWidth(ArkUI_ProgressLinearStyleOption\* option, float strokeWidth)](#oh_arkui_progresslinearstyleoption_setstrokewidth) | Sets the stroke width for a progress indicator. |
+| [void OH_ArkUI_ProgressLinearStyleOption_SetStrokeRadius(ArkUI_ProgressLinearStyleOption\* option, float strokeRadius)](#oh_arkui_progresslinearstyleoption_setstrokeradius) | Sets the corner radius for a progress indicator. |
+| [bool OH_ArkUI_ProgressLinearStyleOption_GetScanEffectEnabled(ArkUI_ProgressLinearStyleOption\* option)](#oh_arkui_progresslinearstyleoption_getscaneffectenabled) | Obtains the enabled status of the scan effect. |
+| [bool OH_ArkUI_ProgressLinearStyleOption_GetSmoothEffectEnabled(ArkUI_ProgressLinearStyleOption\* option)](#oh_arkui_progresslinearstyleoption_getsmootheffectenabled) | Obtains the enabled status of the smooth effect. |
+| [float OH_ArkUI_ProgressLinearStyleOption_GetStrokeWidth(ArkUI_ProgressLinearStyleOption\* option)](#oh_arkui_progresslinearstyleoption_getstrokewidth) | Obtains the stroke width of the progress indicator. |
+| [float OH_ArkUI_ProgressLinearStyleOption_GetStrokeRadius(ArkUI_ProgressLinearStyleOption\* option)](#oh_arkui_progresslinearstyleoption_getstrokeradius) | Obtains the corner radius of the progress indicator. |
 
 ## Enum type description
 
@@ -92,7 +92,7 @@ Creates a **ProgressLinearStyleOption** instance. After use, you must call [OH_A
 
 | Type | Description |
 | -- | -- |
-| [ArkUI_ProgressLinearStyleOption*](capi-arkui-nativemodule-arkui-progresslinearstyleoption.md) | Pointer to the **ArkUI_ProgressLinearStyleOption** instance, which can be used to configure display styles such as smooth animation, scan effect, width, and corner radius of a linear progress indicator. <br>If a null pointer is returned, the memory may be insufficient. |
+| [ArkUI_ProgressLinearStyleOption\*](capi-arkui-nativemodule-arkui-progresslinearstyleoption.md) | Pointer to the **ArkUI_ProgressLinearStyleOption** instance, which can be used to configure display styles such as smooth animation, scan effect, width, and corner radius of a linear progress indicator. <br>If a null pointer is returned, the memory may be insufficient. |
 
 ### OH_ArkUI_ProgressLinearStyleOption_Destroy()
 
@@ -114,7 +114,7 @@ Destroys a **ProgressLinearStyleOption** instance. This API must be used in pair
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_ProgressLinearStyleOption](capi-arkui-nativemodule-arkui-progresslinearstyleoption.md)* option | Pointer to the **ProgressLinearStyleOption** instance, which is obtained through **<br>OH_ArkUI_ProgressLinearStyleOption_Create()**. |
+| [ArkUI_ProgressLinearStyleOption](capi-arkui-nativemodule-arkui-progresslinearstyleoption.md)\* option | Pointer to the **ProgressLinearStyleOption** instance, which is obtained through **<br>OH_ArkUI_ProgressLinearStyleOption_Create()**. |
 
 ### OH_ArkUI_ProgressLinearStyleOption_SetScanEffectEnabled()
 
@@ -136,7 +136,7 @@ Sets whether to enable the scan effect. It is suitable for loading scenarios tha
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_ProgressLinearStyleOption](capi-arkui-nativemodule-arkui-progresslinearstyleoption.md)* option | Pointer to the **ProgressLinearStyleOption** instance. It should be created using **<br>OH_ArkUI_ProgressLinearStyleOption_Create()**. |
+| [ArkUI_ProgressLinearStyleOption](capi-arkui-nativemodule-arkui-progresslinearstyleoption.md)\* option | Pointer to the **ProgressLinearStyleOption** instance. It should be created using **<br>OH_ArkUI_ProgressLinearStyleOption_Create()**. |
 | bool enabled | Whether to enable the scan effect. <br>**true**: Enable the scan effect. <br>**false**: Disable the scan effect. <br>Default value: **false**. |
 
 ### OH_ArkUI_ProgressLinearStyleOption_SetSmoothEffectEnabled()
@@ -159,7 +159,7 @@ Sets whether to enable the smooth effect.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_ProgressLinearStyleOption](capi-arkui-nativemodule-arkui-progresslinearstyleoption.md)* option | Pointer to the **ProgressLinearStyleOption** instance. It should be created using **<br>OH_ArkUI_ProgressLinearStyleOption_Create()**. |
+| [ArkUI_ProgressLinearStyleOption](capi-arkui-nativemodule-arkui-progresslinearstyleoption.md)\* option | Pointer to the **ProgressLinearStyleOption** instance. It should be created using **<br>OH_ArkUI_ProgressLinearStyleOption_Create()**. |
 | bool enabled | Whether to enable the smooth effect. When this effect is enabled, the progress changes smoothly from the current value to the target value. When this effect is disabled, the progress changes abruptly to the target value. <br>**true**: Enable the smooth effect. <br>**false**: Disable the smooth effect. <br>Default value: **true**. |
 
 ### OH_ArkUI_ProgressLinearStyleOption_SetStrokeWidth()
@@ -182,7 +182,7 @@ Sets the stroke width for a progress indicator.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_ProgressLinearStyleOption](capi-arkui-nativemodule-arkui-progresslinearstyleoption.md)* option | Pointer to the **ProgressLinearStyleOption** instance. It should be created using **<br>OH_ArkUI_ProgressLinearStyleOption_Create()**. |
+| [ArkUI_ProgressLinearStyleOption](capi-arkui-nativemodule-arkui-progresslinearstyleoption.md)\* option | Pointer to the **ProgressLinearStyleOption** instance. It should be created using **<br>OH_ArkUI_ProgressLinearStyleOption_Create()**. |
 | float strokeWidth | Stroke width of the progress indicator, in vp.  Percentage values are not supported. The value must be greater than 0. If an invalid value is passed, the default value is used. Default value: **4.0vp**. Setting **strokeWidth** affects the value range of **strokeRadius**, which is [0, strokeWidth/2]. |
 
 ### OH_ArkUI_ProgressLinearStyleOption_SetStrokeRadius()
@@ -205,7 +205,7 @@ Sets the corner radius for a progress indicator.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_ProgressLinearStyleOption](capi-arkui-nativemodule-arkui-progresslinearstyleoption.md)* option | Pointer to the **ProgressLinearStyleOption** instance. It should be created using **<br>OH_ArkUI_ProgressLinearStyleOption_Create()**. |
+| [ArkUI_ProgressLinearStyleOption](capi-arkui-nativemodule-arkui-progresslinearstyleoption.md)\* option | Pointer to the **ProgressLinearStyleOption** instance. It should be created using **<br>OH_ArkUI_ProgressLinearStyleOption_Create()**. |
 | float strokeRadius | Corner radius of the progress indicator, in vp. The value range is [0, strokeWidth/2]. The value **0** indicates a right-angle corner. A larger value indicates a more obvious corner radius effect. The maximum value indicates a fully rounded corner. If the value is out of range, it is automatically corrected to the boundary value. Default value: **strokeWidth/2**. |
 
 ### OH_ArkUI_ProgressLinearStyleOption_GetScanEffectEnabled()
@@ -228,7 +228,7 @@ Obtains the enabled status of the scan effect.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_ProgressLinearStyleOption](capi-arkui-nativemodule-arkui-progresslinearstyleoption.md)* option | Pointer to the **ProgressLinearStyleOption** instance. It should be created using **<br>OH_ArkUI_ProgressLinearStyleOption_Create()**. |
+| [ArkUI_ProgressLinearStyleOption](capi-arkui-nativemodule-arkui-progresslinearstyleoption.md)\* option | Pointer to the **ProgressLinearStyleOption** instance. It should be created using **<br>OH_ArkUI_ProgressLinearStyleOption_Create()**. |
 
 **Returns**:
 
@@ -256,7 +256,7 @@ Obtains the enabled status of the smooth effect.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_ProgressLinearStyleOption](capi-arkui-nativemodule-arkui-progresslinearstyleoption.md)* option | Pointer to the **ProgressLinearStyleOption** instance. It should be created using **<br>OH_ArkUI_ProgressLinearStyleOption_Create()**. |
+| [ArkUI_ProgressLinearStyleOption](capi-arkui-nativemodule-arkui-progresslinearstyleoption.md)\* option | Pointer to the **ProgressLinearStyleOption** instance. It should be created using **<br>OH_ArkUI_ProgressLinearStyleOption_Create()**. |
 
 **Returns**:
 
@@ -284,7 +284,7 @@ Obtains the stroke width of the progress indicator.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_ProgressLinearStyleOption](capi-arkui-nativemodule-arkui-progresslinearstyleoption.md)* option | Pointer to the **ProgressLinearStyleOption** instance. It should be created using **<br>OH_ArkUI_ProgressLinearStyleOption_Create()**. |
+| [ArkUI_ProgressLinearStyleOption](capi-arkui-nativemodule-arkui-progresslinearstyleoption.md)\* option | Pointer to the **ProgressLinearStyleOption** instance. It should be created using **<br>OH_ArkUI_ProgressLinearStyleOption_Create()**. |
 
 **Returns**:
 
@@ -312,7 +312,7 @@ Obtains the corner radius of the progress indicator.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_ProgressLinearStyleOption](capi-arkui-nativemodule-arkui-progresslinearstyleoption.md)* option | Pointer to the **ProgressLinearStyleOption** instance. It should be created using **<br>OH_ArkUI_ProgressLinearStyleOption_Create()**. |
+| [ArkUI_ProgressLinearStyleOption](capi-arkui-nativemodule-arkui-progresslinearstyleoption.md)\* option | Pointer to the **ProgressLinearStyleOption** instance. It should be created using **<br>OH_ArkUI_ProgressLinearStyleOption_Create()**. |
 
 **Returns**:
 

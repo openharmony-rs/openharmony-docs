@@ -24,11 +24,11 @@ typedef struct OH_Drawing_FontDescriptor {...} OH_Drawing_FontDescriptor
 
 | 名称 | 描述 |
 | -- | -- |
-| char* path | 系统字体的文件路径。<br><!--Device-char* path--><!--Device-char* path-End--> |
-| char* postScriptName | 唯一标识字体的名称。<br><!--Device-char* postScriptName--><!--Device-char* postScriptName-End--> |
-| char* fullName | 系统字体的名称。<br><!--Device-char* fullName--><!--Device-char* fullName-End--> |
-| char* fontFamily | 系统字体的字体家族。<br><!--Device-char* fontFamily--><!--Device-char* fontFamily-End--> |
-| char* fontSubfamily | 系统字体的子字体家族。<br><!--Device-char* fontSubfamily--><!--Device-char* fontSubfamily-End--> |
+| char\* path | 系统字体的文件路径。<br><!--Device-char* path--><!--Device-char* path-End--> |
+| char\* postScriptName | 唯一标识字体的名称。<br><!--Device-char* postScriptName--><!--Device-char* postScriptName-End--> |
+| char\* fullName | 系统字体的名称。<br><!--Device-char* fullName--><!--Device-char* fullName-End--> |
+| char\* fontFamily | 系统字体的字体家族。<br><!--Device-char* fontFamily--><!--Device-char* fontFamily-End--> |
+| char\* fontSubfamily | 系统字体的子字体家族。<br><!--Device-char* fontSubfamily--><!--Device-char* fontSubfamily-End--> |
 | int weight | 系统字体的粗细程度。<br><!--Device-int weight--><!--Device-int weight-End--> |
 | int width | 系统字体的宽窄风格属性。<br><!--Device-int width--><!--Device-int width-End--> |
 | int italic | 系统字体倾斜度。<br><!--Device-int italic--><!--Device-int italic-End--> |

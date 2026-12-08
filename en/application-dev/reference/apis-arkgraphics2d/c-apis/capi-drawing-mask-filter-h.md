@@ -24,8 +24,8 @@ This file declares the functions related to the mask filter in the drawing modul
 
 | Name | Description |
 | -- | -- |
-| [OH_Drawing_MaskFilter* OH_Drawing_MaskFilterCreateBlur(OH_Drawing_BlurType blurType, float sigma, bool respectCTM)](#oh_drawing_maskfiltercreateblur) | Creates an **OH_Drawing_MaskFilter** object with a blur type. |
-| [void OH_Drawing_MaskFilterDestroy(OH_Drawing_MaskFilter* maskFilter)](#oh_drawing_maskfilterdestroy) | Destroys an **OH_Drawing_MaskFilter** object and reclaims the memory occupied by the object. |
+| [OH_Drawing_MaskFilter\* OH_Drawing_MaskFilterCreateBlur(OH_Drawing_BlurType blurType, float sigma, bool respectCTM)](#oh_drawing_maskfiltercreateblur) | Creates an **OH_Drawing_MaskFilter** object with a blur type. |
+| [void OH_Drawing_MaskFilterDestroy(OH_Drawing_MaskFilter\* maskFilter)](#oh_drawing_maskfilterdestroy) | Destroys an **OH_Drawing_MaskFilter** object and reclaims the memory occupied by the object. |
 
 ## Enum type description
 
@@ -83,7 +83,7 @@ Creates an **OH_Drawing_MaskFilter** object with a blur type.
 
 | Type | Description |
 | -- | -- |
-| [OH_Drawing_MaskFilter*](capi-drawing-oh-drawing-maskfilter.md) | Returns the pointer to the **OH_Drawing_MaskFilter** object created. |
+| [OH_Drawing_MaskFilter\*](capi-drawing-oh-drawing-maskfilter.md) | Returns the pointer to the **OH_Drawing_MaskFilter** object created. |
 
 ### OH_Drawing_MaskFilterDestroy()
 
@@ -105,6 +105,6 @@ Destroys an **OH_Drawing_MaskFilter** object and reclaims the memory occupied by
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Drawing_MaskFilter](capi-drawing-oh-drawing-maskfilter.md)* maskFilter | Pointer to an **OH_Drawing_MaskFilter** object. |
+| [OH_Drawing_MaskFilter](capi-drawing-oh-drawing-maskfilter.md)\* maskFilter | Pointer to an **OH_Drawing_MaskFilter** object. |
 
 

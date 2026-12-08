@@ -41,58 +41,58 @@ HiAppEvent模块为应用开发者提供的事件订阅和事件打点函数定�
 
 | 名称 | typedef关键字 | 描述 |
 | -- | -- | -- |
-| [typedef void (\*OH_HiAppEvent_OnReceive)(const char *domain, const struct HiAppEvent_AppEventGroup *appEventGroups, uint32_t groupLen)](#oh_hiappevent_onreceive) | OH_HiAppEvent_OnReceive | 事件观察者接收到事件后，将触发该回调，将事件内容传递给调用方。注意：回调中的指针所指对象的生命周期仅限于该回调函数内，请勿在该回调函数外直接使用该指针，若需缓存该信息，请对指针指向的内容进行深拷贝。 |
+| [typedef void (\*OH_HiAppEvent_OnReceive)(const char \*domain, const struct HiAppEvent_AppEventGroup \*appEventGroups, uint32_t groupLen)](#oh_hiappevent_onreceive) | OH_HiAppEvent_OnReceive | 事件观察者接收到事件后，将触发该回调，将事件内容传递给调用方。注意：回调中的指针所指对象的生命周期仅限于该回调函数内，请勿在该回调函数外直接使用该指针，若需缓存该信息，请对指针指向的内容进行深拷贝。 |
 | [typedef void (\*OH_HiAppEvent_OnTrigger)(int row, int size)](#oh_hiappevent_ontrigger) | OH_HiAppEvent_OnTrigger | 事件观察者收到事件后，若事件观察者中未设置OH_HiAppEvent_OnReceive回调，将保存该事件。 当保存的事件满足通过[OH_HiAppEvent_SetTriggerCondition](capi-hiappevent-h.md#oh_hiappevent_settriggercondition)设定的条件后，将触发该回调。回调结束后，当新保存的事件消息再次满足设定的条件后，将再次进行回调。 |
-| [typedef void (\*OH_HiAppEvent_OnTake)(const char *const *events, uint32_t eventLen)](#oh_hiappevent_ontake) | OH_HiAppEvent_OnTake | 使用[OH_HiAppEvent_TakeWatcherData](capi-hiappevent-h.md#oh_hiappevent_takewatcherdata)获取事件观察者接收到的事件时，事件观察者接收到的事件将通过该回调函数传递给调用者。注意：回调中的指针所指对象的生命周期仅限于该回调函数内， 请勿在该回调函数外直接使用该指针。若需缓存该信息，请对指针指向的内容进行深拷贝。 |
+| [typedef void (\*OH_HiAppEvent_OnTake)(const char \*const \*events, uint32_t eventLen)](#oh_hiappevent_ontake) | OH_HiAppEvent_OnTake | 使用[OH_HiAppEvent_TakeWatcherData](capi-hiappevent-h.md#oh_hiappevent_takewatcherdata)获取事件观察者接收到的事件时，事件观察者接收到的事件将通过该回调函数传递给调用者。注意：回调中的指针所指对象的生命周期仅限于该回调函数内， 请勿在该回调函数外直接使用该指针。若需缓存该信息，请对指针指向的内容进行深拷贝。 |
 | [ParamList OH_HiAppEvent_CreateParamList(void)](#oh_hiappevent_createparamlist) | - | 创建一个指向参数列表对象的指针。用于存储应用事件打点时需要携带的自定义参数。注意：创建的指向参数列表对象的指针不再使用后， 必须通过[OH_HiAppEvent_DestroyParamList](capi-hiappevent-h.md#oh_hiappevent_destroyparamlist)接口进行销毁。 |
 | [void OH_HiAppEvent_DestroyParamList(ParamList list)](#oh_hiappevent_destroyparamlist) | - | 销毁一个指向参数列表对象的指针，释放其分配内存。 |
-| [ParamList OH_HiAppEvent_AddBoolParam(ParamList list, const char *name, bool boolean)](#oh_hiappevent_addboolparam) | - | 添加一个布尔参数到参数列表中。 |
-| [ParamList OH_HiAppEvent_AddBoolArrayParam(ParamList list, const char *name, const bool *booleans, int arrSize)](#oh_hiappevent_addboolarrayparam) | - | 添加一个布尔数组参数到参数列表中。 |
-| [ParamList OH_HiAppEvent_AddInt8Param(ParamList list, const char *name, int8_t num)](#oh_hiappevent_addint8param) | - | 添加一个int8_t参数到参数列表中。 |
-| [ParamList OH_HiAppEvent_AddInt8ArrayParam(ParamList list, const char *name, const int8_t *nums, int arrSize)](#oh_hiappevent_addint8arrayparam) | - | 添加一个int8_t数组参数到参数列表中。 |
-| [ParamList OH_HiAppEvent_AddInt16Param(ParamList list, const char *name, int16_t num)](#oh_hiappevent_addint16param) | - | 添加一个int16_t参数到参数列表中。 |
-| [ParamList OH_HiAppEvent_AddInt16ArrayParam(ParamList list, const char *name, const int16_t *nums, int arrSize)](#oh_hiappevent_addint16arrayparam) | - | 添加一个int16_t数组参数到参数列表中。 |
-| [ParamList OH_HiAppEvent_AddInt32Param(ParamList list, const char *name, int32_t num)](#oh_hiappevent_addint32param) | - | 添加一个int32_t参数到参数列表中。 |
-| [ParamList OH_HiAppEvent_AddInt32ArrayParam(ParamList list, const char *name, const int32_t *nums, int arrSize)](#oh_hiappevent_addint32arrayparam) | - | 添加一个int32_t数组参数到参数列表中。 |
-| [ParamList OH_HiAppEvent_AddInt64Param(ParamList list, const char *name, int64_t num)](#oh_hiappevent_addint64param) | - | 添加一个int64_t参数到参数列表中。 |
-| [ParamList OH_HiAppEvent_AddInt64ArrayParam(ParamList list, const char *name, const int64_t *nums, int arrSize)](#oh_hiappevent_addint64arrayparam) | - | 添加一个int64_t数组参数到参数列表中。 |
-| [ParamList OH_HiAppEvent_AddFloatParam(ParamList list, const char *name, float num)](#oh_hiappevent_addfloatparam) | - | 添加一个float参数到参数列表中。 |
-| [ParamList OH_HiAppEvent_AddFloatArrayParam(ParamList list, const char *name, const float *nums, int arrSize)](#oh_hiappevent_addfloatarrayparam) | - | 添加一个float数组参数到参数列表中。 |
-| [ParamList OH_HiAppEvent_AddDoubleParam(ParamList list, const char *name, double num)](#oh_hiappevent_adddoubleparam) | - | 添加一个double参数到参数列表中。 |
-| [ParamList OH_HiAppEvent_AddDoubleArrayParam(ParamList list, const char *name, const double *nums, int arrSize)](#oh_hiappevent_adddoublearrayparam) | - | 添加一个double数组参数到参数列表中。 |
-| [ParamList OH_HiAppEvent_AddStringParam(ParamList list, const char *name, const char *str)](#oh_hiappevent_addstringparam) | - | 添加一个字符串参数到参数列表中。 |
-| [ParamList OH_HiAppEvent_AddStringArrayParam(ParamList list, const char *name, const char *const *strs, int arrSize)](#oh_hiappevent_addstringarrayparam) | - | 添加一个字符串数组参数到参数列表中。 |
-| [int OH_HiAppEvent_Write(const char *domain, const char *name, enum EventType type, const ParamList list)](#oh_hiappevent_write) | - | 实现对参数为列表类型的应用事件打点。在应用事件打点前，该接口会先对该事件的参数进行校验。如果校验成功，则接口会将事件写入事件文件。 |
-| [bool OH_HiAppEvent_Configure(const char *name, const char *value)](#oh_hiappevent_configure) | - | 实现应用事件打点的配置功能。应用事件打点配置接口，用于配置事件打点开关、事件文件目录存储配额大小等功能。 |
-| [HiAppEvent_Watcher *OH_HiAppEvent_CreateWatcher(const char *name)](#oh_hiappevent_createwatcher) | - | 创建一个用于监听应用事件的事件观察者。注意：创建的事件观察者不再使用后，必须通过[OH_HiAppEvent_DestroyWatcher](capi-hiappevent-h.md#oh_hiappevent_destroywatcher)接口进行销毁。 |
-| [void OH_HiAppEvent_DestroyWatcher(HiAppEvent_Watcher *watcher)](#oh_hiappevent_destroywatcher) | - | 销毁已创建的事件观察者。注意：已创建的事件观察者不再使用后，需要将其销毁，释放内存，防止内存泄漏，销毁后需将对应指针置空。 |
-| [int OH_HiAppEvent_SetTriggerCondition(HiAppEvent_Watcher *watcher, int row, int size, int timeOut)](#oh_hiappevent_settriggercondition) | - | 用于设置事件观察者[OH_HiAppEvent_OnTrigger](capi-hiappevent-h.md#oh_hiappevent_ontrigger)回调的触发条件。 分别可以从事件观察者新接收事件数量、新接收事件大小、onTrigger触发超时时间，设置触发条件。调用方应至少保证从一个方面设置触发条件。 |
-| [int OH_HiAppEvent_SetAppEventFilter(HiAppEvent_Watcher *watcher, const char *domain, uint8_t eventTypes, const char *const *names, int namesLen)](#oh_hiappevent_setappeventfilter) | - | 用于设置事件观察者需要监听的事件的类型。该函数可以重复调用，可添加多个过滤规则，而非替换，事件观察者将收到满足任一过滤规则的事件的通知。 |
-| [int OH_HiAppEvent_SetWatcherOnTrigger(HiAppEvent_Watcher *watcher, OH_HiAppEvent_OnTrigger onTrigger)](#oh_hiappevent_setwatcherontrigger) | - | 用于设置事件观察者onTrigger回调的接口。 如果未设置OnReceive回调或已将其设置为nullptr，则将保存观察者接收到的应用事件。当保存的应用事件满足onTrigger回调的触发条件时，将调用onTrigger回调。 |
-| [int OH_HiAppEvent_SetWatcherOnReceive(HiAppEvent_Watcher *watcher, OH_HiAppEvent_OnReceive onReceive)](#oh_hiappevent_setwatcheronreceive) | - | 用于设置事件观察者onReceive回调函数的接口。当事件观察者监听到相应事件后，onReceive回调函数将被调用。 |
-| [int OH_HiAppEvent_TakeWatcherData(HiAppEvent_Watcher *watcher, uint32_t eventNum, OH_HiAppEvent_OnTake onTake)](#oh_hiappevent_takewatcherdata) | - | 用于获取事件观察者收到后保存的事件。 |
-| [int OH_HiAppEvent_AddWatcher(HiAppEvent_Watcher *watcher)](#oh_hiappevent_addwatcher) | - | 添加事件观察者的接口，事件观察者开始监听系统消息。<br> > **注意：**<br>> [OH_HiAppEvent_AddWatcher](capi-hiappevent-h.md#oh_hiappevent_addwatcher)接口涉及I/O操作。在对性能敏感的业务场景中，开发者应根据实际需要确定该接口是在主线程还是在子线程中调用。 > 订阅接口[OH_HiAppEvent_AddWatcher](capi-hiappevent-h.md#oh_hiappevent_addwatcher)传入的名称name是唯一的，相同的name，后一次调用会覆盖前一次的订阅。 |
-| [int OH_HiAppEvent_RemoveWatcher(HiAppEvent_Watcher *watcher)](#oh_hiappevent_removewatcher) | - | 移除事件观察者的接口，事件观察者停止监听系统消息。注意：该接口仅仅使事件观察者停止监听系统消息，并未销毁该事件观察者，该事件观察者依然常驻内存，直至调用 [OH_HiAppEvent_DestroyWatcher](capi-hiappevent-h.md#oh_hiappevent_destroywatcher)接口，内存才会释放。 |
+| [ParamList OH_HiAppEvent_AddBoolParam(ParamList list, const char \*name, bool boolean)](#oh_hiappevent_addboolparam) | - | 添加一个布尔参数到参数列表中。 |
+| [ParamList OH_HiAppEvent_AddBoolArrayParam(ParamList list, const char \*name, const bool \*booleans, int arrSize)](#oh_hiappevent_addboolarrayparam) | - | 添加一个布尔数组参数到参数列表中。 |
+| [ParamList OH_HiAppEvent_AddInt8Param(ParamList list, const char \*name, int8_t num)](#oh_hiappevent_addint8param) | - | 添加一个int8_t参数到参数列表中。 |
+| [ParamList OH_HiAppEvent_AddInt8ArrayParam(ParamList list, const char \*name, const int8_t \*nums, int arrSize)](#oh_hiappevent_addint8arrayparam) | - | 添加一个int8_t数组参数到参数列表中。 |
+| [ParamList OH_HiAppEvent_AddInt16Param(ParamList list, const char \*name, int16_t num)](#oh_hiappevent_addint16param) | - | 添加一个int16_t参数到参数列表中。 |
+| [ParamList OH_HiAppEvent_AddInt16ArrayParam(ParamList list, const char \*name, const int16_t \*nums, int arrSize)](#oh_hiappevent_addint16arrayparam) | - | 添加一个int16_t数组参数到参数列表中。 |
+| [ParamList OH_HiAppEvent_AddInt32Param(ParamList list, const char \*name, int32_t num)](#oh_hiappevent_addint32param) | - | 添加一个int32_t参数到参数列表中。 |
+| [ParamList OH_HiAppEvent_AddInt32ArrayParam(ParamList list, const char \*name, const int32_t \*nums, int arrSize)](#oh_hiappevent_addint32arrayparam) | - | 添加一个int32_t数组参数到参数列表中。 |
+| [ParamList OH_HiAppEvent_AddInt64Param(ParamList list, const char \*name, int64_t num)](#oh_hiappevent_addint64param) | - | 添加一个int64_t参数到参数列表中。 |
+| [ParamList OH_HiAppEvent_AddInt64ArrayParam(ParamList list, const char \*name, const int64_t \*nums, int arrSize)](#oh_hiappevent_addint64arrayparam) | - | 添加一个int64_t数组参数到参数列表中。 |
+| [ParamList OH_HiAppEvent_AddFloatParam(ParamList list, const char \*name, float num)](#oh_hiappevent_addfloatparam) | - | 添加一个float参数到参数列表中。 |
+| [ParamList OH_HiAppEvent_AddFloatArrayParam(ParamList list, const char \*name, const float \*nums, int arrSize)](#oh_hiappevent_addfloatarrayparam) | - | 添加一个float数组参数到参数列表中。 |
+| [ParamList OH_HiAppEvent_AddDoubleParam(ParamList list, const char \*name, double num)](#oh_hiappevent_adddoubleparam) | - | 添加一个double参数到参数列表中。 |
+| [ParamList OH_HiAppEvent_AddDoubleArrayParam(ParamList list, const char \*name, const double \*nums, int arrSize)](#oh_hiappevent_adddoublearrayparam) | - | 添加一个double数组参数到参数列表中。 |
+| [ParamList OH_HiAppEvent_AddStringParam(ParamList list, const char \*name, const char \*str)](#oh_hiappevent_addstringparam) | - | 添加一个字符串参数到参数列表中。 |
+| [ParamList OH_HiAppEvent_AddStringArrayParam(ParamList list, const char \*name, const char \*const \*strs, int arrSize)](#oh_hiappevent_addstringarrayparam) | - | 添加一个字符串数组参数到参数列表中。 |
+| [int OH_HiAppEvent_Write(const char \*domain, const char \*name, enum EventType type, const ParamList list)](#oh_hiappevent_write) | - | 实现对参数为列表类型的应用事件打点。在应用事件打点前，该接口会先对该事件的参数进行校验。如果校验成功，则接口会将事件写入事件文件。 |
+| [bool OH_HiAppEvent_Configure(const char \*name, const char \*value)](#oh_hiappevent_configure) | - | 实现应用事件打点的配置功能。应用事件打点配置接口，用于配置事件打点开关、事件文件目录存储配额大小等功能。 |
+| [HiAppEvent_Watcher \*OH_HiAppEvent_CreateWatcher(const char \*name)](#oh_hiappevent_createwatcher) | - | 创建一个用于监听应用事件的事件观察者。注意：创建的事件观察者不再使用后，必须通过[OH_HiAppEvent_DestroyWatcher](capi-hiappevent-h.md#oh_hiappevent_destroywatcher)接口进行销毁。 |
+| [void OH_HiAppEvent_DestroyWatcher(HiAppEvent_Watcher \*watcher)](#oh_hiappevent_destroywatcher) | - | 销毁已创建的事件观察者。注意：已创建的事件观察者不再使用后，需要将其销毁，释放内存，防止内存泄漏，销毁后需将对应指针置空。 |
+| [int OH_HiAppEvent_SetTriggerCondition(HiAppEvent_Watcher \*watcher, int row, int size, int timeOut)](#oh_hiappevent_settriggercondition) | - | 用于设置事件观察者[OH_HiAppEvent_OnTrigger](capi-hiappevent-h.md#oh_hiappevent_ontrigger)回调的触发条件。 分别可以从事件观察者新接收事件数量、新接收事件大小、onTrigger触发超时时间，设置触发条件。调用方应至少保证从一个方面设置触发条件。 |
+| [int OH_HiAppEvent_SetAppEventFilter(HiAppEvent_Watcher \*watcher, const char \*domain, uint8_t eventTypes, const char \*const \*names, int namesLen)](#oh_hiappevent_setappeventfilter) | - | 用于设置事件观察者需要监听的事件的类型。该函数可以重复调用，可添加多个过滤规则，而非替换，事件观察者将收到满足任一过滤规则的事件的通知。 |
+| [int OH_HiAppEvent_SetWatcherOnTrigger(HiAppEvent_Watcher \*watcher, OH_HiAppEvent_OnTrigger onTrigger)](#oh_hiappevent_setwatcherontrigger) | - | 用于设置事件观察者onTrigger回调的接口。 如果未设置OnReceive回调或已将其设置为nullptr，则将保存观察者接收到的应用事件。当保存的应用事件满足onTrigger回调的触发条件时，将调用onTrigger回调。 |
+| [int OH_HiAppEvent_SetWatcherOnReceive(HiAppEvent_Watcher \*watcher, OH_HiAppEvent_OnReceive onReceive)](#oh_hiappevent_setwatcheronreceive) | - | 用于设置事件观察者onReceive回调函数的接口。当事件观察者监听到相应事件后，onReceive回调函数将被调用。 |
+| [int OH_HiAppEvent_TakeWatcherData(HiAppEvent_Watcher \*watcher, uint32_t eventNum, OH_HiAppEvent_OnTake onTake)](#oh_hiappevent_takewatcherdata) | - | 用于获取事件观察者收到后保存的事件。 |
+| [int OH_HiAppEvent_AddWatcher(HiAppEvent_Watcher \*watcher)](#oh_hiappevent_addwatcher) | - | 添加事件观察者的接口，事件观察者开始监听系统消息。<br> > **注意：**<br>> [OH_HiAppEvent_AddWatcher](capi-hiappevent-h.md#oh_hiappevent_addwatcher)接口涉及I/O操作。在对性能敏感的业务场景中，开发者应根据实际需要确定该接口是在主线程还是在子线程中调用。 > 订阅接口[OH_HiAppEvent_AddWatcher](capi-hiappevent-h.md#oh_hiappevent_addwatcher)传入的名称name是唯一的，相同的name，后一次调用会覆盖前一次的订阅。 |
+| [int OH_HiAppEvent_RemoveWatcher(HiAppEvent_Watcher \*watcher)](#oh_hiappevent_removewatcher) | - | 移除事件观察者的接口，事件观察者停止监听系统消息。注意：该接口仅仅使事件观察者停止监听系统消息，并未销毁该事件观察者，该事件观察者依然常驻内存，直至调用 [OH_HiAppEvent_DestroyWatcher](capi-hiappevent-h.md#oh_hiappevent_destroywatcher)接口，内存才会释放。 |
 | [void OH_HiAppEvent_ClearData()](#oh_hiappevent_cleardata) | - | 清除所有事件观察者保存的所有事件。 |
-| [HiAppEvent_Processor *OH_HiAppEvent_CreateProcessor(const char *name)](#oh_hiappevent_createprocessor) | - | 创建一个用于处理应用事件上报的处理者。注意：创建的处理者不再使用后，必须通过[OH_HiAppEvent_DestroyProcessor](capi-hiappevent-h.md#oh_hiappevent_destroyprocessor)接口进行销毁。 |
-| [int OH_HiAppEvent_SetReportRoute(HiAppEvent_Processor *processor, const char *appId, const char *routeInfo)](#oh_hiappevent_setreportroute) | - | 设置处理者事件上报路由的接口。 |
-| [int OH_HiAppEvent_SetReportPolicy(HiAppEvent_Processor *processor, int periodReport, int batchReport, bool onStartReport, bool onBackgroundReport)](#oh_hiappevent_setreportpolicy) | - | 设置处理者事件上报策略的接口。 |
-| [int OH_HiAppEvent_SetReportEvent(HiAppEvent_Processor *processor, const char *domain, const char *name, bool isRealTime)](#oh_hiappevent_setreportevent) | - | 设置处理者上报事件的接口。 |
-| [int OH_HiAppEvent_SetCustomConfig(HiAppEvent_Processor *processor, const char *key, const char *value)](#oh_hiappevent_setcustomconfig) | - | 设置处理者自定义扩展参数的接口。 |
-| [int OH_HiAppEvent_SetConfigId(HiAppEvent_Processor *processor, int configId)](#oh_hiappevent_setconfigid) | - | 设置处理者配置ID的接口。 |
-| [int OH_HiAppEvent_SetConfigName(HiAppEvent_Processor *processor, const char *configName)](#oh_hiappevent_setconfigname) | - | 设置处理者的配置名称的接口。 |
-| [int OH_HiAppEvent_SetReportUserId(HiAppEvent_Processor *processor, const char *const *userIdNames, int size)](#oh_hiappevent_setreportuserid) | - | 设置处理者用户ID的接口。 |
-| [int OH_HiAppEvent_SetReportUserProperty(HiAppEvent_Processor *processor, const char *const *userPropertyNames, int size)](#oh_hiappevent_setreportuserproperty) | - | 设置处理者用户属性的接口。 |
-| [int64_t OH_HiAppEvent_AddProcessor(HiAppEvent_Processor *processor)](#oh_hiappevent_addprocessor) | - | 添加数据处理者的接口。开发者可添加数据处理者，用于提供事件上云功能。数据处理者的实现可预置在设备中，开发者可根据数据处理者的约束设置属性。注意：Processor的配置信息需要由数据处理者提供， 目前设备内暂未预置可供交互的数据处理者，因此当前事件上云功能不可用。 |
-| [void OH_HiAppEvent_DestroyProcessor(HiAppEvent_Processor *processor)](#oh_hiappevent_destroyprocessor) | - | 销毁已创建的数据处理者。注意：已创建的处理者不再使用后，需要将其销毁，释放内存，防止内存泄漏，销毁后需将对应指针置空。 |
+| [HiAppEvent_Processor \*OH_HiAppEvent_CreateProcessor(const char \*name)](#oh_hiappevent_createprocessor) | - | 创建一个用于处理应用事件上报的处理者。注意：创建的处理者不再使用后，必须通过[OH_HiAppEvent_DestroyProcessor](capi-hiappevent-h.md#oh_hiappevent_destroyprocessor)接口进行销毁。 |
+| [int OH_HiAppEvent_SetReportRoute(HiAppEvent_Processor \*processor, const char \*appId, const char \*routeInfo)](#oh_hiappevent_setreportroute) | - | 设置处理者事件上报路由的接口。 |
+| [int OH_HiAppEvent_SetReportPolicy(HiAppEvent_Processor \*processor, int periodReport, int batchReport, bool onStartReport, bool onBackgroundReport)](#oh_hiappevent_setreportpolicy) | - | 设置处理者事件上报策略的接口。 |
+| [int OH_HiAppEvent_SetReportEvent(HiAppEvent_Processor \*processor, const char \*domain, const char \*name, bool isRealTime)](#oh_hiappevent_setreportevent) | - | 设置处理者上报事件的接口。 |
+| [int OH_HiAppEvent_SetCustomConfig(HiAppEvent_Processor \*processor, const char \*key, const char \*value)](#oh_hiappevent_setcustomconfig) | - | 设置处理者自定义扩展参数的接口。 |
+| [int OH_HiAppEvent_SetConfigId(HiAppEvent_Processor \*processor, int configId)](#oh_hiappevent_setconfigid) | - | 设置处理者配置ID的接口。 |
+| [int OH_HiAppEvent_SetConfigName(HiAppEvent_Processor \*processor, const char \*configName)](#oh_hiappevent_setconfigname) | - | 设置处理者的配置名称的接口。 |
+| [int OH_HiAppEvent_SetReportUserId(HiAppEvent_Processor \*processor, const char \*const \*userIdNames, int size)](#oh_hiappevent_setreportuserid) | - | 设置处理者用户ID的接口。 |
+| [int OH_HiAppEvent_SetReportUserProperty(HiAppEvent_Processor \*processor, const char \*const \*userPropertyNames, int size)](#oh_hiappevent_setreportuserproperty) | - | 设置处理者用户属性的接口。 |
+| [int64_t OH_HiAppEvent_AddProcessor(HiAppEvent_Processor \*processor)](#oh_hiappevent_addprocessor) | - | 添加数据处理者的接口。开发者可添加数据处理者，用于提供事件上云功能。数据处理者的实现可预置在设备中，开发者可根据数据处理者的约束设置属性。注意：Processor的配置信息需要由数据处理者提供， 目前设备内暂未预置可供交互的数据处理者，因此当前事件上云功能不可用。 |
+| [void OH_HiAppEvent_DestroyProcessor(HiAppEvent_Processor \*processor)](#oh_hiappevent_destroyprocessor) | - | 销毁已创建的数据处理者。注意：已创建的处理者不再使用后，需要将其销毁，释放内存，防止内存泄漏，销毁后需将对应指针置空。 |
 | [int OH_HiAppEvent_RemoveProcessor(int64_t processorId)](#oh_hiappevent_removeprocessor) | - | 移除数据处理者的接口，处理者停止上报事件。注意：该接口仅仅使处理者停止上报事件，并未销毁该处理者，该处理者依然常驻内存，直至调用[OH_HiAppEvent_DestroyProcessor](capi-hiappevent-h.md#oh_hiappevent_destroyprocessor)接口， 内存才会释放。 |
-| [HiAppEvent_Config *OH_HiAppEvent_CreateConfig(void)](#oh_hiappevent_createconfig) | - | 创建一个指向设置系统事件自定义规格的配置对象的指针。注意：创建的指向设置系统事件自定义规格的配置对象的指针不再使用后，必须通过[OH_HiAppEvent_DestroyConfig](capi-hiappevent-h.md#oh_hiappevent_destroyconfig)接口进行销毁。 |
-| [void OH_HiAppEvent_DestroyConfig(HiAppEvent_Config *config)](#oh_hiappevent_destroyconfig) | - | 销毁已创建的配置对象。注意：已创建的配置对象不再使用后，需要将其销毁，释放内存，防止内存泄漏，销毁后需要将对应指针置空。 |
-| [int OH_HiAppEvent_SetConfigItem(HiAppEvent_Config *config, const char *itemName, const char *itemValue)](#oh_hiappevent_setconfigitem) | - | 设置配置对象中的配置项。 |
-| [int OH_HiAppEvent_SetEventConfig(const char *name, HiAppEvent_Config *config)](#oh_hiappevent_seteventconfig) | - | 事件相关的配置参数设置方法。<br> 不同的事件有不同的配置项，目前仅支持以下事件： **MAIN_THREAD_JANK**。 **MAIN_THREAD_JANK_V2**。 **EVENT_APP_CRASH**，从API version 24开始支持该事件。 |
-| [typedef void (\*OH_HiAppEvent_ExternalLogCapacityReachedCallback)(OH_HiAppEvent_ExternalLog *externalLogArr, uint32_t arrLen)](#oh_hiappevent_externallogcapacityreachedcallback) | OH_HiAppEvent_ExternalLogCapacityReachedCallback | OH_HiAppEvent_RegExternalLogCapacityReachedCallback函数的参数 当外部日志目录容量达到时，作为回调函数。 |
+| [HiAppEvent_Config \*OH_HiAppEvent_CreateConfig(void)](#oh_hiappevent_createconfig) | - | 创建一个指向设置系统事件自定义规格的配置对象的指针。注意：创建的指向设置系统事件自定义规格的配置对象的指针不再使用后，必须通过[OH_HiAppEvent_DestroyConfig](capi-hiappevent-h.md#oh_hiappevent_destroyconfig)接口进行销毁。 |
+| [void OH_HiAppEvent_DestroyConfig(HiAppEvent_Config \*config)](#oh_hiappevent_destroyconfig) | - | 销毁已创建的配置对象。注意：已创建的配置对象不再使用后，需要将其销毁，释放内存，防止内存泄漏，销毁后需要将对应指针置空。 |
+| [int OH_HiAppEvent_SetConfigItem(HiAppEvent_Config \*config, const char \*itemName, const char \*itemValue)](#oh_hiappevent_setconfigitem) | - | 设置配置对象中的配置项。 |
+| [int OH_HiAppEvent_SetEventConfig(const char \*name, HiAppEvent_Config \*config)](#oh_hiappevent_seteventconfig) | - | 事件相关的配置参数设置方法。<br> 不同的事件有不同的配置项，目前仅支持以下事件： **MAIN_THREAD_JANK**。 **MAIN_THREAD_JANK_V2**。 **EVENT_APP_CRASH**，从API version 24开始支持该事件。 |
+| [typedef void (\*OH_HiAppEvent_ExternalLogCapacityReachedCallback)(OH_HiAppEvent_ExternalLog \*externalLogArr, uint32_t arrLen)](#oh_hiappevent_externallogcapacityreachedcallback) | OH_HiAppEvent_ExternalLogCapacityReachedCallback | OH_HiAppEvent_RegExternalLogCapacityReachedCallback函数的参数 当外部日志目录容量达到时，作为回调函数。 |
 | [int OH_HiAppEvent_RegExternalLogCapacityReachedCallback(OH_HiAppEvent_ExternalLogCapacityReachedCallback callback)](#oh_hiappevent_regexternallogcapacityreachedcallback) | - | 设置外部日志目录容量达到时的回调。 |
-| [int OH_HiAppEvent_ReportFrameworkMemAnomaly(enum OH_HiAppEvent_FrameworkType frameworkType, const char *frameworkVersion, const char *description)](#oh_hiappevent_reportframeworkmemanomaly) | - | 报告应用框架内存占用异常的信息。 <br>该接口的调用频率限制为：1分钟最多能成功调用1次，超过频率限制会返回错误码HIAPPEVENT_REPORT_FREQUENCY_EXCEEDED。 <br>当应用检测到应用框架内存占用异常，并且调用该接口返回操作成功时： <br>1. 若开发者已经订阅了事件领域domain为“HIVIEWDFX”，且事件名称names为“FW_MEM_ANOMALY”的应用事件，则应用中将会收到应用框架内存占用异常信息的回调。 <br>2. 若开发者未订阅该应用事件，则应用中将不会收到应用框架内存占用异常信息的回调。 |
+| [int OH_HiAppEvent_ReportFrameworkMemAnomaly(enum OH_HiAppEvent_FrameworkType frameworkType, const char \*frameworkVersion, const char \*description)](#oh_hiappevent_reportframeworkmemanomaly) | - | 报告应用框架内存占用异常的信息。 <br>该接口的调用频率限制为：1分钟最多能成功调用1次，超过频率限制会返回错误码HIAPPEVENT_REPORT_FREQUENCY_EXCEEDED。 <br>当应用检测到应用框架内存占用异常，并且调用该接口返回操作成功时： <br>1. 若开发者已经订阅了事件领域domain为“HIVIEWDFX”，且事件名称names为“FW_MEM_ANOMALY”的应用事件，则应用中将会收到应用框架内存占用异常信息的回调。 <br>2. 若开发者未订阅该应用事件，则应用中将不会收到应用框架内存占用异常信息的回调。 |
 
 ## 枚举类型说明
 
@@ -217,8 +217,8 @@ typedef void (*OH_HiAppEvent_OnReceive)(const char *domain, const struct HiAppEv
 
 | 参数项 | 描述 |
 | -- | -- |
-| const char *domain | [in] 接收到的应用事件的领域。 |
-| [const struct HiAppEvent_AppEventGroup](capi-hiappevent-hiappevent-appeventgroup.md) *appEventGroups | [in] 按照不同事件名称分组的事件组数组。 |
+| const char \*domain | [in] 接收到的应用事件的领域。 |
+| [const struct HiAppEvent_AppEventGroup](capi-hiappevent-hiappevent-appeventgroup.md) \*appEventGroups | [in] 按照不同事件名称分组的事件组数组。 |
 | uint32_t groupLen | [in] 事件组数组的长度。 |
 
 ### OH_HiAppEvent_OnTrigger()
@@ -264,7 +264,7 @@ typedef void (*OH_HiAppEvent_OnTake)(const char *const *events, uint32_t eventLe
 
 | 参数项 | 描述 |
 | -- | -- |
-| const char *const *events | [in] JSON字符串格式的事件数组。 |
+| const char \*const \*events | [in] JSON字符串格式的事件数组。 |
 | uint32_t eventLen | [in] 事件数组大小。 |
 
 ### OH_HiAppEvent_CreateParamList()
@@ -332,7 +332,7 @@ ParamList OH_HiAppEvent_AddBoolParam(ParamList list, const char *name, bool bool
 | 参数项 | 描述 |
 | -- | -- |
 | ParamList list | [in] 需要添加参数的参数列表指针。 |
-| const char *name | [in] 需要添加的参数名称。 |
+| const char \*name | [in] 需要添加的参数名称。 |
 | bool boolean | [in] 需要添加的布尔参数值。 |
 
 **返回值：**
@@ -362,8 +362,8 @@ ParamList OH_HiAppEvent_AddBoolArrayParam(ParamList list, const char *name, cons
 | 参数项 | 描述 |
 | -- | -- |
 | ParamList list | [in] 需要添加参数的参数列表指针。 |
-| const char *name | [in] 需要添加的参数名称。 |
-| const bool *booleans | [in] 需要添加的布尔数组参数值。 |
+| const char \*name | [in] 需要添加的参数名称。 |
+| const bool \*booleans | [in] 需要添加的布尔数组参数值。 |
 | int arrSize | [in] 需要添加的参数数组大小。 |
 
 **返回值：**
@@ -393,7 +393,7 @@ ParamList OH_HiAppEvent_AddInt8Param(ParamList list, const char *name, int8_t nu
 | 参数项 | 描述 |
 | -- | -- |
 | ParamList list | [in] 需要添加参数的参数列表指针。 |
-| const char *name | [in] 需要添加的参数名称。 |
+| const char \*name | [in] 需要添加的参数名称。 |
 | int8_t num | [in] 需要添加的int8_t参数值。 |
 
 **返回值：**
@@ -423,8 +423,8 @@ ParamList OH_HiAppEvent_AddInt8ArrayParam(ParamList list, const char *name, cons
 | 参数项 | 描述 |
 | -- | -- |
 | ParamList list | [in] 需要添加参数的参数列表指针。 |
-| const char *name | [in] 需要添加的参数名称。 |
-| const int8_t *nums | [in] 需要添加的int8_t数组参数值。 |
+| const char \*name | [in] 需要添加的参数名称。 |
+| const int8_t \*nums | [in] 需要添加的int8_t数组参数值。 |
 | int arrSize | [in] 需要添加的参数数组大小。 |
 
 **返回值：**
@@ -454,7 +454,7 @@ ParamList OH_HiAppEvent_AddInt16Param(ParamList list, const char *name, int16_t 
 | 参数项 | 描述 |
 | -- | -- |
 | ParamList list | [in] 需要添加参数的参数列表指针。 |
-| const char *name | [in] 需要添加的参数名称。 |
+| const char \*name | [in] 需要添加的参数名称。 |
 | int16_t num | [in] 需要添加的int16_t参数值。 |
 
 **返回值：**
@@ -484,8 +484,8 @@ ParamList OH_HiAppEvent_AddInt16ArrayParam(ParamList list, const char *name, con
 | 参数项 | 描述 |
 | -- | -- |
 | ParamList list | [in] 需要添加参数的参数列表指针。 |
-| const char *name | [in] 需要添加的参数名称。 |
-| const int16_t *nums | [in] 需要添加的int16_t数组参数值。 |
+| const char \*name | [in] 需要添加的参数名称。 |
+| const int16_t \*nums | [in] 需要添加的int16_t数组参数值。 |
 | int arrSize | [in] 需要添加的参数数组大小。 |
 
 **返回值：**
@@ -515,7 +515,7 @@ ParamList OH_HiAppEvent_AddInt32Param(ParamList list, const char *name, int32_t 
 | 参数项 | 描述 |
 | -- | -- |
 | ParamList list | [in] 需要添加参数的参数列表指针。 |
-| const char *name | [in] 需要添加的参数名称。 |
+| const char \*name | [in] 需要添加的参数名称。 |
 | int32_t num | [in] 需要添加的int32_t参数值。 |
 
 **返回值：**
@@ -545,8 +545,8 @@ ParamList OH_HiAppEvent_AddInt32ArrayParam(ParamList list, const char *name, con
 | 参数项 | 描述 |
 | -- | -- |
 | ParamList list | [in] 需要添加参数的参数列表指针。 |
-| const char *name | [in] 需要添加的参数名称。 |
-| const int32_t *nums | [in] 需要添加的int32_t数组参数值。 |
+| const char \*name | [in] 需要添加的参数名称。 |
+| const int32_t \*nums | [in] 需要添加的int32_t数组参数值。 |
 | int arrSize | [in] 需要添加的参数数组大小。 |
 
 **返回值：**
@@ -576,7 +576,7 @@ ParamList OH_HiAppEvent_AddInt64Param(ParamList list, const char *name, int64_t 
 | 参数项 | 描述 |
 | -- | -- |
 | ParamList list | [in] 需要添加参数的参数列表指针。 |
-| const char *name | [in] 需要添加的参数名称。 |
+| const char \*name | [in] 需要添加的参数名称。 |
 | int64_t num | [in] 需要添加的int64_t参数值。 |
 
 **返回值：**
@@ -606,8 +606,8 @@ ParamList OH_HiAppEvent_AddInt64ArrayParam(ParamList list, const char *name, con
 | 参数项 | 描述 |
 | -- | -- |
 | ParamList list | [in] 需要添加参数的参数列表指针。 |
-| const char *name | [in] 需要添加的参数名称。 |
-| const int64_t *nums | [in] 需要添加的int64_t数组参数值。 |
+| const char \*name | [in] 需要添加的参数名称。 |
+| const int64_t \*nums | [in] 需要添加的int64_t数组参数值。 |
 | int arrSize | [in] 需要添加的参数数组大小。 |
 
 **返回值：**
@@ -637,7 +637,7 @@ ParamList OH_HiAppEvent_AddFloatParam(ParamList list, const char *name, float nu
 | 参数项 | 描述 |
 | -- | -- |
 | ParamList list | [in] 需要添加参数的参数列表指针。 |
-| const char *name | [in] 需要添加的参数名称。 |
+| const char \*name | [in] 需要添加的参数名称。 |
 | float num | [in] 需要添加的float参数值。 |
 
 **返回值：**
@@ -667,8 +667,8 @@ ParamList OH_HiAppEvent_AddFloatArrayParam(ParamList list, const char *name, con
 | 参数项 | 描述 |
 | -- | -- |
 | ParamList list | [in] 需要添加参数的参数列表指针。 |
-| const char *name | [in] 需要添加的参数名称。 |
-| const float *nums | [in] 需要添加的float数组参数值。 |
+| const char \*name | [in] 需要添加的参数名称。 |
+| const float \*nums | [in] 需要添加的float数组参数值。 |
 | int arrSize | [in] 需要添加的参数数组大小。 |
 
 **返回值：**
@@ -698,7 +698,7 @@ ParamList OH_HiAppEvent_AddDoubleParam(ParamList list, const char *name, double 
 | 参数项 | 描述 |
 | -- | -- |
 | ParamList list | [in] 需要添加参数的参数列表指针。 |
-| const char *name | [in] 需要添加的参数名称。 |
+| const char \*name | [in] 需要添加的参数名称。 |
 | double num | [in] 需要添加的double参数值。 |
 
 **返回值：**
@@ -728,8 +728,8 @@ ParamList OH_HiAppEvent_AddDoubleArrayParam(ParamList list, const char *name, co
 | 参数项 | 描述 |
 | -- | -- |
 | ParamList list | [in] 需要添加参数的参数列表指针。 |
-| const char *name | [in] 需要添加的参数名称。 |
-| const double *nums | [in] 需要添加的double数组参数值。 |
+| const char \*name | [in] 需要添加的参数名称。 |
+| const double \*nums | [in] 需要添加的double数组参数值。 |
 | int arrSize | [in] 需要添加的参数数组大小。 |
 
 **返回值：**
@@ -759,8 +759,8 @@ ParamList OH_HiAppEvent_AddStringParam(ParamList list, const char *name, const c
 | 参数项 | 描述 |
 | -- | -- |
 | ParamList list | [in] 需要添加参数的参数列表指针。 |
-| const char *name | [in] 需要添加的参数名称。 |
-| const char *str | [in] 需要添加的字符串参数值。 |
+| const char \*name | [in] 需要添加的参数名称。 |
+| const char \*str | [in] 需要添加的字符串参数值。 |
 
 **返回值：**
 
@@ -789,8 +789,8 @@ ParamList OH_HiAppEvent_AddStringArrayParam(ParamList list, const char *name, co
 | 参数项 | 描述 |
 | -- | -- |
 | ParamList list | [in] 需要添加参数的参数列表指针。 |
-| const char *name | [in] 需要添加的参数名称。 |
-| const char *const *strs | [in] 需要添加的字符串数组参数值。 |
+| const char \*name | [in] 需要添加的参数名称。 |
+| const char \*const \*strs | [in] 需要添加的字符串数组参数值。 |
 | int arrSize | [in] 需要添加的参数数组大小。 |
 
 **返回值：**
@@ -819,8 +819,8 @@ int OH_HiAppEvent_Write(const char *domain, const char *name, enum EventType typ
 
 | 参数项 | 描述 |
 | -- | -- |
-| const char *domain | [in] 事件领域。开发者可以根据需要自定义事件领域。 事件领域名称支持数字、字母、下划线字符，需要以字母开头且不能以下划线结尾，长度非空且不超过32个字符。 |
-| const char *name | [in] 事件名称。开发者可以根据需要自定义事件名称。 首字符必须为字母字符或$字符，中间字符必须为数字字符、字母字符或下划线字符，结尾字符必须为数字字符或字母字符，长度非空且不超过48个字符。 |
+| const char \*domain | [in] 事件领域。开发者可以根据需要自定义事件领域。 事件领域名称支持数字、字母、下划线字符，需要以字母开头且不能以下划线结尾，长度非空且不超过32个字符。 |
+| const char \*name | [in] 事件名称。开发者可以根据需要自定义事件名称。 首字符必须为字母字符或$字符，中间字符必须为数字字符、字母字符或下划线字符，结尾字符必须为数字字符或字母字符，长度非空且不超过48个字符。 |
 | enum [EventType](capi-hiappevent-h.md#eventtype) type | [in] 事件类型，在[EventType](capi-hiappevent-h.md#eventtype)中定义。 |
 | const ParamList list | [in] 事件参数列表，每个参数由参数名和参数值组成，其规格定义如下： <br>1、参数名为字符串类型。 首字符必须为字母字符或$字符，中间字符必须为数字字符、字母字符或下划线字符，结尾字符必须为数字字符或字母字符，长度非空且不超过32个字符。 <br>2、参数值支持字符串、数值、布尔、数组类型。字符串类型参数长度需在8 * 1024个字符以内，超出会做丢弃处理； 数组类型参数中的元素类型只能为字符串、数值、布尔中的一种，且元素个数需在100以内，超出会做丢弃处理。 <br>3、参数个数需在32个以内，超出的参数会做丢弃处理。 |
 
@@ -850,8 +850,8 @@ bool OH_HiAppEvent_Configure(const char *name, const char *value)
 
 | 参数项 | 描述 |
 | -- | -- |
-| const char *name | [in] 配置项名称。名称可填[DISABLE](capi-hiappevent-cfg-h.md#宏定义)和[MAX_STORAGE](capi-hiappevent-cfg-h.md#宏定义)。 |
-| const char *value | [in] 配置项值。如果配置项名称是[DISABLE](capi-hiappevent-cfg-h.md#宏定义)，值可以填“true”或者“false”； 如果配置项名称是[MAX_STORAGE](capi-hiappevent-cfg-h.md#宏定义)，配额值字符串只由数字字符和大小单位字符（单位字符支持[b\|k\|kb\|m\|mb\|g\|gb\|t\|tb]，不区分大小写）构成。 配额值字符串必须以数字开头，后面可以选择不传单位字符（默认使用byte作为单位），或者以单位字符结尾。 |
+| const char \*name | [in] 配置项名称。名称可填[DISABLE](capi-hiappevent-cfg-h.md#宏定义)和[MAX_STORAGE](capi-hiappevent-cfg-h.md#宏定义)。 |
+| const char \*value | [in] 配置项值。如果配置项名称是[DISABLE](capi-hiappevent-cfg-h.md#宏定义)，值可以填“true”或者“false”； 如果配置项名称是[MAX_STORAGE](capi-hiappevent-cfg-h.md#宏定义)，配额值字符串只由数字字符和大小单位字符（单位字符支持[b\|k\|kb\|m\|mb\|g\|gb\|t\|tb]，不区分大小写）构成。 配额值字符串必须以数字开头，后面可以选择不传单位字符（默认使用byte作为单位），或者以单位字符结尾。 |
 
 **返回值：**
 
@@ -879,13 +879,13 @@ HiAppEvent_Watcher *OH_HiAppEvent_CreateWatcher(const char *name)
 
 | 参数项 | 描述 |
 | -- | -- |
-| const char *name | [in] 事件观察者名称。 |
+| const char \*name | [in] 事件观察者名称。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| [HiAppEvent_Watcher *](capi-hiappevent-hiappevent-watcher.md) | 接口调用成功时返回指向的新建事件观察者的指针，当name为空指针时返回NULL。 |
+| [HiAppEvent_Watcher \*](capi-hiappevent-hiappevent-watcher.md) | 接口调用成功时返回指向的新建事件观察者的指针，当name为空指针时返回NULL。 |
 
 ### OH_HiAppEvent_DestroyWatcher()
 
@@ -907,7 +907,7 @@ void OH_HiAppEvent_DestroyWatcher(HiAppEvent_Watcher *watcher)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [HiAppEvent_Watcher](capi-hiappevent-hiappevent-watcher.md) *watcher | [in] 指向事件观察者的指针（即[OH_HiAppEvent_CreateWatcher](capi-hiappevent-h.md#oh_hiappevent_createwatcher)接口返回的指针}）。 |
+| [HiAppEvent_Watcher](capi-hiappevent-hiappevent-watcher.md) \*watcher | [in] 指向事件观察者的指针（即[OH_HiAppEvent_CreateWatcher](capi-hiappevent-h.md#oh_hiappevent_createwatcher)接口返回的指针}）。 |
 
 ### OH_HiAppEvent_SetTriggerCondition()
 
@@ -929,7 +929,7 @@ int OH_HiAppEvent_SetTriggerCondition(HiAppEvent_Watcher *watcher, int row, int 
 
 | 参数项 | 描述 |
 | -- | -- |
-| [HiAppEvent_Watcher](capi-hiappevent-hiappevent-watcher.md) *watcher | [in] 指向事件观察者的指针（即[OH_HiAppEvent_CreateWatcher](capi-hiappevent-h.md#oh_hiappevent_createwatcher)接口返回的指针）。 |
+| [HiAppEvent_Watcher](capi-hiappevent-hiappevent-watcher.md) \*watcher | [in] 指向事件观察者的指针（即[OH_HiAppEvent_CreateWatcher](capi-hiappevent-h.md#oh_hiappevent_createwatcher)接口返回的指针）。 |
 | int row | [in] 当输入值大于0，且新接收事件的数量大于等于该值时，将调用设置的onTrigger回调函数； 当输入值小于等于0时，不再以接收数量多少为维度来触发onTrigger回调。 |
 | int size | [in] 单位为byte，当输入值大于0，且新接收事件的大小（单个事件大小计算方式为，将事件转换为JSON字符串后，字符串的长度）大于等于该值时，将调用设置的onTrigger回调函数； 当输入值小于等于0时，不再以新接收事件大小为维度触发onTrigger回调。 |
 | int timeOut | [in] 单位为秒，实际生效值为timeOut * 30秒。timeOut>0时，每timeOut * 30秒检查新事件，有则触发onTrigger，触发后重新计时； timeOut≤0时不启用超时触发。 |
@@ -960,10 +960,10 @@ int OH_HiAppEvent_SetAppEventFilter(HiAppEvent_Watcher *watcher, const char *dom
 
 | 参数项 | 描述 |
 | -- | -- |
-| [HiAppEvent_Watcher](capi-hiappevent-hiappevent-watcher.md) *watcher | [in] 指向事件观察者的指针（即[OH_HiAppEvent_CreateWatcher](capi-hiappevent-h.md#oh_hiappevent_createwatcher)接口返回的指针）。 |
-| const char *domain | [in] 需要监听事件的领域。 |
+| [HiAppEvent_Watcher](capi-hiappevent-hiappevent-watcher.md) \*watcher | [in] 指向事件观察者的指针（即[OH_HiAppEvent_CreateWatcher](capi-hiappevent-h.md#oh_hiappevent_createwatcher)接口返回的指针）。 |
+| const char \*domain | [in] 需要监听事件的领域。 |
 | uint8_t eventTypes | [in] 需要监听事件的事件类型。使用按位与方式进行匹配，可支持监听多种类型的事件。 <br>第一位为1（数值为1）表示支持监听故障类型的事件； <br>第二位为1（数值为2）表示支持监听统计类型的事件； <br>第三位为1（数值为4）表示支持监听安全类型的事件； <br>第四位为1（数值为8）表示支持监听行为类型的事件。 <br>都为1（数值为15）或者都为0（数值为0）表示支持所有类型事件。 |
-| const char *const *names | [in] 需要监听的事件名称数组。 |
+| const char \*const \*names | [in] 需要监听的事件名称数组。 |
 | int namesLen | [in] 监听的事件名称的数组长度。 |
 
 **返回值：**
@@ -992,7 +992,7 @@ int OH_HiAppEvent_SetWatcherOnTrigger(HiAppEvent_Watcher *watcher, OH_HiAppEvent
 
 | 参数项 | 描述 |
 | -- | -- |
-| [HiAppEvent_Watcher](capi-hiappevent-hiappevent-watcher.md) *watcher | [in] 指向事件观察者的指针（即[OH_HiAppEvent_CreateWatcher](capi-hiappevent-h.md#oh_hiappevent_createwatcher)接口返回的指针）。 |
+| [HiAppEvent_Watcher](capi-hiappevent-hiappevent-watcher.md) \*watcher | [in] 指向事件观察者的指针（即[OH_HiAppEvent_CreateWatcher](capi-hiappevent-h.md#oh_hiappevent_createwatcher)接口返回的指针）。 |
 | [OH_HiAppEvent_OnTrigger](capi-hiappevent-h.md#oh_hiappevent_ontrigger) onTrigger | [in] 需要设置的回调。 |
 
 **返回值：**
@@ -1021,7 +1021,7 @@ int OH_HiAppEvent_SetWatcherOnReceive(HiAppEvent_Watcher *watcher, OH_HiAppEvent
 
 | 参数项 | 描述 |
 | -- | -- |
-| [HiAppEvent_Watcher](capi-hiappevent-hiappevent-watcher.md) *watcher | [in] 指向事件观察者的指针（即[OH_HiAppEvent_CreateWatcher](capi-hiappevent-h.md#oh_hiappevent_createwatcher)接口返回的指针）。 |
+| [HiAppEvent_Watcher](capi-hiappevent-hiappevent-watcher.md) \*watcher | [in] 指向事件观察者的指针（即[OH_HiAppEvent_CreateWatcher](capi-hiappevent-h.md#oh_hiappevent_createwatcher)接口返回的指针）。 |
 | [OH_HiAppEvent_OnReceive](capi-hiappevent-h.md#oh_hiappevent_onreceive) onReceive | [in] 回调函数的函数指针。 |
 
 **返回值：**
@@ -1050,7 +1050,7 @@ int OH_HiAppEvent_TakeWatcherData(HiAppEvent_Watcher *watcher, uint32_t eventNum
 
 | 参数项 | 描述 |
 | -- | -- |
-| [HiAppEvent_Watcher](capi-hiappevent-hiappevent-watcher.md) *watcher | [in] 指向事件观察者的指针（即[OH_HiAppEvent_CreateWatcher](capi-hiappevent-h.md#oh_hiappevent_createwatcher)接口返回的指针）。 |
+| [HiAppEvent_Watcher](capi-hiappevent-hiappevent-watcher.md) \*watcher | [in] 指向事件观察者的指针（即[OH_HiAppEvent_CreateWatcher](capi-hiappevent-h.md#oh_hiappevent_createwatcher)接口返回的指针）。 |
 | uint32_t eventNum | [in] 当输入值小于等于0时，取全部已保存事件；当输入值大于0时，按照事件发生时间倒序排列，取指定数量的已保存事件。 |
 | [OH_HiAppEvent_OnTake](capi-hiappevent-h.md#oh_hiappevent_ontake) onTake | [in] 回调函数指针，事件通过调用该函数返回事件信息。 |
 
@@ -1069,6 +1069,7 @@ int OH_HiAppEvent_AddWatcher(HiAppEvent_Watcher *watcher)
 **描述：**
 
 添加事件观察者的接口，事件观察者开始监听系统消息。<br>
+
 > **注意：**
 > [OH_HiAppEvent_AddWatcher](capi-hiappevent-h.md#oh_hiappevent_addwatcher)接口涉及I/O操作。在对性能敏感的业务场景中，开发者应根据实际需要确定该接口是在主线程还是在子线程中调用。
 > 订阅接口[OH_HiAppEvent_AddWatcher](capi-hiappevent-h.md#oh_hiappevent_addwatcher)传入的名称name是唯一的，相同的name，后一次调用会覆盖前一次的订阅。
@@ -1083,7 +1084,7 @@ int OH_HiAppEvent_AddWatcher(HiAppEvent_Watcher *watcher)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [HiAppEvent_Watcher](capi-hiappevent-hiappevent-watcher.md) *watcher | [in] 指向事件观察者的指针（即[OH_HiAppEvent_CreateWatcher](capi-hiappevent-h.md#oh_hiappevent_createwatcher)接口返回的指针）。 |
+| [HiAppEvent_Watcher](capi-hiappevent-hiappevent-watcher.md) \*watcher | [in] 指向事件观察者的指针（即[OH_HiAppEvent_CreateWatcher](capi-hiappevent-h.md#oh_hiappevent_createwatcher)接口返回的指针）。 |
 
 **返回值：**
 
@@ -1111,7 +1112,7 @@ int OH_HiAppEvent_RemoveWatcher(HiAppEvent_Watcher *watcher)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [HiAppEvent_Watcher](capi-hiappevent-hiappevent-watcher.md) *watcher | [in] 指向事件观察者的指针（即[OH_HiAppEvent_CreateWatcher](capi-hiappevent-h.md#oh_hiappevent_createwatcher)接口返回的指针）。 |
+| [HiAppEvent_Watcher](capi-hiappevent-hiappevent-watcher.md) \*watcher | [in] 指向事件观察者的指针（即[OH_HiAppEvent_CreateWatcher](capi-hiappevent-h.md#oh_hiappevent_createwatcher)接口返回的指针）。 |
 
 **返回值：**
 
@@ -1155,13 +1156,13 @@ HiAppEvent_Processor *OH_HiAppEvent_CreateProcessor(const char *name)
 
 | 参数项 | 描述 |
 | -- | -- |
-| const char *name | [in] 处理者名称。只能包含大小写字母、数字、下划线和$，不能以数字开头，长度非空且不超过256个字符。 |
+| const char \*name | [in] 处理者名称。只能包含大小写字母、数字、下划线和$，不能以数字开头，长度非空且不超过256个字符。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| [HiAppEvent_Processor *](capi-hiappevent-hiappevent-processor.md) | 接口调用成功时返回指向的新建处理者的指针，name参数异常时返回NULL。 |
+| [HiAppEvent_Processor \*](capi-hiappevent-hiappevent-processor.md) | 接口调用成功时返回指向的新建处理者的指针，name参数异常时返回NULL。 |
 
 ### OH_HiAppEvent_SetReportRoute()
 
@@ -1183,9 +1184,9 @@ int OH_HiAppEvent_SetReportRoute(HiAppEvent_Processor *processor, const char *ap
 
 | 参数项 | 描述 |
 | -- | -- |
-| [HiAppEvent_Processor](capi-hiappevent-hiappevent-processor.md) *processor | [in] 指向处理者的指针（即[OH_HiAppEvent_CreateProcessor](capi-hiappevent-h.md#oh_hiappevent_createprocessor)接口返回的指针）。 |
-| const char *appId | [in] 处理者的应用ID。 |
-| const char *routeInfo | [in] 服务器位置信息，默认为空字符串。传入字符串长度不能超8KB，超过时会被置为默认值。 |
+| [HiAppEvent_Processor](capi-hiappevent-hiappevent-processor.md) \*processor | [in] 指向处理者的指针（即[OH_HiAppEvent_CreateProcessor](capi-hiappevent-h.md#oh_hiappevent_createprocessor)接口返回的指针）。 |
+| const char \*appId | [in] 处理者的应用ID。 |
+| const char \*routeInfo | [in] 服务器位置信息，默认为空字符串。传入字符串长度不能超8KB，超过时会被置为默认值。 |
 
 **返回值：**
 
@@ -1213,7 +1214,7 @@ int OH_HiAppEvent_SetReportPolicy(HiAppEvent_Processor *processor, int periodRep
 
 | 参数项 | 描述 |
 | -- | -- |
-| [HiAppEvent_Processor](capi-hiappevent-hiappevent-processor.md) *processor | [in] 指向处理者的指针（即[OH_HiAppEvent_CreateProcessor](capi-hiappevent-h.md#oh_hiappevent_createprocessor)接口返回的指针）。 |
+| [HiAppEvent_Processor](capi-hiappevent-hiappevent-processor.md) \*processor | [in] 指向处理者的指针（即[OH_HiAppEvent_CreateProcessor](capi-hiappevent-h.md#oh_hiappevent_createprocessor)接口返回的指针）。 |
 | int periodReport | [in] 事件定时上报周期，单位为秒。传入数值需大于等于0。 |
 | int batchReport | [in] 事件上报阈值，当事件条数达到阈值时上报事件。传入数值范围[0,1000]。 |
 | bool onStartReport | [in] 数据处理者在启动时是否上报事件。配置值为true表示上报事件，false表示不上报事件。 |
@@ -1245,9 +1246,9 @@ int OH_HiAppEvent_SetReportEvent(HiAppEvent_Processor *processor, const char *do
 
 | 参数项 | 描述 |
 | -- | -- |
-| [HiAppEvent_Processor](capi-hiappevent-hiappevent-processor.md) *processor | [in] 指向处理者的指针（即[OH_HiAppEvent_CreateProcessor](capi-hiappevent-h.md#oh_hiappevent_createprocessor)接口返回的指针）。 |
-| const char *domain | [in] 上报事件的领域。事件领域名称支持数字、字母、下划线字符，需要以字母开头且不能以下划线结尾，长度非空且不超过32个字符。 |
-| const char *name | [in] 上报事件的名称。首字符必须为字母字符或$字符，中间字符必须为数字字符、字母字符或下划线字符，结尾字符必须为数字字符或字母字符，长度非空且不超过48个字符。 |
+| [HiAppEvent_Processor](capi-hiappevent-hiappevent-processor.md) \*processor | [in] 指向处理者的指针（即[OH_HiAppEvent_CreateProcessor](capi-hiappevent-h.md#oh_hiappevent_createprocessor)接口返回的指针）。 |
+| const char \*domain | [in] 上报事件的领域。事件领域名称支持数字、字母、下划线字符，需要以字母开头且不能以下划线结尾，长度非空且不超过32个字符。 |
+| const char \*name | [in] 上报事件的名称。首字符必须为字母字符或$字符，中间字符必须为数字字符、字母字符或下划线字符，结尾字符必须为数字字符或字母字符，长度非空且不超过48个字符。 |
 | bool isRealTime | [in] 是否实时上报。配置为true表示实时上报，false表示不实时上报。 |
 
 **返回值：**
@@ -1276,9 +1277,9 @@ int OH_HiAppEvent_SetCustomConfig(HiAppEvent_Processor *processor, const char *k
 
 | 参数项 | 描述 |
 | -- | -- |
-| [HiAppEvent_Processor](capi-hiappevent-hiappevent-processor.md) *processor | [in] 指向处理者的指针（即[OH_HiAppEvent_CreateProcessor](capi-hiappevent-h.md#oh_hiappevent_createprocessor)接口返回的指针）。 |
-| const char *key | [in] 参数名，长度不超过32个字符。 |
-| const char *value | [in] 参数值，长度不超过1024个字符。 |
+| [HiAppEvent_Processor](capi-hiappevent-hiappevent-processor.md) \*processor | [in] 指向处理者的指针（即[OH_HiAppEvent_CreateProcessor](capi-hiappevent-h.md#oh_hiappevent_createprocessor)接口返回的指针）。 |
+| const char \*key | [in] 参数名，长度不超过32个字符。 |
+| const char \*value | [in] 参数值，长度不超过1024个字符。 |
 
 **返回值：**
 
@@ -1306,7 +1307,7 @@ int OH_HiAppEvent_SetConfigId(HiAppEvent_Processor *processor, int configId)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [HiAppEvent_Processor](capi-hiappevent-hiappevent-processor.md) *processor | [in] 指向处理者的指针（即[OH_HiAppEvent_CreateProcessor](capi-hiappevent-h.md#oh_hiappevent_createprocessor)接口返回的指针）。 |
+| [HiAppEvent_Processor](capi-hiappevent-hiappevent-processor.md) \*processor | [in] 指向处理者的指针（即[OH_HiAppEvent_CreateProcessor](capi-hiappevent-h.md#oh_hiappevent_createprocessor)接口返回的指针）。 |
 | int configId | [in] 数据处理者配置id，自然数。 |
 
 **返回值：**
@@ -1335,8 +1336,8 @@ int OH_HiAppEvent_SetConfigName(HiAppEvent_Processor *processor, const char *con
 
 | 参数项 | 描述 |
 | -- | -- |
-| [HiAppEvent_Processor](capi-hiappevent-hiappevent-processor.md) *processor | [in] 指向处理者的指针（即[OH_HiAppEvent_CreateProcessor](capi-hiappevent-h.md#oh_hiappevent_createprocessor)接口返回的指针）。 |
-| const char *configName | [in] <!--RP1-->数据处理者的配置名称。只能包含大小写字母、数字、下划线和$，不能以数字开头，长度非空且不超过256个字符。 <!--RP1End--> |
+| [HiAppEvent_Processor](capi-hiappevent-hiappevent-processor.md) \*processor | [in] 指向处理者的指针（即[OH_HiAppEvent_CreateProcessor](capi-hiappevent-h.md#oh_hiappevent_createprocessor)接口返回的指针）。 |
+| const char \*configName | [in] <!--RP1-->数据处理者的配置名称。只能包含大小写字母、数字、下划线和$，不能以数字开头，长度非空且不超过256个字符。 <!--RP1End--> |
 
 **返回值：**
 
@@ -1364,8 +1365,8 @@ int OH_HiAppEvent_SetReportUserId(HiAppEvent_Processor *processor, const char *c
 
 | 参数项 | 描述 |
 | -- | -- |
-| [HiAppEvent_Processor](capi-hiappevent-hiappevent-processor.md) *processor | [in] 指向处理者的指针（即[OH_HiAppEvent_CreateProcessor](capi-hiappevent-h.md#oh_hiappevent_createprocessor)接口返回的指针）。 |
-| const char *const *userIdNames | [in] 处理者可以上报的用户ID的name数组。 |
+| [HiAppEvent_Processor](capi-hiappevent-hiappevent-processor.md) \*processor | [in] 指向处理者的指针（即[OH_HiAppEvent_CreateProcessor](capi-hiappevent-h.md#oh_hiappevent_createprocessor)接口返回的指针）。 |
+| const char \*const \*userIdNames | [in] 处理者可以上报的用户ID的name数组。 |
 | int size | [in] 用户ID的name数组长度。 |
 
 **返回值：**
@@ -1394,8 +1395,8 @@ int OH_HiAppEvent_SetReportUserProperty(HiAppEvent_Processor *processor, const c
 
 | 参数项 | 描述 |
 | -- | -- |
-| [HiAppEvent_Processor](capi-hiappevent-hiappevent-processor.md) *processor | [in] 指向处理者的指针（即[OH_HiAppEvent_CreateProcessor](capi-hiappevent-h.md#oh_hiappevent_createprocessor)接口返回的指针）。 |
-| const char *const *userPropertyNames | [in] 处理者可以上报的用户属性数组。 |
+| [HiAppEvent_Processor](capi-hiappevent-hiappevent-processor.md) \*processor | [in] 指向处理者的指针（即[OH_HiAppEvent_CreateProcessor](capi-hiappevent-h.md#oh_hiappevent_createprocessor)接口返回的指针）。 |
+| const char \*const \*userPropertyNames | [in] 处理者可以上报的用户属性数组。 |
 | int size | [in] 用户属性数组的长度。 |
 
 **返回值：**
@@ -1424,7 +1425,7 @@ int64_t OH_HiAppEvent_AddProcessor(HiAppEvent_Processor *processor)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [HiAppEvent_Processor](capi-hiappevent-hiappevent-processor.md) *processor | [in] 指向处理者的指针（即[OH_HiAppEvent_CreateProcessor](capi-hiappevent-h.md#oh_hiappevent_createprocessor)接口返回的指针）。 |
+| [HiAppEvent_Processor](capi-hiappevent-hiappevent-processor.md) \*processor | [in] 指向处理者的指针（即[OH_HiAppEvent_CreateProcessor](capi-hiappevent-h.md#oh_hiappevent_createprocessor)接口返回的指针）。 |
 
 **返回值：**
 
@@ -1452,7 +1453,7 @@ void OH_HiAppEvent_DestroyProcessor(HiAppEvent_Processor *processor)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [HiAppEvent_Processor](capi-hiappevent-hiappevent-processor.md) *processor | [in] 指向处理者的指针（即[OH_HiAppEvent_CreateProcessor](capi-hiappevent-h.md#oh_hiappevent_createprocessor)接口返回的指针）。 |
+| [HiAppEvent_Processor](capi-hiappevent-hiappevent-processor.md) \*processor | [in] 指向处理者的指针（即[OH_HiAppEvent_CreateProcessor](capi-hiappevent-h.md#oh_hiappevent_createprocessor)接口返回的指针）。 |
 
 ### OH_HiAppEvent_RemoveProcessor()
 
@@ -1502,7 +1503,7 @@ HiAppEvent_Config *OH_HiAppEvent_CreateConfig(void)
 
 | 类型 | 说明 |
 | -- | -- |
-| [HiAppEvent_Config *](capi-hiappevent-hiappevent-config.md) | 指向设置系统事件自定义规格的配置对象的指针。 |
+| [HiAppEvent_Config \*](capi-hiappevent-hiappevent-config.md) | 指向设置系统事件自定义规格的配置对象的指针。 |
 
 ### OH_HiAppEvent_DestroyConfig()
 
@@ -1524,7 +1525,7 @@ void OH_HiAppEvent_DestroyConfig(HiAppEvent_Config *config)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [HiAppEvent_Config](capi-hiappevent-hiappevent-config.md) *config | [in] 指向配置对象的指针（即[OH_HiAppEvent_CreateConfig](capi-hiappevent-h.md#oh_hiappevent_createconfig)接口返回的指针）。 |
+| [HiAppEvent_Config](capi-hiappevent-hiappevent-config.md) \*config | [in] 指向配置对象的指针（即[OH_HiAppEvent_CreateConfig](capi-hiappevent-h.md#oh_hiappevent_createconfig)接口返回的指针）。 |
 
 ### OH_HiAppEvent_SetConfigItem()
 
@@ -1546,9 +1547,9 @@ int OH_HiAppEvent_SetConfigItem(HiAppEvent_Config *config, const char *itemName,
 
 | 参数项 | 描述 |
 | -- | -- |
-| [HiAppEvent_Config](capi-hiappevent-hiappevent-config.md) *config | [in] 指向配置对象的指针（即[OH_HiAppEvent_CreateConfig](capi-hiappevent-h.md#oh_hiappevent_createconfig)接口返回的指针）。 |
-| const char *itemName | [in] 待设定配置项的名称。 |
-| const char *itemValue | [in] 待设定配置项的值。 |
+| [HiAppEvent_Config](capi-hiappevent-hiappevent-config.md) \*config | [in] 指向配置对象的指针（即[OH_HiAppEvent_CreateConfig](capi-hiappevent-h.md#oh_hiappevent_createconfig)接口返回的指针）。 |
+| const char \*itemName | [in] 待设定配置项的名称。 |
+| const char \*itemValue | [in] 待设定配置项的值。 |
 
 **返回值：**
 
@@ -1576,8 +1577,8 @@ int OH_HiAppEvent_SetEventConfig(const char *name, HiAppEvent_Config *config)
 
 | 参数项 | 描述 |
 | -- | -- |
-| const char *name | [in] 系统事件的名称。 |
-| [HiAppEvent_Config](capi-hiappevent-hiappevent-config.md) *config | [in] 指向配置对象的指针（即[OH_HiAppEvent_CreateConfig](capi-hiappevent-h.md#oh_hiappevent_createconfig)接口返回的指针）。 |
+| const char \*name | [in] 系统事件的名称。 |
+| [HiAppEvent_Config](capi-hiappevent-hiappevent-config.md) \*config | [in] 指向配置对象的指针（即[OH_HiAppEvent_CreateConfig](capi-hiappevent-h.md#oh_hiappevent_createconfig)接口返回的指针）。 |
 
 **返回值：**
 
@@ -1605,7 +1606,7 @@ OH_HiAppEvent_RegExternalLogCapacityReachedCallback函数的参数 当外部日�
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_HiAppEvent_ExternalLog](capi-hiappevent-oh-hiappevent-externallog.md) *externalLogArr | [in] 外部日志信息数组。 |
+| [OH_HiAppEvent_ExternalLog](capi-hiappevent-oh-hiappevent-externallog.md) \*externalLogArr | [in] 外部日志信息数组。 |
 | uint32_t arrLen | [in] 外部LogArr的长度。 |
 
 ### OH_HiAppEvent_RegExternalLogCapacityReachedCallback()
@@ -1657,8 +1658,8 @@ int OH_HiAppEvent_ReportFrameworkMemAnomaly(enum OH_HiAppEvent_FrameworkType fra
 | 参数项 | 描述 |
 | -- | -- |
 | enum [OH_HiAppEvent_FrameworkType](capi-hiappevent-h.md#oh_hiappevent_frameworktype) frameworkType | [in] 应用框架类型。 |
-| const char *frameworkVersion | [in] 应用框架版本。 |
-| const char *description | [in] 应用框架内存占用异常的描述信息。 |
+| const char \*frameworkVersion | [in] 应用框架版本。 |
+| const char \*description | [in] 应用框架内存占用异常的描述信息。 |
 
 **返回值：**
 

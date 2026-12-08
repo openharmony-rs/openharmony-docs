@@ -57,15 +57,15 @@
 
 | 名称 | typedef关键字 | 描述 |
 | -- | -- | -- |
-| [typedef int (\*OH_NetConn_CustomDnsResolver)(const char *host, const char *serv, const struct addrinfo *hint, struct addrinfo **res)](#oh_netconn_customdnsresolver) | OH_NetConn_CustomDnsResolver | 指向自定义DNS解析器的指针。 |
-| [typedef void (\*OH_NetConn_AppHttpProxyChange)(NetConn_HttpProxy *proxy)](#oh_netconn_apphttpproxychange) | OH_NetConn_AppHttpProxyChange | 应用的http代理信息变化回调。 |
-| [typedef void (\*OH_NetConn_GlobalHttpProxyRefreshCallback)(int32_t result, const NetConn_HttpProxy *proxy, void *userContext)](#oh_netconn_globalhttpproxyrefreshcallback) | OH_NetConn_GlobalHttpProxyRefreshCallback | 全局HTTP代理重新认证结果的回调。 |
-| [typedef void (\*OH_NetConn_NetworkAvailable)(NetConn_NetHandle *netHandle)](#oh_netconn_networkavailable) | OH_NetConn_NetworkAvailable | 网络可用回调。 |
-| [typedef void (\*OH_NetConn_NetCapabilitiesChange)(NetConn_NetHandle *netHandle, NetConn_NetCapabilities *netCapabilities)](#oh_netconn_netcapabilitieschange) | OH_NetConn_NetCapabilitiesChange | 网络能力集变更回调。 |
-| [typedef void (\*OH_NetConn_NetConnectionPropertiesChange)(NetConn_NetHandle *netHandle, NetConn_ConnectionProperties *connConnetionProperties)](#oh_netconn_netconnectionpropertieschange) | OH_NetConn_NetConnectionPropertiesChange | 网络连接属性变更回调。 |
-| [typedef void (\*OH_NetConn_NetLost)(NetConn_NetHandle *netHandle)](#oh_netconn_netlost) | OH_NetConn_NetLost | 网络断开回调。 |
+| [typedef int (\*OH_NetConn_CustomDnsResolver)(const char \*host, const char \*serv, const struct addrinfo \*hint, struct addrinfo \*\*res)](#oh_netconn_customdnsresolver) | OH_NetConn_CustomDnsResolver | 指向自定义DNS解析器的指针。 |
+| [typedef void (\*OH_NetConn_AppHttpProxyChange)(NetConn_HttpProxy \*proxy)](#oh_netconn_apphttpproxychange) | OH_NetConn_AppHttpProxyChange | 应用的http代理信息变化回调。 |
+| [typedef void (\*OH_NetConn_GlobalHttpProxyRefreshCallback)(int32_t result, const NetConn_HttpProxy \*proxy, void \*userContext)](#oh_netconn_globalhttpproxyrefreshcallback) | OH_NetConn_GlobalHttpProxyRefreshCallback | 全局HTTP代理重新认证结果的回调。 |
+| [typedef void (\*OH_NetConn_NetworkAvailable)(NetConn_NetHandle \*netHandle)](#oh_netconn_networkavailable) | OH_NetConn_NetworkAvailable | 网络可用回调。 |
+| [typedef void (\*OH_NetConn_NetCapabilitiesChange)(NetConn_NetHandle \*netHandle, NetConn_NetCapabilities \*netCapabilities)](#oh_netconn_netcapabilitieschange) | OH_NetConn_NetCapabilitiesChange | 网络能力集变更回调。 |
+| [typedef void (\*OH_NetConn_NetConnectionPropertiesChange)(NetConn_NetHandle \*netHandle, NetConn_ConnectionProperties \*connConnetionProperties)](#oh_netconn_netconnectionpropertieschange) | OH_NetConn_NetConnectionPropertiesChange | 网络连接属性变更回调。 |
+| [typedef void (\*OH_NetConn_NetLost)(NetConn_NetHandle \*netHandle)](#oh_netconn_netlost) | OH_NetConn_NetLost | 网络断开回调。 |
 | [typedef void (\*OH_NetConn_NetUnavailable)(void)](#oh_netconn_netunavailable) | OH_NetConn_NetUnavailable | 网络不可用回调，在指定的超时时间内网络未激活时触发该回调，如果未设置超时时间则不会触发该回调。 |
-| [typedef void (\*OH_NetConn_NetBlockStatusChange)(NetConn_NetHandle *netHandle, bool blocked)](#oh_netconn_netblockstatuschange) | OH_NetConn_NetBlockStatusChange | 网络阻塞状态变更回调。 |
+| [typedef void (\*OH_NetConn_NetBlockStatusChange)(NetConn_NetHandle \*netHandle, bool blocked)](#oh_netconn_netblockstatuschange) | OH_NetConn_NetBlockStatusChange | 网络阻塞状态变更回调。 |
 
 ## 枚举类型说明
 
@@ -187,10 +187,10 @@ typedef int (*OH_NetConn_CustomDnsResolver)(const char *host, const char *serv, 
 
 | 参数项 | 描述 |
 | -- | -- |
-| const char *host | 要查询的主机名。 |
-| const char *serv | 服务名称。 |
-| const struct addrinfo *hint | 指向addrinfo结构的指针。 |
-| struct addrinfo **res | 存储DNS查询结果并以链表形式返回。 |
+| const char \*host | 要查询的主机名。 |
+| const char \*serv | 服务名称。 |
+| const struct addrinfo \*hint | 指向addrinfo结构的指针。 |
+| struct addrinfo \*\*res | 存储DNS查询结果并以链表形式返回。 |
 
 ### OH_NetConn_AppHttpProxyChange()
 
@@ -212,7 +212,7 @@ typedef void (*OH_NetConn_AppHttpProxyChange)(NetConn_HttpProxy *proxy)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [NetConn_HttpProxy](capi-netconnection-netconn-httpproxy.md) *proxy | 变化的代理配置信息，可能是空指针。 |
+| [NetConn_HttpProxy](capi-netconnection-netconn-httpproxy.md) \*proxy | 变化的代理配置信息，可能是空指针。 |
 
 ### OH_NetConn_GlobalHttpProxyRefreshCallback()
 
@@ -235,8 +235,8 @@ typedef void (*OH_NetConn_GlobalHttpProxyRefreshCallback)(int32_t result, const 
 | 参数项 | 描述 |
 | -- | -- |
 | int32_t result | 重新认证的结果。0表示成功，其他值表示失败。 |
-| [const NetConn_HttpProxy](capi-netconnection-netconn-httpproxy.md) *proxy | 当重新认证成功（result为0）时，表示刷新后的全局HTTP代理信息。当重新认证失败（result非0）时，proxy为NULL。 该proxy对象由系统持有，仅在该回调函数内部有效。调用者不得释放或修改它。 如果调用者需要在回调返回后继续使用该代理信息，必须进行深拷贝。 |
-| void *userContext | 用户自定义数据。系统不会访问、拷贝或释放该数据。 |
+| [const NetConn_HttpProxy](capi-netconnection-netconn-httpproxy.md) \*proxy | 当重新认证成功（result为0）时，表示刷新后的全局HTTP代理信息。当重新认证失败（result非0）时，proxy为NULL。 该proxy对象由系统持有，仅在该回调函数内部有效。调用者不得释放或修改它。 如果调用者需要在回调返回后继续使用该代理信息，必须进行深拷贝。 |
+| void \*userContext | 用户自定义数据。系统不会访问、拷贝或释放该数据。 |
 
 ### OH_NetConn_NetworkAvailable()
 
@@ -258,7 +258,7 @@ typedef void (*OH_NetConn_NetworkAvailable)(NetConn_NetHandle *netHandle)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [NetConn_NetHandle](capi-netconnection-netconn-nethandle.md) *netHandle | 网络句柄。 |
+| [NetConn_NetHandle](capi-netconnection-netconn-nethandle.md) \*netHandle | 网络句柄。 |
 
 ### OH_NetConn_NetCapabilitiesChange()
 
@@ -280,8 +280,8 @@ typedef void (*OH_NetConn_NetCapabilitiesChange)(NetConn_NetHandle *netHandle, N
 
 | 参数项 | 描述 |
 | -- | -- |
-| [NetConn_NetHandle](capi-netconnection-netconn-nethandle.md) *netHandle | 网络句柄。 |
-| [NetConn_NetCapabilities](capi-netconnection-netconn-netcapabilities.md) *netCapabilities | 网络能力集。 |
+| [NetConn_NetHandle](capi-netconnection-netconn-nethandle.md) \*netHandle | 网络句柄。 |
+| [NetConn_NetCapabilities](capi-netconnection-netconn-netcapabilities.md) \*netCapabilities | 网络能力集。 |
 
 ### OH_NetConn_NetConnectionPropertiesChange()
 
@@ -303,8 +303,8 @@ typedef void (*OH_NetConn_NetConnectionPropertiesChange)(NetConn_NetHandle *netH
 
 | 参数项 | 描述 |
 | -- | -- |
-| [NetConn_NetHandle](capi-netconnection-netconn-nethandle.md) *netHandle | 网络句柄。 |
-| [NetConn_ConnectionProperties](capi-netconnection-netconn-connectionproperties.md) *connConnetionProperties | 网络连接属性。 |
+| [NetConn_NetHandle](capi-netconnection-netconn-nethandle.md) \*netHandle | 网络句柄。 |
+| [NetConn_ConnectionProperties](capi-netconnection-netconn-connectionproperties.md) \*connConnetionProperties | 网络连接属性。 |
 
 ### OH_NetConn_NetLost()
 
@@ -326,7 +326,7 @@ typedef void (*OH_NetConn_NetLost)(NetConn_NetHandle *netHandle)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [NetConn_NetHandle](capi-netconnection-netconn-nethandle.md) *netHandle | 网络句柄。 |
+| [NetConn_NetHandle](capi-netconnection-netconn-nethandle.md) \*netHandle | 网络句柄。 |
 
 ### OH_NetConn_NetUnavailable()
 
@@ -364,7 +364,7 @@ typedef void (*OH_NetConn_NetBlockStatusChange)(NetConn_NetHandle *netHandle, bo
 
 | 参数项 | 描述 |
 | -- | -- |
-| [NetConn_NetHandle](capi-netconnection-netconn-nethandle.md) *netHandle | 网络句柄。 |
+| [NetConn_NetHandle](capi-netconnection-netconn-nethandle.md) \*netHandle | 网络句柄。 |
 | bool blocked | 指示网络是否将被阻塞的标志。true表示网络被阻塞，false表示网络未被阻塞。 |
 
 

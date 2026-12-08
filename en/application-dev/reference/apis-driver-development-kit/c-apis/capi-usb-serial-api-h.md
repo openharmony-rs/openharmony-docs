@@ -22,17 +22,17 @@ Declares the USB Serial DDK APIs used by the host to access the serial port devi
 | -- | -- |
 | [int32_t OH_UsbSerial_Init(void)](#oh_usbserial_init) | Initializes the USB Serial DDK. This API must be called before any other USB Serial DDK APIs. It establishes communication with the DDK service and loads necessary driver resources. After using the DDK, call [OH_UsbSerial_Release](capi-usb-serial-api-h.md#oh_usbserial_release) to release it to avoid resource leaks. |
 | [int32_t OH_UsbSerial_Release(void)](#oh_usbserial_release) | Releases the USB Serial DDK. This function must be used together with [OH_UsbSerial_Init](capi-usb-serial-api-h.md#oh_usbserial_init). After the DDK is released, other USB Serial DDK methods cannot be called. |
-| [int32_t OH_UsbSerial_Open(uint64_t deviceId, uint8_t interfaceIndex, UsbSerial_Device **dev)](#oh_usbserial_open) | Opens the USB serial port device based on the specified **deviceId** and **interfaceIndex**. This API establishes a connection with the specified USB serial port device and returns the device handle for follow-up procedures. After using the device, call [OH_UsbSerial_Close](capi-usb-serial-api-h.md#oh_usbserial_close) to close the device. Otherwise, device resources may not be correctly released. |
-| [int32_t OH_UsbSerial_Close(UsbSerial_Device **dev)](#oh_usbserial_close) | Closes the USB serial port device. This API releases the resources occupied by the device and must be used together with [OH_UsbSerial_Open](capi-usb-serial-api-h.md#oh_usbserial_open). |
-| [int32_t OH_UsbSerial_Read(UsbSerial_Device *dev, uint8_t *buff, uint32_t bufferSize, uint32_t *bytesRead)](#oh_usbserial_read) | Reads data from the USB serial port device to the buffer. |
-| [int32_t OH_UsbSerial_Write(UsbSerial_Device *dev, uint8_t *buff, uint32_t bufferSize, uint32_t *bytesWritten)](#oh_usbserial_write) | Writes the data in the buffer to the USB serial port device. |
-| [int32_t OH_UsbSerial_SetBaudRate(UsbSerial_Device *dev, uint32_t baudRate)](#oh_usbserial_setbaudrate) | Sets the baud rate for a USB serial port device. If the parameters of the USB serial port device are set to the default values (the data bit is **8**, the stop bit is **1**, and parity is disabled for data transfer), you only need to call this API to set the baud rate. |
-| [int32_t OH_UsbSerial_SetParams(UsbSerial_Device *dev, UsbSerial_Params *params)](#oh_usbserial_setparams) | Sets the parameters of the USB serial port device. If the parameters of the USB serial port device are not set to the default values (the data bit is **8**, the stop bit is **1**, and parity is disabled for data transfer), you only need to call this API to set the related parameters. |
-| [int32_t OH_UsbSerial_SetTimeout(UsbSerial_Device *dev, int timeout)](#oh_usbserial_settimeout) | Sets the timeout interval (ms) for reading data reported by a USB serial port device. If this function is not called, the timeout value is **0** by default, indicating that data is returned immediately regardless of whether data is read. If you need to wait for a certain period of time or data must be read, call this API to set the timeout interval. |
-| [int32_t OH_UsbSerial_SetFlowControl(UsbSerial_Device *dev, UsbSerial_FlowControl flowControl)](#oh_usbserial_setflowcontrol) | Sets flow control parameters. Flow control is used to manage the data transfer rate during communication with the USB serial port device to ensure that the sender does not send data that exceeds the processing capability of the receiver. If flow control is required, call this API to set flow control parameters. If this API is not called, flow control is disabled by default. |
-| [int32_t OH_UsbSerial_Flush(UsbSerial_Device *dev)](#oh_usbserial_flush) | Flushes the input and output buffers. The system waits until all data in the output buffer is sent. If a large amount of data is to be transmitted to the USB serial port device, the data may be buffered in the kernel for transmission. If the app closes the device or exits before all data is sent out, some data may be lost. You can call this API to ensure that all data is sent before subsequent operations are performed. |
-| [int32_t OH_UsbSerial_FlushInput(UsbSerial_Device *dev)](#oh_usbserial_flushinput) | Flushes the input buffer. The data in the buffer is flushed immediately. During the communication with the USB serial port device, especially in the debugging phase, disordered data packets or other exceptions may occur. In this case, you can call this API to clear errors at the receive end to restore the communication. This API does not affect the data to be sent in the output buffer. |
-| [int32_t OH_UsbSerial_FlushOutput(UsbSerial_Device *dev)](#oh_usbserial_flushoutput) | Flushes the output buffer. The data in the buffer is flushed immediately. During the communication with the USB serial port device, especially in the debugging phase, disordered data packets or other exceptions may occur. You can call this API to clear errors at the transmit end to restore the communication. This API does not affect the received data in the input buffer. |
+| [int32_t OH_UsbSerial_Open(uint64_t deviceId, uint8_t interfaceIndex, UsbSerial_Device \*\*dev)](#oh_usbserial_open) | Opens the USB serial port device based on the specified **deviceId** and **interfaceIndex**. This API establishes a connection with the specified USB serial port device and returns the device handle for follow-up procedures. After using the device, call [OH_UsbSerial_Close](capi-usb-serial-api-h.md#oh_usbserial_close) to close the device. Otherwise, device resources may not be correctly released. |
+| [int32_t OH_UsbSerial_Close(UsbSerial_Device \*\*dev)](#oh_usbserial_close) | Closes the USB serial port device. This API releases the resources occupied by the device and must be used together with [OH_UsbSerial_Open](capi-usb-serial-api-h.md#oh_usbserial_open). |
+| [int32_t OH_UsbSerial_Read(UsbSerial_Device \*dev, uint8_t \*buff, uint32_t bufferSize, uint32_t \*bytesRead)](#oh_usbserial_read) | Reads data from the USB serial port device to the buffer. |
+| [int32_t OH_UsbSerial_Write(UsbSerial_Device \*dev, uint8_t \*buff, uint32_t bufferSize, uint32_t \*bytesWritten)](#oh_usbserial_write) | Writes the data in the buffer to the USB serial port device. |
+| [int32_t OH_UsbSerial_SetBaudRate(UsbSerial_Device \*dev, uint32_t baudRate)](#oh_usbserial_setbaudrate) | Sets the baud rate for a USB serial port device. If the parameters of the USB serial port device are set to the default values (the data bit is **8**, the stop bit is **1**, and parity is disabled for data transfer), you only need to call this API to set the baud rate. |
+| [int32_t OH_UsbSerial_SetParams(UsbSerial_Device \*dev, UsbSerial_Params \*params)](#oh_usbserial_setparams) | Sets the parameters of the USB serial port device. If the parameters of the USB serial port device are not set to the default values (the data bit is **8**, the stop bit is **1**, and parity is disabled for data transfer), you only need to call this API to set the related parameters. |
+| [int32_t OH_UsbSerial_SetTimeout(UsbSerial_Device \*dev, int timeout)](#oh_usbserial_settimeout) | Sets the timeout interval (ms) for reading data reported by a USB serial port device. If this function is not called, the timeout value is **0** by default, indicating that data is returned immediately regardless of whether data is read. If you need to wait for a certain period of time or data must be read, call this API to set the timeout interval. |
+| [int32_t OH_UsbSerial_SetFlowControl(UsbSerial_Device \*dev, UsbSerial_FlowControl flowControl)](#oh_usbserial_setflowcontrol) | Sets flow control parameters. Flow control is used to manage the data transfer rate during communication with the USB serial port device to ensure that the sender does not send data that exceeds the processing capability of the receiver. If flow control is required, call this API to set flow control parameters. If this API is not called, flow control is disabled by default. |
+| [int32_t OH_UsbSerial_Flush(UsbSerial_Device \*dev)](#oh_usbserial_flush) | Flushes the input and output buffers. The system waits until all data in the output buffer is sent. If a large amount of data is to be transmitted to the USB serial port device, the data may be buffered in the kernel for transmission. If the app closes the device or exits before all data is sent out, some data may be lost. You can call this API to ensure that all data is sent before subsequent operations are performed. |
+| [int32_t OH_UsbSerial_FlushInput(UsbSerial_Device \*dev)](#oh_usbserial_flushinput) | Flushes the input buffer. The data in the buffer is flushed immediately. During the communication with the USB serial port device, especially in the debugging phase, disordered data packets or other exceptions may occur. In this case, you can call this API to clear errors at the receive end to restore the communication. This API does not affect the data to be sent in the output buffer. |
+| [int32_t OH_UsbSerial_FlushOutput(UsbSerial_Device \*dev)](#oh_usbserial_flushoutput) | Flushes the output buffer. The data in the buffer is flushed immediately. During the communication with the USB serial port device, especially in the debugging phase, disordered data packets or other exceptions may occur. You can call this API to clear errors at the transmit end to restore the communication. This API does not affect the received data in the input buffer. |
 
 ## Function description
 
@@ -108,7 +108,7 @@ Opens the USB serial port device based on the specified **deviceId** and **inter
 | -- | -- |
 | uint64_t deviceId | ID of the device to be operated, which can be obtained by calling [OH_Usb_GetDevices](capi-usb-ddk-api-h.md#oh_usb_getdevices). |
 | uint8_t interfaceIndex | Interface index, which corresponds to **bInterfaceNumber** in the USB protocol. |
-| [UsbSerial_Device](capi-usbserialddk-usbserial-device.md) **dev | Device handle, which is an output parameter used to return the handle of the opened USB serial port device. After the handle is used, call [OH_UsbSerial_Close](capi-usb-serial-api-h.md#oh_usbserial_close) to release it. |
+| [UsbSerial_Device](capi-usbserialddk-usbserial-device.md) \*\*dev | Device handle, which is an output parameter used to return the handle of the opened USB serial port device. After the handle is used, call [OH_UsbSerial_Close](capi-usb-serial-api-h.md#oh_usbserial_close) to release it. |
 
 **Returns**:
 
@@ -138,7 +138,7 @@ Closes the USB serial port device. This API releases the resources occupied by t
 
 | Parameter | Description |
 | -- | -- |
-| [UsbSerial_Device](capi-usbserialddk-usbserial-device.md) **dev | Device handle, which is an input and output parameter. After the device is closed, this pointer is set to null. |
+| [UsbSerial_Device](capi-usbserialddk-usbserial-device.md) \*\*dev | Device handle, which is an input and output parameter. After the device is closed, this pointer is set to null. |
 
 **Returns**:
 
@@ -168,10 +168,10 @@ Reads data from the USB serial port device to the buffer.
 
 | Parameter | Description |
 | -- | -- |
-| [UsbSerial_Device](capi-usbserialddk-usbserial-device.md) *dev | Device handle, which must be opened and obtained by calling [OH_UsbSerial_Open](capi-usb-serial-api-h.md#oh_usbserial_open). |
-| uint8_t *buff | Buffer for reading data from the USB serial port device. The buffer must be allocated by the caller and its capacity must be greater than or equal to **bufferSize**. |
+| [UsbSerial_Device](capi-usbserialddk-usbserial-device.md) \*dev | Device handle, which must be opened and obtained by calling [OH_UsbSerial_Open](capi-usb-serial-api-h.md#oh_usbserial_open). |
+| uint8_t \*buff | Buffer for reading data from the USB serial port device. The buffer must be allocated by the caller and its capacity must be greater than or equal to **bufferSize**. |
 | uint32_t bufferSize | Buffer size. |
-| uint32_t *bytesRead | Number of bytes that are actually read. If the block mode is set, the number of bytes that are actually read is returned only when it is equal to the value of **bufferSize**. If a timeout interval is set, the return value may be less than **bufferSize**. <br>For details, see [OH_UsbSerial_SetTimeout](capi-usb-serial-api-h.md#oh_usbserial_settimeout). |
+| uint32_t \*bytesRead | Number of bytes that are actually read. If the block mode is set, the number of bytes that are actually read is returned only when it is equal to the value of **bufferSize**. If a timeout interval is set, the return value may be less than **bufferSize**. <br>For details, see [OH_UsbSerial_SetTimeout](capi-usb-serial-api-h.md#oh_usbserial_settimeout). |
 
 **Returns**:
 
@@ -201,10 +201,10 @@ Writes the data in the buffer to the USB serial port device.
 
 | Parameter | Description |
 | -- | -- |
-| [UsbSerial_Device](capi-usbserialddk-usbserial-device.md) *dev | Device handle, which must be opened and obtained by calling [OH_UsbSerial_Open](capi-usb-serial-api-h.md#oh_usbserial_open). |
-| uint8_t *buff | Buffer whose data is written to the USB serial port device. The buffer must be allocated by the caller and its size must be greater than or equal to **bufferSize**. |
+| [UsbSerial_Device](capi-usbserialddk-usbserial-device.md) \*dev | Device handle, which must be opened and obtained by calling [OH_UsbSerial_Open](capi-usb-serial-api-h.md#oh_usbserial_open). |
+| uint8_t \*buff | Buffer whose data is written to the USB serial port device. The buffer must be allocated by the caller and its size must be greater than or equal to **bufferSize**. |
 | uint32_t bufferSize | Buffer size. |
-| uint32_t *bytesWritten | Number of bytes that are actually written. This parameter is valid only when the API returns a success message, and the value may be less than **bufferSize**. |
+| uint32_t \*bytesWritten | Number of bytes that are actually written. This parameter is valid only when the API returns a success message, and the value may be less than **bufferSize**. |
 
 **Returns**:
 
@@ -234,7 +234,7 @@ Sets the baud rate for a USB serial port device. If the parameters of the USB se
 
 | Parameter | Description |
 | -- | -- |
-| [UsbSerial_Device](capi-usbserialddk-usbserial-device.md) *dev | Device handle, which must be opened and obtained by calling [OH_UsbSerial_Open](capi-usb-serial-api-h.md#oh_usbserial_open). |
+| [UsbSerial_Device](capi-usbserialddk-usbserial-device.md) \*dev | Device handle, which must be opened and obtained by calling [OH_UsbSerial_Open](capi-usb-serial-api-h.md#oh_usbserial_open). |
 | uint32_t baudRate | Baud rate of the USB serial port device, in bit/s. |
 
 **Returns**:
@@ -265,8 +265,8 @@ Sets the parameters of the USB serial port device. If the parameters of the USB 
 
 | Parameter | Description |
 | -- | -- |
-| [UsbSerial_Device](capi-usbserialddk-usbserial-device.md) *dev | Device handle, which must be opened and obtained by calling [OH_UsbSerial_Open](capi-usb-serial-api-h.md#oh_usbserial_open). |
-| [UsbSerial_Params](capi-usbserialddk-usbserial-params.md) *params | USB serial port device parameters. For details, see [UsbSerial_Params](capi-usbserialddk-usbserial-params.md). |
+| [UsbSerial_Device](capi-usbserialddk-usbserial-device.md) \*dev | Device handle, which must be opened and obtained by calling [OH_UsbSerial_Open](capi-usb-serial-api-h.md#oh_usbserial_open). |
+| [UsbSerial_Params](capi-usbserialddk-usbserial-params.md) \*params | USB serial port device parameters. For details, see [UsbSerial_Params](capi-usbserialddk-usbserial-params.md). |
 
 **Returns**:
 
@@ -296,7 +296,7 @@ Sets the timeout interval (ms) for reading data reported by a USB serial port de
 
 | Parameter | Description |
 | -- | -- |
-| [UsbSerial_Device](capi-usbserialddk-usbserial-device.md) *dev | Device handle, which must be opened and obtained by calling [OH_UsbSerial_Open](capi-usb-serial-api-h.md#oh_usbserial_open). |
+| [UsbSerial_Device](capi-usbserialddk-usbserial-device.md) \*dev | Device handle, which must be opened and obtained by calling [OH_UsbSerial_Open](capi-usb-serial-api-h.md#oh_usbserial_open). |
 | int timeout | Timeout interval for reading data from a USB serial port device. If the value range is (0, 25500] in milliseconds, the value is rounded off to the nearest 100 milliseconds and used as the actual timeout interval. For example, if the input value is **12321**, the effective timeout interval is 12300 milliseconds. If the value is **0**, data is returned immediately without waiting. If the value is **-1**, data is read in blocking mode. That is, data is returned only after the data of the specified length is read. For details, see [OH_UsbSerial_Read](capi-usb-serial-api-h.md#oh_usbserial_read). The value **0** is recommended in polling scenarios, the value range (0, 25500] is recommended when timeout control is required, and the value **-1** is recommended when all integer data must be read. |
 
 **Returns**:
@@ -327,7 +327,7 @@ Sets flow control parameters. Flow control is used to manage the data transfer r
 
 | Parameter | Description |
 | -- | -- |
-| [UsbSerial_Device](capi-usbserialddk-usbserial-device.md) *dev | Device handle, which must be opened and obtained by calling [OH_UsbSerial_Open](capi-usb-serial-api-h.md#oh_usbserial_open). |
+| [UsbSerial_Device](capi-usbserialddk-usbserial-device.md) \*dev | Device handle, which must be opened and obtained by calling [OH_UsbSerial_Open](capi-usb-serial-api-h.md#oh_usbserial_open). |
 | [UsbSerial_FlowControl](capi-usb-serial-types-h.md#usbserial_flowcontrol) flowControl | Flow control mode. For details, see [UsbSerial_FlowControl](capi-usb-serial-types-h.md#usbserial_flowcontrol). |
 
 **Returns**:
@@ -358,7 +358,7 @@ Flushes the input and output buffers. The system waits until all data in the out
 
 | Parameter | Description |
 | -- | -- |
-| [UsbSerial_Device](capi-usbserialddk-usbserial-device.md) *dev | Device handle, which must be opened and obtained by calling [OH_UsbSerial_Open](capi-usb-serial-api-h.md#oh_usbserial_open). |
+| [UsbSerial_Device](capi-usbserialddk-usbserial-device.md) \*dev | Device handle, which must be opened and obtained by calling [OH_UsbSerial_Open](capi-usb-serial-api-h.md#oh_usbserial_open). |
 
 **Returns**:
 
@@ -388,7 +388,7 @@ Flushes the input buffer. The data in the buffer is flushed immediately. During 
 
 | Parameter | Description |
 | -- | -- |
-| [UsbSerial_Device](capi-usbserialddk-usbserial-device.md) *dev | Device handle, which must be opened and obtained by calling [OH_UsbSerial_Open](capi-usb-serial-api-h.md#oh_usbserial_open). |
+| [UsbSerial_Device](capi-usbserialddk-usbserial-device.md) \*dev | Device handle, which must be opened and obtained by calling [OH_UsbSerial_Open](capi-usb-serial-api-h.md#oh_usbserial_open). |
 
 **Returns**:
 
@@ -418,7 +418,7 @@ Flushes the output buffer. The data in the buffer is flushed immediately. During
 
 | Parameter | Description |
 | -- | -- |
-| [UsbSerial_Device](capi-usbserialddk-usbserial-device.md) *dev | Device handle, which must be opened and obtained by calling [OH_UsbSerial_Open](capi-usb-serial-api-h.md#oh_usbserial_open). |
+| [UsbSerial_Device](capi-usbserialddk-usbserial-device.md) \*dev | Device handle, which must be opened and obtained by calling [OH_UsbSerial_Open](capi-usb-serial-api-h.md#oh_usbserial_open). |
 
 **Returns**:
 

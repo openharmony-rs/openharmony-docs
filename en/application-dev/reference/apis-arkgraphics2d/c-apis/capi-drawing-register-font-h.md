@@ -20,13 +20,13 @@ Defines functions related to the font manager in the drawing module, providing c
 
 | Name | Description |
 | -- | -- |
-| [uint32_t OH_Drawing_RegisterFont(OH_Drawing_FontCollection* fontCollection, const char* fontFamily, const char* familySrc)](#oh_drawing_registerfont) | Registers a custom font with the font manager. The supported font file formats are .ttf and .otf. |
-| [uint32_t OH_Drawing_RegisterFontBuffer(OH_Drawing_FontCollection* fontCollection, const char* fontFamily, uint8_t* fontBuffer, size_t length)](#oh_drawing_registerfontbuffer) | Registers a font buffer in the font manager, supporting data read from ttf and otf files. |
-| [uint32_t OH_Drawing_RegisterFontByIndex(OH_Drawing_FontCollection* fontCollection, const char* fontFamily, const char* familySrc, uint32_t index)](#oh_drawing_registerfontbyindex) | Registers a custom font using a ttc/otc file, with the index parameter specifying the font index to register. |
-| [uint32_t OH_Drawing_RegisterFontBufferByIndex(OH_Drawing_FontCollection* fontCollection, const char* fontFamily, uint8_t* fontBuffer, size_t length, uint32_t index)](#oh_drawing_registerfontbufferbyindex) | Registers a font using the font buffer of a TTC/OTC file. |
-| [uint32_t OH_Drawing_UnregisterFont(OH_Drawing_FontCollection* fontCollection, const char* fontFamily)](#oh_drawing_unregisterfont) | Unregisters a custom font by font name. <br>Unregistering a font that is currently in use may lead to text rendering exceptions (such as garbled characters or missing glyphs). <br>All typesetting objects that use the unregistered font name should be destroyed and recreated. |
-| [bool OH_Drawing_IsFontSupportedFromPath(const char* path)](#oh_drawing_isfontsupportedfrompath) | Checks whether the system supports the font format of the specified path. |
-| [bool OH_Drawing_IsFontSupportedFromBuffer(uint8_t* data, size_t dataLength)](#oh_drawing_isfontsupportedfrombuffer) | Checks whether the system supports the font format specified in the buffer. |
+| [uint32_t OH_Drawing_RegisterFont(OH_Drawing_FontCollection\* fontCollection, const char\* fontFamily, const char\* familySrc)](#oh_drawing_registerfont) | Registers a custom font with the font manager. The supported font file formats are .ttf and .otf. |
+| [uint32_t OH_Drawing_RegisterFontBuffer(OH_Drawing_FontCollection\* fontCollection, const char\* fontFamily, uint8_t\* fontBuffer, size_t length)](#oh_drawing_registerfontbuffer) | Registers a font buffer in the font manager, supporting data read from ttf and otf files. |
+| [uint32_t OH_Drawing_RegisterFontByIndex(OH_Drawing_FontCollection\* fontCollection, const char\* fontFamily, const char\* familySrc, uint32_t index)](#oh_drawing_registerfontbyindex) | Registers a custom font using a ttc/otc file, with the index parameter specifying the font index to register. |
+| [uint32_t OH_Drawing_RegisterFontBufferByIndex(OH_Drawing_FontCollection\* fontCollection, const char\* fontFamily, uint8_t\* fontBuffer, size_t length, uint32_t index)](#oh_drawing_registerfontbufferbyindex) | Registers a font using the font buffer of a TTC/OTC file. |
+| [uint32_t OH_Drawing_UnregisterFont(OH_Drawing_FontCollection\* fontCollection, const char\* fontFamily)](#oh_drawing_unregisterfont) | Unregisters a custom font by font name. <br>Unregistering a font that is currently in use may lead to text rendering exceptions (such as garbled characters or missing glyphs). <br>All typesetting objects that use the unregistered font name should be destroyed and recreated. |
+| [bool OH_Drawing_IsFontSupportedFromPath(const char\* path)](#oh_drawing_isfontsupportedfrompath) | Checks whether the system supports the font format of the specified path. |
+| [bool OH_Drawing_IsFontSupportedFromBuffer(uint8_t\* data, size_t dataLength)](#oh_drawing_isfontsupportedfrombuffer) | Checks whether the system supports the font format specified in the buffer. |
 
 ## Function description
 
@@ -50,9 +50,9 @@ Registers a custom font with the font manager. The supported font file formats a
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Drawing_FontCollection](capi-drawing-oh-drawing-fontcollection.md)* fontCollection | Indicates the pointer to an <b>OH_Drawing_FontCollection</b> object. |
-| const char* fontFamily | Name of the font to register. |
-| const char* familySrc | Path to the font file to register. |
+| [OH_Drawing_FontCollection](capi-drawing-oh-drawing-fontcollection.md)\* fontCollection | Indicates the pointer to an <b>OH_Drawing_FontCollection</b> object. |
+| const char\* fontFamily | Name of the font to register. |
+| const char\* familySrc | Path to the font file to register. |
 
 **Returns**:
 
@@ -80,9 +80,9 @@ Registers a font buffer in the font manager, supporting data read from ttf and o
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Drawing_FontCollection](capi-drawing-oh-drawing-fontcollection.md)* fontCollection | Indicates the pointer to an <b>OH_Drawing_FontCollection</b> object. |
-| const char* fontFamily | Font name of the font to register. |
-| uint8_t* fontBuffer | Buffer of the font file to register. |
+| [OH_Drawing_FontCollection](capi-drawing-oh-drawing-fontcollection.md)\* fontCollection | Indicates the pointer to an <b>OH_Drawing_FontCollection</b> object. |
+| const char\* fontFamily | Font name of the font to register. |
+| uint8_t\* fontBuffer | Buffer of the font file to register. |
 | size_t length | Length of the font file to register. Must match the actual length of fontBuffer. |
 
 **Returns**:
@@ -111,9 +111,9 @@ Registers a custom font using a ttc/otc file, with the index parameter specifyin
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Drawing_FontCollection](capi-drawing-oh-drawing-fontcollection.md)* fontCollection | Pointer to an [OH_Drawing_FontCollection](capi-drawing-oh-drawing-fontcollection.md) object. |
-| const char* fontFamily | Family name of the font to register. |
-| const char* familySrc | Path of the font file to register. |
+| [OH_Drawing_FontCollection](capi-drawing-oh-drawing-fontcollection.md)\* fontCollection | Pointer to an [OH_Drawing_FontCollection](capi-drawing-oh-drawing-fontcollection.md) object. |
+| const char\* fontFamily | Family name of the font to register. |
+| const char\* familySrc | Path of the font file to register. |
 | uint32_t index | Index of the font in the ttc/otc file. The value ranges from 0 to the total number of fonts minus 1. For non-ttc/otc files, set this parameter to 0. |
 
 **Returns**:
@@ -142,9 +142,9 @@ Registers a font using the font buffer of a TTC/OTC file.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Drawing_FontCollection](capi-drawing-oh-drawing-fontcollection.md)* fontCollection | Pointer to an [OH_Drawing_FontCollection](capi-drawing-oh-drawing-fontcollection.md) object. |
-| const char* fontFamily | Family name of the font to register. |
-| uint8_t* fontBuffer | Font buffer of the font file to register. |
+| [OH_Drawing_FontCollection](capi-drawing-oh-drawing-fontcollection.md)\* fontCollection | Pointer to an [OH_Drawing_FontCollection](capi-drawing-oh-drawing-fontcollection.md) object. |
+| const char\* fontFamily | Family name of the font to register. |
+| uint8_t\* fontBuffer | Font buffer of the font file to register. |
 | size_t length | Length of the byte stream data, which must match the actual length of fontBuffer. |
 | uint32_t index | Index of the font in the ttc/otc file. The value ranges from 0 to the number of fonts minus 1. For files in non-ttc/otc formats, set this parameter to 0. |
 
@@ -174,8 +174,8 @@ Unregisters a custom font by font name. <br>Unregistering a font that is current
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Drawing_FontCollection](capi-drawing-oh-drawing-fontcollection.md)* fontCollection | Pointer to an [OH_Drawing_FontCollection](capi-drawing-oh-drawing-fontcollection.md) object. |
-| const char* fontFamily | Font name to unregister. |
+| [OH_Drawing_FontCollection](capi-drawing-oh-drawing-fontcollection.md)\* fontCollection | Pointer to an [OH_Drawing_FontCollection](capi-drawing-oh-drawing-fontcollection.md) object. |
+| const char\* fontFamily | Font name to unregister. |
 
 **Returns**:
 
@@ -203,7 +203,7 @@ Checks whether the system supports the font format of the specified path.
 
 | Parameter | Description |
 | -- | -- |
-| const char* path | Absolute path of the font file. |
+| const char\* path | Absolute path of the font file. |
 
 **Returns**:
 
@@ -231,7 +231,7 @@ Checks whether the system supports the font format specified in the buffer.
 
 | Parameter | Description |
 | -- | -- |
-| uint8_t* data | Pointer to the buffer that contains the font data. |
+| uint8_t\* data | Pointer to the buffer that contains the font data. |
 | size_t dataLength | Size of the font data, in bytes. Must match the actual length of data. |
 
 **Returns**:

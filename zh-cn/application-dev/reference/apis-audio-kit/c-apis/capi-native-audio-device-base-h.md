@@ -36,15 +36,15 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| [OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceRole(OH_AudioDeviceDescriptor *audioDeviceDescriptor, OH_AudioDevice_Role *deviceRole)](#oh_audiodevicedescriptor_getdevicerole) | 查询目标音频设备描述符的设备角色。 |
-| [OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceType(OH_AudioDeviceDescriptor *audioDeviceDescriptor, OH_AudioDevice_Type *deviceType)](#oh_audiodevicedescriptor_getdevicetype) | 查询目标音频设备描述符的设备类型。 |
-| [OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceId(OH_AudioDeviceDescriptor *audioDeviceDescriptor, uint32_t *id)](#oh_audiodevicedescriptor_getdeviceid) | 查询目标音频设备描述符的设备ID。 |
-| [OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceName(OH_AudioDeviceDescriptor *audioDeviceDescriptor, char **name)](#oh_audiodevicedescriptor_getdevicename) | 查询目标音频设备描述符的设备名称。 |
-| [OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceAddress(OH_AudioDeviceDescriptor *audioDeviceDescriptor, char **address)](#oh_audiodevicedescriptor_getdeviceaddress) | 查询目标音频设备描述符的设备地址。 |
-| [OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceSampleRates(OH_AudioDeviceDescriptor *audioDeviceDescriptor, uint32_t **sampleRates, uint32_t *size)](#oh_audiodevicedescriptor_getdevicesamplerates) | 查询目标音频设备描述符的支持采样率数组。 |
-| [OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceChannelCounts(OH_AudioDeviceDescriptor *audioDeviceDescriptor, uint32_t **channelCounts, uint32_t *size)](#oh_audiodevicedescriptor_getdevicechannelcounts) | 查询目标音频设备描述符的支持声道数数组。 |
-| [OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceDisplayName(OH_AudioDeviceDescriptor *audioDeviceDescriptor, char **displayName)](#oh_audiodevicedescriptor_getdevicedisplayname) | 查询目标音频设备描述符的显示名称。 <br>此名称为目标音频设备所属产品设备的名称，如扬声器所属手机的设备名称。主要用于分布式音频场景下设备选择列表的显示。 |
-| [OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceEncodingTypes(OH_AudioDeviceDescriptor *audioDeviceDescriptor, OH_AudioStream_EncodingType **encodingTypes, uint32_t *size)](#oh_audiodevicedescriptor_getdeviceencodingtypes) | 查询目标音频设备描述符的支持编码类型数组。 |
+| [OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceRole(OH_AudioDeviceDescriptor \*audioDeviceDescriptor, OH_AudioDevice_Role \*deviceRole)](#oh_audiodevicedescriptor_getdevicerole) | 查询目标音频设备描述符的设备角色。 |
+| [OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceType(OH_AudioDeviceDescriptor \*audioDeviceDescriptor, OH_AudioDevice_Type \*deviceType)](#oh_audiodevicedescriptor_getdevicetype) | 查询目标音频设备描述符的设备类型。 |
+| [OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceId(OH_AudioDeviceDescriptor \*audioDeviceDescriptor, uint32_t \*id)](#oh_audiodevicedescriptor_getdeviceid) | 查询目标音频设备描述符的设备ID。 |
+| [OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceName(OH_AudioDeviceDescriptor \*audioDeviceDescriptor, char \*\*name)](#oh_audiodevicedescriptor_getdevicename) | 查询目标音频设备描述符的设备名称。 |
+| [OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceAddress(OH_AudioDeviceDescriptor \*audioDeviceDescriptor, char \*\*address)](#oh_audiodevicedescriptor_getdeviceaddress) | 查询目标音频设备描述符的设备地址。 |
+| [OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceSampleRates(OH_AudioDeviceDescriptor \*audioDeviceDescriptor, uint32_t \*\*sampleRates, uint32_t \*size)](#oh_audiodevicedescriptor_getdevicesamplerates) | 查询目标音频设备描述符的支持采样率数组。 |
+| [OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceChannelCounts(OH_AudioDeviceDescriptor \*audioDeviceDescriptor, uint32_t \*\*channelCounts, uint32_t \*size)](#oh_audiodevicedescriptor_getdevicechannelcounts) | 查询目标音频设备描述符的支持声道数数组。 |
+| [OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceDisplayName(OH_AudioDeviceDescriptor \*audioDeviceDescriptor, char \*\*displayName)](#oh_audiodevicedescriptor_getdevicedisplayname) | 查询目标音频设备描述符的显示名称。 <br>此名称为目标音频设备所属产品设备的名称，如扬声器所属手机的设备名称。主要用于分布式音频场景下设备选择列表的显示。 |
+| [OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceEncodingTypes(OH_AudioDeviceDescriptor \*audioDeviceDescriptor, OH_AudioStream_EncodingType \*\*encodingTypes, uint32_t \*size)](#oh_audiodevicedescriptor_getdeviceencodingtypes) | 查询目标音频设备描述符的支持编码类型数组。 |
 
 ## 枚举类型说明
 
@@ -219,8 +219,8 @@ OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceRole(OH_AudioDeviceDescr
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AudioDeviceDescriptor](capi-ohaudio-oh-audiodevicedescriptor.md) *audioDeviceDescriptor | [in] 音频设备描述符。可通过 [OH_AudioRoutingManager](capi-ohaudio-oh-audioroutingmanager.md) 的设备查询或监听接口获取。 |
-| [OH_AudioDevice_Role](capi-native-audio-device-base-h.md#oh_audiodevice_role) *deviceRole | [out] 获取设备角色的指针。 |
+| [OH_AudioDeviceDescriptor](capi-ohaudio-oh-audiodevicedescriptor.md) \*audioDeviceDescriptor | [in] 音频设备描述符。可通过 [OH_AudioRoutingManager](capi-ohaudio-oh-audioroutingmanager.md) 的设备查询或监听接口获取。 |
+| [OH_AudioDevice_Role](capi-native-audio-device-base-h.md#oh_audiodevice_role) \*deviceRole | [out] 获取设备角色的指针。 |
 
 **返回值：**
 
@@ -248,8 +248,8 @@ OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceType(OH_AudioDeviceDescr
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AudioDeviceDescriptor](capi-ohaudio-oh-audiodevicedescriptor.md) *audioDeviceDescriptor | [in] 音频设备描述符。可通过 [OH_AudioRoutingManager](capi-ohaudio-oh-audioroutingmanager.md) 的设备查询或监听接口获取。 |
-| [OH_AudioDevice_Type](capi-native-audio-device-base-h.md#oh_audiodevice_type) *deviceType | [out] 获取设备类型的指针。 |
+| [OH_AudioDeviceDescriptor](capi-ohaudio-oh-audiodevicedescriptor.md) \*audioDeviceDescriptor | [in] 音频设备描述符。可通过 [OH_AudioRoutingManager](capi-ohaudio-oh-audioroutingmanager.md) 的设备查询或监听接口获取。 |
+| [OH_AudioDevice_Type](capi-native-audio-device-base-h.md#oh_audiodevice_type) \*deviceType | [out] 获取设备类型的指针。 |
 
 **返回值：**
 
@@ -277,8 +277,8 @@ OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceId(OH_AudioDeviceDescrip
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AudioDeviceDescriptor](capi-ohaudio-oh-audiodevicedescriptor.md) *audioDeviceDescriptor | [in] 音频设备描述符。可通过 [OH_AudioRoutingManager](capi-ohaudio-oh-audioroutingmanager.md) 的设备查询或监听接口获取。 |
-| uint32_t *id | [out] 获取设备ID的指针。 |
+| [OH_AudioDeviceDescriptor](capi-ohaudio-oh-audiodevicedescriptor.md) \*audioDeviceDescriptor | [in] 音频设备描述符。可通过 [OH_AudioRoutingManager](capi-ohaudio-oh-audioroutingmanager.md) 的设备查询或监听接口获取。 |
+| uint32_t \*id | [out] 获取设备ID的指针。 |
 
 **返回值：**
 
@@ -306,8 +306,8 @@ OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceName(OH_AudioDeviceDescr
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AudioDeviceDescriptor](capi-ohaudio-oh-audiodevicedescriptor.md) *audioDeviceDescriptor | [in] 音频设备描述符。可通过 [OH_AudioRoutingManager](capi-ohaudio-oh-audioroutingmanager.md) 的设备查询或监听接口获取。 |
-| char **name | [out] 获取设备名称字符串的指针。 <br>不要单独释放此指针指向的内存，而是调用 [OH_AudioRoutingManager_ReleaseDevices](capi-native-audio-routing-manager-h.md#oh_audioroutingmanager_releasedevices) 在不使用时释放所有内存。 |
+| [OH_AudioDeviceDescriptor](capi-ohaudio-oh-audiodevicedescriptor.md) \*audioDeviceDescriptor | [in] 音频设备描述符。可通过 [OH_AudioRoutingManager](capi-ohaudio-oh-audioroutingmanager.md) 的设备查询或监听接口获取。 |
+| char \*\*name | [out] 获取设备名称字符串的指针。 <br>不要单独释放此指针指向的内存，而是调用 [OH_AudioRoutingManager_ReleaseDevices](capi-native-audio-routing-manager-h.md#oh_audioroutingmanager_releasedevices) 在不使用时释放所有内存。 |
 
 **返回值：**
 
@@ -335,8 +335,8 @@ OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceAddress(OH_AudioDeviceDe
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AudioDeviceDescriptor](capi-ohaudio-oh-audiodevicedescriptor.md) *audioDeviceDescriptor | [in] 音频设备描述符。可通过 [OH_AudioRoutingManager](capi-ohaudio-oh-audioroutingmanager.md) 的设备查询或监听接口获取。 |
-| char **address | [out] 获取设备地址字符串的指针。 <br>不要单独释放此指针指向的内存，而是调用[OH_AudioRoutingManager_ReleaseDevices](capi-native-audio-routing-manager-h.md#oh_audioroutingmanager_releasedevices)，在不使用时释放所有内存。 |
+| [OH_AudioDeviceDescriptor](capi-ohaudio-oh-audiodevicedescriptor.md) \*audioDeviceDescriptor | [in] 音频设备描述符。可通过 [OH_AudioRoutingManager](capi-ohaudio-oh-audioroutingmanager.md) 的设备查询或监听接口获取。 |
+| char \*\*address | [out] 获取设备地址字符串的指针。 <br>不要单独释放此指针指向的内存，而是调用[OH_AudioRoutingManager_ReleaseDevices](capi-native-audio-routing-manager-h.md#oh_audioroutingmanager_releasedevices)，在不使用时释放所有内存。 |
 
 **返回值：**
 
@@ -364,9 +364,9 @@ OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceSampleRates(OH_AudioDevi
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AudioDeviceDescriptor](capi-ohaudio-oh-audiodevicedescriptor.md) *audioDeviceDescriptor | [in] 音频设备描述符。可通过 [OH_AudioRoutingManager](capi-ohaudio-oh-audioroutingmanager.md) 的设备查询或监听接口获取。 |
-| uint32_t **sampleRates | [out] 获取采样率数组的指针，单位为Hz。 <br>不要单独释放此指针指向的内存，而是调用[OH_AudioRoutingManager_ReleaseDevices](capi-native-audio-routing-manager-h.md#oh_audioroutingmanager_releasedevices)，在不使用时释放所有内存。 |
-| uint32_t *size | [out] 获取采样率数组长度的指针。 |
+| [OH_AudioDeviceDescriptor](capi-ohaudio-oh-audiodevicedescriptor.md) \*audioDeviceDescriptor | [in] 音频设备描述符。可通过 [OH_AudioRoutingManager](capi-ohaudio-oh-audioroutingmanager.md) 的设备查询或监听接口获取。 |
+| uint32_t \*\*sampleRates | [out] 获取采样率数组的指针，单位为Hz。 <br>不要单独释放此指针指向的内存，而是调用[OH_AudioRoutingManager_ReleaseDevices](capi-native-audio-routing-manager-h.md#oh_audioroutingmanager_releasedevices)，在不使用时释放所有内存。 |
+| uint32_t \*size | [out] 获取采样率数组长度的指针。 |
 
 **返回值：**
 
@@ -394,9 +394,9 @@ OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceChannelCounts(OH_AudioDe
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AudioDeviceDescriptor](capi-ohaudio-oh-audiodevicedescriptor.md) *audioDeviceDescriptor | [in] 音频设备描述符。可通过 [OH_AudioRoutingManager](capi-ohaudio-oh-audioroutingmanager.md) 的设备查询或监听接口获取。 |
-| uint32_t **channelCounts | [out] 获取声道数数组的指针。 <br>不要单独释放此指针指向的内存，而是调用[OH_AudioRoutingManager_ReleaseDevices](capi-native-audio-routing-manager-h.md#oh_audioroutingmanager_releasedevices) 在不使用时释放所有内存。 |
-| uint32_t *size | [out] 获取声道数数组长度的指针。 |
+| [OH_AudioDeviceDescriptor](capi-ohaudio-oh-audiodevicedescriptor.md) \*audioDeviceDescriptor | [in] 音频设备描述符。可通过 [OH_AudioRoutingManager](capi-ohaudio-oh-audioroutingmanager.md) 的设备查询或监听接口获取。 |
+| uint32_t \*\*channelCounts | [out] 获取声道数数组的指针。 <br>不要单独释放此指针指向的内存，而是调用[OH_AudioRoutingManager_ReleaseDevices](capi-native-audio-routing-manager-h.md#oh_audioroutingmanager_releasedevices) 在不使用时释放所有内存。 |
+| uint32_t \*size | [out] 获取声道数数组长度的指针。 |
 
 **返回值：**
 
@@ -424,8 +424,8 @@ OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceDisplayName(OH_AudioDevi
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AudioDeviceDescriptor](capi-ohaudio-oh-audiodevicedescriptor.md) *audioDeviceDescriptor | [in] 音频设备描述符。可通过 [OH_AudioRoutingManager](capi-ohaudio-oh-audioroutingmanager.md) 的设备查询或监听接口获取。 |
-| char **displayName | [out] 获取显示名称值字符串的指针。 <br>不要单独释放此指针指向的内存，而是调用[OH_AudioRoutingManager_ReleaseDevices](capi-native-audio-routing-manager-h.md#oh_audioroutingmanager_releasedevices)，在不使用时释放所有内存。 |
+| [OH_AudioDeviceDescriptor](capi-ohaudio-oh-audiodevicedescriptor.md) \*audioDeviceDescriptor | [in] 音频设备描述符。可通过 [OH_AudioRoutingManager](capi-ohaudio-oh-audioroutingmanager.md) 的设备查询或监听接口获取。 |
+| char \*\*displayName | [out] 获取显示名称值字符串的指针。 <br>不要单独释放此指针指向的内存，而是调用[OH_AudioRoutingManager_ReleaseDevices](capi-native-audio-routing-manager-h.md#oh_audioroutingmanager_releasedevices)，在不使用时释放所有内存。 |
 
 **返回值：**
 
@@ -453,9 +453,9 @@ OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceEncodingTypes(OH_AudioDe
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AudioDeviceDescriptor](capi-ohaudio-oh-audiodevicedescriptor.md) *audioDeviceDescriptor | [in] 音频设备描述符。可通过 [OH_AudioRoutingManager](capi-ohaudio-oh-audioroutingmanager.md) 的设备查询或监听接口获取。 |
-| [OH_AudioStream_EncodingType](capi-native-audiostream-base-h.md#oh_audiostream_encodingtype) **encodingTypes | [out] 获取音频编码类型数组的指针。 <br>不要单独释放此指针指向的内存，而是调用[OH_AudioRoutingManager_ReleaseDevices](capi-native-audio-routing-manager-h.md#oh_audioroutingmanager_releasedevices)，在不使用时释放所有内存。 |
-| uint32_t *size | [out] 获取编码类型大小值的指针变量。 |
+| [OH_AudioDeviceDescriptor](capi-ohaudio-oh-audiodevicedescriptor.md) \*audioDeviceDescriptor | [in] 音频设备描述符。可通过 [OH_AudioRoutingManager](capi-ohaudio-oh-audioroutingmanager.md) 的设备查询或监听接口获取。 |
+| [OH_AudioStream_EncodingType](capi-native-audiostream-base-h.md#oh_audiostream_encodingtype) \*\*encodingTypes | [out] 获取音频编码类型数组的指针。 <br>不要单独释放此指针指向的内存，而是调用[OH_AudioRoutingManager_ReleaseDevices](capi-native-audio-routing-manager-h.md#oh_audioroutingmanager_releasedevices)，在不使用时释放所有内存。 |
+| uint32_t \*size | [out] 获取编码类型大小值的指针变量。 |
 
 **返回值：**
 

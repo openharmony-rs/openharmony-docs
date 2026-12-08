@@ -32,13 +32,13 @@ Defines the message authentication code interfaces.
 
 | Name | Description |
 | -- | -- |
-| [OH_Crypto_ErrCode OH_CryptoMac_Create(const char *algoName, OH_CryptoMac **ctx)](#oh_cryptomac_create) | Creates a MAC context based on the given algorithm name. |
-| [OH_Crypto_ErrCode OH_CryptoMac_SetParam(OH_CryptoMac *ctx, CryptoMac_ParamType type, const Crypto_DataBlob *value)](#oh_cryptomac_setparam) | Sets the specified parameter of the MAC context. |
-| [OH_Crypto_ErrCode OH_CryptoMac_Init(OH_CryptoMac *ctx, const OH_CryptoSymKey *key)](#oh_cryptomac_init) | Initializes the MAC context with a symmetric key. |
-| [OH_Crypto_ErrCode OH_CryptoMac_Update(OH_CryptoMac *ctx, const Crypto_DataBlob *in)](#oh_cryptomac_update) | Updates MAC data. |
-| [OH_Crypto_ErrCode OH_CryptoMac_Final(OH_CryptoMac *ctx, Crypto_DataBlob *out)](#oh_cryptomac_final) | Finishes the MAC operation. |
-| [OH_Crypto_ErrCode OH_CryptoMac_GetLength(OH_CryptoMac *ctx, uint32_t *length)](#oh_cryptomac_getlength) | Obtains the MAC result length. |
-| [void OH_CryptoMac_Destroy(OH_CryptoMac *ctx)](#oh_cryptomac_destroy) | Destroys the MAC context. |
+| [OH_Crypto_ErrCode OH_CryptoMac_Create(const char \*algoName, OH_CryptoMac \*\*ctx)](#oh_cryptomac_create) | Creates a MAC context based on the given algorithm name. |
+| [OH_Crypto_ErrCode OH_CryptoMac_SetParam(OH_CryptoMac \*ctx, CryptoMac_ParamType type, const Crypto_DataBlob \*value)](#oh_cryptomac_setparam) | Sets the specified parameter of the MAC context. |
+| [OH_Crypto_ErrCode OH_CryptoMac_Init(OH_CryptoMac \*ctx, const OH_CryptoSymKey \*key)](#oh_cryptomac_init) | Initializes the MAC context with a symmetric key. |
+| [OH_Crypto_ErrCode OH_CryptoMac_Update(OH_CryptoMac \*ctx, const Crypto_DataBlob \*in)](#oh_cryptomac_update) | Updates MAC data. |
+| [OH_Crypto_ErrCode OH_CryptoMac_Final(OH_CryptoMac \*ctx, Crypto_DataBlob \*out)](#oh_cryptomac_final) | Finishes the MAC operation. |
+| [OH_Crypto_ErrCode OH_CryptoMac_GetLength(OH_CryptoMac \*ctx, uint32_t \*length)](#oh_cryptomac_getlength) | Obtains the MAC result length. |
+| [void OH_CryptoMac_Destroy(OH_CryptoMac \*ctx)](#oh_cryptomac_destroy) | Destroys the MAC context. |
 
 ## Enum type description
 
@@ -88,8 +88,8 @@ Creates a MAC context based on the given algorithm name.
 
 | Parameter | Description |
 | -- | -- |
-| const char *algoName | [in] MAC algorithm name. Cannot be NULL. Supports "HMAC" and "CMAC". |
-| [OH_CryptoMac](capi-cryptomacapi-oh-cryptomac.md) **ctx | [out] Pointer to the MAC context pointer. ctx cannot be NULL, *ctx must be NULL. |
+| const char \*algoName | [in] MAC algorithm name. Cannot be NULL. Supports "HMAC" and "CMAC". |
+| [OH_CryptoMac](capi-cryptomacapi-oh-cryptomac.md) \*\*ctx | [out] Pointer to the MAC context pointer. ctx cannot be NULL, *ctx must be NULL. |
 
 **Returns**:
 
@@ -122,9 +122,9 @@ Sets the specified parameter of the MAC context.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_CryptoMac](capi-cryptomacapi-oh-cryptomac.md) *ctx | [in] MAC context. Cannot be NULL. |
+| [OH_CryptoMac](capi-cryptomacapi-oh-cryptomac.md) \*ctx | [in] MAC context. Cannot be NULL. |
 | [CryptoMac_ParamType](capi-crypto-mac-h.md#cryptomac_paramtype) type | [in] MAC parameter type. |
-| [const Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *value | [in] Parameter value. This function performs a deep copy of the data in value. The caller can release value immediately after the function returns. Cannot be NULL. |
+| [const Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) \*value | [in] Parameter value. This function performs a deep copy of the data in value. The caller can release value immediately after the function returns. Cannot be NULL. |
 
 **Returns**:
 
@@ -157,8 +157,8 @@ Initializes the MAC context with a symmetric key.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_CryptoMac](capi-cryptomacapi-oh-cryptomac.md) *ctx | [in] MAC context. Cannot be NULL. |
-| [const OH_CryptoSymKey](capi-cryptosymkeyapi-oh-cryptosymkey.md) *key | [in] Symmetric key. Cannot be NULL. |
+| [OH_CryptoMac](capi-cryptomacapi-oh-cryptomac.md) \*ctx | [in] MAC context. Cannot be NULL. |
+| [const OH_CryptoSymKey](capi-cryptosymkeyapi-oh-cryptosymkey.md) \*key | [in] Symmetric key. Cannot be NULL. |
 
 **Returns**:
 
@@ -191,8 +191,8 @@ Updates MAC data.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_CryptoMac](capi-cryptomacapi-oh-cryptomac.md) *ctx | [in] MAC context. Cannot be NULL. |
-| [const Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *in | [in] Data to update. Cannot be NULL. |
+| [OH_CryptoMac](capi-cryptomacapi-oh-cryptomac.md) \*ctx | [in] MAC context. Cannot be NULL. |
+| [const Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) \*in | [in] Data to update. Cannot be NULL. |
 
 **Returns**:
 
@@ -227,8 +227,8 @@ Finishes the MAC operation.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_CryptoMac](capi-cryptomacapi-oh-cryptomac.md) *ctx | [in] MAC context. Cannot be NULL. |
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *out | [out] Pointer to the Crypto_DataBlob structure for storing the MAC result. Cannot be NULL. Initialize out to {0} before calling. Do not pre-allocate out->data. |
+| [OH_CryptoMac](capi-cryptomacapi-oh-cryptomac.md) \*ctx | [in] MAC context. Cannot be NULL. |
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) \*out | [out] Pointer to the Crypto_DataBlob structure for storing the MAC result. Cannot be NULL. Initialize out to {0} before calling. Do not pre-allocate out->data. |
 
 **Returns**:
 
@@ -256,8 +256,8 @@ Obtains the MAC result length.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_CryptoMac](capi-cryptomacapi-oh-cryptomac.md) *ctx | [in] MAC context. Cannot be NULL. |
-| uint32_t *length | [out] MAC length in bytes. Cannot be NULL. Memory allocated by the caller. |
+| [OH_CryptoMac](capi-cryptomacapi-oh-cryptomac.md) \*ctx | [in] MAC context. Cannot be NULL. |
+| uint32_t \*length | [out] MAC length in bytes. Cannot be NULL. Memory allocated by the caller. |
 
 **Returns**:
 
@@ -285,6 +285,6 @@ Destroys the MAC context.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_CryptoMac](capi-cryptomacapi-oh-cryptomac.md) *ctx | [in] MAC context. |
+| [OH_CryptoMac](capi-cryptomacapi-oh-cryptomac.md) \*ctx | [in] MAC context. |
 
 

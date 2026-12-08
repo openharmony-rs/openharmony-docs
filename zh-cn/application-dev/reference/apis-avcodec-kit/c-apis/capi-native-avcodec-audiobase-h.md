@@ -26,7 +26,7 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| const char *OH_MD_KEY_AUDIO_DSD_CODEC_TYPE | DSD解码类型的键，值类型为int32_t，取值请参见[OH_AVCodec_DSDCodecType](capi-native-avcodec-audiobase-h.md#oh_avcodec_dsdcodectype)。 该键是可选参数，只用来标记DSD解码类型，默认值为OH_AVCODEC_DSD_CODEC_LSBF_PLANAR(0)。<br>**起始版本：** 26.1.0<br>**系统能力：** SystemCapability.Multimedia.Media.CodecBase<br><!--Device-const char *OH_MD_KEY_AUDIO_DSD_CODEC_TYPE--><!--Device-const char *OH_MD_KEY_AUDIO_DSD_CODEC_TYPE-End--> |
+| const char \*OH_MD_KEY_AUDIO_DSD_CODEC_TYPE | DSD解码类型的键，值类型为int32_t，取值请参见[OH_AVCodec_DSDCodecType](capi-native-avcodec-audiobase-h.md#oh_avcodec_dsdcodectype)。 该键是可选参数，只用来标记DSD解码类型，默认值为OH_AVCODEC_DSD_CODEC_LSBF_PLANAR(0)。<br>**起始版本：** 26.1.0<br>**系统能力：** SystemCapability.Multimedia.Media.CodecBase<br><!--Device-const char *OH_MD_KEY_AUDIO_DSD_CODEC_TYPE--><!--Device-const char *OH_MD_KEY_AUDIO_DSD_CODEC_TYPE-End--> |
 
 ## 枚举类型说明
 
