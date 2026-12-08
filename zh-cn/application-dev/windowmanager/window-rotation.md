@@ -156,3 +156,7 @@
 
 - [setPreferredOrientation()](../reference/apis-arkui/arkts-apis-window-Window.md#setpreferredorientation9-1)接口仅在支持传感器旋转的设备（如手机、平板）上生效；在无传感器的设备上（如TV）或传感器旋转被禁用的设备上（如PC模式）可正常调用，但应用显示方向不会变化，详见[旋转接口的行为限制](#旋转接口的行为限制)。
 - 不同设备形态（直板机/类直板机形态、平板/类平板形态、折叠机折叠态/展开态）下可旋转的方向存在差异，详见[旋转策略及设备差异性](#旋转策略及设备差异性)。
+
+## 相关资源
+
+- [窗口智感旋转Skill](https://matrix.openharmony.cn/#/skillSquare/details?id=6ad57cd06165890296d71d0b)
