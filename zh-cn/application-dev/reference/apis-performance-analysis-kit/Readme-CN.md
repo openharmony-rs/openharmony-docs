@@ -31,7 +31,7 @@
     - [HiAppEvent](capi-hiappevent.md)
     - [HiCollie](capi-hicollie.md)
     - [HiDebug](capi-hidebug.md)
-    - [HiLog](capi-hilog.md)
+    - [hilog](capi-hilog.md)
     - [HiTrace](capi-hitrace.md)
   - 头文件<!--performance-analysis-headerfile-->
     - [hiappevent.h](capi-hiappevent-h.md)
