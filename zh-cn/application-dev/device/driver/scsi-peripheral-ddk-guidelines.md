@@ -127,7 +127,7 @@ libscsi.z.so
    初始化ScsiPeripheralDDK后，使用 scsi_peripheral_api.h 的 OH_ScsiPeripheral_Open 打开SCSI设备，需要传入 deviceId 和接口编号 interfaceIndex。其中 deviceId 可通过 USB 设备总线的总线编号（busNum）左移32位后与设备地址（devAddr）进行或运算得到，即 (busNum << 32) | devAddr；interfaceIndex 为需要打开的 USB 接口索引，对应接口描述符中的 bInterfaceNumber，可通过 USB DDK 接口 OH_Usb_GetConfigDescriptor 获取配置描述符后从中读取。
 
    <!-- @[driver_scsi_step2_1](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DriverDevelopmentKit/ScsiPeripheralDemo/entry/src/main/cpp/hello.cpp) --> 
-
+   
    ``` C++
    // JS层传下来的是扩展外设框架的32位deviceId（busNum << 16 | devAddr）
    // 需拆解后重新组合成USB DDK所需的64位deviceId（busNum << 32 | devAddr）
