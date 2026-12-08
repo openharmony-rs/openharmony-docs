@@ -525,6 +525,16 @@ avRecorder.setWatermark(watermark, watermarkConfig).then(() => {
 });
 ```
 
+## AVRecorderProfile<sup>9+</sup>
+
+音视频录制配置参数。
+
+**系统能力：** SystemCapability.Multimedia.Media.AVRecorder
+
+| 名称             | 类型                                         | 只读 | 可选 | 说明                                                         |
+| ---------------- | -------------------------------------------- | ---- | ---- | ------------------------------------------------------------ |
+| enableRoi        | boolean                                      | 否   | 是   | 视频录制场景，是否启用ROI编码，仅在输入buffer携带随帧ROI信息时才生效。<br>1. true/不赋值：启用ROI编码，编码器会使用buffer内的ROI信息做码率优化。<br>2. false：关闭ROI编码，即使输入Buffer携带ROI信息，编码器也忽略该ROI数据，按普通策略编码。<br>默认值：true<br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口：** 此接口为系统接口。 |
+
 ## VideoRecorder<sup>9+</sup>
 
 > **说明：**
