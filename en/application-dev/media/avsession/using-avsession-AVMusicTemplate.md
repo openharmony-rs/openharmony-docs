@@ -1,3 +1,11 @@
+---
+kits: ["AVSession Kit"]
+description: "Describes how media applications integrate with the playback control center using an audio template starting from API version 23. It covers creating an audio template instance, registering event listeners, synchronizing application data, unregistering listeners, and releasing resources."
+keywords: [audio template, AVMusicTemplate, createAVMusicTemplate, audio template event listeners, user information synchronization, in-vehicle media center]
+doctype: guide
+status: active
+---
+
 # Using the Audio Template
 <!--Kit: AVSession Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chen-gong1-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=a5f6debbb5021e5c5dde0fd2adae1cd563dbd43e translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=3d10137c19a53e577884faede78d97347735e776 translatedAt=2026-12-07T08:21:25.090Z nl=1 -->
 
 Starting from API version 23, media applications can integrate with the Media Controller through the audio template capability. This capability provides a unified user interface and playback control experience for audio and video content, reducing application-side development effort. This section describes the audio template APIs and the basic development workflow, including integrating with the Media Controller, reporting media information (such as the title, author, and playback state), and responding to playback control commands (such as play, pause, search, and favorite) issued by the Media Controller.
 
@@ -117,7 +125,7 @@ The basic steps for a media application to access the audio template are as foll
 
    To display the main audio template interface, register both of the following callbacks:
 
-   - [onQueryMainTabs](../../reference/apis-avsession-kit/arkts-apis-avMusicTemplate-AVMusicTemplate.md#onquerymaintabs): Registers a callback for querying the main tabs. Return the collection of tab data to display on the main interface. The `tabId` for **Home** must be `"minePage"`.
+   - [onQueryMainTabs](../../reference/apis-avsession-kit/arkts-apis-avMusicTemplate-AVMusicTemplate.md#onquerymaintabs): Registers a callback for querying the main tabs. Return the collection of tab data to display on the main interface. The `tabId` for the **Me** tab must be `"minePage"`.
    - [onQueryMediaTabContent](../../reference/apis-avsession-kit/arkts-apis-avMusicTemplate-AVMusicTemplate.md#onquerymediatabcontent): Registers the listener for querying media tab content events. Provides page display content data based on the `tabId`.
    
    <!-- @[template_register_listener](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVSession/TemplateProvider/entry/src/main/ets/manager/TemplateManager.ets) -->
@@ -158,8 +166,8 @@ The basic steps for a media application to access the audio template are as foll
          tabName: 'Home'
        };
        let mineTab: avMusicTemplate.MediaTab = {
-         tabId: 'mine',
-         tabName: 'Mine'
+         tabId: 'minePage',
+         tabName: 'Me'
        };
        let mainTabs: avMusicTemplate.MediaTab[] = [homeTab, mineTab];
        return mainTabs;
@@ -321,3 +329,8 @@ The basic steps for a media application to access the audio template are as foll
      // ...
    }
    ```
+
+## Related Topics
+
+- [About This Kit](avsession-overview.md)
+- [Samples for AVSession Kit Guides](avsession-kit-samples.md)

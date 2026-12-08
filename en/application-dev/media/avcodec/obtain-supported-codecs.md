@@ -1,7 +1,7 @@
 ---
 kits: ["AVCodec Kit / Audio and Video Codec Services"]
-description: "Describes querying supported codecs and their capabilities through AVCapability, including creation by name, hardware/software-specific configuration, multiple codec instances, profile and level queries, and DRM secure decoder selection."
-keywords: [encoding capability query, decoding capability query, codec parameter query, codec property query, DRM secure decoder query, OH_AVCapability]
+description: "Describes querying supported codecs and their capabilities through AVCapability, including creation by name, hardware/software-specific configuration, multiple codec instances, profile and level queries, and DRM decoder selection."
+keywords: [hardware and software codecs, multiple codec instances, bitrate control modes, codec profiles and levels, DRM decoders]
 doctype: guide
 status: active
 ---
@@ -14,7 +14,7 @@ status: active
 <!--Designer: @dpy2650-->
 <!--Tester: @cyakee-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=30796e72f994ce36bee3cc88511bea76ba0af426 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=432e58c7972ea4224e531528ad046f773d50797a translatedAt=2026-12-07T07:44:47.104Z nl=1 -->
 
 Due to differences in sources, codec protocols, and device capabilities, the available codecs and their capabilities vary across different devices.
 
@@ -24,20 +24,24 @@ To ensure that codec behavior meets expectations, use the audio and video codec 
 
 1. Link the dynamic libraries in the CMake script.
 
+   <!-- @[capability_cmake_link_libraries](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/CodecCapabilitySample/entry/src/main/cpp/CMakeLists.txt) -->
+
    ``` cmake
-   target_link_libraries(sample PUBLIC libnative_media_codecbase.so)
-   target_link_libraries(sample PUBLIC libnative_media_core.so)
-   target_link_libraries(sample PUBLIC libnative_media_venc.so)
-   target_link_libraries(sample PUBLIC libnative_media_vdec.so)
-   target_link_libraries(sample PUBLIC libnative_media_acodec.so)
+   target_link_libraries(capability PUBLIC libnative_media_codecbase.so)
+   target_link_libraries(capability PUBLIC libnative_media_core.so)
+   target_link_libraries(capability PUBLIC libnative_media_venc.so)
+   target_link_libraries(capability PUBLIC libnative_media_vdec.so)
+   target_link_libraries(capability PUBLIC libnative_media_acodec.so)
    ```
    > **NOTE**
    >
-   > The word **sample** in the preceding code snippet is only an example. Use the actual project directory name.
+   > The word **capability** in the preceding code snippet is only an example. Use the actual project directory name.
 
 2. Add the header files.
 
-   ```c++
+   <!-- @[capability_include_headers](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/CodecCapabilitySample/entry/src/main/cpp/capability/include/CapabilityQuery.h) -->
+
+   ``` c++
    #include <algorithm>
    #include <multimedia/player_framework/native_avcapability.h>
    #include <multimedia/player_framework/native_avcodec_audiocodec.h>
@@ -51,21 +55,28 @@ To ensure that codec behavior meets expectations, use the audio and video codec 
 
    Method 1: Call [OH_AVCodec_GetCapability](../../reference/apis-avcodec-kit/capi-native-avcapability-h.md#oh_avcodec_getcapability) to obtain the audio/video codec capability instance recommended by the system.
    
-   ```c++
+
+   <!-- @[capability_get_by_mime](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/CodecCapabilitySample/entry/src/main/cpp/capability/CapabilityQuery.cpp) -->
+
+   ``` c++
    // Obtain the AAC decoder capability instance recommended by the system.
    OH_AVCapability *capability = OH_AVCodec_GetCapability(OH_AVCODEC_MIMETYPE_AUDIO_AAC, false);
    ```
 
    Method 2: Call [OH_AVCodec_GetCapabilityByCategory](../../reference/apis-avcodec-kit/capi-native-avcapability-h.md#oh_avcodec_getcapabilitybycategory) to obtain the codec capability instance for the specified hardware or software.
 
-   ```c++
+   <!-- @[capability_get_by_category](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/CodecCapabilitySample/entry/src/main/cpp/capability/CapabilityQuery.cpp) -->
+
+   ``` c++
    // Obtain the AVC encoder capability instance for the specified hardware.
    OH_AVCapability *capability = OH_AVCodec_GetCapabilityByCategory(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true, HARDWARE);
    ```
 
    Method 3: Starting from API version 24, you can call [OH_AVCodec_GetCapabilityList](../../reference/apis-avcodec-kit/capi-native-avcapability-h.md#oh_avcodec_getcapabilitylist) to obtain the full list of capability instances for a specified codec type (for example, video decoder).
 
-   ```c++
+   <!-- @[capability_get_capability_list](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/CodecCapabilitySample/entry/src/main/cpp/capability/CapabilityQuery.cpp) -->
+
+   ``` c++
    // Obtain the list of capability instances of all video decoders in the system.
    uint32_t count = 0;
    OH_AVCapability **capabilityList = OH_AVCodec_GetCapabilityList(OH_AVCODEC_TYPE_VIDEO_DECODER, &count);
@@ -87,20 +98,22 @@ If there are multiple codecs of the same MIME type, use the **OH_XXX_CreateByMim
 
 The following is an example of creating an H.264 software decoder when both the H.264 software decoder and H.264 hardware decoder exist:
 
-```c++
+<!-- @[capability_create_decoder_by_name](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/CodecCapabilitySample/entry/src/main/cpp/capability/CapabilityQuery.cpp) -->
+
+``` c++
 // 1. Obtain an H.264 software decoder capability instance.
 OH_AVCapability *capability = OH_AVCodec_GetCapabilityByCategory(OH_AVCODEC_MIMETYPE_VIDEO_AVC, false, SOFTWARE);
 if (capability != nullptr) {
-   // 2. Obtain the name of the H.264 software decoder.
-   const char *codecName = OH_AVCapability_GetName(capability);
-   // 3. Create an H.264 software decoder instance.
-   OH_AVCodec *videoDec = OH_VideoDecoder_CreateByName(codecName);
+    // 2. Obtain the name of the H.264 software decoder.
+    const char *codecName = OH_AVCapability_GetName(capability);
+    // 3. Create an H.264 software decoder instance.
+    OH_AVCodec *videoDec = OH_VideoDecoder_CreateByName(codecName);
 }
 ```
 
 ### Setting Codec Parameters by Software or Hardware
 
-The definitions of software codecs and hardware codecs are as follows:
+The two codec categories are software codecs and hardware codecs. They are defined as follows:
 
 * **Software codec**: a codec that runs on the CPU, featuring flexible iteration, good compatibility, and strong expandability.
 
@@ -114,28 +127,30 @@ When hardware codecs are sufficient and meet capability requirements, prioritize
 
 The following is an example of differentiated frame rate configuration for video encoding based on hardware/software categories.
 
-```c++
+<!-- @[capability_config_by_category](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/CodecCapabilitySample/entry/src/main/cpp/capability/CapabilityQuery.cpp) -->
+
+``` c++
 // 1. Check whether the recommended H.264 encoder is a hardware codec.
 OH_AVCapability *capability = OH_AVCodec_GetCapability(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true);
 if (capability == nullptr) {
-   // Handle exceptions.
+    // Handle exceptions.
 }
 bool isHardware = OH_AVCapability_IsHardware(capability);
 // 2. Carry out differentiated configuration based on the software or hardware type.
 OH_AVCodec *videoEnc = OH_VideoEncoder_CreateByMime(OH_AVCODEC_MIMETYPE_VIDEO_AVC);
 if (videoEnc == nullptr) {
-   // Handle exceptions.
+    // Handle exceptions.
 }
 OH_AVFormat *format = OH_AVFormat_CreateVideoFormat(OH_AVCODEC_MIMETYPE_VIDEO_AVC, 1920, 1080);
 if (format == nullptr) {
-   // Handle exceptions.
+    // Handle exceptions.
 }
 double frameRate = isHardware ? 60.0 : 30.0;
 if (!OH_AVFormat_SetDoubleValue(format, OH_MD_KEY_FRAME_RATE, frameRate)) {
-   // Handle exceptions.
+    // Handle exceptions.
 }
 if (OH_VideoEncoder_Configure(videoEnc, format) != AV_ERR_OK) {
-   // Handle exceptions.
+    // Handle exceptions.
 }
 OH_AVFormat_Destroy(format);
 ```
@@ -150,36 +165,38 @@ Multiple codecs are required in certain scenarios. However, the number of codec 
 
 Prioritize creating hardware decoder instances; if resources are insufficient, create software decoder instances. An example is as follows:
 
-```c++
+<!-- @[capability_create_multi_decoders](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/CodecCapabilitySample/entry/src/main/cpp/capability/CapabilityQuery.cpp) -->
+
+``` c++
 constexpr int32_t NEEDED_VDEC_NUM = 8;
 // 1. Create hardware decoder instances.
 OH_AVCapability *capHW = OH_AVCodec_GetCapabilityByCategory(OH_AVCODEC_MIMETYPE_VIDEO_AVC, false, HARDWARE);
 if (capHW == nullptr) {
-   // Handle exceptions.
+    // Handle exceptions.
 }
 int32_t vDecNumHW = std::min(OH_AVCapability_GetMaxSupportedInstances(capHW), NEEDED_VDEC_NUM);
 int32_t createdVDecNum = 0;
 for (int i = 0; i < vDecNumHW; i++) {
-   OH_AVCodec *videoDec = OH_VideoDecoder_CreateByName(OH_AVCapability_GetName(capHW));
-   if (videoDec != nullptr) {
-      // Maintained in videoDecVector.
-      createdVDecNum++;
-   }
+    OH_AVCodec *videoDec = OH_VideoDecoder_CreateByName(OH_AVCapability_GetName(capHW));
+    if (videoDec != nullptr) {
+        // Maintained in videoDecVector.
+        createdVDecNum++;
+    }
 }
 if (createdVDecNum < NEEDED_VDEC_NUM) {
-   // 2. If the hardware decoder instances cannot fully meet the project requirements, create software decoder instances.
-   OH_AVCapability *capSW = OH_AVCodec_GetCapabilityByCategory(OH_AVCODEC_MIMETYPE_VIDEO_AVC, false, SOFTWARE);
-   if (capSW == nullptr) {
-      // Handle exceptions.
-   }
-   int32_t vDecNumSW = std::min(OH_AVCapability_GetMaxSupportedInstances(capSW), NEEDED_VDEC_NUM - createdVDecNum);
-   for (int i = 0; i < vDecNumSW; i++) {
-      OH_AVCodec *videoDec = OH_VideoDecoder_CreateByName(OH_AVCapability_GetName(capSW));
-      if (videoDec != nullptr) {
-         // Maintained in videoDecVector.
-         createdVDecNum++;
-      }
-   }
+    // 2. If the hardware decoder instances cannot fully meet the project requirements, create software decoder instances.
+    OH_AVCapability *capSW = OH_AVCodec_GetCapabilityByCategory(OH_AVCODEC_MIMETYPE_VIDEO_AVC, false, SOFTWARE);
+    if (capSW == nullptr) {
+        // Handle exceptions.
+    }
+    int32_t vDecNumSW = std::min(OH_AVCapability_GetMaxSupportedInstances(capSW), NEEDED_VDEC_NUM - createdVDecNum);
+    for (int i = 0; i < vDecNumSW; i++) {
+        OH_AVCodec *videoDec = OH_VideoDecoder_CreateByName(OH_AVCapability_GetName(capSW));
+        if (videoDec != nullptr) {
+            // Maintained in videoDecVector.
+            createdVDecNum++;
+        }
+    }
 }
 ```
 
@@ -198,202 +215,207 @@ The following rate control modes are available: constant bit rate (CBR), dynamic
 
 The code snippet below shows the configuration in CBR or VBR mode.
 
-```c++
+<!-- @[capability_bitrate_mode_cbr_vbr](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/CodecCapabilitySample/entry/src/main/cpp/capability/CapabilityConfigQuery.cpp) -->
+
+``` c++
 OH_BitrateMode bitrateMode = BITRATE_MODE_CBR;
 int32_t bitrate = 3000000;
 OH_AVCapability *capability = OH_AVCodec_GetCapability(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true);
 if (capability == nullptr) {
-   // Handle exceptions.
+    // Handle exceptions.
 }
 // 1. Check whether a bit rate mode is supported.
 bool isSupported = OH_AVCapability_IsEncoderBitrateModeSupported(capability, bitrateMode);
 if (!isSupported) {
-   // Handle exceptions.
+    // Handle exceptions.
 }
 // 2. Obtain the bit rate range and check whether the bit rate to be configured is within the range.
 OH_AVRange bitrateRange = {-1, -1};
 int32_t ret = OH_AVCapability_GetEncoderBitrateRange(capability, &bitrateRange);
 if (ret != AV_ERR_OK || bitrateRange.maxVal <= 0) {
-   // Handle exceptions.
+    // Handle exceptions.
 }
 if (bitrate > bitrateRange.maxVal || bitrate < bitrateRange.minVal) {
-   // 3. (Optional) Adjust the bit rate parameters to be configured.
+    // 3. (Optional) Adjust the bit rate parameters to be configured.
 }
 // 4. Set the encoding parameters.
 OH_AVCodec *videoEnc = OH_VideoEncoder_CreateByMime(OH_AVCODEC_MIMETYPE_VIDEO_AVC);
 if (videoEnc == nullptr) {
-   // Handle exceptions.
+    // Handle exceptions.
 }
 OH_AVFormat *format = OH_AVFormat_CreateVideoFormat(OH_AVCODEC_MIMETYPE_VIDEO_AVC, 1920, 1080);
 if (format == nullptr) {
-   // Handle exceptions.
+    // Handle exceptions.
 }
 if (!OH_AVFormat_SetIntValue(format, OH_MD_KEY_VIDEO_ENCODE_BITRATE_MODE, bitrateMode) ||
-   !OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, static_cast<int64_t>(bitrate))) {
-   // Handle exceptions.
+    !OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, static_cast<int64_t>(bitrate))) {
+    // Handle exceptions.
 }
 if (OH_VideoEncoder_Configure(videoEnc, format) != AV_ERR_OK) {
-   // Handle exceptions.
+    // Handle exceptions.
 }
 OH_AVFormat_Destroy(format);
 ```
 
 The code snippet below shows the configuration in CQ mode.
 
-```c++
+<!-- @[capability_bitrate_mode_cq](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/CodecCapabilitySample/entry/src/main/cpp/capability/CapabilityConfigQuery.cpp) -->
+
+``` c++
 OH_BitrateMode bitrateMode = BITRATE_MODE_CQ;
 int32_t quality = 0;
 OH_AVCapability *capability = OH_AVCodec_GetCapability(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true);
 if (capability == nullptr) {
-   // Handle exceptions.
+    // Handle exceptions.
 }
 // 1. Check whether a bit rate mode is supported.
 bool isSupported = OH_AVCapability_IsEncoderBitrateModeSupported(capability, bitrateMode);
 if (!isSupported) {
-   // Handle exceptions.
+    // Handle exceptions.
 }
 // 2. Obtain the quality range and determine whether the quality parameters to be configured are within the range.
 OH_AVRange qualityRange = {-1, -1};
 int32_t ret = OH_AVCapability_GetEncoderQualityRange(capability, &qualityRange);
 if (ret != AV_ERR_OK || qualityRange.maxVal < 0) {
-   // Handle exceptions.
+    // Handle exceptions.
 }
 if (quality > qualityRange.maxVal || quality < qualityRange.minVal) {
-   // 3. (Optional) Adjust the quality parameters to be configured.
+    // 3. (Optional) Adjust the quality parameters to be configured.
 }
 // 4. Set the encoding parameters.
 OH_AVCodec *videoEnc = OH_VideoEncoder_CreateByMime(OH_AVCODEC_MIMETYPE_VIDEO_AVC);
 if (videoEnc == nullptr) {
-   // Handle exceptions.
+    // Handle exceptions.
 }
 OH_AVFormat *format = OH_AVFormat_CreateVideoFormat(OH_AVCODEC_MIMETYPE_VIDEO_AVC, 1920, 1080);
 if (format == nullptr) {
-   // Handle exceptions.
+    // Handle exceptions.
 }
 if (!OH_AVFormat_SetIntValue(format, OH_MD_KEY_VIDEO_ENCODE_BITRATE_MODE, bitrateMode) ||
-   !OH_AVFormat_SetIntValue(format, OH_MD_KEY_QUALITY, quality)) {
-   // Handle exceptions.
+    !OH_AVFormat_SetIntValue(format, OH_MD_KEY_QUALITY, quality)) {
+    // Handle exceptions.
 }
 if (OH_VideoEncoder_Configure(videoEnc, format) != AV_ERR_OK) {
-   // Handle exceptions.
+    // Handle exceptions.
 }
 OH_AVFormat_Destroy(format);
 ```
 
 The code snippet below shows the configuration in SQR mode.
 
-```c++
+<!-- @[capability_bitrate_mode_sqr](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/CodecCapabilitySample/entry/src/main/cpp/capability/CapabilityConfigQuery.cpp) -->
+
+``` c++
 OH_BitrateMode bitrateMode = BITRATE_MODE_SQR;
 int32_t sqrFactor = 30; // SQR factor.
 int32_t maxBitrate = 20000000; // Maximum bit rate.
 OH_AVCapability *capability = OH_AVCodec_GetCapability(OH_AVCODEC_MIMETYPE_VIDEO_HEVC, true);
 if (capability == nullptr) {
-   // Handle exceptions.
+    // Handle exceptions.
 }
 // 1. Check whether a bit rate mode is supported.
 bool isSupported = OH_AVCapability_IsEncoderBitrateModeSupported(capability, bitrateMode);
 if (!isSupported) {
-   // Handle exceptions.
+    // Handle exceptions.
 }
 // 2. Obtain the bit rate range and check whether the maximum bit rate to be configured is within the range.
 OH_AVRange bitrateRange = {-1, -1};
 // The value range of the maximum bit rate is the same as that of the bit rate. Therefore, OH_AVCapability_GetEncoderBitrateRange is reused to obtain the value range.
 int32_t ret = OH_AVCapability_GetEncoderBitrateRange(capability, &bitrateRange);
 if (ret != AV_ERR_OK || bitrateRange.maxVal <= 0) {
-   // Handle exceptions.
+    // Handle exceptions.
 }
 
 // The value range of the SQR factor is [0, 51] (same as the QP).
 if (sqrFactor > 51 || sqrFactor < 0) {
-   // 3. (Optional) Adjust the SQR factor to be configured.
+    // 3. (Optional) Adjust the SQR factor to be configured.
 }
 
 if (maxBitrate > bitrateRange.maxVal || maxBitrate < bitrateRange.minVal) {
-   // 4. (Optional) Adjust the maximum bit rate parameters to be configured.
+    // 4. (Optional) Adjust the maximum bit rate parameters to be configured.
 }
 
 // 5. Set the encoding parameters.
 OH_AVCodec *videoEnc = OH_VideoEncoder_CreateByMime(OH_AVCODEC_MIMETYPE_VIDEO_HEVC);
-if (videoEnc == nullptr) {
-   // Handle exceptions.
-}
 OH_AVFormat *format = OH_AVFormat_CreateVideoFormat(OH_AVCODEC_MIMETYPE_VIDEO_HEVC, 1920, 1080);
-if (format == nullptr) {
-   // Handle exceptions.
-}
 if (!OH_AVFormat_SetIntValue(format, OH_MD_KEY_VIDEO_ENCODE_BITRATE_MODE, bitrateMode) ||
-   !OH_AVFormat_SetIntValue(format, OH_MD_KEY_SQR_FACTOR, sqrFactor) ||
-   !OH_AVFormat_SetLongValue(format, OH_MD_KEY_MAX_BITRATE, maxBitrate)) {
-   // Handle exceptions.
+    !OH_AVFormat_SetIntValue(format, OH_MD_KEY_SQR_FACTOR, sqrFactor) ||
+    !OH_AVFormat_SetLongValue(format, OH_MD_KEY_MAX_BITRATE, maxBitrate)) {
+    // Handle exceptions.
 }
 if (OH_VideoEncoder_Configure(videoEnc, format) != AV_ERR_OK) {
-   // Handle exceptions.
+    // Handle exceptions.
 }
 OH_AVFormat_Destroy(format);
 
 // 6. Start the encoder.
 ret = OH_VideoEncoder_Prepare(videoEnc);
 if (ret != AV_ERR_OK) {
-   // Handle exceptions.
+    // Handle exceptions.
 }
 ret = OH_VideoEncoder_Start(videoEnc);
 if (ret != AV_ERR_OK) {
-   // Handle exceptions.
+    // Handle exceptions.
 }
 
 // 7. (Optional) Use OH_VideoEncoder_SetParameter() to dynamically configure the SQR factor and maximum bit rate during the running.
 OH_AVFormat *dynamicFormat = OH_AVFormat_Create();
 // SQR supports dynamic configuration of the maximum bit rate and SQR factor.
-sqrFactor = 25; // Update the SQR factor.
-maxBitrate = 10000000; // Update the maximum bit rate.
+constexpr int32_t UPDATED_SQR_FACTOR = 25; // Updated stable quality rate factor.
+constexpr int32_t UPDATED_MAX_BITRATE = 10000000; // Updated maximum bit rate (bit/s or bps).
+sqrFactor = UPDATED_SQR_FACTOR;
+maxBitrate = UPDATED_MAX_BITRATE;
 OH_AVFormat_SetLongValue(dynamicFormat, OH_MD_KEY_MAX_BITRATE, maxBitrate);
 OH_AVFormat_SetIntValue(dynamicFormat, OH_MD_KEY_SQR_FACTOR, sqrFactor);
 ret = OH_VideoEncoder_SetParameter(videoEnc, dynamicFormat);
 if (ret != AV_ERR_OK) {
-   // Handle exceptions.
+    // Handle exceptions.
 }
 OH_AVFormat_Destroy(dynamicFormat);
 ```
 The following is an example of the CBRHQ rate control mode:
-```c++
+
+<!-- @[capability_bitrate_mode_cbrhq](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/CodecCapabilitySample/entry/src/main/cpp/capability/CapabilityConfigQuery.cpp) -->
+
+``` c++
 OH_BitrateMode bitrateMode = BITRATE_MODE_CBR_HIGH_QUALITY;
 int32_t bitrate = 3000000;
 OH_AVCapability *capability = OH_AVCodec_GetCapability(OH_AVCODEC_MIMETYPE_VIDEO_HEVC, true);
 if (capability == nullptr) {
-   // Handle exceptions.
+    // Handle exceptions.
 }
 // 1. Confirm whether the bitrate control mode to be configured is supported.
 bool isSupported = OH_AVCapability_IsEncoderBitrateModeSupported(capability, bitrateMode);
 if (!isSupported) {
-   // Handle exceptions.
+    // Handle exceptions.
 }
 // 2. Obtain the bitrate range and check whether the maximum bitrate parameter to be configured is within the range.
 OH_AVRange bitrateRange = {-1, -1};
 // The value range of the maximum bitrate parameter is the same as that of the bitrate parameter, so reuse OH_AVCapability_GetEncoderBitrateRange to obtain the value range.
 int32_t ret = OH_AVCapability_GetEncoderBitrateRange(capability, &bitrateRange);
 if (ret != AV_ERR_OK || bitrateRange.maxVal <= 0) {
-   // Handle exceptions.
+    // Handle exceptions.
 }
 
 if (bitrate > bitrateRange.maxVal || bitrate < bitrateRange.minVal) {
-   // 3. (Optional) Adjust the maximum bitrate parameter to be configured.
+    // 3. (Optional) Adjust the maximum bitrate parameter to be configured.
 }
 
 // 4. Configure the encoding parameters.
 OH_AVCodec *videoEnc = OH_VideoEncoder_CreateByMime(OH_AVCODEC_MIMETYPE_VIDEO_HEVC);
 if (videoEnc == nullptr) {
-   // Handle exceptions.
+    // Handle exceptions.
 }
 OH_AVFormat *format = OH_AVFormat_CreateVideoFormat(OH_AVCODEC_MIMETYPE_VIDEO_HEVC, 1920, 1080);
 if (format == nullptr) {
-   // Handle exceptions.
+    // Handle exceptions.
 }
 if (!OH_AVFormat_SetIntValue(format, OH_MD_KEY_VIDEO_ENCODE_BITRATE_MODE, bitrateMode) ||
-   !OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, static_cast<int64_t>(bitrate))) {
-   // Handle exceptions.
+    !OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, static_cast<int64_t>(bitrate))) {
+    // Handle exceptions.
 }
 if (OH_VideoEncoder_Configure(videoEnc, format) != AV_ERR_OK) {
-   // Handle exceptions.
+    // Handle exceptions.
 }
 OH_AVFormat_Destroy(format);
 ```
@@ -407,10 +429,12 @@ The complexity level determines the number of tools used by the encoder, but not
 | -------- | ---------------------------- |
 | OH_AVCapability_GetEncoderComplexityRange | Obtains the complexity range supported by an encoder.| 
 
-```c++
+<!-- @[capability_complexity_range](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/CodecCapabilitySample/entry/src/main/cpp/capability/CapabilityConfigQuery.cpp) -->
+
+``` c++
 OH_AVCapability *capability = OH_AVCodec_GetCapability(OH_AVCODEC_MIMETYPE_AUDIO_AAC, true);
 if (capability == nullptr) {
-   // Handle exceptions.
+    // Handle exceptions.
 }
 // Check the supported encoding complexity range.
 OH_AVRange complexityRange = {-1, -1};
@@ -429,65 +453,58 @@ In audio encoding and decoding scenarios, you need to set the sample rate and nu
 
 The following is an example of querying audio codec parameters:
 
-```c++
+<!-- @[capability_audio_params](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/CodecCapabilitySample/entry/src/main/cpp/capability/CapabilityConfigQuery.cpp) -->
+
+``` c++
 int32_t sampleRate = 44100;
 int32_t channelCount = 2;
 int32_t bitrate = 261000;
 OH_AVCapability *capability = OH_AVCodec_GetCapability(OH_AVCODEC_MIMETYPE_AUDIO_AAC, true);
 if (capability == nullptr) {
-   // Handle exceptions.
+    // Handle exceptions.
 }
 // 1. Check whether the sample rate to be configured is supported.
 OH_AVRange *sampleRateRanges = nullptr;
 uint32_t rangesNum = 0;
 int32_t ret = OH_AVCapability_GetAudioSupportedSampleRateRanges(capability, &sampleRateRanges, &rangesNum);
 if (ret != AV_ERR_OK || sampleRateRanges == nullptr || rangesNum == 0) {
-   // Handle exceptions.
+    // Handle exceptions.
 }
-bool isMatched = false;
-for (uint32_t i = 0; i < rangesNum; i++) {
-   if (sampleRate >= sampleRateRanges[i].minVal && sampleRate <= sampleRateRanges[i].maxVal) {
-      isMatched = true;
-      break;
-   }
-}
+bool isMatched = IsSampleRateSupported(sampleRateRanges, rangesNum, sampleRate);
 if (!isMatched) {
-   // 2. (Optional) Adjust the sample rate to be configured.
+    // 2. (Optional) Adjust the sample rate to be configured.
 }
 // 3. Obtain the count range of channels and check whether the number of channels to be configured is within the range.
 OH_AVRange channelRange = {-1, -1};
 ret = OH_AVCapability_GetAudioChannelCountRange(capability, &channelRange);
 if (ret != AV_ERR_OK || channelRange.maxVal <= 0) {
-   // Handle exceptions.
+    // Handle exceptions.
 }
-if (channelCount > channelRange.maxVal || channelCount < channelRange.minVal ) {
-   //4. (Optional) Adjust the number of channels to be configured.
+if (channelCount > channelRange.maxVal || channelCount < channelRange.minVal) {
+    // 4. (Optional) Adjust the number of channels to be configured.
 }
 // 5. Obtain the bit rate range and check whether the bit rate to be configured is within the range.
 OH_AVRange bitrateRange = {-1, -1};
 ret = OH_AVCapability_GetEncoderBitrateRange(capability, &bitrateRange);
 if (ret != AV_ERR_OK || bitrateRange.maxVal <= 0) {
-   // Handle exceptions.
+    // Handle exceptions.
 }
-if (bitrate > bitrateRange.maxVal || bitrate < bitrateRange.minVal ) {
-   // 6. (Optional) Adjust the bit rate to be configured.
+if (bitrate > bitrateRange.maxVal || bitrate < bitrateRange.minVal) {
+    // 6. (Optional) Adjust the bit rate to be configured.
 }
 // 7. Set the encoding parameters.
 OH_AVCodec *audioEnc = OH_AudioCodec_CreateByMime(OH_AVCODEC_MIMETYPE_AUDIO_AAC, true);
 if (audioEnc == nullptr) {
-   // Handle exceptions.
+    // Handle exceptions.
 }
 OH_AVFormat *format = OH_AVFormat_Create();
-if (format == nullptr) {
-   // Handle exceptions.
-}
 if (!OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_SAMPLE_RATE, sampleRate) ||
-   !OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_CHANNEL_COUNT, channelCount) ||
-   !OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, static_cast<int64_t>(bitrate))) {
-   // Handle exceptions.
+    !OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_CHANNEL_COUNT, channelCount) ||
+    !OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, static_cast<int64_t>(bitrate))) {
+    // Handle exceptions.
 }
 if (OH_AudioCodec_Configure(audioEnc, format) != AV_ERR_OK) {
-   // Handle exceptions.
+    // Handle exceptions.
 }
 OH_AVFormat_Destroy(format);
 ```
@@ -506,75 +523,61 @@ Codec levels define the processing capability and storage space required by the 
 
 The code snippet below checks whether a profile is supported and obtains the supported levels.
 
-```c++
+<!-- @[capability_profile_and_level](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/CodecCapabilitySample/entry/src/main/cpp/capability/CapabilityVideoQuery.cpp) -->
+
+``` c++
 OH_AVCProfile profile = AVC_PROFILE_MAIN;
 OH_AVCapability *capability = OH_AVCodec_GetCapability(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true);
 if (capability == nullptr) {
-   // Handle exceptions.
+    // Handle exceptions.
 }
 // 1. Check whether the profile to be configured is supported.
 const int32_t *profiles = nullptr;
 uint32_t profileNum = 0;
 int32_t ret = OH_AVCapability_GetSupportedProfiles(capability, &profiles, &profileNum);
 if (ret != AV_ERR_OK || profiles == nullptr || profileNum == 0) {
-   // Handle exceptions.
+    // Handle exceptions.
 }
-bool isMatched = false;
-for (int i = 0; i < profileNum; i++) {
-   if (profiles[i] == profile) {
-      isMatched = true;
-      break;
-   }
-}
+bool isMatched = IsProfileSupported(profiles, profileNum, profile);
 // 2. Obtain the codec levels supported by the profile.
 const int32_t *levels = nullptr;
 uint32_t levelNum = 0;
 ret = OH_AVCapability_GetSupportedLevelsForProfile(capability, profile, &levels, &levelNum);
 if (ret != AV_ERR_OK || levels == nullptr || levelNum == 0) {
-   // Handle exceptions.
+    // Handle exceptions.
 }
-OH_AVCLevel maxLevel = static_cast<OH_AVCLevel>(levels[0]);
-for (int32_t i = 1; i < levelNum; i++) {
-   OH_AVCLevel tmp = static_cast<OH_AVCLevel>(levels[i]);
-   if (tmp > maxLevel) {
-      maxLevel = tmp;
-   }
-}
+OH_AVCLevel maxLevel = GetMaxSupportedLevel(levels, levelNum);
 // 3. (Optional) Use different service logic based on the maximum level supported.
 if (maxLevel >= AVC_LEVEL_51) {
-   // For levels above 5.1, the width and height can be configured to 3840*2160.
+    // For levels above 5.1, the width and height can be configured to 3840*2160.
 } else if (maxLevel >= AVC_LEVEL_4) {
-   // For levels above 4.0, the width and height can be configured to 1920*1080.
+    // For levels above 4.0, the width and height can be configured to 1920*1080.
 } else if (maxLevel >= AVC_LEVEL_31) {
-   // For levels above 3.1, the width and height can be configured to 1280*720.
+    // For levels above 3.1, the width and height can be configured to 1280*720.
 } else {
-   // An error is reported and no encoding is performed.
+    // An error is reported and no encoding is performed.
 }
 // 4. Set the profile parameters.
 OH_AVCodec *videoEnc = OH_VideoEncoder_CreateByMime(OH_AVCODEC_MIMETYPE_VIDEO_AVC);
-if (videoEnc == nullptr) {
-   // Handle exceptions.
-}
 OH_AVFormat *format = OH_AVFormat_CreateVideoFormat(OH_AVCODEC_MIMETYPE_VIDEO_AVC, 1920, 1080);
-if (format == nullptr) {
-   // Handle exceptions.
-}
 if (!OH_AVFormat_SetIntValue(format, OH_MD_KEY_PROFILE, profile)) {
-   // Handle exceptions.
+    // Handle exceptions.
 }
 if (OH_VideoEncoder_Configure(videoEnc, format) != AV_ERR_OK) {
-   // Handle exceptions.
+    // Handle exceptions.
 }
 OH_AVFormat_Destroy(format);
 ```
 
 If you already know the required profile and level combination, use the code snippet below to check whether the combination is supported.
 
-```c++
+<!-- @[capability_profile_level_supported](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/CodecCapabilitySample/entry/src/main/cpp/capability/CapabilityVideoQuery.cpp) -->
+
+``` c++
 // 1. Obtain an H.264 encoder capability instance.
 OH_AVCapability *capability = OH_AVCodec_GetCapability(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true);
 if (capability == nullptr) {
-   // Handle exceptions.
+    // Handle exceptions.
 }
 // 2. Check whether the combination of the profile and level is supported.
 bool isSupported = OH_AVCapability_AreProfileAndLevelSupported(capability, AVC_PROFILE_MAIN, AVC_LEVEL_51);
@@ -604,17 +607,19 @@ The formula for calculating the maximum video width based on the video height is
 
 The following example shows how to check whether the video height and width are supported:
 
-```c++
+<!-- @[capability_video_size_check](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/CodecCapabilitySample/entry/src/main/cpp/capability/CapabilityVideoQuery.cpp) -->
+
+``` c++
 int32_t width = 1920;
 int32_t height = 1080;
 OH_AVCapability *capability = OH_AVCodec_GetCapability(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true);
 if (capability == nullptr) {
-   // Handle exceptions.
+    // Handle exceptions.
 }
 // 1. Check whether the video width and height are supported.
 bool isSupported = OH_AVCapability_IsVideoSizeSupported(capability, width, height);
 if (!isSupported) {
-   // 2. (Optional) Query detailed restrictions based on the video height and width and adjust the video height and width to use.
+    // 2. (Optional) Query detailed restrictions based on the video height and width and adjust the video height and width to use.
 }
 ```
 
@@ -622,70 +627,76 @@ If the verification of video height and width fails or the configuration fails, 
 
 If the video width is known, you can find the correct size configuration as shown in the following example:
 
-```c++
+<!-- @[capability_video_size_for_width](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/CodecCapabilitySample/entry/src/main/cpp/capability/CapabilityVideoQuery.cpp) -->
+
+``` c++
 int32_t width = 1920;
 OH_AVCapability *capability = OH_AVCodec_GetCapability(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true);
 if (capability == nullptr) {
-   // Handle exceptions.
+    // Handle exceptions.
 }
 // 1. Check whether the video width meets the width alignment requirements.
 int32_t widthAlignment = 0;
 int32_t ret = OH_AVCapability_GetVideoWidthAlignment(capability, &widthAlignment);
 if (ret != AV_ERR_OK || widthAlignment <= 0) {
-   // Handle exceptions.
-} else if (width % widthAlignment != 0) {
-   // 2. (Optional) Align the video width.
-   width = (width + widthAlignment - 1) / widthAlignment * widthAlignment;
+    // Handle exceptions.
+}
+// 2. (Optional) Align the video width. Only compute the aligned width if the alignment is valid to avoid division by zero.
+if (widthAlignment > 0 && width % widthAlignment != 0) {
+    width = (width + widthAlignment - 1) / widthAlignment * widthAlignment;
 }
 // 3. Check whether the video width is within the supported range.
 OH_AVRange widthRange = {-1, -1};
 ret = OH_AVCapability_GetVideoWidthRange(capability, &widthRange);
 if (ret != AV_ERR_OK || widthRange.maxVal <= 0) {
-   // Handle exceptions.
+    // Handle exceptions.
 } else if (width < widthRange.minVal || width > widthRange.maxVal) {
-   // 4. (Optional) Adjust the video width.
-   width = std::min(std::max(width, widthRange.minVal), widthRange.maxVal);
+    // 4. (Optional) Adjust the video width.
+    width = std::min(std::max(width, widthRange.minVal), widthRange.maxVal);
 }
 // 5. Obtain the range of available video heights based on the video width.
 OH_AVRange heightRange = {-1, -1};
 ret = OH_AVCapability_GetVideoHeightRangeForWidth(capability, width, &heightRange);
 if (ret != AV_ERR_OK || heightRange.maxVal <= 0) {
-   // Handle exceptions.
+    // Handle exceptions.
 }
 // 6. Select a proper video height from the range.
 ```
 
 If the video height is known, you can find the correct size configuration as shown in the following example:
 
-```c++
+<!-- @[capability_video_size_for_height](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/CodecCapabilitySample/entry/src/main/cpp/capability/CapabilityVideoQuery.cpp) -->
+
+``` c++
 int32_t height = 1080;
 OH_AVCapability *capability = OH_AVCodec_GetCapability(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true);
 if (capability == nullptr) {
-   // Handle exceptions.
+    // Handle exceptions.
 }
 // 1. Check whether the video height meets the high alignment requirements.
 int32_t heightAlignment = 0;
 int32_t ret = OH_AVCapability_GetVideoHeightAlignment(capability, &heightAlignment);
 if (ret != AV_ERR_OK || heightAlignment <= 0) {
-   // Handle exceptions.
-} else if (height % heightAlignment != 0) {
-   // 2. (Optional) Align the video height.
-   height = (height + heightAlignment - 1) / heightAlignment * heightAlignment;
+    // Handle exceptions.
+}
+// 2. (Optional) Align the video height. Only compute the aligned height if the alignment is valid to avoid division by zero.
+if (heightAlignment > 0 && height % heightAlignment != 0) {
+    height = (height + heightAlignment - 1) / heightAlignment * heightAlignment;
 }
 // 3. Check whether the video height is within the supported range.
 OH_AVRange heightRange = {-1, -1};
 ret = OH_AVCapability_GetVideoHeightRange(capability, &heightRange);
 if (ret != AV_ERR_OK || heightRange.maxVal <= 0) {
-   // Handle exceptions.
+    // Handle exceptions.
 } else if (height < heightRange.minVal || height > heightRange.maxVal) {
-   // 4. (Optional) Adjust the video height.
-   height = std::min(std::max(height, heightRange.minVal), heightRange.maxVal);
+    // 4. (Optional) Adjust the video height.
+    height = std::min(std::max(height, heightRange.minVal), heightRange.maxVal);
 }
 // 5. Obtain the range of available video widths based on the video height.
 OH_AVRange widthRange = {-1, -1};
 ret = OH_AVCapability_GetVideoWidthRangeForHeight(capability, height, &widthRange);
 if (ret != AV_ERR_OK || widthRange.maxVal <= 0) {
-   // Handle exceptions.
+    // Handle exceptions.
 }
 // 6. Select a proper video width from the range.
 ```
@@ -708,17 +719,19 @@ The formula for calculating the maximum frame rate based on the video width and 
 
 When there is a requirement about the target frame rate, check whether the frame rate is within the optional range. An example is as follows:
 
-```c++
+<!-- @[capability_frame_rate_check](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/CodecCapabilitySample/entry/src/main/cpp/capability/CapabilityVideoQuery.cpp) -->
+
+``` c++
 int32_t frameRate = 120;
 OH_AVCapability *capability = OH_AVCodec_GetCapability(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true);
 if (capability == nullptr) {
-   // Handle exceptions.
+    // Handle exceptions.
 }
 // 1. Obtain the supported frame rate range.
 OH_AVRange frameRateRange = {-1, -1};
 int32_t ret = OH_AVCapability_GetVideoFrameRateRange(capability, &frameRateRange);
 if (ret != AV_ERR_OK || frameRateRange.maxVal <= 0) {
-   // Handle exceptions.
+    // Handle exceptions.
 }
 // 2. Check whether the frame rate is within the range.
 bool isSupported = frameRate >= frameRateRange.minVal && frameRate <= frameRateRange.maxVal;
@@ -726,40 +739,42 @@ bool isSupported = frameRate >= frameRateRange.minVal && frameRate <= frameRateR
 
 The code snippet below shows how to select a proper frame rate configuration based on a given video size.
 
-```c++
+<!-- @[capability_size_frame_rate_config](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/CodecCapabilitySample/entry/src/main/cpp/capability/CapabilityVideoQuery.cpp) -->
+
+``` c++
 constexpr int32_t width = 1920;
 constexpr int32_t height = 1080;
 int32_t frameRate = 120;
 OH_AVCapability *capability = OH_AVCodec_GetCapability(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true);
 if (capability == nullptr) {
-   // Handle exceptions.
+    // Handle exceptions.
 }
 // 1. Check whether the video size to be configured can reach the ideal frame rate.
 bool isSupported = OH_AVCapability_AreVideoSizeAndFrameRateSupported(capability, width, height, frameRate);
 if (!isSupported) {
-   // 2. Query the supported frame rate range based on the video size, and adjust the frame rate to be configured based on the query result.
-   OH_AVRange frameRateRange = {-1, -1};
-   int32_t ret = OH_AVCapability_GetVideoFrameRateRangeForSize(capability, width, height, &frameRateRange);
-   if (ret != AV_ERR_OK || frameRateRange.maxVal <= 0) {
-      // Handle exceptions.
-   }
-   frameRate = std::min(std::max(frameRate, frameRateRange.minVal), frameRateRange.maxVal);
+    // 2. Query the supported frame rate range based on the video size, and adjust the frame rate to be configured based on the query result.
+    OH_AVRange frameRateRange = {-1, -1};
+    int32_t ret = OH_AVCapability_GetVideoFrameRateRangeForSize(capability, width, height, &frameRateRange);
+    if (ret != AV_ERR_OK || frameRateRange.maxVal <= 0) {
+        // Handle exceptions.
+    }
+    frameRate = std::min(std::max(frameRate, frameRateRange.minVal), frameRateRange.maxVal);
 }
 
 // 3. Set the video size and frame rate.
 OH_AVCodec *videoEnc = OH_VideoEncoder_CreateByMime(OH_AVCODEC_MIMETYPE_VIDEO_AVC);
 if (videoEnc == nullptr) {
-   // Handle exceptions.
+    // Handle exceptions.
 }
 OH_AVFormat *format = OH_AVFormat_CreateVideoFormat(OH_AVCODEC_MIMETYPE_VIDEO_AVC, width, height);
 if (format == nullptr) {
-   // Handle exceptions.
+    // Handle exceptions.
 }
 if (!OH_AVFormat_SetDoubleValue(format, OH_MD_KEY_FRAME_RATE, static_cast<double>(frameRate))) {
-   // Handle exceptions.
+    // Handle exceptions.
 }
 if (OH_VideoEncoder_Configure(videoEnc, format) != AV_ERR_OK) {
-   // Handle exceptions.
+    // Handle exceptions.
 }
 OH_AVFormat_Destroy(format);
 ```
@@ -773,32 +788,32 @@ The video pixel format determines the pixel layout of an image that is encoded a
 | OH_AVCapability_GetVideoSupportedPixelFormats             | Obtains the video pixel formats supported by a video codec.|
 | OH_AVCapability_GetVideoSupportedNativeBufferFormats      | Obtains the `OH_NativeBuffer` formats supported by the video codec. |
 
-```c++
+<!-- @[capability_pixel_formats](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/CodecCapabilitySample/entry/src/main/cpp/capability/CapabilityVideoQuery.cpp) -->
+
+``` c++
 constexpr OH_AVPixelFormat DEFAULT_PIXELFORMAT = AV_PIXEL_FORMAT_NV12;
 OH_AVCapability *capability = OH_AVCodec_GetCapability(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true);
 if (capability == nullptr) {
-   // Handle exceptions.
+    // Handle exceptions.
 }
 // 1. Obtain the video pixel formats supported by the video codec.
 const int32_t *pixFormats = nullptr;
 uint32_t pixFormatNum = 0;
 int32_t ret = OH_AVCapability_GetVideoSupportedPixelFormats(capability, &pixFormats, &pixFormatNum);
-// Obtain the OH_NativeBuffer formats supported by the current video codec. The usage is the same as that of the OH_AVCapability_GetVideoSupportedPixelFormats API.
-// const OH_NativeBuffer_Format *nativeBufferFormats = nullptr;
-// int32_t ret = OH_AVCapability_GetVideoSupportedNativeBufferFormats(capability, &nativeBufferFormats, &pixFormatNum);
+// To query supported OH_NativeBuffer formats, call OH_AVCapability_GetVideoSupportedNativeBufferFormats in the same way.
 if (ret != AV_ERR_OK || pixFormats == nullptr || pixFormatNum == 0) {
-   // Handle exceptions.
+    // Handle exceptions.
 }
 // 2. Check whether the pixel format to be configured is supported.
 bool isMatched = false;
 for (int i = 0; i < pixFormatNum; i++) {
-   if (pixFormats[i] == DEFAULT_PIXELFORMAT) {
-      isMatched = true;
-      break;
-   }
+    if (pixFormats[i] == DEFAULT_PIXELFORMAT) {
+        isMatched = true;
+        break;
+    }
 }
 if (!isMatched) {
-   // 3. Replace an unsupported pixel format or select another codec.
+    // 3. Replace an unsupported pixel format or select another codec.
 }
 ```
 
@@ -813,53 +828,58 @@ Codec features refer to optional features used in specific codec scenarios, such
 
 The code snippet below is an example of querying whether the H.264 encoder supports the long-term reference frame feature:
 
-```c++
+<!-- @[capability_feature_ltr](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/CodecCapabilitySample/entry/src/main/cpp/capability/CapabilityVideoQuery.cpp) -->
+
+``` c++
 constexpr int32_t NEEDED_LTR_NUM = 2;
 OH_AVFormat *format = OH_AVFormat_CreateVideoFormat(OH_AVCODEC_MIMETYPE_VIDEO_AVC, 1920, 1080);
 OH_AVCapability *capability = OH_AVCodec_GetCapability(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true);
 if (capability == nullptr) {
-   // Handle exceptions.
+    // Handle exceptions.
 }
 // 1. Check whether the long-term reference frame feature is supported.
-bool isSupported = OH_AVCapability_IsFeatureSupported(capability,VIDEO_ENCODER_LONG_TERM_REFERENCE);
+bool isSupported = OH_AVCapability_IsFeatureSupported(capability, VIDEO_ENCODER_LONG_TERM_REFERENCE);
 if (isSupported) {
-   // 2. Obtain the number of supported long-term reference frames.
-   OH_AVFormat *properties = OH_AVCapability_GetFeatureProperties(capability, VIDEO_ENCODER_LONG_TERM_REFERENCE);
-   if (properties == nullptr) {
-      // Handle exceptions.
-   }
-   int32_t maxLTRCount = -1;
-   bool ret = OH_AVFormat_GetIntValue(properties, OH_FEATURE_PROPERTY_KEY_VIDEO_ENCODER_MAX_LTR_FRAME_COUNT, &maxLTRCount);
-   if (ret && maxLTRCount >= NEEDED_LTR_NUM) {
-      if (!OH_AVFormat_SetIntValue(format, OH_MD_KEY_VIDEO_ENCODER_LTR_FRAME_COUNT, NEEDED_LTR_NUM)) {
-         // Handle exceptions.
-      }
-   }
-   OH_AVFormat_Destroy(properties);
+    // 2. Obtain the number of supported long-term reference frames.
+    OH_AVFormat *properties = OH_AVCapability_GetFeatureProperties(capability, VIDEO_ENCODER_LONG_TERM_REFERENCE);
+    if (properties == nullptr) {
+        // Handle exceptions.
+    }
+    int32_t maxLTRCount = -1;
+    bool ret = OH_AVFormat_GetIntValue(properties,
+                                       OH_FEATURE_PROPERTY_KEY_VIDEO_ENCODER_MAX_LTR_FRAME_COUNT, &maxLTRCount);
+    if (ret && maxLTRCount >= NEEDED_LTR_NUM) {
+        if (!OH_AVFormat_SetIntValue(format, OH_MD_KEY_VIDEO_ENCODER_LTR_FRAME_COUNT, NEEDED_LTR_NUM)) {
+            // Handle exceptions.
+        }
+    }
+    OH_AVFormat_Destroy(properties);
 }
 // 3. Create and configure an encoder.
 OH_AVCodec *videoEnc = OH_VideoEncoder_CreateByMime(OH_AVCODEC_MIMETYPE_VIDEO_AVC);
 if (OH_VideoEncoder_Configure(videoEnc, format) != AV_ERR_OK) {
-   // Handle exceptions.
+    // Handle exceptions.
 }
 ```
 
-### Filtering Secure Decoders for a Specific MIME Type (DRM Playback Scenario)
+### Filtering DRM Decoders for a Specific MIME Type (DRM Playback Scenario)
 
-Starting from API version 24, when processing DRM-protected media resources, you can use a "secure decoder" that supports a secure link.
+Starting from API version 24, when processing DRM-protected media resources, you can use a DRM decoder that supports a secure path.
 
-You can obtain the decoder list and use `OH_AVCapability_IsSecure` to query the decoder type by MIME type, thereby accurately filtering out the secure decoders that meet the requirements.
+Obtain the decoder list, filter it by MIME type, and use `OH_AVCapability_IsSecure` to identify the DRM decoders that meet your requirements.
 
 | Name     | Description                         |
 | -------- | ---------------------------- |
 | OH_AVCodec_GetCapabilityList              | Obtains the list of all codec capability instances of a specified type (for example, video decoder). |
 | OH_AVCapability_GetMimeType               | Obtains the MIME type string corresponding to the capability instance. |
 | OH_AVCapability_CheckMimeType             | Checks whether the MIME type of the capability instance matches the target type. |
-| OH_AVCapability_IsSecure                  | Checks whether the capability instance describes a secure decoder that supports processing DRM resources. |
+| OH_AVCapability_IsSecure                  | Checks whether the capability instance describes a DRM decoder that can process DRM-protected media. |
 
-You can use the following code to query and initialize an H.264 secure decoder:
+You can use the following code to query and initialize an H.264 DRM decoder:
 
-```c++
+<!-- @[capability_secure_decoder](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/CodecCapabilitySample/entry/src/main/cpp/capability/CapabilityVideoQuery.cpp) -->
+
+``` c++
 // 1. Define the expected MIME type.
 const char *targetMime = OH_AVCODEC_MIMETYPE_VIDEO_AVC;
 uint32_t count = 0;
@@ -867,21 +887,19 @@ uint32_t count = 0;
 // 2. Obtain the capability list of all video decoders.
 OH_AVCapability **capabilityList = OH_AVCodec_GetCapabilityList(OH_AVCODEC_TYPE_VIDEO_DECODER, &count);
 
-if (capabilityList != nullptr && count > 0) {
-    for (uint32_t i = 0; i < count; i++) {
-        OH_AVCapability *cap = capabilityList[i];
-        
-        // 3. Check whether it is the target MIME type and is a secure decoder.
-        if (OH_AVCapability_CheckMimeType(cap, targetMime) && OH_AVCapability_IsSecure(cap)) {
-            // 4. Find the decoder that meets the conditions and obtain its name for creating an instance.
-            const char *codecName = OH_AVCapability_GetName(cap);
-            OH_AVCodec *secureVideoDec = OH_VideoDecoder_CreateByName(codecName);
-            
-            if (secureVideoDec != nullptr) {
-                // 5. The secure decoder is created successfully; break out of the loop to proceed with subsequent operations.
-                break;
-            }
-        }
+// 3. Iterate through the capability list to find DRM decoders of the target MIME type and create an instance.
+OH_AVCodec *secureVideoDec = nullptr;
+for (uint32_t i = 0; capabilityList != nullptr && i < count; i++) {
+    OH_AVCapability *cap = capabilityList[i];
+    // 4. Check that the MIME type matches and that the decoder supports DRM.
+    if (!OH_AVCapability_CheckMimeType(cap, targetMime) || !OH_AVCapability_IsSecure(cap)) {
+        continue;
+    }
+    // 5. Get the name of the matching decoder and use it to create an instance.
+    secureVideoDec = OH_VideoDecoder_CreateByName(OH_AVCapability_GetName(cap));
+    if (secureVideoDec != nullptr) {
+        // 6. Once a DRM decoder is created, exit the loop and continue processing.
+        break;
     }
 }
 ```

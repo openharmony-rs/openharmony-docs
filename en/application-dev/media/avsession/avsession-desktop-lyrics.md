@@ -1,3 +1,11 @@
+---
+kits: ["AVSession Kit"]
+description: "Describes how to integrate with the system desktop lyrics component starting from API version 23, including checking support, enabling the component, showing or hiding it, locking or unlocking it, and listening for state changes."
+keywords: [lyrics component, desktop lyrics, enableDesktopLyric, LRC lyrics, lyrics visibility control, lyrics locking, lyrics state monitoring, floating lyrics window]
+doctype: guide
+status: active
+---
+
 # Integrating the Lyrics Component
 <!--Kit: AVSession Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chenmingxi1_huawei-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=6db95933f92c36be892f64316b822565946ecf49 translatedAt=2026-09-03T09:01:16.830Z pushedAt=2026-09-03T09:04:52.936Z -->
+<!-- md-trans-meta sourceCommit=3d10137c19a53e577884faede78d97347735e776 translatedAt=2026-12-07T08:21:25.090Z nl=1 -->
 
 Starting from API version 23, HarmonyOS provides a desktop lyrics component that displays synchronized lyrics in a floating window on the desktop. The component supports displaying lyrics, controlling its visibility, and locking or unlocking the window. Custom styling of the component is not supported. This section describes how to use the desktop lyrics component in your application.
 
@@ -120,3 +128,9 @@ Starting from API version 23, HarmonyOS provides a desktop lyrics component that
      }
    }
    ```
+
+## Related Topics
+
+- [AVSession Provider (ArkTS)](using-avsession-developer.md)
+- [Accessing AVSession](avsession-access-scene.md)
+- [Samples for AVSession Kit Guides](avsession-kit-samples.md)

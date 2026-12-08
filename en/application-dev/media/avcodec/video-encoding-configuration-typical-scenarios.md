@@ -1,7 +1,7 @@
 ---
 kits: ["AVCodec Kit / Audio and Video Codec Services"]
 description: "Provides recommended video encoding parameters for low-latency, real-time streaming, and offline encoding scenarios, including short-range screen projection, video calls, live streaming, editing, and sharing, covering resolution, frame rate, bitrate, bitrate control, and dynamic IDR requests."
-keywords: [encoding parameter configuration, low latency, short-range screen projection, video calls, real-time streaming, live streaming, offline encoding, video editing, video sharing]
+keywords: [basic parameter configuration, low latency, short-range screen projection, video calls, real-time streaming, live streaming, offline encoding, video editing, video sharing]
 doctype: guide
 status: active
 ---
@@ -14,7 +14,7 @@ status: active
 <!--Designer: @dpy2650--->
 <!--Tester: @cyakee-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=5b76967fe53fe29180b0ce7ca58e1b98c491f26f translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=5b829e28a8bd3f4fa425ae45ec6bbc0d4b38a023 translatedAt=2026-12-07T07:44:47.104Z nl=1 -->
 
 This topic provides recommended configuration parameters for AVCodec video encoding in various scenarios. It aims to help you configure video encoders according to your specific needs.
 
@@ -40,7 +40,9 @@ target_link_libraries(sample PUBLIC libnative_media_venc.so)
 
 **Adding Header Files**
 
-```c++
+<!-- @[config_include_headers](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/CodecCapabilitySample/entry/src/main/cpp/capability/include/EncodingConfigQuery.h) -->
+
+``` c++
 #include <multimedia/player_framework/native_avcodec_videoencoder.h>
 #include <multimedia/player_framework/native_avcapability.h>
 #include <multimedia/player_framework/native_avcodec_base.h>
@@ -85,25 +87,34 @@ This section describes only the steps involved in the encoder configuration phas
 
    videoEnc: pointer to a video encoder instance. For details about how to create one, see "Step 2: Create an encoder instance" in [Surface Mode](video-encoding.md#surface-mode) of asynchronous video encoding.
 
-   ```c++
+   <!-- @[config_low_latency_cbr](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/CodecCapabilitySample/entry/src/main/cpp/capability/EncodingConfigQuery.cpp) -->
+
+   ``` c++
    // 1. Create an AVFormat parameter instance.
-   OH_AVFormat *format = OH_AVFormat_Create(); 
+   OH_AVFormat *format = OH_AVFormat_Create();
    if (format == nullptr) {
        // Handle exceptions.
    }
    // 2. Fill in the encoding parameter key-value pairs (using a 1080p@30fps SDR input source as an example).
-   OH_AVFormat_SetIntValue(format, OH_MD_KEY_WIDTH, 1920); // Mandatory. Video pixel width.
-   OH_AVFormat_SetIntValue(format, OH_MD_KEY_HEIGHT, 1080); // Mandatory. Video pixel height.
+   constexpr int32_t VIDEO_WIDTH = 1920; // Video width in pixels.
+   constexpr int32_t VIDEO_HEIGHT = 1080; // Video height in pixels.
+   constexpr double VIDEO_FRAME_RATE = 30.0; // Video frame rate (fps).
+   constexpr int64_t VIDEO_BITRATE = 1500000; // Video bitrate (bit/s or bps).
+   OH_AVFormat_SetIntValue(format, OH_MD_KEY_WIDTH, VIDEO_WIDTH); // Mandatory. Video pixel width.
+   OH_AVFormat_SetIntValue(format, OH_MD_KEY_HEIGHT, VIDEO_HEIGHT); // Mandatory. Video pixel height.
    OH_AVFormat_SetIntValue(format, OH_MD_KEY_PIXEL_FORMAT, AV_PIXEL_FORMAT_NV12); // Mandatory. Layout format of the video source data.
    OH_AVFormat_SetIntValue(format, OH_MD_KEY_RANGE_FLAG, 0); // VUI (video usability information). Video YUV range flag. 0: limited range, 1: full range.
    OH_AVFormat_SetIntValue(format, OH_MD_KEY_COLOR_PRIMARIES, OH_ColorPrimary::COLOR_PRIMARY_BT709); // VUI. Color gamut of the video source.
-   OH_AVFormat_SetIntValue(format, OH_MD_KEY_TRANSFER_CHARACTERISTICS, OH_TransferCharacteristic::TRANSFER_CHARACTERISTIC_BT709); // VUI. OETF/EOTF curve.
-   OH_AVFormat_SetIntValue(format, OH_MD_KEY_MATRIX_COEFFICIENTS, OH_MatrixCoefficient::MATRIX_COEFFICIENT_BT709); // VUI. YUV-to-RGB conversion matrix.
+   OH_AVFormat_SetIntValue(format, OH_MD_KEY_TRANSFER_CHARACTERISTICS,
+                           OH_TransferCharacteristic::TRANSFER_CHARACTERISTIC_BT709); // VUI. OETF/EOTF curve.
+   OH_AVFormat_SetIntValue(format, OH_MD_KEY_MATRIX_COEFFICIENTS,
+                           OH_MatrixCoefficient::MATRIX_COEFFICIENT_BT709); // VUI. YUV-to-RGB conversion matrix.
    OH_AVFormat_SetIntValue(format, OH_MD_KEY_PROFILE, OH_HEVCProfile::HEVC_PROFILE_MAIN); // Video encoder profile.
-   OH_AVFormat_SetDoubleValue(format, OH_MD_KEY_FRAME_RATE, 30.0); // Mandatory. Video frame rate.
-   OH_AVFormat_SetIntValue(format, OH_MD_KEY_I_FRAME_INTERVAL, -1); // Mandatory. IDR interval.
-   OH_AVFormat_SetIntValue(format, OH_MD_KEY_VIDEO_ENCODE_BITRATE_MODE, OH_BitrateMode::BITRATE_MODE_CBR); // Mandatory. Set the rate control mode to CBR.
-   OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, 1500000); // Mandatory. Set the bitrate, in bps.   
+   OH_AVFormat_SetDoubleValue(format, OH_MD_KEY_FRAME_RATE, VIDEO_FRAME_RATE); // Required. Video frame rate (fps).
+   OH_AVFormat_SetIntValue(format, OH_MD_KEY_I_FRAME_INTERVAL, -1); // Required. Access frame interval (ms).
+   OH_AVFormat_SetIntValue(format, OH_MD_KEY_VIDEO_ENCODE_BITRATE_MODE,
+                           OH_BitrateMode::BITRATE_MODE_CBR); // Mandatory. Set the rate control mode to CBR.
+   OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, VIDEO_BITRATE); // Required. Set the bitrate (bit/s or bps).
    // 3. Configure the encoding parameters of the video encoder.
    int32_t ret = OH_VideoEncoder_Configure(videoEnc, format);
    if (ret != AV_ERR_OK) {
@@ -117,7 +128,9 @@ This section describes only the steps involved in the encoder configuration phas
 
    For details, see "Step 9: Dynamically configure encoder parameters during running using `OH_VideoEncoder_SetParameter()`" in [Surface Mode](video-encoding.md#surface-mode) of asynchronous video encoding.
 
-   ```c++
+   <!-- @[config_dynamic_request_idr](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/CodecCapabilitySample/entry/src/main/cpp/capability/EncodingConfigQuery.cpp) -->
+
+   ``` c++
    // 1. Create an AVFormat parameter instance.
    OH_AVFormat *format = OH_AVFormat_Create();
    // 2. Fill in the encoding parameter key-value pairs (dynamically request an IDR frame).
@@ -147,34 +160,46 @@ Taking a video call scenario as an example, the recommended encoding parameters 
 
 The CBRHQ rate control method is configured as follows:
 
-```c++
+<!-- @[config_cbrhq](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/CodecCapabilitySample/entry/src/main/cpp/capability/EncodingConfigQuery.cpp) -->
+
+``` c++
 // 1. Create an AVFormat parameter instance.
 OH_AVFormat *format = OH_AVFormat_Create();
 if (format == nullptr) {
     // Exception handling.
 }
 // 2. Populate the encoding parameter key-value pairs (using a 1080p@15fps SDR input source as an example).
-OH_AVFormat_SetIntValue(format, OH_MD_KEY_WIDTH, 1920); // Required. Video pixel width.
-OH_AVFormat_SetIntValue(format, OH_MD_KEY_HEIGHT, 1080); // Required. Video pixel height.
+constexpr int32_t VIDEO_WIDTH = 1920; // Video width in pixels.
+constexpr int32_t VIDEO_HEIGHT = 1080; // Video height in pixels.
+constexpr double VIDEO_FRAME_RATE = 15.0; // Video frame rate (fps).
+constexpr int32_t VIDEO_I_FRAME_INTERVAL = 10000; // I-frame interval (ms).
+constexpr int64_t VIDEO_BITRATE = 1520000; // Video bitrate (bit/s or bps).
+OH_AVFormat_SetIntValue(format, OH_MD_KEY_WIDTH, VIDEO_WIDTH); // Required. Video pixel width.
+OH_AVFormat_SetIntValue(format, OH_MD_KEY_HEIGHT, VIDEO_HEIGHT); // Required. Video pixel height.
 OH_AVFormat_SetIntValue(format, OH_MD_KEY_PIXEL_FORMAT, AV_PIXEL_FORMAT_NV12); // Required. Video source data layout format.
 OH_AVFormat_SetIntValue(format, OH_MD_KEY_RANGE_FLAG, 0); // VUI. Video YUV range flag. 0: limited range, 1: full range.
 OH_AVFormat_SetIntValue(format, OH_MD_KEY_COLOR_PRIMARIES, OH_ColorPrimary::COLOR_PRIMARY_BT709); // VUI. Video source color gamut.
-OH_AVFormat_SetIntValue(format, OH_MD_KEY_TRANSFER_CHARACTERISTICS, OH_TransferCharacteristic::TRANSFER_CHARACTERISTIC_BT709); // VUI. OETF/EOTF curve.
-OH_AVFormat_SetIntValue(format, OH_MD_KEY_MATRIX_COEFFICIENTS, OH_MatrixCoefficient::MATRIX_COEFFICIENT_BT709); // VUI. YUV-to-RGB conversion matrix.
+OH_AVFormat_SetIntValue(format, OH_MD_KEY_TRANSFER_CHARACTERISTICS,
+                        OH_TransferCharacteristic::TRANSFER_CHARACTERISTIC_BT709); // VUI. OETF/EOTF curve.
+OH_AVFormat_SetIntValue(format, OH_MD_KEY_MATRIX_COEFFICIENTS,
+                        OH_MatrixCoefficient::MATRIX_COEFFICIENT_BT709); // VUI. YUV-to-RGB conversion matrix.
 OH_AVFormat_SetIntValue(format, OH_MD_KEY_PROFILE, OH_HEVCProfile::HEVC_PROFILE_MAIN); // Video encoder profile.
-OH_AVFormat_SetDoubleValue(format, OH_MD_KEY_FRAME_RATE, 15.0); // Required. Video frame rate.
-OH_AVFormat_SetIntValue(format, OH_MD_KEY_I_FRAME_INTERVAL,10000); // Required. IDR interval, in ms.
+OH_AVFormat_SetDoubleValue(format, OH_MD_KEY_FRAME_RATE, VIDEO_FRAME_RATE); // Required. Video frame rate (fps).
+OH_AVFormat_SetIntValue(format, OH_MD_KEY_I_FRAME_INTERVAL, VIDEO_I_FRAME_INTERVAL); // Required. Access frame interval (ms).
 
 // 3. Query CBRHQ support to select an appropriate rate control configuration.
 OH_AVCapability *cap = OH_AVCodec_GetCapability(OH_AVCODEC_MIMETYPE_VIDEO_HEVC, true);
-if (cap == nullptr || !OH_AVCapability_IsEncoderBitrateModeSupported(cap, OH_BitrateMode::BITRATE_MODE_CBR_HIGH_QUALITY)) {
+if (cap == nullptr ||
+    !OH_AVCapability_IsEncoderBitrateModeSupported(cap, OH_BitrateMode::BITRATE_MODE_CBR_HIGH_QUALITY)) {
     // CBRHQ is not supported; use CBR instead.
-    OH_AVFormat_SetIntValue(format, OH_MD_KEY_VIDEO_ENCODE_BITRATE_MODE, OH_BitrateMode::BITRATE_MODE_CBR); // Required. Set the rate control mode to CBR.
+    OH_AVFormat_SetIntValue(format, OH_MD_KEY_VIDEO_ENCODE_BITRATE_MODE,
+                            OH_BitrateMode::BITRATE_MODE_CBR); // Required. Set the rate control mode to CBR.
 } else {
     // CBRHQ is supported; configure the CBRHQ rate control mode.
-    OH_AVFormat_SetIntValue(format, OH_MD_KEY_VIDEO_ENCODE_BITRATE_MODE, OH_BitrateMode::BITRATE_MODE_CBR_HIGH_QUALITY); // Required. Set the rate control mode to CBRHQ.
+    OH_AVFormat_SetIntValue(format, OH_MD_KEY_VIDEO_ENCODE_BITRATE_MODE,
+                            OH_BitrateMode::BITRATE_MODE_CBR_HIGH_QUALITY); // Required. Set the rate control mode to CBRHQ.
 }
-OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, 1520000); // Required. Set the bitrate, in bps.
+OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, VIDEO_BITRATE); // Required. Set the bitrate (bit/s or bps).
 
 // 4. Configure the encoding parameters of the video encoder.
 int32_t ret = OH_VideoEncoder_Configure(videoEnc, format);
@@ -208,22 +233,32 @@ In gaming live streaming scenarios, the recommended encoding parameters for typi
 | ------------------| -------- | -------- | ------ | ------ |
 | 1920x1080  | 60      | 6000     | 5000 |  VBR  |
 
-```c++
+<!-- @[config_live_vbr](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/CodecCapabilitySample/entry/src/main/cpp/capability/EncodingConfigQuery.cpp) -->
+
+``` c++
 // 1. Create an AVFormat parameter instance.
 OH_AVFormat *format = OH_AVFormat_Create();
 // 2. Populate the encoding parameter key-value pairs (using a 1080p@25fps SDR input source as an example).
-OH_AVFormat_SetIntValue(format, OH_MD_KEY_WIDTH, 1920); // Required. Video pixel width.
-OH_AVFormat_SetIntValue(format, OH_MD_KEY_HEIGHT, 1080); // Required. Video pixel height.
+constexpr int32_t VIDEO_WIDTH = 1920; // Video width in pixels.
+constexpr int32_t VIDEO_HEIGHT = 1080; // Video height in pixels.
+constexpr double VIDEO_FRAME_RATE = 25.0; // Video frame rate (fps).
+constexpr int32_t VIDEO_I_FRAME_INTERVAL = 2000; // I-frame interval (ms).
+constexpr int64_t VIDEO_BITRATE = 3000000; // Video bitrate (bit/s or bps).
+OH_AVFormat_SetIntValue(format, OH_MD_KEY_WIDTH, VIDEO_WIDTH); // Required. Video pixel width.
+OH_AVFormat_SetIntValue(format, OH_MD_KEY_HEIGHT, VIDEO_HEIGHT); // Required. Video pixel height.
 OH_AVFormat_SetIntValue(format, OH_MD_KEY_PIXEL_FORMAT, AV_PIXEL_FORMAT_NV12); // Required. Video source data layout format.
 OH_AVFormat_SetIntValue(format, OH_MD_KEY_RANGE_FLAG, 0); // VUI. Video YUV range flag. 0: limited range, 1: full range.
 OH_AVFormat_SetIntValue(format, OH_MD_KEY_COLOR_PRIMARIES, OH_ColorPrimary::COLOR_PRIMARY_BT709); // VUI. Video source color gamut.
-OH_AVFormat_SetIntValue(format, OH_MD_KEY_TRANSFER_CHARACTERISTICS, OH_TransferCharacteristic::TRANSFER_CHARACTERISTIC_BT709); // VUI. OETF/EOTF curve.
-OH_AVFormat_SetIntValue(format, OH_MD_KEY_MATRIX_COEFFICIENTS, OH_MatrixCoefficient::MATRIX_COEFFICIENT_BT709); // VUI. YUV-to-RGB conversion matrix.
+OH_AVFormat_SetIntValue(format, OH_MD_KEY_TRANSFER_CHARACTERISTICS,
+                        OH_TransferCharacteristic::TRANSFER_CHARACTERISTIC_BT709); // VUI. OETF/EOTF curve.
+OH_AVFormat_SetIntValue(format, OH_MD_KEY_MATRIX_COEFFICIENTS,
+                        OH_MatrixCoefficient::MATRIX_COEFFICIENT_BT709); // VUI. YUV-to-RGB conversion matrix.
 OH_AVFormat_SetIntValue(format, OH_MD_KEY_PROFILE, OH_HEVCProfile::HEVC_PROFILE_MAIN); // Video encoder profile.
-OH_AVFormat_SetDoubleValue(format, OH_MD_KEY_FRAME_RATE, 25.0); // Required. Video frame rate.
-OH_AVFormat_SetIntValue(format, OH_MD_KEY_I_FRAME_INTERVAL, 2000); // Required. IDR interval, in ms.
-OH_AVFormat_SetIntValue(format, OH_MD_KEY_VIDEO_ENCODE_BITRATE_MODE, OH_BitrateMode::BITRATE_MODE_VBR); // Required. Set the rate control mode to VBR.
-OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, 3000000); // Required. Set the bitrate, in bps.
+OH_AVFormat_SetDoubleValue(format, OH_MD_KEY_FRAME_RATE, VIDEO_FRAME_RATE); // Required. Video frame rate (fps).
+OH_AVFormat_SetIntValue(format, OH_MD_KEY_I_FRAME_INTERVAL, VIDEO_I_FRAME_INTERVAL); // Required. Access frame interval (ms).
+OH_AVFormat_SetIntValue(format, OH_MD_KEY_VIDEO_ENCODE_BITRATE_MODE,
+                        OH_BitrateMode::BITRATE_MODE_VBR); // Required. Set the rate control mode to VBR.
+OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, VIDEO_BITRATE); // Required. Set the bitrate (bit/s or bps).
 // 3. Configure the encoding parameters of the video encoder.
 int32_t ret = OH_VideoEncoder_Configure(videoEnc, format);
 if (ret != AV_ERR_OK) {
@@ -252,32 +287,45 @@ In gaming live streaming scenarios, the recommended encoding parameters for typi
 
 The SQR rate control method is configured as follows:
 
-```c++
+<!-- @[config_live_sqr](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/CodecCapabilitySample/entry/src/main/cpp/capability/EncodingConfigQuery.cpp) -->
+
+``` c++
 // 1. Create an AVFormat parameter instance.
 OH_AVFormat *format = OH_AVFormat_Create();
 // 2. Fill in the encoding parameter key-value pair (using the 1080p@25 fps SDR input source as an example).
-OH_AVFormat_SetIntValue(format, OH_MD_KEY_WIDTH, 1920); // Mandatory. Video pixel width.
-OH_AVFormat_SetIntValue(format, OH_MD_KEY_HEIGHT, 1080); // Mandatory. Video pixel height.
+constexpr int32_t VIDEO_WIDTH = 1920; // Video width in pixels.
+constexpr int32_t VIDEO_HEIGHT = 1080; // Video height in pixels.
+constexpr double VIDEO_FRAME_RATE = 25.0; // Video frame rate (fps).
+constexpr int32_t VIDEO_I_FRAME_INTERVAL = 2000; // I-frame interval (ms).
+constexpr int64_t VIDEO_BITRATE = 3000000; // Video bitrate (bit/s or bps).
+constexpr int64_t VIDEO_MAX_BITRATE = 3000000; // Peak bitrate (bit/s or bps).
+constexpr int32_t VIDEO_SQR_FACTOR = 25; // SQR quality factor in the range [0, 51]. A lower value gives higher image quality.
+OH_AVFormat_SetIntValue(format, OH_MD_KEY_WIDTH, VIDEO_WIDTH); // Mandatory. Video pixel width.
+OH_AVFormat_SetIntValue(format, OH_MD_KEY_HEIGHT, VIDEO_HEIGHT); // Mandatory. Video pixel height.
 OH_AVFormat_SetIntValue(format, OH_MD_KEY_PIXEL_FORMAT, AV_PIXEL_FORMAT_NV12); // (Mandatory) Format of the video source data.
 OH_AVFormat_SetIntValue(format, OH_MD_KEY_RANGE_FLAG, 0); // VUI. Video YUV range flag. 0: limited range, 1: full range.
 OH_AVFormat_SetIntValue(format, OH_MD_KEY_COLOR_PRIMARIES, OH_ColorPrimary::COLOR_PRIMARY_BT709); // VUI. Video source color gamut.
-OH_AVFormat_SetIntValue(format, OH_MD_KEY_TRANSFER_CHARACTERISTICS, OH_TransferCharacteristic::TRANSFER_CHARACTERISTIC_BT709); // VUI. OETF/EOTF curve.
-OH_AVFormat_SetIntValue(format, OH_MD_KEY_MATRIX_COEFFICIENTS, OH_MatrixCoefficient::MATRIX_COEFFICIENT_BT709); // VUI. YUV-to-RGB conversion matrix.
+OH_AVFormat_SetIntValue(format, OH_MD_KEY_TRANSFER_CHARACTERISTICS,
+                        OH_TransferCharacteristic::TRANSFER_CHARACTERISTIC_BT709); // VUI. OETF/EOTF curve.
+OH_AVFormat_SetIntValue(format, OH_MD_KEY_MATRIX_COEFFICIENTS,
+                        OH_MatrixCoefficient::MATRIX_COEFFICIENT_BT709); // VUI. YUV-to-RGB conversion matrix.
 OH_AVFormat_SetIntValue(format, OH_MD_KEY_PROFILE, OH_HEVCProfile::HEVC_PROFILE_MAIN); // Video encoder profile.
-OH_AVFormat_SetDoubleValue(format, OH_MD_KEY_FRAME_RATE, 25.0); // (Mandatory) Video frame rate.
-OH_AVFormat_SetIntValue(format, OH_MD_KEY_I_FRAME_INTERVAL, 2000); // (Mandatory) Key frame interval, in ms.
+OH_AVFormat_SetDoubleValue(format, OH_MD_KEY_FRAME_RATE, VIDEO_FRAME_RATE); // Required. Video frame rate (fps).
+OH_AVFormat_SetIntValue(format, OH_MD_KEY_I_FRAME_INTERVAL, VIDEO_I_FRAME_INTERVAL); // Required. Access frame interval (ms).
 
 // 3. Query SQR support to select an appropriate rate control configuration.
 OH_AVCapability *cap = OH_AVCodec_GetCapability(OH_AVCODEC_MIMETYPE_VIDEO_HEVC, true);
-if (cap == nullptr || !OH_AVCapability_IsEncoderBitrateModeSupported(cap, OH_BitrateMode::BITRATE_MODE_SQR)) { 
+if (cap == nullptr || !OH_AVCapability_IsEncoderBitrateModeSupported(cap, OH_BitrateMode::BITRATE_MODE_SQR)) {
     // SQR is not supported. Use VBR instead.
-    OH_AVFormat_SetIntValue(format, OH_MD_KEY_VIDEO_ENCODE_BITRATE_MODE, OH_BitrateMode::BITRATE_MODE_VBR); // Mandatory. Set the rate control mode to VBR.
-    OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, 3000000); // Mandatory. Set the bitrate in bps.
+    OH_AVFormat_SetIntValue(format, OH_MD_KEY_VIDEO_ENCODE_BITRATE_MODE,
+                            OH_BitrateMode::BITRATE_MODE_VBR); // Mandatory. Set the rate control mode to VBR.
+    OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, VIDEO_BITRATE); // Required. Set the bitrate (bit/s or bps).
 } else {
     // SQR is supported. Configure the SQR rate control parameters.
-    OH_AVFormat_SetIntValue(format, OH_MD_KEY_VIDEO_ENCODE_BITRATE_MODE, OH_BitrateMode::BITRATE_MODE_SQR); // Mandatory. Set the rate control mode to SQR.
-    OH_AVFormat_SetIntValue(format, OH_MD_KEY_SQR_FACTOR, 25); // Mandatory. Set the SQR quality factor. The value ranges from 0 to 51, and a smaller value indicates higher quality.
-    OH_AVFormat_SetLongValue(format, OH_MD_KEY_MAX_BITRATE, 3000000); // Mandatory. Set the peak bitrate in bps.
+    OH_AVFormat_SetIntValue(format, OH_MD_KEY_VIDEO_ENCODE_BITRATE_MODE,
+                            OH_BitrateMode::BITRATE_MODE_SQR); // Mandatory. Set the rate control mode to SQR.
+    OH_AVFormat_SetIntValue(format, OH_MD_KEY_SQR_FACTOR, VIDEO_SQR_FACTOR); // Required. SQR quality factor.
+    OH_AVFormat_SetLongValue(format, OH_MD_KEY_MAX_BITRATE, VIDEO_MAX_BITRATE); // Required. Set the peak bitrate (bit/s or bps).
 }
 
 // 4. Configure the encoding parameters of the video encoder.
@@ -319,22 +367,32 @@ In video sharing scenarios, the recommended encoding parameters for typical reso
 | 1280x720  | 30       | 1400     | 5000 |  VBR  |
 | 854x480  | 30       | 400     | 5000 |  VBR  |
 
-```c++
+<!-- @[config_offline_vbr](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/CodecCapabilitySample/entry/src/main/cpp/capability/EncodingConfigQuery.cpp) -->
+
+``` c++
 // 1. Create an AVFormat parameter instance.
 OH_AVFormat *format = OH_AVFormat_Create();
 // 2. Populate the encoding parameter key-value pairs (using a 1080p@30fps SDR input source as an example).
-OH_AVFormat_SetIntValue(format, OH_MD_KEY_WIDTH, 1920); // Required. Video pixel width.
-OH_AVFormat_SetIntValue(format, OH_MD_KEY_HEIGHT, 1080); // Required. Video pixel height.
+constexpr int32_t VIDEO_WIDTH = 1920; // Video width in pixels.
+constexpr int32_t VIDEO_HEIGHT = 1080; // Video height in pixels.
+constexpr double VIDEO_FRAME_RATE = 30.0; // Video frame rate (fps).
+constexpr int32_t VIDEO_I_FRAME_INTERVAL = 5000; // I-frame interval (ms).
+constexpr int64_t VIDEO_BITRATE = 2100000; // Video bitrate (bit/s or bps).
+OH_AVFormat_SetIntValue(format, OH_MD_KEY_WIDTH, VIDEO_WIDTH); // Required. Video pixel width.
+OH_AVFormat_SetIntValue(format, OH_MD_KEY_HEIGHT, VIDEO_HEIGHT); // Required. Video pixel height.
 OH_AVFormat_SetIntValue(format, OH_MD_KEY_PIXEL_FORMAT, AV_PIXEL_FORMAT_NV12); // Required. Video source data layout format.
 OH_AVFormat_SetIntValue(format, OH_MD_KEY_RANGE_FLAG, 0); // VUI. Video YUV range flag. 0: limited range, 1: full range.
 OH_AVFormat_SetIntValue(format, OH_MD_KEY_COLOR_PRIMARIES, OH_ColorPrimary::COLOR_PRIMARY_BT709); // VUI. Video source color gamut.
-OH_AVFormat_SetIntValue(format, OH_MD_KEY_TRANSFER_CHARACTERISTICS, OH_TransferCharacteristic::TRANSFER_CHARACTERISTIC_BT709); // VUI. OETF/EOTF curve.
-OH_AVFormat_SetIntValue(format, OH_MD_KEY_MATRIX_COEFFICIENTS, OH_MatrixCoefficient::MATRIX_COEFFICIENT_BT709); // VUI. YUV-to-RGB conversion matrix.
+OH_AVFormat_SetIntValue(format, OH_MD_KEY_TRANSFER_CHARACTERISTICS,
+                        OH_TransferCharacteristic::TRANSFER_CHARACTERISTIC_BT709); // VUI. OETF/EOTF curve.
+OH_AVFormat_SetIntValue(format, OH_MD_KEY_MATRIX_COEFFICIENTS,
+                        OH_MatrixCoefficient::MATRIX_COEFFICIENT_BT709); // VUI. YUV-to-RGB conversion matrix.
 OH_AVFormat_SetIntValue(format, OH_MD_KEY_PROFILE, OH_HEVCProfile::HEVC_PROFILE_MAIN); // Video encoder profile.
-OH_AVFormat_SetDoubleValue(format, OH_MD_KEY_FRAME_RATE, 30.0); // Required. Video frame rate.
-OH_AVFormat_SetIntValue(format, OH_MD_KEY_I_FRAME_INTERVAL, 5000); // Required. IDR interval, in ms.
-OH_AVFormat_SetIntValue(format, OH_MD_KEY_VIDEO_ENCODE_BITRATE_MODE, OH_BitrateMode::BITRATE_MODE_VBR); // Required. Set the rate control mode to VBR.
-OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, 2100000); // Required. Set the bitrate, in bps.
+OH_AVFormat_SetDoubleValue(format, OH_MD_KEY_FRAME_RATE, VIDEO_FRAME_RATE); // Required. Video frame rate (fps).
+OH_AVFormat_SetIntValue(format, OH_MD_KEY_I_FRAME_INTERVAL, VIDEO_I_FRAME_INTERVAL); // Required. Access frame interval (ms).
+OH_AVFormat_SetIntValue(format, OH_MD_KEY_VIDEO_ENCODE_BITRATE_MODE,
+                        OH_BitrateMode::BITRATE_MODE_VBR); // Required. Set the rate control mode to VBR.
+OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, VIDEO_BITRATE); // Required. Set the bitrate (bit/s or bps).
 // 3. Configure the encoding parameters of the video encoder.
 int32_t ret = OH_VideoEncoder_Configure(videoEnc, format);
 if (ret != AV_ERR_OK) {
@@ -368,32 +426,45 @@ In video sharing scenarios, the recommended encoding parameters for typical reso
 
 The SQR rate control method is configured as follows:
 
-```c++
+<!-- @[config_offline_sqr](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/CodecCapabilitySample/entry/src/main/cpp/capability/EncodingConfigQuery.cpp) -->
+
+``` c++
 // 1. Create an AVFormat parameter instance.
 OH_AVFormat *format = OH_AVFormat_Create();
 // 2. Fill in the encoding parameter key-value pair (using the 1080p@30 fps SDR input source as an example).
-OH_AVFormat_SetIntValue(format, OH_MD_KEY_WIDTH, 1920); // Mandatory. Video pixel width.
-OH_AVFormat_SetIntValue(format, OH_MD_KEY_HEIGHT, 1080); // Mandatory. Video pixel height.
+constexpr int32_t VIDEO_WIDTH = 1920; // Video width in pixels.
+constexpr int32_t VIDEO_HEIGHT = 1080; // Video height in pixels.
+constexpr double VIDEO_FRAME_RATE = 30.0; // Video frame rate (fps).
+constexpr int32_t VIDEO_I_FRAME_INTERVAL = 5000; // I-frame interval (ms).
+constexpr int64_t VIDEO_BITRATE = 2100000; // Video bitrate (bit/s or bps).
+constexpr int64_t VIDEO_MAX_BITRATE = 2100000; // Peak bitrate (bit/s or bps).
+constexpr int32_t VIDEO_SQR_FACTOR = 25; // SQR quality factor in the range [0, 51]. A lower value gives higher image quality.
+OH_AVFormat_SetIntValue(format, OH_MD_KEY_WIDTH, VIDEO_WIDTH); // Mandatory. Video pixel width.
+OH_AVFormat_SetIntValue(format, OH_MD_KEY_HEIGHT, VIDEO_HEIGHT); // Mandatory. Video pixel height.
 OH_AVFormat_SetIntValue(format, OH_MD_KEY_PIXEL_FORMAT, AV_PIXEL_FORMAT_NV12); // (Mandatory) Format of the video source data.
 OH_AVFormat_SetIntValue(format, OH_MD_KEY_RANGE_FLAG, 0); // VUI. Video YUV range flag. 0: limited range, 1: full range.
 OH_AVFormat_SetIntValue(format, OH_MD_KEY_COLOR_PRIMARIES, OH_ColorPrimary::COLOR_PRIMARY_BT709); // VUI. Video source color gamut.
-OH_AVFormat_SetIntValue(format, OH_MD_KEY_TRANSFER_CHARACTERISTICS, OH_TransferCharacteristic::TRANSFER_CHARACTERISTIC_BT709); // VUI. OETF/EOTF curve.
-OH_AVFormat_SetIntValue(format, OH_MD_KEY_MATRIX_COEFFICIENTS, OH_MatrixCoefficient::MATRIX_COEFFICIENT_BT709); // VUI. YUV-to-RGB conversion matrix.
+OH_AVFormat_SetIntValue(format, OH_MD_KEY_TRANSFER_CHARACTERISTICS,
+                        OH_TransferCharacteristic::TRANSFER_CHARACTERISTIC_BT709); // VUI. OETF/EOTF curve.
+OH_AVFormat_SetIntValue(format, OH_MD_KEY_MATRIX_COEFFICIENTS,
+                        OH_MatrixCoefficient::MATRIX_COEFFICIENT_BT709); // VUI. YUV-to-RGB conversion matrix.
 OH_AVFormat_SetIntValue(format, OH_MD_KEY_PROFILE, OH_HEVCProfile::HEVC_PROFILE_MAIN); // Video encoder profile.
-OH_AVFormat_SetDoubleValue(format, OH_MD_KEY_FRAME_RATE, 30.0); // (Mandatory) Video frame rate.
-OH_AVFormat_SetIntValue(format, OH_MD_KEY_I_FRAME_INTERVAL, 5000); // (Mandatory) Key frame interval, in ms.
+OH_AVFormat_SetDoubleValue(format, OH_MD_KEY_FRAME_RATE, VIDEO_FRAME_RATE); // Required. Video frame rate (fps).
+OH_AVFormat_SetIntValue(format, OH_MD_KEY_I_FRAME_INTERVAL, VIDEO_I_FRAME_INTERVAL); // Required. Access frame interval (ms).
 
 // 3. Query SQR support to select an appropriate rate control configuration.
 OH_AVCapability *cap = OH_AVCodec_GetCapability(OH_AVCODEC_MIMETYPE_VIDEO_HEVC, true);
-if (cap == nullptr || !OH_AVCapability_IsEncoderBitrateModeSupported(cap, OH_BitrateMode::BITRATE_MODE_SQR)) { 
+if (cap == nullptr || !OH_AVCapability_IsEncoderBitrateModeSupported(cap, OH_BitrateMode::BITRATE_MODE_SQR)) {
     // SQR is not supported. Use VBR instead.
-    OH_AVFormat_SetIntValue(format, OH_MD_KEY_VIDEO_ENCODE_BITRATE_MODE, OH_BitrateMode::BITRATE_MODE_VBR); // Mandatory. Set the rate control mode to VBR.
-    OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, 2100000); // Mandatory. Set the bitrate in bps.
+    OH_AVFormat_SetIntValue(format, OH_MD_KEY_VIDEO_ENCODE_BITRATE_MODE,
+                            OH_BitrateMode::BITRATE_MODE_VBR); // Mandatory. Set the rate control mode to VBR.
+    OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, VIDEO_BITRATE); // Required. Set the bitrate (bit/s or bps).
 } else {
     // SQR is supported. Configure the SQR rate control parameters.
-    OH_AVFormat_SetIntValue(format, OH_MD_KEY_VIDEO_ENCODE_BITRATE_MODE, OH_BitrateMode::BITRATE_MODE_SQR); // Mandatory. Set the rate control mode to SQR.
-    OH_AVFormat_SetIntValue(format, OH_MD_KEY_SQR_FACTOR, 25); // Mandatory. Set the SQR quality factor. The value ranges from 0 to 51, and a smaller value indicates higher quality.
-    OH_AVFormat_SetLongValue(format, OH_MD_KEY_MAX_BITRATE, 2100000); // Mandatory. Set the peak bitrate in bps.
+    OH_AVFormat_SetIntValue(format, OH_MD_KEY_VIDEO_ENCODE_BITRATE_MODE,
+                            OH_BitrateMode::BITRATE_MODE_SQR); // Mandatory. Set the rate control mode to SQR.
+    OH_AVFormat_SetIntValue(format, OH_MD_KEY_SQR_FACTOR, VIDEO_SQR_FACTOR); // Required. SQR quality factor.
+    OH_AVFormat_SetLongValue(format, OH_MD_KEY_MAX_BITRATE, VIDEO_MAX_BITRATE); // Required. Set the peak bitrate (bit/s or bps).
 }
 
 // 4. Configure the encoding parameters of the video encoder.

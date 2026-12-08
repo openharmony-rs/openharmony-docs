@@ -1,3 +1,11 @@
+---
+kits: ["AVSession Kit"]
+description: "Describes how system applications use distributed AVSession to cast to a remote device, including importing the module, obtaining the list of audio devices, and calling castAudio to cast the session to a specified device."
+keywords: [distributed AVSession, castAudio, remote AVSession, remote AVSession controller, audio device descriptors, device list retrieval]
+doctype: guide
+status: active
+---
+
 # Using Distributed AVSession (for System Applications Only)
 <!--Kit: AVSession Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chenmingxi1_huawei-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=6db95933f92c36be892f64316b822565946ecf49 translatedAt=2026-09-03T09:03:19.095Z pushedAt=2026-09-03T09:04:52.954Z -->
+<!-- md-trans-meta sourceCommit=cd76e5c48902ac8bda4a7834827f77698e18972a translatedAt=2026-12-07T08:21:25.090Z nl=1 -->
 
 ## Basic Concepts
 
