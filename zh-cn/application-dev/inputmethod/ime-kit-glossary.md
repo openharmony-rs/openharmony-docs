@@ -44,7 +44,7 @@ Extension能力的上下文环境，提供销毁自身（destroy）、和拉起�
 
 输入法面板可浮动移动的状态类型。对应@ohos.inputMethod.Panel模块中的FLAG_FLOATING。@ohos.inputMethodEngine模块中对应名称为FLG_FLOATING。
 
-### Cadidate Panel; 候选词态
+### Candidate Panel; 候选词态
 
 输入法面板显示用户输入候选词的状态类型，对应@ohos.inputMethod.Panel模块中的FLAG_CANDIDATE。@ohos.inputMethodEngine模块中对应名称为FLAG_CANDIDATE。
 
@@ -90,13 +90,13 @@ Extension能力的上下文环境，提供销毁自身（destroy）、和拉起�
 
 ### KeyboardController; 键盘控制器
 
-输入法中控制软键隐藏和退出当前输入类型能力的控制器类。
+输入法中控制软键盘隐藏和退出当前输入类型能力的控制器类。
 
 ## L
 
-### Light ImmersiveMode;浅色沉浸模式
+### Light ImmersiveMode; 浅色沉浸模式
 
-输入法沉浸模式的一种，使输入法面板呈现浅色主题的沉浸效果，使输入法面板呈现深色主题的沉浸效果，取ImmersiveMode的枚举值LIGHT_IMMERSIVE。
+输入法沉浸模式的一种，使输入法面板呈现浅色主题的沉浸效果，使输入法面板呈现深色主题的沉浸效果。
 
 ## P
 
@@ -106,10 +106,7 @@ Extension能力的上下文环境，提供销毁自身（destroy）、和拉起�
 
 ### PanelFlag; 面板状态类型
 
-输入法面板的状态类型枚举，包括固定态、悬浮态、候选词态。不同模块下枚举成员命名不同：
-
-- @ohos.inputMethod.Panel：FLAG_FIXED、FLAG_FLOATING、FLAG_CANDIDATE
-- @ohos.inputMethodEngine：FLG_FIXED、FLG_FLOATING、FLAG_CANDIDATE
+输入法面板的状态类型枚举，包括固定态（FLAG_FIXED）、悬浮态（FLAG_FLOATING）、候选词态（FLAG_CANDIDATE）。
 
 ### PanelInfo; 面板配置信息
 
