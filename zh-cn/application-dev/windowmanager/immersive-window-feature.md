@@ -533,13 +533,13 @@ interface AvoidAreaInsets {
    2. 使用ArkUI响应式环境变量装饰器[@Env](../reference/apis-arkui/arkui-ts/ts-env-system-property.md)获取并监听当前窗口的避让区域信息。当避让区域因横竖屏切换、系统栏显隐、窗口形态变化等发生变化时，@Env变量会自动更新，并触发相关组件刷新，从而实现沉浸式布局的动态适配。示例代码如下：
 
          <!--@[ImmersiveLayoutEnv_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayoutEnv/entry/src/main/ets/pages/Index.ets)-->
-
+         
          ``` TypeScript
          import { window } from '@kit.ArkUI';
          import { hilog } from '@kit.PerformanceAnalysisKit';
-
+         
          const DOMAIN = 0xF811;
-
+         
          @Entry
          @Component
          struct Index {
@@ -555,7 +555,7 @@ interface AvoidAreaInsets {
            @StorageLink('mainWindow')
            mainWindow: window.Window | undefined = undefined;
            // ...
-
+         
            build() {
              Column() {
                Row() {
@@ -571,9 +571,9 @@ interface AvoidAreaInsets {
                  left: this.avoidAreasVp.cutout.leftRect.width,
                  right: this.avoidAreasVp.cutout.rightRect.width
                })
-
+         
                // ...
-
+         
                Row() {
                  Text($r('app.string.bottom_container'))
                    .fontSize(40)
