@@ -58,6 +58,7 @@ import { cliManager } from '@kit.AbilityKit';
 | ---------- | ---- | ---- | ------------------ |
 | toolCallId | string | 否 | 表示工具调用的唯一标识符，由Agent分配。取值由字母、数字、'_'和'-'组成，最大长度为256。 |
 | dmSessionId | string | 否 | 表示对话管理器（DM）的会话ID，用于唯一标识Agent会话。取值由字母、数字、'_'和'-'组成，最大长度为256。 |
+| subjectId | string | 否 | Agent所代表实体的唯一标识符。默认值：空字符串。字符串长度不能超过8192字节，超出时抛出错误码401。<br>**起始版本：** 26.1.0 |
 
 ## CancellationSignal
 
