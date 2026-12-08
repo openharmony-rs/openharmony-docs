@@ -10125,3 +10125,17 @@ Allows a system application to report performance-sensitive scenario information
 **Supported devices**: PCs/2-in-1 devices | cars | phones | tablets | TVs | wearables
  
 **Valid since**: 26.1.0
+
+## ohos.permission.vehicle.FCM_P2P_ADMISSION
+
+Allows a system application to control the access of WI-FI P2P group clients.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: cars
+
+**Valid since**: 26.1.0
