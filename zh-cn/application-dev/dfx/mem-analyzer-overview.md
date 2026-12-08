@@ -17,6 +17,40 @@ mem-analyzer工具是OpenHarmony资源泄漏日志抓取与分析的命令行工
 - **内存日志采集**：通过profiler子命令连接OpenHarmony设备（需安装[hdc](hdc.md)工具），实时抓取目标进程的内存数据。
 - **内存日志分析**：根据输入文件类型，工具自动进行解析与分析，支持的日志类型包括ArkTS堆快照、native内存日志和跨语言内存日志。也支持用户显式指定分析子命令（jsleak、trace、tshandle）进行分析。
 
+## 工具获取
+
+### 下载工具二进制包
+
+前往[mem-analyzer releases](https://gitcode.com/openharmony/developtools_profiler/releases)下载对应平台的二进制包：
+
+| 平台 | 压缩包格式 |
+|---|---|
+| Windows x64 | mem-analyzer-{version}-win64.zip |
+| macOS arm64 | mem-analyzer-{version}-mac-arm64.zip |
+| macOS x64 | mem-analyzer-{version}-mac-x64.zip |
+| Linux x64 | mem-analyzer-{version}-linux.tar.gz |
+
+每个发布版本的工具二进制包都提供了SHA-256校验和。下载后应计算其校验和，并确保与发布信息中提供的一致。各平台校验命令如下：
+```bash
+# Windows
+certutil -hashfile mem-analyzer-{version}-win64.zip SHA256
+
+# macOS
+shasum -a 256 mem-analyzer-{version}-mac-arm64.tar.gz
+shasum -a 256 mem-analyzer-{version}-mac-x64.tar.gz
+
+# linux
+shasum -a 256 mem-analyzer-{version}-linux.tar.gz
+```
+
+### 解压与运行
+
+- **Windows**：解压后通过命令行运行`mem-analyzer.exe`。
+- **Linux**：解压后通过命令行运行`mem-analyzer`。
+- **macOS**：解压后需先移除隔离属性，详见[常见问题 - macOS运行](#macos上运行mem-analyzer时提示无法打开mem-analyzer)，然后通过命令行运行`mem-analyzer`。
+
+建议将工具所在目录加入PATH环境变量，或直接在解压目录下执行命令（Linux/macOS需加`./`前缀，如`./mem-analyzer`），本文档示例方可直接复制运行。
+
 ## 命令总览
 
 mem-analyzer工具的使用方式如下：
@@ -47,43 +81,6 @@ mem-analyzer工具的子命令及其功能如下：
 | `--verbose` | 启用debug级日志（打印内部调试信息）。 |
 | `--keep-temp` | 保留临时目录（中间产物，如反混淆还原后的中间文件，默认随命令结束自动清理）。 |
 | `--debug` | 排障模式，等价于`--verbose --keep-temp`。 |
-
-## 工具获取
-
-### 下载工具二进制包
-
-前往[mem-analyzer releases](https://gitcode.com/openharmony/developtools_profiler/releases)下载对应平台的二进制包：
-
-| 平台 | 压缩包格式 |
-|---|---|
-| Windows x64 | mem-analyzer-{version}-win64.zip |
-| macOS arm64 | mem-analyzer-{version}-mac-arm64.zip |
-| macOS x64 | mem-analyzer-{version}-mac-x64.zip |
-| Linux x64 | mem-analyzer-{version}-linux.tar.gz |
-
-> **说明：**
->
-> 每个发布版本的工具二进制包都提供了SHA-256校验和。下载后应计算其校验和，并确保与发布信息中提供的一致。各平台校验命令如下：
->
-> ```bash
-> # Windows
-> certutil -hashfile mem-analyzer-{version}-win64.zip SHA256
->
-> # macOS
-> shasum -a 256 mem-analyzer-{version}-mac-arm64.tar.gz
-> shasum -a 256 mem-analyzer-{version}-mac-x64.tar.gz
->
-> # linux
-> shasum -a 256 mem-analyzer-{version}-linux.tar.gz
-> ```
-
-### 解压与运行
-
-- **Windows**：解压后通过命令行运行`mem-analyzer.exe`。
-- **Linux**：解压后通过命令行运行`mem-analyzer`。
-- **macOS**：解压后需先移除隔离属性，详见[常见问题 - macOS运行](#macos上运行mem-analyzer时提示无法打开mem-analyzer)，然后通过命令行运行`mem-analyzer`。
-
-建议将工具所在目录加入PATH环境变量，或直接在解压目录下执行命令（Linux/macOS需加`./`前缀，如`./mem-analyzer`），本文档示例方可直接复制运行。
 
 ## 使用示例
 
