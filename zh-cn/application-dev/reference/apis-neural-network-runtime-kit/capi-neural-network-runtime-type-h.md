@@ -483,7 +483,7 @@ enum OH_NN_TensorType
 | OH_NN_CROP_OFFSET = 130 | 当张量作为Crop算子的offset参数时，使用本枚举值。<br>**起始版本：** 12  |
 | OH_NN_DETECTION_POST_PROCESS_INPUT_SIZE = 131 | 当张量作为DetectionPostProcess算子的inputSize参数时，使用本枚举值。<br>**起始版本：** 12  |
 | OH_NN_DETECTION_POST_PROCESS_SCALE = 132 | 当张量作为DetectionPostProcess算子的scale参数时，使用本枚举值。<br>**起始版本：** 12  |
-| OH_NN_DETECTION_POST_PROCESS_NMS_IOU_THRESHOLD = 133 | 当张量作为DetectionPostProcess算子的nmsIouThreshold参数时，使用本枚举值。<br>**起始版本：** 12  |
+| OH_NN_DETECTION_POST_PROCESS_NMS_IOU_THRESHOLD = 133 | 当张量作为DetectionPostProcess算子的nmsIoUThreshold参数时，使用本枚举值。<br>**起始版本：** 12  |
 | OH_NN_DETECTION_POST_PROCESS_NMS_SCORE_THRESHOLD = 134 | 当张量作为DetectionPostProcess算子的nmsScoreThreshold参数时，使用本枚举值。<br>**起始版本：** 12  |
 | OH_NN_DETECTION_POST_PROCESS_MAX_DETECTIONS = 135 | 当张量作为DetectionPostProcess算子的maxDetections参数时，使用本枚举值。<br>**起始版本：** 12  |
 | OH_NN_DETECTION_POST_PROCESS_DETECTIONS_PER_CLASS = 136 | 当张量作为DetectionPostProcess算子的perClass参数时，使用本枚举值。<br>**起始版本：** 12  |
