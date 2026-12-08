@@ -9,7 +9,7 @@
 
 本模块提供隐私保护的计算能力，包括隐私目标生成、隐私搜索、搜索结果检索等，可用于在不向对方透露原始数据与数据集内容的前提下完成数据比对与检索。
 
-一次完整的隐私计算包含三个步骤：发起端调用[genPrivacyTarget()](#privacycomputationgenprivacytarget)生成隐私目标，响应端调用[privacySearch()](#privacycomputationprivacysearch)执行隐私搜索并返回结果密文，发起端调用[getSearchResult()](#privacycomputationgetsearchresult)解密结果密文得到命中结果及响应端的原始附加值。
+一次完整的隐私计算包含三个步骤：发起端调用[genPrivacyTarget()](#privacycomputationgenprivacytarget)生成隐私目标，响应端调用[privacySearch()](#privacycomputationprivacysearch)执行隐私搜索并返回结果密文，发起端调用[getSearchResult()](#privacycomputationgetsearchresult)解密结果密文得到匹配结果及响应端的原始附加值。
 
 **起始版本**：26.0.1
 
@@ -21,7 +21,7 @@ import { privacyComputation } from '@kit.DataProtectionKit';
 
 ## HashAlg
 
-定义用于隐私保护计算的哈希算法枚举。用于对目标元素或数据集元素计算哈希值。
+定义用于隐私计算的哈希算法枚举。用于对目标元素或数据集元素计算哈希值。
 
 **起始版本**：26.0.1
 
@@ -56,7 +56,7 @@ import { privacyComputation } from '@kit.DataProtectionKit';
 
 ## ProtocolType
 
-隐私协议类型的枚举，决定了隐私保护搜索的算法。
+隐私协议类型的枚举，决定了隐私搜索的算法。
 
 **起始版本**：26.0.1
 
@@ -128,7 +128,7 @@ import { privacyComputation } from '@kit.DataProtectionKit';
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | -------- | -------- | -------- | -------- | -------- |
 | resultCipherText | Uint8Array[] | 否 | 否 | 隐私搜索生成的结果密文数组。可通过[getSearchResult()](#privacycomputationgetsearchresult)进行解密。 |
-| valueCipherText | Uint8Array[] | 否 | 是 | 使用PIR协议进行隐私搜索时生成的值密文数组。这些密文包含与匹配元素相关的加密值。<br>**说明：** 仅PIR协议下存在，PSI协议不读取该值。 |
+| valueCipherText | Uint8Array[] | 否 | 是 | 使用PIR协议进行隐私搜索时生成的附加值密文数组。这些密文包含与匹配元素相关的加密值。<br>**说明：** 仅PIR协议下存在，PSI协议不读取该值。 |
 
 ## SearchResult
 
@@ -149,7 +149,7 @@ import { privacyComputation } from '@kit.DataProtectionKit';
 
 genPrivacyTarget(targetElement: TargetElement, privacyProtocol: PrivacyProtocol): Promise&lt;Uint8Array&gt;
 
-为给定元素生成隐私目标。隐私目标是搜索元素的加密表示，可用于隐私保护搜索而不泄露原始数据。使用Promise异步回调。
+为给定元素生成隐私目标。隐私目标是搜索元素的加密表示，可用于隐私搜索而不泄露原始数据。使用Promise异步回调。
 
 **起始版本**：26.0.1
 
@@ -206,7 +206,7 @@ async function genTarget() {
 
 privacySearch(privacyTarget: Uint8Array, elements: Element[], privacyProtocol: PrivacyProtocol): Promise&lt;PrivacySearchResult&gt;
 
-执行隐私保护搜索。根据加密的隐私目标搜索给定的数据集元素，不向对方透露目标或数据集内容。使用Promise异步回调。
+执行隐私搜索。根据加密的隐私目标搜索给定的数据集元素，不向对方透露目标或数据集内容。使用Promise异步回调。
 
 **起始版本**：26.0.1
 
@@ -272,7 +272,7 @@ async function search(privacyTarget: Uint8Array) {
 
 getSearchResult(privacySearchResult: PrivacySearchResult, privacyProtocol: PrivacyProtocol): Promise&lt;SearchResult&gt;
 
-获取隐私搜索结果与最终搜索结果。解密[privacySearch()](#privacycomputationprivacysearch)返回的结果密文，获取最终匹配结果与可选的附加值。使用Promise异步回调。
+根据隐私搜索结果获取最终搜索结果。解密[privacySearch()](#privacycomputationprivacysearch)返回的结果密文，获取最终匹配结果与可选的附加值。使用Promise异步回调。
 
 **起始版本**：26.0.1
 
@@ -291,7 +291,7 @@ getSearchResult(privacySearchResult: PrivacySearchResult, privacyProtocol: Priva
 
 | 类型 | 说明 |
 | -------- | -------- |
-| Promise&lt;[SearchResult](#searchresult)&gt; | Promise对象，返回最终搜索结果。matchedResult指示是否命中；attachedValues为命中项附加值（仅PIR协议且命中时返回）。 |
+| Promise&lt;[SearchResult](#searchresult)&gt; | Promise对象，返回最终搜索结果。matchedResult指示是否匹配；attachedValues为匹配项附加值（仅PIR协议且匹配时返回）。 |
 
 **错误码**：
 
