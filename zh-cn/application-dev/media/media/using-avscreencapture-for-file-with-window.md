@@ -147,8 +147,8 @@ target_link_libraries(entry PUBLIC libnative_avscreen_capture.so libability_runt
 
    方式二：需传入期望录制的窗口ID进行录屏。
    
-   - **过滤本应用窗口**：通过[getWindowProperties()](../../reference/apis-arkui/arkts-apis-window-Window.md#getwindowproperties9)拿到窗口ID；在组件内也可用`this.getUIContext().getWindowId()`获取当前窗口ID。
-   - **过滤其他应用窗口**：通过[getVisibleWindowInfo()](../../reference/apis-arkui/arkts-apis-window-f.md#windowgetvisiblewindowinfo18)可以获取其他前台窗口ID。
+   - **获取本应用窗口**：通过[getWindowProperties()](../../reference/apis-arkui/arkts-apis-window-Window.md#getwindowproperties9)拿到窗口ID；在组件内也可用`this.getUIContext().getWindowId()`获取当前窗口ID。
+   - **获取其他应用窗口**：通过[getVisibleWindowInfo()](../../reference/apis-arkui/arkts-apis-window-f.md#windowgetvisiblewindowinfo18)可以获取其他前台窗口ID。
 
    <!-- @[screenCapture_withWindow_forID](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) --> 
    
