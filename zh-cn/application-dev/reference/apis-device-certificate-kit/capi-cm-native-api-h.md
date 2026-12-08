@@ -191,7 +191,7 @@ int32_t OH_CertManager_GetUkeyCertificateList(const OH_CM_Blob *ukeyProvider, co
 int32_t OH_CertManager_ImportUkeyCert(const OH_CM_Blob *keyUri, const OH_CM_Blob *cert, const OH_CM_UkeyInfo *ukeyInfo)
 ```
 
-**描述**
+**描述：**
 
 导入证书到USB Key设备。
 
