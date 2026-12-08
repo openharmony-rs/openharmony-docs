@@ -99,3 +99,8 @@ status: active
 >
 > - 音频通路的支持情况取决于设备的硬件能力和系统配置，不同设备有所不同。
 > - 查询接口返回的结果仅表示在指定参数下系统是否支持对应的音频通路，实际使用的通路还需结合系统当前的运行状态和资源配置情况确定。
+
+## 相关资源
+
+- [使用AudioRenderer开发音频播放功能(ArkTS)](using-audiorenderer-for-playback.md)
+- [推荐使用OHAudio开发音频播放功能(C/C++)](using-ohaudio-for-playback.md)
