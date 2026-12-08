@@ -57457,7 +57457,7 @@
 				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/ArkUISample/ContainerReader/entry/src/main/ets/pages/developmentDemo/CustomComponentAdaptiveLayout.ets",
 				"functions":[
 					{
-						"end_line":79,
+						"end_line":71,
 						"name":"CustomComponentAdaptiveLayout",
 						"start_line":16
 					}
