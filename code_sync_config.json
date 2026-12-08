@@ -69073,9 +69073,9 @@
 						"start_line":577
 					},
 					{
-						"end_line":641,
+						"end_line":693,
 						"name":"get_sync_folders",
-						"start_line":613
+						"start_line":657
 					},
 					{
 						"end_line":683,
@@ -69083,9 +69083,9 @@
 						"start_line":649
 					},
 					{
-						"end_line":710,
+						"end_line":773,
 						"name":"on_change_data_callback",
-						"start_line":692
+						"start_line":744
 					},
 					{
 						"end_line":765,
@@ -69098,19 +69098,19 @@
 						"start_line":772
 					},
 					{
-						"end_line":851,
+						"end_line":924,
 						"name":"get_sync_folder_changes",
-						"start_line":810
+						"start_line":873
 					},
 					{
-						"end_line":927,
+						"end_line":1018,
 						"name":"set_file_sync_states",
-						"start_line":860
+						"start_line":933
 					},
 					{
-						"end_line":1007,
+						"end_line":1109,
 						"name":"get_file_sync_states",
-						"start_line":936
+						"start_line":1027
 					},
 					{
 						"end_line":1161,
