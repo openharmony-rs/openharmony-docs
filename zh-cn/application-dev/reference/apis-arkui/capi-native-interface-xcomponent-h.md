@@ -2342,4 +2342,4 @@ int32_t OH_ArkUI_XComponent_ReportNodePath(OH_NativeXComponent* component, const
 
 | 类型 | 说明 |
 | -- | -- |
-| int32_t | 返回执行结果。<br>返回[ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) - 执行成功。<br>返回[ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) - 传入参数异常，component为空指针，或path为空指针或空字符串。<br>返回[ARKUI_ERROR_CODE_XCOMPONENT_NOT_SUPPORTED](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) - 当前XComponent不支持节点路径上报。 |
+| int32_t | 返回执行结果。<br>返回[ARKUI_ERROR_CODE_NO_ERROR](capi-native-type-h.md#arkui_errorcode) - 执行成功。<br>返回[ARKUI_ERROR_CODE_PARAM_INVALID](capi-native-type-h.md#arkui_errorcode) - 传入参数异常，component为空指针，或path为空指针或空字符串。<br>返回[ARKUI_ERROR_CODE_XCOMPONENT_NOT_SUPPORTED](capi-native-type-h.md#arkui_errorcode) - 当前XComponent不支持节点路径上报。 |
