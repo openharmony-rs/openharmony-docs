@@ -43,7 +43,7 @@
 int32_t OH_CertManager_GetUkeyCertificate(const OH_CM_Blob *keyUri, const OH_CM_UkeyInfo *ukeyInfo, OH_CM_CredentialDetailList *certificateList)
 ```
 
-**描述**
+**描述：**
 
 获取USB Key的详情信息列表。
 
@@ -71,7 +71,7 @@ int32_t OH_CertManager_GetUkeyCertificate(const OH_CM_Blob *keyUri, const OH_CM_
 int32_t OH_CertManager_GetPrivateCertificate(const OH_CM_Blob *keyUri, OH_CM_Credential *certificate)
 ```
 
-**描述**
+**描述：**
 
 获取特定应用私有证书凭据详细信息。
 
@@ -98,7 +98,7 @@ int32_t OH_CertManager_GetPrivateCertificate(const OH_CM_Blob *keyUri, OH_CM_Cre
 int32_t OH_CertManager_GetPublicCertificate(const OH_CM_Blob *keyUri, OH_CM_Credential *certificate)
 ```
 
-**描述**
+**描述：**
 
 获取特定用户公共证书凭据详细信息。
 
@@ -125,7 +125,7 @@ int32_t OH_CertManager_GetPublicCertificate(const OH_CM_Blob *keyUri, OH_CM_Cred
 void OH_CertManager_FreeUkeyCertificate(OH_CM_CredentialDetailList *certificateList)
 ```
 
-**描述**
+**描述：**
 
 销毁证书凭据详情信息列表。
 
@@ -143,7 +143,7 @@ void OH_CertManager_FreeUkeyCertificate(OH_CM_CredentialDetailList *certificateL
 void OH_CertManager_FreeCredential(OH_CM_Credential *certificate)
 ```
 
-**描述**
+**描述：**
 
 销毁证书凭据详情。
 
