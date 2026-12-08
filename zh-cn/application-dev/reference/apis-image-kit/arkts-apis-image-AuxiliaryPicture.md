@@ -366,7 +366,7 @@ function GetMetadataFunc(auxPicture: image.AuxiliaryPicture): void {
 
 getXMPMetadata(): Promise\<XMPMetadata | undefined>
 
-获取辅助图的XMP元数据对象。使用Promise异步回调。
+获取辅助图的XMP（Extensible Metadata Platform）元数据对象。使用Promise异步回调。
 
 **起始版本：** 26.1.0
 
@@ -378,7 +378,7 @@ getXMPMetadata(): Promise\<XMPMetadata | undefined>
 
 | 类型           | 说明                     |
 | -------------- | ----------------------- |
-| Promise\<[XMPMetadata](arkts-apis-image-XMPMetadata.md) \| undefined> | Promise对象，返回[XMPMetadata](arkts-apis-image-XMPMetadata.md)对象；若XMP元数据不存在，则返回undefined。 |
+| Promise\<[XMPMetadata](arkts-apis-image-XMPMetadata.md) \| undefined> | Promise对象，返回XMPMetadata对象；若XMP元数据不存在，则返回undefined。 |
 
 **示例：**
 
@@ -388,12 +388,14 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 async function getAuxiliaryPictureXMPMetadata(picture: image.Picture) {
   try {
+    //获取Picture对象中的视差图。
     let auxPicture: image.AuxiliaryPicture | null =
       picture.getAuxiliaryPicture(image.AuxiliaryPictureType.DISPARITY_MAP);
     if (auxPicture === null) {
       console.error('No disparity auxiliary picture.');
       return;
     }
+    //获取视差图中的XMP元数据。
     let xmpMetadata: image.XMPMetadata | undefined = await auxPicture.getXMPMetadata();
     if (xmpMetadata === undefined) {
       console.info('The auxiliary picture has no XMP metadata.');
@@ -412,7 +414,7 @@ setXMPMetadata(xmpMetadata: XMPMetadata): Promise\<void>
 
 设置辅助图的XMP元数据对象。使用Promise异步回调。
 
-若要将XMP元数据持久化到输出文件中，请在编码时将[PackingOption.needsPackXMP](arkts-apis-image-i.md#packingoption)设置为true。
+若要将XMP元数据编码封装到输出文件中，请在编码时将[PackingOption.needsPackXMP](arkts-apis-image-i.md#packingoption)设置为true。
 
 **起始版本：** 26.1.0
 
@@ -440,14 +442,17 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 async function setAuxiliaryPictureXMPMetadata(picture: image.Picture) {
   try {
+    //获取Picture对象中的视差图。
     let auxPicture: image.AuxiliaryPicture | null =
       picture.getAuxiliaryPicture(image.AuxiliaryPictureType.DISPARITY_MAP);
     if (auxPicture === null) {
       console.error('No disparity auxiliary picture.');
       return;
     }
+    //创建一个空的XMP元数据实例。
     let xmpMetadata: image.XMPMetadata = image.XMPMetadata.createInstance();
     await xmpMetadata.setValue(`${image.XMP_BASIC.prefix}:title`, image.XMPTagType.STRING, 'Aux Title');
+    //设置XMP元数据到auxPicture对象中，为后续编码准备数据。
     await auxPicture.setXMPMetadata(xmpMetadata);
     console.info('Succeeded in setting auxiliary picture XMP metadata.');
   } catch (error) {
