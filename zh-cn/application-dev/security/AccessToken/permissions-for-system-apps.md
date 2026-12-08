@@ -6624,7 +6624,7 @@
 
 **权限级别**：system_basic
 
-**授权方式**：system_grant
+**授权方式**：系统授权（system_grant）
 
 **是否支持证书授权**：true
 
@@ -6731,34 +6731,6 @@
 **支持设备**：General
 
 **是否支持证书授权**：true
-
-**起始版本**：20
-
-## ohos.permission.READ_SOUND_RECORD_IN_FILE_MANAGER
-
-允许应用从文件管理目录读取录音文件。
-
-**权限级别**：system_basic
-
-**授权方式**：系统授权（system_grant）
-
-**是否支持证书授权**：true
-
-**支持设备**：Phone | PC/2in1 | Tablet
-
-**起始版本**：20
-
-## ohos.permission.WRITE_SOUND_RECORD_IN_FILE_MANAGER
-
-允许应用向文件管理目录写入录音文件。
-
-**权限级别**：system_basic
-
-**授权方式**：系统授权（system_grant）
-
-**是否支持证书授权**：true
-
-**支持设备**：Phone | PC/2in1 | Tablet
 
 **起始版本**：20
 
@@ -7970,7 +7942,7 @@
 
 **支持设备**：General
 
-**起始版本**：24
+**起始版本**：26
 
 ## ohos.permission.ACCESS_SUPPORT_FEEDBACK
 
@@ -8812,7 +8784,7 @@
 
 **起始版本**：26.0.1
 
-## ohos.permission.vehicle.CREATE_SIGN_CONTENT_TRUST
+## ohos.permission.CREATE_SIGN_CONTENT_TRUST
 
 允许应用创建内容证真签名。
 
@@ -8826,7 +8798,7 @@
 
 **起始版本**：26.0.0
 
-## ohos.permission.vehicle.APPEND_SIGN_CONTENT_TRUST
+## ohos.permission.APPEND_SIGN_CONTENT_TRUST
 
 允许应用追加内容证真签名。
 
@@ -9086,7 +9058,7 @@
 
 ## ohos.permission.FILE_MANAGER_SERVICE_DATA_ACCESS
 
-允许应用获取和管理文件管理文件。
+允许应用获取和管理文件。
 
 获取该权限后，应用可以添加文件事件记录、搜索文件、管理最近文件、以及获取音乐文件、重复文件、聚合文件。
 
@@ -9224,7 +9196,7 @@
 
 **支持设备**：Car
 
-**起始版本**：26.0.1
+**起始版本**：26.1.0
 
 ## ohos.permission.AUTH_MODEL_DOWNLOAD
 
@@ -9310,7 +9282,7 @@
 
 **支持设备**：PC/2-in-1 | Car | Phone | Tablet | TV | Wearable
 
-**起始版本**：26.1.0
+**起始版本**：26.0.1
 
 ## ohos.permission.vehicle.FACTORYRESET_WRITE_CONFIG
 
@@ -10040,7 +10012,7 @@
  
 **权限级别**：system_basic
  
-**授权方式**：system_grant
+**授权方式**：系统授权（system_grant）
  
 **是否支持证书授权**：true
  
@@ -10054,7 +10026,7 @@
  
 **权限级别**：system_basic
  
-**授权方式**：system_grant
+**授权方式**：系统授权（system_grant）
  
 **是否支持证书授权**：true
  
@@ -10148,32 +10120,4 @@
 
 **支持设备**：PC/2in1 | Tablet
 
-**起始版本**：26.1.0
-
-## ohos.permission.SCAN_SIDELOAD_ABILITY
- 
-允许应用对自由分发的应用发起病毒查杀。
- 
-**权限级别**：system_basic
- 
-**授权方式**：系统授权（system_grant）
- 
-**是否支持证书授权**：true
- 
-**支持设备**：PC/2in1
- 
-**起始版本**：26.1.0
- 
-## ohos.permission.RESOURCE_SCHEDULE_PERF_HINT
- 
-允许系统应用上报性能敏感场景信息。
- 
-**权限级别**：system_basic
- 
-**授权方式**：系统授权（system_grant）
- 
-**是否支持证书授权**：true
- 
-**支持设备**：PC/2-in-1 | Car | Phone | Tablet | TV | Wearable
- 
 **起始版本**：26.1.0
