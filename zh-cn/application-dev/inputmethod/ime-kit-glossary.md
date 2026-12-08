@@ -22,7 +22,7 @@
 
 ### Dark ImmersiveMode; 深色沉浸模式
 
-输入法沉浸式模式的一种，使输入法面板呈现深色主题的沉浸效果，取ImmersiveMode的枚举值DARK_IMMERSIVE。
+输入法沉浸式模式的一种，使输入法面板呈现深色主题的沉浸效果。
 
 ## E
 
@@ -46,7 +46,7 @@ Extension能力的上下文环境，提供销毁自身（destroy）、和拉起�
 
 ### Cadidate Panel; 候选词态
 
-输入法面板显示用户输入候选词的状态类型，取PanelFlag的枚举值FLAG_CANDIDATE。
+输入法面板显示用户输入候选词的状态类型，对应@ohos.inputMethod.Panel模块中的FLAG_CANDIDATE。@ohos.inputMethodEngine模块中对应名称为FLAG_CANDIDATE。
 
 ### Full Access Mode; 完整访问模式
 
@@ -127,7 +127,7 @@ Extension能力的上下文环境，提供销毁自身（destroy）、和拉起�
 
 ### Soft Keyboard; 软键盘
 
-由按键组成的虚拟键盘，用于文本输入的面板类型，取PanelType的枚举值SOFT_KEYBOARD。
+由按键组成的虚拟键盘，用于文本输入的面板类型。
 
 ### SystemPanel; 系统面板
 
