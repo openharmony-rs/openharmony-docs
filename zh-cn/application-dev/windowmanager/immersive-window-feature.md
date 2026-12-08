@@ -276,17 +276,17 @@ interface AvoidAreaInsets {
    3. 获取避让区域后，利用AvoidArea中各Rect的位置字段精确计算四个方向的padding，避让挖孔区域，示例代码如下：
 
          <!--@[ImmersiveLayout_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayout/entry/src/main/ets/pages/Index.ets)-->
-   
+         
          ``` TypeScript
          import { window } from '@kit.ArkUI';
          import { hilog } from '@kit.PerformanceAnalysisKit';
-   
+         
          const DOMAIN = 0xF811;
          const EMPTY_RECT: window.Rect = { left: 0, top: 0, width: 0, height: 0 };
          const EMPTY_AVOID_AREA: window.AvoidArea = {
            visible: false, topRect: EMPTY_RECT, bottomRect: EMPTY_RECT, leftRect: EMPTY_RECT, rightRect: EMPTY_RECT
          };
-   
+         
          // 精确避让方案：从完整AvoidArea提取四方向padding，利用Rect的位置字段精确计算
          // 窗口边缘到避让区内边缘的距离，区别于避让区边衬方案直接返回四方向距离
          const extractPadding = (area: window.AvoidArea, winWidth: number, winHeight: number): window.AvoidAreaInsets => {
@@ -297,7 +297,7 @@ interface AvoidAreaInsets {
              right: area.rightRect.width > 0 ? winWidth - area.rightRect.left : 0,
            };
          };
-   
+         
          @Entry
          @Component
          struct Index {
@@ -305,9 +305,9 @@ interface AvoidAreaInsets {
            cutoutAvoidArea: window.AvoidArea = EMPTY_AVOID_AREA;
            @StorageLink('mainWindow') @Watch('updatePadding')
            mainWindow: window.Window | undefined = undefined;
-   
+         
            @State private avoidPadding: window.AvoidAreaInsets = { top: 0, bottom: 0, left: 0, right: 0 };
-   
+         
            // 从挖孔避让区按方位精确计算padding
            private winWidth(): number {
              return this.mainWindow?.getWindowProperties().windowRect.width ?? 0;
@@ -318,7 +318,7 @@ interface AvoidAreaInsets {
            private updatePadding(): void {
              this.avoidPadding = extractPadding(this.cutoutAvoidArea, this.winWidth(), this.winHeight());
            }
-   
+         
            aboutToAppear(): void {
              this.updatePadding();
            }
@@ -335,9 +335,9 @@ interface AvoidAreaInsets {
                .padding({
                  top: this.getUIContext().px2vp(this.avoidPadding.top)
                })
-   
+         
                // ...
-   
+         
                Row() {
                  Text($r('app.string.bottom_container'))
                    .fontSize(40)
