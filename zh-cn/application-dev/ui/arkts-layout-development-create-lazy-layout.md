@@ -1674,7 +1674,7 @@ build(): void {
 
 由于浮点数计算精度，设置sticky后，在滚动过程中小概率产生缝隙，可以通过[pixelRound](../reference/apis-arkui/arkui-ts/ts-universal-attributes-pixelRoundForComponent.md#pixelround)指定当前组件向下像素取整解决该问题。
 
-以下示例模拟图库页面，展示了分组展示与粘性标题的效果。外层[LazyColumnLayout](../reference/apis-arkui/arkui-ts/ts-container-lazycolumnlayout.md)通过footer显示”已经到底了”，提示数据已全部加载；内层通过[LazyForEach](./rendering-control/arkts-rendering-control-lazyforeach.md)动态创建多个[LazyVGridLayout](../reference/apis-arkui/arkui-ts/ts-container-lazyvgridlayout.md)展示各月份照片网格，每个LazyVGridLayout设置了header和sticky(StickyStyle.Header)，使月份标题在滚动时吸顶。
+以下示例模拟图库页面，展示了分组展示与粘性标题的效果。外层[LazyColumnLayout](../reference/apis-arkui/arkui-ts/ts-container-lazycolumnlayout.md)通过footer显示“已经到底了”，提示数据已全部加载；内层通过[LazyForEach](./rendering-control/arkts-rendering-control-lazyforeach.md)动态创建多个[LazyVGridLayout](../reference/apis-arkui/arkui-ts/ts-container-lazyvgridlayout.md)展示各月份照片网格，每个LazyVGridLayout设置了header和sticky(StickyStyle.Header)，使月份标题在滚动时吸顶。
 
 ArkTS-Dyn示例：
 
