@@ -5,7 +5,7 @@
 <!--Designer: @zhaolinglan-->
 <!--Tester: @murphy84-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=6036c6e8fc50c26cc4c13106c23fcc7ac6fe9cc1 translatedAt=2026-11-03T04:29:49.418Z pushedAt=2026-11-03T12:08:25.489Z nl=1 -->
+<!-- md-trans-meta sourceCommit=c8fac2007e9aa828dff9f63e1e598877803f5991 translatedAt=2026-12-07T05:12:32.386Z pushedAt=2026-12-08T06:37:13.403Z nl=1 -->
 
 The **@ohos.inputMethod** module is the input method client module for common foreground applications (such as Notes, Messaging, and Settings). It provides input method control and management capabilities.
 
@@ -340,7 +340,7 @@ inputMethod.switchInputMethod(currentIme, (err: BusinessError, result: boolean) 
 
 > **NOTE**
 >
-> In API version 11, the error code `201 permissions check fails.` has been removed.
+> In API version 11, the error code `201 permissions check fails.` was removed.
 
 ## inputMethod.switchInputMethod<sup>9+</sup>
 switchInputMethod(target: InputMethodProperty): Promise&lt;boolean&gt;
@@ -405,7 +405,7 @@ inputMethod.switchInputMethod(currentIme).then((result: boolean) => {
 
 > **NOTE**
 >
-> In API version 11, the error code `201 permissions check fails.` has been removed.
+> In API version 11, the error code `201 permissions check fails.` was removed.
 
 ## inputMethod.getCurrentInputMethod<sup>9+</sup>
 
@@ -495,13 +495,13 @@ inputMethod.switchCurrentInputMethodSubtype({
 
 > **NOTE**
 >
-> In API version 11, the error code `201 permissions check fails.` has been removed.
+> In API version 11, the error code `201 permissions check fails.` was removed.
 
 ## inputMethod.switchCurrentInputMethodSubtype<sup>9+</sup>
 
 switchCurrentInputMethodSubtype(target: InputMethodSubtype): Promise&lt;boolean&gt;
 
-Switches to another subtype of this input method. This API uses a promise to return the result.
+Switches the subtype of the current input method. This API uses a promise to return the result.
 
 **Required permissions:**
 - API versions 9–10: **ohos.permission.CONNECT_IME_ABILITY**
@@ -562,7 +562,7 @@ inputMethod.switchCurrentInputMethodSubtype({
 
 > **NOTE**
 >
-> In API version 11, the error code `201 permissions check fails.` has been removed.
+> In API version 11, the error code `201 permissions check fails.` was removed.
 
 ## inputMethod.getCurrentInputMethodSubtype<sup>9+</sup>
 
@@ -640,13 +640,13 @@ inputMethod.switchCurrentInputMethodAndSubtype(currentIme, imSubType, (err: Busi
 
 > **NOTE**
 >
-> In API version 11, the error code `201 permissions check fails.` has been removed.
+> In API version 11, the error code `201 permissions check fails.` was removed.
 
 ## inputMethod.switchCurrentInputMethodAndSubtype<sup>9+</sup>
 
 switchCurrentInputMethodAndSubtype(inputMethodProperty: InputMethodProperty, inputMethodSubtype: InputMethodSubtype): Promise&lt;boolean&gt;
 
-Switches to a specified subtype of a specified input method. This API uses a promise to return the result.
+Switches to the specified subtype of the specified input method. This API is applicable to switching subtypes across input methods. This API uses a promise to return the result.
 
 **Required permissions:**
 - API versions 9–10: **ohos.permission.CONNECT_IME_ABILITY**
@@ -699,7 +699,7 @@ inputMethod.switchCurrentInputMethodAndSubtype(currentIme, imSubType).then((resu
 
 > **NOTE**
 >
-> In API version 11, the error code `201 permissions check fails.` has been removed.
+> In API version 11, the error code `201 permissions check fails.` was removed.
 
 ## inputMethod.getInputMethodController<sup>(deprecated)</sup>
 
@@ -829,6 +829,108 @@ inputMethod.onAttachmentDidFail(attachmentDidFailCallback);
 inputMethod.offAttachmentDidFail(attachmentDidFailCallback);
 ```
 
+## inputMethod.injectText
+
+injectText(text: string): Promise&lt;void&gt;
+
+Inserts text into the edit control that currently has focus in the foreground application. This API uses a promise to return the result. It is supported only on PC devices.
+
+To obtain the request sending result synchronously in the current call, use [injectTextSync](#inputmethodinjecttextsync).
+
+**Since:** 26.1.0
+
+**Requires permission:** ohos.permission.OPERATE_TEXT_ACROSS_APPLICATION or ohos.permission.CONTROL_DEVICE
+
+**Model restriction:** This API can be used only in the stage model.
+
+**System capability:** SystemCapability.MiscServices.InputMethodFramework
+
+**Parameters**
+
+| Name | type | Mandatory | Description |
+| -------- | -------- | -------- | -------- |
+| text | string | Yes | Text to insert. No default value. The length after UTF-8 encoding ranges from 0 to 512 bytes. |
+
+**Return value**
+
+| type | Description |
+| -------- | -------- |
+| Promise&lt;void&gt; | Promise that returns no value. |
+
+**Error codes**
+
+For details about the following error codes, see [input method framework error code](errorcode-inputmethod-framework.md) and [common error code reference](../errorcode-universal.md).
+
+| ID | Error Message                             |
+| -------- | -------------------------------------- |
+| 201 | permissions check fails. |
+| 801 | Capability not supported. |
+| 12800003 | input method client error. Possible causes: 1. the edit box is not focused. 2. no edit box is bound to current input method application. 3. ipc failed due to the large amount of data transferred or other reasons. |
+| 12800008 | input method manager service error. Possible cause: a system error, such as null pointer, IPC exception. |
+| 12800016 | input method client is not editable. |
+
+**Example**
+
+```ts
+import { inputMethod } from '@kit.IMEKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let text: string = 'a'.repeat(512);
+inputMethod.injectText(text).then(() => {
+  console.info(`Succeeded in inserting text, length: ${text.length}`);
+}).catch((err: BusinessError) => {
+  console.error(`Failed to injectText, code: ${err.code}, message: ${err.message}`);
+});
+```
+
+## inputMethod.injectTextSync
+
+injectTextSync(text: string): void
+
+Synchronously inserts text into the edit control that currently has focus in the foreground application. This API is supported only on PC devices.
+
+**Since:** 26.1.0
+
+**Required permissions:** ohos.permission.OPERATE_TEXT_ACROSS_APPLICATION or ohos.permission.CONTROL_DEVICE
+
+**Model restriction:** This API can be used only in the stage model.
+
+**System capability:** SystemCapability.MiscServices.InputMethodFramework
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| -------- | -------- | -------- | -------- |
+| text | string | Yes | Text to insert. No default value. The length after UTF-8 encoding ranges from 0 to 512 bytes. |
+
+**Error codes**
+
+For details about the following error codes, see [input method framework error code](errorcode-inputmethod-framework.md) and [common error code reference](../errorcode-universal.md).
+
+| ID | Error Message                             |
+| -------- | -------------------------------------- |
+| 201 | permissions check fails. |
+| 801 | Capability not supported. |
+| 12800003 | input method client error. Possible causes: 1. the edit box is not focused. 2. no edit box is bound to current input method application. 3. ipc failed due to the large amount of data transferred or other reasons. |
+| 12800008 | input method manager service error. Possible cause: a system error, such as null pointer, IPC exception. |
+| 12800016 | input method client is not editable. |
+
+**Example**
+
+```ts
+import { inputMethod } from '@kit.IMEKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let text: string = 'a'.repeat(512);
+try {
+  inputMethod.injectTextSync(text);
+  console.info(`Succeeded in inserting text synchronously, length: ${text.length}`);
+} catch (error) {
+  const err = error as BusinessError;
+  console.error(`Failed to injectTextSync, code: ${err.code}, message: ${err.message}`);
+}
+```
+
 ## TextInputType<sup>10+</sup>
 
 Enumerates the text input types.
@@ -862,7 +964,7 @@ Enumerates the function types represented by the Enter key of the input method.
 | Name | Value |Description |
 | -------- | -------- |-------- |
 | UNSPECIFIED  | 0 |Unspecified.<br/>Usage scenarios: used when the edit box does not specify a specific function for the Enter key. |
-| NONE  | 1 |NONE.<br/>Usage scenarios: the Enter key has no specific behavior and is used only as a line break or a normal key. |
+| NONE  | 1 |NONE.<br/>Usage scenarios: The Enter key has no specific behavior and is used only as a line break or a normal key. |
 | GO  | 2 |Go.<br/>Usage scenarios: applicable to URL input boxes, where the Enter key triggers the "Go" action, such as opening a link. |
 | SEARCH  | 3 |Search.<br/>Usage scenarios: applicable to search boxes, where the Enter key triggers the search action. |
 | SEND  | 4 |Send.<br/>Usage scenarios: applicable to message sending boxes, where the Enter key triggers the send action. |
@@ -963,6 +1065,58 @@ Cursor information.
 | width  | number | No | No | Width of the cursor, in px. This parameter must be an integer, with a minimum value of 0 and a maximum value of the current screen width.                           |
 | height  | number | No | No | Height of the cursor, in px. This parameter must be an integer, with a minimum value of 0 and a maximum value of the current screen height.                           |
 | displayId  | number | No | Yes | ID of the display where the cursor is located. This parameter must be an integer, with a minimum value of 0 and a default value of 0.<br/>**Initial version:** 26.0.0<br/>**Model restriction:** This parameter can be used only in the Stage model. |
+
+## SetPreviewTextWithStyleCallback
+
+type SetPreviewTextWithStyleCallback = (text: string, range: Range, style: PreviewTextStyle) => void
+
+Triggered for receiving the styled preview text.
+
+**Since:** 26.1.0
+
+**System capability:** SystemCapability.MiscServices.InputMethodFramework
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| -- | -- | -- | -- |
+| text | string | Yes | Preview text. The interface does not limit the text length separately, and text transmission is subject to the IPC data size limit. |
+| range | [Range](#range10) | Yes | Replacement range of the preview text. { start: -1, end: -1 } indicates replacing the current preview area; when there is no preview text, the text is inserted at the current cursor position. In other cases, start and end are non-negative integers, and start is not greater than end. When there is preview text, the range must not exceed the current preview area; when there is no preview text, the range must not exceed the text range of the edit control. start equal to end indicates insertion at that position. |
+| style | [PreviewTextStyle](#previewtextstyle) | Yes | Underline style and optional color. |
+
+## UnderlineStyle
+
+Enumerates the underline styles of the preview text.
+
+**Since:** 26.1.0
+
+**System capability:** SystemCapability.MiscServices.InputMethodFramework
+
+**Model restriction:** This API can be used only in the stage model.
+
+| Name | Value | Description |
+| -- | -- | -- |
+| NONE | 0 | No underline. |
+| SOLID | 1 | Solid underline. |
+| WAVY | 2 | Wavy underline. |
+| DASHED | 3 | Dashed underline. |
+
+## PreviewTextStyle
+
+Describes the style of the preview text received by the edit control. This interface is defined in the inputMethod namespace.
+
+**Since:** 26.1.0
+
+**System capability:** SystemCapability.MiscServices.InputMethodFramework
+
+**Model restriction:** This API can be used only in the stage model.
+
+| Name | Type | Read-Only | Optional | Description |
+| -- | -- | -- | -- | -- |
+| underlineStyle | [UnderlineStyle](#underlinestyle) | No | No | Underline style. |
+| underlineColor | number | No | Yes | Color in the 0xRRGGBB format. The alpha channel is invalid and is ignored by the edit control. If not set, the cursor color is used by default. If explicitly set to 0, the color is black. |
 
 ## Range<sup>10+</sup>
 
@@ -1210,6 +1364,7 @@ For details about the error codes, see [Input Method Framework Error Codes](erro
 | -------- | -------------------------------------- |
 | 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
 | 12800003 | input method client error. Possible causes: 1.the edit box is not focused. 2.no edit box is bound to current input method application. 3.ipc failed due to the large amount of data transferred or other reasons. |
+| 12800006 | Input method controller error: the operation queue is full or the queue wait timed out (ArkTS dynamic only). |
 | 12800008 | input method manager service error. Possible cause: a system error, such as null pointer, IPC exception. |
 
 **Example**
@@ -1235,7 +1390,7 @@ inputMethod.getController().attach(true, textConfig, (err: BusinessError) => {
 
 attach(showKeyboard: boolean, textConfig: TextConfig): Promise&lt;void&gt;
 
-Attaches a self-drawn component to the input method. This API uses a promise to return the result.
+Binds a self-drawn control to an input method. This API uses an asynchronous callback to return the result.
 
 > **NOTE**
 >
@@ -1266,6 +1421,7 @@ For details about the error codes, see [Input Method Framework Error Codes](erro
 | -------- | -------------------------------------- |
 | 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
 | 12800003 | input method client error. Possible causes: 1.the edit box is not focused. 2.no edit box is bound to current input method application. 3.ipc failed due to the large amount of data transferred or other reasons. |
+| 12800006 | Input method controller error: the operation queue is full or the queue wait timed out (ArkTS dynamic only). |
 | 12800008 | input method manager service error. Possible cause: a system error, such as null pointer, IPC exception. |
 
 **Example**
@@ -1289,7 +1445,7 @@ inputMethod.getController().attach(true, textConfig).then(() => {
 
 attach(showKeyboard: boolean, textConfig: TextConfig, requestKeyboardReason: RequestKeyboardReason): Promise&lt;void&gt;
 
-Attaches a self-drawn component to the input method. This API uses a promise to return the result.
+Binds a self-drawn control to an input method. This API uses an asynchronous callback to return the result.
 
 > **NOTE**
 >
@@ -1321,6 +1477,7 @@ For details about the error codes, see [Input Method Framework Error Codes](erro
 | -------- | -------------------------------------- |
 | 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
 | 12800003 | input method client error. Possible causes: 1.the edit box is not focused. 2.no edit box is bound to current input method application. 3.ipc failed due to the large amount of data transferred or other reasons. |
+| 12800006 | Input method controller error: the operation queue is full or the queue wait timed out (ArkTS dynamic only). |
 | 12800008 | input method manager service error. Possible cause: a system error, such as null pointer, IPC exception. |
 
 **Example**
@@ -1346,7 +1503,7 @@ inputMethod.getController().attach(true, textConfig, requestKeyboardReason).then
 
 attachWithUIContext(uiContext: UIContext, textConfig: TextConfig, attachOptions?: AttachOptions): Promise&lt;void&gt;
 
-Attaches a self-drawn component to the input method. This API uses a promise to return the result.
+Binds a self-drawn control to an input method. This API uses an asynchronous callback to return the result.
 
 > **NOTE**
 >
@@ -1377,6 +1534,7 @@ For details about the error codes, see [Input Method Framework Error Codes](erro
 | ID | Error Message                               |
 | -------- | -------------------------------------- |
 | 12800003 | input method client error. Possible causes:1.the edit box is not focused. 2.no edit box is bound to current input method application.3.ipc failed due to the large amount of data transferred or other reasons. |
+| 12800006 | Input method controller error: the operation queue is full or the queue wait timed out (ArkTS dynamic only). |
 | 12800008 | input method manager service error. Possible cause: a system error, such as null pointer, IPC exception. |
 
 **Example**
@@ -1403,7 +1561,7 @@ inputMethod.getController().attachWithUIContext(uiContext, textConfig, attachOpt
 
 discardTypingText(): Promise&lt;void&gt;
 
-Discards the text that is being typed. This API uses a promise to return the result.
+Sends the command "clear the text being entered" from the edit box application to the input method. This API uses an asynchronous callback to return the result.
 
 > **NOTE**
 >
@@ -1436,6 +1594,58 @@ inputMethod.getController().discardTypingText().then(() => {
   console.info('Succeeded discardTypingText.');
 }).catch((err: BusinessError) => {
   console.error(`Failed to discardTypingText, code: ${err.code}, message: ${err.message}`);
+});
+```
+
+### requestSystemInputCapability
+
+requestSystemInputCapability(type: InputCapabilityType): Promise&lt;void&gt;
+
+Requests the system input capability. This API uses a promise to return the result.
+
+When the type is TRANSLATION, the current input method must be the default input method configured by the system; otherwise, the request is rejected.
+
+**System capability:** SystemCapability.MiscServices.InputMethodFramework
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| -------- | -------- | -------- | -------- |
+| type | [InputCapabilityType](#inputcapabilitytype) | Yes | Type of the system input capability. |
+
+**Return value**
+
+| Type | Description |
+| -------- | -------- |
+| Promise&lt;void&gt; | Promise that returns no value. |
+
+**Error codes**
+
+For details about the error codes, see [input method framework error code](errorcode-inputmethod-framework.md).
+
+| ID | Error Message                             |
+| -------- | -------------------------------------- |
+| 12800008 | input method manager service error. Possible cause: a system error, such as null pointer, IPC exception. |
+| 12800009 | input method client detached. |
+| 12800010 | current ime application is not the system-configured default input method. |
+| 12800029 | the input type is not supported. |
+
+**Example**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+
+// Request the translation input capability.
+inputMethod.getController().requestSystemInputCapability(
+  inputMethod.InputCapabilityType.TRANSLATION
+).then((): void => {
+  console.info('Succeeded requestSystemInputCapability.');
+}).catch((err: BusinessError): void => {
+  console.error(`Failed to requestSystemInputCapability, code: ${err.code}, message: ${err.message}`);
 });
 ```
 
@@ -1500,7 +1710,7 @@ inputMethod.getController().showTextInput((err: BusinessError) => {
 
 showTextInput(): Promise&lt;void&gt;
 
-Enters the text editing mode. This API uses a promise to return the result.
+Enters the text editing state. This API uses a promise to return the result.
 
 > **NOTE**
 >
@@ -1540,7 +1750,7 @@ inputMethod.getController().showTextInput().then(() => {
 
 showTextInput(requestKeyboardReason: RequestKeyboardReason): Promise&lt;void&gt;
 
-Enters the text editing mode. This API uses a promise to return the result.
+Enters the text editing state. This API uses a promise to return the result.
 
 > **NOTE**
 >
@@ -1647,7 +1857,7 @@ inputMethod.getController().hideTextInput((err: BusinessError) => {
 
 hideTextInput(): Promise&lt;void&gt;
 
-Exits the text editing mode. This API uses a promise to return the result.
+Exits the text editing state. This API uses a promise to return the result.
 
 > **NOTE**
 >
@@ -1734,7 +1944,7 @@ inputMethod.getController().detach((err: BusinessError) => {
 
 detach(): Promise&lt;void&gt;
 
-Detaches the self-drawn component from the input method. This API uses a promise to return the result.
+Unbinds the self-drawn control from the input method. This API uses a promise to return the result.
 
 Meaning/Function: Detaches the self-drawn control from the input method application and releases related resources.
 
@@ -1804,6 +2014,7 @@ For details about the error codes, see [Input Method Framework Error Codes](erro
 | 12800003 | input method client error. Possible causes: 1.the edit box is not focused. 2.no edit box is bound to current input method application. 3.ipc failed due to the large amount of data transferred or other reasons. |
 | 12800008 | input method manager service error. Possible cause: a system error, such as null pointer, IPC exception. |
 | 12800009 | input method client detached.             |
+| 12800016 | input method client is not editable. |
 
 **Example**
 
@@ -1854,6 +2065,7 @@ For details about the error codes, see [Input Method Framework Error Codes](erro
 | 12800003 | input method client error. Possible causes: 1.the edit box is not focused. 2.no edit box is bound to current input method application. 3.ipc failed due to the large amount of data transferred or other reasons. |
 | 12800008 | input method manager service error. Possible cause: a system error, such as null pointer, IPC exception. |
 | 12800009 | input method client detached. |
+| 12800016 | input method client is not editable. |
 
 **Example**
 
@@ -1897,6 +2109,7 @@ For details about the error codes, see [Input Method Framework Error Codes](erro
 | 12800003 | input method client error. Possible causes: 1.the edit box is not focused. 2.no edit box is bound to current input method application. 3.ipc failed due to the large amount of data transferred or other reasons. |
 | 12800008 | input method manager service error. Possible cause: a system error, such as null pointer, IPC exception. |
 | 12800009 | input method client detached.             |
+| 12800016 | input method client is not editable. |
 
 **Example**
 
@@ -1923,7 +2136,7 @@ inputMethod.getController().updateCursor(cursorInfo, (err: BusinessError) => {
 
 updateCursor(cursorInfo: CursorInfo): Promise&lt;void&gt;
 
-Updates the cursor information in this edit box. This API can be called to notify the input method of the cursor changes. This API uses a promise to return the result.
+When the cursor information in the edit box changes, call this interface to make the input method aware of the cursor change. This API uses a promise to return the result.
 
 > **NOTE**
 >
@@ -1953,6 +2166,7 @@ For details about the error codes, see [Input Method Framework Error Codes](erro
 | 12800003 | input method client error. Possible causes: 1.the edit box is not focused. 2.no edit box is bound to current input method application. 3.ipc failed due to the large amount of data transferred or other reasons. |
 | 12800008 | input method manager service error. Possible cause: a system error, such as null pointer, IPC exception. |
 | 12800009 | input method client detached. |
+| 12800016 | input method client is not editable. |
 
 **Example**
 
@@ -2003,6 +2217,7 @@ For details about the error codes, see [Input Method Framework Error Codes](erro
 | 12800003 | input method client error. Possible causes: 1.the edit box is not focused. 2.no edit box is bound to current input method application. 3.ipc failed due to the large amount of data transferred or other reasons. |
 | 12800008 | input method manager service error. Possible cause: a system error, such as null pointer, IPC exception. |
 | 12800009 | input method client detached.             |
+| 12800016 | input method client is not editable. |
 
 **Example**
 
@@ -2022,7 +2237,7 @@ inputMethod.getController().changeSelection('text', 0, 5, (err: BusinessError) =
 
 changeSelection(text: string, start: number, end: number): Promise&lt;void&gt;
 
-Updates the information about the selected text in this edit box, to notify the input method when the selected text content or text range changes. This API uses a promise to return the result.
+When the content or range of the selected text in the edit box changes, call this interface to update the text information so that the input method application is aware of the change. This API uses a promise to return the result.
 
 > **NOTE**
 >
@@ -2054,6 +2269,7 @@ For details about the error codes, see [Input Method Framework Error Codes](erro
 | 12800003 | input method client error. Possible causes: 1.the edit box is not focused. 2.no edit box is bound to current input method application. 3.ipc failed due to the large amount of data transferred or other reasons. |
 | 12800008 | input method manager service error. Possible cause: a system error, such as null pointer, IPC exception. |
 | 12800009 | input method client detached. |
+| 12800016 | input method client is not editable. |
 
 **Example**
 
@@ -2092,6 +2308,7 @@ For details about the error codes, see [Input Method Framework Error Codes](erro
 | 12800003 | input method client error. Possible causes: 1.the edit box is not focused. 2.no edit box is bound to current input method application. 3.ipc failed due to the large amount of data transferred or other reasons. |
 | 12800008 | input method manager service error. Possible cause: a system error, such as null pointer, IPC exception. |
 | 12800009 | input method client detached.             |
+| 12800016 | input method client is not editable. |
 
 **Example**
 
@@ -2112,7 +2329,7 @@ inputMethod.getController().updateAttribute(inputAttribute, (err: BusinessError)
 
 updateAttribute(attribute: InputAttribute): Promise&lt;void&gt;
 
-Updates the attribute information of this edit box. This API uses a promise to return the result.
+Updates the edit box attribute information. This API uses a promise to return the result.
 
 > **NOTE**
 >
@@ -2142,6 +2359,7 @@ For details about the error codes, see [Input Method Framework Error Codes](erro
 | 12800003 | input method client error. Possible causes: 1.the edit box is not focused. 2.no edit box is bound to current input method application. 3.ipc failed due to the large amount of data transferred or other reasons. |
 | 12800008 | input method manager service error. Possible cause: a system error, such as null pointer, IPC exception. |
 | 12800009 | input method client detached. |
+| 12800016 | input method client is not editable. |
 
 **Example**
 
@@ -2215,7 +2433,7 @@ inputMethod.getController().stopInputSession((err: BusinessError, result: boolea
 
 stopInputSession(): Promise&lt;boolean&gt;
 
-Ends this input session. This API uses a promise to return the result.
+Ends the input session. This API uses a promise to return the result.
 
 > **NOTE**
 >
@@ -2487,6 +2705,7 @@ For details about the error codes, see [Input Method Framework Error Codes](erro
 | -------- | ------------------------------------------- |
 | 401      | Parameter error. Possible causes: 1. Incorrect parameter types. 2. Incorrect parameter length.  |
 | 12800003 | input method client error. Possible causes: 1.the edit box is not focused. 2.no edit box is bound to current input method application. 3.ipc failed due to the large amount of data transferred or other reasons. |
+| 12800008 | input method manager service error. Possible cause: a system error, such as null pointer, IPC exception. |
 | 12800009 | input method client detached.               |
 | 12800014 | the input method is in basic mode.          |
 | 12800015 | the other side does not accept the request. |
@@ -2595,7 +2814,7 @@ inputMethod.getController().stopInput((err: BusinessError, result: boolean) => {
 
 stopInput(): Promise&lt;boolean&gt;
 
-Ends this input session. This API uses a promise to return the result.
+Ends the input session. This API uses a promise to return the result.
 
 > **NOTE** 
 > 
@@ -3375,6 +3594,76 @@ inputMethodController.off('getTextIndexAtCursor', getTextIndexAtCursorCallback);
 inputMethodController.off('getTextIndexAtCursor');
 ```
 
+### onSetPreviewTextWithStyle
+
+onSetPreviewTextWithStyle(callback: SetPreviewTextWithStyleCallback): void
+
+Subscribes to the event of setting styled preview text by the input method. This API must be subscribed to before [attach](#attach10) is called, and must be subscribed to together with [on('finishTextPreview')](#onfinishtextpreview17). After the callback is received, the self-drawn edit control updates the content and draws the underline based on the text, range, and style. Merely recording the callback does not produce visible styles. If [on('setPreviewText')](#onsetpreviewtext17) is also subscribed to, both callbacks are triggered. Note that the preview text content must not be handled repeatedly.
+
+The existing handling of text editing and ending the preview must still be retained.
+
+**Since:** 26.1.0
+
+**System capability:** SystemCapability.MiscServices.InputMethodFramework
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| -- | -- | -- | -- |
+| callback | [SetPreviewTextWithStyleCallback](#setpreviewtextwithstylecallback) | Yes | Callback invoked to return the preview text, range, and style. |
+
+**Example**
+
+```ts
+import { inputMethod } from '@kit.IMEKit';
+
+const controller: inputMethod.InputMethodController = inputMethod.getController();
+const onStyledPreview: inputMethod.SetPreviewTextWithStyleCallback =
+  (text: string, range: inputMethod.Range, style: inputMethod.PreviewTextStyle): void => {
+    // Update the edit model here and draw the underline on the UI thread according to style.
+    console.info(`Preview text received, range=[${range.start},${range.end}], style=${style.underlineStyle}`);
+  };
+controller.onSetPreviewTextWithStyle(onStyledPreview);
+// After the remaining edit callbacks are registered, call attach as instructed in the self-drawn edit control development guide.
+```
+
+### offSetPreviewTextWithStyle
+
+offSetPreviewTextWithStyle(callback?: SetPreviewTextWithStyleCallback): void
+
+Unsubscribes from the event of setting styled preview text. If a callback is passed in, that callback is unsubscribed; if the callback is omitted, all callbacks of this event are unsubscribed.
+
+**Since:** 26.1.0
+
+**System capability:** SystemCapability.MiscServices.InputMethodFramework
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| -- | -- | -- | -- |
+| callback | [SetPreviewTextWithStyleCallback](#setpreviewtextwithstylecallback) | No | Registered callback object. When passed in, it must be the same object used for registration; when omitted, all callbacks of this event are unsubscribed. |
+
+**Example**
+
+```ts
+import { inputMethod } from '@kit.IMEKit';
+
+const controller: inputMethod.InputMethodController = inputMethod.getController();
+const onStyledPreview: inputMethod.SetPreviewTextWithStyleCallback =
+  (text: string, range: inputMethod.Range, style: inputMethod.PreviewTextStyle): void => {
+    console.info(`Preview length=${text.length}, range=[${range.start},${range.end}], style=${style.underlineStyle}`);
+  };
+controller.onSetPreviewTextWithStyle(onStyledPreview);
+// Use the same callback object as that used for registration to unsubscribe.
+controller.offSetPreviewTextWithStyle(onStyledPreview);
+// Or cancel all callbacks of the event.
+controller.offSetPreviewTextWithStyle();
+```
+
 ### on('setPreviewText')<sup>17+</sup>
 
 on(type: 'setPreviewText', callback: SetPreviewTextCallback): void
@@ -3587,6 +3876,14 @@ Enables listening for the input method and subtype change event. This API uses a
 | type     | string                        | Yes   | Type of the listener to set. The value is fixed at 'imeChange'. |
 | callback | (inputMethodProperty: [InputMethodProperty](#inputmethodproperty8), inputMethodSubtype: [InputMethodSubtype](./js-apis-inputmethod-subtype.md#inputmethodsubtype)) => void  | Yes | Callback used to return the input method attribute object and subtype object. |
 
+**Error codes**
+
+For details about the following error codes, see [input method framework error code](errorcode-inputmethod-framework.md) and [common error code reference](../errorcode-universal.md).
+
+| ID | Error Message |
+| -------- | -------- |
+| 12800008 | input method manager service error. Possible cause: a system error, such as null pointer, IPC exception. |
+
 **Example**
 
 ```ts
@@ -3613,6 +3910,14 @@ Disables listening for the input method and subtype change event. This API uses 
 | -------- | --------- | ---- | --------------- |
 | type     | string    | Yes   | Set the listening type. The value is fixed to 'imeChange'. |
 | callback | (inputMethodProperty: [InputMethodProperty](#inputmethodproperty8), inputMethodSubtype: [InputMethodSubtype](./js-apis-inputmethod-subtype.md#inputmethodsubtype)) => void  | No | Callback used to return the unsubscribed input method attribute object and subtype object. |
+
+**Error codes**
+
+For details about the following error codes, see [input method framework error code](errorcode-inputmethod-framework.md) and [common error code reference](../errorcode-universal.md).
+
+| ID | Error Message |
+| -------- | -------- |
+| 12800008 | input method manager service error. Possible cause: a system error, such as null pointer, IPC exception. |
 
 **Example**
 
@@ -3673,7 +3978,7 @@ inputMethodSetting.listInputMethodSubtype(inputMethodProperty,
 
 listInputMethodSubtype(inputMethodProperty: InputMethodProperty): Promise&lt;Array&lt;InputMethodSubtype&gt;&gt;
 
-Obtains all subtypes of a specified input method. This API uses a promise to return the result.
+Obtains all subtypes of the specified input method application. This API uses a promise to return the result.
 
 **System capability**: SystemCapability.MiscServices.InputMethodFramework
 
@@ -3763,7 +4068,7 @@ inputMethodSetting.listCurrentInputMethodSubtype((err: BusinessError, data: Arra
 
 listCurrentInputMethodSubtype(): Promise&lt;Array&lt;InputMethodSubtype&gt;&gt;
 
-Obtains all subtypes of this input method. This API uses a promise to return the result.
+Queries all subtypes of the current input method application. This API uses a promise to return the result.
 
 **System capability**: SystemCapability.MiscServices.InputMethodFramework
 
@@ -3847,7 +4152,7 @@ inputMethod.getSetting().getInputMethods(true, (err: BusinessError, data: Array<
 
 getInputMethods(enable: boolean): Promise&lt;Array&lt;InputMethodProperty&gt;&gt;
 
-Obtains a list of activated or deactivated input methods. This API uses a promise to return the result.
+Obtains a list of activated/inactivated input method applications. This API uses a promise to return the result.
 
 > **NOTE**
 > 
@@ -3977,7 +4282,7 @@ inputMethod.getSetting().getAllInputMethods((err: BusinessError, data: Array<inp
 
 getAllInputMethods(): Promise&lt;Array&lt;InputMethodProperty&gt;&gt;
 
-Obtains a list of all input methods. This API uses a promise to return the result.
+Obtains a list of all input method applications. This API uses a promise to return the result.
 
 **System capability**: SystemCapability.MiscServices.InputMethodFramework
 
@@ -4088,7 +4393,7 @@ inputMethod.getSetting().showOptionalInputMethods((err: BusinessError, result: b
 
 showOptionalInputMethods(): Promise&lt;boolean&gt;
 
-Displays a dialog box for selecting an input method. This API uses a promise to return the result.
+Shows the input method selection dialog. This API uses a promise to return the result.
 
 > **NOTE**
 >
@@ -4162,7 +4467,7 @@ inputMethod.getSetting().listInputMethod((err: BusinessError, data: Array<inputM
 
 listInputMethod(): Promise&lt;Array&lt;InputMethodProperty&gt;&gt;
 
-Obtains a list of installed input methods. This API uses a promise to return the result.
+Queries the list of installed input methods. This API uses a promise to return the result.
 
 > **NOTE**
 >
@@ -4224,7 +4529,7 @@ inputMethod.getSetting().displayOptionalInputMethod((err: BusinessError) => {
 
 displayOptionalInputMethod(): Promise&lt;void&gt;
 
-Displays a dialog box for selecting an input method. This API uses a promise to return the result.
+Shows the input method selection dialog. This API uses a promise to return the result.
 
 > **NOTE**
 >
@@ -4254,7 +4559,7 @@ inputMethod.getSetting().displayOptionalInputMethod().then(() => {
 
 getInputMethodState(): Promise&lt;EnabledState&gt;
 
-Obtains the input method state. This API uses a promise to return the result.
+Queries the enabled state of the input method. This API uses a promise to return the result.
 
 **System capability**: SystemCapability.MiscServices.InputMethodFramework
 
@@ -4284,4 +4589,17 @@ inputMethod.getSetting().getInputMethodState().then((status: inputMethod.Enabled
   console.error(`Failed to getInputMethodState, code: ${err.code}, message: ${err.message}`);
 });
 ```
-<!--no_check-->
+
+## InputCapabilityType
+
+Enumerates the system input capability types. It is used to specify the system input capability type requested by [requestSystemInputCapability](#requestsysteminputcapability).
+
+**System capability:** SystemCapability.MiscServices.InputMethodFramework
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+| Name | Value | Description |
+| -------- | -------- | -------- |
+| TRANSLATION | 0 | Translation input capability.<br/>Usage scenario: used to request the input method to switch to translation mode. The current input method must be the default input method configured by the system; otherwise, the request is rejected and error code 12800010 is returned. |
