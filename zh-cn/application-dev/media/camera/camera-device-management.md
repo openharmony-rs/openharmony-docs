@@ -86,7 +86,7 @@
    物理镜头根据[CameraType](../../reference/apis-camera-kit/arkts-apis-camera-e.md#cameratype)区分各自镜头属性，开发者可根据使用场景使用符合采集诉求的相机镜头。
 
    <!-- @[camera_getCameraDevices](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/mode/CameraService.ets) -->
-
+   
    ``` TypeScript
    getCameraDevicesFn(cameraManager: camera.CameraManager,
      position: camera.CameraPosition, cameraTypes: camera.CameraType[]): camera.CameraDevice[] {
@@ -103,7 +103,7 @@
          console.info(`cameraId : ${cameraArray[index].cameraId}`);  // 获取相机ID。
          console.info(`cameraPosition : ${cameraArray[index].cameraPosition}`);  // 获取相机位置。
          console.info(`cameraType : ${cameraArray[index].cameraType}`);  // 获取相机类型。
-         console.info(`isLogicalCamera : ${cameraArray[index].isLogicalCamera}`);  // 获取相机连接类型。
+         console.info(`isLogicalCamera : ${cameraArray[index].isLogicalCamera}`);  // 是否是逻辑相机。
        }
        // 过滤掉逻辑相机，只保留物理相机。
        cameraArray = cameraArray.filter((item: camera.CameraDevice) => !item.isLogicalCamera);
