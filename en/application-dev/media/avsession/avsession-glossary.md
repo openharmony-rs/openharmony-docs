@@ -1,3 +1,11 @@
+---
+kits: ["AVSession Kit"]
+description: "Defines core AVSession Kit concepts, including AVSession, media metadata, playback state, AVSession controller, audio template, top session, and background playback mode."
+keywords: [AVSession terminology, AVSession, media metadata, media playback state, AVSession controller, AVSession manager, audio template, top session, background playback mode]
+doctype: glossary
+status: active
+---
+
 # Glossary
 <!--Kit: AVSession Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chenmingxi1_huawei-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=6db95933f92c36be892f64316b822565946ecf49 translatedAt=2026-09-03T09:01:17.557Z pushedAt=2026-09-03T09:04:52.937Z -->
+<!-- md-trans-meta sourceCommit=3d10137c19a53e577884faede78d97347735e776 translatedAt=2026-12-07T08:21:25.090Z nl=1 -->
 
 ## A
 
@@ -64,3 +72,8 @@ An enumeration that defines the protocol types supported by a remote device. It 
 ### TopSession
 
 The AVSession with the highest priority in the system, typically a session that is currently playing. An AVSession controller can communicate directly with the top session without first obtaining its corresponding controller. For example, it can send playback control commands and key events directly to the top session.
+
+## Related Topics
+
+- [About This Kit](avsession-overview.md)
+- [Samples for AVSession Kit Guides](avsession-kit-samples.md)

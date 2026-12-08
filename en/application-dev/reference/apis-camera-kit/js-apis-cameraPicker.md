@@ -1,12 +1,11 @@
 # @ohos.multimedia.cameraPicker (Camera Picker)
-
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=e78e79a4e3d326ab2c9755ef70bc9dfafb7d1da4 translatedAt=2026-08-20T09:38:31.711Z pushedAt=2026-08-21T07:24:47.025Z -->
+<!-- md-trans-meta sourceCommit=dc7afc9d502e546adfd3b369672aebfa1b39ed38 translatedAt=2026-12-03T11:26:53.800Z pushedAt=2026-12-04T08:49:00.413Z nl=1 -->
 
 The module provides APIs for an application to use the system camera to take photos or record videos, depending on the media type specified by the application. The application must call these APIs within a UIAbility. Otherwise, the camera picker cannot be started.
 
@@ -83,19 +82,21 @@ Enumerates the media types displayed in the camera picker.
 | PHOTO           | 'photo' | Photo mode. |
 | VIDEO           | 'video' | Video mode.|
 
+
 ## PickerProfile
 
 Defines the configuration information about the camera picker.
-
-**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability**: SystemCapability.Multimedia.Camera.Core
 
 | Name          | Type                              | Read-Only| Optional| Description        |
 | -------------- | --------------------------------- | ----- | ----- | ------------ |
-| cameraPosition       | [camera.CameraPosition](arkts-apis-camera-e.md#cameraposition) | No  | No  | Camera position.  |
-| saveUri        | string                            | No   | Yes   | URI for saving the configuration information. For details about the default value, see [constructor](../apis-core-file-kit/js-apis-file-fileuri.md#constructor10). The **saveUri** parameter is optional. If it is not specified, images and videos are automatically saved to the media library. To prevent them from being saved to the media library, specify a valid file path within your application's sandbox. When you use your own resource path, ensure that the file exists and is writable; otherwise, the save operation fails. |
-| videoDuration  | number                            | No  | Yes  | Maximum video duration, in seconds. The default value is **0**, indicating that the maximum video duration is not set.|
+| cameraPosition       | [camera.CameraPosition](arkts-apis-camera-e.md#cameraposition) | No   | No   | Camera position.<br>**Atomic service API**: This API can be used in atomic services since API version 12.   |
+| saveUri        | string                            | No   | Yes   | URI for saving the configuration information. For the default value, see [constructor](../apis-core-file-kit/js-apis-file-fileuri.md#constructor10). The **saveUri** parameter is optional. If this parameter is not configured, the captured photos and videos are saved to the media library by default. If the photos and videos are not to be saved to the media library, configure the file resource path in the application sandbox. When passing a resource path, ensure that the file exists and has the write permission; otherwise, the saving fails.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
+| videoDuration  | number                            | No   | Yes   | Maximum recording duration, in seconds (s). The default value is **0**, which means no maximum recording duration is set.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
+| enableC2PA  | boolean | No   | Yes   | Whether to enable the C2PA (Coalition for Content Provenance and Authenticity) signature function. The value **true** indicates that this function should be enabled, and **false** indicates the opposite.<br>**Since:** 26.1.0<br> **Model restriction:** This API can only be used in the stage model.<br>**Atomic service API**: This API can be used in atomic services since API version 26.1.0.  |
+| c2PASignatureConfig  | [C2PASignatureConfig](#c2pasignatureconfig)  | No   | Yes   | C2PA signature information. If the related information is not to be added during signing, this parameter can be omitted.<br>**Since:** 26.1.0<br> **Model restriction:** This API can only be used in the stage model.<br>**Atomic service API**: This API can be used in atomic services since API version 26.1.0.|
+
 
 ## PickerResult
 
@@ -110,3 +111,57 @@ Defines the processing result of the camera picker.
 | resultCode     | number                             | No  | No  | Result code. The value **0** means that the processing is successful, and **-1** means that the processing fails.|
 | resultUri      | string                             | No  | No  | URI of the result. If **saveUri** is empty, **resultUri** is a public media path. If **saveUri** is not empty and the application has the write permission on the URI, the value of **resultUri** is the same as that of **saveUri**. If **saveUri** is not empty and the application does not have the write permission on the URI, **resultUri** cannot be obtained.|
 | mediaType      | [PickerMediaType](#pickermediatype)| No  | No  | Media type.                 |
+
+## cameraPicker.isC2PASignatureSupported
+
+isC2PASignatureSupported(): boolean
+
+Checks whether the camera picker supports the C2PA signature function.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
+**System capability**: SystemCapability.Multimedia.Camera.Core
+
+**Return value**
+
+| Type    | Description                                         |
+|---------|----------------------------------------------|
+| boolean | Whether to support the C2PA signature function. **true** if supported, and**false** otherwise. If the API call fails, **undefined** is returned. |
+
+**Example**
+
+```ts
+import { cameraPicker } from '@kit.CameraKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+function isC2PASignatureSupported(): void {
+  try {
+    let isSupported: boolean = cameraPicker.isC2PASignatureSupported();
+    console.info(`isC2PASignatureSupported: ${isSupported}`);
+  } catch (error) {
+    let err = error as BusinessError;
+    console.error(`The isC2PASignatureSupported call failed. error code: ${err.code}`);
+  }
+}
+```
+
+## C2PASignatureConfig
+
+Describes the C2PA signature information of the camera picker, which contains the author name and author ID.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
+**System capability**: SystemCapability.Multimedia.Camera.Core
+
+| Name       | Type    | Read-Only | Optional | Description                                       |
+| ----------|--------| -----|----|------------------------------------------|
+| authorID  | string | No   | Yes  | C2PA signature author ID. This field is optional. If it is not set, the C2PA signature will not contain the author ID. |
+| authorName| string | No   | Yes  | C2PA signature author name. This field is optional. If it is not set, the C2PA signature will not contain the author name. |

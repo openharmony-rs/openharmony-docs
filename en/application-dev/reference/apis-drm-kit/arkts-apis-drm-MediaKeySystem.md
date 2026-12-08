@@ -6,6 +6,7 @@
 <!--Designer: @chris2981-->
 <!--Tester: @xdlinc-->
 <!--Adviser: @qin_wei_jie-->
+<!-- md-trans-meta sourceCommit=f58adf9ee17372e49dc177954dedee79471aa363 translatedAt=2026-12-03T12:06:24.417Z pushedAt=2026-12-07T02:37:39.441Z nl=1 -->
 
 MediaKeySystem manages MediaKeySystem instances, handles device certificate (DRM certificate) requests and processing, creates sessions, manages offline media keys, obtains DRM metrics, and obtain device configurations. Before calling any API in MediaKeySystem, you must use [createMediaKeySystem](arkts-apis-drm-f.md#drmcreatemediakeysystem) to create a MediaKeySystem instance.
 
@@ -483,7 +484,7 @@ let mediaKeySession: drm.MediaKeySession = mediaKeySystem.createMediaKeySession(
 
 createMediaKeySession(): MediaKeySession
 
-Creates a MediaKeySession instance with the default content protection level.
+Creates a **MediaKeySession** instance with the default content protection level.
 
 **Atomic service API**: This API can be used in atomic services since API version 14.
 

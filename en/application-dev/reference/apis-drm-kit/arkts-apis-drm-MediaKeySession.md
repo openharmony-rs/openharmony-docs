@@ -6,6 +6,7 @@
 <!--Designer: @chris2981-->
 <!--Tester: @xdlinc-->
 <!--Adviser: @qin_wei_jie-->
+<!-- md-trans-meta sourceCommit=4c68928d856ffadc67ffe072a8aaf0a1c19f5868 translatedAt=2026-12-03T12:07:07.957Z pushedAt=2026-12-07T02:37:26.473Z nl=1 -->
 
 MediaKeySession implements media key management. Before calling any API in MediaKeySession, you must use [createMediaKeySession](arkts-apis-drm-MediaKeySystem.md#createmediakeysession) to create a MediaKeySession instance.
 
@@ -35,7 +36,7 @@ Generates a media key request. This API uses a promise to return the result.
 | -------- | ----------------------------------------------- | ---- |--------------------------------------------------------------------------------------------------------|
 | mimeType  | string     | Yes  | MIME type. The supported DRM solution names can be obtained by calling [isMediaKeySystemSupported](arkts-apis-drm-f.md#drmismediakeysystemsupported-1).|
 | initData  | Uint8Array     | Yes  | Initial data, that is, the actual PSSH data in the PSSH box of the encrypted stream. You can obtain the DRM information by listening for **mediaKeySystemInfoUpdate** events of the AVPlayer (via [on('mediaKeySystemInfoUpdate')](../apis-media-kit/arkts-apis-media-AVPlayer.md#onmediakeysysteminfoupdate11)), and then extract the **pssh** field to generate **initData**. For details about the development process, see [DRM Playback with AVPlayer (ArkTS)](../../media/drm/drm-avplayer-arkts-integration.md).                                                                                                    |
-| mediaKeyType| number | Yes  | Type of the media key. The value range is [0, 1]. The value **0** means an online media key, and **1** means an offline media key.<br>If a value beyond the specified range is passed, parameter verification will fail and error code 401 will be reported.                                                                                   |
+| mediaKeyType| number | Yes   | Type of the media key. The value range is [0, 1]. The value **1** means an online media key, and **0** means an offline media key.<br>If a value beyond the specified range is passed, parameter verification will fail and error code 401 will be reported.                                                                                    |
 | options  | [OptionsData[]](arkts-apis-drm-i.md#optionsdata)     | No  | Optional data. The default value is an empty array.                                                                                                 |
 
 **Return value**

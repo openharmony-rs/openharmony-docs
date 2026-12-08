@@ -35,7 +35,6 @@ import { cliManager } from '@kit.AbilityKit';
 | yieldMs    | number | 否 | 是 | 命令前台执行时长，单位为毫秒。取值范围：0 ~ 1000 * timeout，默认值：0。超出取值范围时抛出错误码401。 |
 | timeout    | number | 否 | 是 | 命令执行超时时长，单位为秒。取值范围：0 ~ 1800。默认值：1800，传0表示不会超时。超出取值范围时抛出错误码401。 |
 | policy     | string | 否 | 是 | 安全策略，参数格式为JSON字符串。 |
-| subjectId  | string | 否 | 是 | Agent所代表实体的唯一标识符。默认值：空字符串。字符串长度不能超过8192字节，超出时抛出错误码401。<br>**起始版本：** 26.1.0 |
 | callback   | [ToolEventCallback](js-apis-inner-application-toolEventCallback.md) | 否 | 是 | 事件回调函数，用于接收工具事件。若提供该参数，将自动订阅会话事件。 |
 | taskId | string | 否 | 是 | 表示任务ID，用于将命令执行归因至指定任务。取值为调用startTask接口创建任务时传入的ID，长度为1~256个字符。当调用方为任务创建者（含任务内进程）、任务处于存活状态且通过归属校验时，CLI直接创建的命令进程将纳入该任务管控。若归属不匹配、任务不存在或已结束，则跳过任务归因，本次调用仍按原有流程执行。当CLI会话退出或命令进程终止后，该进程将自动从任务中清理。若未传入该参数，则不进行任务归因。<br>**说明**：从API版本26.1.0开始支持。 |
 
@@ -60,7 +59,7 @@ CLI工具执行的结果。包含CLI工具的退出码、标准输出、标准�
 
 ## SessionStatus
 
-执行CLI工具时，系统会为调用方和CLI工具建立一个会话，此字段描述会话状态。
+执行CLI工具时，系统会为调用方和CLI工具建立一个会话，此枚举描述会话状态。
 
 **起始版本：** 26.0.1
 
@@ -76,7 +75,7 @@ CLI工具执行的结果。包含CLI工具的退出码、标准输出、标准�
 
 ## CliSessionInfo
 
-执行CLI工具时，系统会为调用方和CLI工具建立一个会话，此字段描述会话信息的格式。
+执行CLI工具时，系统会为调用方和CLI工具建立一个会话，此接口描述会话信息的格式。
 
 **起始版本：** 26.0.1
 
@@ -86,7 +85,7 @@ CLI工具执行的结果。包含CLI工具的退出码、标准输出、标准�
 
 | 名称      | 类型 | 只读 | 可选 | 说明 |
 | --------- | ---- | ---- | --- | ------------------ |
-| sessionId  | string | 否 | 否 | 会话id。 |
+| sessionId  | string | 否 | 否 | 会话ID。 |
 | toolName  | string | 否 | 否 | 工具名称。 |
 | status  | [SessionStatus](#sessionstatus) | 否 | 否 | 会话状态。 |
 | result  | [ExecResult](#execresult) | 否 | 是 | 工具执行结果。默认值：undefined。 |
@@ -326,7 +325,7 @@ try {
 
 subscribeSession(sessionId: string, callback: ToolEventCallback): Promise\<void\>
 
-订阅指定CLI工具会话的事件。会话运行期间，CLI工具产生的标准输出、标准错误、退出或错误事件通过回调返回。
+订阅指定CLI工具会话的事件。会话运行期间，CLI工具产生的标准输出、标准错误输出、退出或错误事件通过回调返回。
 
 > **说明：**
 >
@@ -337,7 +336,7 @@ subscribeSession(sessionId: string, callback: ToolEventCallback): Promise\<void\
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
-**需要权限**：ohos.permission.EXEC_CLI_TOOL（系统应用可配置）或 ohos.permission.EXEC_PUBLIC_CLI_TOOL
+**需要权限**：ohos.permission.EXEC_CLI_TOOL（仅系统应用可配置）或 ohos.permission.EXEC_PUBLIC_CLI_TOOL
 
 **系统能力**：SystemCapability.Ability.AgentRuntime.Core
 
@@ -407,7 +406,7 @@ clearSession(sessionId: string): Promise\<void\>
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
-**需要权限**：ohos.permission.EXEC_CLI_TOOL（系统应用可配置）或 ohos.permission.EXEC_PUBLIC_CLI_TOOL
+**需要权限**：ohos.permission.EXEC_CLI_TOOL（仅系统应用可配置）或 ohos.permission.EXEC_PUBLIC_CLI_TOOL
 
 **系统能力**：SystemCapability.Ability.AgentRuntime.Core
 
@@ -529,7 +528,7 @@ sendMessage(sessionId: string, message: string): Promise\<void\>
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
-**需要权限**：ohos.permission.EXEC_CLI_TOOL（系统应用可配置）或 ohos.permission.EXEC_PUBLIC_CLI_TOOL
+**需要权限**：ohos.permission.EXEC_CLI_TOOL（仅系统应用可配置）或 ohos.permission.EXEC_PUBLIC_CLI_TOOL
 
 **系统能力**：SystemCapability.Ability.AgentRuntime.Core
 

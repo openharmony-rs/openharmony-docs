@@ -6,7 +6,7 @@
 <!--Designer: @jiayanhong-hw-->
 <!--Tester: @shangzhijie-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=17885c587865c3c2ad60da662118c5a3c3d18939 translatedAt=2026-11-12T03:48:00.884Z pushedAt=2026-11-12T05:49:10.108Z nl=2 -->
+<!-- md-trans-meta sourceCommit=28b0115c7b63672cc354f7230cc1e65301ce742b translatedAt=2026-12-04T06:33:37.072Z pushedAt=2026-12-04T06:47:29.221Z nl=2 -->
 
 This module provides contact management capabilities, including adding, deleting, and updating contacts.
 
@@ -107,9 +107,7 @@ Adds a contact. This API uses an asynchronous callback to return the result.
   import { common } from '@kit.AbilityKit';
   import { contact } from '@kit.ContactsKit';
   
-  // Obtain the context in the component.
-  let context = this.getUIContext().getHostContext() as common.UIAbilityContext;
-  contact.addContact(context, {
+  contact.addContact({
     name: {
       fullName: 'xxx'
     },
@@ -308,10 +306,8 @@ Deletes a contact. This API uses an asynchronous callback to return the result.
   import { BusinessError } from '@kit.BasicServicesKit';
   import { contact } from '@kit.ContactsKit';
 
-  // Select a contact through the selectContacts API.
+  // Select a contact using the selectContacts API.
   contact.selectContacts().then((data) => {
-    // Obtain the context within the component.
-    let context = this.getUIContext().getHostContext() as common.UIAbilityContext;
     // Pass the key of the selected contact as the first parameter.
     contact.deleteContact(data[0].key, (err: BusinessError) => {
       if (err) {
@@ -4328,7 +4324,7 @@ Opens the contact selection UI to save information to an existing contact. This 
 
 | Type                  | Description                                       |
 | --------------------- | ------------------------------------------ |
-| Promise&lt;number&gt; | Promise used to return the result. Returns the ID of the added contact. |
+| Promise&lt;number&gt; | Promise used to return the ID of the saved contact. |
 
 **Error codes**
 
@@ -4911,7 +4907,7 @@ Defines a contact object class.
 | nickName          | [NickName](#nickname)                   | No   | Yes   | Nickname of the contact.                         |
 | note              | [Note](#note)                           | No   | Yes   | Note of the contact.                         |
 | organization      | [Organization](#organization)           | No   | Yes   | Organization information of the contact.                     |
-| significantDates      | [SignificantDate](#significantdate)[]           | No   | Yes   | Important dates of the contact, such as birthday and anniversary.<br> **Since:** 26.0.1                    |
+| significantDates      | [SignificantDate](#significantdate)[]           | No   | Yes   | List of important dates of the contact, such as birthday and anniversary.<br> **Since:** 26.0.1 <br> **Atomic service API:** Starting from API version 26.0.1, this API supports use in atomic services.<br> **Model restriction:** this API can only be used in the Stage model.                 |
 
 **Example**
 
@@ -5303,7 +5299,7 @@ Defines a contact phone number.
 | NUM_OTHER_FAX    |  number  | Yes   | No   | Other fax phone type. The default value is **13**.                                   |
 | NUM_RADIO        |  number  | Yes   | No   | Radio phone type. The default value is **14**.                                   |
 | NUM_TELEX        |  number  | Yes   | No   | Telex phone type. The default value is **15**.                                   |
-| NUM_TTY_TDD      |  number  | Yes   | No   | Teletypewriter (TTY) or Test-Driven Development (TDD) phone type. The default value is **16**. |
+| NUM_TTY_TDD      |  number  | Yes   | No   | Teletypewriter (TTY) or Telecommunications Device for the Deaf (TDD) phone. The default value is **16**. |
 | NUM_WORK_MOBILE  |  number  | Yes   | No   | Work mobile phone type. The default value is **17**.                               |
 | NUM_WORK_PAGER   |  number  | Yes   | No   | Work pager phone type. The default value is **18**.                             |
 | NUM_ASSISTANT    |  number  | Yes   | No   | Assistant phone type. The default value is **19**.                                   |
@@ -5390,7 +5386,7 @@ Defines the postal address of a contact.
 | city            | string | No        | Yes      | City of the contact.                             |
 | country         | string | No        | Yes      | Country of the contact.                          |
 | labelName       | string | No        | Yes      | Postal address type name.                        |
-| neighborhood    | string | No        | Yes      | Neighborhood of the contact.                     |
+| neighborhood  | string   | No   | Yes   | Neighborhood or area where the contact is located.             |
 | pobox           | string | No        | Yes      | P.O. box of the contact.                         |
 | postalAddress   | string | No        | No       | Postal address of the contact.                   |
 | postcode        | string | No        | Yes      | Postal code of the contact's area.               |

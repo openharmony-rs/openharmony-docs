@@ -2469,14 +2469,13 @@ factoryReset(): Promise&lt;void&gt;
 
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
-import { common } from '@kit.AbilityKit';
 
 let systemSoundManagerInstance: systemSoundManager.SystemSoundManager = systemSoundManager.getSystemSoundManager();
-try {
-  systemSoundManagerInstance.factoryReset();
-} catch (err: BusinessError) {
+systemSoundManagerInstance.factoryReset().then(() => {
+  console.info('Succeeded in doing factoryReset.');
+}).catch((err: BusinessError) => {
   console.error(`Failed to factoryReset. Code: ${err.code}, message: ${err.message}`);
-};
+});
 ```
 
 ### getCurrentRingtoneAttribute<sup>20+</sup>

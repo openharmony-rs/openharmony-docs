@@ -40,7 +40,7 @@ DRM解决方案正常工作所需的设备证书，用于验证设备的合法�
 
 ### DRM Content License；DRM内容许可证
 
-DRM解决方案使用许可证实现对设备的DRM授权。许可证包含内容密钥和权限控制信息，支持的权限控制策略包括安全级别、输出控制、起始播放时间、结束播放时间等。不同的DRM解决方案采用的许可证格式和支持的权限控制策略不同。
+DRM解决方案使用许可证实现对设备的DRM授权。许可证包含媒体密钥和权限控制信息，支持的权限控制策略包括安全级别、输出控制、起始播放时间、结束播放时间等。不同的DRM解决方案采用的许可证格式和支持的权限控制策略不同。
 
 ### DRM Kit；数字版权保护服务
 
@@ -48,7 +48,7 @@ DRM解决方案使用许可证实现对设备的DRM授权。许可证包含内�
 
 ### DRM MediaKeySystemInfo；DRM信息
 
-DRM节目加密的描述信息，包括DRM解决方案UUID及pssh数据等。应用可以通过业务提供的DRM描述得到节目的DRM信息，也可以根据Media Kit或AVCodec Kit在ArkTS环境下抛出的mediaKeySystemInfoUpdate事件或在C/C++环境下抛出的MediaKeySystemInfo回调得到节目的DRM信息。
+DRM节目加密的描述信息，包括DRM解决方案UUID及PSSH数据等。应用可以通过业务提供的DRM描述得到节目的DRM信息，也可以根据Media Kit或AVCodec Kit在ArkTS环境下抛出的mediaKeySystemInfoUpdate事件或在C/C++环境下抛出的MediaKeySystemInfo回调得到节目的DRM信息。
 
 ### DRM Plugin；DRM插件
 

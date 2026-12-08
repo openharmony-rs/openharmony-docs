@@ -1,3 +1,11 @@
+---
+kits: ["Audio Kit"]
+description: "Use OHAudioSuite offline editing pipelines to combine input, effect, and output nodes for non-real-time PCM processing, with complete steps for equalizer editing, source separation, multi-stream mixing, and cascading."
+keywords: [OHAudioSuite, offline editing, equalizer, mixing, cascading, source separation, AUDIOSUITE_PIPELINE_EDIT_MODE, OH_AudioSuiteEngine_RenderFrame, OH_AudioSuiteEngine_MultiRenderFrame]
+doctype: guide
+status: active
+---
+
 # Offline Editing (C/C++)
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @jay-liusong-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=8d61f9389486586313e9f62eb27036f4b3e66308 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=9b30acb1553337856e8cbd9bff0d1ecb0eafcdc8 translatedAt=2026-12-03T08:47:25.495Z nl=1 -->
 
 Starting from API version 22, [OHAudioSuite](../../reference/apis-audio-kit/capi-ohaudiosuite.md) provides offline audio editing capability, allowing you to process audio data in non-real-time preview scenarios. You can combine multiple audio nodes to implement complex audio processing pipelines.
 

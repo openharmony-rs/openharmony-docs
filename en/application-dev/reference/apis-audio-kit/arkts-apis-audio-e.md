@@ -5,7 +5,7 @@
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=0e46345ef897b4a192fce5a52a6c142c1c76b4cb translatedAt=2026-11-30T12:36:44.999Z pushedAt=2026-12-02T11:21:48.283Z nl=1 -->
+<!-- md-trans-meta sourceCommit=5c2d6b59cf823fa5e295c4e60b19b444cab3c800 translatedAt=2026-12-07T02:24:30.664Z pushedAt=2026-12-07T02:41:41.002Z nl=1 -->
 
 > **NOTE**
 >
@@ -458,15 +458,15 @@ Enumerates the audio volume modes.
 
 ## AudioPrivacyType<sup>10+</sup>
 
-Enumerates whether an audio stream can be recorded by other applications.
+Enumerates the privacy types of an audio stream, indicating whether the audio stream can be recorded by other applications and whether it can be projected through screen projection.
 
 **System capability**: SystemCapability.Multimedia.Audio.PlaybackCapture
 
 | Name                | Value  | Description                            |
 | -------------------- | ---- | -------------------------------- |
-| PRIVACY_TYPE_PUBLIC  | 0    | The audio stream can be recorded or screen-projected by other applications and is not privacy-related.|
+| PRIVACY_TYPE_PUBLIC | 0 | The audio stream can be recorded by other applications or screen projected and does not include privacy-type streams. It is the default value. Media audio (such as [STREAM_USAGE_MUSIC](#streamusage), [STREAM_USAGE_MOVIE](#streamusage), [STREAM_USAGE_GAME](#streamusage), and [STREAM_USAGE_AUDIOBOOK](#streamusage)) can be recorded by other applications and can also be screen projected. For privacy and security considerations, applications are currently not allowed to record the VoIP audio streams of other applications (such as [STREAM_USAGE_VOICE_COMMUNICATION](#streamusage) and [STREAM_USAGE_VIDEO_COMMUNICATION](#streamusage)), and these VoIP audio streams will not be screen projected. |
 | PRIVACY_TYPE_PRIVATE | 1    | The audio stream cannot be recorded or screen-projected by other applications.|
-| PRIVACY_TYPE_SHARED<sup>21+</sup>  | 2    | The audio stream can be screen-projected and is privacy-related.<br> For example, if the privacy policy is **PRIVACY_TYPE_PUBLIC**, audio streams of the [STREAM_USAGE_VOICE_COMMUNICATION](#streamusage) type cannot be screen-projected.<br> However, if the privacy policy is **PRIVACY_TYPE_SHARED**, these audio streams can be screen-projected.|
+| PRIVACY_TYPE_SHARED<sup>21+</sup> | 2 | The audio stream can be screen projected and includes privacy-type streams. It takes effect only in the game live streaming scenario of screen projection. Media audio can be recorded by other applications and can also be screen projected. VoIP audio (such as [STREAM_USAGE_VOICE_COMMUNICATION](#streamusage) and [STREAM_USAGE_VIDEO_COMMUNICATION](#streamusage)) can be screen projected but cannot be recorded by other applications. |
 
 ## ChannelBlendMode<sup>11+</sup>
 

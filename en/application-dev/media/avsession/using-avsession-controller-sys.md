@@ -1,3 +1,11 @@
+---
+kits: ["AVSession Kit"]
+description: "Describes how system applications interact with media applications as an AVSession controller, including obtaining session descriptors, creating a controller, listening for session state and media information changes, obtaining media data, and sending playback control commands."
+keywords: [AVSession controller, top session, key event handling, historical sessions, session state monitoring, media information change listener]
+doctype: guide
+status: active
+---
+
 # AVSession Controller (for System Applications Only)
 <!--Kit: AVSession Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chenmingxi1_huawei-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=6db95933f92c36be892f64316b822565946ecf49 translatedAt=2026-09-03T09:03:04.620Z pushedAt=2026-09-03T09:04:52.953Z -->
+<!-- md-trans-meta sourceCommit=ae0f105cf4fd2a13ec12399bfcbcdac7f92a1e28 translatedAt=2026-12-07T08:21:25.090Z nl=1 -->
 
 Media Controller preset in OpenHarmony functions as the controller to interact with audio and video applications, for example, obtaining and displaying media information and delivering playback control commands.
 
@@ -37,6 +45,7 @@ For more API details, see the [module description](../../reference/apis-avsessio
 | sendSystemAVKeyEvent(event: KeyEvent, callback: AsyncCallback&lt;void&gt;): void | Sends a key event to the top session.|
 | sendSystemControlCommand(command: AVControlCommand, callback: AsyncCallback&lt;void&gt;): void | Sends a playback control command to the top session.|
 | getHistoricalSessionDescriptors(maxSize?: number): Promise&lt;Array&lt;Readonly&lt;AVSessionDescriptor&gt;&gt;&gt; | Obtains the descriptors of historical sessions. This API uses a promise to return the result. |
+| sendSystemCommonCommand(command: string, args: ExtraInfo): Promise&lt;string&gt; | Sends a common event command. | 
 
 ### APIs Called by the AVSessionController Object
 

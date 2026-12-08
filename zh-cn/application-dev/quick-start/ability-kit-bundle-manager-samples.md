@@ -28,3 +28,4 @@
 | HAP转HAR | [HapToHar](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/bmsSample/HapToHar) | ArkTS | 使用配置变更将HAP工程转换为HAR工程，演示module.json5、hvigorfile.ts与Index.ets配置。 |
 | 集成态HSP | [IntegratedHsp](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/bmsSample/IntegratedHsp) | ArkTS | 使用集成态HSP在多个应用中共享基础能力，演示bundleName解耦与自动重签名的配置。 |
 | 签名信息获取 | [CommonProblemOfApplication](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/bmsSample/CommonProblemOfApplication) | ArkTS | 使用bundleManager.getBundleInfoForSelf获取签名信息，演示应用指纹、appId与appIdentifier的获取。 |
+<!--RP1--><!--RP1End-->

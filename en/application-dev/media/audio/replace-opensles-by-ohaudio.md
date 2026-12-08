@@ -1,3 +1,10 @@
+---
+kits: ["Audio Kit"]
+description: "Compares the features and development modes of OpenSL ES and OHAudio, and describes how to migrate audio functionality from OpenSL ES to OHAudio."
+keywords: [OpenSL ES, API migration, OHAudio]
+doctype: guide
+status: active
+---
 # Switching from OpenSL ES to OHAudio (C/C++)
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +12,7 @@
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=4a6423166cec7f4a80883cd681b0b752ac39bc94 translatedAt=2026-10-22T03:44:32.537Z pushedAt=2026-10-22T07:26:29.976Z nl=1 -->
+<!-- md-trans-meta sourceCommit=affac1104cd2eeece3a0b09c717a3ace6a9ecfb5 translatedAt=2026-12-03T08:40:27.355Z nl=1 -->
 
 As OpenSL ES cannot accommodate the capability expansion of the audio system, you are advised to use OHAudio instead of OpenSL ES for audio service development. This document describes how to switch from developing audio services with OpenSL ES APIs to using OHAudio APIs.
 

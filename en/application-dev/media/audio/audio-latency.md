@@ -1,3 +1,10 @@
+---
+kits: ["Audio Kit"]
+description: "Introduces normal and low-latency OHAudio modes and describes how to set the audio stream latency mode with SetLatencyMode and query the current mode."
+keywords: [audio latency, low-latency mode, OHAudio, SetLatencyMode, latency query]
+doctype: guide
+status: active
+---
 # Audio Latency Management
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +12,7 @@
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=b8179ddefd55f69157fab19cdf0a8474af82997d translatedAt=2026-09-18T01:54:53.146Z pushedAt=2026-09-18T06:47:39.343Z -->
+<!-- md-trans-meta sourceCommit=30f20e767cae5693b91003940db900826c784daf translatedAt=2026-12-03T08:47:25.495Z nl=2 -->
 
 Audio latency is the time it takes from the moment a user clicks or triggers an action until the sound is emitted from the device.
 

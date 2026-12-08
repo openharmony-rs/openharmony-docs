@@ -137,6 +137,8 @@ FormComponent(value: FormInfo)
 | DIMENSION_6_4<sup>12+</sup> | 7 | 6*4 卡片 |
 | DIMENSION_2_3<sup>18+</sup> | 8 | 2*3 卡片为穿戴设备使用 |
 | DIMENSION_3_3<sup>18+</sup> | 9 | 3*3 卡片为穿戴设备使用 |
+| DIMENSION_2_1 | 10 | 2*1 卡片。<br>**起始版本：** 26.1.0 |
+| DIMENSION_4_2 | 11 | 4*2 卡片。<br>**起始版本：** 26.1.0 |
 
 ## FormRenderingMode<sup>11+</sup>
 

@@ -2,10 +2,10 @@
 <!--Kit: Sensor Service Kit-->
 <!--Subsystem: Sensors-->
 <!--Owner: @dilligencer-->
-<!--Designer: @andeszhang-->
+<!--Designer: @butterls-->
 <!--Tester: @zhaofangyuan-->
 <!--Adviser: @hu-zhiqiong-->
-<!-- md-trans-meta sourceCommit=2974411111293c1b9305b6df370742288c188888 translatedAt=2026-09-02T07:32:48.537Z pushedAt=2026-09-05T11:48:01.161Z -->
+<!-- md-trans-meta sourceCommit=9a550cac60c62f7ef8279ccce93f10acc8f62e7a translatedAt=2026-12-04T10:22:01.773Z pushedAt=2026-12-07T02:04:24.546Z nl=1 -->
 
 ## Overview
 
@@ -43,28 +43,28 @@ int32_t OH_Vibrator_PlayVibration(int32_t duration, Vibrator_Attribute attribute
 
 Configures the vibrator to vibrate continuously for a given duration. After the API is successfully called, the vibrator starts to vibrate immediately and automatically stops after the specified duration. This method is applicable to scenarios where the vibrator needs to vibrate for a fixed duration, such as alarm clock, timing reminder, game feedback, and message notification.
 
-**Required permissions**: ohos.permission.VIBRATE
+**Required permissions:** ohos.permission.VIBRATE
 
-**Since**: 11
+**Since:** 11
 
 **Parameters**
 
 | Parameter | Type | Required | Description |
 | -- | -- | -- | -- |
 | duration | int32_t | Yes | Vibration duration, in milliseconds. It is used to control the duration of vibration. The value range is [1, 60000]. |
-| attribute | [Vibrator_Attribute](capi-vibrator-vibrator-attribute.md) | Yes | Vibration attribute, which is used to configure the vibration strength and mode. For details, see [Vibrator_Attribute](capi-vibrator-vibrator-attribute.md). |
+| attribute | [Vibrator_Attribute](capi-vibrator-vibrator-attribute.md) | Yes | Vibration attribute, which is used to configure the vibration strength, mode, and other features. For details, see [Vibrator_Attribute](capi-vibrator-vibrator-attribute.md). |
 
 **Returns**
 
-| Type| Description|
+| Type | Description |
 | -- | -- |
-| int32_t | If the operation is successful, **0** is returned. Otherwise, an error code in [Vibrator_ErrorCode](capi-vibrator-type-h.md#vibrator_errorcode) is returned. Common error codes include: **201**: **PERMISSION_DENIED** (The permission verification failed); **401**: **PARAMETER_ERROR** (The parameter check fails); **801**: **UNSUPPORTED** (It is not supported on the device). |
+| int32_t | If the operation is successful, **0** is returned. Otherwise, an error code in [Vibrator_ErrorCode](capi-vibrator-type-h.md#vibrator_errorcode) is returned. Common error codes include: PERMISSION_DENIED (201, permission verification failed), PARAMETER_ERROR (401, parameter check failed), UNSUPPORTED (801, device not supported). |
 
-**Reference**
+**See also**
 
-[OH_Vibrator_Cancel](capi-vibrator-h.md#oh_vibrator_cancel) Stops the ongoing vibration.
+[OH_Vibrator_Cancel](capi-vibrator-h.md#oh_vibrator_cancel): Stops the ongoing vibration.
 
-[OH_Vibrator_PlayVibrationCustom](capi-vibrator-h.md#oh_vibrator_playvibrationcustom) Configures the vibrator to vibrate with the custom sequence.
+[OH_Vibrator_PlayVibrationCustom](capi-vibrator-h.md#oh_vibrator_playvibrationcustom): Plays a custom vibration sequence.
 
 ### OH_Vibrator_PlayVibrationCustom()
 
@@ -85,17 +85,17 @@ Configures the vibrator to vibrate with the custom sequence. After the API is su
 | Parameter | Type | Required | Description |
 | -- | -- | -- | -- |
 | fileDescription | [Vibrator_FileDescription](capi-vibrator-vibrator-filedescription.md) | Yes | File descriptor of the custom vibration effect, which specifies the location and range of the file that contains the vibration sequence data. You can play a custom vibration effect by setting the file handle, offset address, and length. For details, see [Vibrator_FileDescription](capi-vibrator-vibrator-filedescription.md). |
-| vibrateAttribute | [Vibrator_Attribute](capi-vibrator-vibrator-attribute.md) | Yes | Vibration attribute, which is used to control the strength and frequency of the custom vibration effect. For details, see [Vibrator_Attribute](capi-vibrator-vibrator-attribute.md). |
+| vibrateAttribute | [Vibrator_Attribute](capi-vibrator-vibrator-attribute.md) | Yes | Vibration attribute, which controls characteristics such as the intensity and frequency of the custom vibration effect. See [Vibrator_Attribute](capi-vibrator-vibrator-attribute.md). |
 
 **Returns**
 
-| Type| Description|
+| Type | Description |
 | -- | -- |
 | int32_t | If the operation is successful, **0** is returned. Otherwise, an error code in [Vibrator_ErrorCode](capi-vibrator-type-h.md#vibrator_errorcode) is returned. If the parameters are incorrect, check whether the values of **fileDescription** and **vibrateAttribute** are valid. If the device does not support vibration, check the device capability. For details about the error codes, see [Vibrator_ErrorCode](capi-vibrator-type-h.md#vibrator_errorcode). |
 
-**Reference**
+**See also**
 
-[OH_Vibrator_Cancel](capi-vibrator-h.md#oh_vibrator_cancel) Stops the ongoing vibration.
+[OH_Vibrator_Cancel](capi-vibrator-h.md#oh_vibrator_cancel): Stops the ongoing vibration.
 
 ### OH_Vibrator_Cancel()
 

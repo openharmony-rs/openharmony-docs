@@ -15,13 +15,13 @@
 | willProcessResponse | url、isMainFrame、statusCode、mimeType、contentDisposition | 沿用之前阶段的取值；此前未赋值的字段取默认值：hasUserGesture为false、isRedirect为false、pageTransition为0、requestMethod为''、isRendererInitiated为false、errorCode为NET_OK、errorDescription为'' |
 | willFailRequest | url、isMainFrame、errorCode、errorDescription | 沿用之前阶段的取值；此前未赋值的字段取默认值：hasUserGesture为false、isRedirect为false、pageTransition为0、requestMethod为''、isRendererInitiated为false、statusCode为0、mimeType为''、contentDisposition为'' |
 
+## 属性
+
 **系统能力：** SystemCapability.Web.Webview.Core
 
 **起始版本：** 26.1.0
 
 **模型约束：** 此接口仅可在Stage模型下使用。
-
-## 属性
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
@@ -35,5 +35,5 @@
 | statusCode | number | 否 | 否 | 响应的HTTP状态码，取值范围[100, 599]。在willRedirectRequest阶段为3xx重定向状态码（301/302/307/308），在willProcessResponse阶段为最终响应状态码；其余阶段保持之前阶段的取值，此前未赋值时为0。 |
 | mimeType | string | 否 | 否 | 响应的MIME类型（多用途互联网邮件扩展类型），如text/html、application/json。仅在willProcessResponse阶段有效，可用于下载类响应的判断。 |
 | contentDisposition | string | 否 | 否 | 响应的Content-Disposition头，如attachment。仅在willProcessResponse阶段有效，可用于下载类响应的判断。 |
-| errorCode | [@ohos.web.netErrorList (ArkWeb网络协议栈错误列表)](./arkts-apis-netErrorList.md) | 否 | 否 | 网络错误码。仅在willFailRequest阶段有效，其余阶段为NET_OK。 |
+| errorCode | [WebNetErrorList](./arkts-apis-netErrorList.md#webneterrorlist) | 否 | 否 | 网络错误码。仅在willFailRequest阶段有效，其余阶段为NET_OK。 |
 | errorDescription | string | 否 | 否 | 错误描述。仅在willFailRequest阶段有效且非空，如net::ERR_INTERNET_DISCONNECTED，其余阶段为''。 |

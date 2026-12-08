@@ -265,10 +265,10 @@ typedef void (*ArkWeb_HttpBodyStreamReadCallback)(const ArkWeb_HttpBodyStream* h
 
 **参数：**
 
-| 参数项                                             | 描述                                                                                                                                                         |
-|-------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| const [ArkWeb_HttpBodyStream](capi-web-arkweb-httpbodystream.md)* httpBodyStream | ArkWeb_HttpBodyStream。                                                                                                                                     |
-| uint8_t* buffer                                 | 接收数据的buffer。                                                                                                                                               |
+| 参数项                               | 描述                        |
+|-------------------------------------| -------------------------- |
+| const [ArkWeb_HttpBodyStream](capi-web-arkweb-httpbodystream.md)* httpBodyStream | ArkWeb_HttpBodyStream。      |
+| uint8_t* buffer                                 | 接收数据的buffer。                       |
 | int bytesRead                                   |  读取的字节数。如果bytesRead大于0，则表示buffer已填充了bytesRead字节的数据。开发者可以从buffer中读取数据，如果OH_ArkWebHttpBodyStream_IsEof的返回值为false，则开发者可以继续读取剩余的数据。 |
 
 ### ArkWeb_HttpBodyStreamAsyncReadCallback()

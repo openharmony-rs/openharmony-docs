@@ -6,7 +6,7 @@
 <!--Designer: @zhouben25-->
 <!--Tester: @leetestnady-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=1f52f7aac7b6f238f6e71771e1abacfe15a739f1 translatedAt=2026-11-03T03:34:21.643Z pushedAt=2026-11-03T07:36:03.239Z nl=1 -->
+<!-- md-trans-meta sourceCommit=f6c3b6929c7411ee8eb6f02ee04664e86f394865 translatedAt=2026-12-03T10:54:54.883Z pushedAt=2026-12-03T12:20:25.658Z nl=1 -->
 
 This module provides the APIs for registering, canceling, and querying deferred tasks. You can use the APIs to register tasks that do not have high requirements on real-time performance as deferred tasks. The system schedules and executes the deferred tasks when the system is idle, based on performance, power consumption, temperature, and other conditions.
 
@@ -43,7 +43,7 @@ setExecFrequency(info: FrequencyInfo): void
 
 Sets the execution frequency based on the app activity group.
 
-**Since:** 26.0.1
+**Since:** 26.1.0
 
 **Model restriction**: This API can be used only in the stage model.
 
@@ -95,7 +95,7 @@ resetExecFrequency(uid: number): void
 
 Resets the execution frequency based on the app activity group.
 
-**Since:** 26.0.1
+**Since:** 26.1.0
 
 **Model restriction**: This API can be used only in the stage model.
 
@@ -143,7 +143,7 @@ Describes the specific information used to set the execution frequency based on 
 
 When **FrequencyInfo** is used to set the execution frequency, **uid**, **workId**, and **interval** are mandatory.
 
-**Since:** 26.0.1
+**Since:** 26.1.0
 
 **Model restriction**: This API can be used only in the stage model.
 

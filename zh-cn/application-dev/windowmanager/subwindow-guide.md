@@ -13,16 +13,34 @@
 
 > **说明：**
 > 
-> - 在非[自由窗口](freeform-window-overview.md#自由窗口)状态下，子窗只会在应用主窗口范围显示。
-> - 在[自由窗口](freeform-window-overview.md#自由窗口)状态下，子窗可超出应用主窗口范围显示。
+> - 在非[自由窗口](freeform-window-overview.md#自由窗口)状态下，子窗只能在应用主窗口范围内显示。
+> - 在[自由窗口](freeform-window-overview.md#自由窗口)状态下，子窗可以超出应用主窗口范围显示。
 
 ## 开发步骤
 
-1. 通过[createSubWindow()](../reference/apis-arkui/arkts-apis-window-WindowStage.md#createsubwindow9-1)接口或[createSubWindowWithOptions()](../reference/apis-arkui/arkts-apis-window-WindowStage.md#createsubwindowwithoptions11)创建应用子窗口。子窗口创建后默认为[沉浸式布局](immersive-window-feature.md#沉浸式布局)。
+1. 通过[createSubWindow()](../reference/apis-arkui/arkts-apis-window-WindowStage.md#createsubwindow9-1)接口创建应用子窗口，或通过[createSubWindowWithOptions()](../reference/apis-arkui/arkts-apis-window-WindowStage.md#createsubwindowwithoptions11)接口创建指定参数的应用子窗口。子窗口创建后默认为[沉浸式布局](immersive-window-feature.md#沉浸式布局)。
 
    API版本26.0.0开始，支持在使用[createSubWindowWithOptions()](../reference/apis-arkui/arkts-apis-window-WindowStage.md#createsubwindowwithoptions11)创建子窗时设置[SubWindowOptions](../reference/apis-arkui/arkts-apis-window-i.md#subwindowoptions11)中的zLevelAboveParentLoosened为true，此时创建的子窗称为独立子窗。
 
    独立子窗在[自由窗口](freeform-window-overview.md#自由窗口)状态下，不跟随主窗前后台的切换，仅跟随主窗一起销毁，独立子窗与主窗可通过点击调整层级。
+
+   创建子窗口前，需先获取[WindowStage](../reference/apis-arkui/arkts-apis-window-WindowStage.md)。可以在EntryAbility的onWindowStageCreate()回调中，将windowStage存入AppStorage，后续在业务页面中从AppStorage取出使用。示例代码如下：
+
+   ``` TypeScript
+   // EntryAbility.ets
+   onWindowStageCreate(windowStage: window.WindowStage): void {
+     // 加载主窗口页面。
+     windowStage.loadContent('pages/Index', (err) => {
+       if (err.code) {
+         console.error(`Failed to load the content. Cause code: ${err.code}, message: ${err.message}`);
+         return;
+       }
+       console.info('Succeeded in loading the content.');
+     });
+     // 将windowStage存入AppStorage，供业务页面创建子窗口时获取。
+     AppStorage.setOrCreate('windowStage', windowStage);
+   }
+   ```
 
    <!-- @[create_subWindow](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/AuxiliaryWindowSample/entry/src/main/ets/pages/Index.ets) -->  
    
@@ -30,20 +48,20 @@
    let windowStage_: window.WindowStage | undefined = undefined;
    let subWindowClass: window.Window | undefined = undefined;
    // ...
-         // 获取windowStage
+         // 获取windowStage（EntryAbility已在onWindowStageCreate()中将windowStage存入AppStorage）。
          windowStage_ = AppStorage.get('windowStage');
          // 创建应用子窗口。
          if (windowStage_ == null) {
            console.error('Failed to create the subwindow. Cause: windowStage_ is null');
          } else {
-           // 1.使用createSubWindow接口创建子窗
+           // 1.使用createSubWindow()接口创建子窗
            windowStage_.createSubWindow('SubWindow', (err, data) => {
              if (err?.code) {
                console.error(`Failed to create the subwindow. Cause code: ${err.code}, message: ${err.message}`);
              }
              subWindowClass = data;
              if (!subWindowClass) {
-               console.error('subWindowClass is null');
+               console.error('Failed to create the subwindow. Cause: subWindowClass is null');
                return;
              }
              console.info('Succeeded in creating the subwindow. Data: ' + JSON.stringify(data));
@@ -57,7 +75,7 @@
    ``` TypeScript
    let independentWindowClass: window.Window | undefined = undefined;
    // ...
-       // 获取windowStage
+       // 获取windowStage（EntryAbility已在onWindowStageCreate()中将windowStage存入AppStorage）。
        windowStage_ = AppStorage.get('windowStage');
        // 1.创建独立子窗口。
        // ...
@@ -70,12 +88,14 @@
            promise.then((data: window.Window | undefined) => {
              independentWindowClass = data;
              if (!independentWindowClass) {
-               console.error('independentSubWindowClass is null');
+               console.error('Failed to create the subwindow. Cause: independentWindowClass is null');
                return;
              }
              console.info(`Succeeded in creating the subwindow. Data: ${JSON.stringify(data)}`);
              // ...
-             });
+           }).catch((err: BusinessError) => {
+             console.error(`Failed to create the subwindow. Cause code: ${err.code}, message: ${err.message}`);
+           });
    ```
 
 2. 设置子窗口属性。
@@ -102,17 +122,14 @@
        return;
      }
      console.info('Succeeded in moving the window.');
-     if (!independentWindowClass) {
-       console.error('independentWindowClass is null');
+   });
+
+   independentWindowClass.resize(1000, 500, (err) => {
+     if (err?.code) {
+       console.error(`Failed to change the window size. Cause code: ${err.code}, message: ${err.message}`);
        return;
      }
-     independentWindowClass.resize(1000, 500, (err) => {
-       if (err?.code) {
-         console.error(`Failed to change the window size. Cause code: ${err.code}, message: ${err.message}`);
-         return;
-       }
-       console.info('Succeeded in changing the window size.');
-     });
+     console.info('Succeeded in changing the window size.');
    });
    ```
 
@@ -132,12 +149,8 @@
        return;
      }
      console.info('Succeeded in loading the content.');
-     if (!independentWindowClass) {
-       console.error('independentWindowClass is null');
-       return;
-     }
      // 显示子窗口。
-     independentWindowClass.showWindow((err) => {
+     (independentWindowClass as window.Window).showWindow((err) => {
        if (err?.code) {
          console.error(`Failed to show the window. Cause code: ${err.code}, message: ${err.message}`);
          return;
@@ -156,7 +169,7 @@
    <!-- @[destroy_independent_subWindow](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/AuxiliaryWindowSample/entry/src/main/ets/pages/Index.ets) -->  
    
    ``` TypeScript
-   // 4.销毁子窗口。当不再需要子窗口时，可根据具体实现逻辑，使用destroyWindow对其进行销毁。
+   // 4.销毁子窗口。当不再需要子窗口时，可根据具体实现逻辑，使用destroyWindow()对其进行销毁。
    independentWindowClass.destroyWindow((err) => {
      if (err?.code) {
        console.error(`Failed to destroy the window. Cause code: ${err.code}, message: ${err.message}`);

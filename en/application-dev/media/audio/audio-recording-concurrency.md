@@ -1,3 +1,11 @@
+---
+kits: ["Audio Kit"]
+description: "Explains recording coexistence and parallel recording, and how audio focus and priorities affect multi-stream capture and audio effects, to help adapt to concurrency restrictions and manage recording resources."
+keywords: [recording coexistence, parallel recording, concurrent internal and external recording, recording focus strategy, recording stream priority, recording stream type, concurrent recording audio effects]
+doctype: guide
+status: active
+---
+
 # Recording Concurrency Strategy Description
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @hao-liangfei-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=52ebed4256e7f42a40d1e7038352f0397c621558 translatedAt=2026-09-18T02:35:08.784Z pushedAt=2026-09-18T08:41:12.457Z -->
+<!-- md-trans-meta sourceCommit=d480eee3223e1f9d7e25ebd69962c15303a2b92b translatedAt=2026-12-03T08:47:25.495Z nl=2 -->
 
 The audio source of an audio input is typically audio data captured by a built-in microphone, an external device, or a remote distributed device, but it may also be audio data sent by other apps to the system for playback. Based on the audio source, audio inputs are classified into two categories: internal recording audio input and external recording audio input.
 
@@ -67,3 +75,8 @@ The system has implemented preliminary management for concurrent recording scena
 - Different recording stream types correspond to different system optimization processing strategies. You are advised to select an appropriate [SourceType](../../reference/apis-audio-kit/arkts-apis-audio-e.md#sourcetype8) based on your requirements. For details, see [Choosing the Right Recording Stream Type](using-right-sourcetype-for-recording.md).
 - If recording is no longer required, stop and release recording resources promptly to avoid impacting other audio streams and to reduce unnecessary system overhead.
 - Application implementation should not overly rely on fixed concurrent recording rules but should adapt based on the status returned by system interfaces.
+
+## Related Resources
+
+- [Querying and Listening for the Recording Status of Other Applications](audio-recording-stream-management.md)
+- [Troubleshooting Silent Recording Issues](audio-recording-no-audio-troubleshooting.md)

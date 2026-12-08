@@ -40,6 +40,8 @@
 
 3. 在首次渲染的时候，执行build函数渲染系统组件，如果子组件为自定义组件，则创建自定义组件的实例。在首次渲染的过程中，框架会记录状态变量和组件的映射关系，当状态变量改变时，驱动其相关的组件刷新。
 
+启用[自定义组件异步加载](arkts-custom-components-async-load.md)时，上述时序会发生变化：实际内容构建推迟至首帧之后的空闲时段执行，\@ComponentAppear等生命周期回调时序相应推迟，详见[约束与限制](arkts-custom-components-async-load.md#约束与限制)。
+
 ### 自定义组件的删除
 
 例如if组件的分支改变或ForEach循环渲染中数组的个数改变，组件将被移除：
@@ -636,7 +638,7 @@ struct MyActiveSample {
   ```
 - 当自定义组件没有使用生命周期装饰器，且没有注册监听，使用[getCurrentState](../../reference/apis-arkui/arkui-ts/ts-custom-component-new-lifecycle.md#getcurrentstate)查询自定义组件当前生命周期状态时，返回值永远为[CustomComponentLifecycleState.INIT](../../reference/apis-arkui/arkui-ts/ts-custom-component-new-lifecycle.md#customcomponentlifecyclestate)。当自定义组件没有使用生命周期装饰器时，自定义组件注册监听成功时才开启状态机且当前生命周期状态为INIT。
 
-- 自定义组件创建后默认为激活状态，不会触发`@ComponentActive`装饰的函数回调函数。
+- 自定义组件创建后默认为激活状态，不会触发`@ComponentActive`装饰的函数。
 
 ## 使用场景
 

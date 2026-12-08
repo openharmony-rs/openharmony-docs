@@ -1,3 +1,11 @@
+---
+kits: ["Audio Kit"]
+description: "Use ArkTS or C/C++ to configure internal recording, handle asynchronous authorization and PCM callbacks, and configure playback stream privacy protection."
+keywords: [system audio recording, internal recording mode, internal media audio recording, exclude application audio, internal recording authorization, internal recording startup result callback, playback stream internal recording policy, record audio from other applications]
+doctype: guide
+status: active
+---
+
 # Implementing System Audio Recording
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @weixin_41398971-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=236b51147301be1af85b0564fb6c65b78e2ee120 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=6d3563b7e135ee0700f2755ca6b80af75a7fc910 translatedAt=2026-12-03T08:40:27.355Z nl=1 -->
 
 Starting from API version 26.0.0, Audio Kit supports recording system audio using AudioCapturer (ArkTS) or OH_AudioCapturer (C/C++). This topic describes how to implement this feature.
 

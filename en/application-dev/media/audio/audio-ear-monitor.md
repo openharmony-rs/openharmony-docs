@@ -1,3 +1,10 @@
+---
+kits: ["Audio Kit"]
+description: "Combine OHAudio playback and recording to implement custom audio loopback, process recorded data in the application, and add custom audio effects before playing it to headphones in real time."
+keywords: [audio loopback, custom audio loopback, audio playback, audio recording, low latency, karaoke]
+doctype: guide
+status: active
+---
 # Implementing Custom Audio Loopback
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +12,7 @@
 <!--Designer: @owen_creeper-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=3a950535b864b2283998869951f913a9a23e92f7 translatedAt=2026-09-18T01:45:55.027Z pushedAt=2026-09-18T10:37:24.571Z -->
+<!-- md-trans-meta sourceCommit=06480aef798dfc436dfd11c0d7c9298fec86aca4 translatedAt=2026-12-03T08:47:25.495Z nl=2 -->
 
 Audio loopback enables real-time transmission of audio to headphones, allowing users to hear themselves or other relevant sounds in real time.
 

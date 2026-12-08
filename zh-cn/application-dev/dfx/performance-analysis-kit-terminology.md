@@ -39,7 +39,11 @@ nolog版本是指在系统中关闭了日志记录功能的系统版本。这种
 
 ASan（Address Sanitizer）为内存地址消毒器，用于检测非法地址访问。
 
-### CPP Crash
+### Call Stack；调用栈
+
+记录线程执行到当前现场（如崩溃、冻屏等）的函数调用顺序。具体说明请参见[调用栈帧内容说明](cppcrash-guidelines.md#一般故障场景日志规格)和[JS混合栈帧内容说明](cppcrash-guidelines.md#一般故障场景日志规格)。
+
+### CPP Crash；CPP代码崩溃
 
 进程C++代码未处理posix崩溃异常信号时导致的异常退出，其中异常信号包含如下：
 
@@ -62,7 +66,7 @@ GWP-ASan是一种原生内存分配器功能，支持检测内存释放后使用
 
 HWASan（Hardware-Assisted Address Sanitizer）是Clang LLVM提供的一套内存错误检测系统，用来检测C/C++中常见的内存访问错误，相比ASan（Address Sanitizer），它在性能和内存开销上有不小提升。
 
-### JS Crash
+### JS Crash；JS/ArkTS代码崩溃
 
 应用JS/ArkTS代码执行过程中发生的未捕获异常或错误，应用会因为无法继续正常运行而直接崩溃。
 
@@ -73,11 +77,6 @@ TSan（Thread Sanitizer）是一个检测数据竞争的工具。
 ### UBSan
 
 UBSan（Undefined Behavior Sanitizer）可以检测代码中出现的未定义行为，帮助用户清除未定义行为引起运行时的错误。
-
-### 调用栈
-
-记录线程执行到当前现场（如崩溃、冻屏等）的函数调用顺序。具体说明请参见[调用栈帧内容说明](cppcrash-guidelines.md#一般故障场景日志规格)和[JS混合栈帧内容说明](cppcrash-guidelines.md#一般故障场景日志规格)。
-
 
 ## 性能
 
@@ -149,6 +148,6 @@ RSS（Resident Set Size）指的是进程中实际驻留在物理内存中的大
 
 NMD（Native Malloc Detail）指的是进程的jemalloc快照详细信息。
 
-### minidump
+### minidump；轻量化内存转储文件
 
 minidump（Mini Dump）指的是进程崩溃时生成的微型转储文件，包含了进程崩溃时的寄存器、线程、栈内存等信息。当前系统侧最大支持回溯400个线程。

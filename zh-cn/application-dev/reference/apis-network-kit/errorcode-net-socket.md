@@ -110,11 +110,15 @@ System internal error.
 
 2. 空指针。
 
+3. 调用[TLSSocket.connect()](js-apis-socket.md#connect9)并设置certAlias时，系统未启用所需的证书管理后端，或TLS签名能力不足、签名环境初始化失败。
+
 **处理步骤**
 
 1. 检查内存空间是否充足，清理内存后重试。
 
 2. 系统异常，请稍后重试或重启设备。
+
+3. 若在调用TLSSocket.connect()并设置certAlias时出现此错误，请核对系统版本及产品配置，确认已启用所需的证书管理后端且具备所需的TLS签名能力，在支持的环境中重新发起连接。
 
 ## 2301206 SOCKS5连接代理服务器失败
 
@@ -997,3 +1001,83 @@ SSL server hostname verification failed.
 2. 确保证书SAN中包含匹配的iPAddress。
 
 3. 尝试重新建立TLS连接。
+
+## 2303604 证书密钥别名不存在或证书不可用
+
+**错误信息**
+
+Certificate alias not found or the certificate is unavailable.
+
+**错误描述**
+
+调用[TLSSocket.connect()](js-apis-socket.md#connect9)并通过certAlias指定证书密钥别名时，该别名在当前调用应用的私有凭据中不存在，或无法取得、解析可用的客户端证书，或客户端证书的公钥类型不受支持。
+
+**可能原因**
+
+1. 当前调用应用的私有凭据中不存在该别名。
+
+2. 对应凭据已删除、证书数据缺失或证书格式无法解析。
+
+3. 证书密钥别名对应的客户端证书公钥类型不受支持。
+
+**处理步骤**
+
+1. 核对别名的大小写及空格，确认与安装凭据时使用的别名完全一致。
+
+2. 参考[应用证书凭据开发指导](../../security/DeviceCertificateKit/certManager-private-credential-guidelines.md)，检查当前应用的凭据是否存在、证书是否有效，必要时重新安装凭据后再次发起连接。
+
+3. 客户端证书公钥类型不受支持，请改用客户端证书公钥类型为RSA或EC的凭据，并使用对应的证书密钥别名重新连接。
+
+## 2303605 证书管理服务异常
+
+**错误信息**
+
+Certificate manager service error.
+
+**错误描述**
+
+调用TLSSocket.connect()传入certAlias参数建立TLS连接时，在准备客户端凭据或执行私钥签名时，证书管理服务调用失败、返回异常数据，或不支持本次凭据查询、读取或签名操作。
+
+**可能原因**
+
+1. 与证书管理服务的通信失败或证书管理服务处理异常。
+
+2. 证书管理服务返回的凭据数据异常、签名会话丢失或返回的签名数据长度异常。
+
+3. 证书管理服务返回了多个与该证书密钥别名匹配的凭据，无法唯一确定使用的凭据。
+
+4. 证书管理服务不支持本次凭据查询、读取或签名操作。
+
+**处理步骤**
+
+1. 记录错误码及错误信息，结合系统日志检查证书管理服务的运行状态。
+
+2. 参考[应用证书凭据开发指导](../../security/DeviceCertificateKit/certManager-private-credential-guidelines.md)，检查凭据是否可正常查询和使用。
+
+3. 若有多个匹配的凭据，请核对当前应用的凭据和证书密钥别名，使用能唯一匹配目标凭据的别名重新连接。
+
+4. 核对证书管理服务能力，换用支持本次凭据查询、读取或签名操作的环境或凭据。
+
+5. 若为临时故障，可在故障恢复后重新发起连接；持续失败时应排查服务或凭据异常的原因，避免无限重试。
+
+## 2303606 无权使用别名对应的私钥
+
+**错误信息**
+
+Access to the private key of the alias is denied.
+
+**错误描述**
+
+调用TLSSocket.connect()传入certAlias参数建立TLS连接时，如果对应私钥的使用授权检查失败，连接失败并返回此错误码。例如，系统在TLS握手期间调用该私钥签名时，可能因私钥使用授权检查失败而返回此错误码。
+
+具备[ohos.permission.ACCESS_CERT_MANAGER](../../security/AccessToken/permissions-for-all.md#ohospermissionaccess_cert_manager)权限，不代表具有该别名对应私钥的使用权限。应用缺少ohos.permission.ACCESS_CERT_MANAGER权限时，返回错误码[201](../errorcode-universal.md#201-api权限校验失败)。
+
+**可能原因**
+
+当前调用应用没有对应私钥的使用权限，或相关授权校验未通过。
+
+**处理步骤**
+
+1. 核对证书密钥别名及调用应用身份，确认别名对应的凭据属于当前调用应用。
+
+2. 参考[应用证书凭据开发指导](../../security/DeviceCertificateKit/certManager-private-credential-guidelines.md)，检查该凭据对应私钥的使用权限，确认具备权限后重新发起连接。

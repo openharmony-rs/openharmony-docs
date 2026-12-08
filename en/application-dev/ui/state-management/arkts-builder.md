@@ -202,7 +202,7 @@ The following restrictions apply to a `\@Builder` with configuration items passe
 
 - When the argument passed to a global `\@Builder` decorator is not a single object literal, a compilation error is reported: `The @Builder decorator supports passing only object literals.`, and the error code is [10905132](../../reference/apis-arkui/errorcode-arkui-compile.md#10905132-exception-in-verifying-builder-decorator-arguments).
 
-- If the key of `isPlaceholder` is misspelled, or its value is not an explicit boolean literal (such as a variable, an enum value, undefined, or null), a compilation error is reported: `The 'isPlaceholder' option of the @Builder decorator only supports passing boolean literal.`, and the error code is [10905133](../../reference/apis-arkui/errorcode-arkui-compile.md#10905133-builder配置项isplaceholder校验异常).
+- If the key of `isPlaceholder` is misspelled, or its value is not an explicit boolean literal (such as a variable, an enum value, undefined, or null), a compilation error is reported: `The 'isPlaceholder' option of the @Builder decorator only supports passing boolean literal.`, and the error code is [10905133](../../reference/apis-arkui/errorcode-arkui-compile.md#10905133-exception-in-verifying-isplaceholder-of-builder).
 
 - If `isPlaceholder` is set to `true` and the function declares parameters, a compilation error is reported: `An @Builder function with placeholder capabilities does not support parameter passing.`, and the error code is [10905134](../../reference/apis-arkui/errorcode-arkui-compile.md#10905134-exception-in-verifying-placeholder-builder-function-parameters).
 
@@ -2082,4 +2082,3 @@ struct Child2 {
 Example effect:
 
 ![arkts-builder-faq-watch-builder.gif](./figures/arkts-builder-faq-watch-builder.gif)
-<!--no_check-->

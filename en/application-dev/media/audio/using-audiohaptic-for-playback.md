@@ -1,3 +1,10 @@
+---
+kits: ["Audio Kit"]
+description: "Use AudioHaptic in ArkTS for synchronized audio-haptic playback in scenarios such as input method key feedback and incoming call ringtone vibration."
+keywords: [audio-haptic coordination, AudioHaptic, haptic playback, audio playback, key feedback, ringtone vibration]
+doctype: guide
+status: active
+---
 # Using AudioHaptic for Audio-Haptic Playback (ArkTS)
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +12,7 @@
 <!--Designer: @huyue57-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=afeedb9f2a6a6b573fefd666fa6085b567035af0 translatedAt=2026-09-18T03:42:16.976Z pushedAt=2026-09-18T10:19:10.798Z -->
+<!-- md-trans-meta sourceCommit=50d876e44796b6bb97f6e1d94a887457f2fceccd translatedAt=2026-12-03T08:47:25.495Z nl=2 -->
 
 Audio-haptic coordinated playback is supported from API version 11.
 
@@ -42,7 +49,7 @@ If the audio-haptic player needs to trigger vibration, check whether the applica
      let audioUri = 'data/audioTest.wav'; // This is only an example. In actual use, replace the file with the URI of the target audio resource of the application.
      let hapticUri = 'data/hapticTest.json'; // This is only an example. In actual use, replace the file with the URI of the target haptic resource of the application.
      let idForUri = 0;
-   
+
      audioHapticManagerInstance.registerSource(audioUri, hapticUri).then((value: number) => {
        console.info(`Succeeded in registering source, sourceId is ${value}.`);
        idForUri = value;
@@ -67,6 +74,8 @@ If the audio-haptic player needs to trigger vibration, check whether the applica
        offset: hapticFile.offset,
        length: hapticFile.length,
      };
+     let idForFd = 0;
+
      audioHapticManagerInstance.registerSourceFromFd(audioFd, hapticFd).then((value: number) => {
        console.info(`Succeeded in registering source from fd, sourceId is ${value}.`);
        idForFd = value;
@@ -83,6 +92,7 @@ If the audio-haptic player needs to trigger vibration, check whether the applica
 
    ``` TypeScript
    let latencyMode: audioHaptic.AudioLatencyMode = audioHaptic.AudioLatencyMode.AUDIO_LATENCY_MODE_NORMAL;
+   // idForFd is the source ID obtained in step 1. This example uses a source registered by file descriptor.
    audioHapticManagerInstance.setAudioLatencyMode(idForFd, latencyMode);
 
    let usage: audio.StreamUsage = audio.StreamUsage.STREAM_USAGE_NOTIFICATION;
@@ -97,6 +107,7 @@ If the audio-haptic player needs to trigger vibration, check whether the applica
    let options: audioHaptic.AudioHapticPlayerOptions = {muteAudio: false, muteHaptics: false};
    let audioHapticPlayer: audioHaptic.AudioHapticPlayer | undefined = undefined;
    // ...
+       // idForFd is the source ID obtained in step 1. This example uses a source registered by file descriptor.
        audioHapticManagerInstance.createPlayer(idForFd, options).then((value: audioHaptic.AudioHapticPlayer) => {
          console.info('Succeeded in creating player.');
          audioHapticPlayer = value;
@@ -154,6 +165,7 @@ If the audio-haptic player needs to trigger vibration, check whether the applica
    <!-- @[haptic_unregist](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioRendererSampleJS/entry/src/main/ets/pages/haptic.ets) -->
 
    ``` TypeScript
+   // idForFd is the source ID obtained in step 1. This example uses a source registered by file descriptor.
    audioHapticManagerInstance.unregisterSource(idForFd).then(() => {
      console.info('Succeeded in unregistering source.');
      // ...

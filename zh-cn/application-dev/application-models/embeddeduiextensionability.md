@@ -91,7 +91,11 @@ EmbeddedUIExtensionAbility通过[UIExtensionContext](../reference/apis-ability-k
           'session': session
         };
         let storage: LocalStorage = new LocalStorage(param);
-        session.loadContent('pages/extension', storage);
+        try {
+          session.loadContent('pages/extension', storage);
+        } catch (error) {
+          console.error(TAG, `loadContent err: ${JSON.stringify(error)}`);
+        }
       }
     
       onSessionDestroy(session: UIExtensionContentSession) {

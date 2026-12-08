@@ -5,6 +5,7 @@
 <!--Designer: @leoqsl-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
+<!-- md-trans-meta sourceCommit=e4c9e80c217af10a171415a8ab7e6913b7cf1df0 translatedAt=2026-12-03T11:08:28.661Z pushedAt=2026-12-04T04:50:37.960Z nl=1 -->
 
 **ManualExposure** inherits from [ManualExposureQuery](arkts-apis-camera-ManualExposureQuery.md).
 
@@ -31,17 +32,17 @@ Obtains the exposure duration.
 
 **System capability**: SystemCapability.Multimedia.Camera.Core
 
-**Returns**
+**Return value**
 
-| Type       | Description                         |
+| Type        | Description                          |
 | ---------- | ----------------------------- |
-| number    | Exposure duration, in microseconds.|
+| number    | Exposure duration, in microseconds. |
 
-**Error Codes**
+**Error codes**
 
 For details about the error codes, see [Camera Error Codes](errorcode-camera.md).
 
-| ID        | Error Message       |
+| ID         | Error Message        |
 | --------------- | --------------- |
 | 7400102                |  Operation not allowed, session or inputdevice maybe abnormal.                                   |
 | 7400103                |  Session not config.                                   |
@@ -56,7 +57,7 @@ function getExposureDuration(photoSession: camera.PhotoSession): number {
   try {
     exposureDuration = photoSession.getExposureDuration();
   } catch (error) {
-    // If the operation fails, error.code is returned and processed.
+    // Return the error code error.code on failure and handle it.
     let err = error as BusinessError;
     console.error(`The getExposureDuration call failed. error code: ${err.code}`);
   }
@@ -78,15 +79,15 @@ The setting takes effect only when [ExposureMode](arkts-apis-camera-e.md#exposur
 
 **Parameters**
 
-| Parameter     | Type                          | Mandatory | Description                          |
+| Name      | Type                           | Mandatory  | Description                           |
 | -------- | -------------------------------| ---- | ----------------------------- |
-| exposureDuration   | number  | Yes  | Exposure duration, in microseconds.                |
+| exposureDuration   | number  | Yes   | Exposure duration, in μs. Obtain the supported exposure duration range using the [getSupportedExposureDurationRange](arkts-apis-camera-ManualExposureQuery.md#getsupportedexposuredurationrange24) API.                 |
 
-**Error Codes**
+**Error codes**
 
 For details about the error codes, see [Camera Error Codes](errorcode-camera.md).
 
-| ID        | Error Message       |
+| ID         | Error Message        |
 | --------------- | --------------- |
 | 7400103                |  Session not config.                                   |
 
@@ -97,65 +98,16 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 function setExposureDuration(photoSession: camera.PhotoSession, exposureDuration: number): void {
   try {
+    let durationRange = photoSession.getSupportedExposureDurationRange();
+    if (!durationRange.includes(exposureDuration)) {
+      console.error(`invalid exposureDuration.`);
+      return;
+    }
     photoSession.setExposureDuration(exposureDuration);
   } catch (error) {
-    // If the operation fails, error.code is returned and processed.
+    // If the operation fails, an error code is returned. Obtain error.code and process it.
     let err = error as BusinessError;
     console.error(`The setExposureDuration call failed. error code: ${err.code}`);
   }
-}
-```
-
-## onExposureInfoChange<sup>24+</sup>
-
-onExposureInfoChange(callback: Callback\<ExposureInfo\>): void
-
-Subscribes to exposure information change events. After the exposure parameters are modified, the system returns the updated exposure information.
-
-**Model restriction**: This API can be used only in the stage model.
-
-**Atomic service API**: This API can be used in atomic services since API version 24.
-
-**System capability**: SystemCapability.Multimedia.Camera.Core
-
-**Parameters**
-
-| Parameter    | Type           | Mandatory| Description      |
-| -------- | -----------------| ---- | --------- |
-| callback | Callback\<[ExposureInfo](arkts-apis-camera-i.md#exposureinfo24)\> | Yes  | Callback used to obtain the exposure information.|
-
-**Example**
-
-```ts
-function onExposureInfoChange(photoSession: camera.PhotoSession): void {
-  photoSession.onExposureInfoChange((exposureInfo: camera.ExposureInfo) => {
-    console.info(`Exposure info changed, exposureTime: ${exposureInfo.exposureTime}`);
-  });
-}
-```
-
-## offExposureInfoChange<sup>24+</sup>
-
-offExposureInfoChange(callback?: Callback\<ExposureInfo\>): void
-
-Unsubscribes from exposure information change events. If you have subscribed to exposure information change events, cancel the subscription before releasing the camera object.
-
-**Model restriction**: This API can be used only in the stage model.
-
-**Atomic service API**: This API can be used in atomic services since API version 24.
-
-**System capability**: SystemCapability.Multimedia.Camera.Core
-
-**Parameters**
-
-| Parameter    | Type           | Mandatory| Description      |
-| -------- | -----------------| ---- | --------- |
-| callback | Callback\<[ExposureInfo](arkts-apis-camera-i.md#exposureinfo24)\> | No  | Callback used to return the result. If this parameter is specified, the subscription to the specified event with the specified callback is canceled. (The callback object cannot be an anonymous function.) Otherwise, the subscriptions to the specified event with all the callbacks are canceled.|
-
-**Example**
-
-```ts
-function offExposureInfoChange(photoSession: camera.PhotoSession): void {
-  photoSession.offExposureInfoChange();
 }
 ```

@@ -6,7 +6,7 @@
 <!--Designer: @zhouben25-->
 <!--Tester: @leetestnady-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=d5faa0a49f7aa05b46e226421c5d5fb30796f2fe translatedAt=2026-09-15T12:49:02.061Z pushedAt=2026-09-17T09:32:27.635Z -->
+<!-- md-trans-meta sourceCommit=4a8600e8c82611053378a7a333860c03f8e25de6 translatedAt=2026-12-03T10:49:49.227Z pushedAt=2026-12-03T12:17:05.922Z nl=1 -->
 
 > **NOTE**
 >
@@ -85,6 +85,7 @@ Invalid input parameter.
 1. For parameter **workInfo**, the bundle name does not match the app UID.
 2. The Work Scheduler task to cancel or query does not exist.
 3. For parameter **taskInfo**, the ability name is not a launcher ability or the task ID verification fails.
+4. For parameter **workInfo**, the **isPerformanceSensitive** configuration does not meet the requirement.
 
 **Solution**
 
@@ -92,6 +93,7 @@ Invalid input parameter.
 2. If this error occurs when you cancel or query a deferred task, ensure that the task has been correctly created.
 3. Check whether the ability name in **taskInfo** is a launcher ability.
 4. If you want to complete, query, or cancel a registered update task in the background, check whether the task ID is correct.
+5. Check whether the **isPerformanceSensitive** configuration in **workInfo** is correct. If this field is set to **true**, both **isCharging** and **isDeepIdle** must be **true**; if it is a periodic task, **repeatCycleTime** must also be greater than or equal to 24 hours.
 
 ## 9700005 StartWork Failure
 

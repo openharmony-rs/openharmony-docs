@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / 图片处理服务"]
+description: "介绍如何使用ImageSource将图片解码为Picture多图对象，支持提取主图、辅助图（如HDR增益图GAINMAP）和元数据，适用于HDR图片处理和HEIF专业格式解码场景。"
+keywords: [ImageSource, Picture, 多图对象解码, HDR图片, GAINMAP, 辅助图, HEIF, 主图]
+doctype: guide
+status: active
+---
+
 # 使用ImageSource完成多图对象解码
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->

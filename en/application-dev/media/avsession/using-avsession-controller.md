@@ -1,3 +1,11 @@
+---
+kits: ["AVSession Kit"]
+description: "Describes how applications integrate with AVSession as a controller starting from API version 23, including obtaining session descriptors, creating a controller, listening for media information changes, and sending playback control commands."
+keywords: [AVSession controller, AVSessionController, session descriptors, playback control, metadata retrieval, playback state monitoring, MANAGE_MEDIA_RESOURCES_FOR_PUBLIC]
+doctype: guide
+status: active
+---
+
 # AVSession Controller
 <!--Kit: AVSession Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chenmingxi1_huawei-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=7198a6942ba242879230f88028a514b9325c1bbb translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=3d10137c19a53e577884faede78d97347735e776 translatedAt=2026-12-07T08:21:25.090Z nl=1 -->
 
 Starting from API version 23, apps can use AVSession Kit to obtain playback information of AVSessions and control playback actions such as play and pause, enabling unified playback control over audio and video apps in the system. This document describes the API capabilities and basic development process of the AVSession controller, including obtaining metadata and playback state information from AVSession providers, as well as sending commands and events to AVSession providers to control their playback, pause, and other actions.
 
@@ -276,3 +284,9 @@ The basic steps for an app to connect as an AVSession controller are as follows:
      Log.info(TAG, 'stopControl done');
    }
    ```
+
+## Related Topics
+
+- [Local AVSession Overview](local-avsession-overview.md)
+- [AVSession Provider (ArkTS)](using-avsession-developer.md)
+- [Samples for AVSession Kit Guides](avsession-kit-samples.md)

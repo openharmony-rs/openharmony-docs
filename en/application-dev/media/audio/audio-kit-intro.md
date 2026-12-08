@@ -1,3 +1,10 @@
+---
+kits: ["Audio Kit"]
+description: "Audio Kit provides scenario-based audio playback and recording APIs, supports low-latency playback, audio effect modes, and audio-haptic synchronization, and introduces the audio architecture from applications to the HAL."
+keywords: [Audio Kit, audio services, low-latency playback, audio effect mode, audio-haptic synchronization, spatial audio, audio architecture, audio playback, audio recording]
+doctype: guide
+status: active
+---
 # About This Kit
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +12,7 @@
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=ae0f76f239c21806b95d0f359f48114cf63a6fb3 translatedAt=2026-10-22T03:41:09.490Z pushedAt=2026-10-22T04:00:31.261Z nl=1 -->
+<!-- md-trans-meta sourceCommit=8e9ad66d13d5549e2e8d0bbd2eaa802945ecf1ab translatedAt=2026-12-03T08:47:25.495Z nl=1 -->
 
 Audio Kit provides scenario-specific audio playback and recording APIs to help you quickly build HD audio collection and immersive playback capabilities.
 
@@ -120,6 +127,8 @@ Be familiar with the following about the audio format:
   Due to system restrictions, only some devices support the sampling formats S24LE, S32LE, and F32LE.
 
   Little endian means that the most significant byte is stored at the largest memory address and the least significant byte of data is stored at the smallest. This storage mode effectively combines the memory address with the bit weight of the data. Specifically, the largest memory address has a high weight, and the smallest memory address has a low weight.
+
+<!--RP2--><!--RP2End-->
 
 ## Samples
 

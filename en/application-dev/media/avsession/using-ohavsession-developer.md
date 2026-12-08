@@ -1,3 +1,11 @@
+---
+kits: ["AVSession Kit"]
+description: "Describes how media applications integrate with AVSession as a provider using the OHAVSession C APIs (NDK), including creating a session, building metadata, updating playback state, and registering playback control command callbacks."
+keywords: [AVSession provider, NDK, OH_AVSession, OH_AVMetadataBuilder, playback control command callbacks, session type, playback state configuration, metadata construction]
+doctype: guide
+status: active
+---
+
 # AVSession Provider (C/C++)
 <!--Kit: AVSession Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chenmingxi1_huawei-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=6db95933f92c36be892f64316b822565946ecf49 translatedAt=2026-09-03T09:03:26.242Z pushedAt=2026-09-03T09:04:52.956Z -->
+<!-- md-trans-meta sourceCommit=3d10137c19a53e577884faede78d97347735e776 translatedAt=2026-12-07T08:21:25.090Z nl=1 -->
 
 You can use the C APIs provided by the OHAVSession system to implement a media session provider, enabling media information to be displayed in media session controllers (such as Media Controller) and the provider to respond to playback control commands issued by the controllers.
 
@@ -189,3 +197,9 @@ To access a local session with the NDK, perform the following steps:
 The following samples are available for reference:
 
 - [MediaProvider (C/C++) (API13)](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/BasicFeature/Media/AVSession/MediaProvider)
+
+## Related Topics
+
+- [AVSession Provider (ArkTS)](using-avsession-developer.md)
+- [Accessing AVSession](avsession-access-scene.md)
+- [Samples for AVSession Kit Guides](avsession-kit-samples.md)

@@ -29,6 +29,6 @@ The OH_HiAppEvent_ExternalLog struct describes the external_log fault file infor
 | Name | Description |
 | -- | -- |
 | const char* filePath | Path of the fault file. |
-| long long generationTs | Timestamp when the fault file is generated. |
-| long fileSize | Size of the fault file, in KB. |
+| int64 generationTs | Timestamp when the fault file is generated. |
+| int64 fileSize | Size of the fault file, in KB. |
 | [OH_HiAppEvent_SysEvent](./capi-hiappevent-h.md#oh_hiappevent_sysevent) event | System event type. |

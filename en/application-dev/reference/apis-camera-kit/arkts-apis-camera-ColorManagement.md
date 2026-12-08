@@ -1,12 +1,11 @@
 # Interface (ColorManagement)
-
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=4d4d275a37fcfbda54948672afebf360a3637050 translatedAt=2026-08-20T09:33:41.793Z pushedAt=2026-08-21T02:05:09.911Z -->
+<!-- md-trans-meta sourceCommit=e4c9e80c217af10a171415a8ab7e6913b7cf1df0 translatedAt=2026-12-03T11:01:40.190Z pushedAt=2026-12-04T04:45:08.789Z nl=1 -->
 
 **ColorManagement** inherits from [ColorManagementQuery](arkts-apis-camera-ColorManagementQuery.md).
 
@@ -42,9 +41,7 @@ To obtain HDR images in photo mode, set the color space to **DISPLAY_P3** or **B
 In video recording mode, you can set the color space to **H_LOG** to record LOG videos. This is not supported in front camera and macro modes.
 
 Since API version 23, you can call the [getSupportedFullOutputCapability](arkts-apis-camera-CameraManager.md#getsupportedfulloutputcapability23) API to check whether the preview format P010 is supported in photo mode.
-
  - If the application does not set the color space, the default color space in photo mode is SRGB when the **CameraFormat** is **CAMERA_FORMAT_YUV_420_SP**, and the default color space is **BT2020_HLG** when the **CameraFormat** is **CAMERA_FORMAT_YCRCB_P010** or **CAMERA_FORMAT_YCBCR_P010**.
-
  - If the application sets the color space, in photo mode, the **CameraFormat** and **ColorSpace** must be configured according to the following mapping table. Otherwise, an error code will be returned in [setColorSpace](arkts-apis-camera-ColorManagement.md#setcolorspace12) or [commitConfig](arkts-apis-camera-Session.md#commitconfig11-1).
 
 Photo mode:
@@ -92,12 +89,14 @@ For details about the error codes, see [Camera Error Codes](errorcode-camera.md)
 import { BusinessError } from '@kit.BasicServicesKit';
 import { colorSpaceManager } from '@kit.ArkGraphics2D';
 
-function setColorSpace(session: camera.PhotoSession, colorSpaces: Array<colorSpaceManager.ColorSpace>): void {
-  if (colorSpaces === undefined || colorSpaces.length <= 0) {
+function setColorSpace(session: camera.PhotoSession, colorSpace: colorSpaceManager.ColorSpace): void {
+  let colors = session.getSupportedColorSpaces();
+  if (!colors.includes(colorSpace)) {
+    console.error(`invalid colorSpaces.`);
     return;
   }
   try {
-    session.setColorSpace(colorSpaces[0]);
+    session.setColorSpace(colorSpace);
   } catch (error) {
     let err = error as BusinessError;
     console.error(`The setColorSpace call failed, error code: ${err.code}`);

@@ -1,3 +1,11 @@
+---
+kits: ["Audio Kit"]
+description: "Introduces spatial audio management for system applications: use AudioSpatializationManager to query, set, and monitor spatial rendering, adaptive spatial rendering, and head tracking states, update spatial device states, and set rendering scene types."
+keywords: [spatial audio management, AudioSpatializationManager, head tracking, adaptive spatial audio rendering, spatial audio rendering scene type, spatial device state update, spatial audio source type, enabling spatial audio, how to enable head tracking]
+doctype: guide
+status: active
+---
+
 # Spatial Audio Management (for System Applications Only)
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @owen_creeper-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=8d7a96520c67731ec1a8e498a34daeb8f5c63b88 translatedAt=2026-09-18T02:54:38.088Z pushedAt=2026-09-18T09:09:11.884Z -->
+<!-- md-trans-meta sourceCommit=06480aef798dfc436dfd11c0d7c9298fec86aca4 translatedAt=2026-12-03T08:47:25.495Z nl=2 -->
 
 Spatial audio management includes querying, setting, and listening for spatial audio status and capabilities.
 
@@ -248,9 +256,9 @@ Before enabling head tracking, ensure that both the system and the specified dev
     volumeGroupId : 1,
     displayName : ""
   };
-  let enable: boolean = true;
+  let enabled: boolean = true;
 
-  audioSpatializationManager.setHeadTrackingEnabled(deviceDescriptor, enable).then(() => {
+  audioSpatializationManager.setHeadTrackingEnabled(deviceDescriptor, enabled).then(() => {
     console.info('Succeeded in setting head tracking enabled');
   }).catch((err: BusinessError) => {
     console.error(`Result ERROR: ${err}`);

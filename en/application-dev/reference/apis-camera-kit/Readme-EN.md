@@ -5,6 +5,7 @@
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
+<!-- md-trans-meta sourceCommit=b84c225afc28abeb1f74cf1193c06e4cd93ea0a1 translatedAt=2026-12-03T11:26:56.595Z pushedAt=2026-12-04T09:28:39.856Z nl=1 -->
 
 - ArkTS APIs<!--camera-arkts-->
   - @ohos.multimedia.camera (Camera Management)<!--js-apis-camera-->
@@ -32,9 +33,9 @@
     - [Interface (MacroQuery)](arkts-apis-camera-MacroQuery.md)
     - [Interface (ManualExposure)](arkts-apis-camera-ManualExposure.md)
     - [Interface (ManualExposureQuery)](arkts-apis-camera-ManualExposureQuery.md)
-    - [Interface (ManualFocus)](arkts-apis-camera-ManualFocus.md)
+    - [APIs (ManualFocus)](arkts-apis-camera-ManualFocus.md)
     - [Interface (ManualFocusQuery)](arkts-apis-camera-ManualFocusQuery.md)
-    - [Interface (ManualIso)](arkts-apis-camera-ManualIso.md)
+    - [APIs (ManualIso)](arkts-apis-camera-ManualIso.md)
     - [Interface (ManualIsoQuery)](arkts-apis-camera-ManualIsoQuery.md)
     - [Interface (MetadataOutput)](arkts-apis-camera-MetadataOutput.md)
     - [Interface (OIS)](arkts-apis-camera-OIS.md)
@@ -122,5 +123,6 @@
     - [OH_Camera_ZoomRange](capi-oh-camera-oh-camera-zoomrange.md)
     - [OH_Camera_PhysicalAperture](capi-oh-camera-oh-camera-physicalaperture.md)
     - [OH_Camera_ZoomPointInfo](capi-oh-camera-oh-camera-zoompointinfo.md)
+    - [OH_Camera_C2PASignatureConfig](capi-oh-camera-camera-c2pasignatureconfig.md)
 - Error Codes<!--camera-arkts-errcode-->
   - [Camera Error Codes](errorcode-camera.md)

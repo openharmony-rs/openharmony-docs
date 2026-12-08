@@ -2,10 +2,10 @@
 <!--Kit: Sensor Service Kit-->
 <!--Subsystem: Sensors-->
 <!--Owner: @dilligencer-->
-<!--Designer: @andeszhang-->
+<!--Designer: @butterls-->
 <!--Tester: @zhaofangyuan-->
 <!--Adviser: @hu-zhiqiong-->
-<!-- md-trans-meta sourceCommit=2cc3d788470dfc527ff67f0d956b9e3149129ee5 translatedAt=2026-09-02T07:41:55.833Z pushedAt=2026-09-06T06:30:34.836Z -->
+<!-- md-trans-meta sourceCommit=cc1ac1a8be74b658ceeb5fd670db6be81ba34f15 translatedAt=2026-12-04T10:23:18.412Z pushedAt=2026-12-07T02:04:30.615Z nl=1 -->
 
 - ArkTS API<!--sensor-service-arkts-->
   - [@ohos.sensor (Sensor)](js-apis-sensor.md)

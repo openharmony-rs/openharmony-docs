@@ -1,3 +1,10 @@
+---
+kits: ["Audio Kit"]
+description: "Introduces audio output device management: query output device information and monitor device connection and priority changes through AudioRoutingManager or AudioSession."
+keywords: [audio output device, AudioRoutingManager, AudioSessionManager, getDevices, getPreferOutputDeviceForRendererInfo, setDefaultOutputDevice, speaker, earpiece, Bluetooth headset, speaker playback, device monitoring, device query]
+doctype: guide
+status: active
+---
 # Querying and Listening for Audio Output Devices
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,9 +12,9 @@
 <!--Designer: @zhanganxiang1-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=5b3ab60fe000eb4bad70440a3e7f30019a2671f9 translatedAt=2026-09-18T01:59:39.418Z pushedAt=2026-09-18T06:51:37.722Z -->
+<!-- md-trans-meta sourceCommit=8f0c96a861e00761140bb92cd3573276e0fe09e1 translatedAt=2026-12-03T08:47:25.495Z nl=2 -->
 
-Applications can manage global audio output devices in either of the following ways:
+Applications can query and listen for audio output devices in either of the following ways:
 - Generally, applications can [query and listen for audio output devices using AudioRoutingManager](#querying-and-listening-for-audio-output-devices-using-audioroutingmanager).
 - Starting from API version 20, AudioSessionManager offers certain APIs for managing output devices. Applications can now [query and listen for audio output devices using AudioSession](#querying-and-listening-for-audio-output-devices-using-audiosession). This is useful for simultaneously managing audio focus and output.
 
@@ -33,7 +40,7 @@ let audioRoutingManager = audioManager.getRoutingManager();
 
 ### Supported Audio Output Device Types
 
-The table below lists the supported output devices.
+The table below lists common audio output device types. For type definitions, see [DeviceType](../../reference/apis-audio-kit/arkts-apis-audio-e.md#devicetype). The devices actually available depend on the hardware capabilities and device connection state.
 
 | Name| Value| Description|
 | -------- | -------- | -------- |
@@ -46,9 +53,31 @@ The table below lists the supported output devices.
 | USB_HEADSET | 22 | USB headset with a microphone.|
 | NEARLINK | 31 | NearLink device. |
 
+The preceding table lists common audio output device types. Earpieces (EARPIECE) are available only on devices such as phones and tablets. PCs/2-in-1 devices also support the following audio peripherals as output devices:
+
+| Name| Value| Description|
+| -------- | -------- | -------- |
+| DISPLAY_PORT | 23 | Audio output from DP (DisplayPort) display devices, such as external monitors. |
+| USB_DEVICE | 25 | Audio output from USB audio devices other than headsets, such as USB speakers and USB sound cards. |
+| HDMI | 27 | Audio output from HDMI devices, such as external monitors and TVs. |
+| LINE_DIGITAL | 28 | Audio output from digital audio interfaces, such as optical and coaxial interfaces. |
+
+**Audio Output Device Differences on PCs/2-in-1 Devices:**
+1. **More peripheral types**: PCs/2-in-1 devices often connect to external monitors through DP or HDMI and to peripherals such as speakers through USB. They therefore support the four additional output device types listed above. Phones generally support peripherals such as USB headsets, Bluetooth devices, NearLink devices, and wired headsets.
+2. **No earpiece**: PCs/2-in-1 devices do not have an earpiece (EARPIECE). Call and voice audio is output through speakers or external devices by default.
+3. **More concurrent multi-device scenarios**: PCs/2-in-1 devices often have multiple output devices connected, such as built-in speakers, an external monitor, and USB speakers. Starting from API version 26.0.0, applications can use [AudioDeviceEnhanceManager](../../reference/apis-audio-kit/arkts-apis-audio-AudioDeviceEnhanceManager.md) to specify output devices at the application or audio stream level and control audio destinations in multi-device scenarios. For details, see [Output Device Switching on PCs/2-in-1 Devices](audio-output-device-switcher.md#output-device-switching-on-pcs2-in-1-devices).
+
 ### Obtaining Output Device Information
 
-Use [getDevices](../../reference/apis-audio-kit/arkts-apis-audio-AudioRoutingManager.md#getdevices9) to obtain information about all current output devices.
+Call [getDevices](../../reference/apis-audio-kit/arkts-apis-audio-AudioRoutingManager.md#getdevices9) with `audio.DeviceFlag.OUTPUT_DEVICES_FLAG` to obtain information about the current output devices.
+
+> **NOTE**
+>
+> - The return value is [AudioDeviceDescriptors](../../reference/apis-audio-kit/arkts-apis-audio-t.md#audiodevicedescriptors). Identify devices by descriptor properties such as `id`, `deviceType`, and `name`.
+>
+> - The query returns the device list at the time of the call. The listed devices are not necessarily those currently used for playback by the application. To maintain an up-to-date list, also handle device connections and disconnections through the `deviceChange` event.
+>
+> - To query the highest-priority output device for a specific audio stream usage, use [getPreferOutputDeviceForRendererInfo](#obtaining-information-about-the-output-device-with-the-highest-priority).
 
 <!-- @[getDevices](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioRoutingAndVolumeSample/entry/src/main/ets/pages/AudioOutputDeviceManagement.ets) -->
 
@@ -73,7 +102,11 @@ Set a listener to listen for changes of the device connection state. When a devi
 
 > **NOTE**
 >
-> The listener captures all changes in device connections. It is not recommended that the changes be used as a basis for handling automatic pause in applications. If an application needs to manage services related to automatic pause, it should consider the [reasons behind changes in the audio stream output device](audio-output-device-change.md#device-change-reason).
+> - The example subscribes to output device connection state changes with `audio.DeviceFlag.OUTPUT_DEVICES_FLAG`. In the callback, `DeviceChangeAction.type` indicates the connection state change, and `deviceDescriptors` provides information about the affected devices.
+>
+> - Do not use device connection state changes directly as the basis for actions such as automatic pause. For automatic pause handling, see [Device Change Reason](audio-output-device-change.md#device-change-reason).
+>
+> - When the listener is no longer needed, call [off('deviceChange')](../../reference/apis-audio-kit/arkts-apis-audio-AudioRoutingManager.md#offdevicechange9) to unsubscribe.
 
 <!-- @[onDeviceChange](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioRoutingAndVolumeSample/entry/src/main/ets/pages/AudioOutputDeviceManagement.ets) -->  
 
@@ -102,7 +135,11 @@ Currently, only one output device can be selected, and the device ID is used as 
 
 > **NOTE**
 >
-> The user can connect to a group of audio devices (for example, a pair of Bluetooth headsets), but the system treats them as one device (a group of devices that share the same device ID).
+> - This API is available only to system applications. Query the output device list first and pass the target device descriptor to the API. Do not use the device ID and property values from the example directly.
+>
+> - Only one output device can currently be selected. The `AudioDeviceDescriptors` passed in must contain one target device descriptor.
+>
+> - The user can connect to a group of audio devices (for example, a pair of Bluetooth headsets), but the system treats them as one device. The group shares one device ID.
 
 ``` TypeScript
 import { audio } from '@kit.AudioKit';
@@ -139,7 +176,8 @@ Use [getPreferOutputDeviceForRendererInfo](../../reference/apis-audio-kit/arkts-
 
 > **NOTE**
 >
-> The output device with the highest priority is the device that will output audio.
+> - The system determines the highest-priority output device for a stream type based on the supplied `AudioRendererInfo` and the current device selection strategy. Set `usage` to match the actual service, for example, `STREAM_USAGE_VOICE_COMMUNICATION` for voice calls.
+> - Streams with different usages may use different output devices. Do not use the query result for one usage as the output device for all streams.
 
 <!-- @[getPreferOutputDeviceForRendererInfo](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioRoutingAndVolumeSample/entry/src/main/ets/pages/AudioOutputDeviceManagement.ets) -->  
 
@@ -165,6 +203,14 @@ let audioRendererInfo: audio.AudioRendererInfo = {
 ```
 
 ### Listening for Changes of the Output Device with the Highest Priority
+
+Call [on('preferOutputDeviceChangeForRendererInfo')](../../reference/apis-audio-kit/arkts-apis-audio-AudioRoutingManager.md#onpreferoutputdevicechangeforrendererinfo10) with `AudioRendererInfo` matching the service scenario. When the highest-priority output device for that scenario changes, the callback returns information about the new devices.
+
+> **NOTE**
+>
+> - To obtain device information when the UI is first displayed, call the query API first, and use the listener API to update subsequent changes.
+>
+> - When the listener is no longer needed, call [off('preferOutputDeviceChangeForRendererInfo')](../../reference/apis-audio-kit/arkts-apis-audio-AudioRoutingManager.md#offpreferoutputdevicechangeforrendererinfo10) to unsubscribe.
 
 <!-- @[onPreferOutputDeviceChangeForRendererInfo](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioRoutingAndVolumeSample/entry/src/main/ets/pages/AudioOutputDeviceManagement.ets) -->  
 
@@ -192,7 +238,7 @@ let audioRendererInfo: audio.AudioRendererInfo = {
 ```
 
 ## Querying and Listening for Audio Output Devices Using AudioSession
-When an app uses an SDK player to play audio streams without holding an [AudioRenderer](../../reference/apis-audio-kit/arkts-apis-audio-AudioRenderer.md) object, it cannot flexibly control output device selection or status listening. Starting from API version 20, AudioSession not only adds focus management capabilities but also provides audio output device management features, including setting the default output device and listening for device changes. For more information, see the following documents:
+When an application uses a player SDK to play audio streams, it may not hold an [AudioRenderer](../../reference/apis-audio-kit/arkts-apis-audio-AudioRenderer.md) object and therefore cannot flexibly control playback device selection or status monitoring. Starting from API version 20, AudioSession provides audio output device management in addition to audio focus management, including setting the default output device and listening for device changes. For more information, see the following documents:
 - ArkTS APIs: [AudioSessionManager](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md)
 - C APIs: [native_audio_session_manager.h](../../reference/apis-audio-kit/capi-native-audio-session-manager-h.md)
 
@@ -215,8 +261,11 @@ let audioSessionManager = audioManager.getSessionManager();
 Call [setDefaultOutputDevice](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#setdefaultoutputdevice20) to set the default output device.
 > **NOTE**
 > 
-> - As AudioSession is an application-level setting, calling this API to set the default audio output device will override the audio output device information set by the **setDefaultOutputDevice** API of AudioRenderer.
-> - To cancel the default output device set by calling **setDefaultOutputDevice**, you can set the parameter to **audio.DeviceType.DEFAULT**, which returns the device selection to the system. Otherwise, each time **activateAudioSession** is called, the default output device selected by the application takes effect.
+> - This API supports only `audio.DeviceType.EARPIECE` (earpiece), `audio.DeviceType.SPEAKER` (speaker), and `audio.DeviceType.DEFAULT` (system default device). It sets the default built-in sound output device, not a Bluetooth or wired headset.
+>
+> - AudioSessionManager provides application-level settings. This API applies to all applicable streams in the current application and overrides the default output device set through the AudioRenderer `setDefaultOutputDevice` API.
+>
+> - To cancel the output device set through `setDefaultOutputDevice`, set the parameter to `audio.DeviceType.DEFAULT` to return device selection to the system. An uncanceled configuration is retained and takes effect when AudioSession is activated later and the preceding applicability conditions are met.
 
 <!-- @[setDefaultOutputDevice](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioRoutingAndVolumeSample/entry/src/main/ets/pages/AudioOutputDeviceManagement.ets) -->  
 
@@ -268,7 +317,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 Call [getDefaultOutputDevice](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#getdefaultoutputdevice20) to obtain the default output device.
 > **NOTE**
 >
-> This API is used to query the output device set via [setDefaultOutputDevice](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#setdefaultoutputdevice20).
+> - This API returns the default output device type set through [setDefaultOutputDevice](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#setdefaultoutputdevice20), allowing the application to confirm its configuration.
 
 <!-- @[getDefaultOutputDevice](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioRoutingAndVolumeSample/entry/src/main/ets/pages/AudioOutputDeviceManagement.ets) -->
 
@@ -290,11 +339,15 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 ### Listening for Output Device Changes
 
-Subscribe to [CurrentOutputDeviceChangedEvent](../../reference/apis-audio-kit/arkts-apis-audio-i.md#currentoutputdevicechangedevent20) to listen for changes in the connection state of output devices.
+Call [on('currentOutputDeviceChanged')](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#oncurrentoutputdevicechanged20) to listen for current output device changes. The callback parameter type is [CurrentOutputDeviceChangedEvent](../../reference/apis-audio-kit/arkts-apis-audio-i.md#currentoutputdevicechangedevent20).
 
 > **NOTE**
 >
-> `currentOutputDeviceChangedCallback` contains the reason for the device change and the recommended follow-up action. Your app should handle different change reasons accordingly and continue or stop the current playback based on the system's recommendation.
+> - In the callback parameter, `devices` contains the new output device information, `changeReason` indicates the reason for the device change, and `recommendedAction` indicates the recommended action after the change. For possible values, see [OutputDeviceChangeRecommendedAction](../../reference/apis-audio-kit/arkts-apis-audio-e.md#outputdevicechangerecommendedaction20).
+>
+> - This event reports current output device changes, unlike `deviceChange`, which reports device connection state changes. In addition to peripheral connection or disconnection, callbacks may be triggered by forced device selection by the user, audio session activation, or the presence of a higher-priority audio stream.
+>
+> - When the listener is no longer needed, call [off('currentOutputDeviceChanged')](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#offcurrentoutputdevicechanged20) to unsubscribe.
 
 <!-- @[onCurrentOutputDeviceChanged](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioRoutingAndVolumeSample/entry/src/main/ets/pages/AudioOutputDeviceManagement.ets) -->
 
@@ -346,7 +399,9 @@ Starting from API version 26.0.0, use [getActiveOutputDeviceDescriptors](../../r
 
 > **NOTE**
 >
-> The active devices returned by this API are related to the system's audio device selection policy [AudioStreamDeviceChangeReason](../../reference/apis-audio-kit/arkts-apis-audio-e.md#audiostreamdevicechangereason11).
+> - This AudioRoutingManager API is available only to system applications in the stage model. Before calling it, [create an AudioRoutingManager instance](#creating-an-audioroutingmanager-instance).
+>
+> - Active output devices are selected by the system for the current audio device scenario. This API returns active device descriptors, whereas `getDevices(OUTPUT_DEVICES_FLAG)` returns the output device list. These APIs serve different purposes; do not treat all connected devices as active devices.
 
 ```typescript
 import { audio } from '@kit.AudioKit';  // Import the audio module.
@@ -368,3 +423,9 @@ async function getActiveOutputDeviceDescriptors() {
 }
 ```
 <!--DelEnd-->
+
+## Related Topics
+
+- [Switching Audio Output Devices](audio-output-device-switcher.md)
+- [Querying and Listening for Audio Input Devices](audio-input-device-management.md)
+- [Handling Output Device Changes Gracefully](audio-output-device-change.md)
