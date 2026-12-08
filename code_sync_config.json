@@ -56647,5 +56647,45 @@
 				]
 			}
 		]
+	},
+	{
+		"file_path":"zh-cn/application-dev/task-management/background-loader.md",
+		"sample_files":[
+			{
+				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/BackGroundTasksKit/BackgroundLoader/entry/src/main/ets/entryability/EntryAbility.ets",
+				"functions":[
+					{
+						"end_line":44,
+						"name":"backgroundLoader_register_callee",
+						"start_line":35
+					}
+				]
+			},
+			{
+				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/BackGroundTasksKit/BackgroundLoader/entry/src/main/ets/feature/BackgroundLoaderFeature.ets",
+				"functions":[
+					{
+						"end_line":115,
+						"name":"backgroundLoader_registerTask",
+						"start_line":101
+					},
+					{
+						"end_line":142,
+						"name":"backgroundLoader_unregisterTask",
+						"start_line":128
+					},
+					{
+						"end_line":192,
+						"name":"backgroundLoader_getTaskInfo",
+						"start_line":181
+					},
+					{
+						"end_line":169,
+						"name":"backgroundLoader_finishTask",
+						"start_line":155
+					}
+				]
+			}
+		]
 	}
 ]
