@@ -18,15 +18,15 @@ Defines C APIs for the SSL/TLS certificate chain verification module.
 
 | Name | Description |
 | -- | -- |
-| [uint32_t OH_NetStack_CertVerification(const struct NetStack_CertBlob *cert, const struct NetStack_CertBlob *caCert)](#oh_netstack_certverification) | Provides certificate chain verification APIs for external systems. |
-| [int32_t OH_NetStack_GetPinSetForHostName(const char *hostname, NetStack_CertificatePinning *pin)](#oh_netstack_getpinsetforhostname) | Obtains the certificate lock information. |
-| [int32_t OH_NetStack_GetCertificatesForHostName(const char *hostname, NetStack_Certificates *certs)](#oh_netstack_getcertificatesforhostname) | Obtains the certificate information. |
-| [void OH_Netstack_DestroyCertificatesContent(NetStack_Certificates *certs)](#oh_netstack_destroycertificatescontent) | Releases the certificate content. |
-| [int32_t OH_Netstack_IsCleartextPermitted(bool *isCleartextPermitted)](#oh_netstack_iscleartextpermitted) | Boolean value indicating whether plaintext HTTP is allowed. |
-| [int32_t OH_Netstack_IsCleartextPermittedByHostName(const char *hostname, bool *isCleartextPermitted)](#oh_netstack_iscleartextpermittedbyhostname) | Boolean value indicating whether host name–based plaintext HTTP is allowed. |
-| [int32_t OH_Netstack_IsCleartextCfgByComponent(const char *component, bool *componentCfg)](#oh_netstack_iscleartextcfgbycomponent) | Checks whether plaintext HTTP interception is enabled. |
-| [uint32_t OH_NetStack_CreateAndVerifySortedCertChain(const struct NetStack_CertBlob *cert, size_t certCount, const struct NetStack_CertBlob *caCert, const char *hostname, struct NetStack_CertBlob **outSortedChain, size_t *outSortedCount)](#oh_netstack_createandverifysortedcertchain) | Creates and verifies a sorted certificate chain. |
-| [void OH_NetStack_FreeCertChain(struct NetStack_CertBlob *certChain, size_t certCount)](#oh_netstack_freecertchain) | Frees the certificate chain allocated by OH_NetStack_CreateAndVerifySortedCertChain. |
+| [uint32_t OH_NetStack_CertVerification(const struct NetStack_CertBlob \*cert, const struct NetStack_CertBlob \*caCert)](#oh_netstack_certverification) | Provides certificate chain verification APIs for external systems. |
+| [int32_t OH_NetStack_GetPinSetForHostName(const char \*hostname, NetStack_CertificatePinning \*pin)](#oh_netstack_getpinsetforhostname) | Obtains the certificate lock information. |
+| [int32_t OH_NetStack_GetCertificatesForHostName(const char \*hostname, NetStack_Certificates \*certs)](#oh_netstack_getcertificatesforhostname) | Obtains the certificate information. |
+| [void OH_Netstack_DestroyCertificatesContent(NetStack_Certificates \*certs)](#oh_netstack_destroycertificatescontent) | Releases the certificate content. |
+| [int32_t OH_Netstack_IsCleartextPermitted(bool \*isCleartextPermitted)](#oh_netstack_iscleartextpermitted) | Boolean value indicating whether plaintext HTTP is allowed. |
+| [int32_t OH_Netstack_IsCleartextPermittedByHostName(const char \*hostname, bool \*isCleartextPermitted)](#oh_netstack_iscleartextpermittedbyhostname) | Boolean value indicating whether host name–based plaintext HTTP is allowed. |
+| [int32_t OH_Netstack_IsCleartextCfgByComponent(const char \*component, bool \*componentCfg)](#oh_netstack_iscleartextcfgbycomponent) | Checks whether plaintext HTTP interception is enabled. |
+| [uint32_t OH_NetStack_CreateAndVerifySortedCertChain(const struct NetStack_CertBlob \*cert, size_t certCount, const struct NetStack_CertBlob \*caCert, const char \*hostname, struct NetStack_CertBlob \*\*outSortedChain, size_t \*outSortedCount)](#oh_netstack_createandverifysortedcertchain) | Creates and verifies a sorted certificate chain. |
+| [void OH_NetStack_FreeCertChain(struct NetStack_CertBlob \*certChain, size_t certCount)](#oh_netstack_freecertchain) | Frees the certificate chain allocated by OH_NetStack_CreateAndVerifySortedCertChain. |
 
 ## Function description
 
@@ -50,8 +50,8 @@ Provides certificate chain verification APIs for external systems.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct NetStack_CertBlob](capi-netstack-netstack-certblob.md) *cert | Certificate to be verified. |
-| [const struct NetStack_CertBlob](capi-netstack-netstack-certblob.md) *caCert | Certificate specified by the user. If this parameter is left blank, the preset certificate is used for verification. |
+| [const struct NetStack_CertBlob](capi-netstack-netstack-certblob.md) \*cert | Certificate to be verified. |
+| [const struct NetStack_CertBlob](capi-netstack-netstack-certblob.md) \*caCert | Certificate specified by the user. If this parameter is left blank, the preset certificate is used for verification. |
 
 **Returns**:
 
@@ -79,8 +79,8 @@ Obtains the certificate lock information.
 
 | Parameter | Description |
 | -- | -- |
-| const char *hostname | Host name. |
-| [NetStack_CertificatePinning](capi-netstack-netstack-certificatepinning.md) *pin | Defines the certificate lock information structure. |
+| const char \*hostname | Host name. |
+| [NetStack_CertificatePinning](capi-netstack-netstack-certificatepinning.md) \*pin | Defines the certificate lock information structure. |
 
 **Returns**:
 
@@ -108,8 +108,8 @@ Obtains the certificate information.
 
 | Parameter | Description |
 | -- | -- |
-| const char *hostname | Host name. |
-| [NetStack_Certificates](capi-netstack-netstack-certificates.md) *certs | Defines the certificate information structure. |
+| const char \*hostname | Host name. |
+| [NetStack_Certificates](capi-netstack-netstack-certificates.md) \*certs | Defines the certificate information structure. |
 
 **Returns**:
 
@@ -137,7 +137,7 @@ Releases the certificate content.
 
 | Parameter | Description |
 | -- | -- |
-| [NetStack_Certificates](capi-netstack-netstack-certificates.md) *certs | Represents the certificate information. |
+| [NetStack_Certificates](capi-netstack-netstack-certificates.md) \*certs | Represents the certificate information. |
 
 ### OH_Netstack_IsCleartextPermitted()
 
@@ -161,7 +161,7 @@ Boolean value indicating whether plaintext HTTP is allowed.
 
 | Parameter | Description |
 | -- | -- |
-| bool *isCleartextPermitted | Boolean value indicating whether plaintext HTTP is allowed. The value **true** means that plaintext HTTP is allowed, and the value **false** means the opposite. |
+| bool \*isCleartextPermitted | Boolean value indicating whether plaintext HTTP is allowed. The value **true** means that plaintext HTTP is allowed, and the value **false** means the opposite. |
 
 **Returns**:
 
@@ -191,8 +191,8 @@ Boolean value indicating whether host name–based plaintext HTTP is allowed.
 
 | Parameter | Description |
 | -- | -- |
-| const char *hostname | Host name. |
-| bool *isCleartextPermitted | Boolean value indicating whether host name–based plaintext HTTP is allowed. The value **<br>true** means that host name–based plaintext HTTP is allowed, and the value **false** means the opposite. |
+| const char \*hostname | Host name. |
+| bool \*isCleartextPermitted | Boolean value indicating whether host name–based plaintext HTTP is allowed. The value **<br>true** means that host name–based plaintext HTTP is allowed, and the value **false** means the opposite. |
 
 **Returns**:
 
@@ -220,8 +220,8 @@ Checks whether plaintext HTTP interception is enabled.
 
 | Parameter | Description |
 | -- | -- |
-| const char *component | Component name. The following components are supported: Network Kit and ArkWeb. |
-| bool *componentCfg | Output parameter, which indicates whether plaintext HTTP interception is enabled. The value **<br>true** indicates that plaintext HTTP interception is enabled, and the value **false** indicates the opposite. |
+| const char \*component | Component name. The following components are supported: Network Kit and ArkWeb. |
+| bool \*componentCfg | Output parameter, which indicates whether plaintext HTTP interception is enabled. The value **<br>true** indicates that plaintext HTTP interception is enabled, and the value **false** indicates the opposite. |
 
 **Returns**:
 
@@ -253,12 +253,12 @@ Creates and verifies a sorted certificate chain.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct NetStack_CertBlob](capi-netstack-netstack-certblob.md) *cert | Certificate chain to be verified. Cannot be NULL or empty. |
+| [const struct NetStack_CertBlob](capi-netstack-netstack-certblob.md) \*cert | Certificate chain to be verified. Cannot be NULL or empty. |
 | size_t certCount | Certificate number of param cert. |
-| [const struct NetStack_CertBlob](capi-netstack-netstack-certblob.md) *caCert | CA certificate specified by the user. If NULL, the preset certificate is used. |
-| const char *hostname | The expected server hostname. |
-| [struct NetStack_CertBlob](capi-netstack-netstack-certblob.md) **outSortedChain | Pointer to receive the sorted certificate chain. Can be NULL if the caller does not need the chain data. Valid only if return value is 0. Allocated memory must be freed using OH_NetStack_FreeCertChain. |
-| size_t *outSortedCount | Pointer to receive the count of sorted certificates. |
+| [const struct NetStack_CertBlob](capi-netstack-netstack-certblob.md) \*caCert | CA certificate specified by the user. If NULL, the preset certificate is used. |
+| const char \*hostname | The expected server hostname. |
+| [struct NetStack_CertBlob](capi-netstack-netstack-certblob.md) \*\*outSortedChain | Pointer to receive the sorted certificate chain. Can be NULL if the caller does not need the chain data. Valid only if return value is 0. Allocated memory must be freed using OH_NetStack_FreeCertChain. |
+| size_t \*outSortedCount | Pointer to receive the count of sorted certificates. |
 
 **Returns**:
 
@@ -286,7 +286,7 @@ Frees the certificate chain allocated by OH_NetStack_CreateAndVerifySortedCertCh
 
 | Parameter | Description |
 | -- | -- |
-| [struct NetStack_CertBlob](capi-netstack-netstack-certblob.md) *certChain | The certificate chain pointer received from outSortedChain. If NULL, this function does nothing. |
+| [struct NetStack_CertBlob](capi-netstack-netstack-certblob.md) \*certChain | The certificate chain pointer received from outSortedChain. If NULL, this function does nothing. |
 | size_t certCount | The number of certificates in the chain. |
 
 

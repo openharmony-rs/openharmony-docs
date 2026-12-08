@@ -26,12 +26,12 @@ Provides methods for creating, destroying, reading, and writing the text box avo
 
 | Name | Description |
 | -- | -- |
-| [InputMethod_TextAvoidInfo *OH_TextAvoidInfo_Create(double positionY, double height)](#oh_textavoidinfo_create) | Creates an [InputMethod_TextAvoidInfo](capi-inputmethod-inputmethod-textavoidinfo.md) instance. |
-| [void OH_TextAvoidInfo_Destroy(InputMethod_TextAvoidInfo *info)](#oh_textavoidinfo_destroy) | Destroy a [InputMethod_TextAvoidInfo](capi-inputmethod-inputmethod-textavoidinfo.md) instance to release the memory resources occupied by the instance. <br> <br> Usage scenario: When the TextAvoidInfo instance is no longer used, this function is called to destroy the instance. It must be called after the Create function returns successfully and the instance is no longer referenced by any other object. <br> <br>Lifecycle management: OH_TextAvoidInfo_Create and OH_TextAvoidInfo_Destroy must be used together. Each instance created by Create must have a corresponding Destroy call. Otherwise, memory leakage occurs. After Destroy is called, the original pointer becomes invalid and cannot be used any more. <br> <br>Prerequisites: The info parameter must be a non-null pointer returned by OH_TextAvoidInfo_Create. <br>Only independently created objects are owned by the caller. The TextConfig interface returns a borrowed view and cannot be transferred to this interface. A request to destroy a borrowed view is rejected and the TextConfig to which it belongs is not released. The original pointer cannot be used after it is destroyed. <br> <br> Effect: The memory pointed to by info is released, and the info pointer becomes invalid. Any subsequent access to a destroyed pointer is an undefined behavior. |
-| [InputMethod_ErrorCode OH_TextAvoidInfo_SetPositionY(InputMethod_TextAvoidInfo *info, double positionY)](#oh_textavoidinfo_setpositiony) | Sets the Y coordinate in [InputMethod_TextAvoidInfo](capi-inputmethod-inputmethod-textavoidinfo.md). The Y coordinate indicates the absolute distance between the vertex of the text box and the upper side of the physical screen. <br> <br>Application scenario: When the position of the edit box changes(for example, the window moves or the layout is adjusted), the Y coordinate in the avoidance information needs to be updated so that the input method framework can recalculate the avoidance area based on the latest position. <br> <br> Prerequisites: The info parameter must be a non-null pointer returned by OH_TextAvoidInfo_Create successfully, or a valid borrowed view returned by TextConfig. |
-| [InputMethod_ErrorCode OH_TextAvoidInfo_SetHeight(InputMethod_TextAvoidInfo *info, double height)](#oh_textavoidinfo_setheight) | Sets the height value in [InputMethod_TextAvoidInfo](capi-inputmethod-inputmethod-textavoidinfo.md). The height value represents the vertical pixel size of the edit box on the screen. <br> <br>Application scenario: When the height of the edit box changes(for example, the layout is adjusted or the window is zoomed), the height value in the avoidance information needs to be updated so that the input method framework can recalculate the avoidance area based on the latest height. The calculation of the avoidance area depends on the combination of positionY and height to ensure that the edit box is not blocked when the keyboard is displayed. <br> <br> Prerequisites: The info parameter must be a non-null pointer returned by OH_TextAvoidInfo_Create successfully, or a valid borrowed view returned by TextConfig. |
-| [InputMethod_ErrorCode OH_TextAvoidInfo_GetPositionY(InputMethod_TextAvoidInfo *info, double *positionY)](#oh_textavoidinfo_getpositiony) | Obtain the Y coordinate value from [InputMethod_TextAvoidInfo](capi-inputmethod-inputmethod-textavoidinfo.md). The Y coordinate is the absolute value of the distance between the vertex of the text box and the upper side of the physical screen. <br> <br>Application scenario: When processing the avoidance logic, the input method application needs to obtain the Y coordinate value of the edit box to determine the vertical position of the edit box on the screen and determine whether to adjust the position or layout of the edit box. <br> <br> Prerequisites: The info parameter must be a non-null pointer returned by OH_TextAvoidInfo_Create successfully, or a valid borrowed view returned by TextConfig. The output parameter positionY must be a non-null pointer of the double type, and the memory is allocated by the caller. |
-| [InputMethod_ErrorCode OH_TextAvoidInfo_GetHeight(InputMethod_TextAvoidInfo *info, double *height)](#oh_textavoidinfo_getheight) | Obtains the height value from [InputMethod_TextAvoidInfo](capi-inputmethod-inputmethod-textavoidinfo.md). The height value represents the vertical pixel size of the edit box on the screen. <br> <br>Application scenario: When processing the avoidance logic, the input method application needs to obtain the height of the edit box and determine the complete vertical range(from positionY to positionY+height) of the edit box on the screen based on the Y coordinate value. In this way, you can determine whether the edit box is blocked by the keyboard. <br> <br> Prerequisites: The info parameter must be a non-null pointer returned by OH_TextAvoidInfo_Create successfully, or a valid borrowed view returned by TextConfig. The output parameter height must be a non-null pointer of the double type, and the memory is allocated by the caller. |
+| [InputMethod_TextAvoidInfo \*OH_TextAvoidInfo_Create(double positionY, double height)](#oh_textavoidinfo_create) | Creates an [InputMethod_TextAvoidInfo](capi-inputmethod-inputmethod-textavoidinfo.md) instance. |
+| [void OH_TextAvoidInfo_Destroy(InputMethod_TextAvoidInfo \*info)](#oh_textavoidinfo_destroy) | Destroy a [InputMethod_TextAvoidInfo](capi-inputmethod-inputmethod-textavoidinfo.md) instance to release the memory resources occupied by the instance. <br> <br> Usage scenario: When the TextAvoidInfo instance is no longer used, this function is called to destroy the instance. It must be called after the Create function returns successfully and the instance is no longer referenced by any other object. <br> <br>Lifecycle management: OH_TextAvoidInfo_Create and OH_TextAvoidInfo_Destroy must be used together. Each instance created by Create must have a corresponding Destroy call. Otherwise, memory leakage occurs. After Destroy is called, the original pointer becomes invalid and cannot be used any more. <br> <br>Prerequisites: The info parameter must be a non-null pointer returned by OH_TextAvoidInfo_Create. <br>Only independently created objects are owned by the caller. The TextConfig interface returns a borrowed view and cannot be transferred to this interface. A request to destroy a borrowed view is rejected and the TextConfig to which it belongs is not released. The original pointer cannot be used after it is destroyed. <br> <br> Effect: The memory pointed to by info is released, and the info pointer becomes invalid. Any subsequent access to a destroyed pointer is an undefined behavior. |
+| [InputMethod_ErrorCode OH_TextAvoidInfo_SetPositionY(InputMethod_TextAvoidInfo \*info, double positionY)](#oh_textavoidinfo_setpositiony) | Sets the Y coordinate in [InputMethod_TextAvoidInfo](capi-inputmethod-inputmethod-textavoidinfo.md). The Y coordinate indicates the absolute distance between the vertex of the text box and the upper side of the physical screen. <br> <br>Application scenario: When the position of the edit box changes(for example, the window moves or the layout is adjusted), the Y coordinate in the avoidance information needs to be updated so that the input method framework can recalculate the avoidance area based on the latest position. <br> <br> Prerequisites: The info parameter must be a non-null pointer returned by OH_TextAvoidInfo_Create successfully, or a valid borrowed view returned by TextConfig. |
+| [InputMethod_ErrorCode OH_TextAvoidInfo_SetHeight(InputMethod_TextAvoidInfo \*info, double height)](#oh_textavoidinfo_setheight) | Sets the height value in [InputMethod_TextAvoidInfo](capi-inputmethod-inputmethod-textavoidinfo.md). The height value represents the vertical pixel size of the edit box on the screen. <br> <br>Application scenario: When the height of the edit box changes(for example, the layout is adjusted or the window is zoomed), the height value in the avoidance information needs to be updated so that the input method framework can recalculate the avoidance area based on the latest height. The calculation of the avoidance area depends on the combination of positionY and height to ensure that the edit box is not blocked when the keyboard is displayed. <br> <br> Prerequisites: The info parameter must be a non-null pointer returned by OH_TextAvoidInfo_Create successfully, or a valid borrowed view returned by TextConfig. |
+| [InputMethod_ErrorCode OH_TextAvoidInfo_GetPositionY(InputMethod_TextAvoidInfo \*info, double \*positionY)](#oh_textavoidinfo_getpositiony) | Obtain the Y coordinate value from [InputMethod_TextAvoidInfo](capi-inputmethod-inputmethod-textavoidinfo.md). The Y coordinate is the absolute value of the distance between the vertex of the text box and the upper side of the physical screen. <br> <br>Application scenario: When processing the avoidance logic, the input method application needs to obtain the Y coordinate value of the edit box to determine the vertical position of the edit box on the screen and determine whether to adjust the position or layout of the edit box. <br> <br> Prerequisites: The info parameter must be a non-null pointer returned by OH_TextAvoidInfo_Create successfully, or a valid borrowed view returned by TextConfig. The output parameter positionY must be a non-null pointer of the double type, and the memory is allocated by the caller. |
+| [InputMethod_ErrorCode OH_TextAvoidInfo_GetHeight(InputMethod_TextAvoidInfo \*info, double \*height)](#oh_textavoidinfo_getheight) | Obtains the height value from [InputMethod_TextAvoidInfo](capi-inputmethod-inputmethod-textavoidinfo.md). The height value represents the vertical pixel size of the edit box on the screen. <br> <br>Application scenario: When processing the avoidance logic, the input method application needs to obtain the height of the edit box and determine the complete vertical range(from positionY to positionY+height) of the edit box on the screen based on the Y coordinate value. In this way, you can determine whether the edit box is blocked by the keyboard. <br> <br> Prerequisites: The info parameter must be a non-null pointer returned by OH_TextAvoidInfo_Create successfully, or a valid borrowed view returned by TextConfig. The output parameter height must be a non-null pointer of the double type, and the memory is allocated by the caller. |
 
 ## Function description
 
@@ -62,7 +62,7 @@ Creates an [InputMethod_TextAvoidInfo](capi-inputmethod-inputmethod-textavoidinf
 
 | Type | Description |
 | -- | -- |
-| [InputMethod_TextAvoidInfo *](capi-inputmethod-inputmethod-textavoidinfo.md) | If the operation is successful, a pointer to the created [InputMethod_TextAvoidInfo](capi-inputmethod-inputmethod-textavoidinfo.md) instance is returned. <br>If the operation failed, **NULL** is returned, which may be caused by insufficient application address space. |
+| [InputMethod_TextAvoidInfo \*](capi-inputmethod-inputmethod-textavoidinfo.md) | If the operation is successful, a pointer to the created [InputMethod_TextAvoidInfo](capi-inputmethod-inputmethod-textavoidinfo.md) instance is returned. <br>If the operation failed, **NULL** is returned, which may be caused by insufficient application address space. |
 
 ### OH_TextAvoidInfo_Destroy()
 
@@ -84,7 +84,7 @@ Destroy a [InputMethod_TextAvoidInfo](capi-inputmethod-inputmethod-textavoidinfo
 
 | Parameter | Description |
 | -- | -- |
-| [InputMethod_TextAvoidInfo](capi-inputmethod-inputmethod-textavoidinfo.md) *info | Pointer to the [InputMethod_TextAvoidInfo](capi-inputmethod-inputmethod-textavoidinfo.md) instance to be destroyed. |
+| [InputMethod_TextAvoidInfo](capi-inputmethod-inputmethod-textavoidinfo.md) \*info | Pointer to the [InputMethod_TextAvoidInfo](capi-inputmethod-inputmethod-textavoidinfo.md) instance to be destroyed. |
 
 ### OH_TextAvoidInfo_SetPositionY()
 
@@ -106,7 +106,7 @@ Sets the Y coordinate in [InputMethod_TextAvoidInfo](capi-inputmethod-inputmetho
 
 | Parameter | Description |
 | -- | -- |
-| [InputMethod_TextAvoidInfo](capi-inputmethod-inputmethod-textavoidinfo.md) *info | Pointer to the [InputMethod_TextAvoidInfo](capi-inputmethod-inputmethod-textavoidinfo.md) instance whose value is to be set. |
+| [InputMethod_TextAvoidInfo](capi-inputmethod-inputmethod-textavoidinfo.md) \*info | Pointer to the [InputMethod_TextAvoidInfo](capi-inputmethod-inputmethod-textavoidinfo.md) instance whose value is to be set. |
 | double positionY | Y coordinate, that is, the absolute value of the distance between the text box's top vertex and the top edge of the physical screen, in px. |
 
 **Returns**:
@@ -135,7 +135,7 @@ Sets the height value in [InputMethod_TextAvoidInfo](capi-inputmethod-inputmetho
 
 | Parameter | Description |
 | -- | -- |
-| [InputMethod_TextAvoidInfo](capi-inputmethod-inputmethod-textavoidinfo.md) *info | Pointer to the [InputMethod_TextAvoidInfo](capi-inputmethod-inputmethod-textavoidinfo.md) instance whose value is to be set. |
+| [InputMethod_TextAvoidInfo](capi-inputmethod-inputmethod-textavoidinfo.md) \*info | Pointer to the [InputMethod_TextAvoidInfo](capi-inputmethod-inputmethod-textavoidinfo.md) instance whose value is to be set. |
 | double height | Height, in px. |
 
 **Returns**:
@@ -164,8 +164,8 @@ Obtain the Y coordinate value from [InputMethod_TextAvoidInfo](capi-inputmethod-
 
 | Parameter | Description |
 | -- | -- |
-| [InputMethod_TextAvoidInfo](capi-inputmethod-inputmethod-textavoidinfo.md) *info | Pointer to the [InputMethod_TextAvoidInfo](capi-inputmethod-inputmethod-textavoidinfo.md) instance whose value is to be obtained. |
-| double *positionY | Y coordinate, that is, the absolute value of the distance between the text box's top vertex and the top edge of the physical screen, in px. |
+| [InputMethod_TextAvoidInfo](capi-inputmethod-inputmethod-textavoidinfo.md) \*info | Pointer to the [InputMethod_TextAvoidInfo](capi-inputmethod-inputmethod-textavoidinfo.md) instance whose value is to be obtained. |
+| double \*positionY | Y coordinate, that is, the absolute value of the distance between the text box's top vertex and the top edge of the physical screen, in px. |
 
 **Returns**:
 
@@ -193,8 +193,8 @@ Obtains the height value from [InputMethod_TextAvoidInfo](capi-inputmethod-input
 
 | Parameter | Description |
 | -- | -- |
-| [InputMethod_TextAvoidInfo](capi-inputmethod-inputmethod-textavoidinfo.md) *info | Pointer to the [InputMethod_TextAvoidInfo](capi-inputmethod-inputmethod-textavoidinfo.md) instance whose value is to be obtained. |
-| double *height | Height of the text box, in px. |
+| [InputMethod_TextAvoidInfo](capi-inputmethod-inputmethod-textavoidinfo.md) \*info | Pointer to the [InputMethod_TextAvoidInfo](capi-inputmethod-inputmethod-textavoidinfo.md) instance whose value is to be obtained. |
+| double \*height | Height of the text box, in px. |
 
 **Returns**:
 

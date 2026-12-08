@@ -56,10 +56,10 @@
 
 | 名称 | typedef关键字 | 描述 |
 | -- | -- | -- |
-| [typedef void (\*OH_AudioRenderer_OutputDeviceChangeCallback)(OH_AudioRenderer* renderer, void* userData, OH_AudioStream_DeviceChangeReason reason)](#oh_audiorenderer_outputdevicechangecallback) | OH_AudioRenderer_OutputDeviceChangeCallback | 音频播放流输出设备变化回调函数的原型定义。 |
-| [typedef void (\*OH_AudioRenderer_OnMarkReachedCallback)(OH_AudioRenderer* renderer, uint32_t samplePos, void* userData)](#oh_audiorenderer_onmarkreachedcallback) | OH_AudioRenderer_OnMarkReachedCallback | 音频播放到达标记位置事件回调函数的原型定义。 |
-| [typedef int32_t (\*OH_AudioRenderer_WriteDataWithMetadataCallback)(OH_AudioRenderer* renderer, void* userData, void* audioData, int32_t audioDataSize, void* metadata, int32_t metadataSize)](#oh_audiorenderer_writedatawithmetadatacallback) | OH_AudioRenderer_WriteDataWithMetadataCallback | 音频播放流写入音频数据和元数据回调函数的原型定义。 <br>回调函数仅用来写入音频数据，请勿在回调函数中调用AudioRenderer相关接口。 <br>回调函数结束后，音频服务会把audioData指针数据放入队列里等待播放， 因此请勿在回调外再次更改audioData指向的数据，且务必保证往audioData填满audioDataSize长度的待播放数据， 否则会导致音频服务播放杂音。 |
-| [typedef OH_AudioData_Callback_Result (\*OH_AudioRenderer_OnWriteDataCallback)(OH_AudioRenderer* renderer, void* userData, void* audioData, int32_t audioDataSize)](#oh_audiorenderer_onwritedatacallback) | OH_AudioRenderer_OnWriteDataCallback | 音频播放流写入音频数据回调函数的原型定义。 <br>回调函数仅用来写入音频数据，请勿在回调函数中调用AudioRenderer相关接口。 <br>该函数的返回结果表示填充到缓冲区的数据是否有效。如果结果是无效，用户填写的数据将不被播放。 <br>回调函数结束后，音频服务会把audioData指针数据放入队列里等待播放， 因此请勿在回调外再次更改audioData指向的数据，且务必保证往audioData填满audioDataSize长度的待播放数据， 否则会导致音频服务播放杂音。 <br>参数audioDataSize可以通过[OH_AudioStreamBuilder_SetFrameSizeInCallback](capi-native-audiostreambuilder-h.md#oh_audiostreambuilder_setframesizeincallback)设置。 <br>为避免音频播放启动和停止时数据不连续可能出现的杂音，系统通常会在启动和停止时对音频数据做20ms以内的淡入淡出处理。 |
+| [typedef void (\*OH_AudioRenderer_OutputDeviceChangeCallback)(OH_AudioRenderer\* renderer, void\* userData, OH_AudioStream_DeviceChangeReason reason)](#oh_audiorenderer_outputdevicechangecallback) | OH_AudioRenderer_OutputDeviceChangeCallback | 音频播放流输出设备变化回调函数的原型定义。 |
+| [typedef void (\*OH_AudioRenderer_OnMarkReachedCallback)(OH_AudioRenderer\* renderer, uint32_t samplePos, void\* userData)](#oh_audiorenderer_onmarkreachedcallback) | OH_AudioRenderer_OnMarkReachedCallback | 音频播放到达标记位置事件回调函数的原型定义。 |
+| [typedef int32_t (\*OH_AudioRenderer_WriteDataWithMetadataCallback)(OH_AudioRenderer\* renderer, void\* userData, void\* audioData, int32_t audioDataSize, void\* metadata, int32_t metadataSize)](#oh_audiorenderer_writedatawithmetadatacallback) | OH_AudioRenderer_WriteDataWithMetadataCallback | 音频播放流写入音频数据和元数据回调函数的原型定义。 <br>回调函数仅用来写入音频数据，请勿在回调函数中调用AudioRenderer相关接口。 <br>回调函数结束后，音频服务会把audioData指针数据放入队列里等待播放， 因此请勿在回调外再次更改audioData指向的数据，且务必保证往audioData填满audioDataSize长度的待播放数据， 否则会导致音频服务播放杂音。 |
+| [typedef OH_AudioData_Callback_Result (\*OH_AudioRenderer_OnWriteDataCallback)(OH_AudioRenderer\* renderer, void\* userData, void\* audioData, int32_t audioDataSize)](#oh_audiorenderer_onwritedatacallback) | OH_AudioRenderer_OnWriteDataCallback | 音频播放流写入音频数据回调函数的原型定义。 <br>回调函数仅用来写入音频数据，请勿在回调函数中调用AudioRenderer相关接口。 <br>该函数的返回结果表示填充到缓冲区的数据是否有效。如果结果是无效，用户填写的数据将不被播放。 <br>回调函数结束后，音频服务会把audioData指针数据放入队列里等待播放， 因此请勿在回调外再次更改audioData指向的数据，且务必保证往audioData填满audioDataSize长度的待播放数据， 否则会导致音频服务播放杂音。 <br>参数audioDataSize可以通过[OH_AudioStreamBuilder_SetFrameSizeInCallback](capi-native-audiostreambuilder-h.md#oh_audiostreambuilder_setframesizeincallback)设置。 <br>为避免音频播放启动和停止时数据不连续可能出现的杂音，系统通常会在启动和停止时对音频数据做20ms以内的淡入淡出处理。 |
 
 ## 枚举类型说明
 
@@ -603,8 +603,8 @@ typedef void (*OH_AudioRenderer_OutputDeviceChangeCallback)(OH_AudioRenderer* re
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)* renderer | 指向触发回调的音频播放流实例。 |
-| void* userData | 指向开发者在注册回调函数时传入的userData数据。 |
+| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)\* renderer | 指向触发回调的音频播放流实例。 |
+| void\* userData | 指向开发者在注册回调函数时传入的userData数据。 |
 | [OH_AudioStream_DeviceChangeReason](capi-native-audiostream-base-h.md#oh_audiostream_devicechangereason) reason | 播放流设备变化原因。 |
 
 ### OH_AudioRenderer_OnMarkReachedCallback()
@@ -627,9 +627,9 @@ typedef void (*OH_AudioRenderer_OnMarkReachedCallback)(OH_AudioRenderer* rendere
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)* renderer | 指向触发回调的音频播放流实例。 |
+| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)\* renderer | 指向触发回调的音频播放流实例。 |
 | uint32_t samplePos | 设置的播放到达标记位置，单位为采样点数。 |
-| void* userData | 指向开发者在注册回调函数时传入的userData数据。 |
+| void\* userData | 指向开发者在注册回调函数时传入的userData数据。 |
 
 ### OH_AudioRenderer_WriteDataWithMetadataCallback()
 
@@ -651,11 +651,11 @@ typedef int32_t (*OH_AudioRenderer_WriteDataWithMetadataCallback)(OH_AudioRender
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)* renderer | 指向触发回调的音频播放流实例。 |
-| void* userData | 指向开发者在注册回调函数时传入的userData数据。 |
-| void* audioData | 指向让应用写入的音频数据。 |
+| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)\* renderer | 指向触发回调的音频播放流实例。 |
+| void\* userData | 指向开发者在注册回调函数时传入的userData数据。 |
+| void\* audioData | 指向让应用写入的音频数据。 |
 | int32_t audioDataSize | 应用需写入音频数据的数据长度，单位为字节(Byte)。 |
-| void* metadata | 指向让应用写入的元数据，元数据内容与音频流编码格式类型相关。 |
+| void\* metadata | 指向让应用写入的元数据，元数据内容与音频流编码格式类型相关。 |
 | int32_t metadataSize | 应用需写入元数据的数据长度，单位为字节(Byte)。 |
 
 **返回值：**
@@ -684,9 +684,9 @@ typedef OH_AudioData_Callback_Result (*OH_AudioRenderer_OnWriteDataCallback)(OH_
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)* renderer | 指向触发回调的音频播放流实例。 |
-| void* userData | 指向开发者在注册回调函数时传入的userData数据。 |
-| void* audioData | 指向让应用写入的音频数据。 |
+| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)\* renderer | 指向触发回调的音频播放流实例。 |
+| void\* userData | 指向开发者在注册回调函数时传入的userData数据。 |
+| void\* audioData | 指向让应用写入的音频数据。 |
 | int32_t audioDataSize | 应用需写入音频数据的数据长度，单位为字节(Byte)。 |
 
 **返回值：**

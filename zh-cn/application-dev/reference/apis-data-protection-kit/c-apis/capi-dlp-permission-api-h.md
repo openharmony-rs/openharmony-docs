@@ -25,11 +25,11 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| [DLP_ErrCode OH_DLP_GetDlpPermissionInfo(DLP_FileAccess *dlpFileAccess, uint32_t *flags)](#oh_dlp_getdlppermissioninfo) | 获取当前DLP沙箱的权限信息。 |
-| [DLP_ErrCode OH_DLP_GetOriginalFileName(const char *fileName, char **originalFileName)](#oh_dlp_getoriginalfilename) | 获取指定DLP文件名的原始文件名。 |
-| [DLP_ErrCode OH_DLP_IsInSandbox(bool *isInSandbox)](#oh_dlp_isinsandbox) | 查询当前应用是否运行在DLP沙箱环境。 |
-| [DLP_ErrCode OH_DLP_SetSandboxAppConfig(const char *configInfo)](#oh_dlp_setsandboxappconfig) | 设置沙箱应用配置信息。 |
-| [DLP_ErrCode OH_DLP_GetSandboxAppConfig(char **configInfo)](#oh_dlp_getsandboxappconfig) | 获取沙箱应用配置信息。 |
+| [DLP_ErrCode OH_DLP_GetDlpPermissionInfo(DLP_FileAccess \*dlpFileAccess, uint32_t \*flags)](#oh_dlp_getdlppermissioninfo) | 获取当前DLP沙箱的权限信息。 |
+| [DLP_ErrCode OH_DLP_GetOriginalFileName(const char \*fileName, char \*\*originalFileName)](#oh_dlp_getoriginalfilename) | 获取指定DLP文件名的原始文件名。 |
+| [DLP_ErrCode OH_DLP_IsInSandbox(bool \*isInSandbox)](#oh_dlp_isinsandbox) | 查询当前应用是否运行在DLP沙箱环境。 |
+| [DLP_ErrCode OH_DLP_SetSandboxAppConfig(const char \*configInfo)](#oh_dlp_setsandboxappconfig) | 设置沙箱应用配置信息。 |
+| [DLP_ErrCode OH_DLP_GetSandboxAppConfig(char \*\*configInfo)](#oh_dlp_getsandboxappconfig) | 获取沙箱应用配置信息。 |
 | [DLP_ErrCode OH_DLP_CleanSandboxAppConfig()](#oh_dlp_cleansandboxappconfig) | 清理沙箱应用配置信息。 |
 
 ## 枚举类型说明
@@ -107,8 +107,8 @@ DLP_ErrCode OH_DLP_GetDlpPermissionInfo(DLP_FileAccess *dlpFileAccess, uint32_t 
 
 | 参数项 | 描述 |
 | -- | -- |
-| [DLP_FileAccess](capi-dlp-permission-api-h.md#dlp_fileaccess) *dlpFileAccess | [out] 表示DLP文件针对用户的授权类型，例如：只读。 |
-| uint32_t *flags | [out] 表示DLP文件的详细操作权限，具体含义为： <br>0x00000000-表示无文件权限。 <br>0x00000001-表示文件的查看权限。 <br>0x00000002-表示文件的保存权限。 <br>0x00000004-表示文件的另存为权限。 <br>0x00000008-表示文件的编辑权限。 <br>0x00000010-表示文件的截屏权限。 <br>0x00000020-表示文件的共享屏幕权限。 <br>0x00000040-表示文件的录屏权限。 <br>0x00000080-表示文件的复制权限。 <br>0x00000100-表示文件的打印权限。 <br>0x00000200-表示文件的导出权限。 <br>0x00000400-表示文件的修改文件权限。 |
+| [DLP_FileAccess](capi-dlp-permission-api-h.md#dlp_fileaccess) \*dlpFileAccess | [out] 表示DLP文件针对用户的授权类型，例如：只读。 |
+| uint32_t \*flags | [out] 表示DLP文件的详细操作权限，具体含义为： <br>0x00000000-表示无文件权限。 <br>0x00000001-表示文件的查看权限。 <br>0x00000002-表示文件的保存权限。 <br>0x00000004-表示文件的另存为权限。 <br>0x00000008-表示文件的编辑权限。 <br>0x00000010-表示文件的截屏权限。 <br>0x00000020-表示文件的共享屏幕权限。 <br>0x00000040-表示文件的录屏权限。 <br>0x00000080-表示文件的复制权限。 <br>0x00000100-表示文件的打印权限。 <br>0x00000200-表示文件的导出权限。 <br>0x00000400-表示文件的修改文件权限。 |
 
 **返回值：**
 
@@ -136,8 +136,8 @@ DLP_ErrCode OH_DLP_GetOriginalFileName(const char *fileName, char **originalFile
 
 | 参数项 | 描述 |
 | -- | -- |
-| const char *fileName | [in] 指定要查询的文件名。长度不超过256字节。 |
-| char **originalFileName | [out] DLP文件的原始文件名。 |
+| const char \*fileName | [in] 指定要查询的文件名。长度不超过256字节。 |
+| char \*\*originalFileName | [out] DLP文件的原始文件名。 |
 
 **返回值：**
 
@@ -165,7 +165,7 @@ DLP_ErrCode OH_DLP_IsInSandbox(bool *isInSandbox)
 
 | 参数项 | 描述 |
 | -- | -- |
-| bool *isInSandbox | [out] true表示当前应用运行在DLP沙箱环境，false表示当前应用不是运行在DLP沙箱环境。 |
+| bool \*isInSandbox | [out] true表示当前应用运行在DLP沙箱环境，false表示当前应用不是运行在DLP沙箱环境。 |
 
 **返回值：**
 
@@ -193,7 +193,7 @@ DLP_ErrCode OH_DLP_SetSandboxAppConfig(const char *configInfo)
 
 | 参数项 | 描述 |
 | -- | -- |
-| const char *configInfo | [in] 沙箱应用配置信息。 |
+| const char \*configInfo | [in] 沙箱应用配置信息。 |
 
 **返回值：**
 
@@ -221,7 +221,7 @@ DLP_ErrCode OH_DLP_GetSandboxAppConfig(char **configInfo)
 
 | 参数项 | 描述 |
 | -- | -- |
-| char **configInfo | [out] 沙箱应用配置信息。 |
+| char \*\*configInfo | [out] 沙箱应用配置信息。 |
 
 **返回值：**
 

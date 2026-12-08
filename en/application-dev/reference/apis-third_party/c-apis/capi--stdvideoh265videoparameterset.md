@@ -19,8 +19,8 @@
 | uint32_t vps_time_scale | <!--Device-uint32_t vps_time_scale--><!--Device-uint32_t vps_time_scale-End--> |
 | uint32_t vps_num_ticks_poc_diff_one_minus1 | <!--Device-uint32_t vps_num_ticks_poc_diff_one_minus1--><!--Device-uint32_t vps_num_ticks_poc_diff_one_minus1-End--> |
 | uint32_t reserved3 | <!--Device-uint32_t reserved3--><!--Device-uint32_t reserved3-End--> |
-| [const StdVideoH265DecPicBufMgr*](capi--stdvideoh265decpicbufmgr.md) pDecPicBufMgr | <!--Device-const StdVideoH265DecPicBufMgr* pDecPicBufMgr--><!--Device-const StdVideoH265DecPicBufMgr* pDecPicBufMgr-End--> |
-| [const StdVideoH265HrdParameters*](capi--stdvideoh265hrdparameters.md) pHrdParameters | <!--Device-const StdVideoH265HrdParameters* pHrdParameters--><!--Device-const StdVideoH265HrdParameters* pHrdParameters-End--> |
-| [const StdVideoH265ProfileTierLevel*](capi--stdvideoh265profiletierlevel.md) pProfileTierLevel | <!--Device-const StdVideoH265ProfileTierLevel* pProfileTierLevel--><!--Device-const StdVideoH265ProfileTierLevel* pProfileTierLevel-End--> |
+| [const StdVideoH265DecPicBufMgr\*](capi--stdvideoh265decpicbufmgr.md) pDecPicBufMgr | <!--Device-const StdVideoH265DecPicBufMgr* pDecPicBufMgr--><!--Device-const StdVideoH265DecPicBufMgr* pDecPicBufMgr-End--> |
+| [const StdVideoH265HrdParameters\*](capi--stdvideoh265hrdparameters.md) pHrdParameters | <!--Device-const StdVideoH265HrdParameters* pHrdParameters--><!--Device-const StdVideoH265HrdParameters* pHrdParameters-End--> |
+| [const StdVideoH265ProfileTierLevel\*](capi--stdvideoh265profiletierlevel.md) pProfileTierLevel | <!--Device-const StdVideoH265ProfileTierLevel* pProfileTierLevel--><!--Device-const StdVideoH265ProfileTierLevel* pProfileTierLevel-End--> |
 
 

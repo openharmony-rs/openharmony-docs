@@ -20,6 +20,6 @@
 | int8_t pic_init_qs_minus26 | <!--Device-int8_t pic_init_qs_minus26--><!--Device-int8_t pic_init_qs_minus26-End--> |
 | int8_t chroma_qp_index_offset | <!--Device-int8_t chroma_qp_index_offset--><!--Device-int8_t chroma_qp_index_offset-End--> |
 | int8_t second_chroma_qp_index_offset | <!--Device-int8_t second_chroma_qp_index_offset--><!--Device-int8_t second_chroma_qp_index_offset-End--> |
-| [const StdVideoH264ScalingLists*](capi--stdvideoh264scalinglists.md) pScalingLists | <!--Device-const StdVideoH264ScalingLists* pScalingLists--><!--Device-const StdVideoH264ScalingLists* pScalingLists-End--> |
+| [const StdVideoH264ScalingLists\*](capi--stdvideoh264scalinglists.md) pScalingLists | <!--Device-const StdVideoH264ScalingLists* pScalingLists--><!--Device-const StdVideoH264ScalingLists* pScalingLists-End--> |
 
 

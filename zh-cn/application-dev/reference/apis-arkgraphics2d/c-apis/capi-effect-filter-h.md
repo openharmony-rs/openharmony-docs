@@ -20,15 +20,15 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| [EffectErrorCode OH_Filter_CreateEffect(OH_PixelmapNative* pixelmap, OH_Filter** filter)](#oh_filter_createeffect) | 创建一个OH_Filter对象，对图像应用各种滤镜效果（如模糊、提亮或灰度等）， 适用于图像编辑、相册应用和视频处理等场景。 |
-| [EffectErrorCode OH_Filter_Release(OH_Filter* filter)](#oh_filter_release) | 释放OH_Filter对象。 |
-| [EffectErrorCode OH_Filter_Blur(OH_Filter* filter, float radius)](#oh_filter_blur) | 创建一个毛玻璃滤镜效果，并添加到滤镜效果链中。 |
-| [EffectErrorCode OH_Filter_BlurWithTileMode(OH_Filter* filter, float radius, EffectTileMode tileMode)](#oh_filter_blurwithtilemode) | 创建一个毛玻璃滤镜效果，并添加到滤镜效果链中，支持选择着色器效果平铺模式。 |
-| [EffectErrorCode OH_Filter_Brighten(OH_Filter* filter, float brightness)](#oh_filter_brighten) | 创建一个提亮效果，并添加到滤镜效果链中。 |
-| [EffectErrorCode OH_Filter_GrayScale(OH_Filter* filter)](#oh_filter_grayscale) | 创建一个灰度效果，并添加到滤镜效果链中。 |
-| [EffectErrorCode OH_Filter_Invert(OH_Filter* filter)](#oh_filter_invert) | 创建一个反色效果，并添加到滤镜效果链中。 |
-| [EffectErrorCode OH_Filter_SetColorMatrix(OH_Filter* filter, OH_Filter_ColorMatrix* matrix)](#oh_filter_setcolormatrix) | 通过矩阵创建一个自定义的效果，并添加到滤镜效果链中， 适用于需要实现特定的颜色变换效果（如色彩校正、色调调整或色温调节等）的场景。 |
-| [EffectErrorCode OH_Filter_GetEffectPixelMap(OH_Filter* filter, OH_PixelmapNative** pixelmap)](#oh_filter_geteffectpixelmap) | 获取滤镜生成的位图。 |
+| [EffectErrorCode OH_Filter_CreateEffect(OH_PixelmapNative\* pixelmap, OH_Filter\*\* filter)](#oh_filter_createeffect) | 创建一个OH_Filter对象，对图像应用各种滤镜效果（如模糊、提亮或灰度等）， 适用于图像编辑、相册应用和视频处理等场景。 |
+| [EffectErrorCode OH_Filter_Release(OH_Filter\* filter)](#oh_filter_release) | 释放OH_Filter对象。 |
+| [EffectErrorCode OH_Filter_Blur(OH_Filter\* filter, float radius)](#oh_filter_blur) | 创建一个毛玻璃滤镜效果，并添加到滤镜效果链中。 |
+| [EffectErrorCode OH_Filter_BlurWithTileMode(OH_Filter\* filter, float radius, EffectTileMode tileMode)](#oh_filter_blurwithtilemode) | 创建一个毛玻璃滤镜效果，并添加到滤镜效果链中，支持选择着色器效果平铺模式。 |
+| [EffectErrorCode OH_Filter_Brighten(OH_Filter\* filter, float brightness)](#oh_filter_brighten) | 创建一个提亮效果，并添加到滤镜效果链中。 |
+| [EffectErrorCode OH_Filter_GrayScale(OH_Filter\* filter)](#oh_filter_grayscale) | 创建一个灰度效果，并添加到滤镜效果链中。 |
+| [EffectErrorCode OH_Filter_Invert(OH_Filter\* filter)](#oh_filter_invert) | 创建一个反色效果，并添加到滤镜效果链中。 |
+| [EffectErrorCode OH_Filter_SetColorMatrix(OH_Filter\* filter, OH_Filter_ColorMatrix\* matrix)](#oh_filter_setcolormatrix) | 通过矩阵创建一个自定义的效果，并添加到滤镜效果链中， 适用于需要实现特定的颜色变换效果（如色彩校正、色调调整或色温调节等）的场景。 |
+| [EffectErrorCode OH_Filter_GetEffectPixelMap(OH_Filter\* filter, OH_PixelmapNative\*\* pixelmap)](#oh_filter_geteffectpixelmap) | 获取滤镜生成的位图。 |
 
 ## 函数说明
 
@@ -54,8 +54,8 @@ EffectErrorCode OH_Filter_CreateEffect(OH_PixelmapNative* pixelmap, OH_Filter** 
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_PixelmapNative](capi-effectkit-oh-pixelmapnative.md)* pixelmap | [入参] 作为滤镜效果处理源图像的位图对象。不能为NULL。 |
-| [OH_Filter](capi-effectkit-oh-filter.md)** filter | [出参] 用来接收滤镜的二级指针。不能为NULL。 |
+| [OH_PixelmapNative](capi-effectkit-oh-pixelmapnative.md)\* pixelmap | [入参] 作为滤镜效果处理源图像的位图对象。不能为NULL。 |
+| [OH_Filter](capi-effectkit-oh-filter.md)\*\* filter | [出参] 用来接收滤镜的二级指针。不能为NULL。 |
 
 **返回值：**
 
@@ -83,7 +83,7 @@ EffectErrorCode OH_Filter_Release(OH_Filter* filter)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_Filter](capi-effectkit-oh-filter.md)* filter | [入参] 被释放的对象指针。不能为NULL。 |
+| [OH_Filter](capi-effectkit-oh-filter.md)\* filter | [入参] 被释放的对象指针。不能为NULL。 |
 
 **返回值：**
 
@@ -111,7 +111,7 @@ EffectErrorCode OH_Filter_Blur(OH_Filter* filter, float radius)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_Filter](capi-effectkit-oh-filter.md)* filter | [入参] 滤镜指针，需要通过OH_Filter_CreateEffect创建并添加滤镜效果。不能为NULL。 |
+| [OH_Filter](capi-effectkit-oh-filter.md)\* filter | [入参] 滤镜指针，需要通过OH_Filter_CreateEffect创建并添加滤镜效果。不能为NULL。 |
 | float radius | [入参] 毛玻璃效果的模糊半径，取值范围为[0, +∞)，单位为像素。 值为0时不产生模糊效果；值越大，模糊效果越强；值越小，模糊效果越弱。 |
 
 **返回值：**
@@ -140,7 +140,7 @@ EffectErrorCode OH_Filter_BlurWithTileMode(OH_Filter* filter, float radius, Effe
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_Filter](capi-effectkit-oh-filter.md)* filter | [入参] 滤镜指针，需要通过OH_Filter_CreateEffect创建并添加滤镜效果。不能为NULL。 |
+| [OH_Filter](capi-effectkit-oh-filter.md)\* filter | [入参] 滤镜指针，需要通过OH_Filter_CreateEffect创建并添加滤镜效果。不能为NULL。 |
 | float radius | [入参] 毛玻璃效果的模糊半径，取值范围为[0, +∞)，单位为像素。 参数值为0时不产生模糊效果。值越大模糊效果越强。 |
 | [EffectTileMode](capi-effect-types-h.md#effecttilemode) tileMode | [入参] 着色器效果平铺模式，不同模式决定图像边缘区域的不同处理方式， 支持可选的具体模式可见[EffectTileMode](capi-effect-types-h.md#effecttilemode)枚举。 |
 
@@ -170,7 +170,7 @@ EffectErrorCode OH_Filter_Brighten(OH_Filter* filter, float brightness)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_Filter](capi-effectkit-oh-filter.md)* filter | [入参] 滤镜指针，需要通过OH_Filter_CreateEffect创建并添加滤镜效果。不能为NULL。 |
+| [OH_Filter](capi-effectkit-oh-filter.md)\* filter | [入参] 滤镜指针，需要通过OH_Filter_CreateEffect创建并添加滤镜效果。不能为NULL。 |
 | float brightness | [入参] 提亮效果的亮度值，取值范围为[0, 1]。取值为0时图像保持不变，取值为1时图像全白。 |
 
 **返回值：**
@@ -199,7 +199,7 @@ EffectErrorCode OH_Filter_GrayScale(OH_Filter* filter)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_Filter](capi-effectkit-oh-filter.md)* filter | [入参] 滤镜指针，需要通过OH_Filter_CreateEffect创建并添加滤镜效果。不能为NULL。 |
+| [OH_Filter](capi-effectkit-oh-filter.md)\* filter | [入参] 滤镜指针，需要通过OH_Filter_CreateEffect创建并添加滤镜效果。不能为NULL。 |
 
 **返回值：**
 
@@ -227,7 +227,7 @@ EffectErrorCode OH_Filter_Invert(OH_Filter* filter)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_Filter](capi-effectkit-oh-filter.md)* filter | [入参] 滤镜指针，需要通过OH_Filter_CreateEffect创建并添加滤镜效果。不能为NULL。 |
+| [OH_Filter](capi-effectkit-oh-filter.md)\* filter | [入参] 滤镜指针，需要通过OH_Filter_CreateEffect创建并添加滤镜效果。不能为NULL。 |
 
 **返回值：**
 
@@ -255,8 +255,8 @@ EffectErrorCode OH_Filter_SetColorMatrix(OH_Filter* filter, OH_Filter_ColorMatri
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_Filter](capi-effectkit-oh-filter.md)* filter | [入参] 滤镜指针，需要通过OH_Filter_CreateEffect创建并添加滤镜效果。不能为NULL。 |
-| [OH_Filter_ColorMatrix](capi-effectkit-oh-filter-colormatrix.md)* matrix | [入参] 用来创建滤镜的自定义矩阵[OH_Filter_ColorMatrix](capi-effectkit-oh-filter-colormatrix.md)。不能为NULL。 |
+| [OH_Filter](capi-effectkit-oh-filter.md)\* filter | [入参] 滤镜指针，需要通过OH_Filter_CreateEffect创建并添加滤镜效果。不能为NULL。 |
+| [OH_Filter_ColorMatrix](capi-effectkit-oh-filter-colormatrix.md)\* matrix | [入参] 用来创建滤镜的自定义矩阵[OH_Filter_ColorMatrix](capi-effectkit-oh-filter-colormatrix.md)。不能为NULL。 |
 
 **返回值：**
 
@@ -284,8 +284,8 @@ EffectErrorCode OH_Filter_GetEffectPixelMap(OH_Filter* filter, OH_PixelmapNative
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_Filter](capi-effectkit-oh-filter.md)* filter | [入参] 用来创建位图的滤镜指针，需要通过OH_Filter_CreateEffect创建并添加滤镜效果。不能为NULL。 |
-| [OH_PixelmapNative](capi-effectkit-oh-pixelmapnative.md)** pixelmap | [出参] 用来接收位图的二级指针。不能为NULL。 |
+| [OH_Filter](capi-effectkit-oh-filter.md)\* filter | [入参] 用来创建位图的滤镜指针，需要通过OH_Filter_CreateEffect创建并添加滤镜效果。不能为NULL。 |
+| [OH_PixelmapNative](capi-effectkit-oh-pixelmapnative.md)\*\* pixelmap | [出参] 用来接收位图的二级指针。不能为NULL。 |
 
 **返回值：**
 

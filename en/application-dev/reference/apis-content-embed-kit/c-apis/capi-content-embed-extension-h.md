@@ -20,28 +20,28 @@ Defines the data structures and operation APIs related to the OE Extension of th
 | -- | -- | -- |
 | [ContentEmbed_Document](capi-contentembed-contentembed-document.md) | ContentEmbed_Document | Declares the structure type of an OE document. Encapsulates the metadata, content, and storage structure of the embedded document. |
 | [ContentEmbed_ExtensionContext](capi-contentembed-contentembed-extensioncontext.md) | ContentEmbed_ExtensionContext | Defines the structure type of the OE Extension context. |
-| [ContentEmbed_ExtensionContext*](capi-contentembed-contentembed-extensioncontext8h.md) | ContentEmbed_ExtensionContextHandle | Declares the pointer type of the context object of the OE Extension. |
+| [ContentEmbed_ExtensionContext\*](capi-contentembed-contentembed-extensioncontext8h.md) | ContentEmbed_ExtensionContextHandle | Declares the pointer type of the context object of the OE Extension. |
 | [ContentEmbed_ExtensionInstance](capi-contentembed-contentembed-extensioninstance.md) | ContentEmbed_ExtensionInstance | Declares the structure type of an OE Extension instance. Manages the core functions of the extension, such as lifecycle management, callback registration, and association with the client's OE object. |
-| [ContentEmbed_ExtensionInstance*](capi-contentembed-contentembed-extensioninstance8h.md) | ContentEmbed_ExtensionInstanceHandle | Declares the pointer type of the instance object of the ContentEmbed extension. |
+| [ContentEmbed_ExtensionInstance\*](capi-contentembed-contentembed-extensioninstance8h.md) | ContentEmbed_ExtensionInstanceHandle | Declares the pointer type of the instance object of the ContentEmbed extension. |
 | [ContentEmbed_Object](capi-contentembed-contentembed-object.md) | ContentEmbed_Object | Declares the ContentEmbed_Object structure. Points to the program object (server-side OE object for short) for embedding and editing the OE document encapsulated by the server. |
-| [ContentEmbed_Object*](capi-contentembed-contentembed-object8h.md) | ContentEmbed_ObjectHandle | Declares the pointer type of the ContentEmbed_Object object. |
+| [ContentEmbed_Object\*](capi-contentembed-contentembed-object8h.md) | ContentEmbed_ObjectHandle | Declares the pointer type of the ContentEmbed_Object object. |
 
 ### Functions
 
 | Name | typedef keyword | Description |
 | -- | -- | -- |
-| [ContentEmbed_ErrorCode OH_ContentEmbed_Extension_GetContentEmbedContext(ContentEmbed_ExtensionInstanceHandle ceInstance, ContentEmbed_ExtensionContextHandle *ceContext)](#oh_contentembed_extension_getcontentembedcontext) | - | Obtains the corresponding OE Extension context object from the OE Extension instance. |
-| [ContentEmbed_ErrorCode OH_ContentEmbed_Extension_GetContext(ContentEmbed_ExtensionContextHandle ceContext, AbilityRuntime_ContextHandle *context)](#oh_contentembed_extension_getcontext) | - | Obtains the AbilityRuntime context from the OE Extension context. |
-| [ContentEmbed_ErrorCode OH_ContentEmbed_Extension_GetExtensionInstance(AbilityRuntime_ExtensionInstanceHandle baseInstance, ContentEmbed_ExtensionInstanceHandle *ceInstance)](#oh_contentembed_extension_getextensioninstance) | - | Obtains the corresponding OE Extension instance from the ExtensionAbility base class instance. |
-| [typedef void (\*OH_ContentEmbed_Extension_OnCreateFunc)(ContentEmbed_ExtensionInstanceHandle instance, AbilityBase_Want *want)](#oh_contentembed_extension_oncreatefunc) | OH_ContentEmbed_Extension_OnCreateFunc | Indicates the lifecycle function type when an OE Extension instance is created. <br>You need to implement this function and register it with the OE Extension instance through [OH_ContentEmbed_Extension_RegisterOnCreateFunc](capi-content-embed-extension-h.md#oh_contentembed_extension_registeroncreatefunc). |
+| [ContentEmbed_ErrorCode OH_ContentEmbed_Extension_GetContentEmbedContext(ContentEmbed_ExtensionInstanceHandle ceInstance, ContentEmbed_ExtensionContextHandle \*ceContext)](#oh_contentembed_extension_getcontentembedcontext) | - | Obtains the corresponding OE Extension context object from the OE Extension instance. |
+| [ContentEmbed_ErrorCode OH_ContentEmbed_Extension_GetContext(ContentEmbed_ExtensionContextHandle ceContext, AbilityRuntime_ContextHandle \*context)](#oh_contentembed_extension_getcontext) | - | Obtains the AbilityRuntime context from the OE Extension context. |
+| [ContentEmbed_ErrorCode OH_ContentEmbed_Extension_GetExtensionInstance(AbilityRuntime_ExtensionInstanceHandle baseInstance, ContentEmbed_ExtensionInstanceHandle \*ceInstance)](#oh_contentembed_extension_getextensioninstance) | - | Obtains the corresponding OE Extension instance from the ExtensionAbility base class instance. |
+| [typedef void (\*OH_ContentEmbed_Extension_OnCreateFunc)(ContentEmbed_ExtensionInstanceHandle instance, AbilityBase_Want \*want)](#oh_contentembed_extension_oncreatefunc) | OH_ContentEmbed_Extension_OnCreateFunc | Indicates the lifecycle function type when an OE Extension instance is created. <br>You need to implement this function and register it with the OE Extension instance through [OH_ContentEmbed_Extension_RegisterOnCreateFunc](capi-content-embed-extension-h.md#oh_contentembed_extension_registeroncreatefunc). |
 | [typedef void (\*OH_ContentEmbed_Extension_OnDestroyFunc)(ContentEmbed_ExtensionInstanceHandle instance)](#oh_contentembed_extension_ondestroyfunc) | OH_ContentEmbed_Extension_OnDestroyFunc | Indicates the lifecycle function type when an OE Extension instance is destroyed. <br>You need to implement this function and register it with the OE Extension instance through [OH_ContentEmbed_Extension_RegisterOnDestroyFunc](capi-content-embed-extension-h.md#oh_contentembed_extension_registerondestroyfunc). |
 | [typedef void (\*OH_ContentEmbed_Extension_OnObjectAttachFunc)(ContentEmbed_ExtensionInstanceHandle instance, ContentEmbed_ObjectHandle object)](#oh_contentembed_extension_onobjectattachfunc) | OH_ContentEmbed_Extension_OnObjectAttachFunc | This callback function is triggered when the client's OE object is connected to the OE Extension instance. It is used to perform the initialization operation after the server's OE object is associated. <br>You need to implement this function and register it with the OE Extension instance through [OH_ContentEmbed_Extension_RegisterOnObjectAttachFunc](capi-content-embed-extension-h.md#oh_contentembed_extension_registeronobjectattachfunc). |
 | [typedef void (\*OH_ContentEmbed_Extension_OnObjectDetachFunc)(ContentEmbed_ExtensionInstanceHandle instance, ContentEmbed_ObjectHandle object)](#oh_contentembed_extension_onobjectdetachfunc) | OH_ContentEmbed_Extension_OnObjectDetachFunc | This callback function is triggered when the client disconnects from the OE Extension instance, and is used to perform cleanup operations after the server disconnects from the OE Extension instance. <br>You need to implement this function and register it with the OE Extension instance through [OH_ContentEmbed_Extension_RegisterOnObjectDetachFunc](capi-content-embed-extension-h.md#oh_contentembed_extension_registeronobjectdetachfunc). |
 | [typedef void (\*OH_ContentEmbed_Extension_OnWriteToDataStreamFunc)(ContentEmbed_ObjectHandle object)](#oh_contentembed_extension_onwritetodatastreamfunc) | OH_ContentEmbed_Extension_OnWriteToDataStreamFunc | Callback function type used when the server-side OE object writes data to the OE document. <br>You need to implement this function and register it with the server-side OE object through [OH_ContentEmbed_Extension_RegisterOnWriteToDataStreamFunc](capi-content-embed-extension-h.md#oh_contentembed_extension_registeronwritetodatastreamfunc). |
 | [typedef void (\*OH_ContentEmbed_Extension_OnGetSnapshotFunc)(ContentEmbed_ObjectHandle object)](#oh_contentembed_extension_ongetsnapshotfunc) | OH_ContentEmbed_Extension_OnGetSnapshotFunc | Callback function type used when the client-side OE object requests to obtain the OE document snapshot. <br>You need to implement this function and register it with the server-side OE object through [OH_ContentEmbed_Extension_RegisterOnGetSnapshotFunc](capi-content-embed-extension-h.md#oh_contentembed_extension_registerongetsnapshotfunc). |
 | [typedef void (\*OH_ContentEmbed_Extension_OnDoEditFunc)(ContentEmbed_ObjectHandle object)](#oh_contentembed_extension_ondoeditfunc) | OH_ContentEmbed_Extension_OnDoEditFunc | Callback function type when the client's OE object requests to edit an OE document. <br>You need to implement this function and register it with the server's OE object through [OH_ContentEmbed_Extension_RegisterOnDoEditFunc](capi-content-embed-extension-h.md#oh_contentembed_extension_registerondoeditfunc). |
-| [typedef void (\*OH_ContentEmbed_Extension_OnGetEditStatusFunc)(ContentEmbed_ObjectHandle object, bool *isEditing, bool *isModified)](#oh_contentembed_extension_ongeteditstatusfunc) | OH_ContentEmbed_Extension_OnGetEditStatusFunc | Callback function type when the client's OE object requests the editing state of an OE document. <br>You need to implement this function and register it with the server's OE object through [OH_ContentEmbed_Extension_RegisterOnGetEditStatusFunc](capi-content-embed-extension-h.md#oh_contentembed_extension_registerongeteditstatusfunc). |
-| [typedef void (\*OH_ContentEmbed_Extension_OnGetCapabilityFunc)(ContentEmbed_ObjectHandle object, uint32_t *bitmask)](#oh_contentembed_extension_ongetcapabilityfunc) | OH_ContentEmbed_Extension_OnGetCapabilityFunc | Indicates the callback function type when the client queries the capabilities supported by the OE Extension instance. <br>You need to implement this function and register it with the server-side OE object through [OH_ContentEmbed_Extension_RegisterOnGetCapabilityFunc](capi-content-embed-extension-h.md#oh_contentembed_extension_registerongetcapabilityfunc). |
+| [typedef void (\*OH_ContentEmbed_Extension_OnGetEditStatusFunc)(ContentEmbed_ObjectHandle object, bool \*isEditing, bool \*isModified)](#oh_contentembed_extension_ongeteditstatusfunc) | OH_ContentEmbed_Extension_OnGetEditStatusFunc | Callback function type when the client's OE object requests the editing state of an OE document. <br>You need to implement this function and register it with the server's OE object through [OH_ContentEmbed_Extension_RegisterOnGetEditStatusFunc](capi-content-embed-extension-h.md#oh_contentembed_extension_registerongeteditstatusfunc). |
+| [typedef void (\*OH_ContentEmbed_Extension_OnGetCapabilityFunc)(ContentEmbed_ObjectHandle object, uint32_t \*bitmask)](#oh_contentembed_extension_ongetcapabilityfunc) | OH_ContentEmbed_Extension_OnGetCapabilityFunc | Indicates the callback function type when the client queries the capabilities supported by the OE Extension instance. <br>You need to implement this function and register it with the server-side OE object through [OH_ContentEmbed_Extension_RegisterOnGetCapabilityFunc](capi-content-embed-extension-h.md#oh_contentembed_extension_registerongetcapabilityfunc). |
 | [ContentEmbed_ErrorCode OH_ContentEmbed_Extension_RegisterOnCreateFunc(ContentEmbed_ExtensionInstanceHandle instance, OH_ContentEmbed_Extension_OnCreateFunc onCreateFunc)](#oh_contentembed_extension_registeroncreatefunc) | - | Registers the lifecycle function for creating an OE Extension instance. |
 | [ContentEmbed_ErrorCode OH_ContentEmbed_Extension_RegisterOnDestroyFunc(ContentEmbed_ExtensionInstanceHandle instance, OH_ContentEmbed_Extension_OnDestroyFunc onDestroyFunc)](#oh_contentembed_extension_registerondestroyfunc) | - | Registers the lifecycle function for destroying an OE Extension instance. |
 | [ContentEmbed_ErrorCode OH_ContentEmbed_Extension_RegisterOnObjectAttachFunc(ContentEmbed_ExtensionInstanceHandle instance, OH_ContentEmbed_Extension_OnObjectAttachFunc onObjectAttachFunc)](#oh_contentembed_extension_registeronobjectattachfunc) | - | Registers the callback function for connecting to the client's OE object. <br>You can call [OH_ContentEmbed_Extension_UnRegisterOnObjectAttachFunc](capi-content-embed-extension-h.md#oh_contentembed_extension_unregisteronobjectattachfunc) to deregister the callback function. |
@@ -53,14 +53,14 @@ Defines the data structures and operation APIs related to the OE Extension of th
 | [ContentEmbed_ErrorCode OH_ContentEmbed_Extension_RegisterOnDoEditFunc(ContentEmbed_ObjectHandle object, OH_ContentEmbed_Extension_OnDoEditFunc onDoEditFunc)](#oh_contentembed_extension_registerondoeditfunc) | - | Registers the callback function for editing an OE document when the client requests to edit the OE document. |
 | [ContentEmbed_ErrorCode OH_ContentEmbed_Extension_RegisterOnGetEditStatusFunc(ContentEmbed_ObjectHandle object, OH_ContentEmbed_Extension_OnGetEditStatusFunc onGetEditStatusFunc)](#oh_contentembed_extension_registerongeteditstatusfunc) | - | Registers the callback function for requesting the editing state of an OE document from the client. |
 | [ContentEmbed_ErrorCode OH_ContentEmbed_Extension_RegisterOnGetCapabilityFunc(ContentEmbed_ObjectHandle object, OH_ContentEmbed_Extension_OnGetCapabilityFunc onGetCapabilityFunc)](#oh_contentembed_extension_registerongetcapabilityfunc) | - | Registers the callback function for querying whether the OE Extension instance supports the capability of the client's OE object. |
-| [ContentEmbed_ErrorCode OH_ContentEmbed_Extension_GetContentEmbedDocument(ContentEmbed_ObjectHandle object, ContentEmbed_Document **ceDocument)](#oh_contentembed_extension_getcontentembeddocument) | - | Obtains the instance of the OE document associated with the server-side OE object. |
+| [ContentEmbed_ErrorCode OH_ContentEmbed_Extension_GetContentEmbedDocument(ContentEmbed_ObjectHandle object, ContentEmbed_Document \*\*ceDocument)](#oh_contentembed_extension_getcontentembeddocument) | - | Obtains the instance of the OE document associated with the server-side OE object. |
 | [ContentEmbed_ErrorCode OH_ContentEmbed_Extension_CallbackToOnUpdate(ContentEmbed_ObjectHandle object)](#oh_contentembed_extension_callbacktoonupdate) | - | Triggers the callback function for updating the OE document to register the client's OE object. |
 | [ContentEmbed_ErrorCode OH_ContentEmbed_Extension_CallbackToOnError(ContentEmbed_ObjectHandle object, ContentEmbed_ErrorCode code)](#oh_contentembed_extension_callbacktoonerror) | - | Trigger the callback function of the error in the OE document that triggers the registration of the client's OE object. |
 | [ContentEmbed_ErrorCode OH_ContentEmbed_Extension_CallbackToOnEditingFinished(ContentEmbed_ObjectHandle object, bool dataModified)](#oh_contentembed_extension_callbacktooneditingfinished) | - | Registers the callback function for finishing editing an OE document. |
 | [ContentEmbed_ErrorCode OH_ContentEmbed_Extension_CallbackToOnExtensionStopped(ContentEmbed_ExtensionInstanceHandle instance)](#oh_contentembed_extension_callbacktoonextensionstopped) | - | Stops the callback function of the OE Extension that is associated with all client-side OE objects and registered by the OE Extension. |
-| [ContentEmbed_ErrorCode OH_ContentEmbed_Extension_SetSnapshot(ContentEmbed_ObjectHandle object, OH_PixelmapNative *pixelMap)](#oh_contentembed_extension_setsnapshot) | - | Sets the snapshot image of the OE document associated with the client-side OE object. |
-| [ContentEmbed_ErrorCode OH_ContentEmbed_Extension_ContextStartSelfUIAbility(ContentEmbed_ExtensionContextHandle context, AbilityBase_Want *want)](#oh_contentembed_extension_contextstartselfuiability) | - | Starts the UIAbility of the current instance using the OE Extension context. |
-| [ContentEmbed_ErrorCode OH_ContentEmbed_Extension_ContextStartSelfUIAbilityWithStartOptions(ContentEmbed_ExtensionContextHandle context, AbilityBase_Want *want, AbilityRuntime_StartOptions *options)](#oh_contentembed_extension_contextstartselfuiabilitywithstartoptions) | - | Starts the UIAbility of the OE Extension context using the start options. |
+| [ContentEmbed_ErrorCode OH_ContentEmbed_Extension_SetSnapshot(ContentEmbed_ObjectHandle object, OH_PixelmapNative \*pixelMap)](#oh_contentembed_extension_setsnapshot) | - | Sets the snapshot image of the OE document associated with the client-side OE object. |
+| [ContentEmbed_ErrorCode OH_ContentEmbed_Extension_ContextStartSelfUIAbility(ContentEmbed_ExtensionContextHandle context, AbilityBase_Want \*want)](#oh_contentembed_extension_contextstartselfuiability) | - | Starts the UIAbility of the current instance using the OE Extension context. |
+| [ContentEmbed_ErrorCode OH_ContentEmbed_Extension_ContextStartSelfUIAbilityWithStartOptions(ContentEmbed_ExtensionContextHandle context, AbilityBase_Want \*want, AbilityRuntime_StartOptions \*options)](#oh_contentembed_extension_contextstartselfuiabilitywithstartoptions) | - | Starts the UIAbility of the OE Extension context using the start options. |
 | [ContentEmbed_ErrorCode OH_ContentEmbed_Extension_ContextTerminateAbility(ContentEmbed_ExtensionContextHandle context)](#oh_contentembed_extension_contextterminateability) | - | Destroys the OE Extension. |
 
 ## Function description
@@ -86,7 +86,7 @@ Obtains the corresponding OE Extension context object from the OE Extension inst
 | Parameter | Description |
 | -- | -- |
 | [ContentEmbed_ExtensionInstanceHandle](capi-contentembed-contentembed-extensioninstance8h.md) ceInstance | Pointer to the OE Extension instance object. |
-| [ContentEmbed_ExtensionContextHandle](capi-contentembed-contentembed-extensioncontext8h.md) *ceContext | Output parameter. After the function is successfully called, this pointer points to the context object of the OE Extension instance. |
+| [ContentEmbed_ExtensionContextHandle](capi-contentembed-contentembed-extensioncontext8h.md) \*ceContext | Output parameter. After the function is successfully called, this pointer points to the context object of the OE Extension instance. |
 
 **Returns**:
 
@@ -115,7 +115,7 @@ Obtains the AbilityRuntime context from the OE Extension context.
 | Parameter | Description |
 | -- | -- |
 | [ContentEmbed_ExtensionContextHandle](capi-contentembed-contentembed-extensioncontext8h.md) ceContext | Pointer to the OE Extension context object. |
-| AbilityRuntime_ContextHandle *context | Output parameter. After the call is successful, this pointer points to the [AbilityRuntime_Context](../../apis-mind-spore-lite-kit/c-apis/capi-abilityruntime-abilityruntime-context.md) context object. |
+| AbilityRuntime_ContextHandle \*context | Output parameter. After the call is successful, this pointer points to the AbilityRuntime_Context context object. |
 
 **Returns**:
 
@@ -144,7 +144,7 @@ Obtains the corresponding OE Extension instance from the ExtensionAbility base c
 | Parameter | Description |
 | -- | -- |
 | [AbilityRuntime_ExtensionInstanceHandle](../../apis-ability-kit/c-apis/capi-abilityruntime-abilityruntime-extensioninstance8h.md) baseInstance | [AbilityRuntime_ExtensionInstance](../../apis-ability-kit/c-apis/capi-abilityruntime-abilityruntime-extensioninstance.md) instance. |
-| [ContentEmbed_ExtensionInstanceHandle](capi-contentembed-contentembed-extensioninstance8h.md) *ceInstance | Output parameter. After the call is successful, this pointer points to the OE Extension instance object. |
+| [ContentEmbed_ExtensionInstanceHandle](capi-contentembed-contentembed-extensioninstance8h.md) \*ceInstance | Output parameter. After the call is successful, this pointer points to the OE Extension instance object. |
 
 **Returns**:
 
@@ -173,7 +173,7 @@ Indicates the lifecycle function type when an OE Extension instance is created. 
 | Parameter | Description |
 | -- | -- |
 | [ContentEmbed_ExtensionInstanceHandle](capi-contentembed-contentembed-extensioninstance8h.md) instance | Pointer to the OE Extension instance object. |
-| [AbilityBase_Want](../../apis-ability-kit/c-apis/capi-abilitybase-abilitybase-want.md) *want | Represents a pointer to an [AbilityBase_Want](../../apis-ability-kit/c-apis/capi-abilitybase-abilitybase-want.md) instance. |
+| [AbilityBase_Want](../../apis-ability-kit/c-apis/capi-abilitybase-abilitybase-want.md) \*want | Represents a pointer to an [AbilityBase_Want](../../apis-ability-kit/c-apis/capi-abilitybase-abilitybase-want.md) instance. |
 
 ### OH_ContentEmbed_Extension_OnDestroyFunc()
 
@@ -330,8 +330,8 @@ Callback function type when the client's OE object requests the editing state of
 | Parameter | Description |
 | -- | -- |
 | [ContentEmbed_ObjectHandle](capi-contentembed-contentembed-object8h.md) object | [ContentEmbed_ObjectHandle](capi-contentembed-contentembed-object8h.md) instance. |
-| bool *isEditing | Indicates that the content embed document is being edited. |
-| bool *isModified | Indicates that the content embed document has been modified. |
+| bool \*isEditing | Indicates that the content embed document is being edited. |
+| bool \*isModified | Indicates that the content embed document has been modified. |
 
 ### OH_ContentEmbed_Extension_OnGetCapabilityFunc()
 
@@ -354,7 +354,7 @@ Indicates the callback function type when the client queries the capabilities su
 | Parameter | Description |
 | -- | -- |
 | [ContentEmbed_ObjectHandle](capi-contentembed-contentembed-object8h.md) object | [ContentEmbed_ObjectHandle](capi-contentembed-contentembed-object8h.md) instance. |
-| uint32_t *bitmask | Indicates the capabilities possessed by a content embed extension instance. |
+| uint32_t \*bitmask | Indicates the capabilities possessed by a content embed extension instance. |
 
 ### OH_ContentEmbed_Extension_RegisterOnCreateFunc()
 
@@ -694,7 +694,7 @@ Obtains the instance of the OE document associated with the server-side OE objec
 | Parameter | Description |
 | -- | -- |
 | [ContentEmbed_ObjectHandle](capi-contentembed-contentembed-object8h.md) object | [ContentEmbed_ObjectHandle](capi-contentembed-contentembed-object8h.md) instance. |
-| [ContentEmbed_Document](capi-contentembed-contentembed-document.md) **ceDocument | Output parameter. After the call is successful, this pointer points to the associated OE document instance. |
+| [ContentEmbed_Document](capi-contentembed-contentembed-document.md) \*\*ceDocument | Output parameter. After the call is successful, this pointer points to the associated OE document instance. |
 
 **Returns**:
 
@@ -837,7 +837,7 @@ Sets the snapshot image of the OE document associated with the client-side OE ob
 | Parameter | Description |
 | -- | -- |
 | [ContentEmbed_ObjectHandle](capi-contentembed-contentembed-object8h.md) object | [ContentEmbed_ObjectHandle](capi-contentembed-contentembed-object8h.md) instance. |
-| OH_PixelmapNative *pixelMap | Pixel map object of the document snapshot. For details, see [OH_PixelmapNative](../../apis-image-kit/c-apis/capi-image-nativemodule-oh-pixelmapnative.md). |
+| OH_PixelmapNative \*pixelMap | Pixel map object of the document snapshot. For details, see [OH_PixelmapNative](../../apis-image-kit/c-apis/capi-image-nativemodule-oh-pixelmapnative.md). |
 
 **Returns**:
 
@@ -866,7 +866,7 @@ Starts the UIAbility of the current instance using the OE Extension context.
 | Parameter | Description |
 | -- | -- |
 | [ContentEmbed_ExtensionContextHandle](capi-contentembed-contentembed-extensioncontext8h.md) context | Pointer to the context object of the OE Extension. |
-| [AbilityBase_Want](../../apis-ability-kit/c-apis/capi-abilitybase-abilitybase-want.md) *want | Parameter passed when the UIAbility is started. For details, see [AbilityBase_Want](../../apis-ability-kit/c-apis/capi-abilitybase-abilitybase-want.md). |
+| [AbilityBase_Want](../../apis-ability-kit/c-apis/capi-abilitybase-abilitybase-want.md) \*want | Parameter passed when the UIAbility is started. For details, see [AbilityBase_Want](../../apis-ability-kit/c-apis/capi-abilitybase-abilitybase-want.md). |
 
 **Returns**:
 
@@ -895,8 +895,8 @@ Starts the UIAbility of the OE Extension context using the start options.
 | Parameter | Description |
 | -- | -- |
 | [ContentEmbed_ExtensionContextHandle](capi-contentembed-contentembed-extensioncontext8h.md) context | Pointer to the OE Extension context object. |
-| [AbilityBase_Want](../../apis-ability-kit/c-apis/capi-abilitybase-abilitybase-want.md) *want | Parameter passed when the UIAbility is started. For details, see [AbilityBase_Want](../../apis-ability-kit/c-apis/capi-abilitybase-abilitybase-want.md). |
-| [AbilityRuntime_StartOptions](../../apis-ability-kit/c-apis/capi-abilityruntime-abilityruntime-startoptions.md) *options | Additional options for starting the UIAbility. For details, see [AbilityRuntime_StartOptions](../../apis-ability-kit/c-apis/capi-abilityruntime-abilityruntime-startoptions.md). |
+| [AbilityBase_Want](../../apis-ability-kit/c-apis/capi-abilitybase-abilitybase-want.md) \*want | Parameter passed when the UIAbility is started. For details, see [AbilityBase_Want](../../apis-ability-kit/c-apis/capi-abilitybase-abilitybase-want.md). |
+| [AbilityRuntime_StartOptions](../../apis-ability-kit/c-apis/capi-abilityruntime-abilityruntime-startoptions.md) \*options | Additional options for starting the UIAbility. For details, see [AbilityRuntime_StartOptions](../../apis-ability-kit/c-apis/capi-abilityruntime-abilityruntime-startoptions.md). |
 
 **Returns**:
 

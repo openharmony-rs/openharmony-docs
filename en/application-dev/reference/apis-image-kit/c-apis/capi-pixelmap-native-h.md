@@ -42,84 +42,88 @@ Declares the APIs that can access a pixel map.
 
 | Name | Description |
 | -- | -- |
-| [Image_ErrorCode OH_PixelmapInitializationOptions_Create(OH_Pixelmap_InitializationOptions **options)](#oh_pixelmapinitializationoptions_create) | Create a for InitializationOtions struct. |
-| [Image_ErrorCode OH_PixelmapInitializationOptions_GetWidth(OH_Pixelmap_InitializationOptions *options, uint32_t *width)](#oh_pixelmapinitializationoptions_getwidth) | Get width number for InitializationOtions struct. |
-| [Image_ErrorCode OH_PixelmapInitializationOptions_SetWidth(OH_Pixelmap_InitializationOptions *options, uint32_t width)](#oh_pixelmapinitializationoptions_setwidth) | Set width number for InitializationOtions struct. |
-| [Image_ErrorCode OH_PixelmapInitializationOptions_GetHeight(OH_Pixelmap_InitializationOptions *options, uint32_t *height)](#oh_pixelmapinitializationoptions_getheight) | Get height number for InitializationOtions struct. |
-| [Image_ErrorCode OH_PixelmapInitializationOptions_SetHeight(OH_Pixelmap_InitializationOptions *options, uint32_t height)](#oh_pixelmapinitializationoptions_setheight) | Set height number for InitializationOtions struct. |
-| [Image_ErrorCode OH_PixelmapInitializationOptions_GetPixelFormat(OH_Pixelmap_InitializationOptions *options, int32_t *pixelFormat)](#oh_pixelmapinitializationoptions_getpixelformat) | Get pixelFormat number for InitializationOtions struct. |
-| [Image_ErrorCode OH_PixelmapInitializationOptions_SetPixelFormat(OH_Pixelmap_InitializationOptions *options, int32_t pixelFormat)](#oh_pixelmapinitializationoptions_setpixelformat) | Set pixelFormat number for InitializationOptions struct. |
-| [Image_ErrorCode OH_PixelmapInitializationOptions_GetSrcPixelFormat(OH_Pixelmap_InitializationOptions *options, int32_t *srcpixelFormat)](#oh_pixelmapinitializationoptions_getsrcpixelformat) | Get pixelFormat number for InitializationOptions struct. |
-| [Image_ErrorCode OH_PixelmapInitializationOptions_SetSrcPixelFormat(OH_Pixelmap_InitializationOptions *options, int32_t srcpixelFormat)](#oh_pixelmapinitializationoptions_setsrcpixelformat) | Set pixelFormat number for InitializationOptions struct. |
-| [Image_ErrorCode OH_PixelmapInitializationOptions_GetRowStride(OH_Pixelmap_InitializationOptions *options, int32_t *rowStride)](#oh_pixelmapinitializationoptions_getrowstride) | Get rowStride for InitializationOptions struct. |
-| [Image_ErrorCode OH_PixelmapInitializationOptions_SetRowStride(OH_Pixelmap_InitializationOptions *options, int32_t rowStride)](#oh_pixelmapinitializationoptions_setrowstride) | Set rowStride number for InitializationOptions struct. |
-| [Image_ErrorCode OH_PixelmapInitializationOptions_GetAlphaType(OH_Pixelmap_InitializationOptions *options, int32_t *alphaType)](#oh_pixelmapinitializationoptions_getalphatype) | Get alphaType number for InitializationOtions struct. |
-| [Image_ErrorCode OH_PixelmapInitializationOptions_SetAlphaType(OH_Pixelmap_InitializationOptions *options, int32_t alphaType)](#oh_pixelmapinitializationoptions_setalphatype) | Set alphaType number for InitializationOtions struct. |
-| [Image_ErrorCode OH_PixelmapInitializationOptions_GetEditable(OH_Pixelmap_InitializationOptions *options, bool *editable)](#oh_pixelmapinitializationoptions_geteditable) | Get editable for InitializationOptions struct. |
-| [Image_ErrorCode OH_PixelmapInitializationOptions_SetEditable(OH_Pixelmap_InitializationOptions *options, bool editable)](#oh_pixelmapinitializationoptions_seteditable) | Set editable for InitializationOptions struct. |
-| [Image_ErrorCode OH_PixelmapInitializationOptions_Release(OH_Pixelmap_InitializationOptions *options)](#oh_pixelmapinitializationoptions_release) | delete InitializationOtions pointer. |
-| [Image_ErrorCode OH_PixelmapImageInfo_Create(OH_Pixelmap_ImageInfo **info)](#oh_pixelmapimageinfo_create) | Create imageinfo struct . |
-| [Image_ErrorCode OH_PixelmapImageInfo_GetWidth(OH_Pixelmap_ImageInfo *info, uint32_t *width)](#oh_pixelmapimageinfo_getwidth) | Get width number for imageinfo struct. |
-| [Image_ErrorCode OH_PixelmapImageInfo_GetHeight(OH_Pixelmap_ImageInfo *info, uint32_t *height)](#oh_pixelmapimageinfo_getheight) | Get height number for imageinfo struct. |
-| [Image_ErrorCode OH_PixelmapImageInfo_GetAlphaMode(OH_Pixelmap_ImageInfo *info, int32_t *alphaMode)](#oh_pixelmapimageinfo_getalphamode) | Get alphaMode number for imageinfo struct. |
-| [Image_ErrorCode OH_PixelmapImageInfo_GetRowStride(OH_Pixelmap_ImageInfo *info, uint32_t *rowStride)](#oh_pixelmapimageinfo_getrowstride) | Get rowStride number for imageinfo struct. |
-| [Image_ErrorCode OH_PixelmapImageInfo_GetPixelFormat(OH_Pixelmap_ImageInfo *info, int32_t *pixelFormat)](#oh_pixelmapimageinfo_getpixelformat) | Get pixelFormat number for imageinfo struct. |
-| [Image_ErrorCode OH_PixelmapImageInfo_GetAlphaType(OH_Pixelmap_ImageInfo *info, int32_t *alphaType)](#oh_pixelmapimageinfo_getalphatype) | Get alphaType number for imageinfo struct. |
-| [Image_ErrorCode OH_PixelmapImageInfo_GetDynamicRange(OH_Pixelmap_ImageInfo *info, bool *isHdr)](#oh_pixelmapimageinfo_getdynamicrange) | Get isHdr boolean for imageinfo struct. |
-| [Image_ErrorCode OH_PixelmapImageInfo_Release(OH_Pixelmap_ImageInfo *info)](#oh_pixelmapimageinfo_release) | Delete imageinfo struct pointer. |
-| [Image_ErrorCode OH_PixelmapNative_CreatePixelmap(uint8_t *data, size_t dataLength, OH_Pixelmap_InitializationOptions *options, OH_PixelmapNative **pixelmap)](#oh_pixelmapnative_createpixelmap) | Creates a <b>PixelMap</b> object. |
-| [Image_ErrorCode OH_PixelmapNative_CreatePixelmapUsingAllocator(uint8_t *data, size_t dataLength, OH_Pixelmap_InitializationOptions *options, IMAGE_ALLOCATOR_MODE allocator, OH_PixelmapNative **pixelmap)](#oh_pixelmapnative_createpixelmapusingallocator) | Creates a pixelmap based on options [OH_Pixelmap_InitializationOptions](capi-image-nativemodule-oh-pixelmap-initializationoptions.md), the memory type used by the pixelmap can be specified by allocatorType [IMAGE_ALLOCATOR_MODE](capi-image-common-h.md#image_allocator_mode). By default, the system selects the memory type based on the image type, image size, platform capability, etc. When processing the pixelmap returned by this interface, please always consider the impact of stride. |
-| [Image_ErrorCode OH_PixelmapNative_ConvertPixelmapNativeToNapi(napi_env env, OH_PixelmapNative *pixelmapNative, napi_value *pixelmapNapi)](#oh_pixelmapnative_convertpixelmapnativetonapi) | Convert a native <b>PixelMap</b> object to <b>PixelMap</b> napi object. |
-| [Image_ErrorCode OH_PixelmapNative_ConvertPixelmapNativeFromNapi(napi_env env, napi_value pixelmapNapi, OH_PixelmapNative **pixelmapNative)](#oh_pixelmapnative_convertpixelmapnativefromnapi) | Convert a <b>PixelMap</b> napi object to native <b>PixelMap</b> object. |
-| [Image_ErrorCode OH_PixelmapNative_ReadPixels(OH_PixelmapNative *pixelmap, uint8_t *destination, size_t *bufferSize)](#oh_pixelmapnative_readpixels) | Reads data of this pixel map to an Buffer. If this pixel map is created in the BGRA_8888 format, the data read is the same as the original data. |
-| [Image_ErrorCode OH_PixelmapNative_WritePixels(OH_PixelmapNative *pixelmap, uint8_t *source, size_t bufferSize)](#oh_pixelmapnative_writepixels) | Reads image data in an Buffer and writes the data to a Pixelmap object. |
-| [Image_ErrorCode OH_PixelmapNative_WritePixelsWithPixelFormat(OH_PixelmapNative *pixelmap, const uint8_t *source, uint32_t bufferSize, PIXEL_FORMAT sourcePixelFormat)](#oh_pixelmapnative_writepixelswithpixelformat) | Writes pixel data in the specified pixel format from a buffer to the entire PixelMap.<br> Supported source pixel formats are [PIXEL_FORMAT_RGBA_8888](capi-pixelmap-native-h.md#pixel_format), [PIXEL_FORMAT_RGB_888](capi-pixelmap-native-h.md#pixel_format), [PIXEL_FORMAT_RGB_565](capi-pixelmap-native-h.md#pixel_format), and [PIXEL_FORMAT_RGBA_F16](capi-pixelmap-native-h.md#pixel_format). Source rows must be tightly packed without row padding. The minimum required buffer size is the PixelMap width multiplied by the PixelMap height and the number of bytes per pixel of sourcePixelFormat. To write source data with a customized row stride or offset, use [OH_PixelmapNative_WritePixelsToAreaWithPixelFormat](capi-pixelmap-native-h.md#oh_pixelmapnative_writepixelstoareawithpixelformat).<br> This function executes synchronously and may allocate memory and convert pixel data. Execution time depends on the number of pixels and the pixel formats. For large images, call this function from a worker thread to avoid blocking the UI thread. The source buffer must remain valid and unchanged until this function returns. The caller must serialize access to the same PixelMap, including reads, writes, pixel access, and release. Do not make reentrant calls on the same PixelMap or call this function from a signal handler. If the PixelMap is locked or not editable, this function returns IMAGE_UNSUPPORTED_OPERATION without waiting for it to become writable. Failed operations are not automatically retried. A failed write does not guarantee that the PixelMap pixel data remains unchanged. Do not use the pixel contents from a failed write; restore them from a known-good source or recreate the PixelMap after resolving the failure. For parameter or conversion errors, correct the input or select a supported format. For allocation or copy errors, check the available memory and buffer validity before performing another write. |
-| [Image_ErrorCode OH_PixelmapNative_ReadPixelsFromArea(OH_PixelmapNative *pixelmap, Image_PositionArea *area)](#oh_pixelmapnative_readpixelsfromarea) | Reads data from a certain area of the PixelMap to a buffer. The resulting data will be in BGRA_8888 format. |
-| [Image_ErrorCode OH_PixelmapNative_WritePixelsToArea(OH_PixelmapNative *pixelmap, Image_PositionArea *area)](#oh_pixelmapnative_writepixelstoarea) | Writes data from a buffer to a certain area of the PixelMap. The source data should be in BGRA_8888 format. |
-| [Image_ErrorCode OH_PixelmapNative_WritePixelsToAreaWithPixelFormat(OH_PixelmapNative *pixelmap, const Image_PositionArea *area, PIXEL_FORMAT sourcePixelFormat)](#oh_pixelmapnative_writepixelstoareawithpixelformat) | Writes pixel data in the specified pixel format from a buffer to a certain area of the PixelMap.<br> Supported source pixel formats are [PIXEL_FORMAT_RGBA_8888](capi-pixelmap-native-h.md#pixel_format), [PIXEL_FORMAT_RGB_888](capi-pixelmap-native-h.md#pixel_format), [PIXEL_FORMAT_RGB_565](capi-pixelmap-native-h.md#pixel_format), and [PIXEL_FORMAT_RGBA_F16](capi-pixelmap-native-h.md#pixel_format). area->stride must be greater than or equal to area->region.width multiplied by the number of bytes per pixel of sourcePixelFormat. The minimum required buffer size is calculated as follows: area->offset + (area->region.height - 1) * area->stride + area->region.width * bytesPerPixel(sourcePixelFormat).<br> This function executes synchronously and may allocate memory and convert pixel data. Execution time depends on the number of pixels in the region and the pixel formats. For large regions, call this function from a worker thread to avoid blocking the UI thread. The area information and source pixel buffer must remain valid and unchanged until this function returns. The caller must serialize access to the same PixelMap, including reads, writes, pixel access, and release. Do not make reentrant calls on the same PixelMap or call this function from a signal handler. If the PixelMap is locked or not editable, this function returns IMAGE_UNSUPPORTED_OPERATION without waiting for it to become writable. Failed operations are not automatically retried. A failed write does not guarantee that the pixel data in the specified region remains unchanged. Do not use the pixel contents from a failed write; restore them from a known-good source or recreate the PixelMap after resolving the failure. For parameter or conversion errors, correct the input or select a supported format. For allocation or copy errors, check the available memory and buffer validity before performing another write. |
-| [Image_ErrorCode OH_PixelmapNative_GetArgbPixels(OH_PixelmapNative *pixelmap, uint8_t *destination, size_t *bufferSize)](#oh_pixelmapnative_getargbpixels) | Get argb pixel buffer from pixelmap. |
-| [Image_ErrorCode OH_PixelmapNative_ToSdr(OH_PixelmapNative *pixelmap)](#oh_pixelmapnative_tosdr) | Convert [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) to standard dynamic range. |
-| [Image_ErrorCode OH_PixelmapNative_GetImageInfo(OH_PixelmapNative *pixelmap, OH_Pixelmap_ImageInfo *imageInfo)](#oh_pixelmapnative_getimageinfo) | Obtains pixel map information of this image. |
-| [Image_ErrorCode OH_PixelmapNative_SetOpacity(OH_PixelmapNative *pixelmap, float value)](#oh_pixelmapnative_setopacity) | Sets opacity of the PixelMap. Every pixel will be set to the same opacity value. |
-| [Image_ErrorCode OH_PixelmapNative_Opacity(OH_PixelmapNative *pixelmap, float rate)](#oh_pixelmapnative_opacity) | Sets an opacity rate for this image pixel map. It is recommended to use [OH_PixelmapNative_SetOpacity](capi-pixelmap-native-h.md#oh_pixelmapnative_setopacity). |
-| [Image_ErrorCode OH_PixelmapNative_ApplyScale(OH_PixelmapNative *pixelmap, float scaleX, float scaleY)](#oh_pixelmapnative_applyscale) | Scales the PixelMap in the horizontal and/or vertical dimensions. |
-| [Image_ErrorCode OH_PixelmapNative_Scale(OH_PixelmapNative *pixelmap, float scaleX, float scaleY)](#oh_pixelmapnative_scale) | Scales this image based on the input width and height. It is recommended to use [OH_PixelmapNative_ApplyScale](capi-pixelmap-native-h.md#oh_pixelmapnative_applyscale). |
-| [Image_ErrorCode OH_PixelmapNative_ApplyScaleWithAntiAliasing(OH_PixelmapNative *pixelmap, float scaleX, float scaleY, OH_PixelmapNative_AntiAliasingLevel level)](#oh_pixelmapnative_applyscalewithantialiasing) | Scales the PixelMap in the horizontal and/or vertical dimensions with anti-aliasing. |
-| [Image_ErrorCode OH_PixelmapNative_ScaleWithAntiAliasing(OH_PixelmapNative *pixelmap, float scaleX, float scaleY, OH_PixelmapNative_AntiAliasingLevel level)](#oh_pixelmapnative_scalewithantialiasing) | Scales this image based on the input width and height with anti-aliasing. It is recommended to use [OH_PixelmapNative_ApplyScaleWithAntiAliasing](capi-pixelmap-native-h.md#oh_pixelmapnative_applyscalewithantialiasing). |
-| [Image_ErrorCode OH_PixelmapNative_CreateScaledPixelMap(OH_PixelmapNative *srcPixelmap, OH_PixelmapNative **dstPixelmap, float scaleX, float scaleY)](#oh_pixelmapnative_createscaledpixelmap) | Create a scaled pixelmap based on the source pixelmap and the input width and height. |
-| [Image_ErrorCode OH_PixelmapNative_CreateScaledPixelMapWithAntiAliasing(OH_PixelmapNative *srcPixelmap, OH_PixelmapNative **dstPixelmap, float scaleX, float scaleY, OH_PixelmapNative_AntiAliasingLevel level)](#oh_pixelmapnative_createscaledpixelmapwithantialiasing) | Create a scaled pixelmap based on the source pixelmap and the input width and height with anti-aliasing. |
-| [Image_ErrorCode OH_PixelmapNative_ApplyTranslate(OH_PixelmapNative *pixelmap, float x, float y)](#oh_pixelmapnative_applytranslate) | Repositions the PixelMap in the horizontal and/or vertical directions. |
-| [Image_ErrorCode OH_PixelmapNative_Translate(OH_PixelmapNative *pixelmap, float x, float y)](#oh_pixelmapnative_translate) | Translates this image based on the input coordinates. It is recommended to use [OH_PixelmapNative_ApplyTranslate](capi-pixelmap-native-h.md#oh_pixelmapnative_applytranslate). |
-| [Image_ErrorCode OH_PixelmapNative_CreateAlphaPixelmap(OH_PixelmapNative *srcPixelmap, OH_PixelmapNative **dstPixelmap)](#oh_pixelmapnative_createalphapixelmap) | Creates a PixelMap with only alpha channel from the source PixelMap. |
-| [Image_ErrorCode OH_PixelmapNative_Clone(OH_PixelmapNative *srcPixelmap, OH_PixelmapNative **dstPixelmap)](#oh_pixelmapnative_clone) | Clones a PixelMap from the source PixelMap. |
-| [Image_ErrorCode OH_PixelmapNative_CreateCroppedAndScaledPixelMap(OH_PixelmapNative *srcPixelmap, Image_Region *region, Image_Scale *scale, OH_PixelmapNative_AntiAliasingLevel level, OH_PixelmapNative **dstPixelmap)](#oh_pixelmapnative_createcroppedandscaledpixelmap) | Creates a cropped and then scaled PixelMap based on the source PixelMap. |
-| [Image_ErrorCode OH_PixelmapNative_ApplyRotate(OH_PixelmapNative *pixelmap, float angle)](#oh_pixelmapnative_applyrotate) | Rotates the PixelMap. Note: YUV format PixelMaps only support rotation angles that are multiples of 90 degrees. |
-| [Image_ErrorCode OH_PixelmapNative_Rotate(OH_PixelmapNative *pixelmap, float angle)](#oh_pixelmapnative_rotate) | Rotates this image based on the input angle. It is recommended to use [OH_PixelmapNative_ApplyRotate](capi-pixelmap-native-h.md#oh_pixelmapnative_applyrotate). |
-| [Image_ErrorCode OH_PixelmapNative_ApplyFlip(OH_PixelmapNative *pixelmap, bool shouldFlipHorizontally, bool shouldFlipVertically)](#oh_pixelmapnative_applyflip) | Flips the PixelMap in the horizontal and/or vertical directions. |
-| [Image_ErrorCode OH_PixelmapNative_Flip(OH_PixelmapNative *pixelmap, bool shouldFlipHorizontally, bool shouldFlipVertically)](#oh_pixelmapnative_flip) | Flips this image horizontally or vertically, or both. It is recommended to use [OH_PixelmapNative_ApplyFlip](capi-pixelmap-native-h.md#oh_pixelmapnative_applyflip). |
-| [Image_ErrorCode OH_PixelmapNative_ApplyCrop(OH_PixelmapNative *pixelmap, Image_Region *region)](#oh_pixelmapnative_applycrop) | Crops the PixelMap. |
-| [Image_ErrorCode OH_PixelmapNative_Crop(OH_PixelmapNative *pixelmap, Image_Region *region)](#oh_pixelmapnative_crop) | Crops this image based on the input size. It is recommended to use [OH_PixelmapNative_ApplyCrop](capi-pixelmap-native-h.md#oh_pixelmapnative_applycrop). |
-| [Image_ErrorCode OH_PixelmapNative_Release(OH_PixelmapNative *pixelmap)](#oh_pixelmapnative_release) | Releases an <b>OH_Pixelmap</b> object. |
-| [Image_ErrorCode OH_PixelmapNative_Destroy(OH_PixelmapNative **pixelmap)](#oh_pixelmapnative_destroy) | Destroys an <b>OH_PixelmapNative</b> object and deallocates its resources. |
-| [Image_ErrorCode OH_PixelmapNative_ConvertAlphaType(OH_PixelmapNative *srcPixelmap, OH_PixelmapNative *dstPixelmap, const bool toPremul)](#oh_pixelmapnative_convertalphatype) | Converts the alpha type of the PixelMap to either premultiplied or unpremultiplied. The conversion only supports pixel formats that have an alpha channel, except RGBA_F16. |
-| [Image_ErrorCode OH_PixelmapNative_ConvertAlphaFormat(OH_PixelmapNative* srcpixelmap, OH_PixelmapNative* dstpixelmap, const bool isPremul)](#oh_pixelmapnative_convertalphaformat) | Converting images to alpha format It is recommended to use [OH_PixelmapNative_ConvertAlphaType](capi-pixelmap-native-h.md#oh_pixelmapnative_convertalphatype). |
-| [Image_ErrorCode OH_PixelmapNative_CreateEmptyPixelmap(OH_Pixelmap_InitializationOptions *options, OH_PixelmapNative **pixelmap)](#oh_pixelmapnative_createemptypixelmap) | Create a empty <b>PixelMap</b> object. |
-| [Image_ErrorCode OH_PixelmapNative_CreateEmptyPixelmapUsingAllocator(OH_Pixelmap_InitializationOptions *options, IMAGE_ALLOCATOR_MODE allocator, OH_PixelmapNative **pixelmap)](#oh_pixelmapnative_createemptypixelmapusingallocator) | Creates a empty pixelmap based on options [OH_Pixelmap_InitializationOptions](capi-image-nativemodule-oh-pixelmap-initializationoptions.md), the memory type used by the pixelmap can be specified by allocatorType [IMAGE_ALLOCATOR_MODE](capi-image-common-h.md#image_allocator_mode). By default, the system selects the memory type based on the image type, image size, platform capability, etc. When processing the pixelmap returned by this interface, please always consider the impact of stride. |
-| [Image_ErrorCode OH_PixelmapNative_CreatePixelmapFromSurface(const char *surfaceId, size_t length, OH_PixelmapNative **pixelmap)](#oh_pixelmapnative_createpixelmapfromsurface) | Creates a PixelMap from a Surface with the Surface ID. |
-| [Image_ErrorCode OH_PixelmapNative_CreatePixelmapFromSurfaceWithTransformation(const char *surfaceId, size_t length, bool transformEnabled, OH_PixelmapNative **pixelmap)](#oh_pixelmapnative_createpixelmapfromsurfacewithtransformation) | Creates a PixelMap object based on the ID of a Surface with transformation. |
-| [Image_ErrorCode OH_PixelmapNative_CreatePixelmapFromNativeBuffer(OH_NativeBuffer *nativeBuffer, OH_PixelmapNative **pixelmap)](#oh_pixelmapnative_createpixelmapfromnativebuffer) | Creates a PixelMap from a native buffer. |
-| [Image_ErrorCode OH_PixelmapNative_GetMetadata(OH_PixelmapNative *pixelmap, OH_Pixelmap_HdrMetadataKey key, OH_Pixelmap_HdrMetadataValue **value)](#oh_pixelmapnative_getmetadata) | Get metadata. |
-| [Image_ErrorCode OH_PixelmapNative_SetMetadata(OH_PixelmapNative *pixelmap, OH_Pixelmap_HdrMetadataKey key, OH_Pixelmap_HdrMetadataValue *value)](#oh_pixelmapnative_setmetadata) | Set metadata. |
-| [Image_ErrorCode OH_PixelmapNative_GetNativeBuffer(OH_PixelmapNative *pixelmap, OH_NativeBuffer **nativeBuffer)](#oh_pixelmapnative_getnativebuffer) | Get the native buffer from the PixelMap. |
-| [Image_ErrorCode OH_PixelmapNative_GetColorSpaceNative(OH_PixelmapNative *pixelmap, OH_NativeColorSpaceManager **colorSpaceNative)](#oh_pixelmapnative_getcolorspacenative) | Get the native colorspace from the PixelMap. |
-| [Image_ErrorCode OH_PixelmapNative_SetColorSpaceNative(OH_PixelmapNative *pixelmap, OH_NativeColorSpaceManager *colorSpaceNative)](#oh_pixelmapnative_setcolorspacenative) | Set the native colorspace for the PixelMap. |
-| [Image_ErrorCode OH_PixelmapNative_SetMemoryName(OH_PixelmapNative *pixelmap, char *name, size_t *size)](#oh_pixelmapnative_setmemoryname) | Set pixelmap memory name. |
-| [Image_ErrorCode OH_PixelmapNative_GetByteCount(OH_PixelmapNative *pixelmap, uint32_t *byteCount)](#oh_pixelmapnative_getbytecount) | Get the total number of bytes occupied by all pixels in the Pixelmap, without any padding. |
-| [Image_ErrorCode OH_PixelmapNative_GetAllocationByteCount(OH_PixelmapNative *pixelmap, uint32_t *allocationByteCount)](#oh_pixelmapnative_getallocationbytecount) | Get the size of the allocated memory used to store this pixelmap's pixels. |
-| [Image_ErrorCode OH_PixelmapNative_AccessPixels(OH_PixelmapNative *pixelmap, void **addr)](#oh_pixelmapnative_accesspixels) | Obtains the memory address of a PixelMap and locks the memory. When the memory is locked, any operation that modifies or releases the PixelMap will fail and return [IMAGE_BAD_PARAMETER](capi-image-common-h.md#image_errorcode). |
-| [Image_ErrorCode OH_PixelmapNative_UnaccessPixels(OH_PixelmapNative *pixelmap)](#oh_pixelmapnative_unaccesspixels) | Unlocks the memory of the PixelMap data. This function is used with [OH_PixelmapNative_AccessPixels](capi-pixelmap-native-h.md#oh_pixelmapnative_accesspixels) in pairs. |
-| [Image_ErrorCode OH_PixelmapNative_GetUniqueId(OH_PixelmapNative *pixelmap, uint32_t *uniqueId)](#oh_pixelmapnative_getuniqueid) | Gets the unique ID of a PixelMap. |
-| [Image_ErrorCode OH_PixelmapNative_IsReleased(OH_PixelmapNative *pixelmap, bool *released)](#oh_pixelmapnative_isreleased) | Checks whether the PixelMap has been released. |
+| [Image_ErrorCode OH_PixelmapInitializationOptions_Create(OH_Pixelmap_InitializationOptions \*\*options)](#oh_pixelmapinitializationoptions_create) | Create a for InitializationOtions struct. |
+| [Image_ErrorCode OH_PixelmapInitializationOptions_GetWidth(OH_Pixelmap_InitializationOptions \*options, uint32_t \*width)](#oh_pixelmapinitializationoptions_getwidth) | Get width number for InitializationOtions struct. |
+| [Image_ErrorCode OH_PixelmapInitializationOptions_SetWidth(OH_Pixelmap_InitializationOptions \*options, uint32_t width)](#oh_pixelmapinitializationoptions_setwidth) | Set width number for InitializationOtions struct. |
+| [Image_ErrorCode OH_PixelmapInitializationOptions_GetHeight(OH_Pixelmap_InitializationOptions \*options, uint32_t \*height)](#oh_pixelmapinitializationoptions_getheight) | Get height number for InitializationOtions struct. |
+| [Image_ErrorCode OH_PixelmapInitializationOptions_SetHeight(OH_Pixelmap_InitializationOptions \*options, uint32_t height)](#oh_pixelmapinitializationoptions_setheight) | Set height number for InitializationOtions struct. |
+| [Image_ErrorCode OH_PixelmapInitializationOptions_GetPixelFormat(OH_Pixelmap_InitializationOptions \*options, int32_t \*pixelFormat)](#oh_pixelmapinitializationoptions_getpixelformat) | Get pixelFormat number for InitializationOtions struct. |
+| [Image_ErrorCode OH_PixelmapInitializationOptions_SetPixelFormat(OH_Pixelmap_InitializationOptions \*options, int32_t pixelFormat)](#oh_pixelmapinitializationoptions_setpixelformat) | Set pixelFormat number for InitializationOptions struct. |
+| [Image_ErrorCode OH_PixelmapInitializationOptions_GetSrcPixelFormat(OH_Pixelmap_InitializationOptions \*options, int32_t \*srcpixelFormat)](#oh_pixelmapinitializationoptions_getsrcpixelformat) | Get pixelFormat number for InitializationOptions struct. |
+| [Image_ErrorCode OH_PixelmapInitializationOptions_SetSrcPixelFormat(OH_Pixelmap_InitializationOptions \*options, int32_t srcpixelFormat)](#oh_pixelmapinitializationoptions_setsrcpixelformat) | Set pixelFormat number for InitializationOptions struct. |
+| [Image_ErrorCode OH_PixelmapInitializationOptions_GetRowStride(OH_Pixelmap_InitializationOptions \*options, int32_t \*rowStride)](#oh_pixelmapinitializationoptions_getrowstride) | Get rowStride for InitializationOptions struct. |
+| [Image_ErrorCode OH_PixelmapInitializationOptions_SetRowStride(OH_Pixelmap_InitializationOptions \*options, int32_t rowStride)](#oh_pixelmapinitializationoptions_setrowstride) | Set rowStride number for InitializationOptions struct. |
+| [Image_ErrorCode OH_PixelmapInitializationOptions_GetAlphaType(OH_Pixelmap_InitializationOptions \*options, int32_t \*alphaType)](#oh_pixelmapinitializationoptions_getalphatype) | Get alphaType number for InitializationOtions struct. |
+| [Image_ErrorCode OH_PixelmapInitializationOptions_SetAlphaType(OH_Pixelmap_InitializationOptions \*options, int32_t alphaType)](#oh_pixelmapinitializationoptions_setalphatype) | Set alphaType number for InitializationOtions struct. |
+| [Image_ErrorCode OH_PixelmapInitializationOptions_GetEditable(OH_Pixelmap_InitializationOptions \*options, bool \*editable)](#oh_pixelmapinitializationoptions_geteditable) | Get editable for InitializationOptions struct. |
+| [Image_ErrorCode OH_PixelmapInitializationOptions_SetEditable(OH_Pixelmap_InitializationOptions \*options, bool editable)](#oh_pixelmapinitializationoptions_seteditable) | Set editable for InitializationOptions struct. |
+| [Image_ErrorCode OH_PixelmapInitializationOptions_Release(OH_Pixelmap_InitializationOptions \*options)](#oh_pixelmapinitializationoptions_release) | delete InitializationOtions pointer. |
+| [Image_ErrorCode OH_PixelmapImageInfo_Create(OH_Pixelmap_ImageInfo \*\*info)](#oh_pixelmapimageinfo_create) | Create imageinfo struct . |
+| [Image_ErrorCode OH_PixelmapImageInfo_GetWidth(OH_Pixelmap_ImageInfo \*info, uint32_t \*width)](#oh_pixelmapimageinfo_getwidth) | Get width number for imageinfo struct. |
+| [Image_ErrorCode OH_PixelmapImageInfo_GetHeight(OH_Pixelmap_ImageInfo \*info, uint32_t \*height)](#oh_pixelmapimageinfo_getheight) | Get height number for imageinfo struct. |
+| [Image_ErrorCode OH_PixelmapImageInfo_GetAlphaMode(OH_Pixelmap_ImageInfo \*info, int32_t \*alphaMode)](#oh_pixelmapimageinfo_getalphamode) | Get alphaMode number for imageinfo struct. |
+| [Image_ErrorCode OH_PixelmapImageInfo_GetRowStride(OH_Pixelmap_ImageInfo \*info, uint32_t \*rowStride)](#oh_pixelmapimageinfo_getrowstride) | Get rowStride number for imageinfo struct. |
+| [Image_ErrorCode OH_PixelmapImageInfo_GetPixelFormat(OH_Pixelmap_ImageInfo \*info, int32_t \*pixelFormat)](#oh_pixelmapimageinfo_getpixelformat) | Get pixelFormat number for imageinfo struct. |
+| [Image_ErrorCode OH_PixelmapImageInfo_GetAlphaType(OH_Pixelmap_ImageInfo \*info, int32_t \*alphaType)](#oh_pixelmapimageinfo_getalphatype) | Get alphaType number for imageinfo struct. |
+| [Image_ErrorCode OH_PixelmapImageInfo_GetDynamicRange(OH_Pixelmap_ImageInfo \*info, bool \*isHdr)](#oh_pixelmapimageinfo_getdynamicrange) | Get isHdr boolean for imageinfo struct. |
+| [Image_ErrorCode OH_PixelmapImageInfo_Release(OH_Pixelmap_ImageInfo \*info)](#oh_pixelmapimageinfo_release) | Delete imageinfo struct pointer. |
+| [Image_ErrorCode OH_PixelmapNative_CreatePixelmap(uint8_t \*data, size_t dataLength, OH_Pixelmap_InitializationOptions \*options, OH_PixelmapNative \*\*pixelmap)](#oh_pixelmapnative_createpixelmap) | Creates a <b>PixelMap</b> object. |
+| [Image_ErrorCode OH_PixelmapNative_CreatePixelmapUsingAllocator(uint8_t \*data, size_t dataLength, OH_Pixelmap_InitializationOptions \*options, IMAGE_ALLOCATOR_MODE allocator, OH_PixelmapNative \*\*pixelmap)](#oh_pixelmapnative_createpixelmapusingallocator) | Creates a pixelmap based on options [OH_Pixelmap_InitializationOptions](capi-image-nativemodule-oh-pixelmap-initializationoptions.md), the memory type used by the pixelmap can be specified by allocatorType [IMAGE_ALLOCATOR_MODE](capi-image-common-h.md#image_allocator_mode). By default, the system selects the memory type based on the image type, image size, platform capability, etc. When processing the pixelmap returned by this interface, please always consider the impact of stride. |
+| [Image_ErrorCode OH_PixelmapNative_ConvertPixelmapNativeToNapi(napi_env env, OH_PixelmapNative \*pixelmapNative, napi_value \*pixelmapNapi)](#oh_pixelmapnative_convertpixelmapnativetonapi) | Convert a native <b>PixelMap</b> object to <b>PixelMap</b> napi object. |
+| [Image_ErrorCode OH_PixelmapNative_ConvertPixelmapNativeFromNapi(napi_env env, napi_value pixelmapNapi, OH_PixelmapNative \*\*pixelmapNative)](#oh_pixelmapnative_convertpixelmapnativefromnapi) | Convert a <b>PixelMap</b> napi object to native <b>PixelMap</b> object. |
+| [Image_ErrorCode OH_PixelmapNative_ReadPixels(OH_PixelmapNative \*pixelmap, uint8_t \*destination, size_t \*bufferSize)](#oh_pixelmapnative_readpixels) | Reads data of this pixel map to an Buffer. If this pixel map is created in the BGRA_8888 format, the data read is the same as the original data. |
+| [Image_ErrorCode OH_PixelmapNative_WritePixels(OH_PixelmapNative \*pixelmap, uint8_t \*source, size_t bufferSize)](#oh_pixelmapnative_writepixels) | Reads image data in an Buffer and writes the data to a Pixelmap object. |
+| [Image_ErrorCode OH_PixelmapNative_WritePixelsWithPixelFormat(OH_PixelmapNative \*pixelmap, const uint8_t \*source, uint32_t bufferSize, PIXEL_FORMAT sourcePixelFormat)](#oh_pixelmapnative_writepixelswithpixelformat) | Writes pixel data in the specified pixel format from a buffer to the entire PixelMap.<br> Supported source pixel formats are [PIXEL_FORMAT_RGBA_8888](capi-pixelmap-native-h.md#pixel_format), [PIXEL_FORMAT_RGB_888](capi-pixelmap-native-h.md#pixel_format), [PIXEL_FORMAT_RGB_565](capi-pixelmap-native-h.md#pixel_format), and [PIXEL_FORMAT_RGBA_F16](capi-pixelmap-native-h.md#pixel_format). Source rows must be tightly packed without row padding. The minimum required buffer size is the PixelMap width multiplied by the PixelMap height and the number of bytes per pixel of sourcePixelFormat. To write source data with a customized row stride or offset, use [OH_PixelmapNative_WritePixelsToAreaWithPixelFormat](capi-pixelmap-native-h.md#oh_pixelmapnative_writepixelstoareawithpixelformat).<br> This function executes synchronously and may allocate memory and convert pixel data. Execution time depends on the number of pixels and the pixel formats. For large images, call this function from a worker thread to avoid blocking the UI thread. The source buffer must remain valid and unchanged until this function returns. The caller must serialize access to the same PixelMap, including reads, writes, pixel access, and release. Do not make reentrant calls on the same PixelMap or call this function from a signal handler. If the PixelMap is locked or not editable, this function returns IMAGE_UNSUPPORTED_OPERATION without waiting for it to become writable. Failed operations are not automatically retried. A failed write does not guarantee that the PixelMap pixel data remains unchanged. Do not use the pixel contents from a failed write; restore them from a known-good source or recreate the PixelMap after resolving the failure. For parameter or conversion errors, correct the input or select a supported format. For allocation or copy errors, check the available memory and buffer validity before performing another write. |
+| [Image_ErrorCode OH_PixelmapNative_ReadPixelsFromArea(OH_PixelmapNative \*pixelmap, Image_PositionArea \*area)](#oh_pixelmapnative_readpixelsfromarea) | Reads data from a certain area of the PixelMap to a buffer. The resulting data will be in BGRA_8888 format. |
+| [Image_ErrorCode OH_PixelmapNative_WritePixelsToArea(OH_PixelmapNative \*pixelmap, Image_PositionArea \*area)](#oh_pixelmapnative_writepixelstoarea) | Writes data from a buffer to a certain area of the PixelMap. The source data should be in BGRA_8888 format. |
+| [Image_ErrorCode OH_PixelmapNative_WritePixelsToAreaWithPixelFormat(OH_PixelmapNative \*pixelmap, const Image_PositionArea \*area, PIXEL_FORMAT sourcePixelFormat)](#oh_pixelmapnative_writepixelstoareawithpixelformat) | Writes pixel data in the specified pixel format from a buffer to a certain area of the PixelMap.<br> Supported source pixel formats are [PIXEL_FORMAT_RGBA_8888](capi-pixelmap-native-h.md#pixel_format), [PIXEL_FORMAT_RGB_888](capi-pixelmap-native-h.md#pixel_format), [PIXEL_FORMAT_RGB_565](capi-pixelmap-native-h.md#pixel_format), and [PIXEL_FORMAT_RGBA_F16](capi-pixelmap-native-h.md#pixel_format). area->stride must be greater than or equal to area->region.width multiplied by the number of bytes per pixel of sourcePixelFormat. The minimum required buffer size is calculated as follows: area->offset + (area->region.height - 1) * area->stride + area->region.width * bytesPerPixel(sourcePixelFormat).<br> This function executes synchronously and may allocate memory and convert pixel data. Execution time depends on the number of pixels in the region and the pixel formats. For large regions, call this function from a worker thread to avoid blocking the UI thread. The area information and source pixel buffer must remain valid and unchanged until this function returns. The caller must serialize access to the same PixelMap, including reads, writes, pixel access, and release. Do not make reentrant calls on the same PixelMap or call this function from a signal handler. If the PixelMap is locked or not editable, this function returns IMAGE_UNSUPPORTED_OPERATION without waiting for it to become writable. Failed operations are not automatically retried. A failed write does not guarantee that the pixel data in the specified region remains unchanged. Do not use the pixel contents from a failed write; restore them from a known-good source or recreate the PixelMap after resolving the failure. For parameter or conversion errors, correct the input or select a supported format. For allocation or copy errors, check the available memory and buffer validity before performing another write. |
+| [Image_ErrorCode OH_PixelmapNative_GetArgbPixels(OH_PixelmapNative \*pixelmap, uint8_t \*destination, size_t \*bufferSize)](#oh_pixelmapnative_getargbpixels) | Get argb pixel buffer from pixelmap. |
+| [Image_ErrorCode OH_PixelmapNative_ToSdr(OH_PixelmapNative \*pixelmap)](#oh_pixelmapnative_tosdr) | Convert [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) to standard dynamic range. |
+| [Image_ErrorCode OH_PixelmapNative_GetImageInfo(OH_PixelmapNative \*pixelmap, OH_Pixelmap_ImageInfo \*imageInfo)](#oh_pixelmapnative_getimageinfo) | Obtains pixel map information of this image. |
+| [Image_ErrorCode OH_PixelmapNative_SetOpacity(OH_PixelmapNative \*pixelmap, float value)](#oh_pixelmapnative_setopacity) | Sets opacity of the PixelMap. Every pixel will be set to the same opacity value. |
+| [Image_ErrorCode OH_PixelmapNative_Opacity(OH_PixelmapNative \*pixelmap, float rate)](#oh_pixelmapnative_opacity) | Sets an opacity rate for this image pixel map. It is recommended to use [OH_PixelmapNative_SetOpacity](capi-pixelmap-native-h.md#oh_pixelmapnative_setopacity). |
+| [Image_ErrorCode OH_PixelmapNative_ApplyScale(OH_PixelmapNative \*pixelmap, float scaleX, float scaleY)](#oh_pixelmapnative_applyscale) | Scales the PixelMap in the horizontal and/or vertical dimensions. |
+| [Image_ErrorCode OH_PixelmapNative_Scale(OH_PixelmapNative \*pixelmap, float scaleX, float scaleY)](#oh_pixelmapnative_scale) | Scales this image based on the input width and height. It is recommended to use [OH_PixelmapNative_ApplyScale](capi-pixelmap-native-h.md#oh_pixelmapnative_applyscale). |
+| [Image_ErrorCode OH_PixelmapNative_ApplyScaleWithAntiAliasing(OH_PixelmapNative \*pixelmap, float scaleX, float scaleY, OH_PixelmapNative_AntiAliasingLevel level)](#oh_pixelmapnative_applyscalewithantialiasing) | Scales the PixelMap in the horizontal and/or vertical dimensions with anti-aliasing. |
+| [Image_ErrorCode OH_PixelmapNative_ScaleWithAntiAliasing(OH_PixelmapNative \*pixelmap, float scaleX, float scaleY, OH_PixelmapNative_AntiAliasingLevel level)](#oh_pixelmapnative_scalewithantialiasing) | Scales this image based on the input width and height with anti-aliasing. It is recommended to use [OH_PixelmapNative_ApplyScaleWithAntiAliasing](capi-pixelmap-native-h.md#oh_pixelmapnative_applyscalewithantialiasing). |
+| [Image_ErrorCode OH_PixelmapNative_CreateScaledPixelMap(OH_PixelmapNative \*srcPixelmap, OH_PixelmapNative \*\*dstPixelmap, float scaleX, float scaleY)](#oh_pixelmapnative_createscaledpixelmap) | Create a scaled pixelmap based on the source pixelmap and the input width and height. |
+| [Image_ErrorCode OH_PixelmapNative_CreateScaledPixelMapWithAntiAliasing(OH_PixelmapNative \*srcPixelmap, OH_PixelmapNative \*\*dstPixelmap, float scaleX, float scaleY, OH_PixelmapNative_AntiAliasingLevel level)](#oh_pixelmapnative_createscaledpixelmapwithantialiasing) | Create a scaled pixelmap based on the source pixelmap and the input width and height with anti-aliasing. |
+| [Image_ErrorCode OH_PixelmapNative_ApplyTranslate(OH_PixelmapNative \*pixelmap, float x, float y)](#oh_pixelmapnative_applytranslate) | Repositions the PixelMap in the horizontal and/or vertical directions. |
+| [Image_ErrorCode OH_PixelmapNative_Translate(OH_PixelmapNative \*pixelmap, float x, float y)](#oh_pixelmapnative_translate) | Translates this image based on the input coordinates. It is recommended to use [OH_PixelmapNative_ApplyTranslate](capi-pixelmap-native-h.md#oh_pixelmapnative_applytranslate). |
+| [Image_ErrorCode OH_PixelmapNative_CreateAlphaPixelmap(OH_PixelmapNative \*srcPixelmap, OH_PixelmapNative \*\*dstPixelmap)](#oh_pixelmapnative_createalphapixelmap) | Creates a PixelMap with only alpha channel from the source PixelMap. |
+| [Image_ErrorCode OH_PixelmapNative_Clone(OH_PixelmapNative \*srcPixelmap, OH_PixelmapNative \*\*dstPixelmap)](#oh_pixelmapnative_clone) | Clones a PixelMap from the source PixelMap. |
+| [Image_ErrorCode OH_PixelmapNative_CreateCroppedAndScaledPixelMap(OH_PixelmapNative \*srcPixelmap, Image_Region \*region, Image_Scale \*scale, OH_PixelmapNative_AntiAliasingLevel level, OH_PixelmapNative \*\*dstPixelmap)](#oh_pixelmapnative_createcroppedandscaledpixelmap) | Creates a cropped and then scaled PixelMap based on the source PixelMap. |
+| [Image_ErrorCode OH_PixelmapNative_ApplyRotate(OH_PixelmapNative \*pixelmap, float angle)](#oh_pixelmapnative_applyrotate) | Rotates the PixelMap. Note: YUV format PixelMaps only support rotation angles that are multiples of 90 degrees. |
+| [Image_ErrorCode OH_PixelmapNative_Rotate(OH_PixelmapNative \*pixelmap, float angle)](#oh_pixelmapnative_rotate) | Rotates this image based on the input angle. It is recommended to use [OH_PixelmapNative_ApplyRotate](capi-pixelmap-native-h.md#oh_pixelmapnative_applyrotate). |
+| [Image_ErrorCode OH_PixelmapNative_ApplyFlip(OH_PixelmapNative \*pixelmap, bool shouldFlipHorizontally, bool shouldFlipVertically)](#oh_pixelmapnative_applyflip) | Flips the PixelMap in the horizontal and/or vertical directions. |
+| [Image_ErrorCode OH_PixelmapNative_Flip(OH_PixelmapNative \*pixelmap, bool shouldFlipHorizontally, bool shouldFlipVertically)](#oh_pixelmapnative_flip) | Flips this image horizontally or vertically, or both. It is recommended to use [OH_PixelmapNative_ApplyFlip](capi-pixelmap-native-h.md#oh_pixelmapnative_applyflip). |
+| [Image_ErrorCode OH_PixelmapNative_ApplyCrop(OH_PixelmapNative \*pixelmap, Image_Region \*region)](#oh_pixelmapnative_applycrop) | Crops the PixelMap. |
+| [Image_ErrorCode OH_PixelmapNative_Crop(OH_PixelmapNative \*pixelmap, Image_Region \*region)](#oh_pixelmapnative_crop) | Crops this image based on the input size. It is recommended to use [OH_PixelmapNative_ApplyCrop](capi-pixelmap-native-h.md#oh_pixelmapnative_applycrop). |
+| [Image_ErrorCode OH_PixelmapNative_Release(OH_PixelmapNative \*pixelmap)](#oh_pixelmapnative_release) | Releases an <b>OH_Pixelmap</b> object. |
+| [Image_ErrorCode OH_PixelmapNative_Destroy(OH_PixelmapNative \*\*pixelmap)](#oh_pixelmapnative_destroy) | Destroys an <b>OH_PixelmapNative</b> object and deallocates its resources. |
+| [Image_ErrorCode OH_PixelmapNative_ConvertAlphaType(OH_PixelmapNative \*srcPixelmap, OH_PixelmapNative \*dstPixelmap, const bool toPremul)](#oh_pixelmapnative_convertalphatype) | Converts the alpha type of the PixelMap to either premultiplied or unpremultiplied. The conversion only supports pixel formats that have an alpha channel, except RGBA_F16. |
+| [Image_ErrorCode OH_PixelmapNative_ConvertAlphaFormat(OH_PixelmapNative\* srcpixelmap, OH_PixelmapNative\* dstpixelmap, const bool isPremul)](#oh_pixelmapnative_convertalphaformat) | Converting images to alpha format It is recommended to use [OH_PixelmapNative_ConvertAlphaType](capi-pixelmap-native-h.md#oh_pixelmapnative_convertalphatype). |
+| [Image_ErrorCode OH_PixelmapNative_CreateEmptyPixelmap(OH_Pixelmap_InitializationOptions \*options, OH_PixelmapNative \*\*pixelmap)](#oh_pixelmapnative_createemptypixelmap) | Create a empty <b>PixelMap</b> object. |
+| [Image_ErrorCode OH_PixelmapNative_CreateEmptyPixelmapUsingAllocator(OH_Pixelmap_InitializationOptions \*options, IMAGE_ALLOCATOR_MODE allocator, OH_PixelmapNative \*\*pixelmap)](#oh_pixelmapnative_createemptypixelmapusingallocator) | Creates a empty pixelmap based on options [OH_Pixelmap_InitializationOptions](capi-image-nativemodule-oh-pixelmap-initializationoptions.md), the memory type used by the pixelmap can be specified by allocatorType [IMAGE_ALLOCATOR_MODE](capi-image-common-h.md#image_allocator_mode). By default, the system selects the memory type based on the image type, image size, platform capability, etc. When processing the pixelmap returned by this interface, please always consider the impact of stride. |
+| [Image_ErrorCode OH_PixelmapNative_CreatePixelmapFromSurface(const char \*surfaceId, size_t length, OH_PixelmapNative \*\*pixelmap)](#oh_pixelmapnative_createpixelmapfromsurface) | Creates a PixelMap from a Surface with the Surface ID. |
+| [Image_ErrorCode OH_PixelmapNative_CreatePixelmapFromSurfaceWithTransformation(const char \*surfaceId, size_t length, bool transformEnabled, OH_PixelmapNative \*\*pixelmap)](#oh_pixelmapnative_createpixelmapfromsurfacewithtransformation) | Creates a PixelMap object based on the ID of a Surface with transformation. |
+| [Image_ErrorCode OH_PixelmapNative_CreatePixelmapFromNativeBuffer(OH_NativeBuffer \*nativeBuffer, OH_PixelmapNative \*\*pixelmap)](#oh_pixelmapnative_createpixelmapfromnativebuffer) | Creates a PixelMap from a native buffer. |
+| [Image_ErrorCode OH_PixelmapNative_GetMetadata(OH_PixelmapNative \*pixelmap, OH_Pixelmap_HdrMetadataKey key, OH_Pixelmap_HdrMetadataValue \*\*value)](#oh_pixelmapnative_getmetadata) | Get metadata. |
+| [Image_ErrorCode OH_PixelmapNative_SetMetadata(OH_PixelmapNative \*pixelmap, OH_Pixelmap_HdrMetadataKey key, OH_Pixelmap_HdrMetadataValue \*value)](#oh_pixelmapnative_setmetadata) | Set metadata. |
+| [Image_ErrorCode OH_PixelmapNative_GetNativeBuffer(OH_PixelmapNative \*pixelmap, OH_NativeBuffer \*\*nativeBuffer)](#oh_pixelmapnative_getnativebuffer) | Get the native buffer from the PixelMap. |
+| [Image_ErrorCode OH_PixelmapNative_GetColorSpaceNative(OH_PixelmapNative \*pixelmap, OH_NativeColorSpaceManager \*\*colorSpaceNative)](#oh_pixelmapnative_getcolorspacenative) | Get the native colorspace from the PixelMap. |
+| [Image_ErrorCode OH_PixelmapNative_SetColorSpaceNative(OH_PixelmapNative \*pixelmap, OH_NativeColorSpaceManager \*colorSpaceNative)](#oh_pixelmapnative_setcolorspacenative) | Set the native colorspace for the PixelMap. |
+| [Image_ErrorCode OH_PixelmapNative_SetMemoryName(OH_PixelmapNative \*pixelmap, char \*name, size_t \*size)](#oh_pixelmapnative_setmemoryname) | Set pixelmap memory name. |
+| [Image_ErrorCode OH_PixelmapNative_GetByteCount(OH_PixelmapNative \*pixelmap, uint32_t \*byteCount)](#oh_pixelmapnative_getbytecount) | Get the total number of bytes occupied by all pixels in the Pixelmap, without any padding. |
+| [Image_ErrorCode OH_PixelmapNative_GetAllocationByteCount(OH_PixelmapNative \*pixelmap, uint32_t \*allocationByteCount)](#oh_pixelmapnative_getallocationbytecount) | Get the size of the allocated memory used to store this pixelmap's pixels. |
+| [Image_ErrorCode OH_PixelmapNative_AccessPixels(OH_PixelmapNative \*pixelmap, void \*\*addr)](#oh_pixelmapnative_accesspixels) | Obtains the memory address of a PixelMap and locks the memory. When the memory is locked, any operation that modifies or releases the PixelMap will fail and return [IMAGE_BAD_PARAMETER](capi-image-common-h.md#image_errorcode). |
+| [Image_ErrorCode OH_PixelmapNative_UnaccessPixels(OH_PixelmapNative \*pixelmap)](#oh_pixelmapnative_unaccesspixels) | Unlocks the memory of the PixelMap data. This function is used with [OH_PixelmapNative_AccessPixels](capi-pixelmap-native-h.md#oh_pixelmapnative_accesspixels) in pairs. |
+| [Image_ErrorCode OH_PixelmapNative_PinPurgeableMemory(OH_PixelmapNative \*pixelmap)](#oh_pixelmapnative_pinpurgeablememory) | Performs a pin operation on the recoverable memory associated with the PixelMap so that the PixelMap content is not reclaimed by the system until the pin count decreases to 0. If the PixelMap content has been reclaimed by the system, the PixelMap content is recreated synchronously. After the interface is invoked successfully, the PixelMap content can be accessed. For details about the association conditions during decoding, see [OH_DecodingOptions_SetPurgeableMode](capi-image-source-native-h.md#oh_decodingoptions_setpurgeablemode). The pin count is increased by 1 each time the function is successfully invoked. After the function is used, [OH_PixelmapNative_UnpinPurgeableMemory](capi-pixelmap-native-h.md#oh_pixelmapnative_unpinpurgeablememory) should be invoked to release the added pin reference. Pin/Unpin does not provide a PixelMap access mutex, nor is it a substitute for [OH_PixelmapNative_Release](capi-pixelmap-native-h.md#oh_pixelmapnative_release). This interface is executed synchronously. The UI thread may be blocked during reconstruction. When the PixelMap is not associated with the recyclable memory, the recyclable memory function is not enabled, or the same thread invokes this interface for the PixelMap being rebuilt in the rebuilding callback, the result is Image_UNSUPPORTED_OPERATION. When content protection or re-establishment fails, the value ofImage_POUGHABLE_PIN_FAILED is returned. Unprotected PixelMap content must not be accessed at this time. |
+| [Image_ErrorCode OH_PixelmapNative_UnpinPurgeableMemory(OH_PixelmapNative \*pixelmap)](#oh_pixelmapnative_unpinpurgeablememory) | Perform the Unpin operation on the PixelMap's recyclable memory to decrement the pin count by 1. After the count decreases to 0, the system can reclaim the PixelMap memory under memory pressure, but it does not mean that the PixelMap memory will be reclaimed immediately. Should be called after the PixelMap content has stopped reading and writing. The first decoded Unpin can release the initial reference directly without calling Pin first. This operation does not release the PixelMap object. Unprotected PixelMap content cannot be read or written after the count is reduced to 0. This interface is executed synchronously. When the pin count is 0, IMAGE_PURGEABLE_UNPIN_FAILED( 7600308) is returned and the count remains unchanged. When the PixelMap is not associated with the recyclable memory, the recyclable memory function is disabled, or the same thread invokes this API for the PixelMap being rebuilt in the rebuilding callback process, the value ofImage_UNSUPPORTED_OPERATION is returned. |
+| [Image_ErrorCode OH_PixelmapNative_IsPurgeable(OH_PixelmapNative \*pixelmap, bool \*isPurgeable)](#oh_pixelmapnative_ispurgeable) | Queries whether the PixelMap is associated with the reclaimable memory. The result is output through isPurgeable. If the recyclable memory has been associated or is being rebuilt, true is output, regardless of the pin count and whether the PixelMap content is reclaimed. If no recyclable memory is associated, false is displayed. This interface does not perform pin or rebuild, and does not determine whether the PixelMap content is reclaimed. The query result indicates the association status at the query time and cannot replace the pin operation. When the association status fails to be queried, the system returns theImage_PEAKABLE_QUERY_FAILED. |
+| [Image_ErrorCode OH_PixelmapNative_DisablePurgeable(OH_PixelmapNative \*pixelmap)](#oh_pixelmapnative_disablepurgeable) | Disassociate the PixelMap from the reclaimable memory, convert the PixelMap memory to non-recyclable memory, and release resources for reconstruction. The PixelMap content is restored on demand when you disassociate it. On success, the [OH_PixelmapNative_IsPurgeable](capi-pixelmap-native-h.md#oh_pixelmapnative_ispurgeable) query returns false, the PixelMap cannot be associated with recyclable memory, and Pin/Unpin returns Image_UNSUPPORTED_OPERATION. The caller does not need to call Pin first, nor does it need to reduce the Pin count to 0. You do not need to invoke Unpin after the operation is successful. This operation preserves the PixelMap object and its memory and does not replace [OH_PixelmapNative_Release](capi-pixelmap-native-h.md#oh_pixelmapnative_release). If this API is called for a PixelMap that is not associated with recyclable memory, the result is Image_SUCCESS. This interface is executed synchronously. Restoring content may block the UI thread. In the rebuild callback, when the same thread invokes this interface for the PixelMap that is being rebuilt, the result is Image_UNSUPPORTED_OPERATION. If the pin or PixelMap fails to be restored during the disassociation process, IMAGE_PURGEABLE_PIN_FAILED(7600307) is returned. In this case, the association of the recyclable memory is retained and the resource is rebuilt, and the caller can retry. |
+| [Image_ErrorCode OH_PixelmapNative_GetUniqueId(OH_PixelmapNative \*pixelmap, uint32_t \*uniqueId)](#oh_pixelmapnative_getuniqueid) | Gets the unique ID of a PixelMap. |
+| [Image_ErrorCode OH_PixelmapNative_IsReleased(OH_PixelmapNative \*pixelmap, bool \*released)](#oh_pixelmapnative_isreleased) | Checks whether the PixelMap has been released. |
 
 ## Enum type description
 
@@ -281,7 +285,7 @@ Create a for InitializationOtions struct.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Pixelmap_InitializationOptions](capi-image-nativemodule-oh-pixelmap-initializationoptions.md) **options | The InitializationOtions pointer will be operated. |
+| [OH_Pixelmap_InitializationOptions](capi-image-nativemodule-oh-pixelmap-initializationoptions.md) \*\*options | The InitializationOtions pointer will be operated. |
 
 **Returns**:
 
@@ -309,8 +313,8 @@ Get width number for InitializationOtions struct.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Pixelmap_InitializationOptions](capi-image-nativemodule-oh-pixelmap-initializationoptions.md) *options | The InitializationOtions pointer will be operated. |
-| uint32_t *width | the number of image width. |
+| [OH_Pixelmap_InitializationOptions](capi-image-nativemodule-oh-pixelmap-initializationoptions.md) \*options | The InitializationOtions pointer will be operated. |
+| uint32_t \*width | the number of image width. |
 
 **Returns**:
 
@@ -338,7 +342,7 @@ Set width number for InitializationOtions struct.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Pixelmap_InitializationOptions](capi-image-nativemodule-oh-pixelmap-initializationoptions.md) *options | The InitializationOtions pointer will be operated. |
+| [OH_Pixelmap_InitializationOptions](capi-image-nativemodule-oh-pixelmap-initializationoptions.md) \*options | The InitializationOtions pointer will be operated. |
 | uint32_t width | the number of image width. |
 
 **Returns**:
@@ -367,8 +371,8 @@ Get height number for InitializationOtions struct.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Pixelmap_InitializationOptions](capi-image-nativemodule-oh-pixelmap-initializationoptions.md) *options | The InitializationOtions pointer will be operated. |
-| uint32_t *height | the number of image height. |
+| [OH_Pixelmap_InitializationOptions](capi-image-nativemodule-oh-pixelmap-initializationoptions.md) \*options | The InitializationOtions pointer will be operated. |
+| uint32_t \*height | the number of image height. |
 
 **Returns**:
 
@@ -396,7 +400,7 @@ Set height number for InitializationOtions struct.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Pixelmap_InitializationOptions](capi-image-nativemodule-oh-pixelmap-initializationoptions.md) *options | The InitializationOtions pointer will be operated. |
+| [OH_Pixelmap_InitializationOptions](capi-image-nativemodule-oh-pixelmap-initializationoptions.md) \*options | The InitializationOtions pointer will be operated. |
 | uint32_t height | the number of image height. |
 
 **Returns**:
@@ -425,8 +429,8 @@ Get pixelFormat number for InitializationOtions struct.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Pixelmap_InitializationOptions](capi-image-nativemodule-oh-pixelmap-initializationoptions.md) *options | The InitializationOtions pointer will be operated. |
-| int32_t *pixelFormat | the number of image pixelFormat. |
+| [OH_Pixelmap_InitializationOptions](capi-image-nativemodule-oh-pixelmap-initializationoptions.md) \*options | The InitializationOtions pointer will be operated. |
+| int32_t \*pixelFormat | the number of image pixelFormat. |
 
 **Returns**:
 
@@ -454,7 +458,7 @@ Set pixelFormat number for InitializationOptions struct.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Pixelmap_InitializationOptions](capi-image-nativemodule-oh-pixelmap-initializationoptions.md) *options | The InitializationOptions pointer will be operated. |
+| [OH_Pixelmap_InitializationOptions](capi-image-nativemodule-oh-pixelmap-initializationoptions.md) \*options | The InitializationOptions pointer will be operated. |
 | int32_t pixelFormat | the number of image pixelFormat. |
 
 **Returns**:
@@ -483,8 +487,8 @@ Get pixelFormat number for InitializationOptions struct.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Pixelmap_InitializationOptions](capi-image-nativemodule-oh-pixelmap-initializationoptions.md) *options | The InitializationOptions pointer will be operated. |
-| int32_t *srcpixelFormat | the number of image srcpixelFormat. |
+| [OH_Pixelmap_InitializationOptions](capi-image-nativemodule-oh-pixelmap-initializationoptions.md) \*options | The InitializationOptions pointer will be operated. |
+| int32_t \*srcpixelFormat | the number of image srcpixelFormat. |
 
 **Returns**:
 
@@ -512,7 +516,7 @@ Set pixelFormat number for InitializationOptions struct.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Pixelmap_InitializationOptions](capi-image-nativemodule-oh-pixelmap-initializationoptions.md) *options | The InitializationOptions pointer will be operated. |
+| [OH_Pixelmap_InitializationOptions](capi-image-nativemodule-oh-pixelmap-initializationoptions.md) \*options | The InitializationOptions pointer will be operated. |
 | int32_t srcpixelFormat | the number of image srcpixelFormat. |
 
 **Returns**:
@@ -541,8 +545,8 @@ Get rowStride for InitializationOptions struct.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Pixelmap_InitializationOptions](capi-image-nativemodule-oh-pixelmap-initializationoptions.md) *options | The InitializationOptions pointer will be operated. |
-| int32_t *rowStride | the rowStride of image buffer. |
+| [OH_Pixelmap_InitializationOptions](capi-image-nativemodule-oh-pixelmap-initializationoptions.md) \*options | The InitializationOptions pointer will be operated. |
+| int32_t \*rowStride | the rowStride of image buffer. |
 
 **Returns**:
 
@@ -570,7 +574,7 @@ Set rowStride number for InitializationOptions struct.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Pixelmap_InitializationOptions](capi-image-nativemodule-oh-pixelmap-initializationoptions.md) *options | The InitializationOptions pointer will be operated. |
+| [OH_Pixelmap_InitializationOptions](capi-image-nativemodule-oh-pixelmap-initializationoptions.md) \*options | The InitializationOptions pointer will be operated. |
 | int32_t rowStride | the rowStride of image buffer. |
 
 **Returns**:
@@ -599,8 +603,8 @@ Get alphaType number for InitializationOtions struct.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Pixelmap_InitializationOptions](capi-image-nativemodule-oh-pixelmap-initializationoptions.md) *options | The InitializationOptions pointer will be operated. |
-| int32_t *alphaType | the number of image alphaType. |
+| [OH_Pixelmap_InitializationOptions](capi-image-nativemodule-oh-pixelmap-initializationoptions.md) \*options | The InitializationOptions pointer will be operated. |
+| int32_t \*alphaType | the number of image alphaType. |
 
 **Returns**:
 
@@ -628,7 +632,7 @@ Set alphaType number for InitializationOtions struct.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Pixelmap_InitializationOptions](capi-image-nativemodule-oh-pixelmap-initializationoptions.md) *options | The InitializationOtions pointer will be operated. |
+| [OH_Pixelmap_InitializationOptions](capi-image-nativemodule-oh-pixelmap-initializationoptions.md) \*options | The InitializationOtions pointer will be operated. |
 | int32_t alphaType | the number of image alphaType. |
 
 **Returns**:
@@ -657,8 +661,8 @@ Get editable for InitializationOptions struct.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Pixelmap_InitializationOptions](capi-image-nativemodule-oh-pixelmap-initializationoptions.md) *options | The InitializationOptions pointer will be operated. |
-| bool *editable | The boolean value representing the editable status. |
+| [OH_Pixelmap_InitializationOptions](capi-image-nativemodule-oh-pixelmap-initializationoptions.md) \*options | The InitializationOptions pointer will be operated. |
+| bool \*editable | The boolean value representing the editable status. |
 
 **Returns**:
 
@@ -686,7 +690,7 @@ Set editable for InitializationOptions struct.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Pixelmap_InitializationOptions](capi-image-nativemodule-oh-pixelmap-initializationoptions.md) *options | The InitializationOptions pointer will be operated. |
+| [OH_Pixelmap_InitializationOptions](capi-image-nativemodule-oh-pixelmap-initializationoptions.md) \*options | The InitializationOptions pointer will be operated. |
 | bool editable | The boolean value representing the editable status. |
 
 **Returns**:
@@ -715,7 +719,7 @@ delete InitializationOtions pointer.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Pixelmap_InitializationOptions](capi-image-nativemodule-oh-pixelmap-initializationoptions.md) *options | The InitializationOtions pointer will be operated. |
+| [OH_Pixelmap_InitializationOptions](capi-image-nativemodule-oh-pixelmap-initializationoptions.md) \*options | The InitializationOtions pointer will be operated. |
 
 **Returns**:
 
@@ -743,7 +747,7 @@ Create imageinfo struct .
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Pixelmap_ImageInfo](capi-image-nativemodule-oh-pixelmap-imageinfo.md) **info | The imageinfo pointer will be operated. |
+| [OH_Pixelmap_ImageInfo](capi-image-nativemodule-oh-pixelmap-imageinfo.md) \*\*info | The imageinfo pointer will be operated. |
 
 **Returns**:
 
@@ -771,8 +775,8 @@ Get width number for imageinfo struct.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Pixelmap_ImageInfo](capi-image-nativemodule-oh-pixelmap-imageinfo.md) *info | The imageinfo pointer will be operated. |
-| uint32_t *width | The number of imageinfo width. |
+| [OH_Pixelmap_ImageInfo](capi-image-nativemodule-oh-pixelmap-imageinfo.md) \*info | The imageinfo pointer will be operated. |
+| uint32_t \*width | The number of imageinfo width. |
 
 **Returns**:
 
@@ -800,8 +804,8 @@ Get height number for imageinfo struct.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Pixelmap_ImageInfo](capi-image-nativemodule-oh-pixelmap-imageinfo.md) *info | The imageinfo pointer will be operated. |
-| uint32_t *height | The number of imageinfo height. |
+| [OH_Pixelmap_ImageInfo](capi-image-nativemodule-oh-pixelmap-imageinfo.md) \*info | The imageinfo pointer will be operated. |
+| uint32_t \*height | The number of imageinfo height. |
 
 **Returns**:
 
@@ -829,8 +833,8 @@ Get alphaMode number for imageinfo struct.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Pixelmap_ImageInfo](capi-image-nativemodule-oh-pixelmap-imageinfo.md) *info | The imageinfo pointer will be operated. |
-| int32_t *alphaMode | The number of imageinfo alphaMode. |
+| [OH_Pixelmap_ImageInfo](capi-image-nativemodule-oh-pixelmap-imageinfo.md) \*info | The imageinfo pointer will be operated. |
+| int32_t \*alphaMode | The number of imageinfo alphaMode. |
 
 **Returns**:
 
@@ -858,8 +862,8 @@ Get rowStride number for imageinfo struct.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Pixelmap_ImageInfo](capi-image-nativemodule-oh-pixelmap-imageinfo.md) *info | The imageinfo pointer will be operated. |
-| uint32_t *rowStride | The number of imageinfo rowStride. |
+| [OH_Pixelmap_ImageInfo](capi-image-nativemodule-oh-pixelmap-imageinfo.md) \*info | The imageinfo pointer will be operated. |
+| uint32_t \*rowStride | The number of imageinfo rowStride. |
 
 **Returns**:
 
@@ -887,8 +891,8 @@ Get pixelFormat number for imageinfo struct.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Pixelmap_ImageInfo](capi-image-nativemodule-oh-pixelmap-imageinfo.md) *info | The imageinfo pointer will be operated. |
-| int32_t *pixelFormat | The number of imageinfo pixelFormat. |
+| [OH_Pixelmap_ImageInfo](capi-image-nativemodule-oh-pixelmap-imageinfo.md) \*info | The imageinfo pointer will be operated. |
+| int32_t \*pixelFormat | The number of imageinfo pixelFormat. |
 
 **Returns**:
 
@@ -916,8 +920,8 @@ Get alphaType number for imageinfo struct.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Pixelmap_ImageInfo](capi-image-nativemodule-oh-pixelmap-imageinfo.md) *info | The imageinfo pointer will be operated. |
-| int32_t *alphaType | The number of imageinfo alphaType. |
+| [OH_Pixelmap_ImageInfo](capi-image-nativemodule-oh-pixelmap-imageinfo.md) \*info | The imageinfo pointer will be operated. |
+| int32_t \*alphaType | The number of imageinfo alphaType. |
 
 **Returns**:
 
@@ -945,8 +949,8 @@ Get isHdr boolean for imageinfo struct.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Pixelmap_ImageInfo](capi-image-nativemodule-oh-pixelmap-imageinfo.md) *info | The imageinfo pointer will be operated. Pointer connot be null. |
-| bool *isHdr | Whether the image has a high dynamic range. |
+| [OH_Pixelmap_ImageInfo](capi-image-nativemodule-oh-pixelmap-imageinfo.md) \*info | The imageinfo pointer will be operated. Pointer connot be null. |
+| bool \*isHdr | Whether the image has a high dynamic range. |
 
 **Returns**:
 
@@ -974,7 +978,7 @@ Delete imageinfo struct pointer.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Pixelmap_ImageInfo](capi-image-nativemodule-oh-pixelmap-imageinfo.md) *info | The imageinfo pointer will be operated. |
+| [OH_Pixelmap_ImageInfo](capi-image-nativemodule-oh-pixelmap-imageinfo.md) \*info | The imageinfo pointer will be operated. |
 
 **Returns**:
 
@@ -1002,10 +1006,10 @@ Creates a <b>PixelMap</b> object.
 
 | Parameter | Description |
 | -- | -- |
-| uint8_t *data | Color buffer in BGRA_8888 format. |
+| uint8_t \*data | Color buffer in BGRA_8888 format. |
 | size_t dataLength | Color buffer size in BGRA_8888 format. |
-| [OH_Pixelmap_InitializationOptions](capi-image-nativemodule-oh-pixelmap-initializationoptions.md) *options | IPixel properties, including the alpha type, size, pixel format, and editable. |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) **pixelmap | Pixelmap pointer for created. |
+| [OH_Pixelmap_InitializationOptions](capi-image-nativemodule-oh-pixelmap-initializationoptions.md) \*options | IPixel properties, including the alpha type, size, pixel format, and editable. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*\*pixelmap | Pixelmap pointer for created. |
 
 **Returns**:
 
@@ -1033,11 +1037,11 @@ Creates a pixelmap based on options [OH_Pixelmap_InitializationOptions](capi-ima
 
 | Parameter | Description |
 | -- | -- |
-| uint8_t *data | Input color buffer in BGRA_8888 format by default. |
+| uint8_t \*data | Input color buffer in BGRA_8888 format by default. |
 | size_t dataLength | Length of input buffer in bytes. |
-| [OH_Pixelmap_InitializationOptions](capi-image-nativemodule-oh-pixelmap-initializationoptions.md) *options | Pixelmap initialization properties including size, pixel format, alpha type, and editable flags. |
+| [OH_Pixelmap_InitializationOptions](capi-image-nativemodule-oh-pixelmap-initializationoptions.md) \*options | Pixelmap initialization properties including size, pixel format, alpha type, and editable flags. |
 | [IMAGE_ALLOCATOR_MODE](capi-image-common-h.md#image_allocator_mode) allocator | Indicate which memory type will be used by the returned pixelmap. |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) **pixelmap | Output parameter receiving the created pixelmap object pointer. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*\*pixelmap | Output parameter receiving the created pixelmap object pointer. |
 
 **Returns**:
 
@@ -1066,8 +1070,8 @@ Convert a native <b>PixelMap</b> object to <b>PixelMap</b> napi object.
 | Parameter | Description |
 | -- | -- |
 | napi_env env | Indicates the NAPI environment pointer. |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmapNative | Indicates a pointer to the <b>PixelMap</b> object created at the native layer. |
-| napi_value *pixelmapNapi | the <b>PixelMap</b> pointer will be converted. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*pixelmapNative | Indicates a pointer to the <b>PixelMap</b> object created at the native layer. |
+| napi_value \*pixelmapNapi | the <b>PixelMap</b> pointer will be converted. |
 
 **Returns**:
 
@@ -1097,7 +1101,7 @@ Convert a <b>PixelMap</b> napi object to native <b>PixelMap</b> object.
 | -- | -- |
 | napi_env env | Indicates the NAPI environment pointer. |
 | napi_value pixelmapNapi | Indicates napi <b>PixelMap</b> object. |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) **pixelmapNative | Indicates native <b>PixelMap</b> pointer to created. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*\*pixelmapNative | Indicates native <b>PixelMap</b> pointer to created. |
 
 **Returns**:
 
@@ -1125,9 +1129,9 @@ Reads data of this pixel map to an Buffer. If this pixel map is created in the B
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | The Pixelmap pointer will be operated. |
-| uint8_t *destination | Buffer to which the image pixel map data will be written. |
-| size_t *bufferSize | Buffer size to which the image pixel map data will be written. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*pixelmap | The Pixelmap pointer will be operated. |
+| uint8_t \*destination | Buffer to which the image pixel map data will be written. |
+| size_t \*bufferSize | Buffer size to which the image pixel map data will be written. |
 
 **Returns**:
 
@@ -1155,8 +1159,8 @@ Reads image data in an Buffer and writes the data to a Pixelmap object.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | The Pixelmap pointer will be operated. |
-| uint8_t *source | Buffer from which the image data will be read. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*pixelmap | The Pixelmap pointer will be operated. |
+| uint8_t \*source | Buffer from which the image data will be read. |
 | size_t bufferSize | Buffer size from which the image data will be read. |
 
 **Returns**:
@@ -1185,8 +1189,8 @@ Writes pixel data in the specified pixel format from a buffer to the entire Pixe
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | [in,out] Pointer to the PixelMap whose pixel data will be modified. This pointer must not be NULL. |
-| const uint8_t *source | [in] Pointer to the source pixel buffer. This pointer must not be NULL. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*pixelmap | [in,out] Pointer to the PixelMap whose pixel data will be modified. This pointer must not be NULL. |
+| const uint8_t \*source | [in] Pointer to the source pixel buffer. This pointer must not be NULL. |
 | uint32_t bufferSize | [in] Size of the source buffer, in bytes. It must be at least the minimum required buffer size described above and must not exceed UINT32_MAX. |
 | [PIXEL_FORMAT](capi-pixelmap-native-h.md#pixel_format) sourcePixelFormat | [in] Pixel format of the source data. RGBA_8888, RGB_888, RGB_565, and RGBA_F16 are supported. |
 
@@ -1216,8 +1220,8 @@ Reads data from a certain area of the PixelMap to a buffer. The resulting data w
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | The PixelMap to be read. |
-| Image_PositionArea *area | Area of the PixelMap to read the data. Data will be read and copied into area->pixels. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*pixelmap | The PixelMap to be read. |
+| Image_PositionArea \*area | Area of the PixelMap to read the data. Data will be read and copied into area->pixels. |
 
 **Returns**:
 
@@ -1250,8 +1254,8 @@ Writes data from a buffer to a certain area of the PixelMap. The source data sho
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | The PixelMap to be written. |
-| Image_PositionArea *area | Area of the PixelMap to write the data. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*pixelmap | The PixelMap to be written. |
+| Image_PositionArea \*area | Area of the PixelMap to write the data. |
 
 **Returns**:
 
@@ -1284,8 +1288,8 @@ Writes pixel data in the specified pixel format from a buffer to a certain area 
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | [in,out] Pointer to the PixelMap whose pixel data will be modified. This pointer must not be NULL. |
-| const Image_PositionArea *area | [in] Pointer to the area information. Both area and area->pixels must not be NULL. Pixel data is read from area->pixels and written to area->region. The source buffer size area->pixelsSize must be at least the minimum required buffer size described above. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*pixelmap | [in,out] Pointer to the PixelMap whose pixel data will be modified. This pointer must not be NULL. |
+| const Image_PositionArea \*area | [in] Pointer to the area information. Both area and area->pixels must not be NULL. Pixel data is read from area->pixels and written to area->region. The source buffer size area->pixelsSize must be at least the minimum required buffer size described above. |
 | [PIXEL_FORMAT](capi-pixelmap-native-h.md#pixel_format) sourcePixelFormat | [in] Pixel format of the source data. RGBA_8888, RGB_888, RGB_565, and RGBA_F16 are supported. |
 
 **Returns**:
@@ -1314,9 +1318,9 @@ Get argb pixel buffer from pixelmap.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | The Pixelmap pointer to be operated. |
-| uint8_t *destination | Buffer to which the image pixel map data will be written. |
-| size_t *bufferSize | Buffer size to which the image pixel map data will be written. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*pixelmap | The Pixelmap pointer to be operated. |
+| uint8_t \*destination | Buffer to which the image pixel map data will be written. |
+| size_t \*bufferSize | Buffer size to which the image pixel map data will be written. |
 
 **Returns**:
 
@@ -1349,7 +1353,7 @@ Convert [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) to sta
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | The Pixelmap pointer will be operated. Pointer connot be null. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*pixelmap | The Pixelmap pointer will be operated. Pointer connot be null. |
 
 **Returns**:
 
@@ -1377,8 +1381,8 @@ Obtains pixel map information of this image.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | The Pixelmap pointer will be operated. |
-| [OH_Pixelmap_ImageInfo](capi-image-nativemodule-oh-pixelmap-imageinfo.md) *imageInfo | Indicates the pointer to the image information. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*pixelmap | The Pixelmap pointer will be operated. |
+| [OH_Pixelmap_ImageInfo](capi-image-nativemodule-oh-pixelmap-imageinfo.md) \*imageInfo | Indicates the pointer to the image information. |
 
 **Returns**:
 
@@ -1406,7 +1410,7 @@ Sets opacity of the PixelMap. Every pixel will be set to the same opacity value.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | Pointer of the PixelMap to be modified. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*pixelmap | Pointer of the PixelMap to be modified. |
 | float value | The target opacity value to be set. The valid range is (0.0, 1.0] where 1.0 is fully opaque and becoming more transparent as it approaches 0.0. |
 
 **Returns**:
@@ -1435,7 +1439,7 @@ Sets an opacity rate for this image pixel map. It is recommended to use [OH_Pixe
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | The Pixelmap pointer will be operated. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*pixelmap | The Pixelmap pointer will be operated. |
 | float rate | Opacity rate to set. The value ranges from 0 to 1. |
 
 **Returns**:
@@ -1464,7 +1468,7 @@ Scales the PixelMap in the horizontal and/or vertical dimensions.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | Pointer of the PixelMap to be scaled. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*pixelmap | Pointer of the PixelMap to be scaled. |
 | float scaleX | The scale ratio of width. |
 | float scaleY | The scale ratio of height. |
 
@@ -1494,7 +1498,7 @@ Scales this image based on the input width and height. It is recommended to use 
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | The Pixelmap pointer will be operated. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*pixelmap | The Pixelmap pointer will be operated. |
 | float scaleX | Scaling ratio of the width. |
 | float scaleY | Scaling ratio of the height. |
 
@@ -1524,7 +1528,7 @@ Scales the PixelMap in the horizontal and/or vertical dimensions with anti-alias
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | Pointer of the PixelMap to be scaled. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*pixelmap | Pointer of the PixelMap to be scaled. |
 | float scaleX | The scale ratio of width. |
 | float scaleY | The scale ratio of height. |
 | [OH_PixelmapNative_AntiAliasingLevel](capi-pixelmap-native-h.md#oh_pixelmapnative_antialiasinglevel) level | The anti-aliasing algorithm to be used. |
@@ -1555,7 +1559,7 @@ Scales this image based on the input width and height with anti-aliasing. It is 
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | The Pixelmap pointer will be operated. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*pixelmap | The Pixelmap pointer will be operated. |
 | float scaleX | Scaling ratio of the width. |
 | float scaleY | Scaling ratio of the height. |
 | [OH_PixelmapNative_AntiAliasingLevel](capi-pixelmap-native-h.md#oh_pixelmapnative_antialiasinglevel) level | The anti-aliasing algorithm to be used. |
@@ -1591,8 +1595,8 @@ Create a scaled pixelmap based on the source pixelmap and the input width and he
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *srcPixelmap | The source native pixelmap. |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) **dstPixelmap | The destination native pixelmap for create. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*srcPixelmap | The source native pixelmap. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*\*dstPixelmap | The destination native pixelmap for create. |
 | float scaleX | Scaling ratio of the width. |
 | float scaleY | Scaling ratio of the height. |
 
@@ -1627,8 +1631,8 @@ Create a scaled pixelmap based on the source pixelmap and the input width and he
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *srcPixelmap | The source native pixelmap. |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) **dstPixelmap | The destination native pixelmap for create. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*srcPixelmap | The source native pixelmap. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*\*dstPixelmap | The destination native pixelmap for create. |
 | float scaleX | Scaling ratio of the width. |
 | float scaleY | Scaling ratio of the height. |
 | [OH_PixelmapNative_AntiAliasingLevel](capi-pixelmap-native-h.md#oh_pixelmapnative_antialiasinglevel) level | The anti-aliasing algorithm to be used. |
@@ -1664,7 +1668,7 @@ Repositions the PixelMap in the horizontal and/or vertical directions.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | Pointer of the PixelMap to be translated. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*pixelmap | Pointer of the PixelMap to be translated. |
 | float x | The distance in pixels to move in the horizontal direction. |
 | float y | The distance in pixels to move in the vertical direction. |
 
@@ -1694,7 +1698,7 @@ Translates this image based on the input coordinates. It is recommended to use [
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | The Pixelmap pointer will be operated. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*pixelmap | The Pixelmap pointer will be operated. |
 | float x | The distance to be translate in the X direction. |
 | float y | The distance to be translate in the Y direction. |
 
@@ -1724,8 +1728,8 @@ Creates a PixelMap with only alpha channel from the source PixelMap.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *srcPixelmap | The source PixelMap. |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) **dstPixelmap | The target PixelMap to be created. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*srcPixelmap | The source PixelMap. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*\*dstPixelmap | The target PixelMap to be created. |
 
 **Returns**:
 
@@ -1758,8 +1762,8 @@ Clones a PixelMap from the source PixelMap.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *srcPixelmap | The source PixelMap to be cloned. |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) **dstPixelmap | The target PixelMap to be created. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*srcPixelmap | The source PixelMap to be cloned. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*\*dstPixelmap | The target PixelMap to be created. |
 
 **Returns**:
 
@@ -1792,11 +1796,11 @@ Creates a cropped and then scaled PixelMap based on the source PixelMap.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *srcPixelmap | The source PixelMap. |
-| [Image_Region](capi-image-nativemodule-image-region.md) *region | The crop region. |
-| Image_Scale *scale | The scale ratio of width and height. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*srcPixelmap | The source PixelMap. |
+| [Image_Region](capi-image-nativemodule-image-region.md) \*region | The crop region. |
+| Image_Scale \*scale | The scale ratio of width and height. |
 | [OH_PixelmapNative_AntiAliasingLevel](capi-pixelmap-native-h.md#oh_pixelmapnative_antialiasinglevel) level | The anti-aliasing algorithm to be used. |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) **dstPixelmap | The target PixelMap to be created. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*\*dstPixelmap | The target PixelMap to be created. |
 
 **Returns**:
 
@@ -1829,7 +1833,7 @@ Rotates the PixelMap. Note: YUV format PixelMaps only support rotation angles th
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | Pointer of the PixelMap to be rotated. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*pixelmap | Pointer of the PixelMap to be rotated. |
 | float angle | The rotation angle in degrees. |
 
 **Returns**:
@@ -1858,7 +1862,7 @@ Rotates this image based on the input angle. It is recommended to use [OH_Pixelm
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | The Pixelmap pointer will be operated. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*pixelmap | The Pixelmap pointer will be operated. |
 | float angle | Angle to rotate. |
 
 **Returns**:
@@ -1887,7 +1891,7 @@ Flips the PixelMap in the horizontal and/or vertical directions.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | Pointer of the PixelMap to be flipped. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*pixelmap | Pointer of the PixelMap to be flipped. |
 | bool shouldFlipHorizontally | Whether to flip horizontally. |
 | bool shouldFlipVertically | Whether to flip vertically. |
 
@@ -1917,7 +1921,7 @@ Flips this image horizontally or vertically, or both. It is recommended to use [
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | The Pixelmap pointer will be operated. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*pixelmap | The Pixelmap pointer will be operated. |
 | bool shouldFlipHorizontally | Whether to flip the image horizontally. |
 | bool shouldFlipVertically | Whether to flip the image vertically. |
 
@@ -1947,8 +1951,8 @@ Crops the PixelMap.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | Pointer of the PixelMap to be cropped. |
-| [Image_Region](capi-image-nativemodule-image-region.md) *region | Pointer of the region to crop. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*pixelmap | Pointer of the PixelMap to be cropped. |
+| [Image_Region](capi-image-nativemodule-image-region.md) \*region | Pointer of the region to crop. |
 
 **Returns**:
 
@@ -1976,8 +1980,8 @@ Crops this image based on the input size. It is recommended to use [OH_PixelmapN
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | The Pixelmap pointer will be operated. |
-| [Image_Region](capi-image-nativemodule-image-region.md) *region | Area size, read according to area. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*pixelmap | The Pixelmap pointer will be operated. |
+| [Image_Region](capi-image-nativemodule-image-region.md) \*region | Area size, read according to area. |
 
 **Returns**:
 
@@ -2005,7 +2009,7 @@ Releases an <b>OH_Pixelmap</b> object.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | The Pixelmap pointer will be operated. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*pixelmap | The Pixelmap pointer will be operated. |
 
 **Returns**:
 
@@ -2033,7 +2037,7 @@ Destroys an <b>OH_PixelmapNative</b> object and deallocates its resources.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) **pixelmap | A pointer to the OH_PixelmapNative pointer to destroy. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*\*pixelmap | A pointer to the OH_PixelmapNative pointer to destroy. |
 
 **Returns**:
 
@@ -2061,8 +2065,8 @@ Converts the alpha type of the PixelMap to either premultiplied or unpremultipli
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *srcPixelmap | The source PixelMap containing pixel data to be converted. |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *dstPixelmap | An empty destination PixelMap that must have the same properties (width, height, pixel format, etc.) as the source PixelMap, except that its alpha type must be opposite to that of the source (premultiplied vs. unpremultiplied). The converted pixel data will be written into this PixelMap. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*srcPixelmap | The source PixelMap containing pixel data to be converted. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*dstPixelmap | An empty destination PixelMap that must have the same properties (width, height, pixel format, etc.) as the source PixelMap, except that its alpha type must be opposite to that of the source (premultiplied vs. unpremultiplied). The converted pixel data will be written into this PixelMap. |
 | const bool toPremul | Specifies the conversion direction. If true, converts from unpremultiplied to premultiplied alpha; if false, converts from premultiplied to unpremultiplied alpha. |
 
 **Returns**:
@@ -2091,8 +2095,8 @@ Converting images to alpha format It is recommended to use [OH_PixelmapNative_Co
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md)* srcpixelmap | The source pixel map pointer will be operated. |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md)* dstpixelmap | The destination pixel map pointer will be operated. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md)\* srcpixelmap | The source pixel map pointer will be operated. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md)\* dstpixelmap | The destination pixel map pointer will be operated. |
 | const bool isPremul | Whether it is pre-multiplied, true for prediction, false for non-pre-multiplied. |
 
 **Returns**:
@@ -2121,8 +2125,8 @@ Create a empty <b>PixelMap</b> object.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Pixelmap_InitializationOptions](capi-image-nativemodule-oh-pixelmap-initializationoptions.md) *options | IPixel properties, including the alpha type, size, pixel format, and editable. |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) **pixelmap | Pixelmap pointer for created. |
+| [OH_Pixelmap_InitializationOptions](capi-image-nativemodule-oh-pixelmap-initializationoptions.md) \*options | IPixel properties, including the alpha type, size, pixel format, and editable. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*\*pixelmap | Pixelmap pointer for created. |
 
 **Returns**:
 
@@ -2150,9 +2154,9 @@ Creates a empty pixelmap based on options [OH_Pixelmap_InitializationOptions](ca
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Pixelmap_InitializationOptions](capi-image-nativemodule-oh-pixelmap-initializationoptions.md) *options | Pixelmap initialization properties including size, pixel format, alpha type, and editable flags. |
+| [OH_Pixelmap_InitializationOptions](capi-image-nativemodule-oh-pixelmap-initializationoptions.md) \*options | Pixelmap initialization properties including size, pixel format, alpha type, and editable flags. |
 | [IMAGE_ALLOCATOR_MODE](capi-image-common-h.md#image_allocator_mode) allocator | Indicate which memory type will be used by the returned pixelmap. |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) **pixelmap | Output parameter receiving the created pixelmap object pointer. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*\*pixelmap | Output parameter receiving the created pixelmap object pointer. |
 
 **Returns**:
 
@@ -2180,9 +2184,9 @@ Creates a PixelMap from a Surface with the Surface ID.
 
 | Parameter | Description |
 | -- | -- |
-| const char *surfaceId | The Surface ID. |
+| const char \*surfaceId | The Surface ID. |
 | size_t length | Length of the Surface ID. |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) **pixelmap | The PixelMap to be created. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*\*pixelmap | The PixelMap to be created. |
 
 **Returns**:
 
@@ -2215,10 +2219,10 @@ Creates a PixelMap object based on the ID of a Surface with transformation.
 
 | Parameter | Description |
 | -- | -- |
-| const char *surfaceId | ID of the Surface. |
+| const char \*surfaceId | ID of the Surface. |
 | size_t length | Length of the Surface ID. |
 | bool transformEnabled | Whether to inverse transform the PixelMap to cancel out the transformation from the Surface. If true, the PixelMap will be transformed by the same amount from the Surface but in a reversed direction; if false, the PixelMap will not be transformed. |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) **pixelmap | The PixelMap to be created. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*\*pixelmap | The PixelMap to be created. |
 
 **Returns**:
 
@@ -2251,8 +2255,8 @@ Creates a PixelMap from a native buffer.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_NativeBuffer](capi-image-nativemodule-oh-nativebuffer.md) *nativeBuffer | The native buffer. |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) **pixelmap | The PixelMap to be created. |
+| [OH_NativeBuffer](capi-image-nativemodule-oh-nativebuffer.md) \*nativeBuffer | The native buffer. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*\*pixelmap | The PixelMap to be created. |
 
 **Returns**:
 
@@ -2285,9 +2289,9 @@ Get metadata.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | The Pixelmap pointer to be operated. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*pixelmap | The Pixelmap pointer to be operated. |
 | [OH_Pixelmap_HdrMetadataKey](capi-pixelmap-native-h.md#oh_pixelmap_hdrmetadatakey) key | Type of metadata. |
-| [OH_Pixelmap_HdrMetadataValue](capi-image-nativemodule-oh-pixelmap-hdrmetadatavalue.md) **value | Value of metadata. |
+| [OH_Pixelmap_HdrMetadataValue](capi-image-nativemodule-oh-pixelmap-hdrmetadatavalue.md) \*\*value | Value of metadata. |
 
 **Returns**:
 
@@ -2320,9 +2324,9 @@ Set metadata.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | The Pixelmap pointer to be operated. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*pixelmap | The Pixelmap pointer to be operated. |
 | [OH_Pixelmap_HdrMetadataKey](capi-pixelmap-native-h.md#oh_pixelmap_hdrmetadatakey) key | Type of metadata. |
-| [OH_Pixelmap_HdrMetadataValue](capi-image-nativemodule-oh-pixelmap-hdrmetadatavalue.md) *value | Value of metadata. |
+| [OH_Pixelmap_HdrMetadataValue](capi-image-nativemodule-oh-pixelmap-hdrmetadatavalue.md) \*value | Value of metadata. |
 
 **Returns**:
 
@@ -2355,8 +2359,8 @@ Get the native buffer from the PixelMap.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | The PixelMap to get the native buffer from. |
-| [OH_NativeBuffer](capi-image-nativemodule-oh-nativebuffer.md) **nativeBuffer | The native buffer to retrieve. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*pixelmap | The PixelMap to get the native buffer from. |
+| [OH_NativeBuffer](capi-image-nativemodule-oh-nativebuffer.md) \*\*nativeBuffer | The native buffer to retrieve. |
 
 **Returns**:
 
@@ -2389,8 +2393,8 @@ Get the native colorspace from the PixelMap.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | The native pixelmap to get the native colorspace from. |
-| [OH_NativeColorSpaceManager](capi-image-nativemodule-oh-nativecolorspacemanager.md) **colorSpaceNative | The native colorspace to retrieve. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*pixelmap | The native pixelmap to get the native colorspace from. |
+| [OH_NativeColorSpaceManager](capi-image-nativemodule-oh-nativecolorspacemanager.md) \*\*colorSpaceNative | The native colorspace to retrieve. |
 
 **Returns**:
 
@@ -2423,8 +2427,8 @@ Set the native colorspace for the PixelMap.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | The native pixelmap to set the native colorspace for. |
-| [OH_NativeColorSpaceManager](capi-image-nativemodule-oh-nativecolorspacemanager.md) *colorSpaceNative | The native colorspace to set. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*pixelmap | The native pixelmap to set the native colorspace for. |
+| [OH_NativeColorSpaceManager](capi-image-nativemodule-oh-nativecolorspacemanager.md) \*colorSpaceNative | The native colorspace to set. |
 
 **Returns**:
 
@@ -2457,9 +2461,9 @@ Set pixelmap memory name.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | The Pixelmap pointer to be operated. |
-| char *name | The pointer of name that needs to be set. |
-| size_t *size | The size of name size that needs to be set. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*pixelmap | The Pixelmap pointer to be operated. |
+| char \*name | The pointer of name that needs to be set. |
+| size_t \*size | The size of name size that needs to be set. |
 
 **Returns**:
 
@@ -2492,8 +2496,8 @@ Get the total number of bytes occupied by all pixels in the Pixelmap, without an
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | The Pixelmap pointer to be operated. |
-| uint32_t *byteCount | The total number of bytes to be retrieved. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*pixelmap | The Pixelmap pointer to be operated. |
+| uint32_t \*byteCount | The total number of bytes to be retrieved. |
 
 **Returns**:
 
@@ -2526,8 +2530,8 @@ Get the size of the allocated memory used to store this pixelmap's pixels.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | The Pixelmap pointer to be operated. |
-| uint32_t *allocationByteCount | The size of the allocated memory. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*pixelmap | The Pixelmap pointer to be operated. |
+| uint32_t \*allocationByteCount | The size of the allocated memory. |
 
 **Returns**:
 
@@ -2560,8 +2564,8 @@ Obtains the memory address of a PixelMap and locks the memory. When the memory i
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | The PixelMap pointer to be operated. |
-| void **addr | The double pointer to the memory address of the PixelMap. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*pixelmap | The PixelMap pointer to be operated. |
+| void \*\*addr | The double pointer to the memory address of the PixelMap. |
 
 **Returns**:
 
@@ -2594,7 +2598,7 @@ Unlocks the memory of the PixelMap data. This function is used with [OH_Pixelmap
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | The PixelMap pointer to be operated. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*pixelmap | The PixelMap pointer to be operated. |
 
 **Returns**:
 
@@ -2606,6 +2610,119 @@ Unlocks the memory of the PixelMap data. This function is used with [OH_Pixelmap
 
 [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md)
 
+
+### OH_PixelmapNative_PinPurgeableMemory()
+
+```c
+Image_ErrorCode OH_PixelmapNative_PinPurgeableMemory(OH_PixelmapNative *pixelmap)
+```
+
+**Description**
+
+Performs a pin operation on the recoverable memory associated with the PixelMap so that the PixelMap content is not reclaimed by the system until the pin count decreases to 0. If the PixelMap content has been reclaimed by the system, the PixelMap content is recreated synchronously. After the interface is invoked successfully, the PixelMap content can be accessed. For details about the association conditions during decoding, see [OH_DecodingOptions_SetPurgeableMode](capi-image-source-native-h.md#oh_decodingoptions_setpurgeablemode). The pin count is increased by 1 each time the function is successfully invoked. After the function is used, [OH_PixelmapNative_UnpinPurgeableMemory](capi-pixelmap-native-h.md#oh_pixelmapnative_unpinpurgeablememory) should be invoked to release the added pin reference. Pin/Unpin does not provide a PixelMap access mutex, nor is it a substitute for [OH_PixelmapNative_Release](capi-pixelmap-native-h.md#oh_pixelmapnative_release). This interface is executed synchronously. The UI thread may be blocked during reconstruction. When the PixelMap is not associated with the recyclable memory, the recyclable memory function is not enabled, or the same thread invokes this interface for the PixelMap being rebuilt in the rebuilding callback, the result is Image_UNSUPPORTED_OPERATION. When content protection or re-establishment fails, the value ofImage_POUGHABLE_PIN_FAILED is returned. Unprotected PixelMap content must not be accessed at this time.
+
+<!--Device-Image_ErrorCode OH_PixelmapNative_PinPurgeableMemory(OH_PixelmapNative *pixelmap)--><!--Device-Image_ErrorCode OH_PixelmapNative_PinPurgeableMemory(OH_PixelmapNative *pixelmap)-End-->
+
+**System capability**: SystemCapability.Multimedia.Image.Core
+
+**Since**: 26.1.0
+
+**Parameters**:
+
+| Parameter | Description |
+| -- | -- |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*pixelmap | [in] The input parameter points to a valid and unreleased PixelMap. The value cannot be null. This interface does not take over or release the object. |
+
+**Returns**:
+
+| Type | Description |
+| -- | -- |
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | <ul> <li>IMAGE_SUCCESS: The operation is successful. </li> <li>IMAGE_INVALID_PARAMETER: Invalid parameter. </li> <li>IMAGE_UNSUPPORTED_OPERATION: This operation is not supported. PixelMap is not associated with recyclable memory, and the recyclable memory function is not enabled, Or the same thread operates the PixelMap being rebuilt again in the rebuild callback. </li> <li>IMAGE_POUGHABLE_PIN_FAILED: Failed to perform the pin operation on the recyclable memory of the PixelMap. </li> </ul> |
+
+### OH_PixelmapNative_UnpinPurgeableMemory()
+
+```c
+Image_ErrorCode OH_PixelmapNative_UnpinPurgeableMemory(OH_PixelmapNative *pixelmap)
+```
+
+**Description**
+
+Perform the Unpin operation on the PixelMap's recyclable memory to decrement the pin count by 1. After the count decreases to 0, the system can reclaim the PixelMap memory under memory pressure, but it does not mean that the PixelMap memory will be reclaimed immediately. Should be called after the PixelMap content has stopped reading and writing. The first decoded Unpin can release the initial reference directly without calling Pin first. This operation does not release the PixelMap object. Unprotected PixelMap content cannot be read or written after the count is reduced to 0. This interface is executed synchronously. When the pin count is 0, IMAGE_PURGEABLE_UNPIN_FAILED( 7600308) is returned and the count remains unchanged. When the PixelMap is not associated with the recyclable memory, the recyclable memory function is disabled, or the same thread invokes this API for the PixelMap being rebuilt in the rebuilding callback process, the value ofImage_UNSUPPORTED_OPERATION is returned.
+
+<!--Device-Image_ErrorCode OH_PixelmapNative_UnpinPurgeableMemory(OH_PixelmapNative *pixelmap)--><!--Device-Image_ErrorCode OH_PixelmapNative_UnpinPurgeableMemory(OH_PixelmapNative *pixelmap)-End-->
+
+**System capability**: SystemCapability.Multimedia.Image.Core
+
+**Since**: 26.1.0
+
+**Parameters**:
+
+| Parameter | Description |
+| -- | -- |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*pixelmap | [in] The input parameter points to a valid and unreleased PixelMap. The value cannot be null. This interface does not take over or release the object. |
+
+**Returns**:
+
+| Type | Description |
+| -- | -- |
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | <ul> <li>IMAGE_SUCCESS: The operation is successful. </li> <li>IMAGE_INVALID_PARAMETER: Invalid parameter. </li> <li>IMAGE_UNSUPPORTED_OPERATION: This operation is not supported. The PixelMap is not associated with recyclable memory, and the recyclable memory function is not enabled, Or the same thread operates the PixelMap being rebuilt again in the rebuild callback. </li> <li>IMAGE_POUGHABLE_UNPIN_FAILED: Failed to unpin the recyclable memory of the PixelMap. </li> </ul> |
+
+### OH_PixelmapNative_IsPurgeable()
+
+```c
+Image_ErrorCode OH_PixelmapNative_IsPurgeable(OH_PixelmapNative *pixelmap, bool *isPurgeable)
+```
+
+**Description**
+
+Queries whether the PixelMap is associated with the reclaimable memory. The result is output through isPurgeable. If the recyclable memory has been associated or is being rebuilt, true is output, regardless of the pin count and whether the PixelMap content is reclaimed. If no recyclable memory is associated, false is displayed. This interface does not perform pin or rebuild, and does not determine whether the PixelMap content is reclaimed. The query result indicates the association status at the query time and cannot replace the pin operation. When the association status fails to be queried, the system returns theImage_PEAKABLE_QUERY_FAILED.
+
+<!--Device-Image_ErrorCode OH_PixelmapNative_IsPurgeable(OH_PixelmapNative *pixelmap, bool *isPurgeable)--><!--Device-Image_ErrorCode OH_PixelmapNative_IsPurgeable(OH_PixelmapNative *pixelmap, bool *isPurgeable)-End-->
+
+**System capability**: SystemCapability.Multimedia.Image.Core
+
+**Since**: 26.1.0
+
+**Parameters**:
+
+| Parameter | Description |
+| -- | -- |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*pixelmap | [in] The input parameter points to a valid and unreleased PixelMap. The value cannot be null. This interface does not take over or release the object. |
+| bool \*isPurgeable | [out] Output parameter, pointing to the writable bool variable provided by the caller. The value cannot be NULL. The output value is read only when Image_SUCCESS is returned: true if recyclable memory is associated; False if PixelMap is not associated with recyclable memory or the feature is not enabled. |
+
+**Returns**:
+
+| Type | Description |
+| -- | -- |
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | <ul> <li>IMAGE_SUCCESS: The operation is successful. </li> <li>IMAGE_INVALID_PARAMETER: Invalid parameter. </li> <li>IMAGE_POUGHABLE_QUERY_FAILED: Failed to query the recyclable memory association status of the PixelMap. </li> </ul> |
+
+### OH_PixelmapNative_DisablePurgeable()
+
+```c
+Image_ErrorCode OH_PixelmapNative_DisablePurgeable(OH_PixelmapNative *pixelmap)
+```
+
+**Description**
+
+Disassociate the PixelMap from the reclaimable memory, convert the PixelMap memory to non-recyclable memory, and release resources for reconstruction. The PixelMap content is restored on demand when you disassociate it. On success, the [OH_PixelmapNative_IsPurgeable](capi-pixelmap-native-h.md#oh_pixelmapnative_ispurgeable) query returns false, the PixelMap cannot be associated with recyclable memory, and Pin/Unpin returns Image_UNSUPPORTED_OPERATION. The caller does not need to call Pin first, nor does it need to reduce the Pin count to 0. You do not need to invoke Unpin after the operation is successful. This operation preserves the PixelMap object and its memory and does not replace [OH_PixelmapNative_Release](capi-pixelmap-native-h.md#oh_pixelmapnative_release). If this API is called for a PixelMap that is not associated with recyclable memory, the result is Image_SUCCESS. This interface is executed synchronously. Restoring content may block the UI thread. In the rebuild callback, when the same thread invokes this interface for the PixelMap that is being rebuilt, the result is Image_UNSUPPORTED_OPERATION. If the pin or PixelMap fails to be restored during the disassociation process, IMAGE_PURGEABLE_PIN_FAILED(7600307) is returned. In this case, the association of the recyclable memory is retained and the resource is rebuilt, and the caller can retry.
+
+<!--Device-Image_ErrorCode OH_PixelmapNative_DisablePurgeable(OH_PixelmapNative *pixelmap)--><!--Device-Image_ErrorCode OH_PixelmapNative_DisablePurgeable(OH_PixelmapNative *pixelmap)-End-->
+
+**System capability**: SystemCapability.Multimedia.Image.Core
+
+**Since**: 26.1.0
+
+**Parameters**:
+
+| Parameter | Description |
+| -- | -- |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*pixelmap | [in] The input parameter points to a valid and unreleased PixelMap. The value cannot be null. This interface does not take over or release the object. |
+
+**Returns**:
+
+| Type | Description |
+| -- | -- |
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | <ul> <li>IMAGE_SUCCESS: The operation is successful. </li> <li>IMAGE_INVALID_PARAMETER: Invalid parameter. </li> <li>IMAGE_UNSUPPORTED_OPERATION: This operation is not supported. In the rebuilding callback, the same thread invokes this interface for the PixelMap being rebuilt. </li> <li>IMAGE_POUGHABLE_PIN_FAILED: Failed to perform the pin operation on the recyclable memory of the PixelMap. </li> </ul> |
 
 ### OH_PixelmapNative_GetUniqueId()
 
@@ -2627,8 +2744,8 @@ Gets the unique ID of a PixelMap.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | The PixelMap to retrieve the unique ID. |
-| uint32_t *uniqueId | The resulting unique ID. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*pixelmap | The PixelMap to retrieve the unique ID. |
+| uint32_t \*uniqueId | The resulting unique ID. |
 
 **Returns**:
 
@@ -2661,8 +2778,8 @@ Checks whether the PixelMap has been released.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | The PixelMap to check. |
-| bool *released | The resulting release status. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*pixelmap | The PixelMap to check. |
+| bool \*released | The resulting release status. |
 
 **Returns**:
 

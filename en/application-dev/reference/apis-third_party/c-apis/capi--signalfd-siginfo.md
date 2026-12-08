@@ -31,6 +31,6 @@
 | int32_t ssi_syscall | <!--Device-int32_t ssi_syscall--><!--Device-int32_t ssi_syscall-End--> |
 | uint64_t ssi_call_addr | <!--Device-uint64_t ssi_call_addr--><!--Device-uint64_t ssi_call_addr-End--> |
 | uint32_t ssi_arch | <!--Device-uint32_t ssi_arch--><!--Device-uint32_t ssi_arch-End--> |
-| uint8_t \_\_pad[128-14*4-5*8-2*2] | <!--Device-uint8_t \_\_pad[128-14*4-5*8-2*2]--><!--Device-uint8_t \_\_pad[128-14*4-5*8-2*2]-End--> |
+| uint8_t \_\_pad[128-14\*4-5\*8-2\*2] | <!--Device-uint8_t \_\_pad[128-14*4-5*8-2*2]--><!--Device-uint8_t \_\_pad[128-14*4-5*8-2*2]-End--> |
 
 

@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| const void* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
+| const void\* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
 | VkBuffer vertexData | <!--Device-VkBuffer vertexData--><!--Device-VkBuffer vertexData-End--> |
 | VkDeviceSize vertexOffset | <!--Device-VkDeviceSize vertexOffset--><!--Device-VkDeviceSize vertexOffset-End--> |
 | uint32_t vertexCount | <!--Device-uint32_t vertexCount--><!--Device-uint32_t vertexCount-End--> |

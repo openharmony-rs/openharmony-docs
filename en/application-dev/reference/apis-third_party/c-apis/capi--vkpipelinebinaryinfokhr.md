@@ -11,8 +11,8 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| const void* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
+| const void\* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
 | uint32_t binaryCount | <!--Device-uint32_t binaryCount--><!--Device-uint32_t binaryCount-End--> |
-| const VkPipelineBinaryKHR* pPipelineBinaries | <!--Device-const VkPipelineBinaryKHR* pPipelineBinaries--><!--Device-const VkPipelineBinaryKHR* pPipelineBinaries-End--> |
+| const VkPipelineBinaryKHR\* pPipelineBinaries | <!--Device-const VkPipelineBinaryKHR* pPipelineBinaries--><!--Device-const VkPipelineBinaryKHR* pPipelineBinaries-End--> |
 
 

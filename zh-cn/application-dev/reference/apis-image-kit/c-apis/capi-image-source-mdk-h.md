@@ -34,43 +34,43 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| [int32_t OH_ImageSource_Create(napi_env env, struct OhosImageSource* src, struct OhosImageSourceOps* ops, napi_value *res)](#oh_imagesource_create) | 通过给定的信息OhosImageSource和OhosImageSourceOps结构体，获取JavaScript native层API ImageSource对象。(已废弃) |
-| [int32_t OH_ImageSource_CreateFromUri(napi_env env, char* uri, size_t size, struct OhosImageSourceOps* ops, napi_value *res)](#oh_imagesource_createfromuri) | 通过给定的标识符URI和[OhosImageSourceOps](capi-image-ohosimagesourceops.md)结构体，获取JavaScript native层API ImageSource对象。 |
-| [int32_t OH_ImageSource_CreateFromFd(napi_env env, int32_t fd, struct OhosImageSourceOps* ops, napi_value *res)](#oh_imagesource_createfromfd) | 通过给定的文件描述符fd和[OhosImageSourceOps](capi-image-ohosimagesourceops.md)结构体，获取JavaScript native层API ImageSource对象。 |
-| [int32_t OH_ImageSource_CreateFromData(napi_env env, uint8_t* data, size_t dataSize, struct OhosImageSourceOps* ops, napi_value *res)](#oh_imagesource_createfromdata) | 通过给定的图像源缓冲区资源data和[OhosImageSourceOps](capi-image-ohosimagesourceops.md)结构体，获取JavaScript native层API ImageSource对象。 |
-| [int32_t OH_ImageSource_CreateFromRawFile(napi_env env, RawFileDescriptor rawFile, struct OhosImageSourceOps* ops, napi_value *res)](#oh_imagesource_createfromrawfile) | 通过给定的资源描述符[RawFileDescriptor](../../apis-localization-kit/c-apis/capi-rawfile-rawfiledescriptor.md)和[OhosImageSourceOps](capi-image-ohosimagesourceops.md)结构体，获取JavaScript native层API ImageSource对象。 |
-| [int32_t OH_ImageSource_CreateIncremental(napi_env env, struct OhosImageSource* source, struct OhosImageSourceOps* ops, napi_value *res)](#oh_imagesource_createincremental) | 通过[OhosImageSource](capi-image-ohosimagesource.md)和[OhosImageSourceOps](capi-image-ohosimagesourceops.md)结构体，获取增量类型的JavaScript Native API ImageSource对象。 图像数据应通过[OH_ImageSource_UpdateData](capi-image-source-mdk-h.md#oh_imagesource_updatedata)更新。(已废弃) |
-| [int32_t OH_ImageSource_CreateIncrementalFromData(napi_env env, uint8_t* data, size_t dataSize, struct OhosImageSourceOps* ops, napi_value *res)](#oh_imagesource_createincrementalfromdata) | 通过给定的图像源缓冲区资源data和[OhosImageSourceOps](capi-image-ohosimagesourceops.md)结构体，获取增量类型的JavaScript Native API ImageSource对象，图像数据应通过 [OH_ImageSource_UpdateData](capi-image-source-mdk-h.md#oh_imagesource_updatedata)更新。 |
-| [int32_t OH_ImageSource_GetSupportedFormats(struct OhosImageSourceSupportedFormatList* res)](#oh_imagesource_getsupportedformats) | 获取所有支持的解码格式元标记。 |
-| [ImageSourceNative* OH_ImageSource_InitNative(napi_env env, napi_value source)](#oh_imagesource_initnative) | 从输入JavaScript native层ImageSource对象中，转换成[ImageSourceNative](capi-image-imagesourcenative-.md)值。 |
-| [int32_t OH_ImageSource_CreatePixelMap(const ImageSourceNative* native, struct OhosImageDecodingOps* ops, napi_value *res)](#oh_imagesource_createpixelmap) | 通过一个给定的选项[OhosImageDecodingOps](capi-image-ohosimagedecodingops.md)结构体，从ImageSource中解码JavaScript native层PixelMap对象。 |
-| [int32_t OH_ImageSource_CreatePixelMapList(const ImageSourceNative* native, struct OhosImageDecodingOps* ops, napi_value *res)](#oh_imagesource_createpixelmaplist) | 通过一个给定的选项[OhosImageDecodingOps](capi-image-ohosimagedecodingops.md)结构体，从ImageSource中解码所有的JavaScript native层PixelMap对象列表。 |
-| [int32_t OH_ImageSource_GetDelayTime(const ImageSourceNative* native, struct OhosImageSourceDelayTimeList* res)](#oh_imagesource_getdelaytime) | 从ImageSource（如GIF图像源）获取延迟时间列表。 |
-| [int32_t OH_ImageSource_GetFrameCount(const ImageSourceNative* native, uint32_t *res)](#oh_imagesource_getframecount) | 从ImageSource中获取帧计数。 |
-| [int32_t OH_ImageSource_GetImageInfo(const ImageSourceNative* native, int32_t index, struct OhosImageSourceInfo* info)](#oh_imagesource_getimageinfo) | 通过索引从ImageSource获取图像源信息。 |
-| [int32_t OH_ImageSource_GetImageProperty(const ImageSourceNative* native, struct OhosImageSourceProperty* key, struct OhosImageSourceProperty* value)](#oh_imagesource_getimageproperty) | 通过关键字从ImageSource中获取图像源属性。 |
-| [int32_t OH_ImageSource_ModifyImageProperty(const ImageSourceNative* native, struct OhosImageSourceProperty* key, struct OhosImageSourceProperty* value)](#oh_imagesource_modifyimageproperty) | 通过关键字为ImageSource修改图像源属性。 |
-| [int32_t OH_ImageSource_UpdateData(const ImageSourceNative* native, struct OhosImageSourceUpdateData* data)](#oh_imagesource_updatedata) | 为了增量类型的ImageSource更新源数据。 |
-| [int32_t OH_ImageSource_Release(ImageSourceNative* native)](#oh_imagesource_release) | 释放native层图像源ImageSourceNative。 |
+| [int32_t OH_ImageSource_Create(napi_env env, struct OhosImageSource\* src, struct OhosImageSourceOps\* ops, napi_value \*res)](#oh_imagesource_create) | 通过给定的信息OhosImageSource和OhosImageSourceOps结构体，获取JavaScript native层API ImageSource对象。(已废弃) |
+| [int32_t OH_ImageSource_CreateFromUri(napi_env env, char\* uri, size_t size, struct OhosImageSourceOps\* ops, napi_value \*res)](#oh_imagesource_createfromuri) | 通过给定的标识符URI和[OhosImageSourceOps](capi-image-ohosimagesourceops.md)结构体，获取JavaScript native层API ImageSource对象。 |
+| [int32_t OH_ImageSource_CreateFromFd(napi_env env, int32_t fd, struct OhosImageSourceOps\* ops, napi_value \*res)](#oh_imagesource_createfromfd) | 通过给定的文件描述符fd和[OhosImageSourceOps](capi-image-ohosimagesourceops.md)结构体，获取JavaScript native层API ImageSource对象。 |
+| [int32_t OH_ImageSource_CreateFromData(napi_env env, uint8_t\* data, size_t dataSize, struct OhosImageSourceOps\* ops, napi_value \*res)](#oh_imagesource_createfromdata) | 通过给定的图像源缓冲区资源data和[OhosImageSourceOps](capi-image-ohosimagesourceops.md)结构体，获取JavaScript native层API ImageSource对象。 |
+| [int32_t OH_ImageSource_CreateFromRawFile(napi_env env, RawFileDescriptor rawFile, struct OhosImageSourceOps\* ops, napi_value \*res)](#oh_imagesource_createfromrawfile) | 通过给定的资源描述符[RawFileDescriptor](../../apis-localization-kit/c-apis/capi-rawfile-rawfiledescriptor.md)和[OhosImageSourceOps](capi-image-ohosimagesourceops.md)结构体，获取JavaScript native层API ImageSource对象。 |
+| [int32_t OH_ImageSource_CreateIncremental(napi_env env, struct OhosImageSource\* source, struct OhosImageSourceOps\* ops, napi_value \*res)](#oh_imagesource_createincremental) | 通过[OhosImageSource](capi-image-ohosimagesource.md)和[OhosImageSourceOps](capi-image-ohosimagesourceops.md)结构体，获取增量类型的JavaScript Native API ImageSource对象。 图像数据应通过[OH_ImageSource_UpdateData](capi-image-source-mdk-h.md#oh_imagesource_updatedata)更新。(已废弃) |
+| [int32_t OH_ImageSource_CreateIncrementalFromData(napi_env env, uint8_t\* data, size_t dataSize, struct OhosImageSourceOps\* ops, napi_value \*res)](#oh_imagesource_createincrementalfromdata) | 通过给定的图像源缓冲区资源data和[OhosImageSourceOps](capi-image-ohosimagesourceops.md)结构体，获取增量类型的JavaScript Native API ImageSource对象，图像数据应通过 [OH_ImageSource_UpdateData](capi-image-source-mdk-h.md#oh_imagesource_updatedata)更新。 |
+| [int32_t OH_ImageSource_GetSupportedFormats(struct OhosImageSourceSupportedFormatList\* res)](#oh_imagesource_getsupportedformats) | 获取所有支持的解码格式元标记。 |
+| [ImageSourceNative\* OH_ImageSource_InitNative(napi_env env, napi_value source)](#oh_imagesource_initnative) | 从输入JavaScript native层ImageSource对象中，转换成[ImageSourceNative](capi-image-imagesourcenative-.md)值。 |
+| [int32_t OH_ImageSource_CreatePixelMap(const ImageSourceNative\* native, struct OhosImageDecodingOps\* ops, napi_value \*res)](#oh_imagesource_createpixelmap) | 通过一个给定的选项[OhosImageDecodingOps](capi-image-ohosimagedecodingops.md)结构体，从ImageSource中解码JavaScript native层PixelMap对象。 |
+| [int32_t OH_ImageSource_CreatePixelMapList(const ImageSourceNative\* native, struct OhosImageDecodingOps\* ops, napi_value \*res)](#oh_imagesource_createpixelmaplist) | 通过一个给定的选项[OhosImageDecodingOps](capi-image-ohosimagedecodingops.md)结构体，从ImageSource中解码所有的JavaScript native层PixelMap对象列表。 |
+| [int32_t OH_ImageSource_GetDelayTime(const ImageSourceNative\* native, struct OhosImageSourceDelayTimeList\* res)](#oh_imagesource_getdelaytime) | 从ImageSource（如GIF图像源）获取延迟时间列表。 |
+| [int32_t OH_ImageSource_GetFrameCount(const ImageSourceNative\* native, uint32_t \*res)](#oh_imagesource_getframecount) | 从ImageSource中获取帧计数。 |
+| [int32_t OH_ImageSource_GetImageInfo(const ImageSourceNative\* native, int32_t index, struct OhosImageSourceInfo\* info)](#oh_imagesource_getimageinfo) | 通过索引从ImageSource获取图像源信息。 |
+| [int32_t OH_ImageSource_GetImageProperty(const ImageSourceNative\* native, struct OhosImageSourceProperty\* key, struct OhosImageSourceProperty\* value)](#oh_imagesource_getimageproperty) | 通过关键字从ImageSource中获取图像源属性。 |
+| [int32_t OH_ImageSource_ModifyImageProperty(const ImageSourceNative\* native, struct OhosImageSourceProperty\* key, struct OhosImageSourceProperty\* value)](#oh_imagesource_modifyimageproperty) | 通过关键字为ImageSource修改图像源属性。 |
+| [int32_t OH_ImageSource_UpdateData(const ImageSourceNative\* native, struct OhosImageSourceUpdateData\* data)](#oh_imagesource_updatedata) | 为了增量类型的ImageSource更新源数据。 |
+| [int32_t OH_ImageSource_Release(ImageSourceNative\* native)](#oh_imagesource_release) | 释放native层图像源ImageSourceNative。 |
 
 ### 变量
 
 | 名称 | 描述 |
 | -- | -- |
-| static const char *OHOS_IMAGE_PROPERTY_BITS_PER_SAMPLE = "BitsPerSample" | 定义每个样本比特的图像属性关键字。 <br>此标签给[OH_ImageSource_GetImageProperty](capi-image-source-mdk-h.md#oh_imagesource_getimageproperty)和[OH_ImageSource_ModifyImageProperty](capi-image-source-mdk-h.md#oh_imagesource_modifyimageproperty)接口使用。<br>**起始版本：** 10<br>**系统能力：** SystemCapability.Multimedia.Image.ImageSource<br><!--Device-static const char *OHOS_IMAGE_PROPERTY_BITS_PER_SAMPLE = "BitsPerSample"--><!--Device-static const char *OHOS_IMAGE_PROPERTY_BITS_PER_SAMPLE = "BitsPerSample"-End--> |
-| static const char *OHOS_IMAGE_PROPERTY_ORIENTATION = "Orientation" | 定义方向的图像属性关键字。 <br>此标签给[OH_ImageSource_GetImageProperty](capi-image-source-mdk-h.md#oh_imagesource_getimageproperty)和[OH_ImageSource_ModifyImageProperty](capi-image-source-mdk-h.md#oh_imagesource_modifyimageproperty)接口使用。<br>**起始版本：** 10<br>**系统能力：** SystemCapability.Multimedia.Image.ImageSource<br><!--Device-static const char *OHOS_IMAGE_PROPERTY_ORIENTATION = "Orientation"--><!--Device-static const char *OHOS_IMAGE_PROPERTY_ORIENTATION = "Orientation"-End--> |
-| static const char *OHOS_IMAGE_PROPERTY_IMAGE_LENGTH = "ImageLength" | 定义图像长度的图像属性关键字。 <br>此标签给[OH_ImageSource_GetImageProperty](capi-image-source-mdk-h.md#oh_imagesource_getimageproperty)和[OH_ImageSource_ModifyImageProperty](capi-image-source-mdk-h.md#oh_imagesource_modifyimageproperty)接口使用。<br>**起始版本：** 10<br>**系统能力：** SystemCapability.Multimedia.Image.ImageSource<br><!--Device-static const char *OHOS_IMAGE_PROPERTY_IMAGE_LENGTH = "ImageLength"--><!--Device-static const char *OHOS_IMAGE_PROPERTY_IMAGE_LENGTH = "ImageLength"-End--> |
-| static const char *OHOS_IMAGE_PROPERTY_IMAGE_WIDTH = "ImageWidth" | 定义图像宽度的图像属性关键字。 <br>此标签给[OH_ImageSource_GetImageProperty](capi-image-source-mdk-h.md#oh_imagesource_getimageproperty)和[OH_ImageSource_ModifyImageProperty](capi-image-source-mdk-h.md#oh_imagesource_modifyimageproperty)接口使用。<br>**起始版本：** 10<br>**系统能力：** SystemCapability.Multimedia.Image.ImageSource<br><!--Device-static const char *OHOS_IMAGE_PROPERTY_IMAGE_WIDTH = "ImageWidth"--><!--Device-static const char *OHOS_IMAGE_PROPERTY_IMAGE_WIDTH = "ImageWidth"-End--> |
-| static const char *OHOS_IMAGE_PROPERTY_GPS_LATITUDE = "GPSLatitude" | 定义GPS纬度的图像属性关键字。 <br>此标签给[OH_ImageSource_GetImageProperty](capi-image-source-mdk-h.md#oh_imagesource_getimageproperty)和[OH_ImageSource_ModifyImageProperty](capi-image-source-mdk-h.md#oh_imagesource_modifyimageproperty)接口使用。<br>**起始版本：** 10<br>**系统能力：** SystemCapability.Multimedia.Image.ImageSource<br><!--Device-static const char *OHOS_IMAGE_PROPERTY_GPS_LATITUDE = "GPSLatitude"--><!--Device-static const char *OHOS_IMAGE_PROPERTY_GPS_LATITUDE = "GPSLatitude"-End--> |
-| static const char *OHOS_IMAGE_PROPERTY_GPS_LONGITUDE = "GPSLongitude" | 定义GPS经度的图像属性关键字。 <br>此标签给[OH_ImageSource_GetImageProperty](capi-image-source-mdk-h.md#oh_imagesource_getimageproperty)和[OH_ImageSource_ModifyImageProperty](capi-image-source-mdk-h.md#oh_imagesource_modifyimageproperty)接口使用。<br>**起始版本：** 10<br>**系统能力：** SystemCapability.Multimedia.Image.ImageSource<br><!--Device-static const char *OHOS_IMAGE_PROPERTY_GPS_LONGITUDE = "GPSLongitude"--><!--Device-static const char *OHOS_IMAGE_PROPERTY_GPS_LONGITUDE = "GPSLongitude"-End--> |
-| static const char *OHOS_IMAGE_PROPERTY_GPS_LATITUDE_REF = "GPSLatitudeRef" | 定义GPS纬度参考的图像属性关键字。 <br>此标签给[OH_ImageSource_GetImageProperty](capi-image-source-mdk-h.md#oh_imagesource_getimageproperty)和[OH_ImageSource_ModifyImageProperty](capi-image-source-mdk-h.md#oh_imagesource_modifyimageproperty)接口使用。<br>**起始版本：** 10<br>**系统能力：** SystemCapability.Multimedia.Image.ImageSource<br><!--Device-static const char *OHOS_IMAGE_PROPERTY_GPS_LATITUDE_REF = "GPSLatitudeRef"--><!--Device-static const char *OHOS_IMAGE_PROPERTY_GPS_LATITUDE_REF = "GPSLatitudeRef"-End--> |
-| static const char *OHOS_IMAGE_PROPERTY_GPS_LONGITUDE_REF = "GPSLongitudeRef" | 定义GPS经度参考的图像属性关键字。 <br>此标签给[OH_ImageSource_GetImageProperty](capi-image-source-mdk-h.md#oh_imagesource_getimageproperty)和[OH_ImageSource_ModifyImageProperty](capi-image-source-mdk-h.md#oh_imagesource_modifyimageproperty)接口使用。<br>**起始版本：** 10<br>**系统能力：** SystemCapability.Multimedia.Image.ImageSource<br><!--Device-static const char *OHOS_IMAGE_PROPERTY_GPS_LONGITUDE_REF = "GPSLongitudeRef"--><!--Device-static const char *OHOS_IMAGE_PROPERTY_GPS_LONGITUDE_REF = "GPSLongitudeRef"-End--> |
-| static const char *OHOS_IMAGE_PROPERTY_DATE_TIME_ORIGINAL = "DateTimeOriginal" | 定义初始日期时间的图像属性关键字。 <br>此标签给[OH_ImageSource_GetImageProperty](capi-image-source-mdk-h.md#oh_imagesource_getimageproperty)和[OH_ImageSource_ModifyImageProperty](capi-image-source-mdk-h.md#oh_imagesource_modifyimageproperty)接口使用。<br>**起始版本：** 10<br>**系统能力：** SystemCapability.Multimedia.Image.ImageSource<br><!--Device-static const char *OHOS_IMAGE_PROPERTY_DATE_TIME_ORIGINAL = "DateTimeOriginal"--><!--Device-static const char *OHOS_IMAGE_PROPERTY_DATE_TIME_ORIGINAL = "DateTimeOriginal"-End--> |
-| static const char *OHOS_IMAGE_PROPERTY_EXPOSURE_TIME = "ExposureTime" | 定义曝光时间的图像属性关键字。 <br>此标签给[OH_ImageSource_GetImageProperty](capi-image-source-mdk-h.md#oh_imagesource_getimageproperty)和[OH_ImageSource_ModifyImageProperty](capi-image-source-mdk-h.md#oh_imagesource_modifyimageproperty)接口使用。<br>**起始版本：** 10<br>**系统能力：** SystemCapability.Multimedia.Image.ImageSource<br><!--Device-static const char *OHOS_IMAGE_PROPERTY_EXPOSURE_TIME = "ExposureTime"--><!--Device-static const char *OHOS_IMAGE_PROPERTY_EXPOSURE_TIME = "ExposureTime"-End--> |
-| static const char *OHOS_IMAGE_PROPERTY_SCENE_TYPE = "SceneType" | 定义场景类型的图像属性关键字。 <br>此标签给[OH_ImageSource_GetImageProperty](capi-image-source-mdk-h.md#oh_imagesource_getimageproperty)和[OH_ImageSource_ModifyImageProperty](capi-image-source-mdk-h.md#oh_imagesource_modifyimageproperty)接口使用。<br>**起始版本：** 10<br>**系统能力：** SystemCapability.Multimedia.Image.ImageSource<br><!--Device-static const char *OHOS_IMAGE_PROPERTY_SCENE_TYPE = "SceneType"--><!--Device-static const char *OHOS_IMAGE_PROPERTY_SCENE_TYPE = "SceneType"-End--> |
-| static const char *OHOS_IMAGE_PROPERTY_ISO_SPEED_RATINGS = "ISOSpeedRatings" | 定义ISO速度等级的图像属性关键字。 <br>此标签给[OH_ImageSource_GetImageProperty](capi-image-source-mdk-h.md#oh_imagesource_getimageproperty)和[OH_ImageSource_ModifyImageProperty](capi-image-source-mdk-h.md#oh_imagesource_modifyimageproperty)接口使用。<br>**起始版本：** 10<br>**系统能力：** SystemCapability.Multimedia.Image.ImageSource<br><!--Device-static const char *OHOS_IMAGE_PROPERTY_ISO_SPEED_RATINGS = "ISOSpeedRatings"--><!--Device-static const char *OHOS_IMAGE_PROPERTY_ISO_SPEED_RATINGS = "ISOSpeedRatings"-End--> |
-| static const char *OHOS_IMAGE_PROPERTY_F_NUMBER = "FNumber" | 定义FNumber的图像属性关键字。 <br>此标签给[OH_ImageSource_GetImageProperty](capi-image-source-mdk-h.md#oh_imagesource_getimageproperty)和[OH_ImageSource_ModifyImageProperty](capi-image-source-mdk-h.md#oh_imagesource_modifyimageproperty)接口使用。<br>**起始版本：** 10<br>**系统能力：** SystemCapability.Multimedia.Image.ImageSource<br><!--Device-static const char *OHOS_IMAGE_PROPERTY_F_NUMBER = "FNumber"--><!--Device-static const char *OHOS_IMAGE_PROPERTY_F_NUMBER = "FNumber"-End--> |
-| static const char *OHOS_IMAGE_PROPERTY_COMPRESSED_BITS_PER_PIXEL = "CompressedBitsPerPixel" | 定义每个像素的压缩比特的图像属性关键字。 <br>此标签给[OH_ImageSource_GetImageProperty](capi-image-source-mdk-h.md#oh_imagesource_getimageproperty)和[OH_ImageSource_ModifyImageProperty](capi-image-source-mdk-h.md#oh_imagesource_modifyimageproperty)接口使用。<br>**起始版本：** 10<br>**系统能力：** SystemCapability.Multimedia.Image.ImageSource<br><!--Device-static const char *OHOS_IMAGE_PROPERTY_COMPRESSED_BITS_PER_PIXEL = "CompressedBitsPerPixel"--><!--Device-static const char *OHOS_IMAGE_PROPERTY_COMPRESSED_BITS_PER_PIXEL = "CompressedBitsPerPixel"-End--> |
+| static const char \*OHOS_IMAGE_PROPERTY_BITS_PER_SAMPLE = "BitsPerSample" | 定义每个样本比特的图像属性关键字。 <br>此标签给[OH_ImageSource_GetImageProperty](capi-image-source-mdk-h.md#oh_imagesource_getimageproperty)和[OH_ImageSource_ModifyImageProperty](capi-image-source-mdk-h.md#oh_imagesource_modifyimageproperty)接口使用。<br>**起始版本：** 10<br>**系统能力：** SystemCapability.Multimedia.Image.ImageSource<br><!--Device-static const char *OHOS_IMAGE_PROPERTY_BITS_PER_SAMPLE = "BitsPerSample"--><!--Device-static const char *OHOS_IMAGE_PROPERTY_BITS_PER_SAMPLE = "BitsPerSample"-End--> |
+| static const char \*OHOS_IMAGE_PROPERTY_ORIENTATION = "Orientation" | 定义方向的图像属性关键字。 <br>此标签给[OH_ImageSource_GetImageProperty](capi-image-source-mdk-h.md#oh_imagesource_getimageproperty)和[OH_ImageSource_ModifyImageProperty](capi-image-source-mdk-h.md#oh_imagesource_modifyimageproperty)接口使用。<br>**起始版本：** 10<br>**系统能力：** SystemCapability.Multimedia.Image.ImageSource<br><!--Device-static const char *OHOS_IMAGE_PROPERTY_ORIENTATION = "Orientation"--><!--Device-static const char *OHOS_IMAGE_PROPERTY_ORIENTATION = "Orientation"-End--> |
+| static const char \*OHOS_IMAGE_PROPERTY_IMAGE_LENGTH = "ImageLength" | 定义图像长度的图像属性关键字。 <br>此标签给[OH_ImageSource_GetImageProperty](capi-image-source-mdk-h.md#oh_imagesource_getimageproperty)和[OH_ImageSource_ModifyImageProperty](capi-image-source-mdk-h.md#oh_imagesource_modifyimageproperty)接口使用。<br>**起始版本：** 10<br>**系统能力：** SystemCapability.Multimedia.Image.ImageSource<br><!--Device-static const char *OHOS_IMAGE_PROPERTY_IMAGE_LENGTH = "ImageLength"--><!--Device-static const char *OHOS_IMAGE_PROPERTY_IMAGE_LENGTH = "ImageLength"-End--> |
+| static const char \*OHOS_IMAGE_PROPERTY_IMAGE_WIDTH = "ImageWidth" | 定义图像宽度的图像属性关键字。 <br>此标签给[OH_ImageSource_GetImageProperty](capi-image-source-mdk-h.md#oh_imagesource_getimageproperty)和[OH_ImageSource_ModifyImageProperty](capi-image-source-mdk-h.md#oh_imagesource_modifyimageproperty)接口使用。<br>**起始版本：** 10<br>**系统能力：** SystemCapability.Multimedia.Image.ImageSource<br><!--Device-static const char *OHOS_IMAGE_PROPERTY_IMAGE_WIDTH = "ImageWidth"--><!--Device-static const char *OHOS_IMAGE_PROPERTY_IMAGE_WIDTH = "ImageWidth"-End--> |
+| static const char \*OHOS_IMAGE_PROPERTY_GPS_LATITUDE = "GPSLatitude" | 定义GPS纬度的图像属性关键字。 <br>此标签给[OH_ImageSource_GetImageProperty](capi-image-source-mdk-h.md#oh_imagesource_getimageproperty)和[OH_ImageSource_ModifyImageProperty](capi-image-source-mdk-h.md#oh_imagesource_modifyimageproperty)接口使用。<br>**起始版本：** 10<br>**系统能力：** SystemCapability.Multimedia.Image.ImageSource<br><!--Device-static const char *OHOS_IMAGE_PROPERTY_GPS_LATITUDE = "GPSLatitude"--><!--Device-static const char *OHOS_IMAGE_PROPERTY_GPS_LATITUDE = "GPSLatitude"-End--> |
+| static const char \*OHOS_IMAGE_PROPERTY_GPS_LONGITUDE = "GPSLongitude" | 定义GPS经度的图像属性关键字。 <br>此标签给[OH_ImageSource_GetImageProperty](capi-image-source-mdk-h.md#oh_imagesource_getimageproperty)和[OH_ImageSource_ModifyImageProperty](capi-image-source-mdk-h.md#oh_imagesource_modifyimageproperty)接口使用。<br>**起始版本：** 10<br>**系统能力：** SystemCapability.Multimedia.Image.ImageSource<br><!--Device-static const char *OHOS_IMAGE_PROPERTY_GPS_LONGITUDE = "GPSLongitude"--><!--Device-static const char *OHOS_IMAGE_PROPERTY_GPS_LONGITUDE = "GPSLongitude"-End--> |
+| static const char \*OHOS_IMAGE_PROPERTY_GPS_LATITUDE_REF = "GPSLatitudeRef" | 定义GPS纬度参考的图像属性关键字。 <br>此标签给[OH_ImageSource_GetImageProperty](capi-image-source-mdk-h.md#oh_imagesource_getimageproperty)和[OH_ImageSource_ModifyImageProperty](capi-image-source-mdk-h.md#oh_imagesource_modifyimageproperty)接口使用。<br>**起始版本：** 10<br>**系统能力：** SystemCapability.Multimedia.Image.ImageSource<br><!--Device-static const char *OHOS_IMAGE_PROPERTY_GPS_LATITUDE_REF = "GPSLatitudeRef"--><!--Device-static const char *OHOS_IMAGE_PROPERTY_GPS_LATITUDE_REF = "GPSLatitudeRef"-End--> |
+| static const char \*OHOS_IMAGE_PROPERTY_GPS_LONGITUDE_REF = "GPSLongitudeRef" | 定义GPS经度参考的图像属性关键字。 <br>此标签给[OH_ImageSource_GetImageProperty](capi-image-source-mdk-h.md#oh_imagesource_getimageproperty)和[OH_ImageSource_ModifyImageProperty](capi-image-source-mdk-h.md#oh_imagesource_modifyimageproperty)接口使用。<br>**起始版本：** 10<br>**系统能力：** SystemCapability.Multimedia.Image.ImageSource<br><!--Device-static const char *OHOS_IMAGE_PROPERTY_GPS_LONGITUDE_REF = "GPSLongitudeRef"--><!--Device-static const char *OHOS_IMAGE_PROPERTY_GPS_LONGITUDE_REF = "GPSLongitudeRef"-End--> |
+| static const char \*OHOS_IMAGE_PROPERTY_DATE_TIME_ORIGINAL = "DateTimeOriginal" | 定义初始日期时间的图像属性关键字。 <br>此标签给[OH_ImageSource_GetImageProperty](capi-image-source-mdk-h.md#oh_imagesource_getimageproperty)和[OH_ImageSource_ModifyImageProperty](capi-image-source-mdk-h.md#oh_imagesource_modifyimageproperty)接口使用。<br>**起始版本：** 10<br>**系统能力：** SystemCapability.Multimedia.Image.ImageSource<br><!--Device-static const char *OHOS_IMAGE_PROPERTY_DATE_TIME_ORIGINAL = "DateTimeOriginal"--><!--Device-static const char *OHOS_IMAGE_PROPERTY_DATE_TIME_ORIGINAL = "DateTimeOriginal"-End--> |
+| static const char \*OHOS_IMAGE_PROPERTY_EXPOSURE_TIME = "ExposureTime" | 定义曝光时间的图像属性关键字。 <br>此标签给[OH_ImageSource_GetImageProperty](capi-image-source-mdk-h.md#oh_imagesource_getimageproperty)和[OH_ImageSource_ModifyImageProperty](capi-image-source-mdk-h.md#oh_imagesource_modifyimageproperty)接口使用。<br>**起始版本：** 10<br>**系统能力：** SystemCapability.Multimedia.Image.ImageSource<br><!--Device-static const char *OHOS_IMAGE_PROPERTY_EXPOSURE_TIME = "ExposureTime"--><!--Device-static const char *OHOS_IMAGE_PROPERTY_EXPOSURE_TIME = "ExposureTime"-End--> |
+| static const char \*OHOS_IMAGE_PROPERTY_SCENE_TYPE = "SceneType" | 定义场景类型的图像属性关键字。 <br>此标签给[OH_ImageSource_GetImageProperty](capi-image-source-mdk-h.md#oh_imagesource_getimageproperty)和[OH_ImageSource_ModifyImageProperty](capi-image-source-mdk-h.md#oh_imagesource_modifyimageproperty)接口使用。<br>**起始版本：** 10<br>**系统能力：** SystemCapability.Multimedia.Image.ImageSource<br><!--Device-static const char *OHOS_IMAGE_PROPERTY_SCENE_TYPE = "SceneType"--><!--Device-static const char *OHOS_IMAGE_PROPERTY_SCENE_TYPE = "SceneType"-End--> |
+| static const char \*OHOS_IMAGE_PROPERTY_ISO_SPEED_RATINGS = "ISOSpeedRatings" | 定义ISO速度等级的图像属性关键字。 <br>此标签给[OH_ImageSource_GetImageProperty](capi-image-source-mdk-h.md#oh_imagesource_getimageproperty)和[OH_ImageSource_ModifyImageProperty](capi-image-source-mdk-h.md#oh_imagesource_modifyimageproperty)接口使用。<br>**起始版本：** 10<br>**系统能力：** SystemCapability.Multimedia.Image.ImageSource<br><!--Device-static const char *OHOS_IMAGE_PROPERTY_ISO_SPEED_RATINGS = "ISOSpeedRatings"--><!--Device-static const char *OHOS_IMAGE_PROPERTY_ISO_SPEED_RATINGS = "ISOSpeedRatings"-End--> |
+| static const char \*OHOS_IMAGE_PROPERTY_F_NUMBER = "FNumber" | 定义FNumber的图像属性关键字。 <br>此标签给[OH_ImageSource_GetImageProperty](capi-image-source-mdk-h.md#oh_imagesource_getimageproperty)和[OH_ImageSource_ModifyImageProperty](capi-image-source-mdk-h.md#oh_imagesource_modifyimageproperty)接口使用。<br>**起始版本：** 10<br>**系统能力：** SystemCapability.Multimedia.Image.ImageSource<br><!--Device-static const char *OHOS_IMAGE_PROPERTY_F_NUMBER = "FNumber"--><!--Device-static const char *OHOS_IMAGE_PROPERTY_F_NUMBER = "FNumber"-End--> |
+| static const char \*OHOS_IMAGE_PROPERTY_COMPRESSED_BITS_PER_PIXEL = "CompressedBitsPerPixel" | 定义每个像素的压缩比特的图像属性关键字。 <br>此标签给[OH_ImageSource_GetImageProperty](capi-image-source-mdk-h.md#oh_imagesource_getimageproperty)和[OH_ImageSource_ModifyImageProperty](capi-image-source-mdk-h.md#oh_imagesource_modifyimageproperty)接口使用。<br>**起始版本：** 10<br>**系统能力：** SystemCapability.Multimedia.Image.ImageSource<br><!--Device-static const char *OHOS_IMAGE_PROPERTY_COMPRESSED_BITS_PER_PIXEL = "CompressedBitsPerPixel"--><!--Device-static const char *OHOS_IMAGE_PROPERTY_COMPRESSED_BITS_PER_PIXEL = "CompressedBitsPerPixel"-End--> |
 
 ## 函数说明
 
@@ -99,9 +99,9 @@ int32_t OH_ImageSource_Create(napi_env env, struct OhosImageSource* src, struct 
 | 参数项 | 描述 |
 | -- | -- |
 | napi_env env | 表明JNI环境的指针。 |
-| [struct OhosImageSource](capi-image-ohosimagesource.md)* src | 表明创建一个图像源的信息。 |
-| [struct OhosImageSourceOps](capi-image-ohosimagesourceops.md)* ops | 表明创建一个图像源的选项。 |
-| napi_value *res | 表明JavaScript native层API ImageSource对象的指针。 |
+| [struct OhosImageSource](capi-image-ohosimagesource.md)\* src | 表明创建一个图像源的信息。 |
+| [struct OhosImageSourceOps](capi-image-ohosimagesourceops.md)\* ops | 表明创建一个图像源的选项。 |
+| napi_value \*res | 表明JavaScript native层API ImageSource对象的指针。 |
 
 **返回值：**
 
@@ -135,10 +135,10 @@ int32_t OH_ImageSource_CreateFromUri(napi_env env, char* uri, size_t size, struc
 | 参数项 | 描述 |
 | -- | -- |
 | napi_env env | 表明JNI环境的指针。 |
-| char* uri | 表明图像源资源标识符，接受文件资源或者base64资源。当前文件资源只支持绝对路径。 |
+| char\* uri | 表明图像源资源标识符，接受文件资源或者base64资源。当前文件资源只支持绝对路径。 |
 | size_t size | 表明图像源资源URI的长度。 |
-| [struct OhosImageSourceOps](capi-image-ohosimagesourceops.md)* ops | 表明创建一个图像源的选项。 |
-| napi_value *res | 表明JavaScript native层API ImageSource对象的指针。 |
+| [struct OhosImageSourceOps](capi-image-ohosimagesourceops.md)\* ops | 表明创建一个图像源的选项。 |
+| napi_value \*res | 表明JavaScript native层API ImageSource对象的指针。 |
 
 **返回值：**
 
@@ -173,8 +173,8 @@ int32_t OH_ImageSource_CreateFromFd(napi_env env, int32_t fd, struct OhosImageSo
 | -- | -- |
 | napi_env env | 表明JNI环境的指针。 |
 | int32_t fd | 表明图像源文件资源描述符。 |
-| [struct OhosImageSourceOps](capi-image-ohosimagesourceops.md)* ops | 表明创建一个图像源的选项。 |
-| napi_value *res | 表明JavaScript native层API ImageSource对象的指针。 |
+| [struct OhosImageSourceOps](capi-image-ohosimagesourceops.md)\* ops | 表明创建一个图像源的选项。 |
+| napi_value \*res | 表明JavaScript native层API ImageSource对象的指针。 |
 
 **返回值：**
 
@@ -208,10 +208,10 @@ int32_t OH_ImageSource_CreateFromData(napi_env env, uint8_t* data, size_t dataSi
 | 参数项 | 描述 |
 | -- | -- |
 | napi_env env | 表明JNI环境的指针。 |
-| uint8_t* data | 表明图像源缓冲区资源，接受格式化包缓冲区或者base64缓冲区。 |
+| uint8_t\* data | 表明图像源缓冲区资源，接受格式化包缓冲区或者base64缓冲区。 |
 | size_t dataSize | 表明图像源缓冲区资源大小。 |
-| [struct OhosImageSourceOps](capi-image-ohosimagesourceops.md)* ops | 表明创建一个图像源的选项。 |
-| napi_value *res | 表明JavaScript native层API ImageSource对象的指针。 |
+| [struct OhosImageSourceOps](capi-image-ohosimagesourceops.md)\* ops | 表明创建一个图像源的选项。 |
+| napi_value \*res | 表明JavaScript native层API ImageSource对象的指针。 |
 
 **返回值：**
 
@@ -246,8 +246,8 @@ int32_t OH_ImageSource_CreateFromRawFile(napi_env env, RawFileDescriptor rawFile
 | -- | -- |
 | napi_env env | 表明JNI环境的指针。 |
 | [RawFileDescriptor](../../apis-localization-kit/c-apis/capi-rawfile-rawfiledescriptor.md) rawFile | 表明图像源资源描述符。 |
-| [struct OhosImageSourceOps](capi-image-ohosimagesourceops.md)* ops | 表明创建一个图像源的选项。 |
-| napi_value *res | 表明JavaScript native层API ImageSource对象的指针。 |
+| [struct OhosImageSourceOps](capi-image-ohosimagesourceops.md)\* ops | 表明创建一个图像源的选项。 |
+| napi_value \*res | 表明JavaScript native层API ImageSource对象的指针。 |
 
 **返回值：**
 
@@ -285,9 +285,9 @@ int32_t OH_ImageSource_CreateIncremental(napi_env env, struct OhosImageSource* s
 | 参数项 | 描述 |
 | -- | -- |
 | napi_env env | 表明JNI环境的指针。 |
-| [struct OhosImageSource](capi-image-ohosimagesource.md)* source | Indicates a pointer to the input resource of the image source. Only the buffer type is accepted. For details, see [OhosImageSource](capi-image-ohosimagesource.md). |
-| [struct OhosImageSourceOps](capi-image-ohosimagesourceops.md)* ops | 表明创建一个图像源的选项。 |
-| napi_value *res | 表明JavaScript native层API ImageSource对象的指针。 |
+| [struct OhosImageSource](capi-image-ohosimagesource.md)\* source | Indicates a pointer to the input resource of the image source. Only the buffer type is accepted. For details, see [OhosImageSource](capi-image-ohosimagesource.md). |
+| [struct OhosImageSourceOps](capi-image-ohosimagesourceops.md)\* ops | 表明创建一个图像源的选项。 |
+| napi_value \*res | 表明JavaScript native层API ImageSource对象的指针。 |
 
 **返回值：**
 
@@ -321,10 +321,10 @@ int32_t OH_ImageSource_CreateIncrementalFromData(napi_env env, uint8_t* data, si
 | 参数项 | 描述 |
 | -- | -- |
 | napi_env env | 表明JNI环境的指针。 |
-| uint8_t* data | 表明图像源缓冲区资源，接受格式化包缓冲区或者base64缓冲区。 |
+| uint8_t\* data | 表明图像源缓冲区资源，接受格式化包缓冲区或者base64缓冲区。 |
 | size_t dataSize | 表明图像源缓冲区资源大小。 |
-| [struct OhosImageSourceOps](capi-image-ohosimagesourceops.md)* ops | 表明创建一个图像源的选项。 |
-| napi_value *res | 表明JavaScript native层API ImageSource对象的指针。 |
+| [struct OhosImageSourceOps](capi-image-ohosimagesourceops.md)\* ops | 表明创建一个图像源的选项。 |
+| napi_value \*res | 表明JavaScript native层API ImageSource对象的指针。 |
 
 **返回值：**
 
@@ -357,7 +357,7 @@ int32_t OH_ImageSource_GetSupportedFormats(struct OhosImageSourceSupportedFormat
 
 | 参数项 | 描述 |
 | -- | -- |
-| [struct OhosImageSourceSupportedFormatList](capi-image-ohosimagesourcesupportedformatlist.md)* res | 表明指向[OhosImageSourceSupportedFormatList](capi-image-ohosimagesourcesupportedformatlist.md)结构体的指针。该结构体包含supportedFormatList和size两个属性。 <br>该接口需要调用两次才能正确获取支持的格式列表。 <br>第一次调用需将res->supportedFormatList置空，res->size会获取支持的格式数量。 <br>第二次调用前，需完成内存初始化，首先将res->supportedFormatList初始化为包含res->size个[OhosImageSourceSupportedFormat](capi-image-ohosimagesourcesupportedformat.md)的列表，再为每个 [OhosImageSourceSupportedFormat](capi-image-ohosimagesourcesupportedformat.md)申请内存，确保其format属性有足够的空间获取图片格式信息。 |
+| [struct OhosImageSourceSupportedFormatList](capi-image-ohosimagesourcesupportedformatlist.md)\* res | 表明指向[OhosImageSourceSupportedFormatList](capi-image-ohosimagesourcesupportedformatlist.md)结构体的指针。该结构体包含supportedFormatList和size两个属性。 <br>该接口需要调用两次才能正确获取支持的格式列表。 <br>第一次调用需将res->supportedFormatList置空，res->size会获取支持的格式数量。 <br>第二次调用前，需完成内存初始化，首先将res->supportedFormatList初始化为包含res->size个[OhosImageSourceSupportedFormat](capi-image-ohosimagesourcesupportedformat.md)的列表，再为每个 [OhosImageSourceSupportedFormat](capi-image-ohosimagesourcesupportedformat.md)申请内存，确保其format属性有足够的空间获取图片格式信息。 |
 
 **返回值：**
 
@@ -397,7 +397,7 @@ ImageSourceNative* OH_ImageSource_InitNative(napi_env env, napi_value source)
 
 | 类型 | 说明 |
 | -- | -- |
-| [ImageSourceNative*](capi-image-imagesourcenative-.md) | 如果操作成功返回[ImageSourceNative](capi-image-imagesourcenative-.md)指针；如果操作失败，返回空指针。 |
+| [ImageSourceNative\*](capi-image-imagesourcenative-.md) | 如果操作成功返回[ImageSourceNative](capi-image-imagesourcenative-.md)指针；如果操作失败，返回空指针。 |
 
 **参考：**
 
@@ -424,9 +424,9 @@ int32_t OH_ImageSource_CreatePixelMap(const ImageSourceNative* native, struct Oh
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const ImageSourceNative](capi-image-imagesourcenative-.md)* native | 表明native层ImageSourceNative值的指针。 |
-| [struct OhosImageDecodingOps](capi-image-ohosimagedecodingops.md)* ops | 表明为了解码图像源的选项。 |
-| napi_value *res | 表明JavaScript native层PixelMap对象的指针。 |
+| [const ImageSourceNative](capi-image-imagesourcenative-.md)\* native | 表明native层ImageSourceNative值的指针。 |
+| [struct OhosImageDecodingOps](capi-image-ohosimagedecodingops.md)\* ops | 表明为了解码图像源的选项。 |
+| napi_value \*res | 表明JavaScript native层PixelMap对象的指针。 |
 
 **返回值：**
 
@@ -459,9 +459,9 @@ int32_t OH_ImageSource_CreatePixelMapList(const ImageSourceNative* native, struc
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const ImageSourceNative](capi-image-imagesourcenative-.md)* native | 表明native层ImageSourceNative值的指针。 |
-| [struct OhosImageDecodingOps](capi-image-ohosimagedecodingops.md)* ops | 表明为了解码图像源的选项。 |
-| napi_value *res | 表明JavaScript native层PixelMap列表对象的指针。 |
+| [const ImageSourceNative](capi-image-imagesourcenative-.md)\* native | 表明native层ImageSourceNative值的指针。 |
+| [struct OhosImageDecodingOps](capi-image-ohosimagedecodingops.md)\* ops | 表明为了解码图像源的选项。 |
+| napi_value \*res | 表明JavaScript native层PixelMap列表对象的指针。 |
 
 **返回值：**
 
@@ -494,8 +494,8 @@ int32_t OH_ImageSource_GetDelayTime(const ImageSourceNative* native, struct Ohos
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const ImageSourceNative](capi-image-imagesourcenative-.md)* native | 表明native层ImageSourceNative值的指针。 |
-| [struct OhosImageSourceDelayTimeList](capi-image-ohosimagesourcedelaytimelist.md)* res | 表明延迟时间列表OhosImageSourceDelayTimeList的指针。 <br>当输入的res中delayTimeList是空指针并且size是0时，将通过res的size中返回延迟时间列表大小为了获取延迟时间，需要比返回的delayTimeList大小值大的足够空间。 |
+| [const ImageSourceNative](capi-image-imagesourcenative-.md)\* native | 表明native层ImageSourceNative值的指针。 |
+| [struct OhosImageSourceDelayTimeList](capi-image-ohosimagesourcedelaytimelist.md)\* res | 表明延迟时间列表OhosImageSourceDelayTimeList的指针。 <br>当输入的res中delayTimeList是空指针并且size是0时，将通过res的size中返回延迟时间列表大小为了获取延迟时间，需要比返回的delayTimeList大小值大的足够空间。 |
 
 **返回值：**
 
@@ -528,8 +528,8 @@ int32_t OH_ImageSource_GetFrameCount(const ImageSourceNative* native, uint32_t *
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const ImageSourceNative](capi-image-imagesourcenative-.md)* native | 表明native层ImageSourceNative值的指针。 |
-| uint32_t *res | 表明帧计数的指针。 |
+| [const ImageSourceNative](capi-image-imagesourcenative-.md)\* native | 表明native层ImageSourceNative值的指针。 |
+| uint32_t \*res | 表明帧计数的指针。 |
 
 **返回值：**
 
@@ -562,9 +562,9 @@ int32_t OH_ImageSource_GetImageInfo(const ImageSourceNative* native, int32_t ind
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const ImageSourceNative](capi-image-imagesourcenative-.md)* native | 表明native层ImageSourceNative值的指针。 |
+| [const ImageSourceNative](capi-image-imagesourcenative-.md)\* native | 表明native层ImageSourceNative值的指针。 |
 | int32_t index | 表明帧计数的指针。 |
-| [struct OhosImageSourceInfo](capi-image-ohosimagesourceinfo.md)* info | 表明图像源信息OhosImageSourceInfo的指针。 |
+| [struct OhosImageSourceInfo](capi-image-ohosimagesourceinfo.md)\* info | 表明图像源信息OhosImageSourceInfo的指针。 |
 
 **返回值：**
 
@@ -597,9 +597,9 @@ int32_t OH_ImageSource_GetImageProperty(const ImageSourceNative* native, struct 
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const ImageSourceNative](capi-image-imagesourcenative-.md)* native | 表明native层ImageSourceNative值的指针。 |
-| [struct OhosImageSourceProperty](capi-image-ohosimagesourceproperty.md)* key | 表明属性关键字OhosImageSourceProperty的指针。 |
-| [struct OhosImageSourceProperty](capi-image-ohosimagesourceproperty.md)* value | 表明作为结果的属性值OhosImageSourceProperty的指针。当输入的value中value是空指针并且size是0时，将通过value中的size返回属性值的大小。为了获取属性值， 需要比value中的结果大小大的足够的空间。 |
+| [const ImageSourceNative](capi-image-imagesourcenative-.md)\* native | 表明native层ImageSourceNative值的指针。 |
+| [struct OhosImageSourceProperty](capi-image-ohosimagesourceproperty.md)\* key | 表明属性关键字OhosImageSourceProperty的指针。 |
+| [struct OhosImageSourceProperty](capi-image-ohosimagesourceproperty.md)\* value | 表明作为结果的属性值OhosImageSourceProperty的指针。当输入的value中value是空指针并且size是0时，将通过value中的size返回属性值的大小。为了获取属性值， 需要比value中的结果大小大的足够的空间。 |
 
 **返回值：**
 
@@ -632,9 +632,9 @@ int32_t OH_ImageSource_ModifyImageProperty(const ImageSourceNative* native, stru
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const ImageSourceNative](capi-image-imagesourcenative-.md)* native | 表明native层ImageSourceNative值的指针。 |
-| [struct OhosImageSourceProperty](capi-image-ohosimagesourceproperty.md)* key | 表明属性关键字OhosImageSourceProperty的指针。 |
-| [struct OhosImageSourceProperty](capi-image-ohosimagesourceproperty.md)* value | 为了修改表明属性值OhosImageSourceProperty的指针。 |
+| [const ImageSourceNative](capi-image-imagesourcenative-.md)\* native | 表明native层ImageSourceNative值的指针。 |
+| [struct OhosImageSourceProperty](capi-image-ohosimagesourceproperty.md)\* key | 表明属性关键字OhosImageSourceProperty的指针。 |
+| [struct OhosImageSourceProperty](capi-image-ohosimagesourceproperty.md)\* value | 为了修改表明属性值OhosImageSourceProperty的指针。 |
 
 **返回值：**
 
@@ -667,8 +667,8 @@ int32_t OH_ImageSource_UpdateData(const ImageSourceNative* native, struct OhosIm
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const ImageSourceNative](capi-image-imagesourcenative-.md)* native | 表明native层ImageSourceNative值的指针。 |
-| [struct OhosImageSourceUpdateData](capi-image-ohosimagesourceupdatedata.md)* data | 表明更新数据信息OhosImageSourceUpdateData的指针。 |
+| [const ImageSourceNative](capi-image-imagesourcenative-.md)\* native | 表明native层ImageSourceNative值的指针。 |
+| [struct OhosImageSourceUpdateData](capi-image-ohosimagesourceupdatedata.md)\* data | 表明更新数据信息OhosImageSourceUpdateData的指针。 |
 
 **返回值：**
 
@@ -701,7 +701,7 @@ int32_t OH_ImageSource_Release(ImageSourceNative* native)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ImageSourceNative](capi-image-imagesourcenative-.md)* native | 表明native层ImageSourceNative值的指针。 |
+| [ImageSourceNative](capi-image-imagesourcenative-.md)\* native | 表明native层ImageSourceNative值的指针。 |
 
 **返回值：**
 

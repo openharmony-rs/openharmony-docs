@@ -20,13 +20,13 @@ Defines APIs for querying the list and details of different types of certificate
 
 | Name | Description |
 | -- | -- |
-| [int32_t OH_CertManager_GetUkeyCertificate(const OH_CM_Blob *keyUri, const OH_CM_UkeyInfo *ukeyInfo, OH_CM_CredentialDetailList *certificateList)](#oh_certmanager_getukeycertificate) | Obtains the detail list of USB certificate credentials. After the call is complete, call OH_CertManager_FreeUkeyCertificate to release the certificateList memory. |
-| [int32_t OH_CertManager_GetPrivateCertificate(const OH_CM_Blob *keyUri, OH_CM_Credential *certificate)](#oh_certmanager_getprivatecertificate) | Obtains the details of a private certificate credential of a specific application. After the call is complete, call OH_CertManager_FreeCredential to release the certificate memory. |
-| [int32_t OH_CertManager_GetPublicCertificate(const OH_CM_Blob *keyUri, OH_CM_Credential *certificate)](#oh_certmanager_getpubliccertificate) | Obtains the details of a public certificate credential of a specific user. After the call is complete, call OH_CertManager_FreeCredential to release the certificate memory. |
-| [void OH_CertManager_FreeUkeyCertificate(OH_CM_CredentialDetailList *certificateList)](#oh_certmanager_freeukeycertificate) | Destroys the certificate detail list. |
-| [void OH_CertManager_FreeCredential(OH_CM_Credential *certificate)](#oh_certmanager_freecredential) | Destroys the certificate details. |
-| [int32_t OH_CertManager_GetUkeyCertificateList(const OH_CM_Blob *ukeyProvider, const OH_CM_UkeyInfo *ukeyInfo, OH_CM_CredentialDetailList *certificateList)](#oh_certmanager_getukeycertificatelist) | This interface is used to query the USB key certificate credential list. After the call is complete, call OH_CertManager_FreeUkeyCertificate to release the certificateList memory. |
-| [int32_t OH_CertManager_ImportUkeyCert(const OH_CM_Blob *keyUri, const OH_CM_Blob *cert, const OH_CM_UkeyInfo *ukeyInfo)](#oh_certmanager_importukeycert) | Import the certificate to the USB key device. |
+| [int32_t OH_CertManager_GetUkeyCertificate(const OH_CM_Blob \*keyUri, const OH_CM_UkeyInfo \*ukeyInfo, OH_CM_CredentialDetailList \*certificateList)](#oh_certmanager_getukeycertificate) | Obtains the detail list of USB certificate credentials. After the call is complete, call OH_CertManager_FreeUkeyCertificate to release the certificateList memory. |
+| [int32_t OH_CertManager_GetPrivateCertificate(const OH_CM_Blob \*keyUri, OH_CM_Credential \*certificate)](#oh_certmanager_getprivatecertificate) | Obtains the details of a private certificate credential of a specific application. After the call is complete, call OH_CertManager_FreeCredential to release the certificate memory. |
+| [int32_t OH_CertManager_GetPublicCertificate(const OH_CM_Blob \*keyUri, OH_CM_Credential \*certificate)](#oh_certmanager_getpubliccertificate) | Obtains the details of a public certificate credential of a specific user. After the call is complete, call OH_CertManager_FreeCredential to release the certificate memory. |
+| [void OH_CertManager_FreeUkeyCertificate(OH_CM_CredentialDetailList \*certificateList)](#oh_certmanager_freeukeycertificate) | Destroys the certificate detail list. |
+| [void OH_CertManager_FreeCredential(OH_CM_Credential \*certificate)](#oh_certmanager_freecredential) | Destroys the certificate details. |
+| [int32_t OH_CertManager_GetUkeyCertificateList(const OH_CM_Blob \*ukeyProvider, const OH_CM_UkeyInfo \*ukeyInfo, OH_CM_CredentialDetailList \*certificateList)](#oh_certmanager_getukeycertificatelist) | This interface is used to query the USB key certificate credential list. After the call is complete, call OH_CertManager_FreeUkeyCertificate to release the certificateList memory. |
+| [int32_t OH_CertManager_ImportUkeyCert(const OH_CM_Blob \*keyUri, const OH_CM_Blob \*cert, const OH_CM_UkeyInfo \*ukeyInfo)](#oh_certmanager_importukeycert) | Import the certificate to the USB key device. |
 
 ## Function description
 
@@ -52,9 +52,9 @@ Obtains the detail list of USB certificate credentials. After the call is comple
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_CM_Blob](capi-certmanagertype-oh-cm-blob.md) *keyUri | Pointer to the URI that stores the USB certificate credentials, in string format. |
-| [const OH_CM_UkeyInfo](capi-certmanagertype-oh-cm-ukeyinfo.md) *ukeyInfo | Pointer to the property information of the USB certificate credential. |
-| [OH_CM_CredentialDetailList](capi-certmanagertype-oh-cm-credentialdetaillist.md) *certificateList | Pointer to the USB certificate credential detail list obtained. |
+| [const OH_CM_Blob](capi-certmanagertype-oh-cm-blob.md) \*keyUri | Pointer to the URI that stores the USB certificate credentials, in string format. |
+| [const OH_CM_UkeyInfo](capi-certmanagertype-oh-cm-ukeyinfo.md) \*ukeyInfo | Pointer to the property information of the USB certificate credential. |
+| [OH_CM_CredentialDetailList](capi-certmanagertype-oh-cm-credentialdetaillist.md) \*certificateList | Pointer to the USB certificate credential detail list obtained. |
 
 **Returns**:
 
@@ -84,8 +84,8 @@ Obtains the details of a private certificate credential of a specific applicatio
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_CM_Blob](capi-certmanagertype-oh-cm-blob.md) *keyUri | Pointer to the URI that stores the application's private certificate credentials, in string format. |
-| [OH_CM_Credential](capi-certmanagertype-oh-cm-credential.md) *certificate | Pointer to the details of the application's private credentials obtained. |
+| [const OH_CM_Blob](capi-certmanagertype-oh-cm-blob.md) \*keyUri | Pointer to the URI that stores the application's private certificate credentials, in string format. |
+| [OH_CM_Credential](capi-certmanagertype-oh-cm-credential.md) \*certificate | Pointer to the details of the application's private credentials obtained. |
 
 **Returns**:
 
@@ -115,8 +115,8 @@ Obtains the details of a public certificate credential of a specific user. After
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_CM_Blob](capi-certmanagertype-oh-cm-blob.md) *keyUri | Pointer to the URI that stores the user's public certificate credentials, in string format. |
-| [OH_CM_Credential](capi-certmanagertype-oh-cm-credential.md) *certificate | Pointer to the details of the user's public certificate credential obtained. |
+| [const OH_CM_Blob](capi-certmanagertype-oh-cm-blob.md) \*keyUri | Pointer to the URI that stores the user's public certificate credentials, in string format. |
+| [OH_CM_Credential](capi-certmanagertype-oh-cm-credential.md) \*certificate | Pointer to the details of the user's public certificate credential obtained. |
 
 **Returns**:
 
@@ -144,7 +144,7 @@ Destroys the certificate detail list.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_CM_CredentialDetailList](capi-certmanagertype-oh-cm-credentialdetaillist.md) *certificateList | Pointer to the certificate credential detail list to be destroyed. |
+| [OH_CM_CredentialDetailList](capi-certmanagertype-oh-cm-credentialdetaillist.md) \*certificateList | Pointer to the certificate credential detail list to be destroyed. |
 
 ### OH_CertManager_FreeCredential()
 
@@ -166,7 +166,7 @@ Destroys the certificate details.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_CM_Credential](capi-certmanagertype-oh-cm-credential.md) *certificate | Pointer to the certificate credential details to be destroyed. |
+| [OH_CM_Credential](capi-certmanagertype-oh-cm-credential.md) \*certificate | Pointer to the certificate credential details to be destroyed. |
 
 ### OH_CertManager_GetUkeyCertificateList()
 
@@ -190,9 +190,9 @@ This interface is used to query the USB key certificate credential list. After t
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_CM_Blob](capi-certmanagertype-oh-cm-blob.md) *ukeyProvider | [Input parameter] USB key vendor name. |
-| [const OH_CM_UkeyInfo](capi-certmanagertype-oh-cm-ukeyinfo.md) *ukeyInfo | [Input parameter] USB certificate credential attribute information. |
-| [OH_CM_CredentialDetailList](capi-certmanagertype-oh-cm-credentialdetaillist.md) *certificateList | [Output parameter] Obtained USB certificate credential list. |
+| [const OH_CM_Blob](capi-certmanagertype-oh-cm-blob.md) \*ukeyProvider | [Input parameter] USB key vendor name. |
+| [const OH_CM_UkeyInfo](capi-certmanagertype-oh-cm-ukeyinfo.md) \*ukeyInfo | [Input parameter] USB certificate credential attribute information. |
+| [OH_CM_CredentialDetailList](capi-certmanagertype-oh-cm-credentialdetaillist.md) \*certificateList | [Output parameter] Obtained USB certificate credential list. |
 
 **Returns**:
 
@@ -222,9 +222,9 @@ Import the certificate to the USB key device.
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_CM_Blob](capi-certmanagertype-oh-cm-blob.md) *keyUri | [Input parameter] Unique identifier of the USB certificate (character string format). |
-| [const OH_CM_Blob](capi-certmanagertype-oh-cm-blob.md) *cert | [Input parameter] Certificate file to be imported. |
-| [const OH_CM_UkeyInfo](capi-certmanagertype-oh-cm-ukeyinfo.md) *ukeyInfo | [Input parameter] USB certificate credential attribute information. |
+| [const OH_CM_Blob](capi-certmanagertype-oh-cm-blob.md) \*keyUri | [Input parameter] Unique identifier of the USB certificate (character string format). |
+| [const OH_CM_Blob](capi-certmanagertype-oh-cm-blob.md) \*cert | [Input parameter] Certificate file to be imported. |
+| [const OH_CM_UkeyInfo](capi-certmanagertype-oh-cm-ukeyinfo.md) \*ukeyInfo | [Input parameter] USB certificate credential attribute information. |
 
 **Returns**:
 

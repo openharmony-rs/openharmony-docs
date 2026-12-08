@@ -20,7 +20,7 @@ fileio模块接口定义，提供获取文件存储位置的native接口，帮�
 
 | 名称 | 描述 |
 | -- | -- |
-| [ FileManagement_ErrCode OH_FileIO_GetFileLocation(char *uri, int uriLength, FileIO_FileLocation *location)](#oh_fileio_getfilelocation) | Obtains the location of a file. |
+| [FileManagement_ErrCode OH_FileIO_GetFileLocation(char \*uri, int uriLength, FileIO_FileLocation \*location)](#oh_fileio_getfilelocation) | Obtains the location of a file. |
 
 ## 函数说明
 
@@ -44,9 +44,9 @@ Obtains the location of a file.
 
 | 参数项 | 描述 |
 | -- | -- |
-| char *uri | 指向入参uri的指针。 |
+| char \*uri | 指向入参uri的指针。 |
 | int uriLength | 入参uri字符串的长度。 |
-| FileIO_FileLocation *location | 输出文件存储位置的指针。 |
+| FileIO_FileLocation \*location | 输出文件存储位置的指针。 |
 
 **返回值：**
 

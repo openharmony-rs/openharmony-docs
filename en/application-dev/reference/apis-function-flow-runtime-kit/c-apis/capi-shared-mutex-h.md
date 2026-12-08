@@ -18,13 +18,13 @@ Declares the shared mutex interfaces in C.
 
 | Name | Description |
 | -- | -- |
-| [FFRT_C_API int ffrt_rwlock_init(ffrt_rwlock_t* rwlock, const ffrt_rwlockattr_t* attr)](#ffrt_rwlock_init) | Initializes a rwlock.<br> The rwlock must later be destroyed by [ffrt_rwlock_destroy](capi-shared-mutex-h.md#ffrt_rwlock_destroy). |
-| [FFRT_C_API int ffrt_rwlock_wrlock(ffrt_rwlock_t* rwlock)](#ffrt_rwlock_wrlock) | Locks a write lock.<br> Blocks the calling thread if the lock is unavailable. On success, the calling thread holds the exclusive write lock until a matching call to [ffrt_rwlock_unlock](capi-shared-mutex-h.md#ffrt_rwlock_unlock). The write lock is exclusive: no read locks can be held concurrently. |
-| [FFRT_C_API int ffrt_rwlock_trywrlock(ffrt_rwlock_t* rwlock)](#ffrt_rwlock_trywrlock) | Attempts to lock a write lock.<br> Does not block the calling thread. On success, the calling thread holds the exclusive write lock until a matching call to [ffrt_rwlock_unlock](capi-shared-mutex-h.md#ffrt_rwlock_unlock). |
-| [FFRT_C_API int ffrt_rwlock_rdlock(ffrt_rwlock_t* rwlock)](#ffrt_rwlock_rdlock) | Locks a read lock.<br> Blocks the calling thread if the lock is unavailable. On success, the calling thread holds a read lock until a matching call to [ffrt_rwlock_unlock](capi-shared-mutex-h.md#ffrt_rwlock_unlock). Multiple readers may hold the lock concurrently, but no writer may hold it. |
-| [FFRT_C_API int ffrt_rwlock_tryrdlock(ffrt_rwlock_t* rwlock)](#ffrt_rwlock_tryrdlock) | Attempts to lock a read lock.<br> Does not block the calling thread. On success, the calling thread holds a read lock until a matching call to [ffrt_rwlock_unlock](capi-shared-mutex-h.md#ffrt_rwlock_unlock). |
-| [FFRT_C_API int ffrt_rwlock_unlock(ffrt_rwlock_t* rwlock)](#ffrt_rwlock_unlock) | Unlocks a rwlock.<br> The rwlock must be held by the calling thread, having been previously locked by [ffrt_rwlock_rdlock](capi-shared-mutex-h.md#ffrt_rwlock_rdlock), [ffrt_rwlock_tryrdlock](capi-shared-mutex-h.md#ffrt_rwlock_tryrdlock), [ffrt_rwlock_wrlock](capi-shared-mutex-h.md#ffrt_rwlock_wrlock), or [ffrt_rwlock_trywrlock](capi-shared-mutex-h.md#ffrt_rwlock_trywrlock). |
-| [FFRT_C_API int ffrt_rwlock_destroy(ffrt_rwlock_t* rwlock)](#ffrt_rwlock_destroy) | Destroys a rwlock.<br> The rwlock must have been initialized by [ffrt_rwlock_init](capi-shared-mutex-h.md#ffrt_rwlock_init) and no thread may hold a read or write lock on entry. |
+| [FFRT_C_API int ffrt_rwlock_init(ffrt_rwlock_t\* rwlock, const ffrt_rwlockattr_t\* attr)](#ffrt_rwlock_init) | Initializes a rwlock.<br> The rwlock must later be destroyed by [ffrt_rwlock_destroy](capi-shared-mutex-h.md#ffrt_rwlock_destroy). |
+| [FFRT_C_API int ffrt_rwlock_wrlock(ffrt_rwlock_t\* rwlock)](#ffrt_rwlock_wrlock) | Locks a write lock.<br> Blocks the calling thread if the lock is unavailable. On success, the calling thread holds the exclusive write lock until a matching call to [ffrt_rwlock_unlock](capi-shared-mutex-h.md#ffrt_rwlock_unlock). The write lock is exclusive: no read locks can be held concurrently. |
+| [FFRT_C_API int ffrt_rwlock_trywrlock(ffrt_rwlock_t\* rwlock)](#ffrt_rwlock_trywrlock) | Attempts to lock a write lock.<br> Does not block the calling thread. On success, the calling thread holds the exclusive write lock until a matching call to [ffrt_rwlock_unlock](capi-shared-mutex-h.md#ffrt_rwlock_unlock). |
+| [FFRT_C_API int ffrt_rwlock_rdlock(ffrt_rwlock_t\* rwlock)](#ffrt_rwlock_rdlock) | Locks a read lock.<br> Blocks the calling thread if the lock is unavailable. On success, the calling thread holds a read lock until a matching call to [ffrt_rwlock_unlock](capi-shared-mutex-h.md#ffrt_rwlock_unlock). Multiple readers may hold the lock concurrently, but no writer may hold it. |
+| [FFRT_C_API int ffrt_rwlock_tryrdlock(ffrt_rwlock_t\* rwlock)](#ffrt_rwlock_tryrdlock) | Attempts to lock a read lock.<br> Does not block the calling thread. On success, the calling thread holds a read lock until a matching call to [ffrt_rwlock_unlock](capi-shared-mutex-h.md#ffrt_rwlock_unlock). |
+| [FFRT_C_API int ffrt_rwlock_unlock(ffrt_rwlock_t\* rwlock)](#ffrt_rwlock_unlock) | Unlocks a rwlock.<br> The rwlock must be held by the calling thread, having been previously locked by [ffrt_rwlock_rdlock](capi-shared-mutex-h.md#ffrt_rwlock_rdlock), [ffrt_rwlock_tryrdlock](capi-shared-mutex-h.md#ffrt_rwlock_tryrdlock), [ffrt_rwlock_wrlock](capi-shared-mutex-h.md#ffrt_rwlock_wrlock), or [ffrt_rwlock_trywrlock](capi-shared-mutex-h.md#ffrt_rwlock_trywrlock). |
+| [FFRT_C_API int ffrt_rwlock_destroy(ffrt_rwlock_t\* rwlock)](#ffrt_rwlock_destroy) | Destroys a rwlock.<br> The rwlock must have been initialized by [ffrt_rwlock_init](capi-shared-mutex-h.md#ffrt_rwlock_init) and no thread may hold a read or write lock on entry. |
 
 ## Function description
 
@@ -48,8 +48,8 @@ Initializes a rwlock.<br> The rwlock must later be destroyed by [ffrt_rwlock_des
 
 | Parameter | Description |
 | -- | -- |
-| [ffrt_rwlock_t](capi-ffrt-ffrt-rwlock-t.md)* rwlock | Indicates a pointer to the rwlock. |
-| [const ffrt_rwlockattr_t](capi-ffrt-ffrt-rwlockattr-t.md)* attr | Indicates a pointer to the rwlock attribute. Currently, only the default mode is supported, set to null pointer. |
+| [ffrt_rwlock_t](capi-ffrt-ffrt-rwlock-t.md)\* rwlock | Indicates a pointer to the rwlock. |
+| [const ffrt_rwlockattr_t](capi-ffrt-ffrt-rwlockattr-t.md)\* attr | Indicates a pointer to the rwlock attribute. Currently, only the default mode is supported, set to null pointer. |
 
 **Returns**:
 
@@ -77,7 +77,7 @@ Locks a write lock.<br> Blocks the calling thread if the lock is unavailable. On
 
 | Parameter | Description |
 | -- | -- |
-| [ffrt_rwlock_t](capi-ffrt-ffrt-rwlock-t.md)* rwlock | Indicates a pointer to the rwlock. |
+| [ffrt_rwlock_t](capi-ffrt-ffrt-rwlock-t.md)\* rwlock | Indicates a pointer to the rwlock. |
 
 **Returns**:
 
@@ -111,7 +111,7 @@ Attempts to lock a write lock.<br> Does not block the calling thread. On success
 
 | Parameter | Description |
 | -- | -- |
-| [ffrt_rwlock_t](capi-ffrt-ffrt-rwlock-t.md)* rwlock | Indicates a pointer to the rwlock. |
+| [ffrt_rwlock_t](capi-ffrt-ffrt-rwlock-t.md)\* rwlock | Indicates a pointer to the rwlock. |
 
 **Returns**:
 
@@ -144,7 +144,7 @@ Locks a read lock.<br> Blocks the calling thread if the lock is unavailable. On 
 
 | Parameter | Description |
 | -- | -- |
-| [ffrt_rwlock_t](capi-ffrt-ffrt-rwlock-t.md)* rwlock | Indicates a pointer to the rwlock. |
+| [ffrt_rwlock_t](capi-ffrt-ffrt-rwlock-t.md)\* rwlock | Indicates a pointer to the rwlock. |
 
 **Returns**:
 
@@ -178,7 +178,7 @@ Attempts to lock a read lock.<br> Does not block the calling thread. On success,
 
 | Parameter | Description |
 | -- | -- |
-| [ffrt_rwlock_t](capi-ffrt-ffrt-rwlock-t.md)* rwlock | Indicates a pointer to the rwlock. |
+| [ffrt_rwlock_t](capi-ffrt-ffrt-rwlock-t.md)\* rwlock | Indicates a pointer to the rwlock. |
 
 **Returns**:
 
@@ -211,7 +211,7 @@ Unlocks a rwlock.<br> The rwlock must be held by the calling thread, having been
 
 | Parameter | Description |
 | -- | -- |
-| [ffrt_rwlock_t](capi-ffrt-ffrt-rwlock-t.md)* rwlock | Indicates a pointer to the rwlock. |
+| [ffrt_rwlock_t](capi-ffrt-ffrt-rwlock-t.md)\* rwlock | Indicates a pointer to the rwlock. |
 
 **Returns**:
 
@@ -239,7 +239,7 @@ Destroys a rwlock.<br> The rwlock must have been initialized by [ffrt_rwlock_ini
 
 | Parameter | Description |
 | -- | -- |
-| [ffrt_rwlock_t](capi-ffrt-ffrt-rwlock-t.md)* rwlock | Indicates a pointer to the rwlock. |
+| [ffrt_rwlock_t](capi-ffrt-ffrt-rwlock-t.md)\* rwlock | Indicates a pointer to the rwlock. |
 
 **Returns**:
 

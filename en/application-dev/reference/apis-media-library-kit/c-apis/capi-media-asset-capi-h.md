@@ -18,23 +18,23 @@ The file declares the APIs related to media assets. You can use the APIs to obta
 
 | Name | Description |
 | -- | -- |
-| [MediaLibrary_ErrorCode OH_MediaAsset_GetUri(OH_MediaAsset* mediaAsset, const char** uri)](#oh_mediaasset_geturi) | Obtains the URI of a media asset. |
-| [MediaLibrary_ErrorCode OH_MediaAsset_GetMediaType(OH_MediaAsset* mediaAsset, MediaLibrary_MediaType* mediaType)](#oh_mediaasset_getmediatype) | Obtains the type of a media asset. |
-| [MediaLibrary_ErrorCode OH_MediaAsset_GetMediaSubType(OH_MediaAsset* mediaAsset, MediaLibrary_MediaSubType* mediaSubType)](#oh_mediaasset_getmediasubtype) | Obtains the subtype of a media asset. |
-| [MediaLibrary_ErrorCode OH_MediaAsset_GetDisplayName(OH_MediaAsset* mediaAsset, const char** displayName)](#oh_mediaasset_getdisplayname) | Obtains the display name of a media asset. |
-| [MediaLibrary_ErrorCode OH_MediaAsset_GetSize(OH_MediaAsset* mediaAsset, uint32_t* size)](#oh_mediaasset_getsize) | Obtains the size of a media asset file. |
-| [MediaLibrary_ErrorCode OH_MediaAsset_GetDateAdded(OH_MediaAsset* mediaAsset, uint32_t* dateAdded)](#oh_mediaasset_getdateadded) | Obtains the date when a media asset was added. |
-| [MediaLibrary_ErrorCode OH_MediaAsset_GetDateModified(OH_MediaAsset* mediaAsset, uint32_t* dateModified)](#oh_mediaasset_getdatemodified) | Obtains the date when a media asset (content not the media asset name) was last modified. |
-| [MediaLibrary_ErrorCode OH_MediaAsset_GetDateTaken(OH_MediaAsset* mediaAsset, uint32_t* dateTaken)](#oh_mediaasset_getdatetaken) | Obtains the date when a media asset was taken. |
-| [MediaLibrary_ErrorCode OH_MediaAsset_GetDateAddedMs(OH_MediaAsset* mediaAsset, uint32_t* dateAddedMs)](#oh_mediaasset_getdateaddedms) | Obtains the date when a media asset was added, in ms. |
-| [MediaLibrary_ErrorCode OH_MediaAsset_GetDateModifiedMs(OH_MediaAsset* mediaAsset, uint32_t* dateModifiedMs)](#oh_mediaasset_getdatemodifiedms) | Obtains the date when a media asset (content not the media asset name) was last modified, in ms. |
-| [MediaLibrary_ErrorCode OH_MediaAsset_GetDuration(OH_MediaAsset* mediaAsset, uint32_t* duration)](#oh_mediaasset_getduration) | Obtains the duration of a media asset, in ms. |
-| [MediaLibrary_ErrorCode OH_MediaAsset_GetWidth(OH_MediaAsset* mediaAsset, uint32_t* width)](#oh_mediaasset_getwidth) | Obtains the image width (in pixels) of a media asset. |
-| [MediaLibrary_ErrorCode OH_MediaAsset_GetHeight(OH_MediaAsset* mediaAsset, uint32_t* height)](#oh_mediaasset_getheight) | Obtains the image height (in pixels) of a media asset. |
-| [MediaLibrary_ErrorCode OH_MediaAsset_GetOrientation(OH_MediaAsset* mediaAsset, uint32_t* orientation)](#oh_mediaasset_getorientation) | Obtains the orientation of a media asset, in degrees. |
-| [MediaLibrary_ErrorCode OH_MediaAsset_IsFavorite(OH_MediaAsset* mediaAsset, uint32_t* favorite)](#oh_mediaasset_isfavorite) | Checks whether a media asset is favorited. |
-| [MediaLibrary_ErrorCode OH_MediaAsset_GetTitle(OH_MediaAsset* mediaAsset, const char** title)](#oh_mediaasset_gettitle) | Obtains the title of a media asset. |
-| [MediaLibrary_ErrorCode OH_MediaAsset_Release(OH_MediaAsset* mediaAsset)](#oh_mediaasset_release) | Releases a media asset. |
+| [MediaLibrary_ErrorCode OH_MediaAsset_GetUri(OH_MediaAsset\* mediaAsset, const char\*\* uri)](#oh_mediaasset_geturi) | Obtains the URI of a media asset. |
+| [MediaLibrary_ErrorCode OH_MediaAsset_GetMediaType(OH_MediaAsset\* mediaAsset, MediaLibrary_MediaType\* mediaType)](#oh_mediaasset_getmediatype) | Obtains the type of a media asset. |
+| [MediaLibrary_ErrorCode OH_MediaAsset_GetMediaSubType(OH_MediaAsset\* mediaAsset, MediaLibrary_MediaSubType\* mediaSubType)](#oh_mediaasset_getmediasubtype) | Obtains the subtype of a media asset. |
+| [MediaLibrary_ErrorCode OH_MediaAsset_GetDisplayName(OH_MediaAsset\* mediaAsset, const char\*\* displayName)](#oh_mediaasset_getdisplayname) | Obtains the display name of a media asset. |
+| [MediaLibrary_ErrorCode OH_MediaAsset_GetSize(OH_MediaAsset\* mediaAsset, uint32_t\* size)](#oh_mediaasset_getsize) | Obtains the size of a media asset file. |
+| [MediaLibrary_ErrorCode OH_MediaAsset_GetDateAdded(OH_MediaAsset\* mediaAsset, uint32_t\* dateAdded)](#oh_mediaasset_getdateadded) | Obtains the date when a media asset was added. |
+| [MediaLibrary_ErrorCode OH_MediaAsset_GetDateModified(OH_MediaAsset\* mediaAsset, uint32_t\* dateModified)](#oh_mediaasset_getdatemodified) | Obtains the date when a media asset (content not the media asset name) was last modified. |
+| [MediaLibrary_ErrorCode OH_MediaAsset_GetDateTaken(OH_MediaAsset\* mediaAsset, uint32_t\* dateTaken)](#oh_mediaasset_getdatetaken) | Obtains the date when a media asset was taken. |
+| [MediaLibrary_ErrorCode OH_MediaAsset_GetDateAddedMs(OH_MediaAsset\* mediaAsset, uint32_t\* dateAddedMs)](#oh_mediaasset_getdateaddedms) | Obtains the date when a media asset was added, in ms. |
+| [MediaLibrary_ErrorCode OH_MediaAsset_GetDateModifiedMs(OH_MediaAsset\* mediaAsset, uint32_t\* dateModifiedMs)](#oh_mediaasset_getdatemodifiedms) | Obtains the date when a media asset (content not the media asset name) was last modified, in ms. |
+| [MediaLibrary_ErrorCode OH_MediaAsset_GetDuration(OH_MediaAsset\* mediaAsset, uint32_t\* duration)](#oh_mediaasset_getduration) | Obtains the duration of a media asset, in ms. |
+| [MediaLibrary_ErrorCode OH_MediaAsset_GetWidth(OH_MediaAsset\* mediaAsset, uint32_t\* width)](#oh_mediaasset_getwidth) | Obtains the image width (in pixels) of a media asset. |
+| [MediaLibrary_ErrorCode OH_MediaAsset_GetHeight(OH_MediaAsset\* mediaAsset, uint32_t\* height)](#oh_mediaasset_getheight) | Obtains the image height (in pixels) of a media asset. |
+| [MediaLibrary_ErrorCode OH_MediaAsset_GetOrientation(OH_MediaAsset\* mediaAsset, uint32_t\* orientation)](#oh_mediaasset_getorientation) | Obtains the orientation of a media asset, in degrees. |
+| [MediaLibrary_ErrorCode OH_MediaAsset_IsFavorite(OH_MediaAsset\* mediaAsset, uint32_t\* favorite)](#oh_mediaasset_isfavorite) | Checks whether a media asset is favorited. |
+| [MediaLibrary_ErrorCode OH_MediaAsset_GetTitle(OH_MediaAsset\* mediaAsset, const char\*\* title)](#oh_mediaasset_gettitle) | Obtains the title of a media asset. |
+| [MediaLibrary_ErrorCode OH_MediaAsset_Release(OH_MediaAsset\* mediaAsset)](#oh_mediaasset_release) | Releases a media asset. |
 
 ## Function description
 
@@ -58,8 +58,8 @@ Obtains the URI of a media asset.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md)* mediaAsset | Pointer to an [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md) instance. |
-| const char** uri | Double pointer to the URI obtained. |
+| [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md)\* mediaAsset | Pointer to an [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md) instance. |
+| const char\*\* uri | Double pointer to the URI obtained. |
 
 **Returns**:
 
@@ -87,8 +87,8 @@ Obtains the type of a media asset.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md)* mediaAsset | Pointer to an [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md) instance. |
-| [MediaLibrary_MediaType](capi-media-asset-base-capi-h.md#medialibrary_mediatype)* mediaType | Pointer to the media asset type obtained. |
+| [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md)\* mediaAsset | Pointer to an [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md) instance. |
+| [MediaLibrary_MediaType](capi-media-asset-base-capi-h.md#medialibrary_mediatype)\* mediaType | Pointer to the media asset type obtained. |
 
 **Returns**:
 
@@ -116,8 +116,8 @@ Obtains the subtype of a media asset.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md)* mediaAsset | Pointer to an [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md) instance. |
-| [MediaLibrary_MediaSubType](capi-media-asset-base-capi-h.md#medialibrary_mediasubtype)* mediaSubType | Pointer to the media asset subtype obtained. |
+| [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md)\* mediaAsset | Pointer to an [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md) instance. |
+| [MediaLibrary_MediaSubType](capi-media-asset-base-capi-h.md#medialibrary_mediasubtype)\* mediaSubType | Pointer to the media asset subtype obtained. |
 
 **Returns**:
 
@@ -145,8 +145,8 @@ Obtains the display name of a media asset.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md)* mediaAsset | Pointer to an [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md) instance. |
-| const char** displayName | Double pointer to the display name obtained. |
+| [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md)\* mediaAsset | Pointer to an [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md) instance. |
+| const char\*\* displayName | Double pointer to the display name obtained. |
 
 **Returns**:
 
@@ -174,8 +174,8 @@ Obtains the size of a media asset file.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md)* mediaAsset | Pointer to an [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md) instance. |
-| uint32_t* size | Pointer to the file size obtained, in bytes. |
+| [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md)\* mediaAsset | Pointer to an [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md) instance. |
+| uint32_t\* size | Pointer to the file size obtained, in bytes. |
 
 **Returns**:
 
@@ -203,8 +203,8 @@ Obtains the date when a media asset was added.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md)* mediaAsset | Pointer to an [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md) instance. |
-| uint32_t* dateAdded | Pointer to the date obtained. The value is the number of seconds elapsed since the Unix Epoch time ( 00:00:00 UTC on January 1, 1970). |
+| [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md)\* mediaAsset | Pointer to an [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md) instance. |
+| uint32_t\* dateAdded | Pointer to the date obtained. The value is the number of seconds elapsed since the Unix Epoch time ( 00:00:00 UTC on January 1, 1970). |
 
 **Returns**:
 
@@ -232,8 +232,8 @@ Obtains the date when a media asset (content not the media asset name) was last 
 
 | Parameter | Description |
 | -- | -- |
-| [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md)* mediaAsset | Pointer to an [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md) instance. |
-| uint32_t* dateModified | Pointer to the date obtained. The value is the number of milliseconds elapsed since the Unix Epoch time. |
+| [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md)\* mediaAsset | Pointer to an [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md) instance. |
+| uint32_t\* dateModified | Pointer to the date obtained. The value is the number of milliseconds elapsed since the Unix Epoch time. |
 
 **Returns**:
 
@@ -261,8 +261,8 @@ Obtains the date when a media asset was taken.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md)* mediaAsset | Pointer to an [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md) instance. |
-| uint32_t* dateTaken | Pointer to the date obtained. The value is the number of seconds elapsed since the Unix Epoch time. |
+| [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md)\* mediaAsset | Pointer to an [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md) instance. |
+| uint32_t\* dateTaken | Pointer to the date obtained. The value is the number of seconds elapsed since the Unix Epoch time. |
 
 **Returns**:
 
@@ -290,8 +290,8 @@ Obtains the date when a media asset was added, in ms.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md)* mediaAsset | Pointer to an [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md) instance. |
-| uint32_t* dateAddedMs | Pointer to the date obtained, in ms. The value is the number of milliseconds elapsed since the Unix Epoch time. |
+| [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md)\* mediaAsset | Pointer to an [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md) instance. |
+| uint32_t\* dateAddedMs | Pointer to the date obtained, in ms. The value is the number of milliseconds elapsed since the Unix Epoch time. |
 
 **Returns**:
 
@@ -319,8 +319,8 @@ Obtains the date when a media asset (content not the media asset name) was last 
 
 | Parameter | Description |
 | -- | -- |
-| [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md)* mediaAsset | Pointer to an [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md) instance. |
-| uint32_t* dateModifiedMs | Pointer to the date obtained, in ms. The value is the number of milliseconds elapsed since the Unix Epoch time. |
+| [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md)\* mediaAsset | Pointer to an [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md) instance. |
+| uint32_t\* dateModifiedMs | Pointer to the date obtained, in ms. The value is the number of milliseconds elapsed since the Unix Epoch time. |
 
 **Returns**:
 
@@ -348,8 +348,8 @@ Obtains the duration of a media asset, in ms.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md)* mediaAsset | Pointer to an [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md) instance. |
-| uint32_t* duration | Pointer to the duration obtained, in ms. |
+| [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md)\* mediaAsset | Pointer to an [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md) instance. |
+| uint32_t\* duration | Pointer to the duration obtained, in ms. |
 
 **Returns**:
 
@@ -377,8 +377,8 @@ Obtains the image width (in pixels) of a media asset.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md)* mediaAsset | Pointer to an [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md) instance. |
-| uint32_t* width | Pointer to the image width obtained, in pixels. |
+| [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md)\* mediaAsset | Pointer to an [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md) instance. |
+| uint32_t\* width | Pointer to the image width obtained, in pixels. |
 
 **Returns**:
 
@@ -406,8 +406,8 @@ Obtains the image height (in pixels) of a media asset.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md)* mediaAsset | Pointer to an [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md) instance. |
-| uint32_t* height | Pointer to the image height obtained, in pixels. |
+| [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md)\* mediaAsset | Pointer to an [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md) instance. |
+| uint32_t\* height | Pointer to the image height obtained, in pixels. |
 
 **Returns**:
 
@@ -435,8 +435,8 @@ Obtains the orientation of a media asset, in degrees.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md)* mediaAsset | Pointer to an [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md) instance. |
-| uint32_t* orientation | Pointer to the orientation of the image obtained, in degrees. |
+| [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md)\* mediaAsset | Pointer to an [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md) instance. |
+| uint32_t\* orientation | Pointer to the orientation of the image obtained, in degrees. |
 
 **Returns**:
 
@@ -464,8 +464,8 @@ Checks whether a media asset is favorited.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md)* mediaAsset | Pointer to an [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md) instance. |
-| uint32_t* favorite | Pointer to the favorite status obtained. |
+| [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md)\* mediaAsset | Pointer to an [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md) instance. |
+| uint32_t\* favorite | Pointer to the favorite status obtained. |
 
 **Returns**:
 
@@ -493,8 +493,8 @@ Obtains the title of a media asset.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md)* mediaAsset | Pointer to an [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md) instance. |
-| const char** title | Pointer to the media asset title obtained. |
+| [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md)\* mediaAsset | Pointer to an [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md) instance. |
+| const char\*\* title | Pointer to the media asset title obtained. |
 
 **Returns**:
 
@@ -522,7 +522,7 @@ Releases a media asset.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md)* mediaAsset | Pointer to an [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md) instance. |
+| [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md)\* mediaAsset | Pointer to an [OH_MediaAsset](capi-mediaassetmanager-oh-mediaasset.md) instance. |
 
 **Returns**:
 

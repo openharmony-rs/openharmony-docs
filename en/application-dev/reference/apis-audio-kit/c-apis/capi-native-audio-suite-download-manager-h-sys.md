@@ -29,19 +29,19 @@ Declare audio download manager related interfaces.
 
 | Name | typedef keyword | Description |
 | -- | -- | -- |
-| [typedef void (\*OH_AudioSuite_DownloadCallback)(OH_AudioSuite_DownloadStatusInfoArray *downloadStatusInfoArray)(System API)](#oh_audiosuite_downloadcallback) | OH_AudioSuite_DownloadCallback | Callback function for download status update.<br>**System API:** This is a system API. |
-| [int32_t OH_AudioSuite_GetDownloadManager(OH_AudioSuite_DownloadManager **downloadManager)(System API)](#oh_audiosuite_getdownloadmanager) | - | Get the audio download manager handle.<br>**System API:** This is a system API. |
-| [int32_t OH_AudioSuite_RegisterDownloadCallback(OH_AudioSuite_DownloadManager *downloadManager, const OH_AudioSuite_DownloadCallback *callback)(System API)](#oh_audiosuite_registerdownloadcallback) | - | Register download status callback.<br>**System API:** This is a system API. |
-| [int32_t OH_AudioSuite_UnregisterDownloadCallback(OH_AudioSuite_DownloadManager *downloadManager, const OH_AudioSuite_DownloadCallback *callback)(System API)](#oh_audiosuite_unregisterdownloadcallback) | - | Unregister download status callback.<br>**System API:** This is a system API. |
-| [int32_t OH_AudioSuite_StartDownload(OH_AudioSuite_DownloadManager *downloadManager, const char *featureName)(System API)](#oh_audiosuite_startdownload) | - | Start downloading a feature.<br>**System API:** This is a system API. |
-| [int32_t OH_AudioSuite_PauseDownload(OH_AudioSuite_DownloadManager *downloadManager, const char *featureName)(System API)](#oh_audiosuite_pausedownload) | - | Pause downloading a feature.<br>**System API:** This is a system API. |
-| [int32_t OH_AudioSuite_CancelDownload(OH_AudioSuite_DownloadManager *downloadManager, const char *featureName)(System API)](#oh_audiosuite_canceldownload) | - | Cancel downloading a feature.<br>**System API:** This is a system API. |
-| [int32_t OH_AudioSuite_StartBackgroundDownload(OH_AudioSuite_DownloadManager *downloadManager, const char *featureName)(System API)](#oh_audiosuite_startbackgrounddownload) | - | Start background downloading a feature.<br>**System API:** This is a system API. |
-| [int32_t OH_AudioSuite_GetDownloadStatus(OH_AudioSuite_DownloadManager *downloadManager, const char *featureName, OH_AudioSuite_DownloadStatusInfo *status)(System API)](#oh_audiosuite_getdownloadstatus) | - | Get download status of a feature.<br>**System API:** This is a system API. |
-| [int32_t OH_AudioSuite_UninstallCloudRom(OH_AudioSuite_DownloadManager *downloadManager, const char *featureName)(System API)](#oh_audiosuite_uninstallcloudrom) | - | Uninstall a downloaded feature.<br>**System API:** This is a system API. |
-| [int32_t OH_AudioSuite_IsFeatureInstalled(OH_AudioSuite_DownloadManager *downloadManager, const char **featureNames, uint32_t count, bool *installStatus, uint32_t installStatusSize)(System API)](#oh_audiosuite_isfeatureinstalled) | - | Get install status of features in batch.<br>**System API:** This is a system API. |
-| [int32_t OH_AudioSuite_GetFeatureStatus(OH_AudioSuite_DownloadManager *downloadManager, const char **featureNames, uint32_t count, OH_AudioSuite_DownloadStatusInfo *statusInfos, uint32_t statusInfosSize)(System API)](#oh_audiosuite_getfeaturestatus) | - | Get download status of features in batch.<br>**System API:** This is a system API. |
-| [int32_t OH_AudioSuite_GetNewVersionInfo(OH_AudioSuite_DownloadManager *downloadManager, const char **featureNames, uint32_t count, OH_AudioSuite_FeatureVersionInfo *versionInfos, uint32_t versionInfosSize)(System API)](#oh_audiosuite_getnewversioninfo) | - | Get new version information of features in batch.<br>**System API:** This is a system API. |
+| [typedef void (\*OH_AudioSuite_DownloadCallback)(OH_AudioSuite_DownloadStatusInfoArray \*downloadStatusInfoArray)(System API)](#oh_audiosuite_downloadcallback) | OH_AudioSuite_DownloadCallback | Callback function for download status update.<br>**System API:** This is a system API. |
+| [int32_t OH_AudioSuite_GetDownloadManager(OH_AudioSuite_DownloadManager \*\*downloadManager)(System API)](#oh_audiosuite_getdownloadmanager) | - | Get the audio download manager handle.<br>**System API:** This is a system API. |
+| [int32_t OH_AudioSuite_RegisterDownloadCallback(OH_AudioSuite_DownloadManager \*downloadManager, const OH_AudioSuite_DownloadCallback \*callback)(System API)](#oh_audiosuite_registerdownloadcallback) | - | Register download status callback.<br>**System API:** This is a system API. |
+| [int32_t OH_AudioSuite_UnregisterDownloadCallback(OH_AudioSuite_DownloadManager \*downloadManager, const OH_AudioSuite_DownloadCallback \*callback)(System API)](#oh_audiosuite_unregisterdownloadcallback) | - | Unregister download status callback.<br>**System API:** This is a system API. |
+| [int32_t OH_AudioSuite_StartDownload(OH_AudioSuite_DownloadManager \*downloadManager, const char \*featureName)(System API)](#oh_audiosuite_startdownload) | - | Start downloading a feature.<br>**System API:** This is a system API. |
+| [int32_t OH_AudioSuite_PauseDownload(OH_AudioSuite_DownloadManager \*downloadManager, const char \*featureName)(System API)](#oh_audiosuite_pausedownload) | - | Pause downloading a feature.<br>**System API:** This is a system API. |
+| [int32_t OH_AudioSuite_CancelDownload(OH_AudioSuite_DownloadManager \*downloadManager, const char \*featureName)(System API)](#oh_audiosuite_canceldownload) | - | Cancel downloading a feature.<br>**System API:** This is a system API. |
+| [int32_t OH_AudioSuite_StartBackgroundDownload(OH_AudioSuite_DownloadManager \*downloadManager, const char \*featureName)(System API)](#oh_audiosuite_startbackgrounddownload) | - | Start background downloading a feature.<br>**System API:** This is a system API. |
+| [int32_t OH_AudioSuite_GetDownloadStatus(OH_AudioSuite_DownloadManager \*downloadManager, const char \*featureName, OH_AudioSuite_DownloadStatusInfo \*status)(System API)](#oh_audiosuite_getdownloadstatus) | - | Get download status of a feature.<br>**System API:** This is a system API. |
+| [int32_t OH_AudioSuite_UninstallCloudRom(OH_AudioSuite_DownloadManager \*downloadManager, const char \*featureName)(System API)](#oh_audiosuite_uninstallcloudrom) | - | Uninstall a downloaded feature.<br>**System API:** This is a system API. |
+| [int32_t OH_AudioSuite_IsFeatureInstalled(OH_AudioSuite_DownloadManager \*downloadManager, const char \*\*featureNames, uint32_t count, bool \*installStatus, uint32_t installStatusSize)(System API)](#oh_audiosuite_isfeatureinstalled) | - | Get install status of features in batch.<br>**System API:** This is a system API. |
+| [int32_t OH_AudioSuite_GetFeatureStatus(OH_AudioSuite_DownloadManager \*downloadManager, const char \*\*featureNames, uint32_t count, OH_AudioSuite_DownloadStatusInfo \*statusInfos, uint32_t statusInfosSize)(System API)](#oh_audiosuite_getfeaturestatus) | - | Get download status of features in batch.<br>**System API:** This is a system API. |
+| [int32_t OH_AudioSuite_GetNewVersionInfo(OH_AudioSuite_DownloadManager \*downloadManager, const char \*\*featureNames, uint32_t count, OH_AudioSuite_FeatureVersionInfo \*versionInfos, uint32_t versionInfosSize)(System API)](#oh_audiosuite_getnewversioninfo) | - | Get new version information of features in batch.<br>**System API:** This is a system API. |
 
 ## Function description
 
@@ -67,7 +67,7 @@ Callback function for download status update.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioSuite_DownloadStatusInfoArray](capi-ohaudiosuite-oh-audiosuite-downloadstatusinfoarray-sys.md) *downloadStatusInfoArray | Pointer to array of download status information. |
+| [OH_AudioSuite_DownloadStatusInfoArray](capi-ohaudiosuite-oh-audiosuite-downloadstatusinfoarray-sys.md) \*downloadStatusInfoArray | Pointer to array of download status information. |
 
 ### OH_AudioSuite_GetDownloadManager()
 
@@ -91,7 +91,7 @@ Get the audio download manager handle.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioSuite_DownloadManager](capi-ohaudiosuite-oh-audiosuite-downloadmanagerstruct-sys.md) **downloadManager | Pointer to receive the download manager handle. |
+| [OH_AudioSuite_DownloadManager](capi-ohaudiosuite-oh-audiosuite-downloadmanagerstruct-sys.md) \*\*downloadManager | Pointer to receive the download manager handle. |
 
 **Returns**:
 
@@ -121,8 +121,8 @@ Register download status callback.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioSuite_DownloadManager](capi-ohaudiosuite-oh-audiosuite-downloadmanagerstruct-sys.md) *downloadManager | Download manager handle. |
-| [const OH_AudioSuite_DownloadCallback](capi-native-audio-suite-download-manager-h.md#oh_audiosuite_downloadcallback) *callback | Callback function to receive download status updates. |
+| [OH_AudioSuite_DownloadManager](capi-ohaudiosuite-oh-audiosuite-downloadmanagerstruct-sys.md) \*downloadManager | Download manager handle. |
+| [const OH_AudioSuite_DownloadCallback](capi-native-audio-suite-download-manager-h-sys.md#oh_audiosuite_downloadcallback) \*callback | Callback function to receive download status updates. |
 
 **Returns**:
 
@@ -152,8 +152,8 @@ Unregister download status callback.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioSuite_DownloadManager](capi-ohaudiosuite-oh-audiosuite-downloadmanagerstruct-sys.md) *downloadManager | Download manager handle. |
-| [const OH_AudioSuite_DownloadCallback](capi-native-audio-suite-download-manager-h.md#oh_audiosuite_downloadcallback) *callback | Callback function to unregister. |
+| [OH_AudioSuite_DownloadManager](capi-ohaudiosuite-oh-audiosuite-downloadmanagerstruct-sys.md) \*downloadManager | Download manager handle. |
+| [const OH_AudioSuite_DownloadCallback](capi-native-audio-suite-download-manager-h-sys.md#oh_audiosuite_downloadcallback) \*callback | Callback function to unregister. |
 
 **Returns**:
 
@@ -183,8 +183,8 @@ Start downloading a feature.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioSuite_DownloadManager](capi-ohaudiosuite-oh-audiosuite-downloadmanagerstruct-sys.md) *downloadManager | Download manager handle. |
-| const char *featureName | Name of the feature to download. |
+| [OH_AudioSuite_DownloadManager](capi-ohaudiosuite-oh-audiosuite-downloadmanagerstruct-sys.md) \*downloadManager | Download manager handle. |
+| const char \*featureName | Name of the feature to download. |
 
 **Returns**:
 
@@ -214,8 +214,8 @@ Pause downloading a feature.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioSuite_DownloadManager](capi-ohaudiosuite-oh-audiosuite-downloadmanagerstruct-sys.md) *downloadManager | Download manager handle. |
-| const char *featureName | Name of the feature to pause. |
+| [OH_AudioSuite_DownloadManager](capi-ohaudiosuite-oh-audiosuite-downloadmanagerstruct-sys.md) \*downloadManager | Download manager handle. |
+| const char \*featureName | Name of the feature to pause. |
 
 **Returns**:
 
@@ -245,8 +245,8 @@ Cancel downloading a feature.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioSuite_DownloadManager](capi-ohaudiosuite-oh-audiosuite-downloadmanagerstruct-sys.md) *downloadManager | Download manager handle. |
-| const char *featureName | Name of the feature to cancel. |
+| [OH_AudioSuite_DownloadManager](capi-ohaudiosuite-oh-audiosuite-downloadmanagerstruct-sys.md) \*downloadManager | Download manager handle. |
+| const char \*featureName | Name of the feature to cancel. |
 
 **Returns**:
 
@@ -276,8 +276,8 @@ Start background downloading a feature.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioSuite_DownloadManager](capi-ohaudiosuite-oh-audiosuite-downloadmanagerstruct-sys.md) *downloadManager | Download manager handle. |
-| const char *featureName | Name of the feature to download. |
+| [OH_AudioSuite_DownloadManager](capi-ohaudiosuite-oh-audiosuite-downloadmanagerstruct-sys.md) \*downloadManager | Download manager handle. |
+| const char \*featureName | Name of the feature to download. |
 
 **Returns**:
 
@@ -307,9 +307,9 @@ Get download status of a feature.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioSuite_DownloadManager](capi-ohaudiosuite-oh-audiosuite-downloadmanagerstruct-sys.md) *downloadManager | Download manager handle. |
-| const char *featureName | Name of the feature. |
-| [OH_AudioSuite_DownloadStatusInfo](capi-ohaudiosuite-oh-audiosuite-downloadstatusinfo-sys.md) *status | Pointer to receive download status information. |
+| [OH_AudioSuite_DownloadManager](capi-ohaudiosuite-oh-audiosuite-downloadmanagerstruct-sys.md) \*downloadManager | Download manager handle. |
+| const char \*featureName | Name of the feature. |
+| [OH_AudioSuite_DownloadStatusInfo](capi-ohaudiosuite-oh-audiosuite-downloadstatusinfo-sys.md) \*status | Pointer to receive download status information. |
 
 **Returns**:
 
@@ -339,8 +339,8 @@ Uninstall a downloaded feature.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioSuite_DownloadManager](capi-ohaudiosuite-oh-audiosuite-downloadmanagerstruct-sys.md) *downloadManager | Download manager handle. |
-| const char *featureName | Name of the feature to uninstall. |
+| [OH_AudioSuite_DownloadManager](capi-ohaudiosuite-oh-audiosuite-downloadmanagerstruct-sys.md) \*downloadManager | Download manager handle. |
+| const char \*featureName | Name of the feature to uninstall. |
 
 **Returns**:
 
@@ -370,10 +370,10 @@ Get install status of features in batch.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioSuite_DownloadManager](capi-ohaudiosuite-oh-audiosuite-downloadmanagerstruct-sys.md) *downloadManager | [in] Download manager handle. |
-| const char **featureNames | [in] Array of feature names. |
+| [OH_AudioSuite_DownloadManager](capi-ohaudiosuite-oh-audiosuite-downloadmanagerstruct-sys.md) \*downloadManager | [in] Download manager handle. |
+| const char \*\*featureNames | [in] Array of feature names. |
 | uint32_t count | [in] Number of feature names in the input array. |
-| bool *installStatus | [out] Caller-allocated boolean array to receive install status. |
+| bool \*installStatus | [out] Caller-allocated boolean array to receive install status. |
 | uint32_t installStatusSize | [in] Capacity of the caller-allocated output array. Must be at least count. |
 
 **Returns**:
@@ -404,10 +404,10 @@ Get download status of features in batch.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioSuite_DownloadManager](capi-ohaudiosuite-oh-audiosuite-downloadmanagerstruct-sys.md) *downloadManager | [in] Download manager handle. |
-| const char **featureNames | [in] Array of feature names. |
+| [OH_AudioSuite_DownloadManager](capi-ohaudiosuite-oh-audiosuite-downloadmanagerstruct-sys.md) \*downloadManager | [in] Download manager handle. |
+| const char \*\*featureNames | [in] Array of feature names. |
 | uint32_t count | [in] Number of feature names in the input array. |
-| [OH_AudioSuite_DownloadStatusInfo](capi-ohaudiosuite-oh-audiosuite-downloadstatusinfo-sys.md) *statusInfos | [out] Caller-allocated array to receive download status. |
+| [OH_AudioSuite_DownloadStatusInfo](capi-ohaudiosuite-oh-audiosuite-downloadstatusinfo-sys.md) \*statusInfos | [out] Caller-allocated array to receive download status. |
 | uint32_t statusInfosSize | [in] Capacity of the caller-allocated output array. Must be at least count. |
 
 **Returns**:
@@ -438,10 +438,10 @@ Get new version information of features in batch.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioSuite_DownloadManager](capi-ohaudiosuite-oh-audiosuite-downloadmanagerstruct-sys.md) *downloadManager | [in] Download manager handle. |
-| const char **featureNames | [in] Array of feature names. |
+| [OH_AudioSuite_DownloadManager](capi-ohaudiosuite-oh-audiosuite-downloadmanagerstruct-sys.md) \*downloadManager | [in] Download manager handle. |
+| const char \*\*featureNames | [in] Array of feature names. |
 | uint32_t count | [in] Number of feature names in the input array. |
-| [OH_AudioSuite_FeatureVersionInfo](capi-ohaudiosuite-oh-audiosuite-featureversioninfo-sys.md) *versionInfos | [out] Caller-allocated array to receive version info. |
+| [OH_AudioSuite_FeatureVersionInfo](capi-ohaudiosuite-oh-audiosuite-featureversioninfo-sys.md) \*versionInfos | [out] Caller-allocated array to receive version info. |
 | uint32_t versionInfosSize | [in] Capacity of the caller-allocated output array. Must be at least count. |
 
 **Returns**:

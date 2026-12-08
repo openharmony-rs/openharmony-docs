@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| void* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
+| void\* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
 | VkBool32 depthClipControl | <!--Device-VkBool32 depthClipControl--><!--Device-VkBool32 depthClipControl-End--> |
 
 

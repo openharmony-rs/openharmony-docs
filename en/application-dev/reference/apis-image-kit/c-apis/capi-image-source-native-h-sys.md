@@ -26,15 +26,15 @@ The file declares the APIs for image decoding.
 
 | Name | Description |
 | -- | -- |
-| [Image_ErrorCode OH_ImageSourceNative_SetSvgResourceLimitLevel(OH_ImageSourceNative *source, OH_ImageSource_SVGResourceLimitLevel level)(System API)](#oh_imagesourcenative_setsvgresourcelimitlevel) | Sets the SVG resource limit level for the image source. This only takes effect for SVG format images. For non-SVG images, this function has no effect. Must be called before [OH_ImageSourceNative_CreatePixelmap](capi-image-source-native-h.md#oh_imagesourcenative_createpixelmap) to ensure the limit takes effect on both DOM parsing and rendering stages.<br>**System API:** This is a system API. |
-| [Image_ErrorCode OH_ImageSourceNative_GetSvgResourceLimitLevel(OH_ImageSourceNative *source, OH_ImageSource_SVGResourceLimitLevel *level)(System API)](#oh_imagesourcenative_getsvgresourcelimitlevel) | Gets the SVG resource limit level of the image source.<br>**System API:** This is a system API. |
-| [Image_ErrorCode OH_DecodingOptionsForPicture_GetNeedsDecodeDfxData(OH_DecodingOptionsForPicture *options, bool *needsDecodeDfxData)(System API)](#oh_decodingoptionsforpicture_getneedsdecodedfxdata) | Obtains the **needsDecodeDfxData** parameter in the decoding options.<br>**System API:** This is a system API. |
-| [Image_ErrorCode OH_DecodingOptionsForPicture_SetNeedsDecodeDfxData(OH_DecodingOptionsForPicture *options, bool needsDecodeDfxData)(System API)](#oh_decodingoptionsforpicture_setneedsdecodedfxdata) | Sets the **needsDecodeDfxData** parameter in the decoding options.<br>**System API:** This is a system API. |
-| [Image_ErrorCode OH_DecodingOptionsForPicture_GetDesiredSizeForMainPixelmap(OH_DecodingOptionsForPicture *options, Image_Size *desiredSizeForMainPixelmap)(System API)](#oh_decodingoptionsforpicture_getdesiredsizeformainpixelmap) | Gets the desiredSizeForMainPixelMap number for DecodingOptionsForPicture struct.<br>**System API:** This is a system API. |
-| [Image_ErrorCode OH_DecodingOptionsForPicture_SetDesiredSizeForMainPixelmap(OH_DecodingOptionsForPicture *options, Image_Size desiredSizeForMainPixelmap)(System API)](#oh_decodingoptionsforpicture_setdesiredsizeformainpixelmap) | Sets the desiredSizeForMainPixelMap number for DecodingOptionsForPicture struct.<br>**System API:** This is a system API. |
-| [Image_ErrorCode OH_DecodingOptionsForPicture_GetDesiredPixelFormat(OH_DecodingOptionsForPicture *options, PIXEL_FORMAT *desiredPixelFormat)(System API)](#oh_decodingoptionsforpicture_getdesiredpixelformat) | Get pixelFormat number for DecodingOptionsForPicture struct.<br>**System API:** This is a system API. |
-| [Image_ErrorCode OH_DecodingOptionsForPicture_SetDesiredPixelFormat(OH_DecodingOptionsForPicture *options, PIXEL_FORMAT desiredPixelFormat)(System API)](#oh_decodingoptionsforpicture_setdesiredpixelformat) | Set pixelFormat number for DecodingOptionsForPicture struct.<br>**System API:** This is a system API. |
-| [Image_ErrorCode OH_ImageSourceNative_ReadImageMetadataByType(OH_ImageSourceNative *source, uint32_t index, Image_MetadataType *metadataTypes, size_t typeCount, OH_PictureMetadata **outMetadataArray, size_t *metadataCount)(System API)](#oh_imagesourcenative_readimagemetadatabytype) | Read metadata of the image source, use metadatatype to specify metadata of interest. If metadataType is not specified, all supported metadata will be returned.<br>**System API:** This is a system API. |
+| [Image_ErrorCode OH_ImageSourceNative_SetSvgResourceLimitLevel(OH_ImageSourceNative \*source, OH_ImageSource_SVGResourceLimitLevel level)(System API)](#oh_imagesourcenative_setsvgresourcelimitlevel) | Sets the SVG resource limit level for the image source. This only takes effect for SVG format images. For non-SVG images, this function has no effect. Must be called before [OH_ImageSourceNative_CreatePixelmap](capi-image-source-native-h.md#oh_imagesourcenative_createpixelmap) to ensure the limit takes effect on both DOM parsing and rendering stages.<br>**System API:** This is a system API. |
+| [Image_ErrorCode OH_ImageSourceNative_GetSvgResourceLimitLevel(OH_ImageSourceNative \*source, OH_ImageSource_SVGResourceLimitLevel \*level)(System API)](#oh_imagesourcenative_getsvgresourcelimitlevel) | Gets the SVG resource limit level of the image source.<br>**System API:** This is a system API. |
+| [Image_ErrorCode OH_DecodingOptionsForPicture_GetNeedsDecodeDfxData(OH_DecodingOptionsForPicture \*options, bool \*needsDecodeDfxData)(System API)](#oh_decodingoptionsforpicture_getneedsdecodedfxdata) | Obtains the **needsDecodeDfxData** parameter in the decoding options.<br>**System API:** This is a system API. |
+| [Image_ErrorCode OH_DecodingOptionsForPicture_SetNeedsDecodeDfxData(OH_DecodingOptionsForPicture \*options, bool needsDecodeDfxData)(System API)](#oh_decodingoptionsforpicture_setneedsdecodedfxdata) | Sets the **needsDecodeDfxData** parameter in the decoding options.<br>**System API:** This is a system API. |
+| [Image_ErrorCode OH_DecodingOptionsForPicture_GetDesiredSizeForMainPixelmap(OH_DecodingOptionsForPicture \*options, Image_Size \*desiredSizeForMainPixelmap)(System API)](#oh_decodingoptionsforpicture_getdesiredsizeformainpixelmap) | Gets the desiredSizeForMainPixelMap number for DecodingOptionsForPicture struct.<br>**System API:** This is a system API. |
+| [Image_ErrorCode OH_DecodingOptionsForPicture_SetDesiredSizeForMainPixelmap(OH_DecodingOptionsForPicture \*options, Image_Size desiredSizeForMainPixelmap)(System API)](#oh_decodingoptionsforpicture_setdesiredsizeformainpixelmap) | Sets the desiredSizeForMainPixelMap number for DecodingOptionsForPicture struct.<br>**System API:** This is a system API. |
+| [Image_ErrorCode OH_DecodingOptionsForPicture_GetDesiredPixelFormat(OH_DecodingOptionsForPicture \*options, PIXEL_FORMAT \*desiredPixelFormat)(System API)](#oh_decodingoptionsforpicture_getdesiredpixelformat) | Get pixelFormat number for DecodingOptionsForPicture struct.<br>**System API:** This is a system API. |
+| [Image_ErrorCode OH_DecodingOptionsForPicture_SetDesiredPixelFormat(OH_DecodingOptionsForPicture \*options, PIXEL_FORMAT desiredPixelFormat)(System API)](#oh_decodingoptionsforpicture_setdesiredpixelformat) | Set pixelFormat number for DecodingOptionsForPicture struct.<br>**System API:** This is a system API. |
+| [Image_ErrorCode OH_ImageSourceNative_ReadImageMetadataByType(OH_ImageSourceNative \*source, uint32_t index, Image_MetadataType \*metadataTypes, size_t typeCount, OH_PictureMetadata \*\*outMetadataArray, size_t \*metadataCount)(System API)](#oh_imagesourcenative_readimagemetadatabytype) | Read metadata of the image source, use metadatatype to specify metadata of interest. If metadataType is not specified, all supported metadata will be returned.<br>**System API:** This is a system API. |
 
 ## Enum type description
 
@@ -88,8 +88,8 @@ Sets the SVG resource limit level for the image source. This only takes effect f
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) *source | Indicates a pointer to the image source. |
-| OH_ImageSource_SVGResourceLimitLevel level | Indicates the SVG resource limit level. For details, see [OH_ImageSource_SVGResourceLimitLevel](capi-image-source-native-h.md#oh_imagesource_svgresourcelimitlevel). |
+| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) \*source | Indicates a pointer to the image source. |
+| OH_ImageSource_SVGResourceLimitLevel level | Indicates the SVG resource limit level. For details, see [OH_ImageSource_SVGResourceLimitLevel](capi-image-source-native-h-sys.md#oh_imagesource_svgresourcelimitlevel). |
 
 **Returns**:
 
@@ -119,8 +119,8 @@ Gets the SVG resource limit level of the image source.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) *source | Indicates a pointer to the image source. |
-| OH_ImageSource_SVGResourceLimitLevel *level | Indicates the pointer to receive the SVG resource limit level. For details, see [OH_ImageSource_SVGResourceLimitLevel](capi-image-source-native-h.md#oh_imagesource_svgresourcelimitlevel). |
+| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) \*source | Indicates a pointer to the image source. |
+| OH_ImageSource_SVGResourceLimitLevel \*level | Indicates the pointer to receive the SVG resource limit level. For details, see [OH_ImageSource_SVGResourceLimitLevel](capi-image-source-native-h-sys.md#oh_imagesource_svgresourcelimitlevel). |
 
 **Returns**:
 
@@ -150,8 +150,8 @@ Obtains the **needsDecodeDfxData** parameter in the decoding options.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_DecodingOptionsForPicture](capi-image-nativemodule-oh-decodingoptionsforpicture.md) *options | Pointer to an OH_DecodingOptionsForPicture object. |
-| bool *needsDecodeDfxData | Whether to decode image DFX data. The values include **true** (yes) and **false** (no). |
+| [OH_DecodingOptionsForPicture](capi-image-nativemodule-oh-decodingoptionsforpicture.md) \*options | Pointer to an OH_DecodingOptionsForPicture object. |
+| bool \*needsDecodeDfxData | Whether to decode image DFX data. The values include **true** (yes) and **false** (no). |
 
 **Returns**:
 
@@ -181,7 +181,7 @@ Sets the **needsDecodeDfxData** parameter in the decoding options.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_DecodingOptionsForPicture](capi-image-nativemodule-oh-decodingoptionsforpicture.md) *options | Pointer to an OH_DecodingOptionsForPicture object. |
+| [OH_DecodingOptionsForPicture](capi-image-nativemodule-oh-decodingoptionsforpicture.md) \*options | Pointer to an OH_DecodingOptionsForPicture object. |
 | bool needsDecodeDfxData | Whether to decode image DFX data. The values include **true** (yes) and **false** (no). |
 
 **Returns**:
@@ -212,8 +212,8 @@ Gets the desiredSizeForMainPixelMap number for DecodingOptionsForPicture struct.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_DecodingOptionsForPicture](capi-image-nativemodule-oh-decodingoptionsforpicture.md) *options | The OH_DecodingOptionsForPicture pointer will be operated. |
-| [Image_Size](capi-image-nativemodule-image-size.md) *desiredSizeForMainPixelmap | On output, the number of main pixelMap desiredSize. |
+| [OH_DecodingOptionsForPicture](capi-image-nativemodule-oh-decodingoptionsforpicture.md) \*options | The OH_DecodingOptionsForPicture pointer will be operated. |
+| [Image_Size](capi-image-nativemodule-image-size.md) \*desiredSizeForMainPixelmap | On output, the number of main pixelMap desiredSize. |
 
 **Returns**:
 
@@ -243,7 +243,7 @@ Sets the desiredSizeForMainPixelMap number for DecodingOptionsForPicture struct.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_DecodingOptionsForPicture](capi-image-nativemodule-oh-decodingoptionsforpicture.md) *options | The OH_DecodingOptionsForPicture pointer will be operated. |
+| [OH_DecodingOptionsForPicture](capi-image-nativemodule-oh-decodingoptionsforpicture.md) \*options | The OH_DecodingOptionsForPicture pointer will be operated. |
 | [Image_Size](capi-image-nativemodule-image-size.md) desiredSizeForMainPixelmap | the number of main pixelMap desiredSize. |
 
 **Returns**:
@@ -274,8 +274,8 @@ Get pixelFormat number for DecodingOptionsForPicture struct.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_DecodingOptionsForPicture](capi-image-nativemodule-oh-decodingoptionsforpicture.md) *options | The OH_DecodingOptionsForPicture pointer will be operated. |
-| [PIXEL_FORMAT](capi-pixelmap-native-h.md#pixel_format) *desiredPixelFormat | the number of image pixelFormat. |
+| [OH_DecodingOptionsForPicture](capi-image-nativemodule-oh-decodingoptionsforpicture.md) \*options | The OH_DecodingOptionsForPicture pointer will be operated. |
+| [PIXEL_FORMAT](capi-pixelmap-native-h.md#pixel_format) \*desiredPixelFormat | the number of image pixelFormat. |
 
 **Returns**:
 
@@ -305,7 +305,7 @@ Set pixelFormat number for DecodingOptionsForPicture struct.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_DecodingOptionsForPicture](capi-image-nativemodule-oh-decodingoptionsforpicture.md) *options | The OH_DecodingOptionsForPicture pointer will be operated. |
+| [OH_DecodingOptionsForPicture](capi-image-nativemodule-oh-decodingoptionsforpicture.md) \*options | The OH_DecodingOptionsForPicture pointer will be operated. |
 | [PIXEL_FORMAT](capi-pixelmap-native-h.md#pixel_format) desiredPixelFormat | Image pixel format. |
 
 **Returns**:
@@ -338,12 +338,12 @@ Read metadata of the image source, use metadatatype to specify metadata of inter
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) *source | Pointer to the image source. |
+| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) \*source | Pointer to the image source. |
 | uint32_t index | Image index. |
-| [Image_MetadataType](capi-image-common-h.md#image_metadatatype) *metadataTypes | Metadata types of interest. |
+| [Image_MetadataType](capi-image-common-h.md#image_metadatatype) \*metadataTypes | Metadata types of interest. |
 | size_t typeCount | Count of metadataTypes. |
-| [OH_PictureMetadata](capi-image-nativemodule-oh-picturemetadata.md) **outMetadataArray | Output parameter used to receive a metadata array allocated by this function. The caller is required to release this object. |
-| size_t *metadataCount | Number of OH_PictureMetadata elements returned in outMetadataArray. |
+| [OH_PictureMetadata](capi-image-nativemodule-oh-picturemetadata.md) \*\*outMetadataArray | Output parameter used to receive a metadata array allocated by this function. The caller is required to release this object. |
+| size_t \*metadataCount | Number of OH_PictureMetadata elements returned in outMetadataArray. |
 
 **Returns**:
 

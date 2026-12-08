@@ -24,7 +24,7 @@ typedef struct OH_NN_UInt32Array {...} OH_NN_UInt32Array
 
 | 名称 | 描述 |
 | -- | -- |
-| uint32_t *data | 无符号整型数组的指针。<br><!--Device-uint32_t *data--><!--Device-uint32_t *data-End--> |
+| uint32_t \*data | 无符号整型数组的指针。<br><!--Device-uint32_t *data--><!--Device-uint32_t *data-End--> |
 | uint32_t size | 数组长度。<br><!--Device-uint32_t size--><!--Device-uint32_t size-End--> |
 
 

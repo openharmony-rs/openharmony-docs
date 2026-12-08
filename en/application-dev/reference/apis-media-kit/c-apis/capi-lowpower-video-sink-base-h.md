@@ -25,13 +25,13 @@ The file declares the structs and enums of the LowPowerVideoSink.
 
 | Name | typedef keyword | Description |
 | -- | -- | -- |
-| [typedef void (\*OH_LowPowerVideoSink_OnDataNeeded)(OH_LowPowerVideoSink* sink, OH_AVSamplesBuffer* buffer, void *userData)](#oh_lowpowervideosink_ondataneeded) | OH_LowPowerVideoSink_OnDataNeeded | Called when the LowPowerVideoSink needs more data. This callback is included in [OH_LowPowerVideoSinkCallback](capi-lowpowervideosink-oh-lowpowervideosinkcallback.md). |
-| [typedef void (\*OH_LowPowerVideoSink_OnError)(OH_LowPowerVideoSink* sink, OH_AVErrCode errCode, const char* errMsg, void* userData)](#oh_lowpowervideosink_onerror) | OH_LowPowerVideoSink_OnError | Called when an error occurs in the LowPowerVideoSink. |
-| [typedef void (\*OH_LowPowerVideoSink_OnTargetArrived)(OH_LowPowerVideoSink* sink, const int64_t targetPts, const bool isTimeout, void* userData)](#oh_lowpowervideosink_ontargetarrived) | OH_LowPowerVideoSink_OnTargetArrived | Called when the LowPowerVideoSink reaches the target point. This callback is included in [OH_LowPowerVideoSinkCallback](capi-lowpowervideosink-oh-lowpowervideosinkcallback.md). |
-| [typedef void (\*OH_LowPowerVideoSink_OnRenderStarted)(OH_LowPowerVideoSink* sink, void* userData)](#oh_lowpowervideosink_onrenderstarted) | OH_LowPowerVideoSink_OnRenderStarted | Called when the LowPowerVideoSink starts rendering. This callback is included in [OH_LowPowerVideoSinkCallback](capi-lowpowervideosink-oh-lowpowervideosinkcallback.md). |
-| [typedef void (\*OH_LowPowerVideoSink_OnStreamChanged)(OH_LowPowerVideoSink* sink, OH_AVFormat* format, void* userData)](#oh_lowpowervideosink_onstreamchanged) | OH_LowPowerVideoSink_OnStreamChanged | Called when the stream changes in the LowPowerVideoSink. This callback is included in [OH_LowPowerVideoSinkCallback](capi-lowpowervideosink-oh-lowpowervideosinkcallback.md). |
-| [typedef void (\*OH_LowPowerVideoSink_OnFirstFrameDecoded)(OH_LowPowerVideoSink* sink, void* userData)](#oh_lowpowervideosink_onfirstframedecoded) | OH_LowPowerVideoSink_OnFirstFrameDecoded | Called when the first frame is successfully decoded in the LowPowerVideoSink. This callback is included in [OH_LowPowerVideoSinkCallback](capi-lowpowervideosink-oh-lowpowervideosinkcallback.md). |
-| [typedef void (\*OH_LowPowerVideoSink_OnEos)(OH_LowPowerVideoSink* sink, void* userData)](#oh_lowpowervideosink_oneos) | OH_LowPowerVideoSink_OnEos | Called when the playback is completed in the LowPowerVideoSink. This callback is included in [OH_LowPowerVideoSinkCallback](capi-lowpowervideosink-oh-lowpowervideosinkcallback.md). |
+| [typedef void (\*OH_LowPowerVideoSink_OnDataNeeded)(OH_LowPowerVideoSink\* sink, OH_AVSamplesBuffer\* buffer, void \*userData)](#oh_lowpowervideosink_ondataneeded) | OH_LowPowerVideoSink_OnDataNeeded | Called when the LowPowerVideoSink needs more data. This callback is included in [OH_LowPowerVideoSinkCallback](capi-lowpowervideosink-oh-lowpowervideosinkcallback.md). |
+| [typedef void (\*OH_LowPowerVideoSink_OnError)(OH_LowPowerVideoSink\* sink, OH_AVErrCode errCode, const char\* errMsg, void\* userData)](#oh_lowpowervideosink_onerror) | OH_LowPowerVideoSink_OnError | Called when an error occurs in the LowPowerVideoSink. |
+| [typedef void (\*OH_LowPowerVideoSink_OnTargetArrived)(OH_LowPowerVideoSink\* sink, const int64_t targetPts, const bool isTimeout, void\* userData)](#oh_lowpowervideosink_ontargetarrived) | OH_LowPowerVideoSink_OnTargetArrived | Called when the LowPowerVideoSink reaches the target point. This callback is included in [OH_LowPowerVideoSinkCallback](capi-lowpowervideosink-oh-lowpowervideosinkcallback.md). |
+| [typedef void (\*OH_LowPowerVideoSink_OnRenderStarted)(OH_LowPowerVideoSink\* sink, void\* userData)](#oh_lowpowervideosink_onrenderstarted) | OH_LowPowerVideoSink_OnRenderStarted | Called when the LowPowerVideoSink starts rendering. This callback is included in [OH_LowPowerVideoSinkCallback](capi-lowpowervideosink-oh-lowpowervideosinkcallback.md). |
+| [typedef void (\*OH_LowPowerVideoSink_OnStreamChanged)(OH_LowPowerVideoSink\* sink, OH_AVFormat\* format, void\* userData)](#oh_lowpowervideosink_onstreamchanged) | OH_LowPowerVideoSink_OnStreamChanged | Called when the stream changes in the LowPowerVideoSink. This callback is included in [OH_LowPowerVideoSinkCallback](capi-lowpowervideosink-oh-lowpowervideosinkcallback.md). |
+| [typedef void (\*OH_LowPowerVideoSink_OnFirstFrameDecoded)(OH_LowPowerVideoSink\* sink, void\* userData)](#oh_lowpowervideosink_onfirstframedecoded) | OH_LowPowerVideoSink_OnFirstFrameDecoded | Called when the first frame is successfully decoded in the LowPowerVideoSink. This callback is included in [OH_LowPowerVideoSinkCallback](capi-lowpowervideosink-oh-lowpowervideosinkcallback.md). |
+| [typedef void (\*OH_LowPowerVideoSink_OnEos)(OH_LowPowerVideoSink\* sink, void\* userData)](#oh_lowpowervideosink_oneos) | OH_LowPowerVideoSink_OnEos | Called when the playback is completed in the LowPowerVideoSink. This callback is included in [OH_LowPowerVideoSinkCallback](capi-lowpowervideosink-oh-lowpowervideosinkcallback.md). |
 
 ## Function description
 
@@ -55,9 +55,9 @@ Called when the LowPowerVideoSink needs more data. This callback is included in 
 
 | Parameter | Description |
 | -- | -- |
-| [OH_LowPowerVideoSink](capi-lowpowervideosink-oh-lowpowervideosink.md)* sink | OH_LowPowerVideoSink instance |
-| [OH_AVSamplesBuffer](capi-avsinkbase-oh-avsamplesbuffer.md)* buffer | OH_AVSamplesBuffer instance that will be written in |
-| void *userData | User specific data |
+| [OH_LowPowerVideoSink](capi-lowpowervideosink-oh-lowpowervideosink.md)\* sink | OH_LowPowerVideoSink instance |
+| [OH_AVSamplesBuffer](capi-avsinkbase-oh-avsamplesbuffer.md)\* buffer | OH_AVSamplesBuffer instance that will be written in |
+| void \*userData | User specific data |
 
 ### OH_LowPowerVideoSink_OnError()
 
@@ -79,10 +79,10 @@ Called when an error occurs in the LowPowerVideoSink.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_LowPowerVideoSink](capi-lowpowervideosink-oh-lowpowervideosink.md)* sink | OH_LowPowerVideoSink instance |
+| [OH_LowPowerVideoSink](capi-lowpowervideosink-oh-lowpowervideosink.md)\* sink | OH_LowPowerVideoSink instance |
 | errorCode | The error code returned when an error occurs during service operation. See the definition of {@OH_AVErrCode} |
 | errorMsg | string of Error description information returned when an error occurs during service operation |
-| void* userData | User specific data |
+| void\* userData | User specific data |
 
 ### OH_LowPowerVideoSink_OnTargetArrived()
 
@@ -104,10 +104,10 @@ Called when the LowPowerVideoSink reaches the target point. This callback is inc
 
 | Parameter | Description |
 | -- | -- |
-| [OH_LowPowerVideoSink](capi-lowpowervideosink-oh-lowpowervideosink.md)* sink | OH_LowPowerVideoSink instance |
+| [OH_LowPowerVideoSink](capi-lowpowervideosink-oh-lowpowervideosink.md)\* sink | OH_LowPowerVideoSink instance |
 | const int64_t targetPts | Target pts of renderred frame, in microseconds |
 | const bool isTimeout | If wait target pts timeout, it is false |
-| void* userData | User specific data |
+| void\* userData | User specific data |
 
 ### OH_LowPowerVideoSink_OnRenderStarted()
 
@@ -129,8 +129,8 @@ Called when the LowPowerVideoSink starts rendering. This callback is included in
 
 | Parameter | Description |
 | -- | -- |
-| [OH_LowPowerVideoSink](capi-lowpowervideosink-oh-lowpowervideosink.md)* sink | OH_LowPowerVideoSink instance |
-| void* userData | User specific data |
+| [OH_LowPowerVideoSink](capi-lowpowervideosink-oh-lowpowervideosink.md)\* sink | OH_LowPowerVideoSink instance |
+| void\* userData | User specific data |
 
 ### OH_LowPowerVideoSink_OnStreamChanged()
 
@@ -152,9 +152,9 @@ Called when the stream changes in the LowPowerVideoSink. This callback is includ
 
 | Parameter | Description |
 | -- | -- |
-| [OH_LowPowerVideoSink](capi-lowpowervideosink-oh-lowpowervideosink.md)* sink | OH_LowPowerVideoSink instance |
-| [OH_AVFormat](../../apis-avcodec-kit/c-apis/capi-core-oh-avformat.md)* format | Carrying changing parameters and corresponding values |
-| void* userData | User specific data |
+| [OH_LowPowerVideoSink](capi-lowpowervideosink-oh-lowpowervideosink.md)\* sink | OH_LowPowerVideoSink instance |
+| [OH_AVFormat](../../apis-avcodec-kit/c-apis/capi-core-oh-avformat.md)\* format | Carrying changing parameters and corresponding values |
+| void\* userData | User specific data |
 
 ### OH_LowPowerVideoSink_OnFirstFrameDecoded()
 
@@ -176,8 +176,8 @@ Called when the first frame is successfully decoded in the LowPowerVideoSink. Th
 
 | Parameter | Description |
 | -- | -- |
-| [OH_LowPowerVideoSink](capi-lowpowervideosink-oh-lowpowervideosink.md)* sink | OH_LowPowerVideoSink instance |
-| void* userData | User specific data |
+| [OH_LowPowerVideoSink](capi-lowpowervideosink-oh-lowpowervideosink.md)\* sink | OH_LowPowerVideoSink instance |
+| void\* userData | User specific data |
 
 ### OH_LowPowerVideoSink_OnEos()
 
@@ -199,7 +199,7 @@ Called when the playback is completed in the LowPowerVideoSink. This callback is
 
 | Parameter | Description |
 | -- | -- |
-| [OH_LowPowerVideoSink](capi-lowpowervideosink-oh-lowpowervideosink.md)* sink | OH_LowPowerVideoSink instance |
-| void* userData | User specific data |
+| [OH_LowPowerVideoSink](capi-lowpowervideosink-oh-lowpowervideosink.md)\* sink | OH_LowPowerVideoSink instance |
+| void\* userData | User specific data |
 
 

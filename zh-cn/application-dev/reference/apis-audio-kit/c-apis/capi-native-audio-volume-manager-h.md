@@ -24,18 +24,18 @@
 
 | 名称 | typedef关键字 | 描述 |
 | -- | -- | -- |
-| [typedef void (\*OH_AudioVolumeManager_OnStreamVolumeChangeCallback)(void *userData, OH_AudioStream_Usage usage, int32_t volumeLevel, bool updateUi)](#oh_audiovolumemanager_onstreamvolumechangecallback) | OH_AudioVolumeManager_OnStreamVolumeChangeCallback | 音量变化回调函数的原型定义，用于传递给[OH_AudioVolumeManager_RegisterStreamVolumeChangeCallback](capi-native-audio-volume-manager-h.md#oh_audiovolumemanager_registerstreamvolumechangecallback)。 |
-| [typedef void (\*OH_AudioVolumeManager_OnRingerModeChangeCallback)(void *userData, OH_AudioRingerMode ringerMode)](#oh_audiovolumemanager_onringermodechangecallback) | OH_AudioVolumeManager_OnRingerModeChangeCallback | 铃声模式变化回调函数的原型定义，用于传递给[OH_AudioVolumeManager_RegisterRingerModeChangeCallback](capi-native-audio-volume-manager-h.md#oh_audiovolumemanager_registerringermodechangecallback)。 |
-| [OH_AudioCommon_Result OH_AudioManager_GetAudioVolumeManager(OH_AudioVolumeManager **volumeManager)](#oh_audiomanager_getaudiovolumemanager) | - | 获取音量管理器实例，该实例为单例，用于调用系统音量和铃声模式查询和监听功能接口。 |
-| [OH_AudioCommon_Result OH_AudioVolumeManager_GetMaxVolumeByUsage(OH_AudioVolumeManager *volumeManager, OH_AudioStream_Usage usage, int32_t *maxVolumeLevel)](#oh_audiovolumemanager_getmaxvolumebyusage) | - | 获取指定用途类型音频流的最大音量等级。 |
-| [OH_AudioCommon_Result OH_AudioVolumeManager_GetMinVolumeByUsage(OH_AudioVolumeManager *volumeManager, OH_AudioStream_Usage usage, int32_t *minVolumeLevel)](#oh_audiovolumemanager_getminvolumebyusage) | - | 获取指定用途类型音频流的最小音量等级。 |
-| [OH_AudioCommon_Result OH_AudioVolumeManager_GetVolumeByUsage(OH_AudioVolumeManager *volumeManager, OH_AudioStream_Usage usage, int32_t *volumeLevel)](#oh_audiovolumemanager_getvolumebyusage) | - | 获取指定用途类型音频流的系统音量等级。 |
-| [OH_AudioCommon_Result OH_AudioVolumeManager_IsMuteByUsage(OH_AudioVolumeManager *volumeManager, OH_AudioStream_Usage usage, bool *muted)](#oh_audiovolumemanager_ismutebyusage) | - | 检查指定用途类型的音频流是否处于静音状态。 |
-| [OH_AudioCommon_Result OH_AudioVolumeManager_RegisterStreamVolumeChangeCallback(OH_AudioVolumeManager *volumeManager, OH_AudioStream_Usage usage, OH_AudioVolumeManager_OnStreamVolumeChangeCallback callback, void *userData)](#oh_audiovolumemanager_registerstreamvolumechangecallback) | - | 注册音频流音量变化回调函数。 <br>多次注册同一个OH_AudioStream_Usage的变化回调时，系统会保存所有不同的回调函数，在其音量变化时遍历触发。 同一个回调函数，也只能用于注册一个OH_AudioStream_Usage的变化回调。 <br>若不再需要监听音频流音量变化，可调用[OH_AudioVolumeManager_UnregisterStreamVolumeChangeCallback](capi-native-audio-volume-manager-h.md#oh_audiovolumemanager_unregisterstreamvolumechangecallback)取消注册。 |
-| [OH_AudioCommon_Result OH_AudioVolumeManager_UnregisterStreamVolumeChangeCallback(OH_AudioVolumeManager *volumeManager, OH_AudioVolumeManager_OnStreamVolumeChangeCallback callback)](#oh_audiovolumemanager_unregisterstreamvolumechangecallback) | - | 取消注册音频流音量变化回调函数。 |
-| [OH_AudioCommon_Result OH_AudioVolumeManager_GetRingerMode(OH_AudioVolumeManager *volumeManager, OH_AudioRingerMode *ringerMode)](#oh_audiovolumemanager_getringermode) | - | 获取系统当前的铃声模式。 |
-| [OH_AudioCommon_Result OH_AudioVolumeManager_RegisterRingerModeChangeCallback(OH_AudioVolumeManager *volumeManager, OH_AudioVolumeManager_OnRingerModeChangeCallback callback, void *userData)](#oh_audiovolumemanager_registerringermodechangecallback) | - | 注册铃声模式变化回调函数。 <br>多次注册时，系统会保存所有不同的回调函数，在铃声模式变化时遍历触发。 <br>若不再需要监听铃声模式变化，可调用[OH_AudioVolumeManager_UnregisterRingerModeChangeCallback](capi-native-audio-volume-manager-h.md#oh_audiovolumemanager_unregisterringermodechangecallback)取消注册。 |
-| [OH_AudioCommon_Result OH_AudioVolumeManager_UnregisterRingerModeChangeCallback(OH_AudioVolumeManager *volumeManager, OH_AudioVolumeManager_OnRingerModeChangeCallback callback)](#oh_audiovolumemanager_unregisterringermodechangecallback) | - | 取消注册铃声模式变化回调函数。 |
+| [typedef void (\*OH_AudioVolumeManager_OnStreamVolumeChangeCallback)(void \*userData, OH_AudioStream_Usage usage, int32_t volumeLevel, bool updateUi)](#oh_audiovolumemanager_onstreamvolumechangecallback) | OH_AudioVolumeManager_OnStreamVolumeChangeCallback | 音量变化回调函数的原型定义，用于传递给[OH_AudioVolumeManager_RegisterStreamVolumeChangeCallback](capi-native-audio-volume-manager-h.md#oh_audiovolumemanager_registerstreamvolumechangecallback)。 |
+| [typedef void (\*OH_AudioVolumeManager_OnRingerModeChangeCallback)(void \*userData, OH_AudioRingerMode ringerMode)](#oh_audiovolumemanager_onringermodechangecallback) | OH_AudioVolumeManager_OnRingerModeChangeCallback | 铃声模式变化回调函数的原型定义，用于传递给[OH_AudioVolumeManager_RegisterRingerModeChangeCallback](capi-native-audio-volume-manager-h.md#oh_audiovolumemanager_registerringermodechangecallback)。 |
+| [OH_AudioCommon_Result OH_AudioManager_GetAudioVolumeManager(OH_AudioVolumeManager \*\*volumeManager)](#oh_audiomanager_getaudiovolumemanager) | - | 获取音量管理器实例，该实例为单例，用于调用系统音量和铃声模式查询和监听功能接口。 |
+| [OH_AudioCommon_Result OH_AudioVolumeManager_GetMaxVolumeByUsage(OH_AudioVolumeManager \*volumeManager, OH_AudioStream_Usage usage, int32_t \*maxVolumeLevel)](#oh_audiovolumemanager_getmaxvolumebyusage) | - | 获取指定用途类型音频流的最大音量等级。 |
+| [OH_AudioCommon_Result OH_AudioVolumeManager_GetMinVolumeByUsage(OH_AudioVolumeManager \*volumeManager, OH_AudioStream_Usage usage, int32_t \*minVolumeLevel)](#oh_audiovolumemanager_getminvolumebyusage) | - | 获取指定用途类型音频流的最小音量等级。 |
+| [OH_AudioCommon_Result OH_AudioVolumeManager_GetVolumeByUsage(OH_AudioVolumeManager \*volumeManager, OH_AudioStream_Usage usage, int32_t \*volumeLevel)](#oh_audiovolumemanager_getvolumebyusage) | - | 获取指定用途类型音频流的系统音量等级。 |
+| [OH_AudioCommon_Result OH_AudioVolumeManager_IsMuteByUsage(OH_AudioVolumeManager \*volumeManager, OH_AudioStream_Usage usage, bool \*muted)](#oh_audiovolumemanager_ismutebyusage) | - | 检查指定用途类型的音频流是否处于静音状态。 |
+| [OH_AudioCommon_Result OH_AudioVolumeManager_RegisterStreamVolumeChangeCallback(OH_AudioVolumeManager \*volumeManager, OH_AudioStream_Usage usage, OH_AudioVolumeManager_OnStreamVolumeChangeCallback callback, void \*userData)](#oh_audiovolumemanager_registerstreamvolumechangecallback) | - | 注册音频流音量变化回调函数。 <br>多次注册同一个OH_AudioStream_Usage的变化回调时，系统会保存所有不同的回调函数，在其音量变化时遍历触发。 同一个回调函数，也只能用于注册一个OH_AudioStream_Usage的变化回调。 <br>若不再需要监听音频流音量变化，可调用[OH_AudioVolumeManager_UnregisterStreamVolumeChangeCallback](capi-native-audio-volume-manager-h.md#oh_audiovolumemanager_unregisterstreamvolumechangecallback)取消注册。 |
+| [OH_AudioCommon_Result OH_AudioVolumeManager_UnregisterStreamVolumeChangeCallback(OH_AudioVolumeManager \*volumeManager, OH_AudioVolumeManager_OnStreamVolumeChangeCallback callback)](#oh_audiovolumemanager_unregisterstreamvolumechangecallback) | - | 取消注册音频流音量变化回调函数。 |
+| [OH_AudioCommon_Result OH_AudioVolumeManager_GetRingerMode(OH_AudioVolumeManager \*volumeManager, OH_AudioRingerMode \*ringerMode)](#oh_audiovolumemanager_getringermode) | - | 获取系统当前的铃声模式。 |
+| [OH_AudioCommon_Result OH_AudioVolumeManager_RegisterRingerModeChangeCallback(OH_AudioVolumeManager \*volumeManager, OH_AudioVolumeManager_OnRingerModeChangeCallback callback, void \*userData)](#oh_audiovolumemanager_registerringermodechangecallback) | - | 注册铃声模式变化回调函数。 <br>多次注册时，系统会保存所有不同的回调函数，在铃声模式变化时遍历触发。 <br>若不再需要监听铃声模式变化，可调用[OH_AudioVolumeManager_UnregisterRingerModeChangeCallback](capi-native-audio-volume-manager-h.md#oh_audiovolumemanager_unregisterringermodechangecallback)取消注册。 |
+| [OH_AudioCommon_Result OH_AudioVolumeManager_UnregisterRingerModeChangeCallback(OH_AudioVolumeManager \*volumeManager, OH_AudioVolumeManager_OnRingerModeChangeCallback callback)](#oh_audiovolumemanager_unregisterringermodechangecallback) | - | 取消注册铃声模式变化回调函数。 |
 
 ## 函数说明
 
@@ -59,7 +59,7 @@ typedef void (*OH_AudioVolumeManager_OnStreamVolumeChangeCallback)(void *userDat
 
 | 参数项 | 描述 |
 | -- | -- |
-| void *userData | 指向开发者在[OH_AudioVolumeManager_RegisterStreamVolumeChangeCallback](capi-native-audio-volume-manager-h.md#oh_audiovolumemanager_registerstreamvolumechangecallback)接口传入的userData数据。 |
+| void \*userData | 指向开发者在[OH_AudioVolumeManager_RegisterStreamVolumeChangeCallback](capi-native-audio-volume-manager-h.md#oh_audiovolumemanager_registerstreamvolumechangecallback)接口传入的userData数据。 |
 | [OH_AudioStream_Usage](capi-native-audiostream-base-h.md#oh_audiostream_usage) usage | 对应音量被调整的流的用途类型。 |
 | int32_t volumeLevel | 变化后的音量等级。 |
 | bool updateUi | 是否在UI界面显示音量变化。true表示显示，false表示不显示。 |
@@ -84,7 +84,7 @@ typedef void (*OH_AudioVolumeManager_OnRingerModeChangeCallback)(void *userData,
 
 | 参数项 | 描述 |
 | -- | -- |
-| void *userData | 指向开发者在[OH_AudioVolumeManager_RegisterRingerModeChangeCallback](capi-native-audio-volume-manager-h.md#oh_audiovolumemanager_registerringermodechangecallback)接口传入的userData数据。 |
+| void \*userData | 指向开发者在[OH_AudioVolumeManager_RegisterRingerModeChangeCallback](capi-native-audio-volume-manager-h.md#oh_audiovolumemanager_registerringermodechangecallback)接口传入的userData数据。 |
 | [OH_AudioRingerMode](capi-native-audio-common-h.md#oh_audioringermode) ringerMode | 变化后的铃声模式。 |
 
 ### OH_AudioManager_GetAudioVolumeManager()
@@ -107,7 +107,7 @@ OH_AudioCommon_Result OH_AudioManager_GetAudioVolumeManager(OH_AudioVolumeManage
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AudioVolumeManager](capi-ohaudio-oh-audiovolumemanager.md) **volumeManager | [out] 指向OH_AudioVolumeManager指针的地址，用于接收获取的音量管理器实例。 |
+| [OH_AudioVolumeManager](capi-ohaudio-oh-audiovolumemanager.md) \*\*volumeManager | [out] 指向OH_AudioVolumeManager指针的地址，用于接收获取的音量管理器实例。 |
 
 **返回值：**
 
@@ -135,9 +135,9 @@ OH_AudioCommon_Result OH_AudioVolumeManager_GetMaxVolumeByUsage(OH_AudioVolumeMa
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AudioVolumeManager](capi-ohaudio-oh-audiovolumemanager.md) *volumeManager | [in] 指向通过[OH_AudioManager_GetAudioVolumeManager](capi-native-audio-volume-manager-h.md#oh_audiomanager_getaudiovolumemanager)获取的音量管理器实例。 |
+| [OH_AudioVolumeManager](capi-ohaudio-oh-audiovolumemanager.md) \*volumeManager | [in] 指向通过[OH_AudioManager_GetAudioVolumeManager](capi-native-audio-volume-manager-h.md#oh_audiomanager_getaudiovolumemanager)获取的音量管理器实例。 |
 | [OH_AudioStream_Usage](capi-native-audiostream-base-h.md#oh_audiostream_usage) usage | [in] 用于映射特定音量类型的音频流用途类型。 |
-| int32_t *maxVolumeLevel | [out] 用于接收返回的最大音量等级。 |
+| int32_t \*maxVolumeLevel | [out] 用于接收返回的最大音量等级。 |
 
 **返回值：**
 
@@ -165,9 +165,9 @@ OH_AudioCommon_Result OH_AudioVolumeManager_GetMinVolumeByUsage(OH_AudioVolumeMa
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AudioVolumeManager](capi-ohaudio-oh-audiovolumemanager.md) *volumeManager | [in] 指向通过[OH_AudioManager_GetAudioVolumeManager](capi-native-audio-volume-manager-h.md#oh_audiomanager_getaudiovolumemanager)获取的音量管理器实例。 |
+| [OH_AudioVolumeManager](capi-ohaudio-oh-audiovolumemanager.md) \*volumeManager | [in] 指向通过[OH_AudioManager_GetAudioVolumeManager](capi-native-audio-volume-manager-h.md#oh_audiomanager_getaudiovolumemanager)获取的音量管理器实例。 |
 | [OH_AudioStream_Usage](capi-native-audiostream-base-h.md#oh_audiostream_usage) usage | [in] 用于映射特定音量类型的音频流用途类型。 |
-| int32_t *minVolumeLevel | [out] 用于接收返回的最小音量等级。 |
+| int32_t \*minVolumeLevel | [out] 用于接收返回的最小音量等级。 |
 
 **返回值：**
 
@@ -195,9 +195,9 @@ OH_AudioCommon_Result OH_AudioVolumeManager_GetVolumeByUsage(OH_AudioVolumeManag
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AudioVolumeManager](capi-ohaudio-oh-audiovolumemanager.md) *volumeManager | [in] 指向通过[OH_AudioManager_GetAudioVolumeManager](capi-native-audio-volume-manager-h.md#oh_audiomanager_getaudiovolumemanager)获取的音量管理器实例。 |
+| [OH_AudioVolumeManager](capi-ohaudio-oh-audiovolumemanager.md) \*volumeManager | [in] 指向通过[OH_AudioManager_GetAudioVolumeManager](capi-native-audio-volume-manager-h.md#oh_audiomanager_getaudiovolumemanager)获取的音量管理器实例。 |
 | [OH_AudioStream_Usage](capi-native-audiostream-base-h.md#oh_audiostream_usage) usage | [in] 用于映射特定音量类型的音频流用途类型。 |
-| int32_t *volumeLevel | [out] 用于接收返回的系统音量等级。 |
+| int32_t \*volumeLevel | [out] 用于接收返回的系统音量等级。 |
 
 **返回值：**
 
@@ -225,9 +225,9 @@ OH_AudioCommon_Result OH_AudioVolumeManager_IsMuteByUsage(OH_AudioVolumeManager 
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AudioVolumeManager](capi-ohaudio-oh-audiovolumemanager.md) *volumeManager | [in] 指向通过[OH_AudioManager_GetAudioVolumeManager](capi-native-audio-volume-manager-h.md#oh_audiomanager_getaudiovolumemanager)获取的音量管理器实例。 |
+| [OH_AudioVolumeManager](capi-ohaudio-oh-audiovolumemanager.md) \*volumeManager | [in] 指向通过[OH_AudioManager_GetAudioVolumeManager](capi-native-audio-volume-manager-h.md#oh_audiomanager_getaudiovolumemanager)获取的音量管理器实例。 |
 | [OH_AudioStream_Usage](capi-native-audiostream-base-h.md#oh_audiostream_usage) usage | [in] 用于映射特定音量类型的音频流用途类型。 |
-| bool *muted | [out] 用于接收返回的音频流是否静音。true表示静音，false表示未静音。 |
+| bool \*muted | [out] 用于接收返回的音频流是否静音。true表示静音，false表示未静音。 |
 
 **返回值：**
 
@@ -255,10 +255,10 @@ OH_AudioCommon_Result OH_AudioVolumeManager_RegisterStreamVolumeChangeCallback(O
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AudioVolumeManager](capi-ohaudio-oh-audiovolumemanager.md) *volumeManager | [in] 指向通过[OH_AudioManager_GetAudioVolumeManager](capi-native-audio-volume-manager-h.md#oh_audiomanager_getaudiovolumemanager)获取的音量管理器实例。 |
+| [OH_AudioVolumeManager](capi-ohaudio-oh-audiovolumemanager.md) \*volumeManager | [in] 指向通过[OH_AudioManager_GetAudioVolumeManager](capi-native-audio-volume-manager-h.md#oh_audiomanager_getaudiovolumemanager)获取的音量管理器实例。 |
 | [OH_AudioStream_Usage](capi-native-audiostream-base-h.md#oh_audiostream_usage) usage | [in] 用于映射特定音量类型的音频流用途类型。 |
 | [OH_AudioVolumeManager_OnStreamVolumeChangeCallback](capi-native-audio-volume-manager-h.md#oh_audiovolumemanager_onstreamvolumechangecallback) callback | [in] 监听的音频流音量发生变化时，将调用此回调函数。 |
-| void *userData | [in] 用户自定义数据指针，回调函数触发时会携带。若无需传递数据，可传入空指针。 |
+| void \*userData | [in] 用户自定义数据指针，回调函数触发时会携带。若无需传递数据，可传入空指针。 |
 
 **返回值：**
 
@@ -286,7 +286,7 @@ OH_AudioCommon_Result OH_AudioVolumeManager_UnregisterStreamVolumeChangeCallback
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AudioVolumeManager](capi-ohaudio-oh-audiovolumemanager.md) *volumeManager | [in] 指向通过[OH_AudioManager_GetAudioVolumeManager](capi-native-audio-volume-manager-h.md#oh_audiomanager_getaudiovolumemanager)获取的音量管理器实例。 |
+| [OH_AudioVolumeManager](capi-ohaudio-oh-audiovolumemanager.md) \*volumeManager | [in] 指向通过[OH_AudioManager_GetAudioVolumeManager](capi-native-audio-volume-manager-h.md#oh_audiomanager_getaudiovolumemanager)获取的音量管理器实例。 |
 | [OH_AudioVolumeManager_OnStreamVolumeChangeCallback](capi-native-audio-volume-manager-h.md#oh_audiovolumemanager_onstreamvolumechangecallback) callback | [in] 需要取消注册的回调函数， 该函数应与[OH_AudioVolumeManager_RegisterStreamVolumeChangeCallback](capi-native-audio-volume-manager-h.md#oh_audiovolumemanager_registerstreamvolumechangecallback)注册时的回调函数一致。 |
 
 **返回值：**
@@ -315,8 +315,8 @@ OH_AudioCommon_Result OH_AudioVolumeManager_GetRingerMode(OH_AudioVolumeManager 
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AudioVolumeManager](capi-ohaudio-oh-audiovolumemanager.md) *volumeManager | [in] 指向通过[OH_AudioManager_GetAudioVolumeManager](capi-native-audio-volume-manager-h.md#oh_audiomanager_getaudiovolumemanager)获取的音量管理器实例。 |
-| [OH_AudioRingerMode](capi-native-audio-common-h.md#oh_audioringermode) *ringerMode | [out] 用于接收返回的铃声模式。 |
+| [OH_AudioVolumeManager](capi-ohaudio-oh-audiovolumemanager.md) \*volumeManager | [in] 指向通过[OH_AudioManager_GetAudioVolumeManager](capi-native-audio-volume-manager-h.md#oh_audiomanager_getaudiovolumemanager)获取的音量管理器实例。 |
+| [OH_AudioRingerMode](capi-native-audio-common-h.md#oh_audioringermode) \*ringerMode | [out] 用于接收返回的铃声模式。 |
 
 **返回值：**
 
@@ -344,9 +344,9 @@ OH_AudioCommon_Result OH_AudioVolumeManager_RegisterRingerModeChangeCallback(OH_
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AudioVolumeManager](capi-ohaudio-oh-audiovolumemanager.md) *volumeManager | [in] 指向通过[OH_AudioManager_GetAudioVolumeManager](capi-native-audio-volume-manager-h.md#oh_audiomanager_getaudiovolumemanager)获取的音量管理器实例。 |
+| [OH_AudioVolumeManager](capi-ohaudio-oh-audiovolumemanager.md) \*volumeManager | [in] 指向通过[OH_AudioManager_GetAudioVolumeManager](capi-native-audio-volume-manager-h.md#oh_audiomanager_getaudiovolumemanager)获取的音量管理器实例。 |
 | [OH_AudioVolumeManager_OnRingerModeChangeCallback](capi-native-audio-volume-manager-h.md#oh_audiovolumemanager_onringermodechangecallback) callback | [in] 当监听到铃声模式发生变化时，将调用此回调函数。 |
-| void *userData | [in] 用户自定义数据指针，回调函数触发时会携带。若无需传递数据，可传入空指针。 |
+| void \*userData | [in] 用户自定义数据指针，回调函数触发时会携带。若无需传递数据，可传入空指针。 |
 
 **返回值：**
 
@@ -374,7 +374,7 @@ OH_AudioCommon_Result OH_AudioVolumeManager_UnregisterRingerModeChangeCallback(O
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AudioVolumeManager](capi-ohaudio-oh-audiovolumemanager.md) *volumeManager | [in] 指向通过[OH_AudioManager_GetAudioVolumeManager](capi-native-audio-volume-manager-h.md#oh_audiomanager_getaudiovolumemanager)获取的音量管理器实例。 |
+| [OH_AudioVolumeManager](capi-ohaudio-oh-audiovolumemanager.md) \*volumeManager | [in] 指向通过[OH_AudioManager_GetAudioVolumeManager](capi-native-audio-volume-manager-h.md#oh_audiomanager_getaudiovolumemanager)获取的音量管理器实例。 |
 | [OH_AudioVolumeManager_OnRingerModeChangeCallback](capi-native-audio-volume-manager-h.md#oh_audiovolumemanager_onringermodechangecallback) callback | [in] 需要取消注册的回调函数，该函数应与[OH_AudioVolumeManager_RegisterRingerModeChangeCallback](capi-native-audio-volume-manager-h.md#oh_audiovolumemanager_registerringermodechangecallback) 注册时的回调函数一致。 |
 
 **返回值：**

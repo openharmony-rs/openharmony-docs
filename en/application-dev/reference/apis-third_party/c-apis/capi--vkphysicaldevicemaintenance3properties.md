@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| void* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
+| void\* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
 | uint32_t maxPerSetDescriptors | <!--Device-uint32_t maxPerSetDescriptors--><!--Device-uint32_t maxPerSetDescriptors-End--> |
 | VkDeviceSize maxMemoryAllocationSize | <!--Device-VkDeviceSize maxMemoryAllocationSize--><!--Device-VkDeviceSize maxMemoryAllocationSize-End--> |
 

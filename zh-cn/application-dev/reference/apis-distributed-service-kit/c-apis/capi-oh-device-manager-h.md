@@ -20,8 +20,8 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| [int32_t OH_DeviceManager_GetLocalDeviceName(char **localDeviceName, unsigned int &len)](#oh_devicemanager_getlocaldevicename) | 获取本地设备显示名。 设备显示名称涉及用户的隐私数据，需要应用提供相关隐私声明，声明设备显示名的用途。 该接口仅支持C++调用，C工程请使用[OH_DeviceManager_GetLocalDeviceNameC](capi-oh-device-manager-h.md#oh_devicemanager_getlocaldevicenamec)； 迁移时len参数由引用改为传地址（&len -> *len）。(已废弃) |
-| [int32_t OH_DeviceManager_GetLocalDeviceNameC(char **localDeviceName, unsigned int *len)](#oh_devicemanager_getlocaldevicenamec) | 获取本地设备显示名。 设备显示名称涉及用户的隐私数据，需要应用提供相关隐私声明，声明设备显示名的用途。 |
+| [int32_t OH_DeviceManager_GetLocalDeviceName(char \*\*localDeviceName, unsigned int &len)](#oh_devicemanager_getlocaldevicename) | 获取本地设备显示名。 设备显示名称涉及用户的隐私数据，需要应用提供相关隐私声明，声明设备显示名的用途。 该接口仅支持C++调用，C工程请使用[OH_DeviceManager_GetLocalDeviceNameC](capi-oh-device-manager-h.md#oh_devicemanager_getlocaldevicenamec)； 迁移时len参数由引用改为传地址（&len -> *len）。(已废弃) |
+| [int32_t OH_DeviceManager_GetLocalDeviceNameC(char \*\*localDeviceName, unsigned int \*len)](#oh_devicemanager_getlocaldevicenamec) | 获取本地设备显示名。 设备显示名称涉及用户的隐私数据，需要应用提供相关隐私声明，声明设备显示名的用途。 |
 
 ## 函数说明
 
@@ -51,8 +51,8 @@ int32_t OH_DeviceManager_GetLocalDeviceName(char **localDeviceName, unsigned int
 
 | 参数项 | 描述 |
 | -- | -- |
-| char **localDeviceName | [out] 表示本地设备显示名字符串的地址指针。 使用后需要使用delete[]释放内存（delete[] *localDeviceName;）。 应用具备 ohos.permission.READ_LOCAL_DEVICE_NAME 权限，返回设备显示名称；否则返回设备默认名称。 |
-| len | [out] 表示本地设备显示名的长度，单位：字节。 |
+| char \*\*localDeviceName | [out] 表示本地设备显示名字符串的地址指针。 使用后需要使用delete[]释放内存（delete[] *localDeviceName;）。 应用具备 ohos.permission.READ_LOCAL_DEVICE_NAME 权限，返回设备显示名称；否则返回设备默认名称。 |
+| unsigned int &len | [out] 表示本地设备显示名的长度，单位：字节。 |
 
 **返回值：**
 
@@ -82,8 +82,8 @@ int32_t OH_DeviceManager_GetLocalDeviceNameC(char **localDeviceName, unsigned in
 
 | 参数项 | 描述 |
 | -- | -- |
-| char **localDeviceName | [out] 表示本地设备显示名字符串的地址指针。 使用后需要使用delete[]释放内存（delete[] *localDeviceName;）。 应用具备 ohos.permission.READ_LOCAL_DEVICE_NAME 权限，返回设备显示名称；否则返回设备默认名称。 |
-| unsigned int *len | [out] 表示本地设备显示名字符串长度的地址指针，单位：字节。 |
+| char \*\*localDeviceName | [out] 表示本地设备显示名字符串的地址指针。 使用后需要使用delete[]释放内存（delete[] *localDeviceName;）。 应用具备 ohos.permission.READ_LOCAL_DEVICE_NAME 权限，返回设备显示名称；否则返回设备默认名称。 |
+| unsigned int \*len | [out] 表示本地设备显示名字符串长度的地址指针，单位：字节。 |
 
 **返回值：**
 

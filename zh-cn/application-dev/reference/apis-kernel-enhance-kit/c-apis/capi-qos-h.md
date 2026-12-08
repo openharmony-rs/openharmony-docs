@@ -41,12 +41,12 @@
 | -- | -- | -- |
 | [int OH_QoS_SetThreadQoS(QoS_Level level)](#oh_qos_setthreadqos) | - | 为当前线程设置QoS等级。系统会根据QoS等级调整线程调度优先级和资源分配策略，等级越高的任务通常获得更及时的调度。例如：在执行后台下载或数据同步等用户不可见任务时，可设置QOS_BACKGROUND以降低资源占用； 在处理用户交互或前台渲染等高优先级任务时，可设置QOS_USER_INTERACTIVE以获得更快的响应速度。 |
 | [int OH_QoS_ResetThreadQoS()](#oh_qos_resetthreadqos) | - | 重置当前线程的QoS等级，线程将恢复为系统默认调度策略。例如：当之前设置的高优先级任务执行完毕后，调用此接口恢复默认等级，避免不必要的资源占用。 |
-| [int OH_QoS_GetThreadQoS(QoS_Level *level)](#oh_qos_getthreadqos) | - | 获取当前线程的QoS等级。该接口用于读取当前线程已设置的QoS等级，如果当前线程未设置QoS等级或发生内部错误则返回-1。例如：在需要根据线程当前优先级进行条件判断的场景中，可先调用此接口获取QoS等级，再决定后续操作。 |
-| [typedef void (\*OH_QoS_GewuOnResponse)(void* context, const char* response)](#oh_qos_gewuonresponse) | OH_QoS_GewuOnResponse | 用于接收格物服务回复的回调。格物服务在推理完成后异步调用该回调函数，非流式推理时调用一次，流式推理时根据生成过程多次调用。例如：在使用格物服务进行对话式AI推理时，可通过此回调接收模型生成的回复内容。 |
-| [OH_QoS_GewuCreateSessionResult OH_QoS_GewuCreateSession(const char* attributes)](#oh_qos_gewucreatesession) | - | 创建格物会话。调用此接口前，需确保系统支持格物服务能力并已申请接口所需权限。该函数会根据会话属性加载指定的AI模型并初始化推理环境，为后续推理请求做好准备。 会话对象的生命周期从OH_QoS_GewuCreateSession函数返回开始，到调用OH_QoS_GewuDestroySession为止。在生命周期内，可以创建多个请求；建议在销毁会话前等待所有请求完成或中止， 否则这些请求会被自动中止且不再收到回复；销毁后会话句柄无法再使用。会话属性通过JSON字符串传入，该JSON字符串支持以下字段： <br>- model: string（必选），表示会话使用的模型路径。 <br>`attributes` JSON字符串例子： <br>{ <br>&nbsp;&nbsp;&nbsp;&nbsp;"model": "/data/storage/el2/base/files/qwen2/" <br>&nbsp;} |
+| [int OH_QoS_GetThreadQoS(QoS_Level \*level)](#oh_qos_getthreadqos) | - | 获取当前线程的QoS等级。该接口用于读取当前线程已设置的QoS等级，如果当前线程未设置QoS等级或发生内部错误则返回-1。例如：在需要根据线程当前优先级进行条件判断的场景中，可先调用此接口获取QoS等级，再决定后续操作。 |
+| [typedef void (\*OH_QoS_GewuOnResponse)(void\* context, const char\* response)](#oh_qos_gewuonresponse) | OH_QoS_GewuOnResponse | 用于接收格物服务回复的回调。格物服务在推理完成后异步调用该回调函数，非流式推理时调用一次，流式推理时根据生成过程多次调用。例如：在使用格物服务进行对话式AI推理时，可通过此回调接收模型生成的回复内容。 |
+| [OH_QoS_GewuCreateSessionResult OH_QoS_GewuCreateSession(const char\* attributes)](#oh_qos_gewucreatesession) | - | 创建格物会话。调用此接口前，需确保系统支持格物服务能力并已申请接口所需权限。该函数会根据会话属性加载指定的AI模型并初始化推理环境，为后续推理请求做好准备。 会话对象的生命周期从OH_QoS_GewuCreateSession函数返回开始，到调用OH_QoS_GewuDestroySession为止。在生命周期内，可以创建多个请求；建议在销毁会话前等待所有请求完成或中止， 否则这些请求会被自动中止且不再收到回复；销毁后会话句柄无法再使用。会话属性通过JSON字符串传入，该JSON字符串支持以下字段： <br>- model: string（必选），表示会话使用的模型路径。 <br>`attributes` JSON字符串例子： <br>{ <br>&nbsp;&nbsp;&nbsp;&nbsp;"model": "/data/storage/el2/base/files/qwen2/" <br>&nbsp;} |
 | [OH_QoS_GewuErrorCode OH_QoS_GewuDestroySession(OH_QoS_GewuSession session)](#oh_qos_gewudestroysession) | - | 销毁格物会话。该函数会释放会话相关资源并清理内部状态。建议等待至所有请求都已完成或中止后再调用此接口。如果调用时还有正在进行的请求，这些请求将会被中止，且不再收到回复，请求句柄无法再被使用。注意，在调用完该接口后， 会话对象无法再被使用。 |
 | [OH_QoS_GewuErrorCode OH_QoS_GewuAbortRequest(OH_QoS_GewuSession session, OH_QoS_GewuRequest request)](#oh_qos_gewuabortrequest) | - | 停止指定的请求。该函数会请求格物服务中止正在进行的推理计算，并清理该请求相关状态。调用此接口前，需确保传入的会话句柄有效（未通过OH_QoS_GewuDestroySession销毁），且请求句柄有效（ 已通过OH_QoS_GewuSubmitRequest提交）。典型使用场景包括用户主动取消正在进行的推理请求，或应用需要释放资源时提前终止不需要的请求。成功调用该函数后，客户端不会再收到该请求的回复，且该请求句柄无法再被使用。 |
-| [OH_QoS_GewuSubmitRequestResult OH_QoS_GewuSubmitRequest(OH_QoS_GewuSession session, const char* request, OH_QoS_GewuOnResponse callback, void* context)](#oh_qos_gewusubmitrequest) | - | 提交请求。该函数会将推理请求提交到指定会话，由格物服务调度执行。调用此接口前，需确保传入的会话句柄有效（ 已通过OH_QoS_GewuCreateSession创建且未通过OH_QoS_GewuDestroySession销毁）。request参数为请求的JSON字符串，支持以下字段： <br>- messages: array，必填，表示消息的数组，其中每个元素支持以下字段： <br>&nbsp;&nbsp;&nbsp;&nbsp;- role: string，消息的角色类型，可选值包括： <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- "developer"：开发者或系统提供的指示。 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- "user"：用户输入。 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- "assistant"：模型生成结果。 <br>&nbsp;&nbsp;&nbsp;&nbsp;- content: string，消息内容。 <br>- stream: boolean or null，可选，是否使能流式推理。传入true启用流式推理，适用于需要逐步接收模型生成内容、降低首字延迟的场景，回调会被多次调用；传入false或null使用非流式推理， 适用于需要一次性获取完整结果的场景，回调仅调用一次。不传入时默认为非流式。JSON字符串例子： <br>{ <br>&nbsp;&nbsp;&nbsp;&nbsp;"messages": [ <br>&nbsp;&nbsp;&nbsp;&nbsp;{ <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"role": "developer", <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"content": "You are a helpful assistant." <br>&nbsp;&nbsp;&nbsp;&nbsp;}, <br>&nbsp;&nbsp;&nbsp;&nbsp;{ <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"role": "user", <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"content": "What is OpenHarmony" <br>&nbsp;&nbsp;&nbsp;&nbsp;} <br>&nbsp;&nbsp;&nbsp;&nbsp;], <br>&nbsp;&nbsp;&nbsp;&nbsp;"stream": true <br>} |
+| [OH_QoS_GewuSubmitRequestResult OH_QoS_GewuSubmitRequest(OH_QoS_GewuSession session, const char\* request, OH_QoS_GewuOnResponse callback, void\* context)](#oh_qos_gewusubmitrequest) | - | 提交请求。该函数会将推理请求提交到指定会话，由格物服务调度执行。调用此接口前，需确保传入的会话句柄有效（ 已通过OH_QoS_GewuCreateSession创建且未通过OH_QoS_GewuDestroySession销毁）。request参数为请求的JSON字符串，支持以下字段： <br>- messages: array，必填，表示消息的数组，其中每个元素支持以下字段： <br>&nbsp;&nbsp;&nbsp;&nbsp;- role: string，消息的角色类型，可选值包括： <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- "developer"：开发者或系统提供的指示。 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- "user"：用户输入。 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- "assistant"：模型生成结果。 <br>&nbsp;&nbsp;&nbsp;&nbsp;- content: string，消息内容。 <br>- stream: boolean or null，可选，是否使能流式推理。传入true启用流式推理，适用于需要逐步接收模型生成内容、降低首字延迟的场景，回调会被多次调用；传入false或null使用非流式推理， 适用于需要一次性获取完整结果的场景，回调仅调用一次。不传入时默认为非流式。JSON字符串例子： <br>{ <br>&nbsp;&nbsp;&nbsp;&nbsp;"messages": [ <br>&nbsp;&nbsp;&nbsp;&nbsp;{ <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"role": "developer", <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"content": "You are a helpful assistant." <br>&nbsp;&nbsp;&nbsp;&nbsp;}, <br>&nbsp;&nbsp;&nbsp;&nbsp;{ <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"role": "user", <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"content": "What is OpenHarmony" <br>&nbsp;&nbsp;&nbsp;&nbsp;} <br>&nbsp;&nbsp;&nbsp;&nbsp;], <br>&nbsp;&nbsp;&nbsp;&nbsp;"stream": true <br>} |
 
 ### 变量
 
@@ -192,7 +192,7 @@ int OH_QoS_GetThreadQoS(QoS_Level *level)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [QoS_Level](capi-qos-h.md#qos_level) *level | 输出参数，线程的QoS等级会以[QoS_Level](capi-qos-h.md#qos_level)形式写入该变量。此参数不允许为NULL，传入NULL将导致函数返回-1。 |
+| [QoS_Level](capi-qos-h.md#qos_level) \*level | 输出参数，线程的QoS等级会以[QoS_Level](capi-qos-h.md#qos_level)形式写入该变量。此参数不允许为NULL，传入NULL将导致函数返回-1。 |
 
 **返回值：**
 
@@ -225,8 +225,8 @@ typedef void (*OH_QoS_GewuOnResponse)(void* context, const char* response)
 
 | 参数项 | 描述 |
 | -- | -- |
-| void* context | 提交请求时指定的用户上下文指针。该指针会在收到回复时原样传递给OH_QoS_GewuOnResponse回调函数，用于关联请求和响应数据。 |
-| const char* response | 回复的JSON字符串，包含以下字段： <br>- message: 对象，包含role和content两个字段。其中role为string类型，表示消息的角色类型，应为"assistant"；content为string类型，表示模型生成返回给用户的消息。 <br>- finish_reason: string or null，停止原因，可能的值如下： <br>&nbsp;&nbsp;&nbsp;&nbsp;- null: 表示没有停止。流式推理中会有多次回复，只有最后一次回复有非空的"finish_reason"。而非流式推理只有一次回复，且"finish_reason" 非空。 <br>&nbsp;&nbsp;&nbsp;&nbsp;- "stop": 正常停止。 <br>&nbsp;&nbsp;&nbsp;&nbsp;- "abort": 用户主动提前中止。 <br>&nbsp;&nbsp;&nbsp;&nbsp;- "length": token数超过限制。 |
+| void\* context | 提交请求时指定的用户上下文指针。该指针会在收到回复时原样传递给OH_QoS_GewuOnResponse回调函数，用于关联请求和响应数据。 |
+| const char\* response | 回复的JSON字符串，包含以下字段： <br>- message: 对象，包含role和content两个字段。其中role为string类型，表示消息的角色类型，应为"assistant"；content为string类型，表示模型生成返回给用户的消息。 <br>- finish_reason: string or null，停止原因，可能的值如下： <br>&nbsp;&nbsp;&nbsp;&nbsp;- null: 表示没有停止。流式推理中会有多次回复，只有最后一次回复有非空的"finish_reason"。而非流式推理只有一次回复，且"finish_reason" 非空。 <br>&nbsp;&nbsp;&nbsp;&nbsp;- "stop": 正常停止。 <br>&nbsp;&nbsp;&nbsp;&nbsp;- "abort": 用户主动提前中止。 <br>&nbsp;&nbsp;&nbsp;&nbsp;- "length": token数超过限制。 |
 
 ### OH_QoS_GewuCreateSession()
 
@@ -236,7 +236,9 @@ OH_QoS_GewuCreateSessionResult OH_QoS_GewuCreateSession(const char* attributes)
 
 **描述：**
 
-创建格物会话。调用此接口前，需确保系统支持格物服务能力并已申请接口所需权限。该函数会根据会话属性加载指定的AI模型并初始化推理环境，为后续推理请求做好准备。 会话对象的生命周期从OH_QoS_GewuCreateSession函数返回开始，到调用OH_QoS_GewuDestroySession为止。在生命周期内，可以创建多个请求；建议在销毁会话前等待所有请求完成或中止， 否则这些请求会被自动中止且不再收到回复；销毁后会话句柄无法再使用。会话属性通过JSON字符串传入，该JSON字符串支持以下字段： <br>- model: string（必选），表示会话使用的模型路径。 <br>`attributes` JSON字符串例子： <br>{ <br>&nbsp;&nbsp;&nbsp;&nbsp;"model": "/data/storage/el2/base/files/qwen2/" <br>&nbsp;}
+创建格物会话。调用此接口前，需确保系统支持格物服务能力并已申请接口所需权限。该函数会根据会话属性加载指定的AI模型并初始化推理环境，为后续推理请求做好准备。 会话对象的生命周期从OH_QoS_GewuCreateSession函数返回开始，到调用OH_QoS_GewuDestroySession为止。在生命周期内，可以创建多个请求；建议在销毁会话前等待所有请求完成或中止， 否则这些请求会被自动中止且不再收到回复；销毁后会话句柄无法再使用。会话属性通过JSON字符串传入，该JSON字符串支持以下字段：<br>
+
+- model: string（必选），表示会话使用的模型路径。 <br>`attributes` JSON字符串例子： <br>{ <br>&nbsp;&nbsp;&nbsp;&nbsp;"model": "/data/storage/el2/base/files/qwen2/" <br>&nbsp;}
 
 <!--Device-OH_QoS_GewuCreateSessionResult OH_QoS_GewuCreateSession(const char* attributes)--><!--Device-OH_QoS_GewuCreateSessionResult OH_QoS_GewuCreateSession(const char* attributes)-End-->
 
@@ -248,7 +250,7 @@ OH_QoS_GewuCreateSessionResult OH_QoS_GewuCreateSession(const char* attributes)
 
 | 参数项 | 描述 |
 | -- | -- |
-| const char* attributes | 输入参数，会话属性的JSON字符串，用于指定会话使用的模型路径。支持的字段包括：model（string，必选，表示会话使用的模型路径，支持应用沙箱可访问的路径）。详见函数说明中的JSON示例。 |
+| const char\* attributes | 输入参数，会话属性的JSON字符串，用于指定会话使用的模型路径。支持的字段包括：model（string，必选，表示会话使用的模型路径，支持应用沙箱可访问的路径）。详见函数说明中的JSON示例。 |
 
 **返回值：**
 
@@ -321,7 +323,10 @@ OH_QoS_GewuSubmitRequestResult OH_QoS_GewuSubmitRequest(OH_QoS_GewuSession sessi
 
 **描述：**
 
-提交请求。该函数会将推理请求提交到指定会话，由格物服务调度执行。调用此接口前，需确保传入的会话句柄有效（ 已通过OH_QoS_GewuCreateSession创建且未通过OH_QoS_GewuDestroySession销毁）。request参数为请求的JSON字符串，支持以下字段： <br>- messages: array，必填，表示消息的数组，其中每个元素支持以下字段： <br>&nbsp;&nbsp;&nbsp;&nbsp;- role: string，消息的角色类型，可选值包括： <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- "developer"：开发者或系统提供的指示。 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- "user"：用户输入。 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- "assistant"：模型生成结果。 <br>&nbsp;&nbsp;&nbsp;&nbsp;- content: string，消息内容。 <br>- stream: boolean or null，可选，是否使能流式推理。传入true启用流式推理，适用于需要逐步接收模型生成内容、降低首字延迟的场景，回调会被多次调用；传入false或null使用非流式推理， 适用于需要一次性获取完整结果的场景，回调仅调用一次。不传入时默认为非流式。JSON字符串例子： <br>{ <br>&nbsp;&nbsp;&nbsp;&nbsp;"messages": [ <br>&nbsp;&nbsp;&nbsp;&nbsp;{ <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"role": "developer", <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"content": "You are a helpful assistant." <br>&nbsp;&nbsp;&nbsp;&nbsp;}, <br>&nbsp;&nbsp;&nbsp;&nbsp;{ <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"role": "user", <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"content": "What is OpenHarmony" <br>&nbsp;&nbsp;&nbsp;&nbsp;} <br>&nbsp;&nbsp;&nbsp;&nbsp;], <br>&nbsp;&nbsp;&nbsp;&nbsp;"stream": true <br>}
+提交请求。该函数会将推理请求提交到指定会话，由格物服务调度执行。调用此接口前，需确保传入的会话句柄有效（ 已通过OH_QoS_GewuCreateSession创建且未通过OH_QoS_GewuDestroySession销毁）。request参数为请求的JSON字符串，支持以下字段：<br>
+
+- messages: array，必填，表示消息的数组，其中每个元素支持以下字段： <br>&nbsp;&nbsp;&nbsp;&nbsp;- role: string，消息的角色类型，可选值包括： <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- "developer"：开发者或系统提供的指示。 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- "user"：用户输入。 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- "assistant"：模型生成结果。 <br>&nbsp;&nbsp;&nbsp;&nbsp;- content: string，消息内容。<br>
+- stream: boolean or null，可选，是否使能流式推理。传入true启用流式推理，适用于需要逐步接收模型生成内容、降低首字延迟的场景，回调会被多次调用；传入false或null使用非流式推理， 适用于需要一次性获取完整结果的场景，回调仅调用一次。不传入时默认为非流式。JSON字符串例子： <br>{ <br>&nbsp;&nbsp;&nbsp;&nbsp;"messages": [ <br>&nbsp;&nbsp;&nbsp;&nbsp;{ <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"role": "developer", <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"content": "You are a helpful assistant." <br>&nbsp;&nbsp;&nbsp;&nbsp;}, <br>&nbsp;&nbsp;&nbsp;&nbsp;{ <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"role": "user", <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"content": "What is OpenHarmony" <br>&nbsp;&nbsp;&nbsp;&nbsp;} <br>&nbsp;&nbsp;&nbsp;&nbsp;], <br>&nbsp;&nbsp;&nbsp;&nbsp;"stream": true <br>}
 
 <!--Device-OH_QoS_GewuSubmitRequestResult OH_QoS_GewuSubmitRequest(OH_QoS_GewuSession session, const char* request, OH_QoS_GewuOnResponse callback, void* context)--><!--Device-OH_QoS_GewuSubmitRequestResult OH_QoS_GewuSubmitRequest(OH_QoS_GewuSession session, const char* request, OH_QoS_GewuOnResponse callback, void* context)-End-->
 
@@ -334,9 +339,9 @@ OH_QoS_GewuSubmitRequestResult OH_QoS_GewuSubmitRequest(OH_QoS_GewuSession sessi
 | 参数项 | 描述 |
 | -- | -- |
 | OH_QoS_GewuSession session | 会话句柄，请求要提交的会话。 |
-| const char* request | 请求的JSON字符串，支持的字段包括：messages（array，消息数组，每个元素包含role和content字段，其中role可选值为developer、user、assistant）、 stream（boolean或null，可选，是否启用流式推理，不传时默认为非流式）。详见函数说明中的JSON示例。 |
+| const char\* request | 请求的JSON字符串，支持的字段包括：messages（array，消息数组，每个元素包含role和content字段，其中role可选值为developer、user、assistant）、 stream（boolean或null，可选，是否启用流式推理，不传时默认为非流式）。详见函数说明中的JSON示例。 |
 | [OH_QoS_GewuOnResponse](capi-qos-h.md#oh_qos_gewuonresponse) callback | 接收回复的回调。 |
-| void* context | 要传给回调的用户上下文指针。 |
+| void\* context | 要传给回调的用户上下文指针。 |
 
 **返回值：**
 

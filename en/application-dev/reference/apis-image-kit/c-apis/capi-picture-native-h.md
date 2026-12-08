@@ -35,47 +35,47 @@ The file declares the APIs for obtaining picture data and information.
 
 | Name | Description |
 | -- | -- |
-| [Image_ErrorCode OH_ComposeOptions_Create(OH_ComposeOptions **options)](#oh_composeoptions_create) | Creates an **OH_ComposeOptions** instance. |
-| [Image_ErrorCode OH_ComposeOptions_SetDesiredPixelFormat(OH_ComposeOptions *options, PIXEL_FORMAT desiredPixelFormat)](#oh_composeoptions_setdesiredpixelformat) | Sets the pixel format in **OH_ComposeOptions**. |
-| [Image_ErrorCode OH_ComposeOptions_GetDesiredPixelFormat(OH_ComposeOptions *options, PIXEL_FORMAT *desiredPixelFormat)](#oh_composeoptions_getdesiredpixelformat) | Obtains the pixel format in **OH_ComposeOptions**. |
-| [Image_ErrorCode OH_ComposeOptions_Release(OH_ComposeOptions *options)](#oh_composeoptions_release) | Releases the pointer to **OH_ComposeOptions**. |
-| [Image_ErrorCode OH_PictureNative_CreatePicture(OH_PixelmapNative *mainPixelmap, OH_PictureNative **picture)](#oh_picturenative_createpicture) | Creates the pointer to an OH_PictureNative object. |
-| [Image_ErrorCode OH_PictureNative_GetMainPixelmap(OH_PictureNative *picture, OH_PixelmapNative **mainPixelmap)](#oh_picturenative_getmainpixelmap) | Obtains the pointer to the OH_PixelmapNative object of a main picture. |
-| [Image_ErrorCode OH_PictureNative_GetHdrComposedPixelmap(OH_PictureNative *picture, OH_PixelmapNative **hdrPixelmap)](#oh_picturenative_gethdrcomposedpixelmap) | Obtains the pointer to the OH_PixelmapNative object of an HDR picture. |
-| [Image_ErrorCode OH_PictureNative_GetHdrComposedPixelmapWithOptions(OH_PictureNative *picture, OH_ComposeOptions *options, OH_PixelmapNative **hdrPixelmap)](#oh_picturenative_gethdrcomposedpixelmapwithoptions) | Obtains the pointer to **OH_PixelmapNative** of an HDR picture based on **OH_ComposeOptions**. |
-| [Image_ErrorCode OH_PictureNative_GetGainmapPixelmap(OH_PictureNative *picture, OH_PixelmapNative **gainmapPixelmap)](#oh_picturenative_getgainmappixelmap) | Obtains the pointer to the OH_PixelmapNative object of a gain map. |
-| [Image_ErrorCode OH_PictureNative_SetAuxiliaryPicture(OH_PictureNative *picture, Image_AuxiliaryPictureType type, OH_AuxiliaryPictureNative *auxiliaryPicture)](#oh_picturenative_setauxiliarypicture) | Sets an auxiliary picture. |
-| [Image_ErrorCode OH_PictureNative_GetAuxiliaryPicture(OH_PictureNative *picture, Image_AuxiliaryPictureType type, OH_AuxiliaryPictureNative **auxiliaryPicture)](#oh_picturenative_getauxiliarypicture) | Obtains an auxiliary picture by type. |
-| [Image_ErrorCode OH_PictureNative_GetMetadata(OH_PictureNative *picture, Image_MetadataType metadataType, OH_PictureMetadata **metadata)](#oh_picturenative_getmetadata) | Obtains the metadata of a main picture. |
-| [Image_ErrorCode OH_PictureNative_SetMetadata(OH_PictureNative *picture, Image_MetadataType metadataType, OH_PictureMetadata *metadata)](#oh_picturenative_setmetadata) | Sets the metadata for a main picture. |
-| [Image_ErrorCode OH_PictureNative_GetAuxiliaryPictureCount(OH_PictureNative *picture, uint32_t *count)](#oh_picturenative_getauxiliarypicturecount) | Obtains the number of auxiliary pictures in a Picture object. |
-| [Image_ErrorCode OH_PictureNative_GetAuxiliaryPictureTypes(OH_PictureNative *picture, Image_AuxiliaryPictureType *auxiliaryPictureTypes, uint32_t *count)](#oh_picturenative_getauxiliarypicturetypes) | Obtains the types of auxiliary pictures in a Picture object. |
-| [Image_ErrorCode OH_PictureNative_GetMetadataCount(OH_PictureNative *picture, uint32_t *count)](#oh_picturenative_getmetadatacount) | Obtains the number of metadata entries in a Picture object. |
-| [Image_ErrorCode OH_PictureNative_GetMetadataTypes(OH_PictureNative *picture, Image_MetadataType *metadataTypes, uint32_t *count)](#oh_picturenative_getmetadatatypes) | Obtains the types of metadata in a Picture object. |
-| [Image_ErrorCode OH_PictureNative_RemoveAuxiliaryPicture(OH_PictureNative *picture, Image_AuxiliaryPictureType type)](#oh_picturenative_removeauxiliarypicture) | Removes an auxiliary picture from a Picture object. |
-| [Image_ErrorCode OH_PictureNative_RemoveMetadata(OH_PictureNative *picture, Image_MetadataType type)](#oh_picturenative_removemetadata) | Removes metadata from a Picture object. |
-| [Image_ErrorCode OH_PictureNative_DeepCopyWithItems(OH_PictureNative *source, const OH_PictureNative_AuxiliaryPictureCopyItem *auxiliaryPictureCopyItems, uint32_t auxiliaryPictureCopyCount, const OH_PictureNative_MetadataCopyItem *metadataCopyItems, uint32_t metadataCopyCount, Image_AuxiliaryPictureType *sourceAuxPictureAsMainPixelMap, OH_PictureNative **picture)](#oh_picturenative_deepcopywithitems) | Creates a deep copy of a PictureNative object with specified auxiliary pictures and metadata copied to specified destination types. |
-| [Image_ErrorCode OH_PictureNative_Release(OH_PictureNative *picture)](#oh_picturenative_release) | Releases the pointer to an OH_PictureNative object. |
-| [Image_ErrorCode OH_AuxiliaryPictureNative_Create(uint8_t *data, size_t dataLength, Image_Size *size, Image_AuxiliaryPictureType type, OH_AuxiliaryPictureNative **auxiliaryPicture)](#oh_auxiliarypicturenative_create) | Creates the pointer to an OH_AuxiliaryPictureNative object. This API supports only continuous pixel data whose pixel format is BGRA_8888 and creates an auxiliary picture in RGBA_8888 format. |
-| [Image_ErrorCode OH_AuxiliaryPictureNative_WritePixels(OH_AuxiliaryPictureNative *auxiliaryPicture, uint8_t *source, size_t bufferSize)](#oh_auxiliarypicturenative_writepixels) | Reads pixels in the buffer and writes the result to an auxiliary picture. |
-| [Image_ErrorCode OH_AuxiliaryPictureNative_ReadPixels(OH_AuxiliaryPictureNative *auxiliaryPicture, uint8_t *destination, size_t *bufferSize)](#oh_auxiliarypicturenative_readpixels) | Reads pixels of an auxiliary picture and writes the result to the buffer. |
-| [Image_ErrorCode OH_AuxiliaryPictureNative_GetType(OH_AuxiliaryPictureNative *auxiliaryPicture, Image_AuxiliaryPictureType *type)](#oh_auxiliarypicturenative_gettype) | Obtains the type of an auxiliary picture. |
-| [Image_ErrorCode OH_AuxiliaryPictureNative_GetInfo(OH_AuxiliaryPictureNative *auxiliaryPicture, OH_AuxiliaryPictureInfo **info)](#oh_auxiliarypicturenative_getinfo) | Obtains the information of an auxiliary picture. |
-| [Image_ErrorCode OH_AuxiliaryPictureNative_SetInfo(OH_AuxiliaryPictureNative *auxiliaryPicture, OH_AuxiliaryPictureInfo *info)](#oh_auxiliarypicturenative_setinfo) | Sets the information for an auxiliary picture. |
-| [Image_ErrorCode OH_AuxiliaryPictureNative_GetMetadata(OH_AuxiliaryPictureNative *auxiliaryPicture, Image_MetadataType metadataType, OH_PictureMetadata **metadata)](#oh_auxiliarypicturenative_getmetadata) | Obtains the metadata of an auxiliary picture. |
-| [Image_ErrorCode OH_AuxiliaryPictureNative_SetMetadata(OH_AuxiliaryPictureNative *auxiliaryPicture, Image_MetadataType metadataType, OH_PictureMetadata *metadata)](#oh_auxiliarypicturenative_setmetadata) | Sets the metadata for an auxiliary picture. |
-| [Image_ErrorCode OH_AuxiliaryPictureNative_AcquirePixelmap(OH_AuxiliaryPictureNative *auxiliaryPicture, OH_PixelmapNative **pixelmap)](#oh_auxiliarypicturenative_acquirepixelmap) | Obtains the OH_PixelmapNative object of an auxiliary picture. |
-| [Image_ErrorCode OH_AuxiliaryPictureNative_Release(OH_AuxiliaryPictureNative *picture)](#oh_auxiliarypicturenative_release) | Releases the pointer to an OH_AuxiliaryPictureNative object. |
-| [Image_ErrorCode OH_AuxiliaryPictureInfo_Create(OH_AuxiliaryPictureInfo **info)](#oh_auxiliarypictureinfo_create) | Creates an OH_AuxiliaryPictureInfo object. |
-| [Image_ErrorCode OH_AuxiliaryPictureInfo_GetType(OH_AuxiliaryPictureInfo *info, Image_AuxiliaryPictureType *type)](#oh_auxiliarypictureinfo_gettype) | Obtains the auxiliary picture type in **OH_AuxiliaryPictureInfo**. |
-| [Image_ErrorCode OH_AuxiliaryPictureInfo_SetType(OH_AuxiliaryPictureInfo *info, Image_AuxiliaryPictureType type)](#oh_auxiliarypictureinfo_settype) | Sets the auxiliary picture type in **OH_AuxiliaryPictureInfo**. |
-| [Image_ErrorCode OH_AuxiliaryPictureInfo_GetSize(OH_AuxiliaryPictureInfo *info, Image_Size *size)](#oh_auxiliarypictureinfo_getsize) | Obtains the image size in **OH_AuxiliaryPictureInfo**. |
-| [Image_ErrorCode OH_AuxiliaryPictureInfo_SetSize(OH_AuxiliaryPictureInfo *info, Image_Size *size)](#oh_auxiliarypictureinfo_setsize) | Sets the image size in **OH_AuxiliaryPictureInfo**. |
-| [Image_ErrorCode OH_AuxiliaryPictureInfo_GetRowStride(OH_AuxiliaryPictureInfo *info, uint32_t *rowStride)](#oh_auxiliarypictureinfo_getrowstride) | Obtains the row stride in **OH_AuxiliaryPictureInfo**. |
-| [Image_ErrorCode OH_AuxiliaryPictureInfo_SetRowStride(OH_AuxiliaryPictureInfo *info, uint32_t rowStride)](#oh_auxiliarypictureinfo_setrowstride) | Sets the row stride in **OH_AuxiliaryPictureInfo**. |
-| [Image_ErrorCode OH_AuxiliaryPictureInfo_GetPixelFormat(OH_AuxiliaryPictureInfo *info, PIXEL_FORMAT *pixelFormat)](#oh_auxiliarypictureinfo_getpixelformat) | Obtains the pixel format in **OH_AuxiliaryPictureInfo**. |
-| [Image_ErrorCode OH_AuxiliaryPictureInfo_SetPixelFormat(OH_AuxiliaryPictureInfo *info, PIXEL_FORMAT pixelFormat)](#oh_auxiliarypictureinfo_setpixelformat) | Sets the pixel format in **OH_AuxiliaryPictureInfo**. |
-| [Image_ErrorCode OH_AuxiliaryPictureInfo_Release(OH_AuxiliaryPictureInfo *info)](#oh_auxiliarypictureinfo_release) | Releases the pointer to an OH_AuxiliaryPictureInfo object. |
+| [Image_ErrorCode OH_ComposeOptions_Create(OH_ComposeOptions \*\*options)](#oh_composeoptions_create) | Creates an **OH_ComposeOptions** instance. |
+| [Image_ErrorCode OH_ComposeOptions_SetDesiredPixelFormat(OH_ComposeOptions \*options, PIXEL_FORMAT desiredPixelFormat)](#oh_composeoptions_setdesiredpixelformat) | Sets the pixel format in **OH_ComposeOptions**. |
+| [Image_ErrorCode OH_ComposeOptions_GetDesiredPixelFormat(OH_ComposeOptions \*options, PIXEL_FORMAT \*desiredPixelFormat)](#oh_composeoptions_getdesiredpixelformat) | Obtains the pixel format in **OH_ComposeOptions**. |
+| [Image_ErrorCode OH_ComposeOptions_Release(OH_ComposeOptions \*options)](#oh_composeoptions_release) | Releases the pointer to **OH_ComposeOptions**. |
+| [Image_ErrorCode OH_PictureNative_CreatePicture(OH_PixelmapNative \*mainPixelmap, OH_PictureNative \*\*picture)](#oh_picturenative_createpicture) | Creates the pointer to an OH_PictureNative object. |
+| [Image_ErrorCode OH_PictureNative_GetMainPixelmap(OH_PictureNative \*picture, OH_PixelmapNative \*\*mainPixelmap)](#oh_picturenative_getmainpixelmap) | Obtains the pointer to the OH_PixelmapNative object of a main picture. |
+| [Image_ErrorCode OH_PictureNative_GetHdrComposedPixelmap(OH_PictureNative \*picture, OH_PixelmapNative \*\*hdrPixelmap)](#oh_picturenative_gethdrcomposedpixelmap) | Obtains the pointer to the OH_PixelmapNative object of an HDR picture. |
+| [Image_ErrorCode OH_PictureNative_GetHdrComposedPixelmapWithOptions(OH_PictureNative \*picture, OH_ComposeOptions \*options, OH_PixelmapNative \*\*hdrPixelmap)](#oh_picturenative_gethdrcomposedpixelmapwithoptions) | Obtains the pointer to **OH_PixelmapNative** of an HDR picture based on **OH_ComposeOptions**. |
+| [Image_ErrorCode OH_PictureNative_GetGainmapPixelmap(OH_PictureNative \*picture, OH_PixelmapNative \*\*gainmapPixelmap)](#oh_picturenative_getgainmappixelmap) | Obtains the pointer to the OH_PixelmapNative object of a gain map. |
+| [Image_ErrorCode OH_PictureNative_SetAuxiliaryPicture(OH_PictureNative \*picture, Image_AuxiliaryPictureType type, OH_AuxiliaryPictureNative \*auxiliaryPicture)](#oh_picturenative_setauxiliarypicture) | Sets an auxiliary picture. |
+| [Image_ErrorCode OH_PictureNative_GetAuxiliaryPicture(OH_PictureNative \*picture, Image_AuxiliaryPictureType type, OH_AuxiliaryPictureNative \*\*auxiliaryPicture)](#oh_picturenative_getauxiliarypicture) | Obtains an auxiliary picture by type. |
+| [Image_ErrorCode OH_PictureNative_GetMetadata(OH_PictureNative \*picture, Image_MetadataType metadataType, OH_PictureMetadata \*\*metadata)](#oh_picturenative_getmetadata) | Obtains the metadata of a main picture. |
+| [Image_ErrorCode OH_PictureNative_SetMetadata(OH_PictureNative \*picture, Image_MetadataType metadataType, OH_PictureMetadata \*metadata)](#oh_picturenative_setmetadata) | Sets the metadata for a main picture. |
+| [Image_ErrorCode OH_PictureNative_GetAuxiliaryPictureCount(OH_PictureNative \*picture, uint32_t \*count)](#oh_picturenative_getauxiliarypicturecount) | Obtains the number of auxiliary pictures in a Picture object. |
+| [Image_ErrorCode OH_PictureNative_GetAuxiliaryPictureTypes(OH_PictureNative \*picture, Image_AuxiliaryPictureType \*auxiliaryPictureTypes, uint32_t \*count)](#oh_picturenative_getauxiliarypicturetypes) | Obtains the types of auxiliary pictures in a Picture object. |
+| [Image_ErrorCode OH_PictureNative_GetMetadataCount(OH_PictureNative \*picture, uint32_t \*count)](#oh_picturenative_getmetadatacount) | Obtains the number of metadata entries in a Picture object. |
+| [Image_ErrorCode OH_PictureNative_GetMetadataTypes(OH_PictureNative \*picture, Image_MetadataType \*metadataTypes, uint32_t \*count)](#oh_picturenative_getmetadatatypes) | Obtains the types of metadata in a Picture object. |
+| [Image_ErrorCode OH_PictureNative_RemoveAuxiliaryPicture(OH_PictureNative \*picture, Image_AuxiliaryPictureType type)](#oh_picturenative_removeauxiliarypicture) | Removes an auxiliary picture from a Picture object. |
+| [Image_ErrorCode OH_PictureNative_RemoveMetadata(OH_PictureNative \*picture, Image_MetadataType type)](#oh_picturenative_removemetadata) | Removes metadata from a Picture object. |
+| [Image_ErrorCode OH_PictureNative_DeepCopyWithItems(OH_PictureNative \*source, const OH_PictureNative_AuxiliaryPictureCopyItem \*auxiliaryPictureCopyItems, uint32_t auxiliaryPictureCopyCount, const OH_PictureNative_MetadataCopyItem \*metadataCopyItems, uint32_t metadataCopyCount, Image_AuxiliaryPictureType \*sourceAuxPictureAsMainPixelMap, OH_PictureNative \*\*picture)](#oh_picturenative_deepcopywithitems) | Creates a deep copy of a PictureNative object with specified auxiliary pictures and metadata copied to specified destination types. |
+| [Image_ErrorCode OH_PictureNative_Release(OH_PictureNative \*picture)](#oh_picturenative_release) | Releases the pointer to an OH_PictureNative object. |
+| [Image_ErrorCode OH_AuxiliaryPictureNative_Create(uint8_t \*data, size_t dataLength, Image_Size \*size, Image_AuxiliaryPictureType type, OH_AuxiliaryPictureNative \*\*auxiliaryPicture)](#oh_auxiliarypicturenative_create) | Creates the pointer to an OH_AuxiliaryPictureNative object. This API supports only continuous pixel data whose pixel format is BGRA_8888 and creates an auxiliary picture in RGBA_8888 format. |
+| [Image_ErrorCode OH_AuxiliaryPictureNative_WritePixels(OH_AuxiliaryPictureNative \*auxiliaryPicture, uint8_t \*source, size_t bufferSize)](#oh_auxiliarypicturenative_writepixels) | Reads pixels in the buffer and writes the result to an auxiliary picture. |
+| [Image_ErrorCode OH_AuxiliaryPictureNative_ReadPixels(OH_AuxiliaryPictureNative \*auxiliaryPicture, uint8_t \*destination, size_t \*bufferSize)](#oh_auxiliarypicturenative_readpixels) | Reads pixels of an auxiliary picture and writes the result to the buffer. |
+| [Image_ErrorCode OH_AuxiliaryPictureNative_GetType(OH_AuxiliaryPictureNative \*auxiliaryPicture, Image_AuxiliaryPictureType \*type)](#oh_auxiliarypicturenative_gettype) | Obtains the type of an auxiliary picture. |
+| [Image_ErrorCode OH_AuxiliaryPictureNative_GetInfo(OH_AuxiliaryPictureNative \*auxiliaryPicture, OH_AuxiliaryPictureInfo \*\*info)](#oh_auxiliarypicturenative_getinfo) | Obtains the information of an auxiliary picture. |
+| [Image_ErrorCode OH_AuxiliaryPictureNative_SetInfo(OH_AuxiliaryPictureNative \*auxiliaryPicture, OH_AuxiliaryPictureInfo \*info)](#oh_auxiliarypicturenative_setinfo) | Sets the information for an auxiliary picture. |
+| [Image_ErrorCode OH_AuxiliaryPictureNative_GetMetadata(OH_AuxiliaryPictureNative \*auxiliaryPicture, Image_MetadataType metadataType, OH_PictureMetadata \*\*metadata)](#oh_auxiliarypicturenative_getmetadata) | Obtains the metadata of an auxiliary picture. |
+| [Image_ErrorCode OH_AuxiliaryPictureNative_SetMetadata(OH_AuxiliaryPictureNative \*auxiliaryPicture, Image_MetadataType metadataType, OH_PictureMetadata \*metadata)](#oh_auxiliarypicturenative_setmetadata) | Sets the metadata for an auxiliary picture. |
+| [Image_ErrorCode OH_AuxiliaryPictureNative_AcquirePixelmap(OH_AuxiliaryPictureNative \*auxiliaryPicture, OH_PixelmapNative \*\*pixelmap)](#oh_auxiliarypicturenative_acquirepixelmap) | Obtains the OH_PixelmapNative object of an auxiliary picture. |
+| [Image_ErrorCode OH_AuxiliaryPictureNative_Release(OH_AuxiliaryPictureNative \*picture)](#oh_auxiliarypicturenative_release) | Releases the pointer to an OH_AuxiliaryPictureNative object. |
+| [Image_ErrorCode OH_AuxiliaryPictureInfo_Create(OH_AuxiliaryPictureInfo \*\*info)](#oh_auxiliarypictureinfo_create) | Creates an OH_AuxiliaryPictureInfo object. |
+| [Image_ErrorCode OH_AuxiliaryPictureInfo_GetType(OH_AuxiliaryPictureInfo \*info, Image_AuxiliaryPictureType \*type)](#oh_auxiliarypictureinfo_gettype) | Obtains the auxiliary picture type in **OH_AuxiliaryPictureInfo**. |
+| [Image_ErrorCode OH_AuxiliaryPictureInfo_SetType(OH_AuxiliaryPictureInfo \*info, Image_AuxiliaryPictureType type)](#oh_auxiliarypictureinfo_settype) | Sets the auxiliary picture type in **OH_AuxiliaryPictureInfo**. |
+| [Image_ErrorCode OH_AuxiliaryPictureInfo_GetSize(OH_AuxiliaryPictureInfo \*info, Image_Size \*size)](#oh_auxiliarypictureinfo_getsize) | Obtains the image size in **OH_AuxiliaryPictureInfo**. |
+| [Image_ErrorCode OH_AuxiliaryPictureInfo_SetSize(OH_AuxiliaryPictureInfo \*info, Image_Size \*size)](#oh_auxiliarypictureinfo_setsize) | Sets the image size in **OH_AuxiliaryPictureInfo**. |
+| [Image_ErrorCode OH_AuxiliaryPictureInfo_GetRowStride(OH_AuxiliaryPictureInfo \*info, uint32_t \*rowStride)](#oh_auxiliarypictureinfo_getrowstride) | Obtains the row stride in **OH_AuxiliaryPictureInfo**. |
+| [Image_ErrorCode OH_AuxiliaryPictureInfo_SetRowStride(OH_AuxiliaryPictureInfo \*info, uint32_t rowStride)](#oh_auxiliarypictureinfo_setrowstride) | Sets the row stride in **OH_AuxiliaryPictureInfo**. |
+| [Image_ErrorCode OH_AuxiliaryPictureInfo_GetPixelFormat(OH_AuxiliaryPictureInfo \*info, PIXEL_FORMAT \*pixelFormat)](#oh_auxiliarypictureinfo_getpixelformat) | Obtains the pixel format in **OH_AuxiliaryPictureInfo**. |
+| [Image_ErrorCode OH_AuxiliaryPictureInfo_SetPixelFormat(OH_AuxiliaryPictureInfo \*info, PIXEL_FORMAT pixelFormat)](#oh_auxiliarypictureinfo_setpixelformat) | Sets the pixel format in **OH_AuxiliaryPictureInfo**. |
+| [Image_ErrorCode OH_AuxiliaryPictureInfo_Release(OH_AuxiliaryPictureInfo \*info)](#oh_auxiliarypictureinfo_release) | Releases the pointer to an OH_AuxiliaryPictureInfo object. |
 
 ## Enum type description
 
@@ -128,7 +128,7 @@ Creates an **OH_ComposeOptions** instance.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ComposeOptions](capi-image-nativemodule-oh-composeoptions.md) **options | Pointer to **OH_ComposeOptions**. |
+| [OH_ComposeOptions](capi-image-nativemodule-oh-composeoptions.md) \*\*options | Pointer to **OH_ComposeOptions**. |
 
 **Returns**:
 
@@ -156,7 +156,7 @@ Sets the pixel format in **OH_ComposeOptions**.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ComposeOptions](capi-image-nativemodule-oh-composeoptions.md) *options | Pointer to **OH_ComposeOptions**. |
+| [OH_ComposeOptions](capi-image-nativemodule-oh-composeoptions.md) \*options | Pointer to **OH_ComposeOptions**. |
 | [PIXEL_FORMAT](capi-pixelmap-native-h.md#pixel_format) desiredPixelFormat | Pixel format. The RGBA_1010102, YCBCR_P010, and YCRCB_P010 formats are supported. |
 
 **Returns**:
@@ -185,8 +185,8 @@ Obtains the pixel format in **OH_ComposeOptions**.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ComposeOptions](capi-image-nativemodule-oh-composeoptions.md) *options | Pointer to **OH_ComposeOptions**. |
-| [PIXEL_FORMAT](capi-pixelmap-native-h.md#pixel_format) *desiredPixelFormat | Pixel format in the composition options. |
+| [OH_ComposeOptions](capi-image-nativemodule-oh-composeoptions.md) \*options | Pointer to **OH_ComposeOptions**. |
+| [PIXEL_FORMAT](capi-pixelmap-native-h.md#pixel_format) \*desiredPixelFormat | Pixel format in the composition options. |
 
 **Returns**:
 
@@ -214,7 +214,7 @@ Releases the pointer to **OH_ComposeOptions**.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ComposeOptions](capi-image-nativemodule-oh-composeoptions.md) *options | Pointer to **OH_ComposeOptions**. |
+| [OH_ComposeOptions](capi-image-nativemodule-oh-composeoptions.md) \*options | Pointer to **OH_ComposeOptions**. |
 
 **Returns**:
 
@@ -242,8 +242,8 @@ Creates the pointer to an OH_PictureNative object.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *mainPixelmap | Pointer to the OH_PixelmapNative object of the main picture. |
-| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) **picture | Double pointer to the OH_PictureNative object created. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*mainPixelmap | Pointer to the OH_PixelmapNative object of the main picture. |
+| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) \*\*picture | Double pointer to the OH_PictureNative object created. |
 
 **Returns**:
 
@@ -271,8 +271,8 @@ Obtains the pointer to the OH_PixelmapNative object of a main picture.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) *picture | Pointer to an OH_PictureNative object. |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) **mainPixelmap | Double pointer to the OH_PixelmapNative object obtained. |
+| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) \*picture | Pointer to an OH_PictureNative object. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*\*mainPixelmap | Double pointer to the OH_PixelmapNative object obtained. |
 
 **Returns**:
 
@@ -300,8 +300,8 @@ Obtains the pointer to the OH_PixelmapNative object of an HDR picture.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) *picture | Pointer to an OH_PictureNative object. |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) **hdrPixelmap | Double pointer to the OH_PixelmapNative object of the HDR picture. |
+| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) \*picture | Pointer to an OH_PictureNative object. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*\*hdrPixelmap | Double pointer to the OH_PixelmapNative object of the HDR picture. |
 
 **Returns**:
 
@@ -329,9 +329,9 @@ Obtains the pointer to **OH_PixelmapNative** of an HDR picture based on **OH_Com
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) *picture | Pointer to an OH_PictureNative object. |
-| [OH_ComposeOptions](capi-image-nativemodule-oh-composeoptions.md) *options | Pointer to **OH_ComposeOptions**. |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) **hdrPixelmap | Pointer to **OH_PixelmapNative** of the obtained HDR picture. |
+| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) \*picture | Pointer to an OH_PictureNative object. |
+| [OH_ComposeOptions](capi-image-nativemodule-oh-composeoptions.md) \*options | Pointer to **OH_ComposeOptions**. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*\*hdrPixelmap | Pointer to **OH_PixelmapNative** of the obtained HDR picture. |
 
 **Returns**:
 
@@ -359,8 +359,8 @@ Obtains the pointer to the OH_PixelmapNative object of a gain map.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) *picture | Pointer to an OH_PictureNative object. |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) **gainmapPixelmap | Double pointer to the OH_PixelmapNative object of the gain map. |
+| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) \*picture | Pointer to an OH_PictureNative object. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*\*gainmapPixelmap | Double pointer to the OH_PixelmapNative object of the gain map. |
 
 **Returns**:
 
@@ -388,9 +388,9 @@ Sets an auxiliary picture.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) *picture | Pointer to an OH_PictureNative object. |
+| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) \*picture | Pointer to an OH_PictureNative object. |
 | [Image_AuxiliaryPictureType](capi-picture-native-h.md#image_auxiliarypicturetype) type | Type of the auxiliary picture. |
-| [OH_AuxiliaryPictureNative](capi-image-nativemodule-oh-auxiliarypicturenative.md) *auxiliaryPicture | Pointer to an OH_AuxiliaryPictureNative object. |
+| [OH_AuxiliaryPictureNative](capi-image-nativemodule-oh-auxiliarypicturenative.md) \*auxiliaryPicture | Pointer to an OH_AuxiliaryPictureNative object. |
 
 **Returns**:
 
@@ -418,9 +418,9 @@ Obtains an auxiliary picture by type.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) *picture | Pointer to an OH_PictureNative object. |
+| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) \*picture | Pointer to an OH_PictureNative object. |
 | [Image_AuxiliaryPictureType](capi-picture-native-h.md#image_auxiliarypicturetype) type | Type of the auxiliary picture. |
-| [OH_AuxiliaryPictureNative](capi-image-nativemodule-oh-auxiliarypicturenative.md) **auxiliaryPicture | Double pointer to the OH_AuxiliaryPictureNative object obtained. |
+| [OH_AuxiliaryPictureNative](capi-image-nativemodule-oh-auxiliarypicturenative.md) \*\*auxiliaryPicture | Double pointer to the OH_AuxiliaryPictureNative object obtained. |
 
 **Returns**:
 
@@ -448,9 +448,9 @@ Obtains the metadata of a main picture.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) *picture | Pointer to an OH_PictureNative object. |
+| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) \*picture | Pointer to an OH_PictureNative object. |
 | [Image_MetadataType](capi-image-common-h.md#image_metadatatype) metadataType | Metadata type. |
-| [OH_PictureMetadata](capi-image-nativemodule-oh-picturemetadata.md) **metadata | Double pointer to the metadata. |
+| [OH_PictureMetadata](capi-image-nativemodule-oh-picturemetadata.md) \*\*metadata | Double pointer to the metadata. |
 
 **Returns**:
 
@@ -478,9 +478,9 @@ Sets the metadata for a main picture.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) *picture | Pointer to an OH_PictureNative object. |
+| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) \*picture | Pointer to an OH_PictureNative object. |
 | [Image_MetadataType](capi-image-common-h.md#image_metadatatype) metadataType | Metadata type. |
-| [OH_PictureMetadata](capi-image-nativemodule-oh-picturemetadata.md) *metadata | Pointer to the metadata. |
+| [OH_PictureMetadata](capi-image-nativemodule-oh-picturemetadata.md) \*metadata | Pointer to the metadata. |
 
 **Returns**:
 
@@ -508,8 +508,8 @@ Obtains the number of auxiliary pictures in a Picture object.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) *picture | Pointer to an OH_PictureNative object. |
-| uint32_t *count | Pointer to the number of auxiliary pictures. |
+| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) \*picture | Pointer to an OH_PictureNative object. |
+| uint32_t \*count | Pointer to the number of auxiliary pictures. |
 
 **Returns**:
 
@@ -537,9 +537,9 @@ Obtains the types of auxiliary pictures in a Picture object.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) *picture | Pointer to an OH_PictureNative object. |
-| [Image_AuxiliaryPictureType](capi-picture-native-h.md#image_auxiliarypicturetype) *auxiliaryPictureTypes | Pointer to the array that receives the auxiliary picture types. |
-| uint32_t *count | On input, the size of auxiliaryPictureTypes array. On output, the actual number of auxiliary pictures. |
+| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) \*picture | Pointer to an OH_PictureNative object. |
+| [Image_AuxiliaryPictureType](capi-picture-native-h.md#image_auxiliarypicturetype) \*auxiliaryPictureTypes | Pointer to the array that receives the auxiliary picture types. |
+| uint32_t \*count | On input, the size of auxiliaryPictureTypes array. On output, the actual number of auxiliary pictures. |
 
 **Returns**:
 
@@ -567,8 +567,8 @@ Obtains the number of metadata entries in a Picture object.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) *picture | Pointer to an OH_PictureNative object. |
-| uint32_t *count | Pointer to the number of metadata entries. |
+| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) \*picture | Pointer to an OH_PictureNative object. |
+| uint32_t \*count | Pointer to the number of metadata entries. |
 
 **Returns**:
 
@@ -596,9 +596,9 @@ Obtains the types of metadata in a Picture object.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) *picture | Pointer to an OH_PictureNative object. |
-| [Image_MetadataType](capi-image-common-h.md#image_metadatatype) *metadataTypes | Pointer to the array that receives the metadata types. |
-| uint32_t *count | On input, the size of metadataTypes array. On output, the actual number of metadata entries. |
+| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) \*picture | Pointer to an OH_PictureNative object. |
+| [Image_MetadataType](capi-image-common-h.md#image_metadatatype) \*metadataTypes | Pointer to the array that receives the metadata types. |
+| uint32_t \*count | On input, the size of metadataTypes array. On output, the actual number of metadata entries. |
 
 **Returns**:
 
@@ -626,7 +626,7 @@ Removes an auxiliary picture from a Picture object.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) *picture | Pointer to an OH_PictureNative object. |
+| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) \*picture | Pointer to an OH_PictureNative object. |
 | [Image_AuxiliaryPictureType](capi-picture-native-h.md#image_auxiliarypicturetype) type | Type of the auxiliary picture to remove. |
 
 **Returns**:
@@ -655,7 +655,7 @@ Removes metadata from a Picture object.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) *picture | Pointer to an OH_PictureNative object. |
+| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) \*picture | Pointer to an OH_PictureNative object. |
 | [Image_MetadataType](capi-image-common-h.md#image_metadatatype) type | Type of the metadata to remove. |
 
 **Returns**:
@@ -686,13 +686,13 @@ Creates a deep copy of a PictureNative object with specified auxiliary pictures 
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) *source | The source PictureNative object to be copied. Must not be NULL. |
-| [const OH_PictureNative_AuxiliaryPictureCopyItem](capi-image-nativemodule-oh-picturenative-auxiliarypicturecopyitem.md) *auxiliaryPictureCopyItems | An array describing the auxiliary pictures to copy, including source and destination auxiliary picture types. Can be NULL if auxiliaryPictureCopyCount is 0. |
+| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) \*source | The source PictureNative object to be copied. Must not be NULL. |
+| [const OH_PictureNative_AuxiliaryPictureCopyItem](capi-image-nativemodule-oh-picturenative-auxiliarypicturecopyitem.md) \*auxiliaryPictureCopyItems | An array describing the auxiliary pictures to copy, including source and destination auxiliary picture types. Can be NULL if auxiliaryPictureCopyCount is 0. |
 | uint32_t auxiliaryPictureCopyCount | The number of items in auxiliaryPictureCopyItems. |
-| [const OH_PictureNative_MetadataCopyItem](capi-image-nativemodule-oh-picturenative-metadatacopyitem.md) *metadataCopyItems | An array describing the metadata entries to copy, including source and destination metadata types. Can be NULL if metadataCopyCount is 0. |
+| [const OH_PictureNative_MetadataCopyItem](capi-image-nativemodule-oh-picturenative-metadatacopyitem.md) \*metadataCopyItems | An array describing the metadata entries to copy, including source and destination metadata types. Can be NULL if metadataCopyCount is 0. |
 | uint32_t metadataCopyCount | The number of items in metadataCopyItems. |
-| [Image_AuxiliaryPictureType](capi-picture-native-h.md#image_auxiliarypicturetype) *sourceAuxPictureAsMainPixelMap | Specifies an auxiliary picture type in the source picture to be used as the main pixel map in the copied picture. Can be NULL if the original main pixel map should be used. |
-| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) **picture | Output parameter used to receive the newly created PictureNative object. The caller is responsible for releasing it when it is no longer needed. |
+| [Image_AuxiliaryPictureType](capi-picture-native-h.md#image_auxiliarypicturetype) \*sourceAuxPictureAsMainPixelMap | Specifies an auxiliary picture type in the source picture to be used as the main pixel map in the copied picture. Can be NULL if the original main pixel map should be used. |
+| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) \*\*picture | Output parameter used to receive the newly created PictureNative object. The caller is responsible for releasing it when it is no longer needed. |
 
 **Returns**:
 
@@ -720,7 +720,7 @@ Releases the pointer to an OH_PictureNative object.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) *picture | Pointer to an OH_PictureNative object. |
+| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) \*picture | Pointer to an OH_PictureNative object. |
 
 **Returns**:
 
@@ -748,11 +748,11 @@ Creates the pointer to an OH_AuxiliaryPictureNative object. This API supports on
 
 | Parameter | Description |
 | -- | -- |
-| uint8_t *data | Pointer to the image data. |
+| uint8_t \*data | Pointer to the image data. |
 | size_t dataLength | Length of the image data. |
-| [Image_Size](capi-image-nativemodule-image-size.md) *size | Pointer to the size of the auxiliary picture. |
+| [Image_Size](capi-image-nativemodule-image-size.md) \*size | Pointer to the size of the auxiliary picture. |
 | [Image_AuxiliaryPictureType](capi-picture-native-h.md#image_auxiliarypicturetype) type | Type of the auxiliary picture. |
-| [OH_AuxiliaryPictureNative](capi-image-nativemodule-oh-auxiliarypicturenative.md) **auxiliaryPicture | Double pointer to the OH_AuxiliaryPictureNative object created. |
+| [OH_AuxiliaryPictureNative](capi-image-nativemodule-oh-auxiliarypicturenative.md) \*\*auxiliaryPicture | Double pointer to the OH_AuxiliaryPictureNative object created. |
 
 **Returns**:
 
@@ -780,8 +780,8 @@ Reads pixels in the buffer and writes the result to an auxiliary picture.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AuxiliaryPictureNative](capi-image-nativemodule-oh-auxiliarypicturenative.md) *auxiliaryPicture | Pointer to an OH_AuxiliaryPictureNative object. |
-| uint8_t *source | Pixels to be written. |
+| [OH_AuxiliaryPictureNative](capi-image-nativemodule-oh-auxiliarypicturenative.md) \*auxiliaryPicture | Pointer to an OH_AuxiliaryPictureNative object. |
+| uint8_t \*source | Pixels to be written. |
 | size_t bufferSize | Buffer size. |
 
 **Returns**:
@@ -810,9 +810,9 @@ Reads pixels of an auxiliary picture and writes the result to the buffer.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AuxiliaryPictureNative](capi-image-nativemodule-oh-auxiliarypicturenative.md) *auxiliaryPicture | Pointer to an OH_AuxiliaryPictureNative object. |
-| uint8_t *destination | Pointer to the buffer to which the pixels of the auxiliary data will be written. |
-| size_t *bufferSize | Pointer to the buffer size. |
+| [OH_AuxiliaryPictureNative](capi-image-nativemodule-oh-auxiliarypicturenative.md) \*auxiliaryPicture | Pointer to an OH_AuxiliaryPictureNative object. |
+| uint8_t \*destination | Pointer to the buffer to which the pixels of the auxiliary data will be written. |
+| size_t \*bufferSize | Pointer to the buffer size. |
 
 **Returns**:
 
@@ -840,8 +840,8 @@ Obtains the type of an auxiliary picture.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AuxiliaryPictureNative](capi-image-nativemodule-oh-auxiliarypicturenative.md) *auxiliaryPicture | Pointer to an OH_AuxiliaryPictureNative object. |
-| [Image_AuxiliaryPictureType](capi-picture-native-h.md#image_auxiliarypicturetype) *type | Pointer to the auxiliary picture type. |
+| [OH_AuxiliaryPictureNative](capi-image-nativemodule-oh-auxiliarypicturenative.md) \*auxiliaryPicture | Pointer to an OH_AuxiliaryPictureNative object. |
+| [Image_AuxiliaryPictureType](capi-picture-native-h.md#image_auxiliarypicturetype) \*type | Pointer to the auxiliary picture type. |
 
 **Returns**:
 
@@ -869,8 +869,8 @@ Obtains the information of an auxiliary picture.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AuxiliaryPictureNative](capi-image-nativemodule-oh-auxiliarypicturenative.md) *auxiliaryPicture | Pointer to an OH_AuxiliaryPictureNative object. |
-| [OH_AuxiliaryPictureInfo](capi-image-nativemodule-oh-auxiliarypictureinfo.md) **info | Double pointer to the auxiliary picture information. |
+| [OH_AuxiliaryPictureNative](capi-image-nativemodule-oh-auxiliarypicturenative.md) \*auxiliaryPicture | Pointer to an OH_AuxiliaryPictureNative object. |
+| [OH_AuxiliaryPictureInfo](capi-image-nativemodule-oh-auxiliarypictureinfo.md) \*\*info | Double pointer to the auxiliary picture information. |
 
 **Returns**:
 
@@ -898,8 +898,8 @@ Sets the information for an auxiliary picture.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AuxiliaryPictureNative](capi-image-nativemodule-oh-auxiliarypicturenative.md) *auxiliaryPicture | Pointer to an OH_AuxiliaryPictureNative object. |
-| [OH_AuxiliaryPictureInfo](capi-image-nativemodule-oh-auxiliarypictureinfo.md) *info | Pointer to the auxiliary picture information. |
+| [OH_AuxiliaryPictureNative](capi-image-nativemodule-oh-auxiliarypicturenative.md) \*auxiliaryPicture | Pointer to an OH_AuxiliaryPictureNative object. |
+| [OH_AuxiliaryPictureInfo](capi-image-nativemodule-oh-auxiliarypictureinfo.md) \*info | Pointer to the auxiliary picture information. |
 
 **Returns**:
 
@@ -927,9 +927,9 @@ Obtains the metadata of an auxiliary picture.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AuxiliaryPictureNative](capi-image-nativemodule-oh-auxiliarypicturenative.md) *auxiliaryPicture | Pointer to an OH_AuxiliaryPictureNative object. |
+| [OH_AuxiliaryPictureNative](capi-image-nativemodule-oh-auxiliarypicturenative.md) \*auxiliaryPicture | Pointer to an OH_AuxiliaryPictureNative object. |
 | [Image_MetadataType](capi-image-common-h.md#image_metadatatype) metadataType | Metadata type. |
-| [OH_PictureMetadata](capi-image-nativemodule-oh-picturemetadata.md) **metadata | Double pointer to the metadata. |
+| [OH_PictureMetadata](capi-image-nativemodule-oh-picturemetadata.md) \*\*metadata | Double pointer to the metadata. |
 
 **Returns**:
 
@@ -957,9 +957,9 @@ Sets the metadata for an auxiliary picture.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AuxiliaryPictureNative](capi-image-nativemodule-oh-auxiliarypicturenative.md) *auxiliaryPicture | Pointer to an OH_AuxiliaryPictureNative object. |
+| [OH_AuxiliaryPictureNative](capi-image-nativemodule-oh-auxiliarypicturenative.md) \*auxiliaryPicture | Pointer to an OH_AuxiliaryPictureNative object. |
 | [Image_MetadataType](capi-image-common-h.md#image_metadatatype) metadataType | Metadata type. |
-| [OH_PictureMetadata](capi-image-nativemodule-oh-picturemetadata.md) *metadata | Pointer to the metadata. |
+| [OH_PictureMetadata](capi-image-nativemodule-oh-picturemetadata.md) \*metadata | Pointer to the metadata. |
 
 **Returns**:
 
@@ -989,8 +989,8 @@ Obtains the OH_PixelmapNative object of an auxiliary picture.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AuxiliaryPictureNative](capi-image-nativemodule-oh-auxiliarypicturenative.md) *auxiliaryPicture | Pointer to an OH_AuxiliaryPictureNative object. |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) **pixelmap | Double pointer to the OH_PixelmapNative object obtained. |
+| [OH_AuxiliaryPictureNative](capi-image-nativemodule-oh-auxiliarypicturenative.md) \*auxiliaryPicture | Pointer to an OH_AuxiliaryPictureNative object. |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*\*pixelmap | Double pointer to the OH_PixelmapNative object obtained. |
 
 **Returns**:
 
@@ -1018,7 +1018,7 @@ Releases the pointer to an OH_AuxiliaryPictureNative object.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AuxiliaryPictureNative](capi-image-nativemodule-oh-auxiliarypicturenative.md) *picture | Pointer to an OH_AuxiliaryPictureNative object. |
+| [OH_AuxiliaryPictureNative](capi-image-nativemodule-oh-auxiliarypicturenative.md) \*picture | Pointer to an OH_AuxiliaryPictureNative object. |
 
 **Returns**:
 
@@ -1046,7 +1046,7 @@ Creates an OH_AuxiliaryPictureInfo object.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AuxiliaryPictureInfo](capi-image-nativemodule-oh-auxiliarypictureinfo.md) **info | Double pointer to the OH_AuxiliaryPictureInfo object created. |
+| [OH_AuxiliaryPictureInfo](capi-image-nativemodule-oh-auxiliarypictureinfo.md) \*\*info | Double pointer to the OH_AuxiliaryPictureInfo object created. |
 
 **Returns**:
 
@@ -1074,8 +1074,8 @@ Obtains the auxiliary picture type in **OH_AuxiliaryPictureInfo**.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AuxiliaryPictureInfo](capi-image-nativemodule-oh-auxiliarypictureinfo.md) *info | Pointer to the OH_AuxiliaryPictureInfo object. |
-| [Image_AuxiliaryPictureType](capi-picture-native-h.md#image_auxiliarypicturetype) *type | Pointer to the type of the auxiliary picture. |
+| [OH_AuxiliaryPictureInfo](capi-image-nativemodule-oh-auxiliarypictureinfo.md) \*info | Pointer to the OH_AuxiliaryPictureInfo object. |
+| [Image_AuxiliaryPictureType](capi-picture-native-h.md#image_auxiliarypicturetype) \*type | Pointer to the type of the auxiliary picture. |
 
 **Returns**:
 
@@ -1103,7 +1103,7 @@ Sets the auxiliary picture type in **OH_AuxiliaryPictureInfo**.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AuxiliaryPictureInfo](capi-image-nativemodule-oh-auxiliarypictureinfo.md) *info | Pointer to the OH_AuxiliaryPictureInfo object. |
+| [OH_AuxiliaryPictureInfo](capi-image-nativemodule-oh-auxiliarypictureinfo.md) \*info | Pointer to the OH_AuxiliaryPictureInfo object. |
 | [Image_AuxiliaryPictureType](capi-picture-native-h.md#image_auxiliarypicturetype) type | Type of the auxiliary picture. |
 
 **Returns**:
@@ -1132,8 +1132,8 @@ Obtains the image size in **OH_AuxiliaryPictureInfo**.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AuxiliaryPictureInfo](capi-image-nativemodule-oh-auxiliarypictureinfo.md) *info | Pointer to the OH_AuxiliaryPictureInfo object. |
-| [Image_Size](capi-image-nativemodule-image-size.md) *size | Pointer to the size. |
+| [OH_AuxiliaryPictureInfo](capi-image-nativemodule-oh-auxiliarypictureinfo.md) \*info | Pointer to the OH_AuxiliaryPictureInfo object. |
+| [Image_Size](capi-image-nativemodule-image-size.md) \*size | Pointer to the size. |
 
 **Returns**:
 
@@ -1161,8 +1161,8 @@ Sets the image size in **OH_AuxiliaryPictureInfo**.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AuxiliaryPictureInfo](capi-image-nativemodule-oh-auxiliarypictureinfo.md) *info | Pointer to the OH_AuxiliaryPictureInfo object. |
-| [Image_Size](capi-image-nativemodule-image-size.md) *size | Pointer to the size. |
+| [OH_AuxiliaryPictureInfo](capi-image-nativemodule-oh-auxiliarypictureinfo.md) \*info | Pointer to the OH_AuxiliaryPictureInfo object. |
+| [Image_Size](capi-image-nativemodule-image-size.md) \*size | Pointer to the size. |
 
 **Returns**:
 
@@ -1190,8 +1190,8 @@ Obtains the row stride in **OH_AuxiliaryPictureInfo**.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AuxiliaryPictureInfo](capi-image-nativemodule-oh-auxiliarypictureinfo.md) *info | Pointer to the OH_AuxiliaryPictureInfo object. |
-| uint32_t *rowStride | Pointer to the row stride, which is the number of bytes from one row of pixels in memory to the next row of pixels in memory. |
+| [OH_AuxiliaryPictureInfo](capi-image-nativemodule-oh-auxiliarypictureinfo.md) \*info | Pointer to the OH_AuxiliaryPictureInfo object. |
+| uint32_t \*rowStride | Pointer to the row stride, which is the number of bytes from one row of pixels in memory to the next row of pixels in memory. |
 
 **Returns**:
 
@@ -1219,7 +1219,7 @@ Sets the row stride in **OH_AuxiliaryPictureInfo**.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AuxiliaryPictureInfo](capi-image-nativemodule-oh-auxiliarypictureinfo.md) *info | Pointer to the OH_AuxiliaryPictureInfo object. |
+| [OH_AuxiliaryPictureInfo](capi-image-nativemodule-oh-auxiliarypictureinfo.md) \*info | Pointer to the OH_AuxiliaryPictureInfo object. |
 | uint32_t rowStride | Row stride, which is the number of bytes from one row of pixels in memory to the next row of pixels in memory. |
 
 **Returns**:
@@ -1248,8 +1248,8 @@ Obtains the pixel format in **OH_AuxiliaryPictureInfo**.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AuxiliaryPictureInfo](capi-image-nativemodule-oh-auxiliarypictureinfo.md) *info | Pointer to the OH_AuxiliaryPictureInfo object. |
-| [PIXEL_FORMAT](capi-pixelmap-native-h.md#pixel_format) *pixelFormat | Pointer to the pixel format obtained. |
+| [OH_AuxiliaryPictureInfo](capi-image-nativemodule-oh-auxiliarypictureinfo.md) \*info | Pointer to the OH_AuxiliaryPictureInfo object. |
+| [PIXEL_FORMAT](capi-pixelmap-native-h.md#pixel_format) \*pixelFormat | Pointer to the pixel format obtained. |
 
 **Returns**:
 
@@ -1277,7 +1277,7 @@ Sets the pixel format in **OH_AuxiliaryPictureInfo**.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AuxiliaryPictureInfo](capi-image-nativemodule-oh-auxiliarypictureinfo.md) *info | Pointer to the OH_AuxiliaryPictureInfo object. |
+| [OH_AuxiliaryPictureInfo](capi-image-nativemodule-oh-auxiliarypictureinfo.md) \*info | Pointer to the OH_AuxiliaryPictureInfo object. |
 | [PIXEL_FORMAT](capi-pixelmap-native-h.md#pixel_format) pixelFormat | Pixel format. |
 
 **Returns**:
@@ -1306,7 +1306,7 @@ Releases the pointer to an OH_AuxiliaryPictureInfo object.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AuxiliaryPictureInfo](capi-image-nativemodule-oh-auxiliarypictureinfo.md) *info | Pointer to the OH_AuxiliaryPictureInfo object. |
+| [OH_AuxiliaryPictureInfo](capi-image-nativemodule-oh-auxiliarypictureinfo.md) \*info | Pointer to the OH_AuxiliaryPictureInfo object. |
 
 **Returns**:
 

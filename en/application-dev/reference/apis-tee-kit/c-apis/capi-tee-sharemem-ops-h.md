@@ -2,7 +2,7 @@
 
 ## Overview
 
-Provides  APIs for developers to apply for shared memory.
+Provides APIs for developers to apply for shared memory.
 
 **Library**: NA
 
@@ -18,9 +18,9 @@ Provides  APIs for developers to apply for shared memory.
 
 | Name | Description |
 | -- | -- |
-| [void *tee_alloc_sharemem_aux(const struct tee_uuid *uuid, uint32_t size)](#tee_alloc_sharemem_aux) | Alloc shared memory in TEE. |
-| [void *tee_alloc_coherent_sharemem_aux(const struct tee_uuid *uuid, uint32_t size)](#tee_alloc_coherent_sharemem_aux) | Alloc continuous shared memory in TEE. |
-| [uint32_t tee_free_sharemem(void *addr, uint32_t size)](#tee_free_sharemem) | Free the shared memory in TEE. |
+| [void \*tee_alloc_sharemem_aux(const struct tee_uuid \*uuid, uint32_t size)](#tee_alloc_sharemem_aux) | Alloc shared memory in TEE. |
+| [void \*tee_alloc_coherent_sharemem_aux(const struct tee_uuid \*uuid, uint32_t size)](#tee_alloc_coherent_sharemem_aux) | Alloc continuous shared memory in TEE. |
+| [uint32_t tee_free_sharemem(void \*addr, uint32_t size)](#tee_free_sharemem) | Free the shared memory in TEE. |
 | [int32_t copy_from_sharemem(uint32_t src_task, uint64_t src, uint32_t src_size, uintptr_t dst, uint32_t dst_size)](#copy_from_sharemem) | Copy shared memory from source task. |
 | [int32_t copy_to_sharemem(uintptr_t src, uint32_t src_size, uint32_t dst_task, uint64_t dst, uint32_t dst_size)](#copy_to_sharemem) | Copy shared memory to destination task. |
 
@@ -46,14 +46,14 @@ Alloc shared memory in TEE.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct tee_uuid](capi-teetrusted-tee-uuid.md) *uuid | Indicates the UUID of TA. |
+| [const struct tee_uuid](capi-teetrusted-tee-uuid.md) \*uuid | Indicates the UUID of TA. |
 | uint32_t size | Indicates the size of the requested shared memory. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| void * | Returns a pointer to the newly allocated space if the operation is successful. Returns a <b>NULL</b> pointer if the allocation fails. |
+| void \* | Returns a pointer to the newly allocated space if the operation is successful. Returns a <b>NULL</b> pointer if the allocation fails. |
 
 ### tee_alloc_coherent_sharemem_aux()
 
@@ -75,14 +75,14 @@ Alloc continuous shared memory in TEE.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct tee_uuid](capi-teetrusted-tee-uuid.md) *uuid | Indicates the UUID of TA. |
+| [const struct tee_uuid](capi-teetrusted-tee-uuid.md) \*uuid | Indicates the UUID of TA. |
 | uint32_t size | Indicates the size of the requested shared memory. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| void * | Returns a pointer to the newly allocated space if the operation is successful. Returns a <b>NULL</b> pointer if the allocation fails. |
+| void \* | Returns a pointer to the newly allocated space if the operation is successful. Returns a <b>NULL</b> pointer if the allocation fails. |
 
 ### tee_free_sharemem()
 
@@ -104,7 +104,7 @@ Free the shared memory in TEE.
 
 | Parameter | Description |
 | -- | -- |
-| void *addr | Indicates the shared memory address that will be freed. |
+| void \*addr | Indicates the shared memory address that will be freed. |
 | uint32_t size | Indicates the size of the shared memory. |
 
 **Returns**:

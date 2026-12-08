@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| void* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
+| void\* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
 | VkBool32 shaderBufferFloat32Atomics | <!--Device-VkBool32 shaderBufferFloat32Atomics--><!--Device-VkBool32 shaderBufferFloat32Atomics-End--> |
 | VkBool32 shaderBufferFloat32AtomicAdd | <!--Device-VkBool32 shaderBufferFloat32AtomicAdd--><!--Device-VkBool32 shaderBufferFloat32AtomicAdd-End--> |
 | VkBool32 shaderBufferFloat64Atomics | <!--Device-VkBool32 shaderBufferFloat64Atomics--><!--Device-VkBool32 shaderBufferFloat64Atomics-End--> |

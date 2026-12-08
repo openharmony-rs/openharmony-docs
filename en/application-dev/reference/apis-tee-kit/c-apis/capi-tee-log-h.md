@@ -57,16 +57,16 @@ Provides TEE log APIs.<br> Reference of TEE log APIs and internal definitions.
 
 | Name | Description |
 | -- | -- |
-| [void uart_cprintf(const char *fmt, ...)](#uart_cprintf) | Provides to print UART logs. |
-| [void uart_printf_func(const char *fmt, ...)](#uart_printf_func) | Provides to print UART logs. |
-| [void tee_print(LOG_LEVEL log_level, const char *fmt, ...)](#tee_print) | Provides to print TEE logs. |
-| [void tee_print_driver(LOG_LEVEL log_level, const char *log_tag, const char *fmt, ...)](#tee_print_driver) | Provides to print TEE driver logs. |
+| [void uart_cprintf(const char \*fmt, ...)](#uart_cprintf) | Provides to print UART logs. |
+| [void uart_printf_func(const char \*fmt, ...)](#uart_printf_func) | Provides to print UART logs. |
+| [void tee_print(LOG_LEVEL log_level, const char \*fmt, ...)](#tee_print) | Provides to print TEE logs. |
+| [void tee_print_driver(LOG_LEVEL log_level, const char \*log_tag, const char \*fmt, ...)](#tee_print_driver) | Provides to print TEE driver logs. |
 
 ### Variables
 
 | Name | Description |
 | -- | -- |
-| const char *g_debug_prefix | Defines the debug prefix string.<br>**Since**: 20<br>**System capability**: SystemCapability.Tee.TeeClient<br><!--Device-const char *g_debug_prefix--><!--Device-const char *g_debug_prefix-End--> |
+| const char \*g_debug_prefix | Defines the debug prefix string.<br>**Since**: 20<br>**System capability**: SystemCapability.Tee.TeeClient<br><!--Device-const char *g_debug_prefix--><!--Device-const char *g_debug_prefix-End--> |
 
 ## Enum type description
 
@@ -118,7 +118,7 @@ Provides to print UART logs.
 
 | Parameter | Description |
 | -- | -- |
-| const char *fmt | [IN] The log information. |
+| const char \*fmt | [IN] The log information. |
 
 ### uart_printf_func()
 
@@ -140,7 +140,7 @@ Provides to print UART logs.
 
 | Parameter | Description |
 | -- | -- |
-| const char *fmt | [IN] The log information. |
+| const char \*fmt | [IN] The log information. |
 
 ### tee_print()
 
@@ -163,7 +163,7 @@ Provides to print TEE logs.
 | Parameter | Description |
 | -- | -- |
 | [LOG_LEVEL](capi-tee-log-h.md#log_level) log_level | [IN] The level of the log. |
-| const char *fmt | [IN] The log information. |
+| const char \*fmt | [IN] The log information. |
 
 ### tee_print_driver()
 
@@ -186,7 +186,7 @@ Provides to print TEE driver logs.
 | Parameter | Description |
 | -- | -- |
 | [LOG_LEVEL](capi-tee-log-h.md#log_level) log_level | [IN] The level of the log. |
-| const char *log_tag | [IN] The tag of the log. |
-| const char *fmt | [IN] The log information. |
+| const char \*log_tag | [IN] The tag of the log. |
+| const char \*fmt | [IN] The log information. |
 
 

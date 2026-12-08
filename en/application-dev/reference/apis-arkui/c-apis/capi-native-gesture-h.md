@@ -28,8 +28,8 @@ Declares the APIs of **NativeGesture**, supporting capabilities such as gesture 
 | [ArkUI_ParallelInnerGestureEvent](capi-arkui-nativemodule-arkui-parallelinnergestureevent.md) | ArkUI_ParallelInnerGestureEvent | Defines a parallel inner gesture event. This struct is passed as a parameter of the [setInnerGestureParallelTo](capi-arkui-nativemodule-arkui-nativegestureapi-1.md#setinnergestureparallelto) callback function. It contains the current built-in gesture recognizer, the conflicting gesture recognizer in the response chain, and user-defined data, so that the callback can select the object to be recognized in parallel with the current built-in gesture. |
 | [ArkUI_ParallelGestureEvent](capi-arkui-nativemodule-arkui-parallelgestureevent.md) | ArkUI_ParallelGestureEvent | Defines a parallel gesture event. This struct is passed as a parameter of the [setGestureParallelTo](capi-arkui-nativemodule-arkui-nativegestureapi-3.md#setgestureparallelto) callback function. It contains the current gesture recognizer, the conflicting gesture recognizer in the response chain, and user-defined data, for the callback to select the object that needs to be recognized in parallel with the current gesture. |
 | [ArkUI_TouchRecognizer](capi-arkui-nativemodule-arkui-touchrecognizer.md) | ArkUI_TouchRecognizer | Defines a touch recognizer. A touch recognizer is used to represent the touch event processing object returned in gesture interruption or gesture collection interception information. You can obtain its node handle or cancel the touch event through related APIs. For details about the APIs, see native_gesture.h. |
-| [ArkUI_GestureRecognizer*](capi-arkui-nativemodule-arkui-gesturerecognizer8h.md) | ArkUI_GestureRecognizerHandle | Defines the gesture recognizer handle, which is an alias wrapper of the **ArkUI_GestureRecognizer** pointer type and is used to represent a gesture recognizer object in the ArkUI native gesture APIs. This handle can be used as an object reference in scenarios such as gesture recognizer creation, property configuration, and event callback listening, facilitating unified passing, management, and operation of gesture recognizers at the native layer. For details about how to obtain and use it, see native_gesture.h. |
-| [ArkUI_TouchRecognizer*](capi-arkui-nativemodule-arkui-touchrecognizer8h.md) | ArkUI_TouchRecognizerHandle | Defines a touch recognizer handle, which is used to represent a touch recognizer object and pass the object in APIs such as gesture interruption and gesture collection interception. For details about the APIs, see native_gesture.h. |
+| [ArkUI_GestureRecognizer\*](capi-arkui-nativemodule-arkui-gesturerecognizer8h.md) | ArkUI_GestureRecognizerHandle | Defines the gesture recognizer handle, which is an alias wrapper of the **ArkUI_GestureRecognizer** pointer type and is used to represent a gesture recognizer object in the ArkUI native gesture APIs. This handle can be used as an object reference in scenarios such as gesture recognizer creation, property configuration, and event callback listening, facilitating unified passing, management, and operation of gesture recognizers at the native layer. For details about how to obtain and use it, see native_gesture.h. |
+| [ArkUI_TouchRecognizer\*](capi-arkui-nativemodule-arkui-touchrecognizer8h.md) | ArkUI_TouchRecognizerHandle | Defines a touch recognizer handle, which is used to represent a touch recognizer object and pass the object in APIs such as gesture interruption and gesture collection interception. For details about the APIs, see native_gesture.h. |
 
 ### Enums
 
@@ -49,68 +49,68 @@ Declares the APIs of **NativeGesture**, supporting capabilities such as gesture 
 
 | Name | typedef keyword | Description |
 | -- | -- | -- |
-| [typedef void (\*ArkUI_GestureRecognizerDisposeNotifyCallback)(ArkUI_GestureRecognizer* recognizer, void* userData)](#arkui_gesturerecognizerdisposenotifycallback) | ArkUI_GestureRecognizerDisposeNotifyCallback | Defines a callback function for notifying gesture recognizer destruction. |
-| [bool OH_ArkUI_GestureInterruptInfo_GetSystemFlag(const ArkUI_GestureInterruptInfo* event)](#oh_arkui_gestureinterruptinfo_getsystemflag) | - | Checks whether a gesture is a system built-in gesture. |
-| [ArkUI_GestureRecognizer* OH_ArkUI_GestureInterruptInfo_GetRecognizer(const ArkUI_GestureInterruptInfo* event)](#oh_arkui_gestureinterruptinfo_getrecognizer) | - | Obtains the pointer to the interrupted gesture recognizer. |
-| [ArkUI_GestureEvent* OH_ArkUI_GestureInterruptInfo_GetGestureEvent(const ArkUI_GestureInterruptInfo* event)](#oh_arkui_gestureinterruptinfo_getgestureevent) | - | Obtains the pointer to the interrupted gesture event. |
-| [int32_t OH_ArkUI_GestureInterruptInfo_GetSystemRecognizerType(const ArkUI_GestureInterruptInfo* event)](#oh_arkui_gestureinterruptinfo_getsystemrecognizertype) | - | Obtains the type of the system built-in gesture to trigger. |
-| [int32_t OH_ArkUI_GestureInterruptInfo_GetTouchRecognizers(const ArkUI_GestureInterruptInfo* info, ArkUI_TouchRecognizerHandleArray* recognizers, int32_t* size)](#oh_arkui_gestureinterruptinfo_gettouchrecognizers) | - | Obtains touch recognizers from gesture interruption information. |
+| [typedef void (\*ArkUI_GestureRecognizerDisposeNotifyCallback)(ArkUI_GestureRecognizer\* recognizer, void\* userData)](#arkui_gesturerecognizerdisposenotifycallback) | ArkUI_GestureRecognizerDisposeNotifyCallback | Defines a callback function for notifying gesture recognizer destruction. |
+| [bool OH_ArkUI_GestureInterruptInfo_GetSystemFlag(const ArkUI_GestureInterruptInfo\* event)](#oh_arkui_gestureinterruptinfo_getsystemflag) | - | Checks whether a gesture is a system built-in gesture. |
+| [ArkUI_GestureRecognizer\* OH_ArkUI_GestureInterruptInfo_GetRecognizer(const ArkUI_GestureInterruptInfo\* event)](#oh_arkui_gestureinterruptinfo_getrecognizer) | - | Obtains the pointer to the interrupted gesture recognizer. |
+| [ArkUI_GestureEvent\* OH_ArkUI_GestureInterruptInfo_GetGestureEvent(const ArkUI_GestureInterruptInfo\* event)](#oh_arkui_gestureinterruptinfo_getgestureevent) | - | Obtains the pointer to the interrupted gesture event. |
+| [int32_t OH_ArkUI_GestureInterruptInfo_GetSystemRecognizerType(const ArkUI_GestureInterruptInfo\* event)](#oh_arkui_gestureinterruptinfo_getsystemrecognizertype) | - | Obtains the type of the system built-in gesture to trigger. |
+| [int32_t OH_ArkUI_GestureInterruptInfo_GetTouchRecognizers(const ArkUI_GestureInterruptInfo\* info, ArkUI_TouchRecognizerHandleArray\* recognizers, int32_t\* size)](#oh_arkui_gestureinterruptinfo_gettouchrecognizers) | - | Obtains touch recognizers from gesture interruption information. |
 | [ArkUI_NodeHandle OH_ArkUI_TouchRecognizer_GetNodeHandle(const ArkUI_TouchRecognizerHandle recognizer)](#oh_arkui_touchrecognizer_getnodehandle) | - | Obtains the component handle corresponding to a touch recognizer. |
-| [int32_t OH_ArkUI_TouchRecognizer_CancelTouch(ArkUI_TouchRecognizerHandle recognizer, ArkUI_GestureInterruptInfo* info)](#oh_arkui_touchrecognizer_canceltouch) | - | Sends a cancel touch event to a touch recognizer in a gesture interruption callback. This API is suitable for scenarios such as nested scrolling, where the parent component needs to take over scroll control. This API can be used to cancel the touch event of the child component touch recognizer to avoid gesture conflicts. |
-| [ArkUI_GestureEventActionType OH_ArkUI_GestureEvent_GetActionType(const ArkUI_GestureEvent* event)](#oh_arkui_gestureevent_getactiontype) | - | Obtains the gesture event type. |
-| [const ArkUI_UIInputEvent* OH_ArkUI_GestureEvent_GetRawInputEvent(const ArkUI_GestureEvent* event)](#oh_arkui_gestureevent_getrawinputevent) | - | Obtains the original input event of the gesture. |
-| [int32_t OH_ArkUI_LongPress_GetRepeatCount(const ArkUI_GestureEvent* event)](#oh_arkui_longpress_getrepeatcount) | - | Checks whether the event is a repeated trigger event. |
-| [float OH_ArkUI_PanGesture_GetVelocity(const ArkUI_GestureEvent* event)](#oh_arkui_pangesture_getvelocity) | - | Obtains the velocity of a pan gesture along the main axis. |
-| [float OH_ArkUI_PanGesture_GetVelocityX(const ArkUI_GestureEvent* event)](#oh_arkui_pangesture_getvelocityx) | - | Obtains the velocity of a pan gesture along the x-axis. |
-| [float OH_ArkUI_PanGesture_GetVelocityY(const ArkUI_GestureEvent* event)](#oh_arkui_pangesture_getvelocityy) | - | Obtains the velocity of a pan gesture along the y-axis. |
-| [float OH_ArkUI_PanGesture_GetOffsetX(const ArkUI_GestureEvent* event)](#oh_arkui_pangesture_getoffsetx) | - | Obtains the relative offset of a pan gesture along the x-axis. |
-| [float OH_ArkUI_PanGesture_GetOffsetY(const ArkUI_GestureEvent* event)](#oh_arkui_pangesture_getoffsety) | - | Obtains the relative offset of a pan gesture along the y-axis. |
-| [float OH_ArkUI_SwipeGesture_GetAngle(const ArkUI_GestureEvent* event)](#oh_arkui_swipegesture_getangle) | - | Obtains the angle information of the swipe gesture, that is, the angle between the instantaneous direction of the finger swipe and the positive horizontal direction. Based on the positive horizontal direction, if the swipe direction is on the clockwise side of the positive horizontal direction, the angle ranges from 0 to 180 degrees; if the swipe direction is on the counterclockwise side of the positive horizontal direction, the angle ranges from 0 to –180 degrees. |
-| [float OH_ArkUI_SwipeGesture_GetVelocity(const ArkUI_GestureEvent* event)](#oh_arkui_swipegesture_getvelocity) | - | Obtains the average velocity of all fingers used in the swipe gesture. |
-| [float OH_ArkUI_RotationGesture_GetAngle(const ArkUI_GestureEvent* event)](#oh_arkui_rotationgesture_getangle) | - | Obtains the angle information of a rotation gesture. |
-| [float OH_ArkUI_PinchGesture_GetScale(const ArkUI_GestureEvent* event)](#oh_arkui_pinchgesture_getscale) | - | Obtains the scale ratio of a pinch gesture. |
-| [float OH_ArkUI_PinchGesture_GetCenterX(const ArkUI_GestureEvent* event)](#oh_arkui_pinchgesture_getcenterx) | - | Obtains the x-coordinate of the center of the pinch gesture, relative to the upper left corner of the current component. |
-| [float OH_ArkUI_PinchGesture_GetCenterY(const ArkUI_GestureEvent* event)](#oh_arkui_pinchgesture_getcentery) | - | Obtains the y-coordinate of the center of the pinch gesture, relative to the upper left corner of the current component. |
-| [ArkUI_NodeHandle OH_ArkUI_GestureEvent_GetNode(const ArkUI_GestureEvent* event)](#oh_arkui_gestureevent_getnode) | - | Obtains the ArkUI component to which the gesture is bound. |
-| [int32_t OH_ArkUI_GetResponseRecognizersFromInterruptInfo(const ArkUI_GestureInterruptInfo* event, ArkUI_GestureRecognizerHandleArray* responseChain, int32_t* count)](#oh_arkui_getresponserecognizersfrominterruptinfo) | - | Obtains information about a gesture response chain. |
-| [int32_t OH_ArkUI_SetGestureRecognizerEnabled(ArkUI_GestureRecognizer* recognizer, bool enabled)](#oh_arkui_setgesturerecognizerenabled) | - | Sets the enabled state of a gesture recognizer. |
-| [int32_t OH_ArkUI_SetGestureRecognizerLimitFingerCount(ArkUI_GestureRecognizer* recognizer, bool limitFingerCount)](#oh_arkui_setgesturerecognizerlimitfingercount) | - | Sets whether to enable strict finger count checking. If this feature is enabled and the actual number of touch fingers does not match the set number, the gesture recognition fails. |
-| [bool OH_ArkUI_GetGestureRecognizerEnabled(ArkUI_GestureRecognizer* recognizer)](#oh_arkui_getgesturerecognizerenabled) | - | Obtains the enabled state of a gesture recognizer. |
-| [int32_t OH_ArkUI_GetGestureRecognizerState(ArkUI_GestureRecognizer* recognizer, ArkUI_GestureRecognizerState* state)](#oh_arkui_getgesturerecognizerstate) | - | Obtains the state of a gesture recognizer. |
-| [int32_t OH_ArkUI_GetGestureEventTargetInfo(ArkUI_GestureRecognizer* recognizer, ArkUI_GestureEventTargetInfo** info)](#oh_arkui_getgestureeventtargetinfo) | - | Obtains the information about a gesture event target. |
-| [int32_t OH_ArkUI_GestureEventTargetInfo_IsScrollBegin(ArkUI_GestureEventTargetInfo* info, bool* ret)](#oh_arkui_gestureeventtargetinfo_isscrollbegin) | - | Obtains whether this scrollable container component is scrolled to the top. |
-| [int32_t OH_ArkUI_GestureEventTargetInfo_IsScrollEnd(ArkUI_GestureEventTargetInfo* info, bool* ret)](#oh_arkui_gestureeventtargetinfo_isscrollend) | - | Obtains whether this scrollable container component is scrolled to the bottom. |
-| [int32_t OH_ArkUI_GetPanGestureDirectionMask(ArkUI_GestureRecognizer* recognizer, ArkUI_GestureDirectionMask* directionMask)](#oh_arkui_getpangesturedirectionmask) | - | Obtains the direction of a pan gesture. It is recommended to use **OH_ArkUI_GetGestureParam_DirectMask**<br>(API version 18) first, which is a unified parameter query API. **OH_ArkUI_GetPanGestureDirectionMask** is an earlier API (API version 12) with the same functionality as **OH_ArkUI_GetGestureParam_DirectMask**. |
-| [bool OH_ArkUI_IsBuiltInGesture(ArkUI_GestureRecognizer* recognizer)](#oh_arkui_isbuiltingesture) | - | Obtains whether a gesture is a built-in gesture. |
-| [int32_t OH_ArkUI_GetGestureTag(ArkUI_GestureRecognizer* recognizer, char* buffer, int32_t bufferSize, int32_t* result)](#oh_arkui_getgesturetag) | - | Obtains the tag of a gesture recognizer. |
-| [int32_t OH_ArkUI_GetGestureBindNodeId(ArkUI_GestureRecognizer* recognizer, char* nodeId, int32_t size, int32_t* result)](#oh_arkui_getgesturebindnodeid) | - | Obtains the ID of the component bound to a gesture recognizer (in string format, that is, the value of the **nodeId** attribute you set on the ArkUI component). To obtain the system-assigned integer unique identifier, use **OH_ArkUI_GetGestureBindNodeUniqueId**. |
-| [bool OH_ArkUI_IsGestureRecognizerValid(ArkUI_GestureRecognizer* recognizer)](#oh_arkui_isgesturerecognizervalid) | - | Obtains whether a gesture recognizer is valid. |
-| [void* OH_ArkUI_ParallelInnerGestureEvent_GetUserData(ArkUI_ParallelInnerGestureEvent* event)](#oh_arkui_parallelinnergestureevent_getuserdata) | - | Obtains custom data in the parallel built-in gesture event. |
-| [ArkUI_GestureRecognizer* OH_ArkUI_ParallelInnerGestureEvent_GetCurrentRecognizer(ArkUI_ParallelInnerGestureEvent* event)](#oh_arkui_parallelinnergestureevent_getcurrentrecognizer) | - | Obtains the current gesture recognizer in a parallel built-in gesture event. |
-| [int32_t OH_ArkUI_ParallelInnerGestureEvent_GetConflictRecognizers(ArkUI_ParallelInnerGestureEvent* event, ArkUI_GestureRecognizerHandleArray* array, int32_t* size)](#oh_arkui_parallelinnergestureevent_getconflictrecognizers) | - | Obtains the conflicting gesture recognizers in a parallel built-in gesture event. |
-| [int32_t OH_ArkUI_SetArkUIGestureRecognizerDisposeNotify(ArkUI_GestureRecognizer* recognizer, ArkUI_GestureRecognizerDisposeNotifyCallback callback, void* userData)](#oh_arkui_setarkuigesturerecognizerdisposenotify) | - | Sets a callback function for notifying gesture recognizer destruction. |
-| [int32_t OH_ArkUI_GetGestureParam_DirectMask(ArkUI_GestureRecognizer* recognizer, ArkUI_GestureDirectionMask* directMask)](#oh_arkui_getgestureparam_directmask) | - | Obtains the swipe direction of a gesture recognizer. |
-| [int32_t OH_ArkUI_GetGestureParam_FingerCount(ArkUI_GestureRecognizer* recognizer, int* finger)](#oh_arkui_getgestureparam_fingercount) | - | Obtains the number of fingers used by a gesture recognizer. |
-| [int32_t OH_ArkUI_GetGestureParam_limitFingerCount(ArkUI_GestureRecognizer* recognizer, bool* isLimited)](#oh_arkui_getgestureparam_limitfingercount) | - | Checks whether a gesture recognizer has a finger count limit. |
-| [int32_t OH_ArkUI_GetGestureParam_repeat(ArkUI_GestureRecognizer* recognizer, bool* isRepeat)](#oh_arkui_getgestureparam_repeat) | - | Checks whether a gesture recognizer continuously triggers event callbacks. |
-| [int32_t OH_ArkUI_GetGestureParam_distance(ArkUI_GestureRecognizer* recognizer, double* distance)](#oh_arkui_getgestureparam_distance) | - | Obtains the allowed movement distance range for a gesture recognizer. |
-| [int32_t OH_ArkUI_GetGestureParam_speed(ArkUI_GestureRecognizer* recognizer, double* speed)](#oh_arkui_getgestureparam_speed) | - | Obtains the minimum swipe speed recognized by a gesture recognizer. |
-| [int32_t OH_ArkUI_GetGestureParam_duration(ArkUI_GestureRecognizer* recognizer, int* duration)](#oh_arkui_getgestureparam_duration) | - | Obtains the minimum duration required to trigger a long press by a gesture recognizer. |
-| [int32_t OH_ArkUI_GetGestureParam_angle(ArkUI_GestureRecognizer* recognizer, double* angle)](#oh_arkui_getgestureparam_angle) | - | Obtains the minimum angle change required for a rotation gesture to be recognized by a gesture recognizer. |
-| [int32_t OH_ArkUI_GetGestureParam_distanceThreshold(ArkUI_GestureRecognizer* recognizer, double* distanceThreshold)](#oh_arkui_getgestureparam_distancethreshold) | - | Obtains the movement threshold distance for gesture recognition. |
-| [ArkUI_ErrorCode OH_ArkUI_LongPressGesture_GetAllowableMovement(ArkUI_GestureRecognizer* recognizer, double* allowableMovement)](#oh_arkui_longpressgesture_getallowablemovement) | - | Obtains the maximum movement distance allowed for gesture recognition by the long press gesture recognizer. |
-| [ArkUI_ErrorCode OH_ArkUI_PanGesture_SetDistanceMap(ArkUI_GestureRecognizer* recognizer, int size, int* toolTypeArray, double* distanceArray)](#oh_arkui_pangesture_setdistancemap) | - | Sets the minimum sliding distance threshold mapping for gesture recognition, which is used for scenarios where the pan gesture recognition threshold needs to be configured based on different input tool types. |
-| [ArkUI_ErrorCode OH_ArkUI_PanGesture_GetDistanceByToolType(ArkUI_GestureRecognizer* recognizer, int toolType, double* distance)](#oh_arkui_pangesture_getdistancebytooltype) | - | Obtains the gesture movement threshold of the gesture recognizer. This API only supports querying thresholds for device types that have been modified through **OH_ArkUI_PanGesture_SetDistanceMap**. The default sliding threshold can be obtained by querying the [UI_INPUT_EVENT_TOOL_TYPE_UNKNOWN](capi-ui-input-event-h.md#anonymous1) type. Other types that have not been set will not return the corresponding sliding thresholds. |
-| [ArkUI_ErrorCode OH_ArkUI_SetTouchTestDoneCallback(ArkUI_NodeHandle node, void* userData, void (\*touchTestDone)(ArkUI_GestureEvent* event, ArkUI_GestureRecognizerHandleArray recognizers, int32_t count, void* userData))](#oh_arkui_settouchtestdonecallback) | - | Registers a callback that is executed after all gesture recognizers are collected. When the user begins touching the screen, the system performs hit testing and collects gesture recognizers based on the touch location. Subsequently, before processing any move events, the component can use this API to determine the gesture recognizers that will participate in and compete for recognition. |
-| [void* OH_ArkUI_GestureInterrupter_GetUserData(ArkUI_GestureInterruptInfo* event)](#oh_arkui_gestureinterrupter_getuserdata) | - | Obtains the custom data from a gesture interruption event. |
-| [ArkUI_ErrorCode OH_ArkUI_PreventGestureRecognizerBegin(ArkUI_GestureRecognizer* recognizer)](#oh_arkui_preventgesturerecognizerbegin) | - | Prevents a gesture recognizer from participating in the current gesture recognition before all fingers are lifted. This is suitable for scenarios where a specified gesture recognizer needs to be dynamically excluded during the gesture competition process. If the system has already determined the result of the gesture recognizer (regardless of success or failure), calling this API will be ineffective. |
-| [ArkUI_ErrorCode OH_ArkUI_LongPressGesture_SetAllowableMovement(ArkUI_GestureRecognizer* recognizer, double allowableMovement)](#oh_arkui_longpressgesture_setallowablemovement) | - | Sets the maximum movement distance allowed for gesture recognition by the long press gesture recognizer. |
-| [ArkUI_ErrorCode OH_ArkUI_GestureCollectInterceptInfo_GetResponseRecognizers(const ArkUI_GestureCollectInterceptInfo* info, ArkUI_GestureRecognizerHandleArray* array, int32_t* size)](#oh_arkui_gesturecollectinterceptinfo_getresponserecognizers) | - | Obtains gesture recognizer handles from gesture collection interception information. |
-| [ArkUI_ErrorCode OH_ArkUI_GestureCollectInterceptInfo_GetTouchRecognizers(const ArkUI_GestureCollectInterceptInfo* info, ArkUI_TouchRecognizerHandleArray* recognizers, int32_t* size)](#oh_arkui_gesturecollectinterceptinfo_gettouchrecognizers) | - | Obtains touch recognizer handles from gesture collection interception information. |
-| [ArkUI_ErrorCode OH_ArkUI_GestureCollectInterceptInfo_SetGestureCollectIntervention(ArkUI_GestureCollectInterceptInfo* info, OH_ArkUI_GestureCollectIntervention intervention)](#oh_arkui_gesturecollectinterceptinfo_setgesturecollectintervention) | - | Sets the intervention mode for gesture collection. |
-| [ArkUI_ErrorCode OH_ArkUI_GetGestureBindNodeUniqueId(const ArkUI_GestureRecognizer* recognizer, int32_t* uniqueId)](#oh_arkui_getgesturebindnodeuniqueid) | - | Obtains the unique ID of the component bound to a gesture recognizer. |
+| [int32_t OH_ArkUI_TouchRecognizer_CancelTouch(ArkUI_TouchRecognizerHandle recognizer, ArkUI_GestureInterruptInfo\* info)](#oh_arkui_touchrecognizer_canceltouch) | - | Sends a cancel touch event to a touch recognizer in a gesture interruption callback. This API is suitable for scenarios such as nested scrolling, where the parent component needs to take over scroll control. This API can be used to cancel the touch event of the child component touch recognizer to avoid gesture conflicts. |
+| [ArkUI_GestureEventActionType OH_ArkUI_GestureEvent_GetActionType(const ArkUI_GestureEvent\* event)](#oh_arkui_gestureevent_getactiontype) | - | Obtains the gesture event type. |
+| [const ArkUI_UIInputEvent\* OH_ArkUI_GestureEvent_GetRawInputEvent(const ArkUI_GestureEvent\* event)](#oh_arkui_gestureevent_getrawinputevent) | - | Obtains the original input event of the gesture. |
+| [int32_t OH_ArkUI_LongPress_GetRepeatCount(const ArkUI_GestureEvent\* event)](#oh_arkui_longpress_getrepeatcount) | - | Checks whether the event is a repeated trigger event. |
+| [float OH_ArkUI_PanGesture_GetVelocity(const ArkUI_GestureEvent\* event)](#oh_arkui_pangesture_getvelocity) | - | Obtains the velocity of a pan gesture along the main axis. |
+| [float OH_ArkUI_PanGesture_GetVelocityX(const ArkUI_GestureEvent\* event)](#oh_arkui_pangesture_getvelocityx) | - | Obtains the velocity of a pan gesture along the x-axis. |
+| [float OH_ArkUI_PanGesture_GetVelocityY(const ArkUI_GestureEvent\* event)](#oh_arkui_pangesture_getvelocityy) | - | Obtains the velocity of a pan gesture along the y-axis. |
+| [float OH_ArkUI_PanGesture_GetOffsetX(const ArkUI_GestureEvent\* event)](#oh_arkui_pangesture_getoffsetx) | - | Obtains the relative offset of a pan gesture along the x-axis. |
+| [float OH_ArkUI_PanGesture_GetOffsetY(const ArkUI_GestureEvent\* event)](#oh_arkui_pangesture_getoffsety) | - | Obtains the relative offset of a pan gesture along the y-axis. |
+| [float OH_ArkUI_SwipeGesture_GetAngle(const ArkUI_GestureEvent\* event)](#oh_arkui_swipegesture_getangle) | - | Obtains the angle information of the swipe gesture, that is, the angle between the instantaneous direction of the finger swipe and the positive horizontal direction. Based on the positive horizontal direction, if the swipe direction is on the clockwise side of the positive horizontal direction, the angle ranges from 0 to 180 degrees; if the swipe direction is on the counterclockwise side of the positive horizontal direction, the angle ranges from 0 to –180 degrees. |
+| [float OH_ArkUI_SwipeGesture_GetVelocity(const ArkUI_GestureEvent\* event)](#oh_arkui_swipegesture_getvelocity) | - | Obtains the average velocity of all fingers used in the swipe gesture. |
+| [float OH_ArkUI_RotationGesture_GetAngle(const ArkUI_GestureEvent\* event)](#oh_arkui_rotationgesture_getangle) | - | Obtains the angle information of a rotation gesture. |
+| [float OH_ArkUI_PinchGesture_GetScale(const ArkUI_GestureEvent\* event)](#oh_arkui_pinchgesture_getscale) | - | Obtains the scale ratio of a pinch gesture. |
+| [float OH_ArkUI_PinchGesture_GetCenterX(const ArkUI_GestureEvent\* event)](#oh_arkui_pinchgesture_getcenterx) | - | Obtains the x-coordinate of the center of the pinch gesture, relative to the upper left corner of the current component. |
+| [float OH_ArkUI_PinchGesture_GetCenterY(const ArkUI_GestureEvent\* event)](#oh_arkui_pinchgesture_getcentery) | - | Obtains the y-coordinate of the center of the pinch gesture, relative to the upper left corner of the current component. |
+| [ArkUI_NodeHandle OH_ArkUI_GestureEvent_GetNode(const ArkUI_GestureEvent\* event)](#oh_arkui_gestureevent_getnode) | - | Obtains the ArkUI component to which the gesture is bound. |
+| [int32_t OH_ArkUI_GetResponseRecognizersFromInterruptInfo(const ArkUI_GestureInterruptInfo\* event, ArkUI_GestureRecognizerHandleArray\* responseChain, int32_t\* count)](#oh_arkui_getresponserecognizersfrominterruptinfo) | - | Obtains information about a gesture response chain. |
+| [int32_t OH_ArkUI_SetGestureRecognizerEnabled(ArkUI_GestureRecognizer\* recognizer, bool enabled)](#oh_arkui_setgesturerecognizerenabled) | - | Sets the enabled state of a gesture recognizer. |
+| [int32_t OH_ArkUI_SetGestureRecognizerLimitFingerCount(ArkUI_GestureRecognizer\* recognizer, bool limitFingerCount)](#oh_arkui_setgesturerecognizerlimitfingercount) | - | Sets whether to enable strict finger count checking. If this feature is enabled and the actual number of touch fingers does not match the set number, the gesture recognition fails. |
+| [bool OH_ArkUI_GetGestureRecognizerEnabled(ArkUI_GestureRecognizer\* recognizer)](#oh_arkui_getgesturerecognizerenabled) | - | Obtains the enabled state of a gesture recognizer. |
+| [int32_t OH_ArkUI_GetGestureRecognizerState(ArkUI_GestureRecognizer\* recognizer, ArkUI_GestureRecognizerState\* state)](#oh_arkui_getgesturerecognizerstate) | - | Obtains the state of a gesture recognizer. |
+| [int32_t OH_ArkUI_GetGestureEventTargetInfo(ArkUI_GestureRecognizer\* recognizer, ArkUI_GestureEventTargetInfo\*\* info)](#oh_arkui_getgestureeventtargetinfo) | - | Obtains the information about a gesture event target. |
+| [int32_t OH_ArkUI_GestureEventTargetInfo_IsScrollBegin(ArkUI_GestureEventTargetInfo\* info, bool\* ret)](#oh_arkui_gestureeventtargetinfo_isscrollbegin) | - | Obtains whether this scrollable container component is scrolled to the top. |
+| [int32_t OH_ArkUI_GestureEventTargetInfo_IsScrollEnd(ArkUI_GestureEventTargetInfo\* info, bool\* ret)](#oh_arkui_gestureeventtargetinfo_isscrollend) | - | Obtains whether this scrollable container component is scrolled to the bottom. |
+| [int32_t OH_ArkUI_GetPanGestureDirectionMask(ArkUI_GestureRecognizer\* recognizer, ArkUI_GestureDirectionMask\* directionMask)](#oh_arkui_getpangesturedirectionmask) | - | Obtains the direction of a pan gesture. It is recommended to use **OH_ArkUI_GetGestureParam_DirectMask**<br>(API version 18) first, which is a unified parameter query API. **OH_ArkUI_GetPanGestureDirectionMask** is an earlier API (API version 12) with the same functionality as **OH_ArkUI_GetGestureParam_DirectMask**. |
+| [bool OH_ArkUI_IsBuiltInGesture(ArkUI_GestureRecognizer\* recognizer)](#oh_arkui_isbuiltingesture) | - | Obtains whether a gesture is a built-in gesture. |
+| [int32_t OH_ArkUI_GetGestureTag(ArkUI_GestureRecognizer\* recognizer, char\* buffer, int32_t bufferSize, int32_t\* result)](#oh_arkui_getgesturetag) | - | Obtains the tag of a gesture recognizer. |
+| [int32_t OH_ArkUI_GetGestureBindNodeId(ArkUI_GestureRecognizer\* recognizer, char\* nodeId, int32_t size, int32_t\* result)](#oh_arkui_getgesturebindnodeid) | - | Obtains the ID of the component bound to a gesture recognizer (in string format, that is, the value of the **nodeId** attribute you set on the ArkUI component). To obtain the system-assigned integer unique identifier, use **OH_ArkUI_GetGestureBindNodeUniqueId**. |
+| [bool OH_ArkUI_IsGestureRecognizerValid(ArkUI_GestureRecognizer\* recognizer)](#oh_arkui_isgesturerecognizervalid) | - | Obtains whether a gesture recognizer is valid. |
+| [void\* OH_ArkUI_ParallelInnerGestureEvent_GetUserData(ArkUI_ParallelInnerGestureEvent\* event)](#oh_arkui_parallelinnergestureevent_getuserdata) | - | Obtains custom data in the parallel built-in gesture event. |
+| [ArkUI_GestureRecognizer\* OH_ArkUI_ParallelInnerGestureEvent_GetCurrentRecognizer(ArkUI_ParallelInnerGestureEvent\* event)](#oh_arkui_parallelinnergestureevent_getcurrentrecognizer) | - | Obtains the current gesture recognizer in a parallel built-in gesture event. |
+| [int32_t OH_ArkUI_ParallelInnerGestureEvent_GetConflictRecognizers(ArkUI_ParallelInnerGestureEvent\* event, ArkUI_GestureRecognizerHandleArray\* array, int32_t\* size)](#oh_arkui_parallelinnergestureevent_getconflictrecognizers) | - | Obtains the conflicting gesture recognizers in a parallel built-in gesture event. |
+| [int32_t OH_ArkUI_SetArkUIGestureRecognizerDisposeNotify(ArkUI_GestureRecognizer\* recognizer, ArkUI_GestureRecognizerDisposeNotifyCallback callback, void\* userData)](#oh_arkui_setarkuigesturerecognizerdisposenotify) | - | Sets a callback function for notifying gesture recognizer destruction. |
+| [int32_t OH_ArkUI_GetGestureParam_DirectMask(ArkUI_GestureRecognizer\* recognizer, ArkUI_GestureDirectionMask\* directMask)](#oh_arkui_getgestureparam_directmask) | - | Obtains the swipe direction of a gesture recognizer. |
+| [int32_t OH_ArkUI_GetGestureParam_FingerCount(ArkUI_GestureRecognizer\* recognizer, int\* finger)](#oh_arkui_getgestureparam_fingercount) | - | Obtains the number of fingers used by a gesture recognizer. |
+| [int32_t OH_ArkUI_GetGestureParam_limitFingerCount(ArkUI_GestureRecognizer\* recognizer, bool\* isLimited)](#oh_arkui_getgestureparam_limitfingercount) | - | Checks whether a gesture recognizer has a finger count limit. |
+| [int32_t OH_ArkUI_GetGestureParam_repeat(ArkUI_GestureRecognizer\* recognizer, bool\* isRepeat)](#oh_arkui_getgestureparam_repeat) | - | Checks whether a gesture recognizer continuously triggers event callbacks. |
+| [int32_t OH_ArkUI_GetGestureParam_distance(ArkUI_GestureRecognizer\* recognizer, double\* distance)](#oh_arkui_getgestureparam_distance) | - | Obtains the allowed movement distance range for a gesture recognizer. |
+| [int32_t OH_ArkUI_GetGestureParam_speed(ArkUI_GestureRecognizer\* recognizer, double\* speed)](#oh_arkui_getgestureparam_speed) | - | Obtains the minimum swipe speed recognized by a gesture recognizer. |
+| [int32_t OH_ArkUI_GetGestureParam_duration(ArkUI_GestureRecognizer\* recognizer, int\* duration)](#oh_arkui_getgestureparam_duration) | - | Obtains the minimum duration required to trigger a long press by a gesture recognizer. |
+| [int32_t OH_ArkUI_GetGestureParam_angle(ArkUI_GestureRecognizer\* recognizer, double\* angle)](#oh_arkui_getgestureparam_angle) | - | Obtains the minimum angle change required for a rotation gesture to be recognized by a gesture recognizer. |
+| [int32_t OH_ArkUI_GetGestureParam_distanceThreshold(ArkUI_GestureRecognizer\* recognizer, double\* distanceThreshold)](#oh_arkui_getgestureparam_distancethreshold) | - | Obtains the movement threshold distance for gesture recognition. |
+| [ArkUI_ErrorCode OH_ArkUI_LongPressGesture_GetAllowableMovement(ArkUI_GestureRecognizer\* recognizer, double\* allowableMovement)](#oh_arkui_longpressgesture_getallowablemovement) | - | Obtains the maximum movement distance allowed for gesture recognition by the long press gesture recognizer. |
+| [ArkUI_ErrorCode OH_ArkUI_PanGesture_SetDistanceMap(ArkUI_GestureRecognizer\* recognizer, int size, int\* toolTypeArray, double\* distanceArray)](#oh_arkui_pangesture_setdistancemap) | - | Sets the minimum sliding distance threshold mapping for gesture recognition, which is used for scenarios where the pan gesture recognition threshold needs to be configured based on different input tool types. |
+| [ArkUI_ErrorCode OH_ArkUI_PanGesture_GetDistanceByToolType(ArkUI_GestureRecognizer\* recognizer, int toolType, double\* distance)](#oh_arkui_pangesture_getdistancebytooltype) | - | Obtains the gesture movement threshold of the gesture recognizer. This API only supports querying thresholds for device types that have been modified through **OH_ArkUI_PanGesture_SetDistanceMap**. The default sliding threshold can be obtained by querying the [UI_INPUT_EVENT_TOOL_TYPE_UNKNOWN](capi-ui-input-event-h.md#anonymous1) type. Other types that have not been set will not return the corresponding sliding thresholds. |
+| [ArkUI_ErrorCode OH_ArkUI_SetTouchTestDoneCallback(ArkUI_NodeHandle node, void\* userData, void (\*touchTestDone)(ArkUI_GestureEvent\* event, ArkUI_GestureRecognizerHandleArray recognizers, int32_t count, void\* userData))](#oh_arkui_settouchtestdonecallback) | - | Registers a callback that is executed after all gesture recognizers are collected. When the user begins touching the screen, the system performs hit testing and collects gesture recognizers based on the touch location. Subsequently, before processing any move events, the component can use this API to determine the gesture recognizers that will participate in and compete for recognition. |
+| [void\* OH_ArkUI_GestureInterrupter_GetUserData(ArkUI_GestureInterruptInfo\* event)](#oh_arkui_gestureinterrupter_getuserdata) | - | Obtains the custom data from a gesture interruption event. |
+| [ArkUI_ErrorCode OH_ArkUI_PreventGestureRecognizerBegin(ArkUI_GestureRecognizer\* recognizer)](#oh_arkui_preventgesturerecognizerbegin) | - | Prevents a gesture recognizer from participating in the current gesture recognition before all fingers are lifted. This is suitable for scenarios where a specified gesture recognizer needs to be dynamically excluded during the gesture competition process. If the system has already determined the result of the gesture recognizer (regardless of success or failure), calling this API will be ineffective. |
+| [ArkUI_ErrorCode OH_ArkUI_LongPressGesture_SetAllowableMovement(ArkUI_GestureRecognizer\* recognizer, double allowableMovement)](#oh_arkui_longpressgesture_setallowablemovement) | - | Sets the maximum movement distance allowed for gesture recognition by the long press gesture recognizer. |
+| [ArkUI_ErrorCode OH_ArkUI_GestureCollectInterceptInfo_GetResponseRecognizers(const ArkUI_GestureCollectInterceptInfo\* info, ArkUI_GestureRecognizerHandleArray\* array, int32_t\* size)](#oh_arkui_gesturecollectinterceptinfo_getresponserecognizers) | - | Obtains gesture recognizer handles from gesture collection interception information. |
+| [ArkUI_ErrorCode OH_ArkUI_GestureCollectInterceptInfo_GetTouchRecognizers(const ArkUI_GestureCollectInterceptInfo\* info, ArkUI_TouchRecognizerHandleArray\* recognizers, int32_t\* size)](#oh_arkui_gesturecollectinterceptinfo_gettouchrecognizers) | - | Obtains touch recognizer handles from gesture collection interception information. |
+| [ArkUI_ErrorCode OH_ArkUI_GestureCollectInterceptInfo_SetGestureCollectIntervention(ArkUI_GestureCollectInterceptInfo\* info, OH_ArkUI_GestureCollectIntervention intervention)](#oh_arkui_gesturecollectinterceptinfo_setgesturecollectintervention) | - | Sets the intervention mode for gesture collection. |
+| [ArkUI_ErrorCode OH_ArkUI_GetGestureBindNodeUniqueId(const ArkUI_GestureRecognizer\* recognizer, int32_t\* uniqueId)](#oh_arkui_getgesturebindnodeuniqueid) | - | Obtains the unique ID of the component bound to a gesture recognizer. |
 | [bool OH_ArkUI_TouchRecognizer_IsHostBelongsTo(const ArkUI_TouchRecognizerHandle recognizer, int32_t uniqueId)](#oh_arkui_touchrecognizer_ishostbelongsto) | - | Checks whether the node bound to the touch recognizer is a descendant node of the passed component. |
-| [bool OH_ArkUI_GestureRecognizer_IsHostBelongsTo(const ArkUI_GestureRecognizer* recognizer, int32_t uniqueId)](#oh_arkui_gesturerecognizer_ishostbelongsto) | - | Checks whether the node bound to the gesture recognizer is a descendant node of the passed component. |
+| [bool OH_ArkUI_GestureRecognizer_IsHostBelongsTo(const ArkUI_GestureRecognizer\* recognizer, int32_t uniqueId)](#oh_arkui_gesturerecognizer_ishostbelongsto) | - | Checks whether the node bound to the gesture recognizer is a descendant node of the passed component. |
 
 ### Variables
 
@@ -118,10 +118,10 @@ Declares the APIs of **NativeGesture**, supporting capabilities such as gesture 
 | -- | -- |
 | uint32_t ArkUI_GestureEventActionTypeMask | Defines a set of gesture event types. Example: ArkUI_GestureEventActionTypeMask actions = GESTURE_EVENT_ACTION_ACCEPT \\| GESTURE_EVENT_ACTION_UPDATE<br>**Since**: 12<br>**System capability**: SystemCapability.ArkUI.ArkUI.Full<br><!--Device-uint32_t ArkUI_GestureEventActionTypeMask--><!--Device-uint32_t ArkUI_GestureEventActionTypeMask-End--> |
 | uint32_t ArkUI_GestureDirectionMask | Defines a set of gesture directions. <br>Example: ArkUI_GestureDirectionMask directions = GESTURE_DIRECTION_LEFT \\| GESTURE_DIRECTION_RIGHT <br>This example indicates that the leftward and rightward directions are supported.<br>**Since**: 12<br>**System capability**: SystemCapability.ArkUI.ArkUI.Full<br><!--Device-uint32_t ArkUI_GestureDirectionMask--><!--Device-uint32_t ArkUI_GestureDirectionMask-End--> |
-| ArkUI_GestureRecognizer* ArkUI_GestureRecognizerHandle | Defines the gesture recognizer handle, which is an alias wrapper of the **ArkUI_GestureRecognizer** pointer type and is used to represent a gesture recognizer object in the ArkUI native gesture APIs. This handle can be used as an object reference in scenarios such as gesture recognizer creation, property configuration, and event callback listening, facilitating unified passing, management, and operation of gesture recognizers at the native layer. For details about how to obtain and use it, see native_gesture.h.<br>**Since**: 12<br>**System capability**: SystemCapability.ArkUI.ArkUI.Full<br><!--Device-ArkUI_GestureRecognizer* ArkUI_GestureRecognizerHandle--><!--Device-ArkUI_GestureRecognizer* ArkUI_GestureRecognizerHandle-End--> |
-| ArkUI_GestureRecognizerHandle* ArkUI_GestureRecognizerHandleArray | Defines a gesture recognizer handle array, which is used to represent or pass multiple gesture recognizer handles, for example, to obtain the collection of gesture recognizers in the response chain. For details about the mechanism and usage, see the gesture API description in native_gesture.h.<br>**Since**: 12<br>**System capability**: SystemCapability.ArkUI.ArkUI.Full<br><!--Device-ArkUI_GestureRecognizerHandle* ArkUI_GestureRecognizerHandleArray--><!--Device-ArkUI_GestureRecognizerHandle* ArkUI_GestureRecognizerHandleArray-End--> |
-| ArkUI_TouchRecognizer* ArkUI_TouchRecognizerHandle | Defines a touch recognizer handle, which is used to represent a touch recognizer object and pass the object in APIs such as gesture interruption and gesture collection interception. For details about the APIs, see native_gesture.h.<br>**Since**: 15<br>**System capability**: SystemCapability.ArkUI.ArkUI.Full<br><!--Device-ArkUI_TouchRecognizer* ArkUI_TouchRecognizerHandle--><!--Device-ArkUI_TouchRecognizer* ArkUI_TouchRecognizerHandle-End--> |
-| ArkUI_TouchRecognizerHandle* ArkUI_TouchRecognizerHandleArray | Defines a touch recognizer handle array, which is used when managing multiple touch recognizers in batches, for example, obtaining multiple touch recognizer handles from gesture interruption information.<br>**Since**: 15<br>**System capability**: SystemCapability.ArkUI.ArkUI.Full<br><!--Device-ArkUI_TouchRecognizerHandle* ArkUI_TouchRecognizerHandleArray--><!--Device-ArkUI_TouchRecognizerHandle* ArkUI_TouchRecognizerHandleArray-End--> |
+| ArkUI_GestureRecognizer\* ArkUI_GestureRecognizerHandle | Defines the gesture recognizer handle, which is an alias wrapper of the **ArkUI_GestureRecognizer** pointer type and is used to represent a gesture recognizer object in the ArkUI native gesture APIs. This handle can be used as an object reference in scenarios such as gesture recognizer creation, property configuration, and event callback listening, facilitating unified passing, management, and operation of gesture recognizers at the native layer. For details about how to obtain and use it, see native_gesture.h.<br>**Since**: 12<br>**System capability**: SystemCapability.ArkUI.ArkUI.Full<br><!--Device-ArkUI_GestureRecognizer* ArkUI_GestureRecognizerHandle--><!--Device-ArkUI_GestureRecognizer* ArkUI_GestureRecognizerHandle-End--> |
+| ArkUI_GestureRecognizerHandle\* ArkUI_GestureRecognizerHandleArray | Defines a gesture recognizer handle array, which is used to represent or pass multiple gesture recognizer handles, for example, to obtain the collection of gesture recognizers in the response chain. For details about the mechanism and usage, see the gesture API description in native_gesture.h.<br>**Since**: 12<br>**System capability**: SystemCapability.ArkUI.ArkUI.Full<br><!--Device-ArkUI_GestureRecognizerHandle* ArkUI_GestureRecognizerHandleArray--><!--Device-ArkUI_GestureRecognizerHandle* ArkUI_GestureRecognizerHandleArray-End--> |
+| ArkUI_TouchRecognizer\* ArkUI_TouchRecognizerHandle | Defines a touch recognizer handle, which is used to represent a touch recognizer object and pass the object in APIs such as gesture interruption and gesture collection interception. For details about the APIs, see native_gesture.h.<br>**Since**: 15<br>**System capability**: SystemCapability.ArkUI.ArkUI.Full<br><!--Device-ArkUI_TouchRecognizer* ArkUI_TouchRecognizerHandle--><!--Device-ArkUI_TouchRecognizer* ArkUI_TouchRecognizerHandle-End--> |
+| ArkUI_TouchRecognizerHandle\* ArkUI_TouchRecognizerHandleArray | Defines a touch recognizer handle array, which is used when managing multiple touch recognizers in batches, for example, obtaining multiple touch recognizer handles from gesture interruption information.<br>**Since**: 15<br>**System capability**: SystemCapability.ArkUI.ArkUI.Full<br><!--Device-ArkUI_TouchRecognizerHandle* ArkUI_TouchRecognizerHandleArray--><!--Device-ArkUI_TouchRecognizerHandle* ArkUI_TouchRecognizerHandleArray-End--> |
 | typedef uint32_t ArkUI_GestureEventActionTypeMask | Defines a set of gesture event types. Example: ArkUI_GestureEventActionTypeMask actions = GESTURE_EVENT_ACTION_ACCEPT \\| GESTURE_EVENT_ACTION_UPDATE<br>**Since**: 12<br>**System capability**: SystemCapability.ArkUI.ArkUI.Full<br><!--Device-typedef uint32_t ArkUI_GestureEventActionTypeMask--><!--Device-typedef uint32_t ArkUI_GestureEventActionTypeMask-End--> |
 | typedef uint32_t ArkUI_GestureDirectionMask | Defines a set of gesture directions. <br>Example: ArkUI_GestureDirectionMask directions = GESTURE_DIRECTION_LEFT \\| GESTURE_DIRECTION_RIGHT <br>This example indicates that the leftward and rightward directions are supported.<br>**Since**: 12<br>**System capability**: SystemCapability.ArkUI.ArkUI.Full<br><!--Device-typedef uint32_t ArkUI_GestureDirectionMask--><!--Device-typedef uint32_t ArkUI_GestureDirectionMask-End--> |
 
@@ -363,8 +363,8 @@ Defines a callback function for notifying gesture recognizer destruction.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_GestureRecognizer](capi-arkui-nativemodule-arkui-gesturerecognizer.md)* recognizer | Pointer to the gesture recognizer instance. |
-| void* userData | Pointer to user-defined data. |
+| [ArkUI_GestureRecognizer](capi-arkui-nativemodule-arkui-gesturerecognizer.md)\* recognizer | Pointer to the gesture recognizer instance. |
+| void\* userData | Pointer to user-defined data. |
 
 ### OH_ArkUI_GestureInterruptInfo_GetSystemFlag()
 
@@ -386,7 +386,7 @@ Checks whether a gesture is a system built-in gesture.
 
 | Parameter | Description |
 | -- | -- |
-| [const ArkUI_GestureInterruptInfo](capi-arkui-nativemodule-arkui-gestureinterruptinfo.md)* event | Pointer to the gesture interruption callback event. |
+| [const ArkUI_GestureInterruptInfo](capi-arkui-nativemodule-arkui-gestureinterruptinfo.md)\* event | Pointer to the gesture interruption callback event. |
 
 **Returns**:
 
@@ -414,13 +414,13 @@ Obtains the pointer to the interrupted gesture recognizer.
 
 | Parameter | Description |
 | -- | -- |
-| [const ArkUI_GestureInterruptInfo](capi-arkui-nativemodule-arkui-gestureinterruptinfo.md)* event | Pointer to the gesture interruption callback event. |
+| [const ArkUI_GestureInterruptInfo](capi-arkui-nativemodule-arkui-gestureinterruptinfo.md)\* event | Pointer to the gesture interruption callback event. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [ArkUI_GestureRecognizer*](capi-arkui-nativemodule-arkui-gesturerecognizer.md) | Pointer to the interrupted gesture recognizer. |
+| [ArkUI_GestureRecognizer\*](capi-arkui-nativemodule-arkui-gesturerecognizer.md) | Pointer to the interrupted gesture recognizer. |
 
 ### OH_ArkUI_GestureInterruptInfo_GetGestureEvent()
 
@@ -442,13 +442,13 @@ Obtains the pointer to the interrupted gesture event.
 
 | Parameter | Description |
 | -- | -- |
-| [const ArkUI_GestureInterruptInfo](capi-arkui-nativemodule-arkui-gestureinterruptinfo.md)* event | Pointer to the gesture interruption callback event. |
+| [const ArkUI_GestureInterruptInfo](capi-arkui-nativemodule-arkui-gestureinterruptinfo.md)\* event | Pointer to the gesture interruption callback event. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [ArkUI_GestureEvent*](capi-arkui-nativemodule-arkui-gestureevent.md) | Pointer to the interrupted gesture event. |
+| [ArkUI_GestureEvent\*](capi-arkui-nativemodule-arkui-gestureevent.md) | Pointer to the interrupted gesture event. |
 
 ### OH_ArkUI_GestureInterruptInfo_GetSystemRecognizerType()
 
@@ -470,7 +470,7 @@ Obtains the type of the system built-in gesture to trigger.
 
 | Parameter | Description |
 | -- | -- |
-| [const ArkUI_GestureInterruptInfo](capi-arkui-nativemodule-arkui-gestureinterruptinfo.md)* event | Pointer to the gesture interruption callback event. |
+| [const ArkUI_GestureInterruptInfo](capi-arkui-nativemodule-arkui-gestureinterruptinfo.md)\* event | Pointer to the gesture interruption callback event. |
 
 **Returns**:
 
@@ -498,15 +498,15 @@ Obtains touch recognizers from gesture interruption information.
 
 | Parameter | Description |
 | -- | -- |
-| [const ArkUI_GestureInterruptInfo](capi-arkui-nativemodule-arkui-gestureinterruptinfo.md)* info | Pointer to the gesture interruption information. |
-| ArkUI_TouchRecognizerHandleArray* recognizers | Pointer to the touch recognizer handle array. |
-| int32_t* size | Pointer to the size of the touch recognizer array. |
+| [const ArkUI_GestureInterruptInfo](capi-arkui-nativemodule-arkui-gestureinterruptinfo.md)\* info | Pointer to the gesture interruption information. |
+| ArkUI_TouchRecognizerHandleArray\* recognizers | Pointer to the touch recognizer handle array. |
+| int32_t\* size | Pointer to the size of the touch recognizer array. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| int32_t | Result code. <br>Returns ARKUI_ERROR_CODE_NO_ERROR if the operation is successful. <br>Returns ARKUI_ERROR_CODE_PARAM_INVALID if a parameter error occurs. |
+| int32_t | Result code. <br>Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) if the operation is successful. <br>Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-error-code-h.md#arkui_errorcode) if a parameter error occurs. |
 
 ### OH_ArkUI_TouchRecognizer_GetNodeHandle()
 
@@ -557,13 +557,13 @@ Sends a cancel touch event to a touch recognizer in a gesture interruption callb
 | Parameter | Description |
 | -- | -- |
 | ArkUI_TouchRecognizerHandle recognizer | Handle to the touch recognizer. |
-| [ArkUI_GestureInterruptInfo](capi-arkui-nativemodule-arkui-gestureinterruptinfo.md)* info | Pointer to the gesture interruption information. |
+| [ArkUI_GestureInterruptInfo](capi-arkui-nativemodule-arkui-gestureinterruptinfo.md)\* info | Pointer to the gesture interruption information. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| int32_t | Result code. <br>Returns ARKUI_ERROR_CODE_NO_ERROR if the operation is successful. <br>Returns ARKUI_ERROR_CODE_PARAM_INVALID if a parameter error occurs. |
+| int32_t | Result code. <br>Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) if the operation is successful. <br>Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-error-code-h.md#arkui_errorcode) if a parameter error occurs. |
 
 ### OH_ArkUI_GestureEvent_GetActionType()
 
@@ -585,7 +585,7 @@ Obtains the gesture event type.
 
 | Parameter | Description |
 | -- | -- |
-| [const ArkUI_GestureEvent](capi-arkui-nativemodule-arkui-gestureevent.md)* event | Pointer to the gesture event. |
+| [const ArkUI_GestureEvent](capi-arkui-nativemodule-arkui-gestureevent.md)\* event | Pointer to the gesture event. |
 
 **Returns**:
 
@@ -613,13 +613,13 @@ Obtains the original input event of the gesture.
 
 | Parameter | Description |
 | -- | -- |
-| [const ArkUI_GestureEvent](capi-arkui-nativemodule-arkui-gestureevent.md)* event | Pointer to the gesture event. |
+| [const ArkUI_GestureEvent](capi-arkui-nativemodule-arkui-gestureevent.md)\* event | Pointer to the gesture event. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [const ArkUI_UIInputEvent*](capi-arkui-eventmodule-arkui-uiinputevent.md) | Pointer to the input event of the gesture event. |
+| [const ArkUI_UIInputEvent\*](capi-arkui-eventmodule-arkui-uiinputevent.md) | Pointer to the input event of the gesture event. |
 
 ### OH_ArkUI_LongPress_GetRepeatCount()
 
@@ -641,7 +641,7 @@ Checks whether the event is a repeated trigger event.
 
 | Parameter | Description |
 | -- | -- |
-| [const ArkUI_GestureEvent](capi-arkui-nativemodule-arkui-gestureevent.md)* event | Pointer to the gesture event. |
+| [const ArkUI_GestureEvent](capi-arkui-nativemodule-arkui-gestureevent.md)\* event | Pointer to the gesture event. |
 
 **Returns**:
 
@@ -669,7 +669,7 @@ Obtains the velocity of a pan gesture along the main axis.
 
 | Parameter | Description |
 | -- | -- |
-| [const ArkUI_GestureEvent](capi-arkui-nativemodule-arkui-gestureevent.md)* event | Pointer to the gesture event. |
+| [const ArkUI_GestureEvent](capi-arkui-nativemodule-arkui-gestureevent.md)\* event | Pointer to the gesture event. |
 
 **Returns**:
 
@@ -697,7 +697,7 @@ Obtains the velocity of a pan gesture along the x-axis.
 
 | Parameter | Description |
 | -- | -- |
-| [const ArkUI_GestureEvent](capi-arkui-nativemodule-arkui-gestureevent.md)* event | Pointer to the gesture event. |
+| [const ArkUI_GestureEvent](capi-arkui-nativemodule-arkui-gestureevent.md)\* event | Pointer to the gesture event. |
 
 **Returns**:
 
@@ -725,7 +725,7 @@ Obtains the velocity of a pan gesture along the y-axis.
 
 | Parameter | Description |
 | -- | -- |
-| [const ArkUI_GestureEvent](capi-arkui-nativemodule-arkui-gestureevent.md)* event | Pointer to the gesture event. |
+| [const ArkUI_GestureEvent](capi-arkui-nativemodule-arkui-gestureevent.md)\* event | Pointer to the gesture event. |
 
 **Returns**:
 
@@ -753,7 +753,7 @@ Obtains the relative offset of a pan gesture along the x-axis.
 
 | Parameter | Description |
 | -- | -- |
-| [const ArkUI_GestureEvent](capi-arkui-nativemodule-arkui-gestureevent.md)* event | Pointer to the gesture event. |
+| [const ArkUI_GestureEvent](capi-arkui-nativemodule-arkui-gestureevent.md)\* event | Pointer to the gesture event. |
 
 **Returns**:
 
@@ -781,7 +781,7 @@ Obtains the relative offset of a pan gesture along the y-axis.
 
 | Parameter | Description |
 | -- | -- |
-| [const ArkUI_GestureEvent](capi-arkui-nativemodule-arkui-gestureevent.md)* event | Pointer to the gesture event. |
+| [const ArkUI_GestureEvent](capi-arkui-nativemodule-arkui-gestureevent.md)\* event | Pointer to the gesture event. |
 
 **Returns**:
 
@@ -809,7 +809,7 @@ Obtains the angle information of the swipe gesture, that is, the angle between t
 
 | Parameter | Description |
 | -- | -- |
-| [const ArkUI_GestureEvent](capi-arkui-nativemodule-arkui-gestureevent.md)* event | Pointer to the gesture event. |
+| [const ArkUI_GestureEvent](capi-arkui-nativemodule-arkui-gestureevent.md)\* event | Pointer to the gesture event. |
 
 **Returns**:
 
@@ -837,7 +837,7 @@ Obtains the average velocity of all fingers used in the swipe gesture.
 
 | Parameter | Description |
 | -- | -- |
-| [const ArkUI_GestureEvent](capi-arkui-nativemodule-arkui-gestureevent.md)* event | Pointer to the gesture event. |
+| [const ArkUI_GestureEvent](capi-arkui-nativemodule-arkui-gestureevent.md)\* event | Pointer to the gesture event. |
 
 **Returns**:
 
@@ -865,7 +865,7 @@ Obtains the angle information of a rotation gesture.
 
 | Parameter | Description |
 | -- | -- |
-| [const ArkUI_GestureEvent](capi-arkui-nativemodule-arkui-gestureevent.md)* event | Pointer to the gesture event. |
+| [const ArkUI_GestureEvent](capi-arkui-nativemodule-arkui-gestureevent.md)\* event | Pointer to the gesture event. |
 
 **Returns**:
 
@@ -893,7 +893,7 @@ Obtains the scale ratio of a pinch gesture.
 
 | Parameter | Description |
 | -- | -- |
-| [const ArkUI_GestureEvent](capi-arkui-nativemodule-arkui-gestureevent.md)* event | Pointer to the gesture event. |
+| [const ArkUI_GestureEvent](capi-arkui-nativemodule-arkui-gestureevent.md)\* event | Pointer to the gesture event. |
 
 **Returns**:
 
@@ -921,7 +921,7 @@ Obtains the x-coordinate of the center of the pinch gesture, relative to the upp
 
 | Parameter | Description |
 | -- | -- |
-| [const ArkUI_GestureEvent](capi-arkui-nativemodule-arkui-gestureevent.md)* event | Pointer to the gesture event. |
+| [const ArkUI_GestureEvent](capi-arkui-nativemodule-arkui-gestureevent.md)\* event | Pointer to the gesture event. |
 
 **Returns**:
 
@@ -949,7 +949,7 @@ Obtains the y-coordinate of the center of the pinch gesture, relative to the upp
 
 | Parameter | Description |
 | -- | -- |
-| [const ArkUI_GestureEvent](capi-arkui-nativemodule-arkui-gestureevent.md)* event | Pointer to the gesture event. |
+| [const ArkUI_GestureEvent](capi-arkui-nativemodule-arkui-gestureevent.md)\* event | Pointer to the gesture event. |
 
 **Returns**:
 
@@ -977,7 +977,7 @@ Obtains the ArkUI component to which the gesture is bound.
 
 | Parameter | Description |
 | -- | -- |
-| [const ArkUI_GestureEvent](capi-arkui-nativemodule-arkui-gestureevent.md)* event | Pointer to the gesture event. |
+| [const ArkUI_GestureEvent](capi-arkui-nativemodule-arkui-gestureevent.md)\* event | Pointer to the gesture event. |
 
 **Returns**:
 
@@ -1005,15 +1005,15 @@ Obtains information about a gesture response chain.
 
 | Parameter | Description |
 | -- | -- |
-| [const ArkUI_GestureInterruptInfo](capi-arkui-nativemodule-arkui-gestureinterruptinfo.md)* event | Pointer to the gesture interruption callback event. |
-| ArkUI_GestureRecognizerHandleArray* responseChain | Pointer to an array of gesture recognizer handles on the response chain. |
-| int32_t* count | Pointer to the number of gesture recognizer handles on the response chain. |
+| [const ArkUI_GestureInterruptInfo](capi-arkui-nativemodule-arkui-gestureinterruptinfo.md)\* event | Pointer to the gesture interruption callback event. |
+| ArkUI_GestureRecognizerHandleArray\* responseChain | Pointer to an array of gesture recognizer handles on the response chain. |
+| int32_t\* count | Pointer to the number of gesture recognizer handles on the response chain. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| int32_t | Result code. <br>Returns ARKUI_ERROR_CODE_NO_ERROR if the operation is successful. <br>Returns ARKUI_ERROR_CODE_PARAM_INVALID if a parameter error occurs. |
+| int32_t | Result code. <br>Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) if the operation is successful. <br>Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-error-code-h.md#arkui_errorcode) if a parameter error occurs. |
 
 ### OH_ArkUI_SetGestureRecognizerEnabled()
 
@@ -1035,14 +1035,14 @@ Sets the enabled state of a gesture recognizer.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_GestureRecognizer](capi-arkui-nativemodule-arkui-gesturerecognizer.md)* recognizer | Pointer to the gesture recognizer instance. |
+| [ArkUI_GestureRecognizer](capi-arkui-nativemodule-arkui-gesturerecognizer.md)\* recognizer | Pointer to the gesture recognizer instance. |
 | bool enabled | Whether to enable the gesture recognizer. The value **true** means to enable, and **false** means the opposite. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| int32_t | Result code. <br>Returns ARKUI_ERROR_CODE_NO_ERROR if the operation is successful. <br>Returns ARKUI_ERROR_CODE_PARAM_INVALID if a parameter error occurs. |
+| int32_t | Result code. <br>Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) if the operation is successful. <br>Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-error-code-h.md#arkui_errorcode) if a parameter error occurs. |
 
 ### OH_ArkUI_SetGestureRecognizerLimitFingerCount()
 
@@ -1064,14 +1064,14 @@ Sets whether to enable strict finger count checking. If this feature is enabled 
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_GestureRecognizer](capi-arkui-nativemodule-arkui-gesturerecognizer.md)* recognizer | Pointer to the gesture recognizer instance. |
+| [ArkUI_GestureRecognizer](capi-arkui-nativemodule-arkui-gesturerecognizer.md)\* recognizer | Pointer to the gesture recognizer instance. |
 | bool limitFingerCount | Whether to enable strict finger count checking. <br>**true**: Enforce the exact number of fingers touching the screen. <br>**false**: Do not enforce the exact number of fingers touching the screen. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| int32_t | Result code. <br>Returns ARKUI_ERROR_CODE_NO_ERROR if the operation is successful. <br>Returns ARKUI_ERROR_CODE_PARAM_INVALID if a parameter error occurs. |
+| int32_t | Result code. <br>Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) if the operation is successful. <br>Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-error-code-h.md#arkui_errorcode) if a parameter error occurs. |
 
 ### OH_ArkUI_GetGestureRecognizerEnabled()
 
@@ -1093,7 +1093,7 @@ Obtains the enabled state of a gesture recognizer.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_GestureRecognizer](capi-arkui-nativemodule-arkui-gesturerecognizer.md)* recognizer | Pointer to the gesture recognizer instance. |
+| [ArkUI_GestureRecognizer](capi-arkui-nativemodule-arkui-gesturerecognizer.md)\* recognizer | Pointer to the gesture recognizer instance. |
 
 **Returns**:
 
@@ -1121,14 +1121,14 @@ Obtains the state of a gesture recognizer.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_GestureRecognizer](capi-arkui-nativemodule-arkui-gesturerecognizer.md)* recognizer | Pointer to the gesture recognizer instance. |
-| [ArkUI_GestureRecognizerState](capi-native-gesture-h.md#arkui_gesturerecognizerstate)* state | Pointer to the state of the gesture recognizer. |
+| [ArkUI_GestureRecognizer](capi-arkui-nativemodule-arkui-gesturerecognizer.md)\* recognizer | Pointer to the gesture recognizer instance. |
+| [ArkUI_GestureRecognizerState](capi-native-gesture-h.md#arkui_gesturerecognizerstate)\* state | Pointer to the state of the gesture recognizer. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| int32_t | Result code. <br>Returns ARKUI_ERROR_CODE_NO_ERROR if the operation is successful. <br>Returns ARKUI_ERROR_CODE_PARAM_INVALID if a parameter error occurs. |
+| int32_t | Result code. <br>Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) if the operation is successful. <br>Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-error-code-h.md#arkui_errorcode) if a parameter error occurs. |
 
 ### OH_ArkUI_GetGestureEventTargetInfo()
 
@@ -1150,14 +1150,14 @@ Obtains the information about a gesture event target.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_GestureRecognizer](capi-arkui-nativemodule-arkui-gesturerecognizer.md)* recognizer | Pointer to the gesture recognizer instance. |
-| [ArkUI_GestureEventTargetInfo](capi-arkui-nativemodule-arkui-gestureeventtargetinfo.md)** info | Double pointer to the information about a gesture event target. |
+| [ArkUI_GestureRecognizer](capi-arkui-nativemodule-arkui-gesturerecognizer.md)\* recognizer | Pointer to the gesture recognizer instance. |
+| [ArkUI_GestureEventTargetInfo](capi-arkui-nativemodule-arkui-gestureeventtargetinfo.md)\*\* info | Double pointer to the information about a gesture event target. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| int32_t | Result code. <br>Returns ARKUI_ERROR_CODE_NO_ERROR if the operation is successful. <br>Returns ARKUI_ERROR_CODE_PARAM_INVALID if a parameter error occurs. |
+| int32_t | Result code. <br>Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) if the operation is successful. <br>Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-error-code-h.md#arkui_errorcode) if a parameter error occurs. |
 
 ### OH_ArkUI_GestureEventTargetInfo_IsScrollBegin()
 
@@ -1179,14 +1179,14 @@ Obtains whether this scrollable container component is scrolled to the top.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_GestureEventTargetInfo](capi-arkui-nativemodule-arkui-gestureeventtargetinfo.md)* info | Pointer to the information about a gesture event target. |
-| bool* ret | Pointer to the **ret** parameter indicating whether this scrollable container component is scrolled to the top. The value **true** means that the component is scrolled to the top, and **false** means the opposite. |
+| [ArkUI_GestureEventTargetInfo](capi-arkui-nativemodule-arkui-gestureeventtargetinfo.md)\* info | Pointer to the information about a gesture event target. |
+| bool\* ret | Pointer to the **ret** parameter indicating whether this scrollable container component is scrolled to the top. The value **true** means that the component is scrolled to the top, and **false** means the opposite. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| int32_t | Result code. <br>Returns ARKUI_ERROR_CODE_NO_ERROR if the operation is successful. <br>Returns ARKUI_ERROR_CODE_PARAM_INVALID if a parameter error occurs. <br>Returns ARKUI_ERROR_CODE_NON_SCROLLABLE_CONTAINER if the component is not a scrollable container. |
+| int32_t | Result code. <br>Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) if the operation is successful. <br>Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-error-code-h.md#arkui_errorcode) if a parameter error occurs. <br>Returns [ARKUI_ERROR_CODE_NON_SCROLLABLE_CONTAINER](capi-error-code-h.md#arkui_errorcode) if the component is not a scrollable container. |
 
 ### OH_ArkUI_GestureEventTargetInfo_IsScrollEnd()
 
@@ -1208,14 +1208,14 @@ Obtains whether this scrollable container component is scrolled to the bottom.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_GestureEventTargetInfo](capi-arkui-nativemodule-arkui-gestureeventtargetinfo.md)* info | Pointer to the information about a gesture event target. |
-| bool* ret | Pointer to the **ret** parameter indicating whether this scrollable container component is scrolled to the bottom. The value **true** means that the component is scrolled to the bottom, and **false** means the opposite. |
+| [ArkUI_GestureEventTargetInfo](capi-arkui-nativemodule-arkui-gestureeventtargetinfo.md)\* info | Pointer to the information about a gesture event target. |
+| bool\* ret | Pointer to the **ret** parameter indicating whether this scrollable container component is scrolled to the bottom. The value **true** means that the component is scrolled to the bottom, and **false** means the opposite. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| int32_t | Result code. <br>Returns ARKUI_ERROR_CODE_NO_ERROR if the operation is successful. <br>Returns ARKUI_ERROR_CODE_PARAM_INVALID if a parameter error occurs. <br>Returns ARKUI_ERROR_CODE_NON_SCROLLABLE_CONTAINER if the component is not a scrollable container. |
+| int32_t | Result code. <br>Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) if the operation is successful. <br>Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-error-code-h.md#arkui_errorcode) if a parameter error occurs. <br>Returns [ARKUI_ERROR_CODE_NON_SCROLLABLE_CONTAINER](capi-error-code-h.md#arkui_errorcode) if the component is not a scrollable container. |
 
 ### OH_ArkUI_GetPanGestureDirectionMask()
 
@@ -1237,14 +1237,14 @@ Obtains the direction of a pan gesture. It is recommended to use **OH_ArkUI_GetG
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_GestureRecognizer](capi-arkui-nativemodule-arkui-gesturerecognizer.md)* recognizer | Pointer to the gesture recognizer instance. |
-| ArkUI_GestureDirectionMask* directionMask | Pointer to the pan direction. |
+| [ArkUI_GestureRecognizer](capi-arkui-nativemodule-arkui-gesturerecognizer.md)\* recognizer | Pointer to the gesture recognizer instance. |
+| ArkUI_GestureDirectionMask\* directionMask | Pointer to the pan direction. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| int32_t | Result code. <br>Returns ARKUI_ERROR_CODE_NO_ERROR if the operation is successful. <br>Returns ARKUI_ERROR_CODE_PARAM_INVALID if a parameter error occurs. |
+| int32_t | Result code. <br>Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) if the operation is successful. <br>Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-error-code-h.md#arkui_errorcode) if a parameter error occurs. |
 
 ### OH_ArkUI_IsBuiltInGesture()
 
@@ -1266,7 +1266,7 @@ Obtains whether a gesture is a built-in gesture.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_GestureRecognizer](capi-arkui-nativemodule-arkui-gesturerecognizer.md)* recognizer | Pointer to the gesture recognizer instance. |
+| [ArkUI_GestureRecognizer](capi-arkui-nativemodule-arkui-gesturerecognizer.md)\* recognizer | Pointer to the gesture recognizer instance. |
 
 **Returns**:
 
@@ -1294,16 +1294,16 @@ Obtains the tag of a gesture recognizer.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_GestureRecognizer](capi-arkui-nativemodule-arkui-gesturerecognizer.md)* recognizer | Pointer to the gesture recognizer instance. |
-| char* buffer | Pointer to the output buffer. |
+| [ArkUI_GestureRecognizer](capi-arkui-nativemodule-arkui-gesturerecognizer.md)\* recognizer | Pointer to the gesture recognizer instance. |
+| char\* buffer | Pointer to the output buffer. |
 | int32_t bufferSize | Size of the buffer, which limits the length of the gesture recognizer tag string that can be written. |
-| int32_t* result | Pointer to the length of the copied string. |
+| int32_t\* result | Pointer to the length of the copied string. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| int32_t | Result code. <br>Returns ARKUI_ERROR_CODE_NO_ERROR if the operation is successful. <br>Returns ARKUI_ERROR_CODE_PARAM_INVALID if a parameter error occurs. <br>Returns ARKUI_ERROR_CODE_BUFFER_SIZE_NOT_ENOUGH if the storage space is insufficient. |
+| int32_t | Result code. <br>Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) if the operation is successful. <br>Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-error-code-h.md#arkui_errorcode) if a parameter error occurs. <br>Returns [ARKUI_ERROR_CODE_BUFFER_SIZE_NOT_ENOUGH](capi-error-code-h.md#arkui_errorcode) if the storage space is insufficient. |
 
 ### OH_ArkUI_GetGestureBindNodeId()
 
@@ -1325,16 +1325,16 @@ Obtains the ID of the component bound to a gesture recognizer (in string format,
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_GestureRecognizer](capi-arkui-nativemodule-arkui-gesturerecognizer.md)* recognizer | Pointer to the gesture recognizer instance. |
-| char* nodeId | Pointer to the component ID. |
+| [ArkUI_GestureRecognizer](capi-arkui-nativemodule-arkui-gesturerecognizer.md)\* recognizer | Pointer to the gesture recognizer instance. |
+| char\* nodeId | Pointer to the component ID. |
 | int32_t size | Size of the **nodeId** buffer, which limits the length of the component ID string that can be written. |
-| int32_t* result | Pointer to the length of the copied string. |
+| int32_t\* result | Pointer to the length of the copied string. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| int32_t | Result code. <br>Returns ARKUI_ERROR_CODE_NO_ERROR if the operation is successful. <br>Returns ARKUI_ERROR_CODE_PARAM_INVALID if a parameter error occurs. <br>Returns ARKUI_ERROR_CODE_BUFFER_SIZE_NOT_ENOUGH if the storage space is insufficient. |
+| int32_t | Result code. <br>Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) if the operation is successful. <br>Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-error-code-h.md#arkui_errorcode) if a parameter error occurs. <br>Returns [ARKUI_ERROR_CODE_BUFFER_SIZE_NOT_ENOUGH](capi-error-code-h.md#arkui_errorcode) if the storage space is insufficient. |
 
 ### OH_ArkUI_IsGestureRecognizerValid()
 
@@ -1356,7 +1356,7 @@ Obtains whether a gesture recognizer is valid.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_GestureRecognizer](capi-arkui-nativemodule-arkui-gesturerecognizer.md)* recognizer | Pointer to the gesture recognizer instance. |
+| [ArkUI_GestureRecognizer](capi-arkui-nativemodule-arkui-gesturerecognizer.md)\* recognizer | Pointer to the gesture recognizer instance. |
 
 **Returns**:
 
@@ -1384,13 +1384,13 @@ Obtains custom data in the parallel built-in gesture event.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_ParallelInnerGestureEvent](capi-arkui-nativemodule-arkui-parallelinnergestureevent.md)* event | Pointer to the parallel built-in gesture event. |
+| [ArkUI_ParallelInnerGestureEvent](capi-arkui-nativemodule-arkui-parallelinnergestureevent.md)\* event | Pointer to the parallel built-in gesture event. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| void* | Pointer to user-defined data. |
+| void\* | Pointer to user-defined data. |
 
 ### OH_ArkUI_ParallelInnerGestureEvent_GetCurrentRecognizer()
 
@@ -1412,13 +1412,13 @@ Obtains the current gesture recognizer in a parallel built-in gesture event.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_ParallelInnerGestureEvent](capi-arkui-nativemodule-arkui-parallelinnergestureevent.md)* event | Pointer to the parallel built-in gesture event. |
+| [ArkUI_ParallelInnerGestureEvent](capi-arkui-nativemodule-arkui-parallelinnergestureevent.md)\* event | Pointer to the parallel built-in gesture event. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [ArkUI_GestureRecognizer*](capi-arkui-nativemodule-arkui-gesturerecognizer.md) | Pointer to the current gesture recognizer. |
+| [ArkUI_GestureRecognizer\*](capi-arkui-nativemodule-arkui-gesturerecognizer.md) | Pointer to the current gesture recognizer. |
 
 ### OH_ArkUI_ParallelInnerGestureEvent_GetConflictRecognizers()
 
@@ -1440,15 +1440,15 @@ Obtains the conflicting gesture recognizers in a parallel built-in gesture event
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_ParallelInnerGestureEvent](capi-arkui-nativemodule-arkui-parallelinnergestureevent.md)* event | Pointer to the parallel built-in gesture event. |
-| ArkUI_GestureRecognizerHandleArray* array | Pointer to the array of conflicting gesture recognizers. |
-| int32_t* size | Pointer to the size of the array of conflicting gesture recognizers. |
+| [ArkUI_ParallelInnerGestureEvent](capi-arkui-nativemodule-arkui-parallelinnergestureevent.md)\* event | Pointer to the parallel built-in gesture event. |
+| ArkUI_GestureRecognizerHandleArray\* array | Pointer to the array of conflicting gesture recognizers. |
+| int32_t\* size | Pointer to the size of the array of conflicting gesture recognizers. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| int32_t | Result code. <br>Returns ARKUI_ERROR_CODE_NO_ERROR if the operation is successful. <br>Returns ARKUI_ERROR_CODE_PARAM_INVALID if a parameter error occurs. |
+| int32_t | Result code. <br>Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) if the operation is successful. <br>Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-error-code-h.md#arkui_errorcode) if a parameter error occurs. |
 
 ### OH_ArkUI_SetArkUIGestureRecognizerDisposeNotify()
 
@@ -1470,15 +1470,15 @@ Sets a callback function for notifying gesture recognizer destruction.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_GestureRecognizer](capi-arkui-nativemodule-arkui-gesturerecognizer.md)* recognizer | Pointer to the gesture recognizer instance. |
+| [ArkUI_GestureRecognizer](capi-arkui-nativemodule-arkui-gesturerecognizer.md)\* recognizer | Pointer to the gesture recognizer instance. |
 | [ArkUI_GestureRecognizerDisposeNotifyCallback](capi-native-gesture-h.md#arkui_gesturerecognizerdisposenotifycallback) callback | Callback for notifying gesture recognizer destruction. |
-| void* userData | Pointer to the user-defined data, which is passed through to the caller in the gesture recognizer object destruction notification callback. |
+| void\* userData | Pointer to the user-defined data, which is passed through to the caller in the gesture recognizer object destruction notification callback. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| int32_t | Result code. <br>Returns ARKUI_ERROR_CODE_NO_ERROR if the operation is successful. <br>Returns ARKUI_ERROR_CODE_PARAM_INVALID if a parameter error occurs. |
+| int32_t | Result code. <br>Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) if the operation is successful. <br>Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-error-code-h.md#arkui_errorcode) if a parameter error occurs. |
 
 ### OH_ArkUI_GetGestureParam_DirectMask()
 
@@ -1500,14 +1500,14 @@ Obtains the swipe direction of a gesture recognizer.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_GestureRecognizer](capi-arkui-nativemodule-arkui-gesturerecognizer.md)* recognizer | Pointer to the gesture recognizer instance. |
-| ArkUI_GestureDirectionMask* directMask | Pointer to the swipe direction of the gesture recognizer. |
+| [ArkUI_GestureRecognizer](capi-arkui-nativemodule-arkui-gesturerecognizer.md)\* recognizer | Pointer to the gesture recognizer instance. |
+| ArkUI_GestureDirectionMask\* directMask | Pointer to the swipe direction of the gesture recognizer. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| int32_t | Result code. <br>Returns ARKUI_ERROR_CODE_NO_ERROR if the operation is successful. <br>Returns ARKUI_ERROR_CODE_PARAM_INVALID if a parameter error occurs. |
+| int32_t | Result code. <br>Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) if the operation is successful. <br>Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-error-code-h.md#arkui_errorcode) if a parameter error occurs. |
 
 ### OH_ArkUI_GetGestureParam_FingerCount()
 
@@ -1529,14 +1529,14 @@ Obtains the number of fingers used by a gesture recognizer.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_GestureRecognizer](capi-arkui-nativemodule-arkui-gesturerecognizer.md)* recognizer | Pointer to the gesture recognizer instance. |
-| int* finger | Pointer to the number of fingers used by the gesture recognizer. |
+| [ArkUI_GestureRecognizer](capi-arkui-nativemodule-arkui-gesturerecognizer.md)\* recognizer | Pointer to the gesture recognizer instance. |
+| int\* finger | Pointer to the number of fingers used by the gesture recognizer. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| int32_t | Result code. <br>Returns ARKUI_ERROR_CODE_NO_ERROR if the operation is successful. <br>Returns ARKUI_ERROR_CODE_PARAM_INVALID if a parameter error occurs. |
+| int32_t | Result code. <br>Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) if the operation is successful. <br>Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-error-code-h.md#arkui_errorcode) if a parameter error occurs. |
 
 ### OH_ArkUI_GetGestureParam_limitFingerCount()
 
@@ -1558,14 +1558,14 @@ Checks whether a gesture recognizer has a finger count limit.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_GestureRecognizer](capi-arkui-nativemodule-arkui-gesturerecognizer.md)* recognizer | Pointer to the gesture recognizer instance. |
-| bool* isLimited | Pointer to the parameter indicating whether the gesture recognizer has a finger count limit. **true** indicates that the gesture recognizer has a finger count limit. **false** indicates that the gesture recognizer does not have a finger count limit. |
+| [ArkUI_GestureRecognizer](capi-arkui-nativemodule-arkui-gesturerecognizer.md)\* recognizer | Pointer to the gesture recognizer instance. |
+| bool\* isLimited | Pointer to the parameter indicating whether the gesture recognizer has a finger count limit. **true** indicates that the gesture recognizer has a finger count limit. **false** indicates that the gesture recognizer does not have a finger count limit. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| int32_t | Result code. <br>Returns ARKUI_ERROR_CODE_NO_ERROR if the operation is successful. <br>Returns ARKUI_ERROR_CODE_PARAM_INVALID if a parameter error occurs. |
+| int32_t | Result code. <br>Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) if the operation is successful. <br>Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-error-code-h.md#arkui_errorcode) if a parameter error occurs. |
 
 ### OH_ArkUI_GetGestureParam_repeat()
 
@@ -1587,14 +1587,14 @@ Checks whether a gesture recognizer continuously triggers event callbacks.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_GestureRecognizer](capi-arkui-nativemodule-arkui-gesturerecognizer.md)* recognizer | Pointer to the gesture recognizer instance. |
-| bool* isRepeat | Pointer to the parameter indicating whether the gesture recognizer continuously triggers event callbacks. The value **true** means to continuously trigger event callbacks, and false means the opposite. |
+| [ArkUI_GestureRecognizer](capi-arkui-nativemodule-arkui-gesturerecognizer.md)\* recognizer | Pointer to the gesture recognizer instance. |
+| bool\* isRepeat | Pointer to the parameter indicating whether the gesture recognizer continuously triggers event callbacks. The value **true** means to continuously trigger event callbacks, and false means the opposite. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| int32_t | Result code. <br>Returns ARKUI_ERROR_CODE_NO_ERROR if the operation is successful. <br>Returns ARKUI_ERROR_CODE_RECOGNIZER_TYPE_NOT_SUPPORTED if the gesture recognizer type is not supported. |
+| int32_t | Result code. <br>Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) if the operation is successful. <br>Returns [ARKUI_ERROR_CODE_RECOGNIZER_TYPE_NOT_SUPPORTED](capi-error-code-h.md#arkui_errorcode) if the gesture recognizer type is not supported. |
 
 ### OH_ArkUI_GetGestureParam_distance()
 
@@ -1616,14 +1616,14 @@ Obtains the allowed movement distance range for a gesture recognizer.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_GestureRecognizer](capi-arkui-nativemodule-arkui-gesturerecognizer.md)* recognizer | Pointer to the gesture recognizer instance. |
-| double* distance | Pointer to the allowed movement distance range of the gesture recognizer. The unit is px. |
+| [ArkUI_GestureRecognizer](capi-arkui-nativemodule-arkui-gesturerecognizer.md)\* recognizer | Pointer to the gesture recognizer instance. |
+| double\* distance | Pointer to the allowed movement distance range of the gesture recognizer. The unit is px. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| int32_t | Result code. <br>Returns ARKUI_ERROR_CODE_NO_ERROR if the operation is successful. <br>Returns ARKUI_ERROR_CODE_RECOGNIZER_TYPE_NOT_SUPPORTED if the gesture recognizer type is not supported. |
+| int32_t | Result code. <br>Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) if the operation is successful. <br>Returns [ARKUI_ERROR_CODE_RECOGNIZER_TYPE_NOT_SUPPORTED](capi-error-code-h.md#arkui_errorcode) if the gesture recognizer type is not supported. |
 
 ### OH_ArkUI_GetGestureParam_speed()
 
@@ -1645,14 +1645,14 @@ Obtains the minimum swipe speed recognized by a gesture recognizer.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_GestureRecognizer](capi-arkui-nativemodule-arkui-gesturerecognizer.md)* recognizer | Pointer to the gesture recognizer instance. |
-| double* speed | Pointer to the minimum swipe speed recognized by the gesture recognizer. The unit is px/s. |
+| [ArkUI_GestureRecognizer](capi-arkui-nativemodule-arkui-gesturerecognizer.md)\* recognizer | Pointer to the gesture recognizer instance. |
+| double\* speed | Pointer to the minimum swipe speed recognized by the gesture recognizer. The unit is px/s. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| int32_t | Result code. <br>Returns ARKUI_ERROR_CODE_NO_ERROR if the operation is successful. <br>Returns ARKUI_ERROR_CODE_RECOGNIZER_TYPE_NOT_SUPPORTED if the gesture recognizer type is not supported. |
+| int32_t | Result code. <br>Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) if the operation is successful. <br>Returns [ARKUI_ERROR_CODE_RECOGNIZER_TYPE_NOT_SUPPORTED](capi-error-code-h.md#arkui_errorcode) if the gesture recognizer type is not supported. |
 
 ### OH_ArkUI_GetGestureParam_duration()
 
@@ -1674,14 +1674,14 @@ Obtains the minimum duration required to trigger a long press by a gesture recog
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_GestureRecognizer](capi-arkui-nativemodule-arkui-gesturerecognizer.md)* recognizer | Pointer to the gesture recognizer instance. |
-| int* duration | Pointer to the minimum duration for a long press. The unit is ms. |
+| [ArkUI_GestureRecognizer](capi-arkui-nativemodule-arkui-gesturerecognizer.md)\* recognizer | Pointer to the gesture recognizer instance. |
+| int\* duration | Pointer to the minimum duration for a long press. The unit is ms. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| int32_t | Result code. <br>Returns ARKUI_ERROR_CODE_NO_ERROR if the operation is successful. <br>Returns ARKUI_ERROR_CODE_RECOGNIZER_TYPE_NOT_SUPPORTED if the gesture recognizer type is not supported. |
+| int32_t | Result code. <br>Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) if the operation is successful. <br>Returns [ARKUI_ERROR_CODE_RECOGNIZER_TYPE_NOT_SUPPORTED](capi-error-code-h.md#arkui_errorcode) if the gesture recognizer type is not supported. |
 
 ### OH_ArkUI_GetGestureParam_angle()
 
@@ -1703,14 +1703,14 @@ Obtains the minimum angle change required for a rotation gesture to be recognize
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_GestureRecognizer](capi-arkui-nativemodule-arkui-gesturerecognizer.md)* recognizer | Pointer to the gesture recognizer instance. |
-| double* angle | Pointer to the minimum angle change. The unit is deg. |
+| [ArkUI_GestureRecognizer](capi-arkui-nativemodule-arkui-gesturerecognizer.md)\* recognizer | Pointer to the gesture recognizer instance. |
+| double\* angle | Pointer to the minimum angle change. The unit is deg. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| int32_t | Result code. <br>Returns ARKUI_ERROR_CODE_NO_ERROR if the operation is successful. <br>Returns ARKUI_ERROR_CODE_RECOGNIZER_TYPE_NOT_SUPPORTED if the gesture recognizer type is not supported. |
+| int32_t | Result code. <br>Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) if the operation is successful. <br>Returns [ARKUI_ERROR_CODE_RECOGNIZER_TYPE_NOT_SUPPORTED](capi-error-code-h.md#arkui_errorcode) if the gesture recognizer type is not supported. |
 
 ### OH_ArkUI_GetGestureParam_distanceThreshold()
 
@@ -1732,14 +1732,14 @@ Obtains the movement threshold distance for gesture recognition.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_GestureRecognizer](capi-arkui-nativemodule-arkui-gesturerecognizer.md)* recognizer | Pointer to the gesture recognizer instance. |
-| distanceThresHold | Pointer to the movement distance threshold of the gesture recognizer. The unit is px. |
+| [ArkUI_GestureRecognizer](capi-arkui-nativemodule-arkui-gesturerecognizer.md)\* recognizer | Pointer to the gesture recognizer instance. |
+| double\* distanceThreshold | Pointer to the movement distance threshold of the gesture recognizer. The unit is px. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| int32_t | Result code. <br>Returns ARKUI_ERROR_CODE_NO_ERROR if the operation is successful. <br>Returns ARKUI_ERROR_CODE_RECOGNIZER_TYPE_NOT_SUPPORTED if the gesture recognizer type is not supported. |
+| int32_t | Result code. <br>Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) if the operation is successful. <br>Returns [ARKUI_ERROR_CODE_RECOGNIZER_TYPE_NOT_SUPPORTED](capi-error-code-h.md#arkui_errorcode) if the gesture recognizer type is not supported. |
 
 ### OH_ArkUI_LongPressGesture_GetAllowableMovement()
 
@@ -1761,14 +1761,14 @@ Obtains the maximum movement distance allowed for gesture recognition by the lon
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_GestureRecognizer](capi-arkui-nativemodule-arkui-gesturerecognizer.md)* recognizer | Pointer to the gesture recognizer instance. |
-| double* allowableMovement | Pointer to the maximum movement distance of the gesture recognized by the long-press gesture recognizer, in px. |
+| [ArkUI_GestureRecognizer](capi-arkui-nativemodule-arkui-gesturerecognizer.md)\* recognizer | Pointer to the gesture recognizer instance. |
+| double\* allowableMovement | Pointer to the maximum movement distance of the gesture recognized by the long-press gesture recognizer, in px. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| ArkUI_ErrorCode | Result code. <br>Returns ARKUI_ERROR_CODE_NO_ERROR if the operation is successful. <br>Returns ARKUI_ERROR_CODE_PARAM_INVALID if a parameter error occurs. <br>Returns ARKUI_ERROR_CODE_RECOGNIZER_TYPE_NOT_SUPPORTED if the gesture recognizer type is not supported. |
+| ArkUI_ErrorCode | Result code. <br>Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) if the operation is successful. <br>Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-error-code-h.md#arkui_errorcode) if a parameter error occurs. <br>Returns [ARKUI_ERROR_CODE_RECOGNIZER_TYPE_NOT_SUPPORTED](capi-error-code-h.md#arkui_errorcode) if the gesture recognizer type is not supported. |
 
 ### OH_ArkUI_PanGesture_SetDistanceMap()
 
@@ -1790,16 +1790,16 @@ Sets the minimum sliding distance threshold mapping for gesture recognition, whi
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_GestureRecognizer](capi-arkui-nativemodule-arkui-gesturerecognizer.md)* recognizer | Pointer to the gesture recognizer instance. |
+| [ArkUI_GestureRecognizer](capi-arkui-nativemodule-arkui-gesturerecognizer.md)\* recognizer | Pointer to the gesture recognizer instance. |
 | int size | Number of elements in the **toolTypeArray** and **distanceArray** arrays. The value must be greater than 0 and must match the actual number of elements in **toolTypeArray** and **distanceArray**. |
-| int* toolTypeArray | Pointer to the array of input event tool types. The element values are specified by UI_INPUT_EVENT_TOOL_TYPE_XXX. If a value outside this range is set, the setting does not take effect. |
-| double* distanceArray | Pointer to the array of minimum sliding distance thresholds. The value range is (0, +∞), in px. If 0 or a negative number is passed in, the setting does not take effect. **distanceArray[i]** indicates the minimum sliding distance threshold for the tool type corresponding to **toolTypeArray[i]**. |
+| int\* toolTypeArray | Pointer to the array of input event tool types. The element values are specified by UI_INPUT_EVENT_TOOL_TYPE_XXX. If a value outside this range is set, the setting does not take effect. |
+| double\* distanceArray | Pointer to the array of minimum sliding distance thresholds. The value range is (0, +∞), in px. If 0 or a negative number is passed in, the setting does not take effect. **distanceArray[i]** indicates the minimum sliding distance threshold for the tool type corresponding to **toolTypeArray[i]**. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| ArkUI_ErrorCode | Result code. <br>Returns ARKUI_ERROR_CODE_NO_ERROR if the operation is successful. <br>Returns ARKUI_ERROR_CODE_PARAM_INVALID if a parameter error occurs. <br>Returns ARKUI_ERROR_CODE_RECOGNIZER_TYPE_NOT_SUPPORTED if the gesture recognizer type is not supported. |
+| ArkUI_ErrorCode | Result code. <br>Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) if the operation is successful. <br>Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-error-code-h.md#arkui_errorcode) if a parameter error occurs. <br>Returns [ARKUI_ERROR_CODE_RECOGNIZER_TYPE_NOT_SUPPORTED](capi-error-code-h.md#arkui_errorcode) if the gesture recognizer type is not supported. |
 
 ### OH_ArkUI_PanGesture_GetDistanceByToolType()
 
@@ -1821,15 +1821,15 @@ Obtains the gesture movement threshold of the gesture recognizer. This API only 
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_GestureRecognizer](capi-arkui-nativemodule-arkui-gesturerecognizer.md)* recognizer | Pointer to the gesture recognizer instance. |
+| [ArkUI_GestureRecognizer](capi-arkui-nativemodule-arkui-gesturerecognizer.md)\* recognizer | Pointer to the gesture recognizer instance. |
 | int toolType | Tool type of the input event. The value specified by UI_INPUT_EVENT_TOOL_TYPE_XXX. Only threshold querying for device types modified by **OH_ArkUI_PanGesture_SetDistanceMap** and the [UI_INPUT_EVENT_TOOL_TYPE_UNKNOWN](capi-ui-input-event-h.md#anonymous1) type is supported. Other types that have not been set will not return corresponding thresholds. |
-| double* distance | Pointer to the movement distance threshold of the gesture recognizer. The unit is px. |
+| double\* distance | Pointer to the movement distance threshold of the gesture recognizer. The unit is px. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| ArkUI_ErrorCode | Result code. <br>Returns ARKUI_ERROR_CODE_NO_ERROR if the operation is successful. <br>Returns ARKUI_ERROR_CODE_PARAM_INVALID if a parameter error occurs. <br>Returns ARKUI_ERROR_CODE_RECOGNIZER_TYPE_NOT_SUPPORTED if the gesture recognizer type is not supported. |
+| ArkUI_ErrorCode | Result code. <br>Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) if the operation is successful. <br>Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-error-code-h.md#arkui_errorcode) if a parameter error occurs. <br>Returns [ARKUI_ERROR_CODE_RECOGNIZER_TYPE_NOT_SUPPORTED](capi-error-code-h.md#arkui_errorcode) if the gesture recognizer type is not supported. |
 
 ### OH_ArkUI_SetTouchTestDoneCallback()
 
@@ -1851,15 +1851,15 @@ Registers a callback that is executed after all gesture recognizers are collecte
 
 | Parameter | Description |
 | -- | -- |
-| rkUI_NodeHandle node | Handle to the node on which the callback is to be set. |
-| void* userData | Pointer to the user-defined data, which is passed back to the caller as the **userData** parameter in the **touchTestDone** callback. |
-| void (*touchTestDone)(ArkUI_GestureEvent* event | Callback for completion of gesture recognizer collection. **event** indicates the basic information about the gesture, **recognizers** indicates the gesture recognizer array, **count** indicates the number of gesture recognizers, and **userData** indicates the user-defined data. |
+| ArkUI_NodeHandle node | Handle to the node on which the callback is to be set. |
+| void\* userData | Pointer to the user-defined data, which is passed back to the caller as the **userData** parameter in the **touchTestDone** callback. |
+| void (\*touchTestDone)(ArkUI_GestureEvent\* event, ArkUI_GestureRecognizerHandleArray recognizers, int32_t count, void\* userData) | Callback for completion of gesture recognizer collection. **event** indicates the basic information about the gesture, **recognizers** indicates the gesture recognizer array, **count** indicates the number of gesture recognizers, and **userData** indicates the user-defined data. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| ArkUI_ErrorCode | Result code. <br>Returns ARKUI_ERROR_CODE_NO_ERROR if the operation is successful. <br>Returns ARKUI_ERROR_CODE_PARAM_INVALID if a parameter error occurs. |
+| ArkUI_ErrorCode | Result code. <br>Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) if the operation is successful. <br>Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-error-code-h.md#arkui_errorcode) if a parameter error occurs. |
 
 ### OH_ArkUI_GestureInterrupter_GetUserData()
 
@@ -1881,13 +1881,13 @@ Obtains the custom data from a gesture interruption event.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_GestureInterruptInfo](capi-arkui-nativemodule-arkui-gestureinterruptinfo.md)* event | Pointer to the gesture interruption information. |
+| [ArkUI_GestureInterruptInfo](capi-arkui-nativemodule-arkui-gestureinterruptinfo.md)\* event | Pointer to the gesture interruption information. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| void* | Pointer to user-defined data. |
+| void\* | Pointer to user-defined data. |
 
 ### OH_ArkUI_PreventGestureRecognizerBegin()
 
@@ -1909,13 +1909,13 @@ Prevents a gesture recognizer from participating in the current gesture recognit
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_GestureRecognizer](capi-arkui-nativemodule-arkui-gesturerecognizer.md)* recognizer | Pointer to the gesture recognizer instance. |
+| [ArkUI_GestureRecognizer](capi-arkui-nativemodule-arkui-gesturerecognizer.md)\* recognizer | Pointer to the gesture recognizer instance. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| ArkUI_ErrorCode | Result code. <br>Returns ARKUI_ERROR_CODE_NO_ERROR if the operation is successful. <br>Returns ARKUI_ERROR_CODE_PARAM_INVALID if a parameter error occurs. |
+| ArkUI_ErrorCode | Result code. <br>Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) if the operation is successful. <br>Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-error-code-h.md#arkui_errorcode) if a parameter error occurs. |
 
 ### OH_ArkUI_LongPressGesture_SetAllowableMovement()
 
@@ -1937,14 +1937,14 @@ Sets the maximum movement distance allowed for gesture recognition by the long p
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_GestureRecognizer](capi-arkui-nativemodule-arkui-gesturerecognizer.md)* recognizer | Pointer to the gesture recognizer instance. |
+| [ArkUI_GestureRecognizer](capi-arkui-nativemodule-arkui-gesturerecognizer.md)\* recognizer | Pointer to the gesture recognizer instance. |
 | double allowableMovement | Maximum movement distance of the gesture recognized by the long-press gesture recognizer. <br>Unit: px. <br>Value range: (0, +∞). If the value is set to less than or equal to 0, the default value **15** is used. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| ArkUI_ErrorCode | Result code. <br>Returns ARKUI_ERROR_CODE_NO_ERROR if the operation is successful. <br>Returns ARKUI_ERROR_CODE_PARAM_INVALID if a parameter error occurs. <br>Returns ARKUI_ERROR_CODE_RECOGNIZER_TYPE_NOT_SUPPORTED if the gesture recognizer type is not supported. |
+| ArkUI_ErrorCode | Result code. <br>Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) if the operation is successful. <br>Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-error-code-h.md#arkui_errorcode) if a parameter error occurs. <br>Returns [ARKUI_ERROR_CODE_RECOGNIZER_TYPE_NOT_SUPPORTED](capi-error-code-h.md#arkui_errorcode) if the gesture recognizer type is not supported. |
 
 ### OH_ArkUI_GestureCollectInterceptInfo_GetResponseRecognizers()
 
@@ -1966,15 +1966,15 @@ Obtains gesture recognizer handles from gesture collection interception informat
 
 | Parameter | Description |
 | -- | -- |
-| [const ArkUI_GestureCollectInterceptInfo](capi-arkui-nativemodule-arkui-gesturecollectinterceptinfo.md)* info | Pointer to the gesture collection interception information. |
-| ArkUI_GestureRecognizerHandleArray* array | Pointer to the gesture recognizer handle array. |
-| int32_t* size | Pointer to the size of the gesture recognizer handle array. |
+| [const ArkUI_GestureCollectInterceptInfo](capi-arkui-nativemodule-arkui-gesturecollectinterceptinfo.md)\* info | Pointer to the gesture collection interception information. |
+| ArkUI_GestureRecognizerHandleArray\* array | Pointer to the gesture recognizer handle array. |
+| int32_t\* size | Pointer to the size of the gesture recognizer handle array. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| ArkUI_ErrorCode | ARKUI_ERROR_CODE_NO_ERROR if the operation is successful. <br>ARKUI_ERROR_CODE_PARAM_INVALID if a parameter error occurs. |
+| ArkUI_ErrorCode | [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) if the operation is successful. <br>[ARKUI_ERROR_CODE_PARAM_INVALID](capi-error-code-h.md#arkui_errorcode) if a parameter error occurs. |
 
 ### OH_ArkUI_GestureCollectInterceptInfo_GetTouchRecognizers()
 
@@ -1996,15 +1996,15 @@ Obtains touch recognizer handles from gesture collection interception informatio
 
 | Parameter | Description |
 | -- | -- |
-| [const ArkUI_GestureCollectInterceptInfo](capi-arkui-nativemodule-arkui-gesturecollectinterceptinfo.md)* info | Pointer to the gesture collection interception information. |
-| ArkUI_TouchRecognizerHandleArray* recognizers | Pointer to the touch recognizer handle array. |
-| int32_t* size | Pointer to the size of the touch recognizer handle array. |
+| [const ArkUI_GestureCollectInterceptInfo](capi-arkui-nativemodule-arkui-gesturecollectinterceptinfo.md)\* info | Pointer to the gesture collection interception information. |
+| ArkUI_TouchRecognizerHandleArray\* recognizers | Pointer to the touch recognizer handle array. |
+| int32_t\* size | Pointer to the size of the touch recognizer handle array. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| ArkUI_ErrorCode | ARKUI_ERROR_CODE_NO_ERROR if the operation is successful. <br>ARKUI_ERROR_CODE_PARAM_INVALID if a parameter error occurs. |
+| ArkUI_ErrorCode | [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) if the operation is successful. <br>[ARKUI_ERROR_CODE_PARAM_INVALID](capi-error-code-h.md#arkui_errorcode) if a parameter error occurs. |
 
 ### OH_ArkUI_GestureCollectInterceptInfo_SetGestureCollectIntervention()
 
@@ -2026,14 +2026,14 @@ Sets the intervention mode for gesture collection.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_GestureCollectInterceptInfo](capi-arkui-nativemodule-arkui-gesturecollectinterceptinfo.md)* info | Pointer to the gesture collection interception information. |
+| [ArkUI_GestureCollectInterceptInfo](capi-arkui-nativemodule-arkui-gesturecollectinterceptinfo.md)\* info | Pointer to the gesture collection interception information. |
 | [OH_ArkUI_GestureCollectIntervention](capi-native-gesture-h.md#oh_arkui_gesturecollectintervention) intervention | Gesture collection intervention mode, which is of the [OH_ArkUI_GestureCollectIntervention](capi-native-gesture-h.md#oh_arkui_gesturecollectintervention) type. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| ArkUI_ErrorCode | ARKUI_ERROR_CODE_NO_ERROR if the operation is successful. <br>ARKUI_ERROR_CODE_PARAM_INVALID if a parameter error occurs. |
+| ArkUI_ErrorCode | [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) if the operation is successful. <br>[ARKUI_ERROR_CODE_PARAM_INVALID](capi-error-code-h.md#arkui_errorcode) if a parameter error occurs. |
 
 ### OH_ArkUI_GetGestureBindNodeUniqueId()
 
@@ -2055,14 +2055,14 @@ Obtains the unique ID of the component bound to a gesture recognizer.
 
 | Parameter | Description |
 | -- | -- |
-| [const ArkUI_GestureRecognizer](capi-arkui-nativemodule-arkui-gesturerecognizer.md)* recognizer | Pointer to the gesture recognizer. |
-| int32_t* uniqueId | Pointer to the unique ID of the component bound to the gesture recognizer. |
+| [const ArkUI_GestureRecognizer](capi-arkui-nativemodule-arkui-gesturerecognizer.md)\* recognizer | Pointer to the gesture recognizer. |
+| int32_t\* uniqueId | Pointer to the unique ID of the component bound to the gesture recognizer. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| ArkUI_ErrorCode | ARKUI_ERROR_CODE_NO_ERROR if the operation is successful. <br>ARKUI_ERROR_CODE_PARAM_INVALID if a parameter error occurs. |
+| ArkUI_ErrorCode | [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) if the operation is successful. <br>[ARKUI_ERROR_CODE_PARAM_INVALID](capi-error-code-h.md#arkui_errorcode) if a parameter error occurs. |
 
 ### OH_ArkUI_TouchRecognizer_IsHostBelongsTo()
 
@@ -2113,7 +2113,7 @@ Checks whether the node bound to the gesture recognizer is a descendant node of 
 
 | Parameter | Description |
 | -- | -- |
-| [const ArkUI_GestureRecognizer](capi-arkui-nativemodule-arkui-gesturerecognizer.md)* recognizer | Pointer to the gesture recognizer. |
+| [const ArkUI_GestureRecognizer](capi-arkui-nativemodule-arkui-gesturerecognizer.md)\* recognizer | Pointer to the gesture recognizer. |
 | int32_t uniqueId | Unique ID of the component, which can be obtained by [OH_ArkUI_GetGestureBindNodeUniqueId](capi-native-gesture-h.md#oh_arkui_getgesturebindnodeuniqueid). |
 
 **Returns**:

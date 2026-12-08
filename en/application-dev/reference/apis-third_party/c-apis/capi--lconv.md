@@ -10,16 +10,16 @@
 
 | Name | Description |
 | -- | -- |
-| char *decimal_point | <!--Device-char *decimal_point--><!--Device-char *decimal_point-End--> |
-| char *thousands_sep | <!--Device-char *thousands_sep--><!--Device-char *thousands_sep-End--> |
-| char *grouping | <!--Device-char *grouping--><!--Device-char *grouping-End--> |
-| char *int_curr_symbol | <!--Device-char *int_curr_symbol--><!--Device-char *int_curr_symbol-End--> |
-| char *currency_symbol | <!--Device-char *currency_symbol--><!--Device-char *currency_symbol-End--> |
-| char *mon_decimal_point | <!--Device-char *mon_decimal_point--><!--Device-char *mon_decimal_point-End--> |
-| char *mon_thousands_sep | <!--Device-char *mon_thousands_sep--><!--Device-char *mon_thousands_sep-End--> |
-| char *mon_grouping | <!--Device-char *mon_grouping--><!--Device-char *mon_grouping-End--> |
-| char *positive_sign | <!--Device-char *positive_sign--><!--Device-char *positive_sign-End--> |
-| char *negative_sign | <!--Device-char *negative_sign--><!--Device-char *negative_sign-End--> |
+| char \*decimal_point | <!--Device-char *decimal_point--><!--Device-char *decimal_point-End--> |
+| char \*thousands_sep | <!--Device-char *thousands_sep--><!--Device-char *thousands_sep-End--> |
+| char \*grouping | <!--Device-char *grouping--><!--Device-char *grouping-End--> |
+| char \*int_curr_symbol | <!--Device-char *int_curr_symbol--><!--Device-char *int_curr_symbol-End--> |
+| char \*currency_symbol | <!--Device-char *currency_symbol--><!--Device-char *currency_symbol-End--> |
+| char \*mon_decimal_point | <!--Device-char *mon_decimal_point--><!--Device-char *mon_decimal_point-End--> |
+| char \*mon_thousands_sep | <!--Device-char *mon_thousands_sep--><!--Device-char *mon_thousands_sep-End--> |
+| char \*mon_grouping | <!--Device-char *mon_grouping--><!--Device-char *mon_grouping-End--> |
+| char \*positive_sign | <!--Device-char *positive_sign--><!--Device-char *positive_sign-End--> |
+| char \*negative_sign | <!--Device-char *negative_sign--><!--Device-char *negative_sign-End--> |
 | char int_frac_digits | <!--Device-char int_frac_digits--><!--Device-char int_frac_digits-End--> |
 | char frac_digits | <!--Device-char frac_digits--><!--Device-char frac_digits-End--> |
 | char p_cs_precedes | <!--Device-char p_cs_precedes--><!--Device-char p_cs_precedes-End--> |

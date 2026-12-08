@@ -24,12 +24,12 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| [GameController_ErrorCode OH_GameDevice_GetAllDeviceInfos(GameDevice_AllDeviceInfos** allDeviceInfos)](#oh_gamedevice_getalldeviceinfos) | 获取所有在线设备的信息。 |
+| [GameController_ErrorCode OH_GameDevice_GetAllDeviceInfos(GameDevice_AllDeviceInfos\*\* allDeviceInfos)](#oh_gamedevice_getalldeviceinfos) | 获取所有在线设备的信息。 |
 | [GameController_ErrorCode OH_GameDevice_RegisterDeviceMonitor(GameDevice_DeviceMonitorCallback deviceMonitorCallback)](#oh_gamedevice_registerdevicemonitor) | 注册设备状态变化事件的监听回调。 |
 | [GameController_ErrorCode OH_GameDevice_UnregisterDeviceMonitor(void)](#oh_gamedevice_unregisterdevicemonitor) | 取消注册设备状态变化事件的监听回调。 |
-| [GameController_ErrorCode OH_GameDevice_DestroyAllDeviceInfos(GameDevice_AllDeviceInfos** allDeviceInfos)](#oh_gamedevice_destroyalldeviceinfos) | 销毁所有设备信息实例。 |
-| [GameController_ErrorCode OH_GameDevice_AllDeviceInfos_GetCount(const struct GameDevice_AllDeviceInfos* allDeviceInfos, int32_t* count)](#oh_gamedevice_alldeviceinfos_getcount) | 获取设备数量。 |
-| [GameController_ErrorCode OH_GameDevice_AllDeviceInfos_GetDeviceInfo(const struct GameDevice_AllDeviceInfos* allDeviceInfos, const int32_t index, GameDevice_DeviceInfo** deviceInfo)](#oh_gamedevice_alldeviceinfos_getdeviceinfo) | 获取指定索引的设备信息。 |
+| [GameController_ErrorCode OH_GameDevice_DestroyAllDeviceInfos(GameDevice_AllDeviceInfos\*\* allDeviceInfos)](#oh_gamedevice_destroyalldeviceinfos) | 销毁所有设备信息实例。 |
+| [GameController_ErrorCode OH_GameDevice_AllDeviceInfos_GetCount(const struct GameDevice_AllDeviceInfos\* allDeviceInfos, int32_t\* count)](#oh_gamedevice_alldeviceinfos_getcount) | 获取设备数量。 |
+| [GameController_ErrorCode OH_GameDevice_AllDeviceInfos_GetDeviceInfo(const struct GameDevice_AllDeviceInfos\* allDeviceInfos, const int32_t index, GameDevice_DeviceInfo\*\* deviceInfo)](#oh_gamedevice_alldeviceinfos_getdeviceinfo) | 获取指定索引的设备信息。 |
 
 ## 函数说明
 
@@ -53,7 +53,7 @@ GameController_ErrorCode OH_GameDevice_GetAllDeviceInfos(GameDevice_AllDeviceInf
 
 | 参数项 | 描述 |
 | -- | -- |
-| [GameDevice_AllDeviceInfos](capi-gamecontroller-gamedevice-alldeviceinfos.md)** allDeviceInfos | 输出参数。二级指针指向[GameDevice_AllDeviceInfos](capi-gamecontroller-gamedevice-alldeviceinfos.md)实例，不能为空。 |
+| [GameDevice_AllDeviceInfos](capi-gamecontroller-gamedevice-alldeviceinfos.md)\*\* allDeviceInfos | 输出参数。二级指针指向[GameDevice_AllDeviceInfos](capi-gamecontroller-gamedevice-alldeviceinfos.md)实例，不能为空。 |
 
 **返回值：**
 
@@ -141,7 +141,7 @@ GameController_ErrorCode OH_GameDevice_DestroyAllDeviceInfos(GameDevice_AllDevic
 
 | 参数项 | 描述 |
 | -- | -- |
-| [GameDevice_AllDeviceInfos](capi-gamecontroller-gamedevice-alldeviceinfos.md)** allDeviceInfos | 二级指针指向[GameDevice_AllDeviceInfos](capi-gamecontroller-gamedevice-alldeviceinfos.md)实例，不能为空。 |
+| [GameDevice_AllDeviceInfos](capi-gamecontroller-gamedevice-alldeviceinfos.md)\*\* allDeviceInfos | 二级指针指向[GameDevice_AllDeviceInfos](capi-gamecontroller-gamedevice-alldeviceinfos.md)实例，不能为空。 |
 
 **返回值：**
 
@@ -169,8 +169,8 @@ GameController_ErrorCode OH_GameDevice_AllDeviceInfos_GetCount(const struct Game
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const struct GameDevice_AllDeviceInfos](capi-gamecontroller-gamedevice-alldeviceinfos.md)* allDeviceInfos | 指针指向[GameDevice_AllDeviceInfos](capi-gamecontroller-gamedevice-alldeviceinfos.md)实例，不能为空。 |
-| int32_t* count | 输出参数，设备数量。 |
+| [const struct GameDevice_AllDeviceInfos](capi-gamecontroller-gamedevice-alldeviceinfos.md)\* allDeviceInfos | 指针指向[GameDevice_AllDeviceInfos](capi-gamecontroller-gamedevice-alldeviceinfos.md)实例，不能为空。 |
+| int32_t\* count | 输出参数，设备数量。 |
 
 **返回值：**
 
@@ -198,9 +198,9 @@ GameController_ErrorCode OH_GameDevice_AllDeviceInfos_GetDeviceInfo(const struct
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const struct GameDevice_AllDeviceInfos](capi-gamecontroller-gamedevice-alldeviceinfos.md)* allDeviceInfos | 指针指向[GameDevice_AllDeviceInfos](capi-gamecontroller-gamedevice-alldeviceinfos.md)实例，不能为空。 |
+| [const struct GameDevice_AllDeviceInfos](capi-gamecontroller-gamedevice-alldeviceinfos.md)\* allDeviceInfos | 指针指向[GameDevice_AllDeviceInfos](capi-gamecontroller-gamedevice-alldeviceinfos.md)实例，不能为空。 |
 | const int32_t index | 指定设备索引。 |
-| [GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md)** deviceInfo | 输出参数，二级指针指向设备信息。 |
+| [GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md)\*\* deviceInfo | 输出参数，二级指针指向设备信息。 |
 
 **返回值：**
 

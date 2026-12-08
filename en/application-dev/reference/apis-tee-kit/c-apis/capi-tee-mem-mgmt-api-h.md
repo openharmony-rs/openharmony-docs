@@ -24,7 +24,7 @@ Provides APIs for memory management.
 
 | Name | Description |
 | -- | -- |
-| ZERO_SIZE_PTR       ((void *)16) | Represents a zero-size pointer.<br>**Since**: 20 |
+| ZERO_SIZE_PTR       ((void \*)16) | Represents a zero-size pointer.<br>**Since**: 20 |
 | zero_or_null_ptr(x) ((unsigned long)(x) <= (unsigned long)ZERO_SIZE_PTR) | Checks if the pointer is either zero-size or NULL.<br>**Since**: 20 |
 | TEE_MALLOC_FILL_ZERO 0x00000000 | Allocated memory filled with zeros.<br>**Since**: 20 |
 | TEE_MALLOC_NO_FILL   0x00000001 | Allocated memory with no filling.<br>**Since**: 20 |
@@ -37,15 +37,15 @@ Provides APIs for memory management.
 
 | Name | Description |
 | -- | -- |
-| [void TEE_MemFill(void *buffer, uint8_t x, size_t size)](#tee_memfill) | Fills <b>x</b> into the first <b>size</b> bytes of the buffer. |
-| [void TEE_MemMove(void *dest, const void *src, size_t size)](#tee_memmove) | Copies bytes. |
-| [void *TEE_Malloc(size_t size, uint32_t hint)](#tee_malloc) | Allocates space of the specified size for an object. |
-| [void TEE_Free(void *buffer)](#tee_free) | Releases the memory allocated by <b>TEE_Malloc</b>.<br> If the buffer is a <b>NULL</b> pointer, <b>TEE_Free</b> does nothing. The buffer to be released must have been allocated by <b>TEE_Malloc</b> or <b>TEE_Realloc</b> and cannot be released repeatedly. Otherwise, unexpected result may be caused. |
-| [void *TEE_Realloc(void *buffer, size_t new_size)](#tee_realloc) | Reallocates memory.<br> If <b>new_size</b> is greater than the old size, the content of the original memory does not change and the space in excess of the old size contains unspecified content. If the new size of the memory object requires movement of the object, the space for the previous instantiation of the object is deallocated. If the space cannot be allocated, the original object remains allocated and this function returns a <b>NULL</b> pointer. If the buffer is <b>NULL</b>, this function is equivalent to <b>TEE_Malloc</b>. |
-| [int32_t TEE_MemCompare(const void *buffer1, const void *buffer2, size_t size)](#tee_memcompare) | Compares memory content from the beginning. |
-| [TEE_Result TEE_CheckMemoryAccessRights(uint32_t accessFlags, const void *buffer, size_t size)](#tee_checkmemoryaccessrights) | Checks whether this TA has the requested permissions to access a buffer. |
-| [void TEE_SetInstanceData(void *instanceData)](#tee_setinstancedata) | Sets the TA instance data pointer. |
-| [void *TEE_GetInstanceData(void)](#tee_getinstancedata) | Obtains the instance data pointer set by the TA using <b>TEE_SetInstanceData</b>. |
+| [void TEE_MemFill(void \*buffer, uint8_t x, size_t size)](#tee_memfill) | Fills <b>x</b> into the first <b>size</b> bytes of the buffer. |
+| [void TEE_MemMove(void \*dest, const void \*src, size_t size)](#tee_memmove) | Copies bytes. |
+| [void \*TEE_Malloc(size_t size, uint32_t hint)](#tee_malloc) | Allocates space of the specified size for an object. |
+| [void TEE_Free(void \*buffer)](#tee_free) | Releases the memory allocated by <b>TEE_Malloc</b>.<br> If the buffer is a <b>NULL</b> pointer, <b>TEE_Free</b> does nothing. The buffer to be released must have been allocated by <b>TEE_Malloc</b> or <b>TEE_Realloc</b> and cannot be released repeatedly. Otherwise, unexpected result may be caused. |
+| [void \*TEE_Realloc(void \*buffer, size_t new_size)](#tee_realloc) | Reallocates memory.<br> If <b>new_size</b> is greater than the old size, the content of the original memory does not change and the space in excess of the old size contains unspecified content. If the new size of the memory object requires movement of the object, the space for the previous instantiation of the object is deallocated. If the space cannot be allocated, the original object remains allocated and this function returns a <b>NULL</b> pointer. If the buffer is <b>NULL</b>, this function is equivalent to <b>TEE_Malloc</b>. |
+| [int32_t TEE_MemCompare(const void \*buffer1, const void \*buffer2, size_t size)](#tee_memcompare) | Compares memory content from the beginning. |
+| [TEE_Result TEE_CheckMemoryAccessRights(uint32_t accessFlags, const void \*buffer, size_t size)](#tee_checkmemoryaccessrights) | Checks whether this TA has the requested permissions to access a buffer. |
+| [void TEE_SetInstanceData(void \*instanceData)](#tee_setinstancedata) | Sets the TA instance data pointer. |
+| [void \*TEE_GetInstanceData(void)](#tee_getinstancedata) | Obtains the instance data pointer set by the TA using <b>TEE_SetInstanceData</b>. |
 
 ## Enum type description
 
@@ -107,7 +107,7 @@ Fills <b>x</b> into the first <b>size</b> bytes of the buffer.
 
 | Parameter | Description |
 | -- | -- |
-| void *buffer | Indicates the pointer to the buffer. |
+| void \*buffer | Indicates the pointer to the buffer. |
 | uint8_t x | Indicates the value to fill. |
 | size_t size | Indicates the number of bytes to fill. |
 
@@ -131,8 +131,8 @@ Copies bytes.
 
 | Parameter | Description |
 | -- | -- |
-| void *dest | Indicates the pointer to the buffer that holds the bytes copied. |
-| const void *src | Indicates the pointer to the buffer that holds the bytes to copy. |
+| void \*dest | Indicates the pointer to the buffer that holds the bytes copied. |
+| const void \*src | Indicates the pointer to the buffer that holds the bytes to copy. |
 | size_t size | Indicates the number of bytes to copy. |
 
 ### TEE_Malloc()
@@ -162,7 +162,7 @@ Allocates space of the specified size for an object.
 
 | Type | Description |
 | -- | -- |
-| void * | Returns a pointer to the newly allocated space if the operation is successful. Returns a <b>NULL</b> pointer if the allocation fails. |
+| void \* | Returns a pointer to the newly allocated space if the operation is successful. Returns a <b>NULL</b> pointer if the allocation fails. |
 
 ### TEE_Free()
 
@@ -184,7 +184,7 @@ Releases the memory allocated by <b>TEE_Malloc</b>.<br> If the buffer is a <b>NU
 
 | Parameter | Description |
 | -- | -- |
-| void *buffer | Indicates the pointer to the memory to release. |
+| void \*buffer | Indicates the pointer to the memory to release. |
 
 ### TEE_Realloc()
 
@@ -206,14 +206,14 @@ Reallocates memory.<br> If <b>new_size</b> is greater than the old size, the con
 
 | Parameter | Description |
 | -- | -- |
-| void *buffer | Indicates the pointer to the memory to reallocate. |
+| void \*buffer | Indicates the pointer to the memory to reallocate. |
 | size_t new_size | Indicates the new size required. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| void * | Returns a pointer to the allocated memory if the operation is successful. Returns a <b>NULL</b> pointer if the operation fails. |
+| void \* | Returns a pointer to the allocated memory if the operation is successful. Returns a <b>NULL</b> pointer if the operation fails. |
 
 ### TEE_MemCompare()
 
@@ -235,8 +235,8 @@ Compares memory content from the beginning.
 
 | Parameter | Description |
 | -- | -- |
-| const void *buffer1 | Indicates the pointer to the first buffer. |
-| const void *buffer2 | Indicates the pointer to the second buffer. |
+| const void \*buffer1 | Indicates the pointer to the first buffer. |
+| const void \*buffer2 | Indicates the pointer to the second buffer. |
 | size_t size | Indicates the number of the bytes to compare. |
 
 **Returns**:
@@ -266,7 +266,7 @@ Checks whether this TA has the requested permissions to access a buffer.
 | Parameter | Description |
 | -- | -- |
 | uint32_t accessFlags | Indicates the access permissions to check. |
-| const void *buffer | Indicates the pointer to the target buffer. |
+| const void \*buffer | Indicates the pointer to the target buffer. |
 | size_t size | Indicates the size of the buffer to check. |
 
 **Returns**:
@@ -295,7 +295,7 @@ Sets the TA instance data pointer.
 
 | Parameter | Description |
 | -- | -- |
-| void *instanceData | Indicates the pointer to the global TA instance data. |
+| void \*instanceData | Indicates the pointer to the global TA instance data. |
 
 ### TEE_GetInstanceData()
 
@@ -317,6 +317,6 @@ Obtains the instance data pointer set by the TA using <b>TEE_SetInstanceData</b>
 
 | Type | Description |
 | -- | -- |
-| void * | Returns the pointer to the instance data set by <b>TEE_SetInstanceData</b> or <b>NULL</b> if no instance data pointer has been set. |
+| void \* | Returns the pointer to the instance data set by <b>TEE_SetInstanceData</b> or <b>NULL</b> if no instance data pointer has been set. |
 
 

@@ -24,35 +24,35 @@ Declares the functions for rendering image.
 
 | Name | Description |
 | -- | -- |
-| [OH_ImageEffect *OH_ImageEffect_Create(const char *name)](#oh_imageeffect_create) | Create an OH_ImageEffect instance. It should be noted that the life cycle of the OH_ImageEffect instance pointed to by the return value * needs to be manually released by [OH_ImageEffect_Release](capi-image-effect-h.md#oh_imageeffect_release) |
-| [OH_EffectFilter *OH_ImageEffect_AddFilter(OH_ImageEffect *imageEffect, const char *filterName)](#oh_imageeffect_addfilter) | Create and add the OH_EffectFilter to the OH_ImageEffect |
-| [ImageEffect_ErrorCode OH_ImageEffect_AddFilterByFilter(OH_ImageEffect *imageEffect, OH_EffectFilter *filter)](#oh_imageeffect_addfilterbyfilter) | Add the OH_EffectFilter to the OH_ImageEffect by the OH_EffectFilter instance pointer |
-| [OH_EffectFilter *OH_ImageEffect_InsertFilter(OH_ImageEffect *imageEffect, uint32_t index, const char *filterName)](#oh_imageeffect_insertfilter) | Create and add the OH_EffectFilter to the OH_ImageEffect by specified position |
-| [ImageEffect_ErrorCode OH_ImageEffect_InsertFilterByFilter(OH_ImageEffect *imageEffect, uint32_t index, OH_EffectFilter *filter)](#oh_imageeffect_insertfilterbyfilter) | Insert the OH_EffectFilter to the OH_ImageEffect by the OH_EffectFilter instance pointer |
-| [int32_t OH_ImageEffect_RemoveFilter(OH_ImageEffect *imageEffect, const char *filterName)](#oh_imageeffect_removefilter) | Remove all filters of the specified filter name |
-| [ImageEffect_ErrorCode OH_ImageEffect_RemoveFilterByIndex(OH_ImageEffect *imageEffect, uint32_t index)](#oh_imageeffect_removefilterbyindex) | Remove the filter of the specified position |
-| [OH_EffectFilter *OH_ImageEffect_ReplaceFilter(OH_ImageEffect *imageEffect, uint32_t index, const char *filterName)](#oh_imageeffect_replacefilter) | Create and replace the OH_EffectFilter in the OH_ImageEffect by the filter name |
-| [ImageEffect_ErrorCode OH_ImageEffect_ReplaceFilterByFilter(OH_ImageEffect *imageEffect, uint32_t index, OH_EffectFilter *filter)](#oh_imageeffect_replacefilterbyfilter) | Replace the OH_EffectFilter in the OH_ImageEffect by the OH_EffectFilter instance pointer |
-| [int32_t OH_ImageEffect_GetFilterCount(OH_ImageEffect *imageEffect)](#oh_imageeffect_getfiltercount) | Get the number of the filters in OH_ImageEffect |
-| [OH_EffectFilter *OH_ImageEffect_GetFilter(OH_ImageEffect *imageEffect, uint32_t index)](#oh_imageeffect_getfilter) | Get an OH_EffectFilter instance that add to OH_ImageEffect by the index |
-| [ImageEffect_ErrorCode OH_ImageEffect_Configure(OH_ImageEffect *imageEffect, const char *key, const ImageEffect_Any *value)](#oh_imageeffect_configure) | Set configuration information to the OH_ImageEffect |
-| [ImageEffect_ErrorCode OH_ImageEffect_SetOutputSurface(OH_ImageEffect *imageEffect, OHNativeWindow *nativeWindow)](#oh_imageeffect_setoutputsurface) | Set the Surface to the image effect, this interface must be called before |
-| [ImageEffect_ErrorCode OH_ImageEffect_GetInputSurface(OH_ImageEffect *imageEffect, OHNativeWindow **nativeWindow)](#oh_imageeffect_getinputsurface) | Get the input Surface from the image effect, this interface must be called after |
-| [ImageEffect_ErrorCode OH_ImageEffect_SetInputPixelmap(OH_ImageEffect *imageEffect, OH_PixelmapNative *pixelmap)](#oh_imageeffect_setinputpixelmap) | Set input pixelmap that contains the image information. It should be noted that the input pixel map will be directly rendered and modified if the output is not set |
-| [ImageEffect_ErrorCode OH_ImageEffect_SetOutputPixelmap(OH_ImageEffect *imageEffect, OH_PixelmapNative *pixelmap)](#oh_imageeffect_setoutputpixelmap) | Set output pixelmap that contains the image information |
-| [ImageEffect_ErrorCode OH_ImageEffect_SetInputNativeBuffer(OH_ImageEffect *imageEffect, OH_NativeBuffer *nativeBuffer)](#oh_imageeffect_setinputnativebuffer) | Set input NativeBuffer that contains the image information. It should be noted that the input NativeBuffer will be directly rendered and modified if the output is not set |
-| [ImageEffect_ErrorCode OH_ImageEffect_SetOutputNativeBuffer(OH_ImageEffect *imageEffect, OH_NativeBuffer *nativeBuffer)](#oh_imageeffect_setoutputnativebuffer) | Set output NativeBuffer that contains the image information |
-| [ImageEffect_ErrorCode OH_ImageEffect_SetInputUri(OH_ImageEffect *imageEffect, const char *uri)](#oh_imageeffect_setinputuri) | Set input URI of the image. It should be noted that the image resource will be directly rendered and modified if the output is not set |
-| [ImageEffect_ErrorCode OH_ImageEffect_SetOutputUri(OH_ImageEffect *imageEffect, const char *uri)](#oh_imageeffect_setoutputuri) | Set output URI of the image |
-| [ImageEffect_ErrorCode OH_ImageEffect_SetInputPicture(OH_ImageEffect *imageEffect, OH_PictureNative *picture)](#oh_imageeffect_setinputpicture) | Set input picture that contains the image information. It should be noted that the input picture will be directly rendered and modified if the output is not set |
-| [ImageEffect_ErrorCode OH_ImageEffect_SetOutputPicture(OH_ImageEffect *imageEffect, OH_PictureNative *picture)](#oh_imageeffect_setoutputpicture) | Set output picture that contains the image information |
-| [ImageEffect_ErrorCode OH_ImageEffect_SetInputTextureId(OH_ImageEffect *imageEffect, int32_t textureId, int32_t colorSpace)](#oh_imageeffect_setinputtextureid) | Sets the ID of the input texture that contains the image information. |
-| [ImageEffect_ErrorCode OH_ImageEffect_SetOutputTextureId(OH_ImageEffect *imageEffect, int32_t textureId)](#oh_imageeffect_setoutputtextureid) | Sets the ID of the output texture that contains the rendered image information. |
-| [ImageEffect_ErrorCode OH_ImageEffect_Start(OH_ImageEffect *imageEffect)](#oh_imageeffect_start) | Render the filter effects that can be a single filter or a chain of filters |
-| [ImageEffect_ErrorCode OH_ImageEffect_Stop(OH_ImageEffect *imageEffect)](#oh_imageeffect_stop) | Stop rendering the filter effects for next image frame data |
-| [ImageEffect_ErrorCode OH_ImageEffect_Release(OH_ImageEffect *imageEffect)](#oh_imageeffect_release) | Clear the internal resources of the OH_ImageEffect and destroy the OH_ImageEffect instance |
-| [ImageEffect_ErrorCode OH_ImageEffect_Save(OH_ImageEffect *imageEffect, char **info)](#oh_imageeffect_save) | Convert the OH_ImageEffect and the information of the filters in OH_ImageEffect to JSON string |
-| [OH_ImageEffect *OH_ImageEffect_Restore(const char *info)](#oh_imageeffect_restore) | Create an OH_ImageEffect instance by deserializing the JSON string info |
+| [OH_ImageEffect \*OH_ImageEffect_Create(const char \*name)](#oh_imageeffect_create) | Create an OH_ImageEffect instance. It should be noted that the life cycle of the OH_ImageEffect instance pointed to by the return value * needs to be manually released by [OH_ImageEffect_Release](capi-image-effect-h.md#oh_imageeffect_release) |
+| [OH_EffectFilter \*OH_ImageEffect_AddFilter(OH_ImageEffect \*imageEffect, const char \*filterName)](#oh_imageeffect_addfilter) | Create and add the OH_EffectFilter to the OH_ImageEffect |
+| [ImageEffect_ErrorCode OH_ImageEffect_AddFilterByFilter(OH_ImageEffect \*imageEffect, OH_EffectFilter \*filter)](#oh_imageeffect_addfilterbyfilter) | Add the OH_EffectFilter to the OH_ImageEffect by the OH_EffectFilter instance pointer |
+| [OH_EffectFilter \*OH_ImageEffect_InsertFilter(OH_ImageEffect \*imageEffect, uint32_t index, const char \*filterName)](#oh_imageeffect_insertfilter) | Create and add the OH_EffectFilter to the OH_ImageEffect by specified position |
+| [ImageEffect_ErrorCode OH_ImageEffect_InsertFilterByFilter(OH_ImageEffect \*imageEffect, uint32_t index, OH_EffectFilter \*filter)](#oh_imageeffect_insertfilterbyfilter) | Insert the OH_EffectFilter to the OH_ImageEffect by the OH_EffectFilter instance pointer |
+| [int32_t OH_ImageEffect_RemoveFilter(OH_ImageEffect \*imageEffect, const char \*filterName)](#oh_imageeffect_removefilter) | Remove all filters of the specified filter name |
+| [ImageEffect_ErrorCode OH_ImageEffect_RemoveFilterByIndex(OH_ImageEffect \*imageEffect, uint32_t index)](#oh_imageeffect_removefilterbyindex) | Remove the filter of the specified position |
+| [OH_EffectFilter \*OH_ImageEffect_ReplaceFilter(OH_ImageEffect \*imageEffect, uint32_t index, const char \*filterName)](#oh_imageeffect_replacefilter) | Create and replace the OH_EffectFilter in the OH_ImageEffect by the filter name |
+| [ImageEffect_ErrorCode OH_ImageEffect_ReplaceFilterByFilter(OH_ImageEffect \*imageEffect, uint32_t index, OH_EffectFilter \*filter)](#oh_imageeffect_replacefilterbyfilter) | Replace the OH_EffectFilter in the OH_ImageEffect by the OH_EffectFilter instance pointer |
+| [int32_t OH_ImageEffect_GetFilterCount(OH_ImageEffect \*imageEffect)](#oh_imageeffect_getfiltercount) | Get the number of the filters in OH_ImageEffect |
+| [OH_EffectFilter \*OH_ImageEffect_GetFilter(OH_ImageEffect \*imageEffect, uint32_t index)](#oh_imageeffect_getfilter) | Get an OH_EffectFilter instance that add to OH_ImageEffect by the index |
+| [ImageEffect_ErrorCode OH_ImageEffect_Configure(OH_ImageEffect \*imageEffect, const char \*key, const ImageEffect_Any \*value)](#oh_imageeffect_configure) | Set configuration information to the OH_ImageEffect |
+| [ImageEffect_ErrorCode OH_ImageEffect_SetOutputSurface(OH_ImageEffect \*imageEffect, OHNativeWindow \*nativeWindow)](#oh_imageeffect_setoutputsurface) | Set the Surface to the image effect, this interface must be called before |
+| [ImageEffect_ErrorCode OH_ImageEffect_GetInputSurface(OH_ImageEffect \*imageEffect, OHNativeWindow \*\*nativeWindow)](#oh_imageeffect_getinputsurface) | Get the input Surface from the image effect, this interface must be called after |
+| [ImageEffect_ErrorCode OH_ImageEffect_SetInputPixelmap(OH_ImageEffect \*imageEffect, OH_PixelmapNative \*pixelmap)](#oh_imageeffect_setinputpixelmap) | Set input pixelmap that contains the image information. It should be noted that the input pixel map will be directly rendered and modified if the output is not set |
+| [ImageEffect_ErrorCode OH_ImageEffect_SetOutputPixelmap(OH_ImageEffect \*imageEffect, OH_PixelmapNative \*pixelmap)](#oh_imageeffect_setoutputpixelmap) | Set output pixelmap that contains the image information |
+| [ImageEffect_ErrorCode OH_ImageEffect_SetInputNativeBuffer(OH_ImageEffect \*imageEffect, OH_NativeBuffer \*nativeBuffer)](#oh_imageeffect_setinputnativebuffer) | Set input NativeBuffer that contains the image information. It should be noted that the input NativeBuffer will be directly rendered and modified if the output is not set |
+| [ImageEffect_ErrorCode OH_ImageEffect_SetOutputNativeBuffer(OH_ImageEffect \*imageEffect, OH_NativeBuffer \*nativeBuffer)](#oh_imageeffect_setoutputnativebuffer) | Set output NativeBuffer that contains the image information |
+| [ImageEffect_ErrorCode OH_ImageEffect_SetInputUri(OH_ImageEffect \*imageEffect, const char \*uri)](#oh_imageeffect_setinputuri) | Set input URI of the image. It should be noted that the image resource will be directly rendered and modified if the output is not set |
+| [ImageEffect_ErrorCode OH_ImageEffect_SetOutputUri(OH_ImageEffect \*imageEffect, const char \*uri)](#oh_imageeffect_setoutputuri) | Set output URI of the image |
+| [ImageEffect_ErrorCode OH_ImageEffect_SetInputPicture(OH_ImageEffect \*imageEffect, OH_PictureNative \*picture)](#oh_imageeffect_setinputpicture) | Set input picture that contains the image information. It should be noted that the input picture will be directly rendered and modified if the output is not set |
+| [ImageEffect_ErrorCode OH_ImageEffect_SetOutputPicture(OH_ImageEffect \*imageEffect, OH_PictureNative \*picture)](#oh_imageeffect_setoutputpicture) | Set output picture that contains the image information |
+| [ImageEffect_ErrorCode OH_ImageEffect_SetInputTextureId(OH_ImageEffect \*imageEffect, int32_t textureId, int32_t colorSpace)](#oh_imageeffect_setinputtextureid) | Sets the ID of the input texture that contains the image information. |
+| [ImageEffect_ErrorCode OH_ImageEffect_SetOutputTextureId(OH_ImageEffect \*imageEffect, int32_t textureId)](#oh_imageeffect_setoutputtextureid) | Sets the ID of the output texture that contains the rendered image information. |
+| [ImageEffect_ErrorCode OH_ImageEffect_Start(OH_ImageEffect \*imageEffect)](#oh_imageeffect_start) | Render the filter effects that can be a single filter or a chain of filters |
+| [ImageEffect_ErrorCode OH_ImageEffect_Stop(OH_ImageEffect \*imageEffect)](#oh_imageeffect_stop) | Stop rendering the filter effects for next image frame data |
+| [ImageEffect_ErrorCode OH_ImageEffect_Release(OH_ImageEffect \*imageEffect)](#oh_imageeffect_release) | Clear the internal resources of the OH_ImageEffect and destroy the OH_ImageEffect instance |
+| [ImageEffect_ErrorCode OH_ImageEffect_Save(OH_ImageEffect \*imageEffect, char \*\*info)](#oh_imageeffect_save) | Convert the OH_ImageEffect and the information of the filters in OH_ImageEffect to JSON string |
+| [OH_ImageEffect \*OH_ImageEffect_Restore(const char \*info)](#oh_imageeffect_restore) | Create an OH_ImageEffect instance by deserializing the JSON string info |
 
 ## Function description
 
@@ -76,13 +76,13 @@ Create an OH_ImageEffect instance. It should be noted that the life cycle of the
 
 | Parameter | Description |
 | -- | -- |
-| const char *name | The name of image effect |
+| const char \*name | The name of image effect |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [OH_ImageEffect *](capi-imageeffect-oh-imageeffect.md) | Returns a pointer to an OH_ImageEffect instance if the execution is successful, otherwise returns nullptr |
+| [OH_ImageEffect \*](capi-imageeffect-oh-imageeffect.md) | Returns a pointer to an OH_ImageEffect instance if the execution is successful, otherwise returns nullptr |
 
 ### OH_ImageEffect_AddFilter()
 
@@ -104,14 +104,14 @@ Create and add the OH_EffectFilter to the OH_ImageEffect
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) *imageEffect | Encapsulate OH_ImageEffect structure instance pointer |
-| const char *filterName | Indicates the name of the filter that can be customized by the developer or supported by the system |
+| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) \*imageEffect | Encapsulate OH_ImageEffect structure instance pointer |
+| const char \*filterName | Indicates the name of the filter that can be customized by the developer or supported by the system |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [OH_EffectFilter *](capi-imageeffect-oh-effectfilter.md) | Returns a pointer to an OH_EffectFilter instance if the filter name is valid, otherwise returns nullptr |
+| [OH_EffectFilter \*](capi-imageeffect-oh-effectfilter.md) | Returns a pointer to an OH_EffectFilter instance if the filter name is valid, otherwise returns nullptr |
 
 ### OH_ImageEffect_AddFilterByFilter()
 
@@ -133,8 +133,8 @@ Add the OH_EffectFilter to the OH_ImageEffect by the OH_EffectFilter instance po
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) *imageEffect | Encapsulate OH_ImageEffect structure instance pointer |
-| [OH_EffectFilter](capi-imageeffect-oh-effectfilter.md) *filter | Indicates the filter instance that created by invoking OH_EffectFilter_Create |
+| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) \*imageEffect | Encapsulate OH_ImageEffect structure instance pointer |
+| [OH_EffectFilter](capi-imageeffect-oh-effectfilter.md) \*filter | Indicates the filter instance that created by invoking OH_EffectFilter_Create |
 
 **Returns**:
 
@@ -162,15 +162,15 @@ Create and add the OH_EffectFilter to the OH_ImageEffect by specified position
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) *imageEffect | Encapsulate OH_ImageEffect structure instance pointer |
+| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) \*imageEffect | Encapsulate OH_ImageEffect structure instance pointer |
 | uint32_t index | Indicates the position of the OH_EffectFilter witch is created and added |
-| const char *filterName | Indicates the name of the filter that can be customized by the developer or supported by the system |
+| const char \*filterName | Indicates the name of the filter that can be customized by the developer or supported by the system |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [OH_EffectFilter *](capi-imageeffect-oh-effectfilter.md) | Returns a pointer to an OH_EffectFilter instance if the index and filter name is valid, otherwise returns nullptr |
+| [OH_EffectFilter \*](capi-imageeffect-oh-effectfilter.md) | Returns a pointer to an OH_EffectFilter instance if the index and filter name is valid, otherwise returns nullptr |
 
 ### OH_ImageEffect_InsertFilterByFilter()
 
@@ -192,9 +192,9 @@ Insert the OH_EffectFilter to the OH_ImageEffect by the OH_EffectFilter instance
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) *imageEffect | Encapsulate OH_ImageEffect structure instance pointer |
+| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) \*imageEffect | Encapsulate OH_ImageEffect structure instance pointer |
 | uint32_t index | Indicates the position of the OH_EffectFilter witch is added |
-| [OH_EffectFilter](capi-imageeffect-oh-effectfilter.md) *filter | Indicates the filter instance that created by invoking OH_EffectFilter_Create |
+| [OH_EffectFilter](capi-imageeffect-oh-effectfilter.md) \*filter | Indicates the filter instance that created by invoking OH_EffectFilter_Create |
 
 **Returns**:
 
@@ -222,8 +222,8 @@ Remove all filters of the specified filter name
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) *imageEffect | Encapsulate OH_ImageEffect structure instance pointer |
-| const char *filterName | Indicates the name of the filter that can be customized by the developer or supported by the system |
+| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) \*imageEffect | Encapsulate OH_ImageEffect structure instance pointer |
+| const char \*filterName | Indicates the name of the filter that can be customized by the developer or supported by the system |
 
 **Returns**:
 
@@ -251,7 +251,7 @@ Remove the filter of the specified position
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) *imageEffect | Encapsulate OH_ImageEffect structure instance pointer |
+| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) \*imageEffect | Encapsulate OH_ImageEffect structure instance pointer |
 | uint32_t index | Indicates the position of the OH_EffectFilter witch is removed |
 
 **Returns**:
@@ -280,15 +280,15 @@ Create and replace the OH_EffectFilter in the OH_ImageEffect by the filter name
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) *imageEffect | Encapsulate OH_ImageEffect structure instance pointer |
+| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) \*imageEffect | Encapsulate OH_ImageEffect structure instance pointer |
 | uint32_t index | Indicates the position of the OH_EffectFilter witch is created and replaced |
-| const char *filterName | Indicates the name of the filter that can be customized by the developer or supported by the system |
+| const char \*filterName | Indicates the name of the filter that can be customized by the developer or supported by the system |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [OH_EffectFilter *](capi-imageeffect-oh-effectfilter.md) | Returns a pointer to an OH_EffectFilter instance if the index and filter name is valid, otherwise returns nullptr |
+| [OH_EffectFilter \*](capi-imageeffect-oh-effectfilter.md) | Returns a pointer to an OH_EffectFilter instance if the index and filter name is valid, otherwise returns nullptr |
 
 ### OH_ImageEffect_ReplaceFilterByFilter()
 
@@ -310,9 +310,9 @@ Replace the OH_EffectFilter in the OH_ImageEffect by the OH_EffectFilter instanc
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) *imageEffect | Encapsulate OH_ImageEffect structure instance pointer |
+| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) \*imageEffect | Encapsulate OH_ImageEffect structure instance pointer |
 | uint32_t index | Indicates the position of the OH_EffectFilter witch is replaced |
-| [OH_EffectFilter](capi-imageeffect-oh-effectfilter.md) *filter | Indicates the filter instance that created by invoking OH_EffectFilter_Create |
+| [OH_EffectFilter](capi-imageeffect-oh-effectfilter.md) \*filter | Indicates the filter instance that created by invoking OH_EffectFilter_Create |
 
 **Returns**:
 
@@ -340,7 +340,7 @@ Get the number of the filters in OH_ImageEffect
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) *imageEffect | Encapsulate OH_ImageEffect structure instance pointer |
+| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) \*imageEffect | Encapsulate OH_ImageEffect structure instance pointer |
 
 **Returns**:
 
@@ -368,14 +368,14 @@ Get an OH_EffectFilter instance that add to OH_ImageEffect by the index
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) *imageEffect | Encapsulate OH_ImageEffect structure instance pointer |
+| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) \*imageEffect | Encapsulate OH_ImageEffect structure instance pointer |
 | uint32_t index | Indicates the position of the OH_EffectFilter that add to OH_ImageEffect |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [OH_EffectFilter *](capi-imageeffect-oh-effectfilter.md) | Returns a pointer to an OH_EffectFilter instance if the index is valid, otherwise returns nullptr |
+| [OH_EffectFilter \*](capi-imageeffect-oh-effectfilter.md) | Returns a pointer to an OH_EffectFilter instance if the index is valid, otherwise returns nullptr |
 
 ### OH_ImageEffect_Configure()
 
@@ -397,9 +397,9 @@ Set configuration information to the OH_ImageEffect
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) *imageEffect | Encapsulate OH_ImageEffect structure instance pointer |
-| const char *key | Indicates the key of the configuration |
-| const ImageEffect_Any *value | Indicates the value corresponding to the key of the configuration |
+| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) \*imageEffect | Encapsulate OH_ImageEffect structure instance pointer |
+| const char \*key | Indicates the key of the configuration |
+| const ImageEffect_Any \*value | Indicates the value corresponding to the key of the configuration |
 
 **Returns**:
 
@@ -427,8 +427,8 @@ Set the Surface to the image effect, this interface must be called before
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) *imageEffect | Encapsulate OH_ImageEffect structure instance pointer |
-| [OHNativeWindow](../../apis-arkgraphics2d/c-apis/capi-nativewindow-nativewindow.md) *nativeWindow | A pointer to a OHNativeWindow instance, see [OHNativeWindow](../../apis-arkgraphics2d/c-apis/capi-nativewindow-nativewindow.md) |
+| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) \*imageEffect | Encapsulate OH_ImageEffect structure instance pointer |
+| [OHNativeWindow](../../apis-arkgraphics2d/c-apis/capi-nativewindow-nativewindow.md) \*nativeWindow | A pointer to a OHNativeWindow instance, see [OHNativeWindow](../../apis-arkgraphics2d/c-apis/capi-nativewindow-nativewindow.md) |
 
 **Returns**:
 
@@ -456,8 +456,8 @@ Get the input Surface from the image effect, this interface must be called after
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) *imageEffect | Encapsulate OH_ImageEffect structure instance pointer |
-| [OHNativeWindow](../../apis-arkgraphics2d/c-apis/capi-nativewindow-nativewindow.md) **nativeWindow | A pointer to a OHNativeWindow instance, see [OHNativeWindow](../../apis-arkgraphics2d/c-apis/capi-nativewindow-nativewindow.md) |
+| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) \*imageEffect | Encapsulate OH_ImageEffect structure instance pointer |
+| [OHNativeWindow](../../apis-arkgraphics2d/c-apis/capi-nativewindow-nativewindow.md) \*\*nativeWindow | A pointer to a OHNativeWindow instance, see [OHNativeWindow](../../apis-arkgraphics2d/c-apis/capi-nativewindow-nativewindow.md) |
 
 **Returns**:
 
@@ -485,8 +485,8 @@ Set input pixelmap that contains the image information. It should be noted that 
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) *imageEffect | Encapsulate OH_ImageEffect structure instance pointer |
-| OH_PixelmapNative *pixelmap | Indicates the OH_PixelmapNative that contains the image information |
+| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) \*imageEffect | Encapsulate OH_ImageEffect structure instance pointer |
+| OH_PixelmapNative \*pixelmap | Indicates the OH_PixelmapNative that contains the image information |
 
 **Returns**:
 
@@ -514,8 +514,8 @@ Set output pixelmap that contains the image information
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) *imageEffect | Encapsulate OH_ImageEffect structure instance pointer |
-| OH_PixelmapNative *pixelmap | Indicates the OH_PixelmapNative that contains the image information |
+| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) \*imageEffect | Encapsulate OH_ImageEffect structure instance pointer |
+| OH_PixelmapNative \*pixelmap | Indicates the OH_PixelmapNative that contains the image information |
 
 **Returns**:
 
@@ -543,8 +543,8 @@ Set input NativeBuffer that contains the image information. It should be noted t
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) *imageEffect | Encapsulate OH_ImageEffect structure instance pointer |
-| [OH_NativeBuffer](../../apis-arkgraphics2d/c-apis/capi-nativewindow-oh-nativebuffer.md) *nativeBuffer | Indicates the NativeBuffer that contains the image information |
+| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) \*imageEffect | Encapsulate OH_ImageEffect structure instance pointer |
+| [OH_NativeBuffer](../../apis-arkgraphics2d/c-apis/capi-oh-nativebuffer-oh-nativebuffer.md) \*nativeBuffer | Indicates the NativeBuffer that contains the image information |
 
 **Returns**:
 
@@ -572,8 +572,8 @@ Set output NativeBuffer that contains the image information
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) *imageEffect | Encapsulate OH_ImageEffect structure instance pointer |
-| [OH_NativeBuffer](../../apis-arkgraphics2d/c-apis/capi-nativewindow-oh-nativebuffer.md) *nativeBuffer | Indicates the NativeBuffer that contains the image information |
+| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) \*imageEffect | Encapsulate OH_ImageEffect structure instance pointer |
+| [OH_NativeBuffer](../../apis-arkgraphics2d/c-apis/capi-oh-nativebuffer-oh-nativebuffer.md) \*nativeBuffer | Indicates the NativeBuffer that contains the image information |
 
 **Returns**:
 
@@ -601,8 +601,8 @@ Set input URI of the image. It should be noted that the image resource will be d
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) *imageEffect | Encapsulate OH_ImageEffect structure instance pointer |
-| const char *uri | An URI for a image resource |
+| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) \*imageEffect | Encapsulate OH_ImageEffect structure instance pointer |
+| const char \*uri | An URI for a image resource |
 
 **Returns**:
 
@@ -630,8 +630,8 @@ Set output URI of the image
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) *imageEffect | Encapsulate OH_ImageEffect structure instance pointer |
-| const char *uri | An URI for a image resource |
+| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) \*imageEffect | Encapsulate OH_ImageEffect structure instance pointer |
+| const char \*uri | An URI for a image resource |
 
 **Returns**:
 
@@ -659,8 +659,8 @@ Set input picture that contains the image information. It should be noted that t
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) *imageEffect | Encapsulate OH_ImageEffect structure instance pointer |
-| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) *picture | Indicates the OH_PictureNative that contains the image information |
+| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) \*imageEffect | Encapsulate OH_ImageEffect structure instance pointer |
+| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) \*picture | Indicates the OH_PictureNative that contains the image information |
 
 **Returns**:
 
@@ -688,8 +688,8 @@ Set output picture that contains the image information
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) *imageEffect | Encapsulate OH_ImageEffect structure instance pointer |
-| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) *picture | Indicates the OH_PictureNative that contains the image information |
+| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) \*imageEffect | Encapsulate OH_ImageEffect structure instance pointer |
+| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) \*picture | Indicates the OH_PictureNative that contains the image information |
 
 **Returns**:
 
@@ -717,7 +717,7 @@ Sets the ID of the input texture that contains the image information.
 
 | Parameter | Description |
 | -- | -- |
-| { | OH_ImageEffect } imageEffect Pointer to an instance of the OH_ImageEffect struct. |
+| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) \*imageEffect | Pointer to an instance of the OH_ImageEffect struct. |
 | int32_t textureId | ID of the texture that contains the image information. This ID must be valid and have been bound bound to a texture of a GL_TEXTURE_2D type. |
 | int32_t colorSpace | Color space of the image. |
 
@@ -747,7 +747,7 @@ Sets the ID of the output texture that contains the rendered image information.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) *imageEffect | Pointer to an instance of the OH_ImageEffect struct. |
+| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) \*imageEffect | Pointer to an instance of the OH_ImageEffect struct. |
 | int32_t textureId | ID of the texture that contains the rendered image information. This ID must be valid. If it it is not bound to a texture, it will automatically be bound to a GL_TEXTURE_2D type. If the texture is already already bound and the size is inappropriate, the rendered result may be cropped or partially filled into into this texture. |
 
 **Returns**:
@@ -776,7 +776,7 @@ Render the filter effects that can be a single filter or a chain of filters
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) *imageEffect | Encapsulate OH_ImageEffect structure instance pointer |
+| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) \*imageEffect | Encapsulate OH_ImageEffect structure instance pointer |
 
 **Returns**:
 
@@ -804,7 +804,7 @@ Stop rendering the filter effects for next image frame data
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) *imageEffect | Encapsulate OH_ImageEffect structure instance pointer |
+| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) \*imageEffect | Encapsulate OH_ImageEffect structure instance pointer |
 
 **Returns**:
 
@@ -832,7 +832,7 @@ Clear the internal resources of the OH_ImageEffect and destroy the OH_ImageEffec
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) *imageEffect | Encapsulate OH_ImageEffect structure instance pointer |
+| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) \*imageEffect | Encapsulate OH_ImageEffect structure instance pointer |
 
 **Returns**:
 
@@ -860,8 +860,8 @@ Convert the OH_ImageEffect and the information of the filters in OH_ImageEffect 
 
 | Parameter | Description |
 | -- | -- |
-| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) *imageEffect | Encapsulate OH_ImageEffect structure instance pointer |
-| char **info | Indicates the serialized information that is obtained by converting the information of the filters in OH_ImageEffect to JSON string |
+| [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) \*imageEffect | Encapsulate OH_ImageEffect structure instance pointer |
+| char \*\*info | Indicates the serialized information that is obtained by converting the information of the filters in OH_ImageEffect to JSON string |
 
 **Returns**:
 
@@ -889,12 +889,12 @@ Create an OH_ImageEffect instance by deserializing the JSON string info
 
 | Parameter | Description |
 | -- | -- |
-| const char *info | Indicates the serialized information that is obtained by converting the information of the filters in OH_ImageEffect to JSON string |
+| const char \*info | Indicates the serialized information that is obtained by converting the information of the filters in OH_ImageEffect to JSON string |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [OH_ImageEffect *](capi-imageeffect-oh-imageeffect.md) | Returns a pointer to an OH_ImageEffect instance if the execution is successful, otherwise returns nullptr |
+| [OH_ImageEffect \*](capi-imageeffect-oh-imageeffect.md) | Returns a pointer to an OH_ImageEffect instance if the execution is successful, otherwise returns nullptr |
 
 

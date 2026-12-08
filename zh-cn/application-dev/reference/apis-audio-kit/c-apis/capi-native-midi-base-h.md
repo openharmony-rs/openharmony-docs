@@ -40,10 +40,10 @@
 
 | 名称 | typedef关键字 | 描述 |
 | -- | -- | -- |
-| [typedef void (\*OH_MIDICallback_OnDeviceChange)(void *userData, OH_MIDIDeviceChangeAction action, OH_MIDIDeviceInformation deviceInfo)](#oh_midicallback_ondevicechange) | OH_MIDICallback_OnDeviceChange | 监控设备连接/断开连接的回调。 |
-| [typedef void (\*OH_MIDICallback_OnError)(void *userData, OH_MIDIStatusCode code)](#oh_midicallback_onerror) | OH_MIDICallback_OnError | 处理客户端级别错误的回调。当MIDI服务发生关键错误（如服务崩溃）时调用。应用可能需要重新创建客户端。 |
-| [typedef void (\*OH_MIDIDevice_OnReceived)(void *userData, const OH_MIDIEvent *events, size_t eventCount)](#oh_mididevice_onreceived) | OH_MIDIDevice_OnReceived | 接收MIDI数据的回调（批量处理）。 |
-| [typedef void (\*OH_MIDIClient_OnDeviceOpened)(void *userData, bool opened, OH_MIDIDevice *device, OH_MIDIDeviceInformation info)](#oh_midiclient_ondeviceopened) | OH_MIDIClient_OnDeviceOpened | 异步打开BLE设备的结果回调。 此回调在系统线程上调用，不要在此回调中执行阻塞操作、大量计算或I/O操作。 |
+| [typedef void (\*OH_MIDICallback_OnDeviceChange)(void \*userData, OH_MIDIDeviceChangeAction action, OH_MIDIDeviceInformation deviceInfo)](#oh_midicallback_ondevicechange) | OH_MIDICallback_OnDeviceChange | 监控设备连接/断开连接的回调。 |
+| [typedef void (\*OH_MIDICallback_OnError)(void \*userData, OH_MIDIStatusCode code)](#oh_midicallback_onerror) | OH_MIDICallback_OnError | 处理客户端级别错误的回调。当MIDI服务发生关键错误（如服务崩溃）时调用。应用可能需要重新创建客户端。 |
+| [typedef void (\*OH_MIDIDevice_OnReceived)(void \*userData, const OH_MIDIEvent \*events, size_t eventCount)](#oh_mididevice_onreceived) | OH_MIDIDevice_OnReceived | 接收MIDI数据的回调（批量处理）。 |
+| [typedef void (\*OH_MIDIClient_OnDeviceOpened)(void \*userData, bool opened, OH_MIDIDevice \*device, OH_MIDIDeviceInformation info)](#oh_midiclient_ondeviceopened) | OH_MIDIClient_OnDeviceOpened | 异步打开BLE设备的结果回调。 此回调在系统线程上调用，不要在此回调中执行阻塞操作、大量计算或I/O操作。 |
 
 ## 枚举类型说明
 
@@ -193,7 +193,7 @@ typedef void (*OH_MIDICallback_OnDeviceChange)(void *userData, OH_MIDIDeviceChan
 
 | 参数项 | 描述 |
 | -- | -- |
-| void *userData | 调用[OH_MIDIClient_Create](capi-native-midi-h.md#oh_midiclient_create)时传入的用户自定义数据指针。 |
+| void \*userData | 调用[OH_MIDIClient_Create](capi-native-midi-h.md#oh_midiclient_create)时传入的用户自定义数据指针。 |
 | [OH_MIDIDeviceChangeAction](capi-native-midi-base-h.md#oh_mididevicechangeaction) action | 设备变化操作（已连接/已断开）。 |
 | [OH_MIDIDeviceInformation](capi-ohmidi-oh-midideviceinformation.md) deviceInfo | 变化设备的信息。 <br>此对象仅在此回调范围内有效。如需持久化特定属性（如ID或名称），请对该设备信息进行复制。 |
 
@@ -217,7 +217,7 @@ typedef void (*OH_MIDICallback_OnError)(void *userData, OH_MIDIStatusCode code)
 
 | 参数项 | 描述 |
 | -- | -- |
-| void *userData | 调用[OH_MIDIClient_Create](capi-native-midi-h.md#oh_midiclient_create)时传入的用户自定义数据指针。 |
+| void \*userData | 调用[OH_MIDIClient_Create](capi-native-midi-h.md#oh_midiclient_create)时传入的用户自定义数据指针。 |
 | [OH_MIDIStatusCode](capi-native-midi-base-h.md#oh_midistatuscode) code | 错误状态码，指示错误原因。 |
 
 ### OH_MIDIDevice_OnReceived()
@@ -244,8 +244,8 @@ typedef void (*OH_MIDIDevice_OnReceived)(void *userData, const OH_MIDIEvent *eve
 
 | 参数项 | 描述 |
 | -- | -- |
-| void *userData | 调用[OH_MIDIDevice_OpenInputPort](capi-native-midi-h.md#oh_mididevice_openinputport)时传入的用户自定义数据指针。 |
-| [const OH_MIDIEvent](capi-ohmidi-oh-midievent.md) *events | 指向接收到的MIDI事件数组的指针。<br> events数组及其中所有数据指针仅在此回调范围内有效。 如需保留数据，请先进行复制。 |
+| void \*userData | 调用[OH_MIDIDevice_OpenInputPort](capi-native-midi-h.md#oh_mididevice_openinputport)时传入的用户自定义数据指针。 |
+| [const OH_MIDIEvent](capi-ohmidi-oh-midievent.md) \*events | 指向接收到的MIDI事件数组的指针。<br> events数组及其中所有数据指针仅在此回调范围内有效。 如需保留数据，请先进行复制。 |
 | size_t eventCount | 数组中的事件数。 |
 
 ### OH_MIDIClient_OnDeviceOpened()
@@ -268,9 +268,9 @@ typedef void (*OH_MIDIClient_OnDeviceOpened)(void *userData, bool opened, OH_MID
 
 | 参数项 | 描述 |
 | -- | -- |
-| void *userData | 调用[OH_MIDIClient_OpenBLEDevice](capi-native-midi-h.md#oh_midiclient_openbledevice)时传入的用户自定义数据指针。 |
+| void \*userData | 调用[OH_MIDIClient_OpenBLEDevice](capi-native-midi-h.md#oh_midiclient_openbledevice)时传入的用户自定义数据指针。 |
 | bool opened | 设备是否成功打开。 <br>true表示设备成功打开，设备句柄有效；false表示设备打开失败，设备句柄为NULL。 |
-| [OH_MIDIDevice](capi-ohmidi-oh-mididevicestruct.md) *device | 已打开设备的句柄。 如果opened为true，应用必须在不再需要时调用[OH_MIDIClient_CloseDevice](capi-native-midi-h.md#oh_midiclient_closedevice)关闭此句柄。 如果opened为false，此参数为NULL。 |
+| [OH_MIDIDevice](capi-ohmidi-oh-mididevicestruct.md) \*device | 已打开设备的句柄。 如果opened为true，应用必须在不再需要时调用[OH_MIDIClient_CloseDevice](capi-native-midi-h.md#oh_midiclient_closedevice)关闭此句柄。 如果opened为false，此参数为NULL。 |
 | [OH_MIDIDeviceInformation](capi-ohmidi-oh-midideviceinformation.md) info | 已打开设备的信息。 <br>如果opened为false，此参数的内容无效。 <br>此对象仅在此回调范围内有效。如需持久化特定属性（如ID或名称），请对该设备信息进行复制。 |
 
 

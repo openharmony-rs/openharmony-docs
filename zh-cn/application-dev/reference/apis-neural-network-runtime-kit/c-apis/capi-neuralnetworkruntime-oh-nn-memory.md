@@ -28,7 +28,7 @@ typedef struct OH_NN_Memory {...} OH_NN_Memory
 
 | 名称 | 描述 |
 | -- | -- |
-| void * const data | 指向共享内存的指针，该共享内存通常由底层硬件驱动申请。<br><!--Device-void * const data--><!--Device-void * const data-End--> |
+| void \* const data | 指向共享内存的指针，该共享内存通常由底层硬件驱动申请。<br><!--Device-void * const data--><!--Device-void * const data-End--> |
 | const size_t length | 记录共享内存的字节长度。<br><!--Device-const size_t length--><!--Device-const size_t length-End--> |
 
 

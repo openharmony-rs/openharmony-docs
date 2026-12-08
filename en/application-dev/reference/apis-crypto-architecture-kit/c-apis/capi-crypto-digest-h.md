@@ -26,12 +26,12 @@ Defines the digest algorithm interfaces.
 
 | Name | Description |
 | -- | -- |
-| [OH_Crypto_ErrCode OH_CryptoDigest_Create(const char *algoName, OH_CryptoDigest **ctx)](#oh_cryptodigest_create) | Creates a digest context based on the given algorithm name. |
-| [OH_Crypto_ErrCode OH_CryptoDigest_Update(OH_CryptoDigest *ctx, Crypto_DataBlob *in)](#oh_cryptodigest_update) | Updates digest data. |
-| [OH_Crypto_ErrCode OH_CryptoDigest_Final(OH_CryptoDigest *ctx, Crypto_DataBlob *out)](#oh_cryptodigest_final) | Finishes the digest operation and outputs the result. |
-| [uint32_t OH_CryptoDigest_GetLength(OH_CryptoDigest *ctx)](#oh_cryptodigest_getlength) | Obtains the length of the digest result. |
-| [const char *OH_CryptoDigest_GetAlgoName(OH_CryptoDigest *ctx)](#oh_cryptodigest_getalgoname) | Obtains the algorithm name of the digest context. |
-| [void OH_DigestCrypto_Destroy(OH_CryptoDigest *ctx)](#oh_digestcrypto_destroy) | Destroys the digest context. |
+| [OH_Crypto_ErrCode OH_CryptoDigest_Create(const char \*algoName, OH_CryptoDigest \*\*ctx)](#oh_cryptodigest_create) | Creates a digest context based on the given algorithm name. |
+| [OH_Crypto_ErrCode OH_CryptoDigest_Update(OH_CryptoDigest \*ctx, Crypto_DataBlob \*in)](#oh_cryptodigest_update) | Updates digest data. |
+| [OH_Crypto_ErrCode OH_CryptoDigest_Final(OH_CryptoDigest \*ctx, Crypto_DataBlob \*out)](#oh_cryptodigest_final) | Finishes the digest operation and outputs the result. |
+| [uint32_t OH_CryptoDigest_GetLength(OH_CryptoDigest \*ctx)](#oh_cryptodigest_getlength) | Obtains the length of the digest result. |
+| [const char \*OH_CryptoDigest_GetAlgoName(OH_CryptoDigest \*ctx)](#oh_cryptodigest_getalgoname) | Obtains the algorithm name of the digest context. |
+| [void OH_DigestCrypto_Destroy(OH_CryptoDigest \*ctx)](#oh_digestcrypto_destroy) | Destroys the digest context. |
 
 ## Function description
 
@@ -57,8 +57,8 @@ Creates a digest context based on the given algorithm name.
 
 | Parameter | Description |
 | -- | -- |
-| const char *algoName | [in] Digest algorithm name. Cannot be NULL. Values: - "SHA1", "SHA224", "SHA256", "SHA384", "SHA512", "MD5", "SM3" supported since API version 12. - "SHA3-256", "SHA3-384", "SHA3-512" supported since API version 22. |
-| [OH_CryptoDigest](capi-cryptodigestapi-oh-cryptodigest.md) **ctx | [out] Pointer to the digest context pointer. ctx cannot be NULL, *ctx must be NULL. |
+| const char \*algoName | [in] Digest algorithm name. Cannot be NULL. Values: - "SHA1", "SHA224", "SHA256", "SHA384", "SHA512", "MD5", "SM3" supported since API version 12. - "SHA3-256", "SHA3-384", "SHA3-512" supported since API version 22. |
+| [OH_CryptoDigest](capi-cryptodigestapi-oh-cryptodigest.md) \*\*ctx | [out] Pointer to the digest context pointer. ctx cannot be NULL, *ctx must be NULL. |
 
 **Returns**:
 
@@ -91,8 +91,8 @@ Updates digest data.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_CryptoDigest](capi-cryptodigestapi-oh-cryptodigest.md) *ctx | [in] Digest context. Cannot be NULL. |
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *in | [in] Data to be digested. Cannot be NULL. |
+| [OH_CryptoDigest](capi-cryptodigestapi-oh-cryptodigest.md) \*ctx | [in] Digest context. Cannot be NULL. |
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) \*in | [in] Data to be digested. Cannot be NULL. |
 
 **Returns**:
 
@@ -127,8 +127,8 @@ Finishes the digest operation and outputs the result.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_CryptoDigest](capi-cryptodigestapi-oh-cryptodigest.md) *ctx | [in] Digest context. Cannot be NULL. |
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *out | [out] Pointer to the Crypto_DataBlob structure for storing the digest result. Cannot be NULL. Initialize out to {0} before calling. Do not pre-allocate out->data. |
+| [OH_CryptoDigest](capi-cryptodigestapi-oh-cryptodigest.md) \*ctx | [in] Digest context. Cannot be NULL. |
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) \*out | [out] Pointer to the Crypto_DataBlob structure for storing the digest result. Cannot be NULL. Initialize out to {0} before calling. Do not pre-allocate out->data. |
 
 **Returns**:
 
@@ -156,7 +156,7 @@ Obtains the length of the digest result.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_CryptoDigest](capi-cryptodigestapi-oh-cryptodigest.md) *ctx | [in] Digest context. Cannot be NULL. |
+| [OH_CryptoDigest](capi-cryptodigestapi-oh-cryptodigest.md) \*ctx | [in] Digest context. Cannot be NULL. |
 
 **Returns**:
 
@@ -184,13 +184,13 @@ Obtains the algorithm name of the digest context.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_CryptoDigest](capi-cryptodigestapi-oh-cryptodigest.md) *ctx | [in] Digest context. Cannot be NULL. |
+| [OH_CryptoDigest](capi-cryptodigestapi-oh-cryptodigest.md) \*ctx | [in] Digest context. Cannot be NULL. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| const char * | Returns the digest algorithm name. No need to free by the caller. Invalid after the context is destroyed. |
+| const char \* | Returns the digest algorithm name. No need to free by the caller. Invalid after the context is destroyed. |
 
 ### OH_DigestCrypto_Destroy()
 
@@ -212,6 +212,6 @@ Destroys the digest context.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_CryptoDigest](capi-cryptodigestapi-oh-cryptodigest.md) *ctx | [in] Digest context. |
+| [OH_CryptoDigest](capi-cryptodigestapi-oh-cryptodigest.md) \*ctx | [in] Digest context. |
 
 

@@ -43,13 +43,13 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| [OH_AVCencInfo *OH_AVCencInfo_Create()](#oh_avcencinfo_create) | 创建用于设置cencInfo的OH_AVCencInfo实例。 |
-| [OH_AVErrCode OH_AVCencInfo_Destroy(OH_AVCencInfo *cencInfo)](#oh_avcencinfo_destroy) | 销毁OH_AVCencInfo实例并释放内部资源。<br> 同一个实例只能销毁一次。在再次创建实例之前，不应使用该实例。 建议在实例销毁成功后立即将实例指针设置为nullptr。 |
-| [OH_AVErrCode OH_AVCencInfo_SetAlgorithm(OH_AVCencInfo *cencInfo, enum DrmCencAlgorithm algo)](#oh_avcencinfo_setalgorithm) | 设置cencInfo加密算法。 |
-| [OH_AVErrCode OH_AVCencInfo_SetKeyIdAndIv(OH_AVCencInfo *cencInfo, uint8_t *keyId, uint32_t keyIdLen, uint8_t *iv, uint32_t ivLen)](#oh_avcencinfo_setkeyidandiv) | 设置cencInfo的keyId和iv。 |
-| [OH_AVErrCode OH_AVCencInfo_SetSubsampleInfo(OH_AVCencInfo *cencInfo, uint32_t encryptedBlockCount, uint32_t skippedBlockCount, uint32_t firstEncryptedOffset, uint32_t subsampleCount, DrmSubsample *subsamples)](#oh_avcencinfo_setsubsampleinfo) | 设置cencInfo的subsamples信息。 |
-| [OH_AVErrCode OH_AVCencInfo_SetMode(OH_AVCencInfo *cencInfo, enum DrmCencInfoMode mode)](#oh_avcencinfo_setmode) | 设置cencInfo的模式。 |
-| [OH_AVErrCode OH_AVCencInfo_SetAVBuffer(OH_AVCencInfo *cencInfo, OH_AVBuffer *buffer)](#oh_avcencinfo_setavbuffer) | 将cencInfo设置到AVBuffer。 |
+| [OH_AVCencInfo \*OH_AVCencInfo_Create()](#oh_avcencinfo_create) | 创建用于设置cencInfo的OH_AVCencInfo实例。 |
+| [OH_AVErrCode OH_AVCencInfo_Destroy(OH_AVCencInfo \*cencInfo)](#oh_avcencinfo_destroy) | 销毁OH_AVCencInfo实例并释放内部资源。<br> 同一个实例只能销毁一次。在再次创建实例之前，不应使用该实例。 建议在实例销毁成功后立即将实例指针设置为nullptr。 |
+| [OH_AVErrCode OH_AVCencInfo_SetAlgorithm(OH_AVCencInfo \*cencInfo, enum DrmCencAlgorithm algo)](#oh_avcencinfo_setalgorithm) | 设置cencInfo加密算法。 |
+| [OH_AVErrCode OH_AVCencInfo_SetKeyIdAndIv(OH_AVCencInfo \*cencInfo, uint8_t \*keyId, uint32_t keyIdLen, uint8_t \*iv, uint32_t ivLen)](#oh_avcencinfo_setkeyidandiv) | 设置cencInfo的keyId和iv。 |
+| [OH_AVErrCode OH_AVCencInfo_SetSubsampleInfo(OH_AVCencInfo \*cencInfo, uint32_t encryptedBlockCount, uint32_t skippedBlockCount, uint32_t firstEncryptedOffset, uint32_t subsampleCount, DrmSubsample \*subsamples)](#oh_avcencinfo_setsubsampleinfo) | 设置cencInfo的subsamples信息。 |
+| [OH_AVErrCode OH_AVCencInfo_SetMode(OH_AVCencInfo \*cencInfo, enum DrmCencInfoMode mode)](#oh_avcencinfo_setmode) | 设置cencInfo的模式。 |
+| [OH_AVErrCode OH_AVCencInfo_SetAVBuffer(OH_AVCencInfo \*cencInfo, OH_AVBuffer \*buffer)](#oh_avcencinfo_setavbuffer) | 将cencInfo设置到AVBuffer。 |
 
 ## 枚举类型说明
 
@@ -122,7 +122,7 @@ OH_AVCencInfo *OH_AVCencInfo_Create()
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_AVCencInfo *](capi-multimedia-drm-oh-avcencinfo.md) | 返回新创建的OH_AVCencInfo对象。如果返回nullptr，则表示创建对象失败。<br>可能失败的原因：应用程序地址空间已满，或者对象中的数据初始化失败。 |
+| [OH_AVCencInfo \*](capi-multimedia-drm-oh-avcencinfo.md) | 返回新创建的OH_AVCencInfo对象。如果返回nullptr，则表示创建对象失败。<br>可能失败的原因：应用程序地址空间已满，或者对象中的数据初始化失败。 |
 
 ### OH_AVCencInfo_Destroy()
 
@@ -144,7 +144,7 @@ OH_AVErrCode OH_AVCencInfo_Destroy(OH_AVCencInfo *cencInfo)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVCencInfo](capi-multimedia-drm-oh-avcencinfo.md) *cencInfo | 指向OH_AVCencInfo实例的指针。 |
+| [OH_AVCencInfo](capi-multimedia-drm-oh-avcencinfo.md) \*cencInfo | 指向OH_AVCencInfo实例的指针。 |
 
 **返回值：**
 
@@ -172,7 +172,7 @@ OH_AVErrCode OH_AVCencInfo_SetAlgorithm(OH_AVCencInfo *cencInfo, enum DrmCencAlg
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVCencInfo](capi-multimedia-drm-oh-avcencinfo.md) *cencInfo | 指向OH_AVCencInfo实例的指针。 |
+| [OH_AVCencInfo](capi-multimedia-drm-oh-avcencinfo.md) \*cencInfo | 指向OH_AVCencInfo实例的指针。 |
 | enum [DrmCencAlgorithm](capi-native-cencinfo-h.md#drmcencalgorithm) algo | 加密算法模式。 |
 
 **返回值：**
@@ -201,10 +201,10 @@ OH_AVErrCode OH_AVCencInfo_SetKeyIdAndIv(OH_AVCencInfo *cencInfo, uint8_t *keyId
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVCencInfo](capi-multimedia-drm-oh-avcencinfo.md) *cencInfo | 指向OH_AVCencInfo实例的指针。 |
-| uint8_t *keyId | Key标识。 |
+| [OH_AVCencInfo](capi-multimedia-drm-oh-avcencinfo.md) \*cencInfo | 指向OH_AVCencInfo实例的指针。 |
+| uint8_t \*keyId | Key标识。 |
 | uint32_t keyIdLen | Key标识长度。 |
-| uint8_t *iv | 初始化向量。 |
+| uint8_t \*iv | 初始化向量。 |
 | uint32_t ivLen | 初始化向量长度。 |
 
 **返回值：**
@@ -233,12 +233,12 @@ OH_AVErrCode OH_AVCencInfo_SetSubsampleInfo(OH_AVCencInfo *cencInfo, uint32_t en
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVCencInfo](capi-multimedia-drm-oh-avcencinfo.md) *cencInfo | 指向OH_AVCencInfo实例的指针。 |
+| [OH_AVCencInfo](capi-multimedia-drm-oh-avcencinfo.md) \*cencInfo | 指向OH_AVCencInfo实例的指针。 |
 | uint32_t encryptedBlockCount | 加密块的数量。 |
 | uint32_t skippedBlockCount | 不加密块的数量。 |
 | uint32_t firstEncryptedOffset | 第一个加密有效负载的偏移量。 |
 | uint32_t subsampleCount | Subsample数量。 |
-| [DrmSubsample](capi-multimedia-drm-drmsubsample.md) *subsamples | Subsample内容集。 |
+| [DrmSubsample](capi-multimedia-drm-drmsubsample.md) \*subsamples | Subsample内容集。 |
 
 **返回值：**
 
@@ -266,7 +266,7 @@ OH_AVErrCode OH_AVCencInfo_SetMode(OH_AVCencInfo *cencInfo, enum DrmCencInfoMode
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVCencInfo](capi-multimedia-drm-oh-avcencinfo.md) *cencInfo | 指向OH_AVCencInfo实例的指针。 |
+| [OH_AVCencInfo](capi-multimedia-drm-oh-avcencinfo.md) \*cencInfo | 指向OH_AVCencInfo实例的指针。 |
 | enum [DrmCencInfoMode](capi-native-cencinfo-h.md#drmcencinfomode) mode | cencInfo模式，指示是否设置了keyId/iv/subsample。 |
 
 **返回值：**
@@ -295,8 +295,8 @@ OH_AVErrCode OH_AVCencInfo_SetAVBuffer(OH_AVCencInfo *cencInfo, OH_AVBuffer *buf
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVCencInfo](capi-multimedia-drm-oh-avcencinfo.md) *cencInfo | 指向OH_AVCencInfo实例的指针。 |
-| [OH_AVBuffer](capi-multimedia-drm-oh-avbuffer.md) *buffer | 携带数据的帧buffer。 |
+| [OH_AVCencInfo](capi-multimedia-drm-oh-avcencinfo.md) \*cencInfo | 指向OH_AVCencInfo实例的指针。 |
+| [OH_AVBuffer](capi-multimedia-drm-oh-avbuffer.md) \*buffer | 携带数据的帧buffer。 |
 
 **返回值：**
 

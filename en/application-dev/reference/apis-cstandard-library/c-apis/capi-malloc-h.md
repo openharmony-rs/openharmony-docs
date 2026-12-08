@@ -23,9 +23,7 @@ Includes some memory-related methods and structures, such as: malloc, calloc, re
 
 | Name | Description |
 | -- | -- |
-| [int malloc_check_from_ptr(void *ptr)
-
-struct mallinfo {int arenaint ordblksint smblksint hblksint hblkhdint usmblksint fsmblksint uordblksint fordblksint keepcost](#malloc_check_from_ptr) | This function determines whether a given memory block was allocated using Standard C library Memory Allocator. This function is MT-Safe(multi-thread safe) but not signal-safe. |
+| [int malloc_check_from_ptr(void \*ptr) struct mallinfo {int arenaint ordblksint smblksint hblksint hblkhdint usmblksint fsmblksint uordblksint fordblksint keepcost](#malloc_check_from_ptr) | This function determines whether a given memory block was allocated using Standard C library Memory Allocator. This function is MT-Safe(multi-thread safe) but not signal-safe. |
 | [struct mallinfo mallinfo(void)](#mallinfo) | Obtains the memory information allocated by malloc-related operations. |
 | [struct mallinfo2 mallinfo2(void)](#mallinfo2) | Obtains the memory information allocated by malloc-related operations. |
 
@@ -51,7 +49,7 @@ This function determines whether a given memory block was allocated using Standa
 
 | Parameter | Description |
 | -- | -- |
-| {void | *} ptr A pointer to the memory block to be checked. |
+| ptr | A pointer to the memory block to be checked. |
 
 **Returns**:
 

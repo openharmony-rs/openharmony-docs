@@ -22,12 +22,12 @@ Declares the ModularObject dispatcher APIs, providing cross-process deferred bin
 | [OH_AbilityRuntime_ModObjDispatcher_Variant](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-variant.md) | OH_AbilityRuntime_ModObjDispatcher_Variant | Defines a variant struct that uses a union with a type tag to distinguish the actual data type, for safely passing values of multiple types during parameter passing and return value receiving. The value of a variant is determined by the vt field, which specifies the actual stored data type and the valid member of the union. When a variant holds heap-allocated resources (such as strings and container handles), call [OH_AbilityRuntime_ModObjDispatcher_VariantClear](capi-modular-object-dispatcher-h.md#oh_abilityruntime_modobjdispatcher_variantclear). Simple types (boolean, integer, and floating-point) do not hold heap resources and do not need to be released by calling OH_AbilityRuntime_ModObjDispatcher_VariantClear.<br> > **NOTE**<br>> > Do not call OH_AbilityRuntime_ModObjDispatcher_VariantClear on a shallow copy of the variant. > If Variant v2 = v1 is executed, only one of them can be cleared. |
 | [OH_AbilityRuntime_ModObjDispatcher_InputParams](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-inputparams.md) | OH_AbilityRuntime_ModObjDispatcher_InputParams | Defines the parameter structure for method invocation. rgvarg points to the array of parameter variants, and the array length is specified by cArgs. The parameter order must be consistent with the parameter order in the method definition. |
 | [OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-typedescriptorhandle.md) | - | Defines the type descriptor handle of the ModularObject dispatcher. The handle points to the access interface of the type library metadata, and can be used to query information such as interfaces, methods, enums, and structs defined by remote services. It can be obtained through [OH_AbilityRuntime_ModObjDispatcher_GetTypeDescriptor](capi-modular-object-dispatcher-h.md#oh_abilityruntime_modobjdispatcher_gettypedescriptor). After use, it must be released through [OH_AbilityRuntime_TypeDescriptor_Release](capi-modular-object-dispatcher-h.md#oh_abilityruntime_typedescriptor_release). |
-| [OH_AbilityRuntime_ModularObjectDispatcher*](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher8h.md) | OH_AbilityRuntime_ModObjDispatcherHandle | Handle to a ModularObject dispatcher. This handle points to a ModularObject dispatcher instance. It can be created by [OH_AbilityRuntime_ModObjDispatcher_CreateMainServiceInstance](capi-modular-object-dispatcher-h.md#oh_abilityruntime_modobjdispatcher_createmainserviceinstance) or [OH_AbilityRuntime_ModObjDispatcher_CreateSubInstance](capi-modular-object-dispatcher-h.md#oh_abilityruntime_modobjdispatcher_createsubinstance), and must be released by [OH_AbilityRuntime_ModObjDispatcher_Release](capi-modular-object-dispatcher-h.md#oh_abilityruntime_modobjdispatcher_release) after use. |
-| [OH_AbilityRuntime_ModularObjectDispatcher_Array*](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher-array8h.md) | OH_AbilityRuntime_ModObjDispatcher_ArrayHandle | Array handle. This handle points to a fixed-size ordered collection of elements of the same type. It supports setting and obtaining elements by index and querying the array size. It can be created by [OH_AbilityRuntime_ModObjDispatcher_ArrayCreate](capi-modular-object-dispatcher-h.md#oh_abilityruntime_modobjdispatcher_arraycreate) and must be released by [OH_AbilityRuntime_ModObjDispatcher_ArrayRelease](capi-modular-object-dispatcher-h.md#oh_abilityruntime_modobjdispatcher_arrayrelease) after use. |
-| [OH_AbilityRuntime_ModularObjectDispatcher_Vector*](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher-vector8h.md) | OH_AbilityRuntime_ModObjDispatcher_VectorHandle | Vector handle. The handle points to a dynamic-sized ordered collection of elements of the same type, and supports adding elements, obtaining elements by index, querying the vector size, and clearing operations. It can be created through [OH_AbilityRuntime_ModObjDispatcher_VectorCreate](capi-modular-object-dispatcher-h.md#oh_abilityruntime_modobjdispatcher_vectorcreate), and must be released through [OH_AbilityRuntime_ModObjDispatcher_VectorRelease](capi-modular-object-dispatcher-h.md#oh_abilityruntime_modobjdispatcher_vectorrelease) after use. |
-| [OH_AbilityRuntime_ModularObjectDispatcher_Set*](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher-set8h.md) | OH_AbilityRuntime_ModObjDispatcher_SetHandle | Set handle. This handle points to an unordered set of unique elements of the same type. It supports adding elements, removing elements, querying whether a specified element exists, obtaining an element by index, querying the set size, and clearing the set. You can create it through [OH_AbilityRuntime_ModObjDispatcher_SetCreate](capi-modular-object-dispatcher-h.md#oh_abilityruntime_modobjdispatcher_setcreate), and release it through [OH_AbilityRuntime_ModObjDispatcher_SetRelease](capi-modular-object-dispatcher-h.md#oh_abilityruntime_modobjdispatcher_setrelease) when it is no longer needed. |
-| [OH_AbilityRuntime_ModularObjectDispatcher_Map*](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher-map8h.md) | OH_AbilityRuntime_ModObjDispatcher_MapHandle | Map handle. The handle points to an ordered collection of key-value pairs. The key and value types are specified at creation. It supports adding or updating key-value pairs, obtaining values by key, deleting key-value pairs, querying whether a specified key exists, obtaining keys or values by index, querying the map size, and clearing operations. Keys support only basic types (BOOL, signed integer, unsigned integer, floating-point number, STRING, ENUM). It can be created through [OH_AbilityRuntime_ModObjDispatcher_MapCreate](capi-modular-object-dispatcher-h.md#oh_abilityruntime_modobjdispatcher_mapcreate), and must be released through [OH_AbilityRuntime_ModObjDispatcher_MapRelease](capi-modular-object-dispatcher-h.md#oh_abilityruntime_modobjdispatcher_maprelease) after use. |
-| [OH_AbilityRuntime_ModularObjectDispatcher_Struct*](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher-struct8h.md) | OH_AbilityRuntime_ModObjDispatcher_StructHandle | Struct handle. The handle points to a struct instance with named fields, and the field types are defined by the type library metadata. It can be created by [OH_AbilityRuntime_ModObjDispatcher_StructCreate](capi-modular-object-dispatcher-h.md#oh_abilityruntime_modobjdispatcher_structcreate) and must be released by [OH_AbilityRuntime_ModObjDispatcher_StructRelease](capi-modular-object-dispatcher-h.md#oh_abilityruntime_modobjdispatcher_structrelease) after use. |
+| [OH_AbilityRuntime_ModularObjectDispatcher\*](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher8h.md) | OH_AbilityRuntime_ModObjDispatcherHandle | Handle to a ModularObject dispatcher. This handle points to a ModularObject dispatcher instance. It can be created by [OH_AbilityRuntime_ModObjDispatcher_CreateMainServiceInstance](capi-modular-object-dispatcher-h.md#oh_abilityruntime_modobjdispatcher_createmainserviceinstance) or [OH_AbilityRuntime_ModObjDispatcher_CreateSubInstance](capi-modular-object-dispatcher-h.md#oh_abilityruntime_modobjdispatcher_createsubinstance), and must be released by [OH_AbilityRuntime_ModObjDispatcher_Release](capi-modular-object-dispatcher-h.md#oh_abilityruntime_modobjdispatcher_release) after use. |
+| [OH_AbilityRuntime_ModularObjectDispatcher_Array\*](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher-array8h.md) | OH_AbilityRuntime_ModObjDispatcher_ArrayHandle | Array handle. This handle points to a fixed-size ordered collection of elements of the same type. It supports setting and obtaining elements by index and querying the array size. It can be created by [OH_AbilityRuntime_ModObjDispatcher_ArrayCreate](capi-modular-object-dispatcher-h.md#oh_abilityruntime_modobjdispatcher_arraycreate) and must be released by [OH_AbilityRuntime_ModObjDispatcher_ArrayRelease](capi-modular-object-dispatcher-h.md#oh_abilityruntime_modobjdispatcher_arrayrelease) after use. |
+| [OH_AbilityRuntime_ModularObjectDispatcher_Vector\*](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher-vector8h.md) | OH_AbilityRuntime_ModObjDispatcher_VectorHandle | Vector handle. The handle points to a dynamic-sized ordered collection of elements of the same type, and supports adding elements, obtaining elements by index, querying the vector size, and clearing operations. It can be created through [OH_AbilityRuntime_ModObjDispatcher_VectorCreate](capi-modular-object-dispatcher-h.md#oh_abilityruntime_modobjdispatcher_vectorcreate), and must be released through [OH_AbilityRuntime_ModObjDispatcher_VectorRelease](capi-modular-object-dispatcher-h.md#oh_abilityruntime_modobjdispatcher_vectorrelease) after use. |
+| [OH_AbilityRuntime_ModularObjectDispatcher_Set\*](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher-set8h.md) | OH_AbilityRuntime_ModObjDispatcher_SetHandle | Set handle. This handle points to an unordered set of unique elements of the same type. It supports adding elements, removing elements, querying whether a specified element exists, obtaining an element by index, querying the set size, and clearing the set. You can create it through [OH_AbilityRuntime_ModObjDispatcher_SetCreate](capi-modular-object-dispatcher-h.md#oh_abilityruntime_modobjdispatcher_setcreate), and release it through [OH_AbilityRuntime_ModObjDispatcher_SetRelease](capi-modular-object-dispatcher-h.md#oh_abilityruntime_modobjdispatcher_setrelease) when it is no longer needed. |
+| [OH_AbilityRuntime_ModularObjectDispatcher_Map\*](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher-map8h.md) | OH_AbilityRuntime_ModObjDispatcher_MapHandle | Map handle. The handle points to an ordered collection of key-value pairs. The key and value types are specified at creation. It supports adding or updating key-value pairs, obtaining values by key, deleting key-value pairs, querying whether a specified key exists, obtaining keys or values by index, querying the map size, and clearing operations. Keys support only basic types (BOOL, signed integer, unsigned integer, floating-point number, STRING, ENUM). It can be created through [OH_AbilityRuntime_ModObjDispatcher_MapCreate](capi-modular-object-dispatcher-h.md#oh_abilityruntime_modobjdispatcher_mapcreate), and must be released through [OH_AbilityRuntime_ModObjDispatcher_MapRelease](capi-modular-object-dispatcher-h.md#oh_abilityruntime_modobjdispatcher_maprelease) after use. |
+| [OH_AbilityRuntime_ModularObjectDispatcher_Struct\*](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher-struct8h.md) | OH_AbilityRuntime_ModObjDispatcher_StructHandle | Struct handle. The handle points to a struct instance with named fields, and the field types are defined by the type library metadata. It can be created by [OH_AbilityRuntime_ModObjDispatcher_StructCreate](capi-modular-object-dispatcher-h.md#oh_abilityruntime_modobjdispatcher_structcreate) and must be released by [OH_AbilityRuntime_ModObjDispatcher_StructRelease](capi-modular-object-dispatcher-h.md#oh_abilityruntime_modobjdispatcher_structrelease) after use. |
 
 ### Enums
 
@@ -39,81 +39,77 @@ Declares the ModularObject dispatcher APIs, providing cross-process deferred bin
 
 | Name | Description |
 | -- | -- |
-| [void OH_AbilityRuntime_ModObjDispatcher_TypeInfoClear(OH_AbilityRuntime_ModObjDispatcher_TypeInfo* pTypeInfo)](#oh_abilityruntime_modobjdispatcher_typeinfoclear) | Clear TypeInfo resources.<br> Recursively release any heap resources held by a TypeInfo struct (idlType strings, child TypeInfo nodes for map/array/vector/set types). After clearing, all pointers are set to NULL but the TypeInfo struct itself is not freed (it is typically stack-allocated by the caller).<br> TypeInfoClear must NOT be called on a shallow copy of another TypeInfo. If TypeInfo t2 = t1 is performed, only clear one of them. |
-| [void OH_AbilityRuntime_ModObjDispatcher_VariantClear(OH_AbilityRuntime_ModObjDispatcher_Variant* pVariant)](#oh_abilityruntime_modobjdispatcher_variantclear) | Clear variant resources.<br> Release any resources held by the variant (strings, container handles, etc.). After clearing, the variant is reset to VT_EMPTY with all fields zeroed.<br> Ownership rules: - When a Variant is passed to a function (e.g. Array_Set, Map_Put), the function performs a deep copy. The caller retains ownership of the original Variant and is responsible for freeing its own resources (e.g. free(bstrVal) for strings, Release for container handles). - When a Variant is returned from a function (e.g. Array_Get, Map_Get, CallMethod), the function performs a deep copy and the caller owns the returned Variant. The caller must call VariantClear exactly once to release the resources. - Simple types (bool, i32, f64, etc.) do not hold heap resources and do not require VariantClear, though calling it is harmless. - VariantClear must NOT be called on a shallow copy of another Variant. If Variant v2 = v1 is performed, only clear one of them. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_CreateMainServiceInstance(OHIPCRemoteProxy* remoteProxy, OH_AbilityRuntime_ModObjDispatcherHandle* ppModObjDispatcher)](#oh_abilityruntime_modobjdispatcher_createmainserviceinstance) | Create a modular object dispatcher instance from an IPC remote proxy for the main service interface.<br> The type library metadata will be lazily loaded from the remote service on the first call that requires it, such as HasTypeDescriptor, QueryMainServiceInterfaceMemIDsOfNames, or CallMethod. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_CreateSubInstance(OH_AbilityRuntime_ModObjDispatcherHandle mainServiceDispatcher, OHIPCRemoteProxy* subProxy, OH_AbilityRuntime_ModObjDispatcherHandle* ppModObjDispatcher)](#oh_abilityruntime_modobjdispatcher_createsubinstance) | Create a sub-instance dispatcher bound to a mainService dispatcher.<br> The sub-instance shares the mainService dispatcher's metadata but uses its own IPC proxy. When CallMethod is invoked on the sub-instance, method metadata is resolved from the mainService dispatcher and the call is sent through subProxy. |
-| [void OH_AbilityRuntime_ModObjDispatcher_Release(OH_AbilityRuntime_ModObjDispatcherHandle* ppModObjDispatcher)](#oh_abilityruntime_modobjdispatcher_release) | Release modular object dispatcher instance. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_HasTypeDescriptor(OH_AbilityRuntime_ModObjDispatcherHandle pModObjDispatcher, uint32_t* pctinfo)](#oh_abilityruntime_modobjdispatcher_hastypedescriptor) | Check if the type library metadata is available from the remote service. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_GetTypeDescriptor(OH_AbilityRuntime_ModObjDispatcherHandle pModObjDispatcher, OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle* ppTypeDescriptor)](#oh_abilityruntime_modobjdispatcher_gettypedescriptor) | Get type descriptor for querying interface metadata information.<br> The type descriptor provides access to type library metadata including interfaces, methods, enums, and structs defined in the remote service's type library. Must call [OH_AbilityRuntime_TypeDescriptor_Release](capi-modular-object-dispatcher-h.md#oh_abilityruntime_typedescriptor_release) to release the handle when no longer needed. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_QueryMainServiceInterfaceMemIDsOfNames(OH_AbilityRuntime_ModObjDispatcherHandle pModObjDispatcher, const char** rgszNames, uint32_t cNames, uint32_t* pMemID)](#oh_abilityruntime_modobjdispatcher_querymainserviceinterfacememidsofnames) | Query member IDs of method names in the main service interface.<br> The returned member IDs can be used as the memID parameter in [OH_AbilityRuntime_ModObjDispatcher_CallMethod](capi-modular-object-dispatcher-h.md#oh_abilityruntime_modobjdispatcher_callmethod). |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_CallMethod(OH_AbilityRuntime_ModObjDispatcherHandle pModObjDispatcher, uint32_t memID, OH_AbilityRuntime_ModObjDispatcher_InputParams* pInputParams, OH_AbilityRuntime_ModObjDispatcher_Variant* pResult, int32_t* pMethodErrCode)
-
-// ========== TypeDescriptor Interfaces ==========](#oh_abilityruntime_modobjdispatcher_callmethod) | Call a method. |
-| [void OH_AbilityRuntime_TypeDescriptor_Release(OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle *pTypeDescriptor)](#oh_abilityruntime_typedescriptor_release) | Release TypeDescriptor instance. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_TypeDescriptor_GetVersion(OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle pTypeDescriptor, char* pbstrVersion, uint32_t cMaxVersion)](#oh_abilityruntime_typedescriptor_getversion) | Get version of the type library. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_TypeDescriptor_GetInterfaceCount(OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle pTypeDescriptor, uint32_t* pcInterfaces)](#oh_abilityruntime_typedescriptor_getinterfacecount) | Get total number of interfaces. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_TypeDescriptor_GetInterfaceName(OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle pTypeDescriptor, uint32_t index, char* pbstrName, uint32_t cMaxName)](#oh_abilityruntime_typedescriptor_getinterfacename) | Get interface name by index. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_TypeDescriptor_GetInterfaceIsCallback(OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle pTypeDescriptor, const char* pbstrName, bool* pIsCallback)](#oh_abilityruntime_typedescriptor_getinterfaceiscallback) | Check if interface is a callback type. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_TypeDescriptor_GetMainServiceInterfaceName(OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle pTypeDescriptor, char* pbstrName, uint32_t cMaxName)](#oh_abilityruntime_typedescriptor_getmainserviceinterfacename) | Get main service interface name. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_TypeDescriptor_GetMethodCount(OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle pTypeDescriptor, const char* pbstrInterfaceName, uint32_t* pcMethods)](#oh_abilityruntime_typedescriptor_getmethodcount) | Get method count from interface. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_TypeDescriptor_GetMethodName(OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle pTypeDescriptor, const char* pbstrInterfaceName, uint32_t index, char* pbstrName, uint32_t cMaxName)](#oh_abilityruntime_typedescriptor_getmethodname) | Get method name by index from interface. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_TypeDescriptor_GetMethodMemberId(OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle pTypeDescriptor, const char* pbstrInterfaceName, const char* pbstrMethodName, uint32_t* pMemID)](#oh_abilityruntime_typedescriptor_getmethodmemberid) | Get method MemberID by name from interface. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_TypeDescriptor_GetMethodReturnType(OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle pTypeDescriptor, const char* pbstrInterfaceName, const char* pbstrMethodName, OH_AbilityRuntime_ModObjDispatcher_TypeInfo* pReturnType)](#oh_abilityruntime_typedescriptor_getmethodreturntype) | Get method return type by name from interface. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_TypeDescriptor_GetMethodParamCount(OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle pTypeDescriptor, const char* pbstrInterfaceName, const char* pbstrMethodName, uint32_t* pcParams)](#oh_abilityruntime_typedescriptor_getmethodparamcount) | Get method parameter count by name from interface. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_TypeDescriptor_GetMethodParamType(OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle pTypeDescriptor, const char* pbstrInterfaceName, const char* pbstrMethodName, uint32_t iParamIndex, OH_AbilityRuntime_ModObjDispatcher_TypeInfo* pParamType)](#oh_abilityruntime_typedescriptor_getmethodparamtype) | Get method parameter type by name and index from interface. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_TypeDescriptor_GetMethodParamName(OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle pTypeDescriptor, const char* pbstrInterfaceName, const char* pbstrMethodName, uint32_t iParamIndex, char* pbstrName, uint32_t cMaxName)
-
-// ========== Enum Queries ==========](#oh_abilityruntime_typedescriptor_getmethodparamname) | Get method parameter name by name and index from interface. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_TypeDescriptor_GetEnumCount(OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle pTypeDescriptor, uint32_t* pcEnums)](#oh_abilityruntime_typedescriptor_getenumcount) | Get enum count. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_TypeDescriptor_GetEnumName(OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle pTypeDescriptor, uint32_t index, char* pbstrName, uint32_t cMaxName)](#oh_abilityruntime_typedescriptor_getenumname) | Get enum name by index. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_TypeDescriptor_GetEnumValueCount(OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle pTypeDescriptor, const char* pbstrEnumName, uint32_t* pcValues)](#oh_abilityruntime_typedescriptor_getenumvaluecount) | Get enum value count by enum name. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_TypeDescriptor_GetEnumValueName(OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle pTypeDescriptor, const char* pbstrEnumName, uint32_t iValueIndex, char* pbstrValueName, uint32_t cMaxName)](#oh_abilityruntime_typedescriptor_getenumvaluename) | Get enum value name by enum name and value index. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_TypeDescriptor_GetEnumValue(OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle pTypeDescriptor, const char* pbstrEnumName, const char* pbstrValueName, int32_t* pValue)](#oh_abilityruntime_typedescriptor_getenumvalue) | Get enum value by enum name and value name. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_TypeDescriptor_GetStructCount(OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle pTypeDescriptor, uint32_t* pcStructs)](#oh_abilityruntime_typedescriptor_getstructcount) | Get struct count. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_TypeDescriptor_GetStructName(OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle pTypeDescriptor, uint32_t index, char* pbstrName, uint32_t cMaxName)](#oh_abilityruntime_typedescriptor_getstructname) | Get struct name by index. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_TypeDescriptor_GetStructFieldCount(OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle pTypeDescriptor, const char* pbstrStructName, uint32_t* pcFields)](#oh_abilityruntime_typedescriptor_getstructfieldcount) | Get struct field count by struct name. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_TypeDescriptor_GetStructFieldName(OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle pTypeDescriptor, const char* pbstrStructName, uint32_t iFieldIndex, char* pbstrFieldName, uint32_t cMaxName)](#oh_abilityruntime_typedescriptor_getstructfieldname) | Get struct field name by struct name and field index. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_TypeDescriptor_GetStructFieldType(OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle pTypeDescriptor, const char* pbstrStructName, const char* pbstrFieldName, OH_AbilityRuntime_ModObjDispatcher_TypeInfo* pFieldType)](#oh_abilityruntime_typedescriptor_getstructfieldtype) | Get struct field type by struct name and field name. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_ArrayCreate(OH_AbilityRuntime_ModObjDispatcher_TypeInfo *elementType, uint32_t size, OH_AbilityRuntime_ModObjDispatcher_ArrayHandle* ppArray)](#oh_abilityruntime_modobjdispatcher_arraycreate) | Create an array instance. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_ArrayGetElementType(OH_AbilityRuntime_ModObjDispatcher_ArrayHandle pArray, OH_AbilityRuntime_ModObjDispatcher_TypeInfo* pElementType)](#oh_abilityruntime_modobjdispatcher_arraygetelementtype) | Get array element type. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_ArraySet(OH_AbilityRuntime_ModObjDispatcher_ArrayHandle pArray, uint32_t index, const OH_AbilityRuntime_ModObjDispatcher_Variant* pValue)](#oh_abilityruntime_modobjdispatcher_arrayset) | Set an array element value. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_ArrayGet(OH_AbilityRuntime_ModObjDispatcher_ArrayHandle pArray, uint32_t index, OH_AbilityRuntime_ModObjDispatcher_Variant* pValue)](#oh_abilityruntime_modobjdispatcher_arrayget) | Get an array element value. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_ArrayGetSize(OH_AbilityRuntime_ModObjDispatcher_ArrayHandle pArray, uint32_t* pSize)](#oh_abilityruntime_modobjdispatcher_arraygetsize) | Get array size. |
-| [void OH_AbilityRuntime_ModObjDispatcher_ArrayRelease(OH_AbilityRuntime_ModObjDispatcher_ArrayHandle* ppArray)](#oh_abilityruntime_modobjdispatcher_arrayrelease) | Release array instance. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_VectorCreate(OH_AbilityRuntime_ModObjDispatcher_TypeInfo *elementType, OH_AbilityRuntime_ModObjDispatcher_VectorHandle* ppVector)](#oh_abilityruntime_modobjdispatcher_vectorcreate) | Create a vector instance. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_VectorGetElementType(OH_AbilityRuntime_ModObjDispatcher_VectorHandle pVector, OH_AbilityRuntime_ModObjDispatcher_TypeInfo* pElementType)](#oh_abilityruntime_modobjdispatcher_vectorgetelementtype) | Get vector element type. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_VectorAdd(OH_AbilityRuntime_ModObjDispatcher_VectorHandle pVector, const OH_AbilityRuntime_ModObjDispatcher_Variant* pValue)](#oh_abilityruntime_modobjdispatcher_vectoradd) | Add an element to vector. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_VectorGet(OH_AbilityRuntime_ModObjDispatcher_VectorHandle pVector, uint32_t index, OH_AbilityRuntime_ModObjDispatcher_Variant* pValue)](#oh_abilityruntime_modobjdispatcher_vectorget) | Get a vector element value. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_VectorGetSize(OH_AbilityRuntime_ModObjDispatcher_VectorHandle pVector, uint32_t* pSize)](#oh_abilityruntime_modobjdispatcher_vectorgetsize) | Get vector size. |
+| [void OH_AbilityRuntime_ModObjDispatcher_TypeInfoClear(OH_AbilityRuntime_ModObjDispatcher_TypeInfo\* pTypeInfo)](#oh_abilityruntime_modobjdispatcher_typeinfoclear) | Clear TypeInfo resources.<br> Recursively release any heap resources held by a TypeInfo struct (idlType strings, child TypeInfo nodes for map/array/vector/set types). After clearing, all pointers are set to NULL but the TypeInfo struct itself is not freed (it is typically stack-allocated by the caller).<br> TypeInfoClear must NOT be called on a shallow copy of another TypeInfo. If TypeInfo t2 = t1 is performed, only clear one of them. |
+| [void OH_AbilityRuntime_ModObjDispatcher_VariantClear(OH_AbilityRuntime_ModObjDispatcher_Variant\* pVariant)](#oh_abilityruntime_modobjdispatcher_variantclear) | Clear variant resources.<br> Release any resources held by the variant (strings, container handles, etc.). After clearing, the variant is reset to VT_EMPTY with all fields zeroed.<br> Ownership rules: - When a Variant is passed to a function (e.g. Array_Set, Map_Put), the function performs a deep copy. The caller retains ownership of the original Variant and is responsible for freeing its own resources (e.g. free(bstrVal) for strings, Release for container handles). - When a Variant is returned from a function (e.g. Array_Get, Map_Get, CallMethod), the function performs a deep copy and the caller owns the returned Variant. The caller must call VariantClear exactly once to release the resources. - Simple types (bool, i32, f64, etc.) do not hold heap resources and do not require VariantClear, though calling it is harmless. - VariantClear must NOT be called on a shallow copy of another Variant. If Variant v2 = v1 is performed, only clear one of them. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_CreateMainServiceInstance(OHIPCRemoteProxy\* remoteProxy, OH_AbilityRuntime_ModObjDispatcherHandle\* ppModObjDispatcher)](#oh_abilityruntime_modobjdispatcher_createmainserviceinstance) | Create a modular object dispatcher instance from an IPC remote proxy for the main service interface.<br> The type library metadata will be lazily loaded from the remote service on the first call that requires it, such as HasTypeDescriptor, QueryMainServiceInterfaceMemIDsOfNames, or CallMethod. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_CreateSubInstance(OH_AbilityRuntime_ModObjDispatcherHandle mainServiceDispatcher, OHIPCRemoteProxy\* subProxy, OH_AbilityRuntime_ModObjDispatcherHandle\* ppModObjDispatcher)](#oh_abilityruntime_modobjdispatcher_createsubinstance) | Create a sub-instance dispatcher bound to a mainService dispatcher.<br> The sub-instance shares the mainService dispatcher's metadata but uses its own IPC proxy. When CallMethod is invoked on the sub-instance, method metadata is resolved from the mainService dispatcher and the call is sent through subProxy. |
+| [void OH_AbilityRuntime_ModObjDispatcher_Release(OH_AbilityRuntime_ModObjDispatcherHandle\* ppModObjDispatcher)](#oh_abilityruntime_modobjdispatcher_release) | Release modular object dispatcher instance. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_HasTypeDescriptor(OH_AbilityRuntime_ModObjDispatcherHandle pModObjDispatcher, uint32_t\* pctinfo)](#oh_abilityruntime_modobjdispatcher_hastypedescriptor) | Check if the type library metadata is available from the remote service. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_GetTypeDescriptor(OH_AbilityRuntime_ModObjDispatcherHandle pModObjDispatcher, OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle\* ppTypeDescriptor)](#oh_abilityruntime_modobjdispatcher_gettypedescriptor) | Get type descriptor for querying interface metadata information.<br> The type descriptor provides access to type library metadata including interfaces, methods, enums, and structs defined in the remote service's type library. Must call [OH_AbilityRuntime_TypeDescriptor_Release](capi-modular-object-dispatcher-h.md#oh_abilityruntime_typedescriptor_release) to release the handle when no longer needed. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_QueryMainServiceInterfaceMemIDsOfNames(OH_AbilityRuntime_ModObjDispatcherHandle pModObjDispatcher, const char\*\* rgszNames, uint32_t cNames, uint32_t\* pMemID)](#oh_abilityruntime_modobjdispatcher_querymainserviceinterfacememidsofnames) | Query member IDs of method names in the main service interface.<br> The returned member IDs can be used as the memID parameter in [OH_AbilityRuntime_ModObjDispatcher_CallMethod](capi-modular-object-dispatcher-h.md#oh_abilityruntime_modobjdispatcher_callmethod). |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_CallMethod(OH_AbilityRuntime_ModObjDispatcherHandle pModObjDispatcher, uint32_t memID, OH_AbilityRuntime_ModObjDispatcher_InputParams\* pInputParams, OH_AbilityRuntime_ModObjDispatcher_Variant\* pResult, int32_t\* pMethodErrCode) // ========== TypeDescriptor Interfaces ==========](#oh_abilityruntime_modobjdispatcher_callmethod) | Call a method. |
+| [void OH_AbilityRuntime_TypeDescriptor_Release(OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle \*pTypeDescriptor)](#oh_abilityruntime_typedescriptor_release) | Release TypeDescriptor instance. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_TypeDescriptor_GetVersion(OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle pTypeDescriptor, char\* pbstrVersion, uint32_t cMaxVersion)](#oh_abilityruntime_typedescriptor_getversion) | Get version of the type library. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_TypeDescriptor_GetInterfaceCount(OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle pTypeDescriptor, uint32_t\* pcInterfaces)](#oh_abilityruntime_typedescriptor_getinterfacecount) | Get total number of interfaces. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_TypeDescriptor_GetInterfaceName(OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle pTypeDescriptor, uint32_t index, char\* pbstrName, uint32_t cMaxName)](#oh_abilityruntime_typedescriptor_getinterfacename) | Get interface name by index. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_TypeDescriptor_GetInterfaceIsCallback(OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle pTypeDescriptor, const char\* pbstrName, bool\* pIsCallback)](#oh_abilityruntime_typedescriptor_getinterfaceiscallback) | Check if interface is a callback type. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_TypeDescriptor_GetMainServiceInterfaceName(OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle pTypeDescriptor, char\* pbstrName, uint32_t cMaxName)](#oh_abilityruntime_typedescriptor_getmainserviceinterfacename) | Get main service interface name. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_TypeDescriptor_GetMethodCount(OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle pTypeDescriptor, const char\* pbstrInterfaceName, uint32_t\* pcMethods)](#oh_abilityruntime_typedescriptor_getmethodcount) | Get method count from interface. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_TypeDescriptor_GetMethodName(OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle pTypeDescriptor, const char\* pbstrInterfaceName, uint32_t index, char\* pbstrName, uint32_t cMaxName)](#oh_abilityruntime_typedescriptor_getmethodname) | Get method name by index from interface. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_TypeDescriptor_GetMethodMemberId(OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle pTypeDescriptor, const char\* pbstrInterfaceName, const char\* pbstrMethodName, uint32_t\* pMemID)](#oh_abilityruntime_typedescriptor_getmethodmemberid) | Get method MemberID by name from interface. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_TypeDescriptor_GetMethodReturnType(OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle pTypeDescriptor, const char\* pbstrInterfaceName, const char\* pbstrMethodName, OH_AbilityRuntime_ModObjDispatcher_TypeInfo\* pReturnType)](#oh_abilityruntime_typedescriptor_getmethodreturntype) | Get method return type by name from interface. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_TypeDescriptor_GetMethodParamCount(OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle pTypeDescriptor, const char\* pbstrInterfaceName, const char\* pbstrMethodName, uint32_t\* pcParams)](#oh_abilityruntime_typedescriptor_getmethodparamcount) | Get method parameter count by name from interface. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_TypeDescriptor_GetMethodParamType(OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle pTypeDescriptor, const char\* pbstrInterfaceName, const char\* pbstrMethodName, uint32_t iParamIndex, OH_AbilityRuntime_ModObjDispatcher_TypeInfo\* pParamType)](#oh_abilityruntime_typedescriptor_getmethodparamtype) | Get method parameter type by name and index from interface. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_TypeDescriptor_GetMethodParamName(OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle pTypeDescriptor, const char\* pbstrInterfaceName, const char\* pbstrMethodName, uint32_t iParamIndex, char\* pbstrName, uint32_t cMaxName) // ========== Enum Queries ==========](#oh_abilityruntime_typedescriptor_getmethodparamname) | Get method parameter name by name and index from interface. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_TypeDescriptor_GetEnumCount(OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle pTypeDescriptor, uint32_t\* pcEnums)](#oh_abilityruntime_typedescriptor_getenumcount) | Get enum count. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_TypeDescriptor_GetEnumName(OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle pTypeDescriptor, uint32_t index, char\* pbstrName, uint32_t cMaxName)](#oh_abilityruntime_typedescriptor_getenumname) | Get enum name by index. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_TypeDescriptor_GetEnumValueCount(OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle pTypeDescriptor, const char\* pbstrEnumName, uint32_t\* pcValues)](#oh_abilityruntime_typedescriptor_getenumvaluecount) | Get enum value count by enum name. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_TypeDescriptor_GetEnumValueName(OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle pTypeDescriptor, const char\* pbstrEnumName, uint32_t iValueIndex, char\* pbstrValueName, uint32_t cMaxName)](#oh_abilityruntime_typedescriptor_getenumvaluename) | Get enum value name by enum name and value index. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_TypeDescriptor_GetEnumValue(OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle pTypeDescriptor, const char\* pbstrEnumName, const char\* pbstrValueName, int32_t\* pValue)](#oh_abilityruntime_typedescriptor_getenumvalue) | Get enum value by enum name and value name. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_TypeDescriptor_GetStructCount(OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle pTypeDescriptor, uint32_t\* pcStructs)](#oh_abilityruntime_typedescriptor_getstructcount) | Get struct count. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_TypeDescriptor_GetStructName(OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle pTypeDescriptor, uint32_t index, char\* pbstrName, uint32_t cMaxName)](#oh_abilityruntime_typedescriptor_getstructname) | Get struct name by index. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_TypeDescriptor_GetStructFieldCount(OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle pTypeDescriptor, const char\* pbstrStructName, uint32_t\* pcFields)](#oh_abilityruntime_typedescriptor_getstructfieldcount) | Get struct field count by struct name. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_TypeDescriptor_GetStructFieldName(OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle pTypeDescriptor, const char\* pbstrStructName, uint32_t iFieldIndex, char\* pbstrFieldName, uint32_t cMaxName)](#oh_abilityruntime_typedescriptor_getstructfieldname) | Get struct field name by struct name and field index. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_TypeDescriptor_GetStructFieldType(OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle pTypeDescriptor, const char\* pbstrStructName, const char\* pbstrFieldName, OH_AbilityRuntime_ModObjDispatcher_TypeInfo\* pFieldType)](#oh_abilityruntime_typedescriptor_getstructfieldtype) | Get struct field type by struct name and field name. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_ArrayCreate(OH_AbilityRuntime_ModObjDispatcher_TypeInfo \*elementType, uint32_t size, OH_AbilityRuntime_ModObjDispatcher_ArrayHandle\* ppArray)](#oh_abilityruntime_modobjdispatcher_arraycreate) | Create an array instance. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_ArrayGetElementType(OH_AbilityRuntime_ModObjDispatcher_ArrayHandle pArray, OH_AbilityRuntime_ModObjDispatcher_TypeInfo\* pElementType)](#oh_abilityruntime_modobjdispatcher_arraygetelementtype) | Get array element type. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_ArraySet(OH_AbilityRuntime_ModObjDispatcher_ArrayHandle pArray, uint32_t index, const OH_AbilityRuntime_ModObjDispatcher_Variant\* pValue)](#oh_abilityruntime_modobjdispatcher_arrayset) | Set an array element value. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_ArrayGet(OH_AbilityRuntime_ModObjDispatcher_ArrayHandle pArray, uint32_t index, OH_AbilityRuntime_ModObjDispatcher_Variant\* pValue)](#oh_abilityruntime_modobjdispatcher_arrayget) | Get an array element value. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_ArrayGetSize(OH_AbilityRuntime_ModObjDispatcher_ArrayHandle pArray, uint32_t\* pSize)](#oh_abilityruntime_modobjdispatcher_arraygetsize) | Get array size. |
+| [void OH_AbilityRuntime_ModObjDispatcher_ArrayRelease(OH_AbilityRuntime_ModObjDispatcher_ArrayHandle\* ppArray)](#oh_abilityruntime_modobjdispatcher_arrayrelease) | Release array instance. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_VectorCreate(OH_AbilityRuntime_ModObjDispatcher_TypeInfo \*elementType, OH_AbilityRuntime_ModObjDispatcher_VectorHandle\* ppVector)](#oh_abilityruntime_modobjdispatcher_vectorcreate) | Create a vector instance. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_VectorGetElementType(OH_AbilityRuntime_ModObjDispatcher_VectorHandle pVector, OH_AbilityRuntime_ModObjDispatcher_TypeInfo\* pElementType)](#oh_abilityruntime_modobjdispatcher_vectorgetelementtype) | Get vector element type. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_VectorAdd(OH_AbilityRuntime_ModObjDispatcher_VectorHandle pVector, const OH_AbilityRuntime_ModObjDispatcher_Variant\* pValue)](#oh_abilityruntime_modobjdispatcher_vectoradd) | Add an element to vector. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_VectorGet(OH_AbilityRuntime_ModObjDispatcher_VectorHandle pVector, uint32_t index, OH_AbilityRuntime_ModObjDispatcher_Variant\* pValue)](#oh_abilityruntime_modobjdispatcher_vectorget) | Get a vector element value. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_VectorGetSize(OH_AbilityRuntime_ModObjDispatcher_VectorHandle pVector, uint32_t\* pSize)](#oh_abilityruntime_modobjdispatcher_vectorgetsize) | Get vector size. |
 | [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_VectorClear(OH_AbilityRuntime_ModObjDispatcher_VectorHandle pVector)](#oh_abilityruntime_modobjdispatcher_vectorclear) | Clear vector. |
-| [void OH_AbilityRuntime_ModObjDispatcher_VectorRelease(OH_AbilityRuntime_ModObjDispatcher_VectorHandle* ppVector)](#oh_abilityruntime_modobjdispatcher_vectorrelease) | Release vector instance. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_SetCreate(OH_AbilityRuntime_ModObjDispatcher_TypeInfo *elementType, OH_AbilityRuntime_ModObjDispatcher_SetHandle* ppSet)](#oh_abilityruntime_modobjdispatcher_setcreate) | Create a set instance. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_SetGetElementType(OH_AbilityRuntime_ModObjDispatcher_SetHandle pSet, OH_AbilityRuntime_ModObjDispatcher_TypeInfo* pElementType)](#oh_abilityruntime_modobjdispatcher_setgetelementtype) | Get set element type. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_SetAdd(OH_AbilityRuntime_ModObjDispatcher_SetHandle pSet, const OH_AbilityRuntime_ModObjDispatcher_Variant* pValue)](#oh_abilityruntime_modobjdispatcher_setadd) | Add an element to set. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_SetRemove(OH_AbilityRuntime_ModObjDispatcher_SetHandle pSet, const OH_AbilityRuntime_ModObjDispatcher_Variant* pValue)](#oh_abilityruntime_modobjdispatcher_setremove) | Remove an element from set. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_SetContains(OH_AbilityRuntime_ModObjDispatcher_SetHandle pSet, const OH_AbilityRuntime_ModObjDispatcher_Variant* pValue, bool* pExists)](#oh_abilityruntime_modobjdispatcher_setcontains) | Check if an element exists in set. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_SetGetSize(OH_AbilityRuntime_ModObjDispatcher_SetHandle pSet, uint32_t* pSize)](#oh_abilityruntime_modobjdispatcher_setgetsize) | Get set size. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_SetGetAt(OH_AbilityRuntime_ModObjDispatcher_SetHandle pSet, uint32_t index, OH_AbilityRuntime_ModObjDispatcher_Variant* pValue)](#oh_abilityruntime_modobjdispatcher_setgetat) | Get a set element value by index.<br> The returned variant is a deep copy owned by the caller. Caller must call [OH_AbilityRuntime_ModObjDispatcher_VariantClear](capi-modular-object-dispatcher-h.md#oh_abilityruntime_modobjdispatcher_variantclear) to release it. |
+| [void OH_AbilityRuntime_ModObjDispatcher_VectorRelease(OH_AbilityRuntime_ModObjDispatcher_VectorHandle\* ppVector)](#oh_abilityruntime_modobjdispatcher_vectorrelease) | Release vector instance. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_SetCreate(OH_AbilityRuntime_ModObjDispatcher_TypeInfo \*elementType, OH_AbilityRuntime_ModObjDispatcher_SetHandle\* ppSet)](#oh_abilityruntime_modobjdispatcher_setcreate) | Create a set instance. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_SetGetElementType(OH_AbilityRuntime_ModObjDispatcher_SetHandle pSet, OH_AbilityRuntime_ModObjDispatcher_TypeInfo\* pElementType)](#oh_abilityruntime_modobjdispatcher_setgetelementtype) | Get set element type. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_SetAdd(OH_AbilityRuntime_ModObjDispatcher_SetHandle pSet, const OH_AbilityRuntime_ModObjDispatcher_Variant\* pValue)](#oh_abilityruntime_modobjdispatcher_setadd) | Add an element to set. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_SetRemove(OH_AbilityRuntime_ModObjDispatcher_SetHandle pSet, const OH_AbilityRuntime_ModObjDispatcher_Variant\* pValue)](#oh_abilityruntime_modobjdispatcher_setremove) | Remove an element from set. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_SetContains(OH_AbilityRuntime_ModObjDispatcher_SetHandle pSet, const OH_AbilityRuntime_ModObjDispatcher_Variant\* pValue, bool\* pExists)](#oh_abilityruntime_modobjdispatcher_setcontains) | Check if an element exists in set. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_SetGetSize(OH_AbilityRuntime_ModObjDispatcher_SetHandle pSet, uint32_t\* pSize)](#oh_abilityruntime_modobjdispatcher_setgetsize) | Get set size. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_SetGetAt(OH_AbilityRuntime_ModObjDispatcher_SetHandle pSet, uint32_t index, OH_AbilityRuntime_ModObjDispatcher_Variant\* pValue)](#oh_abilityruntime_modobjdispatcher_setgetat) | Get a set element value by index.<br> The returned variant is a deep copy owned by the caller. Caller must call [OH_AbilityRuntime_ModObjDispatcher_VariantClear](capi-modular-object-dispatcher-h.md#oh_abilityruntime_modobjdispatcher_variantclear) to release it. |
 | [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_SetClear(OH_AbilityRuntime_ModObjDispatcher_SetHandle pSet)](#oh_abilityruntime_modobjdispatcher_setclear) | Clear set. |
-| [void OH_AbilityRuntime_ModObjDispatcher_SetRelease(OH_AbilityRuntime_ModObjDispatcher_SetHandle* ppSet)](#oh_abilityruntime_modobjdispatcher_setrelease) | Release set instance. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_MapCreate(OH_AbilityRuntime_ModObjDispatcher_ValueType keyType, OH_AbilityRuntime_ModObjDispatcher_TypeInfo *valueType, OH_AbilityRuntime_ModObjDispatcher_MapHandle* ppMap)](#oh_abilityruntime_modobjdispatcher_mapcreate) | Create a map instance. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_MapGetKeyType(OH_AbilityRuntime_ModObjDispatcher_MapHandle pMap, OH_AbilityRuntime_ModObjDispatcher_ValueType* pKeyType)](#oh_abilityruntime_modobjdispatcher_mapgetkeytype) | Get map key type. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_MapGetValueType(OH_AbilityRuntime_ModObjDispatcher_MapHandle pMap, OH_AbilityRuntime_ModObjDispatcher_TypeInfo* pValueType)](#oh_abilityruntime_modobjdispatcher_mapgetvaluetype) | Get map value type. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_MapPut(OH_AbilityRuntime_ModObjDispatcher_MapHandle pMap, const OH_AbilityRuntime_ModObjDispatcher_Variant* pKey, const OH_AbilityRuntime_ModObjDispatcher_Variant* pValue)](#oh_abilityruntime_modobjdispatcher_mapput) | Put a key-value pair into map. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_MapGet(OH_AbilityRuntime_ModObjDispatcher_MapHandle pMap, const OH_AbilityRuntime_ModObjDispatcher_Variant* pKey, OH_AbilityRuntime_ModObjDispatcher_Variant* pValue)](#oh_abilityruntime_modobjdispatcher_mapget) | Get a value from map by key. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_MapRemove(OH_AbilityRuntime_ModObjDispatcher_MapHandle pMap, const OH_AbilityRuntime_ModObjDispatcher_Variant* pKey)](#oh_abilityruntime_modobjdispatcher_mapremove) | Remove a key-value pair from map. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_MapContainsKey(OH_AbilityRuntime_ModObjDispatcher_MapHandle pMap, const OH_AbilityRuntime_ModObjDispatcher_Variant* pKey, bool* pExists)](#oh_abilityruntime_modobjdispatcher_mapcontainskey) | Check if a key exists in map. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_MapGetSize(OH_AbilityRuntime_ModObjDispatcher_MapHandle pMap, uint32_t* pSize)](#oh_abilityruntime_modobjdispatcher_mapgetsize) | Get map size. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_MapGetKeyAt(OH_AbilityRuntime_ModObjDispatcher_MapHandle pMap, uint32_t index, OH_AbilityRuntime_ModObjDispatcher_Variant* pKey)](#oh_abilityruntime_modobjdispatcher_mapgetkeyat) | Get a map key by index.<br> The returned variant is a deep copy owned by the caller. Caller must call [OH_AbilityRuntime_ModObjDispatcher_VariantClear](capi-modular-object-dispatcher-h.md#oh_abilityruntime_modobjdispatcher_variantclear) to release it. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_MapGetValueAt(OH_AbilityRuntime_ModObjDispatcher_MapHandle pMap, uint32_t index, OH_AbilityRuntime_ModObjDispatcher_Variant* pValue)](#oh_abilityruntime_modobjdispatcher_mapgetvalueat) | Get a map value by index.<br> The returned variant is a deep copy owned by the caller. Caller must call [OH_AbilityRuntime_ModObjDispatcher_VariantClear](capi-modular-object-dispatcher-h.md#oh_abilityruntime_modobjdispatcher_variantclear) to release it. |
+| [void OH_AbilityRuntime_ModObjDispatcher_SetRelease(OH_AbilityRuntime_ModObjDispatcher_SetHandle\* ppSet)](#oh_abilityruntime_modobjdispatcher_setrelease) | Release set instance. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_MapCreate(OH_AbilityRuntime_ModObjDispatcher_ValueType keyType, OH_AbilityRuntime_ModObjDispatcher_TypeInfo \*valueType, OH_AbilityRuntime_ModObjDispatcher_MapHandle\* ppMap)](#oh_abilityruntime_modobjdispatcher_mapcreate) | Create a map instance. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_MapGetKeyType(OH_AbilityRuntime_ModObjDispatcher_MapHandle pMap, OH_AbilityRuntime_ModObjDispatcher_ValueType\* pKeyType)](#oh_abilityruntime_modobjdispatcher_mapgetkeytype) | Get map key type. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_MapGetValueType(OH_AbilityRuntime_ModObjDispatcher_MapHandle pMap, OH_AbilityRuntime_ModObjDispatcher_TypeInfo\* pValueType)](#oh_abilityruntime_modobjdispatcher_mapgetvaluetype) | Get map value type. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_MapPut(OH_AbilityRuntime_ModObjDispatcher_MapHandle pMap, const OH_AbilityRuntime_ModObjDispatcher_Variant\* pKey, const OH_AbilityRuntime_ModObjDispatcher_Variant\* pValue)](#oh_abilityruntime_modobjdispatcher_mapput) | Put a key-value pair into map. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_MapGet(OH_AbilityRuntime_ModObjDispatcher_MapHandle pMap, const OH_AbilityRuntime_ModObjDispatcher_Variant\* pKey, OH_AbilityRuntime_ModObjDispatcher_Variant\* pValue)](#oh_abilityruntime_modobjdispatcher_mapget) | Get a value from map by key. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_MapRemove(OH_AbilityRuntime_ModObjDispatcher_MapHandle pMap, const OH_AbilityRuntime_ModObjDispatcher_Variant\* pKey)](#oh_abilityruntime_modobjdispatcher_mapremove) | Remove a key-value pair from map. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_MapContainsKey(OH_AbilityRuntime_ModObjDispatcher_MapHandle pMap, const OH_AbilityRuntime_ModObjDispatcher_Variant\* pKey, bool\* pExists)](#oh_abilityruntime_modobjdispatcher_mapcontainskey) | Check if a key exists in map. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_MapGetSize(OH_AbilityRuntime_ModObjDispatcher_MapHandle pMap, uint32_t\* pSize)](#oh_abilityruntime_modobjdispatcher_mapgetsize) | Get map size. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_MapGetKeyAt(OH_AbilityRuntime_ModObjDispatcher_MapHandle pMap, uint32_t index, OH_AbilityRuntime_ModObjDispatcher_Variant\* pKey)](#oh_abilityruntime_modobjdispatcher_mapgetkeyat) | Get a map key by index.<br> The returned variant is a deep copy owned by the caller. Caller must call [OH_AbilityRuntime_ModObjDispatcher_VariantClear](capi-modular-object-dispatcher-h.md#oh_abilityruntime_modobjdispatcher_variantclear) to release it. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_MapGetValueAt(OH_AbilityRuntime_ModObjDispatcher_MapHandle pMap, uint32_t index, OH_AbilityRuntime_ModObjDispatcher_Variant\* pValue)](#oh_abilityruntime_modobjdispatcher_mapgetvalueat) | Get a map value by index.<br> The returned variant is a deep copy owned by the caller. Caller must call [OH_AbilityRuntime_ModObjDispatcher_VariantClear](capi-modular-object-dispatcher-h.md#oh_abilityruntime_modobjdispatcher_variantclear) to release it. |
 | [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_MapClear(OH_AbilityRuntime_ModObjDispatcher_MapHandle pMap)](#oh_abilityruntime_modobjdispatcher_mapclear) | Clear map. |
-| [void OH_AbilityRuntime_ModObjDispatcher_MapRelease(OH_AbilityRuntime_ModObjDispatcher_MapHandle* ppMap)](#oh_abilityruntime_modobjdispatcher_maprelease) | Release map instance. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_StructCreate(const char* structName, OH_AbilityRuntime_ModObjDispatcher_StructHandle* ppStruct)](#oh_abilityruntime_modobjdispatcher_structcreate) | Create a struct instance. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_StructGetName(OH_AbilityRuntime_ModObjDispatcher_StructHandle pStruct, char* pbstrName, uint32_t cMaxName)](#oh_abilityruntime_modobjdispatcher_structgetname) | Get struct name. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_StructSetField(OH_AbilityRuntime_ModObjDispatcher_StructHandle pStruct, const char* szName, const OH_AbilityRuntime_ModObjDispatcher_Variant* pValue)](#oh_abilityruntime_modobjdispatcher_structsetfield) | Set a struct field value. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_StructGetField(OH_AbilityRuntime_ModObjDispatcher_StructHandle pStruct, const char* szName, OH_AbilityRuntime_ModObjDispatcher_Variant* pValue)](#oh_abilityruntime_modobjdispatcher_structgetfield) | Get a struct field value. |
-| [void OH_AbilityRuntime_ModObjDispatcher_StructRelease(OH_AbilityRuntime_ModObjDispatcher_StructHandle* ppStruct)](#oh_abilityruntime_modobjdispatcher_structrelease) | Release struct instance. |
+| [void OH_AbilityRuntime_ModObjDispatcher_MapRelease(OH_AbilityRuntime_ModObjDispatcher_MapHandle\* ppMap)](#oh_abilityruntime_modobjdispatcher_maprelease) | Release map instance. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_StructCreate(const char\* structName, OH_AbilityRuntime_ModObjDispatcher_StructHandle\* ppStruct)](#oh_abilityruntime_modobjdispatcher_structcreate) | Create a struct instance. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_StructGetName(OH_AbilityRuntime_ModObjDispatcher_StructHandle pStruct, char\* pbstrName, uint32_t cMaxName)](#oh_abilityruntime_modobjdispatcher_structgetname) | Get struct name. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_StructSetField(OH_AbilityRuntime_ModObjDispatcher_StructHandle pStruct, const char\* szName, const OH_AbilityRuntime_ModObjDispatcher_Variant\* pValue)](#oh_abilityruntime_modobjdispatcher_structsetfield) | Set a struct field value. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_StructGetField(OH_AbilityRuntime_ModObjDispatcher_StructHandle pStruct, const char\* szName, OH_AbilityRuntime_ModObjDispatcher_Variant\* pValue)](#oh_abilityruntime_modobjdispatcher_structgetfield) | Get a struct field value. |
+| [void OH_AbilityRuntime_ModObjDispatcher_StructRelease(OH_AbilityRuntime_ModObjDispatcher_StructHandle\* ppStruct)](#oh_abilityruntime_modobjdispatcher_structrelease) | Release struct instance. |
 
 ## Enum type description
 
@@ -181,7 +177,7 @@ Clear TypeInfo resources.<br> Recursively release any heap resources held by a T
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AbilityRuntime_ModObjDispatcher_TypeInfo](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-typeinfo.md)* pTypeInfo | Indicates a pointer to TypeInfo to clear. |
+| [OH_AbilityRuntime_ModObjDispatcher_TypeInfo](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-typeinfo.md)\* pTypeInfo | Indicates a pointer to TypeInfo to clear. |
 
 ### OH_AbilityRuntime_ModObjDispatcher_VariantClear()
 
@@ -192,6 +188,7 @@ void OH_AbilityRuntime_ModObjDispatcher_VariantClear(OH_AbilityRuntime_ModObjDis
 **Description**
 
 Clear variant resources.<br> Release any resources held by the variant (strings, container handles, etc.). After clearing, the variant is reset to VT_EMPTY with all fields zeroed.<br> Ownership rules:
+
 - When a Variant is passed to a function (e.g. Array_Set, Map_Put), the function performs a deep copy. The caller retains ownership of the original Variant and is responsible for freeing its own resources (e.g. free(bstrVal) for strings, Release for container handles).
 - When a Variant is returned from a function (e.g. Array_Get, Map_Get, CallMethod), the function performs a deep copy and the caller owns the returned Variant. The caller must call VariantClear exactly once to release the resources.
 - Simple types (bool, i32, f64, etc.) do not hold heap resources and do not require VariantClear, though calling it is harmless.
@@ -207,7 +204,7 @@ Clear variant resources.<br> Release any resources held by the variant (strings,
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AbilityRuntime_ModObjDispatcher_Variant](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-variant.md)* pVariant | Indicates a pointer to variant to clear. |
+| [OH_AbilityRuntime_ModObjDispatcher_Variant](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-variant.md)\* pVariant | Indicates a pointer to variant to clear. |
 
 ### OH_AbilityRuntime_ModObjDispatcher_CreateMainServiceInstance()
 
@@ -229,8 +226,8 @@ Create a modular object dispatcher instance from an IPC remote proxy for the mai
 
 | Parameter | Description |
 | -- | -- |
-| [OHIPCRemoteProxy](../../apis-ipc-kit/c-apis/capi-ohipcparcel-ohipcremoteproxy.md)* remoteProxy | Indicates IPC remote proxy handle obtained from connectExtension. |
-| [OH_AbilityRuntime_ModObjDispatcherHandle](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher8h.md)* ppModObjDispatcher | Indicates a pointer to receive modular object dispatcher handle. |
+| [OHIPCRemoteProxy](../../apis-ipc-kit/c-apis/capi-ohipcparcel-ohipcremoteproxy.md)\* remoteProxy | Indicates IPC remote proxy handle obtained from connectExtension. |
+| [OH_AbilityRuntime_ModObjDispatcherHandle](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher8h.md)\* ppModObjDispatcher | Indicates a pointer to receive modular object dispatcher handle. |
 
 **Returns**:
 
@@ -259,8 +256,8 @@ Create a sub-instance dispatcher bound to a mainService dispatcher.<br> The sub-
 | Parameter | Description |
 | -- | -- |
 | [OH_AbilityRuntime_ModObjDispatcherHandle](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher8h.md) mainServiceDispatcher | Indicates mainService dispatcher handle. |
-| [OHIPCRemoteProxy](../../apis-ipc-kit/c-apis/capi-ohipcparcel-ohipcremoteproxy.md)* subProxy | Indicates IPC remote proxy for the non-mainService interface. |
-| [OH_AbilityRuntime_ModObjDispatcherHandle](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher8h.md)* ppModObjDispatcher | Indicates a pointer to receive the created sub-instance dispatcher handle. |
+| [OHIPCRemoteProxy](../../apis-ipc-kit/c-apis/capi-ohipcparcel-ohipcremoteproxy.md)\* subProxy | Indicates IPC remote proxy for the non-mainService interface. |
+| [OH_AbilityRuntime_ModObjDispatcherHandle](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher8h.md)\* ppModObjDispatcher | Indicates a pointer to receive the created sub-instance dispatcher handle. |
 
 **Returns**:
 
@@ -288,7 +285,7 @@ Release modular object dispatcher instance.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AbilityRuntime_ModObjDispatcherHandle](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher8h.md)* ppModObjDispatcher | Indicates a pointer to modular object dispatcher handle to release. After release, handle will be set to NULL. |
+| [OH_AbilityRuntime_ModObjDispatcherHandle](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher8h.md)\* ppModObjDispatcher | Indicates a pointer to modular object dispatcher handle to release. After release, handle will be set to NULL. |
 
 ### OH_AbilityRuntime_ModObjDispatcher_HasTypeDescriptor()
 
@@ -311,7 +308,7 @@ Check if the type library metadata is available from the remote service.
 | Parameter | Description |
 | -- | -- |
 | [OH_AbilityRuntime_ModObjDispatcherHandle](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher8h.md) pModObjDispatcher | Indicates modular object dispatcher handle. |
-| uint32_t* pctinfo | Indicates a pointer to receive support status (1 if supported, 0 if not supported). |
+| uint32_t\* pctinfo | Indicates a pointer to receive support status (1 if supported, 0 if not supported). |
 
 **Returns**:
 
@@ -340,7 +337,7 @@ Get type descriptor for querying interface metadata information.<br> The type de
 | Parameter | Description |
 | -- | -- |
 | [OH_AbilityRuntime_ModObjDispatcherHandle](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher8h.md) pModObjDispatcher | Indicates modular object dispatcher handle. |
-| [OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-typedescriptorhandle.md)* ppTypeDescriptor | Indicates a pointer to receive type descriptor handle. |
+| [OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-typedescriptorhandle.md)\* ppTypeDescriptor | Indicates a pointer to receive type descriptor handle. |
 
 **Returns**:
 
@@ -369,9 +366,9 @@ Query member IDs of method names in the main service interface.<br> The returned
 | Parameter | Description |
 | -- | -- |
 | [OH_AbilityRuntime_ModObjDispatcherHandle](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher8h.md) pModObjDispatcher | Indicates modular object dispatcher handle. |
-| const char** rgszNames | Indicates array of method names. |
+| const char\*\* rgszNames | Indicates array of method names. |
 | uint32_t cNames | Indicates number of names. |
-| uint32_t* pMemID | Indicates pointer to receive member IDs (MemberIDs). |
+| uint32_t\* pMemID | Indicates pointer to receive member IDs (MemberIDs). |
 
 **Returns**:
 
@@ -403,11 +400,9 @@ Call a method.
 | -- | -- |
 | [OH_AbilityRuntime_ModObjDispatcherHandle](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher8h.md) pModObjDispatcher | Indicates modular object dispatcher handle. |
 | uint32_t memID | Indicates method member ID (MemberID). |
-| [OH_AbilityRuntime_ModObjDispatcher_InputParams](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-inputparams.md)* pInputParams | Indicates parameter structure containing arguments. |
-| [OH_AbilityRuntime_ModObjDispatcher_Variant](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-variant.md)* pResult | Indicates pointer to receive result variant. |
-| int32_t* pMethodErrCode)
-
-// ========== TypeDescriptor Interfaces ========== | Indicates a pointer to receive the error code returned by the remote method. 0 if the method executed successfully, non-zero if the method returned an error. This is independent of the framework-level return value. This parameter can be NULL if the caller does not need the method-level error code. |
+| [OH_AbilityRuntime_ModObjDispatcher_InputParams](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-inputparams.md)\* pInputParams | Indicates parameter structure containing arguments. |
+| [OH_AbilityRuntime_ModObjDispatcher_Variant](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-variant.md)\* pResult | Indicates pointer to receive result variant. |
+| int32_t\* pMethodErrCode) // ========== TypeDescriptor Interfaces ========== | Indicates a pointer to receive the error code returned by the remote method. 0 if the method executed successfully, non-zero if the method returned an error. This is independent of the framework-level return value. This parameter can be NULL if the caller does not need the method-level error code. |
 
 **Returns**:
 
@@ -435,7 +430,7 @@ Release TypeDescriptor instance.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-typedescriptorhandle.md) *pTypeDescriptor | Indicates TypeDescriptor handle to release. |
+| [OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-typedescriptorhandle.md) \*pTypeDescriptor | Indicates TypeDescriptor handle to release. |
 
 ### OH_AbilityRuntime_TypeDescriptor_GetVersion()
 
@@ -458,7 +453,7 @@ Get version of the type library.
 | Parameter | Description |
 | -- | -- |
 | [OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-typedescriptorhandle.md) pTypeDescriptor | Indicates TypeDescriptor handle. |
-| char* pbstrVersion | Indicates a buffer to receive version string. |
+| char\* pbstrVersion | Indicates a buffer to receive version string. |
 | uint32_t cMaxVersion | Indicates size of buffer in bytes, including the null terminator. |
 
 **Returns**:
@@ -488,7 +483,7 @@ Get total number of interfaces.
 | Parameter | Description |
 | -- | -- |
 | [OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-typedescriptorhandle.md) pTypeDescriptor | Indicates TypeDescriptor handle. |
-| uint32_t* pcInterfaces | Indicates a pointer to receive interface count. |
+| uint32_t\* pcInterfaces | Indicates a pointer to receive interface count. |
 
 **Returns**:
 
@@ -518,7 +513,7 @@ Get interface name by index.
 | -- | -- |
 | [OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-typedescriptorhandle.md) pTypeDescriptor | Indicates TypeDescriptor handle. |
 | uint32_t index | Indicates interface index, ranging from 0 to (interface count - 1) obtained from [OH_AbilityRuntime_TypeDescriptor_GetInterfaceCount](capi-modular-object-dispatcher-h.md#oh_abilityruntime_typedescriptor_getinterfacecount). |
-| char* pbstrName | Indicates a buffer to receive interface name. |
+| char\* pbstrName | Indicates a buffer to receive interface name. |
 | uint32_t cMaxName | Indicates size of buffer in bytes, including the null terminator. |
 
 **Returns**:
@@ -548,8 +543,8 @@ Check if interface is a callback type.
 | Parameter | Description |
 | -- | -- |
 | [OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-typedescriptorhandle.md) pTypeDescriptor | Indicates TypeDescriptor handle. |
-| const char* pbstrName | Indicates interface name. |
-| bool* pIsCallback | Indicates a pointer to receive callback flag (true if callback, false otherwise). |
+| const char\* pbstrName | Indicates interface name. |
+| bool\* pIsCallback | Indicates a pointer to receive callback flag (true if callback, false otherwise). |
 
 **Returns**:
 
@@ -578,7 +573,7 @@ Get main service interface name.
 | Parameter | Description |
 | -- | -- |
 | [OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-typedescriptorhandle.md) pTypeDescriptor | Indicates TypeDescriptor handle. |
-| char* pbstrName | Indicates a buffer to receive main service interface name. |
+| char\* pbstrName | Indicates a buffer to receive main service interface name. |
 | uint32_t cMaxName | Indicates size of buffer. |
 
 **Returns**:
@@ -608,8 +603,8 @@ Get method count from interface.
 | Parameter | Description |
 | -- | -- |
 | [OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-typedescriptorhandle.md) pTypeDescriptor | Indicates TypeDescriptor handle. |
-| const char* pbstrInterfaceName | Indicates interface name. |
-| uint32_t* pcMethods | Indicates a pointer to receive method count. |
+| const char\* pbstrInterfaceName | Indicates interface name. |
+| uint32_t\* pcMethods | Indicates a pointer to receive method count. |
 
 **Returns**:
 
@@ -638,9 +633,9 @@ Get method name by index from interface.
 | Parameter | Description |
 | -- | -- |
 | [OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-typedescriptorhandle.md) pTypeDescriptor | Indicates TypeDescriptor handle. |
-| const char* pbstrInterfaceName | Indicates interface name. |
+| const char\* pbstrInterfaceName | Indicates interface name. |
 | uint32_t index | Indicates method index, ranging from 0 to (method count - 1) obtained from [OH_AbilityRuntime_TypeDescriptor_GetMethodCount](capi-modular-object-dispatcher-h.md#oh_abilityruntime_typedescriptor_getmethodcount). |
-| char* pbstrName | Indicates a buffer to receive method name. |
+| char\* pbstrName | Indicates a buffer to receive method name. |
 | uint32_t cMaxName | Indicates size of buffer in bytes, including the null terminator. |
 
 **Returns**:
@@ -670,9 +665,9 @@ Get method MemberID by name from interface.
 | Parameter | Description |
 | -- | -- |
 | [OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-typedescriptorhandle.md) pTypeDescriptor | Indicates TypeDescriptor handle. |
-| const char* pbstrInterfaceName | Indicates interface name. |
-| const char* pbstrMethodName | Indicates method name. |
-| uint32_t* pMemID | Indicates a pointer to receive method MemberID. |
+| const char\* pbstrInterfaceName | Indicates interface name. |
+| const char\* pbstrMethodName | Indicates method name. |
+| uint32_t\* pMemID | Indicates a pointer to receive method MemberID. |
 
 **Returns**:
 
@@ -701,9 +696,9 @@ Get method return type by name from interface.
 | Parameter | Description |
 | -- | -- |
 | [OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-typedescriptorhandle.md) pTypeDescriptor | Indicates TypeDescriptor handle. |
-| const char* pbstrInterfaceName | Indicates interface name. |
-| const char* pbstrMethodName | Indicates method name. |
-| [OH_AbilityRuntime_ModObjDispatcher_TypeInfo](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-typeinfo.md)* pReturnType | Indicates a pointer to receive return type. |
+| const char\* pbstrInterfaceName | Indicates interface name. |
+| const char\* pbstrMethodName | Indicates method name. |
+| [OH_AbilityRuntime_ModObjDispatcher_TypeInfo](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-typeinfo.md)\* pReturnType | Indicates a pointer to receive return type. |
 
 **Returns**:
 
@@ -732,9 +727,9 @@ Get method parameter count by name from interface.
 | Parameter | Description |
 | -- | -- |
 | [OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-typedescriptorhandle.md) pTypeDescriptor | Indicates TypeDescriptor handle. |
-| const char* pbstrInterfaceName | Indicates interface name. |
-| const char* pbstrMethodName | Indicates method name. |
-| uint32_t* pcParams | Indicates a pointer to receive parameter count. |
+| const char\* pbstrInterfaceName | Indicates interface name. |
+| const char\* pbstrMethodName | Indicates method name. |
+| uint32_t\* pcParams | Indicates a pointer to receive parameter count. |
 
 **Returns**:
 
@@ -763,10 +758,10 @@ Get method parameter type by name and index from interface.
 | Parameter | Description |
 | -- | -- |
 | [OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-typedescriptorhandle.md) pTypeDescriptor | Indicates TypeDescriptor handle. |
-| const char* pbstrInterfaceName | Indicates interface name. |
-| const char* pbstrMethodName | Indicates method name. |
+| const char\* pbstrInterfaceName | Indicates interface name. |
+| const char\* pbstrMethodName | Indicates method name. |
 | uint32_t iParamIndex | Indicates parameter index. |
-| [OH_AbilityRuntime_ModObjDispatcher_TypeInfo](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-typeinfo.md)* pParamType | Indicates a pointer to receive parameter type. |
+| [OH_AbilityRuntime_ModObjDispatcher_TypeInfo](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-typeinfo.md)\* pParamType | Indicates a pointer to receive parameter type. |
 
 **Returns**:
 
@@ -797,13 +792,11 @@ Get method parameter name by name and index from interface.
 | Parameter | Description |
 | -- | -- |
 | [OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-typedescriptorhandle.md) pTypeDescriptor | Indicates TypeDescriptor handle. |
-| const char* pbstrInterfaceName | Indicates interface name. |
-| const char* pbstrMethodName | Indicates method name. |
+| const char\* pbstrInterfaceName | Indicates interface name. |
+| const char\* pbstrMethodName | Indicates method name. |
 | uint32_t iParamIndex | Indicates parameter index. |
-| char* pbstrName | Indicates a buffer to receive parameter name. |
-| uint32_t cMaxName)
-
-// ========== Enum Queries ========== | Indicates size of buffer. |
+| char\* pbstrName | Indicates a buffer to receive parameter name. |
+| uint32_t cMaxName) // ========== Enum Queries ========== | Indicates size of buffer. |
 
 **Returns**:
 
@@ -832,7 +825,7 @@ Get enum count.
 | Parameter | Description |
 | -- | -- |
 | [OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-typedescriptorhandle.md) pTypeDescriptor | Indicates TypeDescriptor handle. |
-| uint32_t* pcEnums | Indicates a pointer to receive enum count. |
+| uint32_t\* pcEnums | Indicates a pointer to receive enum count. |
 
 **Returns**:
 
@@ -862,7 +855,7 @@ Get enum name by index.
 | -- | -- |
 | [OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-typedescriptorhandle.md) pTypeDescriptor | Indicates TypeDescriptor handle. |
 | uint32_t index | Indicates enum index. |
-| char* pbstrName | Indicates a buffer to receive enum name. |
+| char\* pbstrName | Indicates a buffer to receive enum name. |
 | uint32_t cMaxName | Indicates size of buffer. |
 
 **Returns**:
@@ -892,8 +885,8 @@ Get enum value count by enum name.
 | Parameter | Description |
 | -- | -- |
 | [OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-typedescriptorhandle.md) pTypeDescriptor | Indicates TypeDescriptor handle. |
-| const char* pbstrEnumName | Indicates enum name. |
-| uint32_t* pcValues | Indicates a pointer to receive enum value count. |
+| const char\* pbstrEnumName | Indicates enum name. |
+| uint32_t\* pcValues | Indicates a pointer to receive enum value count. |
 
 **Returns**:
 
@@ -922,9 +915,9 @@ Get enum value name by enum name and value index.
 | Parameter | Description |
 | -- | -- |
 | [OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-typedescriptorhandle.md) pTypeDescriptor | Indicates TypeDescriptor handle. |
-| const char* pbstrEnumName | Indicates enum name. |
+| const char\* pbstrEnumName | Indicates enum name. |
 | uint32_t iValueIndex | Indicates enum value index. |
-| char* pbstrValueName | Indicates a buffer to receive enum value name. |
+| char\* pbstrValueName | Indicates a buffer to receive enum value name. |
 | uint32_t cMaxName | Indicates size of buffer. |
 
 **Returns**:
@@ -954,9 +947,9 @@ Get enum value by enum name and value name.
 | Parameter | Description |
 | -- | -- |
 | [OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-typedescriptorhandle.md) pTypeDescriptor | Indicates TypeDescriptor handle. |
-| const char* pbstrEnumName | Indicates enum name. |
-| const char* pbstrValueName | Indicates enum value name. |
-| int32_t* pValue | Indicates a pointer to receive enum value. |
+| const char\* pbstrEnumName | Indicates enum name. |
+| const char\* pbstrValueName | Indicates enum value name. |
+| int32_t\* pValue | Indicates a pointer to receive enum value. |
 
 **Returns**:
 
@@ -985,7 +978,7 @@ Get struct count.
 | Parameter | Description |
 | -- | -- |
 | [OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-typedescriptorhandle.md) pTypeDescriptor | Indicates TypeDescriptor handle. |
-| uint32_t* pcStructs | Indicates a pointer to receive struct count. |
+| uint32_t\* pcStructs | Indicates a pointer to receive struct count. |
 
 **Returns**:
 
@@ -1015,7 +1008,7 @@ Get struct name by index.
 | -- | -- |
 | [OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-typedescriptorhandle.md) pTypeDescriptor | Indicates TypeDescriptor handle. |
 | uint32_t index | Indicates struct index. |
-| char* pbstrName | Indicates a buffer to receive struct name. |
+| char\* pbstrName | Indicates a buffer to receive struct name. |
 | uint32_t cMaxName | Indicates size of buffer. |
 
 **Returns**:
@@ -1045,8 +1038,8 @@ Get struct field count by struct name.
 | Parameter | Description |
 | -- | -- |
 | [OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-typedescriptorhandle.md) pTypeDescriptor | Indicates TypeDescriptor handle. |
-| const char* pbstrStructName | Indicates struct name. |
-| uint32_t* pcFields | Indicates a pointer to receive field count. |
+| const char\* pbstrStructName | Indicates struct name. |
+| uint32_t\* pcFields | Indicates a pointer to receive field count. |
 
 **Returns**:
 
@@ -1075,9 +1068,9 @@ Get struct field name by struct name and field index.
 | Parameter | Description |
 | -- | -- |
 | [OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-typedescriptorhandle.md) pTypeDescriptor | Indicates TypeDescriptor handle. |
-| const char* pbstrStructName | Indicates struct name. |
+| const char\* pbstrStructName | Indicates struct name. |
 | uint32_t iFieldIndex | Indicates field index. |
-| char* pbstrFieldName | Indicates a buffer to receive field name. |
+| char\* pbstrFieldName | Indicates a buffer to receive field name. |
 | uint32_t cMaxName | Indicates size of buffer. |
 
 **Returns**:
@@ -1107,9 +1100,9 @@ Get struct field type by struct name and field name.
 | Parameter | Description |
 | -- | -- |
 | [OH_AbilityRuntime_ModObjDispatcher_TypeDescriptorHandle](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-typedescriptorhandle.md) pTypeDescriptor | Indicates TypeDescriptor handle. |
-| const char* pbstrStructName | Indicates struct name. |
-| const char* pbstrFieldName | Indicates field name. |
-| [OH_AbilityRuntime_ModObjDispatcher_TypeInfo](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-typeinfo.md)* pFieldType | Indicates a pointer to receive field type. |
+| const char\* pbstrStructName | Indicates struct name. |
+| const char\* pbstrFieldName | Indicates field name. |
+| [OH_AbilityRuntime_ModObjDispatcher_TypeInfo](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-typeinfo.md)\* pFieldType | Indicates a pointer to receive field type. |
 
 **Returns**:
 
@@ -1137,9 +1130,9 @@ Create an array instance.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AbilityRuntime_ModObjDispatcher_TypeInfo](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-typeinfo.md) *elementType | Indicates element type. |
+| [OH_AbilityRuntime_ModObjDispatcher_TypeInfo](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-typeinfo.md) \*elementType | Indicates element type. |
 | uint32_t size | Indicates initial array size. |
-| [OH_AbilityRuntime_ModObjDispatcher_ArrayHandle](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher-array8h.md)* ppArray | Indicates a pointer to receive array handle. |
+| [OH_AbilityRuntime_ModObjDispatcher_ArrayHandle](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher-array8h.md)\* ppArray | Indicates a pointer to receive array handle. |
 
 **Returns**:
 
@@ -1168,7 +1161,7 @@ Get array element type.
 | Parameter | Description |
 | -- | -- |
 | [OH_AbilityRuntime_ModObjDispatcher_ArrayHandle](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher-array8h.md) pArray | Indicates array handle. |
-| [OH_AbilityRuntime_ModObjDispatcher_TypeInfo](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-typeinfo.md)* pElementType | Indicates a pointer to receive element type. |
+| [OH_AbilityRuntime_ModObjDispatcher_TypeInfo](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-typeinfo.md)\* pElementType | Indicates a pointer to receive element type. |
 
 **Returns**:
 
@@ -1198,7 +1191,7 @@ Set an array element value.
 | -- | -- |
 | [OH_AbilityRuntime_ModObjDispatcher_ArrayHandle](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher-array8h.md) pArray | Indicates array handle. |
 | uint32_t index | Indicates element index. |
-| [const OH_AbilityRuntime_ModObjDispatcher_Variant](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-variant.md)* pValue | Indicates a pointer to element value variant. |
+| [const OH_AbilityRuntime_ModObjDispatcher_Variant](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-variant.md)\* pValue | Indicates a pointer to element value variant. |
 
 **Returns**:
 
@@ -1228,7 +1221,7 @@ Get an array element value.
 | -- | -- |
 | [OH_AbilityRuntime_ModObjDispatcher_ArrayHandle](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher-array8h.md) pArray | Indicates array handle. |
 | uint32_t index | Indicates element index. |
-| [OH_AbilityRuntime_ModObjDispatcher_Variant](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-variant.md)* pValue | Indicates a pointer to receive element value variant. |
+| [OH_AbilityRuntime_ModObjDispatcher_Variant](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-variant.md)\* pValue | Indicates a pointer to receive element value variant. |
 
 **Returns**:
 
@@ -1257,7 +1250,7 @@ Get array size.
 | Parameter | Description |
 | -- | -- |
 | [OH_AbilityRuntime_ModObjDispatcher_ArrayHandle](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher-array8h.md) pArray | Indicates array handle. |
-| uint32_t* pSize | Indicates a pointer to receive array size. |
+| uint32_t\* pSize | Indicates a pointer to receive array size. |
 
 **Returns**:
 
@@ -1285,7 +1278,7 @@ Release array instance.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AbilityRuntime_ModObjDispatcher_ArrayHandle](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher-array8h.md)* ppArray | Indicates array handle to release. |
+| [OH_AbilityRuntime_ModObjDispatcher_ArrayHandle](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher-array8h.md)\* ppArray | Indicates array handle to release. |
 
 ### OH_AbilityRuntime_ModObjDispatcher_VectorCreate()
 
@@ -1307,8 +1300,8 @@ Create a vector instance.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AbilityRuntime_ModObjDispatcher_TypeInfo](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-typeinfo.md) *elementType | Indicates element type. |
-| [OH_AbilityRuntime_ModObjDispatcher_VectorHandle](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher-vector8h.md)* ppVector | Indicates a pointer to receive vector handle. |
+| [OH_AbilityRuntime_ModObjDispatcher_TypeInfo](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-typeinfo.md) \*elementType | Indicates element type. |
+| [OH_AbilityRuntime_ModObjDispatcher_VectorHandle](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher-vector8h.md)\* ppVector | Indicates a pointer to receive vector handle. |
 
 **Returns**:
 
@@ -1337,7 +1330,7 @@ Get vector element type.
 | Parameter | Description |
 | -- | -- |
 | [OH_AbilityRuntime_ModObjDispatcher_VectorHandle](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher-vector8h.md) pVector | Indicates vector handle. |
-| [OH_AbilityRuntime_ModObjDispatcher_TypeInfo](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-typeinfo.md)* pElementType | Indicates a pointer to receive element type. |
+| [OH_AbilityRuntime_ModObjDispatcher_TypeInfo](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-typeinfo.md)\* pElementType | Indicates a pointer to receive element type. |
 
 **Returns**:
 
@@ -1366,7 +1359,7 @@ Add an element to vector.
 | Parameter | Description |
 | -- | -- |
 | [OH_AbilityRuntime_ModObjDispatcher_VectorHandle](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher-vector8h.md) pVector | Indicates vector handle. |
-| [const OH_AbilityRuntime_ModObjDispatcher_Variant](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-variant.md)* pValue | Indicates a pointer to element value variant. |
+| [const OH_AbilityRuntime_ModObjDispatcher_Variant](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-variant.md)\* pValue | Indicates a pointer to element value variant. |
 
 **Returns**:
 
@@ -1396,7 +1389,7 @@ Get a vector element value.
 | -- | -- |
 | [OH_AbilityRuntime_ModObjDispatcher_VectorHandle](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher-vector8h.md) pVector | Indicates vector handle. |
 | uint32_t index | Indicates element index. |
-| [OH_AbilityRuntime_ModObjDispatcher_Variant](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-variant.md)* pValue | Indicates a pointer to receive element value variant. |
+| [OH_AbilityRuntime_ModObjDispatcher_Variant](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-variant.md)\* pValue | Indicates a pointer to receive element value variant. |
 
 **Returns**:
 
@@ -1425,7 +1418,7 @@ Get vector size.
 | Parameter | Description |
 | -- | -- |
 | [OH_AbilityRuntime_ModObjDispatcher_VectorHandle](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher-vector8h.md) pVector | Indicates vector handle. |
-| uint32_t* pSize | Indicates a pointer to receive vector size. |
+| uint32_t\* pSize | Indicates a pointer to receive vector size. |
 
 **Returns**:
 
@@ -1481,7 +1474,7 @@ Release vector instance.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AbilityRuntime_ModObjDispatcher_VectorHandle](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher-vector8h.md)* ppVector | Indicates vector handle to release. |
+| [OH_AbilityRuntime_ModObjDispatcher_VectorHandle](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher-vector8h.md)\* ppVector | Indicates vector handle to release. |
 
 ### OH_AbilityRuntime_ModObjDispatcher_SetCreate()
 
@@ -1503,8 +1496,8 @@ Create a set instance.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AbilityRuntime_ModObjDispatcher_TypeInfo](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-typeinfo.md) *elementType | Indicates element type. |
-| [OH_AbilityRuntime_ModObjDispatcher_SetHandle](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher-set8h.md)* ppSet | Indicates a pointer to receive set handle. |
+| [OH_AbilityRuntime_ModObjDispatcher_TypeInfo](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-typeinfo.md) \*elementType | Indicates element type. |
+| [OH_AbilityRuntime_ModObjDispatcher_SetHandle](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher-set8h.md)\* ppSet | Indicates a pointer to receive set handle. |
 
 **Returns**:
 
@@ -1533,7 +1526,7 @@ Get set element type.
 | Parameter | Description |
 | -- | -- |
 | [OH_AbilityRuntime_ModObjDispatcher_SetHandle](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher-set8h.md) pSet | Indicates set handle. |
-| [OH_AbilityRuntime_ModObjDispatcher_TypeInfo](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-typeinfo.md)* pElementType | Indicates a pointer to receive element type. |
+| [OH_AbilityRuntime_ModObjDispatcher_TypeInfo](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-typeinfo.md)\* pElementType | Indicates a pointer to receive element type. |
 
 **Returns**:
 
@@ -1562,7 +1555,7 @@ Add an element to set.
 | Parameter | Description |
 | -- | -- |
 | [OH_AbilityRuntime_ModObjDispatcher_SetHandle](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher-set8h.md) pSet | Indicates set handle. |
-| [const OH_AbilityRuntime_ModObjDispatcher_Variant](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-variant.md)* pValue | Indicates a pointer to element value variant. |
+| [const OH_AbilityRuntime_ModObjDispatcher_Variant](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-variant.md)\* pValue | Indicates a pointer to element value variant. |
 
 **Returns**:
 
@@ -1591,7 +1584,7 @@ Remove an element from set.
 | Parameter | Description |
 | -- | -- |
 | [OH_AbilityRuntime_ModObjDispatcher_SetHandle](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher-set8h.md) pSet | Indicates set handle. |
-| [const OH_AbilityRuntime_ModObjDispatcher_Variant](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-variant.md)* pValue | Indicates a pointer to element value variant. |
+| [const OH_AbilityRuntime_ModObjDispatcher_Variant](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-variant.md)\* pValue | Indicates a pointer to element value variant. |
 
 **Returns**:
 
@@ -1620,8 +1613,8 @@ Check if an element exists in set.
 | Parameter | Description |
 | -- | -- |
 | [OH_AbilityRuntime_ModObjDispatcher_SetHandle](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher-set8h.md) pSet | Indicates set handle. |
-| [const OH_AbilityRuntime_ModObjDispatcher_Variant](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-variant.md)* pValue | Indicates a pointer to element value variant. |
-| bool* pExists | Indicates a pointer to receive existence flag. |
+| [const OH_AbilityRuntime_ModObjDispatcher_Variant](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-variant.md)\* pValue | Indicates a pointer to element value variant. |
+| bool\* pExists | Indicates a pointer to receive existence flag. |
 
 **Returns**:
 
@@ -1650,7 +1643,7 @@ Get set size.
 | Parameter | Description |
 | -- | -- |
 | [OH_AbilityRuntime_ModObjDispatcher_SetHandle](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher-set8h.md) pSet | Indicates set handle. |
-| uint32_t* pSize | Indicates a pointer to receive set size. |
+| uint32_t\* pSize | Indicates a pointer to receive set size. |
 
 **Returns**:
 
@@ -1680,7 +1673,7 @@ Get a set element value by index.<br> The returned variant is a deep copy owned 
 | -- | -- |
 | [OH_AbilityRuntime_ModObjDispatcher_SetHandle](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher-set8h.md) pSet | Indicates set handle. |
 | uint32_t index | Indicates element index. |
-| [OH_AbilityRuntime_ModObjDispatcher_Variant](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-variant.md)* pValue | Indicates a pointer to receive element value variant. |
+| [OH_AbilityRuntime_ModObjDispatcher_Variant](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-variant.md)\* pValue | Indicates a pointer to receive element value variant. |
 
 **Returns**:
 
@@ -1736,7 +1729,7 @@ Release set instance.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AbilityRuntime_ModObjDispatcher_SetHandle](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher-set8h.md)* ppSet | Indicates set handle to release. |
+| [OH_AbilityRuntime_ModObjDispatcher_SetHandle](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher-set8h.md)\* ppSet | Indicates set handle to release. |
 
 ### OH_AbilityRuntime_ModObjDispatcher_MapCreate()
 
@@ -1759,8 +1752,8 @@ Create a map instance.
 | Parameter | Description |
 | -- | -- |
 | [OH_AbilityRuntime_ModObjDispatcher_ValueType](capi-modular-object-dispatcher-h.md#oh_abilityruntime_modobjdispatcher_valuetype) keyType | Indicates key type. Only basic types are supported, such as [OH_ABILITY_RUNTIME_MOD_OBJ_DISPATCHER_VT_BOOL](capi-modular-object-dispatcher-h.md#oh_abilityruntime_modobjdispatcher_valuetype), [OH_ABILITY_RUNTIME_MOD_OBJ_DISPATCHER_VT_I32](capi-modular-object-dispatcher-h.md#oh_abilityruntime_modobjdispatcher_valuetype), [OH_ABILITY_RUNTIME_MOD_OBJ_DISPATCHER_VT_STRING](capi-modular-object-dispatcher-h.md#oh_abilityruntime_modobjdispatcher_valuetype), and [OH_ABILITY_RUNTIME_MOD_OBJ_DISPATCHER_VT_ENUM](capi-modular-object-dispatcher-h.md#oh_abilityruntime_modobjdispatcher_valuetype). Container types (ARRAY, VECTOR, SET, MAP) and complex types (STRUCT, IPC_REMOTE_PROXY, IPC_REMOTE_STUB) are not supported. |
-| [OH_AbilityRuntime_ModObjDispatcher_TypeInfo](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-typeinfo.md) *valueType | Indicates value type. |
-| [OH_AbilityRuntime_ModObjDispatcher_MapHandle](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher-map8h.md)* ppMap | Indicates a pointer to receive map handle. |
+| [OH_AbilityRuntime_ModObjDispatcher_TypeInfo](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-typeinfo.md) \*valueType | Indicates value type. |
+| [OH_AbilityRuntime_ModObjDispatcher_MapHandle](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher-map8h.md)\* ppMap | Indicates a pointer to receive map handle. |
 
 **Returns**:
 
@@ -1789,7 +1782,7 @@ Get map key type.
 | Parameter | Description |
 | -- | -- |
 | [OH_AbilityRuntime_ModObjDispatcher_MapHandle](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher-map8h.md) pMap | Indicates map handle. |
-| [OH_AbilityRuntime_ModObjDispatcher_ValueType](capi-modular-object-dispatcher-h.md#oh_abilityruntime_modobjdispatcher_valuetype)* pKeyType | Indicates a pointer to receive key type. |
+| [OH_AbilityRuntime_ModObjDispatcher_ValueType](capi-modular-object-dispatcher-h.md#oh_abilityruntime_modobjdispatcher_valuetype)\* pKeyType | Indicates a pointer to receive key type. |
 
 **Returns**:
 
@@ -1818,7 +1811,7 @@ Get map value type.
 | Parameter | Description |
 | -- | -- |
 | [OH_AbilityRuntime_ModObjDispatcher_MapHandle](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher-map8h.md) pMap | Indicates map handle. |
-| [OH_AbilityRuntime_ModObjDispatcher_TypeInfo](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-typeinfo.md)* pValueType | Indicates a pointer to receive value type. |
+| [OH_AbilityRuntime_ModObjDispatcher_TypeInfo](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-typeinfo.md)\* pValueType | Indicates a pointer to receive value type. |
 
 **Returns**:
 
@@ -1847,8 +1840,8 @@ Put a key-value pair into map.
 | Parameter | Description |
 | -- | -- |
 | [OH_AbilityRuntime_ModObjDispatcher_MapHandle](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher-map8h.md) pMap | Indicates map handle. |
-| [const OH_AbilityRuntime_ModObjDispatcher_Variant](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-variant.md)* pKey | Indicates a pointer to key variant. |
-| [const OH_AbilityRuntime_ModObjDispatcher_Variant](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-variant.md)* pValue | Indicates a pointer to value variant. |
+| [const OH_AbilityRuntime_ModObjDispatcher_Variant](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-variant.md)\* pKey | Indicates a pointer to key variant. |
+| [const OH_AbilityRuntime_ModObjDispatcher_Variant](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-variant.md)\* pValue | Indicates a pointer to value variant. |
 
 **Returns**:
 
@@ -1877,8 +1870,8 @@ Get a value from map by key.
 | Parameter | Description |
 | -- | -- |
 | [OH_AbilityRuntime_ModObjDispatcher_MapHandle](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher-map8h.md) pMap | Indicates map handle. |
-| [const OH_AbilityRuntime_ModObjDispatcher_Variant](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-variant.md)* pKey | Indicates a pointer to key variant. |
-| [OH_AbilityRuntime_ModObjDispatcher_Variant](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-variant.md)* pValue | Indicates a pointer to receive value variant. |
+| [const OH_AbilityRuntime_ModObjDispatcher_Variant](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-variant.md)\* pKey | Indicates a pointer to key variant. |
+| [OH_AbilityRuntime_ModObjDispatcher_Variant](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-variant.md)\* pValue | Indicates a pointer to receive value variant. |
 
 **Returns**:
 
@@ -1907,7 +1900,7 @@ Remove a key-value pair from map.
 | Parameter | Description |
 | -- | -- |
 | [OH_AbilityRuntime_ModObjDispatcher_MapHandle](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher-map8h.md) pMap | Indicates map handle. |
-| [const OH_AbilityRuntime_ModObjDispatcher_Variant](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-variant.md)* pKey | Indicates a pointer to key variant. |
+| [const OH_AbilityRuntime_ModObjDispatcher_Variant](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-variant.md)\* pKey | Indicates a pointer to key variant. |
 
 **Returns**:
 
@@ -1936,8 +1929,8 @@ Check if a key exists in map.
 | Parameter | Description |
 | -- | -- |
 | [OH_AbilityRuntime_ModObjDispatcher_MapHandle](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher-map8h.md) pMap | Indicates map handle. |
-| [const OH_AbilityRuntime_ModObjDispatcher_Variant](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-variant.md)* pKey | Indicates a pointer to key variant. |
-| bool* pExists | Indicates a pointer to receive existence flag. |
+| [const OH_AbilityRuntime_ModObjDispatcher_Variant](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-variant.md)\* pKey | Indicates a pointer to key variant. |
+| bool\* pExists | Indicates a pointer to receive existence flag. |
 
 **Returns**:
 
@@ -1966,7 +1959,7 @@ Get map size.
 | Parameter | Description |
 | -- | -- |
 | [OH_AbilityRuntime_ModObjDispatcher_MapHandle](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher-map8h.md) pMap | Indicates map handle. |
-| uint32_t* pSize | Indicates a pointer to receive map size. |
+| uint32_t\* pSize | Indicates a pointer to receive map size. |
 
 **Returns**:
 
@@ -1996,7 +1989,7 @@ Get a map key by index.<br> The returned variant is a deep copy owned by the cal
 | -- | -- |
 | [OH_AbilityRuntime_ModObjDispatcher_MapHandle](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher-map8h.md) pMap | Indicates map handle. |
 | uint32_t index | Indicates entry index. |
-| [OH_AbilityRuntime_ModObjDispatcher_Variant](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-variant.md)* pKey | Indicates a pointer to receive key variant. |
+| [OH_AbilityRuntime_ModObjDispatcher_Variant](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-variant.md)\* pKey | Indicates a pointer to receive key variant. |
 
 **Returns**:
 
@@ -2026,7 +2019,7 @@ Get a map value by index.<br> The returned variant is a deep copy owned by the c
 | -- | -- |
 | [OH_AbilityRuntime_ModObjDispatcher_MapHandle](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher-map8h.md) pMap | Indicates map handle. |
 | uint32_t index | Indicates entry index. |
-| [OH_AbilityRuntime_ModObjDispatcher_Variant](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-variant.md)* pValue | Indicates a pointer to receive value variant. |
+| [OH_AbilityRuntime_ModObjDispatcher_Variant](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-variant.md)\* pValue | Indicates a pointer to receive value variant. |
 
 **Returns**:
 
@@ -2082,7 +2075,7 @@ Release map instance.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AbilityRuntime_ModObjDispatcher_MapHandle](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher-map8h.md)* ppMap | Indicates map handle to release. |
+| [OH_AbilityRuntime_ModObjDispatcher_MapHandle](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher-map8h.md)\* ppMap | Indicates map handle to release. |
 
 ### OH_AbilityRuntime_ModObjDispatcher_StructCreate()
 
@@ -2104,8 +2097,8 @@ Create a struct instance.
 
 | Parameter | Description |
 | -- | -- |
-| const char* structName | Indicates struct name from type metadata. |
-| [OH_AbilityRuntime_ModObjDispatcher_StructHandle](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher-struct8h.md)* ppStruct | Indicates a pointer to receive struct handle. |
+| const char\* structName | Indicates struct name from type metadata. |
+| [OH_AbilityRuntime_ModObjDispatcher_StructHandle](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher-struct8h.md)\* ppStruct | Indicates a pointer to receive struct handle. |
 
 **Returns**:
 
@@ -2134,7 +2127,7 @@ Get struct name.
 | Parameter | Description |
 | -- | -- |
 | [OH_AbilityRuntime_ModObjDispatcher_StructHandle](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher-struct8h.md) pStruct | Indicates struct handle. |
-| char* pbstrName | Indicates a buffer to receive struct name. |
+| char\* pbstrName | Indicates a buffer to receive struct name. |
 | uint32_t cMaxName | Indicates size of buffer. |
 
 **Returns**:
@@ -2164,8 +2157,8 @@ Set a struct field value.
 | Parameter | Description |
 | -- | -- |
 | [OH_AbilityRuntime_ModObjDispatcher_StructHandle](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher-struct8h.md) pStruct | Indicates struct handle. |
-| const char* szName | Indicates field name. |
-| [const OH_AbilityRuntime_ModObjDispatcher_Variant](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-variant.md)* pValue | Indicates a pointer to field value variant. |
+| const char\* szName | Indicates field name. |
+| [const OH_AbilityRuntime_ModObjDispatcher_Variant](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-variant.md)\* pValue | Indicates a pointer to field value variant. |
 
 **Returns**:
 
@@ -2194,8 +2187,8 @@ Get a struct field value.
 | Parameter | Description |
 | -- | -- |
 | [OH_AbilityRuntime_ModObjDispatcher_StructHandle](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher-struct8h.md) pStruct | Indicates struct handle. |
-| const char* szName | Indicates field name. |
-| [OH_AbilityRuntime_ModObjDispatcher_Variant](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-variant.md)* pValue | Indicates a pointer to receive field value variant. |
+| const char\* szName | Indicates field name. |
+| [OH_AbilityRuntime_ModObjDispatcher_Variant](capi-abilityruntime-oh-abilityruntime-modobjdispatcher-variant.md)\* pValue | Indicates a pointer to receive field value variant. |
 
 **Returns**:
 
@@ -2223,6 +2216,6 @@ Release struct instance.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AbilityRuntime_ModObjDispatcher_StructHandle](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher-struct8h.md)* ppStruct | Indicates struct handle to release. |
+| [OH_AbilityRuntime_ModObjDispatcher_StructHandle](capi-abilityruntime-oh-abilityruntime-modularobjectdispatcher-struct8h.md)\* ppStruct | Indicates struct handle to release. |
 
 

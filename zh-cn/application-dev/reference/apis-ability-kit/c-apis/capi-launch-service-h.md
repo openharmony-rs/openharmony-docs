@@ -26,7 +26,7 @@
 
 | 名称 | typedef关键字 | 描述 |
 | -- | -- | -- |
-| [typedef OHIPCRemoteStub *(\*OH_AbilityRuntime_LaunchService_OnConnectFunc)(OH_AbilityRuntime_LaunchServiceHandle service)](#oh_abilityruntime_launchservice_onconnectfunc) | OH_AbilityRuntime_LaunchService_OnConnectFunc | 客户端连接到已发布的LaunchService时触发的回调。<br> 系统持有回调返回的[OHIPCRemoteStub](../../apis-ipc-kit/c-apis/capi-ohipcparcel-ohipcremotestub.md)所对应的[OHIPCRemoteProxy](../../apis-ipc-kit/c-apis/capi-ohipcparcel-ohipcremoteproxy.md)对象，直至所有客户端断开连接。 |
+| [typedef OHIPCRemoteStub \*(\*OH_AbilityRuntime_LaunchService_OnConnectFunc)(OH_AbilityRuntime_LaunchServiceHandle service)](#oh_abilityruntime_launchservice_onconnectfunc) | OH_AbilityRuntime_LaunchService_OnConnectFunc | 客户端连接到已发布的LaunchService时触发的回调。<br> 系统持有回调返回的[OHIPCRemoteStub](../../apis-ipc-kit/c-apis/capi-ohipcparcel-ohipcremotestub.md)所对应的[OHIPCRemoteProxy](../../apis-ipc-kit/c-apis/capi-ohipcparcel-ohipcremoteproxy.md)对象，直至所有客户端断开连接。 |
 | [typedef void (\*OH_AbilityRuntime_LaunchService_OnDisconnectFunc)(OH_AbilityRuntime_LaunchServiceHandle service)](#oh_abilityruntime_launchservice_ondisconnectfunc) | OH_AbilityRuntime_LaunchService_OnDisconnectFunc | 所有客户端与LaunchService的连接均断开时触发的回调。 |
 | [OH_AbilityRuntime_LaunchServiceHandle OH_AbilityRuntime_LaunchService_Create(void)](#oh_abilityruntime_launchservice_create) | - | 创建LaunchService句柄。<br> 返回的句柄初始状态为未发布，且未注册任何回调。 请先通过[OH_AbilityRuntime_LaunchService_RegisterOnConnectFunc](capi-launch-service-h.md#oh_abilityruntime_launchservice_registeronconnectfunc)和 [OH_AbilityRuntime_LaunchService_RegisterOnDisconnectFunc](capi-launch-service-h.md#oh_abilityruntime_launchservice_registerondisconnectfunc)注册 生命周期回调，再调用[OH_AbilityRuntime_LaunchService_Publish](capi-launch-service-h.md#oh_abilityruntime_launchservice_publish)发布该服务。<br> LaunchService 应在进程初始化阶段创建并发布一次，并在进程整个生命周期内保持有效，因此不提供显式释放接口。 |
 | [AbilityRuntime_ErrorCode OH_AbilityRuntime_LaunchService_RegisterOnConnectFunc(OH_AbilityRuntime_LaunchServiceHandle service, OH_AbilityRuntime_LaunchService_OnConnectFunc onConnectFunc)](#oh_abilityruntime_launchservice_registeronconnectfunc) | - | 向LaunchService注册[OH_AbilityRuntime_LaunchService_OnConnectFunc](capi-launch-service-h.md#oh_abilityruntime_launchservice_onconnectfunc)回调。<br> 须在调用[OH_AbilityRuntime_LaunchService_Publish](capi-launch-service-h.md#oh_abilityruntime_launchservice_publish)之前注册该回调； 否则服务无法向已连接的客户端返回远程对象。重复注册将覆盖此前注册的回调。 |
@@ -37,7 +37,7 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| OH_AbilityRuntime_LaunchService *OH_AbilityRuntime_LaunchServiceHandle | 定义指向[OH_AbilityRuntime_LaunchService](capi-abilityruntime-oh-abilityruntime-launchservice.md)的句柄指针类型。<br>**起始版本：** 26.1.0<br>**系统能力：** SystemCapability.Ability.AbilityRuntime.Core<br><!--Device-OH_AbilityRuntime_LaunchService *OH_AbilityRuntime_LaunchServiceHandle--><!--Device-OH_AbilityRuntime_LaunchService *OH_AbilityRuntime_LaunchServiceHandle-End--> |
+| OH_AbilityRuntime_LaunchService \*OH_AbilityRuntime_LaunchServiceHandle | 定义指向[OH_AbilityRuntime_LaunchService](capi-abilityruntime-oh-abilityruntime-launchservice.md)的句柄指针类型。<br>**起始版本：** 26.1.0<br>**系统能力：** SystemCapability.Ability.AbilityRuntime.Core<br><!--Device-OH_AbilityRuntime_LaunchService *OH_AbilityRuntime_LaunchServiceHandle--><!--Device-OH_AbilityRuntime_LaunchService *OH_AbilityRuntime_LaunchServiceHandle-End--> |
 
 ## 函数说明
 
@@ -67,7 +67,7 @@ typedef OHIPCRemoteStub *(*OH_AbilityRuntime_LaunchService_OnConnectFunc)(OH_Abi
 
 | 类型 | 说明 |
 | -- | -- |
-| [OHIPCRemoteStub *](../../apis-ipc-kit/c-apis/capi-ohipcparcel-ohipcremotestub.md) | 返回指向[OHIPCRemoteStub](../../apis-ipc-kit/c-apis/capi-ohipcparcel-ohipcremotestub.md)的指针，供与客户端通信使用；返回NULL表示连接失败。 |
+| [OHIPCRemoteStub \*](../../apis-ipc-kit/c-apis/capi-ohipcparcel-ohipcremotestub.md) | 返回指向[OHIPCRemoteStub](../../apis-ipc-kit/c-apis/capi-ohipcparcel-ohipcremotestub.md)的指针，供与客户端通信使用；返回NULL表示连接失败。 |
 
 ### OH_AbilityRuntime_LaunchService_OnDisconnectFunc()
 

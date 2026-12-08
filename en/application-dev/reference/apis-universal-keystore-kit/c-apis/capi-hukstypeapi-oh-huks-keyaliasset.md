@@ -25,6 +25,6 @@ Defines the struct of a key alias set.
 | Name | Description |
 | -- | -- |
 | uint32_t aliasesCnt | Number of key aliases.<br><!--Device-uint32_t aliasesCnt--><!--Device-uint32_t aliasesCnt-End--> |
-| [struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) *aliases | Pointer to the key alias set.<br><!--Device-struct OH_Huks_Blob *aliases--><!--Device-struct OH_Huks_Blob *aliases-End--> |
+| [struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) \*aliases | Pointer to the key alias set.<br><!--Device-struct OH_Huks_Blob *aliases--><!--Device-struct OH_Huks_Blob *aliases-End--> |
 
 

@@ -27,15 +27,15 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| [OH_AVBuffer *OH_AVBuffer_Create(int32_t capacity)](#oh_avbuffer_create) | 创建OH_AVBuffer实例。 需要注意的是，返回值指向的OH_AVBuffer实例需要开发者主动调用接口释放，请参阅[OH_AVBuffer_Destroy](capi-native-avbuffer-h.md#oh_avbuffer_destroy)。 |
-| [OH_AVErrCode OH_AVBuffer_Destroy(OH_AVBuffer *buffer)](#oh_avbuffer_destroy) | 释放OH_AVBuffer实例指针的资源，同一个buffer不允许重复销毁。 |
-| [OH_AVErrCode OH_AVBuffer_GetBufferAttr(OH_AVBuffer *buffer, OH_AVCodecBufferAttr *attr)](#oh_avbuffer_getbufferattr) | 获取数据缓冲区的pts、size、offset、flags高频属性参数。 |
-| [OH_AVErrCode OH_AVBuffer_SetBufferAttr(OH_AVBuffer *buffer, const OH_AVCodecBufferAttr *attr)](#oh_avbuffer_setbufferattr) | 设置数据缓冲区的pts、size、offset、flags高频属性参数。 |
-| [OH_AVFormat *OH_AVBuffer_GetParameter(OH_AVBuffer *buffer)](#oh_avbuffer_getparameter) | 获取除基础属性外的其他参数，信息在OH_AVFormat中承载。 需要注意的是，返回值指向的OH_AVFormat实例需要开发者主动释放，请参阅[OH_AVFormat_Destroy](capi-native-avformat-h.md#oh_avformat_destroy)。 |
-| [OH_AVErrCode OH_AVBuffer_SetParameter(OH_AVBuffer *buffer, const OH_AVFormat *format)](#oh_avbuffer_setparameter) | 设置除基础属性外的其他参数，信息在OH_AVFormat中承载。 |
-| [uint8_t *OH_AVBuffer_GetAddr(OH_AVBuffer *buffer)](#oh_avbuffer_getaddr) | 获取数据缓冲区的虚拟地址。 |
-| [int32_t OH_AVBuffer_GetCapacity(OH_AVBuffer *buffer)](#oh_avbuffer_getcapacity) | 获取数据缓冲区的容量（字节数）。 |
-| [OH_NativeBuffer *OH_AVBuffer_GetNativeBuffer(OH_AVBuffer *buffer)](#oh_avbuffer_getnativebuffer) | 获取OH_NativeBuffer实例的指针。 需要注意的是，返回值指向的OH_NativeBuffer实例需要开发者主动调用接口释放，请参阅[OH_NativeBuffer_Unreference](../../apis-arkgraphics2d/c-apis/capi-native-buffer-h.md#oh_nativebuffer_unreference)。 |
+| [OH_AVBuffer \*OH_AVBuffer_Create(int32_t capacity)](#oh_avbuffer_create) | 创建OH_AVBuffer实例。 需要注意的是，返回值指向的OH_AVBuffer实例需要开发者主动调用接口释放，请参阅[OH_AVBuffer_Destroy](capi-native-avbuffer-h.md#oh_avbuffer_destroy)。 |
+| [OH_AVErrCode OH_AVBuffer_Destroy(OH_AVBuffer \*buffer)](#oh_avbuffer_destroy) | 释放OH_AVBuffer实例指针的资源，同一个buffer不允许重复销毁。 |
+| [OH_AVErrCode OH_AVBuffer_GetBufferAttr(OH_AVBuffer \*buffer, OH_AVCodecBufferAttr \*attr)](#oh_avbuffer_getbufferattr) | 获取数据缓冲区的pts、size、offset、flags高频属性参数。 |
+| [OH_AVErrCode OH_AVBuffer_SetBufferAttr(OH_AVBuffer \*buffer, const OH_AVCodecBufferAttr \*attr)](#oh_avbuffer_setbufferattr) | 设置数据缓冲区的pts、size、offset、flags高频属性参数。 |
+| [OH_AVFormat \*OH_AVBuffer_GetParameter(OH_AVBuffer \*buffer)](#oh_avbuffer_getparameter) | 获取除基础属性外的其他参数，信息在OH_AVFormat中承载。 需要注意的是，返回值指向的OH_AVFormat实例需要开发者主动释放，请参阅[OH_AVFormat_Destroy](capi-native-avformat-h.md#oh_avformat_destroy)。 |
+| [OH_AVErrCode OH_AVBuffer_SetParameter(OH_AVBuffer \*buffer, const OH_AVFormat \*format)](#oh_avbuffer_setparameter) | 设置除基础属性外的其他参数，信息在OH_AVFormat中承载。 |
+| [uint8_t \*OH_AVBuffer_GetAddr(OH_AVBuffer \*buffer)](#oh_avbuffer_getaddr) | 获取数据缓冲区的虚拟地址。 |
+| [int32_t OH_AVBuffer_GetCapacity(OH_AVBuffer \*buffer)](#oh_avbuffer_getcapacity) | 获取数据缓冲区的容量（字节数）。 |
+| [OH_NativeBuffer \*OH_AVBuffer_GetNativeBuffer(OH_AVBuffer \*buffer)](#oh_avbuffer_getnativebuffer) | 获取OH_NativeBuffer实例的指针。 需要注意的是，返回值指向的OH_NativeBuffer实例需要开发者主动调用接口释放，请参阅[OH_NativeBuffer_Unreference](../../apis-arkgraphics2d/c-apis/capi-native-buffer-h.md#oh_nativebuffer_unreference)。 |
 
 ## 函数说明
 
@@ -65,7 +65,7 @@ OH_AVBuffer *OH_AVBuffer_Create(int32_t capacity)
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_AVBuffer *](capi-core-oh-avbuffer.md) | 如果创建成功，则返回OH_AVBuffer实例的指针，如果失败，则返回NULL。<br>可能的失败原因：<br>1.capacity <= 0。<br>2.出现内部错误或系统资源不足。 |
+| [OH_AVBuffer \*](capi-core-oh-avbuffer.md) | 如果创建成功，则返回OH_AVBuffer实例的指针，如果失败，则返回NULL。<br>可能的失败原因：<br>1.capacity <= 0。<br>2.出现内部错误或系统资源不足。 |
 
 ### OH_AVBuffer_Destroy()
 
@@ -87,7 +87,7 @@ OH_AVErrCode OH_AVBuffer_Destroy(OH_AVBuffer *buffer)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVBuffer](capi-core-oh-avbuffer.md) *buffer | 指向OH_AVBuffer实例的指针。 |
+| [OH_AVBuffer](capi-core-oh-avbuffer.md) \*buffer | 指向OH_AVBuffer实例的指针。 |
 
 **返回值：**
 
@@ -115,8 +115,8 @@ OH_AVErrCode OH_AVBuffer_GetBufferAttr(OH_AVBuffer *buffer, OH_AVCodecBufferAttr
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVBuffer](capi-core-oh-avbuffer.md) *buffer | 指向OH_AVBuffer实例的指针。 |
-| [OH_AVCodecBufferAttr](capi-core-oh-avcodecbufferattr.md) *attr | 指向OH_AVCodecBufferAttr实例的指针。 |
+| [OH_AVBuffer](capi-core-oh-avbuffer.md) \*buffer | 指向OH_AVBuffer实例的指针。 |
+| [OH_AVCodecBufferAttr](capi-core-oh-avcodecbufferattr.md) \*attr | 指向OH_AVCodecBufferAttr实例的指针。 |
 
 **返回值：**
 
@@ -144,8 +144,8 @@ OH_AVErrCode OH_AVBuffer_SetBufferAttr(OH_AVBuffer *buffer, const OH_AVCodecBuff
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVBuffer](capi-core-oh-avbuffer.md) *buffer | 指向OH_AVBuffer实例的指针。 |
-| [const OH_AVCodecBufferAttr](capi-core-oh-avcodecbufferattr.md) *attr | 指向OH_AVCodecBufferAttr实例的指针。 |
+| [OH_AVBuffer](capi-core-oh-avbuffer.md) \*buffer | 指向OH_AVBuffer实例的指针。 |
+| [const OH_AVCodecBufferAttr](capi-core-oh-avcodecbufferattr.md) \*attr | 指向OH_AVCodecBufferAttr实例的指针。 |
 
 **返回值：**
 
@@ -173,13 +173,13 @@ OH_AVFormat *OH_AVBuffer_GetParameter(OH_AVBuffer *buffer)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVBuffer](capi-core-oh-avbuffer.md) *buffer | 指向OH_AVBuffer实例的指针。 |
+| [OH_AVBuffer](capi-core-oh-avbuffer.md) \*buffer | 指向OH_AVBuffer实例的指针。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_AVFormat *](capi-core-oh-avformat.md) | 如果成功，则返回OH_AVFormat实例的指针，如果失败，则返回NULL。<br>可能的失败原因：<br>1. 输入的buffer为空指针。<br>2. 输入buffer的meta为空指针。<br>3. buffer结构校验失败。 |
+| [OH_AVFormat \*](capi-core-oh-avformat.md) | 如果成功，则返回OH_AVFormat实例的指针，如果失败，则返回NULL。<br>可能的失败原因：<br>1. 输入的buffer为空指针。<br>2. 输入buffer的meta为空指针。<br>3. buffer结构校验失败。 |
 
 ### OH_AVBuffer_SetParameter()
 
@@ -201,8 +201,8 @@ OH_AVErrCode OH_AVBuffer_SetParameter(OH_AVBuffer *buffer, const OH_AVFormat *fo
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVBuffer](capi-core-oh-avbuffer.md) *buffer | 指向OH_AVBuffer实例的指针。 |
-| [const OH_AVFormat](capi-core-oh-avformat.md) *format | 指向OH_AVFormat实例的指针。 |
+| [OH_AVBuffer](capi-core-oh-avbuffer.md) \*buffer | 指向OH_AVBuffer实例的指针。 |
+| [const OH_AVFormat](capi-core-oh-avformat.md) \*format | 指向OH_AVFormat实例的指针。 |
 
 **返回值：**
 
@@ -230,13 +230,13 @@ uint8_t *OH_AVBuffer_GetAddr(OH_AVBuffer *buffer)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVBuffer](capi-core-oh-avbuffer.md) *buffer | 指向OH_AVBuffer实例的指针。 |
+| [OH_AVBuffer](capi-core-oh-avbuffer.md) \*buffer | 指向OH_AVBuffer实例的指针。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| uint8_t * | 如果成功，则返回数据缓冲区的虚拟地址，如果失败，则返回NULL。可能的失败原因：<br>1.输入的buffer为空指针。<br>2.OH_AVBuffer结构校验失败。<br>3.出现内部错误。 |
+| uint8_t \* | 如果成功，则返回数据缓冲区的虚拟地址，如果失败，则返回NULL。可能的失败原因：<br>1.输入的buffer为空指针。<br>2.OH_AVBuffer结构校验失败。<br>3.出现内部错误。 |
 
 ### OH_AVBuffer_GetCapacity()
 
@@ -258,7 +258,7 @@ int32_t OH_AVBuffer_GetCapacity(OH_AVBuffer *buffer)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVBuffer](capi-core-oh-avbuffer.md) *buffer | 指向OH_AVBuffer实例的指针。 |
+| [OH_AVBuffer](capi-core-oh-avbuffer.md) \*buffer | 指向OH_AVBuffer实例的指针。 |
 
 **返回值：**
 
@@ -286,12 +286,12 @@ OH_NativeBuffer *OH_AVBuffer_GetNativeBuffer(OH_AVBuffer *buffer)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVBuffer](capi-core-oh-avbuffer.md) *buffer | 指向OH_AVBuffer实例的指针。 |
+| [OH_AVBuffer](capi-core-oh-avbuffer.md) \*buffer | 指向OH_AVBuffer实例的指针。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_NativeBuffer *](capi-core-oh-nativebuffer.md) | 如果成功，则返回OH_NativeBuffer实例的指针，如果失败，则返回NULL。<br>可能的失败原因：<br>1.输入的buffer为空指针。<br>2.OH_AVBuffer结构校验失败。<br>3.出现内部错误。 |
+| [OH_NativeBuffer \*](capi-core-oh-nativebuffer.md) | 如果成功，则返回OH_NativeBuffer实例的指针，如果失败，则返回NULL。<br>可能的失败原因：<br>1.输入的buffer为空指针。<br>2.OH_AVBuffer结构校验失败。<br>3.出现内部错误。 |
 
 

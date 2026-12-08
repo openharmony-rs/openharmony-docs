@@ -33,24 +33,24 @@ Provides the capabilities to operate on rawfiles, including reading files, obtai
 
 | Name | Description |
 | -- | -- |
-| [int OH_ResourceManager_ReadRawFile(const RawFile *rawFile, void *buf, size_t length)](#oh_resourcemanager_readrawfile) | Reads data of the specified length from the current offset position of a rawfile file. The offset position moves forward by the specified length after the read operation. For example, if the current offset position is [0] and the specified length is 10, the offset position after data reading is [10]. |
-| [int OH_ResourceManager_SeekRawFile(const RawFile *rawFile, long offset, int whence)](#oh_resourcemanager_seekrawfile) | Adjusts the offset position of a rawfile based on the specified offset and offset mode. |
-| [long OH_ResourceManager_GetRawFileSize(RawFile *rawFile)](#oh_resourcemanager_getrawfilesize) | Obtains the length (in bytes) of a rawfile. |
-| [long OH_ResourceManager_GetRawFileRemainingLength(const RawFile *rawFile)](#oh_resourcemanager_getrawfileremaininglength) | Obtains the remaining length (in bytes) of a rawfile from the current offset position to the end of the file. |
-| [void OH_ResourceManager_CloseRawFile(RawFile *rawFile)](#oh_resourcemanager_closerawfile) | Closes a `RawFile` object and releases all associated resources. |
-| [long OH_ResourceManager_GetRawFileOffset(const RawFile *rawFile)](#oh_resourcemanager_getrawfileoffset) | Obtains the current offset position (in bytes) of a rawfile. This information can be used to track progress during segmented reading, or to confirm the current offset position after seeking. |
-| [bool OH_ResourceManager_GetRawFileDescriptor(const RawFile *rawFile, RawFileDescriptor &descriptor)](#oh_resourcemanager_getrawfiledescriptor) | Obtains the rawfile descriptor information. After obtaining the file descriptor information, you can call functions such as **pread** to read the rawfile.(Deprecated) |
-| [bool OH_ResourceManager_GetRawFileDescriptorData(const RawFile *rawFile, RawFileDescriptor *descriptor)](#oh_resourcemanager_getrawfiledescriptordata) | Obtains the rawfile descriptor information. After obtaining the file descriptor information, you can call functions such as **pread** to read the rawfile. |
+| [int OH_ResourceManager_ReadRawFile(const RawFile \*rawFile, void \*buf, size_t length)](#oh_resourcemanager_readrawfile) | Reads data of the specified length from the current offset position of a rawfile file. The offset position moves forward by the specified length after the read operation. For example, if the current offset position is [0] and the specified length is 10, the offset position after data reading is [10]. |
+| [int OH_ResourceManager_SeekRawFile(const RawFile \*rawFile, long offset, int whence)](#oh_resourcemanager_seekrawfile) | Adjusts the offset position of a rawfile based on the specified offset and offset mode. |
+| [long OH_ResourceManager_GetRawFileSize(RawFile \*rawFile)](#oh_resourcemanager_getrawfilesize) | Obtains the length (in bytes) of a rawfile. |
+| [long OH_ResourceManager_GetRawFileRemainingLength(const RawFile \*rawFile)](#oh_resourcemanager_getrawfileremaininglength) | Obtains the remaining length (in bytes) of a rawfile from the current offset position to the end of the file. |
+| [void OH_ResourceManager_CloseRawFile(RawFile \*rawFile)](#oh_resourcemanager_closerawfile) | Closes a `RawFile` object and releases all associated resources. |
+| [long OH_ResourceManager_GetRawFileOffset(const RawFile \*rawFile)](#oh_resourcemanager_getrawfileoffset) | Obtains the current offset position (in bytes) of a rawfile. This information can be used to track progress during segmented reading, or to confirm the current offset position after seeking. |
+| [bool OH_ResourceManager_GetRawFileDescriptor(const RawFile \*rawFile, RawFileDescriptor &descriptor)](#oh_resourcemanager_getrawfiledescriptor) | Obtains the rawfile descriptor information. After obtaining the file descriptor information, you can call functions such as **pread** to read the rawfile.(Deprecated) |
+| [bool OH_ResourceManager_GetRawFileDescriptorData(const RawFile \*rawFile, RawFileDescriptor \*descriptor)](#oh_resourcemanager_getrawfiledescriptordata) | Obtains the rawfile descriptor information. After obtaining the file descriptor information, you can call functions such as **pread** to read the rawfile. |
 | [bool OH_ResourceManager_ReleaseRawFileDescriptor(const RawFileDescriptor &descriptor)](#oh_resourcemanager_releaserawfiledescriptor) | Releases the file descriptor of a rawfile. To prevent file descriptor leakage, you are advised to release a rawfile descriptor immediately after use.(Deprecated) |
-| [bool OH_ResourceManager_ReleaseRawFileDescriptorData(const RawFileDescriptor *descriptor)](#oh_resourcemanager_releaserawfiledescriptordata) | Releases rawfile file descriptor resources. After successful release, `fd` in `descriptor` becomes invalid and cannot be used any more. |
-| [int64_t OH_ResourceManager_ReadRawFile64(const RawFile64 *rawFile, void *buf, int64_t length)](#oh_resourcemanager_readrawfile64) | Reads data of the specified length from the current offset position of a rawfile file. The offset position moves forward by the specified length after the read operation. For example, if the current offset position is [0] and the specified length is 10, the offset position after data reading is [10]. <br>Files larger than 2 GB are supported. |
-| [int OH_ResourceManager_SeekRawFile64(const RawFile64 *rawFile, int64_t offset, int whence)](#oh_resourcemanager_seekrawfile64) | Adjusts the offset position of a rawfile based on the specified offset and offset mode. Files larger than 2 GB are supported. |
-| [int64_t OH_ResourceManager_GetRawFileSize64(RawFile64 *rawFile)](#oh_resourcemanager_getrawfilesize64) | Obtains the length (in bytes) of a rawfile. Files larger than 2 GB are supported. |
-| [int64_t OH_ResourceManager_GetRawFileRemainingLength64(const RawFile64 *rawFile)](#oh_resourcemanager_getrawfileremaininglength64) | Obtains the remaining length (in bytes) of a rawfile from the current offset position to the end of the file. Files larger than 2 GB are supported. |
-| [void OH_ResourceManager_CloseRawFile64(RawFile64 *rawFile)](#oh_resourcemanager_closerawfile64) | Closes a `RawFile64` object and releases all associated resources. |
-| [int64_t OH_ResourceManager_GetRawFileOffset64(const RawFile64 *rawFile)](#oh_resourcemanager_getrawfileoffset64) | Obtains the current offset position (in bytes) of a rawfile. This information can be used to track progress during segmented reading, or to confirm the current offset position after seeking. <br>Files larger than 2 GB are supported. |
-| [bool OH_ResourceManager_GetRawFileDescriptor64(const RawFile64 *rawFile, RawFileDescriptor64 *descriptor)](#oh_resourcemanager_getrawfiledescriptor64) | Obtains the rawfile descriptor information. After obtaining the file descriptor information, you can call functions such as **pread** to read the rawfile. Files larger than 2 GB are supported. |
-| [bool OH_ResourceManager_ReleaseRawFileDescriptor64(const RawFileDescriptor64 *descriptor)](#oh_resourcemanager_releaserawfiledescriptor64) | Releases rawfile file descriptor resources. After successful release, `fd` in `descriptor` becomes invalid and cannot be used any more. |
+| [bool OH_ResourceManager_ReleaseRawFileDescriptorData(const RawFileDescriptor \*descriptor)](#oh_resourcemanager_releaserawfiledescriptordata) | Releases rawfile file descriptor resources. After successful release, `fd` in `descriptor` becomes invalid and cannot be used any more. |
+| [int64_t OH_ResourceManager_ReadRawFile64(const RawFile64 \*rawFile, void \*buf, int64_t length)](#oh_resourcemanager_readrawfile64) | Reads data of the specified length from the current offset position of a rawfile file. The offset position moves forward by the specified length after the read operation. For example, if the current offset position is [0] and the specified length is 10, the offset position after data reading is [10]. <br>Files larger than 2 GB are supported. |
+| [int OH_ResourceManager_SeekRawFile64(const RawFile64 \*rawFile, int64_t offset, int whence)](#oh_resourcemanager_seekrawfile64) | Adjusts the offset position of a rawfile based on the specified offset and offset mode. Files larger than 2 GB are supported. |
+| [int64_t OH_ResourceManager_GetRawFileSize64(RawFile64 \*rawFile)](#oh_resourcemanager_getrawfilesize64) | Obtains the length (in bytes) of a rawfile. Files larger than 2 GB are supported. |
+| [int64_t OH_ResourceManager_GetRawFileRemainingLength64(const RawFile64 \*rawFile)](#oh_resourcemanager_getrawfileremaininglength64) | Obtains the remaining length (in bytes) of a rawfile from the current offset position to the end of the file. Files larger than 2 GB are supported. |
+| [void OH_ResourceManager_CloseRawFile64(RawFile64 \*rawFile)](#oh_resourcemanager_closerawfile64) | Closes a `RawFile64` object and releases all associated resources. |
+| [int64_t OH_ResourceManager_GetRawFileOffset64(const RawFile64 \*rawFile)](#oh_resourcemanager_getrawfileoffset64) | Obtains the current offset position (in bytes) of a rawfile. This information can be used to track progress during segmented reading, or to confirm the current offset position after seeking. <br>Files larger than 2 GB are supported. |
+| [bool OH_ResourceManager_GetRawFileDescriptor64(const RawFile64 \*rawFile, RawFileDescriptor64 \*descriptor)](#oh_resourcemanager_getrawfiledescriptor64) | Obtains the rawfile descriptor information. After obtaining the file descriptor information, you can call functions such as **pread** to read the rawfile. Files larger than 2 GB are supported. |
+| [bool OH_ResourceManager_ReleaseRawFileDescriptor64(const RawFileDescriptor64 \*descriptor)](#oh_resourcemanager_releaserawfiledescriptor64) | Releases rawfile file descriptor resources. After successful release, `fd` in `descriptor` becomes invalid and cannot be used any more. |
 
 ## Function description
 
@@ -74,8 +74,8 @@ Reads data of the specified length from the current offset position of a rawfile
 
 | Parameter | Description |
 | -- | -- |
-| [const RawFile](capi-rawfile-rawfile.md) *rawFile | Input parameter. Pointer to a `RawFile` object, which is obtained through [OH_ResourceManager_OpenRawFile](capi-raw-file-manager-h.md#oh_resourcemanager_openrawfile). |
-| void *buf | Output parameter. Pointer to the buffer for receiving the read data. The memory is allocated by you and needs to be freed after use. |
+| [const RawFile](capi-rawfile-rawfile.md) \*rawFile | Input parameter. Pointer to a `RawFile` object, which is obtained through [OH_ResourceManager_OpenRawFile](capi-raw-file-manager-h.md#oh_resourcemanager_openrawfile). |
+| void \*buf | Output parameter. Pointer to the buffer for receiving the read data. The memory is allocated by you and needs to be freed after use. |
 | size_t length | Input parameter. Expected length of data to be read, in bytes. |
 
 **Returns**:
@@ -104,7 +104,7 @@ Adjusts the offset position of a rawfile based on the specified offset and offse
 
 | Parameter | Description |
 | -- | -- |
-| [const RawFile](capi-rawfile-rawfile.md) *rawFile | Input parameter. Pointer to a `RawFile` object, which is obtained through [OH_ResourceManager_OpenRawFile](capi-raw-file-manager-h.md#oh_resourcemanager_openrawfile). |
+| [const RawFile](capi-rawfile-rawfile.md) \*rawFile | Input parameter. Pointer to a `RawFile` object, which is obtained through [OH_ResourceManager_OpenRawFile](capi-raw-file-manager-h.md#oh_resourcemanager_openrawfile). |
 | long offset | Input parameter. Specified offset. The value is an integer. A positive value indicates backward offset, and a negative value indicates forward offset. The unit is bytes. |
 | int whence | Input parameter. Offset mode. The value can be `0`, `1`, or `2`. <br>`0`: The offset is calculated from the beginning of the file. <br>`1`: The offset is calculated from the current position. <br>`2`: The offset is calculated from the end of the file. |
 
@@ -134,7 +134,7 @@ Obtains the length (in bytes) of a rawfile.
 
 | Parameter | Description |
 | -- | -- |
-| [RawFile](capi-rawfile-rawfile.md) *rawFile | Input parameter. Pointer to a `RawFile` object, which is obtained through [OH_ResourceManager_OpenRawFile](capi-raw-file-manager-h.md#oh_resourcemanager_openrawfile). |
+| [RawFile](capi-rawfile-rawfile.md) \*rawFile | Input parameter. Pointer to a `RawFile` object, which is obtained through [OH_ResourceManager_OpenRawFile](capi-raw-file-manager-h.md#oh_resourcemanager_openrawfile). |
 
 **Returns**:
 
@@ -162,7 +162,7 @@ Obtains the remaining length (in bytes) of a rawfile from the current offset pos
 
 | Parameter | Description |
 | -- | -- |
-| [const RawFile](capi-rawfile-rawfile.md) *rawFile | Input parameter. Pointer to a `RawFile` object, which is obtained through [OH_ResourceManager_OpenRawFile](capi-raw-file-manager-h.md#oh_resourcemanager_openrawfile). |
+| [const RawFile](capi-rawfile-rawfile.md) \*rawFile | Input parameter. Pointer to a `RawFile` object, which is obtained through [OH_ResourceManager_OpenRawFile](capi-raw-file-manager-h.md#oh_resourcemanager_openrawfile). |
 
 **Returns**:
 
@@ -190,7 +190,7 @@ Closes a `RawFile` object and releases all associated resources.
 
 | Parameter | Description |
 | -- | -- |
-| [RawFile](capi-rawfile-rawfile.md) *rawFile | Input parameter. Pointer to a `RawFile` object, which is obtained through [OH_ResourceManager_OpenRawFile](capi-raw-file-manager-h.md#oh_resourcemanager_openrawfile). After the release, the pointer becomes invalid and cannot be used for other operations. |
+| [RawFile](capi-rawfile-rawfile.md) \*rawFile | Input parameter. Pointer to a `RawFile` object, which is obtained through [OH_ResourceManager_OpenRawFile](capi-raw-file-manager-h.md#oh_resourcemanager_openrawfile). After the release, the pointer becomes invalid and cannot be used for other operations. |
 
 **Reference**:
 
@@ -217,7 +217,7 @@ Obtains the current offset position (in bytes) of a rawfile. This information ca
 
 | Parameter | Description |
 | -- | -- |
-| [const RawFile](capi-rawfile-rawfile.md) *rawFile | Input parameter. Pointer to a `RawFile` object, which is obtained through [OH_ResourceManager_OpenRawFile](capi-raw-file-manager-h.md#oh_resourcemanager_openrawfile). |
+| [const RawFile](capi-rawfile-rawfile.md) \*rawFile | Input parameter. Pointer to a `RawFile` object, which is obtained through [OH_ResourceManager_OpenRawFile](capi-raw-file-manager-h.md#oh_resourcemanager_openrawfile). |
 
 **Returns**:
 
@@ -249,8 +249,8 @@ Obtains the rawfile descriptor information. After obtaining the file descriptor 
 
 | Parameter | Description |
 | -- | -- |
-| [const RawFile](capi-rawfile-rawfile.md) *rawFile | Input parameter. Pointer to a `RawFile` object, which is obtained through [OH_ResourceManager_OpenRawFile](capi-raw-file-manager-h.md#oh_resourcemanager_openrawfile). |
-| descriptor | Output parameter. Reference to the [RawFileDescriptor](capi-rawfile-rawfiledescriptor.md) object, After use, you must call [OH_ResourceManager_ReleaseRawFileDescriptor](capi-raw-file-h.md#oh_resourcemanager_releaserawfiledescriptor) to release the file descriptor, preventing file descriptor leakage. |
+| [const RawFile](capi-rawfile-rawfile.md) \*rawFile | Input parameter. Pointer to a `RawFile` object, which is obtained through [OH_ResourceManager_OpenRawFile](capi-raw-file-manager-h.md#oh_resourcemanager_openrawfile). |
+| [RawFileDescriptor](capi-rawfile-rawfiledescriptor.md) &descriptor | Output parameter. Reference to the [RawFileDescriptor](capi-rawfile-rawfiledescriptor.md) object, After use, you must call [OH_ResourceManager_ReleaseRawFileDescriptor](capi-raw-file-h.md#oh_resourcemanager_releaserawfiledescriptor) to release the file descriptor, preventing file descriptor leakage. |
 
 **Returns**:
 
@@ -278,8 +278,8 @@ Obtains the rawfile descriptor information. After obtaining the file descriptor 
 
 | Parameter | Description |
 | -- | -- |
-| [const RawFile](capi-rawfile-rawfile.md) *rawFile | Input parameter. Pointer to a `RawFile` object, which is obtained through [OH_ResourceManager_OpenRawFile](capi-raw-file-manager-h.md#oh_resourcemanager_openrawfile). |
-| [RawFileDescriptor](capi-rawfile-rawfiledescriptor.md) *descriptor | Output parameter. Pointer to the `RawFileDescriptor` object, which is used to return the file descriptor information. After use, you must call [OH_ResourceManager_ReleaseRawFileDescriptorData](capi-raw-file-h.md#oh_resourcemanager_releaserawfiledescriptordata) to release the file descriptor, preventing file descriptor leakage. |
+| [const RawFile](capi-rawfile-rawfile.md) \*rawFile | Input parameter. Pointer to a `RawFile` object, which is obtained through [OH_ResourceManager_OpenRawFile](capi-raw-file-manager-h.md#oh_resourcemanager_openrawfile). |
+| [RawFileDescriptor](capi-rawfile-rawfiledescriptor.md) \*descriptor | Output parameter. Pointer to the `RawFileDescriptor` object, which is used to return the file descriptor information. After use, you must call [OH_ResourceManager_ReleaseRawFileDescriptorData](capi-raw-file-h.md#oh_resourcemanager_releaserawfiledescriptordata) to release the file descriptor, preventing file descriptor leakage. |
 
 **Returns**:
 
@@ -313,7 +313,7 @@ Releases the file descriptor of a rawfile. To prevent file descriptor leakage, y
 
 | Parameter | Description |
 | -- | -- |
-| descriptor | Input parameter. Reference to the [RawFileDescriptor](capi-rawfile-rawfiledescriptor.md) object to be released. |
+| [const RawFileDescriptor](capi-rawfile-rawfiledescriptor.md) &descriptor | Input parameter. Reference to the [RawFileDescriptor](capi-rawfile-rawfiledescriptor.md) object to be released. |
 
 **Returns**:
 
@@ -341,7 +341,7 @@ Releases rawfile file descriptor resources. After successful release, `fd` in `d
 
 | Parameter | Description |
 | -- | -- |
-| [const RawFileDescriptor](capi-rawfile-rawfiledescriptor.md) *descriptor | Input parameter. Pointer to the [RawFileDescriptor](capi-rawfile-rawfiledescriptor.md) object to be released. |
+| [const RawFileDescriptor](capi-rawfile-rawfiledescriptor.md) \*descriptor | Input parameter. Pointer to the [RawFileDescriptor](capi-rawfile-rawfiledescriptor.md) object to be released. |
 
 **Returns**:
 
@@ -369,8 +369,8 @@ Reads data of the specified length from the current offset position of a rawfile
 
 | Parameter | Description |
 | -- | -- |
-| [const RawFile64](capi-rawfile-rawfile64.md) *rawFile | Input parameter. Pointer to a `RawFile64` object, which is obtained through [OH_ResourceManager_OpenRawFile64](capi-raw-file-manager-h.md#oh_resourcemanager_openrawfile64). |
-| void *buf | Output parameter. Pointer to the buffer for receiving the read data. The memory is allocated by you and needs to be freed after use. |
+| [const RawFile64](capi-rawfile-rawfile64.md) \*rawFile | Input parameter. Pointer to a `RawFile64` object, which is obtained through [OH_ResourceManager_OpenRawFile64](capi-raw-file-manager-h.md#oh_resourcemanager_openrawfile64). |
+| void \*buf | Output parameter. Pointer to the buffer for receiving the read data. The memory is allocated by you and needs to be freed after use. |
 | int64_t length | Input parameter. Expected length of data to be read, in bytes. |
 
 **Returns**:
@@ -399,7 +399,7 @@ Adjusts the offset position of a rawfile based on the specified offset and offse
 
 | Parameter | Description |
 | -- | -- |
-| [const RawFile64](capi-rawfile-rawfile64.md) *rawFile | Input parameter. Pointer to a `RawFile64` object, which is obtained through [OH_ResourceManager_OpenRawFile64](capi-raw-file-manager-h.md#oh_resourcemanager_openrawfile64). |
+| [const RawFile64](capi-rawfile-rawfile64.md) \*rawFile | Input parameter. Pointer to a `RawFile64` object, which is obtained through [OH_ResourceManager_OpenRawFile64](capi-raw-file-manager-h.md#oh_resourcemanager_openrawfile64). |
 | int64_t offset | Input parameter. Specified offset. The value is an integer. A positive value indicates backward offset, and a negative value indicates forward offset. The unit is bytes. |
 | int whence | Input parameter. Offset mode. The value can be `0`, `1`, or `2`. <br>`0`: The offset is calculated from the beginning of the file. <br>`1`: The offset is calculated from the current position. <br>`2`: The offset is calculated from the end of the file. |
 
@@ -429,7 +429,7 @@ Obtains the length (in bytes) of a rawfile. Files larger than 2 GB are supported
 
 | Parameter | Description |
 | -- | -- |
-| [RawFile64](capi-rawfile-rawfile64.md) *rawFile | Input parameter. Pointer to a `RawFile64` object, which is obtained through [OH_ResourceManager_OpenRawFile64](capi-raw-file-manager-h.md#oh_resourcemanager_openrawfile64). |
+| [RawFile64](capi-rawfile-rawfile64.md) \*rawFile | Input parameter. Pointer to a `RawFile64` object, which is obtained through [OH_ResourceManager_OpenRawFile64](capi-raw-file-manager-h.md#oh_resourcemanager_openrawfile64). |
 
 **Returns**:
 
@@ -457,7 +457,7 @@ Obtains the remaining length (in bytes) of a rawfile from the current offset pos
 
 | Parameter | Description |
 | -- | -- |
-| [const RawFile64](capi-rawfile-rawfile64.md) *rawFile | Input parameter. Pointer to a `RawFile64` object, which is obtained through [OH_ResourceManager_OpenRawFile64](capi-raw-file-manager-h.md#oh_resourcemanager_openrawfile64). |
+| [const RawFile64](capi-rawfile-rawfile64.md) \*rawFile | Input parameter. Pointer to a `RawFile64` object, which is obtained through [OH_ResourceManager_OpenRawFile64](capi-raw-file-manager-h.md#oh_resourcemanager_openrawfile64). |
 
 **Returns**:
 
@@ -485,7 +485,7 @@ Closes a `RawFile64` object and releases all associated resources.
 
 | Parameter | Description |
 | -- | -- |
-| [RawFile64](capi-rawfile-rawfile64.md) *rawFile | Input parameter. Pointer to a `RawFile64` object, which is obtained through [OH_ResourceManager_OpenRawFile64](capi-raw-file-manager-h.md#oh_resourcemanager_openrawfile64). After the release, the pointer becomes invalid and cannot be used for other operations. |
+| [RawFile64](capi-rawfile-rawfile64.md) \*rawFile | Input parameter. Pointer to a `RawFile64` object, which is obtained through [OH_ResourceManager_OpenRawFile64](capi-raw-file-manager-h.md#oh_resourcemanager_openrawfile64). After the release, the pointer becomes invalid and cannot be used for other operations. |
 
 **Reference**:
 
@@ -512,7 +512,7 @@ Obtains the current offset position (in bytes) of a rawfile. This information ca
 
 | Parameter | Description |
 | -- | -- |
-| [const RawFile64](capi-rawfile-rawfile64.md) *rawFile | Input parameter. Pointer to a `RawFile64` object, which is obtained through [OH_ResourceManager_OpenRawFile64](capi-raw-file-manager-h.md#oh_resourcemanager_openrawfile64). |
+| [const RawFile64](capi-rawfile-rawfile64.md) \*rawFile | Input parameter. Pointer to a `RawFile64` object, which is obtained through [OH_ResourceManager_OpenRawFile64](capi-raw-file-manager-h.md#oh_resourcemanager_openrawfile64). |
 
 **Returns**:
 
@@ -540,8 +540,8 @@ Obtains the rawfile descriptor information. After obtaining the file descriptor 
 
 | Parameter | Description |
 | -- | -- |
-| [const RawFile64](capi-rawfile-rawfile64.md) *rawFile | Input parameter. Pointer to a `RawFile64` object, which is obtained through [OH_ResourceManager_OpenRawFile64](capi-raw-file-manager-h.md#oh_resourcemanager_openrawfile64). |
-| [RawFileDescriptor64](capi-rawfile-rawfiledescriptor64.md) *descriptor | Output parameter. Pointer to the `RawFileDescriptor64` object, which is used to return the file descriptor information. After use, you must call [OH_ResourceManager_ReleaseRawFileDescriptor64](capi-raw-file-h.md#oh_resourcemanager_releaserawfiledescriptor64) to release the file descriptor, preventing file descriptor leakage. |
+| [const RawFile64](capi-rawfile-rawfile64.md) \*rawFile | Input parameter. Pointer to a `RawFile64` object, which is obtained through [OH_ResourceManager_OpenRawFile64](capi-raw-file-manager-h.md#oh_resourcemanager_openrawfile64). |
+| [RawFileDescriptor64](capi-rawfile-rawfiledescriptor64.md) \*descriptor | Output parameter. Pointer to the `RawFileDescriptor64` object, which is used to return the file descriptor information. After use, you must call [OH_ResourceManager_ReleaseRawFileDescriptor64](capi-raw-file-h.md#oh_resourcemanager_releaserawfiledescriptor64) to release the file descriptor, preventing file descriptor leakage. |
 
 **Returns**:
 
@@ -569,7 +569,7 @@ Releases rawfile file descriptor resources. After successful release, `fd` in `d
 
 | Parameter | Description |
 | -- | -- |
-| [const RawFileDescriptor64](capi-rawfile-rawfiledescriptor64.md) *descriptor | Input parameter. Pointer to the `RawFileDescriptor64` object to be released, which is obtained through [OH_ResourceManager_GetRawFileDescriptor64](capi-raw-file-h.md#oh_resourcemanager_getrawfiledescriptor64). |
+| [const RawFileDescriptor64](capi-rawfile-rawfiledescriptor64.md) \*descriptor | Input parameter. Pointer to the `RawFileDescriptor64` object to be released, which is obtained through [OH_ResourceManager_GetRawFileDescriptor64](capi-raw-file-h.md#oh_resourcemanager_getrawfiledescriptor64). |
 
 **Returns**:
 

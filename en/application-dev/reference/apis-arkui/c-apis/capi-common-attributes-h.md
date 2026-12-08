@@ -38,19 +38,19 @@ Defines the types of common attributes and events of **NativeModule**, used to s
 
 | Name | Description |
 | -- | -- |
-| [ArkUI_SnapshotOptions* OH_ArkUI_CreateSnapshotOptions()](#oh_arkui_createsnapshotoptions) | Creates a snapshot option object, which must be released using [OH_ArkUI_DestroySnapshotOptions()](capi-common-attributes-h.md#oh_arkui_destroysnapshotoptions()) when no longer in use. |
-| [void OH_ArkUI_DestroySnapshotOptions(ArkUI_SnapshotOptions* snapshotOptions)](#oh_arkui_destroysnapshotoptions) | Destroys the screenshot option object created by [OH_ArkUI_CreateSnapshotOptions](capi-common-attributes-h.md#oh_arkui_createsnapshotoptions). |
-| [int32_t OH_ArkUI_SnapshotOptions_SetScale(ArkUI_SnapshotOptions* snapshotOptions, float scale)](#oh_arkui_snapshotoptions_setscale) | Set the scale attribute in screenshot options, which is used to control the scale factor of the generated screenshot. |
-| [int32_t OH_ArkUI_SnapshotOptions_SetColorMode(ArkUI_SnapshotOptions* snapshotOptions, int32_t colorSpace, bool isAuto)](#oh_arkui_snapshotoptions_setcolormode) | Sets the color space in the screenshot options. |
-| [int32_t OH_ArkUI_SnapshotOptions_SetDynamicRangeMode(ArkUI_SnapshotOptions* snapshotOptions, int32_t dynamicRangeMode, bool isAuto)](#oh_arkui_snapshotoptions_setdynamicrangemode) | Sets the dynamic range mode in the screenshot options. |
-| [ArkUI_VisibleAreaEventOptions* OH_ArkUI_VisibleAreaEventOptions_Create()](#oh_arkui_visibleareaeventoptions_create) | Creates an instance of the parameters for visible area change events. This API is used in scenarios such as list scrolling exposure statistics, lazy loading of images or videos, and triggering business logic when a component enters or leaves the screen. After successful creation, you must first complete the related parameter configuration such as the visible ratio threshold and update interval through related APIs, and then use the parameter object to register the visible area change listener. The system calculates the component visible ratio based on the configured parameters and triggers the corresponding listener event. After use, call [OH_ArkUI_VisibleAreaEventOptions_Dispose](capi-common-attributes-h.md#oh_arkui_visibleareaeventoptions_dispose) to release the parameter object. After **Dispose** is called, the parameter object must not be used again. |
-| [void OH_ArkUI_VisibleAreaEventOptions_Dispose(ArkUI_VisibleAreaEventOptions* option)](#oh_arkui_visibleareaeventoptions_dispose) | Disposes of the instance of the parameters for visible area change events. The parameter object must be created by [OH_ArkUI_VisibleAreaEventOptions_Create](capi-common-attributes-h.md#oh_arkui_visibleareaeventoptions_create), and must not be used after **Dispose** is called. |
-| [int32_t OH_ArkUI_VisibleAreaEventOptions_SetRatios(ArkUI_VisibleAreaEventOptions* option, float* value, int32_t size)](#oh_arkui_visibleareaeventoptions_setratios) | Sets the threshold array used to determine the change in the visible ratio of a component. This API is applicable to scenarios such as exposure statistics, staged loading of components, and controlling media playback based on the visible ratio. |
-| [int32_t OH_ArkUI_VisibleAreaEventOptions_SetExpectedUpdateInterval(ArkUI_VisibleAreaEventOptions *option, int32_t value)](#oh_arkui_visibleareaeventoptions_setexpectedupdateinterval) | Sets the expected update interval. This API is used to control the update frequency of the visible area ratio. A smaller interval is suitable for scenarios that require timely awareness of visible area changes, but increases computational overhead. A larger interval is suitable for scenarios that do not require high real-time performance and need to reduce computational overhead. |
-| [int32_t OH_ArkUI_VisibleAreaEventOptions_SetMeasureFromViewport(ArkUI_VisibleAreaEventOptions* option, bool measureFromViewport)](#oh_arkui_visibleareaeventoptions_setmeasurefromviewport) | Sets the visible area calculation mode. In scenarios involving scrolling containers, clipping containers, or allowing child components to extend beyond the parent component display, you can select the calculation mode based on whether the actually visible portion within the viewport needs to be included in exposure and visibility determination. |
-| [int32_t OH_ArkUI_VisibleAreaEventOptions_GetRatios(ArkUI_VisibleAreaEventOptions* option, float* value, int32_t* size)](#oh_arkui_visibleareaeventoptions_getratios) | Obtains the threshold ratios for visible area changes. |
-| [int32_t OH_ArkUI_VisibleAreaEventOptions_GetExpectedUpdateInterval(ArkUI_VisibleAreaEventOptions* option)](#oh_arkui_visibleareaeventoptions_getexpectedupdateinterval) | Obtains the expected update interval for visible area changes. |
-| [bool OH_ArkUI_VisibleAreaEventOptions_GetMeasureFromViewport(ArkUI_VisibleAreaEventOptions* option)](#oh_arkui_visibleareaeventoptions_getmeasurefromviewport) | Obtains the visible area calculation mode. |
+| [ArkUI_SnapshotOptions\* OH_ArkUI_CreateSnapshotOptions()](#oh_arkui_createsnapshotoptions) | Creates a snapshot option object, which must be released using [OH_ArkUI_DestroySnapshotOptions()](capi-common-attributes-h.md#oh_arkui_destroysnapshotoptions) when no longer in use. |
+| [void OH_ArkUI_DestroySnapshotOptions(ArkUI_SnapshotOptions\* snapshotOptions)](#oh_arkui_destroysnapshotoptions) | Destroys the screenshot option object created by [OH_ArkUI_CreateSnapshotOptions](capi-common-attributes-h.md#oh_arkui_createsnapshotoptions). |
+| [int32_t OH_ArkUI_SnapshotOptions_SetScale(ArkUI_SnapshotOptions\* snapshotOptions, float scale)](#oh_arkui_snapshotoptions_setscale) | Set the scale attribute in screenshot options, which is used to control the scale factor of the generated screenshot. |
+| [int32_t OH_ArkUI_SnapshotOptions_SetColorMode(ArkUI_SnapshotOptions\* snapshotOptions, int32_t colorSpace, bool isAuto)](#oh_arkui_snapshotoptions_setcolormode) | Sets the color space in the screenshot options. |
+| [int32_t OH_ArkUI_SnapshotOptions_SetDynamicRangeMode(ArkUI_SnapshotOptions\* snapshotOptions, int32_t dynamicRangeMode, bool isAuto)](#oh_arkui_snapshotoptions_setdynamicrangemode) | Sets the dynamic range mode in the screenshot options. |
+| [ArkUI_VisibleAreaEventOptions\* OH_ArkUI_VisibleAreaEventOptions_Create()](#oh_arkui_visibleareaeventoptions_create) | Creates an instance of the parameters for visible area change events. This API is used in scenarios such as list scrolling exposure statistics, lazy loading of images or videos, and triggering business logic when a component enters or leaves the screen. After successful creation, you must first complete the related parameter configuration such as the visible ratio threshold and update interval through related APIs, and then use the parameter object to register the visible area change listener. The system calculates the component visible ratio based on the configured parameters and triggers the corresponding listener event. After use, call [OH_ArkUI_VisibleAreaEventOptions_Dispose](capi-common-attributes-h.md#oh_arkui_visibleareaeventoptions_dispose) to release the parameter object. After **Dispose** is called, the parameter object must not be used again. |
+| [void OH_ArkUI_VisibleAreaEventOptions_Dispose(ArkUI_VisibleAreaEventOptions\* option)](#oh_arkui_visibleareaeventoptions_dispose) | Disposes of the instance of the parameters for visible area change events. The parameter object must be created by [OH_ArkUI_VisibleAreaEventOptions_Create](capi-common-attributes-h.md#oh_arkui_visibleareaeventoptions_create), and must not be used after **Dispose** is called. |
+| [int32_t OH_ArkUI_VisibleAreaEventOptions_SetRatios(ArkUI_VisibleAreaEventOptions\* option, float\* value, int32_t size)](#oh_arkui_visibleareaeventoptions_setratios) | Sets the threshold array used to determine the change in the visible ratio of a component. This API is applicable to scenarios such as exposure statistics, staged loading of components, and controlling media playback based on the visible ratio. |
+| [int32_t OH_ArkUI_VisibleAreaEventOptions_SetExpectedUpdateInterval(ArkUI_VisibleAreaEventOptions \*option, int32_t value)](#oh_arkui_visibleareaeventoptions_setexpectedupdateinterval) | Sets the expected update interval. This API is used to control the update frequency of the visible area ratio. A smaller interval is suitable for scenarios that require timely awareness of visible area changes, but increases computational overhead. A larger interval is suitable for scenarios that do not require high real-time performance and need to reduce computational overhead. |
+| [int32_t OH_ArkUI_VisibleAreaEventOptions_SetMeasureFromViewport(ArkUI_VisibleAreaEventOptions\* option, bool measureFromViewport)](#oh_arkui_visibleareaeventoptions_setmeasurefromviewport) | Sets the visible area calculation mode. In scenarios involving scrolling containers, clipping containers, or allowing child components to extend beyond the parent component display, you can select the calculation mode based on whether the actually visible portion within the viewport needs to be included in exposure and visibility determination. |
+| [int32_t OH_ArkUI_VisibleAreaEventOptions_GetRatios(ArkUI_VisibleAreaEventOptions\* option, float\* value, int32_t\* size)](#oh_arkui_visibleareaeventoptions_getratios) | Obtains the threshold ratios for visible area changes. |
+| [int32_t OH_ArkUI_VisibleAreaEventOptions_GetExpectedUpdateInterval(ArkUI_VisibleAreaEventOptions\* option)](#oh_arkui_visibleareaeventoptions_getexpectedupdateinterval) | Obtains the expected update interval for visible area changes. |
+| [bool OH_ArkUI_VisibleAreaEventOptions_GetMeasureFromViewport(ArkUI_VisibleAreaEventOptions\* option)](#oh_arkui_visibleareaeventoptions_getmeasurefromviewport) | Obtains the visible area calculation mode. |
 
 ## Enum type description
 
@@ -251,7 +251,7 @@ ArkUI_SnapshotOptions* OH_ArkUI_CreateSnapshotOptions()
 
 **Description**
 
-Creates a snapshot option object, which must be released using [OH_ArkUI_DestroySnapshotOptions()](capi-common-attributes-h.md#oh_arkui_destroysnapshotoptions()) when no longer in use.
+Creates a snapshot option object, which must be released using [OH_ArkUI_DestroySnapshotOptions()](capi-common-attributes-h.md#oh_arkui_destroysnapshotoptions) when no longer in use.
 
 <!--Device-ArkUI_SnapshotOptions* OH_ArkUI_CreateSnapshotOptions()--><!--Device-ArkUI_SnapshotOptions* OH_ArkUI_CreateSnapshotOptions()-End-->
 
@@ -263,7 +263,7 @@ Creates a snapshot option object, which must be released using [OH_ArkUI_Destroy
 
 | Type | Description |
 | -- | -- |
-| [ArkUI_SnapshotOptions*](capi-arkui-nativemodule-arkui-snapshotoptions.md) | Pointer to the created screenshot option object. If the API returns a null pointer, the creation fails, possibly because the address space is full. |
+| [ArkUI_SnapshotOptions\*](capi-arkui-nativemodule-arkui-snapshotoptions.md) | Pointer to the created screenshot option object. If the API returns a null pointer, the creation fails, possibly because the address space is full. |
 
 ### OH_ArkUI_DestroySnapshotOptions()
 
@@ -285,7 +285,7 @@ Destroys the screenshot option object created by [OH_ArkUI_CreateSnapshotOptions
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_SnapshotOptions](capi-arkui-nativemodule-arkui-snapshotoptions.md)* snapshotOptions | Pointer to the screenshot option object to be destroyed, used to release the screenshot option object created by [OH_ArkUI_CreateSnapshotOptions](capi-common-attributes-h.md#oh_arkui_createsnapshotoptions). |
+| [ArkUI_SnapshotOptions](capi-arkui-nativemodule-arkui-snapshotoptions.md)\* snapshotOptions | Pointer to the screenshot option object to be destroyed, used to release the screenshot option object created by [OH_ArkUI_CreateSnapshotOptions](capi-common-attributes-h.md#oh_arkui_createsnapshotoptions). |
 
 ### OH_ArkUI_SnapshotOptions_SetScale()
 
@@ -307,14 +307,14 @@ Set the scale attribute in screenshot options, which is used to control the scal
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_SnapshotOptions](capi-arkui-nativemodule-arkui-snapshotoptions.md)* snapshotOptions | Pointer to the screenshot option object. Before using this parameter, create a valid screenshot option object through [OH_ArkUI_CreateSnapshotOptions](capi-common-attributes-h.md#oh_arkui_createsnapshotoptions) to set the scale attribute of the screenshot. |
+| [ArkUI_SnapshotOptions](capi-arkui-nativemodule-arkui-snapshotoptions.md)\* snapshotOptions | Pointer to the screenshot option object. Before using this parameter, create a valid screenshot option object through [OH_ArkUI_CreateSnapshotOptions](capi-common-attributes-h.md#oh_arkui_createsnapshotoptions) to set the scale attribute of the screenshot. |
 | float scale | Scale factor of the screenshot. The value is a floating-point number greater than 0, and the default value is **1.0**. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| int32_t | Result code. <br>Returns ARKUI_ERROR_CODE_NO_ERROR if the operation is successful. <br>Returns ARKUI_ERROR_CODE_PARAM_INVALID if a parameter error occurs. <br>Possible causes: The **snapshotOptions** parameter is null, or the **scale** value does not match the API requirements. To solve this issue, pass a valid screenshot option object pointer and ensure that the value of **scale** is a floating-point number greater than 0. |
+| int32_t | Result code. <br>Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) if the operation is successful. <br>Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-error-code-h.md#arkui_errorcode) if a parameter error occurs. <br>Possible causes: The **snapshotOptions** parameter is null, or the **scale** value does not match the API requirements. To solve this issue, pass a valid screenshot option object pointer and ensure that the value of **scale** is a floating-point number greater than 0. |
 
 ### OH_ArkUI_SnapshotOptions_SetColorMode()
 
@@ -336,7 +336,7 @@ Sets the color space in the screenshot options.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_SnapshotOptions](capi-arkui-nativemodule-arkui-snapshotoptions.md)* snapshotOptions | Pointer to the screenshot option object. Before using this parameter, call [OH_ArkUI_CreateSnapshotOptions](capi-common-attributes-h.md#oh_arkui_createsnapshotoptions) to create a valid screenshot option object to set the color space of the screenshot. |
+| [ArkUI_SnapshotOptions](capi-arkui-nativemodule-arkui-snapshotoptions.md)\* snapshotOptions | Pointer to the screenshot option object. Before using this parameter, call [OH_ArkUI_CreateSnapshotOptions](capi-common-attributes-h.md#oh_arkui_createsnapshotoptions) to create a valid screenshot option object to set the color space of the screenshot. |
 | int32_t colorSpace | Color space used for the screenshot. <br>If you know the color space used by the component to be captured, you can specify it through the **colorSpace** parameter and set **isAuto** to **false** to achieve the expected screenshot effect. <br>The supported values are as follows: **3** (Display P3, suitable for scenarios where Display P3 content needs to be retained), **4** (SRGB, suitable for common display devices and compatibility-first scenarios), and **27** (DISPLAY BT2020, suitable for scenarios where the target device supports the BT2020 color gamut). <br>Default value: **4**<br><br>This parameter takes effect only when **isAuto** is set to **false**. |
 | bool isAuto | Whether the system automatically determines the color space to be used. <br>**true**: The system automatically determines the color space to be used. If the color space used by the component is uncertain, you are advised to set **isAuto** to **true** so that the system can automatically determine the color space to be used. <br>**false**: The color space type set through the **colorSpace** field is used for screenshot. <br>Default value: **false** |
 
@@ -344,7 +344,7 @@ Sets the color space in the screenshot options.
 
 | Type | Description |
 | -- | -- |
-| int32_t | Result code. <br>Returns ARKUI_ERROR_CODE_NO_ERROR if the operation is successful. <br>Returns ARKUI_ERROR_CODE_PARAM_INVALID if a parameter error occurs. <br>Possible causes: The **snapshotOptions** parameter is null, or the **colorSpace** value is not supported. To solve this issue, pass a valid screenshot option object pointer and ensure that the **colorSpace** value is a supported color space. |
+| int32_t | Result code. <br>Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) if the operation is successful. <br>Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-error-code-h.md#arkui_errorcode) if a parameter error occurs. <br>Possible causes: The **snapshotOptions** parameter is null, or the **colorSpace** value is not supported. To solve this issue, pass a valid screenshot option object pointer and ensure that the **colorSpace** value is a supported color space. |
 
 ### OH_ArkUI_SnapshotOptions_SetDynamicRangeMode()
 
@@ -366,7 +366,7 @@ Sets the dynamic range mode in the screenshot options.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_SnapshotOptions](capi-arkui-nativemodule-arkui-snapshotoptions.md)* snapshotOptions | Pointer to the screenshot option object. Before using this parameter, create a valid screenshot option object through [OH_ArkUI_CreateSnapshotOptions](capi-common-attributes-h.md#oh_arkui_createsnapshotoptions) to set the dynamic range mode of the screenshot. |
+| [ArkUI_SnapshotOptions](capi-arkui-nativemodule-arkui-snapshotoptions.md)\* snapshotOptions | Pointer to the screenshot option object. Before using this parameter, create a valid screenshot option object through [OH_ArkUI_CreateSnapshotOptions](capi-common-attributes-h.md#oh_arkui_createsnapshotoptions) to set the dynamic range mode of the screenshot. |
 | int32_t dynamicRangeMode | Dynamic range mode used for the screenshot. <br>If you know the dynamic range mode used by the screenshot object, you can specify it through the **dynamicRangeMode** parameter and set **isAuto** to **false** to achieve the expected screenshot effect. <br>The value can be an enumerated value of [ArkUI_DynamicRangeMode](capi-image-h.md#arkui_dynamicrangemode): **ARKUI_DYNAMIC_RANGE_MODE_HIGH** applies to devices that support HDR display and HDR content, **ARKUI_DYNAMIC_RANGE_MODE_CONSTRAINT** applies to scenarios that require SDR compatibility, and **ARKUI_DYNAMIC_RANGE_MODE_STANDARD** applies to common display devices. <br>Default value: **ARKUI_DYNAMIC_RANGE_MODE_STANDARD**<br><br>This parameter takes effect only when **isAuto** is set to **false**. |
 | bool isAuto | Whether the system automatically determines the dynamic range mode to be used. <br>**true**: The system automatically determines the dynamic range mode to be used. If the dynamic range mode used by the component is uncertain, you are advised to set **isAuto** to **true** so that the system can automatically determine the dynamic range mode to be used. <br>**false**: The dynamic range mode set by the **dynamicRangeMode** field is used for screenshot. <br>Default value: **false** |
 
@@ -374,7 +374,7 @@ Sets the dynamic range mode in the screenshot options.
 
 | Type | Description |
 | -- | -- |
-| int32_t | Result code. <br>Returns ARKUI_ERROR_CODE_NO_ERROR if the operation is successful. <br>Returns ARKUI_ERROR_CODE_PARAM_INVALID if a parameter error occurs. <br>Possible causes: The **snapshotOptions** parameter is null, or the **dynamicRangeMode** value is not supported. To solve this issue, pass a valid screenshot option object pointer and ensure that **dynamicRangeMode** is set to a supported dynamic range mode. |
+| int32_t | Result code. <br>Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) if the operation is successful. <br>Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-error-code-h.md#arkui_errorcode) if a parameter error occurs. <br>Possible causes: The **snapshotOptions** parameter is null, or the **dynamicRangeMode** value is not supported. To solve this issue, pass a valid screenshot option object pointer and ensure that **dynamicRangeMode** is set to a supported dynamic range mode. |
 
 ### OH_ArkUI_VisibleAreaEventOptions_Create()
 
@@ -396,7 +396,7 @@ Creates an instance of the parameters for visible area change events. This API i
 
 | Type | Description |
 | -- | -- |
-| [ArkUI_VisibleAreaEventOptions*](capi-arkui-nativemodule-arkui-visibleareaeventoptions.md) | Pointer to the parameter object of the visible area change listener. If the API returns a null pointer, the creation fails. |
+| [ArkUI_VisibleAreaEventOptions\*](capi-arkui-nativemodule-arkui-visibleareaeventoptions.md) | Pointer to the parameter object of the visible area change listener. If the API returns a null pointer, the creation fails. |
 
 ### OH_ArkUI_VisibleAreaEventOptions_Dispose()
 
@@ -418,7 +418,7 @@ Disposes of the instance of the parameters for visible area change events. The p
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_VisibleAreaEventOptions](capi-arkui-nativemodule-arkui-visibleareaeventoptions.md)* option | Pointer to the parameter object to be disposed of. |
+| [ArkUI_VisibleAreaEventOptions](capi-arkui-nativemodule-arkui-visibleareaeventoptions.md)\* option | Pointer to the parameter object to be disposed of. |
 
 ### OH_ArkUI_VisibleAreaEventOptions_SetRatios()
 
@@ -440,15 +440,15 @@ Sets the threshold array used to determine the change in the visible ratio of a 
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_VisibleAreaEventOptions](capi-arkui-nativemodule-arkui-visibleareaeventoptions.md)* option | Pointer to the instance of visible area change event parameters. Before using this parameter, create a valid parameter instance through [OH_ArkUI_VisibleAreaEventOptions_Create](capi-common-attributes-h.md#oh_arkui_visibleareaeventoptions_create). |
-| float* value | Pointer to the threshold array. Each element represents the ratio of the visible area of the component to the area of the component itself. By default, only the area within the parent component is calculated. When **measureFromViewport** is set to **true** and **NODE_CLIP** of the parent component is set to **false**, the part of the component beyond the parent component area is also counted into the visible area. The value range of each threshold is [0.0, 1.0]: a value close to 0.0 is suitable for listening to the scenario where the component just enters the visible area, a value close to 0.5 is suitable for listening to the scenario where most of the component is visible, and a value close to 1.0 is suitable for listening to the scenario where the component is fully or almost fully visible. Select the threshold based on the service requirement for the visibility of the component. If the threshold you set exceeds this range, the actual value **0.0** or **1.0** is used. |
+| [ArkUI_VisibleAreaEventOptions](capi-arkui-nativemodule-arkui-visibleareaeventoptions.md)\* option | Pointer to the instance of visible area change event parameters. Before using this parameter, create a valid parameter instance through [OH_ArkUI_VisibleAreaEventOptions_Create](capi-common-attributes-h.md#oh_arkui_visibleareaeventoptions_create). |
+| float\* value | Pointer to the threshold array. Each element represents the ratio of the visible area of the component to the area of the component itself. By default, only the area within the parent component is calculated. When **measureFromViewport** is set to **true** and **NODE_CLIP** of the parent component is set to **false**, the part of the component beyond the parent component area is also counted into the visible area. The value range of each threshold is [0.0, 1.0]: a value close to 0.0 is suitable for listening to the scenario where the component just enters the visible area, a value close to 0.5 is suitable for listening to the scenario where most of the component is visible, and a value close to 1.0 is suitable for listening to the scenario where the component is fully or almost fully visible. Select the threshold based on the service requirement for the visibility of the component. If the threshold you set exceeds this range, the actual value **0.0** or **1.0** is used. |
 | int32_t size | Number of elements in the threshold array, used to specify the number of thresholds passed by the **value** parameter. The value must be a non-negative integer and must be consistent with the actual number of threshold elements passed by the **value** parameter. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| int32_t | Result code. <br>Returns ARKUI_ERROR_CODE_NO_ERROR if the operation is successful. <br>Returns ARKUI_ERROR_CODE_PARAM_INVALID if a parameter error occurs. <br>Possible causes: The **option** or **value** parameter is null, or the **size** value does not meet the API requirements. To solve this issue, pass a valid parameter pointer and ensure that the **size** value is valid. |
+| int32_t | Result code. <br>Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) if the operation is successful. <br>Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-error-code-h.md#arkui_errorcode) if a parameter error occurs. <br>Possible causes: The **option** or **value** parameter is null, or the **size** value does not meet the API requirements. To solve this issue, pass a valid parameter pointer and ensure that the **size** value is valid. |
 
 ### OH_ArkUI_VisibleAreaEventOptions_SetExpectedUpdateInterval()
 
@@ -470,14 +470,14 @@ Sets the expected update interval. This API is used to control the update freque
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_VisibleAreaEventOptions](capi-arkui-nativemodule-arkui-visibleareaeventoptions.md) *option | Pointer to the instance of visible area change event parameters. Before using this parameter, create a valid parameter instance through [OH_ArkUI_VisibleAreaEventOptions_Create](capi-common-attributes-h.md#oh_arkui_visibleareaeventoptions_create). |
+| [ArkUI_VisibleAreaEventOptions](capi-arkui-nativemodule-arkui-visibleareaeventoptions.md) \*option | Pointer to the instance of visible area change event parameters. Before using this parameter, create a valid parameter instance through [OH_ArkUI_VisibleAreaEventOptions_Create](capi-common-attributes-h.md#oh_arkui_visibleareaeventoptions_create). |
 | int32_t value | Expected update interval, in ms. This parameter is used to control the calculation frequency of the visible area ratio. The value must be a non-negative integer. The default value is 1000 ms, which is used when this parameter is not set. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| int32_t | Result code. <br>Returns ARKUI_ERROR_CODE_NO_ERROR if the operation is successful. <br>Returns ARKUI_ERROR_CODE_PARAM_INVALID if a parameter error occurs. <br>Possible causes: The **option** parameter is null or the **value** parameter does not meet the API requirements. To solve this issue, pass a valid parameter instance and ensure that **value** is valid. |
+| int32_t | Result code. <br>Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) if the operation is successful. <br>Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-error-code-h.md#arkui_errorcode) if a parameter error occurs. <br>Possible causes: The **option** parameter is null or the **value** parameter does not meet the API requirements. To solve this issue, pass a valid parameter instance and ensure that **value** is valid. |
 
 ### OH_ArkUI_VisibleAreaEventOptions_SetMeasureFromViewport()
 
@@ -499,14 +499,14 @@ Sets the visible area calculation mode. In scenarios involving scrolling contain
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_VisibleAreaEventOptions](capi-arkui-nativemodule-arkui-visibleareaeventoptions.md)* option | Pointer to the instance of visible area change event parameters. Before using this parameter, create a valid parameter instance through [OH_ArkUI_VisibleAreaEventOptions_Create](capi-common-attributes-h.md#oh_arkui_visibleareaeventoptions_create). |
+| [ArkUI_VisibleAreaEventOptions](capi-arkui-nativemodule-arkui-visibleareaeventoptions.md)\* option | Pointer to the instance of visible area change event parameters. Before using this parameter, create a valid parameter instance through [OH_ArkUI_VisibleAreaEventOptions_Create](capi-common-attributes-h.md#oh_arkui_visibleareaeventoptions_create). |
 | bool measureFromViewport | Visible area calculation mode. <br>When **measureFromViewport** is set to **true**, the system considers the **NODE_CLIP** attribute of the parent component when calculating the visible area of a component: if **NODE_CLIP** of the parent component is set to **false**, the area of the component beyond the parent component is also counted into the visible area; if **NODE_CLIP** of the parent component is set to **true**, the area of the component beyond the parent component is clipped and not counted into the visible area. When **measureFromViewport** is set to **false**, the system does not consider the **NODE_CLIP** attribute and directly treats the part of the component beyond the parent component as the invisible area. <br>Default value: **false** |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| int32_t | Result code. <br>Returns ARKUI_ERROR_CODE_NO_ERROR if the operation is successful. <br>Returns ARKUI_ERROR_CODE_PARAM_INVALID if a parameter error occurs. <br>Possible cause: The **option** parameter is null. To solve this issue, pass a valid instance of visible area change event parameters. |
+| int32_t | Result code. <br>Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) if the operation is successful. <br>Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-error-code-h.md#arkui_errorcode) if a parameter error occurs. <br>Possible cause: The **option** parameter is null. To solve this issue, pass a valid instance of visible area change event parameters. |
 
 ### OH_ArkUI_VisibleAreaEventOptions_GetRatios()
 
@@ -528,15 +528,15 @@ Obtains the threshold ratios for visible area changes.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_VisibleAreaEventOptions](capi-arkui-nativemodule-arkui-visibleareaeventoptions.md)* option | Pointer to the instance of visible area change event parameters. Before using this parameter, create a valid parameter instance through [OH_ArkUI_VisibleAreaEventOptions_Create](capi-common-attributes-h.md#oh_arkui_visibleareaeventoptions_create). |
-| float* value | Pointer to the buffer used to receive the threshold array, where each element indicates the ratio of the visible area of the component to the area of the component itself, with a value range of [0.0, 1.0]. The array capacity is specified by the **size** parameter. |
-| int32_t* size | Pointer to the size of the threshold array. Before the call, it is used to pass the capacity of the buffer specified by **value**. After the call succeeds, it is used to return the actual number of elements in the threshold array. |
+| [ArkUI_VisibleAreaEventOptions](capi-arkui-nativemodule-arkui-visibleareaeventoptions.md)\* option | Pointer to the instance of visible area change event parameters. Before using this parameter, create a valid parameter instance through [OH_ArkUI_VisibleAreaEventOptions_Create](capi-common-attributes-h.md#oh_arkui_visibleareaeventoptions_create). |
+| float\* value | Pointer to the buffer used to receive the threshold array, where each element indicates the ratio of the visible area of the component to the area of the component itself, with a value range of [0.0, 1.0]. The array capacity is specified by the **size** parameter. |
+| int32_t\* size | Pointer to the size of the threshold array. Before the call, it is used to pass the capacity of the buffer specified by **value**. After the call succeeds, it is used to return the actual number of elements in the threshold array. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| int32_t | Result code. <br>Returns ARKUI_ERROR_CODE_NO_ERROR if the operation is successful. <br>Returns ARKUI_ERROR_CODE_PARAM_INVALID if a parameter error occurs. <br>Returns ARKUI_ERROR_CODE_BUFFER_SIZE_ERROR if the array size is insufficient. <br>Possible causes: The **option**, **value**, or **size** parameter is null. To solve this issue, pass a valid parameter pointer and ensure that the buffer specified by **value** has sufficient capacity. If the capacity is insufficient, **ARKUI_ERROR_CODE_BUFFER_SIZE_ERROR** is returned. |
+| int32_t | Result code. <br>Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) if the operation is successful. <br>Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-error-code-h.md#arkui_errorcode) if a parameter error occurs. <br>Returns [ARKUI_ERROR_CODE_BUFFER_SIZE_ERROR](capi-error-code-h.md#arkui_errorcode) if the array size is insufficient. <br>Possible causes: The **option**, **value**, or **size** parameter is null. To solve this issue, pass a valid parameter pointer and ensure that the buffer specified by **value** has sufficient capacity. If the capacity is insufficient, **ARKUI_ERROR_CODE_BUFFER_SIZE_ERROR** is returned. |
 
 ### OH_ArkUI_VisibleAreaEventOptions_GetExpectedUpdateInterval()
 
@@ -558,7 +558,7 @@ Obtains the expected update interval for visible area changes.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_VisibleAreaEventOptions](capi-arkui-nativemodule-arkui-visibleareaeventoptions.md)* option | Pointer to the instance of visible area change event parameters. Before using this parameter, create a valid parameter instance through [OH_ArkUI_VisibleAreaEventOptions_Create](capi-common-attributes-h.md#oh_arkui_visibleareaeventoptions_create). |
+| [ArkUI_VisibleAreaEventOptions](capi-arkui-nativemodule-arkui-visibleareaeventoptions.md)\* option | Pointer to the instance of visible area change event parameters. Before using this parameter, create a valid parameter instance through [OH_ArkUI_VisibleAreaEventOptions_Create](capi-common-attributes-h.md#oh_arkui_visibleareaeventoptions_create). |
 
 **Returns**:
 
@@ -586,7 +586,7 @@ Obtains the visible area calculation mode.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_VisibleAreaEventOptions](capi-arkui-nativemodule-arkui-visibleareaeventoptions.md)* option | Pointer to the instance of visible area change event parameters. Before using this parameter, create a valid parameter instance through [OH_ArkUI_VisibleAreaEventOptions_Create](capi-common-attributes-h.md#oh_arkui_visibleareaeventoptions_create). |
+| [ArkUI_VisibleAreaEventOptions](capi-arkui-nativemodule-arkui-visibleareaeventoptions.md)\* option | Pointer to the instance of visible area change event parameters. Before using this parameter, create a valid parameter instance through [OH_ArkUI_VisibleAreaEventOptions_Create](capi-common-attributes-h.md#oh_arkui_visibleareaeventoptions_create). |
 
 **Returns**:
 

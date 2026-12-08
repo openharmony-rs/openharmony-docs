@@ -18,210 +18,205 @@ Defines native api of ArkTS native module.
 
 | Name | typedef keyword | Description |
 | -- | -- | -- |
-| [napi_critical_scope\_\_*](capi-arkts-napi-nativemodule-napi-critical-scope--8h.md) | napi_critical_scope | Native critical scope provides a scope within that an ArkTS string buffer cache can be obtained. |
-| [napi_strong_ref\_\_*](capi-arkts-napi-nativemodule-napi-strong-ref--8h.md) | napi_strong_ref | Native strong reference of an ArkTS object. |
-| [napi_callsite_info\_\_*](capi-arkts-napi-nativemodule-napi-callsite-info--8h.md) | napi_callsite_info | Callsite info handle for caching inline cache (IC) information of property access. |
-| [napi_microtask_scope\_\_*](capi-arkts-napi-nativemodule-napi-microtask-scope--8h.md) | napi_microtask_scope | Microtask scope provides a scope to pause the execution of microtasks in the runtime. |
-| [napi_sendable_ref\_\_*](capi-arkts-napi-nativemodule-napi-sendable-ref--8h.md) | napi_sendable_ref | Native strong sendable reference of an sendable ArkTS object. |
+| [napi_critical_scope\_\_\*](capi-arkts-napi-nativemodule-napi-critical-scope--8h.md) | napi_critical_scope | Native critical scope provides a scope within that an ArkTS string buffer cache can be obtained. |
+| [napi_strong_ref\_\_\*](capi-arkts-napi-nativemodule-napi-strong-ref--8h.md) | napi_strong_ref | Native strong reference of an ArkTS object. |
+| [napi_callsite_info\_\_\*](capi-arkts-napi-nativemodule-napi-callsite-info--8h.md) | napi_callsite_info | Callsite info handle for caching inline cache (IC) information of property access. |
+| [napi_microtask_scope\_\_\*](capi-arkts-napi-nativemodule-napi-microtask-scope--8h.md) | napi_microtask_scope | Microtask scope provides a scope to pause the execution of microtasks in the runtime. |
+| [napi_sendable_ref\_\_\*](capi-arkts-napi-nativemodule-napi-sendable-ref--8h.md) | napi_sendable_ref | Native strong sendable reference of an sendable ArkTS object. |
 
 ### Functions
 
 | Name | typedef keyword | Description |
 | -- | -- | -- |
-| [typedef void* (\*napi_native_binding_detach_callback)(napi_env env, void* native_object, void* hint)](#napi_native_binding_detach_callback) | napi_native_binding_detach_callback | Native detach callback of napi_coerce_to_native_binding_object that can be used to detach the ArkTS object and the native object. |
-| [typedef napi_value (\*napi_native_binding_attach_callback)(napi_env env, void* native_object, void* hint)
-
-NAPI_EXTERN napi_status napi_run_script_path(napi_env env, const char* path, napi_value* result)
-NAPI_EXTERN napi_status napi_queue_async_work_with_qos(napi_env env, napi_async_work work, napi_qos_t qos)](#) | - | Native attach callback of napi_coerce_to_native_binding_object that can be used to bind the ArkTS object and the native object. |
-| [typedef void (\*napi_finalize_callback)(void* finalize_data, void* finalize_hint)](#napi_finalize_callback) | napi_finalize_callback | Native finalize callback is utilized to recycle native object resource. |
-| [NAPI_EXTERN napi_status napi_load_module(napi_env env, const char* path, napi_value* result)](#napi_load_module) | - | Loads an .abc file as a module. This API returns the namespace of the module. |
-| [NAPI_EXTERN napi_status napi_set_instance_data(napi_env env, void* data, napi_finalize finalize_cb, void* finalize_hint)](#napi_set_instance_data) | - | Associates data with the currently running environment. |
-| [NAPI_EXTERN napi_status napi_get_instance_data(napi_env env, void** data)](#napi_get_instance_data) | - | Retrieves the data that was previously associated with the currently running environment. |
-| [NAPI_EXTERN napi_status napi_add_env_cleanup_hook(napi_env env, void (\*fun)(void* arg), void* arg)](#napi_add_env_cleanup_hook) | - | Registers a clean-up hook for releasing resources when the environment exits. |
-| [NAPI_EXTERN napi_status napi_remove_env_cleanup_hook(napi_env env, void (\*fun)(void* arg), void* arg)](#napi_remove_env_cleanup_hook) | - | Unregisters the clean-up hook. |
-| [NAPI_EXTERN napi_status napi_add_async_cleanup_hook(napi_env env, napi_async_cleanup_hook hook, void* arg, napi_async_cleanup_hook_handle* remove_handle)](#napi_add_async_cleanup_hook) | - | Registers an asynchronous clean-up hook for releasing resources when the environment exits. |
+| [typedef void\* (\*napi_native_binding_detach_callback)(napi_env env, void\* native_object, void\* hint)](#napi_native_binding_detach_callback) | napi_native_binding_detach_callback | Native detach callback of napi_coerce_to_native_binding_object that can be used to detach the ArkTS object and the native object. |
+| typedef napi_value (\*napi_native_binding_attach_callback)(napi_env env, void\* native_object, void\* hint) NAPI_EXTERN napi_status napi_run_script_path(napi_env env, const char\* path, napi_value\* result) NAPI_EXTERN napi_status napi_queue_async_work_with_qos(napi_env env, napi_async_work work, napi_qos_t qos) | - | Native attach callback of napi_coerce_to_native_binding_object that can be used to bind the ArkTS object and the native object. |
+| [typedef void (\*napi_finalize_callback)(void\* finalize_data, void\* finalize_hint)](#napi_finalize_callback) | napi_finalize_callback | Native finalize callback is utilized to recycle native object resource. |
+| [NAPI_EXTERN napi_status napi_load_module(napi_env env, const char\* path, napi_value\* result)](#napi_load_module) | - | Loads an .abc file as a module. This API returns the namespace of the module. |
+| [NAPI_EXTERN napi_status napi_set_instance_data(napi_env env, void\* data, napi_finalize finalize_cb, void\* finalize_hint)](#napi_set_instance_data) | - | Associates data with the currently running environment. |
+| [NAPI_EXTERN napi_status napi_get_instance_data(napi_env env, void\*\* data)](#napi_get_instance_data) | - | Retrieves the data that was previously associated with the currently running environment. |
+| [NAPI_EXTERN napi_status napi_add_env_cleanup_hook(napi_env env, void (\*fun)(void\* arg), void\* arg)](#napi_add_env_cleanup_hook) | - | Registers a clean-up hook for releasing resources when the environment exits. |
+| [NAPI_EXTERN napi_status napi_remove_env_cleanup_hook(napi_env env, void (\*fun)(void\* arg), void\* arg)](#napi_remove_env_cleanup_hook) | - | Unregisters the clean-up hook. |
+| [NAPI_EXTERN napi_status napi_add_async_cleanup_hook(napi_env env, napi_async_cleanup_hook hook, void\* arg, napi_async_cleanup_hook_handle\* remove_handle)](#napi_add_async_cleanup_hook) | - | Registers an asynchronous clean-up hook for releasing resources when the environment exits. |
 | [NAPI_EXTERN napi_status napi_remove_async_cleanup_hook(napi_async_cleanup_hook_handle remove_handle)](#napi_remove_async_cleanup_hook) | - | Unregisters the asynchronous clean-up hook. |
-| [NAPI_EXTERN napi_status napi_async_init(napi_env env, napi_value async_resource, napi_value async_resource_name, napi_async_context* result)](#napi_async_init) | - | Creates an asynchronous context. The capabilities related to 'async_hook' are not supported currently. |
+| [NAPI_EXTERN napi_status napi_async_init(napi_env env, napi_value async_resource, napi_value async_resource_name, napi_async_context\* result)](#napi_async_init) | - | Creates an asynchronous context. The capabilities related to 'async_hook' are not supported currently. |
 | [NAPI_EXTERN napi_status napi_async_destroy(napi_env env, napi_async_context async_context)](#napi_async_destroy) | - | Destroys the previously created asynchronous context. The capabilities related to 'async_hook' are not supported currently. |
-| [NAPI_EXTERN napi_status napi_open_callback_scope(napi_env env, napi_value resource_object, napi_async_context context, napi_callback_scope* result)](#napi_open_callback_scope) | - | Opens a callback scope. The capabilities related to 'async_hook' are not supported currently. |
+| [NAPI_EXTERN napi_status napi_open_callback_scope(napi_env env, napi_value resource_object, napi_async_context context, napi_callback_scope\* result)](#napi_open_callback_scope) | - | Opens a callback scope. The capabilities related to 'async_hook' are not supported currently. |
 | [NAPI_EXTERN napi_status napi_close_callback_scope(napi_env env, napi_callback_scope scope)](#napi_close_callback_scope) | - | Closes the callback scope. The capabilities related to 'async_hook' are not supported currently. |
-| [NAPI_EXTERN napi_status node_api_get_module_file_name(napi_env env, const char** result)](#node_api_get_module_file_name) | - | Obtains the absolute path of the location, from which the addon is loaded. |
-| [NAPI_EXTERN napi_status napi_create_object_with_properties(napi_env env, napi_value* result, size_t property_count, const napi_property_descriptor* properties)](#napi_create_object_with_properties) | - | Create ArkTS Object with initial properties given by descriptors, note that property key must be String, and must can not convert to element_index, also all keys must not duplicate. |
-| [NAPI_EXTERN napi_status napi_create_object_with_named_properties(napi_env env, napi_value* result, size_t property_count, const char** keys, const napi_value* values)](#napi_create_object_with_named_properties) | - | Create ArkTS Object with initial properties given by keys and values, note that property key must be String, and must can not convert to element_index, also all keys must not duplicate. |
-| [NAPI_EXTERN napi_status napi_coerce_to_native_binding_object(napi_env env, napi_value js_object, napi_native_binding_detach_callback detach_cb, napi_native_binding_attach_callback attach_cb, void* native_object, void* hint)](#napi_coerce_to_native_binding_object) | - | This API sets native properties to a object and converts this ArkTS object to native binding object. |
-| [NAPI_EXTERN napi_status napi_add_finalizer(napi_env env, napi_value js_object, void* native_object, napi_finalize finalize_cb, void* finalize_hint, napi_ref* result)](#napi_add_finalizer) | - | Adds a 'napi_finalize' callback, which will be called when the ArkTS object is garbage-collected. |
-| [NAPI_EXTERN napi_status napi_load_module_with_info(napi_env env, const char* path, const char* module_info, napi_value* result)](#napi_load_module_with_info) | - | The module is loaded through the NAPI. By default, the default object is exported from the module. |
-| [NAPI_EXTERN napi_status napi_create_ark_runtime(napi_env* env)](#napi_create_ark_runtime) | - | Create the ark runtime. |
-| [NAPI_EXTERN napi_status napi_destroy_ark_runtime(napi_env* env)](#napi_destroy_ark_runtime) | - | Destroy the ark runtime. |
-| [NAPI_EXTERN napi_status napi_define_sendable_class(napi_env env, const char* utf8name, size_t length, napi_callback constructor, void* data, size_t property_count, const napi_property_descriptor* properties, napi_value parent, napi_value* result)](#napi_define_sendable_class) | - | Defines a sendable class. |
-| [NAPI_EXTERN napi_status napi_is_sendable(napi_env env, napi_value value, bool* result)](#napi_is_sendable) | - | Queries a napi_value to check if it is sendable. |
-| [NAPI_EXTERN napi_status napi_create_sendable_object_with_properties(napi_env env, size_t property_count, const napi_property_descriptor* properties, napi_value* result)](#napi_create_sendable_object_with_properties) | - | Defines a sendable object. |
-| [NAPI_EXTERN napi_status napi_wrap_sendable(napi_env env, napi_value js_object, void* native_object, napi_finalize finalize_cb, void* finalize_hint)](#napi_wrap_sendable) | - | Wraps a native instance in an ArkTS object. |
-| [NAPI_EXTERN napi_status napi_wrap_sendable_with_size(napi_env env, napi_value js_object, void* native_object, napi_finalize finalize_cb, void* finalize_hint, size_t native_binding_size)](#napi_wrap_sendable_with_size) | - | Wraps a native instance in an ArkTS object. |
-| [NAPI_EXTERN napi_status napi_unwrap_sendable(napi_env env, napi_value js_object, void** result)](#napi_unwrap_sendable) | - | Retrieves a native instance that was previously wrapped in an ArkTS object. |
-| [NAPI_EXTERN napi_status napi_remove_wrap_sendable(napi_env env, napi_value js_object, void** result)](#napi_remove_wrap_sendable) | - | Retrieves a native instance that was previously wrapped in an ArkTS object and removes the wrapping. |
-| [NAPI_EXTERN napi_status napi_create_sendable_array(napi_env env, napi_value* result)](#napi_create_sendable_array) | - | Create a sendable array. |
-| [NAPI_EXTERN napi_status napi_create_sendable_array_with_length(napi_env env, size_t length, napi_value* result)](#napi_create_sendable_array_with_length) | - | Create a sendable array with length. |
-| [NAPI_EXTERN napi_status napi_create_sendable_arraybuffer(napi_env env, size_t byte_length, void** data, napi_value* result)](#napi_create_sendable_arraybuffer) | - | Create a sendable arraybuffer. |
-| [NAPI_EXTERN napi_status napi_create_sendable_typedarray(napi_env env, napi_typedarray_type type, size_t length, napi_value arraybuffer, size_t byte_offset, napi_value* result)](#napi_create_sendable_typedarray) | - | Create a sendable typedarray. |
+| [NAPI_EXTERN napi_status node_api_get_module_file_name(napi_env env, const char\*\* result)](#node_api_get_module_file_name) | - | Obtains the absolute path of the location, from which the addon is loaded. |
+| [NAPI_EXTERN napi_status napi_create_object_with_properties(napi_env env, napi_value\* result, size_t property_count, const napi_property_descriptor\* properties)](#napi_create_object_with_properties) | - | Create ArkTS Object with initial properties given by descriptors, note that property key must be String, and must can not convert to element_index, also all keys must not duplicate. |
+| [NAPI_EXTERN napi_status napi_create_object_with_named_properties(napi_env env, napi_value\* result, size_t property_count, const char\*\* keys, const napi_value\* values)](#napi_create_object_with_named_properties) | - | Create ArkTS Object with initial properties given by keys and values, note that property key must be String, and must can not convert to element_index, also all keys must not duplicate. |
+| [NAPI_EXTERN napi_status napi_coerce_to_native_binding_object(napi_env env, napi_value js_object, napi_native_binding_detach_callback detach_cb, napi_native_binding_attach_callback attach_cb, void\* native_object, void\* hint)](#napi_coerce_to_native_binding_object) | - | This API sets native properties to a object and converts this ArkTS object to native binding object. |
+| [NAPI_EXTERN napi_status napi_add_finalizer(napi_env env, napi_value js_object, void\* native_object, napi_finalize finalize_cb, void\* finalize_hint, napi_ref\* result)](#napi_add_finalizer) | - | Adds a 'napi_finalize' callback, which will be called when the ArkTS object is garbage-collected. |
+| [NAPI_EXTERN napi_status napi_load_module_with_info(napi_env env, const char\* path, const char\* module_info, napi_value\* result)](#napi_load_module_with_info) | - | The module is loaded through the NAPI. By default, the default object is exported from the module. |
+| [NAPI_EXTERN napi_status napi_create_ark_runtime(napi_env\* env)](#napi_create_ark_runtime) | - | Create the ark runtime. |
+| [NAPI_EXTERN napi_status napi_destroy_ark_runtime(napi_env\* env)](#napi_destroy_ark_runtime) | - | Destroy the ark runtime. |
+| [NAPI_EXTERN napi_status napi_define_sendable_class(napi_env env, const char\* utf8name, size_t length, napi_callback constructor, void\* data, size_t property_count, const napi_property_descriptor\* properties, napi_value parent, napi_value\* result)](#napi_define_sendable_class) | - | Defines a sendable class. |
+| [NAPI_EXTERN napi_status napi_is_sendable(napi_env env, napi_value value, bool\* result)](#napi_is_sendable) | - | Queries a napi_value to check if it is sendable. |
+| [NAPI_EXTERN napi_status napi_create_sendable_object_with_properties(napi_env env, size_t property_count, const napi_property_descriptor\* properties, napi_value\* result)](#napi_create_sendable_object_with_properties) | - | Defines a sendable object. |
+| [NAPI_EXTERN napi_status napi_wrap_sendable(napi_env env, napi_value js_object, void\* native_object, napi_finalize finalize_cb, void\* finalize_hint)](#napi_wrap_sendable) | - | Wraps a native instance in an ArkTS object. |
+| [NAPI_EXTERN napi_status napi_wrap_sendable_with_size(napi_env env, napi_value js_object, void\* native_object, napi_finalize finalize_cb, void\* finalize_hint, size_t native_binding_size)](#napi_wrap_sendable_with_size) | - | Wraps a native instance in an ArkTS object. |
+| [NAPI_EXTERN napi_status napi_unwrap_sendable(napi_env env, napi_value js_object, void\*\* result)](#napi_unwrap_sendable) | - | Retrieves a native instance that was previously wrapped in an ArkTS object. |
+| [NAPI_EXTERN napi_status napi_remove_wrap_sendable(napi_env env, napi_value js_object, void\*\* result)](#napi_remove_wrap_sendable) | - | Retrieves a native instance that was previously wrapped in an ArkTS object and removes the wrapping. |
+| [NAPI_EXTERN napi_status napi_create_sendable_array(napi_env env, napi_value\* result)](#napi_create_sendable_array) | - | Create a sendable array. |
+| [NAPI_EXTERN napi_status napi_create_sendable_array_with_length(napi_env env, size_t length, napi_value\* result)](#napi_create_sendable_array_with_length) | - | Create a sendable array with length. |
+| [NAPI_EXTERN napi_status napi_create_sendable_arraybuffer(napi_env env, size_t byte_length, void\*\* data, napi_value\* result)](#napi_create_sendable_arraybuffer) | - | Create a sendable arraybuffer. |
+| [NAPI_EXTERN napi_status napi_create_sendable_typedarray(napi_env env, napi_typedarray_type type, size_t length, napi_value arraybuffer, size_t byte_offset, napi_value\* result)](#napi_create_sendable_typedarray) | - | Create a sendable typedarray. |
 | [NAPI_EXTERN napi_status napi_run_event_loop(napi_env env, napi_event_mode mode)](#napi_run_event_loop) | - | Run the event loop by the given env and running mode in current thread.<br> Support to run the native event loop in an asynchronous native thread with the specified running mode. |
 | [NAPI_EXTERN napi_status napi_stop_event_loop(napi_env env)](#napi_stop_event_loop) | - | Stop the event loop in current thread.<br> Support to stop the running event loop in current native thread. |
-| [NAPI_EXTERN napi_status napi_serialize(napi_env env, napi_value object, napi_value transfer_list, napi_value clone_list, void** result)](#napi_serialize) | - | Serialize an ArkTS object. |
-| [NAPI_EXTERN napi_status napi_deserialize(napi_env env, void* buffer, napi_value* object)](#napi_deserialize) | - | Restore serialization data to an ArkTS object. |
-| [NAPI_EXTERN napi_status napi_delete_serialization_data(napi_env env, void* buffer)](#napi_delete_serialization_data) | - | Delete serialization data. |
-| [NAPI_EXTERN napi_status napi_call_threadsafe_function_with_priority(napi_threadsafe_function func, void *data, napi_task_priority priority, bool isTail)](#napi_call_threadsafe_function_with_priority) | - | Dispatch a task with specified priority from a native thread to an ArkTS thread, the task will execute the given thread safe function. |
+| [NAPI_EXTERN napi_status napi_serialize(napi_env env, napi_value object, napi_value transfer_list, napi_value clone_list, void\*\* result)](#napi_serialize) | - | Serialize an ArkTS object. |
+| [NAPI_EXTERN napi_status napi_deserialize(napi_env env, void\* buffer, napi_value\* object)](#napi_deserialize) | - | Restore serialization data to an ArkTS object. |
+| [NAPI_EXTERN napi_status napi_delete_serialization_data(napi_env env, void\* buffer)](#napi_delete_serialization_data) | - | Delete serialization data. |
+| [NAPI_EXTERN napi_status napi_call_threadsafe_function_with_priority(napi_threadsafe_function func, void \*data, napi_task_priority priority, bool isTail)](#napi_call_threadsafe_function_with_priority) | - | Dispatch a task with specified priority from a native thread to an ArkTS thread, the task will execute the given thread safe function. |
 | [NAPI_EXTERN napi_status napi_fatal_exception(napi_env env, napi_value err)](#napi_fatal_exception) | - | Throws UncaughtException to ArkTS. |
-| [NAPI_EXTERN napi_status napi_make_callback(napi_env env, napi_async_context async_context, napi_value recv, napi_value func, size_t argc, const napi_value* argv, napi_value* result)](#napi_make_callback) | - | Allows an ArkTS function to be called in the asynchronous context. The capabilities related to 'async_hook' are not supported currently. |
-| [NAPI_EXTERN napi_status napi_create_buffer(napi_env env, size_t length, void** data, napi_value* result)](#napi_create_buffer) | - | Creates an ArkTS ArrayBuffer object of the specified size. |
-| [NAPI_EXTERN napi_status napi_create_promise(napi_env env, napi_deferred* deferred, napi_value* promise)](#napi_create_promise) | - | Creates a deferred object and an ArkTS promise. |
+| [NAPI_EXTERN napi_status napi_make_callback(napi_env env, napi_async_context async_context, napi_value recv, napi_value func, size_t argc, const napi_value\* argv, napi_value\* result)](#napi_make_callback) | - | Allows an ArkTS function to be called in the asynchronous context. The capabilities related to 'async_hook' are not supported currently. |
+| [NAPI_EXTERN napi_status napi_create_buffer(napi_env env, size_t length, void\*\* data, napi_value\* result)](#napi_create_buffer) | - | Creates an ArkTS ArrayBuffer object of the specified size. |
+| [NAPI_EXTERN napi_status napi_create_promise(napi_env env, napi_deferred\* deferred, napi_value\* promise)](#napi_create_promise) | - | Creates a deferred object and an ArkTS promise. |
 | [NAPI_EXTERN napi_status napi_resolve_deferred(napi_env env, napi_deferred deferred, napi_value resolution)](#napi_resolve_deferred) | - | Resolves a promise by way of the deferred object associated. |
 | [NAPI_EXTERN napi_status napi_reject_deferred(napi_env env, napi_deferred deferred, napi_value rejection)](#napi_reject_deferred) | - | Rejects a promise by way of the deferred object associated. |
-| [NAPI_EXTERN napi_status napi_is_promise(napi_env env, napi_value value, bool* is_promise)](#napi_is_promise) | - | Checks whether the given 'napi_value' is a promise object. |
-| [NAPI_EXTERN napi_status napi_get_uv_event_loop(napi_env env, struct uv_loop_s** loop)](#napi_get_uv_event_loop) | - | Obtains the current libuv loop instance. |
-| [NAPI_EXTERN napi_status napi_create_threadsafe_function(napi_env env, napi_value func, napi_value async_resource, napi_value async_resource_name, size_t max_queue_size, size_t initial_thread_count, void* thread_finalize_data, napi_finalize thread_finalize_cb, void* context, napi_threadsafe_function_call_js call_js_cb, napi_threadsafe_function* result)](#napi_create_threadsafe_function) | - | Creates a thread-safe function. |
-| [NAPI_EXTERN napi_status napi_get_threadsafe_function_context(napi_threadsafe_function func, void** result)](#napi_get_threadsafe_function_context) | - | Obtains the context of a thread-safe function. |
-| [NAPI_EXTERN napi_status napi_call_threadsafe_function(napi_threadsafe_function func, void* data, napi_threadsafe_function_call_mode is_blocking)](#napi_call_threadsafe_function) | - | Calls a thread-safe function. |
+| [NAPI_EXTERN napi_status napi_is_promise(napi_env env, napi_value value, bool\* is_promise)](#napi_is_promise) | - | Checks whether the given 'napi_value' is a promise object. |
+| [NAPI_EXTERN napi_status napi_get_uv_event_loop(napi_env env, struct uv_loop_s\*\* loop)](#napi_get_uv_event_loop) | - | Obtains the current libuv loop instance. |
+| [NAPI_EXTERN napi_status napi_create_threadsafe_function(napi_env env, napi_value func, napi_value async_resource, napi_value async_resource_name, size_t max_queue_size, size_t initial_thread_count, void\* thread_finalize_data, napi_finalize thread_finalize_cb, void\* context, napi_threadsafe_function_call_js call_js_cb, napi_threadsafe_function\* result)](#napi_create_threadsafe_function) | - | Creates a thread-safe function. |
+| [NAPI_EXTERN napi_status napi_get_threadsafe_function_context(napi_threadsafe_function func, void\*\* result)](#napi_get_threadsafe_function_context) | - | Obtains the context of a thread-safe function. |
+| [NAPI_EXTERN napi_status napi_call_threadsafe_function(napi_threadsafe_function func, void\* data, napi_threadsafe_function_call_mode is_blocking)](#napi_call_threadsafe_function) | - | Calls a thread-safe function. |
 | [NAPI_EXTERN napi_status napi_acquire_threadsafe_function(napi_threadsafe_function func)](#napi_acquire_threadsafe_function) | - | Acquires a thread-safe function. |
 | [NAPI_EXTERN napi_status napi_release_threadsafe_function(napi_threadsafe_function func, napi_threadsafe_function_release_mode mode)](#napi_release_threadsafe_function) | - | Releases a thread-safe function. |
 | [NAPI_EXTERN napi_status napi_unref_threadsafe_function(napi_env env, napi_threadsafe_function func)](#napi_unref_threadsafe_function) | - | Indicates that the event loop running on the main thread may exit before the thread-safe function is destroyed. |
 | [NAPI_EXTERN napi_status napi_ref_threadsafe_function(napi_env env, napi_threadsafe_function func)](#napi_ref_threadsafe_function) | - | Indicates that the event loop running on the main thread should not exit until the thread-safe function is destroyed. |
-| [NAPI_EXTERN napi_status napi_create_date(napi_env env, double time, napi_value* result)](#napi_create_date) | - | Creates an ArkTS 'Date' object from C double data |
-| [NAPI_EXTERN napi_status napi_is_date(napi_env env, napi_value value, bool* is_date)](#napi_is_date) | - | Checks whether the given ArkTS value is a 'Date' object. You can use this API to check the type of the parameter passed from ArkTS. |
-| [NAPI_EXTERN napi_status napi_get_date_value(napi_env env, napi_value value, double* result)](#napi_get_date_value) | - | Obtains the C equivalent of the given ArkTS 'Date' object. |
-| [NAPI_EXTERN napi_status napi_create_bigint_int64(napi_env env, int64_t value, napi_value* result)](#napi_create_bigint_int64) | - | Creates an ArkTS BigInt from C int64 data. |
-| [NAPI_EXTERN napi_status napi_create_bigint_uint64(napi_env env, uint64_t value, napi_value* result)](#napi_create_bigint_uint64) | - | Creates an ArkTS BigInt from C int64 data. |
-| [NAPI_EXTERN napi_status napi_create_bigint_words(napi_env env, int sign_bit, size_t word_count, const uint64_t* words, napi_value* result)](#napi_create_bigint_words) | - | Creates a single ArkTS BigInt from a C uint64 array. |
-| [NAPI_EXTERN napi_status napi_get_value_bigint_int64(napi_env env, napi_value value, int64_t* result, bool* lossless)](#napi_get_value_bigint_int64) | - | Obtains a signed 64-bit integer from an ArkTS BigInt object. |
-| [NAPI_EXTERN napi_status napi_get_value_bigint_uint64(napi_env env, napi_value value, uint64_t* result, bool* lossless)](#napi_get_value_bigint_uint64) | - | Obtains an unsigned 64-bit integer from an ArkTS BigInt object. |
-| [NAPI_EXTERN napi_status napi_get_value_bigint_words(napi_env env, napi_value value, int* sign_bit, size_t* word_count, uint64_t* words)](#napi_get_value_bigint_words) | - | Obtains the underlying 64-bit unsigned (uint64) byte data from an ArkTS BigInt object. |
-| [NAPI_EXTERN napi_status napi_create_external_buffer(napi_env env, size_t length, void* data, napi_finalize finalize_cb, void* finalize_hint, napi_value* result)](#napi_create_external_buffer) | - | Creates an ArkTS ArrayBuffer object of the specified size and initializes it with the given data. |
-| [NAPI_EXTERN napi_status napi_create_buffer_copy(napi_env env, size_t length, const void* data, void** result_data, napi_value* result)](#napi_create_buffer_copy) | - | Creates an ArkTS ArrayBuffer object of the specified size and initializes it with the given data. |
-| [NAPI_EXTERN napi_status napi_is_buffer(napi_env env, napi_value value, bool* result)](#napi_is_buffer) | - | Checks whether the given ArkTS value is a 'ArrayBuffer' object. |
-| [NAPI_EXTERN napi_status napi_get_buffer_info(napi_env env, napi_value value, void** data, size_t* length)](#napi_get_buffer_info) | - | Obtains the underlying data of 'ArrayBuffer' and its length. |
+| [NAPI_EXTERN napi_status napi_create_date(napi_env env, double time, napi_value\* result)](#napi_create_date) | - | Creates an ArkTS 'Date' object from C double data |
+| [NAPI_EXTERN napi_status napi_is_date(napi_env env, napi_value value, bool\* is_date)](#napi_is_date) | - | Checks whether the given ArkTS value is a 'Date' object. You can use this API to check the type of the parameter passed from ArkTS. |
+| [NAPI_EXTERN napi_status napi_get_date_value(napi_env env, napi_value value, double\* result)](#napi_get_date_value) | - | Obtains the C equivalent of the given ArkTS 'Date' object. |
+| [NAPI_EXTERN napi_status napi_create_bigint_int64(napi_env env, int64_t value, napi_value\* result)](#napi_create_bigint_int64) | - | Creates an ArkTS BigInt from C int64 data. |
+| [NAPI_EXTERN napi_status napi_create_bigint_uint64(napi_env env, uint64_t value, napi_value\* result)](#napi_create_bigint_uint64) | - | Creates an ArkTS BigInt from C int64 data. |
+| [NAPI_EXTERN napi_status napi_create_bigint_words(napi_env env, int sign_bit, size_t word_count, const uint64_t\* words, napi_value\* result)](#napi_create_bigint_words) | - | Creates a single ArkTS BigInt from a C uint64 array. |
+| [NAPI_EXTERN napi_status napi_get_value_bigint_int64(napi_env env, napi_value value, int64_t\* result, bool\* lossless)](#napi_get_value_bigint_int64) | - | Obtains a signed 64-bit integer from an ArkTS BigInt object. |
+| [NAPI_EXTERN napi_status napi_get_value_bigint_uint64(napi_env env, napi_value value, uint64_t\* result, bool\* lossless)](#napi_get_value_bigint_uint64) | - | Obtains an unsigned 64-bit integer from an ArkTS BigInt object. |
+| [NAPI_EXTERN napi_status napi_get_value_bigint_words(napi_env env, napi_value value, int\* sign_bit, size_t\* word_count, uint64_t\* words)](#napi_get_value_bigint_words) | - | Obtains the underlying 64-bit unsigned (uint64) byte data from an ArkTS BigInt object. |
+| [NAPI_EXTERN napi_status napi_create_external_buffer(napi_env env, size_t length, void\* data, napi_finalize finalize_cb, void\* finalize_hint, napi_value\* result)](#napi_create_external_buffer) | - | Creates an ArkTS ArrayBuffer object of the specified size and initializes it with the given data. |
+| [NAPI_EXTERN napi_status napi_create_buffer_copy(napi_env env, size_t length, const void\* data, void\*\* result_data, napi_value\* result)](#napi_create_buffer_copy) | - | Creates an ArkTS ArrayBuffer object of the specified size and initializes it with the given data. |
+| [NAPI_EXTERN napi_status napi_is_buffer(napi_env env, napi_value value, bool\* result)](#napi_is_buffer) | - | Checks whether the given ArkTS value is a 'ArrayBuffer' object. |
+| [NAPI_EXTERN napi_status napi_get_buffer_info(napi_env env, napi_value value, void\*\* data, size_t\* length)](#napi_get_buffer_info) | - | Obtains the underlying data of 'ArrayBuffer' and its length. |
 | [NAPI_EXTERN napi_status napi_object_freeze(napi_env env, napi_value object)](#napi_object_freeze) | - | Freezes an ArkTS object. Once an object is frozen, its properties are immutable. |
 | [NAPI_EXTERN napi_status napi_object_seal(napi_env env, napi_value object)](#napi_object_seal) | - | Seals an ArkTS object. Once an object is sealed, its properties cannot be added or deleted, but property values can be modified. |
 | [NAPI_EXTERN napi_status napi_detach_arraybuffer(napi_env env, napi_value arraybuffer)](#napi_detach_arraybuffer) | - | Detaches the underlying data from an 'ArrayBuffer' object. After the data is detached, you can operate the data in C/C++. |
-| [NAPI_EXTERN napi_status napi_is_detached_arraybuffer(napi_env env, napi_value value, bool* result)](#napi_is_detached_arraybuffer) | - | Checks whether the given 'ArrayBuffer' has been detached. |
-| [NAPI_EXTERN napi_status napi_get_all_property_names(napi_env env, napi_value object, napi_key_collection_mode key_mode, napi_key_filter key_filter, napi_key_conversion key_conversion, napi_value* result)](#napi_get_all_property_names) | - | Obtains the names of all properties of an ArkTS object. |
-| [NAPI_EXTERN void napi_module_register(napi_module* mod)](#napi_module_register) | - | Registers a native module. |
-| [NAPI_EXTERN napi_status napi_get_last_error_info(napi_env env, const napi_extended_error_info** result)](#napi_get_last_error_info) | - | Obtains the napi_extended_error_info struct, which contains the latest error information. |
+| [NAPI_EXTERN napi_status napi_is_detached_arraybuffer(napi_env env, napi_value value, bool\* result)](#napi_is_detached_arraybuffer) | - | Checks whether the given 'ArrayBuffer' has been detached. |
+| [NAPI_EXTERN napi_status napi_get_all_property_names(napi_env env, napi_value object, napi_key_collection_mode key_mode, napi_key_filter key_filter, napi_key_conversion key_conversion, napi_value\* result)](#napi_get_all_property_names) | - | Obtains the names of all properties of an ArkTS object. |
+| [NAPI_EXTERN void napi_module_register(napi_module\* mod)](#napi_module_register) | - | Registers a native module. |
+| [NAPI_EXTERN napi_status napi_get_last_error_info(napi_env env, const napi_extended_error_info\*\* result)](#napi_get_last_error_info) | - | Obtains the napi_extended_error_info struct, which contains the latest error information. |
 | [NAPI_EXTERN napi_status napi_throw(napi_env env, napi_value error)](#napi_throw) | - | Throws an ArkTS error. |
-| [NAPI_EXTERN napi_status napi_throw_error(napi_env env, const char* code, const char* msg)](#napi_throw_error) | - | Throws an ArkTS Error with text information. |
-| [NAPI_EXTERN napi_status napi_throw_type_error(napi_env env, const char* code, const char* msg)](#napi_throw_type_error) | - | Throws an ArkTS TypeError with text information. |
-| [NAPI_EXTERN napi_status napi_throw_range_error(napi_env env, const char* code, const char* msg)](#napi_throw_range_error) | - | Throws an ArkTS RangeError with text information. |
-| [NAPI_EXTERN napi_status napi_is_error(napi_env env, napi_value value, bool* result)](#napi_is_error) | - | Checks whether a 'napi_value' is an error object. |
-| [NAPI_EXTERN napi_status napi_create_error(napi_env env, napi_value code, napi_value msg, napi_value* result)](#napi_create_error) | - | Creates an ArkTS Error with text information. |
-| [NAPI_EXTERN napi_status napi_create_type_error(napi_env env, napi_value code, napi_value msg, napi_value* result)](#napi_create_type_error) | - | Creates an ArkTS TypeError with text information. |
-| [NAPI_EXTERN napi_status napi_create_range_error(napi_env env, napi_value code, napi_value msg, napi_value* result)](#napi_create_range_error) | - | Creates an ArkTS RangeError with text information. |
-| [NAPI_EXTERN napi_status napi_is_exception_pending(napi_env env, bool* result)](#napi_is_exception_pending) | - | Checks whether an exception occurs. |
-| [NAPI_EXTERN napi_status napi_get_and_clear_last_exception(napi_env env, napi_value* result)](#napi_get_and_clear_last_exception) | - | Obtains and clears the latest exception. |
-| [NAPI_EXTERN NAPI_NO_RETURN void napi_fatal_error(const char* location, size_t location_len, const char* message, size_t message_len)](#napi_fatal_error) | - | Raises a fatal error to terminate the process immediately. |
-| [NAPI_EXTERN napi_status napi_open_handle_scope(napi_env env, napi_handle_scope* result)](#napi_open_handle_scope) | - | Opens a scope. |
+| [NAPI_EXTERN napi_status napi_throw_error(napi_env env, const char\* code, const char\* msg)](#napi_throw_error) | - | Throws an ArkTS Error with text information. |
+| [NAPI_EXTERN napi_status napi_throw_type_error(napi_env env, const char\* code, const char\* msg)](#napi_throw_type_error) | - | Throws an ArkTS TypeError with text information. |
+| [NAPI_EXTERN napi_status napi_throw_range_error(napi_env env, const char\* code, const char\* msg)](#napi_throw_range_error) | - | Throws an ArkTS RangeError with text information. |
+| [NAPI_EXTERN napi_status napi_is_error(napi_env env, napi_value value, bool\* result)](#napi_is_error) | - | Checks whether a 'napi_value' is an error object. |
+| [NAPI_EXTERN napi_status napi_create_error(napi_env env, napi_value code, napi_value msg, napi_value\* result)](#napi_create_error) | - | Creates an ArkTS Error with text information. |
+| [NAPI_EXTERN napi_status napi_create_type_error(napi_env env, napi_value code, napi_value msg, napi_value\* result)](#napi_create_type_error) | - | Creates an ArkTS TypeError with text information. |
+| [NAPI_EXTERN napi_status napi_create_range_error(napi_env env, napi_value code, napi_value msg, napi_value\* result)](#napi_create_range_error) | - | Creates an ArkTS RangeError with text information. |
+| [NAPI_EXTERN napi_status napi_is_exception_pending(napi_env env, bool\* result)](#napi_is_exception_pending) | - | Checks whether an exception occurs. |
+| [NAPI_EXTERN napi_status napi_get_and_clear_last_exception(napi_env env, napi_value\* result)](#napi_get_and_clear_last_exception) | - | Obtains and clears the latest exception. |
+| [NAPI_EXTERN NAPI_NO_RETURN void napi_fatal_error(const char\* location, size_t location_len, const char\* message, size_t message_len)](#napi_fatal_error) | - | Raises a fatal error to terminate the process immediately. |
+| [NAPI_EXTERN napi_status napi_open_handle_scope(napi_env env, napi_handle_scope\* result)](#napi_open_handle_scope) | - | Opens a scope. |
 | [NAPI_EXTERN napi_status napi_close_handle_scope(napi_env env, napi_handle_scope scope)](#napi_close_handle_scope) | - | Closes the scope passed in. After the scope is closed, all references declared in it are closed. |
-| [NAPI_EXTERN napi_status napi_open_escapable_handle_scope(napi_env env, napi_escapable_handle_scope* result)](#napi_open_escapable_handle_scope) | - | Opens an escapable handle scope from which the declared values can be returned to the outer scope. |
+| [NAPI_EXTERN napi_status napi_open_escapable_handle_scope(napi_env env, napi_escapable_handle_scope\* result)](#napi_open_escapable_handle_scope) | - | Opens an escapable handle scope from which the declared values can be returned to the outer scope. |
 | [NAPI_EXTERN napi_status napi_close_escapable_handle_scope(napi_env env, napi_escapable_handle_scope scope)](#napi_close_escapable_handle_scope) | - | Closes the escapable handle scope passed in. |
-| [NAPI_EXTERN napi_status napi_escape_handle(napi_env env, napi_escapable_handle_scope scope, napi_value escapee, napi_value* result)](#napi_escape_handle) | - | Promotes the handle to the input ArkTS object so that it is valid for the lifespan of its outer scope. |
-| [NAPI_EXTERN napi_status napi_create_reference(napi_env env, napi_value value, uint32_t initial_refcount, napi_ref* result)](#napi_create_reference) | - | Creates a reference for an object to extend its lifespan. The caller needs to manage the reference lifespan. |
+| [NAPI_EXTERN napi_status napi_escape_handle(napi_env env, napi_escapable_handle_scope scope, napi_value escapee, napi_value\* result)](#napi_escape_handle) | - | Promotes the handle to the input ArkTS object so that it is valid for the lifespan of its outer scope. |
+| [NAPI_EXTERN napi_status napi_create_reference(napi_env env, napi_value value, uint32_t initial_refcount, napi_ref\* result)](#napi_create_reference) | - | Creates a reference for an object to extend its lifespan. The caller needs to manage the reference lifespan. |
 | [NAPI_EXTERN napi_status napi_delete_reference(napi_env env, napi_ref ref)](#napi_delete_reference) | - | Deletes the reference passed in. |
-| [NAPI_EXTERN napi_status napi_reference_ref(napi_env env, napi_ref ref, uint32_t* result)](#napi_reference_ref) | - | Increments the reference count for the reference passed in and returns the count. |
-| [NAPI_EXTERN napi_status napi_reference_unref(napi_env env, napi_ref ref, uint32_t* result)](#napi_reference_unref) | - | Decrements the reference count for the reference passed in and returns the count. |
-| [NAPI_EXTERN napi_status napi_get_reference_value(napi_env env, napi_ref ref, napi_value* result)](#napi_get_reference_value) | - | Obtains the ArkTS Object associated with the reference. |
-| [NAPI_EXTERN napi_status napi_has_own_property(napi_env env, napi_value object, napi_value key, bool* result)](#napi_has_own_property) | - | Check if the given ArkTS Object has the named own property or not. |
-| [NAPI_EXTERN napi_status napi_define_class(napi_env env, const char* utf8name, size_t length, napi_callback constructor, void* data, size_t property_count, const napi_property_descriptor* properties, napi_value* result)](#napi_define_class) | - | Defines an ArkTS class, including constructor function and properties. |
-| [NAPI_EXTERN napi_status napi_create_symbol(napi_env env, napi_value description, napi_value* result)](#napi_create_symbol) | - | Creates an ArkTS symbol. |
-| [NAPI_EXTERN napi_status napi_create_function(napi_env env, const char* utf8name, size_t length, napi_callback cb, void* data, napi_value* result)](#napi_create_function) | - | Create an ArkTS function. This is the primary mechanism to call back into native code from ArkTS. |
-| [NAPI_EXTERN napi_status napi_typeof(napi_env env, napi_value value, napi_valuetype* result)](#napi_typeof) | - | Similar to typeof operation, support external value, detects null as a separate type. |
-| [NAPI_EXTERN napi_status napi_get_value_double(napi_env env, napi_value value, double* result)](#napi_get_value_double) | - | Obtains the double value corresponding to the given ArkTS value. |
-| [NAPI_EXTERN napi_status napi_get_value_int32(napi_env env, napi_value value, int32_t* result)](#napi_get_value_int32) | - | Obtains the int32_t value corresponding to the given ArkTS value. |
-| [NAPI_EXTERN napi_status napi_get_value_uint32(napi_env env, napi_value value, uint32_t* result)](#napi_get_value_uint32) | - | Obtains the uint32_t value corresponding to the given ArkTS value. |
-| [NAPI_EXTERN napi_status napi_get_value_int64(napi_env env, napi_value value, int64_t* result)](#napi_get_value_int64) | - | Obtains the int64_t value corresponding to the given ArkTS value. |
-| [NAPI_EXTERN napi_status napi_get_value_bool(napi_env env, napi_value value, bool* result)](#napi_get_value_bool) | - | Obtains the C Boolean equivalent of an ArkTS Boolean value. |
-| [NAPI_EXTERN napi_status napi_get_value_string_latin1(napi_env env, napi_value value, char* buf, size_t bufsize, size_t* result)](#napi_get_value_string_latin1) | - | Obtains the ISO-8859-1-encoded string corresponding to the given ArkTS value. |
-| [NAPI_EXTERN napi_status napi_get_value_string_utf8(napi_env env, napi_value value, char* buf, size_t bufsize, size_t* result)](#napi_get_value_string_utf8) | - | Obtains the UTF8-encoded string corresponding to the given ArkTS value. |
-| [NAPI_EXTERN napi_status napi_get_undefined(napi_env env, napi_value* result)](#napi_get_undefined) | - | Obtains the ArkTS undefined value. |
-| [NAPI_EXTERN napi_status napi_get_null(napi_env env, napi_value* result)](#napi_get_null) | - | Obtains the ArkTS null value. |
-| [NAPI_EXTERN napi_status napi_get_global(napi_env env, napi_value* result)](#napi_get_global) | - | Obtains the ArkTS global object. |
-| [NAPI_EXTERN napi_status napi_get_boolean(napi_env env, bool value, napi_value* result)
-
-// Methods to create Primitive types/Objects](#napi_get_boolean) | - | Obtains the ArkTS singleton value corresponding to given C primitive boolean value. |
-| [NAPI_EXTERN napi_status napi_create_object(napi_env env, napi_value* result)](#napi_create_object) | - | Creates a default ArkTS object. |
-| [NAPI_EXTERN napi_status napi_create_array(napi_env env, napi_value* result)](#napi_create_array) | - | Creates an ArkTS array. |
-| [NAPI_EXTERN napi_status napi_create_array_with_length(napi_env env, size_t length, napi_value* result)](#napi_create_array_with_length) | - | Creates an ArkTS array of the specified length. |
-| [NAPI_EXTERN napi_status napi_create_double(napi_env env, double value, napi_value* result)](#napi_create_double) | - | Creates an ArkTS number from C double data. |
-| [NAPI_EXTERN napi_status napi_create_int32(napi_env env, int32_t value, napi_value* result)](#napi_create_int32) | - | Creates an ArkTS number from C int32_t data. |
-| [NAPI_EXTERN napi_status napi_create_uint32(napi_env env, uint32_t value, napi_value* result)](#napi_create_uint32) | - | Creates an ArkTS number from C uint32_t data. |
-| [NAPI_EXTERN napi_status napi_create_int64(napi_env env, int64_t value, napi_value* result)](#napi_create_int64) | - | Creates an ArkTS number from C int64_t data. |
-| [NAPI_EXTERN napi_status napi_create_string_latin1(napi_env env, const char* str, size_t length, napi_value* result)](#napi_create_string_latin1) | - | Creates an ArkTS string from an ISO-8859-1-encoded C string. |
-| [NAPI_EXTERN napi_status napi_create_string_utf8(napi_env env, const char* str, size_t length, napi_value* result)](#napi_create_string_utf8) | - | Creates an ArkTS string from a UTF8-encoded C string. |
-| [NAPI_EXTERN napi_status napi_is_arraybuffer(napi_env env, napi_value value, bool* result)](#napi_is_arraybuffer) | - | Checks if the ArkTS value is an ArkTS ArrayBuffer. |
-| [NAPI_EXTERN napi_status napi_create_arraybuffer(napi_env env, size_t byte_length, void** data, napi_value* result)](#napi_create_arraybuffer) | - | Creates an ArkTS ArrayBuffer of the specified size. |
-| [NAPI_EXTERN napi_status napi_create_external(napi_env env, void* data, napi_finalize finalize_cb, void* finalize_hint, napi_value* result)](#napi_create_external) | - | Allocates a JS value with external data. |
-| [NAPI_EXTERN napi_status napi_create_external_arraybuffer(napi_env env, void* external_data, size_t byte_length, napi_finalize finalize_cb, void* finalize_hint, napi_value* result)](#napi_create_external_arraybuffer) | - | The underlying data that ArrayBuffer point to. |
-| [NAPI_EXTERN napi_status napi_get_arraybuffer_info(napi_env env, napi_value arraybuffer, void** data, size_t* byte_length)](#napi_get_arraybuffer_info) | - | Obtains the underlying data buffer of ArrayBuffer and its length. |
-| [NAPI_EXTERN napi_status napi_is_typedarray(napi_env env, napi_value value, bool* result)](#napi_is_typedarray) | - | Checks if the ArkTS value is an ArkTS TypedArray. |
-| [NAPI_EXTERN napi_status napi_create_typedarray(napi_env env, napi_typedarray_type type, size_t length, napi_value arraybuffer, size_t byte_offset, napi_value* result)](#napi_create_typedarray) | - | Creates an ArkTS TypeArray from an existing ArrayBuffer. |
-| [NAPI_EXTERN napi_status napi_get_typedarray_info(napi_env env, napi_value typedarray, napi_typedarray_type* type, size_t* length, void** data, napi_value* arraybuffer, size_t* byte_offset)](#napi_get_typedarray_info) | - | Obtains properties of a TypedArray. |
-| [NAPI_EXTERN napi_status napi_create_dataview(napi_env env, size_t length, napi_value arraybuffer, size_t byte_offset, napi_value* result)](#napi_create_dataview) | - | Creates an ArkTS DataView from an existing ArrayBuffer. |
-| [NAPI_EXTERN napi_status napi_is_dataview(napi_env env, napi_value value, bool* result)](#napi_is_dataview) | - | Checks if the ArkTS value is an ArkTS DataView. |
-| [NAPI_EXTERN napi_status napi_get_dataview_info(napi_env env, napi_value dataview, size_t* bytelength, void** data, napi_value* arraybuffer, size_t* byte_offset)](#napi_get_dataview_info) | - | Obtains properties of a DataView. |
-| [NAPI_EXTERN napi_status napi_get_array_length(napi_env env, napi_value value, uint32_t* result)](#napi_get_array_length) | - | Obtains the array length. |
-| [NAPI_EXTERN napi_status napi_get_prototype(napi_env env, napi_value object, napi_value* result)](#napi_get_prototype) | - | Obtains the prototype of an ArkTS object. |
-| [NAPI_EXTERN napi_status napi_get_value_external(napi_env env, napi_value value, void** result)](#napi_get_value_external) | - | Obtains the external data pointer previously passed through napi_create_external(). |
-| [NAPI_EXTERN napi_status napi_coerce_to_bool(napi_env env, napi_value value, napi_value* result)](#napi_coerce_to_bool) | - | Coerce the given ArkTS value to an ArkTS boolean value. |
-| [NAPI_EXTERN napi_status napi_coerce_to_number(napi_env env, napi_value value, napi_value* result)](#napi_coerce_to_number) | - | Coerce the given ArkTS value to an ArkTS number value. |
-| [NAPI_EXTERN napi_status napi_coerce_to_object(napi_env env, napi_value value, napi_value* result)](#napi_coerce_to_object) | - | Coerce the given ArkTS value to an ArkTS object value. |
-| [NAPI_EXTERN napi_status napi_coerce_to_string(napi_env env, napi_value value, napi_value* result)](#napi_coerce_to_string) | - | Coerce the given ArkTS value to an ArkTS string value. |
-| [NAPI_EXTERN napi_status napi_instanceof(napi_env env, napi_value object, napi_value constructor, bool* result)](#napi_instanceof) | - | Invoke instanceof operation on the object. |
-| [NAPI_EXTERN napi_status napi_is_array(napi_env env, napi_value value, bool* result)](#napi_is_array) | - | Checks if the ArkTS value is an ArkTS Array. |
-| [NAPI_EXTERN napi_status napi_strict_equals(napi_env env, napi_value lhs, napi_value rhs, bool* result)](#napi_strict_equals) | - | Checks if the two ArkTS values are equal. |
-| [NAPI_EXTERN napi_status napi_get_property_names(napi_env env, napi_value object, napi_value* result)](#napi_get_property_names) | - | Obtains the names of the enumerable properties of object as an Array of Strings. The keys that are symbols will not be included. |
+| [NAPI_EXTERN napi_status napi_reference_ref(napi_env env, napi_ref ref, uint32_t\* result)](#napi_reference_ref) | - | Increments the reference count for the reference passed in and returns the count. |
+| [NAPI_EXTERN napi_status napi_reference_unref(napi_env env, napi_ref ref, uint32_t\* result)](#napi_reference_unref) | - | Decrements the reference count for the reference passed in and returns the count. |
+| [NAPI_EXTERN napi_status napi_get_reference_value(napi_env env, napi_ref ref, napi_value\* result)](#napi_get_reference_value) | - | Obtains the ArkTS Object associated with the reference. |
+| [NAPI_EXTERN napi_status napi_has_own_property(napi_env env, napi_value object, napi_value key, bool\* result)](#napi_has_own_property) | - | Check if the given ArkTS Object has the named own property or not. |
+| [NAPI_EXTERN napi_status napi_define_class(napi_env env, const char\* utf8name, size_t length, napi_callback constructor, void\* data, size_t property_count, const napi_property_descriptor\* properties, napi_value\* result)](#napi_define_class) | - | Defines an ArkTS class, including constructor function and properties. |
+| [NAPI_EXTERN napi_status napi_create_symbol(napi_env env, napi_value description, napi_value\* result)](#napi_create_symbol) | - | Creates an ArkTS symbol. |
+| [NAPI_EXTERN napi_status napi_create_function(napi_env env, const char\* utf8name, size_t length, napi_callback cb, void\* data, napi_value\* result)](#napi_create_function) | - | Create an ArkTS function. This is the primary mechanism to call back into native code from ArkTS. |
+| [NAPI_EXTERN napi_status napi_typeof(napi_env env, napi_value value, napi_valuetype\* result)](#napi_typeof) | - | Similar to typeof operation, support external value, detects null as a separate type. |
+| [NAPI_EXTERN napi_status napi_get_value_double(napi_env env, napi_value value, double\* result)](#napi_get_value_double) | - | Obtains the double value corresponding to the given ArkTS value. |
+| [NAPI_EXTERN napi_status napi_get_value_int32(napi_env env, napi_value value, int32_t\* result)](#napi_get_value_int32) | - | Obtains the int32_t value corresponding to the given ArkTS value. |
+| [NAPI_EXTERN napi_status napi_get_value_uint32(napi_env env, napi_value value, uint32_t\* result)](#napi_get_value_uint32) | - | Obtains the uint32_t value corresponding to the given ArkTS value. |
+| [NAPI_EXTERN napi_status napi_get_value_int64(napi_env env, napi_value value, int64_t\* result)](#napi_get_value_int64) | - | Obtains the int64_t value corresponding to the given ArkTS value. |
+| [NAPI_EXTERN napi_status napi_get_value_bool(napi_env env, napi_value value, bool\* result)](#napi_get_value_bool) | - | Obtains the C Boolean equivalent of an ArkTS Boolean value. |
+| [NAPI_EXTERN napi_status napi_get_value_string_latin1(napi_env env, napi_value value, char\* buf, size_t bufsize, size_t\* result)](#napi_get_value_string_latin1) | - | Obtains the ISO-8859-1-encoded string corresponding to the given ArkTS value. |
+| [NAPI_EXTERN napi_status napi_get_value_string_utf8(napi_env env, napi_value value, char\* buf, size_t bufsize, size_t\* result)](#napi_get_value_string_utf8) | - | Obtains the UTF8-encoded string corresponding to the given ArkTS value. |
+| [NAPI_EXTERN napi_status napi_get_undefined(napi_env env, napi_value\* result)](#napi_get_undefined) | - | Obtains the ArkTS undefined value. |
+| [NAPI_EXTERN napi_status napi_get_null(napi_env env, napi_value\* result)](#napi_get_null) | - | Obtains the ArkTS null value. |
+| [NAPI_EXTERN napi_status napi_get_global(napi_env env, napi_value\* result)](#napi_get_global) | - | Obtains the ArkTS global object. |
+| [NAPI_EXTERN napi_status napi_get_boolean(napi_env env, bool value, napi_value\* result) // Methods to create Primitive types/Objects](#napi_get_boolean) | - | Obtains the ArkTS singleton value corresponding to given C primitive boolean value. |
+| [NAPI_EXTERN napi_status napi_create_object(napi_env env, napi_value\* result)](#napi_create_object) | - | Creates a default ArkTS object. |
+| [NAPI_EXTERN napi_status napi_create_array(napi_env env, napi_value\* result)](#napi_create_array) | - | Creates an ArkTS array. |
+| [NAPI_EXTERN napi_status napi_create_array_with_length(napi_env env, size_t length, napi_value\* result)](#napi_create_array_with_length) | - | Creates an ArkTS array of the specified length. |
+| [NAPI_EXTERN napi_status napi_create_double(napi_env env, double value, napi_value\* result)](#napi_create_double) | - | Creates an ArkTS number from C double data. |
+| [NAPI_EXTERN napi_status napi_create_int32(napi_env env, int32_t value, napi_value\* result)](#napi_create_int32) | - | Creates an ArkTS number from C int32_t data. |
+| [NAPI_EXTERN napi_status napi_create_uint32(napi_env env, uint32_t value, napi_value\* result)](#napi_create_uint32) | - | Creates an ArkTS number from C uint32_t data. |
+| [NAPI_EXTERN napi_status napi_create_int64(napi_env env, int64_t value, napi_value\* result)](#napi_create_int64) | - | Creates an ArkTS number from C int64_t data. |
+| [NAPI_EXTERN napi_status napi_create_string_latin1(napi_env env, const char\* str, size_t length, napi_value\* result)](#napi_create_string_latin1) | - | Creates an ArkTS string from an ISO-8859-1-encoded C string. |
+| [NAPI_EXTERN napi_status napi_create_string_utf8(napi_env env, const char\* str, size_t length, napi_value\* result)](#napi_create_string_utf8) | - | Creates an ArkTS string from a UTF8-encoded C string. |
+| [NAPI_EXTERN napi_status napi_is_arraybuffer(napi_env env, napi_value value, bool\* result)](#napi_is_arraybuffer) | - | Checks if the ArkTS value is an ArkTS ArrayBuffer. |
+| [NAPI_EXTERN napi_status napi_create_arraybuffer(napi_env env, size_t byte_length, void\*\* data, napi_value\* result)](#napi_create_arraybuffer) | - | Creates an ArkTS ArrayBuffer of the specified size. |
+| [NAPI_EXTERN napi_status napi_create_external(napi_env env, void\* data, napi_finalize finalize_cb, void\* finalize_hint, napi_value\* result)](#napi_create_external) | - | Allocates a JS value with external data. |
+| [NAPI_EXTERN napi_status napi_create_external_arraybuffer(napi_env env, void\* external_data, size_t byte_length, napi_finalize finalize_cb, void\* finalize_hint, napi_value\* result)](#napi_create_external_arraybuffer) | - | The underlying data that ArrayBuffer point to. |
+| [NAPI_EXTERN napi_status napi_get_arraybuffer_info(napi_env env, napi_value arraybuffer, void\*\* data, size_t\* byte_length)](#napi_get_arraybuffer_info) | - | Obtains the underlying data buffer of ArrayBuffer and its length. |
+| [NAPI_EXTERN napi_status napi_is_typedarray(napi_env env, napi_value value, bool\* result)](#napi_is_typedarray) | - | Checks if the ArkTS value is an ArkTS TypedArray. |
+| [NAPI_EXTERN napi_status napi_create_typedarray(napi_env env, napi_typedarray_type type, size_t length, napi_value arraybuffer, size_t byte_offset, napi_value\* result)](#napi_create_typedarray) | - | Creates an ArkTS TypeArray from an existing ArrayBuffer. |
+| [NAPI_EXTERN napi_status napi_get_typedarray_info(napi_env env, napi_value typedarray, napi_typedarray_type\* type, size_t\* length, void\*\* data, napi_value\* arraybuffer, size_t\* byte_offset)](#napi_get_typedarray_info) | - | Obtains properties of a TypedArray. |
+| [NAPI_EXTERN napi_status napi_create_dataview(napi_env env, size_t length, napi_value arraybuffer, size_t byte_offset, napi_value\* result)](#napi_create_dataview) | - | Creates an ArkTS DataView from an existing ArrayBuffer. |
+| [NAPI_EXTERN napi_status napi_is_dataview(napi_env env, napi_value value, bool\* result)](#napi_is_dataview) | - | Checks if the ArkTS value is an ArkTS DataView. |
+| [NAPI_EXTERN napi_status napi_get_dataview_info(napi_env env, napi_value dataview, size_t\* bytelength, void\*\* data, napi_value\* arraybuffer, size_t\* byte_offset)](#napi_get_dataview_info) | - | Obtains properties of a DataView. |
+| [NAPI_EXTERN napi_status napi_get_array_length(napi_env env, napi_value value, uint32_t\* result)](#napi_get_array_length) | - | Obtains the array length. |
+| [NAPI_EXTERN napi_status napi_get_prototype(napi_env env, napi_value object, napi_value\* result)](#napi_get_prototype) | - | Obtains the prototype of an ArkTS object. |
+| [NAPI_EXTERN napi_status napi_get_value_external(napi_env env, napi_value value, void\*\* result)](#napi_get_value_external) | - | Obtains the external data pointer previously passed through napi_create_external(). |
+| [NAPI_EXTERN napi_status napi_coerce_to_bool(napi_env env, napi_value value, napi_value\* result)](#napi_coerce_to_bool) | - | Coerce the given ArkTS value to an ArkTS boolean value. |
+| [NAPI_EXTERN napi_status napi_coerce_to_number(napi_env env, napi_value value, napi_value\* result)](#napi_coerce_to_number) | - | Coerce the given ArkTS value to an ArkTS number value. |
+| [NAPI_EXTERN napi_status napi_coerce_to_object(napi_env env, napi_value value, napi_value\* result)](#napi_coerce_to_object) | - | Coerce the given ArkTS value to an ArkTS object value. |
+| [NAPI_EXTERN napi_status napi_coerce_to_string(napi_env env, napi_value value, napi_value\* result)](#napi_coerce_to_string) | - | Coerce the given ArkTS value to an ArkTS string value. |
+| [NAPI_EXTERN napi_status napi_instanceof(napi_env env, napi_value object, napi_value constructor, bool\* result)](#napi_instanceof) | - | Invoke instanceof operation on the object. |
+| [NAPI_EXTERN napi_status napi_is_array(napi_env env, napi_value value, bool\* result)](#napi_is_array) | - | Checks if the ArkTS value is an ArkTS Array. |
+| [NAPI_EXTERN napi_status napi_strict_equals(napi_env env, napi_value lhs, napi_value rhs, bool\* result)](#napi_strict_equals) | - | Checks if the two ArkTS values are equal. |
+| [NAPI_EXTERN napi_status napi_get_property_names(napi_env env, napi_value object, napi_value\* result)](#napi_get_property_names) | - | Obtains the names of the enumerable properties of object as an Array of Strings. The keys that are symbols will not be included. |
 | [NAPI_EXTERN napi_status napi_set_property(napi_env env, napi_value object, napi_value key, napi_value value)](#napi_set_property) | - | Set a property on the given ArkTS Object. |
-| [NAPI_EXTERN napi_status napi_get_property(napi_env env, napi_value object, napi_value key, napi_value* result)](#napi_get_property) | - | Get the requests property of the given ArkTS Object. |
-| [NAPI_EXTERN napi_status napi_has_property(napi_env env, napi_value object, napi_value key, bool* result)](#napi_has_property) | - | Check if the given ArkTS Object has the named property or not. |
-| [NAPI_EXTERN napi_status napi_delete_property(napi_env env, napi_value object, napi_value key, bool* result)](#napi_delete_property) | - | Delete the named property of the given ArkTS Object. |
-| [NAPI_EXTERN napi_status napi_set_named_property(napi_env env, napi_value object, const char* utf8name, napi_value value)](#napi_set_named_property) | - | Set a property on the given ArkTS Object. |
-| [NAPI_EXTERN napi_status napi_get_named_property(napi_env env, napi_value object, const char* utf8name, napi_value* result)](#napi_get_named_property) | - | Get the requests property of the given ArkTS Object. |
-| [NAPI_EXTERN napi_status napi_has_named_property(napi_env env, napi_value object, const char* utf8name, bool* result)](#napi_has_named_property) | - | Check if the given ArkTS Object has the named property or not. |
+| [NAPI_EXTERN napi_status napi_get_property(napi_env env, napi_value object, napi_value key, napi_value\* result)](#napi_get_property) | - | Get the requests property of the given ArkTS Object. |
+| [NAPI_EXTERN napi_status napi_has_property(napi_env env, napi_value object, napi_value key, bool\* result)](#napi_has_property) | - | Check if the given ArkTS Object has the named property or not. |
+| [NAPI_EXTERN napi_status napi_delete_property(napi_env env, napi_value object, napi_value key, bool\* result)](#napi_delete_property) | - | Delete the named property of the given ArkTS Object. |
+| [NAPI_EXTERN napi_status napi_set_named_property(napi_env env, napi_value object, const char\* utf8name, napi_value value)](#napi_set_named_property) | - | Set a property on the given ArkTS Object. |
+| [NAPI_EXTERN napi_status napi_get_named_property(napi_env env, napi_value object, const char\* utf8name, napi_value\* result)](#napi_get_named_property) | - | Get the requests property of the given ArkTS Object. |
+| [NAPI_EXTERN napi_status napi_has_named_property(napi_env env, napi_value object, const char\* utf8name, bool\* result)](#napi_has_named_property) | - | Check if the given ArkTS Object has the named property or not. |
 | [NAPI_EXTERN napi_status napi_set_element(napi_env env, napi_value object, uint32_t index, napi_value value)](#napi_set_element) | - | Set a element on the given ArkTS Array. |
-| [NAPI_EXTERN napi_status napi_get_element(napi_env env, napi_value object, uint32_t index, napi_value* result)](#napi_get_element) | - | Get the requests element of the given ArkTS Array. |
-| [NAPI_EXTERN napi_status napi_has_element(napi_env env, napi_value object, uint32_t index, bool* result)](#napi_has_element) | - | Check if the given ArkTS Array has an element at the requested index. |
-| [NAPI_EXTERN napi_status napi_delete_element(napi_env env, napi_value object, uint32_t index, bool* result)](#napi_delete_element) | - | Delete the special index from the given ArkTS Array. |
-| [NAPI_EXTERN napi_status napi_define_properties(napi_env env, napi_value object, size_t property_count, const napi_property_descriptor* properties)](#napi_define_properties) | - | Efficient define multiple properties on the given ArkTS Object by napi_property_descriptor. |
-| [NAPI_EXTERN napi_status napi_call_function(napi_env env, napi_value recv, napi_value func, size_t argc, const napi_value* argv, napi_value* result)](#napi_call_function) | - | Invoke an ArkTS function. This is the primary mechanism to call back into JavaScript. |
-| [NAPI_EXTERN napi_status napi_get_cb_info(napi_env env, napi_callback_info cbinfo, size_t* argc, napi_value* argv, napi_value* this_arg, void** data)](#napi_get_cb_info) | - | Obtains callback details about the call like arguments, this from given callback info. |
-| [NAPI_EXTERN napi_status napi_get_new_target(napi_env env, napi_callback_info cbinfo, napi_value* result)](#napi_get_new_target) | - | Obtains callback details about the call like arguments, this from given callback info. |
-| [NAPI_EXTERN napi_status napi_new_instance(napi_env env, napi_value constructor, size_t argc, const napi_value* argv, napi_value* result)](#napi_new_instance) | - | Instantiate a new ArkTS value using a given napi_value that represents the constructor for the object. |
-| [NAPI_EXTERN napi_status napi_wrap(napi_env env, napi_value js_object, void* native_object, napi_finalize finalize_cb, void* finalize_hint, napi_ref* result)](#napi_wrap) | - | Wraps a native instance in a ArkTS object. The native instance can be retrieved later using napi_unwrap. |
-| [NAPI_EXTERN napi_status napi_unwrap(napi_env env, napi_value js_object, void** result)](#napi_unwrap) | - | Retrieves a native instance that was previously wrapped in an ArkTS object using napi_wrap. |
-| [NAPI_EXTERN napi_status napi_remove_wrap(napi_env env, napi_value js_object, void** result)](#napi_remove_wrap) | - | Retrieves a native instance that was previously wrapped in the ArkTS object js_object using napi_wrap and removes the wrapping. |
-| [NAPI_EXTERN napi_status napi_create_async_work(napi_env env, napi_value async_resource, napi_value async_resource_name, napi_async_execute_callback execute, napi_async_complete_callback complete, void* data, napi_async_work* result)](#napi_create_async_work) | - | Allocate a work object that is used to execute logic asynchronously. |
+| [NAPI_EXTERN napi_status napi_get_element(napi_env env, napi_value object, uint32_t index, napi_value\* result)](#napi_get_element) | - | Get the requests element of the given ArkTS Array. |
+| [NAPI_EXTERN napi_status napi_has_element(napi_env env, napi_value object, uint32_t index, bool\* result)](#napi_has_element) | - | Check if the given ArkTS Array has an element at the requested index. |
+| [NAPI_EXTERN napi_status napi_delete_element(napi_env env, napi_value object, uint32_t index, bool\* result)](#napi_delete_element) | - | Delete the special index from the given ArkTS Array. |
+| [NAPI_EXTERN napi_status napi_define_properties(napi_env env, napi_value object, size_t property_count, const napi_property_descriptor\* properties)](#napi_define_properties) | - | Efficient define multiple properties on the given ArkTS Object by napi_property_descriptor. |
+| [NAPI_EXTERN napi_status napi_call_function(napi_env env, napi_value recv, napi_value func, size_t argc, const napi_value\* argv, napi_value\* result)](#napi_call_function) | - | Invoke an ArkTS function. This is the primary mechanism to call back into JavaScript. |
+| [NAPI_EXTERN napi_status napi_get_cb_info(napi_env env, napi_callback_info cbinfo, size_t\* argc, napi_value\* argv, napi_value\* this_arg, void\*\* data)](#napi_get_cb_info) | - | Obtains callback details about the call like arguments, this from given callback info. |
+| [NAPI_EXTERN napi_status napi_get_new_target(napi_env env, napi_callback_info cbinfo, napi_value\* result)](#napi_get_new_target) | - | Obtains callback details about the call like arguments, this from given callback info. |
+| [NAPI_EXTERN napi_status napi_new_instance(napi_env env, napi_value constructor, size_t argc, const napi_value\* argv, napi_value\* result)](#napi_new_instance) | - | Instantiate a new ArkTS value using a given napi_value that represents the constructor for the object. |
+| [NAPI_EXTERN napi_status napi_wrap(napi_env env, napi_value js_object, void\* native_object, napi_finalize finalize_cb, void\* finalize_hint, napi_ref\* result)](#napi_wrap) | - | Wraps a native instance in a ArkTS object. The native instance can be retrieved later using napi_unwrap. |
+| [NAPI_EXTERN napi_status napi_unwrap(napi_env env, napi_value js_object, void\*\* result)](#napi_unwrap) | - | Retrieves a native instance that was previously wrapped in an ArkTS object using napi_wrap. |
+| [NAPI_EXTERN napi_status napi_remove_wrap(napi_env env, napi_value js_object, void\*\* result)](#napi_remove_wrap) | - | Retrieves a native instance that was previously wrapped in the ArkTS object js_object using napi_wrap and removes the wrapping. |
+| [NAPI_EXTERN napi_status napi_create_async_work(napi_env env, napi_value async_resource, napi_value async_resource_name, napi_async_execute_callback execute, napi_async_complete_callback complete, void\* data, napi_async_work\* result)](#napi_create_async_work) | - | Allocate a work object that is used to execute logic asynchronously. |
 | [NAPI_EXTERN napi_status napi_delete_async_work(napi_env env, napi_async_work work)](#napi_delete_async_work) | - | Free a previously allocated work object. |
 | [NAPI_EXTERN napi_status napi_queue_async_work(napi_env env, napi_async_work work)](#napi_queue_async_work) | - | Requests that the previously allocated work be scheduled for execution. Once it returns successfully, this API must not be called again with the same napi_async_work item or the result will be undefined. |
 | [NAPI_EXTERN napi_status napi_cancel_async_work(napi_env env, napi_async_work work)](#napi_cancel_async_work) | - | Cancels queued work if it has not yet been started. If it has already started executing, it cannot be cancelled. If successful, the complete callback will be invoked with a status value of napi_cancelled. The work should not be deleted before the complete callback invocation, even if it has been successfully cancelled. |
-| [NAPI_EXTERN napi_status napi_wrap_enhance(napi_env env, napi_value js_object, void* native_object, napi_finalize finalize_cb, bool async_finalizer, void* finalize_hint, size_t native_binding_size, napi_ref* result)](#napi_wrap_enhance) | - | Wraps a native instance in an ArkTS object. |
-| [NAPI_EXTERN napi_status napi_create_ark_context(napi_env env, napi_env *newEnv)](#napi_create_ark_context) | - | To create a new virtual machine context. |
+| [NAPI_EXTERN napi_status napi_wrap_enhance(napi_env env, napi_value js_object, void\* native_object, napi_finalize finalize_cb, bool async_finalizer, void\* finalize_hint, size_t native_binding_size, napi_ref\* result)](#napi_wrap_enhance) | - | Wraps a native instance in an ArkTS object. |
+| [NAPI_EXTERN napi_status napi_create_ark_context(napi_env env, napi_env \*newEnv)](#napi_create_ark_context) | - | To create a new virtual machine context. |
 | [NAPI_EXTERN napi_status napi_switch_ark_context(napi_env env)](#napi_switch_ark_context) | - | To switch a virtual machine context which is expected to be used later. |
 | [NAPI_EXTERN napi_status napi_destroy_ark_context(napi_env env)](#napi_destroy_ark_context) | - | To destroy a virtual machine context which will not be used again. |
-| [NAPI_EXTERN napi_status napi_open_critical_scope(napi_env env, napi_critical_scope* scope)](#napi_open_critical_scope) | - | To open a critical scope. |
+| [NAPI_EXTERN napi_status napi_open_critical_scope(napi_env env, napi_critical_scope\* scope)](#napi_open_critical_scope) | - | To open a critical scope. |
 | [NAPI_EXTERN napi_status napi_close_critical_scope(napi_env env, napi_critical_scope scope)](#napi_close_critical_scope) | - | To close a critical scope. |
-| [NAPI_EXTERN napi_status napi_get_buffer_string_utf16_in_critical_scope(napi_env env, napi_value value, const char16_t** buffer, size_t* length)](#napi_get_buffer_string_utf16_in_critical_scope) | - | To obtain a ArkTS string buffer cache within the critical scope. |
-| [NAPI_EXTERN napi_status napi_create_strong_reference(napi_env env, napi_value value, napi_strong_ref* result)](#napi_create_strong_reference) | - | Creates a strong reference for an ArkTS object to extend its lifespan. The caller needs to manage the reference lifespan. |
+| [NAPI_EXTERN napi_status napi_get_buffer_string_utf16_in_critical_scope(napi_env env, napi_value value, const char16_t\*\* buffer, size_t\* length)](#napi_get_buffer_string_utf16_in_critical_scope) | - | To obtain a ArkTS string buffer cache within the critical scope. |
+| [NAPI_EXTERN napi_status napi_create_strong_reference(napi_env env, napi_value value, napi_strong_ref\* result)](#napi_create_strong_reference) | - | Creates a strong reference for an ArkTS object to extend its lifespan. The caller needs to manage the reference lifespan. |
 | [NAPI_EXTERN napi_status napi_delete_strong_reference(napi_env env, napi_strong_ref ref)](#napi_delete_strong_reference) | - | Deletes the strong reference passed in. |
-| [NAPI_EXTERN napi_status napi_get_strong_reference_value(napi_env env, napi_strong_ref ref, napi_value* result)](#napi_get_strong_reference_value) | - | Obtains the ArkTS Object associated with the strong reference. |
-| [NAPI_EXTERN napi_status napi_create_external_string_utf16(napi_env env, const char16_t* str, size_t length, napi_finalize_callback finalize_callback, void* finalize_hint, napi_value* result)](#napi_create_external_string_utf16) | - | Creates an ArkTS string from a UTF16-encoded C string. |
-| [NAPI_EXTERN napi_status napi_create_external_string_ascii(napi_env env, const char* str, size_t length, napi_finalize_callback finalize_callback, void* finalize_hint, napi_value* result)](#napi_create_external_string_ascii) | - | Creates an ArkTS string from a ASCII-encoded C string. |
-| [NAPI_EXTERN napi_status napi_create_strong_sendable_reference(napi_env env, napi_value value, napi_sendable_ref* result)](#napi_create_strong_sendable_reference) | - | Creates a strong sendable reference for an ArkTS object to extend its lifespan. The caller needs to manage the sendable reference lifespan. |
+| [NAPI_EXTERN napi_status napi_get_strong_reference_value(napi_env env, napi_strong_ref ref, napi_value\* result)](#napi_get_strong_reference_value) | - | Obtains the ArkTS Object associated with the strong reference. |
+| [NAPI_EXTERN napi_status napi_create_external_string_utf16(napi_env env, const char16_t\* str, size_t length, napi_finalize_callback finalize_callback, void\* finalize_hint, napi_value\* result)](#napi_create_external_string_utf16) | - | Creates an ArkTS string from a UTF16-encoded C string. |
+| [NAPI_EXTERN napi_status napi_create_external_string_ascii(napi_env env, const char\* str, size_t length, napi_finalize_callback finalize_callback, void\* finalize_hint, napi_value\* result)](#napi_create_external_string_ascii) | - | Creates an ArkTS string from a ASCII-encoded C string. |
+| [NAPI_EXTERN napi_status napi_create_strong_sendable_reference(napi_env env, napi_value value, napi_sendable_ref\* result)](#napi_create_strong_sendable_reference) | - | Creates a strong sendable reference for an ArkTS object to extend its lifespan. The caller needs to manage the sendable reference lifespan. |
 | [NAPI_EXTERN napi_status napi_delete_strong_sendable_reference(napi_env env, napi_sendable_ref ref)](#napi_delete_strong_sendable_reference) | - | Deletes the strong sendable reference passed in. |
-| [NAPI_EXTERN napi_status napi_get_strong_sendable_reference_value(napi_env env, napi_sendable_ref ref, napi_value* result)](#napi_get_strong_sendable_reference_value) | - | Obtains the ArkTS Object associated with the strong reference. |
-| [NAPI_EXTERN napi_status napi_throw_business_error(napi_env env, int32_t errorCode, const char* msg)](#napi_throw_business_error) | - | Throws an ArkTS Error with text information. |
-| [NAPI_EXTERN napi_status napi_create_callsite_info(napi_env env, napi_callsite_info* result)](#napi_create_callsite_info) | - | Creates a callsite info handle for caching inline cache (IC) information of property access. Each different callsite should create an independent handle. The same handle can be reused across multiple calls but must not be used across threads. When no longer needed, napi_delete_callsite_info must be called to release the handle. |
+| [NAPI_EXTERN napi_status napi_get_strong_sendable_reference_value(napi_env env, napi_sendable_ref ref, napi_value\* result)](#napi_get_strong_sendable_reference_value) | - | Obtains the ArkTS Object associated with the strong reference. |
+| [NAPI_EXTERN napi_status napi_throw_business_error(napi_env env, int32_t errorCode, const char\* msg)](#napi_throw_business_error) | - | Throws an ArkTS Error with text information. |
+| [NAPI_EXTERN napi_status napi_create_callsite_info(napi_env env, napi_callsite_info\* result)](#napi_create_callsite_info) | - | Creates a callsite info handle for caching inline cache (IC) information of property access. Each different callsite should create an independent handle. The same handle can be reused across multiple calls but must not be used across threads. When no longer needed, napi_delete_callsite_info must be called to release the handle. |
 | [NAPI_EXTERN napi_status napi_delete_callsite_info(napi_env env, napi_callsite_info info)](#napi_delete_callsite_info) | - | Deletes a callsite info handle and releases associated cache resources. |
-| [NAPI_EXTERN napi_status napi_get_property_with_callsite_info(napi_env env, napi_value object, napi_value key, napi_callsite_info info, napi_value* result, bool* hit)](#napi_get_property_with_callsite_info) | - | Uses callsite info to quickly get an object property value. When the IC hits (the object has the same hidden class), it skips the regular hash table lookup and prototype chain traversal. The info parameter can be NULL, in which case the behavior is equivalent to napi_get_property. |
-| [NAPI_EXTERN napi_status napi_set_property_with_callsite_info(napi_env env, napi_value object, napi_value key, napi_value value, napi_callsite_info info, bool* hit)](#napi_set_property_with_callsite_info) | - | Uses callsite info to quickly set an object property value. When the IC hits (the object has the same hidden class), it skips the regular property setting process. The info parameter can be NULL, in which case the behavior is equivalent to napi_set_property. |
-| [NAPI_EXTERN napi_status napi_get_global_handle_count(napi_env env, size_t* count)](#napi_get_global_handle_count) | - | To obtain the count of global object in current ArkTS runtime thread. |
-| [NAPI_EXTERN napi_status napi_open_microtask_scope(napi_env env, napi_microtask_scope* scope)](#napi_open_microtask_scope) | - | Creates a microtask scope in the current ArkTS runtime. Within this scope, microtask execution is paused. |
+| [NAPI_EXTERN napi_status napi_get_property_with_callsite_info(napi_env env, napi_value object, napi_value key, napi_callsite_info info, napi_value\* result, bool\* hit)](#napi_get_property_with_callsite_info) | - | Uses callsite info to quickly get an object property value. When the IC hits (the object has the same hidden class), it skips the regular hash table lookup and prototype chain traversal. The info parameter can be NULL, in which case the behavior is equivalent to napi_get_property. |
+| [NAPI_EXTERN napi_status napi_set_property_with_callsite_info(napi_env env, napi_value object, napi_value key, napi_value value, napi_callsite_info info, bool\* hit)](#napi_set_property_with_callsite_info) | - | Uses callsite info to quickly set an object property value. When the IC hits (the object has the same hidden class), it skips the regular property setting process. The info parameter can be NULL, in which case the behavior is equivalent to napi_set_property. |
+| [NAPI_EXTERN napi_status napi_get_global_handle_count(napi_env env, size_t\* count)](#napi_get_global_handle_count) | - | To obtain the count of global object in current ArkTS runtime thread. |
+| [NAPI_EXTERN napi_status napi_open_microtask_scope(napi_env env, napi_microtask_scope\* scope)](#napi_open_microtask_scope) | - | Creates a microtask scope in the current ArkTS runtime. Within this scope, microtask execution is paused. |
 | [NAPI_EXTERN napi_status napi_close_microtask_scope(napi_env env, napi_microtask_scope scope)](#napi_close_microtask_scope) | - | To destroy the microtask scope in current ArkTS runtime. After the scope is destroyed, microtasks will be triggered to execute immediately. |
-| [NAPI_EXTERN void napi_shared_module_register(napi_module* mod)](#napi_shared_module_register) | - | To register a native sendable module which will be utilized in different threads of a process. |
+| [NAPI_EXTERN void napi_shared_module_register(napi_module\* mod)](#napi_shared_module_register) | - | To register a native sendable module which will be utilized in different threads of a process. |
 
 ## Function description
 
@@ -297,8 +292,8 @@ Loads an .abc file as a module. This API returns the namespace of the module.
 | Parameter | Description |
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
-| const char* path | Path of the .abc file or name of the module to load. |
-| napi_value* result | Result of the module object. |
+| const char\* path | Path of the .abc file or name of the module to load. |
+| napi_value\* result | Result of the module object. |
 
 **Returns**:
 
@@ -327,9 +322,9 @@ Associates data with the currently running environment.
 | Parameter | Description |
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
-| void* data | Data item to bind with the 'env'. |
+| void\* data | Data item to bind with the 'env'. |
 | napi_finalize finalize_cb | Optional native callback that will be triggered when 'env' is destroyed or this interface repeatedly calls. |
-| void* finalize_hint | Optional contextual hint that is passed to the finalize callback. |
+| void\* finalize_hint | Optional contextual hint that is passed to the finalize callback. |
 
 **Returns**:
 
@@ -358,7 +353,7 @@ Retrieves the data that was previously associated with the currently running env
 | Parameter | Description |
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
-| void** data | Data item is bound with the 'env'. |
+| void\*\* data | Data item is bound with the 'env'. |
 
 **Returns**:
 
@@ -386,9 +381,9 @@ Registers a clean-up hook for releasing resources when the environment exits.
 
 | Parameter | Description |
 | -- | -- |
-| api_env env | Current running virtual machine context. |
-| void (*fun)(void* arg) | Function pointer which will be triggered when environment is destroy. |
-| void (*fun)(void* arg) | The argument is passed to the function pointer 'fun'. |
+| napi_env env | Current running virtual machine context. |
+| void (\*fun)(void\* arg) | Function pointer which will be triggered when environment is destroy. |
+| void (\*fun)(void\* arg) | The argument is passed to the function pointer 'fun'. |
 
 **Returns**:
 
@@ -416,9 +411,9 @@ Unregisters the clean-up hook.
 
 | Parameter | Description |
 | -- | -- |
-| api_env env | Current running virtual machine context. |
-| void (*fun)(void* arg) | Function pointer which will be triggered when environment is destroy. |
-| void (*fun)(void* arg) | The argument is passed to the function pointer 'fun'. |
+| napi_env env | Current running virtual machine context. |
+| void (\*fun)(void\* arg) | Function pointer which will be triggered when environment is destroy. |
+| void (\*fun)(void\* arg) | The argument is passed to the function pointer 'fun'. |
 
 **Returns**:
 
@@ -448,8 +443,8 @@ Registers an asynchronous clean-up hook for releasing resources when the environ
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | napi_async_cleanup_hook hook | The function pointer to call at environment teardown. |
-| void* arg | The pointer to pass to `hook` when it gets called. |
-| napi_async_cleanup_hook_handle* remove_handle | Optional handle that refers to the asynchronous cleanup. |
+| void\* arg | The pointer to pass to `hook` when it gets called. |
+| napi_async_cleanup_hook_handle\* remove_handle | Optional handle that refers to the asynchronous cleanup. |
 
 **Returns**:
 
@@ -508,7 +503,7 @@ Creates an asynchronous context. The capabilities related to 'async_hook' are no
 | napi_env env | Current running virtual machine context. |
 | napi_value async_resource | Object associated with the async work that will be passed to possible 'async_hook'. |
 | napi_value async_resource_name | Identifier for the kind of resource that is being provided for diagnostic information exposed by the async_hooks API. |
-| napi_async_context* result | The initialized async context. |
+| napi_async_context\* result | The initialized async context. |
 
 **Returns**:
 
@@ -568,7 +563,7 @@ Opens a callback scope. The capabilities related to 'async_hook' are not support
 | napi_env env | Current running virtual machine context. |
 | napi_value resource_object | The resource object to be passed to possible 'async_hook'. |
 | napi_async_context context | The context environment for the async operation. |
-| napi_callback_scope* result | The generated callback scope. |
+| napi_callback_scope\* result | The generated callback scope. |
 
 **Returns**:
 
@@ -626,7 +621,7 @@ Obtains the absolute path of the location, from which the addon is loaded.
 | Parameter | Description |
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
-| const char** result | The absolute path of the location of the loaded addon. |
+| const char\*\* result | The absolute path of the location of the loaded addon. |
 
 **Returns**:
 
@@ -655,9 +650,9 @@ Create ArkTS Object with initial properties given by descriptors, note that prop
 | Parameter | Description |
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
-| napi_value* result | The created ArkTS object. |
+| napi_value\* result | The created ArkTS object. |
 | size_t property_count | Number of the property descriptors. |
-| const napi_property_descriptor* properties | Array of property descriptors which are expected to be applied to the ArkTS object. |
+| const napi_property_descriptor\* properties | Array of property descriptors which are expected to be applied to the ArkTS object. |
 
 **Returns**:
 
@@ -686,10 +681,10 @@ Create ArkTS Object with initial properties given by keys and values, note that 
 | Parameter | Description |
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
-| napi_value* result | The absolute path of the location of the loaded addon. |
+| napi_value\* result | The absolute path of the location of the loaded addon. |
 | size_t property_count | Number of the propertied which needs to be applied on the ArkTS object. |
-| const char** keys | Array of the keys of the properties. |
-| const napi_value* values | Array of the values of the properties. |
+| const char\*\* keys | Array of the keys of the properties. |
+| const napi_value\* values | Array of the values of the properties. |
 
 **Returns**:
 
@@ -721,8 +716,8 @@ This API sets native properties to a object and converts this ArkTS object to na
 | napi_value js_object | The ArkTS value to coerce. |
 | [napi_native_binding_detach_callback](capi-native-api-h.md#napi_native_binding_detach_callback) detach_cb | Native callback that can be used to detach the ArkTS object and the native object. |
 | napi_native_binding_attach_callback attach_cb | Native callback that can be used to bind the ArkTS object and the native object. |
-| void* native_object | User-provided native instance to pass to thr detach callback and attach callback. |
-| void* hint | Optional hint to pass to the detach callback and attach callback. |
+| void\* native_object | User-provided native instance to pass to thr detach callback and attach callback. |
+| void\* hint | Optional hint to pass to the detach callback and attach callback. |
 
 **Returns**:
 
@@ -752,10 +747,10 @@ Adds a 'napi_finalize' callback, which will be called when the ArkTS object is g
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | napi_value js_object | The ArkTS object value. |
-| void* native_object | Native object to bind with the ArkTS object. |
+| void\* native_object | Native object to bind with the ArkTS object. |
 | napi_finalize finalize_cb | Native callback that can be used to free the native object when the ArkTS object is garbage-collected. |
-| void* finalize_hint | Optional contextual hint that is passed to the finalize callback. |
-| napi_ref* result | Optional reference of the ArkTS object. |
+| void\* finalize_hint | Optional contextual hint that is passed to the finalize callback. |
+| napi_ref\* result | Optional reference of the ArkTS object. |
 
 **Returns**:
 
@@ -784,9 +779,9 @@ The module is loaded through the NAPI. By default, the default object is exporte
 | Parameter | Description |
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
-| const char* path | Path name of the module to be loaded, like @ohos.hilog. |
-| const char* module_info | Path names of bundle and module, like com.example.application/entry. |
-| napi_value* result | Result of loading a module, which is an exported object of the module. |
+| const char\* path | Path name of the module to be loaded, like @ohos.hilog. |
+| const char\* module_info | Path names of bundle and module, like com.example.application/entry. |
+| napi_value\* result | Result of loading a module, which is an exported object of the module. |
 
 **Returns**:
 
@@ -814,7 +809,7 @@ Create the ark runtime.
 
 | Parameter | Description |
 | -- | -- |
-| napi_env* env | Indicates the ark runtime environment. |
+| napi_env\* env | Indicates the ark runtime environment. |
 
 **Returns**:
 
@@ -842,7 +837,7 @@ Destroy the ark runtime.
 
 | Parameter | Description |
 | -- | -- |
-| napi_env* env | Indicates the ark runtime environment. |
+| napi_env\* env | Indicates the ark runtime environment. |
 
 **Returns**:
 
@@ -871,14 +866,14 @@ Defines a sendable class.
 | Parameter | Description |
 | -- | -- |
 | napi_env env | The environment that the API is invoked under. |
-| const char* utf8name | Name of the ArkTS constructor function. |
+| const char\* utf8name | Name of the ArkTS constructor function. |
 | size_t length | The length of the utf8name in bytes, or NAPI_AUTO_LENGTH if it is null-terminated. |
 | napi_callback constructor | Callback function that handles constructing instances of the class. |
-| void* data | Optional data to be passed to the constructor callback as the data property of the callback info. |
+| void\* data | Optional data to be passed to the constructor callback as the data property of the callback info. |
 | size_t property_count | Number of items in the properties array argument. |
-| const napi_property_descriptor* properties | Array of property descriptors describing static and instance data properties, accessors, and methods on the class. See napi_property_descriptor. |
+| const napi_property_descriptor\* properties | Array of property descriptors describing static and instance data properties, accessors, and methods on the class. See napi_property_descriptor. |
 | napi_value parent | A napi_value representing the Superclass. |
-| napi_value* result | A napi_value representing the constructor function for the class. |
+| napi_value\* result | A napi_value representing the constructor function for the class. |
 
 **Returns**:
 
@@ -908,7 +903,7 @@ Queries a napi_value to check if it is sendable.
 | -- | -- |
 | napi_env env | The environment that the API is invoked under. |
 | napi_value value | The napi_value to be checked. |
-| bool* result | Boolean value that is set to true if napi_value is sendable, false otherwise. |
+| bool\* result | Boolean value that is set to true if napi_value is sendable, false otherwise. |
 
 **Returns**:
 
@@ -938,8 +933,8 @@ Defines a sendable object.
 | -- | -- |
 | napi_env env | The environment that the API is invoked under. |
 | size_t property_count | The count of object properties. |
-| const napi_property_descriptor* properties | Object properties. |
-| napi_value* result | The created sendable object. |
+| const napi_property_descriptor\* properties | Object properties. |
+| napi_value\* result | The created sendable object. |
 
 **Returns**:
 
@@ -969,9 +964,9 @@ Wraps a native instance in an ArkTS object.
 | -- | -- |
 | napi_env env | The environment that the API is invoked under. |
 | napi_value js_object | The ArkTS object that will be the wrapper for the native object. |
-| void* native_object | The native instance that will be wrapped in the ArkTS object. |
+| void\* native_object | The native instance that will be wrapped in the ArkTS object. |
 | napi_finalize finalize_cb | Optional native callback that can be used to free the native instance when the ArkTS object has been garbage-collected. |
-| void* finalize_hint | Optional contextual hint that is passed to the finalize callback. |
+| void\* finalize_hint | Optional contextual hint that is passed to the finalize callback. |
 
 **Returns**:
 
@@ -1001,9 +996,9 @@ Wraps a native instance in an ArkTS object.
 | -- | -- |
 | napi_env env | The environment that the API is invoked under. |
 | napi_value js_object | The ArkTS object that will be the wrapper for the native object. |
-| void* native_object | The native instance that will be wrapped in the ArkTS object. |
+| void\* native_object | The native instance that will be wrapped in the ArkTS object. |
 | napi_finalize finalize_cb | Optional native callback that can be used to free the native instance when the ArkTS object has been garbage-collected. |
-| void* finalize_hint | Optional contextual hint that is passed to the finalize callback. |
+| void\* finalize_hint | Optional contextual hint that is passed to the finalize callback. |
 | size_t native_binding_size | The size of native binding. |
 
 **Returns**:
@@ -1034,7 +1029,7 @@ Retrieves a native instance that was previously wrapped in an ArkTS object.
 | -- | -- |
 | napi_env env | The environment that the API is invoked under. |
 | napi_value js_object | The object associated with the native instance. |
-| void** result | Pointer to the wrapped native instance. |
+| void\*\* result | Pointer to the wrapped native instance. |
 
 **Returns**:
 
@@ -1064,7 +1059,7 @@ Retrieves a native instance that was previously wrapped in an ArkTS object and r
 | -- | -- |
 | napi_env env | The environment that the API is invoked under. |
 | napi_value js_object | The object associated with the native instance. |
-| void** result | Pointer to the wrapped native instance. |
+| void\*\* result | Pointer to the wrapped native instance. |
 
 **Returns**:
 
@@ -1093,7 +1088,7 @@ Create a sendable array.
 | Parameter | Description |
 | -- | -- |
 | napi_env env | The environment that the API is invoked under. |
-| napi_value* result | A napi_value representing a sendable array. |
+| napi_value\* result | A napi_value representing a sendable array. |
 
 **Returns**:
 
@@ -1123,7 +1118,7 @@ Create a sendable array with length.
 | -- | -- |
 | napi_env env | The environment that the API is invoked under. |
 | size_t length | The initial length of the sendable array. |
-| napi_value* result | A napi_value representing a sendable array. |
+| napi_value\* result | A napi_value representing a sendable array. |
 
 **Returns**:
 
@@ -1153,8 +1148,8 @@ Create a sendable arraybuffer.
 | -- | -- |
 | napi_env env | The environment that the API is invoked under. |
 | size_t byte_length | The length in bytes of the sendable arraybuffer to create. |
-| void** data | Pointer to the underlying byte buffer of the sendable arraybuffer. |
-| napi_value* result | A napi_value representing a sendable arraybuffer. |
+| void\*\* data | Pointer to the underlying byte buffer of the sendable arraybuffer. |
+| napi_value\* result | A napi_value representing a sendable arraybuffer. |
 
 **Returns**:
 
@@ -1187,7 +1182,7 @@ Create a sendable typedarray.
 | size_t length | Number of elements in the typedarray. |
 | napi_value arraybuffer | Sendable arraybuffer underlying the sendable typedarray. |
 | size_t byte_offset | The byte offset within the sendable arraybuffer from which to start projecting the sendable typedarray. |
-| napi_value* result | A napi_value representing a sendable typedarray. |
+| napi_value\* result | A napi_value representing a sendable typedarray. |
 
 **Returns**:
 
@@ -1276,7 +1271,7 @@ Serialize an ArkTS object.
 | napi_value object | The ArkTS object to serialize. |
 | napi_value transfer_list | List of data to transfer in transfer mode. |
 | napi_value clone_list | List of Sendable data to transfer in clone mode. |
-| void** result | Serialization result of the ArkTS object. |
+| void\*\* result | Serialization result of the ArkTS object. |
 
 **Returns**:
 
@@ -1305,8 +1300,8 @@ Restore serialization data to an ArkTS object.
 | Parameter | Description |
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
-| void* buffer | Data to deserialize. |
-| napi_value* object | ArkTS object obtained by deserialization. |
+| void\* buffer | Data to deserialize. |
+| napi_value\* object | ArkTS object obtained by deserialization. |
 
 **Returns**:
 
@@ -1335,7 +1330,7 @@ Delete serialization data.
 | Parameter | Description |
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
-| void* buffer | Data to delete. |
+| void\* buffer | Data to delete. |
 
 **Returns**:
 
@@ -1364,7 +1359,7 @@ Dispatch a task with specified priority from a native thread to an ArkTS thread,
 | Parameter | Description |
 | -- | -- |
 | napi_threadsafe_function func | Indicates the thread safe function. |
-| void *data | Indicates the data anticipated to be transferred to the ArkTS thread. |
+| void \*data | Indicates the data anticipated to be transferred to the ArkTS thread. |
 | [napi_task_priority](capi-common-h.md#napi_task_priority) priority | Indicates the priority of the task dispatched. |
 | bool isTail | Indicates the way of the task dispatched into the native event queue. When "isTail" is true, the task will be dispatched to the tail of the native event queue. Conversely, when "isTail" is false, the tasks will be dispatched to the head of the native event queue. |
 
@@ -1428,8 +1423,8 @@ Allows an ArkTS function to be called in the asynchronous context. The capabilit
 | napi_value recv | The 'this' pointer of the function. |
 | napi_value func | ArkTS function to be called. |
 | size_t argc | Size of the argument array which is passed to 'func'. |
-| const napi_value* argv | Argument array. |
-| napi_value* result | Result returned by the ArkTS function. |
+| const napi_value\* argv | Argument array. |
+| napi_value\* result | Result returned by the ArkTS function. |
 
 **Returns**:
 
@@ -1459,8 +1454,8 @@ Creates an ArkTS ArrayBuffer object of the specified size.
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | size_t length | Bytes size of the underlying arraybuffer. |
-| void** data | Raw pointer to the underlying arraybuffer. |
-| napi_value* result | Created ArkTS ArrayBuffer object. |
+| void\*\* data | Raw pointer to the underlying arraybuffer. |
+| napi_value\* result | Created ArkTS ArrayBuffer object. |
 
 **Returns**:
 
@@ -1489,8 +1484,8 @@ Creates a deferred object and an ArkTS promise.
 | Parameter | Description |
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
-| napi_deferred* deferred | The created deferred object which will be passed to 'napi_resolve_deferred()' or 'napi_reject_deferred()' to resolve or reject the promise. |
-| napi_value* promise | The ArkTS promise which is associated with the deferred object. |
+| napi_deferred\* deferred | The created deferred object which will be passed to 'napi_resolve_deferred()' or 'napi_reject_deferred()' to resolve or reject the promise. |
+| napi_value\* promise | The ArkTS promise which is associated with the deferred object. |
 
 **Returns**:
 
@@ -1580,7 +1575,7 @@ Checks whether the given 'napi_value' is a promise object.
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | napi_value value | The 'napi_value' to be checked. |
-| bool* is_promise | Boolean value that is set to true if the 'value' is a promise object, false otherwise. |
+| bool\* is_promise | Boolean value that is set to true if the 'value' is a promise object, false otherwise. |
 
 **Returns**:
 
@@ -1609,7 +1604,7 @@ Obtains the current libuv loop instance.
 | Parameter | Description |
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
-| struct uv_loop_s** loop | Libuv event loop. |
+| struct uv_loop_s\*\* loop | Libuv event loop. |
 
 **Returns**:
 
@@ -1643,11 +1638,11 @@ Creates a thread-safe function.
 | napi_value async_resource_name | An ArkTS string to provide an identifier for the kind of resource that is being provided for diagnostic information exposed by the `async_hooks` interface. |
 | size_t max_queue_size | Maximum size of the event queue in the thread-safe function. |
 | size_t initial_thread_count | Initial thread count of the thread-safe function. |
-| void* thread_finalize_data | Data passed to the finalize callback. |
+| void\* thread_finalize_data | Data passed to the finalize callback. |
 | napi_finalize thread_finalize_cb | Finalize callback function which will be triggered when the thread-safe function is released. |
-| void* context | Optional data is passed to 'call_js_cb'. |
+| void\* context | Optional data is passed to 'call_js_cb'. |
 | napi_threadsafe_function_call_js call_js_cb | Callback function which will be triggered after 'napi_call_threadsafe_function()' is called. |
-| napi_threadsafe_function* result | The created thread-safe function. |
+| napi_threadsafe_function\* result | The created thread-safe function. |
 
 **Returns**:
 
@@ -1676,7 +1671,7 @@ Obtains the context of a thread-safe function.
 | Parameter | Description |
 | -- | -- |
 | napi_threadsafe_function func | The created thread-safe function. |
-| void** result | Pointer pointer to the context of the thread-safe function. |
+| void\*\* result | Pointer pointer to the context of the thread-safe function. |
 
 **Returns**:
 
@@ -1705,7 +1700,7 @@ Calls a thread-safe function.
 | Parameter | Description |
 | -- | -- |
 | napi_threadsafe_function func | The created thread-safe function. |
-| void* data | Data passed to the callback function 'call_js_cb' which is registered by calling 'napi_create_threadsafe_function()'. |
+| void\* data | Data passed to the callback function 'call_js_cb' which is registered by calling 'napi_create_threadsafe_function()'. |
 | napi_threadsafe_function_call_mode is_blocking | If true, this function blocks until the event queue is not full. If false, return directly. |
 
 **Returns**:
@@ -1851,7 +1846,7 @@ Creates an ArkTS 'Date' object from C double data
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | double time | ArkTS time value in milliseconds format since 01 January, 1970 UTC. |
-| napi_value* result | Created ArkTS data object. |
+| napi_value\* result | Created ArkTS data object. |
 
 **Returns**:
 
@@ -1881,7 +1876,7 @@ Checks whether the given ArkTS value is a 'Date' object. You can use this API to
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | napi_value value | ArkTS data object. |
-| bool* is_date | Boolean value that is set to true if the 'value' is a 'Date' object, false otherwise. |
+| bool\* is_date | Boolean value that is set to true if the 'value' is a 'Date' object, false otherwise. |
 
 **Returns**:
 
@@ -1911,7 +1906,7 @@ Obtains the C equivalent of the given ArkTS 'Date' object.
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | napi_value value | ArkTS data object. |
-| double* result | C time value in milliseconds format since 01 January, 1970 UTC. |
+| double\* result | C time value in milliseconds format since 01 January, 1970 UTC. |
 
 **Returns**:
 
@@ -1941,7 +1936,7 @@ Creates an ArkTS BigInt from C int64 data.
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | int64_t value | C int64 data. |
-| napi_value* result | Created ArkTS BigInt object from C int64 data. |
+| napi_value\* result | Created ArkTS BigInt object from C int64 data. |
 
 **Returns**:
 
@@ -1971,7 +1966,7 @@ Creates an ArkTS BigInt from C int64 data.
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | uint64_t value | C int64 data. |
-| napi_value* result | Created ArkTS BigInt object from C int64 data. |
+| napi_value\* result | Created ArkTS BigInt object from C int64 data. |
 
 **Returns**:
 
@@ -2002,8 +1997,8 @@ Creates a single ArkTS BigInt from a C uint64 array.
 | napi_env env | Current running virtual machine context. |
 | int sign_bit | Sign bit of the BigInt. If sign_bit is 0, the BigInt is positive, otherwise it is negative. |
 | size_t word_count | The size of the words array. |
-| const uint64_t* words | C uint64 array in little-endian 64-bit format. |
-| napi_value* result | Created ArkTS BigInt object from C int64 array. |
+| const uint64_t\* words | C uint64 array in little-endian 64-bit format. |
+| napi_value\* result | Created ArkTS BigInt object from C int64 array. |
 
 **Returns**:
 
@@ -2033,8 +2028,8 @@ Obtains a signed 64-bit integer from an ArkTS BigInt object.
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | napi_value value | ArkTS BigInt object. |
-| int64_t* result | Pointer points to the location where store the C signed 64-bit integer value. |
-| bool* lossless | Indicates whether the conversion is lossless. If lossless is true, the conversion is lossless, false otherwise. |
+| int64_t\* result | Pointer points to the location where store the C signed 64-bit integer value. |
+| bool\* lossless | Indicates whether the conversion is lossless. If lossless is true, the conversion is lossless, false otherwise. |
 
 **Returns**:
 
@@ -2064,8 +2059,8 @@ Obtains an unsigned 64-bit integer from an ArkTS BigInt object.
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | napi_value value | ArkTS BigInt object. |
-| uint64_t* result | Pointer points to the location where store the C unsigned 64-bit integer value. |
-| bool* lossless | Indicates whether the conversion is lossless. If lossless is true, the conversion is lossless, false otherwise. |
+| uint64_t\* result | Pointer points to the location where store the C unsigned 64-bit integer value. |
+| bool\* lossless | Indicates whether the conversion is lossless. If lossless is true, the conversion is lossless, false otherwise. |
 
 **Returns**:
 
@@ -2095,9 +2090,9 @@ Obtains the underlying 64-bit unsigned (uint64) byte data from an ArkTS BigInt o
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | napi_value value | ArkTS BigInt object. |
-| int* sign_bit | Sign bit of the BigInt. If sign_bit is 0, the BigInt is positive, otherwise it is negative. |
-| size_t* word_count | The size of the words array. |
-| uint64_t* words | C uint64 array in little-endian 64-bit format. |
+| int\* sign_bit | Sign bit of the BigInt. If sign_bit is 0, the BigInt is positive, otherwise it is negative. |
+| size_t\* word_count | The size of the words array. |
+| uint64_t\* words | C uint64 array in little-endian 64-bit format. |
 
 **Returns**:
 
@@ -2127,10 +2122,10 @@ Creates an ArkTS ArrayBuffer object of the specified size and initializes it wit
 | -- | -- |
 | napi_env env | Current running virtual machine context.n |
 | size_t length | Bytes size of the given data. |
-| void* data | Given data. |
+| void\* data | Given data. |
 | napi_finalize finalize_cb | Optional native callback that can be used to free the given data when the ArkTS ArrayBuffer object has been garbage-collected. |
-| void* finalize_hint | Optional contextual hint that is passed to the finalize callback. |
-| napi_value* result | Created ArkTS ArrayBuffer object. |
+| void\* finalize_hint | Optional contextual hint that is passed to the finalize callback. |
+| napi_value\* result | Created ArkTS ArrayBuffer object. |
 
 **Returns**:
 
@@ -2160,9 +2155,9 @@ Creates an ArkTS ArrayBuffer object of the specified size and initializes it wit
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | size_t length | Bytes size of the given data. |
-| const void* data | Given data. |
-| void** result_data | Raw pointer to the underlying arraybuffer. |
-| napi_value* result | Created ArkTS ArrayBuffer object. |
+| const void\* data | Given data. |
+| void\*\* result_data | Raw pointer to the underlying arraybuffer. |
+| napi_value\* result | Created ArkTS ArrayBuffer object. |
 
 **Returns**:
 
@@ -2192,7 +2187,7 @@ Checks whether the given ArkTS value is a 'ArrayBuffer' object.
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | napi_value value | ArkTS ArrayBuffer object. |
-| bool* result | Boolean value that is set to true if the 'value' is a 'ArrayBuffer' object, false otherwise. |
+| bool\* result | Boolean value that is set to true if the 'value' is a 'ArrayBuffer' object, false otherwise. |
 
 **Returns**:
 
@@ -2222,8 +2217,8 @@ Obtains the underlying data of 'ArrayBuffer' and its length.
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | napi_value value | ArkTS ArrayBuffer object. |
-| void** data | Raw pointer to the underlying arraybuffer. |
-| size_t* length | Bytes size of the underlying arraybuffer. |
+| void\*\* data | Raw pointer to the underlying arraybuffer. |
+| size_t\* length | Bytes size of the underlying arraybuffer. |
 
 **Returns**:
 
@@ -2340,7 +2335,7 @@ Checks whether the given 'ArrayBuffer' has been detached.
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | napi_value value | ArkTS ArrayBuffer object. |
-| bool* result | Boolean value that is set to true if the 'value' has been detached, false otherwise. |
+| bool\* result | Boolean value that is set to true if the 'value' has been detached, false otherwise. |
 
 **Returns**:
 
@@ -2373,7 +2368,7 @@ Obtains the names of all properties of an ArkTS object.
 | napi_key_collection_mode key_mode | Key collection mode. If key_mode is napi_key_include_prototypes, the result includes properties on prototypes. If key_mode is napi_key_own_only, the result includes only properties directly on own object. |
 | napi_key_filter key_filter | Which properties to be collected. |
 | napi_key_conversion key_conversion | Key conversion mode. If key_conversion is napi_key_keep_numbers, the numbered property keys will keep number type. If key_conversion is napi_key_numbers_to_strings, the numbered property keys will be convert to string type. |
-| napi_value* result | An array of ArkTS object that represent the property names of the object. |
+| napi_value\* result | An array of ArkTS object that represent the property names of the object. |
 
 **Returns**:
 
@@ -2401,7 +2396,7 @@ Registers a native module.
 
 | Parameter | Description |
 | -- | -- |
-| [napi_module](../../apis-third_party/c-apis/capi--api-module.md)* mod | Native module of type 'napi_module' to be registered. |
+| [napi_module](../../apis-third_party/c-apis/capi--api-module.md)\* mod | Native module of type 'napi_module' to be registered. |
 
 ### napi_get_last_error_info()
 
@@ -2424,7 +2419,7 @@ Obtains the napi_extended_error_info struct, which contains the latest error inf
 | Parameter | Description |
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
-| const napi_extended_error_info** result | The error info about the error. |
+| const napi_extended_error_info\*\* result | The error info about the error. |
 
 **Returns**:
 
@@ -2482,8 +2477,8 @@ Throws an ArkTS Error with text information.
 | Parameter | Description |
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
-| const char* code | Optional error code to set on the error. |
-| const char* msg | C string representing the text to be associated with the error. |
+| const char\* code | Optional error code to set on the error. |
+| const char\* msg | C string representing the text to be associated with the error. |
 
 **Returns**:
 
@@ -2512,8 +2507,8 @@ Throws an ArkTS TypeError with text information.
 | Parameter | Description |
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
-| const char* code | Optional error code to set on the error. |
-| const char* msg | C string representing the text to be associated with the error. |
+| const char\* code | Optional error code to set on the error. |
+| const char\* msg | C string representing the text to be associated with the error. |
 
 **Returns**:
 
@@ -2542,8 +2537,8 @@ Throws an ArkTS RangeError with text information.
 | Parameter | Description |
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
-| const char* code | Optional error code to set on the error. |
-| const char* msg | C string representing the text to be associated with the error. |
+| const char\* code | Optional error code to set on the error. |
+| const char\* msg | C string representing the text to be associated with the error. |
 
 **Returns**:
 
@@ -2573,7 +2568,7 @@ Checks whether a 'napi_value' is an error object.
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | napi_value value | The value to check |
-| bool* result | Boolean value that is set to true if the value represents an error object, false otherwise. |
+| bool\* result | Boolean value that is set to true if the value represents an error object, false otherwise. |
 
 **Returns**:
 
@@ -2604,7 +2599,7 @@ Creates an ArkTS Error with text information.
 | napi_env env | Current running virtual machine context. |
 | napi_value code | Optional error code to set on the error. |
 | napi_value msg | napi_value representing the EcmaScript string to be associated with the error. |
-| napi_value* result | napi_value representing the error created. |
+| napi_value\* result | napi_value representing the error created. |
 
 **Returns**:
 
@@ -2635,7 +2630,7 @@ Creates an ArkTS TypeError with text information.
 | napi_env env | Current running virtual machine context. |
 | napi_value code | Optional error code to set on the error. |
 | napi_value msg | napi_value representing the EcmaScript string to be associated with the error. |
-| napi_value* result | napi_value representing the error created. |
+| napi_value\* result | napi_value representing the error created. |
 
 **Returns**:
 
@@ -2666,7 +2661,7 @@ Creates an ArkTS RangeError with text information.
 | napi_env env | Current running virtual machine context. |
 | napi_value code | Optional error code to set on the error. |
 | napi_value msg | napi_value representing the EcmaScript string to be associated with the error. |
-| napi_value* result | napi_value representing the error created. |
+| napi_value\* result | napi_value representing the error created. |
 
 **Returns**:
 
@@ -2695,7 +2690,7 @@ Checks whether an exception occurs.
 | Parameter | Description |
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
-| bool* result | Boolean value that is true if there is a pending exception. |
+| bool\* result | Boolean value that is true if there is a pending exception. |
 
 **Returns**:
 
@@ -2724,7 +2719,7 @@ Obtains and clears the latest exception.
 | Parameter | Description |
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
-| napi_value* result | The exception if there is a pending exception; otherwise return a null value. |
+| napi_value\* result | The exception if there is a pending exception; otherwise return a null value. |
 
 **Returns**:
 
@@ -2752,9 +2747,9 @@ Raises a fatal error to terminate the process immediately.
 
 | Parameter | Description |
 | -- | -- |
-| const char* location | Optional location for the error occurrence. |
+| const char\* location | Optional location for the error occurrence. |
 | size_t location_len | The byte length of the location, or NAPI_AUTO_LENGTH if it is terminated by a null character. |
-| const char* message | The message associated with the error. |
+| const char\* message | The message associated with the error. |
 | size_t message_len | The byte length of the message, or NAPI_AUTO_LENGTH if it is terminated by a null character. |
 
 ### napi_open_handle_scope()
@@ -2778,7 +2773,7 @@ Opens a scope.
 | Parameter | Description |
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
-| napi_handle_scope* result | napi_value representing the new scope. |
+| napi_handle_scope\* result | napi_value representing the new scope. |
 
 **Returns**:
 
@@ -2836,7 +2831,7 @@ Opens an escapable handle scope from which the declared values can be returned t
 | Parameter | Description |
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
-| napi_escapable_handle_scope* result | The new scope. |
+| napi_escapable_handle_scope\* result | The new scope. |
 
 **Returns**:
 
@@ -2896,7 +2891,7 @@ Promotes the handle to the input ArkTS object so that it is valid for the lifesp
 | napi_env env | Current running virtual machine context. |
 | napi_escapable_handle_scope scope | Current scope. |
 | napi_value escapee | The ArkTS object to be escaped. |
-| napi_value* result | The handle to the escaped object in the outer scope. |
+| napi_value\* result | The handle to the escaped object in the outer scope. |
 
 **Returns**:
 
@@ -2927,7 +2922,7 @@ Creates a reference for an object to extend its lifespan. The caller needs to ma
 | napi_env env | Current running virtual machine context. |
 | napi_value value | The napi_value that is being referenced. |
 | uint32_t initial_refcount | The initial count for the new reference. |
-| napi_ref* result | napi_ref pointing to the new reference. |
+| napi_ref\* result | napi_ref pointing to the new reference. |
 
 **Returns**:
 
@@ -2986,7 +2981,7 @@ Increments the reference count for the reference passed in and returns the count
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | napi_ref ref | The napi_ref whose reference count will be incremented. |
-| uint32_t* result | The new reference count. |
+| uint32_t\* result | The new reference count. |
 
 **Returns**:
 
@@ -3016,7 +3011,7 @@ Decrements the reference count for the reference passed in and returns the count
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | napi_ref ref | The napi_ref whose reference count will be decremented. |
-| uint32_t* result | The new reference count. |
+| uint32_t\* result | The new reference count. |
 
 **Returns**:
 
@@ -3046,7 +3041,7 @@ Obtains the ArkTS Object associated with the reference.
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | napi_ref ref | The napi_ref of the value being requested. |
-| napi_value* result | The napi_value referenced by the napi_ref. |
+| napi_value\* result | The napi_value referenced by the napi_ref. |
 
 **Returns**:
 
@@ -3077,7 +3072,7 @@ Check if the given ArkTS Object has the named own property or not.
 | napi_env env | Current running virtual machine context. |
 | napi_value object | The ArkTS object. |
 | napi_value key | The name of the property to check. |
-| bool* result | Whether the own property exists on the object or not. |
+| bool\* result | Whether the own property exists on the object or not. |
 
 **Returns**:
 
@@ -3106,13 +3101,13 @@ Defines an ArkTS class, including constructor function and properties.
 | Parameter | Description |
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
-| const char* utf8name | Name of the ArkTS constructor function. |
+| const char\* utf8name | Name of the ArkTS constructor function. |
 | size_t length | The length of the utf8name in bytes, or NAPI_AUTO_LENGTH if it is null-terminated. |
 | napi_callback constructor | Callback function that handles constructing instances of the class. |
-| void* data | Optional data to be passed to the constructor callback as the data property of the callback info. |
+| void\* data | Optional data to be passed to the constructor callback as the data property of the callback info. |
 | size_t property_count | Number of items in the properties array argument. |
-| const napi_property_descriptor* properties | Array of property descriptors. |
-| napi_value* result | A napi_value representing the constructor function for the class. |
+| const napi_property_descriptor\* properties | Array of property descriptors. |
+| napi_value\* result | A napi_value representing the constructor function for the class. |
 
 **Returns**:
 
@@ -3142,7 +3137,7 @@ Creates an ArkTS symbol.
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | napi_value description | Optional napi_value representing an ArkTS string to describe the symbol. |
-| napi_value* result | A napi_value representing an ArkTS symbol. |
+| napi_value\* result | A napi_value representing an ArkTS symbol. |
 
 **Returns**:
 
@@ -3171,11 +3166,11 @@ Create an ArkTS function. This is the primary mechanism to call back into native
 | Parameter | Description |
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
-| const char* utf8name | The visible within ArkTS as the new function's name property. |
+| const char\* utf8name | The visible within ArkTS as the new function's name property. |
 | size_t length | The length oh the utf8name, or NAPI_AUTO_LENGTH if it is null-terminated. |
 | napi_callback cb | The native function which should be called when this function object is called. |
-| void* data | User-provided data context. This will be passed back into the function when invoked. |
-| napi_value* result | The newly created ArkTS function. |
+| void\* data | User-provided data context. This will be passed back into the function when invoked. |
+| napi_value\* result | The newly created ArkTS function. |
 
 **Returns**:
 
@@ -3205,7 +3200,7 @@ Similar to typeof operation, support external value, detects null as a separate 
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | napi_value value | The ArkTS value whose type expects to query. |
-| napi_valuetype* result | The type of ArkTS value. |
+| napi_valuetype\* result | The type of ArkTS value. |
 
 **Returns**:
 
@@ -3235,7 +3230,7 @@ Obtains the double value corresponding to the given ArkTS value.
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | napi_value value | ArkTS number. |
-| double* result | The C primitive equivalent of ArkTS value as double. |
+| double\* result | The C primitive equivalent of ArkTS value as double. |
 
 **Returns**:
 
@@ -3265,7 +3260,7 @@ Obtains the int32_t value corresponding to the given ArkTS value.
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | napi_value value | ArkTS number. |
-| int32_t* result | The C primitive equivalent of ArkTS value as int32_t. |
+| int32_t\* result | The C primitive equivalent of ArkTS value as int32_t. |
 
 **Returns**:
 
@@ -3295,7 +3290,7 @@ Obtains the uint32_t value corresponding to the given ArkTS value.
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | napi_value value | ArkTS number. |
-| uint32_t* result | The C primitive equivalent of ArkTS value as uint32_t. |
+| uint32_t\* result | The C primitive equivalent of ArkTS value as uint32_t. |
 
 **Returns**:
 
@@ -3325,7 +3320,7 @@ Obtains the int64_t value corresponding to the given ArkTS value.
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | napi_value value | ArkTS number. |
-| int64_t* result | The C primitive equivalent of ArkTS value as int64_t. |
+| int64_t\* result | The C primitive equivalent of ArkTS value as int64_t. |
 
 **Returns**:
 
@@ -3355,7 +3350,7 @@ Obtains the C Boolean equivalent of an ArkTS Boolean value.
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | napi_value value | A napi_value representing ArkTS Boolean. |
-| bool* result | The C boolean equivalent of the ArkTS Boolean. |
+| bool\* result | The C boolean equivalent of the ArkTS Boolean. |
 
 **Returns**:
 
@@ -3385,9 +3380,9 @@ Obtains the ISO-8859-1-encoded string corresponding to the given ArkTS value.
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | napi_value value | ArkTS string. |
-| char* buf | Destination buffer that will be filled with the provided ISO-8859-1-encoded string. |
+| char\* buf | Destination buffer that will be filled with the provided ISO-8859-1-encoded string. |
 | size_t bufsize | The size of the buffer 'buf'. |
-| size_t* result | The length of the string in ISO-8859-1-encoded format. |
+| size_t\* result | The length of the string in ISO-8859-1-encoded format. |
 
 **Returns**:
 
@@ -3417,9 +3412,9 @@ Obtains the UTF8-encoded string corresponding to the given ArkTS value.
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | napi_value value | ArkTS string. |
-| char* buf | Destination buffer that will be filled with the provided UTF8-encoded string. |
+| char\* buf | Destination buffer that will be filled with the provided UTF8-encoded string. |
 | size_t bufsize | The size of the buffer 'buf'. |
-| size_t* result | The length of the string in UTF8-encoded format. |
+| size_t\* result | The length of the string in UTF8-encoded format. |
 
 **Returns**:
 
@@ -3448,7 +3443,7 @@ Obtains the ArkTS undefined value.
 | Parameter | Description |
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
-| napi_value* result | The ArkTS undefined value. |
+| napi_value\* result | The ArkTS undefined value. |
 
 **Returns**:
 
@@ -3477,7 +3472,7 @@ Obtains the ArkTS null value.
 | Parameter | Description |
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
-| napi_value* result | The ArkTS null value. |
+| napi_value\* result | The ArkTS null value. |
 
 **Returns**:
 
@@ -3506,7 +3501,7 @@ Obtains the ArkTS global object.
 | Parameter | Description |
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
-| napi_value* result | The ArkTS global Object. |
+| napi_value\* result | The ArkTS global Object. |
 
 **Returns**:
 
@@ -3567,7 +3562,7 @@ Creates a default ArkTS object.
 | Parameter | Description |
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
-| napi_value* result | napi_value representing an ArkTS object. |
+| napi_value\* result | napi_value representing an ArkTS object. |
 
 **Returns**:
 
@@ -3596,7 +3591,7 @@ Creates an ArkTS array.
 | Parameter | Description |
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
-| napi_value* result | napi_value representing an ArkTS Array. |
+| napi_value\* result | napi_value representing an ArkTS Array. |
 
 **Returns**:
 
@@ -3626,7 +3621,7 @@ Creates an ArkTS array of the specified length.
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | size_t length | The length of the Array. |
-| napi_value* result | napi_value representing an ArkTS Array. |
+| napi_value\* result | napi_value representing an ArkTS Array. |
 
 **Returns**:
 
@@ -3656,7 +3651,7 @@ Creates an ArkTS number from C double data.
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | double value | The double value to be represented in ArkTS. |
-| napi_value* result | A napi_value representing an ArkTS number. |
+| napi_value\* result | A napi_value representing an ArkTS number. |
 
 **Returns**:
 
@@ -3686,7 +3681,7 @@ Creates an ArkTS number from C int32_t data.
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | int32_t value | The int32 value to be represented in ArkTS. |
-| napi_value* result | A napi_value representing an ArkTS number. |
+| napi_value\* result | A napi_value representing an ArkTS number. |
 
 **Returns**:
 
@@ -3716,7 +3711,7 @@ Creates an ArkTS number from C uint32_t data.
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | uint32_t value | The uint32 value to be represented in ArkTS. |
-| napi_value* result | A napi_value representing an ArkTS number. |
+| napi_value\* result | A napi_value representing an ArkTS number. |
 
 **Returns**:
 
@@ -3746,7 +3741,7 @@ Creates an ArkTS number from C int64_t data.
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | int64_t value | The int64 value to be represented in ArkTS. |
-| napi_value* result | A napi_value representing an ArkTS number. |
+| napi_value\* result | A napi_value representing an ArkTS number. |
 
 **Returns**:
 
@@ -3775,9 +3770,9 @@ Creates an ArkTS string from an ISO-8859-1-encoded C string.
 | Parameter | Description |
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
-| const char* str | C string encoded in ISO-8859-1-encoded format. |
+| const char\* str | C string encoded in ISO-8859-1-encoded format. |
 | size_t length | The length of the C string 'str'. |
-| napi_value* result | Result of the ArkTS string from the ISO-8859-1-encoded C string. |
+| napi_value\* result | Result of the ArkTS string from the ISO-8859-1-encoded C string. |
 
 **Returns**:
 
@@ -3806,9 +3801,9 @@ Creates an ArkTS string from a UTF8-encoded C string.
 | Parameter | Description |
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
-| const char* str | C string encoded in UTF8 format. |
+| const char\* str | C string encoded in UTF8 format. |
 | size_t length | The length of the C string 'str'. |
-| napi_value* result | Result of the ArkTS string from the UTF8-encoded C string. |
+| napi_value\* result | Result of the ArkTS string from the UTF8-encoded C string. |
 
 **Returns**:
 
@@ -3838,7 +3833,7 @@ Checks if the ArkTS value is an ArkTS ArrayBuffer.
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | napi_value value | The ArkTS value to check. |
-| bool* result | Whether the given ArkTS value is an ArkTS ArrayBuffer. |
+| bool\* result | Whether the given ArkTS value is an ArkTS ArrayBuffer. |
 
 **Returns**:
 
@@ -3868,8 +3863,8 @@ Creates an ArkTS ArrayBuffer of the specified size.
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | size_t byte_length | The length in bytes of the array buffer. |
-| void** data | The byte buffer of the ArrayBuffer. |
-| napi_value* result | A napi_value representing an ArkTS ArrayBuffer. |
+| void\*\* data | The byte buffer of the ArrayBuffer. |
+| napi_value\* result | A napi_value representing an ArkTS ArrayBuffer. |
 
 **Returns**:
 
@@ -3898,10 +3893,10 @@ Allocates a JS value with external data.
 | Parameter | Description |
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
-| void* data | Allocates a JS value that references external data. |
+| void\* data | Allocates a JS value that references external data. |
 | napi_finalize finalize_cb | Optional callback to call when the external value is being collected. |
-| void* finalize_hint | Optional hint that can be passed to the finalize callback function during the garbage collection process. |
-| napi_value* result | A napi_value representing an external value. |
+| void\* finalize_hint | Optional hint that can be passed to the finalize callback function during the garbage collection process. |
+| napi_value\* result | A napi_value representing an external value. |
 
 **Returns**:
 
@@ -3930,11 +3925,11 @@ The underlying data that ArrayBuffer point to.
 | Parameter | Description |
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
-| void* external_data | Allocates an ArkTS value that references external data. |
+| void\* external_data | Allocates an ArkTS value that references external data. |
 | size_t byte_length | The length in bytes of the underlying buffer. |
 | napi_finalize finalize_cb | Optional callback to call when the ArrayBuffer is being collected. |
-| void* finalize_hint | Optional hint that can be passed to the finalize callback function during the garbage collection process. |
-| napi_value* result | A napi_value representing an ArkTS ArrayBuffer. |
+| void\* finalize_hint | Optional hint that can be passed to the finalize callback function during the garbage collection process. |
+| napi_value\* result | A napi_value representing an ArkTS ArrayBuffer. |
 
 **Returns**:
 
@@ -3964,8 +3959,8 @@ Obtains the underlying data buffer of ArrayBuffer and its length.
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | napi_value arraybuffer | The napi_value representing the ArrayBuffer being queried. |
-| void** data | The underlying data buffer of the ArrayBuffer. |
-| size_t* byte_length | Length in bytes of the underlying data buffer. |
+| void\*\* data | The underlying data buffer of the ArrayBuffer. |
+| size_t\* byte_length | Length in bytes of the underlying data buffer. |
 
 **Returns**:
 
@@ -3995,7 +3990,7 @@ Checks if the ArkTS value is an ArkTS TypedArray.
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | napi_value value | The ArkTS value to check. |
-| bool* result | Whether the given ArkTS value is an ArkTS TypedArray. |
+| bool\* result | Whether the given ArkTS value is an ArkTS TypedArray. |
 
 **Returns**:
 
@@ -4028,7 +4023,7 @@ Creates an ArkTS TypeArray from an existing ArrayBuffer.
 | size_t length | Number of elements in the TypedArray. |
 | napi_value arraybuffer | The underlying ArrayBuffer that supports the TypedArray. |
 | size_t byte_offset | The byte offset within the ArrayBuffer from which to start projecting the TypedArray. |
-| napi_value* result | A napi_value representing an ArkTS TypedArray. |
+| napi_value\* result | A napi_value representing an ArkTS TypedArray. |
 
 **Returns**:
 
@@ -4058,11 +4053,11 @@ Obtains properties of a TypedArray.
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | napi_value typedarray | The napi_value for the TypedArray whose properties are being checked. |
-| napi_typedarray_type* type | The datatype of elements in the TypedArray. |
-| size_t* length | The number of elements in the TypedArray. |
-| void** data | The data buffer underlying the TypedArray adjusted by the byte_offset. |
-| napi_value* arraybuffer | The ArrayBuffer underlying the TypedArray. |
-| size_t* byte_offset | The byte offset within the underlying arraybuffer |
+| napi_typedarray_type\* type | The datatype of elements in the TypedArray. |
+| size_t\* length | The number of elements in the TypedArray. |
+| void\*\* data | The data buffer underlying the TypedArray adjusted by the byte_offset. |
+| napi_value\* arraybuffer | The ArrayBuffer underlying the TypedArray. |
+| size_t\* byte_offset | The byte offset within the underlying arraybuffer |
 
 **Returns**:
 
@@ -4094,7 +4089,7 @@ Creates an ArkTS DataView from an existing ArrayBuffer.
 | size_t length | Number of elements in the DataView. |
 | napi_value arraybuffer | The underlying ArrayBuffer that supports the DataView. |
 | size_t byte_offset | The byte offset within the ArrayBuffer from which to start projecting the DataView. |
-| napi_value* result | A napi_value representing an ArkTS DataView. |
+| napi_value\* result | A napi_value representing an ArkTS DataView. |
 
 **Returns**:
 
@@ -4124,7 +4119,7 @@ Checks if the ArkTS value is an ArkTS DataView.
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | napi_value value | The ArkTS value to check. |
-| bool* result | Whether the given ArkTS value is an ArkTS DataView. |
+| bool\* result | Whether the given ArkTS value is an ArkTS DataView. |
 
 **Returns**:
 
@@ -4154,10 +4149,10 @@ Obtains properties of a DataView.
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | napi_value dataview | The napi_value for the DataView whose properties are being checked. |
-| size_t* bytelength | The number of elements in the DataView. |
-| void** data | The data buffer underlying the DataView. |
-| napi_value* arraybuffer | The ArrayBuffer underlying the DataView. |
-| size_t* byte_offset | The byte offset within the underlying arraybuffer |
+| size_t\* bytelength | The number of elements in the DataView. |
+| void\*\* data | The data buffer underlying the DataView. |
+| napi_value\* arraybuffer | The ArrayBuffer underlying the DataView. |
+| size_t\* byte_offset | The byte offset within the underlying arraybuffer |
 
 **Returns**:
 
@@ -4187,7 +4182,7 @@ Obtains the array length.
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | napi_value value | The napi_value representing the ArkTS Array being queried. |
-| uint32_t* result | The length of the array. |
+| uint32_t\* result | The length of the array. |
 
 **Returns**:
 
@@ -4217,7 +4212,7 @@ Obtains the prototype of an ArkTS object.
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | napi_value object | The napi_value representing an ArkTS Object whose prototype to return. |
-| napi_value* result | A napi_value representing prototype of the object. |
+| napi_value\* result | A napi_value representing prototype of the object. |
 
 **Returns**:
 
@@ -4247,7 +4242,7 @@ Obtains the external data pointer previously passed through napi_create_external
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | napi_value value | JavaScript external value. |
-| void** result | The data wrapped by the JavaScript external value. |
+| void\*\* result | The data wrapped by the JavaScript external value. |
 
 **Returns**:
 
@@ -4277,7 +4272,7 @@ Coerce the given ArkTS value to an ArkTS boolean value.
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | napi_value value | The ArkTS value to coerce. |
-| napi_value* result | The coerced ArkTS boolean value. |
+| napi_value\* result | The coerced ArkTS boolean value. |
 
 **Returns**:
 
@@ -4307,7 +4302,7 @@ Coerce the given ArkTS value to an ArkTS number value.
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | napi_value value | The ArkTS value to coerce. |
-| napi_value* result | The coerced ArkTS number value. |
+| napi_value\* result | The coerced ArkTS number value. |
 
 **Returns**:
 
@@ -4337,7 +4332,7 @@ Coerce the given ArkTS value to an ArkTS object value.
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | napi_value value | The ArkTS value to coerce. |
-| napi_value* result | The coerced ArkTS object value. |
+| napi_value\* result | The coerced ArkTS object value. |
 
 **Returns**:
 
@@ -4367,7 +4362,7 @@ Coerce the given ArkTS value to an ArkTS string value.
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | napi_value value | The ArkTS value to coerce. |
-| napi_value* result | The coerced ArkTS string value. |
+| napi_value\* result | The coerced ArkTS string value. |
 
 **Returns**:
 
@@ -4398,7 +4393,7 @@ Invoke instanceof operation on the object.
 | napi_env env | Current running virtual machine context. |
 | napi_value object | The ArkTS object to check. |
 | napi_value constructor | The ArkTS constructor function to check against. |
-| bool* result | Set to true if the given ArkTS object instanceof constructor. |
+| bool\* result | Set to true if the given ArkTS object instanceof constructor. |
 
 **Returns**:
 
@@ -4428,7 +4423,7 @@ Checks if the ArkTS value is an ArkTS Array.
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | napi_value value | The ArkTS value to check. |
-| bool* result | Whether the given ArkTS value is an ArkTS Array. |
+| bool\* result | Whether the given ArkTS value is an ArkTS Array. |
 
 **Returns**:
 
@@ -4459,7 +4454,7 @@ Checks if the two ArkTS values are equal.
 | napi_env env | Current running virtual machine context. |
 | napi_value lhs | The ArkTS value to check. |
 | napi_value rhs | The ArkTS value to check against. |
-| bool* result | Whether the two given ArkTS values are equal. |
+| bool\* result | Whether the two given ArkTS values are equal. |
 
 **Returns**:
 
@@ -4489,7 +4484,7 @@ Obtains the names of the enumerable properties of object as an Array of Strings.
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | napi_value object | The ArkTS object from which the property is retrieved. |
-| napi_value* result | An ArkTS Array that contains the attribute names of the object. |
+| napi_value\* result | An ArkTS Array that contains the attribute names of the object. |
 
 **Returns**:
 
@@ -4551,7 +4546,7 @@ Get the requests property of the given ArkTS Object.
 | napi_env env | Current running virtual machine context. |
 | napi_value object | The ArkTS object. |
 | napi_value key | The name of the property to get. |
-| napi_value* result | The value of the property. |
+| napi_value\* result | The value of the property. |
 
 **Returns**:
 
@@ -4582,7 +4577,7 @@ Check if the given ArkTS Object has the named property or not.
 | napi_env env | Current running virtual machine context. |
 | napi_value object | The ArkTS object. |
 | napi_value key | The name of the property to check. |
-| bool* result | Whether the property exists on the object or not. |
+| bool\* result | Whether the property exists on the object or not. |
 
 **Returns**:
 
@@ -4613,7 +4608,7 @@ Delete the named property of the given ArkTS Object.
 | napi_env env | Current running virtual machine context. |
 | napi_value object | The ArkTS object. |
 | napi_value key | The name of the property to delete. |
-| bool* result | Whether the execution is succeed or not. Can optionally be ignored by passing nullptr. |
+| bool\* result | Whether the execution is succeed or not. Can optionally be ignored by passing nullptr. |
 
 **Returns**:
 
@@ -4643,7 +4638,7 @@ Set a property on the given ArkTS Object.
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | napi_value object | The ArkTS object. |
-| const char* utf8name | The name of the property to set. |
+| const char\* utf8name | The name of the property to set. |
 | napi_value value | The property value. |
 
 **Returns**:
@@ -4674,8 +4669,8 @@ Get the requests property of the given ArkTS Object.
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | napi_value object | The ArkTS object. |
-| const char* utf8name | The name of the property to get. |
-| napi_value* result | The value of the property. |
+| const char\* utf8name | The name of the property to get. |
+| napi_value\* result | The value of the property. |
 
 **Returns**:
 
@@ -4705,8 +4700,8 @@ Check if the given ArkTS Object has the named property or not.
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | napi_value object | The ArkTS object. |
-| const char* utf8name | The name of the property to check. |
-| bool* result | Whether the property exists on the object or not. |
+| const char\* utf8name | The name of the property to check. |
+| bool\* result | Whether the property exists on the object or not. |
 
 **Returns**:
 
@@ -4768,7 +4763,7 @@ Get the requests element of the given ArkTS Array.
 | napi_env env | Current running virtual machine context. |
 | napi_value object | The ArkTS Array. |
 | uint32_t index | The index of the element to get. |
-| napi_value* result | The value of the element. |
+| napi_value\* result | The value of the element. |
 
 **Returns**:
 
@@ -4799,7 +4794,7 @@ Check if the given ArkTS Array has an element at the requested index.
 | napi_env env | Current running virtual machine context. |
 | napi_value object | The ArkTS Array. |
 | uint32_t index | The name of the property to check. |
-| bool* result | Whether the property exists on the Array or not. |
+| bool\* result | Whether the property exists on the Array or not. |
 
 **Returns**:
 
@@ -4830,7 +4825,7 @@ Delete the special index from the given ArkTS Array.
 | napi_env env | Current running virtual machine context. |
 | napi_value object | The ArkTS Array. |
 | uint32_t index | The index of the element to delete. |
-| bool* result | Whether the execution is succeed or not. Can optionally  be ignored by passing nullptr. |
+| bool\* result | Whether the execution is succeed or not. Can optionally  be ignored by passing nullptr. |
 
 **Returns**:
 
@@ -4861,7 +4856,7 @@ Efficient define multiple properties on the given ArkTS Object by napi_property_
 | napi_env env | Current running virtual machine context. |
 | napi_value object | The ArkTS Object. |
 | size_t property_count | The count of elements in the properties array. |
-| const napi_property_descriptor* properties | The properties array. |
+| const napi_property_descriptor\* properties | The properties array. |
 
 **Returns**:
 
@@ -4893,8 +4888,8 @@ Invoke an ArkTS function. This is the primary mechanism to call back into JavaSc
 | napi_value recv | The this value passed to the called function |
 | napi_value func | The ArkTS function to be invoked. |
 | size_t argc | The count of elements in the argv array. |
-| const napi_value* argv | ArkTS values passed in as arguments to the function. |
-| napi_value* result | Whether the provided 'type_tag' is matched with the tag on the ArkTS object 'value'. |
+| const napi_value\* argv | ArkTS values passed in as arguments to the function. |
+| napi_value\* result | Whether the provided 'type_tag' is matched with the tag on the ArkTS object 'value'. |
 
 **Returns**:
 
@@ -4924,10 +4919,10 @@ Obtains callback details about the call like arguments, this from given callback
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | napi_callback_info cbinfo | The callback info. |
-| size_t* argc | Size of the argv array. |
-| napi_value* argv | The Array which arguments will be copied to. If there are more arguments than the provided count, only the requested number of arguments are copied. If there are fewer arguments provided, the rest argv is filled with undefined. Can optionally be ignored by passing nullptr. |
-| napi_value* this_arg | Receives the ArkTS this argument for the call. Can optionally be ignored by passing nullptr. |
-| void** data | Receives the data pointer for the callback. Can optionally be ignored by passing nullptr. |
+| size_t\* argc | Size of the argv array. |
+| napi_value\* argv | The Array which arguments will be copied to. If there are more arguments than the provided count, only the requested number of arguments are copied. If there are fewer arguments provided, the rest argv is filled with undefined. Can optionally be ignored by passing nullptr. |
+| napi_value\* this_arg | Receives the ArkTS this argument for the call. Can optionally be ignored by passing nullptr. |
+| void\*\* data | Receives the data pointer for the callback. Can optionally be ignored by passing nullptr. |
 
 **Returns**:
 
@@ -4957,7 +4952,7 @@ Obtains callback details about the call like arguments, this from given callback
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | napi_callback_info cbinfo | The callback info. |
-| napi_value* result | The new.target of the constructor call. |
+| napi_value\* result | The new.target of the constructor call. |
 
 **Returns**:
 
@@ -4988,8 +4983,8 @@ Instantiate a new ArkTS value using a given napi_value that represents the const
 | napi_env env | Current running virtual machine context. |
 | napi_value constructor | The ArkTS function to be invoked as a constructor. |
 | size_t argc | The count of elements in the argv array. |
-| const napi_value* argv | Array of ArkTS values representing the arguments to the constructor. If argc is 0 this parameter may be omitted by passing in nullptr. |
-| napi_value* result | The ArkTS object returned, which in this case is the constructed object. |
+| const napi_value\* argv | Array of ArkTS values representing the arguments to the constructor. If argc is 0 this parameter may be omitted by passing in nullptr. |
+| napi_value\* result | The ArkTS object returned, which in this case is the constructed object. |
 
 **Returns**:
 
@@ -5019,10 +5014,10 @@ Wraps a native instance in a ArkTS object. The native instance can be retrieved 
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | napi_value js_object | The ArkTS object that will be the wrapper for the native object. |
-| void* native_object | The native instance that will be wrapped in the ArkTS object. |
+| void\* native_object | The native instance that will be wrapped in the ArkTS object. |
 | napi_finalize finalize_cb | Native callback that can be used to free the native instance when the JavaScript object has been garbage-collected. |
-| void* finalize_hint | Optional contextual hint that is passed to the finalize callback. |
-| napi_ref* result | Optional reference to the wrapped object. |
+| void\* finalize_hint | Optional contextual hint that is passed to the finalize callback. |
+| napi_ref\* result | Optional reference to the wrapped object. |
 
 **Returns**:
 
@@ -5052,7 +5047,7 @@ Retrieves a native instance that was previously wrapped in an ArkTS object using
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | napi_value js_object | The ArkTS object. |
-| void** result | Pointer to the wrapped native instance. |
+| void\*\* result | Pointer to the wrapped native instance. |
 
 **Returns**:
 
@@ -5082,7 +5077,7 @@ Retrieves a native instance that was previously wrapped in the ArkTS object js_o
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | napi_value js_object | The ArkTS object. |
-| void** result | Pointer to the wrapped native instance. |
+| void\*\* result | Pointer to the wrapped native instance. |
 
 **Returns**:
 
@@ -5115,8 +5110,8 @@ Allocate a work object that is used to execute logic asynchronously.
 | napi_value async_resource_name |  Identifier for the kind of resource that is being provided for diagnostic information exposed by the HiTrace. |
 | napi_async_execute_callback execute | The native function which should be called to execute the logic asynchronously. The given function is called from a worker pool thread and can execute in parallel with the main event loop thread. |
 | napi_async_complete_callback complete | The native function which will be called when the asynchronous logic is completed or is cancelled. The given function is called from the main event loop thread. |
-| void* data | User-provided data context. This will be passed back into the execute and complete functions. |
-| napi_async_work* result | The handle to the newly created async work. |
+| void\* data | User-provided data context. This will be passed back into the execute and complete functions. |
+| napi_async_work\* result | The handle to the newly created async work. |
 
 **Returns**:
 
@@ -5233,12 +5228,12 @@ Wraps a native instance in an ArkTS object.
 | -- | -- |
 | napi_env env | The environment that the API is invoked under. |
 | napi_value js_object | The ArkTS object that will be the wrapper for the native object. |
-| void* native_object | The native instance that will be wrapped in the ArkTS object. |
+| void\* native_object | The native instance that will be wrapped in the ArkTS object. |
 | napi_finalize finalize_cb | Optional native callback that can be used to free the native instance when the ArkTS object has been garbage-collected. |
 | bool async_finalizer | A boolean value to determine that finalize_cb execute async or not. |
-| void* finalize_hint | Optional contextual hint that is passed to the finalize callback. |
+| void\* finalize_hint | Optional contextual hint that is passed to the finalize callback. |
 | size_t native_binding_size | The size of native binding. |
-| napi_ref* result | Optional reference to the wrapped object. |
+| napi_ref\* result | Optional reference to the wrapped object. |
 
 **Returns**:
 
@@ -5267,7 +5262,7 @@ To create a new virtual machine context.
 | Parameter | Description |
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
-| napi_env *newEnv | New generated virtual machine context which is expected to be used later. |
+| napi_env \*newEnv | New generated virtual machine context which is expected to be used later. |
 
 **Returns**:
 
@@ -5352,7 +5347,7 @@ To open a critical scope.
 | Parameter | Description |
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
-| [napi_critical_scope](capi-arkts-napi-nativemodule-napi-critical-scope--8h.md)* scope | A critical scope of type of napi_critical_scope is generated. |
+| [napi_critical_scope](capi-arkts-napi-nativemodule-napi-critical-scope--8h.md)\* scope | A critical scope of type of napi_critical_scope is generated. |
 
 **Returns**:
 
@@ -5411,8 +5406,8 @@ To obtain a ArkTS string buffer cache within the critical scope.
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | napi_value value | An ArkTS string object which need be encoded with UTF16 format. |
-| const char16_t** buffer | String buffer cache of the ArkTS string object value. |
-| size_t* length | Length size of the string buffer cache which needs to be obtained. |
+| const char16_t\*\* buffer | String buffer cache of the ArkTS string object value. |
+| size_t\* length | Length size of the string buffer cache which needs to be obtained. |
 
 **Returns**:
 
@@ -5442,7 +5437,7 @@ Creates a strong reference for an ArkTS object to extend its lifespan. The calle
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | napi_value value | The napi_value that is being referenced. |
-| [napi_strong_ref](capi-arkts-napi-nativemodule-napi-strong-ref--8h.md)* result | napi_strong_ref pointing to the new strong reference. |
+| [napi_strong_ref](capi-arkts-napi-nativemodule-napi-strong-ref--8h.md)\* result | napi_strong_ref pointing to the new strong reference. |
 
 **Returns**:
 
@@ -5501,7 +5496,7 @@ Obtains the ArkTS Object associated with the strong reference.
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | [napi_strong_ref](capi-arkts-napi-nativemodule-napi-strong-ref--8h.md) ref | The napi_strong_ref of the value being requested. |
-| napi_value* result | The napi_value referenced by the napi_strong_ref. |
+| napi_value\* result | The napi_value referenced by the napi_strong_ref. |
 
 **Returns**:
 
@@ -5530,11 +5525,11 @@ Creates an ArkTS string from a UTF16-encoded C string.
 | Parameter | Description |
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
-| const char16_t* str | C string encoded in UTF16 format. |
+| const char16_t\* str | C string encoded in UTF16 format. |
 | size_t length | The length of the C string 'str'. |
 | [napi_finalize_callback](capi-native-api-h.md#napi_finalize_callback) finalize_callback | Native finalize callback used to recycle native resource. |
-| void* finalize_hint | Optional contextual hint that is passed to the finalize_callback. |
-| napi_value* result | Result of the ArkTS string from the UTF16-encoded C string. |
+| void\* finalize_hint | Optional contextual hint that is passed to the finalize_callback. |
+| napi_value\* result | Result of the ArkTS string from the UTF16-encoded C string. |
 
 **Returns**:
 
@@ -5563,11 +5558,11 @@ Creates an ArkTS string from a ASCII-encoded C string.
 | Parameter | Description |
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
-| const char* str | C string encoded in ASCII format. |
+| const char\* str | C string encoded in ASCII format. |
 | size_t length | The length of the C string 'str'. |
 | [napi_finalize_callback](capi-native-api-h.md#napi_finalize_callback) finalize_callback | Native finalize callback used to recycle native resource. |
-| void* finalize_hint | Optional contextual hint that is passed to the finalize_callback. |
-| napi_value* result | Result of the ArkTS string from the ASCII-encoded C string. |
+| void\* finalize_hint | Optional contextual hint that is passed to the finalize_callback. |
+| napi_value\* result | Result of the ArkTS string from the ASCII-encoded C string. |
 
 **Returns**:
 
@@ -5597,7 +5592,7 @@ Creates a strong sendable reference for an ArkTS object to extend its lifespan. 
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | napi_value value | The sendable ArkTS object that is being referenced. |
-| [napi_sendable_ref](capi-arkts-napi-nativemodule-napi-sendable-ref--8h.md)* result | The napi_sendable_ref pointing to the new strong sendable reference. |
+| [napi_sendable_ref](capi-arkts-napi-nativemodule-napi-sendable-ref--8h.md)\* result | The napi_sendable_ref pointing to the new strong sendable reference. |
 
 **Returns**:
 
@@ -5656,7 +5651,7 @@ Obtains the ArkTS Object associated with the strong reference.
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | [napi_sendable_ref](capi-arkts-napi-nativemodule-napi-sendable-ref--8h.md) ref | The sendable reference of the sendable object value being requested. |
-| napi_value* result | The sendable ArkTS object referenced by the sendable reference. |
+| napi_value\* result | The sendable ArkTS object referenced by the sendable reference. |
 
 **Returns**:
 
@@ -5686,7 +5681,7 @@ Throws an ArkTS Error with text information.
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
 | int32_t errorCode | Error code to be set on the error object. |
-| const char* msg | C string representing the text to be associated with the error object. |
+| const char\* msg | C string representing the text to be associated with the error object. |
 
 **Returns**:
 
@@ -5715,7 +5710,7 @@ Creates a callsite info handle for caching inline cache (IC) information of prop
 | Parameter | Description |
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
-| [napi_callsite_info](capi-arkts-napi-nativemodule-napi-callsite-info--8h.md)* result | Pointer to napi_callsite_info to receive the created callsite info handle. |
+| [napi_callsite_info](capi-arkts-napi-nativemodule-napi-callsite-info--8h.md)\* result | Pointer to napi_callsite_info to receive the created callsite info handle. |
 
 **Returns**:
 
@@ -5776,8 +5771,8 @@ Uses callsite info to quickly get an object property value. When the IC hits (th
 | napi_value object | The object to get the property from. |
 | napi_value key | The key name of the property to get. |
 | [napi_callsite_info](capi-arkts-napi-nativemodule-napi-callsite-info--8h.md) info | Callsite info handle for IC caching. Can be NULL. |
-| napi_value* result | Pointer to napi_value to receive the property value. |
-| bool* hit | Receives whether the IC cache was hit (true) or missed (false). |
+| napi_value\* result | Pointer to napi_value to receive the property value. |
+| bool\* hit | Receives whether the IC cache was hit (true) or missed (false). |
 
 **Returns**:
 
@@ -5810,7 +5805,7 @@ Uses callsite info to quickly set an object property value. When the IC hits (th
 | napi_value key | The key name of the property to set. |
 | napi_value value | The property value to set. |
 | [napi_callsite_info](capi-arkts-napi-nativemodule-napi-callsite-info--8h.md) info | Callsite info handle for IC caching. Can be NULL. |
-| bool* hit | Receives whether the IC cache was hit (true) or missed (false). |
+| bool\* hit | Receives whether the IC cache was hit (true) or missed (false). |
 
 **Returns**:
 
@@ -5839,7 +5834,7 @@ To obtain the count of global object in current ArkTS runtime thread.
 | Parameter | Description |
 | -- | -- |
 | napi_env env | Current running virtual machine context. |
-| size_t* count | The count number of global object. |
+| size_t\* count | The count number of global object. |
 
 **Returns**:
 
@@ -5872,7 +5867,7 @@ Creates a microtask scope in the current ArkTS runtime. Within this scope, micro
 | Parameter | Description |
 | -- | -- |
 | napi_env env | [in] Current running virtual machine context. |
-| [napi_microtask_scope](capi-arkts-napi-nativemodule-napi-microtask-scope--8h.md)* scope | [out] The microtask scope generated. |
+| [napi_microtask_scope](capi-arkts-napi-nativemodule-napi-microtask-scope--8h.md)\* scope | [out] The microtask scope generated. |
 
 **Returns**:
 
@@ -5933,6 +5928,6 @@ To register a native sendable module which will be utilized in different threads
 
 | Parameter | Description |
 | -- | -- |
-| [napi_module](../../apis-third_party/c-apis/capi--api-module.md)* mod | [in] Native module of type 'napi_module' to be registered. |
+| [napi_module](../../apis-third_party/c-apis/capi--api-module.md)\* mod | [in] Native module of type 'napi_module' to be registered. |
 
 

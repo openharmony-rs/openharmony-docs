@@ -26,12 +26,12 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| [OH_Crypto_ErrCode OH_CryptoRand_Create(OH_CryptoRand **ctx)](#oh_cryptorand_create) | 创建随机数生成器上下文。 |
-| [OH_Crypto_ErrCode OH_CryptoRand_GenerateRandom(OH_CryptoRand *ctx, int len, Crypto_DataBlob *out)](#oh_cryptorand_generaterandom) | 生成随机数。 |
-| [const char *OH_CryptoRand_GetAlgoName(OH_CryptoRand *ctx)](#oh_cryptorand_getalgoname) | 获取随机数生成器的算法名称。 |
-| [OH_Crypto_ErrCode OH_CryptoRand_SetSeed(OH_CryptoRand *ctx, Crypto_DataBlob *seed)](#oh_cryptorand_setseed) | 设置随机数生成器的种子。 |
-| [OH_Crypto_ErrCode OH_CryptoRand_EnableHardwareEntropy(OH_CryptoRand *ctx)](#oh_cryptorand_enablehardwareentropy) | 启用硬件熵源。 |
-| [void OH_CryptoRand_Destroy(OH_CryptoRand *ctx)](#oh_cryptorand_destroy) | 销毁随机数生成器上下文。 |
+| [OH_Crypto_ErrCode OH_CryptoRand_Create(OH_CryptoRand \*\*ctx)](#oh_cryptorand_create) | 创建随机数生成器上下文。 |
+| [OH_Crypto_ErrCode OH_CryptoRand_GenerateRandom(OH_CryptoRand \*ctx, int len, Crypto_DataBlob \*out)](#oh_cryptorand_generaterandom) | 生成随机数。 |
+| [const char \*OH_CryptoRand_GetAlgoName(OH_CryptoRand \*ctx)](#oh_cryptorand_getalgoname) | 获取随机数生成器的算法名称。 |
+| [OH_Crypto_ErrCode OH_CryptoRand_SetSeed(OH_CryptoRand \*ctx, Crypto_DataBlob \*seed)](#oh_cryptorand_setseed) | 设置随机数生成器的种子。 |
+| [OH_Crypto_ErrCode OH_CryptoRand_EnableHardwareEntropy(OH_CryptoRand \*ctx)](#oh_cryptorand_enablehardwareentropy) | 启用硬件熵源。 |
+| [void OH_CryptoRand_Destroy(OH_CryptoRand \*ctx)](#oh_cryptorand_destroy) | 销毁随机数生成器上下文。 |
 
 ## 函数说明
 
@@ -57,7 +57,7 @@ OH_Crypto_ErrCode OH_CryptoRand_Create(OH_CryptoRand **ctx)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_CryptoRand](capi-cryptorandapi-oh-cryptorand.md) **ctx | [out] 指向随机数生成器上下文指针的指针。ctx不能为NULL，*ctx必须为NULL。 |
+| [OH_CryptoRand](capi-cryptorandapi-oh-cryptorand.md) \*\*ctx | [out] 指向随机数生成器上下文指针的指针。ctx不能为NULL，*ctx必须为NULL。 |
 
 **返回值：**
 
@@ -87,9 +87,9 @@ OH_Crypto_ErrCode OH_CryptoRand_GenerateRandom(OH_CryptoRand *ctx, int len, Cryp
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_CryptoRand](capi-cryptorandapi-oh-cryptorand.md) *ctx | [in] 随机数生成器上下文。不能为NULL。 |
+| [OH_CryptoRand](capi-cryptorandapi-oh-cryptorand.md) \*ctx | [in] 随机数生成器上下文。不能为NULL。 |
 | int len | [in] 随机数的字节长度。 |
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *out | [out] 指向用于存储随机数的Crypto_DataBlob结构体的指针。不能为NULL。调用前需将out初始化为{0}，不要预分配out->data内存。 |
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) \*out | [out] 指向用于存储随机数的Crypto_DataBlob结构体的指针。不能为NULL。调用前需将out初始化为{0}，不要预分配out->data内存。 |
 
 **返回值：**
 
@@ -117,13 +117,13 @@ const char *OH_CryptoRand_GetAlgoName(OH_CryptoRand *ctx)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_CryptoRand](capi-cryptorandapi-oh-cryptorand.md) *ctx | [in] 随机数生成器上下文。不能为NULL。 |
+| [OH_CryptoRand](capi-cryptorandapi-oh-cryptorand.md) \*ctx | [in] 随机数生成器上下文。不能为NULL。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| const char * | 返回随机数生成器的算法名称，不需要调用者释放，上下文销毁后不可使用。 |
+| const char \* | 返回随机数生成器的算法名称，不需要调用者释放，上下文销毁后不可使用。 |
 
 ### OH_CryptoRand_SetSeed()
 
@@ -145,8 +145,8 @@ OH_Crypto_ErrCode OH_CryptoRand_SetSeed(OH_CryptoRand *ctx, Crypto_DataBlob *see
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_CryptoRand](capi-cryptorandapi-oh-cryptorand.md) *ctx | [in] 随机数生成器上下文。不能为NULL。 |
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *seed | [in] 种子数据。本接口会对seed中的数据进行深拷贝，调用者在接口返回后可立即释放seed。不能为NULL。 |
+| [OH_CryptoRand](capi-cryptorandapi-oh-cryptorand.md) \*ctx | [in] 随机数生成器上下文。不能为NULL。 |
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) \*seed | [in] 种子数据。本接口会对seed中的数据进行深拷贝，调用者在接口返回后可立即释放seed。不能为NULL。 |
 
 **返回值：**
 
@@ -174,7 +174,7 @@ OH_Crypto_ErrCode OH_CryptoRand_EnableHardwareEntropy(OH_CryptoRand *ctx)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_CryptoRand](capi-cryptorandapi-oh-cryptorand.md) *ctx | [in] 随机数生成器上下文。不能为NULL。 |
+| [OH_CryptoRand](capi-cryptorandapi-oh-cryptorand.md) \*ctx | [in] 随机数生成器上下文。不能为NULL。 |
 
 **返回值：**
 
@@ -202,6 +202,6 @@ void OH_CryptoRand_Destroy(OH_CryptoRand *ctx)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_CryptoRand](capi-cryptorandapi-oh-cryptorand.md) *ctx | [in] 随机数生成器上下文。 |
+| [OH_CryptoRand](capi-cryptorandapi-oh-cryptorand.md) \*ctx | [in] 随机数生成器上下文。 |
 
 

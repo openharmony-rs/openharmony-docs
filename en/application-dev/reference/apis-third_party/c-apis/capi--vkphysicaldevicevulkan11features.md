@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| void* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
+| void\* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
 | VkBool32 storageBuffer16BitAccess | <!--Device-VkBool32 storageBuffer16BitAccess--><!--Device-VkBool32 storageBuffer16BitAccess-End--> |
 | VkBool32 uniformAndStorageBuffer16BitAccess | <!--Device-VkBool32 uniformAndStorageBuffer16BitAccess--><!--Device-VkBool32 uniformAndStorageBuffer16BitAccess-End--> |
 | VkBool32 storagePushConstant16 | <!--Device-VkBool32 storagePushConstant16--><!--Device-VkBool32 storagePushConstant16-End--> |

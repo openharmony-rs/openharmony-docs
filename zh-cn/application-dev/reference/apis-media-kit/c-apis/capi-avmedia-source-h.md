@@ -35,30 +35,30 @@
 
 | 名称 | typedef关键字 | 描述 |
 | -- | -- | -- |
-| [OH_AVHttpHeader *OH_AVHttpHeader_Create(void)](#oh_avhttpheader_create) | - | 创建一个HTTP头部实例。 |
-| [OH_AVErrCode OH_AVHttpHeader_Destroy(OH_AVHttpHeader *header)](#oh_avhttpheader_destroy) | - | 释放一个HTTP头部实例。 |
-| [OH_AVErrCode OH_AVHttpHeader_GetCount(OH_AVHttpHeader *header, uint32_t *count)](#oh_avhttpheader_getcount) | - | 获取HTTP头部实例中的记录项数量。 |
-| [OH_AVErrCode OH_AVHttpHeader_AddRecord(OH_AVHttpHeader *header, const char *key, const char *value)](#oh_avhttpheader_addrecord) | - | 向HTTP头部实例中添加一个键值对记录。 |
-| [OH_AVErrCode OH_AVHttpHeader_GetRecord(OH_AVHttpHeader *header, uint32_t index, const char **key, const char **value)](#oh_avhttpheader_getrecord) | - | 通过索引获取HTTP头部实例中的键值对记录。 |
-| [OH_AVMediaSource *OH_AVMediaSource_CreateWithUrl(const char *url, OH_AVHttpHeader *header)](#oh_avmediasource_createwithurl) | - | 通过URL创建媒体源。 |
-| [OH_AVMediaSource *OH_AVMediaSource_CreateWithDataSource(OH_AVDataSource *dataSource)](#oh_avmediasource_createwithdatasource) | - | 通过OH_AVDataSource创建媒体源。 |
-| [OH_AVMediaSource *OH_AVMediaSource_CreateWithFd(int32_t fd, int64_t offset, int64_t size)](#oh_avmediasource_createwithfd) | - | 通过文件描述符（FileDescriptor）创建媒体源。 |
-| [OH_AVErrCode OH_AVMediaSource_Destroy(OH_AVMediaSource *source)](#oh_avmediasource_destroy) | - | 释放media source实例。 |
-| [OH_AVErrCode OH_AVMediaSource_SetMimeType(OH_AVMediaSource *source, const char *mimetype)](#oh_avmediasource_setmimetype) | - | 设置媒体MIME类型以处理扩展媒体源。 |
-| [OH_AVErrCode OH_AVMediaSourceLoadingRequest_GetUrl(OH_AVMediaSourceLoadingRequest *request, const char **url)](#oh_avmediasourceloadingrequest_geturl) | - | 获取请求的URL。 |
-| [OH_AVErrCode OH_AVMediaSourceLoadingRequest_GetHttpHeader(OH_AVMediaSourceLoadingRequest *request, OH_AVHttpHeader **header)](#oh_avmediasourceloadingrequest_gethttpheader) | - | 获取请求的HTTP头部。 |
-| [int32_t OH_AVMediaSourceLoadingRequest_RespondData(OH_AVMediaSourceLoadingRequest *request, int64_t uuid, int64_t offset, const uint8_t *data, uint64_t dataSize)](#oh_avmediasourceloadingrequest_responddata) | - | 用于向AVPlayer发送请求数据的接口。 |
-| [void OH_AVMediaSourceLoadingRequest_RespondHeader(OH_AVMediaSourceLoadingRequest *request, int64_t uuid, OH_AVHttpHeader *header, const char *redirectUrl)](#oh_avmediasourceloadingrequest_respondheader) | - | 应用用于向AVPlayer发送响应头部的接口，必须在首次调用[OH_AVMediaSourceLoadingRequest_RespondData](capi-avmedia-source-h.md#oh_avmediasourceloadingrequest_responddata)之前调用。 |
-| [void OH_AVMediaSourceLoadingRequest_FinishLoading(OH_AVMediaSourceLoadingRequest *request, int64_t uuid, AVLoadingRequestError error)](#oh_avmediasourceloadingrequest_finishloading) | - | 通知播放器当前请求的状态。在推送完单个资源的所有数据后，应用应发送LOADING_ERROR_SUCCESS状态，以通知播放器资源推送已完成。 |
-| [OH_AVMediaSourceLoader *OH_AVMediaSourceLoader_Create(void)](#oh_avmediasourceloader_create) | - | 创建一个OH_AVMediaSourceLoader实例。成功时返回OH_AVMediaSourceLoader指针，失败时返回空指针。 |
-| [OH_AVErrCode OH_AVMediaSourceLoader_Destroy(OH_AVMediaSourceLoader *loader)](#oh_avmediasourceloader_destroy) | - | 释放OH_AVMediaSourceLoader实例。 |
-| [OH_AVErrCode OH_AVMediaSource_SetMediaSourceLoader(OH_AVMediaSource *source, OH_AVMediaSourceLoader *loader)](#oh_avmediasource_setmediasourceloader) | - | 为媒体源实例设置一个源加载器。 |
-| [typedef int64_t (\*OH_AVMediaSourceLoaderOnSourceOpenedCallback)(OH_AVMediaSourceLoadingRequest *request, void *userData)](#oh_avmediasourceloaderonsourceopenedcallback) | OH_AVMediaSourceLoaderOnSourceOpenedCallback | 定义由服务端调用的SourceOpenCallback函数。客户端应处理传入的请求，并返回所打开资源的唯一句柄。 客户端必须在处理完请求后立即返回句柄。 |
-| [typedef void (\*OH_AVMediaSourceLoaderOnSourceReadCallback)(int64_t uuid, int64_t requestedOffset, int64_t requestedLength, void *userData)](#oh_avmediasourceloaderonsourcereadcallback) | OH_AVMediaSourceLoaderOnSourceReadCallback | 定义由服务端调用的SourceReadCallback函数。客户端应记录读取请求，并在有足够数据时通过请求对象的[OH_AVMediaSourceLoadingRequest_RespondData](capi-avmedia-source-h.md#oh_avmediasourceloadingrequest_responddata)和[OH_AVMediaSourceLoadingRequest_RespondHeader](capi-avmedia-source-h.md#oh_avmediasourceloadingrequest_respondheader) 方法推送数据。客户端必须在处理完请求后立即返回。 |
-| [typedef void (\*OH_AVMediaSourceLoaderOnSourceClosedCallback)(int64_t uuid, void *userData)](#oh_avmediasourceloaderonsourceclosedcallback) | OH_AVMediaSourceLoaderOnSourceClosedCallback | 定义由服务端调用的SourceCloseCallback函数。客户端应释放相关资源，并在处理完请求后立即返回。 |
-| [OH_AVErrCode OH_AVMediaSourceLoader_SetSourceOpenCallback(OH_AVMediaSourceLoader *loader, OH_AVMediaSourceLoaderOnSourceOpenedCallback callback, void *userData)](#oh_avmediasourceloader_setsourceopencallback) | - | 为OH_AVMediaSourceLoader设置打开回调函数。 |
-| [OH_AVErrCode OH_AVMediaSourceLoader_SetSourceReadCallback(OH_AVMediaSourceLoader *loader, OH_AVMediaSourceLoaderOnSourceReadCallback callback, void *userData)](#oh_avmediasourceloader_setsourcereadcallback) | - | 为OH_AVMediaSourceLoader设置读取回调函数。 |
-| [OH_AVErrCode OH_AVMediaSourceLoader_SetSourceCloseCallback(OH_AVMediaSourceLoader *loader, OH_AVMediaSourceLoaderOnSourceClosedCallback callback, void *userData)](#oh_avmediasourceloader_setsourceclosecallback) | - | 为OH_AVMediaSourceLoader设置关闭回调函数。 |
+| [OH_AVHttpHeader \*OH_AVHttpHeader_Create(void)](#oh_avhttpheader_create) | - | 创建一个HTTP头部实例。 |
+| [OH_AVErrCode OH_AVHttpHeader_Destroy(OH_AVHttpHeader \*header)](#oh_avhttpheader_destroy) | - | 释放一个HTTP头部实例。 |
+| [OH_AVErrCode OH_AVHttpHeader_GetCount(OH_AVHttpHeader \*header, uint32_t \*count)](#oh_avhttpheader_getcount) | - | 获取HTTP头部实例中的记录项数量。 |
+| [OH_AVErrCode OH_AVHttpHeader_AddRecord(OH_AVHttpHeader \*header, const char \*key, const char \*value)](#oh_avhttpheader_addrecord) | - | 向HTTP头部实例中添加一个键值对记录。 |
+| [OH_AVErrCode OH_AVHttpHeader_GetRecord(OH_AVHttpHeader \*header, uint32_t index, const char \*\*key, const char \*\*value)](#oh_avhttpheader_getrecord) | - | 通过索引获取HTTP头部实例中的键值对记录。 |
+| [OH_AVMediaSource \*OH_AVMediaSource_CreateWithUrl(const char \*url, OH_AVHttpHeader \*header)](#oh_avmediasource_createwithurl) | - | 通过URL创建媒体源。 |
+| [OH_AVMediaSource \*OH_AVMediaSource_CreateWithDataSource(OH_AVDataSource \*dataSource)](#oh_avmediasource_createwithdatasource) | - | 通过OH_AVDataSource创建媒体源。 |
+| [OH_AVMediaSource \*OH_AVMediaSource_CreateWithFd(int32_t fd, int64_t offset, int64_t size)](#oh_avmediasource_createwithfd) | - | 通过文件描述符（FileDescriptor）创建媒体源。 |
+| [OH_AVErrCode OH_AVMediaSource_Destroy(OH_AVMediaSource \*source)](#oh_avmediasource_destroy) | - | 释放media source实例。 |
+| [OH_AVErrCode OH_AVMediaSource_SetMimeType(OH_AVMediaSource \*source, const char \*mimetype)](#oh_avmediasource_setmimetype) | - | 设置媒体MIME类型以处理扩展媒体源。 |
+| [OH_AVErrCode OH_AVMediaSourceLoadingRequest_GetUrl(OH_AVMediaSourceLoadingRequest \*request, const char \*\*url)](#oh_avmediasourceloadingrequest_geturl) | - | 获取请求的URL。 |
+| [OH_AVErrCode OH_AVMediaSourceLoadingRequest_GetHttpHeader(OH_AVMediaSourceLoadingRequest \*request, OH_AVHttpHeader \*\*header)](#oh_avmediasourceloadingrequest_gethttpheader) | - | 获取请求的HTTP头部。 |
+| [int32_t OH_AVMediaSourceLoadingRequest_RespondData(OH_AVMediaSourceLoadingRequest \*request, int64_t uuid, int64_t offset, const uint8_t \*data, uint64_t dataSize)](#oh_avmediasourceloadingrequest_responddata) | - | 用于向AVPlayer发送请求数据的接口。 |
+| [void OH_AVMediaSourceLoadingRequest_RespondHeader(OH_AVMediaSourceLoadingRequest \*request, int64_t uuid, OH_AVHttpHeader \*header, const char \*redirectUrl)](#oh_avmediasourceloadingrequest_respondheader) | - | 应用用于向AVPlayer发送响应头部的接口，必须在首次调用[OH_AVMediaSourceLoadingRequest_RespondData](capi-avmedia-source-h.md#oh_avmediasourceloadingrequest_responddata)之前调用。 |
+| [void OH_AVMediaSourceLoadingRequest_FinishLoading(OH_AVMediaSourceLoadingRequest \*request, int64_t uuid, AVLoadingRequestError error)](#oh_avmediasourceloadingrequest_finishloading) | - | 通知播放器当前请求的状态。在推送完单个资源的所有数据后，应用应发送LOADING_ERROR_SUCCESS状态，以通知播放器资源推送已完成。 |
+| [OH_AVMediaSourceLoader \*OH_AVMediaSourceLoader_Create(void)](#oh_avmediasourceloader_create) | - | 创建一个OH_AVMediaSourceLoader实例。成功时返回OH_AVMediaSourceLoader指针，失败时返回空指针。 |
+| [OH_AVErrCode OH_AVMediaSourceLoader_Destroy(OH_AVMediaSourceLoader \*loader)](#oh_avmediasourceloader_destroy) | - | 释放OH_AVMediaSourceLoader实例。 |
+| [OH_AVErrCode OH_AVMediaSource_SetMediaSourceLoader(OH_AVMediaSource \*source, OH_AVMediaSourceLoader \*loader)](#oh_avmediasource_setmediasourceloader) | - | 为媒体源实例设置一个源加载器。 |
+| [typedef int64_t (\*OH_AVMediaSourceLoaderOnSourceOpenedCallback)(OH_AVMediaSourceLoadingRequest \*request, void \*userData)](#oh_avmediasourceloaderonsourceopenedcallback) | OH_AVMediaSourceLoaderOnSourceOpenedCallback | 定义由服务端调用的SourceOpenCallback函数。客户端应处理传入的请求，并返回所打开资源的唯一句柄。 客户端必须在处理完请求后立即返回句柄。 |
+| [typedef void (\*OH_AVMediaSourceLoaderOnSourceReadCallback)(int64_t uuid, int64_t requestedOffset, int64_t requestedLength, void \*userData)](#oh_avmediasourceloaderonsourcereadcallback) | OH_AVMediaSourceLoaderOnSourceReadCallback | 定义由服务端调用的SourceReadCallback函数。客户端应记录读取请求，并在有足够数据时通过请求对象的[OH_AVMediaSourceLoadingRequest_RespondData](capi-avmedia-source-h.md#oh_avmediasourceloadingrequest_responddata)和[OH_AVMediaSourceLoadingRequest_RespondHeader](capi-avmedia-source-h.md#oh_avmediasourceloadingrequest_respondheader) 方法推送数据。客户端必须在处理完请求后立即返回。 |
+| [typedef void (\*OH_AVMediaSourceLoaderOnSourceClosedCallback)(int64_t uuid, void \*userData)](#oh_avmediasourceloaderonsourceclosedcallback) | OH_AVMediaSourceLoaderOnSourceClosedCallback | 定义由服务端调用的SourceCloseCallback函数。客户端应释放相关资源，并在处理完请求后立即返回。 |
+| [OH_AVErrCode OH_AVMediaSourceLoader_SetSourceOpenCallback(OH_AVMediaSourceLoader \*loader, OH_AVMediaSourceLoaderOnSourceOpenedCallback callback, void \*userData)](#oh_avmediasourceloader_setsourceopencallback) | - | 为OH_AVMediaSourceLoader设置打开回调函数。 |
+| [OH_AVErrCode OH_AVMediaSourceLoader_SetSourceReadCallback(OH_AVMediaSourceLoader \*loader, OH_AVMediaSourceLoaderOnSourceReadCallback callback, void \*userData)](#oh_avmediasourceloader_setsourcereadcallback) | - | 为OH_AVMediaSourceLoader设置读取回调函数。 |
+| [OH_AVErrCode OH_AVMediaSourceLoader_SetSourceCloseCallback(OH_AVMediaSourceLoader \*loader, OH_AVMediaSourceLoaderOnSourceClosedCallback callback, void \*userData)](#oh_avmediasourceloader_setsourceclosecallback) | - | 为OH_AVMediaSourceLoader设置关闭回调函数。 |
 
 ## 枚举类型说明
 
@@ -111,7 +111,7 @@ OH_AVHttpHeader *OH_AVHttpHeader_Create(void)
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_AVHttpHeader *](capi-avmediasource-oh-avhttpheader.md) | 成功时返回指向OH_AVHttpHeader实例的指针，失败时返回空指针。 |
+| [OH_AVHttpHeader \*](capi-avmediasource-oh-avhttpheader.md) | 成功时返回指向OH_AVHttpHeader实例的指针，失败时返回空指针。 |
 
 ### OH_AVHttpHeader_Destroy()
 
@@ -133,7 +133,7 @@ OH_AVErrCode OH_AVHttpHeader_Destroy(OH_AVHttpHeader *header)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVHttpHeader](capi-avmediasource-oh-avhttpheader.md) *header | 指向OH_AVHttpHeader实例的指针。 |
+| [OH_AVHttpHeader](capi-avmediasource-oh-avhttpheader.md) \*header | 指向OH_AVHttpHeader实例的指针。 |
 
 **返回值：**
 
@@ -161,8 +161,8 @@ OH_AVErrCode OH_AVHttpHeader_GetCount(OH_AVHttpHeader *header, uint32_t *count)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVHttpHeader](capi-avmediasource-oh-avhttpheader.md) *header | 指向OH_AVHttpHeader实例的指针。 |
-| uint32_t *count | 用于输出头部实例中记录项的数量。 |
+| [OH_AVHttpHeader](capi-avmediasource-oh-avhttpheader.md) \*header | 指向OH_AVHttpHeader实例的指针。 |
+| uint32_t \*count | 用于输出头部实例中记录项的数量。 |
 
 **返回值：**
 
@@ -190,9 +190,9 @@ OH_AVErrCode OH_AVHttpHeader_AddRecord(OH_AVHttpHeader *header, const char *key,
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVHttpHeader](capi-avmediasource-oh-avhttpheader.md) *header | 指向OH_AVHttpHeader实例的指针。 |
-| const char *key | 记录的键名。 |
-| const char *value | 记录的值。 |
+| [OH_AVHttpHeader](capi-avmediasource-oh-avhttpheader.md) \*header | 指向OH_AVHttpHeader实例的指针。 |
+| const char \*key | 记录的键名。 |
+| const char \*value | 记录的值。 |
 
 **返回值：**
 
@@ -220,10 +220,10 @@ OH_AVErrCode OH_AVHttpHeader_GetRecord(OH_AVHttpHeader *header, uint32_t index, 
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVHttpHeader](capi-avmediasource-oh-avhttpheader.md) *header | 指向OH_AVHttpHeader实例的指针。 |
+| [OH_AVHttpHeader](capi-avmediasource-oh-avhttpheader.md) \*header | 指向OH_AVHttpHeader实例的指针。 |
 | uint32_t index | 记录在头部中的位置。 |
-| const char **key | 用于输出记录的键名。 |
-| const char **value | 用于输出记录的值。 |
+| const char \*\*key | 用于输出记录的键名。 |
+| const char \*\*value | 用于输出记录的值。 |
 
 **返回值：**
 
@@ -251,14 +251,14 @@ OH_AVMediaSource *OH_AVMediaSource_CreateWithUrl(const char *url, OH_AVHttpHeade
 
 | 参数项 | 描述 |
 | -- | -- |
-| const char *url | 媒体源的URL。支持以下流媒体格式：HLS、HTTP-FLV、DASH和HTTPS。 |
-| [OH_AVHttpHeader](capi-avmediasource-oh-avhttpheader.md) *header | 附加到网络请求的HTTP头部。 |
+| const char \*url | 媒体源的URL。支持以下流媒体格式：HLS、HTTP-FLV、DASH和HTTPS。 |
+| [OH_AVHttpHeader](capi-avmediasource-oh-avhttpheader.md) \*header | 附加到网络请求的HTTP头部。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_AVMediaSource *](capi-avmediasource-oh-avmediasource.md) | 成功时返回指向OH_AVMediaSource实例的指针，失败时返回空指针。 |
+| [OH_AVMediaSource \*](capi-avmediasource-oh-avmediasource.md) | 成功时返回指向OH_AVMediaSource实例的指针，失败时返回空指针。 |
 
 ### OH_AVMediaSource_CreateWithDataSource()
 
@@ -280,13 +280,13 @@ OH_AVMediaSource *OH_AVMediaSource_CreateWithDataSource(OH_AVDataSource *dataSou
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVDataSource](../../apis-avcodec-kit/c-apis/capi-codecbase-oh-avdatasource.md) *dataSource | 指向OH_AVDataSource的指针。 |
+| [OH_AVDataSource](../../apis-avcodec-kit/c-apis/capi-codecbase-oh-avdatasource.md) \*dataSource | 指向OH_AVDataSource的指针。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_AVMediaSource *](capi-avmediasource-oh-avmediasource.md) | 成功时返回指向OH_AVMediaSource实例的指针，失败时返回空指针。 |
+| [OH_AVMediaSource \*](capi-avmediasource-oh-avmediasource.md) | 成功时返回指向OH_AVMediaSource实例的指针，失败时返回空指针。 |
 
 ### OH_AVMediaSource_CreateWithFd()
 
@@ -316,7 +316,7 @@ OH_AVMediaSource *OH_AVMediaSource_CreateWithFd(int32_t fd, int64_t offset, int6
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_AVMediaSource *](capi-avmediasource-oh-avmediasource.md) | 成功时返回指向OH_AVMediaSource实例的指针，失败时返回空指针。 |
+| [OH_AVMediaSource \*](capi-avmediasource-oh-avmediasource.md) | 成功时返回指向OH_AVMediaSource实例的指针，失败时返回空指针。 |
 
 ### OH_AVMediaSource_Destroy()
 
@@ -338,7 +338,7 @@ OH_AVErrCode OH_AVMediaSource_Destroy(OH_AVMediaSource *source)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVMediaSource](capi-avmediasource-oh-avmediasource.md) *source | 指向OH_AVMediaSource实例的指针。 |
+| [OH_AVMediaSource](capi-avmediasource-oh-avmediasource.md) \*source | 指向OH_AVMediaSource实例的指针。 |
 
 **返回值：**
 
@@ -366,8 +366,8 @@ OH_AVErrCode OH_AVMediaSource_SetMimeType(OH_AVMediaSource *source, const char *
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVMediaSource](capi-avmediasource-oh-avmediasource.md) *source | 指向OH_AVMediaSource的指针。 |
-| const char *mimetype | 媒体源的MIME类型。AV_MimeTypes |
+| [OH_AVMediaSource](capi-avmediasource-oh-avmediasource.md) \*source | 指向OH_AVMediaSource的指针。 |
+| const char \*mimetype | 媒体源的MIME类型。AV_MimeTypes |
 
 **返回值：**
 
@@ -395,8 +395,8 @@ OH_AVErrCode OH_AVMediaSourceLoadingRequest_GetUrl(OH_AVMediaSourceLoadingReques
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVMediaSourceLoadingRequest](capi-avmediasource-oh-avmediasourceloadingrequest.md) *request | OH_AVMediaSourceLoadingRequest实例。 |
-| const char **url | 用于输出的URL字符串。 |
+| [OH_AVMediaSourceLoadingRequest](capi-avmediasource-oh-avmediasourceloadingrequest.md) \*request | OH_AVMediaSourceLoadingRequest实例。 |
+| const char \*\*url | 用于输出的URL字符串。 |
 
 **返回值：**
 
@@ -424,8 +424,8 @@ OH_AVErrCode OH_AVMediaSourceLoadingRequest_GetHttpHeader(OH_AVMediaSourceLoadin
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVMediaSourceLoadingRequest](capi-avmediasource-oh-avmediasourceloadingrequest.md) *request | OH_AVMediaSourceLoadingRequest实例。 |
-| [OH_AVHttpHeader](capi-avmediasource-oh-avhttpheader.md) **header | 用于HTTP请求的HTTP头部。 |
+| [OH_AVMediaSourceLoadingRequest](capi-avmediasource-oh-avmediasourceloadingrequest.md) \*request | OH_AVMediaSourceLoadingRequest实例。 |
+| [OH_AVHttpHeader](capi-avmediasource-oh-avhttpheader.md) \*\*header | 用于HTTP请求的HTTP头部。 |
 
 **返回值：**
 
@@ -453,10 +453,10 @@ int32_t OH_AVMediaSourceLoadingRequest_RespondData(OH_AVMediaSourceLoadingReques
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVMediaSourceLoadingRequest](capi-avmediasource-oh-avmediasourceloadingrequest.md) *request | 资源打开请求的参数。 |
+| [OH_AVMediaSourceLoadingRequest](capi-avmediasource-oh-avmediasourceloadingrequest.md) \*request | 资源打开请求的参数。 |
 | int64_t uuid | 资源句柄的ID。 |
 | int64_t offset | 当前媒体数据相对于资源起始位置的偏移量。 |
-| const uint8_t *data | 发送给播放器的媒体数据。 |
+| const uint8_t \*data | 发送给播放器的媒体数据。 |
 | uint64_t dataSize | 发送给播放器的数据长度。 |
 
 **返回值：**
@@ -485,10 +485,10 @@ void OH_AVMediaSourceLoadingRequest_RespondHeader(OH_AVMediaSourceLoadingRequest
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVMediaSourceLoadingRequest](capi-avmediasource-oh-avmediasourceloadingrequest.md) *request | 资源打开请求的参数。 |
+| [OH_AVMediaSourceLoadingRequest](capi-avmediasource-oh-avmediasourceloadingrequest.md) \*request | 资源打开请求的参数。 |
 | int64_t uuid | 资源句柄的ID。 |
-| [OH_AVHttpHeader](capi-avmediasource-oh-avhttpheader.md) *header | HTTP响应中的头部信息。 应用可将该头部字段与底层支持的字段进行交集处理后再传入，也可直接传入所有对应的头部信息。 |
-| const char *redirectUrl | HTTP响应中包含的重定向URL（如果存在）。 |
+| [OH_AVHttpHeader](capi-avmediasource-oh-avhttpheader.md) \*header | HTTP响应中的头部信息。 应用可将该头部字段与底层支持的字段进行交集处理后再传入，也可直接传入所有对应的头部信息。 |
+| const char \*redirectUrl | HTTP响应中包含的重定向URL（如果存在）。 |
 
 ### OH_AVMediaSourceLoadingRequest_FinishLoading()
 
@@ -510,7 +510,7 @@ void OH_AVMediaSourceLoadingRequest_FinishLoading(OH_AVMediaSourceLoadingRequest
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVMediaSourceLoadingRequest](capi-avmediasource-oh-avmediasourceloadingrequest.md) *request | 资源打开请求的参数。 |
+| [OH_AVMediaSourceLoadingRequest](capi-avmediasource-oh-avmediasourceloadingrequest.md) \*request | 资源打开请求的参数。 |
 | int64_t uuid | 资源句柄的ID。 |
 | [AVLoadingRequestError](capi-avmedia-source-h.md#avloadingrequesterror) error | 错误状态。 |
 
@@ -534,7 +534,7 @@ OH_AVMediaSourceLoader *OH_AVMediaSourceLoader_Create(void)
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_AVMediaSourceLoader *](capi-avmediasource-oh-avmediasourceloader.md) | 成功时返回OH_AVMediaSourceLoader指针，失败时返回空指针。 |
+| [OH_AVMediaSourceLoader \*](capi-avmediasource-oh-avmediasourceloader.md) | 成功时返回OH_AVMediaSourceLoader指针，失败时返回空指针。 |
 
 ### OH_AVMediaSourceLoader_Destroy()
 
@@ -556,7 +556,7 @@ OH_AVErrCode OH_AVMediaSourceLoader_Destroy(OH_AVMediaSourceLoader *loader)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVMediaSourceLoader](capi-avmediasource-oh-avmediasourceloader.md) *loader | 待释放的OH_AVMediaSourceLoader实例。 |
+| [OH_AVMediaSourceLoader](capi-avmediasource-oh-avmediasourceloader.md) \*loader | 待释放的OH_AVMediaSourceLoader实例。 |
 
 **返回值：**
 
@@ -584,8 +584,8 @@ OH_AVErrCode OH_AVMediaSource_SetMediaSourceLoader(OH_AVMediaSource *source, OH_
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVMediaSource](capi-avmediasource-oh-avmediasource.md) *source | 需要网络代理的OH_AVMediaSource。 |
-| [OH_AVMediaSourceLoader](capi-avmediasource-oh-avmediasourceloader.md) *loader | OH_AVMediaSourceLoader实例。 |
+| [OH_AVMediaSource](capi-avmediasource-oh-avmediasource.md) \*source | 需要网络代理的OH_AVMediaSource。 |
+| [OH_AVMediaSourceLoader](capi-avmediasource-oh-avmediasourceloader.md) \*loader | OH_AVMediaSourceLoader实例。 |
 
 **返回值：**
 
@@ -613,8 +613,8 @@ typedef int64_t (*OH_AVMediaSourceLoaderOnSourceOpenedCallback)(OH_AVMediaSource
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVMediaSourceLoadingRequest](capi-avmediasource-oh-avmediasourceloadingrequest.md) *request | 资源打开请求的参数，包含所请求资源的详细信息及数据推送方式。 |
-| void *userData | 用户在OH_AVMediaSourceLoader_SetSourceOpenCallback中设置的数据。 |
+| [OH_AVMediaSourceLoadingRequest](capi-avmediasource-oh-avmediasourceloadingrequest.md) \*request | 资源打开请求的参数，包含所请求资源的详细信息及数据推送方式。 |
+| void \*userData | 用户在OH_AVMediaSourceLoader_SetSourceOpenCallback中设置的数据。 |
 
 **返回值：**
 
@@ -645,7 +645,7 @@ typedef void (*OH_AVMediaSourceLoaderOnSourceReadCallback)(int64_t uuid, int64_t
 | int64_t uuid | 资源句柄的ID。 |
 | int64_t requestedOffset | 当前媒体数据相对于资源起始位置的偏移量。 |
 | int64_t requestedLength | 当前请求的数据长度。-1 表示已到达资源末尾，需通过[OH_AVMediaSourceLoadingRequest_FinishLoading](capi-avmedia-source-h.md#oh_avmediasourceloadingrequest_finishloading)方法通知播放器推送结束。 |
-| void *userData | 用户在OH_AVMediaSourceLoader_SetSourceReadCallback中设置的数据。 |
+| void \*userData | 用户在OH_AVMediaSourceLoader_SetSourceReadCallback中设置的数据。 |
 
 ### OH_AVMediaSourceLoaderOnSourceClosedCallback()
 
@@ -668,7 +668,7 @@ typedef void (*OH_AVMediaSourceLoaderOnSourceClosedCallback)(int64_t uuid, void 
 | 参数项 | 描述 |
 | -- | -- |
 | int64_t uuid | 资源句柄的ID。 |
-| void *userData | 用户在OH_AVMediaSourceLoader_SetSourceCloseCallback中设置的数据。 |
+| void \*userData | 用户在OH_AVMediaSourceLoader_SetSourceCloseCallback中设置的数据。 |
 
 ### OH_AVMediaSourceLoader_SetSourceOpenCallback()
 
@@ -690,9 +690,9 @@ OH_AVErrCode OH_AVMediaSourceLoader_SetSourceOpenCallback(OH_AVMediaSourceLoader
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVMediaSourceLoader](capi-avmediasource-oh-avmediasourceloader.md) *loader | 要设置回调函数的OH_AVMediaSourceLoader实例。 |
+| [OH_AVMediaSourceLoader](capi-avmediasource-oh-avmediasourceloader.md) \*loader | 要设置回调函数的OH_AVMediaSourceLoader实例。 |
 | [OH_AVMediaSourceLoaderOnSourceOpenedCallback](capi-avmedia-source-h.md#oh_avmediasourceloaderonsourceopenedcallback) callback | 要设置的打开回调函数。 |
-| void *userData | 回调函数中使用的用户自定义数据。 |
+| void \*userData | 回调函数中使用的用户自定义数据。 |
 
 **返回值：**
 
@@ -720,9 +720,9 @@ OH_AVErrCode OH_AVMediaSourceLoader_SetSourceReadCallback(OH_AVMediaSourceLoader
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVMediaSourceLoader](capi-avmediasource-oh-avmediasourceloader.md) *loader | 要设置回调函数的OH_AVMediaSourceLoader实例。 |
+| [OH_AVMediaSourceLoader](capi-avmediasource-oh-avmediasourceloader.md) \*loader | 要设置回调函数的OH_AVMediaSourceLoader实例。 |
 | [OH_AVMediaSourceLoaderOnSourceReadCallback](capi-avmedia-source-h.md#oh_avmediasourceloaderonsourcereadcallback) callback | 要设置的读取回调函数。 |
-| void *userData | 回调函数中使用的用户自定义数据。 |
+| void \*userData | 回调函数中使用的用户自定义数据。 |
 
 **返回值：**
 
@@ -750,9 +750,9 @@ OH_AVErrCode OH_AVMediaSourceLoader_SetSourceCloseCallback(OH_AVMediaSourceLoade
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVMediaSourceLoader](capi-avmediasource-oh-avmediasourceloader.md) *loader | 要设置回调函数的OH_AVMediaSourceLoader实例。 |
+| [OH_AVMediaSourceLoader](capi-avmediasource-oh-avmediasourceloader.md) \*loader | 要设置回调函数的OH_AVMediaSourceLoader实例。 |
 | [OH_AVMediaSourceLoaderOnSourceClosedCallback](capi-avmedia-source-h.md#oh_avmediasourceloaderonsourceclosedcallback) callback | 要设置的关闭回调函数。 |
-| void *userData | 回调函数中使用的用户自定义数据。 |
+| void \*userData | 回调函数中使用的用户自定义数据。 |
 
 **返回值：**
 

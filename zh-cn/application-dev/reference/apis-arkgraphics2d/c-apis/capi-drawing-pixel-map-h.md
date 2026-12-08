@@ -25,9 +25,9 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| [OH_Drawing_PixelMap* OH_Drawing_PixelMapGetFromNativePixelMap(NativePixelMap_* nativePixelMap)](#oh_drawing_pixelmapgetfromnativepixelmap) | 从图像框架定义的像素图对象中获取本模块定义的像素图对象。对象使用完毕后， 调用[OH_Drawing_PixelMapDissolve](capi-drawing-pixel-map-h.md#oh_drawing_pixelmapdissolve)解除关系，否则会引发内存泄漏问题。 |
-| [OH_Drawing_PixelMap* OH_Drawing_PixelMapGetFromOhPixelMapNative(OH_PixelmapNative* pixelmapNative)](#oh_drawing_pixelmapgetfromohpixelmapnative) | 从图像框架定义的像素图对象中获取本模块定义的像素图对象。对象使用完毕后， 调用[OH_Drawing_PixelMapDissolve](capi-drawing-pixel-map-h.md#oh_drawing_pixelmapdissolve)解除关系，否则会引发内存泄漏问题。 |
-| [void OH_Drawing_PixelMapDissolve(OH_Drawing_PixelMap* pixelMap)](#oh_drawing_pixelmapdissolve) | 解除本模块定义的像素图对象和图像框架定义的像素图对象之间的关系。 必须先调用[OH_Drawing_PixelMapGetFromNativePixelMap](capi-drawing-pixel-map-h.md#oh_drawing_pixelmapgetfromnativepixelmap)或 [OH_Drawing_PixelMapGetFromOhPixelMapNative](capi-drawing-pixel-map-h.md#oh_drawing_pixelmapgetfromohpixelmapnative)获取像素图对象并建立关联关系后，才能调用本方法解除该关系。 |
+| [OH_Drawing_PixelMap\* OH_Drawing_PixelMapGetFromNativePixelMap(NativePixelMap_\* nativePixelMap)](#oh_drawing_pixelmapgetfromnativepixelmap) | 从图像框架定义的像素图对象中获取本模块定义的像素图对象。对象使用完毕后， 调用[OH_Drawing_PixelMapDissolve](capi-drawing-pixel-map-h.md#oh_drawing_pixelmapdissolve)解除关系，否则会引发内存泄漏问题。 |
+| [OH_Drawing_PixelMap\* OH_Drawing_PixelMapGetFromOhPixelMapNative(OH_PixelmapNative\* pixelmapNative)](#oh_drawing_pixelmapgetfromohpixelmapnative) | 从图像框架定义的像素图对象中获取本模块定义的像素图对象。对象使用完毕后， 调用[OH_Drawing_PixelMapDissolve](capi-drawing-pixel-map-h.md#oh_drawing_pixelmapdissolve)解除关系，否则会引发内存泄漏问题。 |
+| [void OH_Drawing_PixelMapDissolve(OH_Drawing_PixelMap\* pixelMap)](#oh_drawing_pixelmapdissolve) | 解除本模块定义的像素图对象和图像框架定义的像素图对象之间的关系。 必须先调用[OH_Drawing_PixelMapGetFromNativePixelMap](capi-drawing-pixel-map-h.md#oh_drawing_pixelmapgetfromnativepixelmap)或 [OH_Drawing_PixelMapGetFromOhPixelMapNative](capi-drawing-pixel-map-h.md#oh_drawing_pixelmapgetfromohpixelmapnative)获取像素图对象并建立关联关系后，才能调用本方法解除该关系。 |
 
 ## 函数说明
 
@@ -51,13 +51,13 @@ OH_Drawing_PixelMap* OH_Drawing_PixelMapGetFromNativePixelMap(NativePixelMap_* n
 
 | 参数项 | 描述 |
 | -- | -- |
-| [NativePixelMap_](capi-drawing-nativepixelmap-.md)* nativePixelMap | 指向图像框架定义的像素图对象[NativePixelMap_](capi-drawing-nativepixelmap-.md)的指针。 |
+| [NativePixelMap_](capi-drawing-nativepixelmap-.md)\* nativePixelMap | 指向图像框架定义的像素图对象[NativePixelMap_](capi-drawing-nativepixelmap-.md)的指针。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_Drawing_PixelMap*](capi-drawing-oh-drawing-pixelmap.md) | 返回一个指向本模块定义的像素图对象[OH_Drawing_PixelMap](capi-drawing-oh-drawing-pixelmap.md)的指针。如果返回NULL，表示获取失败；原因是参数nativePixelMap为NULL。 |
+| [OH_Drawing_PixelMap\*](capi-drawing-oh-drawing-pixelmap.md) | 返回一个指向本模块定义的像素图对象[OH_Drawing_PixelMap](capi-drawing-oh-drawing-pixelmap.md)的指针。如果返回NULL，表示获取失败；原因是参数nativePixelMap为NULL。 |
 
 ### OH_Drawing_PixelMapGetFromOhPixelMapNative()
 
@@ -79,13 +79,13 @@ OH_Drawing_PixelMap* OH_Drawing_PixelMapGetFromOhPixelMapNative(OH_PixelmapNativ
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_PixelmapNative](capi-drawing-oh-pixelmapnative.md)* pixelmapNative | 指向图像框架定义的像素图对象[OH_PixelmapNative](capi-drawing-oh-pixelmapnative.md)的指针。 |
+| [OH_PixelmapNative](capi-drawing-oh-pixelmapnative.md)\* pixelmapNative | 指向图像框架定义的像素图对象[OH_PixelmapNative](capi-drawing-oh-pixelmapnative.md)的指针。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_Drawing_PixelMap*](capi-drawing-oh-drawing-pixelmap.md) | 返回一个指向本模块定义的像素图对象[OH_Drawing_PixelMap](capi-drawing-oh-drawing-pixelmap.md)的指针。如果返回NULL，表示获取失败；原因是参数pixelmapNative为NULL。 |
+| [OH_Drawing_PixelMap\*](capi-drawing-oh-drawing-pixelmap.md) | 返回一个指向本模块定义的像素图对象[OH_Drawing_PixelMap](capi-drawing-oh-drawing-pixelmap.md)的指针。如果返回NULL，表示获取失败；原因是参数pixelmapNative为NULL。 |
 
 ### OH_Drawing_PixelMapDissolve()
 
@@ -107,6 +107,6 @@ void OH_Drawing_PixelMapDissolve(OH_Drawing_PixelMap* pixelMap)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_Drawing_PixelMap](capi-drawing-oh-drawing-pixelmap.md)* pixelMap | 指向像素图对象[OH_Drawing_PixelMap](capi-drawing-oh-drawing-pixelmap.md)的指针。 |
+| [OH_Drawing_PixelMap](capi-drawing-oh-drawing-pixelmap.md)\* pixelMap | 指向像素图对象[OH_Drawing_PixelMap](capi-drawing-oh-drawing-pixelmap.md)的指针。 |
 
 

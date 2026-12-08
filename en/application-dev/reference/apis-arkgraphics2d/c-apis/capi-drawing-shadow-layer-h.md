@@ -18,8 +18,8 @@ This file declares the functions related to the shadow in the drawing module.
 
 | Name | Description |
 | -- | -- |
-| [OH_Drawing_ShadowLayer* OH_Drawing_ShadowLayerCreate(float blurRadius, float x, float y, uint32_t color)](#oh_drawing_shadowlayercreate) | Creates an **OH_Drawing_ShadowLayer** object. This API may return an error code. For details, call [OH_Drawing_ErrorCodeGet](capi-drawing-error-code-h.md#oh_drawing_errorcodeget). If **blurRadius** is less than or equal to 0, **OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE** is returned. |
-| [void OH_Drawing_ShadowLayerDestroy(OH_Drawing_ShadowLayer* shadowLayer)](#oh_drawing_shadowlayerdestroy) | Destroys an **OH_Drawing_ShadowLayer** object and reclaims the memory occupied by the object. |
+| [OH_Drawing_ShadowLayer\* OH_Drawing_ShadowLayerCreate(float blurRadius, float x, float y, uint32_t color)](#oh_drawing_shadowlayercreate) | Creates an **OH_Drawing_ShadowLayer** object. This API may return an error code. For details, call [OH_Drawing_ErrorCodeGet](capi-drawing-error-code-h.md#oh_drawing_errorcodeget). If **blurRadius** is less than or equal to 0, **OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE** is returned. |
+| [void OH_Drawing_ShadowLayerDestroy(OH_Drawing_ShadowLayer\* shadowLayer)](#oh_drawing_shadowlayerdestroy) | Destroys an **OH_Drawing_ShadowLayer** object and reclaims the memory occupied by the object. |
 
 ## Function description
 
@@ -52,7 +52,7 @@ Creates an **OH_Drawing_ShadowLayer** object. This API may return an error code.
 
 | Type | Description |
 | -- | -- |
-| [OH_Drawing_ShadowLayer*](capi-drawing-oh-drawing-shadowlayer.md) | Returns the pointer to the **OH_Drawing_ShadowLayer** object created. |
+| [OH_Drawing_ShadowLayer\*](capi-drawing-oh-drawing-shadowlayer.md) | Returns the pointer to the **OH_Drawing_ShadowLayer** object created. |
 
 ### OH_Drawing_ShadowLayerDestroy()
 
@@ -74,6 +74,6 @@ Destroys an **OH_Drawing_ShadowLayer** object and reclaims the memory occupied b
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Drawing_ShadowLayer](capi-drawing-oh-drawing-shadowlayer.md)* shadowLayer | Pointer to the shadow layer. |
+| [OH_Drawing_ShadowLayer](capi-drawing-oh-drawing-shadowlayer.md)\* shadowLayer | Pointer to the shadow layer. |
 
 

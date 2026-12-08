@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| void* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
+| void\* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
 | [VkClusterAccelerationStructureInputInfoNV](capi--vkclusteraccelerationstructureinputinfonv.md) input | <!--Device-VkClusterAccelerationStructureInputInfoNV input--><!--Device-VkClusterAccelerationStructureInputInfoNV input-End--> |
 | VkDeviceAddress dstImplicitData | <!--Device-VkDeviceAddress dstImplicitData--><!--Device-VkDeviceAddress dstImplicitData-End--> |
 | VkDeviceAddress scratchData | <!--Device-VkDeviceAddress scratchData--><!--Device-VkDeviceAddress scratchData-End--> |

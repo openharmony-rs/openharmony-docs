@@ -33,23 +33,23 @@ Provides the JSVM API type define.<br> Provides API to Provide independent, stan
 | [JSVM_CompileProfile](capi-jsvm-jsvm-compileprofile.md) | JSVM_CompileProfile | compile profile passed with JSVM_COMPILE_COMPILE_PROFILE |
 | [JSVM_DefineClassOptions](capi-jsvm-jsvm-defineclassoptions.md) | JSVM_DefineClassOptions | DefineClass options. |
 | [JSVM_PropertyHandler](capi-jsvm-jsvm-propertyhandler.md) | JSVM_PropertyHandler | The property-handler used to define class. |
-| [JSVM_VM\_\_*](capi-jsvm-jsvm-vm--8h.md) | JSVM_VM | To represent a JavaScript VM instance. |
-| [JSVM_VMScope\_\_*](capi-jsvm-jsvm-vmscope--8h.md) | JSVM_VMScope | To represent a JavaScript VM scope. |
-| [JSVM_EnvScope\_\_*](capi-jsvm-jsvm-envscope--8h.md) | JSVM_EnvScope | To represent a JavaScript VM environment scope. |
-| [JSVM_Script\_\_*](capi-jsvm-jsvm-script--8h.md) | JSVM_Script | To represent a JavaScript code. |
-| [JSVM_Env\_\_*](capi-jsvm-jsvm-env--8h.md) | JSVM_Env | To represent a JavaScript VM instance. |
-| [JSVM_CpuProfiler\_\_*](capi-jsvm-jsvm-cpuprofiler--8h.md) | JSVM_CpuProfiler | To represent a JavaScript profiler. |
-| [JSVM_Value\_\_*](capi-jsvm-jsvm-value--8h.md) | JSVM_Value | To represent a JavaScript VM environment. |
-| [JSVM_Ref\_\_*](capi-jsvm-jsvm-ref--8h.md) | JSVM_Ref | To represent a JavaScript value references. |
-| [JSVM_HandleScope\_\_*](capi-jsvm-jsvm-handlescope--8h.md) | JSVM_HandleScope | To represent a JavaScript VM handle scope. |
-| [JSVM_EscapableHandleScope\_\_*](capi-jsvm-jsvm-escapablehandlescope--8h.md) | JSVM_EscapableHandleScope | To represent a JavaScript VM escapable handle scope. |
-| [JSVM_CallbackInfo\_\_*](capi-jsvm-jsvm-callbackinfo--8h.md) | JSVM_CallbackInfo | To represent a JavaScript VM callback additional information. |
-| [JSVM_Deferred\_\_*](capi-jsvm-jsvm-deferred--8h.md) | JSVM_Deferred | To represent a JavaScript VM value deferred. |
-| [JSVM_Data\_\_*](capi-jsvm-jsvm-data--8h.md) | JSVM_Data | To represent a JavaScript Data type. |
-| [JSVM_BackingStore\_\_*](capi-jsvm-jsvm-backingstore--8h.md) | JSVM_BackingStore | To represent a SharedArrayBuffer BackingStore, which can be shared across multiple VM environments. |
-| [JSVM_DeserializeResult\_\_*](capi-jsvm-jsvm-deserializeresult--8h.md) | JSVM_DeserializeResult | To represent a JavaScript background deserialize result. |
-| [JSVM_CallbackStruct*](capi-jsvm-jsvm-callbackstruct8h.md) | JSVM_Callback | Function pointer type for user-provided native function which are to exposed to js via JSVM-API. |
-| [JSVM_PropertyHandlerConfigurationStruct*](capi-jsvm-jsvm-propertyhandlerconfigurationstruct8h.md) | JSVM_PropertyHandlerCfg | The pointer type of the structure which contains the property handlers. |
+| [JSVM_VM\_\_\*](capi-jsvm-jsvm-vm--8h.md) | JSVM_VM | To represent a JavaScript VM instance. |
+| [JSVM_VMScope\_\_\*](capi-jsvm-jsvm-vmscope--8h.md) | JSVM_VMScope | To represent a JavaScript VM scope. |
+| [JSVM_EnvScope\_\_\*](capi-jsvm-jsvm-envscope--8h.md) | JSVM_EnvScope | To represent a JavaScript VM environment scope. |
+| [JSVM_Script\_\_\*](capi-jsvm-jsvm-script--8h.md) | JSVM_Script | To represent a JavaScript code. |
+| [JSVM_Env\_\_\*](capi-jsvm-jsvm-env--8h.md) | JSVM_Env | To represent a JavaScript VM instance. |
+| [JSVM_CpuProfiler\_\_\*](capi-jsvm-jsvm-cpuprofiler--8h.md) | JSVM_CpuProfiler | To represent a JavaScript profiler. |
+| [JSVM_Value\_\_\*](capi-jsvm-jsvm-value--8h.md) | JSVM_Value | To represent a JavaScript VM environment. |
+| [JSVM_Ref\_\_\*](capi-jsvm-jsvm-ref--8h.md) | JSVM_Ref | To represent a JavaScript value references. |
+| [JSVM_HandleScope\_\_\*](capi-jsvm-jsvm-handlescope--8h.md) | JSVM_HandleScope | To represent a JavaScript VM handle scope. |
+| [JSVM_EscapableHandleScope\_\_\*](capi-jsvm-jsvm-escapablehandlescope--8h.md) | JSVM_EscapableHandleScope | To represent a JavaScript VM escapable handle scope. |
+| [JSVM_CallbackInfo\_\_\*](capi-jsvm-jsvm-callbackinfo--8h.md) | JSVM_CallbackInfo | To represent a JavaScript VM callback additional information. |
+| [JSVM_Deferred\_\_\*](capi-jsvm-jsvm-deferred--8h.md) | JSVM_Deferred | To represent a JavaScript VM value deferred. |
+| [JSVM_Data\_\_\*](capi-jsvm-jsvm-data--8h.md) | JSVM_Data | To represent a JavaScript Data type. |
+| [JSVM_BackingStore\_\_\*](capi-jsvm-jsvm-backingstore--8h.md) | JSVM_BackingStore | To represent a SharedArrayBuffer BackingStore, which can be shared across multiple VM environments. |
+| [JSVM_DeserializeResult\_\_\*](capi-jsvm-jsvm-deserializeresult--8h.md) | JSVM_DeserializeResult | To represent a JavaScript background deserialize result. |
+| [JSVM_CallbackStruct\*](capi-jsvm-jsvm-callbackstruct8h.md) | JSVM_Callback | Function pointer type for user-provided native function which are to exposed to js via JSVM-API. |
+| [JSVM_PropertyHandlerConfigurationStruct\*](capi-jsvm-jsvm-propertyhandlerconfigurationstruct8h.md) | JSVM_PropertyHandlerCfg | The pointer type of the structure which contains the property handlers. |
 
 ### Enums
 
@@ -83,21 +83,21 @@ Provides the JSVM API type define.<br> Provides API to Provide independent, stan
 
 | Name | typedef keyword | Description |
 | -- | -- | -- |
-| [typedef void(JSVM_CDECL* JSVM_Finalize)(JSVM_Env env, void* finalizeData, void* finalizeHint)](#jsvm_finalize) | JSVM_Finalize | Function pointer type for add-on provided function that allow the user to be notified. |
-| [typedef void(JSVM_CDECL* JSVM_FinalizeArrayBuffer)(JSVM_Env env, void* finalizeData, void* finalizeHint, bool copied)](#jsvm_finalizearraybuffer) | JSVM_FinalizeArrayBuffer | Finalize callback for ArrayBuffers created from external memory.<br> Similar to JSVM_Finalize, but includes a copied parameter indicating whether the engine copied the external data into an internal buffer (true) or used zero-copy (false). When copied is true, the engine does not hold a reference to the original external data, so the caller may free it immediately after the API call returns. When copied is false, finalizeData points to the original external memory that the engine is releasing — the callback should free it. |
-| [typedef bool(JSVM_CDECL* JSVM_OutputStream)(const char* data, int size, void* streamData)](#jsvm_outputstream) | JSVM_OutputStream | Function pointer type for callback of output stream. The first parameter data is the data pointer. And the second parameter size is the data size to output. A null data pointer indicates the end of the stream. The third parameter streamData is the pointer passed in together with the callback to the API functions that generate data to the output stream. The callback returns true to indicate the stream can continue to accept data. Otherwise, it will abort the stream. |
-| [typedef void(JSVM_CDECL* JSVM_HandlerForOOMError)(const char* location, const char* detail, bool isHeapOOM)](#jsvm_handlerforoomerror) | JSVM_HandlerForOOMError | Function pointer type of OOM-Error callback. |
-| [typedef void(JSVM_CDECL* JSVM_HandlerForFatalError)(const char* location, const char* message)](#jsvm_handlerforfatalerror) | JSVM_HandlerForFatalError | Function pointer type of Fatal-Error callback. |
-| [typedef void(JSVM_CDECL* JSVM_HandlerForPromiseReject)(JSVM_Env env, JSVM_PromiseRejectEvent rejectEvent, JSVM_Value rejectInfo)](#jsvm_handlerforpromisereject) | JSVM_HandlerForPromiseReject | Function pointer type of Promise-Reject callback. |
-| [typedef void(JSVM_CDECL* JSVM_HandlerForGC)(JSVM_VM vm, JSVM_GCType gcType, JSVM_GCCallbackFlags flags, void* data)](#jsvm_handlerforgc) | JSVM_HandlerForGC | Function pointer type of GC callback. |
-| [typedef void(JSVM_CDECL* JSVM_HandlerForHeapThreshold)(JSVM_VM vm, uint64_t threshold, void* data)](#jsvm_handlerforheapthreshold) | JSVM_HandlerForHeapThreshold | Function pointer type for heap threshold callback. |
+| [typedef void(JSVM_CDECL\* JSVM_Finalize)(JSVM_Env env, void\* finalizeData, void\* finalizeHint)](#jsvm_finalize) | JSVM_Finalize | Function pointer type for add-on provided function that allow the user to be notified. |
+| [typedef void(JSVM_CDECL\* JSVM_FinalizeArrayBuffer)(JSVM_Env env, void\* finalizeData, void\* finalizeHint, bool copied)](#jsvm_finalizearraybuffer) | JSVM_FinalizeArrayBuffer | Finalize callback for ArrayBuffers created from external memory.<br> Similar to JSVM_Finalize, but includes a copied parameter indicating whether the engine copied the external data into an internal buffer (true) or used zero-copy (false). When copied is true, the engine does not hold a reference to the original external data, so the caller may free it immediately after the API call returns. When copied is false, finalizeData points to the original external memory that the engine is releasing — the callback should free it. |
+| [typedef bool(JSVM_CDECL\* JSVM_OutputStream)(const char\* data, int size, void\* streamData)](#jsvm_outputstream) | JSVM_OutputStream | Function pointer type for callback of output stream. The first parameter data is the data pointer. And the second parameter size is the data size to output. A null data pointer indicates the end of the stream. The third parameter streamData is the pointer passed in together with the callback to the API functions that generate data to the output stream. The callback returns true to indicate the stream can continue to accept data. Otherwise, it will abort the stream. |
+| [typedef void(JSVM_CDECL\* JSVM_HandlerForOOMError)(const char\* location, const char\* detail, bool isHeapOOM)](#jsvm_handlerforoomerror) | JSVM_HandlerForOOMError | Function pointer type of OOM-Error callback. |
+| [typedef void(JSVM_CDECL\* JSVM_HandlerForFatalError)(const char\* location, const char\* message)](#jsvm_handlerforfatalerror) | JSVM_HandlerForFatalError | Function pointer type of Fatal-Error callback. |
+| [typedef void(JSVM_CDECL\* JSVM_HandlerForPromiseReject)(JSVM_Env env, JSVM_PromiseRejectEvent rejectEvent, JSVM_Value rejectInfo)](#jsvm_handlerforpromisereject) | JSVM_HandlerForPromiseReject | Function pointer type of Promise-Reject callback. |
+| [typedef void(JSVM_CDECL\* JSVM_HandlerForGC)(JSVM_VM vm, JSVM_GCType gcType, JSVM_GCCallbackFlags flags, void\* data)](#jsvm_handlerforgc) | JSVM_HandlerForGC | Function pointer type of GC callback. |
+| [typedef void(JSVM_CDECL\* JSVM_HandlerForHeapThreshold)(JSVM_VM vm, uint64_t threshold, void\* data)](#jsvm_handlerforheapthreshold) | JSVM_HandlerForHeapThreshold | Function pointer type for heap threshold callback. |
 
 ### Variables
 
 | Name | Description |
 | -- | -- |
-| JSVM_CallbackStruct* JSVM_Callback | Function pointer type for user-provided native function which are to exposed to js via JSVM-API.<br>**Since**: 11<br>**System capability**: SystemCapability.ArkCompiler.JSVM<br><!--Device-JSVM_CallbackStruct* JSVM_Callback--><!--Device-JSVM_CallbackStruct* JSVM_Callback-End--> |
-| JSVM_PropertyHandlerConfigurationStruct* JSVM_PropertyHandlerCfg | The pointer type of the structure which contains the property handlers.<br>**Since**: 12<br>**System capability**: SystemCapability.ArkCompiler.JSVM<br><!--Device-JSVM_PropertyHandlerConfigurationStruct* JSVM_PropertyHandlerCfg--><!--Device-JSVM_PropertyHandlerConfigurationStruct* JSVM_PropertyHandlerCfg-End--> |
+| JSVM_CallbackStruct\* JSVM_Callback | Function pointer type for user-provided native function which are to exposed to js via JSVM-API.<br>**Since**: 11<br>**System capability**: SystemCapability.ArkCompiler.JSVM<br><!--Device-JSVM_CallbackStruct* JSVM_Callback--><!--Device-JSVM_CallbackStruct* JSVM_Callback-End--> |
+| JSVM_PropertyHandlerConfigurationStruct\* JSVM_PropertyHandlerCfg | The pointer type of the structure which contains the property handlers.<br>**Since**: 12<br>**System capability**: SystemCapability.ArkCompiler.JSVM<br><!--Device-JSVM_PropertyHandlerConfigurationStruct* JSVM_PropertyHandlerCfg--><!--Device-JSVM_PropertyHandlerConfigurationStruct* JSVM_PropertyHandlerCfg-End--> |
 | typedef uint16_t char16_t | Provides the JSVM API type define.<br> Provides API to Provide independent, standard, and complete JavaScript engine capabilities for developers, including managing the engine lifecycle, compiling and running JS code, implementing JS/C++ cross language calls, and taking snapshots.<br>**Since**: 11 /#define ARK_RUNTIME_JSVM_JSVM_TYPE_H#include <stddef.h>  // NOLINT(modernize-deprecated-headers)#include <stdint.h>  // NOLINT(modernize-deprecated-headers)#include <stdbool.h>  // NOLINT(modernize-deprecated-headers)<br>**System capability**: SystemCapability.ArkCompiler.JSVM<br><!--Device-typedef uint16_t char16_t--><!--Device-typedef uint16_t char16_t-End--> |
 
 ## Enum type description
@@ -750,8 +750,8 @@ Function pointer type of OOM-Error callback.
 
 | Parameter | Description |
 | -- | -- |
-| const char* location | The location information of the OOM error. |
-| const char* detail | The detail of the OOM error. |
+| )(const char\* location | The location information of the OOM error. |
+| const char\* detail | The detail of the OOM error. |
 | bool isHeapOOM | Determine whether the OOM type is Heap OOM. |
 
 ### JSVM_HandlerForFatalError()
@@ -774,8 +774,8 @@ Function pointer type of Fatal-Error callback.
 
 | Parameter | Description |
 | -- | -- |
-| const char* location | The location information of the Fatal error. |
-| const char* message | The message of the Fatal error. |
+| )(const char\* location | The location information of the Fatal error. |
+| const char\* message | The message of the Fatal error. |
 
 ### JSVM_HandlerForPromiseReject()
 
@@ -797,7 +797,7 @@ Function pointer type of Promise-Reject callback.
 
 | Parameter | Description |
 | -- | -- |
-| [JSVM_Env](capi-jsvm-jsvm-env--8h.md) env | The environment that the function is invoked under. |
+| )(JSVM_Env env | The environment that the function is invoked under. |
 | [JSVM_PromiseRejectEvent](capi-jsvm-types-h.md#jsvm_promiserejectevent) rejectEvent | The promise-reject event. |
 | [JSVM_Value](capi-jsvm-jsvm-value--8h.md) rejectInfo | An JS-object containing two properties: 'promise' and 'value'. The 'promise' represents a reference to the Promise object that was rejected. The 'value' represents the rejection reason associated with that promise. |
 
@@ -821,10 +821,10 @@ Function pointer type of GC callback.
 
 | Parameter | Description |
 | -- | -- |
-| [JSVM_VM](capi-jsvm-jsvm-vm--8h.md) vm | The VM instance that the JSVM-API call is invoked under. |
+| )(JSVM_VM vm | The VM instance that the JSVM-API call is invoked under. |
 | [JSVM_GCType](capi-jsvm-types-h.md#jsvm_gctype) gcType | The gc type. |
 | [JSVM_GCCallbackFlags](capi-jsvm-types-h.md#jsvm_gccallbackflags) flags | The GC callback flags. |
-| void* data | The native pointer data. |
+| void\* data | The native pointer data. |
 
 ### JSVM_HandlerForHeapThreshold()
 
@@ -846,8 +846,8 @@ Function pointer type for heap threshold callback.
 
 | Parameter | Description |
 | -- | -- |
-| [JSVM_VM](capi-jsvm-jsvm-vm--8h.md) vm | The VM instance whose heap usage is observed at or above the threshold. |
+| )(JSVM_VM vm | The VM instance whose heap usage is observed at or above the threshold. |
 | uint64_t threshold | The heap usage threshold in bytes. |
-| void* data | The native pointer data. |
+| void\* data | The native pointer data. |
 
 

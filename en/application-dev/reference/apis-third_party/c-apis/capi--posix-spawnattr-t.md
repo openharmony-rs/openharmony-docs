@@ -14,7 +14,7 @@
 | pid_t \_\_pgrp | <!--Device-pid_t \_\_pgrp--><!--Device-pid_t \_\_pgrp-End--> |
 | sigset_t \_\_def, \_\_mask | <!--Device-sigset_t \_\_def, \_\_mask--><!--Device-sigset_t \_\_def, \_\_mask-End--> |
 | int \_\_prio, \_\_pol | <!--Device-int \_\_prio, \_\_pol--><!--Device-int \_\_prio, \_\_pol-End--> |
-| void *\_\_fn | <!--Device-void *\_\_fn--><!--Device-void *\_\_fn-End--> |
-| char \_\_pad[64-sizeof(void *)] | <!--Device-char \_\_pad[64-sizeof(void *)]--><!--Device-char \_\_pad[64-sizeof(void *)]-End--> |
+| void \*\_\_fn | <!--Device-void *\_\_fn--><!--Device-void *\_\_fn-End--> |
+| char \_\_pad[64-sizeof(void \*)] | <!--Device-char \_\_pad[64-sizeof(void *)]--><!--Device-char \_\_pad[64-sizeof(void *)]-End--> |
 
 

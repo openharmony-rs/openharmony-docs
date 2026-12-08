@@ -24,52 +24,52 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| [AbilityRuntime_StartOptions* OH_AbilityRuntime_CreateStartOptions(void)](#oh_abilityruntime_createstartoptions) | 创建[AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md)对象。 |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_DestroyStartOptions(AbilityRuntime_StartOptions **startOptions)](#oh_abilityruntime_destroystartoptions) | 销毁[AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md)对象。 |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsWindowMode(AbilityRuntime_StartOptions *startOptions, AbilityRuntime_WindowMode windowMode)](#oh_abilityruntime_setstartoptionswindowmode) | 设置启动Ability时的窗口模式。 |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsWindowMode(AbilityRuntime_StartOptions *startOptions, AbilityRuntime_WindowMode &windowMode)](#oh_abilityruntime_getstartoptionswindowmode) | 获取启动Ability时的窗口模式。 |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsDisplayId(AbilityRuntime_StartOptions *startOptions, int32_t displayId)](#oh_abilityruntime_setstartoptionsdisplayid) | 设置启动Ability时窗口所在的屏幕ID。 |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsDisplayId(AbilityRuntime_StartOptions *startOptions, int32_t &displayId)](#oh_abilityruntime_getstartoptionsdisplayid) | 获取启动Ability时窗口所在的屏幕ID。 |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsWithAnimation(AbilityRuntime_StartOptions *startOptions, bool withAnimation)](#oh_abilityruntime_setstartoptionswithanimation) | 设置启动Ability时是否具有动画效果。 |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsWithAnimation(AbilityRuntime_StartOptions *startOptions, bool &withAnimation)](#oh_abilityruntime_getstartoptionswithanimation) | 获取启动Ability时是否具有动画效果。 |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsWindowLeft(AbilityRuntime_StartOptions *startOptions, int32_t windowLeft)](#oh_abilityruntime_setstartoptionswindowleft) | 设置启动Ability时的窗口左侧位置，单位为px。 |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsWindowLeft(AbilityRuntime_StartOptions *startOptions, int32_t &windowLeft)](#oh_abilityruntime_getstartoptionswindowleft) | 获取启动Ability时的窗口左侧位置，单位为px。 |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsWindowTop(AbilityRuntime_StartOptions *startOptions, int32_t windowTop)](#oh_abilityruntime_setstartoptionswindowtop) | 设置启动Ability时的窗口顶部位置，单位为px。 |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsWindowTop(AbilityRuntime_StartOptions *startOptions, int32_t &windowTop)](#oh_abilityruntime_getstartoptionswindowtop) | 获取启动Ability时的窗口顶部位置，单位为px。 |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsWindowHeight(AbilityRuntime_StartOptions *startOptions, int32_t windowHeight)](#oh_abilityruntime_setstartoptionswindowheight) | 设置启动Ability时的窗口高度，单位为px。 |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsWindowHeight(AbilityRuntime_StartOptions *startOptions, int32_t &windowHeight)](#oh_abilityruntime_getstartoptionswindowheight) | 获取启动Ability时的窗口高度，单位为px。 |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsWindowWidth(AbilityRuntime_StartOptions *startOptions, int32_t windowWidth)](#oh_abilityruntime_setstartoptionswindowwidth) | 设置启动Ability时的窗口宽度，单位为px。 |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsWindowWidth(AbilityRuntime_StartOptions *startOptions, int32_t &windowWidth)](#oh_abilityruntime_getstartoptionswindowwidth) | 获取启动Ability时的窗口宽度，单位为px。 |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsStartVisibility(AbilityRuntime_StartOptions *startOptions, AbilityRuntime_StartVisibility startVisibility)](#oh_abilityruntime_setstartoptionsstartvisibility) | 设置启动Ability时窗口和dock栏图标的显示模式。 |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsStartVisibility(AbilityRuntime_StartOptions *startOptions, AbilityRuntime_StartVisibility &startVisibility)](#oh_abilityruntime_getstartoptionsstartvisibility) | 获取启动Ability时窗口和dock栏图标的显示模式。 |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsStartWindowIcon(AbilityRuntime_StartOptions *startOptions, OH_PixelmapNative *startWindowIcon)](#oh_abilityruntime_setstartoptionsstartwindowicon) | 设置启动Ability时的窗口启动图标。图片数据大小限制为600MB。 |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsStartWindowIcon(AbilityRuntime_StartOptions *startOptions, OH_PixelmapNative **startWindowIcon)](#oh_abilityruntime_getstartoptionsstartwindowicon) | 获取启动Ability时的窗口启动图标。 |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsStartWindowBackgroundColor(AbilityRuntime_StartOptions *startOptions, const char *startWindowBackgroundColor)](#oh_abilityruntime_setstartoptionsstartwindowbackgroundcolor) | 设置启动Ability时的窗口背景颜色。如果未设置，则默认采用module.json5配置文件中abilities标签的startWindowBackground字段的配置。 |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsStartWindowBackgroundColor(AbilityRuntime_StartOptions *startOptions, char **startWindowBackgroundColor, size_t &size)](#oh_abilityruntime_getstartoptionsstartwindowbackgroundcolor) | 获取启动Ability时的窗口背景颜色。启动UIAbility时，启动页所显示的背景颜色如果未设置该字段， 则默认采用module.json5配置文件中abilities标签的startWindowBackground字段的配置。 |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsSupportedWindowModes(AbilityRuntime_StartOptions *startOptions, AbilityRuntime_SupportedWindowMode *supportedWindowModes, size_t size)](#oh_abilityruntime_setstartoptionssupportedwindowmodes) | 设置启动Ability时的组件所支持的窗口模式。如果未配置该字段，则默认采用该UIAbility对应的module.json5配置文件中，abilities标签的supportWindowMode字段的取值。 |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsSupportedWindowModes(AbilityRuntime_StartOptions *startOptions, AbilityRuntime_SupportedWindowMode **supportedWindowModes, size_t &size)](#oh_abilityruntime_getstartoptionssupportedwindowmodes) | 获取启动Ability时的组件所支持的窗口模式。如果未配置该字段， 则默认采用该UIAbility对应的module.json5配置文件中abilities标签的supportWindowMode字段取值。 |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsMinWindowWidth(AbilityRuntime_StartOptions *startOptions, int32_t minWindowWidth)](#oh_abilityruntime_setstartoptionsminwindowwidth) | 设置启动Ability时的窗口最小宽度，单位为vp。 |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsMinWindowWidth(AbilityRuntime_StartOptions *startOptions, int32_t &minWindowWidth)](#oh_abilityruntime_getstartoptionsminwindowwidth) | 获取启动Ability时的窗口最小宽度，单位为vp。 |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsMaxWindowWidth(AbilityRuntime_StartOptions *startOptions, int32_t maxWindowWidth)](#oh_abilityruntime_setstartoptionsmaxwindowwidth) | 设置启动Ability时的窗口最大宽度，单位为vp。 |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsMaxWindowWidth(AbilityRuntime_StartOptions *startOptions, int32_t &maxWindowWidth)](#oh_abilityruntime_getstartoptionsmaxwindowwidth) | 获取启动Ability时的窗口最大宽度，单位为vp。 |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsMinWindowHeight(AbilityRuntime_StartOptions *startOptions, int32_t minWindowHeight)](#oh_abilityruntime_setstartoptionsminwindowheight) | 设置启动Ability时的窗口最小高度，单位为vp。 |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsMinWindowHeight(AbilityRuntime_StartOptions *startOptions, int32_t &minWindowHeight)](#oh_abilityruntime_getstartoptionsminwindowheight) | 获取启动Ability时的窗口最小高度，单位为vp。 |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsMaxWindowHeight(AbilityRuntime_StartOptions *startOptions, int32_t maxWindowHeight)](#oh_abilityruntime_setstartoptionsmaxwindowheight) | 设置启动Ability时的窗口最大高度，单位为vp。 |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsMaxWindowHeight(AbilityRuntime_StartOptions *startOptions, int32_t &maxWindowHeight)](#oh_abilityruntime_getstartoptionsmaxwindowheight) | 获取启动Ability时的窗口最大高度，单位为vp。 |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsWindowModeValue(AbilityRuntime_StartOptions *startOptions, AbilityRuntime_WindowMode *windowMode)](#oh_abilityruntime_getstartoptionswindowmodevalue) | 获取启动Ability时的窗口模式。 |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsDisplayIdValue(AbilityRuntime_StartOptions *startOptions, int32_t *displayId)](#oh_abilityruntime_getstartoptionsdisplayidvalue) | 获取启动Ability时窗口所在的屏幕ID。 |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsWithAnimationValue(AbilityRuntime_StartOptions *startOptions, bool *withAnimation)](#oh_abilityruntime_getstartoptionswithanimationvalue) | 获取启动Ability时是否具有动画效果。 |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsWindowLeftValue(AbilityRuntime_StartOptions *startOptions, int32_t *windowLeft)](#oh_abilityruntime_getstartoptionswindowleftvalue) | 获取启动Ability时的窗口左侧位置，单位为px。 |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsWindowTopValue(AbilityRuntime_StartOptions *startOptions, int32_t *windowTop)](#oh_abilityruntime_getstartoptionswindowtopvalue) | 获取启动Ability时的窗口顶部位置，单位为px。 |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsWindowHeightValue(AbilityRuntime_StartOptions *startOptions, int32_t *windowHeight)](#oh_abilityruntime_getstartoptionswindowheightvalue) | 获取启动Ability时的窗口高度，单位为px。 |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsWindowWidthValue(AbilityRuntime_StartOptions *startOptions, int32_t *windowWidth)](#oh_abilityruntime_getstartoptionswindowwidthvalue) | 获取启动Ability时的窗口宽度，单位为px。 |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsStartVisibilityValue(AbilityRuntime_StartOptions *startOptions, AbilityRuntime_StartVisibility *startVisibility)](#oh_abilityruntime_getstartoptionsstartvisibilityvalue) | 获取启动Ability时窗口和dock栏图标的显示模式。 |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsStartWindowBackgroundColorValue(AbilityRuntime_StartOptions *startOptions, char **startWindowBackgroundColor, size_t *size)](#oh_abilityruntime_getstartoptionsstartwindowbackgroundcolorvalue) | 获取启动Ability时的窗口背景颜色。 |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsSupportedWindowModesValue(AbilityRuntime_StartOptions *startOptions, AbilityRuntime_SupportedWindowMode **supportedWindowModes, size_t *size)](#oh_abilityruntime_getstartoptionssupportedwindowmodesvalue) | 获取启动Ability时的组件所支持的窗口模式。 |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsMinWindowWidthValue(AbilityRuntime_StartOptions *startOptions, int32_t *minWindowWidth)](#oh_abilityruntime_getstartoptionsminwindowwidthvalue) | 获取启动Ability时的窗口最小宽度，单位为vp。 |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsMaxWindowWidthValue(AbilityRuntime_StartOptions *startOptions, int32_t *maxWindowWidth)](#oh_abilityruntime_getstartoptionsmaxwindowwidthvalue) | 获取启动Ability时的窗口最大宽度，单位为vp。 |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsMinWindowHeightValue(AbilityRuntime_StartOptions *startOptions, int32_t *minWindowHeight)](#oh_abilityruntime_getstartoptionsminwindowheightvalue) | 获取启动Ability时的窗口最小高度，单位为vp。 |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsMaxWindowHeightValue(AbilityRuntime_StartOptions *startOptions, int32_t *maxWindowHeight)](#oh_abilityruntime_getstartoptionsmaxwindowheightvalue) | 获取启动Ability时的窗口最大高度，单位为vp。 |
+| [AbilityRuntime_StartOptions\* OH_AbilityRuntime_CreateStartOptions(void)](#oh_abilityruntime_createstartoptions) | 创建[AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md)对象。 |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_DestroyStartOptions(AbilityRuntime_StartOptions \*\*startOptions)](#oh_abilityruntime_destroystartoptions) | 销毁[AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md)对象。 |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsWindowMode(AbilityRuntime_StartOptions \*startOptions, AbilityRuntime_WindowMode windowMode)](#oh_abilityruntime_setstartoptionswindowmode) | 设置启动Ability时的窗口模式。 |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsWindowMode(AbilityRuntime_StartOptions \*startOptions, AbilityRuntime_WindowMode &windowMode)](#oh_abilityruntime_getstartoptionswindowmode) | 获取启动Ability时的窗口模式。 |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsDisplayId(AbilityRuntime_StartOptions \*startOptions, int32_t displayId)](#oh_abilityruntime_setstartoptionsdisplayid) | 设置启动Ability时窗口所在的屏幕ID。 |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsDisplayId(AbilityRuntime_StartOptions \*startOptions, int32_t &displayId)](#oh_abilityruntime_getstartoptionsdisplayid) | 获取启动Ability时窗口所在的屏幕ID。 |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsWithAnimation(AbilityRuntime_StartOptions \*startOptions, bool withAnimation)](#oh_abilityruntime_setstartoptionswithanimation) | 设置启动Ability时是否具有动画效果。 |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsWithAnimation(AbilityRuntime_StartOptions \*startOptions, bool &withAnimation)](#oh_abilityruntime_getstartoptionswithanimation) | 获取启动Ability时是否具有动画效果。 |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsWindowLeft(AbilityRuntime_StartOptions \*startOptions, int32_t windowLeft)](#oh_abilityruntime_setstartoptionswindowleft) | 设置启动Ability时的窗口左侧位置，单位为px。 |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsWindowLeft(AbilityRuntime_StartOptions \*startOptions, int32_t &windowLeft)](#oh_abilityruntime_getstartoptionswindowleft) | 获取启动Ability时的窗口左侧位置，单位为px。 |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsWindowTop(AbilityRuntime_StartOptions \*startOptions, int32_t windowTop)](#oh_abilityruntime_setstartoptionswindowtop) | 设置启动Ability时的窗口顶部位置，单位为px。 |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsWindowTop(AbilityRuntime_StartOptions \*startOptions, int32_t &windowTop)](#oh_abilityruntime_getstartoptionswindowtop) | 获取启动Ability时的窗口顶部位置，单位为px。 |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsWindowHeight(AbilityRuntime_StartOptions \*startOptions, int32_t windowHeight)](#oh_abilityruntime_setstartoptionswindowheight) | 设置启动Ability时的窗口高度，单位为px。 |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsWindowHeight(AbilityRuntime_StartOptions \*startOptions, int32_t &windowHeight)](#oh_abilityruntime_getstartoptionswindowheight) | 获取启动Ability时的窗口高度，单位为px。 |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsWindowWidth(AbilityRuntime_StartOptions \*startOptions, int32_t windowWidth)](#oh_abilityruntime_setstartoptionswindowwidth) | 设置启动Ability时的窗口宽度，单位为px。 |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsWindowWidth(AbilityRuntime_StartOptions \*startOptions, int32_t &windowWidth)](#oh_abilityruntime_getstartoptionswindowwidth) | 获取启动Ability时的窗口宽度，单位为px。 |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsStartVisibility(AbilityRuntime_StartOptions \*startOptions, AbilityRuntime_StartVisibility startVisibility)](#oh_abilityruntime_setstartoptionsstartvisibility) | 设置启动Ability时窗口和dock栏图标的显示模式。 |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsStartVisibility(AbilityRuntime_StartOptions \*startOptions, AbilityRuntime_StartVisibility &startVisibility)](#oh_abilityruntime_getstartoptionsstartvisibility) | 获取启动Ability时窗口和dock栏图标的显示模式。 |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsStartWindowIcon(AbilityRuntime_StartOptions \*startOptions, OH_PixelmapNative \*startWindowIcon)](#oh_abilityruntime_setstartoptionsstartwindowicon) | 设置启动Ability时的窗口启动图标。图片数据大小限制为600MB。 |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsStartWindowIcon(AbilityRuntime_StartOptions \*startOptions, OH_PixelmapNative \*\*startWindowIcon)](#oh_abilityruntime_getstartoptionsstartwindowicon) | 获取启动Ability时的窗口启动图标。 |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsStartWindowBackgroundColor(AbilityRuntime_StartOptions \*startOptions, const char \*startWindowBackgroundColor)](#oh_abilityruntime_setstartoptionsstartwindowbackgroundcolor) | 设置启动Ability时的窗口背景颜色。如果未设置，则默认采用module.json5配置文件中abilities标签的startWindowBackground字段的配置。 |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsStartWindowBackgroundColor(AbilityRuntime_StartOptions \*startOptions, char \*\*startWindowBackgroundColor, size_t &size)](#oh_abilityruntime_getstartoptionsstartwindowbackgroundcolor) | 获取启动Ability时的窗口背景颜色。启动UIAbility时，启动页所显示的背景颜色如果未设置该字段， 则默认采用module.json5配置文件中abilities标签的startWindowBackground字段的配置。 |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsSupportedWindowModes(AbilityRuntime_StartOptions \*startOptions, AbilityRuntime_SupportedWindowMode \*supportedWindowModes, size_t size)](#oh_abilityruntime_setstartoptionssupportedwindowmodes) | 设置启动Ability时的组件所支持的窗口模式。如果未配置该字段，则默认采用该UIAbility对应的module.json5配置文件中，abilities标签的supportWindowMode字段的取值。 |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsSupportedWindowModes(AbilityRuntime_StartOptions \*startOptions, AbilityRuntime_SupportedWindowMode \*\*supportedWindowModes, size_t &size)](#oh_abilityruntime_getstartoptionssupportedwindowmodes) | 获取启动Ability时的组件所支持的窗口模式。如果未配置该字段， 则默认采用该UIAbility对应的module.json5配置文件中abilities标签的supportWindowMode字段取值。 |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsMinWindowWidth(AbilityRuntime_StartOptions \*startOptions, int32_t minWindowWidth)](#oh_abilityruntime_setstartoptionsminwindowwidth) | 设置启动Ability时的窗口最小宽度，单位为vp。 |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsMinWindowWidth(AbilityRuntime_StartOptions \*startOptions, int32_t &minWindowWidth)](#oh_abilityruntime_getstartoptionsminwindowwidth) | 获取启动Ability时的窗口最小宽度，单位为vp。 |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsMaxWindowWidth(AbilityRuntime_StartOptions \*startOptions, int32_t maxWindowWidth)](#oh_abilityruntime_setstartoptionsmaxwindowwidth) | 设置启动Ability时的窗口最大宽度，单位为vp。 |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsMaxWindowWidth(AbilityRuntime_StartOptions \*startOptions, int32_t &maxWindowWidth)](#oh_abilityruntime_getstartoptionsmaxwindowwidth) | 获取启动Ability时的窗口最大宽度，单位为vp。 |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsMinWindowHeight(AbilityRuntime_StartOptions \*startOptions, int32_t minWindowHeight)](#oh_abilityruntime_setstartoptionsminwindowheight) | 设置启动Ability时的窗口最小高度，单位为vp。 |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsMinWindowHeight(AbilityRuntime_StartOptions \*startOptions, int32_t &minWindowHeight)](#oh_abilityruntime_getstartoptionsminwindowheight) | 获取启动Ability时的窗口最小高度，单位为vp。 |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsMaxWindowHeight(AbilityRuntime_StartOptions \*startOptions, int32_t maxWindowHeight)](#oh_abilityruntime_setstartoptionsmaxwindowheight) | 设置启动Ability时的窗口最大高度，单位为vp。 |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsMaxWindowHeight(AbilityRuntime_StartOptions \*startOptions, int32_t &maxWindowHeight)](#oh_abilityruntime_getstartoptionsmaxwindowheight) | 获取启动Ability时的窗口最大高度，单位为vp。 |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsWindowModeValue(AbilityRuntime_StartOptions \*startOptions, AbilityRuntime_WindowMode \*windowMode)](#oh_abilityruntime_getstartoptionswindowmodevalue) | 获取启动Ability时的窗口模式。 |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsDisplayIdValue(AbilityRuntime_StartOptions \*startOptions, int32_t \*displayId)](#oh_abilityruntime_getstartoptionsdisplayidvalue) | 获取启动Ability时窗口所在的屏幕ID。 |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsWithAnimationValue(AbilityRuntime_StartOptions \*startOptions, bool \*withAnimation)](#oh_abilityruntime_getstartoptionswithanimationvalue) | 获取启动Ability时是否具有动画效果。 |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsWindowLeftValue(AbilityRuntime_StartOptions \*startOptions, int32_t \*windowLeft)](#oh_abilityruntime_getstartoptionswindowleftvalue) | 获取启动Ability时的窗口左侧位置，单位为px。 |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsWindowTopValue(AbilityRuntime_StartOptions \*startOptions, int32_t \*windowTop)](#oh_abilityruntime_getstartoptionswindowtopvalue) | 获取启动Ability时的窗口顶部位置，单位为px。 |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsWindowHeightValue(AbilityRuntime_StartOptions \*startOptions, int32_t \*windowHeight)](#oh_abilityruntime_getstartoptionswindowheightvalue) | 获取启动Ability时的窗口高度，单位为px。 |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsWindowWidthValue(AbilityRuntime_StartOptions \*startOptions, int32_t \*windowWidth)](#oh_abilityruntime_getstartoptionswindowwidthvalue) | 获取启动Ability时的窗口宽度，单位为px。 |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsStartVisibilityValue(AbilityRuntime_StartOptions \*startOptions, AbilityRuntime_StartVisibility \*startVisibility)](#oh_abilityruntime_getstartoptionsstartvisibilityvalue) | 获取启动Ability时窗口和dock栏图标的显示模式。 |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsStartWindowBackgroundColorValue(AbilityRuntime_StartOptions \*startOptions, char \*\*startWindowBackgroundColor, size_t \*size)](#oh_abilityruntime_getstartoptionsstartwindowbackgroundcolorvalue) | 获取启动Ability时的窗口背景颜色。 |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsSupportedWindowModesValue(AbilityRuntime_StartOptions \*startOptions, AbilityRuntime_SupportedWindowMode \*\*supportedWindowModes, size_t \*size)](#oh_abilityruntime_getstartoptionssupportedwindowmodesvalue) | 获取启动Ability时的组件所支持的窗口模式。 |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsMinWindowWidthValue(AbilityRuntime_StartOptions \*startOptions, int32_t \*minWindowWidth)](#oh_abilityruntime_getstartoptionsminwindowwidthvalue) | 获取启动Ability时的窗口最小宽度，单位为vp。 |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsMaxWindowWidthValue(AbilityRuntime_StartOptions \*startOptions, int32_t \*maxWindowWidth)](#oh_abilityruntime_getstartoptionsmaxwindowwidthvalue) | 获取启动Ability时的窗口最大宽度，单位为vp。 |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsMinWindowHeightValue(AbilityRuntime_StartOptions \*startOptions, int32_t \*minWindowHeight)](#oh_abilityruntime_getstartoptionsminwindowheightvalue) | 获取启动Ability时的窗口最小高度，单位为vp。 |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsMaxWindowHeightValue(AbilityRuntime_StartOptions \*startOptions, int32_t \*maxWindowHeight)](#oh_abilityruntime_getstartoptionsmaxwindowheightvalue) | 获取启动Ability时的窗口最大高度，单位为vp。 |
 
 ## 函数说明
 
@@ -93,7 +93,7 @@ AbilityRuntime_StartOptions* OH_AbilityRuntime_CreateStartOptions(void)
 
 | 类型 | 说明 |
 | -- | -- |
-| [AbilityRuntime_StartOptions*](capi-abilityruntime-abilityruntime-startoptions.md) | 返回指针类型AbilityRuntime_StartOptions对象。 |
+| [AbilityRuntime_StartOptions\*](capi-abilityruntime-abilityruntime-startoptions.md) | 返回指针类型AbilityRuntime_StartOptions对象。 |
 
 ### OH_AbilityRuntime_DestroyStartOptions()
 
@@ -115,7 +115,7 @@ AbilityRuntime_ErrorCode OH_AbilityRuntime_DestroyStartOptions(AbilityRuntime_St
 
 | 参数项 | 描述 |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) **startOptions | 需要销毁的AbilityRuntime_StartOptions对象。 |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*\*startOptions | 需要销毁的AbilityRuntime_StartOptions对象。 |
 
 **返回值：**
 
@@ -143,7 +143,7 @@ AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsWindowMode(AbilityRunt
 
 | 参数项 | 描述 |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | AbilityRuntime_StartOptions对象。 |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | AbilityRuntime_StartOptions对象。 |
 | [AbilityRuntime_WindowMode](capi-context-constant-h.md#abilityruntime_windowmode) windowMode | 启动Ability时的窗口模式。取值范围参见AbilityRuntime_WindowMode。 |
 
 **返回值：**
@@ -172,8 +172,8 @@ AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsWindowMode(AbilityRunt
 
 | 参数项 | 描述 |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | AbilityRuntime_StartOptions对象。 |
-| windowMode | 用于获取已设置的窗口模式。取值范围参见AbilityRuntime_WindowMode。 |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | AbilityRuntime_StartOptions对象。 |
+| [AbilityRuntime_WindowMode](capi-context-constant-h.md#abilityruntime_windowmode) &windowMode | 用于获取已设置的窗口模式。取值范围参见AbilityRuntime_WindowMode。 |
 
 **返回值：**
 
@@ -201,7 +201,7 @@ AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsDisplayId(AbilityRunti
 
 | 参数项 | 描述 |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | AbilityRuntime_StartOptions对象。 |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | AbilityRuntime_StartOptions对象。 |
 | int32_t displayId | 启动Ability时窗口所在的屏幕ID。 |
 
 **返回值：**
@@ -230,8 +230,8 @@ AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsDisplayId(AbilityRunti
 
 | 参数项 | 描述 |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | AbilityRuntime_StartOptions对象。 |
-| displayId | 用于获取已设置的屏幕ID。 |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | AbilityRuntime_StartOptions对象。 |
+| int32_t &displayId | 用于获取已设置的屏幕ID。 |
 
 **返回值：**
 
@@ -259,7 +259,7 @@ AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsWithAnimation(AbilityR
 
 | 参数项 | 描述 |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | AbilityRuntime_StartOptions对象。 |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | AbilityRuntime_StartOptions对象。 |
 | bool withAnimation | 启动Ability时是否具有动画效果。 <br>true表示启动Ability时具有动画效果；false表示启动Ability时不具有动画效果。 |
 
 **返回值：**
@@ -288,8 +288,8 @@ AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsWithAnimation(AbilityR
 
 | 参数项 | 描述 |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | AbilityRuntime_StartOptions对象。 |
-| withAnimation | 启动Ability时是否具有动画效果。 true表示启动Ability时具有动画效果；false表示启动Ability时不具有动画效果。 |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | AbilityRuntime_StartOptions对象。 |
+| bool &withAnimation | 启动Ability时是否具有动画效果。 true表示启动Ability时具有动画效果；false表示启动Ability时不具有动画效果。 |
 
 **返回值：**
 
@@ -317,7 +317,7 @@ AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsWindowLeft(AbilityRunt
 
 | 参数项 | 描述 |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | AbilityRuntime_StartOptions对象。 |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | AbilityRuntime_StartOptions对象。 |
 | int32_t windowLeft | 启动Ability时的窗口左侧位置，单位为px。 |
 
 **返回值：**
@@ -346,8 +346,8 @@ AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsWindowLeft(AbilityRunt
 
 | 参数项 | 描述 |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | AbilityRuntime_StartOptions对象。 |
-| windowLeft | 用于获取已设置的窗口左侧位置，单位为px。 |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | AbilityRuntime_StartOptions对象。 |
+| int32_t &windowLeft | 用于获取已设置的窗口左侧位置，单位为px。 |
 
 **返回值：**
 
@@ -375,7 +375,7 @@ AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsWindowTop(AbilityRunti
 
 | 参数项 | 描述 |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | AbilityRuntime_StartOptions对象。 |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | AbilityRuntime_StartOptions对象。 |
 | int32_t windowTop | 启动Ability时的窗口顶部位置，单位为px。 |
 
 **返回值：**
@@ -404,8 +404,8 @@ AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsWindowTop(AbilityRunti
 
 | 参数项 | 描述 |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | AbilityRuntime_StartOptions对象。 |
-| windowTop | 用于获取已设置的窗口顶部位置，单位为px。 |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | AbilityRuntime_StartOptions对象。 |
+| int32_t &windowTop | 用于获取已设置的窗口顶部位置，单位为px。 |
 
 **返回值：**
 
@@ -433,7 +433,7 @@ AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsWindowHeight(AbilityRu
 
 | 参数项 | 描述 |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | AbilityRuntime_StartOptions对象。 |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | AbilityRuntime_StartOptions对象。 |
 | int32_t windowHeight | 启动Ability时的窗口高度，单位为px。 |
 
 **返回值：**
@@ -462,8 +462,8 @@ AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsWindowHeight(AbilityRu
 
 | 参数项 | 描述 |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | AbilityRuntime_StartOptions对象。 |
-| windowHeight | 用于获取已设置的窗口高度，单位为px。 |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | AbilityRuntime_StartOptions对象。 |
+| int32_t &windowHeight | 用于获取已设置的窗口高度，单位为px。 |
 
 **返回值：**
 
@@ -491,7 +491,7 @@ AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsWindowWidth(AbilityRun
 
 | 参数项 | 描述 |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | AbilityRuntime_StartOptions对象。 |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | AbilityRuntime_StartOptions对象。 |
 | int32_t windowWidth | 启动Ability时的窗口宽度，单位为px。 |
 
 **返回值：**
@@ -520,8 +520,8 @@ AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsWindowWidth(AbilityRun
 
 | 参数项 | 描述 |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | AbilityRuntime_StartOptions对象。 |
-| windowWidth | 用于获取已设置的窗口宽度，单位为px。 |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | AbilityRuntime_StartOptions对象。 |
+| int32_t &windowWidth | 用于获取已设置的窗口宽度，单位为px。 |
 
 **返回值：**
 
@@ -549,7 +549,7 @@ AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsStartVisibility(Abilit
 
 | 参数项 | 描述 |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | AbilityRuntime_StartOptions对象，包含启动Ability时的显示模式配置信息。 |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | AbilityRuntime_StartOptions对象，包含启动Ability时的显示模式配置信息。 |
 | [AbilityRuntime_StartVisibility](capi-context-constant-h.md#abilityruntime_startvisibility) startVisibility | 需要设置的显示模式。取值范围参见AbilityRuntime_StartVisibility。 |
 
 **返回值：**
@@ -578,8 +578,8 @@ AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsStartVisibility(Abilit
 
 | 参数项 | 描述 |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | AbilityRuntime_StartOptions对象。 |
-| startVisibility | 用于获取已设置的窗口和dock栏图标的显示模式。取值范围参见AbilityRuntime_StartVisibility。 |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | AbilityRuntime_StartOptions对象。 |
+| [AbilityRuntime_StartVisibility](capi-context-constant-h.md#abilityruntime_startvisibility) &startVisibility | 用于获取已设置的窗口和dock栏图标的显示模式。取值范围参见AbilityRuntime_StartVisibility。 |
 
 **返回值：**
 
@@ -607,8 +607,8 @@ AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsStartWindowIcon(Abilit
 
 | 参数项 | 描述 |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | AbilityRuntime_StartOptions对象。 |
-| [OH_PixelmapNative](../../apis-image-kit/c-apis/capi-image-nativemodule-oh-pixelmapnative.md) *startWindowIcon | 启动Ability时的窗口启动图标。图片数据大小限制为600MB。 |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | AbilityRuntime_StartOptions对象。 |
+| [OH_PixelmapNative](../../apis-image-kit/c-apis/capi-image-nativemodule-oh-pixelmapnative.md) \*startWindowIcon | 启动Ability时的窗口启动图标。图片数据大小限制为600MB。 |
 
 **返回值：**
 
@@ -636,8 +636,8 @@ AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsStartWindowIcon(Abilit
 
 | 参数项 | 描述 |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | AbilityRuntime_StartOptions对象。 |
-| [OH_PixelmapNative](../../apis-image-kit/c-apis/capi-image-nativemodule-oh-pixelmapnative.md) **startWindowIcon | 用于获取启动Ability时的窗口启动图标。 |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | AbilityRuntime_StartOptions对象。 |
+| [OH_PixelmapNative](../../apis-image-kit/c-apis/capi-image-nativemodule-oh-pixelmapnative.md) \*\*startWindowIcon | 用于获取启动Ability时的窗口启动图标。 |
 
 **返回值：**
 
@@ -665,8 +665,8 @@ AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsStartWindowBackgroundC
 
 | 参数项 | 描述 |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | AbilityRuntime_StartOptions对象。 |
-| const char *startWindowBackgroundColor | 启动Ability时的窗口背景颜色。固定为ARGB格式，如：`#E5FFFFFF`。 |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | AbilityRuntime_StartOptions对象。 |
+| const char \*startWindowBackgroundColor | 启动Ability时的窗口背景颜色。固定为ARGB格式，如：`#E5FFFFFF`。 |
 
 **返回值：**
 
@@ -694,9 +694,9 @@ AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsStartWindowBackgroundC
 
 | 参数项 | 描述 |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | AbilityRuntime_StartOptions对象。 |
-| char **startWindowBackgroundColor | 用于获取启动Ability时的窗口背景颜色。固定为ARGB格式，如：`#E5FFFFFF`。 |
-| size | 获取到的窗口背景颜色的大小。 |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | AbilityRuntime_StartOptions对象。 |
+| char \*\*startWindowBackgroundColor | 用于获取启动Ability时的窗口背景颜色。固定为ARGB格式，如：`#E5FFFFFF`。 |
+| size_t &size | 获取到的窗口背景颜色的大小。 |
 
 **返回值：**
 
@@ -724,8 +724,8 @@ AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsSupportedWindowModes(A
 
 | 参数项 | 描述 |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | AbilityRuntime_StartOptions对象。 |
-| [AbilityRuntime_SupportedWindowMode](capi-context-constant-h.md#abilityruntime_supportedwindowmode) *supportedWindowModes | 启动Ability时的组件所支持的窗口模式。取值范围参见AbilityRuntime_SupportedWindowMode。 |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | AbilityRuntime_StartOptions对象。 |
+| [AbilityRuntime_SupportedWindowMode](capi-context-constant-h.md#abilityruntime_supportedwindowmode) \*supportedWindowModes | 启动Ability时的组件所支持的窗口模式。取值范围参见AbilityRuntime_SupportedWindowMode。 |
 | size_t size | 组件所支持的窗口模式大小。 |
 
 **返回值：**
@@ -756,9 +756,9 @@ AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsSupportedWindowModes(A
 
 | 参数项 | 描述 |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | AbilityRuntime_StartOptions对象。 |
-| [AbilityRuntime_SupportedWindowMode](capi-context-constant-h.md#abilityruntime_supportedwindowmode) **supportedWindowModes | 启动Ability时的组件所支持的窗口模式。取值范围参见AbilityRuntime_SupportedWindowMode。 |
-| size | 组件所支持的窗口模式大小。 |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | AbilityRuntime_StartOptions对象。 |
+| [AbilityRuntime_SupportedWindowMode](capi-context-constant-h.md#abilityruntime_supportedwindowmode) \*\*supportedWindowModes | 启动Ability时的组件所支持的窗口模式。取值范围参见AbilityRuntime_SupportedWindowMode。 |
+| size_t &size | 组件所支持的窗口模式大小。 |
 
 **返回值：**
 
@@ -786,7 +786,7 @@ AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsMinWindowWidth(Ability
 
 | 参数项 | 描述 |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | AbilityRuntime_StartOptions对象。 |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | AbilityRuntime_StartOptions对象。 |
 | int32_t minWindowWidth | 启动Ability时的窗口最小宽度，单位为vp。 |
 
 **返回值：**
@@ -815,8 +815,8 @@ AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsMinWindowWidth(Ability
 
 | 参数项 | 描述 |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | AbilityRuntime_StartOptions对象。 |
-| minWindowWidth | 启动Ability时的窗口最小宽度，单位为vp。 |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | AbilityRuntime_StartOptions对象。 |
+| int32_t &minWindowWidth | 启动Ability时的窗口最小宽度，单位为vp。 |
 
 **返回值：**
 
@@ -844,7 +844,7 @@ AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsMaxWindowWidth(Ability
 
 | 参数项 | 描述 |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | AbilityRuntime_StartOptions对象。 |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | AbilityRuntime_StartOptions对象。 |
 | int32_t maxWindowWidth | 启动Ability时的窗口最大宽度，单位为vp。 |
 
 **返回值：**
@@ -873,8 +873,8 @@ AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsMaxWindowWidth(Ability
 
 | 参数项 | 描述 |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | AbilityRuntime_StartOptions对象。 |
-| maxWindowWidth | 启动Ability时的窗口最大宽度，单位为vp。 |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | AbilityRuntime_StartOptions对象。 |
+| int32_t &maxWindowWidth | 启动Ability时的窗口最大宽度，单位为vp。 |
 
 **返回值：**
 
@@ -902,7 +902,7 @@ AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsMinWindowHeight(Abilit
 
 | 参数项 | 描述 |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | AbilityRuntime_StartOptions对象。 |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | AbilityRuntime_StartOptions对象。 |
 | int32_t minWindowHeight | 启动Ability时的窗口最小高度，单位为vp。 |
 
 **返回值：**
@@ -931,8 +931,8 @@ AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsMinWindowHeight(Abilit
 
 | 参数项 | 描述 |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | AbilityRuntime_StartOptions对象。 |
-| minWindowHeight | 启动Ability时的窗口最小高度，单位为vp。 |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | AbilityRuntime_StartOptions对象。 |
+| int32_t &minWindowHeight | 启动Ability时的窗口最小高度，单位为vp。 |
 
 **返回值：**
 
@@ -960,7 +960,7 @@ AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsMaxWindowHeight(Abilit
 
 | 参数项 | 描述 |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | AbilityRuntime_StartOptions对象。 |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | AbilityRuntime_StartOptions对象。 |
 | int32_t maxWindowHeight | 启动Ability时的窗口最大高度，单位为vp。 |
 
 **返回值：**
@@ -989,8 +989,8 @@ AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsMaxWindowHeight(Abilit
 
 | 参数项 | 描述 |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | AbilityRuntime_StartOptions对象。 |
-| maxWindowHeight | 启动Ability时的窗口最大高度，单位为vp。 |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | AbilityRuntime_StartOptions对象。 |
+| int32_t &maxWindowHeight | 启动Ability时的窗口最大高度，单位为vp。 |
 
 **返回值：**
 
@@ -1018,8 +1018,8 @@ AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsWindowModeValue(Abilit
 
 | 参数项 | 描述 |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | AbilityRuntime_StartOptions对象。 |
-| [AbilityRuntime_WindowMode](capi-context-constant-h.md#abilityruntime_windowmode) *windowMode | 指向启动Ability时窗口模式的指针。取值范围参见AbilityRuntime_WindowMode。 |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | AbilityRuntime_StartOptions对象。 |
+| [AbilityRuntime_WindowMode](capi-context-constant-h.md#abilityruntime_windowmode) \*windowMode | 指向启动Ability时窗口模式的指针。取值范围参见AbilityRuntime_WindowMode。 |
 
 **返回值：**
 
@@ -1047,8 +1047,8 @@ AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsDisplayIdValue(Ability
 
 | 参数项 | 描述 |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | AbilityRuntime_StartOptions对象。 |
-| int32_t *displayId | 指向启动Ability时窗口所在屏幕ID的指针。 |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | AbilityRuntime_StartOptions对象。 |
+| int32_t \*displayId | 指向启动Ability时窗口所在屏幕ID的指针。 |
 
 **返回值：**
 
@@ -1076,8 +1076,8 @@ AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsWithAnimationValue(Abi
 
 | 参数项 | 描述 |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | AbilityRuntime_StartOptions对象。 |
-| bool *withAnimation | 指向启动Ability时是否具有动画效果的指针。 |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | AbilityRuntime_StartOptions对象。 |
+| bool \*withAnimation | 指向启动Ability时是否具有动画效果的指针。 |
 
 **返回值：**
 
@@ -1105,8 +1105,8 @@ AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsWindowLeftValue(Abilit
 
 | 参数项 | 描述 |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | AbilityRuntime_StartOptions对象。 |
-| int32_t *windowLeft | 指向启动Ability时窗口左侧位置的指针，单位为px。 |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | AbilityRuntime_StartOptions对象。 |
+| int32_t \*windowLeft | 指向启动Ability时窗口左侧位置的指针，单位为px。 |
 
 **返回值：**
 
@@ -1134,8 +1134,8 @@ AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsWindowTopValue(Ability
 
 | 参数项 | 描述 |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | AbilityRuntime_StartOptions对象。 |
-| int32_t *windowTop | 指向启动Ability时窗口顶部位置的指针，单位为px。 |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | AbilityRuntime_StartOptions对象。 |
+| int32_t \*windowTop | 指向启动Ability时窗口顶部位置的指针，单位为px。 |
 
 **返回值：**
 
@@ -1163,8 +1163,8 @@ AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsWindowHeightValue(Abil
 
 | 参数项 | 描述 |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | AbilityRuntime_StartOptions对象。 |
-| int32_t *windowHeight | 指向启动Ability时窗口高度的指针，单位为px。 |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | AbilityRuntime_StartOptions对象。 |
+| int32_t \*windowHeight | 指向启动Ability时窗口高度的指针，单位为px。 |
 
 **返回值：**
 
@@ -1192,8 +1192,8 @@ AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsWindowWidthValue(Abili
 
 | 参数项 | 描述 |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | AbilityRuntime_StartOptions对象。 |
-| int32_t *windowWidth | 指向启动Ability时窗口宽度的指针，单位为px。 |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | AbilityRuntime_StartOptions对象。 |
+| int32_t \*windowWidth | 指向启动Ability时窗口宽度的指针，单位为px。 |
 
 **返回值：**
 
@@ -1221,8 +1221,8 @@ AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsStartVisibilityValue(A
 
 | 参数项 | 描述 |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | AbilityRuntime_StartOptions对象。 |
-| [AbilityRuntime_StartVisibility](capi-context-constant-h.md#abilityruntime_startvisibility) *startVisibility | 指向启动Ability时窗口和dock栏图标显示模式的指针。取值范围参见AbilityRuntime_StartVisibility。 |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | AbilityRuntime_StartOptions对象。 |
+| [AbilityRuntime_StartVisibility](capi-context-constant-h.md#abilityruntime_startvisibility) \*startVisibility | 指向启动Ability时窗口和dock栏图标显示模式的指针。取值范围参见AbilityRuntime_StartVisibility。 |
 
 **返回值：**
 
@@ -1256,9 +1256,9 @@ AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsStartWindowBackgroundC
 
 | 参数项 | 描述 |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | AbilityRuntime_StartOptions对象。 |
-| char **startWindowBackgroundColor | 指向获取到的窗口背景颜色UTF-8字符串指针的二级指针，不能为空，且调用前必须指向空指针。固定为ARGB格式，如：`#E5FFFFFF`。使用完毕后， 需要调用free释放。 |
-| size_t *size | 指向获取到的窗口背景颜色字符串长度的指针，不能为空，不包含字符串结尾的空字符。 |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | AbilityRuntime_StartOptions对象。 |
+| char \*\*startWindowBackgroundColor | 指向获取到的窗口背景颜色UTF-8字符串指针的二级指针，不能为空，且调用前必须指向空指针。固定为ARGB格式，如：`#E5FFFFFF`。使用完毕后， 需要调用free释放。 |
+| size_t \*size | 指向获取到的窗口背景颜色字符串长度的指针，不能为空，不包含字符串结尾的空字符。 |
 
 **返回值：**
 
@@ -1292,9 +1292,9 @@ AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsSupportedWindowModesVa
 
 | 参数项 | 描述 |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | AbilityRuntime_StartOptions对象。 |
-| [AbilityRuntime_SupportedWindowMode](capi-context-constant-h.md#abilityruntime_supportedwindowmode) **supportedWindowModes | 指向获取到的组件所支持窗口模式数组指针的二级指针，不能为空，且调用前必须指向空指针。取值范围参见AbilityRuntime_SupportedWindowMode。使用完毕后， 需要调用free释放。 |
-| size_t *size | 指向获取到的组件所支持窗口模式数量的指针，不能为空。 |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | AbilityRuntime_StartOptions对象。 |
+| [AbilityRuntime_SupportedWindowMode](capi-context-constant-h.md#abilityruntime_supportedwindowmode) \*\*supportedWindowModes | 指向获取到的组件所支持窗口模式数组指针的二级指针，不能为空，且调用前必须指向空指针。取值范围参见AbilityRuntime_SupportedWindowMode。使用完毕后， 需要调用free释放。 |
+| size_t \*size | 指向获取到的组件所支持窗口模式数量的指针，不能为空。 |
 
 **返回值：**
 
@@ -1322,8 +1322,8 @@ AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsMinWindowWidthValue(Ab
 
 | 参数项 | 描述 |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | AbilityRuntime_StartOptions对象。 |
-| int32_t *minWindowWidth | 指向启动Ability时窗口最小宽度的指针，单位为vp。 |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | AbilityRuntime_StartOptions对象。 |
+| int32_t \*minWindowWidth | 指向启动Ability时窗口最小宽度的指针，单位为vp。 |
 
 **返回值：**
 
@@ -1351,8 +1351,8 @@ AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsMaxWindowWidthValue(Ab
 
 | 参数项 | 描述 |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | AbilityRuntime_StartOptions对象。 |
-| int32_t *maxWindowWidth | 指向启动Ability时窗口最大宽度的指针，单位为vp。 |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | AbilityRuntime_StartOptions对象。 |
+| int32_t \*maxWindowWidth | 指向启动Ability时窗口最大宽度的指针，单位为vp。 |
 
 **返回值：**
 
@@ -1380,8 +1380,8 @@ AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsMinWindowHeightValue(A
 
 | 参数项 | 描述 |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | AbilityRuntime_StartOptions对象。 |
-| int32_t *minWindowHeight | 指向启动Ability时窗口最小高度的指针，单位为vp。 |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | AbilityRuntime_StartOptions对象。 |
+| int32_t \*minWindowHeight | 指向启动Ability时窗口最小高度的指针，单位为vp。 |
 
 **返回值：**
 
@@ -1409,8 +1409,8 @@ AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsMaxWindowHeightValue(A
 
 | 参数项 | 描述 |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | AbilityRuntime_StartOptions对象。 |
-| int32_t *maxWindowHeight | 指向启动Ability时窗口最大高度的指针，单位为vp。 |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | AbilityRuntime_StartOptions对象。 |
+| int32_t \*maxWindowHeight | 指向启动Ability时窗口最大高度的指针，单位为vp。 |
 
 **返回值：**
 

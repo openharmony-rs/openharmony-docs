@@ -44,7 +44,7 @@
 | uint16_t column_width_minus1[STD_VIDEO_H265_CHROMA_QP_OFFSET_TILE_COLS_LIST_SIZE] | <!--Device-uint16_t column_width_minus1[STD_VIDEO_H265_CHROMA_QP_OFFSET_TILE_COLS_LIST_SIZE]--><!--Device-uint16_t column_width_minus1[STD_VIDEO_H265_CHROMA_QP_OFFSET_TILE_COLS_LIST_SIZE]-End--> |
 | uint16_t row_height_minus1[STD_VIDEO_H265_CHROMA_QP_OFFSET_TILE_ROWS_LIST_SIZE] | <!--Device-uint16_t row_height_minus1[STD_VIDEO_H265_CHROMA_QP_OFFSET_TILE_ROWS_LIST_SIZE]--><!--Device-uint16_t row_height_minus1[STD_VIDEO_H265_CHROMA_QP_OFFSET_TILE_ROWS_LIST_SIZE]-End--> |
 | uint32_t reserved3 | <!--Device-uint32_t reserved3--><!--Device-uint32_t reserved3-End--> |
-| [const StdVideoH265ScalingLists*](capi--stdvideoh265scalinglists.md) pScalingLists | <!--Device-const StdVideoH265ScalingLists* pScalingLists--><!--Device-const StdVideoH265ScalingLists* pScalingLists-End--> |
-| [const StdVideoH265PredictorPaletteEntries*](capi--stdvideoh265predictorpaletteentries.md) pPredictorPaletteEntries | <!--Device-const StdVideoH265PredictorPaletteEntries* pPredictorPaletteEntries--><!--Device-const StdVideoH265PredictorPaletteEntries* pPredictorPaletteEntries-End--> |
+| [const StdVideoH265ScalingLists\*](capi--stdvideoh265scalinglists.md) pScalingLists | <!--Device-const StdVideoH265ScalingLists* pScalingLists--><!--Device-const StdVideoH265ScalingLists* pScalingLists-End--> |
+| [const StdVideoH265PredictorPaletteEntries\*](capi--stdvideoh265predictorpaletteentries.md) pPredictorPaletteEntries | <!--Device-const StdVideoH265PredictorPaletteEntries* pPredictorPaletteEntries--><!--Device-const StdVideoH265PredictorPaletteEntries* pPredictorPaletteEntries-End--> |
 
 

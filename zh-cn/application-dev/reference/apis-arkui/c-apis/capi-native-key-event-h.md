@@ -37,47 +37,47 @@
 
 | 名称 | typedef关键字 | 描述 |
 | -- | -- | -- |
-| [ArkUI_ErrorCode OH_ArkUI_KeyEvent_Create(ArkUI_UIInputEvent** event)](#oh_arkui_keyevent_create) | - | 创建可通过 [OH_ArkUI_KeyEvent_Dispatch](capi-native-key-event-h.md#oh_arkui_keyevent_dispatch) 分发的按键事件。 |
-| [ArkUI_ErrorCode OH_ArkUI_KeyEvent_Destroy(ArkUI_UIInputEvent** event)](#oh_arkui_keyevent_destroy) | - | 销毁通过 [OH_ArkUI_KeyEvent_Create](capi-native-key-event-h.md#oh_arkui_keyevent_create) 创建的按键事件，并将事件指针置空。<br> 当 **event** 不为空且 **event** 指向的事件指针为空时，函数执行成功。 |
-| [ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetType(ArkUI_UIInputEvent* event, ArkUI_KeyEventType type)](#oh_arkui_keyevent_settype) | - | 设置通过 [OH_ArkUI_KeyEvent_Create](capi-native-key-event-h.md#oh_arkui_keyevent_create) 创建的按键事件类型。 |
-| [ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetKeyCode(ArkUI_UIInputEvent* event, int32_t keyCode)](#oh_arkui_keyevent_setkeycode) | - | 设置通过 [OH_ArkUI_KeyEvent_Create](capi-native-key-event-h.md#oh_arkui_keyevent_create) 创建的按键事件键码。 |
-| [ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetKeyText(ArkUI_UIInputEvent* event, const char* keyText)](#oh_arkui_keyevent_setkeytext) | - | 设置通过 [OH_ArkUI_KeyEvent_Create](capi-native-key-event-h.md#oh_arkui_keyevent_create) 创建的按键事件键值。<br> 本函数会复制 **keyText**。函数返回后，调用方可以释放或复用原字符串。 |
-| [ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetKeySource(ArkUI_UIInputEvent* event, ArkUI_KeySourceType keySource)](#oh_arkui_keyevent_setkeysource) | - | 设置通过 [OH_ArkUI_KeyEvent_Create](capi-native-key-event-h.md#oh_arkui_keyevent_create) 创建的按键事件输入设备类型。 |
-| [ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetDeviceId(ArkUI_UIInputEvent* event, int32_t deviceId)](#oh_arkui_keyevent_setdeviceid) | - | 设置通过 [OH_ArkUI_KeyEvent_Create](capi-native-key-event-h.md#oh_arkui_keyevent_create) 创建的按键事件设备ID。 |
-| [ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetUnicode(ArkUI_UIInputEvent* event, uint32_t unicode)](#oh_arkui_keyevent_setunicode) | - | 设置通过 [OH_ArkUI_KeyEvent_Create](capi-native-key-event-h.md#oh_arkui_keyevent_create) 创建的按键事件Unicode码值。 |
-| [ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetEventTime(ArkUI_UIInputEvent* event, int64_t timestamp)](#oh_arkui_keyevent_seteventtime) | - | 设置通过 [OH_ArkUI_KeyEvent_Create](capi-native-key-event-h.md#oh_arkui_keyevent_create) 创建的按键事件发生时间。 |
-| [ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetPressedKeys(ArkUI_UIInputEvent* event, const int32_t* pressedKeyCodes, int32_t length)](#oh_arkui_keyevent_setpressedkeys) | - | 设置通过 [OH_ArkUI_KeyEvent_Create](capi-native-key-event-h.md#oh_arkui_keyevent_create) 创建的按键事件中所有已按下的按键。<br> 本函数会复制 **pressedKeyCodes**。函数返回后，调用方可以释放或复用原数组。 将 **pressedKeyCodes** 传入空指针、**length** 传入 **0** 可以清空已按下的按键。 |
-| [ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetKeyIntentionCode(ArkUI_UIInputEvent* event, OH_ArkUI_KeyIntention intentionCode)](#oh_arkui_keyevent_setkeyintentioncode) | - | 设置通过 [OH_ArkUI_KeyEvent_Create](capi-native-key-event-h.md#oh_arkui_keyevent_create) 创建的按键事件意图码。 |
-| [ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetNumLockOn(ArkUI_UIInputEvent* event, bool isNumLockOn)](#oh_arkui_keyevent_setnumlockon) | - | 设置通过 [OH_ArkUI_KeyEvent_Create](capi-native-key-event-h.md#oh_arkui_keyevent_create) 创建的按键事件NumLock状态。 |
-| [ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetCapsLockOn(ArkUI_UIInputEvent* event, bool isCapsLockOn)](#oh_arkui_keyevent_setcapslockon) | - | 设置通过 [OH_ArkUI_KeyEvent_Create](capi-native-key-event-h.md#oh_arkui_keyevent_create) 创建的按键事件CapsLock状态。 |
-| [ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetScrollLockOn(ArkUI_UIInputEvent* event, bool isScrollLockOn)](#oh_arkui_keyevent_setscrolllockon) | - | 设置通过 [OH_ArkUI_KeyEvent_Create](capi-native-key-event-h.md#oh_arkui_keyevent_create) 创建的按键事件ScrollLock状态。 |
-| [ArkUI_KeyEventType OH_ArkUI_KeyEvent_GetType(const ArkUI_UIInputEvent* event)](#oh_arkui_keyevent_gettype) | - | 获取按键的类型。 |
-| [int32_t OH_ArkUI_KeyEvent_GetKeyCode(const ArkUI_UIInputEvent* event)](#oh_arkui_keyevent_getkeycode) | - | 获取按键的键码。 |
-| [const char *OH_ArkUI_KeyEvent_GetKeyText(const ArkUI_UIInputEvent* event)](#oh_arkui_keyevent_getkeytext) | - | 获取按键的键值。 |
-| [ArkUI_KeySourceType OH_ArkUI_KeyEvent_GetKeySource(const ArkUI_UIInputEvent* event)](#oh_arkui_keyevent_getkeysource) | - | 获取当前按键的输入设备类型。 |
-| [void OH_ArkUI_KeyEvent_StopPropagation(const ArkUI_UIInputEvent* event, bool stopPropagation)](#oh_arkui_keyevent_stoppropagation) | - | 阻塞事件冒泡传递。 |
-| [ArkUI_KeyIntension OH_ArkUI_KeyEvent_GetKeyIntensionCode(const ArkUI_UIInputEvent* event)](#oh_arkui_keyevent_getkeyintensioncode) | - | 获取按键对应的意图。 |
-| [uint32_t OH_ArkUI_KeyEvent_GetUnicode(const ArkUI_UIInputEvent* event)](#oh_arkui_keyevent_getunicode) | - | 获取按键的Unicode码值。支持范围为非空格的基本拉丁字符：0x0021-0x007E，不支持字符为0。组合键场景下，返回当前keyEvent对应按键的Unicode码值。 |
-| [void OH_ArkUI_KeyEvent_SetConsumed(const ArkUI_UIInputEvent* event, bool isConsumed)](#oh_arkui_keyevent_setconsumed) | - | 在按键事件回调中，设置事件是否被该回调消费。 |
-| [void OH_ArkUI_KeyEvent_Dispatch(ArkUI_NodeHandle node, const ArkUI_UIInputEvent* event)](#oh_arkui_keyevent_dispatch) | - | 将按键事件分发到特定组件节点。 |
-| [ArkUI_ErrorCode OH_ArkUI_KeyEvent_IsNumLockOn(const ArkUI_UIInputEvent* event, bool* state)](#oh_arkui_keyevent_isnumlockon) | - | 获取按键事件发生时NumLock的状态。 |
-| [ArkUI_ErrorCode OH_ArkUI_KeyEvent_IsCapsLockOn(const ArkUI_UIInputEvent* event, bool* state)](#oh_arkui_keyevent_iscapslockon) | - | 获取按键事件发生时CapsLock的状态。 |
-| [ArkUI_ErrorCode OH_ArkUI_KeyEvent_IsScrollLockOn(const ArkUI_UIInputEvent* event, bool* state)](#oh_arkui_keyevent_isscrolllockon) | - | 获取按键事件发生时ScrollLock的状态。 |
-| [OH_ArkUI_KeyboardShortcutKey* OH_ArkUI_KeyboardShortcutKey_Create(void)](#oh_arkui_keyboardshortcutkey_create) | - | 创建键盘快捷键按键对象。可调用[OH_ArkUI_KeyboardShortcutKey_Destroy](capi-native-key-event-h.md#oh_arkui_keyboardshortcutkey_destroy)销毁键盘快捷键按键对象。 |
-| [void OH_ArkUI_KeyboardShortcutKey_Destroy(OH_ArkUI_KeyboardShortcutKey** key)](#oh_arkui_keyboardshortcutkey_destroy) | - | 销毁键盘快捷键按键对象。 |
-| [void OH_ArkUI_KeyboardShortcutKey_SetType(OH_ArkUI_KeyboardShortcutKey* key, OH_ArkUI_KeyboardShortcutKeyType type)](#oh_arkui_keyboardshortcutkey_settype) | - | 设置键盘快捷键按键的类型。 |
-| [OH_ArkUI_KeyboardShortcutKeyType OH_ArkUI_KeyboardShortcutKey_GetType(const OH_ArkUI_KeyboardShortcutKey* key)](#oh_arkui_keyboardshortcutkey_gettype) | - | 获取键盘快捷键按键的类型。 |
-| [void OH_ArkUI_KeyboardShortcutKey_SetCharacter(OH_ArkUI_KeyboardShortcutKey* key, char character)](#oh_arkui_keyboardshortcutkey_setcharacter) | - | 设置字符键盘快捷键按键的字符。调用此函数前，按键类型必须已设置为 [OH_ARKUI_KEYBOARD_SHORTCUT_KEY_TYPE_CHARACTER](capi-native-key-event-h.md#oh_arkui_keyboardshortcutkeytype)。 |
-| [char OH_ArkUI_KeyboardShortcutKey_GetCharacter(const OH_ArkUI_KeyboardShortcutKey* key)](#oh_arkui_keyboardshortcutkey_getcharacter) | - | 获取字符键盘快捷键按键的字符。 |
-| [void OH_ArkUI_KeyboardShortcutKey_SetFunctionKey(OH_ArkUI_KeyboardShortcutKey* key, OH_ArkUI_KeyboardShortcutFunctionKey functionKey)](#oh_arkui_keyboardshortcutkey_setfunctionkey) | - | 设置功能键盘快捷键按键的功能键。调用此函数前，按键类型必须已设置为 [OH_ARKUI_KEYBOARD_SHORTCUT_KEY_TYPE_FUNCTION_KEY](capi-native-key-event-h.md#oh_arkui_keyboardshortcutkeytype)。 |
-| [OH_ArkUI_KeyboardShortcutFunctionKey OH_ArkUI_KeyboardShortcutKey_GetFunctionKey(const OH_ArkUI_KeyboardShortcutKey* key)](#oh_arkui_keyboardshortcutkey_getfunctionkey) | - | 获取功能键盘快捷键按键的功能键。 |
-| [typedef void (\*OH_ArkUI_ApplicationShortcutCallback)(const OH_ArkUI_ApplicationShortcutCallbackInfo* info, void* userData)](#oh_arkui_applicationshortcutcallback) | OH_ArkUI_ApplicationShortcutCallback | 定义应用级键盘快捷键触发时调用的回调函数。该回调在触发快捷键的UI实例对应的UI线程上执行。 |
-| [ArkUI_ContextHandle OH_ArkUI_ApplicationShortcutCallbackInfo_GetUIContext(const OH_ArkUI_ApplicationShortcutCallbackInfo* info)](#oh_arkui_applicationshortcutcallbackinfo_getuicontext) | - | 获取触发应用级键盘快捷键的UI实例对应的UI上下文。 |
-| [ArkUI_ErrorCode OH_ArkUI_ApplicationShortcut_Register(const OH_ArkUI_KeyboardShortcutKey* key, uint32_t modifierKeys, void* userData, OH_ArkUI_ApplicationShortcutCallback callback, int32_t* registrationId)](#oh_arkui_applicationshortcut_register) | - | 注册应用级键盘快捷键。该快捷键在应用内全局生效。 如果存在匹配的组件级快捷键，则优先触发组件级快捷键。<br> 每次注册生成一个应用内唯一的正整数注册标识符，即使快捷键和回调相同，标识符也不同。 同一个快捷键的多次注册均被保留，仅最近一次未注销的注册生效。 注册标识符在应用运行期间不复用。 |
+| [ArkUI_ErrorCode OH_ArkUI_KeyEvent_Create(ArkUI_UIInputEvent\*\* event)](#oh_arkui_keyevent_create) | - | 创建可通过 [OH_ArkUI_KeyEvent_Dispatch](capi-native-key-event-h.md#oh_arkui_keyevent_dispatch) 分发的按键事件。 |
+| [ArkUI_ErrorCode OH_ArkUI_KeyEvent_Destroy(ArkUI_UIInputEvent\*\* event)](#oh_arkui_keyevent_destroy) | - | 销毁通过 [OH_ArkUI_KeyEvent_Create](capi-native-key-event-h.md#oh_arkui_keyevent_create) 创建的按键事件，并将事件指针置空。<br> 当 **event** 不为空且 **event** 指向的事件指针为空时，函数执行成功。 |
+| [ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetType(ArkUI_UIInputEvent\* event, ArkUI_KeyEventType type)](#oh_arkui_keyevent_settype) | - | 设置通过 [OH_ArkUI_KeyEvent_Create](capi-native-key-event-h.md#oh_arkui_keyevent_create) 创建的按键事件类型。 |
+| [ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetKeyCode(ArkUI_UIInputEvent\* event, int32_t keyCode)](#oh_arkui_keyevent_setkeycode) | - | 设置通过 [OH_ArkUI_KeyEvent_Create](capi-native-key-event-h.md#oh_arkui_keyevent_create) 创建的按键事件键码。 |
+| [ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetKeyText(ArkUI_UIInputEvent\* event, const char\* keyText)](#oh_arkui_keyevent_setkeytext) | - | 设置通过 [OH_ArkUI_KeyEvent_Create](capi-native-key-event-h.md#oh_arkui_keyevent_create) 创建的按键事件键值。<br> 本函数会复制 **keyText**。函数返回后，调用方可以释放或复用原字符串。 |
+| [ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetKeySource(ArkUI_UIInputEvent\* event, ArkUI_KeySourceType keySource)](#oh_arkui_keyevent_setkeysource) | - | 设置通过 [OH_ArkUI_KeyEvent_Create](capi-native-key-event-h.md#oh_arkui_keyevent_create) 创建的按键事件输入设备类型。 |
+| [ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetDeviceId(ArkUI_UIInputEvent\* event, int32_t deviceId)](#oh_arkui_keyevent_setdeviceid) | - | 设置通过 [OH_ArkUI_KeyEvent_Create](capi-native-key-event-h.md#oh_arkui_keyevent_create) 创建的按键事件设备ID。 |
+| [ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetUnicode(ArkUI_UIInputEvent\* event, uint32_t unicode)](#oh_arkui_keyevent_setunicode) | - | 设置通过 [OH_ArkUI_KeyEvent_Create](capi-native-key-event-h.md#oh_arkui_keyevent_create) 创建的按键事件Unicode码值。 |
+| [ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetEventTime(ArkUI_UIInputEvent\* event, int64_t timestamp)](#oh_arkui_keyevent_seteventtime) | - | 设置通过 [OH_ArkUI_KeyEvent_Create](capi-native-key-event-h.md#oh_arkui_keyevent_create) 创建的按键事件发生时间。 |
+| [ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetPressedKeys(ArkUI_UIInputEvent\* event, const int32_t\* pressedKeyCodes, int32_t length)](#oh_arkui_keyevent_setpressedkeys) | - | 设置通过 [OH_ArkUI_KeyEvent_Create](capi-native-key-event-h.md#oh_arkui_keyevent_create) 创建的按键事件中所有已按下的按键。<br> 本函数会复制 **pressedKeyCodes**。函数返回后，调用方可以释放或复用原数组。 将 **pressedKeyCodes** 传入空指针、**length** 传入 **0** 可以清空已按下的按键。 |
+| [ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetKeyIntentionCode(ArkUI_UIInputEvent\* event, OH_ArkUI_KeyIntention intentionCode)](#oh_arkui_keyevent_setkeyintentioncode) | - | 设置通过 [OH_ArkUI_KeyEvent_Create](capi-native-key-event-h.md#oh_arkui_keyevent_create) 创建的按键事件意图码。 |
+| [ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetNumLockOn(ArkUI_UIInputEvent\* event, bool isNumLockOn)](#oh_arkui_keyevent_setnumlockon) | - | 设置通过 [OH_ArkUI_KeyEvent_Create](capi-native-key-event-h.md#oh_arkui_keyevent_create) 创建的按键事件NumLock状态。 |
+| [ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetCapsLockOn(ArkUI_UIInputEvent\* event, bool isCapsLockOn)](#oh_arkui_keyevent_setcapslockon) | - | 设置通过 [OH_ArkUI_KeyEvent_Create](capi-native-key-event-h.md#oh_arkui_keyevent_create) 创建的按键事件CapsLock状态。 |
+| [ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetScrollLockOn(ArkUI_UIInputEvent\* event, bool isScrollLockOn)](#oh_arkui_keyevent_setscrolllockon) | - | 设置通过 [OH_ArkUI_KeyEvent_Create](capi-native-key-event-h.md#oh_arkui_keyevent_create) 创建的按键事件ScrollLock状态。 |
+| [ArkUI_KeyEventType OH_ArkUI_KeyEvent_GetType(const ArkUI_UIInputEvent\* event)](#oh_arkui_keyevent_gettype) | - | 获取按键的类型。 |
+| [int32_t OH_ArkUI_KeyEvent_GetKeyCode(const ArkUI_UIInputEvent\* event)](#oh_arkui_keyevent_getkeycode) | - | 获取按键的键码。 |
+| [const char \*OH_ArkUI_KeyEvent_GetKeyText(const ArkUI_UIInputEvent\* event)](#oh_arkui_keyevent_getkeytext) | - | 获取按键的键值。 |
+| [ArkUI_KeySourceType OH_ArkUI_KeyEvent_GetKeySource(const ArkUI_UIInputEvent\* event)](#oh_arkui_keyevent_getkeysource) | - | 获取当前按键的输入设备类型。 |
+| [void OH_ArkUI_KeyEvent_StopPropagation(const ArkUI_UIInputEvent\* event, bool stopPropagation)](#oh_arkui_keyevent_stoppropagation) | - | 阻塞事件冒泡传递。 |
+| [ArkUI_KeyIntension OH_ArkUI_KeyEvent_GetKeyIntensionCode(const ArkUI_UIInputEvent\* event)](#oh_arkui_keyevent_getkeyintensioncode) | - | 获取按键对应的意图。 |
+| [uint32_t OH_ArkUI_KeyEvent_GetUnicode(const ArkUI_UIInputEvent\* event)](#oh_arkui_keyevent_getunicode) | - | 获取按键的Unicode码值。支持范围为非空格的基本拉丁字符：0x0021-0x007E，不支持字符为0。组合键场景下，返回当前keyEvent对应按键的Unicode码值。 |
+| [void OH_ArkUI_KeyEvent_SetConsumed(const ArkUI_UIInputEvent\* event, bool isConsumed)](#oh_arkui_keyevent_setconsumed) | - | 在按键事件回调中，设置事件是否被该回调消费。 |
+| [void OH_ArkUI_KeyEvent_Dispatch(ArkUI_NodeHandle node, const ArkUI_UIInputEvent\* event)](#oh_arkui_keyevent_dispatch) | - | 将按键事件分发到特定组件节点。 |
+| [ArkUI_ErrorCode OH_ArkUI_KeyEvent_IsNumLockOn(const ArkUI_UIInputEvent\* event, bool\* state)](#oh_arkui_keyevent_isnumlockon) | - | 获取按键事件发生时NumLock的状态。 |
+| [ArkUI_ErrorCode OH_ArkUI_KeyEvent_IsCapsLockOn(const ArkUI_UIInputEvent\* event, bool\* state)](#oh_arkui_keyevent_iscapslockon) | - | 获取按键事件发生时CapsLock的状态。 |
+| [ArkUI_ErrorCode OH_ArkUI_KeyEvent_IsScrollLockOn(const ArkUI_UIInputEvent\* event, bool\* state)](#oh_arkui_keyevent_isscrolllockon) | - | 获取按键事件发生时ScrollLock的状态。 |
+| [OH_ArkUI_KeyboardShortcutKey\* OH_ArkUI_KeyboardShortcutKey_Create(void)](#oh_arkui_keyboardshortcutkey_create) | - | 创建键盘快捷键按键对象。可调用[OH_ArkUI_KeyboardShortcutKey_Destroy](capi-native-key-event-h.md#oh_arkui_keyboardshortcutkey_destroy)销毁键盘快捷键按键对象。 |
+| [void OH_ArkUI_KeyboardShortcutKey_Destroy(OH_ArkUI_KeyboardShortcutKey\*\* key)](#oh_arkui_keyboardshortcutkey_destroy) | - | 销毁键盘快捷键按键对象。 |
+| [void OH_ArkUI_KeyboardShortcutKey_SetType(OH_ArkUI_KeyboardShortcutKey\* key, OH_ArkUI_KeyboardShortcutKeyType type)](#oh_arkui_keyboardshortcutkey_settype) | - | 设置键盘快捷键按键的类型。 |
+| [OH_ArkUI_KeyboardShortcutKeyType OH_ArkUI_KeyboardShortcutKey_GetType(const OH_ArkUI_KeyboardShortcutKey\* key)](#oh_arkui_keyboardshortcutkey_gettype) | - | 获取键盘快捷键按键的类型。 |
+| [void OH_ArkUI_KeyboardShortcutKey_SetCharacter(OH_ArkUI_KeyboardShortcutKey\* key, char character)](#oh_arkui_keyboardshortcutkey_setcharacter) | - | 设置字符键盘快捷键按键的字符。调用此函数前，按键类型必须已设置为 [OH_ARKUI_KEYBOARD_SHORTCUT_KEY_TYPE_CHARACTER](capi-native-key-event-h.md#oh_arkui_keyboardshortcutkeytype)。 |
+| [char OH_ArkUI_KeyboardShortcutKey_GetCharacter(const OH_ArkUI_KeyboardShortcutKey\* key)](#oh_arkui_keyboardshortcutkey_getcharacter) | - | 获取字符键盘快捷键按键的字符。 |
+| [void OH_ArkUI_KeyboardShortcutKey_SetFunctionKey(OH_ArkUI_KeyboardShortcutKey\* key, OH_ArkUI_KeyboardShortcutFunctionKey functionKey)](#oh_arkui_keyboardshortcutkey_setfunctionkey) | - | 设置功能键盘快捷键按键的功能键。调用此函数前，按键类型必须已设置为 [OH_ARKUI_KEYBOARD_SHORTCUT_KEY_TYPE_FUNCTION_KEY](capi-native-key-event-h.md#oh_arkui_keyboardshortcutkeytype)。 |
+| [OH_ArkUI_KeyboardShortcutFunctionKey OH_ArkUI_KeyboardShortcutKey_GetFunctionKey(const OH_ArkUI_KeyboardShortcutKey\* key)](#oh_arkui_keyboardshortcutkey_getfunctionkey) | - | 获取功能键盘快捷键按键的功能键。 |
+| [typedef void (\*OH_ArkUI_ApplicationShortcutCallback)(const OH_ArkUI_ApplicationShortcutCallbackInfo\* info, void\* userData)](#oh_arkui_applicationshortcutcallback) | OH_ArkUI_ApplicationShortcutCallback | 定义应用级键盘快捷键触发时调用的回调函数。该回调在触发快捷键的UI实例对应的UI线程上执行。 |
+| [ArkUI_ContextHandle OH_ArkUI_ApplicationShortcutCallbackInfo_GetUIContext(const OH_ArkUI_ApplicationShortcutCallbackInfo\* info)](#oh_arkui_applicationshortcutcallbackinfo_getuicontext) | - | 获取触发应用级键盘快捷键的UI实例对应的UI上下文。 |
+| [ArkUI_ErrorCode OH_ArkUI_ApplicationShortcut_Register(const OH_ArkUI_KeyboardShortcutKey\* key, uint32_t modifierKeys, void\* userData, OH_ArkUI_ApplicationShortcutCallback callback, int32_t\* registrationId)](#oh_arkui_applicationshortcut_register) | - | 注册应用级键盘快捷键。该快捷键在应用内全局生效。 如果存在匹配的组件级快捷键，则优先触发组件级快捷键。<br> 每次注册生成一个应用内唯一的正整数注册标识符，即使快捷键和回调相同，标识符也不同。 同一个快捷键的多次注册均被保留，仅最近一次未注销的注册生效。 注册标识符在应用运行期间不复用。 |
 | [ArkUI_ErrorCode OH_ArkUI_ApplicationShortcut_Unregister(int32_t registrationId)](#oh_arkui_applicationshortcut_unregister) | - | 注销指定注册标识符对应的应用级键盘快捷键绑定。<br> 仅移除该标识符对应的绑定，其他绑定不受影响。如果移除的是当前生效的绑定， 则最近一次仍未注销的同快捷键绑定恢复生效。标识符不存在或已注销时，不执行任何操作，仍返回成功。 |
-| [typedef void (\*OH_ArkUI_KeyboardShortcutCallback)(void* userData)](#oh_arkui_keyboardshortcutcallback) | OH_ArkUI_KeyboardShortcutCallback | 定义组件级键盘快捷键触发时调用的回调函数。 |
-| [ArkUI_ErrorCode OH_ArkUI_NodeKeyboardShortcut_Register(ArkUI_NodeHandle node, const OH_ArkUI_KeyboardShortcutKey* key, uint32_t modifierKeys, void* userData, OH_ArkUI_KeyboardShortcutCallback callback)](#oh_arkui_nodekeyboardshortcut_register) | - | 为组件注册键盘快捷键。同一组件重复注册相同快捷键时，以最后一次注册为准。组件级快捷键的触发优先级 高于相同的应用级快捷键。 |
-| [ArkUI_ErrorCode OH_ArkUI_NodeKeyboardShortcut_Unregister(ArkUI_NodeHandle node, const OH_ArkUI_KeyboardShortcutKey* key, uint32_t modifierKeys)](#oh_arkui_nodekeyboardshortcut_unregister) | - | 注销组件的键盘快捷键。如果没有注册匹配的快捷键，该操作仍然成功。 |
+| [typedef void (\*OH_ArkUI_KeyboardShortcutCallback)(void\* userData)](#oh_arkui_keyboardshortcutcallback) | OH_ArkUI_KeyboardShortcutCallback | 定义组件级键盘快捷键触发时调用的回调函数。 |
+| [ArkUI_ErrorCode OH_ArkUI_NodeKeyboardShortcut_Register(ArkUI_NodeHandle node, const OH_ArkUI_KeyboardShortcutKey\* key, uint32_t modifierKeys, void\* userData, OH_ArkUI_KeyboardShortcutCallback callback)](#oh_arkui_nodekeyboardshortcut_register) | - | 为组件注册键盘快捷键。同一组件重复注册相同快捷键时，以最后一次注册为准。组件级快捷键的触发优先级 高于相同的应用级快捷键。 |
+| [ArkUI_ErrorCode OH_ArkUI_NodeKeyboardShortcut_Unregister(ArkUI_NodeHandle node, const OH_ArkUI_KeyboardShortcutKey\* key, uint32_t modifierKeys)](#oh_arkui_nodekeyboardshortcut_unregister) | - | 注销组件的键盘快捷键。如果没有注册匹配的快捷键，该操作仍然成功。 |
 
 ### 变量
 
@@ -461,7 +461,7 @@ ArkUI_ErrorCode OH_ArkUI_KeyEvent_Create(ArkUI_UIInputEvent** event)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)** event | [out] 二级指针，指向创建的 **ArkUI_UIInputEvent** 对象，不能为空。成功时创建的事件写入 **event**，事件归调用方所有，必须调用[OH_ArkUI_KeyEvent_Destroy](capi-native-key-event-h.md#oh_arkui_keyevent_destroy)释放。 |
+| [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)\*\* event | [out] 二级指针，指向创建的 **ArkUI_UIInputEvent** 对象，不能为空。成功时创建的事件写入 **event**，事件归调用方所有，必须调用[OH_ArkUI_KeyEvent_Destroy](capi-native-key-event-h.md#oh_arkui_keyevent_destroy)释放。 |
 
 **返回值：**
 
@@ -489,7 +489,7 @@ ArkUI_ErrorCode OH_ArkUI_KeyEvent_Destroy(ArkUI_UIInputEvent** event)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)** event | [in] 二级指针，指向待销毁的 **ArkUI_UIInputEvent** 对象，不能为空。 |
+| [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)\*\* event | [in] 二级指针，指向待销毁的 **ArkUI_UIInputEvent** 对象，不能为空。 |
 
 **返回值：**
 
@@ -517,7 +517,7 @@ ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetType(ArkUI_UIInputEvent* event, ArkUI_KeyEv
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)* event | [in] 目标 **ArkUI_UIInputEvent** 对象的指针，不能为空，且必须是 通过[OH_ArkUI_KeyEvent_Create](capi-native-key-event-h.md#oh_arkui_keyevent_create)创建的按键事件。 |
+| [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)\* event | [in] 目标 **ArkUI_UIInputEvent** 对象的指针，不能为空，且必须是 通过[OH_ArkUI_KeyEvent_Create](capi-native-key-event-h.md#oh_arkui_keyevent_create)创建的按键事件。 |
 | [ArkUI_KeyEventType](capi-native-key-event-h.md#arkui_keyeventtype) type | [in] 按键事件类型。 |
 
 **返回值：**
@@ -546,7 +546,7 @@ ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetKeyCode(ArkUI_UIInputEvent* event, int32_t 
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)* event | [in] 目标 **ArkUI_UIInputEvent** 对象的指针，不能为空，且必须是 通过[OH_ArkUI_KeyEvent_Create](capi-native-key-event-h.md#oh_arkui_keyevent_create)创建的按键事件。 |
+| [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)\* event | [in] 目标 **ArkUI_UIInputEvent** 对象的指针，不能为空，且必须是 通过[OH_ArkUI_KeyEvent_Create](capi-native-key-event-h.md#oh_arkui_keyevent_create)创建的按键事件。 |
 | int32_t keyCode | [in] 按键键码，取值由 [ArkUI_KeyCode](capi-native-key-event-h.md#arkui_keycode) 定义。 |
 
 **返回值：**
@@ -575,8 +575,8 @@ ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetKeyText(ArkUI_UIInputEvent* event, const ch
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)* event | [in] 目标 **ArkUI_UIInputEvent** 对象的指针，不能为空，且必须是 通过[OH_ArkUI_KeyEvent_Create](capi-native-key-event-h.md#oh_arkui_keyevent_create)创建的按键事件。 |
-| const char* keyText | [in] 以空字符结尾的按键键值，UTF-8编码，不能为空。 |
+| [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)\* event | [in] 目标 **ArkUI_UIInputEvent** 对象的指针，不能为空，且必须是 通过[OH_ArkUI_KeyEvent_Create](capi-native-key-event-h.md#oh_arkui_keyevent_create)创建的按键事件。 |
+| const char\* keyText | [in] 以空字符结尾的按键键值，UTF-8编码，不能为空。 |
 
 **返回值：**
 
@@ -604,7 +604,7 @@ ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetKeySource(ArkUI_UIInputEvent* event, ArkUI_
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)* event | [in] 目标 **ArkUI_UIInputEvent** 对象的指针，不能为空，且必须是 通过[OH_ArkUI_KeyEvent_Create](capi-native-key-event-h.md#oh_arkui_keyevent_create)创建的按键事件。 |
+| [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)\* event | [in] 目标 **ArkUI_UIInputEvent** 对象的指针，不能为空，且必须是 通过[OH_ArkUI_KeyEvent_Create](capi-native-key-event-h.md#oh_arkui_keyevent_create)创建的按键事件。 |
 | [ArkUI_KeySourceType](capi-native-key-event-h.md#arkui_keysourcetype) keySource | [in] 输入设备类型。 |
 
 **返回值：**
@@ -633,7 +633,7 @@ ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetDeviceId(ArkUI_UIInputEvent* event, int32_t
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)* event | [in] 目标 **ArkUI_UIInputEvent** 对象的指针，不能为空，且必须是 通过[OH_ArkUI_KeyEvent_Create](capi-native-key-event-h.md#oh_arkui_keyevent_create)创建的按键事件。 |
+| [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)\* event | [in] 目标 **ArkUI_UIInputEvent** 对象的指针，不能为空，且必须是 通过[OH_ArkUI_KeyEvent_Create](capi-native-key-event-h.md#oh_arkui_keyevent_create)创建的按键事件。 |
 | int32_t deviceId | [in] 设备ID，由系统分配的输入设备标识。 |
 
 **返回值：**
@@ -662,7 +662,7 @@ ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetUnicode(ArkUI_UIInputEvent* event, uint32_t
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)* event | [in] 目标 **ArkUI_UIInputEvent** 对象的指针，不能为空，且必须是 通过[OH_ArkUI_KeyEvent_Create](capi-native-key-event-h.md#oh_arkui_keyevent_create)创建的按键事件。 |
+| [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)\* event | [in] 目标 **ArkUI_UIInputEvent** 对象的指针，不能为空，且必须是 通过[OH_ArkUI_KeyEvent_Create](capi-native-key-event-h.md#oh_arkui_keyevent_create)创建的按键事件。 |
 | uint32_t unicode | [in] Unicode码值，必须为有效的Unicode码位。 |
 
 **返回值：**
@@ -691,7 +691,7 @@ ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetEventTime(ArkUI_UIInputEvent* event, int64_
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)* event | [in] 目标 **ArkUI_UIInputEvent** 对象的指针，不能为空，且必须是 通过[OH_ArkUI_KeyEvent_Create](capi-native-key-event-h.md#oh_arkui_keyevent_create)创建的按键事件。 |
+| [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)\* event | [in] 目标 **ArkUI_UIInputEvent** 对象的指针，不能为空，且必须是 通过[OH_ArkUI_KeyEvent_Create](capi-native-key-event-h.md#oh_arkui_keyevent_create)创建的按键事件。 |
 | int64_t timestamp | [in] 事件发生时间，单位为ns，时间基准与[OH_ArkUI_UIInputEvent_GetEventTime](capi-ui-input-event-h.md#oh_arkui_uiinputevent_geteventtime)一致。 |
 
 **返回值：**
@@ -720,8 +720,8 @@ ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetPressedKeys(ArkUI_UIInputEvent* event, cons
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)* event | [in] 目标 **ArkUI_UIInputEvent** 对象的指针，不能为空，且必须是 通过[OH_ArkUI_KeyEvent_Create](capi-native-key-event-h.md#oh_arkui_keyevent_create)创建的按键事件。 |
-| const int32_t* pressedKeyCodes | [in] 所有已按下按键的键码数组，仅当 **length** 为 **0** 时可以为 <b>nullptr</b>。 每个元素的取值由 [ArkUI_KeyCode](capi-native-key-event-h.md#arkui_keycode) 定义。 |
+| [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)\* event | [in] 目标 **ArkUI_UIInputEvent** 对象的指针，不能为空，且必须是 通过[OH_ArkUI_KeyEvent_Create](capi-native-key-event-h.md#oh_arkui_keyevent_create)创建的按键事件。 |
+| const int32_t\* pressedKeyCodes | [in] 所有已按下按键的键码数组，仅当 **length** 为 **0** 时可以为 <b>nullptr</b>。 每个元素的取值由 [ArkUI_KeyCode](capi-native-key-event-h.md#arkui_keycode) 定义。 |
 | int32_t length | [in] **pressedKeyCodes** 中的元素个数，必须大于等于 **0**。 |
 
 **返回值：**
@@ -750,7 +750,7 @@ ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetKeyIntentionCode(ArkUI_UIInputEvent* event,
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)* event | [in] 目标 **ArkUI_UIInputEvent** 对象的指针，不能为空，且必须是 通过[OH_ArkUI_KeyEvent_Create](capi-native-key-event-h.md#oh_arkui_keyevent_create)创建的按键事件。 |
+| [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)\* event | [in] 目标 **ArkUI_UIInputEvent** 对象的指针，不能为空，且必须是 通过[OH_ArkUI_KeyEvent_Create](capi-native-key-event-h.md#oh_arkui_keyevent_create)创建的按键事件。 |
 | OH_ArkUI_KeyIntention intentionCode | [in] 按键事件关联的意图码。 |
 
 **返回值：**
@@ -779,7 +779,7 @@ ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetNumLockOn(ArkUI_UIInputEvent* event, bool i
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)* event | [in] 目标 **ArkUI_UIInputEvent** 对象的指针，不能为空，且必须是 通过[OH_ArkUI_KeyEvent_Create](capi-native-key-event-h.md#oh_arkui_keyevent_create)创建的按键事件。 |
+| [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)\* event | [in] 目标 **ArkUI_UIInputEvent** 对象的指针，不能为空，且必须是 通过[OH_ArkUI_KeyEvent_Create](capi-native-key-event-h.md#oh_arkui_keyevent_create)创建的按键事件。 |
 | bool isNumLockOn | [in] NumLock是否激活。true表示处于激活状态，false表示处于未激活状态。 |
 
 **返回值：**
@@ -808,7 +808,7 @@ ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetCapsLockOn(ArkUI_UIInputEvent* event, bool 
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)* event | [in] 目标 **ArkUI_UIInputEvent** 对象的指针，不能为空，且必须是 通过[OH_ArkUI_KeyEvent_Create](capi-native-key-event-h.md#oh_arkui_keyevent_create)创建的按键事件。 |
+| [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)\* event | [in] 目标 **ArkUI_UIInputEvent** 对象的指针，不能为空，且必须是 通过[OH_ArkUI_KeyEvent_Create](capi-native-key-event-h.md#oh_arkui_keyevent_create)创建的按键事件。 |
 | bool isCapsLockOn | [in] CapsLock是否激活。true表示处于激活状态，false表示处于未激活状态。 |
 
 **返回值：**
@@ -837,7 +837,7 @@ ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetScrollLockOn(ArkUI_UIInputEvent* event, boo
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)* event | [in] 目标 **ArkUI_UIInputEvent** 对象的指针，不能为空，且必须是 通过[OH_ArkUI_KeyEvent_Create](capi-native-key-event-h.md#oh_arkui_keyevent_create)创建的按键事件。 |
+| [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)\* event | [in] 目标 **ArkUI_UIInputEvent** 对象的指针，不能为空，且必须是 通过[OH_ArkUI_KeyEvent_Create](capi-native-key-event-h.md#oh_arkui_keyevent_create)创建的按键事件。 |
 | bool isScrollLockOn | [in] ScrollLock是否激活。true表示处于激活状态，false表示处于未激活状态。 |
 
 **返回值：**
@@ -866,7 +866,7 @@ ArkUI_KeyEventType OH_ArkUI_KeyEvent_GetType(const ArkUI_UIInputEvent* event)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)* event | ArkUI_UIInputEvent事件指针。 |
+| [const ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)\* event | ArkUI_UIInputEvent事件指针。 |
 
 **返回值：**
 
@@ -894,7 +894,7 @@ int32_t OH_ArkUI_KeyEvent_GetKeyCode(const ArkUI_UIInputEvent* event)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)* event | ArkUI_UIInputEvent事件指针。 |
+| [const ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)\* event | ArkUI_UIInputEvent事件指针。 |
 
 **返回值：**
 
@@ -922,13 +922,13 @@ const char *OH_ArkUI_KeyEvent_GetKeyText(const ArkUI_UIInputEvent* event)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)* event | ArkUI_UIInputEvent事件指针。 |
+| [const ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)\* event | ArkUI_UIInputEvent事件指针。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| const char * | 按键的键值。 |
+| const char \* | 按键的键值。 |
 
 ### OH_ArkUI_KeyEvent_GetKeySource()
 
@@ -950,7 +950,7 @@ ArkUI_KeySourceType OH_ArkUI_KeyEvent_GetKeySource(const ArkUI_UIInputEvent* eve
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)* event | ArkUI_UIInputEvent事件指针。 |
+| [const ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)\* event | ArkUI_UIInputEvent事件指针。 |
 
 **返回值：**
 
@@ -978,7 +978,7 @@ void OH_ArkUI_KeyEvent_StopPropagation(const ArkUI_UIInputEvent* event, bool sto
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)* event | ArkUI_UIInputEvent事件指针。 |
+| [const ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)\* event | ArkUI_UIInputEvent事件指针。 |
 | bool stopPropagation | 表示是否阻止事件冒泡。true表示阻止事件冒泡，false表示不阻止事件冒泡。 |
 
 ### OH_ArkUI_KeyEvent_GetKeyIntensionCode()
@@ -1001,7 +1001,7 @@ ArkUI_KeyIntension OH_ArkUI_KeyEvent_GetKeyIntensionCode(const ArkUI_UIInputEven
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)* event | ArkUI_UIInputEvent事件指针。 |
+| [const ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)\* event | ArkUI_UIInputEvent事件指针。 |
 
 **返回值：**
 
@@ -1029,7 +1029,7 @@ uint32_t OH_ArkUI_KeyEvent_GetUnicode(const ArkUI_UIInputEvent* event)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)* event | ArkUI_UIInputEvent事件指针。 |
+| [const ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)\* event | ArkUI_UIInputEvent事件指针。 |
 
 **返回值：**
 
@@ -1057,7 +1057,7 @@ void OH_ArkUI_KeyEvent_SetConsumed(const ArkUI_UIInputEvent* event, bool isConsu
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)* event | ArkUI_UIInputEvent事件指针。 |
+| [const ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)\* event | ArkUI_UIInputEvent事件指针。 |
 | bool isConsumed | 事件是否被该回调消费。true表示事件被消费，false表示事件未被消费。 |
 
 ### OH_ArkUI_KeyEvent_Dispatch()
@@ -1081,7 +1081,7 @@ void OH_ArkUI_KeyEvent_Dispatch(ArkUI_NodeHandle node, const ArkUI_UIInputEvent*
 | 参数项 | 描述 |
 | -- | -- |
 | ArkUI_NodeHandle node | 指定的节点。 |
-| [const ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)* event | ArkUI_UIInputEvent事件指针。 |
+| [const ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)\* event | ArkUI_UIInputEvent事件指针。 |
 
 ### OH_ArkUI_KeyEvent_IsNumLockOn()
 
@@ -1103,8 +1103,8 @@ ArkUI_ErrorCode OH_ArkUI_KeyEvent_IsNumLockOn(const ArkUI_UIInputEvent* event, b
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)* event | ArkUI_UIInputEvent事件指针。 |
-| bool* state | 输出参数，返回NumLock的状态。true表示处于激活状态，false表示处于未激活状态。 |
+| [const ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)\* event | ArkUI_UIInputEvent事件指针。 |
+| bool\* state | 输出参数，返回NumLock的状态。true表示处于激活状态，false表示处于未激活状态。 |
 
 **返回值：**
 
@@ -1132,8 +1132,8 @@ ArkUI_ErrorCode OH_ArkUI_KeyEvent_IsCapsLockOn(const ArkUI_UIInputEvent* event, 
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)* event | ArkUI_UIInputEvent事件指针。 |
-| bool* state | 输出参数，返回CapsLock的状态。true表示处于激活状态，false表示处于未激活状态。 |
+| [const ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)\* event | ArkUI_UIInputEvent事件指针。 |
+| bool\* state | 输出参数，返回CapsLock的状态。true表示处于激活状态，false表示处于未激活状态。 |
 
 **返回值：**
 
@@ -1161,8 +1161,8 @@ ArkUI_ErrorCode OH_ArkUI_KeyEvent_IsScrollLockOn(const ArkUI_UIInputEvent* event
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)* event | ArkUI_UIInputEvent事件指针。 |
-| bool* state | 输出参数，返回ScrollLock的状态。true表示处于激活状态，false表示处于未激活状态。 |
+| [const ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)\* event | ArkUI_UIInputEvent事件指针。 |
+| bool\* state | 输出参数，返回ScrollLock的状态。true表示处于激活状态，false表示处于未激活状态。 |
 
 **返回值：**
 
@@ -1192,7 +1192,7 @@ OH_ArkUI_KeyboardShortcutKey* OH_ArkUI_KeyboardShortcutKey_Create(void)
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_ArkUI_KeyboardShortcutKey*](capi-arkui-nativemodule-oh-arkui-keyboardshortcutkey.md) | 键盘快捷键按键对象。<ul> <li>成功时返回归调用方所有的[OH_ArkUI_KeyboardShortcutKey](capi-arkui-nativemodule-oh-arkui-keyboardshortcutkey.md)对象，调用方必须通过[OH_ArkUI_KeyboardShortcutKey_Destroy](capi-native-key-event-h.md#oh_arkui_keyboardshortcutkey_destroy)释放。</li> <li>操作失败时（例如内存分配失败）返回<b>nullptr</b>。</li> </ul> |
+| [OH_ArkUI_KeyboardShortcutKey\*](capi-arkui-nativemodule-oh-arkui-keyboardshortcutkey.md) | 键盘快捷键按键对象。<ul> <li>成功时返回归调用方所有的[OH_ArkUI_KeyboardShortcutKey](capi-arkui-nativemodule-oh-arkui-keyboardshortcutkey.md)对象，调用方必须通过[OH_ArkUI_KeyboardShortcutKey_Destroy](capi-native-key-event-h.md#oh_arkui_keyboardshortcutkey_destroy)释放。</li> <li>操作失败时（例如内存分配失败）返回<b>nullptr</b>。</li> </ul> |
 
 ### OH_ArkUI_KeyboardShortcutKey_Destroy()
 
@@ -1214,7 +1214,7 @@ void OH_ArkUI_KeyboardShortcutKey_Destroy(OH_ArkUI_KeyboardShortcutKey** key)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_ArkUI_KeyboardShortcutKey](capi-arkui-nativemodule-oh-arkui-keyboardshortcutkey.md)** key | [in] 键盘快捷键按键对象。 |
+| [OH_ArkUI_KeyboardShortcutKey](capi-arkui-nativemodule-oh-arkui-keyboardshortcutkey.md)\*\* key | [in] 键盘快捷键按键对象。 |
 
 ### OH_ArkUI_KeyboardShortcutKey_SetType()
 
@@ -1236,7 +1236,7 @@ void OH_ArkUI_KeyboardShortcutKey_SetType(OH_ArkUI_KeyboardShortcutKey* key, OH_
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_ArkUI_KeyboardShortcutKey](capi-arkui-nativemodule-oh-arkui-keyboardshortcutkey.md)* key | [in] 键盘快捷键按键对象指针。 |
+| [OH_ArkUI_KeyboardShortcutKey](capi-arkui-nativemodule-oh-arkui-keyboardshortcutkey.md)\* key | [in] 键盘快捷键按键对象指针。 |
 | [OH_ArkUI_KeyboardShortcutKeyType](capi-native-key-event-h.md#oh_arkui_keyboardshortcutkeytype) type | [in] 按键类型。 |
 
 ### OH_ArkUI_KeyboardShortcutKey_GetType()
@@ -1259,7 +1259,7 @@ OH_ArkUI_KeyboardShortcutKeyType OH_ArkUI_KeyboardShortcutKey_GetType(const OH_A
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_ArkUI_KeyboardShortcutKey](capi-arkui-nativemodule-oh-arkui-keyboardshortcutkey.md)* key | [in] 键盘快捷键按键对象指针。 |
+| [const OH_ArkUI_KeyboardShortcutKey](capi-arkui-nativemodule-oh-arkui-keyboardshortcutkey.md)\* key | [in] 键盘快捷键按键对象指针。 |
 
 **返回值：**
 
@@ -1287,7 +1287,7 @@ void OH_ArkUI_KeyboardShortcutKey_SetCharacter(OH_ArkUI_KeyboardShortcutKey* key
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_ArkUI_KeyboardShortcutKey](capi-arkui-nativemodule-oh-arkui-keyboardshortcutkey.md)* key | [in] 键盘快捷键按键对象指针。 |
+| [OH_ArkUI_KeyboardShortcutKey](capi-arkui-nativemodule-oh-arkui-keyboardshortcutkey.md)\* key | [in] 键盘快捷键按键对象指针。 |
 | char character | [in] 可通过键盘输入的单个字符。 |
 
 ### OH_ArkUI_KeyboardShortcutKey_GetCharacter()
@@ -1310,7 +1310,7 @@ char OH_ArkUI_KeyboardShortcutKey_GetCharacter(const OH_ArkUI_KeyboardShortcutKe
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_ArkUI_KeyboardShortcutKey](capi-arkui-nativemodule-oh-arkui-keyboardshortcutkey.md)* key | [in] 键盘快捷键按键对象指针。 |
+| [const OH_ArkUI_KeyboardShortcutKey](capi-arkui-nativemodule-oh-arkui-keyboardshortcutkey.md)\* key | [in] 键盘快捷键按键对象指针。 |
 
 **返回值：**
 
@@ -1338,7 +1338,7 @@ void OH_ArkUI_KeyboardShortcutKey_SetFunctionKey(OH_ArkUI_KeyboardShortcutKey* k
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_ArkUI_KeyboardShortcutKey](capi-arkui-nativemodule-oh-arkui-keyboardshortcutkey.md)* key | [in] 键盘快捷键按键对象指针。 |
+| [OH_ArkUI_KeyboardShortcutKey](capi-arkui-nativemodule-oh-arkui-keyboardshortcutkey.md)\* key | [in] 键盘快捷键按键对象指针。 |
 | [OH_ArkUI_KeyboardShortcutFunctionKey](capi-native-key-event-h.md#oh_arkui_keyboardshortcutfunctionkey) functionKey | [in] 功能键。 |
 
 ### OH_ArkUI_KeyboardShortcutKey_GetFunctionKey()
@@ -1361,7 +1361,7 @@ OH_ArkUI_KeyboardShortcutFunctionKey OH_ArkUI_KeyboardShortcutKey_GetFunctionKey
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_ArkUI_KeyboardShortcutKey](capi-arkui-nativemodule-oh-arkui-keyboardshortcutkey.md)* key | [in] 键盘快捷键按键对象指针。 |
+| [const OH_ArkUI_KeyboardShortcutKey](capi-arkui-nativemodule-oh-arkui-keyboardshortcutkey.md)\* key | [in] 键盘快捷键按键对象指针。 |
 
 **返回值：**
 
@@ -1389,8 +1389,8 @@ typedef void (*OH_ArkUI_ApplicationShortcutCallback)(const OH_ArkUI_ApplicationS
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_ArkUI_ApplicationShortcutCallbackInfo](capi-arkui-nativemodule-oh-arkui-applicationshortcutcallbackinfo.md)* info | [out] 指向触发快捷键的UI实例回调信息对象的指针，不能为空。使用 [OH_ArkUI_ApplicationShortcutCallbackInfo_GetUIContext](capi-native-key-event-h.md#oh_arkui_applicationshortcutcallbackinfo_getuicontext)获取对应的UI上下文。该对象仅在回调执行期间 有效，不得持有。 |
-| void* userData | [out] 注册快捷键时传入的用户自定义数据。该值不会被复制，在快捷键注销前必须保持有效。 |
+| [const OH_ArkUI_ApplicationShortcutCallbackInfo](capi-arkui-nativemodule-oh-arkui-applicationshortcutcallbackinfo.md)\* info | [out] 指向触发快捷键的UI实例回调信息对象的指针，不能为空。使用 [OH_ArkUI_ApplicationShortcutCallbackInfo_GetUIContext](capi-native-key-event-h.md#oh_arkui_applicationshortcutcallbackinfo_getuicontext)获取对应的UI上下文。该对象仅在回调执行期间 有效，不得持有。 |
+| void\* userData | [out] 注册快捷键时传入的用户自定义数据。该值不会被复制，在快捷键注销前必须保持有效。 |
 
 ### OH_ArkUI_ApplicationShortcutCallbackInfo_GetUIContext()
 
@@ -1412,7 +1412,7 @@ ArkUI_ContextHandle OH_ArkUI_ApplicationShortcutCallbackInfo_GetUIContext(const 
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_ArkUI_ApplicationShortcutCallbackInfo](capi-arkui-nativemodule-oh-arkui-applicationshortcutcallbackinfo.md)* info | [in] 指向[OH_ArkUI_ApplicationShortcutCallback](capi-native-key-event-h.md#oh_arkui_applicationshortcutcallback)接收到的单个回调信息对象的指针， 不能为空。 |
+| [const OH_ArkUI_ApplicationShortcutCallbackInfo](capi-arkui-nativemodule-oh-arkui-applicationshortcutcallbackinfo.md)\* info | [in] 指向[OH_ArkUI_ApplicationShortcutCallback](capi-native-key-event-h.md#oh_arkui_applicationshortcutcallback)接收到的单个回调信息对象的指针， 不能为空。 |
 
 **返回值：**
 
@@ -1440,11 +1440,11 @@ ArkUI_ErrorCode OH_ArkUI_ApplicationShortcut_Register(const OH_ArkUI_KeyboardSho
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_ArkUI_KeyboardShortcutKey](capi-arkui-nativemodule-oh-arkui-keyboardshortcutkey.md)* key | [in] 指向键盘快捷键按键对象的指针，不能为<b>nullptr</b>。该对象通过 [OH_ArkUI_KeyboardShortcutKey_Create](capi-native-key-event-h.md#oh_arkui_keyboardshortcutkey_create)创建。字符键通过 [OH_ArkUI_KeyboardShortcutKey_SetCharacter](capi-native-key-event-h.md#oh_arkui_keyboardshortcutkey_setcharacter)设置的字符必须为单个可通过键盘输入的字符。 |
+| [const OH_ArkUI_KeyboardShortcutKey](capi-arkui-nativemodule-oh-arkui-keyboardshortcutkey.md)\* key | [in] 指向键盘快捷键按键对象的指针，不能为<b>nullptr</b>。该对象通过 [OH_ArkUI_KeyboardShortcutKey_Create](capi-native-key-event-h.md#oh_arkui_keyboardshortcutkey_create)创建。字符键通过 [OH_ArkUI_KeyboardShortcutKey_SetCharacter](capi-native-key-event-h.md#oh_arkui_keyboardshortcutkey_setcharacter)设置的字符必须为单个可通过键盘输入的字符。 |
 | uint32_t modifierKeys | [in] 修饰键位掩码。使用[OH_ArkUI_KeyboardShortcutModifierKey](capi-native-key-event-h.md#oh_arkui_keyboardshortcutmodifierkey)中的值进行按位或组合。功能键可使用 [OH_ARKUI_KEYBOARD_SHORTCUT_MODIFIER_NONE](capi-native-key-event-h.md#oh_arkui_keyboardshortcutmodifierkey)注册不带修饰键的快捷键，字符键至少需要指定一个修饰键。 仅接受[OH_ArkUI_KeyboardShortcutModifierKey](capi-native-key-event-h.md#oh_arkui_keyboardshortcutmodifierkey)中定义的位，设置其他位时返回 [ARKUI_ERROR_CODE_PARAM_INVALID](capi-error-code-h.md#arkui_errorcode)。 |
-| void* userData | [in] 传递给回调函数的用户自定义数据，可以为<b>nullptr</b>。该值不会被复制， 在快捷键注销前必须保持有效。 |
+| void\* userData | [in] 传递给回调函数的用户自定义数据，可以为<b>nullptr</b>。该值不会被复制， 在快捷键注销前必须保持有效。 |
 | [OH_ArkUI_ApplicationShortcutCallback](capi-native-key-event-h.md#oh_arkui_applicationshortcutcallback) callback | [in] 快捷键触发时调用的回调函数，不能为<b>nullptr</b>。 |
-| int32_t* registrationId | [out] 用于接收本次快捷键绑定注册标识符的输出指针，不能为<b>nullptr</b>。 仅在注册成功时写入，注册失败时保持原值。 |
+| int32_t\* registrationId | [out] 用于接收本次快捷键绑定注册标识符的输出指针，不能为<b>nullptr</b>。 仅在注册成功时写入，注册失败时保持原值。 |
 
 **返回值：**
 
@@ -1500,7 +1500,7 @@ typedef void (*OH_ArkUI_KeyboardShortcutCallback)(void* userData)
 
 | 参数项 | 描述 |
 | -- | -- |
-| void* userData | 注册快捷键时传入的用户自定义数据。 |
+| void\* userData | 注册快捷键时传入的用户自定义数据。 |
 
 ### OH_ArkUI_NodeKeyboardShortcut_Register()
 
@@ -1523,9 +1523,9 @@ ArkUI_ErrorCode OH_ArkUI_NodeKeyboardShortcut_Register(ArkUI_NodeHandle node, co
 | 参数项 | 描述 |
 | -- | -- |
 | ArkUI_NodeHandle node | [in] 目标组件节点。 |
-| [const OH_ArkUI_KeyboardShortcutKey](capi-arkui-nativemodule-oh-arkui-keyboardshortcutkey.md)* key | [in] 指向键盘快捷键按键对象的指针，不能为<b>nullptr</b>。该对象通过 [OH_ArkUI_KeyboardShortcutKey_Create](capi-native-key-event-h.md#oh_arkui_keyboardshortcutkey_create)创建。字符键通过 [OH_ArkUI_KeyboardShortcutKey_SetCharacter](capi-native-key-event-h.md#oh_arkui_keyboardshortcutkey_setcharacter)设置的字符必须为单个可通过键盘输入的字符。 |
+| [const OH_ArkUI_KeyboardShortcutKey](capi-arkui-nativemodule-oh-arkui-keyboardshortcutkey.md)\* key | [in] 指向键盘快捷键按键对象的指针，不能为<b>nullptr</b>。该对象通过 [OH_ArkUI_KeyboardShortcutKey_Create](capi-native-key-event-h.md#oh_arkui_keyboardshortcutkey_create)创建。字符键通过 [OH_ArkUI_KeyboardShortcutKey_SetCharacter](capi-native-key-event-h.md#oh_arkui_keyboardshortcutkey_setcharacter)设置的字符必须为单个可通过键盘输入的字符。 |
 | uint32_t modifierKeys | [in] 修饰键位掩码。使用[OH_ArkUI_KeyboardShortcutModifierKey](capi-native-key-event-h.md#oh_arkui_keyboardshortcutmodifierkey)中的值进行按位或组合。功能键可使用 [OH_ARKUI_KEYBOARD_SHORTCUT_MODIFIER_NONE](capi-native-key-event-h.md#oh_arkui_keyboardshortcutmodifierkey)注册不带修饰键的快捷键，字符键至少需要指定一个修饰键。 仅接受[OH_ArkUI_KeyboardShortcutModifierKey](capi-native-key-event-h.md#oh_arkui_keyboardshortcutmodifierkey)中定义的位，设置其他位时返回 [ARKUI_ERROR_CODE_PARAM_INVALID](capi-error-code-h.md#arkui_errorcode)。 |
-| void* userData | [in] 传递给回调函数的用户自定义数据，可以为<b>nullptr</b>。该值不会被复制， 在快捷键注销前必须保持有效。 |
+| void\* userData | [in] 传递给回调函数的用户自定义数据，可以为<b>nullptr</b>。该值不会被复制， 在快捷键注销前必须保持有效。 |
 | [OH_ArkUI_KeyboardShortcutCallback](capi-native-key-event-h.md#oh_arkui_keyboardshortcutcallback) callback | [in] 快捷键触发时调用的回调函数。如果为<b>nullptr</b>，则触发组件的点击事件。 |
 
 **返回值：**
@@ -1555,7 +1555,7 @@ ArkUI_ErrorCode OH_ArkUI_NodeKeyboardShortcut_Unregister(ArkUI_NodeHandle node, 
 | 参数项 | 描述 |
 | -- | -- |
 | ArkUI_NodeHandle node | [in] 目标组件节点。 |
-| [const OH_ArkUI_KeyboardShortcutKey](capi-arkui-nativemodule-oh-arkui-keyboardshortcutkey.md)* key | [in] 指向注册时所用键盘快捷键按键对象的指针，不能为<b>nullptr</b>。 |
+| [const OH_ArkUI_KeyboardShortcutKey](capi-arkui-nativemodule-oh-arkui-keyboardshortcutkey.md)\* key | [in] 指向注册时所用键盘快捷键按键对象的指针，不能为<b>nullptr</b>。 |
 | uint32_t modifierKeys | [in] 注册时使用的修饰键位掩码。仅接受[OH_ArkUI_KeyboardShortcutModifierKey](capi-native-key-event-h.md#oh_arkui_keyboardshortcutmodifierkey) 中定义的位，设置其他位时返回[ARKUI_ERROR_CODE_PARAM_INVALID](capi-error-code-h.md#arkui_errorcode)。 |
 
 **返回值：**

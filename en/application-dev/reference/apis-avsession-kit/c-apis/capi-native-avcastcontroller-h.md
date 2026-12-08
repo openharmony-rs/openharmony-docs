@@ -24,37 +24,37 @@ Declare avcastcontroller interface.
 
 | Name | typedef keyword | Description |
 | -- | -- | -- |
-| [typedef AVSessionCallback_Result(\*OH_AVCastControllerCallback_PlaybackStateChanged)(OH_AVCastController* avcastcontroller, OH_AVSession_AVPlaybackState* playbackState, void* userData)](#oh_avcastcontrollercallback_playbackstatechanged) | OH_AVCastControllerCallback_PlaybackStateChanged | Declaring the callback struct for playback state change |
-| [typedef AVSessionCallback_Result(\*OH_AVCastControllerCallback_MediaItemChange)(OH_AVCastController* avcastcontroller, OH_AVSession_AVQueueItem* avQueueItem, void* userData)](#oh_avcastcontrollercallback_mediaitemchange) | OH_AVCastControllerCallback_MediaItemChange | Declaring the callback struct for media item change |
-| [typedef AVSessionCallback_Result(\*OH_AVCastControllerCallback_PlayNext)(OH_AVCastController* avcastcontroller, void* userData)](#oh_avcastcontrollercallback_playnext) | OH_AVCastControllerCallback_PlayNext | Declaring the callback struct for Play Next |
-| [typedef AVSessionCallback_Result(\*OH_AVCastControllerCallback_PlayPrevious)(OH_AVCastController* avcastcontroller, void* userData)](#oh_avcastcontrollercallback_playprevious) | OH_AVCastControllerCallback_PlayPrevious | Declaring the callback struct for Play Previous |
-| [typedef AVSessionCallback_Result(\*OH_AVCastControllerCallback_SeekDone)(OH_AVCastController* avcastcontroller, int32_t position, void* userData)](#oh_avcastcontrollercallback_seekdone) | OH_AVCastControllerCallback_SeekDone | Declaring the callback struct for seekDone |
-| [typedef AVSessionCallback_Result(\*OH_AVCastControllerCallback_EndOfStream)(OH_AVCastController* avcastcontroller, void* userData)](#oh_avcastcontrollercallback_endofstream) | OH_AVCastControllerCallback_EndOfStream | Declaring the callback struct for EndOfStream |
-| [typedef AVSessionCallback_Result(\*OH_AVCastControllerCallback_Error)(OH_AVCastController* avcastcontroller, void* userData, AVSession_ErrCode error)](#oh_avcastcontrollercallback_error) | OH_AVCastControllerCallback_Error | Declaring the callback struct for cast play error |
-| [AVSession_ErrCode OH_AVCastController_Destroy(OH_AVCastController* avcastcontroller)](#oh_avcastcontroller_destroy) | - | Request to destroy the avcastcontroller. |
-| [AVSession_ErrCode OH_AVCastController_GetPlaybackState(OH_AVCastController* avcastcontroller, OH_AVSession_AVPlaybackState** playbackState)](#oh_avcastcontroller_getplaybackstate) | - | Get the playback status of the current player. Do not release the playbackState pointer separately. It will be destroyed when [OH_AVCastController_Destroy](capi-native-avcastcontroller-h.md#oh_avcastcontroller_destroy) is called. |
-| [AVSession_ErrCode OH_AVCastController_RegisterPlaybackStateChangedCallback(OH_AVCastController* avcastcontroller, int32_t filter, OH_AVCastControllerCallback_PlaybackStateChanged callback, void* userData)](#oh_avcastcontroller_registerplaybackstatechangedcallback) | - | Request to register playback state changed callback. |
-| [AVSession_ErrCode OH_AVCastController_UnregisterPlaybackStateChangedCallback(OH_AVCastController* avcastcontroller, OH_AVCastControllerCallback_PlaybackStateChanged callback)](#oh_avcastcontroller_unregisterplaybackstatechangedcallback) | - | Request to unregister playback state changed callback. |
-| [AVSession_ErrCode OH_AVCastController_RegisterMediaItemChangedCallback(OH_AVCastController* avcastcontroller, OH_AVCastControllerCallback_MediaItemChange callback, void* userData)](#oh_avcastcontroller_registermediaitemchangedcallback) | - | Request to register current media changed callback. |
-| [AVSession_ErrCode OH_AVCastController_UnregisterMediaItemChangedCallback(OH_AVCastController* avcastcontroller, OH_AVCastControllerCallback_MediaItemChange callback)](#oh_avcastcontroller_unregistermediaitemchangedcallback) | - | Request to unregister current media item changed callback. |
-| [AVSession_ErrCode OH_AVCastController_RegisterPlayNextCallback(OH_AVCastController* avcastcontroller, OH_AVCastControllerCallback_PlayNext callback, void* userData)](#oh_avcastcontroller_registerplaynextcallback) | - | Request to register playnext callback send by remote side or media center. |
-| [AVSession_ErrCode OH_AVCastController_UnregisterPlayNextCallback(OH_AVCastController* avcastcontroller, OH_AVCastControllerCallback_PlayNext callback)](#oh_avcastcontroller_unregisterplaynextcallback) | - | Request to unregister playnext callback send by remote side or media center. |
-| [AVSession_ErrCode OH_AVCastController_RegisterPlayPreviousCallback(OH_AVCastController* avcastcontroller, OH_AVCastControllerCallback_PlayPrevious callback, void* userData)](#oh_avcastcontroller_registerplaypreviouscallback) | - | Request to register playprevious command callback send by remote side or media center. |
-| [AVSession_ErrCode OH_AVCastController_UnregisterPlayPreviousCallback(OH_AVCastController* avcastcontroller, OH_AVCastControllerCallback_PlayPrevious callback)](#oh_avcastcontroller_unregisterplaypreviouscallback) | - | Request to unregister playprevious command callback send by remote side or media center. |
-| [AVSession_ErrCode OH_AVCastController_RegisterSeekDoneCallback(OH_AVCastController* avcastcontroller, OH_AVCastControllerCallback_SeekDone callback, void* userData)](#oh_avcastcontroller_registerseekdonecallback) | - | Request to register seek done callback. |
-| [AVSession_ErrCode OH_AVCastController_UnregisterSeekDoneCallback(OH_AVCastController* avcastcontroller, OH_AVCastControllerCallback_SeekDone callback)](#oh_avcastcontroller_unregisterseekdonecallback) | - | Request to unregister seek done callback. |
-| [AVSession_ErrCode OH_AVCastController_RegisterEndOfStreamCallback(OH_AVCastController* avcastcontroller, OH_AVCastControllerCallback_EndOfStream callback, void* userData)](#oh_avcastcontroller_registerendofstreamcallback) | - | Request to register end of stream callback. |
-| [AVSession_ErrCode OH_AVCastController_UnregisterEndOfStreamCallback(OH_AVCastController* avcastcontroller, OH_AVCastControllerCallback_EndOfStream callback)](#oh_avcastcontroller_unregisterendofstreamcallback) | - | Request to unregister end of stream callback. |
-| [AVSession_ErrCode OH_AVCastController_RegisterErrorCallback(OH_AVCastController* avcastcontroller, OH_AVCastControllerCallback_Error callback, void* userData)](#oh_avcastcontroller_registererrorcallback) | - | Request to register listener for playback error events. |
-| [AVSession_ErrCode OH_AVCastController_UnregisterErrorCallback(OH_AVCastController* avcastcontroller, OH_AVCastControllerCallback_Error callback)](#oh_avcastcontroller_unregistererrorcallback) | - | Request to unregister listener for playback error events. |
-| [AVSession_ErrCode OH_AVCastController_SendCommonCommand(OH_AVCastController* avcastcontroller, AVSession_AVCastControlCommandType* avCastControlcommand)](#oh_avcastcontroller_sendcommoncommand) | - | Request to send common command to Remote, only support to send play pause stop playnext playprevious command. |
-| [AVSession_ErrCode OH_AVCastController_SendSeekCommand(OH_AVCastController* avcastcontroller, int32_t seekTimeMS)](#oh_avcastcontroller_sendseekcommand) | - | Request to send seek command to Remote. |
-| [AVSession_ErrCode OH_AVCastController_SendFastForwardCommand(OH_AVCastController* avcastcontroller, int32_t forwardTimeS)](#oh_avcastcontroller_sendfastforwardcommand) | - | Request to send forward command to Remote. |
-| [AVSession_ErrCode OH_AVCastController_SendRewindCommand(OH_AVCastController* avcastcontroller, int32_t rewindTimeS)](#oh_avcastcontroller_sendrewindcommand) | - | Request to send rewind command to Remote. |
-| [AVSession_ErrCode OH_AVCastController_SendSetSpeedCommand(OH_AVCastController* avcastcontroller, AVSession_PlaybackSpeed speed)](#oh_avcastcontroller_sendsetspeedcommand) | - | Request to send set speed command to Remote. |
-| [AVSession_ErrCode OH_AVCastController_SendVolumeCommand(OH_AVCastController* avcastcontroller, int32_t volume)](#oh_avcastcontroller_sendvolumecommand) | - | Request to send volume command to Remote. |
-| [AVSession_ErrCode OH_AVCastController_Prepare(OH_AVCastController* avcastcontroller, OH_AVSession_AVQueueItem *avqueueItem)](#oh_avcastcontroller_prepare) | - | Request to prepare the current player item, this is needed for sink media information displaying. |
-| [AVSession_ErrCode OH_AVCastController_Start(OH_AVCastController* avcastcontroller, OH_AVSession_AVQueueItem *avqueueItem)](#oh_avcastcontroller_start) | - | Request to Play the current item, should contain media uri otherwise the playback will fail. |
+| [typedef AVSessionCallback_Result(\*OH_AVCastControllerCallback_PlaybackStateChanged)(OH_AVCastController\* avcastcontroller, OH_AVSession_AVPlaybackState\* playbackState, void\* userData)](#oh_avcastcontrollercallback_playbackstatechanged) | OH_AVCastControllerCallback_PlaybackStateChanged | Declaring the callback struct for playback state change |
+| [typedef AVSessionCallback_Result(\*OH_AVCastControllerCallback_MediaItemChange)(OH_AVCastController\* avcastcontroller, OH_AVSession_AVQueueItem\* avQueueItem, void\* userData)](#oh_avcastcontrollercallback_mediaitemchange) | OH_AVCastControllerCallback_MediaItemChange | Declaring the callback struct for media item change |
+| [typedef AVSessionCallback_Result(\*OH_AVCastControllerCallback_PlayNext)(OH_AVCastController\* avcastcontroller, void\* userData)](#oh_avcastcontrollercallback_playnext) | OH_AVCastControllerCallback_PlayNext | Declaring the callback struct for Play Next |
+| [typedef AVSessionCallback_Result(\*OH_AVCastControllerCallback_PlayPrevious)(OH_AVCastController\* avcastcontroller, void\* userData)](#oh_avcastcontrollercallback_playprevious) | OH_AVCastControllerCallback_PlayPrevious | Declaring the callback struct for Play Previous |
+| [typedef AVSessionCallback_Result(\*OH_AVCastControllerCallback_SeekDone)(OH_AVCastController\* avcastcontroller, int32_t position, void\* userData)](#oh_avcastcontrollercallback_seekdone) | OH_AVCastControllerCallback_SeekDone | Declaring the callback struct for seekDone |
+| [typedef AVSessionCallback_Result(\*OH_AVCastControllerCallback_EndOfStream)(OH_AVCastController\* avcastcontroller, void\* userData)](#oh_avcastcontrollercallback_endofstream) | OH_AVCastControllerCallback_EndOfStream | Declaring the callback struct for EndOfStream |
+| [typedef AVSessionCallback_Result(\*OH_AVCastControllerCallback_Error)(OH_AVCastController\* avcastcontroller, void\* userData, AVSession_ErrCode error)](#oh_avcastcontrollercallback_error) | OH_AVCastControllerCallback_Error | Declaring the callback struct for cast play error |
+| [AVSession_ErrCode OH_AVCastController_Destroy(OH_AVCastController\* avcastcontroller)](#oh_avcastcontroller_destroy) | - | Request to destroy the avcastcontroller. |
+| [AVSession_ErrCode OH_AVCastController_GetPlaybackState(OH_AVCastController\* avcastcontroller, OH_AVSession_AVPlaybackState\*\* playbackState)](#oh_avcastcontroller_getplaybackstate) | - | Get the playback status of the current player. Do not release the playbackState pointer separately. It will be destroyed when [OH_AVCastController_Destroy](capi-native-avcastcontroller-h.md#oh_avcastcontroller_destroy) is called. |
+| [AVSession_ErrCode OH_AVCastController_RegisterPlaybackStateChangedCallback(OH_AVCastController\* avcastcontroller, int32_t filter, OH_AVCastControllerCallback_PlaybackStateChanged callback, void\* userData)](#oh_avcastcontroller_registerplaybackstatechangedcallback) | - | Request to register playback state changed callback. |
+| [AVSession_ErrCode OH_AVCastController_UnregisterPlaybackStateChangedCallback(OH_AVCastController\* avcastcontroller, OH_AVCastControllerCallback_PlaybackStateChanged callback)](#oh_avcastcontroller_unregisterplaybackstatechangedcallback) | - | Request to unregister playback state changed callback. |
+| [AVSession_ErrCode OH_AVCastController_RegisterMediaItemChangedCallback(OH_AVCastController\* avcastcontroller, OH_AVCastControllerCallback_MediaItemChange callback, void\* userData)](#oh_avcastcontroller_registermediaitemchangedcallback) | - | Request to register current media changed callback. |
+| [AVSession_ErrCode OH_AVCastController_UnregisterMediaItemChangedCallback(OH_AVCastController\* avcastcontroller, OH_AVCastControllerCallback_MediaItemChange callback)](#oh_avcastcontroller_unregistermediaitemchangedcallback) | - | Request to unregister current media item changed callback. |
+| [AVSession_ErrCode OH_AVCastController_RegisterPlayNextCallback(OH_AVCastController\* avcastcontroller, OH_AVCastControllerCallback_PlayNext callback, void\* userData)](#oh_avcastcontroller_registerplaynextcallback) | - | Request to register playnext callback send by remote side or media center. |
+| [AVSession_ErrCode OH_AVCastController_UnregisterPlayNextCallback(OH_AVCastController\* avcastcontroller, OH_AVCastControllerCallback_PlayNext callback)](#oh_avcastcontroller_unregisterplaynextcallback) | - | Request to unregister playnext callback send by remote side or media center. |
+| [AVSession_ErrCode OH_AVCastController_RegisterPlayPreviousCallback(OH_AVCastController\* avcastcontroller, OH_AVCastControllerCallback_PlayPrevious callback, void\* userData)](#oh_avcastcontroller_registerplaypreviouscallback) | - | Request to register playprevious command callback send by remote side or media center. |
+| [AVSession_ErrCode OH_AVCastController_UnregisterPlayPreviousCallback(OH_AVCastController\* avcastcontroller, OH_AVCastControllerCallback_PlayPrevious callback)](#oh_avcastcontroller_unregisterplaypreviouscallback) | - | Request to unregister playprevious command callback send by remote side or media center. |
+| [AVSession_ErrCode OH_AVCastController_RegisterSeekDoneCallback(OH_AVCastController\* avcastcontroller, OH_AVCastControllerCallback_SeekDone callback, void\* userData)](#oh_avcastcontroller_registerseekdonecallback) | - | Request to register seek done callback. |
+| [AVSession_ErrCode OH_AVCastController_UnregisterSeekDoneCallback(OH_AVCastController\* avcastcontroller, OH_AVCastControllerCallback_SeekDone callback)](#oh_avcastcontroller_unregisterseekdonecallback) | - | Request to unregister seek done callback. |
+| [AVSession_ErrCode OH_AVCastController_RegisterEndOfStreamCallback(OH_AVCastController\* avcastcontroller, OH_AVCastControllerCallback_EndOfStream callback, void\* userData)](#oh_avcastcontroller_registerendofstreamcallback) | - | Request to register end of stream callback. |
+| [AVSession_ErrCode OH_AVCastController_UnregisterEndOfStreamCallback(OH_AVCastController\* avcastcontroller, OH_AVCastControllerCallback_EndOfStream callback)](#oh_avcastcontroller_unregisterendofstreamcallback) | - | Request to unregister end of stream callback. |
+| [AVSession_ErrCode OH_AVCastController_RegisterErrorCallback(OH_AVCastController\* avcastcontroller, OH_AVCastControllerCallback_Error callback, void\* userData)](#oh_avcastcontroller_registererrorcallback) | - | Request to register listener for playback error events. |
+| [AVSession_ErrCode OH_AVCastController_UnregisterErrorCallback(OH_AVCastController\* avcastcontroller, OH_AVCastControllerCallback_Error callback)](#oh_avcastcontroller_unregistererrorcallback) | - | Request to unregister listener for playback error events. |
+| [AVSession_ErrCode OH_AVCastController_SendCommonCommand(OH_AVCastController\* avcastcontroller, AVSession_AVCastControlCommandType\* avCastControlcommand)](#oh_avcastcontroller_sendcommoncommand) | - | Request to send common command to Remote, only support to send play pause stop playnext playprevious command. |
+| [AVSession_ErrCode OH_AVCastController_SendSeekCommand(OH_AVCastController\* avcastcontroller, int32_t seekTimeMS)](#oh_avcastcontroller_sendseekcommand) | - | Request to send seek command to Remote. |
+| [AVSession_ErrCode OH_AVCastController_SendFastForwardCommand(OH_AVCastController\* avcastcontroller, int32_t forwardTimeS)](#oh_avcastcontroller_sendfastforwardcommand) | - | Request to send forward command to Remote. |
+| [AVSession_ErrCode OH_AVCastController_SendRewindCommand(OH_AVCastController\* avcastcontroller, int32_t rewindTimeS)](#oh_avcastcontroller_sendrewindcommand) | - | Request to send rewind command to Remote. |
+| [AVSession_ErrCode OH_AVCastController_SendSetSpeedCommand(OH_AVCastController\* avcastcontroller, AVSession_PlaybackSpeed speed)](#oh_avcastcontroller_sendsetspeedcommand) | - | Request to send set speed command to Remote. |
+| [AVSession_ErrCode OH_AVCastController_SendVolumeCommand(OH_AVCastController\* avcastcontroller, int32_t volume)](#oh_avcastcontroller_sendvolumecommand) | - | Request to send volume command to Remote. |
+| [AVSession_ErrCode OH_AVCastController_Prepare(OH_AVCastController\* avcastcontroller, OH_AVSession_AVQueueItem \*avqueueItem)](#oh_avcastcontroller_prepare) | - | Request to prepare the current player item, this is needed for sink media information displaying. |
+| [AVSession_ErrCode OH_AVCastController_Start(OH_AVCastController\* avcastcontroller, OH_AVSession_AVQueueItem \*avqueueItem)](#oh_avcastcontroller_start) | - | Request to Play the current item, should contain media uri otherwise the playback will fail. |
 
 ## Function description
 
@@ -78,9 +78,9 @@ Declaring the callback struct for playback state change
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)* avcastcontroller | the OH_AVCastController instance pointer. |
-| [OH_AVSession_AVPlaybackState](capi-ohavsession-oh-avsession-avplaybackstate.md)* playbackState | the [OH_AVSession_AVPlaybackState](capi-ohavsession-oh-avsession-avplaybackstate.md) pointer variable which will be set the changed playback state. |
-| userdata | userdata which is passed by register. |
+| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)\* avcastcontroller | the OH_AVCastController instance pointer. |
+| [OH_AVSession_AVPlaybackState](capi-ohavsession-oh-avsession-avplaybackstate.md)\* playbackState | the [OH_AVSession_AVPlaybackState](capi-ohavsession-oh-avsession-avplaybackstate.md) pointer variable which will be set the changed playback state. |
+| void\* userData | userdata which is passed by register. |
 
 ### OH_AVCastControllerCallback_MediaItemChange()
 
@@ -102,9 +102,9 @@ Declaring the callback struct for media item change
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)* avcastcontroller | the OH_AVCastController instance pointer. |
-| [OH_AVSession_AVQueueItem](capi-ohavsession-oh-avsession-avqueueitem.md)* avQueueItem | the [OH_AVSession_AVQueueItem](capi-ohavsession-oh-avsession-avqueueitem.md) pointer variable which will be set the changed media item info. |
-| userdata | userdata which is passed by register |
+| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)\* avcastcontroller | the OH_AVCastController instance pointer. |
+| [OH_AVSession_AVQueueItem](capi-ohavsession-oh-avsession-avqueueitem.md)\* avQueueItem | the [OH_AVSession_AVQueueItem](capi-ohavsession-oh-avsession-avqueueitem.md) pointer variable which will be set the changed media item info. |
+| void\* userData | userdata which is passed by register |
 
 ### OH_AVCastControllerCallback_PlayNext()
 
@@ -126,8 +126,8 @@ Declaring the callback struct for Play Next
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)* avcastcontroller | the OH_AVCastController instance pointer. |
-| userdata | userdata which is passed by register. |
+| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)\* avcastcontroller | the OH_AVCastController instance pointer. |
+| void\* userData | userdata which is passed by register. |
 
 ### OH_AVCastControllerCallback_PlayPrevious()
 
@@ -149,8 +149,8 @@ Declaring the callback struct for Play Previous
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)* avcastcontroller | the OH_AVCastController instance pointer. |
-| userdata | userdata which is passed by register. |
+| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)\* avcastcontroller | the OH_AVCastController instance pointer. |
+| void\* userData | userdata which is passed by register. |
 
 ### OH_AVCastControllerCallback_SeekDone()
 
@@ -172,9 +172,9 @@ Declaring the callback struct for seekDone
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)* avcastcontroller | the OH_AVCastController instance pointer. |
+| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)\* avcastcontroller | the OH_AVCastController instance pointer. |
 | int32_t position | position value after seek. |
-| userdata | userdata which is passed by register. |
+| void\* userData | userdata which is passed by register. |
 
 ### OH_AVCastControllerCallback_EndOfStream()
 
@@ -196,8 +196,8 @@ Declaring the callback struct for EndOfStream
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)* avcastcontroller | the OH_AVCastController instance pointer. |
-| userdata | userdata which is passed by register. |
+| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)\* avcastcontroller | the OH_AVCastController instance pointer. |
+| void\* userData | userdata which is passed by register. |
 
 ### OH_AVCastControllerCallback_Error()
 
@@ -219,8 +219,8 @@ Declaring the callback struct for cast play error
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)* avcastcontroller | the OH_AVCastController instance pointer. |
-| userdata | userdata which is passed by register. |
+| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)\* avcastcontroller | the OH_AVCastController instance pointer. |
+| void\* userData | userdata which is passed by register. |
 | [AVSession_ErrCode](capi-native-avsession-errors-h.md#avsession_errcode) error | cast play error code |
 
 ### OH_AVCastController_Destroy()
@@ -243,7 +243,7 @@ Request to destroy the avcastcontroller.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)* avcastcontroller | The avcastcontroller instance pointer |
+| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)\* avcastcontroller | The avcastcontroller instance pointer |
 
 **Returns**:
 
@@ -271,8 +271,8 @@ Get the playback status of the current player. Do not release the playbackState 
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)* avcastcontroller | The avcastcontroller instance pointer |
-| [OH_AVSession_AVPlaybackState](capi-ohavsession-oh-avsession-avplaybackstate.md)** playbackState | The returned playbackState |
+| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)\* avcastcontroller | The avcastcontroller instance pointer |
+| [OH_AVSession_AVPlaybackState](capi-ohavsession-oh-avsession-avplaybackstate.md)\*\* playbackState | The returned playbackState |
 
 **Returns**:
 
@@ -300,10 +300,10 @@ Request to register playback state changed callback.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)* avcastcontroller | The avcastcontroller instance pointer |
+| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)\* avcastcontroller | The avcastcontroller instance pointer |
 | int32_t filter | The filter [AVSession_PlaybackFilter](capi-native-avsession-base-h.md#avsession_playbackfilter) of playback state determines which param are included in callback. |
 | [OH_AVCastControllerCallback_PlaybackStateChanged](capi-native-avcastcontroller-h.md#oh_avcastcontrollercallback_playbackstatechanged) callback | The callback [OH_AVCastControllerCallback_PlaybackStateChanged](capi-native-avcastcontroller-h.md#oh_avcastcontrollercallback_playbackstatechanged) to be registered. |
-| void* userData | User data which is passed by user. |
+| void\* userData | User data which is passed by user. |
 
 **Returns**:
 
@@ -331,7 +331,7 @@ Request to unregister playback state changed callback.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)* avcastcontroller | The avcastcontroller instance pointer |
+| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)\* avcastcontroller | The avcastcontroller instance pointer |
 | [OH_AVCastControllerCallback_PlaybackStateChanged](capi-native-avcastcontroller-h.md#oh_avcastcontrollercallback_playbackstatechanged) callback | the [OH_AVCastControllerCallback_PlaybackStateChanged](capi-native-avcastcontroller-h.md#oh_avcastcontrollercallback_playbackstatechanged) to be unregistered. |
 
 **Returns**:
@@ -360,9 +360,9 @@ Request to register current media changed callback.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)* avcastcontroller | The avcastcontroller instance pointer |
+| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)\* avcastcontroller | The avcastcontroller instance pointer |
 | [OH_AVCastControllerCallback_MediaItemChange](capi-native-avcastcontroller-h.md#oh_avcastcontrollercallback_mediaitemchange) callback | the [OH_AVCastControllerCallback_MediaItemChange](capi-native-avcastcontroller-h.md#oh_avcastcontrollercallback_mediaitemchange) to be registered. |
-| void* userData | User data which is passed by user. |
+| void\* userData | User data which is passed by user. |
 
 **Returns**:
 
@@ -390,7 +390,7 @@ Request to unregister current media item changed callback.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)* avcastcontroller | The avcastcontroller instance pointer |
+| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)\* avcastcontroller | The avcastcontroller instance pointer |
 | [OH_AVCastControllerCallback_MediaItemChange](capi-native-avcastcontroller-h.md#oh_avcastcontrollercallback_mediaitemchange) callback | the [OH_AVCastControllerCallback_MediaItemChange](capi-native-avcastcontroller-h.md#oh_avcastcontrollercallback_mediaitemchange) to be unregistered. |
 
 **Returns**:
@@ -419,9 +419,9 @@ Request to register playnext callback send by remote side or media center.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)* avcastcontroller | The avcastcontroller instance pointer |
+| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)\* avcastcontroller | The avcastcontroller instance pointer |
 | [OH_AVCastControllerCallback_PlayNext](capi-native-avcastcontroller-h.md#oh_avcastcontrollercallback_playnext) callback | the [OH_AVCastControllerCallback_PlayNext](capi-native-avcastcontroller-h.md#oh_avcastcontrollercallback_playnext) to be registered. |
-| void* userData | User data which is passed by user. |
+| void\* userData | User data which is passed by user. |
 
 **Returns**:
 
@@ -449,7 +449,7 @@ Request to unregister playnext callback send by remote side or media center.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)* avcastcontroller | The avcastcontroller instance pointer |
+| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)\* avcastcontroller | The avcastcontroller instance pointer |
 | [OH_AVCastControllerCallback_PlayNext](capi-native-avcastcontroller-h.md#oh_avcastcontrollercallback_playnext) callback | the [OH_AVCastControllerCallback_PlayNext](capi-native-avcastcontroller-h.md#oh_avcastcontrollercallback_playnext) to be unregistered. |
 
 **Returns**:
@@ -478,9 +478,9 @@ Request to register playprevious command callback send by remote side or media c
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)* avcastcontroller | The avcastcontroller instance pointer |
+| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)\* avcastcontroller | The avcastcontroller instance pointer |
 | [OH_AVCastControllerCallback_PlayPrevious](capi-native-avcastcontroller-h.md#oh_avcastcontrollercallback_playprevious) callback | the [OH_AVCastControllerCallback_PlayPrevious](capi-native-avcastcontroller-h.md#oh_avcastcontrollercallback_playprevious) to be registered. |
-| void* userData | User data which is passed by user. |
+| void\* userData | User data which is passed by user. |
 
 **Returns**:
 
@@ -508,7 +508,7 @@ Request to unregister playprevious command callback send by remote side or media
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)* avcastcontroller | The avcastcontroller instance pointer |
+| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)\* avcastcontroller | The avcastcontroller instance pointer |
 | [OH_AVCastControllerCallback_PlayPrevious](capi-native-avcastcontroller-h.md#oh_avcastcontrollercallback_playprevious) callback | the [OH_AVCastControllerCallback_PlayPrevious](capi-native-avcastcontroller-h.md#oh_avcastcontrollercallback_playprevious) to be unregistered. |
 
 **Returns**:
@@ -537,9 +537,9 @@ Request to register seek done callback.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)* avcastcontroller | The avcastcontroller instance pointer |
+| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)\* avcastcontroller | The avcastcontroller instance pointer |
 | [OH_AVCastControllerCallback_SeekDone](capi-native-avcastcontroller-h.md#oh_avcastcontrollercallback_seekdone) callback | the [OH_AVCastControllerCallback_SeekDone](capi-native-avcastcontroller-h.md#oh_avcastcontrollercallback_seekdone) to be registered. |
-| void* userData | User data which is passed by user. |
+| void\* userData | User data which is passed by user. |
 
 **Returns**:
 
@@ -567,7 +567,7 @@ Request to unregister seek done callback.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)* avcastcontroller | The avcastcontroller instance pointer |
+| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)\* avcastcontroller | The avcastcontroller instance pointer |
 | [OH_AVCastControllerCallback_SeekDone](capi-native-avcastcontroller-h.md#oh_avcastcontrollercallback_seekdone) callback | the [OH_AVCastControllerCallback_SeekDone](capi-native-avcastcontroller-h.md#oh_avcastcontrollercallback_seekdone) to be unregistered. |
 
 **Returns**:
@@ -596,9 +596,9 @@ Request to register end of stream callback.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)* avcastcontroller | The avcastcontroller instance pointer |
+| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)\* avcastcontroller | The avcastcontroller instance pointer |
 | [OH_AVCastControllerCallback_EndOfStream](capi-native-avcastcontroller-h.md#oh_avcastcontrollercallback_endofstream) callback | the [OH_AVCastControllerCallback_EndOfStream](capi-native-avcastcontroller-h.md#oh_avcastcontrollercallback_endofstream) to be registered. |
-| void* userData | User data which is passed by user. |
+| void\* userData | User data which is passed by user. |
 
 **Returns**:
 
@@ -626,7 +626,7 @@ Request to unregister end of stream callback.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)* avcastcontroller | The avcastcontroller instance pointer |
+| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)\* avcastcontroller | The avcastcontroller instance pointer |
 | [OH_AVCastControllerCallback_EndOfStream](capi-native-avcastcontroller-h.md#oh_avcastcontrollercallback_endofstream) callback | the [OH_AVCastControllerCallback_EndOfStream](capi-native-avcastcontroller-h.md#oh_avcastcontrollercallback_endofstream) to be unregistered. |
 
 **Returns**:
@@ -655,9 +655,9 @@ Request to register listener for playback error events.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)* avcastcontroller | The avcastcontroller instance pointer |
+| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)\* avcastcontroller | The avcastcontroller instance pointer |
 | [OH_AVCastControllerCallback_Error](capi-native-avcastcontroller-h.md#oh_avcastcontrollercallback_error) callback | the [OH_AVCastControllerCallback_Error](capi-native-avcastcontroller-h.md#oh_avcastcontrollercallback_error) to be registered. |
-| void* userData | User data which is passed by user. |
+| void\* userData | User data which is passed by user. |
 
 **Returns**:
 
@@ -685,7 +685,7 @@ Request to unregister listener for playback error events.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)* avcastcontroller | The avcastcontroller instance pointer |
+| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)\* avcastcontroller | The avcastcontroller instance pointer |
 | [OH_AVCastControllerCallback_Error](capi-native-avcastcontroller-h.md#oh_avcastcontrollercallback_error) callback | the [OH_AVCastControllerCallback_Error](capi-native-avcastcontroller-h.md#oh_avcastcontrollercallback_error) to be unregistered. |
 
 **Returns**:
@@ -714,8 +714,8 @@ Request to send common command to Remote, only support to send play pause stop p
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)* avcastcontroller | The avcastcontroller instance pointer |
-| AVSession_AVCastControlCommandType* avCastControlcommand | control command [AVSession_AVCastControlCommandType](capi-native-avsession-base-h.md#avsession_avcastcontrolcommandtype). |
+| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)\* avcastcontroller | The avcastcontroller instance pointer |
+| AVSession_AVCastControlCommandType\* avCastControlcommand | control command [AVSession_AVCastControlCommandType](capi-native-avsession-base-h.md#avsession_avcastcontrolcommandtype). |
 
 **Returns**:
 
@@ -743,7 +743,7 @@ Request to send seek command to Remote.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)* avcastcontroller | The avcastcontroller instance pointer |
+| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)\* avcastcontroller | The avcastcontroller instance pointer |
 | int32_t seekTimeMS | seek time, the unit of time is milliseconds. |
 
 **Returns**:
@@ -772,7 +772,7 @@ Request to send forward command to Remote.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)* avcastcontroller | The avcastcontroller instance pointer |
+| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)\* avcastcontroller | The avcastcontroller instance pointer |
 | int32_t forwardTimeS | forward time, the unit of time is seconds. |
 
 **Returns**:
@@ -801,7 +801,7 @@ Request to send rewind command to Remote.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)* avcastcontroller | The avcastcontroller instance pointer |
+| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)\* avcastcontroller | The avcastcontroller instance pointer |
 | int32_t rewindTimeS | rewind time, the unit of time is seconds. |
 
 **Returns**:
@@ -830,7 +830,7 @@ Request to send set speed command to Remote.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)* avcastcontroller | The avcastcontroller instance pointer |
+| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)\* avcastcontroller | The avcastcontroller instance pointer |
 | AVSession_PlaybackSpeed speed | control command [AVSession_PlaybackSpeed](capi-native-avsession-base-h.md#avsession_playbackspeed). |
 
 **Returns**:
@@ -859,7 +859,7 @@ Request to send volume command to Remote.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)* avcastcontroller | The avcastcontroller instance pointer |
+| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)\* avcastcontroller | The avcastcontroller instance pointer |
 | int32_t volume | volume. |
 
 **Returns**:
@@ -888,8 +888,8 @@ Request to prepare the current player item, this is needed for sink media inform
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)* avcastcontroller | The avcastcontroller instance pointer |
-| [OH_AVSession_AVQueueItem](capi-ohavsession-oh-avsession-avqueueitem.md) *avqueueItem |  media item info [OH_AVSession_AVQueueItem](capi-ohavsession-oh-avsession-avqueueitem.md). |
+| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)\* avcastcontroller | The avcastcontroller instance pointer |
+| [OH_AVSession_AVQueueItem](capi-ohavsession-oh-avsession-avqueueitem.md) \*avqueueItem |  media item info [OH_AVSession_AVQueueItem](capi-ohavsession-oh-avsession-avqueueitem.md). |
 
 **Returns**:
 
@@ -917,8 +917,8 @@ Request to Play the current item, should contain media uri otherwise the playbac
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)* avcastcontroller | The avcastcontroller instance pointer |
-| [OH_AVSession_AVQueueItem](capi-ohavsession-oh-avsession-avqueueitem.md) *avqueueItem |  media item info [OH_AVSession_AVQueueItem](capi-ohavsession-oh-avsession-avqueueitem.md). |
+| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)\* avcastcontroller | The avcastcontroller instance pointer |
+| [OH_AVSession_AVQueueItem](capi-ohavsession-oh-avsession-avqueueitem.md) \*avqueueItem |  media item info [OH_AVSession_AVQueueItem](capi-ohavsession-oh-avsession-avqueueitem.md). |
 
 **Returns**:
 

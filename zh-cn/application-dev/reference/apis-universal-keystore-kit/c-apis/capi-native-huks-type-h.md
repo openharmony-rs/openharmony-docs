@@ -75,8 +75,8 @@
 | OH_HUKS_MAX_PROCESS_NAME_LEN 50 | 进程名最大字节长度。<br>**起始版本：** 9 |
 | OH_HUKS_MAX_RANDOM_LEN 1024 | 随机数的最大字节长度。<br>**起始版本：** 9 |
 | OH_HUKS_SIGNATURE_MIN_SIZE 64 | 签名结果的最小字节长度。<br>**起始版本：** 9 |
-| OH_HUKS_MAX_OUT_BLOB_SIZE (5 * 1024 * 1024) | 导出数据最大字节数。<br>**起始版本：** 9 |
-| OH_HUKS_WRAPPED_FORMAT_MAX_SIZE (1024 * 1024) | 待导入加密密钥的最大字节数。<br>**起始版本：** 9 |
+| OH_HUKS_MAX_OUT_BLOB_SIZE (5 \* 1024 \* 1024) | 导出数据最大字节数。<br>**起始版本：** 9 |
+| OH_HUKS_WRAPPED_FORMAT_MAX_SIZE (1024 \* 1024) | 待导入加密密钥的最大字节数。<br>**起始版本：** 9 |
 | OH_HUKS_IMPORT_WRAPPED_KEY_TOTAL_BLOBS 10 | 待导入加密密钥传入数据的数据块最大数量。<br>**起始版本：** 9 |
 | TOKEN_CHALLENGE_LEN 32 | 在进行访问控制时挑战值的字节长度。<br>**起始版本：** 9 |
 | SHA256_SIGN_LEN 32 | SHA256签名的字节长度。<br>**起始版本：** 9 |
@@ -280,7 +280,7 @@ enum OH_Huks_AlgSuite
 
 **描述：**
 
-密文导入所需的算法套件类型。 <br>OH_HUKS_UNWRAP_SUITE_X25519_AES_256_GCM_NOPADDING对应的密钥材料格式。 <br>\| x25519_plain_pubkey_length (4 Byte) \| x25519_plain_pubkey \| agreekey_aad_length (4 Byte) \| agreekey_aad <br>\| agreekey_nonce_length (4 Byte) \| agreekey_nonce \| agreekey_aead_tag_len(4 Byte) \| agreekey_aead_tag <br>\| kek_enc_data_length (4 Byte) \| kek_enc_data \| kek_aad_length (4 Byte) \| kek_aad <br>\| kek_nonce_length (4 Byte) \| kek_nonce \| kek_aead_tag_len (4 Byte) \| kek_aead_tag <br>\| key_material_size_len (4 Byte) \| key_material_size \| key_mat_enc_length (4 Byte) \| key_mat_enc_data<br> <br>OH_HUKS_UNWRAP_SUITE_ECDH_AES_256_GCM_NOPADDING对应的密钥材料格式。 <br>\| ECC_plain_pubkey_length (4 Byte) \| ECC_plain_pubkey \| agreekey_aad_length (4 Byte) \| agreekey_aad <br>\| agreekey_nonce_length (4 Byte) \| agreekey_nonce \| agreekey_aead_tag_len(4 Byte) \| agreekey_aead_tag <br>\| kek_enc_data_length (4 Byte) \| kek_enc_data \| kek_aad_length (4 Byte) \| kek_aad <br>\| kek_nonce_length (4 Byte) \| kek_nonce \| kek_aead_tag_len (4 Byte) \| kek_aead_tag <br>\| key_material_size_len (4 Byte) \| key_material_size \| key_mat_enc_length (4 Byte) \| key_mat_enc_data<br> <br>OH_HUKS_UNWRAP_SUITE_SM2_SM4_ECB_NOPADDING对应的密钥材料格式。 <br>\| kek_SM4_enc_length (4 Byte) \| EN_SM4_key \| importkey_enc_length (4 Byte) \| importkey_enc
+密文导入所需的算法套件类型。 <br>OH_HUKS_UNWRAP_SUITE_X25519_AES_256_GCM_NOPADDING对应的密钥材料格式。 <br>| x25519_plain_pubkey_length (4 Byte) | x25519_plain_pubkey | agreekey_aad_length (4 Byte) | agreekey_aad <br>| agreekey_nonce_length (4 Byte) | agreekey_nonce | agreekey_aead_tag_len(4 Byte) | agreekey_aead_tag <br>| kek_enc_data_length (4 Byte) | kek_enc_data | kek_aad_length (4 Byte) | kek_aad <br>| kek_nonce_length (4 Byte) | kek_nonce | kek_aead_tag_len (4 Byte) | kek_aead_tag <br>| key_material_size_len (4 Byte) | key_material_size | key_mat_enc_length (4 Byte) | key_mat_enc_data<br> <br>OH_HUKS_UNWRAP_SUITE_ECDH_AES_256_GCM_NOPADDING对应的密钥材料格式。 <br>| ECC_plain_pubkey_length (4 Byte) | ECC_plain_pubkey | agreekey_aad_length (4 Byte) | agreekey_aad <br>| agreekey_nonce_length (4 Byte) | agreekey_nonce | agreekey_aead_tag_len(4 Byte) | agreekey_aead_tag <br>| kek_enc_data_length (4 Byte) | kek_enc_data | kek_aad_length (4 Byte) | kek_aad <br>| kek_nonce_length (4 Byte) | kek_nonce | kek_aead_tag_len (4 Byte) | kek_aead_tag <br>| key_material_size_len (4 Byte) | key_material_size | key_mat_enc_length (4 Byte) | key_mat_enc_data<br> <br>OH_HUKS_UNWRAP_SUITE_SM2_SM4_ECB_NOPADDING对应的密钥材料格式。 <br>| kek_SM4_enc_length (4 Byte) | EN_SM4_key | importkey_enc_length (4 Byte) | importkey_enc
 
 <!--Device-enum OH_Huks_AlgSuite--><!--Device-enum OH_Huks_AlgSuite-End-->
 

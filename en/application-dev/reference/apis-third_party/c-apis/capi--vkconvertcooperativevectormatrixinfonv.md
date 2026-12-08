@@ -11,10 +11,10 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| const void* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
+| const void\* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
 | size_t srcSize | <!--Device-size_t srcSize--><!--Device-size_t srcSize-End--> |
 | [VkDeviceOrHostAddressConstKHR](capi--vkdeviceorhostaddressconstkhr.md) srcData | <!--Device-VkDeviceOrHostAddressConstKHR srcData--><!--Device-VkDeviceOrHostAddressConstKHR srcData-End--> |
-| size_t* pDstSize | <!--Device-size_t* pDstSize--><!--Device-size_t* pDstSize-End--> |
+| size_t\* pDstSize | <!--Device-size_t* pDstSize--><!--Device-size_t* pDstSize-End--> |
 | [VkDeviceOrHostAddressKHR](capi--vkdeviceorhostaddresskhr.md) dstData | <!--Device-VkDeviceOrHostAddressKHR dstData--><!--Device-VkDeviceOrHostAddressKHR dstData-End--> |
 | VkComponentTypeKHR srcComponentType | <!--Device-VkComponentTypeKHR srcComponentType--><!--Device-VkComponentTypeKHR srcComponentType-End--> |
 | VkComponentTypeKHR dstComponentType | <!--Device-VkComponentTypeKHR dstComponentType--><!--Device-VkComponentTypeKHR dstComponentType-End--> |

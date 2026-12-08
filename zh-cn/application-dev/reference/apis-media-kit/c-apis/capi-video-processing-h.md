@@ -20,26 +20,26 @@
 | -- | -- |
 | [VideoProcessing_ErrorCode OH_VideoProcessing_InitializeEnvironment(void)](#oh_videoprocessing_initializeenvironment) | 初始化视频处理全局环境。 <br>该函数是可选的。 <br>该函数只在主进程启动时被调用一次，用于初始化视频处理全局环境，这样可以减少[OH_VideoProcessing_Create](capi-video-processing-h.md#oh_videoprocessing_create)的时间。 <br>调用[OH_VideoProcessing_DeinitializeEnvironment](capi-video-processing-h.md#oh_videoprocessing_deinitializeenvironment)释放视频处理全局环境。 <br>初始化后，必须释放视频处理全局环境，释放方式及时机详见[OH_VideoProcessing_DeinitializeEnvironment](capi-video-processing-h.md#oh_videoprocessing_deinitializeenvironment)。 |
 | [VideoProcessing_ErrorCode OH_VideoProcessing_DeinitializeEnvironment(void)](#oh_videoprocessing_deinitializeenvironment) | 释放视频处理全局环境。 <br>调用前，必须调用[OH_VideoProcessing_InitializeEnvironment](capi-video-processing-h.md#oh_videoprocessing_initializeenvironment)初始化。 <br>通常在主进程即将退出时调用该函数，以释放通过调用[OH_VideoProcessing_InitializeEnvironment](capi-video-processing-h.md#oh_videoprocessing_initializeenvironment)函数初始化的全局环境。 <br>如果仍有视频处理的实例运行中，就不能调用该函数。 |
-| [bool OH_VideoProcessing_IsColorSpaceConversionSupported(const VideoProcessing_ColorSpaceInfo* sourceVideoInfo, const VideoProcessing_ColorSpaceInfo* destinationVideoInfo)](#oh_videoprocessing_iscolorspaceconversionsupported) | 查询是否支持视频颜色空间转换。 |
-| [bool OH_VideoProcessing_IsMetadataGenerationSupported(const VideoProcessing_ColorSpaceInfo* sourceVideoInfo)](#oh_videoprocessing_ismetadatagenerationsupported) | 查询是否支持视频元数据生成。 |
-| [VideoProcessing_ErrorCode OH_VideoProcessing_Create(OH_VideoProcessing** videoProcessor, int type)](#oh_videoprocessing_create) | 创建视频处理实例。 |
-| [VideoProcessing_ErrorCode OH_VideoProcessing_Destroy(OH_VideoProcessing* videoProcessor)](#oh_videoprocessing_destroy) | 销毁视频处理实例。 <br>销毁之前先停止实例，参阅[OH_VideoProcessing_Stop](capi-video-processing-h.md#oh_videoprocessing_stop)。 |
-| [VideoProcessing_ErrorCode OH_VideoProcessing_RegisterCallback(OH_VideoProcessing* videoProcessor, const VideoProcessing_Callback* callback, void* userData)](#oh_videoprocessing_registercallback) | 注册回调函数。 <br>在开始视频处理之前注册回调函数，视频处理过程中无法注册回调函数。 |
-| [VideoProcessing_ErrorCode OH_VideoProcessing_SetSurface(OH_VideoProcessing* videoProcessor, const OHNativeWindow* window)](#oh_videoprocessing_setsurface) | 设置视频处理输出surface。 <br>在视频处理启动之前设置输出surface。 |
-| [VideoProcessing_ErrorCode OH_VideoProcessing_GetSurface(OH_VideoProcessing* videoProcessor, OHNativeWindow** window)](#oh_videoprocessing_getsurface) | 创建surface。 <br>在视频处理启动之前创建输入surface。调用[OH_NativeWindow_DestroyNativeWindow](../../apis-arkgraphics2d/c-apis/capi-external-window-h.md#oh_nativewindow_destroynativewindow)销毁输入surface。 |
-| [VideoProcessing_ErrorCode OH_VideoProcessing_SetParameter(OH_VideoProcessing* videoProcessor, const OH_AVFormat* parameter)](#oh_videoprocessing_setparameter) | 设置视频处理输出参数。 |
-| [VideoProcessing_ErrorCode OH_VideoProcessing_GetParameter(OH_VideoProcessing* videoProcessor, OH_AVFormat* parameter)](#oh_videoprocessing_getparameter) | 获取视频处理参数。 |
-| [VideoProcessing_ErrorCode OH_VideoProcessing_Start(OH_VideoProcessing* videoProcessor)](#oh_videoprocessing_start) | 启动视频处理。 <br>成功启动后，回调函数[OH_VideoProcessingCallback_OnState](capi-video-processing-types-h.md#oh_videoprocessingcallback_onstate)会报告[VideoProcessing_State](capi-video-processing-types-h.md#videoprocessing_state). VIDEO_PROCESSING_STATE_RUNNING状态。 |
-| [VideoProcessing_ErrorCode OH_VideoProcessing_Stop(OH_VideoProcessing* videoProcessor)](#oh_videoprocessing_stop) | 停止视频处理。 <br>成功停止后，回调函数[OH_VideoProcessingCallback_OnState](capi-video-processing-types-h.md#oh_videoprocessingcallback_onstate)会报告[VideoProcessing_State](capi-video-processing-types-h.md#videoprocessing_state). VIDEO_PROCESSING_STATE_STOPPED状态。 |
-| [VideoProcessing_ErrorCode OH_VideoProcessing_RenderOutputBuffer(OH_VideoProcessing* videoProcessor, uint32_t index)](#oh_videoprocessing_renderoutputbuffer) | 渲染处理并输出buffer。 <br>如果设置了回调函数[OH_VideoProcessingCallback_OnNewOutputBuffer](capi-video-processing-types-h.md#oh_videoprocessingcallback_onnewoutputbuffer)，当输出buffer准备好之后会通过回调函数把buffer的索引返回给用户。 |
-| [VideoProcessing_ErrorCode OH_VideoProcessingCallback_Create(VideoProcessing_Callback** callback)](#oh_videoprocessingcallback_create) | 创建视频处理回调函数对象。 |
-| [VideoProcessing_ErrorCode OH_VideoProcessingCallback_Destroy(VideoProcessing_Callback* callback)](#oh_videoprocessingcallback_destroy) | 销毁回调对象。回调对象在注册之后就可以销毁。 |
-| [VideoProcessing_ErrorCode OH_VideoProcessingCallback_BindOnError(VideoProcessing_Callback* callback, OH_VideoProcessingCallback_OnError onError)](#oh_videoprocessingcallback_bindonerror) | 绑定回调函数[OH_VideoProcessingCallback_OnError](capi-video-processing-types-h.md#oh_videoprocessingcallback_onerror)到回调对象。 绑定完成之后，需要调用 [OH_VideoProcessing_RegisterCallback](capi-video-processing-h.md#oh_videoprocessing_registercallback)， 将回调对象注册到视频处理实例，才能使其生效。 |
-| [VideoProcessing_ErrorCode OH_VideoProcessingCallback_BindOnState(VideoProcessing_Callback* callback, OH_VideoProcessingCallback_OnState onState)](#oh_videoprocessingcallback_bindonstate) | 绑定回调函数[OH_VideoProcessingCallback_OnState](capi-video-processing-types-h.md#oh_videoprocessingcallback_onstate)到回调对象。 绑定完成之后，需要调用 [OH_VideoProcessing_RegisterCallback](capi-video-processing-h.md#oh_videoprocessing_registercallback)， 将回调对象注册到视频处理实例，才能使其生效。 |
-| [VideoProcessing_ErrorCode OH_VideoProcessingCallback_BindOnNewOutputBuffer(VideoProcessing_Callback* callback, OH_VideoProcessingCallback_OnNewOutputBuffer onNewOutputBuffer)](#oh_videoprocessingcallback_bindonnewoutputbuffer) | 绑定回调函数[OH_VideoProcessingCallback_OnNewOutputBuffer](capi-video-processing-types-h.md#oh_videoprocessingcallback_onnewoutputbuffer)到回调对象。绑定完成之后，需要调用 [OH_VideoProcessing_RegisterCallback](capi-video-processing-h.md#oh_videoprocessing_registercallback)，将回调对象注册到视频处理实例，才能使其生效。 |
+| [bool OH_VideoProcessing_IsColorSpaceConversionSupported(const VideoProcessing_ColorSpaceInfo\* sourceVideoInfo, const VideoProcessing_ColorSpaceInfo\* destinationVideoInfo)](#oh_videoprocessing_iscolorspaceconversionsupported) | 查询是否支持视频颜色空间转换。 |
+| [bool OH_VideoProcessing_IsMetadataGenerationSupported(const VideoProcessing_ColorSpaceInfo\* sourceVideoInfo)](#oh_videoprocessing_ismetadatagenerationsupported) | 查询是否支持视频元数据生成。 |
+| [VideoProcessing_ErrorCode OH_VideoProcessing_Create(OH_VideoProcessing\*\* videoProcessor, int type)](#oh_videoprocessing_create) | 创建视频处理实例。 |
+| [VideoProcessing_ErrorCode OH_VideoProcessing_Destroy(OH_VideoProcessing\* videoProcessor)](#oh_videoprocessing_destroy) | 销毁视频处理实例。 <br>销毁之前先停止实例，参阅[OH_VideoProcessing_Stop](capi-video-processing-h.md#oh_videoprocessing_stop)。 |
+| [VideoProcessing_ErrorCode OH_VideoProcessing_RegisterCallback(OH_VideoProcessing\* videoProcessor, const VideoProcessing_Callback\* callback, void\* userData)](#oh_videoprocessing_registercallback) | 注册回调函数。 <br>在开始视频处理之前注册回调函数，视频处理过程中无法注册回调函数。 |
+| [VideoProcessing_ErrorCode OH_VideoProcessing_SetSurface(OH_VideoProcessing\* videoProcessor, const OHNativeWindow\* window)](#oh_videoprocessing_setsurface) | 设置视频处理输出surface。 <br>在视频处理启动之前设置输出surface。 |
+| [VideoProcessing_ErrorCode OH_VideoProcessing_GetSurface(OH_VideoProcessing\* videoProcessor, OHNativeWindow\*\* window)](#oh_videoprocessing_getsurface) | 创建surface。 <br>在视频处理启动之前创建输入surface。调用[OH_NativeWindow_DestroyNativeWindow](../../apis-arkgraphics2d/c-apis/capi-external-window-h.md#oh_nativewindow_destroynativewindow)销毁输入surface。 |
+| [VideoProcessing_ErrorCode OH_VideoProcessing_SetParameter(OH_VideoProcessing\* videoProcessor, const OH_AVFormat\* parameter)](#oh_videoprocessing_setparameter) | 设置视频处理输出参数。 |
+| [VideoProcessing_ErrorCode OH_VideoProcessing_GetParameter(OH_VideoProcessing\* videoProcessor, OH_AVFormat\* parameter)](#oh_videoprocessing_getparameter) | 获取视频处理参数。 |
+| [VideoProcessing_ErrorCode OH_VideoProcessing_Start(OH_VideoProcessing\* videoProcessor)](#oh_videoprocessing_start) | 启动视频处理。 <br>成功启动后，回调函数[OH_VideoProcessingCallback_OnState](capi-video-processing-types-h.md#oh_videoprocessingcallback_onstate)会报告[VideoProcessing_State](capi-video-processing-types-h.md#videoprocessing_state). VIDEO_PROCESSING_STATE_RUNNING状态。 |
+| [VideoProcessing_ErrorCode OH_VideoProcessing_Stop(OH_VideoProcessing\* videoProcessor)](#oh_videoprocessing_stop) | 停止视频处理。 <br>成功停止后，回调函数[OH_VideoProcessingCallback_OnState](capi-video-processing-types-h.md#oh_videoprocessingcallback_onstate)会报告[VideoProcessing_State](capi-video-processing-types-h.md#videoprocessing_state). VIDEO_PROCESSING_STATE_STOPPED状态。 |
+| [VideoProcessing_ErrorCode OH_VideoProcessing_RenderOutputBuffer(OH_VideoProcessing\* videoProcessor, uint32_t index)](#oh_videoprocessing_renderoutputbuffer) | 渲染处理并输出buffer。 <br>如果设置了回调函数[OH_VideoProcessingCallback_OnNewOutputBuffer](capi-video-processing-types-h.md#oh_videoprocessingcallback_onnewoutputbuffer)，当输出buffer准备好之后会通过回调函数把buffer的索引返回给用户。 |
+| [VideoProcessing_ErrorCode OH_VideoProcessingCallback_Create(VideoProcessing_Callback\*\* callback)](#oh_videoprocessingcallback_create) | 创建视频处理回调函数对象。 |
+| [VideoProcessing_ErrorCode OH_VideoProcessingCallback_Destroy(VideoProcessing_Callback\* callback)](#oh_videoprocessingcallback_destroy) | 销毁回调对象。回调对象在注册之后就可以销毁。 |
+| [VideoProcessing_ErrorCode OH_VideoProcessingCallback_BindOnError(VideoProcessing_Callback\* callback, OH_VideoProcessingCallback_OnError onError)](#oh_videoprocessingcallback_bindonerror) | 绑定回调函数[OH_VideoProcessingCallback_OnError](capi-video-processing-types-h.md#oh_videoprocessingcallback_onerror)到回调对象。 绑定完成之后，需要调用 [OH_VideoProcessing_RegisterCallback](capi-video-processing-h.md#oh_videoprocessing_registercallback)， 将回调对象注册到视频处理实例，才能使其生效。 |
+| [VideoProcessing_ErrorCode OH_VideoProcessingCallback_BindOnState(VideoProcessing_Callback\* callback, OH_VideoProcessingCallback_OnState onState)](#oh_videoprocessingcallback_bindonstate) | 绑定回调函数[OH_VideoProcessingCallback_OnState](capi-video-processing-types-h.md#oh_videoprocessingcallback_onstate)到回调对象。 绑定完成之后，需要调用 [OH_VideoProcessing_RegisterCallback](capi-video-processing-h.md#oh_videoprocessing_registercallback)， 将回调对象注册到视频处理实例，才能使其生效。 |
+| [VideoProcessing_ErrorCode OH_VideoProcessingCallback_BindOnNewOutputBuffer(VideoProcessing_Callback\* callback, OH_VideoProcessingCallback_OnNewOutputBuffer onNewOutputBuffer)](#oh_videoprocessingcallback_bindonnewoutputbuffer) | 绑定回调函数[OH_VideoProcessingCallback_OnNewOutputBuffer](capi-video-processing-types-h.md#oh_videoprocessingcallback_onnewoutputbuffer)到回调对象。绑定完成之后，需要调用 [OH_VideoProcessing_RegisterCallback](capi-video-processing-h.md#oh_videoprocessing_registercallback)，将回调对象注册到视频处理实例，才能使其生效。 |
 | [bool OH_VideoProcessing_IsAutoEffectSupported(uint32_t type)](#oh_videoprocessing_isautoeffectsupported) | Query if the autoeffect is supported. |
-| [VideoProcessing_ErrorCode OH_VideoProcessing_UseAutoEffect(uint32_t type, bool enable, const char *name)](#oh_videoprocessing_useautoeffect) | Specifies whether the type effect is required in the XComponent named name that will be created.<br> Records the mapping between type, enable, and name in the internal map. This should be called before [OH_VideoProcessing_SetAutoEffectParam](capi-video-processing-h.md#oh_videoprocessing_setautoeffectparam). |
-| [VideoProcessing_ErrorCode OH_VideoProcessing_SetAutoEffectParam(uint32_t type, const char *name, const OH_AVFormat *param)](#oh_videoprocessing_setautoeffectparam) | Sets parameters for the automatic effect associated with the XComponent. Currently, the AutoEffect only takes effect on the last invoked XComponent. |
+| [VideoProcessing_ErrorCode OH_VideoProcessing_UseAutoEffect(uint32_t type, bool enable, const char \*name)](#oh_videoprocessing_useautoeffect) | Specifies whether the type effect is required in the XComponent named name that will be created.<br> Records the mapping between type, enable, and name in the internal map. This should be called before [OH_VideoProcessing_SetAutoEffectParam](capi-video-processing-h.md#oh_videoprocessing_setautoeffectparam). |
+| [VideoProcessing_ErrorCode OH_VideoProcessing_SetAutoEffectParam(uint32_t type, const char \*name, const OH_AVFormat \*param)](#oh_videoprocessing_setautoeffectparam) | Sets parameters for the automatic effect associated with the XComponent. Currently, the AutoEffect only takes effect on the last invoked XComponent. |
 
 ## 函数说明
 
@@ -107,8 +107,8 @@ bool OH_VideoProcessing_IsColorSpaceConversionSupported(const VideoProcessing_Co
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const VideoProcessing_ColorSpaceInfo](capi-videoprocessing-videoprocessing-colorspaceinfo.md)* sourceVideoInfo | 输入视频颜色空间信息。 |
-| [const VideoProcessing_ColorSpaceInfo](capi-videoprocessing-videoprocessing-colorspaceinfo.md)* destinationVideoInfo | 输出视频颜色空间信息。 |
+| [const VideoProcessing_ColorSpaceInfo](capi-videoprocessing-videoprocessing-colorspaceinfo.md)\* sourceVideoInfo | 输入视频颜色空间信息。 |
+| [const VideoProcessing_ColorSpaceInfo](capi-videoprocessing-videoprocessing-colorspaceinfo.md)\* destinationVideoInfo | 输出视频颜色空间信息。 |
 
 **返回值：**
 
@@ -136,7 +136,7 @@ bool OH_VideoProcessing_IsMetadataGenerationSupported(const VideoProcessing_Colo
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const VideoProcessing_ColorSpaceInfo](capi-videoprocessing-videoprocessing-colorspaceinfo.md)* sourceVideoInfo | 输入视频颜色空间信息。 |
+| [const VideoProcessing_ColorSpaceInfo](capi-videoprocessing-videoprocessing-colorspaceinfo.md)\* sourceVideoInfo | 输入视频颜色空间信息。 |
 
 **返回值：**
 
@@ -164,7 +164,7 @@ VideoProcessing_ErrorCode OH_VideoProcessing_Create(OH_VideoProcessing** videoPr
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_VideoProcessing](capi-videoprocessing-oh-videoprocessing.md)** videoProcessor | 输出参数。指向视频处理对象的指针的指针。输入前\*videoProcessor必须是空指针。 |
+| [OH_VideoProcessing](capi-videoprocessing-oh-videoprocessing.md)\*\* videoProcessor | 输出参数。指向视频处理对象的指针的指针。输入前\*videoProcessor必须是空指针。 |
 | int type | 使用视频处理实例常量来指定处理类型。实例的处理类型不能改变。 |
 
 **返回值：**
@@ -193,7 +193,7 @@ VideoProcessing_ErrorCode OH_VideoProcessing_Destroy(OH_VideoProcessing* videoPr
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_VideoProcessing](capi-videoprocessing-oh-videoprocessing.md)* videoProcessor | 指向视频处理实例的指针，建议在实例销毁之后将其设置为空指针。 |
+| [OH_VideoProcessing](capi-videoprocessing-oh-videoprocessing.md)\* videoProcessor | 指向视频处理实例的指针，建议在实例销毁之后将其设置为空指针。 |
 
 **返回值：**
 
@@ -221,9 +221,9 @@ VideoProcessing_ErrorCode OH_VideoProcessing_RegisterCallback(OH_VideoProcessing
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_VideoProcessing](capi-videoprocessing-oh-videoprocessing.md)* videoProcessor | 指向视频处理实例的指针。 |
-| [const VideoProcessing_Callback](capi-videoprocessing-videoprocessing-callback.md)* callback | 回调函数指针。 |
-| void* userData | 指向用户特定数据的指针，如this指针。 |
+| [OH_VideoProcessing](capi-videoprocessing-oh-videoprocessing.md)\* videoProcessor | 指向视频处理实例的指针。 |
+| [const VideoProcessing_Callback](capi-videoprocessing-videoprocessing-callback.md)\* callback | 回调函数指针。 |
+| void\* userData | 指向用户特定数据的指针，如this指针。 |
 
 **返回值：**
 
@@ -251,8 +251,8 @@ VideoProcessing_ErrorCode OH_VideoProcessing_SetSurface(OH_VideoProcessing* vide
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_VideoProcessing](capi-videoprocessing-oh-videoprocessing.md)* videoProcessor | 指向视频处理实例的指针。 |
-| [const OHNativeWindow](capi-videoprocessing-nativewindow.md)* window | 指向输出surface的指针。 |
+| [OH_VideoProcessing](capi-videoprocessing-oh-videoprocessing.md)\* videoProcessor | 指向视频处理实例的指针。 |
+| [const OHNativeWindow](capi-videoprocessing-nativewindow.md)\* window | 指向输出surface的指针。 |
 
 **返回值：**
 
@@ -280,8 +280,8 @@ VideoProcessing_ErrorCode OH_VideoProcessing_GetSurface(OH_VideoProcessing* vide
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_VideoProcessing](capi-videoprocessing-oh-videoprocessing.md)* videoProcessor | 指向视频处理实例的指针。 |
-| [OHNativeWindow](capi-videoprocessing-nativewindow.md)** window | 指向输入surface的指针。例如，此输入surface指针可以指向视频解码器输出surface。 |
+| [OH_VideoProcessing](capi-videoprocessing-oh-videoprocessing.md)\* videoProcessor | 指向视频处理实例的指针。 |
+| [OHNativeWindow](capi-videoprocessing-nativewindow.md)\*\* window | 指向输入surface的指针。例如，此输入surface指针可以指向视频解码器输出surface。 |
 
 **返回值：**
 
@@ -309,8 +309,8 @@ VideoProcessing_ErrorCode OH_VideoProcessing_SetParameter(OH_VideoProcessing* vi
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_VideoProcessing](capi-videoprocessing-oh-videoprocessing.md)* videoProcessor | 指向视频处理实例的指针。 |
-| [const OH_AVFormat](capi-videoprocessing-oh-avformat.md)* parameter | 指向视频处理参数实例的指针，用于传入需设置的视频处理参数，例如视频宽度、高度、像素格式及编解码格式等。 |
+| [OH_VideoProcessing](capi-videoprocessing-oh-videoprocessing.md)\* videoProcessor | 指向视频处理实例的指针。 |
+| [const OH_AVFormat](capi-videoprocessing-oh-avformat.md)\* parameter | 指向视频处理参数实例的指针，用于传入需设置的视频处理参数，例如视频宽度、高度、像素格式及编解码格式等。 |
 
 **返回值：**
 
@@ -338,8 +338,8 @@ VideoProcessing_ErrorCode OH_VideoProcessing_GetParameter(OH_VideoProcessing* vi
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_VideoProcessing](capi-videoprocessing-oh-videoprocessing.md)* videoProcessor | 指向视频处理实例的指针。 |
-| [OH_AVFormat](capi-videoprocessing-oh-avformat.md)* parameter | 指向视频处理参数实例的指针，用于获取当前视频处理的参数，比如视频宽度、高度、像素格式、编解码格式等。 |
+| [OH_VideoProcessing](capi-videoprocessing-oh-videoprocessing.md)\* videoProcessor | 指向视频处理实例的指针。 |
+| [OH_AVFormat](capi-videoprocessing-oh-avformat.md)\* parameter | 指向视频处理参数实例的指针，用于获取当前视频处理的参数，比如视频宽度、高度、像素格式、编解码格式等。 |
 
 **返回值：**
 
@@ -367,7 +367,7 @@ VideoProcessing_ErrorCode OH_VideoProcessing_Start(OH_VideoProcessing* videoProc
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_VideoProcessing](capi-videoprocessing-oh-videoprocessing.md)* videoProcessor | 指向视频处理实例的指针。 |
+| [OH_VideoProcessing](capi-videoprocessing-oh-videoprocessing.md)\* videoProcessor | 指向视频处理实例的指针。 |
 
 **返回值：**
 
@@ -395,7 +395,7 @@ VideoProcessing_ErrorCode OH_VideoProcessing_Stop(OH_VideoProcessing* videoProce
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_VideoProcessing](capi-videoprocessing-oh-videoprocessing.md)* videoProcessor | 指向视频处理实例的指针。 |
+| [OH_VideoProcessing](capi-videoprocessing-oh-videoprocessing.md)\* videoProcessor | 指向视频处理实例的指针。 |
 
 **返回值：**
 
@@ -423,7 +423,7 @@ VideoProcessing_ErrorCode OH_VideoProcessing_RenderOutputBuffer(OH_VideoProcessi
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_VideoProcessing](capi-videoprocessing-oh-videoprocessing.md)* videoProcessor | 指向视频处理实例的指针。 |
+| [OH_VideoProcessing](capi-videoprocessing-oh-videoprocessing.md)\* videoProcessor | 指向视频处理实例的指针。 |
 | uint32_t index | 输出buffer的索引。 |
 
 **返回值：**
@@ -452,7 +452,7 @@ VideoProcessing_ErrorCode OH_VideoProcessingCallback_Create(VideoProcessing_Call
 
 | 参数项 | 描述 |
 | -- | -- |
-| [VideoProcessing_Callback](capi-videoprocessing-videoprocessing-callback.md)** callback | 输出参数。\*callback是指向回调函数对象的指针。在创建回调函数对象之前\*callback必须为空指针。 |
+| [VideoProcessing_Callback](capi-videoprocessing-videoprocessing-callback.md)\*\* callback | 输出参数。\*callback是指向回调函数对象的指针。在创建回调函数对象之前\*callback必须为空指针。 |
 
 **返回值：**
 
@@ -480,7 +480,7 @@ VideoProcessing_ErrorCode OH_VideoProcessingCallback_Destroy(VideoProcessing_Cal
 
 | 参数项 | 描述 |
 | -- | -- |
-| [VideoProcessing_Callback](capi-videoprocessing-videoprocessing-callback.md)* callback | 指向回调对象的指针，建议在回调对象销毁之后将其设置为空指针。 |
+| [VideoProcessing_Callback](capi-videoprocessing-videoprocessing-callback.md)\* callback | 指向回调对象的指针，建议在回调对象销毁之后将其设置为空指针。 |
 
 **返回值：**
 
@@ -508,7 +508,7 @@ VideoProcessing_ErrorCode OH_VideoProcessingCallback_BindOnError(VideoProcessing
 
 | 参数项 | 描述 |
 | -- | -- |
-| [VideoProcessing_Callback](capi-videoprocessing-videoprocessing-callback.md)* callback | 指向回调对象的指针。 |
+| [VideoProcessing_Callback](capi-videoprocessing-videoprocessing-callback.md)\* callback | 指向回调对象的指针。 |
 | [OH_VideoProcessingCallback_OnError](capi-video-processing-types-h.md#oh_videoprocessingcallback_onerror) onError | 回调函数。 |
 
 **返回值：**
@@ -537,7 +537,7 @@ VideoProcessing_ErrorCode OH_VideoProcessingCallback_BindOnState(VideoProcessing
 
 | 参数项 | 描述 |
 | -- | -- |
-| [VideoProcessing_Callback](capi-videoprocessing-videoprocessing-callback.md)* callback | 指向回调对象的指针。 |
+| [VideoProcessing_Callback](capi-videoprocessing-videoprocessing-callback.md)\* callback | 指向回调对象的指针。 |
 | [OH_VideoProcessingCallback_OnState](capi-video-processing-types-h.md#oh_videoprocessingcallback_onstate) onState | 回调函数。 |
 
 **返回值：**
@@ -566,7 +566,7 @@ VideoProcessing_ErrorCode OH_VideoProcessingCallback_BindOnNewOutputBuffer(Video
 
 | 参数项 | 描述 |
 | -- | -- |
-| [VideoProcessing_Callback](capi-videoprocessing-videoprocessing-callback.md)* callback | 指向回调对象的指针。 |
+| [VideoProcessing_Callback](capi-videoprocessing-videoprocessing-callback.md)\* callback | 指向回调对象的指针。 |
 | [OH_VideoProcessingCallback_OnNewOutputBuffer](capi-video-processing-types-h.md#oh_videoprocessingcallback_onnewoutputbuffer) onNewOutputBuffer | 回调函数。 |
 
 **返回值：**
@@ -625,7 +625,7 @@ Specifies whether the type effect is required in the XComponent named name that 
 | -- | -- |
 | uint32_t type | [in] Specify AutoEffect to use. |
 | bool enable | [in] Enable or disable the type effect in the XComponent named name to be created later. |
-| const char *name | [in] Specifies the name of an XComponent. If the current application has multiple XComponents with the same name, this parameter takes effect only on the first active XComponent. |
+| const char \*name | [in] Specifies the name of an XComponent. If the current application has multiple XComponents with the same name, this parameter takes effect only on the first active XComponent. |
 
 **返回值：**
 
@@ -654,8 +654,8 @@ Sets parameters for the automatic effect associated with the XComponent. Current
 | 参数项 | 描述 |
 | -- | -- |
 | uint32_t type | [in] Specify AutoEffect to use. |
-| const char *name | [in] Specifies the name of an XComponent. If the current application has multiple XComponents with the same name, this parameter takes effect only on the first active XComponent. |
-| [const OH_AVFormat](capi-videoprocessing-oh-avformat.md) *param | [in] The parameter according to the type see video_processing_type.h. |
+| const char \*name | [in] Specifies the name of an XComponent. If the current application has multiple XComponents with the same name, this parameter takes effect only on the first active XComponent. |
+| [const OH_AVFormat](capi-videoprocessing-oh-avformat.md) \*param | [in] The parameter according to the type see video_processing_type.h. |
 
 **返回值：**
 

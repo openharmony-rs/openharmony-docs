@@ -25,11 +25,11 @@ Defines the APIs for cross-device file access management, encrypted storage, and
 
 | Name | Description |
 | -- | -- |
-| [DLP_ErrCode OH_DLP_GetDlpPermissionInfo(DLP_FileAccess *dlpFileAccess, uint32_t *flags)](#oh_dlp_getdlppermissioninfo) | Obtains the permission information of this DLP sandbox. |
-| [DLP_ErrCode OH_DLP_GetOriginalFileName(const char *fileName, char **originalFileName)](#oh_dlp_getoriginalfilename) | Obtains the original file name of a DLP file. |
-| [DLP_ErrCode OH_DLP_IsInSandbox(bool *isInSandbox)](#oh_dlp_isinsandbox) | Checks whether this application is running in a DLP sandbox environment. |
-| [DLP_ErrCode OH_DLP_SetSandboxAppConfig(const char *configInfo)](#oh_dlp_setsandboxappconfig) | Sets sandbox application configuration. |
-| [DLP_ErrCode OH_DLP_GetSandboxAppConfig(char **configInfo)](#oh_dlp_getsandboxappconfig) | Obtains the sandbox application configuration. |
+| [DLP_ErrCode OH_DLP_GetDlpPermissionInfo(DLP_FileAccess \*dlpFileAccess, uint32_t \*flags)](#oh_dlp_getdlppermissioninfo) | Obtains the permission information of this DLP sandbox. |
+| [DLP_ErrCode OH_DLP_GetOriginalFileName(const char \*fileName, char \*\*originalFileName)](#oh_dlp_getoriginalfilename) | Obtains the original file name of a DLP file. |
+| [DLP_ErrCode OH_DLP_IsInSandbox(bool \*isInSandbox)](#oh_dlp_isinsandbox) | Checks whether this application is running in a DLP sandbox environment. |
+| [DLP_ErrCode OH_DLP_SetSandboxAppConfig(const char \*configInfo)](#oh_dlp_setsandboxappconfig) | Sets sandbox application configuration. |
+| [DLP_ErrCode OH_DLP_GetSandboxAppConfig(char \*\*configInfo)](#oh_dlp_getsandboxappconfig) | Obtains the sandbox application configuration. |
 | [DLP_ErrCode OH_DLP_CleanSandboxAppConfig()](#oh_dlp_cleansandboxappconfig) | Cleans the sandbox application configuration. |
 
 ## Enum type description
@@ -107,8 +107,8 @@ Obtains the permission information of this DLP sandbox.
 
 | Parameter | Description |
 | -- | -- |
-| [DLP_FileAccess](capi-dlp-permission-api-h.md#dlp_fileaccess) *dlpFileAccess | [out] User permission on the DLP file, for example, read-only. |
-| uint32_t *flags | [out] Pointer to the operation permissions allowed for the DLP file. The options are as follows: <br>**0x00000000** indicates no permission on the file. <br>**0x00000001** indicates the permission for viewing the file. <br>**0x00000002** indicates the permission for saving the file. <br>**0x00000004** indicates the permission for saving the file as another file. <br>**0x00000008** indicates the permission for editing the file. <br>**0x00000010** indicates the permission for capturing screenshots of the file. <br>**0x00000020** indicates the permission for sharing the screen, on which the file is open. <br>**0x00000040** indicates the permission for recording the screen, on which the file is open. <br>**0x00000080** indicates the permission for copying the file. <br>**0x00000100** indicates the permission for printing the file. <br>**0x00000200** indicates the permission for exporting the file. <br>**0x00000400** indicates the permission for modifying the permissions on the file. |
+| [DLP_FileAccess](capi-dlp-permission-api-h.md#dlp_fileaccess) \*dlpFileAccess | [out] User permission on the DLP file, for example, read-only. |
+| uint32_t \*flags | [out] Pointer to the operation permissions allowed for the DLP file. The options are as follows: <br>**0x00000000** indicates no permission on the file. <br>**0x00000001** indicates the permission for viewing the file. <br>**0x00000002** indicates the permission for saving the file. <br>**0x00000004** indicates the permission for saving the file as another file. <br>**0x00000008** indicates the permission for editing the file. <br>**0x00000010** indicates the permission for capturing screenshots of the file. <br>**0x00000020** indicates the permission for sharing the screen, on which the file is open. <br>**0x00000040** indicates the permission for recording the screen, on which the file is open. <br>**0x00000080** indicates the permission for copying the file. <br>**0x00000100** indicates the permission for printing the file. <br>**0x00000200** indicates the permission for exporting the file. <br>**0x00000400** indicates the permission for modifying the permissions on the file. |
 
 **Returns**:
 
@@ -136,8 +136,8 @@ Obtains the original file name of a DLP file.
 
 | Parameter | Description |
 | -- | -- |
-| const char *fileName | [in] Pointer to the target file whose original file name is to be obtained. The length cannot exceed 256 bytes. |
-| char **originalFileName | [out] Double pointer to the original file name obtained. |
+| const char \*fileName | [in] Pointer to the target file whose original file name is to be obtained. The length cannot exceed 256 bytes. |
+| char \*\*originalFileName | [out] Double pointer to the original file name obtained. |
 
 **Returns**:
 
@@ -165,7 +165,7 @@ Checks whether this application is running in a DLP sandbox environment.
 
 | Parameter | Description |
 | -- | -- |
-| bool *isInSandbox | [out] Returns **true** if the application is running in a DLP sandbox; returns **false**<br>otherwise. |
+| bool \*isInSandbox | [out] Returns **true** if the application is running in a DLP sandbox; returns **false**<br>otherwise. |
 
 **Returns**:
 
@@ -193,7 +193,7 @@ Sets sandbox application configuration.
 
 | Parameter | Description |
 | -- | -- |
-| const char *configInfo | [in] Pointer to the sandbox application configuration to set. |
+| const char \*configInfo | [in] Pointer to the sandbox application configuration to set. |
 
 **Returns**:
 
@@ -221,7 +221,7 @@ Obtains the sandbox application configuration.
 
 | Parameter | Description |
 | -- | -- |
-| char **configInfo | [out] Pointer to the sandbox application configuration obtained. |
+| char \*\*configInfo | [out] Pointer to the sandbox application configuration obtained. |
 
 **Returns**:
 

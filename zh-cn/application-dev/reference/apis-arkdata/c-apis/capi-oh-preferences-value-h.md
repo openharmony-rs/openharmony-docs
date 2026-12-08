@@ -31,34 +31,34 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| [const char *OH_PreferencesPair_GetKey(const OH_PreferencesPair *pairs, uint32_t index)](#oh_preferencespair_getkey) | 获取键值对数据中索引对应数据的键。 |
-| [const OH_PreferencesValue *OH_PreferencesPair_GetPreferencesValue(const OH_PreferencesPair *pairs, uint32_t index)](#oh_preferencespair_getpreferencesvalue) | 获取键值对数据数组中索引对应的值。 |
-| [void OH_PreferencesPair_Destroy(OH_PreferencesPair *pairs, uint32_t count)](#oh_preferencespair_destroy) | 销毁一个[OH_PreferencesPair](capi-preferences-oh-preferencespair.md)实例。 |
-| [Preference_ValueType OH_PreferencesValue_GetValueType(const OH_PreferencesValue *object)](#oh_preferencesvalue_getvaluetype) | 获取PreferencesValue对象的数据类型。 |
-| [int OH_PreferencesValue_GetInt(const OH_PreferencesValue *object, int *value)](#oh_preferencesvalue_getint) | 从PreferencesValue对象[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)中获取一个整型值。 |
-| [int OH_PreferencesValue_GetBool(const OH_PreferencesValue *object, bool *value)](#oh_preferencesvalue_getbool) | 从PreferencesValue对象[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)中获取一个布尔值。 |
-| [int OH_PreferencesValue_GetString(const OH_PreferencesValue *object, char **value, uint32_t *valueLen)](#oh_preferencesvalue_getstring) | 从PreferencesValue对象[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)中获取字符串。 |
-| [OH_PreferencesValue* OH_PreferencesValue_Create(void)](#oh_preferencesvalue_create) | 创建一个[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例。 |
-| [void OH_PreferencesValue_Destroy(OH_PreferencesValue *value)](#oh_preferencesvalue_destroy) | 销毁一个[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例。 |
-| [int OH_PreferencesValue_SetInt(const OH_PreferencesValue *object, int value)](#oh_preferencesvalue_setint) | 为[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例设置整型值。 |
-| [int OH_PreferencesValue_SetBool(const OH_PreferencesValue *object, bool value)](#oh_preferencesvalue_setbool) | 为[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例设置布尔值。 |
-| [int OH_PreferencesValue_SetString(const OH_PreferencesValue *object, const char *value)](#oh_preferencesvalue_setstring) | 为[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例设置字符串值。 |
-| [int OH_PreferencesValue_SetInt64(const OH_PreferencesValue *object, int64_t value)](#oh_preferencesvalue_setint64) | 为[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例设置int64值。 |
-| [int OH_PreferencesValue_GetInt64(const OH_PreferencesValue *object, int64_t *value)](#oh_preferencesvalue_getint64) | 获取[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例的int64值。 |
-| [int OH_PreferencesValue_SetDouble(const OH_PreferencesValue *object, double value)](#oh_preferencesvalue_setdouble) | 为[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例设置double值。 |
-| [int OH_PreferencesValue_GetDouble(const OH_PreferencesValue *object, double *value)](#oh_preferencesvalue_getdouble) | 获取[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例的double值。 |
-| [int OH_PreferencesValue_SetIntArray(const OH_PreferencesValue *object, const int *value, uint32_t count)](#oh_preferencesvalue_setintarray) | 为[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例设置整型数组值。 |
-| [int OH_PreferencesValue_GetIntArray(const OH_PreferencesValue *object, int **value, uint32_t *count)](#oh_preferencesvalue_getintarray) | 获取[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例的整型数组值。 |
-| [int OH_PreferencesValue_SetBoolArray(const OH_PreferencesValue *object, const bool *value, uint32_t count)](#oh_preferencesvalue_setboolarray) | 为[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例设置布尔数组值。 |
-| [int OH_PreferencesValue_GetBoolArray(const OH_PreferencesValue *object, bool **value, uint32_t *count)](#oh_preferencesvalue_getboolarray) | 获取[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例的布尔数组值。 |
-| [int OH_PreferencesValue_SetStringArray(const OH_PreferencesValue *object, const char **value, uint32_t count)](#oh_preferencesvalue_setstringarray) | 为[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例设置字符串数组值。 |
-| [int OH_PreferencesValue_GetStringArray(const OH_PreferencesValue *object, char ***value, uint32_t *count)](#oh_preferencesvalue_getstringarray) | 获取[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例的字符串数组值。 |
-| [int OH_PreferencesValue_SetInt64Array(const OH_PreferencesValue *object, const int64_t *value, uint32_t count)](#oh_preferencesvalue_setint64array) | 为[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例设置int64数组值。 |
-| [int OH_PreferencesValue_GetInt64Array(const OH_PreferencesValue *object, int64_t **value, uint32_t *count)](#oh_preferencesvalue_getint64array) | 获取[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例的int64数组值。 |
-| [int OH_PreferencesValue_SetDoubleArray(const OH_PreferencesValue *object, const double *value, uint32_t count)](#oh_preferencesvalue_setdoublearray) | 为[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例设置double数组值。 |
-| [int OH_PreferencesValue_GetDoubleArray(const OH_PreferencesValue *object, double **value, uint32_t *count)](#oh_preferencesvalue_getdoublearray) | 获取[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例的double数组值。 |
-| [int OH_PreferencesValue_SetBlob(const OH_PreferencesValue *object, const uint8_t *value, uint32_t count)](#oh_preferencesvalue_setblob) | 为[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例设置二进制值。 |
-| [int OH_PreferencesValue_GetBlob(const OH_PreferencesValue *object, uint8_t **value, uint32_t *count)](#oh_preferencesvalue_getblob) | 获取[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例的二进制值。 |
+| [const char \*OH_PreferencesPair_GetKey(const OH_PreferencesPair \*pairs, uint32_t index)](#oh_preferencespair_getkey) | 获取键值对数据中索引对应数据的键。 |
+| [const OH_PreferencesValue \*OH_PreferencesPair_GetPreferencesValue(const OH_PreferencesPair \*pairs, uint32_t index)](#oh_preferencespair_getpreferencesvalue) | 获取键值对数据数组中索引对应的值。 |
+| [void OH_PreferencesPair_Destroy(OH_PreferencesPair \*pairs, uint32_t count)](#oh_preferencespair_destroy) | 销毁一个[OH_PreferencesPair](capi-preferences-oh-preferencespair.md)实例。 |
+| [Preference_ValueType OH_PreferencesValue_GetValueType(const OH_PreferencesValue \*object)](#oh_preferencesvalue_getvaluetype) | 获取PreferencesValue对象的数据类型。 |
+| [int OH_PreferencesValue_GetInt(const OH_PreferencesValue \*object, int \*value)](#oh_preferencesvalue_getint) | 从PreferencesValue对象[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)中获取一个整型值。 |
+| [int OH_PreferencesValue_GetBool(const OH_PreferencesValue \*object, bool \*value)](#oh_preferencesvalue_getbool) | 从PreferencesValue对象[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)中获取一个布尔值。 |
+| [int OH_PreferencesValue_GetString(const OH_PreferencesValue \*object, char \*\*value, uint32_t \*valueLen)](#oh_preferencesvalue_getstring) | 从PreferencesValue对象[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)中获取字符串。 |
+| [OH_PreferencesValue\* OH_PreferencesValue_Create(void)](#oh_preferencesvalue_create) | 创建一个[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例。 |
+| [void OH_PreferencesValue_Destroy(OH_PreferencesValue \*value)](#oh_preferencesvalue_destroy) | 销毁一个[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例。 |
+| [int OH_PreferencesValue_SetInt(const OH_PreferencesValue \*object, int value)](#oh_preferencesvalue_setint) | 为[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例设置整型值。 |
+| [int OH_PreferencesValue_SetBool(const OH_PreferencesValue \*object, bool value)](#oh_preferencesvalue_setbool) | 为[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例设置布尔值。 |
+| [int OH_PreferencesValue_SetString(const OH_PreferencesValue \*object, const char \*value)](#oh_preferencesvalue_setstring) | 为[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例设置字符串值。 |
+| [int OH_PreferencesValue_SetInt64(const OH_PreferencesValue \*object, int64_t value)](#oh_preferencesvalue_setint64) | 为[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例设置int64值。 |
+| [int OH_PreferencesValue_GetInt64(const OH_PreferencesValue \*object, int64_t \*value)](#oh_preferencesvalue_getint64) | 获取[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例的int64值。 |
+| [int OH_PreferencesValue_SetDouble(const OH_PreferencesValue \*object, double value)](#oh_preferencesvalue_setdouble) | 为[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例设置double值。 |
+| [int OH_PreferencesValue_GetDouble(const OH_PreferencesValue \*object, double \*value)](#oh_preferencesvalue_getdouble) | 获取[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例的double值。 |
+| [int OH_PreferencesValue_SetIntArray(const OH_PreferencesValue \*object, const int \*value, uint32_t count)](#oh_preferencesvalue_setintarray) | 为[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例设置整型数组值。 |
+| [int OH_PreferencesValue_GetIntArray(const OH_PreferencesValue \*object, int \*\*value, uint32_t \*count)](#oh_preferencesvalue_getintarray) | 获取[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例的整型数组值。 |
+| [int OH_PreferencesValue_SetBoolArray(const OH_PreferencesValue \*object, const bool \*value, uint32_t count)](#oh_preferencesvalue_setboolarray) | 为[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例设置布尔数组值。 |
+| [int OH_PreferencesValue_GetBoolArray(const OH_PreferencesValue \*object, bool \*\*value, uint32_t \*count)](#oh_preferencesvalue_getboolarray) | 获取[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例的布尔数组值。 |
+| [int OH_PreferencesValue_SetStringArray(const OH_PreferencesValue \*object, const char \*\*value, uint32_t count)](#oh_preferencesvalue_setstringarray) | 为[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例设置字符串数组值。 |
+| [int OH_PreferencesValue_GetStringArray(const OH_PreferencesValue \*object, char \*\*\*value, uint32_t \*count)](#oh_preferencesvalue_getstringarray) | 获取[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例的字符串数组值。 |
+| [int OH_PreferencesValue_SetInt64Array(const OH_PreferencesValue \*object, const int64_t \*value, uint32_t count)](#oh_preferencesvalue_setint64array) | 为[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例设置int64数组值。 |
+| [int OH_PreferencesValue_GetInt64Array(const OH_PreferencesValue \*object, int64_t \*\*value, uint32_t \*count)](#oh_preferencesvalue_getint64array) | 获取[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例的int64数组值。 |
+| [int OH_PreferencesValue_SetDoubleArray(const OH_PreferencesValue \*object, const double \*value, uint32_t count)](#oh_preferencesvalue_setdoublearray) | 为[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例设置double数组值。 |
+| [int OH_PreferencesValue_GetDoubleArray(const OH_PreferencesValue \*object, double \*\*value, uint32_t \*count)](#oh_preferencesvalue_getdoublearray) | 获取[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例的double数组值。 |
+| [int OH_PreferencesValue_SetBlob(const OH_PreferencesValue \*object, const uint8_t \*value, uint32_t count)](#oh_preferencesvalue_setblob) | 为[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例设置二进制值。 |
+| [int OH_PreferencesValue_GetBlob(const OH_PreferencesValue \*object, uint8_t \*\*value, uint32_t \*count)](#oh_preferencesvalue_getblob) | 获取[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例的二进制值。 |
 
 ## 枚举类型说明
 
@@ -117,14 +117,14 @@ const char *OH_PreferencesPair_GetKey(const OH_PreferencesPair *pairs, uint32_t 
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_PreferencesPair](capi-preferences-oh-preferencespair.md) *pairs | 目标键值对数据[OH_PreferencesPair](capi-preferences-oh-preferencespair.md)的指针。 |
+| [const OH_PreferencesPair](capi-preferences-oh-preferencespair.md) \*pairs | 目标键值对数据[OH_PreferencesPair](capi-preferences-oh-preferencespair.md)的指针。 |
 | uint32_t index | 目标键值对数据[OH_PreferencesPair](capi-preferences-oh-preferencespair.md)的索引值。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| const char * | 如果操作成功，返回获取到的键的指针。操作失败或传参不合法返回空指针。 |
+| const char \* | 如果操作成功，返回获取到的键的指针。操作失败或传参不合法返回空指针。 |
 
 **参考：**
 
@@ -151,14 +151,14 @@ const OH_PreferencesValue *OH_PreferencesPair_GetPreferencesValue(const OH_Prefe
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_PreferencesPair](capi-preferences-oh-preferencespair.md) *pairs | 目标键值对数据[OH_PreferencesPair](capi-preferences-oh-preferencespair.md)的指针。 |
+| [const OH_PreferencesPair](capi-preferences-oh-preferencespair.md) \*pairs | 目标键值对数据[OH_PreferencesPair](capi-preferences-oh-preferencespair.md)的指针。 |
 | uint32_t index | 目标键值对数据[OH_PreferencesPair](capi-preferences-oh-preferencespair.md)的索引值，取值范围[0, count-1]（count为pairs数组长度）。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| [const OH_PreferencesValue *](capi-preferences-oh-preferencesvalue.md) | 如果操作成功，返回获取到的值对象的指针。操作失败或传参不合法返回空指针。 |
+| [const OH_PreferencesValue \*](capi-preferences-oh-preferencesvalue.md) | 如果操作成功，返回获取到的值对象的指针。操作失败或传参不合法返回空指针。 |
 
 **参考：**
 
@@ -185,7 +185,7 @@ void OH_PreferencesPair_Destroy(OH_PreferencesPair *pairs, uint32_t count)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_PreferencesPair](capi-preferences-oh-preferencespair.md) *pairs | 指向目标[OH_PreferencesPair](capi-preferences-oh-preferencespair.md)实例的指针。 |
+| [OH_PreferencesPair](capi-preferences-oh-preferencespair.md) \*pairs | 指向目标[OH_PreferencesPair](capi-preferences-oh-preferencespair.md)实例的指针。 |
 | uint32_t count | 需要销毁的KV数组大小。 |
 
 **参考：**
@@ -213,7 +213,7 @@ Preference_ValueType OH_PreferencesValue_GetValueType(const OH_PreferencesValue 
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md) *object | 对象[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)的指针。 |
+| [const OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md) \*object | 对象[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)的指针。 |
 
 **返回值：**
 
@@ -246,8 +246,8 @@ int OH_PreferencesValue_GetInt(const OH_PreferencesValue *object, int *value)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md) *object | 对象[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)的指针。 |
-| int *value | 该参数作为出参使用，表示指向获取到的整型值的指针。 |
+| [const OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md) \*object | 对象[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)的指针。 |
+| int \*value | 该参数作为出参使用，表示指向获取到的整型值的指针。 |
 
 **返回值：**
 
@@ -280,8 +280,8 @@ int OH_PreferencesValue_GetBool(const OH_PreferencesValue *object, bool *value)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md) *object | 对象[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)的指针。 |
-| bool *value | 该参数作为出参使用，表示指向获取到的布尔值的指针。 |
+| [const OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md) \*object | 对象[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)的指针。 |
+| bool \*value | 该参数作为出参使用，表示指向获取到的布尔值的指针。 |
 
 **返回值：**
 
@@ -314,9 +314,9 @@ int OH_PreferencesValue_GetString(const OH_PreferencesValue *object, char **valu
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md) *object | 对象[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)的指针。 |
-| char **value | 该参数作为出参使用，表示指向获取到的字符串的二级指针，使用完毕后需要调用释放函数[OH_Preferences_FreeString](capi-oh-preferences-h.md#oh_preferences_freestring)释放内存。 |
-| uint32_t *valueLen | 该参数作为出参使用，表示指向获取到的字符串长度的指针。 |
+| [const OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md) \*object | 对象[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)的指针。 |
+| char \*\*value | 该参数作为出参使用，表示指向获取到的字符串的二级指针，使用完毕后需要调用释放函数[OH_Preferences_FreeString](capi-oh-preferences-h.md#oh_preferences_freestring)释放内存。 |
+| uint32_t \*valueLen | 该参数作为出参使用，表示指向获取到的字符串长度的指针。 |
 
 **返回值：**
 
@@ -349,7 +349,7 @@ OH_PreferencesValue* OH_PreferencesValue_Create(void)
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_PreferencesValue*](capi-preferences-oh-preferencesvalue.md) | 如果操作成功，返回指向[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)值对象的指针，否则返回nullptr。 |
+| [OH_PreferencesValue\*](capi-preferences-oh-preferencesvalue.md) | 如果操作成功，返回指向[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)值对象的指针，否则返回nullptr。 |
 
 **参考：**
 
@@ -376,7 +376,7 @@ void OH_PreferencesValue_Destroy(OH_PreferencesValue *value)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md) *value | 指向目标[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例的指针。 |
+| [OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md) \*value | 指向目标[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例的指针。 |
 
 **参考：**
 
@@ -403,7 +403,7 @@ int OH_PreferencesValue_SetInt(const OH_PreferencesValue *object, int value)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md) *object | 指向目标[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例的指针。 |
+| [const OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md) \*object | 指向目标[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例的指针。 |
 | int value | 需要设置的整型值。 |
 
 **返回值：**
@@ -437,7 +437,7 @@ int OH_PreferencesValue_SetBool(const OH_PreferencesValue *object, bool value)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md) *object | 指向目标[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例的指针。 |
+| [const OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md) \*object | 指向目标[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例的指针。 |
 | bool value | 需要设置的布尔值。 |
 
 **返回值：**
@@ -471,8 +471,8 @@ int OH_PreferencesValue_SetString(const OH_PreferencesValue *object, const char 
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md) *object | 指向目标[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例的指针。 |
-| const char *value | 需要设置的字符串值。 |
+| [const OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md) \*object | 指向目标[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例的指针。 |
+| const char \*value | 需要设置的字符串值。 |
 
 **返回值：**
 
@@ -505,7 +505,7 @@ int OH_PreferencesValue_SetInt64(const OH_PreferencesValue *object, int64_t valu
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md) *object | 指向目标[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例的指针。 |
+| [const OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md) \*object | 指向目标[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例的指针。 |
 | int64_t value | 需要设置的int64值。 |
 
 **返回值：**
@@ -539,8 +539,8 @@ int OH_PreferencesValue_GetInt64(const OH_PreferencesValue *object, int64_t *val
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md) *object | 指向目标[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例的指针。 |
-| int64_t *value | 指向获取到的int64值的指针。 |
+| [const OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md) \*object | 指向目标[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例的指针。 |
+| int64_t \*value | 指向获取到的int64值的指针。 |
 
 **返回值：**
 
@@ -573,7 +573,7 @@ int OH_PreferencesValue_SetDouble(const OH_PreferencesValue *object, double valu
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md) *object | 指向目标[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例的指针。 |
+| [const OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md) \*object | 指向目标[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例的指针。 |
 | double value | 需要设置的double值。 |
 
 **返回值：**
@@ -607,8 +607,8 @@ int OH_PreferencesValue_GetDouble(const OH_PreferencesValue *object, double *val
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md) *object | 指向目标[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例的指针。 |
-| double *value | 指向获取到的double值的指针。 |
+| [const OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md) \*object | 指向目标[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例的指针。 |
+| double \*value | 指向获取到的double值的指针。 |
 
 **返回值：**
 
@@ -641,8 +641,8 @@ int OH_PreferencesValue_SetIntArray(const OH_PreferencesValue *object, const int
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md) *object | 指向目标[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例的指针。 |
-| const int *value | 需要设置的整型数组值。 |
+| [const OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md) \*object | 指向目标[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例的指针。 |
+| const int \*value | 需要设置的整型数组值。 |
 | uint32_t count | 需要设置的数组大小。 |
 
 **返回值：**
@@ -676,9 +676,9 @@ int OH_PreferencesValue_GetIntArray(const OH_PreferencesValue *object, int **val
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md) *object | 指向目标[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例的指针。 |
-| int **value | 指向获取到的整型数组值的二级指针。 |
-| uint32_t *count | 指向获取到的数组大小的指针。 |
+| [const OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md) \*object | 指向目标[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例的指针。 |
+| int \*\*value | 指向获取到的整型数组值的二级指针。 |
+| uint32_t \*count | 指向获取到的数组大小的指针。 |
 
 **返回值：**
 
@@ -711,8 +711,8 @@ int OH_PreferencesValue_SetBoolArray(const OH_PreferencesValue *object, const bo
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md) *object | 指向目标[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例的指针。 |
-| const bool *value | 需要设置的布尔数组值。 |
+| [const OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md) \*object | 指向目标[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例的指针。 |
+| const bool \*value | 需要设置的布尔数组值。 |
 | uint32_t count | 需要设置的数组大小。 |
 
 **返回值：**
@@ -746,9 +746,9 @@ int OH_PreferencesValue_GetBoolArray(const OH_PreferencesValue *object, bool **v
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md) *object | 指向目标[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例的指针。 |
-| bool **value | 指向获取到的布尔数组值的二级指针。 |
-| uint32_t *count | 指向获取到的数组大小的指针。 |
+| [const OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md) \*object | 指向目标[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例的指针。 |
+| bool \*\*value | 指向获取到的布尔数组值的二级指针。 |
+| uint32_t \*count | 指向获取到的数组大小的指针。 |
 
 **返回值：**
 
@@ -781,8 +781,8 @@ int OH_PreferencesValue_SetStringArray(const OH_PreferencesValue *object, const 
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md) *object | 指向目标[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例的指针。 |
-| const char **value | 需要设置的字符串数组值。 |
+| [const OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md) \*object | 指向目标[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例的指针。 |
+| const char \*\*value | 需要设置的字符串数组值。 |
 | uint32_t count | 需要设置的数组大小。 |
 
 **返回值：**
@@ -816,9 +816,9 @@ int OH_PreferencesValue_GetStringArray(const OH_PreferencesValue *object, char *
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md) *object | 指向目标[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例的指针。 |
-| char ***value | 指向获取到的字符串数组值的三级指针。 |
-| uint32_t *count | 指向获取到的数组大小的指针。 |
+| [const OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md) \*object | 指向目标[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例的指针。 |
+| char \*\*\*value | 指向获取到的字符串数组值的三级指针。 |
+| uint32_t \*count | 指向获取到的数组大小的指针。 |
 
 **返回值：**
 
@@ -851,8 +851,8 @@ int OH_PreferencesValue_SetInt64Array(const OH_PreferencesValue *object, const i
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md) *object | 指向目标[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例的指针。 |
-| const int64_t *value | 需要设置的int64数组值。 |
+| [const OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md) \*object | 指向目标[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例的指针。 |
+| const int64_t \*value | 需要设置的int64数组值。 |
 | uint32_t count | 需要设置的数组大小。 |
 
 **返回值：**
@@ -886,9 +886,9 @@ int OH_PreferencesValue_GetInt64Array(const OH_PreferencesValue *object, int64_t
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md) *object | 指向目标[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例的指针。 |
-| int64_t **value | 指向获取到的int64数组值的二级指针。 |
-| uint32_t *count | 指向获取到的数组大小的指针。 |
+| [const OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md) \*object | 指向目标[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例的指针。 |
+| int64_t \*\*value | 指向获取到的int64数组值的二级指针。 |
+| uint32_t \*count | 指向获取到的数组大小的指针。 |
 
 **返回值：**
 
@@ -921,8 +921,8 @@ int OH_PreferencesValue_SetDoubleArray(const OH_PreferencesValue *object, const 
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md) *object | 指向目标[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例的指针。 |
-| const double *value | 需要设置的double数组值。 |
+| [const OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md) \*object | 指向目标[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例的指针。 |
+| const double \*value | 需要设置的double数组值。 |
 | uint32_t count | 需要设置的数组大小。 |
 
 **返回值：**
@@ -956,9 +956,9 @@ int OH_PreferencesValue_GetDoubleArray(const OH_PreferencesValue *object, double
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md) *object | 指向目标[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例的指针。 |
-| double **value | 指向获取到的double数组值的二级指针。 |
-| uint32_t *count | 指向获取到的数组大小的指针。 |
+| [const OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md) \*object | 指向目标[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例的指针。 |
+| double \*\*value | 指向获取到的double数组值的二级指针。 |
+| uint32_t \*count | 指向获取到的数组大小的指针。 |
 
 **返回值：**
 
@@ -991,8 +991,8 @@ int OH_PreferencesValue_SetBlob(const OH_PreferencesValue *object, const uint8_t
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md) *object | 指向目标[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例的指针。 |
-| const uint8_t *value | 需要设置的二进制值。 |
+| [const OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md) \*object | 指向目标[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例的指针。 |
+| const uint8_t \*value | 需要设置的二进制值。 |
 | uint32_t count | 指向需要设置的二进制数据大小。 |
 
 **返回值：**
@@ -1026,9 +1026,9 @@ int OH_PreferencesValue_GetBlob(const OH_PreferencesValue *object, uint8_t **val
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md) *object | 指向目标[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例的指针。 |
-| uint8_t **value | 指向获取到的二进制值的二级指针。 |
-| uint32_t *count | 指向获取到的二进制大小的指针。 |
+| [const OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md) \*object | 指向目标[OH_PreferencesValue](capi-preferences-oh-preferencesvalue.md)实例的指针。 |
+| uint8_t \*\*value | 指向获取到的二进制值的二级指针。 |
+| uint32_t \*count | 指向获取到的二进制大小的指针。 |
 
 **返回值：**
 

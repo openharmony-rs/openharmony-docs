@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| void* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
+| void\* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
 | uint32_t shaderEngineCount | <!--Device-uint32_t shaderEngineCount--><!--Device-uint32_t shaderEngineCount-End--> |
 | uint32_t shaderArraysPerEngineCount | <!--Device-uint32_t shaderArraysPerEngineCount--><!--Device-uint32_t shaderArraysPerEngineCount-End--> |
 | uint32_t computeUnitsPerShaderArray | <!--Device-uint32_t computeUnitsPerShaderArray--><!--Device-uint32_t computeUnitsPerShaderArray-End--> |

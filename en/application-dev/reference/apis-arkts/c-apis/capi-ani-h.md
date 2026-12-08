@@ -10,7 +10,7 @@ Defines native api of ArkTS 1.2 native module.
 
 **Since**: 23
 
-**Related module**: [](capi-arkts-.md)
+**Related module**: 
 
 ## Summary
 
@@ -55,8 +55,8 @@ Defines native api of ArkTS 1.2 native module.
 
 | Name | typedef keyword | Description |
 | -- | -- | -- |
-| [](#) | - | Defines native api of ArkTS 1.2 native module. |
-| [](#) | - | Defines native api of ArkTS 1.2 native module. |
+|  | - | Defines native api of ArkTS 1.2 native module. |
+|  | - | Defines native api of ArkTS 1.2 native module. |
 | [ani_status](#ani_status) | ani_status | Defines native api of ArkTS 1.2 native module. |
 
 ### Variables

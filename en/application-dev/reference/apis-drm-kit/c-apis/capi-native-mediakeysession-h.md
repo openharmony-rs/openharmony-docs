@@ -25,22 +25,22 @@ The file declares the MediaKeySession APIs for DRM operations. The APIs can be u
 
 | Name | typedef keyword | Description |
 | -- | -- | -- |
-| [typedef Drm_ErrCode (\*MediaKeySession_EventCallback)(DRM_EventType eventType, uint8_t *info, int32_t infoLen, char *extra)](#mediakeysession_eventcallback) | MediaKeySession_EventCallback | Defines the callback used to listen for media key session events, for example, key expiration events. |
-| [typedef Drm_ErrCode (\*MediaKeySession_KeyChangeCallback)(DRM_KeysInfo *keysInfo, bool newKeysAvailable)](#mediakeysession_keychangecallback) | MediaKeySession_KeyChangeCallback | Call back will be invoked when key changes. |
-| [typedef Drm_ErrCode (\*OH_MediaKeySession_EventCallback)(MediaKeySession *mediaKeySession, DRM_EventType eventType, uint8_t *info, int32_t infoLen, char *extra)](#oh_mediakeysession_eventcallback) | OH_MediaKeySession_EventCallback | Defines the callback used to listen for media key session events. |
-| [typedef Drm_ErrCode (\*OH_MediaKeySession_KeyChangeCallback)(MediaKeySession *mediaKeySession, DRM_KeysInfo *keysInfo, bool newKeysAvailable)](#oh_mediakeysession_keychangecallback) | OH_MediaKeySession_KeyChangeCallback | Call back will be invoked when key changes. |
-| [Drm_ErrCode OH_MediaKeySession_GenerateMediaKeyRequest(MediaKeySession *mediaKeySession, DRM_MediaKeyRequestInfo *info, DRM_MediaKeyRequest *mediaKeyRequest)](#oh_mediakeysession_generatemediakeyrequest) | - | Generate media key request. |
-| [Drm_ErrCode OH_MediaKeySession_ProcessMediaKeyResponse(MediaKeySession *mediaKeySession, uint8_t *response, int32_t responseLen, uint8_t *offlineMediaKeyId, int32_t *offlineMediaKeyIdLen)](#oh_mediakeysession_processmediakeyresponse) | - | Process media key response. |
-| [Drm_ErrCode OH_MediaKeySession_CheckMediaKeyStatus(MediaKeySession *mediaKeySession, DRM_MediaKeyStatus *mediaKeyStatus)](#oh_mediakeysession_checkmediakeystatus) | - | Check media key status. |
-| [Drm_ErrCode OH_MediaKeySession_ClearMediaKeys(MediaKeySession *mediaKeySession)](#oh_mediakeysession_clearmediakeys) | - | Clear media keys of the current session . |
-| [Drm_ErrCode OH_MediaKeySession_GenerateOfflineReleaseRequest(MediaKeySession *mediaKeySession, uint8_t *offlineMediaKeyId, int32_t offlineMediaKeyIdLen, uint8_t *releaseRequest, int32_t *releaseRequestLen)](#oh_mediakeysession_generateofflinereleaserequest) | - | Generate offline media key release request. |
-| [Drm_ErrCode OH_MediaKeySession_ProcessOfflineReleaseResponse(MediaKeySession *mediaKeySession, uint8_t *offlineMediaKeyId, int32_t offlineMediaKeyIdLen, uint8_t *releaseResponse, int32_t releaseResponseLen)](#oh_mediakeysession_processofflinereleaseresponse) | - | Process offline media key release response. |
-| [Drm_ErrCode OH_MediaKeySession_RestoreOfflineMediaKeys(MediaKeySession *mediaKeySession, uint8_t *offlineMediaKeyId, int32_t offlineMediaKeyIdLen)](#oh_mediakeysession_restoreofflinemediakeys) | - | Restore offline media keys by ID. |
-| [Drm_ErrCode OH_MediaKeySession_GetContentProtectionLevel(MediaKeySession *mediaKeySession, DRM_ContentProtectionLevel *contentProtectionLevel)](#oh_mediakeysession_getcontentprotectionlevel) | - | Get content protection level of the session. |
-| [Drm_ErrCode OH_MediaKeySession_RequireSecureDecoderModule(MediaKeySession *mediaKeySession, const char *mimeType, bool *status)](#oh_mediakeysession_requiresecuredecodermodule) | - | Whether the encrypted content require a secure decoder or not. |
-| [Drm_ErrCode OH_MediaKeySession_SetMediaKeySessionCallback(MediaKeySession *mediaKeySession, MediaKeySession_Callback *callback)](#oh_mediakeysession_setmediakeysessioncallback) | - | Set media key session event callback. |
-| [Drm_ErrCode OH_MediaKeySession_SetCallback(MediaKeySession *mediaKeySession, OH_MediaKeySession_Callback *callback)](#oh_mediakeysession_setcallback) | - | Set media key session event callback. |
-| [Drm_ErrCode OH_MediaKeySession_Destroy(MediaKeySession *mediaKeySession)](#oh_mediakeysession_destroy) | - | Release the resource before the session going to be unused. |
+| [typedef Drm_ErrCode (\*MediaKeySession_EventCallback)(DRM_EventType eventType, uint8_t \*info, int32_t infoLen, char \*extra)](#mediakeysession_eventcallback) | MediaKeySession_EventCallback | Defines the callback used to listen for media key session events, for example, key expiration events. |
+| [typedef Drm_ErrCode (\*MediaKeySession_KeyChangeCallback)(DRM_KeysInfo \*keysInfo, bool newKeysAvailable)](#mediakeysession_keychangecallback) | MediaKeySession_KeyChangeCallback | Call back will be invoked when key changes. |
+| [typedef Drm_ErrCode (\*OH_MediaKeySession_EventCallback)(MediaKeySession \*mediaKeySession, DRM_EventType eventType, uint8_t \*info, int32_t infoLen, char \*extra)](#oh_mediakeysession_eventcallback) | OH_MediaKeySession_EventCallback | Defines the callback used to listen for media key session events. |
+| [typedef Drm_ErrCode (\*OH_MediaKeySession_KeyChangeCallback)(MediaKeySession \*mediaKeySession, DRM_KeysInfo \*keysInfo, bool newKeysAvailable)](#oh_mediakeysession_keychangecallback) | OH_MediaKeySession_KeyChangeCallback | Call back will be invoked when key changes. |
+| [Drm_ErrCode OH_MediaKeySession_GenerateMediaKeyRequest(MediaKeySession \*mediaKeySession, DRM_MediaKeyRequestInfo \*info, DRM_MediaKeyRequest \*mediaKeyRequest)](#oh_mediakeysession_generatemediakeyrequest) | - | Generate media key request. |
+| [Drm_ErrCode OH_MediaKeySession_ProcessMediaKeyResponse(MediaKeySession \*mediaKeySession, uint8_t \*response, int32_t responseLen, uint8_t \*offlineMediaKeyId, int32_t \*offlineMediaKeyIdLen)](#oh_mediakeysession_processmediakeyresponse) | - | Process media key response. |
+| [Drm_ErrCode OH_MediaKeySession_CheckMediaKeyStatus(MediaKeySession \*mediaKeySession, DRM_MediaKeyStatus \*mediaKeyStatus)](#oh_mediakeysession_checkmediakeystatus) | - | Check media key status. |
+| [Drm_ErrCode OH_MediaKeySession_ClearMediaKeys(MediaKeySession \*mediaKeySession)](#oh_mediakeysession_clearmediakeys) | - | Clear media keys of the current session . |
+| [Drm_ErrCode OH_MediaKeySession_GenerateOfflineReleaseRequest(MediaKeySession \*mediaKeySession, uint8_t \*offlineMediaKeyId, int32_t offlineMediaKeyIdLen, uint8_t \*releaseRequest, int32_t \*releaseRequestLen)](#oh_mediakeysession_generateofflinereleaserequest) | - | Generate offline media key release request. |
+| [Drm_ErrCode OH_MediaKeySession_ProcessOfflineReleaseResponse(MediaKeySession \*mediaKeySession, uint8_t \*offlineMediaKeyId, int32_t offlineMediaKeyIdLen, uint8_t \*releaseResponse, int32_t releaseResponseLen)](#oh_mediakeysession_processofflinereleaseresponse) | - | Process offline media key release response. |
+| [Drm_ErrCode OH_MediaKeySession_RestoreOfflineMediaKeys(MediaKeySession \*mediaKeySession, uint8_t \*offlineMediaKeyId, int32_t offlineMediaKeyIdLen)](#oh_mediakeysession_restoreofflinemediakeys) | - | Restore offline media keys by ID. |
+| [Drm_ErrCode OH_MediaKeySession_GetContentProtectionLevel(MediaKeySession \*mediaKeySession, DRM_ContentProtectionLevel \*contentProtectionLevel)](#oh_mediakeysession_getcontentprotectionlevel) | - | Get content protection level of the session. |
+| [Drm_ErrCode OH_MediaKeySession_RequireSecureDecoderModule(MediaKeySession \*mediaKeySession, const char \*mimeType, bool \*status)](#oh_mediakeysession_requiresecuredecodermodule) | - | Whether the encrypted content require a secure decoder or not. |
+| [Drm_ErrCode OH_MediaKeySession_SetMediaKeySessionCallback(MediaKeySession \*mediaKeySession, MediaKeySession_Callback \*callback)](#oh_mediakeysession_setmediakeysessioncallback) | - | Set media key session event callback. |
+| [Drm_ErrCode OH_MediaKeySession_SetCallback(MediaKeySession \*mediaKeySession, OH_MediaKeySession_Callback \*callback)](#oh_mediakeysession_setcallback) | - | Set media key session event callback. |
+| [Drm_ErrCode OH_MediaKeySession_Destroy(MediaKeySession \*mediaKeySession)](#oh_mediakeysession_destroy) | - | Release the resource before the session going to be unused. |
 
 ## Function description
 
@@ -65,9 +65,9 @@ Defines the callback used to listen for media key session events, for example, k
 | Parameter | Description |
 | -- | -- |
 | [DRM_EventType](capi-native-drm-common-h.md#drm_eventtype) eventType | Event type. |
-| uint8_t *info | Pointer to the event information obtained from the media key session. |
+| uint8_t \*info | Pointer to the event information obtained from the media key session. |
 | int32_t infoLen | Length of the event information. |
-| char *extra | Pointer to the additional information obtained from the media key session. |
+| char \*extra | Pointer to the additional information obtained from the media key session. |
 
 **Returns**:
 
@@ -95,7 +95,7 @@ Call back will be invoked when key changes.
 
 | Parameter | Description |
 | -- | -- |
-| [DRM_KeysInfo](capi-drm-drm-keysinfo.md) *keysInfo | Key info gotten from media key system. |
+| [DRM_KeysInfo](capi-drm-drm-keysinfo.md) \*keysInfo | Key info gotten from media key system. |
 | bool newKeysAvailable | Whether new keys available. |
 
 **Returns**:
@@ -124,11 +124,11 @@ Defines the callback used to listen for media key session events.
 
 | Parameter | Description |
 | -- | -- |
-| [MediaKeySession](capi-drm-mediakeysession.md) *mediaKeySession | Pointer to the MediaKeySession instance. |
+| [MediaKeySession](capi-drm-mediakeysession.md) \*mediaKeySession | Pointer to the MediaKeySession instance. |
 | [DRM_EventType](capi-native-drm-common-h.md#drm_eventtype) eventType | Event type. |
-| uint8_t *info | Pointer to the event information. |
+| uint8_t \*info | Pointer to the event information. |
 | int32_t infoLen | Length of the event information. |
-| char *extra | Pointer to the additional information. |
+| char \*extra | Pointer to the additional information. |
 
 **Returns**:
 
@@ -156,8 +156,8 @@ Call back will be invoked when key changes.
 
 | Parameter | Description |
 | -- | -- |
-| [MediaKeySession](capi-drm-mediakeysession.md) *mediaKeySession | MediaKeySession instance. |
-| [DRM_KeysInfo](capi-drm-drm-keysinfo.md) *keysInfo | Key info gotten from media key system. |
+| [MediaKeySession](capi-drm-mediakeysession.md) \*mediaKeySession | MediaKeySession instance. |
+| [DRM_KeysInfo](capi-drm-drm-keysinfo.md) \*keysInfo | Key info gotten from media key system. |
 | bool newKeysAvailable | Whether new keys available. |
 
 **Returns**:
@@ -186,9 +186,9 @@ Generate media key request.
 
 | Parameter | Description |
 | -- | -- |
-| [MediaKeySession](capi-drm-mediakeysession.md) *mediaKeySession | Media key session instance. |
-| [DRM_MediaKeyRequestInfo](capi-drm-drm-mediakeyrequestinfo.md) *info | Media key request info. |
-| [DRM_MediaKeyRequest](capi-drm-drm-mediakeyrequest.md) *mediaKeyRequest | Media key request. |
+| [MediaKeySession](capi-drm-mediakeysession.md) \*mediaKeySession | Media key session instance. |
+| [DRM_MediaKeyRequestInfo](capi-drm-drm-mediakeyrequestinfo.md) \*info | Media key request info. |
+| [DRM_MediaKeyRequest](capi-drm-drm-mediakeyrequest.md) \*mediaKeyRequest | Media key request. |
 
 **Returns**:
 
@@ -216,11 +216,11 @@ Process media key response.
 
 | Parameter | Description |
 | -- | -- |
-| [MediaKeySession](capi-drm-mediakeysession.md) *mediaKeySession | Media key session instance. |
-| uint8_t *response | Media Key response. |
+| [MediaKeySession](capi-drm-mediakeysession.md) \*mediaKeySession | Media key session instance. |
+| uint8_t \*response | Media Key response. |
 | int32_t responseLen | Media Key response len. |
-| uint8_t *offlineMediaKeyId | Offline media key identifier. |
-| int32_t *offlineMediaKeyIdLen | Offline media key identifier len for in buffer and out data. |
+| uint8_t \*offlineMediaKeyId | Offline media key identifier. |
+| int32_t \*offlineMediaKeyIdLen | Offline media key identifier len for in buffer and out data. |
 
 **Returns**:
 
@@ -248,8 +248,8 @@ Check media key status.
 
 | Parameter | Description |
 | -- | -- |
-| [MediaKeySession](capi-drm-mediakeysession.md) *mediaKeySession | Media key session instance. |
-| [DRM_MediaKeyStatus](capi-drm-drm-mediakeystatus.md) *mediaKeyStatus | Media key status. |
+| [MediaKeySession](capi-drm-mediakeysession.md) \*mediaKeySession | Media key session instance. |
+| [DRM_MediaKeyStatus](capi-drm-drm-mediakeystatus.md) \*mediaKeyStatus | Media key status. |
 
 **Returns**:
 
@@ -277,7 +277,7 @@ Clear media keys of the current session .
 
 | Parameter | Description |
 | -- | -- |
-| [MediaKeySession](capi-drm-mediakeysession.md) *mediaKeySession | Media key session instance. |
+| [MediaKeySession](capi-drm-mediakeysession.md) \*mediaKeySession | Media key session instance. |
 
 **Returns**:
 
@@ -305,11 +305,11 @@ Generate offline media key release request.
 
 | Parameter | Description |
 | -- | -- |
-| [MediaKeySession](capi-drm-mediakeysession.md) *mediaKeySession | Media key session instance. |
-| uint8_t *offlineMediaKeyId | Offline media key identifier. |
+| [MediaKeySession](capi-drm-mediakeysession.md) \*mediaKeySession | Media key session instance. |
+| uint8_t \*offlineMediaKeyId | Offline media key identifier. |
 | int32_t offlineMediaKeyIdLen | Offline media key identifier len. |
-| uint8_t *releaseRequest | Media Key release request. |
-| int32_t *releaseRequestLen | Media Key release request len for in buffer and out data. |
+| uint8_t \*releaseRequest | Media Key release request. |
+| int32_t \*releaseRequestLen | Media Key release request len for in buffer and out data. |
 
 **Returns**:
 
@@ -337,10 +337,10 @@ Process offline media key release response.
 
 | Parameter | Description |
 | -- | -- |
-| [MediaKeySession](capi-drm-mediakeysession.md) *mediaKeySession | Media key session instance. |
-| uint8_t *offlineMediaKeyId | Offline media key identifier. |
+| [MediaKeySession](capi-drm-mediakeysession.md) \*mediaKeySession | Media key session instance. |
+| uint8_t \*offlineMediaKeyId | Offline media key identifier. |
 | int32_t offlineMediaKeyIdLen | Offline media key identifier len. |
-| uint8_t *releaseResponse | Media Key response. |
+| uint8_t \*releaseResponse | Media Key response. |
 | int32_t releaseResponseLen | Media Key response len. |
 
 **Returns**:
@@ -369,8 +369,8 @@ Restore offline media keys by ID.
 
 | Parameter | Description |
 | -- | -- |
-| [MediaKeySession](capi-drm-mediakeysession.md) *mediaKeySession | Media key session instance. |
-| uint8_t *offlineMediaKeyId | Offline media key identifier. |
+| [MediaKeySession](capi-drm-mediakeysession.md) \*mediaKeySession | Media key session instance. |
+| uint8_t \*offlineMediaKeyId | Offline media key identifier. |
 | int32_t offlineMediaKeyIdLen | Offline media key identifier len. |
 
 **Returns**:
@@ -399,8 +399,8 @@ Get content protection level of the session.
 
 | Parameter | Description |
 | -- | -- |
-| [MediaKeySession](capi-drm-mediakeysession.md) *mediaKeySession | Media key session instance. |
-| [DRM_ContentProtectionLevel](capi-native-drm-common-h.md#drm_contentprotectionlevel) *contentProtectionLevel | Content protection level. |
+| [MediaKeySession](capi-drm-mediakeysession.md) \*mediaKeySession | Media key session instance. |
+| [DRM_ContentProtectionLevel](capi-native-drm-common-h.md#drm_contentprotectionlevel) \*contentProtectionLevel | Content protection level. |
 
 **Returns**:
 
@@ -428,9 +428,9 @@ Whether the encrypted content require a secure decoder or not.
 
 | Parameter | Description |
 | -- | -- |
-| [MediaKeySession](capi-drm-mediakeysession.md) *mediaKeySession | Media key session instance. |
-| const char *mimeType | The media type. |
-| bool *status | Whether secure decoder is required. |
+| [MediaKeySession](capi-drm-mediakeysession.md) \*mediaKeySession | Media key session instance. |
+| const char \*mimeType | The media type. |
+| bool \*status | Whether secure decoder is required. |
 
 **Returns**:
 
@@ -458,8 +458,8 @@ Set media key session event callback.
 
 | Parameter | Description |
 | -- | -- |
-| [MediaKeySession](capi-drm-mediakeysession.md) *mediaKeySession | Media key session instance. |
-| [MediaKeySession_Callback](capi-drm-mediakeysession-callback.md) *callback | Callback to be set to the media key session. |
+| [MediaKeySession](capi-drm-mediakeysession.md) \*mediaKeySession | Media key session instance. |
+| [MediaKeySession_Callback](capi-drm-mediakeysession-callback.md) \*callback | Callback to be set to the media key session. |
 
 **Returns**:
 
@@ -487,8 +487,8 @@ Set media key session event callback.
 
 | Parameter | Description |
 | -- | -- |
-| [MediaKeySession](capi-drm-mediakeysession.md) *mediaKeySession | Media key session instance. |
-| [OH_MediaKeySession_Callback](capi-drm-mediakeysession-callback.md) *callback | Callback to be set to the media key session. |
+| [MediaKeySession](capi-drm-mediakeysession.md) \*mediaKeySession | Media key session instance. |
+| [OH_MediaKeySession_Callback](capi-drm-mediakeysession-callback.md) \*callback | Callback to be set to the media key session. |
 
 **Returns**:
 
@@ -516,7 +516,7 @@ Release the resource before the session going to be unused.
 
 | Parameter | Description |
 | -- | -- |
-| [MediaKeySession](capi-drm-mediakeysession.md) *mediaKeySession | Media key session instance. |
+| [MediaKeySession](capi-drm-mediakeysession.md) \*mediaKeySession | Media key session instance. |
 
 **Returns**:
 

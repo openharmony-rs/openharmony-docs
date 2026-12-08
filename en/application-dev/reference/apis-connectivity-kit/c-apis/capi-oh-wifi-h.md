@@ -42,9 +42,9 @@ Define interfaces for querying wifi switch status.
 
 | Name | Description |
 | -- | -- |
-| [Wifi_ResultCode OH_Wifi_IsWifiEnabled(bool *enabled)](#oh_wifi_iswifienabled) | Check whether the wifi switch is enabled. |
-| [Wifi_ResultCode OH_Wifi_GetDeviceMacAddress(char *macAddr, unsigned int *macAddrLen)](#oh_wifi_getdevicemacaddress) | Get the device Mac address. |
-| [Wifi_ResultCode OH_Wifi_GetLinkedInfo(OH_WifiLinkedInfo *info)](#oh_wifi_getlinkedinfo) | Get wifi linked info. When macType is 1 (device MAC address), obtaining macAddress also requires the ohos.permission.GET_WIFI_LOCAL_MAC permission. This permission is available only to system apps in API versions 8–15. Starting from API 16, it is available to regular apps on PC/2-in-1 devices, while on other devices it remains restricted to system apps. If the permission is not granted, macAddress will be returned as empty. If the application has requested the ohos.permission.GET_WIFI_PEERS_MAC permission, the bssid in the returned result will be the real BSSID address; otherwise, it will be a randomized device address. |
+| [Wifi_ResultCode OH_Wifi_IsWifiEnabled(bool \*enabled)](#oh_wifi_iswifienabled) | Check whether the wifi switch is enabled. |
+| [Wifi_ResultCode OH_Wifi_GetDeviceMacAddress(char \*macAddr, unsigned int \*macAddrLen)](#oh_wifi_getdevicemacaddress) | Get the device Mac address. |
+| [Wifi_ResultCode OH_Wifi_GetLinkedInfo(OH_WifiLinkedInfo \*info)](#oh_wifi_getlinkedinfo) | Get wifi linked info. When macType is 1 (device MAC address), obtaining macAddress also requires the ohos.permission.GET_WIFI_LOCAL_MAC permission. This permission is available only to system apps in API versions 8–15. Starting from API 16, it is available to regular apps on PC/2-in-1 devices, while on other devices it remains restricted to system apps. If the permission is not granted, macAddress will be returned as empty. If the application has requested the ohos.permission.GET_WIFI_PEERS_MAC permission, the bssid in the returned result will be the real BSSID address; otherwise, it will be a randomized device address. |
 
 ## Enum type description
 
@@ -226,7 +226,7 @@ Check whether the wifi switch is enabled.
 
 | Parameter | Description |
 | -- | -- |
-| bool *enabled | - It is a boolean pointer used to receive wifi switch status values. Equal to true indicates that the wifi switch is turned on, false indicates that the wifi switch is turned off. The caller needs to pass in a non empty boolean pointer, otherwise an error will be returned. |
+| bool \*enabled | - It is a boolean pointer used to receive wifi switch status values. Equal to true indicates that the wifi switch is turned on, false indicates that the wifi switch is turned off. The caller needs to pass in a non empty boolean pointer, otherwise an error will be returned. |
 
 **Returns**:
 
@@ -256,8 +256,8 @@ Get the device Mac address.
 
 | Parameter | Description |
 | -- | -- |
-| char *macAddr | - The character array of device Mac address terminated using '\0'. |
-| unsigned int *macAddrLen | - The size of the memory allocated for the macAddr character array. |
+| char \*macAddr | - The character array of device Mac address terminated using '\0'. |
+| unsigned int \*macAddrLen | - The size of the memory allocated for the macAddr character array. |
 
 **Returns**:
 
@@ -287,7 +287,7 @@ Get wifi linked info. When macType is 1 (device MAC address), obtaining macAddre
 
 | Parameter | Description |
 | -- | -- |
-| [OH_WifiLinkedInfo](capi-wifi-oh-wifilinkedinfo.md) *info | - the data structure of the Wi-Fi connection information. |
+| [OH_WifiLinkedInfo](capi-wifi-oh-wifilinkedinfo.md) \*info | - the data structure of the Wi-Fi connection information. |
 
 **Returns**:
 

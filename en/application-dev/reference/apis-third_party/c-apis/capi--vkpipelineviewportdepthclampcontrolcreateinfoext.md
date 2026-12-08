@@ -11,8 +11,8 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| const void* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
+| const void\* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
 | VkDepthClampModeEXT depthClampMode | <!--Device-VkDepthClampModeEXT depthClampMode--><!--Device-VkDepthClampModeEXT depthClampMode-End--> |
-| [const VkDepthClampRangeEXT*](capi--vkdepthclamprangeext.md) pDepthClampRange | <!--Device-const VkDepthClampRangeEXT* pDepthClampRange--><!--Device-const VkDepthClampRangeEXT* pDepthClampRange-End--> |
+| [const VkDepthClampRangeEXT\*](capi--vkdepthclamprangeext.md) pDepthClampRange | <!--Device-const VkDepthClampRangeEXT* pDepthClampRange--><!--Device-const VkDepthClampRangeEXT* pDepthClampRange-End--> |
 
 

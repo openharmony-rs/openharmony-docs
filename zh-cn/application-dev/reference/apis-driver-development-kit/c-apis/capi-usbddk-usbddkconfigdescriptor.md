@@ -25,8 +25,8 @@ typedef struct UsbDdkConfigDescriptor {...} UsbDdkConfigDescriptor
 | 名称 | 描述 |
 | -- | -- |
 | [struct UsbConfigDescriptor](capi-usbddk-usbconfigdescriptor.md) configDescriptor | 标准配置描述符。<br><!--Device-struct UsbConfigDescriptor configDescriptor--><!--Device-struct UsbConfigDescriptor configDescriptor-End--> |
-| [struct UsbDdkInterface](capi-usbddk-usbddkinterface.md) *interface | 该配置所包含的接口。<br><!--Device-struct UsbDdkInterface *interface--><!--Device-struct UsbDdkInterface *interface-End--> |
-| const uint8_t *extra | 未做解析的描述符指针，包含特定于类或供应商的描述符。<br><!--Device-const uint8_t *extra--><!--Device-const uint8_t *extra-End--> |
+| [struct UsbDdkInterface](capi-usbddk-usbddkinterface.md) \*interface | 该配置所包含的接口。<br><!--Device-struct UsbDdkInterface *interface--><!--Device-struct UsbDdkInterface *interface-End--> |
+| const uint8_t \*extra | 未做解析的描述符指针，包含特定于类或供应商的描述符。<br><!--Device-const uint8_t *extra--><!--Device-const uint8_t *extra-End--> |
 | uint32_t extraLength | 未做解析的描述符长度。<br><!--Device-uint32_t extraLength--><!--Device-uint32_t extraLength-End--> |
 
 

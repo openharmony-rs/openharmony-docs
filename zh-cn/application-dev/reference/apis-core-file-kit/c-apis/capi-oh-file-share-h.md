@@ -32,12 +32,12 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| [FileManagement_ErrCode OH_FileShare_PersistPermission(const FileShare_PolicyInfo *policies, unsigned int policyNum, FileShare_PolicyErrorResult **result, unsigned int *resultNum)](#oh_fileshare_persistpermission) | 对所选择的多个文件或目录URI持久化授权。 完成持久化授权后，可调用OH_FileShare_ActivatePermission()激活权限。 |
-| [FileManagement_ErrCode OH_FileShare_RevokePermission(const FileShare_PolicyInfo *policies, unsigned int policyNum, FileShare_PolicyErrorResult **result, unsigned int *resultNum)](#oh_fileshare_revokepermission) | 对所选择的多个文件或目录URI取消持久化授权。 调用此接口前，需要先完成持久化授权。 |
-| [FileManagement_ErrCode OH_FileShare_ActivatePermission(const FileShare_PolicyInfo *policies, unsigned int policyNum, FileShare_PolicyErrorResult **result, unsigned int *resultNum)](#oh_fileshare_activatepermission) | 激活多个已经持久化授权的文件或目录。 调用此接口前，需要先调用OH_FileShare_PersistPermission()完成持久化授权，激活后权限生效。 |
-| [FileManagement_ErrCode OH_FileShare_DeactivatePermission(const FileShare_PolicyInfo *policies, unsigned int policyNum, FileShare_PolicyErrorResult **result, unsigned int *resultNum)](#oh_fileshare_deactivatepermission) | 取消激活持久化授权过的多个文件或目录。 调用此接口前，需要先调用OH_FileShare_ActivatePermission()激活权限。 取消激活后，持久化授权仍保留。 |
-| [FileManagement_ErrCode OH_FileShare_CheckPersistentPermission(const FileShare_PolicyInfo *policies, unsigned int policyNum, bool **result, unsigned int *resultNum)](#oh_fileshare_checkpersistentpermission) | 校验所选择的多个文件或目录URI的持久化授权。 可在激活权限前调用该接口，确认目标URI是否已经完成持久化授权。 |
-| [void OH_FileShare_ReleasePolicyErrorResult(FileShare_PolicyErrorResult *errorResult, unsigned int resultNum)](#oh_fileshare_releasepolicyerrorresult) | 释放FileShare_PolicyErrorResult指针指向的内存资源。 该资源由OH_FileShare_PersistPermission、OH_FileShare_RevokePermission、OH_FileShare_ActivatePermission 和OH_FileShare_DeactivatePermission通过result输出。 |
+| [FileManagement_ErrCode OH_FileShare_PersistPermission(const FileShare_PolicyInfo \*policies, unsigned int policyNum, FileShare_PolicyErrorResult \*\*result, unsigned int \*resultNum)](#oh_fileshare_persistpermission) | 对所选择的多个文件或目录URI持久化授权。 完成持久化授权后，可调用OH_FileShare_ActivatePermission()激活权限。 |
+| [FileManagement_ErrCode OH_FileShare_RevokePermission(const FileShare_PolicyInfo \*policies, unsigned int policyNum, FileShare_PolicyErrorResult \*\*result, unsigned int \*resultNum)](#oh_fileshare_revokepermission) | 对所选择的多个文件或目录URI取消持久化授权。 调用此接口前，需要先完成持久化授权。 |
+| [FileManagement_ErrCode OH_FileShare_ActivatePermission(const FileShare_PolicyInfo \*policies, unsigned int policyNum, FileShare_PolicyErrorResult \*\*result, unsigned int \*resultNum)](#oh_fileshare_activatepermission) | 激活多个已经持久化授权的文件或目录。 调用此接口前，需要先调用OH_FileShare_PersistPermission()完成持久化授权，激活后权限生效。 |
+| [FileManagement_ErrCode OH_FileShare_DeactivatePermission(const FileShare_PolicyInfo \*policies, unsigned int policyNum, FileShare_PolicyErrorResult \*\*result, unsigned int \*resultNum)](#oh_fileshare_deactivatepermission) | 取消激活持久化授权过的多个文件或目录。 调用此接口前，需要先调用OH_FileShare_ActivatePermission()激活权限。 取消激活后，持久化授权仍保留。 |
+| [FileManagement_ErrCode OH_FileShare_CheckPersistentPermission(const FileShare_PolicyInfo \*policies, unsigned int policyNum, bool \*\*result, unsigned int \*resultNum)](#oh_fileshare_checkpersistentpermission) | 校验所选择的多个文件或目录URI的持久化授权。 可在激活权限前调用该接口，确认目标URI是否已经完成持久化授权。 |
+| [void OH_FileShare_ReleasePolicyErrorResult(FileShare_PolicyErrorResult \*errorResult, unsigned int resultNum)](#oh_fileshare_releasepolicyerrorresult) | 释放FileShare_PolicyErrorResult指针指向的内存资源。 该资源由OH_FileShare_PersistPermission、OH_FileShare_RevokePermission、OH_FileShare_ActivatePermission 和OH_FileShare_DeactivatePermission通过result输出。 |
 
 ## 枚举类型说明
 
@@ -110,10 +110,10 @@ FileManagement_ErrCode OH_FileShare_PersistPermission(const FileShare_PolicyInfo
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const FileShare_PolicyInfo](capi-fileshare-fileshare-policyinfo.md) *policies | 指向FileShare_PolicyInfo实例数组的指针，表示需要持久化授权的文件或目录URI策略信息。 |
+| [const FileShare_PolicyInfo](capi-fileshare-fileshare-policyinfo.md) \*policies | 指向FileShare_PolicyInfo实例数组的指针，表示需要持久化授权的文件或目录URI策略信息。 |
 | unsigned int policyNum | FileShare_PolicyInfo实例数组的元素个数，取值范围为[1, 500]。 |
-| [FileShare_PolicyErrorResult](capi-fileshare-fileshare-policyerrorresult.md) **result | 输出参数，指向FileShare_PolicyErrorResult数组指针。 请使用OH_FileShare_ReleasePolicyErrorResult()进行资源释放。 |
-| unsigned int *resultNum | 输出参数，表示FileShare_PolicyErrorResult数组的元素个数。 |
+| [FileShare_PolicyErrorResult](capi-fileshare-fileshare-policyerrorresult.md) \*\*result | 输出参数，指向FileShare_PolicyErrorResult数组指针。 请使用OH_FileShare_ReleasePolicyErrorResult()进行资源释放。 |
+| unsigned int \*resultNum | 输出参数，表示FileShare_PolicyErrorResult数组的元素个数。 |
 
 **返回值：**
 
@@ -143,10 +143,10 @@ FileManagement_ErrCode OH_FileShare_RevokePermission(const FileShare_PolicyInfo 
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const FileShare_PolicyInfo](capi-fileshare-fileshare-policyinfo.md) *policies | 指向FileShare_PolicyInfo实例数组的指针，表示需要取消持久化授权的文件或目录URI策略信息。 |
+| [const FileShare_PolicyInfo](capi-fileshare-fileshare-policyinfo.md) \*policies | 指向FileShare_PolicyInfo实例数组的指针，表示需要取消持久化授权的文件或目录URI策略信息。 |
 | unsigned int policyNum | FileShare_PolicyInfo实例数组的元素个数，取值范围为[1, 500]。 |
-| [FileShare_PolicyErrorResult](capi-fileshare-fileshare-policyerrorresult.md) **result | 输出参数，指向FileShare_PolicyErrorResult数组指针。 请使用OH_FileShare_ReleasePolicyErrorResult()进行资源释放。 |
-| unsigned int *resultNum | 输出参数，表示FileShare_PolicyErrorResult数组的元素个数。 |
+| [FileShare_PolicyErrorResult](capi-fileshare-fileshare-policyerrorresult.md) \*\*result | 输出参数，指向FileShare_PolicyErrorResult数组指针。 请使用OH_FileShare_ReleasePolicyErrorResult()进行资源释放。 |
+| unsigned int \*resultNum | 输出参数，表示FileShare_PolicyErrorResult数组的元素个数。 |
 
 **返回值：**
 
@@ -176,10 +176,10 @@ FileManagement_ErrCode OH_FileShare_ActivatePermission(const FileShare_PolicyInf
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const FileShare_PolicyInfo](capi-fileshare-fileshare-policyinfo.md) *policies | 指向FileShare_PolicyInfo实例数组的指针，表示需要激活权限的文件或目录URI策略信息。 |
+| [const FileShare_PolicyInfo](capi-fileshare-fileshare-policyinfo.md) \*policies | 指向FileShare_PolicyInfo实例数组的指针，表示需要激活权限的文件或目录URI策略信息。 |
 | unsigned int policyNum | FileShare_PolicyInfo实例数组的元素个数，取值范围为[1, 500]。 |
-| [FileShare_PolicyErrorResult](capi-fileshare-fileshare-policyerrorresult.md) **result | 输出参数，指向FileShare_PolicyErrorResult数组指针。 请使用OH_FileShare_ReleasePolicyErrorResult()进行资源释放。 |
-| unsigned int *resultNum | 输出参数，表示FileShare_PolicyErrorResult数组的元素个数。 |
+| [FileShare_PolicyErrorResult](capi-fileshare-fileshare-policyerrorresult.md) \*\*result | 输出参数，指向FileShare_PolicyErrorResult数组指针。 请使用OH_FileShare_ReleasePolicyErrorResult()进行资源释放。 |
+| unsigned int \*resultNum | 输出参数，表示FileShare_PolicyErrorResult数组的元素个数。 |
 
 **返回值：**
 
@@ -209,10 +209,10 @@ FileManagement_ErrCode OH_FileShare_DeactivatePermission(const FileShare_PolicyI
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const FileShare_PolicyInfo](capi-fileshare-fileshare-policyinfo.md) *policies | 指向FileShare_PolicyInfo实例数组的指针，表示需要取消激活权限的文件或目录URI策略信息。 |
+| [const FileShare_PolicyInfo](capi-fileshare-fileshare-policyinfo.md) \*policies | 指向FileShare_PolicyInfo实例数组的指针，表示需要取消激活权限的文件或目录URI策略信息。 |
 | unsigned int policyNum | FileShare_PolicyInfo实例数组的元素个数，取值范围为[1, 500]。 |
-| [FileShare_PolicyErrorResult](capi-fileshare-fileshare-policyerrorresult.md) **result | 输出参数，指向FileShare_PolicyErrorResult数组指针。 请使用OH_FileShare_ReleasePolicyErrorResult()进行资源释放。 |
-| unsigned int *resultNum | 输出参数，表示FileShare_PolicyErrorResult数组的元素个数。 |
+| [FileShare_PolicyErrorResult](capi-fileshare-fileshare-policyerrorresult.md) \*\*result | 输出参数，指向FileShare_PolicyErrorResult数组指针。 请使用OH_FileShare_ReleasePolicyErrorResult()进行资源释放。 |
+| unsigned int \*resultNum | 输出参数，表示FileShare_PolicyErrorResult数组的元素个数。 |
 
 **返回值：**
 
@@ -242,10 +242,10 @@ FileManagement_ErrCode OH_FileShare_CheckPersistentPermission(const FileShare_Po
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const FileShare_PolicyInfo](capi-fileshare-fileshare-policyinfo.md) *policies | 指向FileShare_PolicyInfo实例数组的指针，表示需要校验持久化授权的文件或目录URI策略信息。 |
+| [const FileShare_PolicyInfo](capi-fileshare-fileshare-policyinfo.md) \*policies | 指向FileShare_PolicyInfo实例数组的指针，表示需要校验持久化授权的文件或目录URI策略信息。 |
 | unsigned int policyNum | FileShare_PolicyInfo实例数组的元素个数，取值范围为[1, 500]。 |
-| bool **result | 输出参数，指向授权校验结果数组。数组元素与policies数组元素一一对应，true表示有持久化授权；false表示不具有持久化授权。 需要使用standard library标准库的free()方法释放申请的资源。 |
-| unsigned int *resultNum | 输出参数，表示校验结果数组的元素个数。 |
+| bool \*\*result | 输出参数，指向授权校验结果数组。数组元素与policies数组元素一一对应，true表示有持久化授权；false表示不具有持久化授权。 需要使用standard library标准库的free()方法释放申请的资源。 |
+| unsigned int \*resultNum | 输出参数，表示校验结果数组的元素个数。 |
 
 **返回值：**
 
@@ -273,7 +273,7 @@ void OH_FileShare_ReleasePolicyErrorResult(FileShare_PolicyErrorResult *errorRes
 
 | 参数项 | 描述 |
 | -- | -- |
-| [FileShare_PolicyErrorResult](capi-fileshare-fileshare-policyerrorresult.md) *errorResult | 指向FileShare_PolicyErrorResult实例数组的指针。 |
+| [FileShare_PolicyErrorResult](capi-fileshare-fileshare-policyerrorresult.md) \*errorResult | 指向FileShare_PolicyErrorResult实例数组的指针。 |
 | unsigned int resultNum | FileShare_PolicyErrorResult实例数组的元素个数。 |
 
 

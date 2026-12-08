@@ -18,13 +18,13 @@ This file declares the functions related to the coordinate point in the drawing 
 
 | Name | Description |
 | -- | -- |
-| [OH_Drawing_Point* OH_Drawing_PointCreate(float x, float y)](#oh_drawing_pointcreate) | Creates an **OH_Drawing_Point** object. |
-| [OH_Drawing_ErrorCode OH_Drawing_PointGetX(const OH_Drawing_Point* point, float* x)](#oh_drawing_pointgetx) | Obtains the X coordinate of a point. |
-| [OH_Drawing_ErrorCode OH_Drawing_PointGetY(const OH_Drawing_Point* point, float* y)](#oh_drawing_pointgety) | Obtains the Y coordinate of a point. |
-| [OH_Drawing_ErrorCode OH_Drawing_PointSet(OH_Drawing_Point* point, float x, float y)](#oh_drawing_pointset) | Sets the X and Y coordinates of a point. |
-| [OH_Drawing_ErrorCode OH_Drawing_PointNegate(OH_Drawing_Point* point)](#oh_drawing_pointnegate) | Negates the point's coordinates. |
-| [OH_Drawing_ErrorCode OH_Drawing_PointOffset(OH_Drawing_Point* point, float dx, float dy)](#oh_drawing_pointoffset) | Offsets the point's coordinates by dx, dy. |
-| [void OH_Drawing_PointDestroy(OH_Drawing_Point* point)](#oh_drawing_pointdestroy) | Destroys an **OH_Drawing_Point** object and reclaims the memory occupied by the object. |
+| [OH_Drawing_Point\* OH_Drawing_PointCreate(float x, float y)](#oh_drawing_pointcreate) | Creates an **OH_Drawing_Point** object. |
+| [OH_Drawing_ErrorCode OH_Drawing_PointGetX(const OH_Drawing_Point\* point, float\* x)](#oh_drawing_pointgetx) | Obtains the X coordinate of a point. |
+| [OH_Drawing_ErrorCode OH_Drawing_PointGetY(const OH_Drawing_Point\* point, float\* y)](#oh_drawing_pointgety) | Obtains the Y coordinate of a point. |
+| [OH_Drawing_ErrorCode OH_Drawing_PointSet(OH_Drawing_Point\* point, float x, float y)](#oh_drawing_pointset) | Sets the X and Y coordinates of a point. |
+| [OH_Drawing_ErrorCode OH_Drawing_PointNegate(OH_Drawing_Point\* point)](#oh_drawing_pointnegate) | Negates the point's coordinates. |
+| [OH_Drawing_ErrorCode OH_Drawing_PointOffset(OH_Drawing_Point\* point, float dx, float dy)](#oh_drawing_pointoffset) | Offsets the point's coordinates by dx, dy. |
+| [void OH_Drawing_PointDestroy(OH_Drawing_Point\* point)](#oh_drawing_pointdestroy) | Destroys an **OH_Drawing_Point** object and reclaims the memory occupied by the object. |
 
 ## Function description
 
@@ -55,7 +55,7 @@ Creates an **OH_Drawing_Point** object.
 
 | Type | Description |
 | -- | -- |
-| [OH_Drawing_Point*](capi-drawing-oh-drawing-point.md) | Returns the pointer to the **OH_Drawing_Point** object created. |
+| [OH_Drawing_Point\*](capi-drawing-oh-drawing-point.md) | Returns the pointer to the **OH_Drawing_Point** object created. |
 
 ### OH_Drawing_PointGetX()
 
@@ -77,8 +77,8 @@ Obtains the X coordinate of a point.
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_Drawing_Point](capi-drawing-oh-drawing-point.md)* point | Pointer to an [OH_Drawing_Point](capi-drawing-oh-drawing-point.md) object. |
-| float* x | Pointer to the X coordinate. |
+| [const OH_Drawing_Point](capi-drawing-oh-drawing-point.md)\* point | Pointer to an [OH_Drawing_Point](capi-drawing-oh-drawing-point.md) object. |
+| float\* x | Pointer to the X coordinate. |
 
 **Returns**:
 
@@ -106,8 +106,8 @@ Obtains the Y coordinate of a point.
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_Drawing_Point](capi-drawing-oh-drawing-point.md)* point | Pointer to an [OH_Drawing_Point](capi-drawing-oh-drawing-point.md) object. |
-| float* y | Pointer to the Y coordinate. |
+| [const OH_Drawing_Point](capi-drawing-oh-drawing-point.md)\* point | Pointer to an [OH_Drawing_Point](capi-drawing-oh-drawing-point.md) object. |
+| float\* y | Pointer to the Y coordinate. |
 
 **Returns**:
 
@@ -135,7 +135,7 @@ Sets the X and Y coordinates of a point.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Drawing_Point](capi-drawing-oh-drawing-point.md)* point | Pointer to an [OH_Drawing_Point](capi-drawing-oh-drawing-point.md) object. |
+| [OH_Drawing_Point](capi-drawing-oh-drawing-point.md)\* point | Pointer to an [OH_Drawing_Point](capi-drawing-oh-drawing-point.md) object. |
 | float x | Pointer to the X coordinate. |
 | float y | Pointer to the Y coordinate. |
 
@@ -165,7 +165,7 @@ Negates the point's coordinates.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Drawing_Point](capi-drawing-oh-drawing-point.md)* point | Indicates the pointer to an <b>OH_Drawing_Point</b> object. |
+| [OH_Drawing_Point](capi-drawing-oh-drawing-point.md)\* point | Indicates the pointer to an <b>OH_Drawing_Point</b> object. |
 
 **Returns**:
 
@@ -193,7 +193,7 @@ Offsets the point's coordinates by dx, dy.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Drawing_Point](capi-drawing-oh-drawing-point.md)* point | Indicates the pointer to an <b>OH_Drawing_Point</b> object. |
+| [OH_Drawing_Point](capi-drawing-oh-drawing-point.md)\* point | Indicates the pointer to an <b>OH_Drawing_Point</b> object. |
 | float dx | Indicates the distance to offset on the x-axis in pixels. |
 | float dy | Indicates the distance to offset on the y-axis in pixels. |
 
@@ -223,6 +223,6 @@ Destroys an **OH_Drawing_Point** object and reclaims the memory occupied by the 
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Drawing_Point](capi-drawing-oh-drawing-point.md)* point | Pointer to an **OH_Drawing_Point** object. |
+| [OH_Drawing_Point](capi-drawing-oh-drawing-point.md)\* point | Pointer to an **OH_Drawing_Point** object. |
 
 

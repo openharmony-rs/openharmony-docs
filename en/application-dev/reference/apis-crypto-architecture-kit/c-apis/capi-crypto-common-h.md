@@ -33,7 +33,7 @@ Defines common data structures and error codes for crypto operations.
 
 | Name | Description |
 | -- | -- |
-| [void OH_Crypto_FreeDataBlob(Crypto_DataBlob *dataBlob)](#oh_crypto_freedatablob) | Frees the memory of a data blob. |
+| [void OH_Crypto_FreeDataBlob(Crypto_DataBlob \*dataBlob)](#oh_crypto_freedatablob) | Frees the memory of a data blob. |
 
 ## Enum type description
 
@@ -107,6 +107,6 @@ Frees the memory of a data blob.
 
 | Parameter | Description |
 | -- | -- |
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *dataBlob | [in] Data blob to free. |
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) \*dataBlob | [in] Data blob to free. |
 
 

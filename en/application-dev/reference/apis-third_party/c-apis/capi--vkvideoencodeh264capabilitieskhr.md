@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| void* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
+| void\* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
 | VkVideoEncodeH264CapabilityFlagsKHR flags | <!--Device-VkVideoEncodeH264CapabilityFlagsKHR flags--><!--Device-VkVideoEncodeH264CapabilityFlagsKHR flags-End--> |
 | StdVideoH264LevelIdc maxLevelIdc | <!--Device-StdVideoH264LevelIdc maxLevelIdc--><!--Device-StdVideoH264LevelIdc maxLevelIdc-End--> |
 | uint32_t maxSliceCount | <!--Device-uint32_t maxSliceCount--><!--Device-uint32_t maxSliceCount-End--> |

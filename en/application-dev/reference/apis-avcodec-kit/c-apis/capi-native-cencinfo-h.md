@@ -41,13 +41,13 @@ The file declares the native APIs used to set decryption parameters.
 
 | Name | Description |
 | -- | -- |
-| [OH_AVCencInfo *OH_AVCencInfo_Create()](#oh_avcencinfo_create) | Creates an OH_AVCencInfo instance for setting the CENC information. |
-| [OH_AVErrCode OH_AVCencInfo_Destroy(OH_AVCencInfo *cencInfo)](#oh_avcencinfo_destroy) | Destroys an OH_AVCencInfo instance and clears internal resources.<br> An instance can be destroyed only once. Do not use the instance until it is created again. You are advised to set the instance pointer to nullptr once the instance is destroyed. |
-| [OH_AVErrCode OH_AVCencInfo_SetAlgorithm(OH_AVCencInfo *cencInfo, enum DrmCencAlgorithm algo)](#oh_avcencinfo_setalgorithm) | Sets an encryption algorithm of the CENC information. |
-| [OH_AVErrCode OH_AVCencInfo_SetKeyIdAndIv(OH_AVCencInfo *cencInfo, uint8_t *keyId, uint32_t keyIdLen, uint8_t *iv, uint32_t ivLen)](#oh_avcencinfo_setkeyidandiv) | Sets the key ID and IV in the CENC information. |
-| [OH_AVErrCode OH_AVCencInfo_SetSubsampleInfo(OH_AVCencInfo *cencInfo, uint32_t encryptedBlockCount, uint32_t skippedBlockCount, uint32_t firstEncryptedOffset, uint32_t subsampleCount, DrmSubsample *subsamples)](#oh_avcencinfo_setsubsampleinfo) | Sets the subsample information in the CENC information. |
-| [OH_AVErrCode OH_AVCencInfo_SetMode(OH_AVCencInfo *cencInfo, enum DrmCencInfoMode mode)](#oh_avcencinfo_setmode) | Sets the CENC information mode. |
-| [OH_AVErrCode OH_AVCencInfo_SetAVBuffer(OH_AVCencInfo *cencInfo, OH_AVBuffer *buffer)](#oh_avcencinfo_setavbuffer) | Sets the CENC information to an AVBuffer. |
+| [OH_AVCencInfo \*OH_AVCencInfo_Create()](#oh_avcencinfo_create) | Creates an OH_AVCencInfo instance for setting the CENC information. |
+| [OH_AVErrCode OH_AVCencInfo_Destroy(OH_AVCencInfo \*cencInfo)](#oh_avcencinfo_destroy) | Destroys an OH_AVCencInfo instance and clears internal resources.<br> An instance can be destroyed only once. Do not use the instance until it is created again. You are advised to set the instance pointer to nullptr once the instance is destroyed. |
+| [OH_AVErrCode OH_AVCencInfo_SetAlgorithm(OH_AVCencInfo \*cencInfo, enum DrmCencAlgorithm algo)](#oh_avcencinfo_setalgorithm) | Sets an encryption algorithm of the CENC information. |
+| [OH_AVErrCode OH_AVCencInfo_SetKeyIdAndIv(OH_AVCencInfo \*cencInfo, uint8_t \*keyId, uint32_t keyIdLen, uint8_t \*iv, uint32_t ivLen)](#oh_avcencinfo_setkeyidandiv) | Sets the key ID and IV in the CENC information. |
+| [OH_AVErrCode OH_AVCencInfo_SetSubsampleInfo(OH_AVCencInfo \*cencInfo, uint32_t encryptedBlockCount, uint32_t skippedBlockCount, uint32_t firstEncryptedOffset, uint32_t subsampleCount, DrmSubsample \*subsamples)](#oh_avcencinfo_setsubsampleinfo) | Sets the subsample information in the CENC information. |
+| [OH_AVErrCode OH_AVCencInfo_SetMode(OH_AVCencInfo \*cencInfo, enum DrmCencInfoMode mode)](#oh_avcencinfo_setmode) | Sets the CENC information mode. |
+| [OH_AVErrCode OH_AVCencInfo_SetAVBuffer(OH_AVCencInfo \*cencInfo, OH_AVBuffer \*buffer)](#oh_avcencinfo_setavbuffer) | Sets the CENC information to an AVBuffer. |
 
 ## Enum type description
 
@@ -120,7 +120,7 @@ Creates an OH_AVCencInfo instance for setting the CENC information.
 
 | Type | Description |
 | -- | -- |
-| [OH_AVCencInfo *](capi-multimedia-drm-oh-avcencinfo.md) | Pointer to the OH_AVCencInfo instance created. If the operation fails, nullptr is returned. <br>The possible causes of an operation failure are as follows: The application address space is full, or the data in the object fails to be initialized. |
+| [OH_AVCencInfo \*](capi-multimedia-drm-oh-avcencinfo.md) | Pointer to the OH_AVCencInfo instance created. If the operation fails, nullptr is returned. <br>The possible causes of an operation failure are as follows: The application address space is full, or the data in the object fails to be initialized. |
 
 ### OH_AVCencInfo_Destroy()
 
@@ -142,7 +142,7 @@ Destroys an OH_AVCencInfo instance and clears internal resources.<br> An instanc
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCencInfo](capi-multimedia-drm-oh-avcencinfo.md) *cencInfo | Pointer to an OH_AVCencInfo instance. |
+| [OH_AVCencInfo](capi-multimedia-drm-oh-avcencinfo.md) \*cencInfo | Pointer to an OH_AVCencInfo instance. |
 
 **Returns**:
 
@@ -170,7 +170,7 @@ Sets an encryption algorithm of the CENC information.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCencInfo](capi-multimedia-drm-oh-avcencinfo.md) *cencInfo | Pointer to an OH_AVCencInfo instance. |
+| [OH_AVCencInfo](capi-multimedia-drm-oh-avcencinfo.md) \*cencInfo | Pointer to an OH_AVCencInfo instance. |
 | enum [DrmCencAlgorithm](capi-native-cencinfo-h.md#drmcencalgorithm) algo | Encryption algorithm. |
 
 **Returns**:
@@ -199,10 +199,10 @@ Sets the key ID and IV in the CENC information.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCencInfo](capi-multimedia-drm-oh-avcencinfo.md) *cencInfo | Pointer to an OH_AVCencInfo instance. |
-| uint8_t *keyId | Pointer to the key ID. |
+| [OH_AVCencInfo](capi-multimedia-drm-oh-avcencinfo.md) \*cencInfo | Pointer to an OH_AVCencInfo instance. |
+| uint8_t \*keyId | Pointer to the key ID. |
 | uint32_t keyIdLen | Length of the key ID. |
-| uint8_t *iv | Pointer to the IV. |
+| uint8_t \*iv | Pointer to the IV. |
 | uint32_t ivLen | Length of the IV. |
 
 **Returns**:
@@ -231,12 +231,12 @@ Sets the subsample information in the CENC information.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCencInfo](capi-multimedia-drm-oh-avcencinfo.md) *cencInfo | Pointer to an OH_AVCencInfo instance. |
+| [OH_AVCencInfo](capi-multimedia-drm-oh-avcencinfo.md) \*cencInfo | Pointer to an OH_AVCencInfo instance. |
 | uint32_t encryptedBlockCount | Number of encrypted blocks. |
 | uint32_t skippedBlockCount | Number of non-encrypted blocks. |
 | uint32_t firstEncryptedOffset | Offset of the first encrypted payload. |
 | uint32_t subsampleCount | Number of subsamples. |
-| [DrmSubsample](capi-multimedia-drm-drmsubsample.md) *subsamples | Pointer to the subsamples. |
+| [DrmSubsample](capi-multimedia-drm-drmsubsample.md) \*subsamples | Pointer to the subsamples. |
 
 **Returns**:
 
@@ -264,7 +264,7 @@ Sets the CENC information mode.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCencInfo](capi-multimedia-drm-oh-avcencinfo.md) *cencInfo | Pointer to an OH_AVCencInfo instance. |
+| [OH_AVCencInfo](capi-multimedia-drm-oh-avcencinfo.md) \*cencInfo | Pointer to an OH_AVCencInfo instance. |
 | enum [DrmCencInfoMode](capi-native-cencinfo-h.md#drmcencinfomode) mode | CENC information mode, indicating whether the key ID, IV, and subsample are set. |
 
 **Returns**:
@@ -293,8 +293,8 @@ Sets the CENC information to an AVBuffer.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCencInfo](capi-multimedia-drm-oh-avcencinfo.md) *cencInfo | Pointer to an OH_AVCencInfo instance. |
-| [OH_AVBuffer](capi-multimedia-drm-oh-avbuffer.md) *buffer | Pointer to the frame buffer that carries data. |
+| [OH_AVCencInfo](capi-multimedia-drm-oh-avcencinfo.md) \*cencInfo | Pointer to an OH_AVCencInfo instance. |
+| [OH_AVBuffer](capi-multimedia-drm-oh-avbuffer.md) \*buffer | Pointer to the frame buffer that carries data. |
 
 **Returns**:
 

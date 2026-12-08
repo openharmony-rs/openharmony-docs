@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| const void* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
+| const void\* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
 | VkRenderPass renderPass | <!--Device-VkRenderPass renderPass--><!--Device-VkRenderPass renderPass-End--> |
 | uint32_t subpass | <!--Device-uint32_t subpass--><!--Device-uint32_t subpass-End--> |
 | VkFramebuffer framebuffer | <!--Device-VkFramebuffer framebuffer--><!--Device-VkFramebuffer framebuffer-End--> |

@@ -31,7 +31,7 @@ Buffer handle used to transfer and obtain information about the buffer.
 | int32_t size | size of memory<br><!--Device-int32_t size--><!--Device-int32_t size-End--> |
 | int32_t format | the format of memory<br><!--Device-int32_t format--><!--Device-int32_t format-End--> |
 | uint64_t usage | the usage of memory<br><!--Device-uint64_t usage--><!--Device-uint64_t usage-End--> |
-| void *virAddr | Virtual address of memory<br><!--Device-void *virAddr--><!--Device-void *virAddr-End--> |
+| void \*virAddr | Virtual address of memory<br><!--Device-void *virAddr--><!--Device-void *virAddr-End--> |
 | int32_t key | Shared memory key<br><!--Device-int32_t key--><!--Device-int32_t key-End--> |
 | uint64_t phyAddr | Physical address<br><!--Device-uint64_t phyAddr--><!--Device-uint64_t phyAddr-End--> |
 | uint32_t reserveFds | the number of reserved fd value<br><!--Device-uint32_t reserveFds--><!--Device-uint32_t reserveFds-End--> |

@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| const void* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
+| const void\* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
 | VkSwapchainCreateFlagsKHR flags | <!--Device-VkSwapchainCreateFlagsKHR flags--><!--Device-VkSwapchainCreateFlagsKHR flags-End--> |
 | VkSurfaceKHR surface | <!--Device-VkSurfaceKHR surface--><!--Device-VkSurfaceKHR surface-End--> |
 | uint32_t minImageCount | <!--Device-uint32_t minImageCount--><!--Device-uint32_t minImageCount-End--> |
@@ -22,7 +22,7 @@
 | VkImageUsageFlags imageUsage | <!--Device-VkImageUsageFlags imageUsage--><!--Device-VkImageUsageFlags imageUsage-End--> |
 | VkSharingMode imageSharingMode | <!--Device-VkSharingMode imageSharingMode--><!--Device-VkSharingMode imageSharingMode-End--> |
 | uint32_t queueFamilyIndexCount | <!--Device-uint32_t queueFamilyIndexCount--><!--Device-uint32_t queueFamilyIndexCount-End--> |
-| const uint32_t* pQueueFamilyIndices | <!--Device-const uint32_t* pQueueFamilyIndices--><!--Device-const uint32_t* pQueueFamilyIndices-End--> |
+| const uint32_t\* pQueueFamilyIndices | <!--Device-const uint32_t* pQueueFamilyIndices--><!--Device-const uint32_t* pQueueFamilyIndices-End--> |
 | VkSurfaceTransformFlagBitsKHR preTransform | <!--Device-VkSurfaceTransformFlagBitsKHR preTransform--><!--Device-VkSurfaceTransformFlagBitsKHR preTransform-End--> |
 | VkCompositeAlphaFlagBitsKHR compositeAlpha | <!--Device-VkCompositeAlphaFlagBitsKHR compositeAlpha--><!--Device-VkCompositeAlphaFlagBitsKHR compositeAlpha-End--> |
 | VkPresentModeKHR presentMode | <!--Device-VkPresentModeKHR presentMode--><!--Device-VkPresentModeKHR presentMode-End--> |

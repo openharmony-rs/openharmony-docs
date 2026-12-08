@@ -18,10 +18,10 @@ Declares the APIs for Transient task management.
 
 | Name | Description |
 | -- | -- |
-| [int32_t OH_BackgroundTaskManager_RequestSuspendDelay(const char* reason, TransientTask_Callback callback, TransientTask_DelaySuspendInfo *info)](#oh_backgroundtaskmanager_requestsuspenddelay) | Requests a transient task. |
-| [int32_t OH_BackgroundTaskManager_GetRemainingDelayTime(int32_t requestId, int32_t *delayTime)](#oh_backgroundtaskmanager_getremainingdelaytime) | Obtains the remaining time of a transient task. |
+| [int32_t OH_BackgroundTaskManager_RequestSuspendDelay(const char\* reason, TransientTask_Callback callback, TransientTask_DelaySuspendInfo \*info)](#oh_backgroundtaskmanager_requestsuspenddelay) | Requests a transient task. |
+| [int32_t OH_BackgroundTaskManager_GetRemainingDelayTime(int32_t requestId, int32_t \*delayTime)](#oh_backgroundtaskmanager_getremainingdelaytime) | Obtains the remaining time of a transient task. |
 | [int32_t OH_BackgroundTaskManager_CancelSuspendDelay(int32_t requestId)](#oh_backgroundtaskmanager_cancelsuspenddelay) | Cancels a transient task. |
-| [int32_t OH_BackgroundTaskManager_GetTransientTaskInfo(TransientTask_TransientTaskInfo *transientTaskInfo)](#oh_backgroundtaskmanager_gettransienttaskinfo) | Obtains all information about a transient task, including the remaining quota of the current day. |
+| [int32_t OH_BackgroundTaskManager_GetTransientTaskInfo(TransientTask_TransientTaskInfo \*transientTaskInfo)](#oh_backgroundtaskmanager_gettransienttaskinfo) | Obtains all information about a transient task, including the remaining quota of the current day. |
 
 ## Function description
 
@@ -45,9 +45,9 @@ Requests a transient task.
 
 | Parameter | Description |
 | -- | -- |
-| const char* reason | Reason for requesting the transient task. |
+| const char\* reason | Reason for requesting the transient task. |
 | [TransientTask_Callback](capi-transient-task-type-h.md#transienttask_callback) callback | Callback used to notify the application that the transient task is about to time out. Generally, the callback is invoked 6 seconds before the timeout. |
-| [TransientTask_DelaySuspendInfo](capi-transienttask-transienttask-delaysuspendinfo.md) *info | Indicates the info of delay request. |
+| [TransientTask_DelaySuspendInfo](capi-transienttask-transienttask-delaysuspendinfo.md) \*info | Indicates the info of delay request. |
 
 **Returns**:
 
@@ -76,7 +76,7 @@ Obtains the remaining time of a transient task.
 | Parameter | Description |
 | -- | -- |
 | int32_t requestId | Request ID of the transient task. |
-| int32_t *delayTime | Pointer to the remaining time of the transient task, in ms. |
+| int32_t \*delayTime | Pointer to the remaining time of the transient task, in ms. |
 
 **Returns**:
 
@@ -132,7 +132,7 @@ Obtains all information about a transient task, including the remaining quota of
 
 | Parameter | Description |
 | -- | -- |
-| [TransientTask_TransientTaskInfo](capi-transienttask-transienttask-transienttaskinfo.md) *transientTaskInfo | All information about a transient task. For details, see [TransientTask_TransientTaskInfo](capi-transienttask-transienttask-transienttaskinfo.md). |
+| [TransientTask_TransientTaskInfo](capi-transienttask-transienttask-transienttaskinfo.md) \*transientTaskInfo | All information about a transient task. For details, see [TransientTask_TransientTaskInfo](capi-transienttask-transienttask-transienttaskinfo.md). |
 
 **Returns**:
 

@@ -11,6 +11,6 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType               sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| [struct VkBaseOutStructure*](capi--vkbaseoutstructure.md)    pNext | <!--Device-struct VkBaseOutStructure* pNext--><!--Device-struct VkBaseOutStructure* pNext-End--> |
+| [struct VkBaseOutStructure\*](capi--vkbaseoutstructure.md)    pNext | <!--Device-struct VkBaseOutStructure* pNext--><!--Device-struct VkBaseOutStructure* pNext-End--> |
 
 

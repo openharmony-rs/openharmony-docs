@@ -33,9 +33,9 @@ Declares the APIs for implementing application access control.
 
 | Name | typedef keyword | Description |
 | -- | -- | -- |
-| [bool OH_AT_CheckSelfPermission(const char *permission)](#oh_at_checkselfpermission) | - | Checks whether a permission is granted to this application. |
-| [typedef void (\*OH_AT_PermissionsRequestResultCallback)(const OH_AT_PermissionsRequestResult *result, void *userData)](#oh_at_permissionsrequestresultcallback) | OH_AT_PermissionsRequestResultCallback | Callback function type of the permission request result. Callbacks may be triggered concurrently, and the triggering sequence is not guaranteed. |
-| [OH_AT_AbilityAccessControlErrorCode OH_AT_RequestPermissionsFromUser(const char *permissions[], int32_t permCount, OH_AT_PermissionsRequestResultCallback callback, void *userData)](#oh_at_requestpermissionsfromuser) | - | Supports independent binary startup pop-up windows to request user authorization. |
+| [bool OH_AT_CheckSelfPermission(const char \*permission)](#oh_at_checkselfpermission) | - | Checks whether a permission is granted to this application. |
+| [typedef void (\*OH_AT_PermissionsRequestResultCallback)(const OH_AT_PermissionsRequestResult \*result, void \*userData)](#oh_at_permissionsrequestresultcallback) | OH_AT_PermissionsRequestResultCallback | Callback function type of the permission request result. Callbacks may be triggered concurrently, and the triggering sequence is not guaranteed. |
+| [OH_AT_AbilityAccessControlErrorCode OH_AT_RequestPermissionsFromUser(const char \*permissions[], int32_t permCount, OH_AT_PermissionsRequestResultCallback callback, void \*userData)](#oh_at_requestpermissionsfromuser) | - | Supports independent binary startup pop-up windows to request user authorization. |
 
 ## Enum type description
 
@@ -114,7 +114,7 @@ Checks whether a permission is granted to this application.
 
 | Parameter | Description |
 | -- | -- |
-| const char *permission | - Pointer to the permission to check. |
+| const char \*permission | - Pointer to the permission to check. |
 
 **Returns**:
 
@@ -142,8 +142,8 @@ Callback function type of the permission request result. Callbacks may be trigge
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_AT_PermissionsRequestResult](capi-abilityaccesscontrol-oh-at-permissionsrequestresult.md) *result | [in] Permission request result. Must not be NULL. This parameter is valid only during the callback execution and becomes invalid after the callback is returned. The caller must not hold or release the result. |
-| void *userData | [in,out] User data passed to the callback. Can be empty. The callback may modify what userData points to. Its life cycle is the responsibility of the caller and must override the entire execution of the callback. |
+| [const OH_AT_PermissionsRequestResult](capi-abilityaccesscontrol-oh-at-permissionsrequestresult.md) \*result | [in] Permission request result. Must not be NULL. This parameter is valid only during the callback execution and becomes invalid after the callback is returned. The caller must not hold or release the result. |
+| void \*userData | [in,out] User data passed to the callback. Can be empty. The callback may modify what userData points to. Its life cycle is the responsibility of the caller and must override the entire execution of the callback. |
 
 ### OH_AT_RequestPermissionsFromUser()
 
@@ -165,10 +165,10 @@ Supports independent binary startup pop-up windows to request user authorization
 
 | Parameter | Description |
 | -- | -- |
-| const char *permissions[] | [in] Permission array to be requested. Must not be NULL and must not contain NULL or an empty string. Permissions must be declared in the startup application. Before this function returns, the system copies the permission name, so the caller can release the array and its strings after the function returns. |
+| const char \*permissions[] | [in] Permission array to be requested. Must not be NULL and must not contain NULL or an empty string. Permissions must be declared in the startup application. Before this function returns, the system copies the permission name, so the caller can release the array and its strings after the function returns. |
 | int32_t permCount | [in] Number of permissions. <br>The value cannot exceed 1024 and cannot be 0. |
 | [OH_AT_PermissionsRequestResultCallback](capi-ability-access-control-h.md#oh_at_permissionsrequestresultcallback) callback | [in] Callback function for receiving the authorization result of each permission. Must not be NULL. The result passed to the callback is valid only for the duration of the callback execution. If this function returns an error code, no callback is triggered. |
-| void *userData | [in] User data passed to the callback. The value can be NULL. Its life cycle is the responsibility of the caller and must cover the entire execution of the callback. |
+| void \*userData | [in] User data passed to the callback. The value can be NULL. Its life cycle is the responsibility of the caller and must cover the entire execution of the callback. |
 
 **Returns**:
 

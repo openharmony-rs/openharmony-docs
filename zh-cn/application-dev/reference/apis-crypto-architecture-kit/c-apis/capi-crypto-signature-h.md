@@ -34,28 +34,28 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| [OH_Crypto_ErrCode OH_CryptoVerify_Create(const char *algoName, OH_CryptoVerify **verify)](#oh_cryptoverify_create) | 根据给定的算法名称创建验签上下文。 |
-| [OH_Crypto_ErrCode OH_CryptoVerify_Init(OH_CryptoVerify *ctx, OH_CryptoPubKey *pubKey)](#oh_cryptoverify_init) | 使用给定的公钥初始化验签上下文。 |
-| [OH_Crypto_ErrCode OH_CryptoVerify_Update(OH_CryptoVerify *ctx, Crypto_DataBlob *in)](#oh_cryptoverify_update) | 追加待验签的消息数据。 |
-| [bool OH_CryptoVerify_Final(OH_CryptoVerify *ctx, Crypto_DataBlob *in, Crypto_DataBlob *signData)](#oh_cryptoverify_final) | 验签消息数据。 |
-| [OH_Crypto_ErrCode OH_CryptoVerify_Recover(OH_CryptoVerify *ctx, Crypto_DataBlob *signData, Crypto_DataBlob *rawSignData)](#oh_cryptoverify_recover) | 恢复签名数据，仅支持RSA算法。 |
-| [const char *OH_CryptoVerify_GetAlgoName(OH_CryptoVerify *ctx)](#oh_cryptoverify_getalgoname) | 获取验签上下文的算法名称。 |
-| [OH_Crypto_ErrCode OH_CryptoVerify_SetParam(OH_CryptoVerify *ctx, CryptoSignature_ParamType type, Crypto_DataBlob *value)](#oh_cryptoverify_setparam) | 设置验签上下文的指定参数。 |
-| [OH_Crypto_ErrCode OH_CryptoVerify_GetParam(OH_CryptoVerify *ctx, CryptoSignature_ParamType type, Crypto_DataBlob *value)](#oh_cryptoverify_getparam) | 获取验签上下文的指定参数。 |
-| [void OH_CryptoVerify_Destroy(OH_CryptoVerify *ctx)](#oh_cryptoverify_destroy) | 销毁验签上下文。 |
-| [OH_Crypto_ErrCode OH_CryptoSign_Create(const char *algoName, OH_CryptoSign **sign)](#oh_cryptosign_create) | 根据给定的算法名称创建签名上下文。 |
-| [OH_Crypto_ErrCode OH_CryptoSign_Init(OH_CryptoSign *ctx, OH_CryptoPrivKey *privKey)](#oh_cryptosign_init) | 初始化签名上下文。 |
-| [OH_Crypto_ErrCode OH_CryptoSign_Update(OH_CryptoSign *ctx, const Crypto_DataBlob *in)](#oh_cryptosign_update) | 更新待签名的数据。 |
-| [OH_Crypto_ErrCode OH_CryptoSign_Final(OH_CryptoSign *ctx, const Crypto_DataBlob *in, Crypto_DataBlob *out)](#oh_cryptosign_final) | 结束签名操作。 |
-| [const char *OH_CryptoSign_GetAlgoName(OH_CryptoSign *ctx)](#oh_cryptosign_getalgoname) | 获取签名上下文的算法名称。 |
-| [OH_Crypto_ErrCode OH_CryptoSign_SetParam(OH_CryptoSign *ctx, CryptoSignature_ParamType type, const Crypto_DataBlob *value)](#oh_cryptosign_setparam) | 设置签名上下文的指定参数。 |
-| [OH_Crypto_ErrCode OH_CryptoSign_GetParam(OH_CryptoSign *ctx, CryptoSignature_ParamType type, Crypto_DataBlob *value)](#oh_cryptosign_getparam) | 获取签名上下文的指定参数。 |
-| [void OH_CryptoSign_Destroy(OH_CryptoSign *ctx)](#oh_cryptosign_destroy) | 销毁签名上下文。 |
-| [OH_Crypto_ErrCode OH_CryptoEccSignatureSpec_Create(Crypto_DataBlob *eccSignature, OH_CryptoEccSignatureSpec **spec)](#oh_cryptoeccsignaturespec_create) | 创建ECC签名规格，同时支持SM2签名。 |
-| [OH_Crypto_ErrCode OH_CryptoEccSignatureSpec_GetRAndS(OH_CryptoEccSignatureSpec *spec, Crypto_DataBlob *r, Crypto_DataBlob *s)](#oh_cryptoeccsignaturespec_getrands) | 获取ECC签名规格中的r和s值。 |
-| [OH_Crypto_ErrCode OH_CryptoEccSignatureSpec_SetRAndS(OH_CryptoEccSignatureSpec *spec, Crypto_DataBlob *r, Crypto_DataBlob *s)](#oh_cryptoeccsignaturespec_setrands) | 设置ECC签名规格中的r和s值。 |
-| [OH_Crypto_ErrCode OH_CryptoEccSignatureSpec_Encode(OH_CryptoEccSignatureSpec *spec, Crypto_DataBlob *out)](#oh_cryptoeccsignaturespec_encode) | 将ECC签名规格编码为DER格式的签名数据。 |
-| [void OH_CryptoEccSignatureSpec_Destroy(OH_CryptoEccSignatureSpec *spec)](#oh_cryptoeccsignaturespec_destroy) | 销毁ECC签名规格。 |
+| [OH_Crypto_ErrCode OH_CryptoVerify_Create(const char \*algoName, OH_CryptoVerify \*\*verify)](#oh_cryptoverify_create) | 根据给定的算法名称创建验签上下文。 |
+| [OH_Crypto_ErrCode OH_CryptoVerify_Init(OH_CryptoVerify \*ctx, OH_CryptoPubKey \*pubKey)](#oh_cryptoverify_init) | 使用给定的公钥初始化验签上下文。 |
+| [OH_Crypto_ErrCode OH_CryptoVerify_Update(OH_CryptoVerify \*ctx, Crypto_DataBlob \*in)](#oh_cryptoverify_update) | 追加待验签的消息数据。 |
+| [bool OH_CryptoVerify_Final(OH_CryptoVerify \*ctx, Crypto_DataBlob \*in, Crypto_DataBlob \*signData)](#oh_cryptoverify_final) | 验签消息数据。 |
+| [OH_Crypto_ErrCode OH_CryptoVerify_Recover(OH_CryptoVerify \*ctx, Crypto_DataBlob \*signData, Crypto_DataBlob \*rawSignData)](#oh_cryptoverify_recover) | 恢复签名数据，仅支持RSA算法。 |
+| [const char \*OH_CryptoVerify_GetAlgoName(OH_CryptoVerify \*ctx)](#oh_cryptoverify_getalgoname) | 获取验签上下文的算法名称。 |
+| [OH_Crypto_ErrCode OH_CryptoVerify_SetParam(OH_CryptoVerify \*ctx, CryptoSignature_ParamType type, Crypto_DataBlob \*value)](#oh_cryptoverify_setparam) | 设置验签上下文的指定参数。 |
+| [OH_Crypto_ErrCode OH_CryptoVerify_GetParam(OH_CryptoVerify \*ctx, CryptoSignature_ParamType type, Crypto_DataBlob \*value)](#oh_cryptoverify_getparam) | 获取验签上下文的指定参数。 |
+| [void OH_CryptoVerify_Destroy(OH_CryptoVerify \*ctx)](#oh_cryptoverify_destroy) | 销毁验签上下文。 |
+| [OH_Crypto_ErrCode OH_CryptoSign_Create(const char \*algoName, OH_CryptoSign \*\*sign)](#oh_cryptosign_create) | 根据给定的算法名称创建签名上下文。 |
+| [OH_Crypto_ErrCode OH_CryptoSign_Init(OH_CryptoSign \*ctx, OH_CryptoPrivKey \*privKey)](#oh_cryptosign_init) | 初始化签名上下文。 |
+| [OH_Crypto_ErrCode OH_CryptoSign_Update(OH_CryptoSign \*ctx, const Crypto_DataBlob \*in)](#oh_cryptosign_update) | 更新待签名的数据。 |
+| [OH_Crypto_ErrCode OH_CryptoSign_Final(OH_CryptoSign \*ctx, const Crypto_DataBlob \*in, Crypto_DataBlob \*out)](#oh_cryptosign_final) | 结束签名操作。 |
+| [const char \*OH_CryptoSign_GetAlgoName(OH_CryptoSign \*ctx)](#oh_cryptosign_getalgoname) | 获取签名上下文的算法名称。 |
+| [OH_Crypto_ErrCode OH_CryptoSign_SetParam(OH_CryptoSign \*ctx, CryptoSignature_ParamType type, const Crypto_DataBlob \*value)](#oh_cryptosign_setparam) | 设置签名上下文的指定参数。 |
+| [OH_Crypto_ErrCode OH_CryptoSign_GetParam(OH_CryptoSign \*ctx, CryptoSignature_ParamType type, Crypto_DataBlob \*value)](#oh_cryptosign_getparam) | 获取签名上下文的指定参数。 |
+| [void OH_CryptoSign_Destroy(OH_CryptoSign \*ctx)](#oh_cryptosign_destroy) | 销毁签名上下文。 |
+| [OH_Crypto_ErrCode OH_CryptoEccSignatureSpec_Create(Crypto_DataBlob \*eccSignature, OH_CryptoEccSignatureSpec \*\*spec)](#oh_cryptoeccsignaturespec_create) | 创建ECC签名规格，同时支持SM2签名。 |
+| [OH_Crypto_ErrCode OH_CryptoEccSignatureSpec_GetRAndS(OH_CryptoEccSignatureSpec \*spec, Crypto_DataBlob \*r, Crypto_DataBlob \*s)](#oh_cryptoeccsignaturespec_getrands) | 获取ECC签名规格中的r和s值。 |
+| [OH_Crypto_ErrCode OH_CryptoEccSignatureSpec_SetRAndS(OH_CryptoEccSignatureSpec \*spec, Crypto_DataBlob \*r, Crypto_DataBlob \*s)](#oh_cryptoeccsignaturespec_setrands) | 设置ECC签名规格中的r和s值。 |
+| [OH_Crypto_ErrCode OH_CryptoEccSignatureSpec_Encode(OH_CryptoEccSignatureSpec \*spec, Crypto_DataBlob \*out)](#oh_cryptoeccsignaturespec_encode) | 将ECC签名规格编码为DER格式的签名数据。 |
+| [void OH_CryptoEccSignatureSpec_Destroy(OH_CryptoEccSignatureSpec \*spec)](#oh_cryptoeccsignaturespec_destroy) | 销毁ECC签名规格。 |
 
 ## 枚举类型说明
 
@@ -109,8 +109,8 @@ OH_Crypto_ErrCode OH_CryptoVerify_Create(const char *algoName, OH_CryptoVerify *
 
 | 参数项 | 描述 |
 | -- | -- |
-| const char *algoName | [in] 验签算法名称，不能为NULL。取值如下： - RSA PKCS1模式：格式为"RSA\|PKCS1\|摘要"，示例："RSA\|PKCS1\|SHA256"、"RSA\|PKCS1\|SHA512"。 摘要支持"MD5"、"SHA1"、"SHA224"、"SHA256"、"SHA384"、"SHA512"。 - RSA PSS模式：格式为"RSA\|PSS\|摘要\|MGF1摘要"，示例："RSA\|PSS\|SHA256\|MGF1_SHA256"。 摘要支持"MD5"、"SHA1"、"SHA224"、"SHA256"、"SHA384"、"SHA512"。 MGF1摘要支持"MGF1_MD5"、"MGF1_SHA1"、"MGF1_SHA224"、"MGF1_SHA256"、"MGF1_SHA384"、"MGF1_SHA512"。 - RSA验签恢复：格式为"RSA\|PKCS1\|摘要\|Recover"，示例："RSA\|PKCS1\|SHA256\|Recover"、"RSA\|PKCS1\|SHA512\|Recover"。 摘要支持"NoHash"、"MD5"、"SHA1"、"SHA224"、"SHA256"、"SHA384"、"SHA512"。 - ECDSA算法：格式为"ECC\|摘要"，示例："ECC\|SHA256"、"ECC\|SHA384"。 摘要支持"SHA1"、"SHA224"、"SHA256"、"SHA384"、"SHA512"。 - DSA算法：格式为"DSA\|摘要"，示例："DSA\|SHA256"、"DSA\|SHA384"。 摘要支持"NoHash"、"SHA1"、"SHA224"、"SHA256"、"SHA384"、"SHA512"。 - SM2算法：取值为"SM2\|SM3"。 - Ed25519算法：取值为"Ed25519"。 |
-| [OH_CryptoVerify](capi-cryptosignatureapi-oh-cryptoverify.md) **verify | [out] 指向验签上下文指针的指针。verify不能为NULL，*verify必须为NULL。 |
+| const char \*algoName | [in] 验签算法名称，不能为NULL。取值如下： - RSA PKCS1模式：格式为"RSA\|PKCS1\|摘要"，示例："RSA\|PKCS1\|SHA256"、"RSA\|PKCS1\|SHA512"。 摘要支持"MD5"、"SHA1"、"SHA224"、"SHA256"、"SHA384"、"SHA512"。 - RSA PSS模式：格式为"RSA\|PSS\|摘要\|MGF1摘要"，示例："RSA\|PSS\|SHA256\|MGF1_SHA256"。 摘要支持"MD5"、"SHA1"、"SHA224"、"SHA256"、"SHA384"、"SHA512"。 MGF1摘要支持"MGF1_MD5"、"MGF1_SHA1"、"MGF1_SHA224"、"MGF1_SHA256"、"MGF1_SHA384"、"MGF1_SHA512"。 - RSA验签恢复：格式为"RSA\|PKCS1\|摘要\|Recover"，示例："RSA\|PKCS1\|SHA256\|Recover"、"RSA\|PKCS1\|SHA512\|Recover"。 摘要支持"NoHash"、"MD5"、"SHA1"、"SHA224"、"SHA256"、"SHA384"、"SHA512"。 - ECDSA算法：格式为"ECC\|摘要"，示例："ECC\|SHA256"、"ECC\|SHA384"。 摘要支持"SHA1"、"SHA224"、"SHA256"、"SHA384"、"SHA512"。 - DSA算法：格式为"DSA\|摘要"，示例："DSA\|SHA256"、"DSA\|SHA384"。 摘要支持"NoHash"、"SHA1"、"SHA224"、"SHA256"、"SHA384"、"SHA512"。 - SM2算法：取值为"SM2\|SM3"。 - Ed25519算法：取值为"Ed25519"。 |
+| [OH_CryptoVerify](capi-cryptosignatureapi-oh-cryptoverify.md) \*\*verify | [out] 指向验签上下文指针的指针。verify不能为NULL，*verify必须为NULL。 |
 
 **返回值：**
 
@@ -143,8 +143,8 @@ OH_Crypto_ErrCode OH_CryptoVerify_Init(OH_CryptoVerify *ctx, OH_CryptoPubKey *pu
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_CryptoVerify](capi-cryptosignatureapi-oh-cryptoverify.md) *ctx | [in] 验签上下文。不能为NULL。 |
-| [OH_CryptoPubKey](capi-cryptoasymkeyapi-oh-cryptopubkey.md) *pubKey | [in] 公钥。不能为NULL。 |
+| [OH_CryptoVerify](capi-cryptosignatureapi-oh-cryptoverify.md) \*ctx | [in] 验签上下文。不能为NULL。 |
+| [OH_CryptoPubKey](capi-cryptoasymkeyapi-oh-cryptopubkey.md) \*pubKey | [in] 公钥。不能为NULL。 |
 
 **返回值：**
 
@@ -179,8 +179,8 @@ OH_Crypto_ErrCode OH_CryptoVerify_Update(OH_CryptoVerify *ctx, Crypto_DataBlob *
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_CryptoVerify](capi-cryptosignatureapi-oh-cryptoverify.md) *ctx | [in] 验签上下文。不能为NULL。 |
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *in | [in] 待验签的数据。不能为NULL。 |
+| [OH_CryptoVerify](capi-cryptosignatureapi-oh-cryptoverify.md) \*ctx | [in] 验签上下文。不能为NULL。 |
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) \*in | [in] 待验签的数据。不能为NULL。 |
 
 **返回值：**
 
@@ -213,9 +213,9 @@ bool OH_CryptoVerify_Final(OH_CryptoVerify *ctx, Crypto_DataBlob *in, Crypto_Dat
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_CryptoVerify](capi-cryptosignatureapi-oh-cryptoverify.md) *ctx | [in] 验签上下文。不能为NULL。 |
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *in | [in] 待验签的数据。如果数据已通过[OH_CryptoVerify_Update](capi-crypto-signature-h.md#oh_cryptoverify_update)接口更新了所有数据，此参数可以为NULL。 |
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *signData | [in] 签名数据。不能为NULL。 |
+| [OH_CryptoVerify](capi-cryptosignatureapi-oh-cryptoverify.md) \*ctx | [in] 验签上下文。不能为NULL。 |
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) \*in | [in] 待验签的数据。如果数据已通过[OH_CryptoVerify_Update](capi-crypto-signature-h.md#oh_cryptoverify_update)接口更新了所有数据，此参数可以为NULL。 |
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) \*signData | [in] 签名数据。不能为NULL。 |
 
 **返回值：**
 
@@ -245,9 +245,9 @@ OH_Crypto_ErrCode OH_CryptoVerify_Recover(OH_CryptoVerify *ctx, Crypto_DataBlob 
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_CryptoVerify](capi-cryptosignatureapi-oh-cryptoverify.md) *ctx | [in] 验签上下文。不能为NULL。 |
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *signData | [in] 签名数据。不能为NULL。 |
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *rawSignData | [out] 指向用于存储原始签名数据的Crypto_DataBlob结构体的指针。不能为NULL。 调用前需将rawSignData初始化为{0}， 不要预分配rawSignData->data内存。 |
+| [OH_CryptoVerify](capi-cryptosignatureapi-oh-cryptoverify.md) \*ctx | [in] 验签上下文。不能为NULL。 |
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) \*signData | [in] 签名数据。不能为NULL。 |
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) \*rawSignData | [out] 指向用于存储原始签名数据的Crypto_DataBlob结构体的指针。不能为NULL。 调用前需将rawSignData初始化为{0}， 不要预分配rawSignData->data内存。 |
 
 **返回值：**
 
@@ -275,13 +275,13 @@ const char *OH_CryptoVerify_GetAlgoName(OH_CryptoVerify *ctx)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_CryptoVerify](capi-cryptosignatureapi-oh-cryptoverify.md) *ctx | [in] 验签上下文。不能为NULL。 |
+| [OH_CryptoVerify](capi-cryptosignatureapi-oh-cryptoverify.md) \*ctx | [in] 验签上下文。不能为NULL。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| const char * | 返回验签算法名称，不需要调用者释放，在上下文销毁后不可使用。 |
+| const char \* | 返回验签算法名称，不需要调用者释放，在上下文销毁后不可使用。 |
 
 ### OH_CryptoVerify_SetParam()
 
@@ -303,9 +303,9 @@ OH_Crypto_ErrCode OH_CryptoVerify_SetParam(OH_CryptoVerify *ctx, CryptoSignature
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_CryptoVerify](capi-cryptosignatureapi-oh-cryptoverify.md) *ctx | [in] 验签上下文。不能为NULL。 |
+| [OH_CryptoVerify](capi-cryptosignatureapi-oh-cryptoverify.md) \*ctx | [in] 验签上下文。不能为NULL。 |
 | [CryptoSignature_ParamType](capi-crypto-signature-h.md#cryptosignature_paramtype) type | [in] 签名参数类型。 |
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *value | [in] 输入数据。本接口会对value中的数据进行深拷贝，调用者在接口返回后可立即释放value。不能为NULL。 |
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) \*value | [in] 输入数据。本接口会对value中的数据进行深拷贝，调用者在接口返回后可立即释放value。不能为NULL。 |
 
 **返回值：**
 
@@ -335,9 +335,9 @@ OH_Crypto_ErrCode OH_CryptoVerify_GetParam(OH_CryptoVerify *ctx, CryptoSignature
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_CryptoVerify](capi-cryptosignatureapi-oh-cryptoverify.md) *ctx | [in] 验签上下文。不能为NULL。 |
+| [OH_CryptoVerify](capi-cryptosignatureapi-oh-cryptoverify.md) \*ctx | [in] 验签上下文。不能为NULL。 |
 | [CryptoSignature_ParamType](capi-crypto-signature-h.md#cryptosignature_paramtype) type | [in] 签名参数类型。 |
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *value | [out] 指向用于存储输出数据的Crypto_DataBlob结构体的指针。不能为NULL。 调用前需将value初始化为{0}，不要预分配 value->data内存。 |
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) \*value | [out] 指向用于存储输出数据的Crypto_DataBlob结构体的指针。不能为NULL。 调用前需将value初始化为{0}，不要预分配 value->data内存。 |
 
 **返回值：**
 
@@ -365,7 +365,7 @@ void OH_CryptoVerify_Destroy(OH_CryptoVerify *ctx)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_CryptoVerify](capi-cryptosignatureapi-oh-cryptoverify.md) *ctx | [in] 验签上下文。 |
+| [OH_CryptoVerify](capi-cryptosignatureapi-oh-cryptoverify.md) \*ctx | [in] 验签上下文。 |
 
 ### OH_CryptoSign_Create()
 
@@ -389,8 +389,8 @@ OH_Crypto_ErrCode OH_CryptoSign_Create(const char *algoName, OH_CryptoSign **sig
 
 | 参数项 | 描述 |
 | -- | -- |
-| const char *algoName | [in] 签名算法名称，不能为NULL。取值如下： - RSA PKCS1模式：格式为"RSA\|PKCS1\|摘要"，示例："RSA\|PKCS1\|SHA256"、"RSA\|PKCS1\|SHA512"。 摘要支持"MD5"、"SHA1"、"SHA224"、"SHA256"、"SHA384"、"SHA512"。 - RSA PSS模式：格式为"RSA\|PSS\|摘要\|MGF1摘要"，示例："RSA\|PSS\|SHA256\|MGF1_SHA256"。 摘要支持"MD5"、"SHA1"、"SHA224"、"SHA256"、"SHA384"、"SHA512"。 MGF1摘要支持"MGF1_MD5"、"MGF1_SHA1"、"MGF1_SHA224"、"MGF1_SHA256"、"MGF1_SHA384"、"MGF1_SHA512"。 - RSA仅签名：格式为"RSA\|PKCS1\|摘要\|OnlySign"，示例："RSA\|PKCS1\|SHA256\|OnlySign"、"RSA\|PKCS1\|SHA512\|OnlySign"。 摘要支持"NoHash"、"MD5"、"SHA1"、"SHA224"、"SHA256"、"SHA384"、"SHA512"。 - ECDSA算法：格式为"ECC\|摘要"，示例："ECC\|SHA256"、"ECC\|SHA384"。 摘要支持"SHA1"、"SHA224"、"SHA256"、"SHA384"、"SHA512"。 - DSA算法：格式为"DSA\|摘要"，示例："DSA\|SHA256"、"DSA\|SHA384"。 摘要支持"NoHash"、"SHA1"、"SHA224"、"SHA256"、"SHA384"、"SHA512"。 - SM2算法：取值为"SM2\|SM3"。 - Ed25519算法：取值为"Ed25519"。 |
-| [OH_CryptoSign](capi-cryptosignatureapi-oh-cryptosign.md) **sign | [out] 指向签名上下文指针的指针。sign不能为NULL，*sign必须为NULL。 |
+| const char \*algoName | [in] 签名算法名称，不能为NULL。取值如下： - RSA PKCS1模式：格式为"RSA\|PKCS1\|摘要"，示例："RSA\|PKCS1\|SHA256"、"RSA\|PKCS1\|SHA512"。 摘要支持"MD5"、"SHA1"、"SHA224"、"SHA256"、"SHA384"、"SHA512"。 - RSA PSS模式：格式为"RSA\|PSS\|摘要\|MGF1摘要"，示例："RSA\|PSS\|SHA256\|MGF1_SHA256"。 摘要支持"MD5"、"SHA1"、"SHA224"、"SHA256"、"SHA384"、"SHA512"。 MGF1摘要支持"MGF1_MD5"、"MGF1_SHA1"、"MGF1_SHA224"、"MGF1_SHA256"、"MGF1_SHA384"、"MGF1_SHA512"。 - RSA仅签名：格式为"RSA\|PKCS1\|摘要\|OnlySign"，示例："RSA\|PKCS1\|SHA256\|OnlySign"、"RSA\|PKCS1\|SHA512\|OnlySign"。 摘要支持"NoHash"、"MD5"、"SHA1"、"SHA224"、"SHA256"、"SHA384"、"SHA512"。 - ECDSA算法：格式为"ECC\|摘要"，示例："ECC\|SHA256"、"ECC\|SHA384"。 摘要支持"SHA1"、"SHA224"、"SHA256"、"SHA384"、"SHA512"。 - DSA算法：格式为"DSA\|摘要"，示例："DSA\|SHA256"、"DSA\|SHA384"。 摘要支持"NoHash"、"SHA1"、"SHA224"、"SHA256"、"SHA384"、"SHA512"。 - SM2算法：取值为"SM2\|SM3"。 - Ed25519算法：取值为"Ed25519"。 |
+| [OH_CryptoSign](capi-cryptosignatureapi-oh-cryptosign.md) \*\*sign | [out] 指向签名上下文指针的指针。sign不能为NULL，*sign必须为NULL。 |
 
 **返回值：**
 
@@ -423,8 +423,8 @@ OH_Crypto_ErrCode OH_CryptoSign_Init(OH_CryptoSign *ctx, OH_CryptoPrivKey *privK
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_CryptoSign](capi-cryptosignatureapi-oh-cryptosign.md) *ctx | [in] 签名上下文。不能为NULL。 |
-| [OH_CryptoPrivKey](capi-cryptoasymkeyapi-oh-cryptoprivkey.md) *privKey | [in] 私钥。不能为NULL。 |
+| [OH_CryptoSign](capi-cryptosignatureapi-oh-cryptosign.md) \*ctx | [in] 签名上下文。不能为NULL。 |
+| [OH_CryptoPrivKey](capi-cryptoasymkeyapi-oh-cryptoprivkey.md) \*privKey | [in] 私钥。不能为NULL。 |
 
 **返回值：**
 
@@ -458,8 +458,8 @@ OH_Crypto_ErrCode OH_CryptoSign_Update(OH_CryptoSign *ctx, const Crypto_DataBlob
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_CryptoSign](capi-cryptosignatureapi-oh-cryptosign.md) *ctx | [in] 签名上下文。不能为NULL。 |
-| [const Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *in | [in] 待签名的数据。不能为NULL。 |
+| [OH_CryptoSign](capi-cryptosignatureapi-oh-cryptosign.md) \*ctx | [in] 签名上下文。不能为NULL。 |
+| [const Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) \*in | [in] 待签名的数据。不能为NULL。 |
 
 **返回值：**
 
@@ -494,9 +494,9 @@ OH_Crypto_ErrCode OH_CryptoSign_Final(OH_CryptoSign *ctx, const Crypto_DataBlob 
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_CryptoSign](capi-cryptosignatureapi-oh-cryptosign.md) *ctx | [in] 签名上下文。不能为NULL。 |
-| [const Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *in | [in] 待签名的数据。如果数据已通过[OH_CryptoSign_Update](capi-crypto-signature-h.md#oh_cryptosign_update)接口更新了所有数据，此参数可以为NULL。 |
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *out | [out] 指向用于存储签名结果的Crypto_DataBlob结构体的指针。不能为NULL。调用前需将out初始化为{0}，不要预分配out->data内存。 |
+| [OH_CryptoSign](capi-cryptosignatureapi-oh-cryptosign.md) \*ctx | [in] 签名上下文。不能为NULL。 |
+| [const Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) \*in | [in] 待签名的数据。如果数据已通过[OH_CryptoSign_Update](capi-crypto-signature-h.md#oh_cryptosign_update)接口更新了所有数据，此参数可以为NULL。 |
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) \*out | [out] 指向用于存储签名结果的Crypto_DataBlob结构体的指针。不能为NULL。调用前需将out初始化为{0}，不要预分配out->data内存。 |
 
 **返回值：**
 
@@ -524,13 +524,13 @@ const char *OH_CryptoSign_GetAlgoName(OH_CryptoSign *ctx)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_CryptoSign](capi-cryptosignatureapi-oh-cryptosign.md) *ctx | [in] 签名上下文。不能为NULL。 |
+| [OH_CryptoSign](capi-cryptosignatureapi-oh-cryptosign.md) \*ctx | [in] 签名上下文。不能为NULL。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| const char * | 返回签名算法名称，不需要调用者释放，在上下文销毁后不可使用。 |
+| const char \* | 返回签名算法名称，不需要调用者释放，在上下文销毁后不可使用。 |
 
 ### OH_CryptoSign_SetParam()
 
@@ -552,9 +552,9 @@ OH_Crypto_ErrCode OH_CryptoSign_SetParam(OH_CryptoSign *ctx, CryptoSignature_Par
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_CryptoSign](capi-cryptosignatureapi-oh-cryptosign.md) *ctx | [in] 签名上下文。不能为NULL。 |
+| [OH_CryptoSign](capi-cryptosignatureapi-oh-cryptosign.md) \*ctx | [in] 签名上下文。不能为NULL。 |
 | [CryptoSignature_ParamType](capi-crypto-signature-h.md#cryptosignature_paramtype) type | [in] 签名参数类型。 |
-| [const Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *value | [in] 输入数据。本接口会对value中的数据进行深拷贝，调用者在接口返回后可立即释放value。不能为NULL。 |
+| [const Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) \*value | [in] 输入数据。本接口会对value中的数据进行深拷贝，调用者在接口返回后可立即释放value。不能为NULL。 |
 
 **返回值：**
 
@@ -584,9 +584,9 @@ OH_Crypto_ErrCode OH_CryptoSign_GetParam(OH_CryptoSign *ctx, CryptoSignature_Par
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_CryptoSign](capi-cryptosignatureapi-oh-cryptosign.md) *ctx | [in] 签名上下文。不能为NULL。 |
+| [OH_CryptoSign](capi-cryptosignatureapi-oh-cryptosign.md) \*ctx | [in] 签名上下文。不能为NULL。 |
 | [CryptoSignature_ParamType](capi-crypto-signature-h.md#cryptosignature_paramtype) type | [in] 签名参数类型。 |
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *value | [out] 指向用于存储输出数据的Crypto_DataBlob结构体的指针。不能为NULL。 调用前需将value初始化为{0}，不要预分配 value->data内存。 |
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) \*value | [out] 指向用于存储输出数据的Crypto_DataBlob结构体的指针。不能为NULL。 调用前需将value初始化为{0}，不要预分配 value->data内存。 |
 
 **返回值：**
 
@@ -614,7 +614,7 @@ void OH_CryptoSign_Destroy(OH_CryptoSign *ctx)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_CryptoSign](capi-cryptosignatureapi-oh-cryptosign.md) *ctx | [in] 签名上下文。 |
+| [OH_CryptoSign](capi-cryptosignatureapi-oh-cryptosign.md) \*ctx | [in] 签名上下文。 |
 
 ### OH_CryptoEccSignatureSpec_Create()
 
@@ -638,8 +638,8 @@ OH_Crypto_ErrCode OH_CryptoEccSignatureSpec_Create(Crypto_DataBlob *eccSignature
 
 | 参数项 | 描述 |
 | -- | -- |
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *eccSignature | [in] DER格式的ECC签名数据，如果为NULL则创建空的签名规格。 |
-| [OH_CryptoEccSignatureSpec](capi-cryptosignatureapi-oh-cryptoeccsignaturespec.md) **spec | [out] 指向ECC签名规格指针的指针。spec不能为NULL，*spec必须为NULL。 |
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) \*eccSignature | [in] DER格式的ECC签名数据，如果为NULL则创建空的签名规格。 |
+| [OH_CryptoEccSignatureSpec](capi-cryptosignatureapi-oh-cryptoeccsignaturespec.md) \*\*spec | [out] 指向ECC签名规格指针的指针。spec不能为NULL，*spec必须为NULL。 |
 
 **返回值：**
 
@@ -675,9 +675,9 @@ OH_Crypto_ErrCode OH_CryptoEccSignatureSpec_GetRAndS(OH_CryptoEccSignatureSpec *
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_CryptoEccSignatureSpec](capi-cryptosignatureapi-oh-cryptoeccsignaturespec.md) *spec | [in] ECC签名规格。不能为NULL。 |
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *r | [out] 指向用于存储r值的Crypto_DataBlob结构体的指针。不能为NULL。调用前需将r初始化为{0}，不要预分配r->data内存。 |
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *s | [out] 指向用于存储s值的Crypto_DataBlob结构体的指针。不能为NULL。调用前需将s初始化为{0}，不要预分配s->data内存。 |
+| [OH_CryptoEccSignatureSpec](capi-cryptosignatureapi-oh-cryptoeccsignaturespec.md) \*spec | [in] ECC签名规格。不能为NULL。 |
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) \*r | [out] 指向用于存储r值的Crypto_DataBlob结构体的指针。不能为NULL。调用前需将r初始化为{0}，不要预分配r->data内存。 |
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) \*s | [out] 指向用于存储s值的Crypto_DataBlob结构体的指针。不能为NULL。调用前需将s初始化为{0}，不要预分配s->data内存。 |
 
 **返回值：**
 
@@ -705,9 +705,9 @@ OH_Crypto_ErrCode OH_CryptoEccSignatureSpec_SetRAndS(OH_CryptoEccSignatureSpec *
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_CryptoEccSignatureSpec](capi-cryptosignatureapi-oh-cryptoeccsignaturespec.md) *spec | [in] ECC签名规格。不能为NULL。 |
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *r | [in] r值。本接口会对r和s中的数据进行深拷贝，调用者在接口返回后可立即释放r和s。不能为NULL。 |
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *s | [in] s值。不能为NULL。 |
+| [OH_CryptoEccSignatureSpec](capi-cryptosignatureapi-oh-cryptoeccsignaturespec.md) \*spec | [in] ECC签名规格。不能为NULL。 |
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) \*r | [in] r值。本接口会对r和s中的数据进行深拷贝，调用者在接口返回后可立即释放r和s。不能为NULL。 |
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) \*s | [in] s值。不能为NULL。 |
 
 **返回值：**
 
@@ -742,8 +742,8 @@ OH_Crypto_ErrCode OH_CryptoEccSignatureSpec_Encode(OH_CryptoEccSignatureSpec *sp
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_CryptoEccSignatureSpec](capi-cryptosignatureapi-oh-cryptoeccsignaturespec.md) *spec | [in] ECC签名规格。不能为NULL。 |
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *out | [out] 指向用于存储编码签名数据的Crypto_DataBlob结构体的指针。不能为NULL。 调用前需将out初始化为{0}，不要预分配 out->data内存。 |
+| [OH_CryptoEccSignatureSpec](capi-cryptosignatureapi-oh-cryptoeccsignaturespec.md) \*spec | [in] ECC签名规格。不能为NULL。 |
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) \*out | [out] 指向用于存储编码签名数据的Crypto_DataBlob结构体的指针。不能为NULL。 调用前需将out初始化为{0}，不要预分配 out->data内存。 |
 
 **返回值：**
 
@@ -771,6 +771,6 @@ void OH_CryptoEccSignatureSpec_Destroy(OH_CryptoEccSignatureSpec *spec)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_CryptoEccSignatureSpec](capi-cryptosignatureapi-oh-cryptoeccsignaturespec.md) *spec | [in] ECC签名规格。 |
+| [OH_CryptoEccSignatureSpec](capi-cryptosignatureapi-oh-cryptoeccsignaturespec.md) \*spec | [in] ECC签名规格。 |
 
 

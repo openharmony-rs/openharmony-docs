@@ -11,6 +11,6 @@
 | Name | Description |
 | -- | -- |
 | long t_type | <!--Device-long t_type--><!--Device-long t_type-End--> |
-| char *t_name | <!--Device-char *t_name--><!--Device-char *t_name-End--> |
+| char \*t_name | <!--Device-char *t_name--><!--Device-char *t_name-End--> |
 
 

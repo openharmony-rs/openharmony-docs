@@ -57,15 +57,15 @@ Defines the data structures for the C APIs of the network connection module.
 
 | Name | typedef keyword | Description |
 | -- | -- | -- |
-| [typedef int (\*OH_NetConn_CustomDnsResolver)(const char *host, const char *serv, const struct addrinfo *hint, struct addrinfo **res)](#oh_netconn_customdnsresolver) | OH_NetConn_CustomDnsResolver | Defines the pointer to the custom DNS resolver. |
-| [typedef void (\*OH_NetConn_AppHttpProxyChange)(NetConn_HttpProxy *proxy)](#oh_netconn_apphttpproxychange) | OH_NetConn_AppHttpProxyChange | Defines the callback invoked when the HTTP proxy information of the application changes. |
-| [typedef void (\*OH_NetConn_GlobalHttpProxyRefreshCallback)(int32_t result, const NetConn_HttpProxy *proxy, void *userContext)](#oh_netconn_globalhttpproxyrefreshcallback) | OH_NetConn_GlobalHttpProxyRefreshCallback | Triggered for the result of global HTTP proxy re-authentication. |
-| [typedef void (\*OH_NetConn_NetworkAvailable)(NetConn_NetHandle *netHandle)](#oh_netconn_networkavailable) | OH_NetConn_NetworkAvailable | Defines the callback invoked when the network is available. |
-| [typedef void (\*OH_NetConn_NetCapabilitiesChange)(NetConn_NetHandle *netHandle, NetConn_NetCapabilities *netCapabilities)](#oh_netconn_netcapabilitieschange) | OH_NetConn_NetCapabilitiesChange | Defines the callback invoked when the network capabilities change. |
-| [typedef void (\*OH_NetConn_NetConnectionPropertiesChange)(NetConn_NetHandle *netHandle, NetConn_ConnectionProperties *connConnetionProperties)](#oh_netconn_netconnectionpropertieschange) | OH_NetConn_NetConnectionPropertiesChange | Defines the callback invoked when network connection properties change. |
-| [typedef void (\*OH_NetConn_NetLost)(NetConn_NetHandle *netHandle)](#oh_netconn_netlost) | OH_NetConn_NetLost | Defines the callback invoked when the network is disconnected. |
+| [typedef int (\*OH_NetConn_CustomDnsResolver)(const char \*host, const char \*serv, const struct addrinfo \*hint, struct addrinfo \*\*res)](#oh_netconn_customdnsresolver) | OH_NetConn_CustomDnsResolver | Defines the pointer to the custom DNS resolver. |
+| [typedef void (\*OH_NetConn_AppHttpProxyChange)(NetConn_HttpProxy \*proxy)](#oh_netconn_apphttpproxychange) | OH_NetConn_AppHttpProxyChange | Defines the callback invoked when the HTTP proxy information of the application changes. |
+| [typedef void (\*OH_NetConn_GlobalHttpProxyRefreshCallback)(int32_t result, const NetConn_HttpProxy \*proxy, void \*userContext)](#oh_netconn_globalhttpproxyrefreshcallback) | OH_NetConn_GlobalHttpProxyRefreshCallback | Triggered for the result of global HTTP proxy re-authentication. |
+| [typedef void (\*OH_NetConn_NetworkAvailable)(NetConn_NetHandle \*netHandle)](#oh_netconn_networkavailable) | OH_NetConn_NetworkAvailable | Defines the callback invoked when the network is available. |
+| [typedef void (\*OH_NetConn_NetCapabilitiesChange)(NetConn_NetHandle \*netHandle, NetConn_NetCapabilities \*netCapabilities)](#oh_netconn_netcapabilitieschange) | OH_NetConn_NetCapabilitiesChange | Defines the callback invoked when the network capabilities change. |
+| [typedef void (\*OH_NetConn_NetConnectionPropertiesChange)(NetConn_NetHandle \*netHandle, NetConn_ConnectionProperties \*connConnetionProperties)](#oh_netconn_netconnectionpropertieschange) | OH_NetConn_NetConnectionPropertiesChange | Defines the callback invoked when network connection properties change. |
+| [typedef void (\*OH_NetConn_NetLost)(NetConn_NetHandle \*netHandle)](#oh_netconn_netlost) | OH_NetConn_NetLost | Defines the callback invoked when the network is disconnected. |
 | [typedef void (\*OH_NetConn_NetUnavailable)(void)](#oh_netconn_netunavailable) | OH_NetConn_NetUnavailable | Defines the callback invoked when the network is unavailable. This callback is triggered when the network is not activated within the specified timeout interval. If the timeout interval is not set, this callback is not triggered. |
-| [typedef void (\*OH_NetConn_NetBlockStatusChange)(NetConn_NetHandle *netHandle, bool blocked)](#oh_netconn_netblockstatuschange) | OH_NetConn_NetBlockStatusChange | Defines the callback invoked when the network blocking status changes. |
+| [typedef void (\*OH_NetConn_NetBlockStatusChange)(NetConn_NetHandle \*netHandle, bool blocked)](#oh_netconn_netblockstatuschange) | OH_NetConn_NetBlockStatusChange | Defines the callback invoked when the network blocking status changes. |
 
 ## Enum type description
 
@@ -187,10 +187,10 @@ Defines the pointer to the custom DNS resolver.
 
 | Parameter | Description |
 | -- | -- |
-| const char *host | Host name. |
-| const char *serv | Service name. |
-| const struct addrinfo *hint | Pointer to the addrinfo structure. |
-| struct addrinfo **res | DNS query result, which is in the format of linked lists. |
+| const char \*host | Host name. |
+| const char \*serv | Service name. |
+| const struct addrinfo \*hint | Pointer to the addrinfo structure. |
+| struct addrinfo \*\*res | DNS query result, which is in the format of linked lists. |
 
 ### OH_NetConn_AppHttpProxyChange()
 
@@ -212,7 +212,7 @@ Defines the callback invoked when the HTTP proxy information of the application 
 
 | Parameter | Description |
 | -- | -- |
-| [NetConn_HttpProxy](capi-netconnection-netconn-httpproxy.md) *proxy | Changed proxy information, which may be a null pointer. |
+| [NetConn_HttpProxy](capi-netconnection-netconn-httpproxy.md) \*proxy | Changed proxy information, which may be a null pointer. |
 
 ### OH_NetConn_GlobalHttpProxyRefreshCallback()
 
@@ -235,8 +235,8 @@ Triggered for the result of global HTTP proxy re-authentication.
 | Parameter | Description |
 | -- | -- |
 | int32_t result | Re-authentication result. **0** indicates success, and other values indicate failure. |
-| [const NetConn_HttpProxy](capi-netconnection-netconn-httpproxy.md) *proxy | When re-authentication succeeds (**result** is **0**), indicates the refreshed global HTTP proxy information. When re-authentication fails (**result** is not **0**), **proxy** is **NULL**. This **proxy**<br>object is held by the system and is valid only within this callback function. The caller must not release or modify it. If the caller needs to continue using the proxy information after the callback returns, a deep copy must be made. |
-| void *userContext | User-defined data. The system does not access, copy, or release this data. |
+| [const NetConn_HttpProxy](capi-netconnection-netconn-httpproxy.md) \*proxy | When re-authentication succeeds (**result** is **0**), indicates the refreshed global HTTP proxy information. When re-authentication fails (**result** is not **0**), **proxy** is **NULL**. This **proxy**<br>object is held by the system and is valid only within this callback function. The caller must not release or modify it. If the caller needs to continue using the proxy information after the callback returns, a deep copy must be made. |
+| void \*userContext | User-defined data. The system does not access, copy, or release this data. |
 
 ### OH_NetConn_NetworkAvailable()
 
@@ -258,7 +258,7 @@ Defines the callback invoked when the network is available.
 
 | Parameter | Description |
 | -- | -- |
-| [NetConn_NetHandle](capi-netconnection-netconn-nethandle.md) *netHandle | Network handle. |
+| [NetConn_NetHandle](capi-netconnection-netconn-nethandle.md) \*netHandle | Network handle. |
 
 ### OH_NetConn_NetCapabilitiesChange()
 
@@ -280,8 +280,8 @@ Defines the callback invoked when the network capabilities change.
 
 | Parameter | Description |
 | -- | -- |
-| [NetConn_NetHandle](capi-netconnection-netconn-nethandle.md) *netHandle | Network handle. |
-| [NetConn_NetCapabilities](capi-netconnection-netconn-netcapabilities.md) *netCapabilities | Network capability set. |
+| [NetConn_NetHandle](capi-netconnection-netconn-nethandle.md) \*netHandle | Network handle. |
+| [NetConn_NetCapabilities](capi-netconnection-netconn-netcapabilities.md) \*netCapabilities | Network capability set. |
 
 ### OH_NetConn_NetConnectionPropertiesChange()
 
@@ -303,8 +303,8 @@ Defines the callback invoked when network connection properties change.
 
 | Parameter | Description |
 | -- | -- |
-| [NetConn_NetHandle](capi-netconnection-netconn-nethandle.md) *netHandle | Network handle. |
-| [NetConn_ConnectionProperties](capi-netconnection-netconn-connectionproperties.md) *connConnetionProperties | Network connection properties. |
+| [NetConn_NetHandle](capi-netconnection-netconn-nethandle.md) \*netHandle | Network handle. |
+| [NetConn_ConnectionProperties](capi-netconnection-netconn-connectionproperties.md) \*connConnetionProperties | Network connection properties. |
 
 ### OH_NetConn_NetLost()
 
@@ -326,7 +326,7 @@ Defines the callback invoked when the network is disconnected.
 
 | Parameter | Description |
 | -- | -- |
-| [NetConn_NetHandle](capi-netconnection-netconn-nethandle.md) *netHandle | Network handle. |
+| [NetConn_NetHandle](capi-netconnection-netconn-nethandle.md) \*netHandle | Network handle. |
 
 ### OH_NetConn_NetUnavailable()
 
@@ -364,7 +364,7 @@ Defines the callback invoked when the network blocking status changes.
 
 | Parameter | Description |
 | -- | -- |
-| [NetConn_NetHandle](capi-netconnection-netconn-nethandle.md) *netHandle | Network handle. |
+| [NetConn_NetHandle](capi-netconnection-netconn-nethandle.md) \*netHandle | Network handle. |
 | bool blocked | Whether the network is blocked. The value true indicates that the network is blocked, and the value false indicates the opposite. |
 
 

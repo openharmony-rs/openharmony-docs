@@ -18,22 +18,22 @@ Declares MIDI related interfaces.<br> MIDI is a technical standard that enables 
 
 | Name | Description |
 | -- | -- |
-| [OH_MIDIStatusCode OH_MIDIClient_Create(OH_MIDIClient **client, OH_MIDICallbacks callbacks, void *userData)](#oh_midiclient_create) | Creates a MIDI client instance. |
-| [OH_MIDIStatusCode OH_MIDIClient_Destroy(OH_MIDIClient *client)](#oh_midiclient_destroy) | Destroys the MIDI client and releases resources. |
-| [OH_MIDIStatusCode OH_MIDIClient_GetDeviceCount(const OH_MIDIClient *client, size_t *count)](#oh_midiclient_getdevicecount) | Gets the number of connected MIDI devices.<br> This function is used to determine the size of the array needed to get devices information. |
-| [OH_MIDIStatusCode OH_MIDIClient_GetDeviceInfos(const OH_MIDIClient *client, OH_MIDIDeviceInformation *infos, size_t capacity, size_t *actualDeviceCount)](#oh_midiclient_getdeviceinfos) | Gets the information of connected MIDI devices.<br> Fills the user-allocated array with devices information. |
-| [OH_MIDIStatusCode OH_MIDIClient_OpenDevice(OH_MIDIClient *client, int64_t deviceId, OH_MIDIDevice **device)](#oh_midiclient_opendevice) | Opens a MIDI device. |
-| [OH_MIDIStatusCode OH_MIDIClient_OpenBLEDevice(OH_MIDIClient *client, const char *deviceAddr, OH_MIDIClient_OnDeviceOpened callback, void *userData)](#oh_midiclient_openbledevice) | Opens MIDI BLE device asynchronously.<br> Initiates the opening of a Bluetooth LE MIDI device. This function returns immediately, and the result is delivered via the provided callback. |
-| [OH_MIDIStatusCode OH_MIDIClient_CloseDevice(OH_MIDIClient *client, OH_MIDIDevice *device)](#oh_midiclient_closedevice) | Closes the MIDI device. |
-| [OH_MIDIStatusCode OH_MIDIClient_GetPortCount(const OH_MIDIClient *client, int64_t deviceId, size_t *count)](#oh_midiclient_getportcount) | Gets the number of ports for a specific MIDI device.<br> This function is used to determine the size of the array needed to get ports information. |
-| [OH_MIDIStatusCode OH_MIDIClient_GetPortInfos(const OH_MIDIClient *client, int64_t deviceId, OH_MIDIPortInformation *infos, size_t capacity, size_t *actualPortCount)](#oh_midiclient_getportinfos) | Get the port information of a specific MIDI device.<br> Fills the user-allocated buffer with port information. |
-| [OH_MIDIStatusCode OH_MIDIDevice_OpenInputPort(OH_MIDIDevice *device, OH_MIDIPortDescriptor descriptor, OH_MIDIDevice_OnReceived callback, void *userData)](#oh_mididevice_openinputport) | Opens a MIDI input port (Receive data).<br> Registers a callback to receive MIDI data in batches. |
-| [OH_MIDIStatusCode OH_MIDIDevice_OpenOutputPort(OH_MIDIDevice *device, OH_MIDIPortDescriptor descriptor)](#oh_mididevice_openoutputport) | Opens a MIDI output port (Send data). |
-| [OH_MIDIStatusCode OH_MIDIDevice_CloseInputPort(OH_MIDIDevice *device, uint32_t portIndex)](#oh_mididevice_closeinputport) | Closes the MIDI input port. |
-| [OH_MIDIStatusCode OH_MIDIDevice_CloseOutputPort(OH_MIDIDevice *device, uint32_t portIndex)](#oh_mididevice_closeoutputport) | Closes the MIDI output port. |
-| [OH_MIDIStatusCode OH_MIDIDevice_Send(OH_MIDIDevice *device, uint32_t portIndex, const OH_MIDIEvent *events, uint32_t eventCount, uint32_t *eventsWritten)](#oh_mididevice_send) | Sends MIDI events (Batch, Non-blocking & Atomic).<br> Attempts to write an array of events to the shared memory buffer.<br> - Atomicity: Each event in the array is treated atomically. It is either fully written or not written at all. - Partial Success: If the buffer becomes full midway, the function returns [OH_MIDI_STATUS_WOULD_BLOCK](capi-native-midi-base-h.md#oh_midistatuscode) and sets eventsWritten to the number of events successfully enqueued. |
-| [OH_MIDIStatusCode OH_MIDIDevice_SendSysEx(OH_MIDIDevice *device, uint32_t portIndex, const uint8_t *data, uint32_t byteSize)](#oh_mididevice_sendsysex) | Sends a large SysEx message (Byte-Stream to UMP Helper).<br> This is a utility function for applications that handle SysEx as raw byte streams(MIDI 1.0 style, F0...F7). This works for both OH_MIDI_PROTOCOL_1_0 and OH_MIDI_PROTOCOL_2_0 sessions. The underlying service handles the final conversion based on the device's actual capabilities.<br> How it works: 1. It automatically fragments the raw bytes into a sequence of UMP Type 3(64-bit Data Message) packets. 2. It sends these packets sequentially using OH_MIDIDevice_Send. |
-| [OH_MIDIStatusCode OH_MIDIDevice_FlushOutputPort(OH_MIDIDevice *device, uint32_t portIndex)](#oh_mididevice_flushoutputport) | Flushes pending events in output buffer.<br> Immediately discards all MIDI events currently waiting in the output buffer for the specified port. This includes events scheduled for future timestamps that haven't been processed by the service yet. |
+| [OH_MIDIStatusCode OH_MIDIClient_Create(OH_MIDIClient \*\*client, OH_MIDICallbacks callbacks, void \*userData)](#oh_midiclient_create) | Creates a MIDI client instance. |
+| [OH_MIDIStatusCode OH_MIDIClient_Destroy(OH_MIDIClient \*client)](#oh_midiclient_destroy) | Destroys the MIDI client and releases resources. |
+| [OH_MIDIStatusCode OH_MIDIClient_GetDeviceCount(const OH_MIDIClient \*client, size_t \*count)](#oh_midiclient_getdevicecount) | Gets the number of connected MIDI devices.<br> This function is used to determine the size of the array needed to get devices information. |
+| [OH_MIDIStatusCode OH_MIDIClient_GetDeviceInfos(const OH_MIDIClient \*client, OH_MIDIDeviceInformation \*infos, size_t capacity, size_t \*actualDeviceCount)](#oh_midiclient_getdeviceinfos) | Gets the information of connected MIDI devices.<br> Fills the user-allocated array with devices information. |
+| [OH_MIDIStatusCode OH_MIDIClient_OpenDevice(OH_MIDIClient \*client, int64_t deviceId, OH_MIDIDevice \*\*device)](#oh_midiclient_opendevice) | Opens a MIDI device. |
+| [OH_MIDIStatusCode OH_MIDIClient_OpenBLEDevice(OH_MIDIClient \*client, const char \*deviceAddr, OH_MIDIClient_OnDeviceOpened callback, void \*userData)](#oh_midiclient_openbledevice) | Opens MIDI BLE device asynchronously.<br> Initiates the opening of a Bluetooth LE MIDI device. This function returns immediately, and the result is delivered via the provided callback. |
+| [OH_MIDIStatusCode OH_MIDIClient_CloseDevice(OH_MIDIClient \*client, OH_MIDIDevice \*device)](#oh_midiclient_closedevice) | Closes the MIDI device. |
+| [OH_MIDIStatusCode OH_MIDIClient_GetPortCount(const OH_MIDIClient \*client, int64_t deviceId, size_t \*count)](#oh_midiclient_getportcount) | Gets the number of ports for a specific MIDI device.<br> This function is used to determine the size of the array needed to get ports information. |
+| [OH_MIDIStatusCode OH_MIDIClient_GetPortInfos(const OH_MIDIClient \*client, int64_t deviceId, OH_MIDIPortInformation \*infos, size_t capacity, size_t \*actualPortCount)](#oh_midiclient_getportinfos) | Get the port information of a specific MIDI device.<br> Fills the user-allocated buffer with port information. |
+| [OH_MIDIStatusCode OH_MIDIDevice_OpenInputPort(OH_MIDIDevice \*device, OH_MIDIPortDescriptor descriptor, OH_MIDIDevice_OnReceived callback, void \*userData)](#oh_mididevice_openinputport) | Opens a MIDI input port (Receive data).<br> Registers a callback to receive MIDI data in batches. |
+| [OH_MIDIStatusCode OH_MIDIDevice_OpenOutputPort(OH_MIDIDevice \*device, OH_MIDIPortDescriptor descriptor)](#oh_mididevice_openoutputport) | Opens a MIDI output port (Send data). |
+| [OH_MIDIStatusCode OH_MIDIDevice_CloseInputPort(OH_MIDIDevice \*device, uint32_t portIndex)](#oh_mididevice_closeinputport) | Closes the MIDI input port. |
+| [OH_MIDIStatusCode OH_MIDIDevice_CloseOutputPort(OH_MIDIDevice \*device, uint32_t portIndex)](#oh_mididevice_closeoutputport) | Closes the MIDI output port. |
+| [OH_MIDIStatusCode OH_MIDIDevice_Send(OH_MIDIDevice \*device, uint32_t portIndex, const OH_MIDIEvent \*events, uint32_t eventCount, uint32_t \*eventsWritten)](#oh_mididevice_send) | Sends MIDI events (Batch, Non-blocking & Atomic).<br> Attempts to write an array of events to the shared memory buffer.<br> - Atomicity: Each event in the array is treated atomically. It is either fully written or not written at all. - Partial Success: If the buffer becomes full midway, the function returns [OH_MIDI_STATUS_WOULD_BLOCK](capi-native-midi-base-h.md#oh_midistatuscode) and sets eventsWritten to the number of events successfully enqueued. |
+| [OH_MIDIStatusCode OH_MIDIDevice_SendSysEx(OH_MIDIDevice \*device, uint32_t portIndex, const uint8_t \*data, uint32_t byteSize)](#oh_mididevice_sendsysex) | Sends a large SysEx message (Byte-Stream to UMP Helper).<br> This is a utility function for applications that handle SysEx as raw byte streams(MIDI 1.0 style, F0...F7). This works for both OH_MIDI_PROTOCOL_1_0 and OH_MIDI_PROTOCOL_2_0 sessions. The underlying service handles the final conversion based on the device's actual capabilities.<br> How it works: 1. It automatically fragments the raw bytes into a sequence of UMP Type 3(64-bit Data Message) packets. 2. It sends these packets sequentially using OH_MIDIDevice_Send. |
+| [OH_MIDIStatusCode OH_MIDIDevice_FlushOutputPort(OH_MIDIDevice \*device, uint32_t portIndex)](#oh_mididevice_flushoutputport) | Flushes pending events in output buffer.<br> Immediately discards all MIDI events currently waiting in the output buffer for the specified port. This includes events scheduled for future timestamps that haven't been processed by the service yet. |
 
 ## Function description
 
@@ -61,9 +61,9 @@ Creates a MIDI client instance.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_MIDIClient](capi-ohmidi-oh-midiclientstruct.md) **client | Pointer to receive the new client handle. |
+| [OH_MIDIClient](capi-ohmidi-oh-midiclientstruct.md) \*\*client | Pointer to receive the new client handle. |
 | [OH_MIDICallbacks](capi-ohmidi-oh-midicallbacks.md) callbacks | Callback structure for system events. |
-| void *userData | User context to be passed to callbacks. |
+| void \*userData | User context to be passed to callbacks. |
 
 **Returns**:
 
@@ -95,7 +95,7 @@ Destroys the MIDI client and releases resources.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_MIDIClient](capi-ohmidi-oh-midiclientstruct.md) *client | The MIDI client handle, generated by [OH_MIDIClient_Create](capi-native-midi-h.md#oh_midiclient_create). |
+| [OH_MIDIClient](capi-ohmidi-oh-midiclientstruct.md) \*client | The MIDI client handle, generated by [OH_MIDIClient_Create](capi-native-midi-h.md#oh_midiclient_create). |
 
 **Returns**:
 
@@ -123,8 +123,8 @@ Gets the number of connected MIDI devices.<br> This function is used to determin
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_MIDIClient](capi-ohmidi-oh-midiclientstruct.md) *client | The MIDI client handle, generated by [OH_MIDIClient_Create](capi-native-midi-h.md#oh_midiclient_create). |
-| size_t *count | Pointer to receive the number of devices. |
+| [const OH_MIDIClient](capi-ohmidi-oh-midiclientstruct.md) \*client | The MIDI client handle, generated by [OH_MIDIClient_Create](capi-native-midi-h.md#oh_midiclient_create). |
+| size_t \*count | Pointer to receive the number of devices. |
 
 **Returns**:
 
@@ -156,10 +156,10 @@ Gets the information of connected MIDI devices.<br> Fills the user-allocated arr
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_MIDIClient](capi-ohmidi-oh-midiclientstruct.md) *client | The MIDI client handle, generated by [OH_MIDIClient_Create](capi-native-midi-h.md#oh_midiclient_create). |
-| [OH_MIDIDeviceInformation](capi-ohmidi-oh-midideviceinformation.md) *infos | A user-allocated array to get devices information. |
+| [const OH_MIDIClient](capi-ohmidi-oh-midiclientstruct.md) \*client | The MIDI client handle, generated by [OH_MIDIClient_Create](capi-native-midi-h.md#oh_midiclient_create). |
+| [OH_MIDIDeviceInformation](capi-ohmidi-oh-midideviceinformation.md) \*infos | A user-allocated array to get devices information. |
 | size_t capacity | The allocated size of 'infos' array. |
-| size_t *actualDeviceCount | Pointer to receive the actual number of devices filled into the 'infos' array. |
+| size_t \*actualDeviceCount | Pointer to receive the actual number of devices filled into the 'infos' array. |
 
 **Returns**:
 
@@ -191,9 +191,9 @@ Opens a MIDI device.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_MIDIClient](capi-ohmidi-oh-midiclientstruct.md) *client | The MIDI client handle, generated by [OH_MIDIClient_Create](capi-native-midi-h.md#oh_midiclient_create). |
+| [OH_MIDIClient](capi-ohmidi-oh-midiclientstruct.md) \*client | The MIDI client handle, generated by [OH_MIDIClient_Create](capi-native-midi-h.md#oh_midiclient_create). |
 | int64_t deviceId | Device ID. |
-| [OH_MIDIDevice](capi-ohmidi-oh-mididevicestruct.md) **device | Pointer to receive the device handle, allocated by the system. |
+| [OH_MIDIDevice](capi-ohmidi-oh-mididevicestruct.md) \*\*device | Pointer to receive the device handle, allocated by the system. |
 
 **Returns**:
 
@@ -227,10 +227,10 @@ Opens MIDI BLE device asynchronously.<br> Initiates the opening of a Bluetooth L
 
 | Parameter | Description |
 | -- | -- |
-| [OH_MIDIClient](capi-ohmidi-oh-midiclientstruct.md) *client | The MIDI client handle, generated by [OH_MIDIClient_Create](capi-native-midi-h.md#oh_midiclient_create). |
-| const char *deviceAddr | The MAC address of the BLE device (e.g., "AA:BB:CC:DD:EE:FF"). |
+| [OH_MIDIClient](capi-ohmidi-oh-midiclientstruct.md) \*client | The MIDI client handle, generated by [OH_MIDIClient_Create](capi-native-midi-h.md#oh_midiclient_create). |
+| const char \*deviceAddr | The MAC address of the BLE device (e.g., "AA:BB:CC:DD:EE:FF"). |
 | [OH_MIDIClient_OnDeviceOpened](capi-native-midi-base-h.md#oh_midiclient_ondeviceopened) callback | The callback function to be invoked when the open process completes. |
-| void *userData | User context pointer to be passed to the callback. |
+| void \*userData | User context pointer to be passed to the callback. |
 
 **Returns**:
 
@@ -262,8 +262,8 @@ Closes the MIDI device.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_MIDIClient](capi-ohmidi-oh-midiclientstruct.md) *client | The MIDI client handle, generated by [OH_MIDIClient_Create](capi-native-midi-h.md#oh_midiclient_create). |
-| [OH_MIDIDevice](capi-ohmidi-oh-mididevicestruct.md) *device | Target device handle, generated by [OH_MIDIClient_OpenDevice](capi-native-midi-h.md#oh_midiclient_opendevice) or [OH_MIDIClient_OpenBLEDevice](capi-native-midi-h.md#oh_midiclient_openbledevice). |
+| [OH_MIDIClient](capi-ohmidi-oh-midiclientstruct.md) \*client | The MIDI client handle, generated by [OH_MIDIClient_Create](capi-native-midi-h.md#oh_midiclient_create). |
+| [OH_MIDIDevice](capi-ohmidi-oh-mididevicestruct.md) \*device | Target device handle, generated by [OH_MIDIClient_OpenDevice](capi-native-midi-h.md#oh_midiclient_opendevice) or [OH_MIDIClient_OpenBLEDevice](capi-native-midi-h.md#oh_midiclient_openbledevice). |
 
 **Returns**:
 
@@ -291,9 +291,9 @@ Gets the number of ports for a specific MIDI device.<br> This function is used t
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_MIDIClient](capi-ohmidi-oh-midiclientstruct.md) *client | The MIDI client handle, generated by [OH_MIDIClient_Create](capi-native-midi-h.md#oh_midiclient_create). |
+| [const OH_MIDIClient](capi-ohmidi-oh-midiclientstruct.md) \*client | The MIDI client handle, generated by [OH_MIDIClient_Create](capi-native-midi-h.md#oh_midiclient_create). |
 | int64_t deviceId | The target device ID. |
-| size_t *count | Pointer to receive the number of ports. |
+| size_t \*count | Pointer to receive the number of ports. |
 
 **Returns**:
 
@@ -325,11 +325,11 @@ Get the port information of a specific MIDI device.<br> Fills the user-allocated
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_MIDIClient](capi-ohmidi-oh-midiclientstruct.md) *client | The MIDI client handle, generated by [OH_MIDIClient_Create](capi-native-midi-h.md#oh_midiclient_create). |
+| [const OH_MIDIClient](capi-ohmidi-oh-midiclientstruct.md) \*client | The MIDI client handle, generated by [OH_MIDIClient_Create](capi-native-midi-h.md#oh_midiclient_create). |
 | int64_t deviceId | The target device ID. |
-| [OH_MIDIPortInformation](capi-ohmidi-oh-midiportinformation.md) *infos | A user-allocated array to get ports information. |
+| [OH_MIDIPortInformation](capi-ohmidi-oh-midiportinformation.md) \*infos | A user-allocated array to get ports information. |
 | size_t capacity | The allocated size of 'infos' array. |
-| size_t *actualPortCount | Pointer to receive the actual number of ports filled into the 'infos' array. |
+| size_t \*actualPortCount | Pointer to receive the actual number of ports filled into the 'infos' array. |
 
 **Returns**:
 
@@ -361,10 +361,10 @@ Opens a MIDI input port (Receive data).<br> Registers a callback to receive MIDI
 
 | Parameter | Description |
 | -- | -- |
-| [OH_MIDIDevice](capi-ohmidi-oh-mididevicestruct.md) *device | Target device handle, generated by [OH_MIDIClient_OpenDevice](capi-native-midi-h.md#oh_midiclient_opendevice) or [OH_MIDIClient_OpenBLEDevice](capi-native-midi-h.md#oh_midiclient_openbledevice). |
+| [OH_MIDIDevice](capi-ohmidi-oh-mididevicestruct.md) \*device | Target device handle, generated by [OH_MIDIClient_OpenDevice](capi-native-midi-h.md#oh_midiclient_opendevice) or [OH_MIDIClient_OpenBLEDevice](capi-native-midi-h.md#oh_midiclient_openbledevice). |
 | [OH_MIDIPortDescriptor](capi-ohmidi-oh-midiportdescriptor.md) descriptor | Port index and protocol configuration. |
 | [OH_MIDIDevice_OnReceived](capi-native-midi-base-h.md#oh_mididevice_onreceived) callback | Callback function invoked when data is available. |
-| void *userData | User context to be passed to callbacks. |
+| void \*userData | User context to be passed to callbacks. |
 
 **Returns**:
 
@@ -396,7 +396,7 @@ Opens a MIDI output port (Send data).
 
 | Parameter | Description |
 | -- | -- |
-| [OH_MIDIDevice](capi-ohmidi-oh-mididevicestruct.md) *device | Target device handle, generated by [OH_MIDIClient_OpenDevice](capi-native-midi-h.md#oh_midiclient_opendevice) or [OH_MIDIClient_OpenBLEDevice](capi-native-midi-h.md#oh_midiclient_openbledevice). |
+| [OH_MIDIDevice](capi-ohmidi-oh-mididevicestruct.md) \*device | Target device handle, generated by [OH_MIDIClient_OpenDevice](capi-native-midi-h.md#oh_midiclient_opendevice) or [OH_MIDIClient_OpenBLEDevice](capi-native-midi-h.md#oh_midiclient_openbledevice). |
 | [OH_MIDIPortDescriptor](capi-ohmidi-oh-midiportdescriptor.md) descriptor | Port index and protocol configuration. |
 
 **Returns**:
@@ -429,7 +429,7 @@ Closes the MIDI input port.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_MIDIDevice](capi-ohmidi-oh-mididevicestruct.md) *device | Target device handle, generated by [OH_MIDIClient_OpenDevice](capi-native-midi-h.md#oh_midiclient_opendevice) or [OH_MIDIClient_OpenBLEDevice](capi-native-midi-h.md#oh_midiclient_openbledevice). |
+| [OH_MIDIDevice](capi-ohmidi-oh-mididevicestruct.md) \*device | Target device handle, generated by [OH_MIDIClient_OpenDevice](capi-native-midi-h.md#oh_midiclient_opendevice) or [OH_MIDIClient_OpenBLEDevice](capi-native-midi-h.md#oh_midiclient_openbledevice). |
 | uint32_t portIndex | Input port index to close. |
 
 **Returns**:
@@ -462,7 +462,7 @@ Closes the MIDI output port.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_MIDIDevice](capi-ohmidi-oh-mididevicestruct.md) *device | Target device handle, generated by [OH_MIDIClient_OpenDevice](capi-native-midi-h.md#oh_midiclient_opendevice) or [OH_MIDIClient_OpenBLEDevice](capi-native-midi-h.md#oh_midiclient_openbledevice). |
+| [OH_MIDIDevice](capi-ohmidi-oh-mididevicestruct.md) \*device | Target device handle, generated by [OH_MIDIClient_OpenDevice](capi-native-midi-h.md#oh_midiclient_opendevice) or [OH_MIDIClient_OpenBLEDevice](capi-native-midi-h.md#oh_midiclient_openbledevice). |
 | uint32_t portIndex | Output port index to close. |
 
 **Returns**:
@@ -480,6 +480,7 @@ OH_MIDIStatusCode OH_MIDIDevice_Send(OH_MIDIDevice *device, uint32_t portIndex, 
 **Description**
 
 Sends MIDI events (Batch, Non-blocking & Atomic).<br> Attempts to write an array of events to the shared memory buffer.<br>
+
 - Atomicity: Each event in the array is treated atomically. It is either fully written or not written at all.
 - Partial Success: If the buffer becomes full midway, the function returns [OH_MIDI_STATUS_WOULD_BLOCK](capi-native-midi-base-h.md#oh_midistatuscode) and sets eventsWritten to the number of events successfully enqueued.
 
@@ -493,11 +494,11 @@ Sends MIDI events (Batch, Non-blocking & Atomic).<br> Attempts to write an array
 
 | Parameter | Description |
 | -- | -- |
-| [OH_MIDIDevice](capi-ohmidi-oh-mididevicestruct.md) *device | Target device handle, generated by [OH_MIDIClient_OpenDevice](capi-native-midi-h.md#oh_midiclient_opendevice) or [OH_MIDIClient_OpenBLEDevice](capi-native-midi-h.md#oh_midiclient_openbledevice). |
+| [OH_MIDIDevice](capi-ohmidi-oh-mididevicestruct.md) \*device | Target device handle, generated by [OH_MIDIClient_OpenDevice](capi-native-midi-h.md#oh_midiclient_opendevice) or [OH_MIDIClient_OpenBLEDevice](capi-native-midi-h.md#oh_midiclient_openbledevice). |
 | uint32_t portIndex | Target port index. |
-| [const OH_MIDIEvent](capi-ohmidi-oh-midievent.md) *events | Pointer to the array of events to send, the memory space needs to be allocated by developer. |
+| [const OH_MIDIEvent](capi-ohmidi-oh-midievent.md) \*events | Pointer to the array of events to send, the memory space needs to be allocated by developer. |
 | uint32_t eventCount | Number of events in the array. |
-| uint32_t *eventsWritten | Returns the number of events successfully consumed. |
+| uint32_t \*eventsWritten | Returns the number of events successfully consumed. |
 
 **Returns**:
 
@@ -531,9 +532,9 @@ Sends a large SysEx message (Byte-Stream to UMP Helper).<br> This is a utility f
 
 | Parameter | Description |
 | -- | -- |
-| [OH_MIDIDevice](capi-ohmidi-oh-mididevicestruct.md) *device | Target device handle, generated by [OH_MIDIClient_OpenDevice](capi-native-midi-h.md#oh_midiclient_opendevice) or [OH_MIDIClient_OpenBLEDevice](capi-native-midi-h.md#oh_midiclient_openbledevice). |
+| [OH_MIDIDevice](capi-ohmidi-oh-mididevicestruct.md) \*device | Target device handle, generated by [OH_MIDIClient_OpenDevice](capi-native-midi-h.md#oh_midiclient_opendevice) or [OH_MIDIClient_OpenBLEDevice](capi-native-midi-h.md#oh_midiclient_openbledevice). |
 | uint32_t portIndex | Target port index. |
-| const uint8_t *data | Pointer to the byte stream to send, the memory space needs to be allocated by developer. |
+| const uint8_t \*data | Pointer to the byte stream to send, the memory space needs to be allocated by developer. |
 | uint32_t byteSize | Byte size of data. |
 
 **Returns**:
@@ -566,7 +567,7 @@ Flushes pending events in output buffer.<br> Immediately discards all MIDI event
 
 | Parameter | Description |
 | -- | -- |
-| [OH_MIDIDevice](capi-ohmidi-oh-mididevicestruct.md) *device | Target device handle, generated by [OH_MIDIClient_OpenDevice](capi-native-midi-h.md#oh_midiclient_opendevice) or [OH_MIDIClient_OpenBLEDevice](capi-native-midi-h.md#oh_midiclient_openbledevice). |
+| [OH_MIDIDevice](capi-ohmidi-oh-mididevicestruct.md) \*device | Target device handle, generated by [OH_MIDIClient_OpenDevice](capi-native-midi-h.md#oh_midiclient_opendevice) or [OH_MIDIClient_OpenBLEDevice](capi-native-midi-h.md#oh_midiclient_openbledevice). |
 | uint32_t portIndex | Target port index. |
 
 **Returns**:

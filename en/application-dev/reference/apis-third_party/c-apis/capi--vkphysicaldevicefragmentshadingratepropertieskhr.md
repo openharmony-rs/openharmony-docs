@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| void* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
+| void\* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
 | [VkExtent2D](capi--vkextent2d.md) minFragmentShadingRateAttachmentTexelSize | <!--Device-VkExtent2D minFragmentShadingRateAttachmentTexelSize--><!--Device-VkExtent2D minFragmentShadingRateAttachmentTexelSize-End--> |
 | [VkExtent2D](capi--vkextent2d.md) maxFragmentShadingRateAttachmentTexelSize | <!--Device-VkExtent2D maxFragmentShadingRateAttachmentTexelSize--><!--Device-VkExtent2D maxFragmentShadingRateAttachmentTexelSize-End--> |
 | uint32_t maxFragmentShadingRateAttachmentTexelSizeAspectRatio | <!--Device-uint32_t maxFragmentShadingRateAttachmentTexelSizeAspectRatio--><!--Device-uint32_t maxFragmentShadingRateAttachmentTexelSizeAspectRatio-End--> |

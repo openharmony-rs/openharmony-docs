@@ -93,8 +93,8 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| [Camera_ErrorCode OH_Camera_GetCameraManager(Camera_Manager** cameraManager)](#oh_camera_getcameramanager) | 创建CameraManager实例。 |
-| [Camera_ErrorCode OH_Camera_DeleteCameraManager(Camera_Manager* cameraManager)](#oh_camera_deletecameramanager) | 删除CameraManager实例。 |
+| [Camera_ErrorCode OH_Camera_GetCameraManager(Camera_Manager\*\* cameraManager)](#oh_camera_getcameramanager) | 创建CameraManager实例。 |
+| [Camera_ErrorCode OH_Camera_DeleteCameraManager(Camera_Manager\* cameraManager)](#oh_camera_deletecameramanager) | 删除CameraManager实例。 |
 
 ## 枚举类型说明
 
@@ -976,7 +976,7 @@ Camera_ErrorCode OH_Camera_GetCameraManager(Camera_Manager** cameraManager)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [Camera_Manager](capi-oh-camera-camera-manager.md)** cameraManager | 如果方法调用成功，将创建Camera_Manager实例。 |
+| [Camera_Manager](capi-oh-camera-camera-manager.md)\*\* cameraManager | 如果方法调用成功，将创建Camera_Manager实例。 |
 
 **返回值：**
 
@@ -1004,7 +1004,7 @@ Camera_ErrorCode OH_Camera_DeleteCameraManager(Camera_Manager* cameraManager)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [Camera_Manager](capi-oh-camera-camera-manager.md)* cameraManager | 要删除的Camera_Manager实例。 |
+| [Camera_Manager](capi-oh-camera-camera-manager.md)\* cameraManager | 要删除的Camera_Manager实例。 |
 
 **返回值：**
 

@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| const void* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
+| const void\* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
 | VkExternalMemoryHandleTypeFlagsNV handleTypes | <!--Device-VkExternalMemoryHandleTypeFlagsNV handleTypes--><!--Device-VkExternalMemoryHandleTypeFlagsNV handleTypes-End--> |
 
 

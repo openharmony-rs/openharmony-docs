@@ -11,8 +11,8 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| const void* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
+| const void\* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
 | uint32_t accelerationStructureCount | <!--Device-uint32_t accelerationStructureCount--><!--Device-uint32_t accelerationStructureCount-End--> |
-| const VkAccelerationStructureKHR* pAccelerationStructures | <!--Device-const VkAccelerationStructureKHR* pAccelerationStructures--><!--Device-const VkAccelerationStructureKHR* pAccelerationStructures-End--> |
+| const VkAccelerationStructureKHR\* pAccelerationStructures | <!--Device-const VkAccelerationStructureKHR* pAccelerationStructures--><!--Device-const VkAccelerationStructureKHR* pAccelerationStructures-End--> |
 
 

@@ -38,14 +38,14 @@ The file declares the APIs related to the Picture in Picture (PiP) feature, incl
 | [typedef void (\*WebPipLifecycleCallback)(uint32_t controllerId, PictureInPicture_PipState state, int32_t errcode)](#webpiplifecyclecallback) | WebPipLifecycleCallback | Defines a callback function for PiP window lifecycle changes. |
 | [typedef void (\*WebPipControlEventCallback)(uint32_t controllerId, PictureInPicture_PipControlType controlType, PictureInPicture_PipControlStatus status)](#webpipcontroleventcallback) | WebPipControlEventCallback | Defines a callback function for the component click event of the PiP window. |
 | [typedef void (\*WebPipResizeCallback)(uint32_t controllerId, uint32_t width, uint32_t height, double scale)](#webpipresizecallback) | WebPipResizeCallback | Defines a callback function for PiP window size changes. |
-| [int32_t OH_PictureInPicture_CreatePipConfig(PictureInPicture_PipConfig* pipConfig)](#oh_pictureinpicture_createpipconfig) | - | Creates a PiP configuration. |
-| [int32_t OH_PictureInPicture_DestroyPipConfig(PictureInPicture_PipConfig* pipConfig)](#oh_pictureinpicture_destroypipconfig) | - | Destroys a PiP configuration. |
+| [int32_t OH_PictureInPicture_CreatePipConfig(PictureInPicture_PipConfig\* pipConfig)](#oh_pictureinpicture_createpipconfig) | - | Creates a PiP configuration. |
+| [int32_t OH_PictureInPicture_DestroyPipConfig(PictureInPicture_PipConfig\* pipConfig)](#oh_pictureinpicture_destroypipconfig) | - | Destroys a PiP configuration. |
 | [int32_t OH_PictureInPicture_SetPipMainWindowId(PictureInPicture_PipConfig pipConfig, uint32_t mainWindowId)](#oh_pictureinpicture_setpipmainwindowid) | - | Sets the ID of the main window that launches PiP. |
 | [int32_t OH_PictureInPicture_SetPipTemplateType(PictureInPicture_PipConfig pipConfig, PictureInPicture_PipTemplateType pipTemplateType)](#oh_pictureinpicture_setpiptemplatetype) | - | Sets the PiP template type. The default value is video playback. |
 | [int32_t OH_PictureInPicture_SetPipRect(PictureInPicture_PipConfig pipConfig, uint32_t width, uint32_t height)](#oh_pictureinpicture_setpiprect) | - | Sets the size of the PiP window for calculating the aspect ratio. |
-| [int32_t OH_PictureInPicture_SetPipControlGroup(PictureInPicture_PipConfig pipConfig, PictureInPicture_PipControlGroup* controlGroup, uint8_t controlGroupLength)](#oh_pictureinpicture_setpipcontrolgroup) | - | Sets a PiP component group, which must match the template type. |
-| [int32_t OH_PictureInPicture_SetPipNapiEnv(PictureInPicture_PipConfig pipConfig, void* env)](#oh_pictureinpicture_setpipnapienv) | - | Sets the runtime environment for launching PiP. |
-| [int32_t OH_PictureInPicture_CreatePip(PictureInPicture_PipConfig pipConfig, uint32_t* controllerId)](#oh_pictureinpicture_createpip) | - | Creates a PiP controller. |
+| [int32_t OH_PictureInPicture_SetPipControlGroup(PictureInPicture_PipConfig pipConfig, PictureInPicture_PipControlGroup\* controlGroup, uint8_t controlGroupLength)](#oh_pictureinpicture_setpipcontrolgroup) | - | Sets a PiP component group, which must match the template type. |
+| [int32_t OH_PictureInPicture_SetPipNapiEnv(PictureInPicture_PipConfig pipConfig, void\* env)](#oh_pictureinpicture_setpipnapienv) | - | Sets the runtime environment for launching PiP. |
+| [int32_t OH_PictureInPicture_CreatePip(PictureInPicture_PipConfig pipConfig, uint32_t\* controllerId)](#oh_pictureinpicture_createpip) | - | Creates a PiP controller. |
 | [int32_t OH_PictureInPicture_DeletePip(uint32_t controllerId)](#oh_pictureinpicture_deletepip) | - | Deletes a PiP controller. |
 | [int32_t OH_PictureInPicture_StartPip(uint32_t controllerId)](#oh_pictureinpicture_startpip) | - | Starts PiP. |
 | [int32_t OH_PictureInPicture_StopPip(uint32_t controllerId)](#oh_pictureinpicture_stoppip) | - | Stops PiP. |
@@ -73,7 +73,7 @@ The file declares the APIs related to the Picture in Picture (PiP) feature, incl
 
 | Name | Description |
 | -- | -- |
-| void* PictureInPicture_PipConfig | Picture in picture config.<br>**Since**: 20<br>**System capability**: SystemCapability.Window.SessionManager<br><!--Device-void* PictureInPicture_PipConfig--><!--Device-void* PictureInPicture_PipConfig-End--> |
+| void\* PictureInPicture_PipConfig | Picture in picture config.<br>**Since**: 20<br>**System capability**: SystemCapability.Window.SessionManager<br><!--Device-void* PictureInPicture_PipConfig--><!--Device-void* PictureInPicture_PipConfig-End--> |
 
 ## Enum type description
 
@@ -327,7 +327,7 @@ Creates a PiP configuration.
 
 | Parameter | Description |
 | -- | -- |
-| [PictureInPicture_PipConfig](capi-windowmanager-pictureinpicture-pipconfig.md)* pipConfig | Pointer to the PiP parameter configuration. |
+| [PictureInPicture_PipConfig](capi-windowmanager-pictureinpicture-pipconfig.md)\* pipConfig | Pointer to the PiP parameter configuration. |
 
 **Returns**:
 
@@ -355,7 +355,7 @@ Destroys a PiP configuration.
 
 | Parameter | Description |
 | -- | -- |
-| [PictureInPicture_PipConfig](capi-windowmanager-pictureinpicture-pipconfig.md)* pipConfig | Pointer to the PiP configuration. |
+| [PictureInPicture_PipConfig](capi-windowmanager-pictureinpicture-pipconfig.md)\* pipConfig | Pointer to the PiP configuration. |
 
 **Returns**:
 
@@ -472,7 +472,7 @@ Sets a PiP component group, which must match the template type.
 | Parameter | Description |
 | -- | -- |
 | [PictureInPicture_PipConfig](capi-windowmanager-pictureinpicture-pipconfig.md) pipConfig | PiP configuration. |
-| [PictureInPicture_PipControlGroup](capi-oh-window-pip-h.md#pictureinpicture_pipcontrolgroup)* controlGroup | Pointer to an optional component group of the PiP controller. An application can configure whether to display these optional components. If this parameter is not set for an application, the basic components (for example, play/pause of the video playback component group) are displayed. A maximum of three components can be configured. |
+| [PictureInPicture_PipControlGroup](capi-oh-window-pip-h.md#pictureinpicture_pipcontrolgroup)\* controlGroup | Pointer to an optional component group of the PiP controller. An application can configure whether to display these optional components. If this parameter is not set for an application, the basic components (for example, play/pause of the video playback component group) are displayed. A maximum of three components can be configured. |
 | uint8_t controlGroupLength | Number of components in the PiP component group. The value ranges from 0 to 3. |
 
 **Returns**:
@@ -502,7 +502,7 @@ Sets the runtime environment for launching PiP.
 | Parameter | Description |
 | -- | -- |
 | [PictureInPicture_PipConfig](capi-windowmanager-pictureinpicture-pipconfig.md) pipConfig | PiP configuration. |
-| void* env | Pointer to the NAPI environment. |
+| void\* env | Pointer to the NAPI environment. |
 
 **Returns**:
 
@@ -531,7 +531,7 @@ Creates a PiP controller.
 | Parameter | Description |
 | -- | -- |
 | [PictureInPicture_PipConfig](capi-windowmanager-pictureinpicture-pipconfig.md) pipConfig | PiP configuration. |
-| uint32_t* controllerId | Pointer to the ID of the PiP controller created. |
+| uint32_t\* controllerId | Pointer to the ID of the PiP controller created. |
 
 **Returns**:
 

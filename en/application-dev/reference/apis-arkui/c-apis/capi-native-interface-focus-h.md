@@ -82,7 +82,7 @@ Requests focus for a specific node. This is applicable when focus needs to be pr
 
 | Type | Description |
 | -- | -- |
-| ArkUI_ErrorCode | Result code. <br>Returns ARKUI_ERROR_CODE_NO_ERROR if the request is successful. <br>Returns ARKUI_ERROR_CODE_FOCUS_NON_FOCUSABLE if the node cannot gain focus. <br>Returns ARKUI_ERROR_CODE_FOCUS_NON_FOCUSABLE_ANCESTOR if the ancestor node cannot gain focus. <br>Returns ARKUI_ERROR_CODE_FOCUS_NON_EXISTENT if the node does not exist. |
+| ArkUI_ErrorCode | Result code. <br>Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) if the request is successful. <br>Returns [ARKUI_ERROR_CODE_FOCUS_NON_FOCUSABLE](capi-error-code-h.md#arkui_errorcode) if the node cannot gain focus. <br>Returns [ARKUI_ERROR_CODE_FOCUS_NON_FOCUSABLE_ANCESTOR](capi-error-code-h.md#arkui_errorcode) if the ancestor node cannot gain focus. <br>Returns [ARKUI_ERROR_CODE_FOCUS_NON_EXISTENT](capi-error-code-h.md#arkui_errorcode) if the node does not exist. |
 
 ### OH_ArkUI_FocusClear()
 

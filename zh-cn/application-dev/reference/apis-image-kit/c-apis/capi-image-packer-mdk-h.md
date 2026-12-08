@@ -25,11 +25,11 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| [int32_t OH_ImagePacker_Create(napi_env env, napi_value *res)](#oh_imagepacker_create) | 获取JavaScript native层ImagePacker对象。 |
-| [ImagePacker_Native* OH_ImagePacker_InitNative(napi_env env, napi_value packer)](#oh_imagepacker_initnative) | 从输入JavaScript native层ImagePacker对象中，转换成ImagePacker_Native值。 |
-| [int32_t OH_ImagePacker_PackToData(ImagePacker_Native* native, napi_value source, ImagePacker_Opts* opts, uint8_t* outData, size_t* size)](#oh_imagepacker_packtodata) | 通过一个给定的选项ImagePacker_Opts结构体，将输入JavaScript native层PixelMap对象或者ImageSource对象编码并输出到指定的缓冲区outData中。 |
-| [int32_t OH_ImagePacker_PackToFile(ImagePacker_Native* native, napi_value source, ImagePacker_Opts* opts, int fd)](#oh_imagepacker_packtofile) | 通过一个给定的选项ImagePacker_Opts结构体，将输入JavaScript native层PixelMap对象或者ImageSource对象编码并输出到指定的文件中。 |
-| [int32_t OH_ImagePacker_Release(ImagePacker_Native* native)](#oh_imagepacker_release) | 释放native层编码器对象[ImagePacker_Native](capi-image-imagepacker-native-.md)。 <br>此API不用于释放JavaScript原生API ImagePacker对象，它用于释放native层对象ImagePacker_Native。 <br>通过调用[OH_ImagePacker_InitNative](capi-image-packer-mdk-h.md#oh_imagepacker_initnative)解析。 |
+| [int32_t OH_ImagePacker_Create(napi_env env, napi_value \*res)](#oh_imagepacker_create) | 获取JavaScript native层ImagePacker对象。 |
+| [ImagePacker_Native\* OH_ImagePacker_InitNative(napi_env env, napi_value packer)](#oh_imagepacker_initnative) | 从输入JavaScript native层ImagePacker对象中，转换成ImagePacker_Native值。 |
+| [int32_t OH_ImagePacker_PackToData(ImagePacker_Native\* native, napi_value source, ImagePacker_Opts\* opts, uint8_t\* outData, size_t\* size)](#oh_imagepacker_packtodata) | 通过一个给定的选项ImagePacker_Opts结构体，将输入JavaScript native层PixelMap对象或者ImageSource对象编码并输出到指定的缓冲区outData中。 |
+| [int32_t OH_ImagePacker_PackToFile(ImagePacker_Native\* native, napi_value source, ImagePacker_Opts\* opts, int fd)](#oh_imagepacker_packtofile) | 通过一个给定的选项ImagePacker_Opts结构体，将输入JavaScript native层PixelMap对象或者ImageSource对象编码并输出到指定的文件中。 |
+| [int32_t OH_ImagePacker_Release(ImagePacker_Native\* native)](#oh_imagepacker_release) | 释放native层编码器对象[ImagePacker_Native](capi-image-imagepacker-native-.md)。 <br>此API不用于释放JavaScript原生API ImagePacker对象，它用于释放native层对象ImagePacker_Native。 <br>通过调用[OH_ImagePacker_InitNative](capi-image-packer-mdk-h.md#oh_imagepacker_initnative)解析。 |
 
 ## 函数说明
 
@@ -54,7 +54,7 @@ int32_t OH_ImagePacker_Create(napi_env env, napi_value *res)
 | 参数项 | 描述 |
 | -- | -- |
 | napi_env env | 表明JNI环境的指针。 |
-| napi_value *res | 表明JavaScript native层ImagePacker对象的指针。 |
+| napi_value \*res | 表明JavaScript native层ImagePacker对象的指针。 |
 
 **返回值：**
 
@@ -89,7 +89,7 @@ ImagePacker_Native* OH_ImagePacker_InitNative(napi_env env, napi_value packer)
 
 | 类型 | 说明 |
 | -- | -- |
-| [ImagePacker_Native*](capi-image-imagepacker-native-.md) | 如果操作成功则返回ImagePacker_Native指针，否则返回空指针。 |
+| [ImagePacker_Native\*](capi-image-imagepacker-native-.md) | 如果操作成功则返回ImagePacker_Native指针，否则返回空指针。 |
 
 **参考：**
 
@@ -116,11 +116,11 @@ int32_t OH_ImagePacker_PackToData(ImagePacker_Native* native, napi_value source,
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ImagePacker_Native](capi-image-imagepacker-native-.md)* native | 表明指向native层ImagePacker的指针。 |
+| [ImagePacker_Native](capi-image-imagepacker-native-.md)\* native | 表明指向native层ImagePacker的指针。 |
 | napi_value source | 表明待编码JavaScript native层PixelMap对象或者ImageSource对象。 |
-| [ImagePacker_Opts](capi-image-imagepacker-opts-.md)* opts | 表明位图编码的选项。 |
-| uint8_t* outData | 输出的指定缓存区。 |
-| size_t* size | 输出的指定缓存区大小。 |
+| [ImagePacker_Opts](capi-image-imagepacker-opts-.md)\* opts | 表明位图编码的选项。 |
+| uint8_t\* outData | 输出的指定缓存区。 |
+| size_t\* size | 输出的指定缓存区大小。 |
 
 **返回值：**
 
@@ -153,9 +153,9 @@ int32_t OH_ImagePacker_PackToFile(ImagePacker_Native* native, napi_value source,
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ImagePacker_Native](capi-image-imagepacker-native-.md)* native | 表明指向native层ImagePacker的指针。 |
+| [ImagePacker_Native](capi-image-imagepacker-native-.md)\* native | 表明指向native层ImagePacker的指针。 |
 | napi_value source | 表明待编码JavaScript native层PixelMap对象或者ImageSource对象。 |
-| [ImagePacker_Opts](capi-image-imagepacker-opts-.md)* opts | 表明位图编码的选项。 |
+| [ImagePacker_Opts](capi-image-imagepacker-opts-.md)\* opts | 表明位图编码的选项。 |
 | int fd | 输出的指定文件描述符。 |
 
 **返回值：**
@@ -189,7 +189,7 @@ int32_t OH_ImagePacker_Release(ImagePacker_Native* native)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ImagePacker_Native](capi-image-imagepacker-native-.md)* native | 表明native层ImagePacker_Native值的指针。 |
+| [ImagePacker_Native](capi-image-imagepacker-native-.md)\* native | 表明native层ImagePacker_Native值的指针。 |
 
 **返回值：**
 

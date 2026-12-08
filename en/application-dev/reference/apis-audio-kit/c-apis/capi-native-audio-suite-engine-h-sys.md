@@ -20,15 +20,15 @@ Declare audio suite engine related interfaces.<br> This file provides interfaces
 
 | Name | typedef keyword | Description |
 | -- | -- | -- |
-| [int32_t OH_AudioSuiteEngine_MetaRenderFrame(OH_AudioSuitePipeline* audioSuitePipeline, OH_AudioSuite_MetaFrame* metaFrame, int32_t* responseAudioSize, int32_t* responseMetaSize, bool* finishedFlag)(System API)](#oh_audiosuiteengine_metarenderframe) | - | The application uses this interface for audio data and meta data processing.<br> The application needs to set the audioData and metaData pointers in the metaFrame structure, as well as the data sizes (audioDataSize and metaDataSize). The actual sizes of the processed data will be returned through responseAudioSize and responseMetaSize.<br>**System API:** This is a system API. |
-| [int32_t OH_AudioSuiteNodeBuilderSystem_SetNodeType(OH_AudioNodeBuilder* builder, OH_AudioSuite_SystemNodeType type)(System API)](#oh_audiosuitenodebuildersystem_setnodetype) | - | Set the audio node type to be created by the builder.<br>**System API:** This is a system API. |
-| [int32_t OH_AudioSuiteNodeBuilderSystem_SetFormat(OH_AudioNodeBuilder* builder, OH_AudioSuite_SystemNodeFormat audioFormat)(System API)](#oh_audiosuitenodebuildersystem_setformat) | - | Set the audio format supported by the node.<br>**System API:** This is a system API. |
-| [typedef int32_t (\*OH_InputNode_RequestMetaDataCallback)(OH_AudioNode* audioNode, void* userData, OH_AudioSuite_MetaFrame* metaFrame, int32_t* responseMetaDataSize, bool* finished)(System API)](#oh_inputnode_requestmetadatacallback) | OH_InputNode_RequestMetaDataCallback | Callback function of request meta data, Only [INPUT_NODE_TYPE_DEFAULT](capi-native-audio-suite-base-h.md#oh_audionode_type) support this setting.<br> Each time the application or user invokes [OH_AudioSuiteEngine_MetaRenderFrame](capi-native-audio-suite-engine-h.md#oh_audiosuiteengine_metarenderframe), the callback is triggered once.<br>**System API:** This is a system API. |
-| [int32_t OH_AudioSuiteNodeBuilder_SetRequestMetaDataCallback(OH_AudioNodeBuilder* builder, OH_InputNode_RequestMetaDataCallback callback, void* userData)(System API)](#oh_audiosuitenodebuilder_setrequestmetadatacallback) | - | Set input node request meta data callback with frame structure, Only [INPUT_NODE_TYPE_DEFAULT](capi-native-audio-suite-base-h.md#oh_audionode_type) support this setting.<br>**System API:** This is a system API. |
-| [int32_t OH_AudioSuiteEngineSystem_SetAudioFormat(OH_AudioNode* audioNode, OH_AudioSuite_SystemNodeFormat* audioFormat)(System API)](#oh_audiosuiteenginesystem_setaudioformat) | - | Set the audio format for input and output nodes, specify the audio format of the audio source for the input node, or specify the target audio format for the output node.<br>**System API:** This is a system API. |
-| [int32_t OH_AudioSuiteEngineSystem_SetNodeParam(OH_AudioNode* audioNode, uint8_t* param, uint32_t paramSize)(System API)](#oh_audiosuiteenginesystem_setnodeparam) | - | Set param of system node.<br>**System API:** This is a system API. |
-| [int32_t OH_AudioSuiteEngineSystem_GetNodeParam(OH_AudioNode* audioNode, uint8_t* param, uint32_t paramSize)(System API)](#oh_audiosuiteenginesystem_getnodeparam) | - | Get param of system node.<br>**System API:** This is a system API. |
-| [int32_t OH_AudioSuiteEngineSystem_GetNodeInOutSize(OH_AudioNode* audioNode, uint32_t* inSize, uint32_t* outSize)(System API)](#oh_audiosuiteenginesystem_getnodeinoutsize) | - | Get input and output frame size of system node.<br>**System API:** This is a system API. |
+| [int32_t OH_AudioSuiteEngine_MetaRenderFrame(OH_AudioSuitePipeline\* audioSuitePipeline, OH_AudioSuite_MetaFrame\* metaFrame, int32_t\* responseAudioSize, int32_t\* responseMetaSize, bool\* finishedFlag)(System API)](#oh_audiosuiteengine_metarenderframe) | - | The application uses this interface for audio data and meta data processing.<br> The application needs to set the audioData and metaData pointers in the metaFrame structure, as well as the data sizes (audioDataSize and metaDataSize). The actual sizes of the processed data will be returned through responseAudioSize and responseMetaSize.<br>**System API:** This is a system API. |
+| [int32_t OH_AudioSuiteNodeBuilderSystem_SetNodeType(OH_AudioNodeBuilder\* builder, OH_AudioSuite_SystemNodeType type)(System API)](#oh_audiosuitenodebuildersystem_setnodetype) | - | Set the audio node type to be created by the builder.<br>**System API:** This is a system API. |
+| [int32_t OH_AudioSuiteNodeBuilderSystem_SetFormat(OH_AudioNodeBuilder\* builder, OH_AudioSuite_SystemNodeFormat audioFormat)(System API)](#oh_audiosuitenodebuildersystem_setformat) | - | Set the audio format supported by the node.<br>**System API:** This is a system API. |
+| [typedef int32_t (\*OH_InputNode_RequestMetaDataCallback)(OH_AudioNode\* audioNode, void\* userData, OH_AudioSuite_MetaFrame\* metaFrame, int32_t\* responseMetaDataSize, bool\* finished)(System API)](#oh_inputnode_requestmetadatacallback) | OH_InputNode_RequestMetaDataCallback | Callback function of request meta data, Only [INPUT_NODE_TYPE_DEFAULT](capi-native-audio-suite-base-h.md#oh_audionode_type) support this setting.<br> Each time the application or user invokes [OH_AudioSuiteEngine_MetaRenderFrame](capi-native-audio-suite-engine-h-sys.md#oh_audiosuiteengine_metarenderframe), the callback is triggered once.<br>**System API:** This is a system API. |
+| [int32_t OH_AudioSuiteNodeBuilder_SetRequestMetaDataCallback(OH_AudioNodeBuilder\* builder, OH_InputNode_RequestMetaDataCallback callback, void\* userData)(System API)](#oh_audiosuitenodebuilder_setrequestmetadatacallback) | - | Set input node request meta data callback with frame structure, Only [INPUT_NODE_TYPE_DEFAULT](capi-native-audio-suite-base-h.md#oh_audionode_type) support this setting.<br>**System API:** This is a system API. |
+| [int32_t OH_AudioSuiteEngineSystem_SetAudioFormat(OH_AudioNode\* audioNode, OH_AudioSuite_SystemNodeFormat\* audioFormat)(System API)](#oh_audiosuiteenginesystem_setaudioformat) | - | Set the audio format for input and output nodes, specify the audio format of the audio source for the input node, or specify the target audio format for the output node.<br>**System API:** This is a system API. |
+| [int32_t OH_AudioSuiteEngineSystem_SetNodeParam(OH_AudioNode\* audioNode, uint8_t\* param, uint32_t paramSize)(System API)](#oh_audiosuiteenginesystem_setnodeparam) | - | Set param of system node.<br>**System API:** This is a system API. |
+| [int32_t OH_AudioSuiteEngineSystem_GetNodeParam(OH_AudioNode\* audioNode, uint8_t\* param, uint32_t paramSize)(System API)](#oh_audiosuiteenginesystem_getnodeparam) | - | Get param of system node.<br>**System API:** This is a system API. |
+| [int32_t OH_AudioSuiteEngineSystem_GetNodeInOutSize(OH_AudioNode\* audioNode, uint32_t\* inSize, uint32_t\* outSize)(System API)](#oh_audiosuiteenginesystem_getnodeinoutsize) | - | Get input and output frame size of system node.<br>**System API:** This is a system API. |
 
 ## Function description
 
@@ -54,11 +54,11 @@ The application uses this interface for audio data and meta data processing.<br>
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioSuitePipeline](capi-ohaudiosuite-oh-audiosuitepipelinestruct.md)* audioSuitePipeline | Reference created by [OH_AudioSuiteEngine_CreatePipeline](capi-native-audio-suite-engine-h.md#oh_audiosuiteengine_createpipeline). |
-| [OH_AudioSuite_MetaFrame](capi-ohaudiosuite-oh-audiosuite-metaframe-sys.md)* metaFrame | Pointer to audio meta data frame structure. |
-| int32_t* responseAudioSize | Size of audio data the interface really write, unit is byte. |
-| int32_t* responseMetaSize | Size of meta data the interface really write, unit is byte. |
-| bool* finishedFlag | This flag is used to indicate to the user whether all data processing has been completed. True means all data processing has been completed and the application should no longer call this interface. False means data processing is not yet completed. |
+| [OH_AudioSuitePipeline](capi-ohaudiosuite-oh-audiosuitepipelinestruct.md)\* audioSuitePipeline | Reference created by [OH_AudioSuiteEngine_CreatePipeline](capi-native-audio-suite-engine-h.md#oh_audiosuiteengine_createpipeline). |
+| [OH_AudioSuite_MetaFrame](capi-ohaudiosuite-oh-audiosuite-metaframe-sys.md)\* metaFrame | Pointer to audio meta data frame structure. |
+| int32_t\* responseAudioSize | Size of audio data the interface really write, unit is byte. |
+| int32_t\* responseMetaSize | Size of meta data the interface really write, unit is byte. |
+| bool\* finishedFlag | This flag is used to indicate to the user whether all data processing has been completed. True means all data processing has been completed and the application should no longer call this interface. False means data processing is not yet completed. |
 
 **Returns**:
 
@@ -88,8 +88,8 @@ Set the audio node type to be created by the builder.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioNodeBuilder](capi-ohaudiosuite-oh-audionodebuilderstruct.md)* builder | Reference created by [OH_AudioSuiteNodeBuilder_Create](capi-native-audio-suite-engine-h.md#oh_audiosuitenodebuilder_create). |
-| OH_AudioSuite_SystemNodeType type | Audio system node type. [OH_AudioSuite_SystemNodeType](capi-native-audio-suite-base-h.md#oh_audiosuite_systemnodetype) |
+| [OH_AudioNodeBuilder](capi-ohaudiosuite-oh-audionodebuilderstruct.md)\* builder | Reference created by [OH_AudioSuiteNodeBuilder_Create](capi-native-audio-suite-engine-h.md#oh_audiosuitenodebuilder_create). |
+| OH_AudioSuite_SystemNodeType type | Audio system node type. [OH_AudioSuite_SystemNodeType](capi-native-audio-suite-base-h-sys.md#oh_audiosuite_systemnodetype) |
 
 **Returns**:
 
@@ -119,7 +119,7 @@ Set the audio format supported by the node.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioNodeBuilder](capi-ohaudiosuite-oh-audionodebuilderstruct.md)* builder | Reference created by [OH_AudioSuiteNodeBuilder_Create](capi-native-audio-suite-engine-h.md#oh_audiosuitenodebuilder_create). |
+| [OH_AudioNodeBuilder](capi-ohaudiosuite-oh-audionodebuilderstruct.md)\* builder | Reference created by [OH_AudioSuiteNodeBuilder_Create](capi-native-audio-suite-engine-h.md#oh_audiosuitenodebuilder_create). |
 | [OH_AudioSuite_SystemNodeFormat](capi-ohaudiosuite-oh-audiosuite-systemnodeformat-sys.md) audioFormat | audio node format. |
 
 **Returns**:
@@ -136,7 +136,7 @@ typedef int32_t (*OH_InputNode_RequestMetaDataCallback)(OH_AudioNode* audioNode,
 
 **Description**
 
-Callback function of request meta data, Only [INPUT_NODE_TYPE_DEFAULT](capi-native-audio-suite-base-h.md#oh_audionode_type) support this setting.<br> Each time the application or user invokes [OH_AudioSuiteEngine_MetaRenderFrame](capi-native-audio-suite-engine-h.md#oh_audiosuiteengine_metarenderframe), the callback is triggered once.
+Callback function of request meta data, Only [INPUT_NODE_TYPE_DEFAULT](capi-native-audio-suite-base-h.md#oh_audionode_type) support this setting.<br> Each time the application or user invokes [OH_AudioSuiteEngine_MetaRenderFrame](capi-native-audio-suite-engine-h-sys.md#oh_audiosuiteengine_metarenderframe), the callback is triggered once.
 
 <!--Device-typedef int32_t (*OH_InputNode_RequestMetaDataCallback)(OH_AudioNode* audioNode, void* userData, OH_AudioSuite_MetaFrame* metaFrame, int32_t* responseMetaDataSize, bool* finished)--><!--Device-typedef int32_t (*OH_InputNode_RequestMetaDataCallback)(OH_AudioNode* audioNode, void* userData, OH_AudioSuite_MetaFrame* metaFrame, int32_t* responseMetaDataSize, bool* finished)-End-->
 
@@ -150,11 +150,11 @@ Callback function of request meta data, Only [INPUT_NODE_TYPE_DEFAULT](capi-nati
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioNode](capi-ohaudiosuite-oh-audionodestruct.md)* audioNode | AudioNode where this callback occurs. |
-| void* userData | User data which is passed by user. |
-| [OH_AudioSuite_MetaFrame](capi-ohaudiosuite-oh-audiosuite-metaframe-sys.md)* metaFrame | Pointer to audio meta data frame structure. |
-| int32_t* responseMetaDataSize | Size of meta data the application really write, unit is byte. |
-| bool* finished | This Boolean value indicates whether all audio data was successfully written. True means all audio data has been successfully written. False means there is still audio data to be written. |
+| [OH_AudioNode](capi-ohaudiosuite-oh-audionodestruct.md)\* audioNode | AudioNode where this callback occurs. |
+| void\* userData | User data which is passed by user. |
+| [OH_AudioSuite_MetaFrame](capi-ohaudiosuite-oh-audiosuite-metaframe-sys.md)\* metaFrame | Pointer to audio meta data frame structure. |
+| int32_t\* responseMetaDataSize | Size of meta data the application really write, unit is byte. |
+| bool\* finished | This Boolean value indicates whether all audio data was successfully written. True means all audio data has been successfully written. False means there is still audio data to be written. |
 
 **Returns**:
 
@@ -184,9 +184,9 @@ Set input node request meta data callback with frame structure, Only [INPUT_NODE
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioNodeBuilder](capi-ohaudiosuite-oh-audionodebuilderstruct.md)* builder | Reference created by [OH_AudioSuiteNodeBuilder_Create](capi-native-audio-suite-engine-h.md#oh_audiosuitenodebuilder_create). |
-| [OH_InputNode_RequestMetaDataCallback](capi-native-audio-suite-engine-h.md#oh_inputnode_requestmetadatacallback) callback | Callback to functions that will write audio data and meta data. |
-| void* userData | Pointer to an application data structure that will be passed to the callback functions. |
+| [OH_AudioNodeBuilder](capi-ohaudiosuite-oh-audionodebuilderstruct.md)\* builder | Reference created by [OH_AudioSuiteNodeBuilder_Create](capi-native-audio-suite-engine-h.md#oh_audiosuitenodebuilder_create). |
+| [OH_InputNode_RequestMetaDataCallback](capi-native-audio-suite-engine-h-sys.md#oh_inputnode_requestmetadatacallback) callback | Callback to functions that will write audio data and meta data. |
+| void\* userData | Pointer to an application data structure that will be passed to the callback functions. |
 
 **Returns**:
 
@@ -216,8 +216,8 @@ Set the audio format for input and output nodes, specify the audio format of the
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioNode](capi-ohaudiosuite-oh-audionodestruct.md)* audioNode | Reference created by [OH_AudioSuiteEngine_CreateNode](capi-native-audio-suite-engine-h.md#oh_audiosuiteengine_createnode). |
-| [OH_AudioSuite_SystemNodeFormat](capi-ohaudiosuite-oh-audiosuite-systemnodeformat-sys.md)* audioFormat | Audio Format. |
+| [OH_AudioNode](capi-ohaudiosuite-oh-audionodestruct.md)\* audioNode | Reference created by [OH_AudioSuiteEngine_CreateNode](capi-native-audio-suite-engine-h.md#oh_audiosuiteengine_createnode). |
+| [OH_AudioSuite_SystemNodeFormat](capi-ohaudiosuite-oh-audiosuite-systemnodeformat-sys.md)\* audioFormat | Audio Format. |
 
 **Returns**:
 
@@ -247,8 +247,8 @@ Set param of system node.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioNode](capi-ohaudiosuite-oh-audionodestruct.md)* audioNode | Reference created by [OH_AudioSuiteEngine_CreateNode](capi-native-audio-suite-engine-h.md#oh_audiosuiteengine_createnode). |
-| uint8_t* param | Parameter buffer. |
+| [OH_AudioNode](capi-ohaudiosuite-oh-audionodestruct.md)\* audioNode | Reference created by [OH_AudioSuiteEngine_CreateNode](capi-native-audio-suite-engine-h.md#oh_audiosuiteengine_createnode). |
+| uint8_t\* param | Parameter buffer. |
 | uint32_t paramSize | Parameter buffer size. |
 
 **Returns**:
@@ -279,8 +279,8 @@ Get param of system node.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioNode](capi-ohaudiosuite-oh-audionodestruct.md)* audioNode | Reference created by [OH_AudioSuiteEngine_CreateNode](capi-native-audio-suite-engine-h.md#oh_audiosuiteengine_createnode). |
-| uint8_t* param | Parameter buffer. |
+| [OH_AudioNode](capi-ohaudiosuite-oh-audionodestruct.md)\* audioNode | Reference created by [OH_AudioSuiteEngine_CreateNode](capi-native-audio-suite-engine-h.md#oh_audiosuiteengine_createnode). |
+| uint8_t\* param | Parameter buffer. |
 | uint32_t paramSize | Parameter buffer size. |
 
 **Returns**:
@@ -311,9 +311,9 @@ Get input and output frame size of system node.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AudioNode](capi-ohaudiosuite-oh-audionodestruct.md)* audioNode | Reference created by [OH_AudioSuiteEngine_CreateNode](capi-native-audio-suite-engine-h.md#oh_audiosuiteengine_createnode). |
-| uint32_t* inSize | Input frame size, unit is byte. |
-| uint32_t* outSize | Output frame size, unit is byte. |
+| [OH_AudioNode](capi-ohaudiosuite-oh-audionodestruct.md)\* audioNode | Reference created by [OH_AudioSuiteEngine_CreateNode](capi-native-audio-suite-engine-h.md#oh_audiosuiteengine_createnode). |
+| uint32_t\* inSize | Input frame size, unit is byte. |
+| uint32_t\* outSize | Output frame size, unit is byte. |
 
 **Returns**:
 

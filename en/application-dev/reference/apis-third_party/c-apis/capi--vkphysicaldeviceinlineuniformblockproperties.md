@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| void* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
+| void\* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
 | uint32_t maxInlineUniformBlockSize | <!--Device-uint32_t maxInlineUniformBlockSize--><!--Device-uint32_t maxInlineUniformBlockSize-End--> |
 | uint32_t maxPerStageDescriptorInlineUniformBlocks | <!--Device-uint32_t maxPerStageDescriptorInlineUniformBlocks--><!--Device-uint32_t maxPerStageDescriptorInlineUniformBlocks-End--> |
 | uint32_t maxPerStageDescriptorUpdateAfterBindInlineUniformBlocks | <!--Device-uint32_t maxPerStageDescriptorUpdateAfterBindInlineUniformBlocks--><!--Device-uint32_t maxPerStageDescriptorUpdateAfterBindInlineUniformBlocks-End--> |

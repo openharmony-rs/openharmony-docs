@@ -30,8 +30,8 @@ typedef struct OH_NN_Tensor {...} OH_NN_Tensor
 | -- | -- |
 | [OH_NN_DataType](capi-neural-network-runtime-type-h.md#oh_nn_datatype) dataType | 指定张量的数据类型，要求从[OH_NN_DataType](capi-neural-network-runtime-type-h.md#oh_nn_datatype)枚举类型中取值。<br><!--Device-OH_NN_DataType dataType--><!--Device-OH_NN_DataType dataType-End--> |
 | uint32_t dimensionCount | 指定张量的维数。<br><!--Device-uint32_t dimensionCount--><!--Device-uint32_t dimensionCount-End--> |
-| const int32_t *dimensions | 指定张量的维度信息（形状）。<br><!--Device-const int32_t *dimensions--><!--Device-const int32_t *dimensions-End--> |
-| [const OH_NN_QuantParam](capi-neuralnetworkruntime-oh-nn-quantparam.md) *quantParam | 指定张量的量化信息，数据类型要求为[OH_NN_QuantParam](capi-neuralnetworkruntime-oh-nn-quantparam.md)。<br><!--Device-const OH_NN_QuantParam *quantParam--><!--Device-const OH_NN_QuantParam *quantParam-End--> |
+| const int32_t \*dimensions | 指定张量的维度信息（形状）。<br><!--Device-const int32_t *dimensions--><!--Device-const int32_t *dimensions-End--> |
+| [const OH_NN_QuantParam](capi-neuralnetworkruntime-oh-nn-quantparam.md) \*quantParam | 指定张量的量化信息，数据类型要求为[OH_NN_QuantParam](capi-neuralnetworkruntime-oh-nn-quantparam.md)。<br><!--Device-const OH_NN_QuantParam *quantParam--><!--Device-const OH_NN_QuantParam *quantParam-End--> |
 | [OH_NN_TensorType](capi-neural-network-runtime-type-h.md#oh_nn_tensortype) type | 指定张量的类型。type的取值和张量的用途相关，当张量用作模型的输入或输出，则要求将type设置为[OH_NN_TENSOR](capi-neural-network-runtime-type-h.md#oh_nn_tensortype)； 当张量用作算子参数，则要求从[OH_NN_TensorType](capi-neural-network-runtime-type-h.md#oh_nn_tensortype)中选择除[OH_NN_TENSOR](capi-neural-network-runtime-type-h.md#oh_nn_tensortype)以外的枚举值。<br>**起始版本：** 9<br><!--Device-OH_NN_TensorType type--><!--Device-OH_NN_TensorType type-End--> |
 
 

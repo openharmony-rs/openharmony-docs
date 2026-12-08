@@ -18,26 +18,26 @@ The file declares the APIs related to the application-level context.
 
 | Name | Description |
 | -- | -- |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ApplicationContextGetCacheDir(char* buffer, int32_t bufferSize, int32_t* writeLength)](#oh_abilityruntime_applicationcontextgetcachedir) | Obtains the application-level cache directory of the application. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ApplicationContextGetAreaMode(AbilityRuntime_AreaMode* areaMode)](#oh_abilityruntime_applicationcontextgetareamode) | Obtains the application-level file data encryption level of the application. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ApplicationContextGetBundleName(char* buffer, int32_t bufferSize, int32_t* writeLength)](#oh_abilityruntime_applicationcontextgetbundlename) | Obtains the bundle name of the application. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ApplicationContextGetTempDir(char* buffer, const int32_t bufferSize, int32_t* writeLength)](#oh_abilityruntime_applicationcontextgettempdir) | Obtains the application-level temporary file directory of the application. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ApplicationContextGetFilesDir(char* buffer, const int32_t bufferSize, int32_t* writeLength)](#oh_abilityruntime_applicationcontextgetfilesdir) | Obtains the application-level common file directory of the application. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ApplicationContextGetDatabaseDir(char* buffer, const int32_t bufferSize, int32_t* writeLength)](#oh_abilityruntime_applicationcontextgetdatabasedir) | Obtains the application-level database file directory of the application. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ApplicationContextGetPreferencesDir(char* buffer, const int32_t bufferSize, int32_t* writeLength)](#oh_abilityruntime_applicationcontextgetpreferencesdir) | Obtains the application-level preferences file directory of the application. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ApplicationContextGetBundleCodeDir(char* buffer, const int32_t bufferSize, int32_t* writeLength)](#oh_abilityruntime_applicationcontextgetbundlecodedir) | Obtains the application-level installation file directory of the application. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ApplicationContextGetDistributedFilesDir(char* buffer, const int32_t bufferSize, int32_t* writeLength)](#oh_abilityruntime_applicationcontextgetdistributedfilesdir) | Obtains the application-level distributed file directory of the application. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ApplicationContextGetCloudFileDir(char* buffer, const int32_t bufferSize, int32_t* writeLength)](#oh_abilityruntime_applicationcontextgetcloudfiledir) | Obtains the application-level cloud file directory of the application. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ApplicationContextGetResourceDir(const char* moduleName, char* buffer, const int32_t bufferSize, int32_t* writeLength)](#oh_abilityruntime_applicationcontextgetresourcedir) | Obtains the application-level resource directory of the application. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_StartSelfUIAbility(AbilityBase_Want *want)](#oh_abilityruntime_startselfuiability) | Starts the UIAbility of the current application. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_StartSelfUIAbilityWithStartOptions(AbilityBase_Want *want, AbilityRuntime_StartOptions *options)](#oh_abilityruntime_startselfuiabilitywithstartoptions) | Starts the UIAbility of the current application using **StartOptions**. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ApplicationContextGetVersionCode(int64_t* versionCode)](#oh_abilityruntime_applicationcontextgetversioncode) | Obtains the application version code. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ApplicationContextGetLaunchParameter(char* buffer, const int32_t bufferSize, int32_t* writeLength)](#oh_abilityruntime_applicationcontextgetlaunchparameter) | Obtains **WantParams** passed for the initial launch of the UIAbility of the current application. For details about **WantParams**, see parameters in Want. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ApplicationContextGetLatestParameter(char* buffer, const int32_t bufferSize, int32_t* writeLength)](#oh_abilityruntime_applicationcontextgetlatestparameter) | Obtains **WantParams** passed for the mose recent launch of the UIAbility of the current application. For details about **WantParams**, see parameters in Want. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_StartSelfUIAbilityWithPidResult(AbilityBase_Want *want, AbilityRuntime_StartOptions *options, int32_t *targetPid)](#oh_abilityruntime_startselfuiabilitywithpidresult) | Starts the UIAbility of the current application using **StartOptions** and obtains the process ID of the target UIAbility. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ApplicationContextGetLogFileDir(char* buffer, const int32_t bufferSize, int32_t* writeLength)](#oh_abilityruntime_applicationcontextgetlogfiledir) | Obtains the application-level log file directory of the application. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ApplicationContextNotifyPageChanged(const char* targetPageName, int32_t targetPageNameLength, int32_t windowId)](#oh_abilityruntime_applicationcontextnotifypagechanged) | This API can be called only from third-party frameworks. Each time a third-party framework switches pages, it notifies the system of the target page information (including the target page path, the length of the target page path, and the window ID corresponding to the target page). The system can adjust or recover the page according to product policies. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_AcquireUIAbilityChildProcessInfos(OH_AbilityRuntime_ChildProcessInfosHandle* infos, uint32_t* count)](#oh_abilityruntime_acquireuiabilitychildprocessinfos) | Acquires UIAbility child process infos of the current application.<br> Includes child processes created via startAbility with ProcessMode.NEW_PROCESS_ATTACH_TO_PARENT. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ApplicationContextGetCacheDir(char\* buffer, int32_t bufferSize, int32_t\* writeLength)](#oh_abilityruntime_applicationcontextgetcachedir) | Obtains the application-level cache directory of the application. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ApplicationContextGetAreaMode(AbilityRuntime_AreaMode\* areaMode)](#oh_abilityruntime_applicationcontextgetareamode) | Obtains the application-level file data encryption level of the application. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ApplicationContextGetBundleName(char\* buffer, int32_t bufferSize, int32_t\* writeLength)](#oh_abilityruntime_applicationcontextgetbundlename) | Obtains the bundle name of the application. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ApplicationContextGetTempDir(char\* buffer, const int32_t bufferSize, int32_t\* writeLength)](#oh_abilityruntime_applicationcontextgettempdir) | Obtains the application-level temporary file directory of the application. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ApplicationContextGetFilesDir(char\* buffer, const int32_t bufferSize, int32_t\* writeLength)](#oh_abilityruntime_applicationcontextgetfilesdir) | Obtains the application-level common file directory of the application. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ApplicationContextGetDatabaseDir(char\* buffer, const int32_t bufferSize, int32_t\* writeLength)](#oh_abilityruntime_applicationcontextgetdatabasedir) | Obtains the application-level database file directory of the application. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ApplicationContextGetPreferencesDir(char\* buffer, const int32_t bufferSize, int32_t\* writeLength)](#oh_abilityruntime_applicationcontextgetpreferencesdir) | Obtains the application-level preferences file directory of the application. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ApplicationContextGetBundleCodeDir(char\* buffer, const int32_t bufferSize, int32_t\* writeLength)](#oh_abilityruntime_applicationcontextgetbundlecodedir) | Obtains the application-level installation file directory of the application. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ApplicationContextGetDistributedFilesDir(char\* buffer, const int32_t bufferSize, int32_t\* writeLength)](#oh_abilityruntime_applicationcontextgetdistributedfilesdir) | Obtains the application-level distributed file directory of the application. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ApplicationContextGetCloudFileDir(char\* buffer, const int32_t bufferSize, int32_t\* writeLength)](#oh_abilityruntime_applicationcontextgetcloudfiledir) | Obtains the application-level cloud file directory of the application. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ApplicationContextGetResourceDir(const char\* moduleName, char\* buffer, const int32_t bufferSize, int32_t\* writeLength)](#oh_abilityruntime_applicationcontextgetresourcedir) | Obtains the application-level resource directory of the application. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_StartSelfUIAbility(AbilityBase_Want \*want)](#oh_abilityruntime_startselfuiability) | Starts the UIAbility of the current application. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_StartSelfUIAbilityWithStartOptions(AbilityBase_Want \*want, AbilityRuntime_StartOptions \*options)](#oh_abilityruntime_startselfuiabilitywithstartoptions) | Starts the UIAbility of the current application using **StartOptions**. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ApplicationContextGetVersionCode(int64_t\* versionCode)](#oh_abilityruntime_applicationcontextgetversioncode) | Obtains the application version code. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ApplicationContextGetLaunchParameter(char\* buffer, const int32_t bufferSize, int32_t\* writeLength)](#oh_abilityruntime_applicationcontextgetlaunchparameter) | Obtains **WantParams** passed for the initial launch of the UIAbility of the current application. For details about **WantParams**, see parameters in Want. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ApplicationContextGetLatestParameter(char\* buffer, const int32_t bufferSize, int32_t\* writeLength)](#oh_abilityruntime_applicationcontextgetlatestparameter) | Obtains **WantParams** passed for the mose recent launch of the UIAbility of the current application. For details about **WantParams**, see parameters in Want. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_StartSelfUIAbilityWithPidResult(AbilityBase_Want \*want, AbilityRuntime_StartOptions \*options, int32_t \*targetPid)](#oh_abilityruntime_startselfuiabilitywithpidresult) | Starts the UIAbility of the current application using **StartOptions** and obtains the process ID of the target UIAbility. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ApplicationContextGetLogFileDir(char\* buffer, const int32_t bufferSize, int32_t\* writeLength)](#oh_abilityruntime_applicationcontextgetlogfiledir) | Obtains the application-level log file directory of the application. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_ApplicationContextNotifyPageChanged(const char\* targetPageName, int32_t targetPageNameLength, int32_t windowId)](#oh_abilityruntime_applicationcontextnotifypagechanged) | This API can be called only from third-party frameworks. Each time a third-party framework switches pages, it notifies the system of the target page information (including the target page path, the length of the target page path, and the window ID corresponding to the target page). The system can adjust or recover the page according to product policies. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_AcquireUIAbilityChildProcessInfos(OH_AbilityRuntime_ChildProcessInfosHandle\* infos, uint32_t\* count)](#oh_abilityruntime_acquireuiabilitychildprocessinfos) | Acquires UIAbility child process infos of the current application.<br> Includes child processes created via startAbility with ProcessMode.NEW_PROCESS_ATTACH_TO_PARENT. |
 
 ## Function description
 
@@ -61,9 +61,9 @@ Obtains the application-level cache directory of the application.
 
 | Parameter | Description |
 | -- | -- |
-| char* buffer | Pointer to the buffer, which is used to receive the application-level cache directory of the application. |
+| char\* buffer | Pointer to the buffer, which is used to receive the application-level cache directory of the application. |
 | int32_t bufferSize | Buffer size, in bytes. |
-| int32_t* writeLength | Pointer to the length of the string written to the buffer (measured in bytes) when [ABILITY_RUNTIME_ERROR_CODE_NO_ERROR](capi-ability-runtime-common-h.md#abilityruntime_errorcode) is returned. |
+| int32_t\* writeLength | Pointer to the length of the string written to the buffer (measured in bytes) when [ABILITY_RUNTIME_ERROR_CODE_NO_ERROR](capi-ability-runtime-common-h.md#abilityruntime_errorcode) is returned. |
 
 **Returns**:
 
@@ -91,7 +91,7 @@ Obtains the application-level file data encryption level of the application.
 
 | Parameter | Description |
 | -- | -- |
-| [AbilityRuntime_AreaMode](capi-context-constant-h.md#abilityruntime_areamode)* areaMode | Pointer to the encryption level of the received data. |
+| [AbilityRuntime_AreaMode](capi-context-constant-h.md#abilityruntime_areamode)\* areaMode | Pointer to the encryption level of the received data. |
 
 **Returns**:
 
@@ -119,9 +119,9 @@ Obtains the bundle name of the application.
 
 | Parameter | Description |
 | -- | -- |
-| char* buffer | Pointer to the buffer, which is used to receive the bundle name. |
+| char\* buffer | Pointer to the buffer, which is used to receive the bundle name. |
 | int32_t bufferSize | Buffer size, in bytes. |
-| int32_t* writeLength | Pointer to the length of the string written to the buffer (measured in bytes) when [ABILITY_RUNTIME_ERROR_CODE_NO_ERROR](capi-ability-runtime-common-h.md#abilityruntime_errorcode) is returned. |
+| int32_t\* writeLength | Pointer to the length of the string written to the buffer (measured in bytes) when [ABILITY_RUNTIME_ERROR_CODE_NO_ERROR](capi-ability-runtime-common-h.md#abilityruntime_errorcode) is returned. |
 
 **Returns**:
 
@@ -149,9 +149,9 @@ Obtains the application-level temporary file directory of the application.
 
 | Parameter | Description |
 | -- | -- |
-| char* buffer | Pointer to the buffer, which is used to receive the temporary file directory. |
+| char\* buffer | Pointer to the buffer, which is used to receive the temporary file directory. |
 | const int32_t bufferSize | Buffer size, in bytes. |
-| int32_t* writeLength | Pointer to the length of the string written to the buffer (measured in bytes) when [ABILITY_RUNTIME_ERROR_CODE_NO_ERROR](capi-ability-runtime-common-h.md#abilityruntime_errorcode) is returned. |
+| int32_t\* writeLength | Pointer to the length of the string written to the buffer (measured in bytes) when [ABILITY_RUNTIME_ERROR_CODE_NO_ERROR](capi-ability-runtime-common-h.md#abilityruntime_errorcode) is returned. |
 
 **Returns**:
 
@@ -179,9 +179,9 @@ Obtains the application-level common file directory of the application.
 
 | Parameter | Description |
 | -- | -- |
-| char* buffer | Pointer to the buffer, which is used to receive the common file directory. |
+| char\* buffer | Pointer to the buffer, which is used to receive the common file directory. |
 | const int32_t bufferSize | Buffer size, in bytes. |
-| int32_t* writeLength | Pointer to the length of the string written to the buffer (measured in bytes) when [ABILITY_RUNTIME_ERROR_CODE_NO_ERROR](capi-ability-runtime-common-h.md#abilityruntime_errorcode) is returned. |
+| int32_t\* writeLength | Pointer to the length of the string written to the buffer (measured in bytes) when [ABILITY_RUNTIME_ERROR_CODE_NO_ERROR](capi-ability-runtime-common-h.md#abilityruntime_errorcode) is returned. |
 
 **Returns**:
 
@@ -209,9 +209,9 @@ Obtains the application-level database file directory of the application.
 
 | Parameter | Description |
 | -- | -- |
-| char* buffer | Pointer to the buffer, which is used to receive the database file directory. |
+| char\* buffer | Pointer to the buffer, which is used to receive the database file directory. |
 | const int32_t bufferSize | Buffer size, in bytes. |
-| int32_t* writeLength | Pointer to the length of the string written to the buffer (measured in bytes) when [ABILITY_RUNTIME_ERROR_CODE_NO_ERROR](capi-ability-runtime-common-h.md#abilityruntime_errorcode) is returned. |
+| int32_t\* writeLength | Pointer to the length of the string written to the buffer (measured in bytes) when [ABILITY_RUNTIME_ERROR_CODE_NO_ERROR](capi-ability-runtime-common-h.md#abilityruntime_errorcode) is returned. |
 
 **Returns**:
 
@@ -239,9 +239,9 @@ Obtains the application-level preferences file directory of the application.
 
 | Parameter | Description |
 | -- | -- |
-| char* buffer | Pointer to the buffer, which is used to receive the preferences file directory. |
+| char\* buffer | Pointer to the buffer, which is used to receive the preferences file directory. |
 | const int32_t bufferSize | Buffer size, in bytes. |
-| int32_t* writeLength | Pointer to the length of the string written to the buffer (measured in bytes) when [ABILITY_RUNTIME_ERROR_CODE_NO_ERROR](capi-ability-runtime-common-h.md#abilityruntime_errorcode) is returned. |
+| int32_t\* writeLength | Pointer to the length of the string written to the buffer (measured in bytes) when [ABILITY_RUNTIME_ERROR_CODE_NO_ERROR](capi-ability-runtime-common-h.md#abilityruntime_errorcode) is returned. |
 
 **Returns**:
 
@@ -269,9 +269,9 @@ Obtains the application-level installation file directory of the application.
 
 | Parameter | Description |
 | -- | -- |
-| char* buffer | Pointer to the buffer, which is used to receive the installation file directory. |
+| char\* buffer | Pointer to the buffer, which is used to receive the installation file directory. |
 | const int32_t bufferSize | Buffer size, in bytes. |
-| int32_t* writeLength | Pointer to the length of the string written to the buffer (measured in bytes) when [ABILITY_RUNTIME_ERROR_CODE_NO_ERROR](capi-ability-runtime-common-h.md#abilityruntime_errorcode) is returned. |
+| int32_t\* writeLength | Pointer to the length of the string written to the buffer (measured in bytes) when [ABILITY_RUNTIME_ERROR_CODE_NO_ERROR](capi-ability-runtime-common-h.md#abilityruntime_errorcode) is returned. |
 
 **Returns**:
 
@@ -299,9 +299,9 @@ Obtains the application-level distributed file directory of the application.
 
 | Parameter | Description |
 | -- | -- |
-| char* buffer | Pointer to the buffer, which is used to receive the distributed file directory. |
+| char\* buffer | Pointer to the buffer, which is used to receive the distributed file directory. |
 | const int32_t bufferSize | Buffer size, in bytes. |
-| int32_t* writeLength | Pointer to the length of the string written to the buffer (measured in bytes) when [ABILITY_RUNTIME_ERROR_CODE_NO_ERROR](capi-ability-runtime-common-h.md#abilityruntime_errorcode) is returned. |
+| int32_t\* writeLength | Pointer to the length of the string written to the buffer (measured in bytes) when [ABILITY_RUNTIME_ERROR_CODE_NO_ERROR](capi-ability-runtime-common-h.md#abilityruntime_errorcode) is returned. |
 
 **Returns**:
 
@@ -329,9 +329,9 @@ Obtains the application-level cloud file directory of the application.
 
 | Parameter | Description |
 | -- | -- |
-| char* buffer | Pointer to the buffer, which is used to receive the cloud file directory. |
+| char\* buffer | Pointer to the buffer, which is used to receive the cloud file directory. |
 | const int32_t bufferSize | Buffer size, in bytes. |
-| int32_t* writeLength | Pointer to the length of the string written to the buffer (measured in bytes) when [ABILITY_RUNTIME_ERROR_CODE_NO_ERROR](capi-ability-runtime-common-h.md#abilityruntime_errorcode) is returned. |
+| int32_t\* writeLength | Pointer to the length of the string written to the buffer (measured in bytes) when [ABILITY_RUNTIME_ERROR_CODE_NO_ERROR](capi-ability-runtime-common-h.md#abilityruntime_errorcode) is returned. |
 
 **Returns**:
 
@@ -359,10 +359,10 @@ Obtains the application-level resource directory of the application.
 
 | Parameter | Description |
 | -- | -- |
-| const char* moduleName | Pointer to the module name. |
-| char* buffer | Pointer to the buffer, which is used to receive the resource directory. |
+| const char\* moduleName | Pointer to the module name. |
+| char\* buffer | Pointer to the buffer, which is used to receive the resource directory. |
 | const int32_t bufferSize | Buffer size, in bytes. |
-| int32_t* writeLength | Pointer to the length of the string written to the buffer (measured in bytes) when [ABILITY_RUNTIME_ERROR_CODE_NO_ERROR](capi-ability-runtime-common-h.md#abilityruntime_errorcode) is returned. |
+| int32_t\* writeLength | Pointer to the length of the string written to the buffer (measured in bytes) when [ABILITY_RUNTIME_ERROR_CODE_NO_ERROR](capi-ability-runtime-common-h.md#abilityruntime_errorcode) is returned. |
 
 **Returns**:
 
@@ -392,7 +392,7 @@ Starts the UIAbility of the current application.
 
 | Parameter | Description |
 | -- | -- |
-| AbilityBase_Want *want | Pointer to the Want information required for starting the UIAbility. |
+| AbilityBase_Want \*want | Pointer to the Want information required for starting the UIAbility. |
 
 **Returns**:
 
@@ -422,8 +422,8 @@ Starts the UIAbility of the current application using **StartOptions**.
 
 | Parameter | Description |
 | -- | -- |
-| AbilityBase_Want *want | Pointer to the Want information required for starting the UIAbility. |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *options | Pointer to **StartOptions** required for starting the UIAbility. If the value of startVisibility is not null, ensure that the current application has been added to the status bar. Otherwise, the [ABILITY_RUNTIME_ERROR_VISIBILITY_SETTING_DISABLED](capi-ability-runtime-common-h.md#abilityruntime_errorcode) error code is returned. |
+| AbilityBase_Want \*want | Pointer to the Want information required for starting the UIAbility. |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*options | Pointer to **StartOptions** required for starting the UIAbility. If the value of startVisibility is not null, ensure that the current application has been added to the status bar. Otherwise, the [ABILITY_RUNTIME_ERROR_VISIBILITY_SETTING_DISABLED](capi-ability-runtime-common-h.md#abilityruntime_errorcode) error code is returned. |
 
 **Returns**:
 
@@ -451,7 +451,7 @@ Obtains the application version code.
 
 | Parameter | Description |
 | -- | -- |
-| int64_t* versionCode | The version code of the application. |
+| int64_t\* versionCode | The version code of the application. |
 
 **Returns**:
 
@@ -479,9 +479,9 @@ Obtains **WantParams** passed for the initial launch of the UIAbility of the cur
 
 | Parameter | Description |
 | -- | -- |
-| char* buffer | Pointer to the buffer, which is used to receive **WantParams**. |
+| char\* buffer | Pointer to the buffer, which is used to receive **WantParams**. |
 | const int32_t bufferSize | Buffer size, in bytes. |
-| int32_t* writeLength | Pointer to the length of the string written to the buffer (measured in bytes) when [ABILITY_RUNTIME_ERROR_CODE_NO_ERROR](capi-ability-runtime-common-h.md#abilityruntime_errorcode) is returned. |
+| int32_t\* writeLength | Pointer to the length of the string written to the buffer (measured in bytes) when [ABILITY_RUNTIME_ERROR_CODE_NO_ERROR](capi-ability-runtime-common-h.md#abilityruntime_errorcode) is returned. |
 
 **Returns**:
 
@@ -509,9 +509,9 @@ Obtains **WantParams** passed for the mose recent launch of the UIAbility of the
 
 | Parameter | Description |
 | -- | -- |
-| char* buffer | Pointer to the buffer, which is used to receive **WantParams**. |
+| char\* buffer | Pointer to the buffer, which is used to receive **WantParams**. |
 | const int32_t bufferSize | Buffer size, in bytes. |
-| int32_t* writeLength | Pointer to the length of the string written to the buffer (measured in bytes) when [ABILITY_RUNTIME_ERROR_CODE_NO_ERROR](capi-ability-runtime-common-h.md#abilityruntime_errorcode) is returned. |
+| int32_t\* writeLength | Pointer to the length of the string written to the buffer (measured in bytes) when [ABILITY_RUNTIME_ERROR_CODE_NO_ERROR](capi-ability-runtime-common-h.md#abilityruntime_errorcode) is returned. |
 
 **Returns**:
 
@@ -541,9 +541,9 @@ Starts the UIAbility of the current application using **StartOptions** and obtai
 
 | Parameter | Description |
 | -- | -- |
-| AbilityBase_Want *want | Pointer to the Want information required for starting the UIAbility. |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *options | Pointer to **StartOptions** required for starting the UIAbility. If the value of startVisibility is not null, ensure that the current application has been added to the status bar. Otherwise, the [ABILITY_RUNTIME_ERROR_VISIBILITY_SETTING_DISABLED](capi-ability-runtime-common-h.md#abilityruntime_errorcode) error code is returned. |
-| int32_t *targetPid | Pointer to the process ID of the target UIAbility. |
+| AbilityBase_Want \*want | Pointer to the Want information required for starting the UIAbility. |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*options | Pointer to **StartOptions** required for starting the UIAbility. If the value of startVisibility is not null, ensure that the current application has been added to the status bar. Otherwise, the [ABILITY_RUNTIME_ERROR_VISIBILITY_SETTING_DISABLED](capi-ability-runtime-common-h.md#abilityruntime_errorcode) error code is returned. |
+| int32_t \*targetPid | Pointer to the process ID of the target UIAbility. |
 
 **Returns**:
 
@@ -571,9 +571,9 @@ Obtains the application-level log file directory of the application.
 
 | Parameter | Description |
 | -- | -- |
-| char* buffer | Pointer to the buffer, which is used to receive the log file directory. |
+| char\* buffer | Pointer to the buffer, which is used to receive the log file directory. |
 | const int32_t bufferSize | Buffer size, in bytes. |
-| int32_t* writeLength | Pointer to the length of the string written to the buffer (measured in bytes) when [ABILITY_RUNTIME_ERROR_CODE_NO_ERROR](capi-ability-runtime-common-h.md#abilityruntime_errorcode) is returned. |
+| int32_t\* writeLength | Pointer to the length of the string written to the buffer (measured in bytes) when [ABILITY_RUNTIME_ERROR_CODE_NO_ERROR](capi-ability-runtime-common-h.md#abilityruntime_errorcode) is returned. |
 
 **Returns**:
 
@@ -601,7 +601,7 @@ This API can be called only from third-party frameworks. Each time a third-party
 
 | Parameter | Description |
 | -- | -- |
-| const char* targetPageName | Target page path. |
+| const char\* targetPageName | Target page path. |
 | int32_t targetPageNameLength | Length of the target page path. |
 | int32_t windowId | Window ID corresponding to the target page. |
 
@@ -633,8 +633,8 @@ Acquires UIAbility child process infos of the current application.<br> Includes 
 
 | Parameter | Description |
 | -- | -- |
-| OH_AbilityRuntime_ChildProcessInfosHandle* infos | [out] Pointer to child process info collection. It must not be NULL. When no child processes exist, the dereferenced value of the pointer **infos** is set to nullptr. |
-| uint32_t* count | [out] Pointer to the number of child processes. It must not be NULL. |
+| OH_AbilityRuntime_ChildProcessInfosHandle\* infos | [out] Pointer to child process info collection. It must not be NULL. When no child processes exist, the dereferenced value of the pointer **infos** is set to nullptr. |
+| uint32_t\* count | [out] Pointer to the number of child processes. It must not be NULL. |
 
 **Returns**:
 

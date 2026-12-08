@@ -31,8 +31,8 @@ Defines the code of the HiDebug module.
 | [HiDebug_ProcessSamplerConfig](capi-hidebug-hidebug-processsamplerconfig.md) | HiDebug_ProcessSamplerConfig | Defines a struct for sampling configuration. |
 | [OH_HiDebug_ProfilingResult](capi-hidebug-oh-hidebug-profilingresult.md) | OH_HiDebug_ProfilingResult | Defines a struct for encapsulating the result of a single resource collection. |
 | [OH_HiDebug_ResProfilerConfig](capi-hidebug-oh-hidebug-resprofilerconfig.md) | OH_HiDebug_ResProfilerConfig | Defines a struct for the resource collection configurations. |
-| [HiDebug_Backtrace_Object\_\_*](capi-hidebug-hidebug-backtrace-object--8h.md) | HiDebug_Backtrace_Object | Defines an object used for stack backtracing and stack parsing. |
-| [HiDebug_ThreadCpuUsage*](capi-hidebug-hidebug-threadcpuusage8h.md) | HiDebug_ThreadCpuUsagePtr | Defines pointer of HiDebug_ThreadCpuUsage. |
+| [HiDebug_Backtrace_Object\_\_\*](capi-hidebug-hidebug-backtrace-object--8h.md) | HiDebug_Backtrace_Object | Defines an object used for stack backtracing and stack parsing. |
+| [HiDebug_ThreadCpuUsage\*](capi-hidebug-hidebug-threadcpuusage8h.md) | HiDebug_ThreadCpuUsagePtr | Defines pointer of HiDebug_ThreadCpuUsage. |
 
 ### Enums
 
@@ -87,14 +87,14 @@ Defines the code of the HiDebug module.
 
 | Name | typedef keyword | Description |
 | -- | -- | -- |
-| [typedef void (\*OH_HiDebug_RequestTraceCallback)(HiDebug_ErrorCode errorCode, const char* filePath)](#oh_hidebug_requesttracecallback) | OH_HiDebug_RequestTraceCallback | Triggered for the trace collection request. |
-| [typedef void (\*OH_HiDebug_ProfilingCallback)(OH_HiDebug_ProfilingResult* result)](#oh_hidebug_profilingcallback) | OH_HiDebug_ProfilingCallback | Triggered for the resource profiling. |
+| [typedef void (\*OH_HiDebug_RequestTraceCallback)(HiDebug_ErrorCode errorCode, const char\* filePath)](#oh_hidebug_requesttracecallback) | OH_HiDebug_RequestTraceCallback | Triggered for the trace collection request. |
+| [typedef void (\*OH_HiDebug_ProfilingCallback)(OH_HiDebug_ProfilingResult\* result)](#oh_hidebug_profilingcallback) | OH_HiDebug_ProfilingCallback | Triggered for the resource profiling. |
 
 ### Variables
 
 | Name | Description |
 | -- | -- |
-| HiDebug_ThreadCpuUsage* HiDebug_ThreadCpuUsagePtr | Defines pointer of HiDebug_ThreadCpuUsage.<br>**Since**: 12<br>**System capability**: SystemCapability.HiviewDFX.HiProfiler.HiDebug<br><!--Device-HiDebug_ThreadCpuUsage* HiDebug_ThreadCpuUsagePtr--><!--Device-HiDebug_ThreadCpuUsage* HiDebug_ThreadCpuUsagePtr-End--> |
+| HiDebug_ThreadCpuUsage\* HiDebug_ThreadCpuUsagePtr | Defines pointer of HiDebug_ThreadCpuUsage.<br>**Since**: 12<br>**System capability**: SystemCapability.HiviewDFX.HiProfiler.HiDebug<br><!--Device-HiDebug_ThreadCpuUsage* HiDebug_ThreadCpuUsagePtr--><!--Device-HiDebug_ThreadCpuUsage* HiDebug_ThreadCpuUsagePtr-End--> |
 
 ## Enum type description
 
@@ -311,7 +311,7 @@ Triggered for the trace collection request.
 | Parameter | Description |
 | -- | -- |
 | [HiDebug_ErrorCode](capi-hidebug-type-h.md#hidebug_errorcode) errorCode | Result code. For details, see [HiDebug_ErrorCode](capi-hidebug-type-h.md#hidebug_errorcode). |
-| const char* filePath | Pointer to the collected trace file. If the operation fails, a null pointer may be returned. |
+| const char\* filePath | Pointer to the collected trace file. If the operation fails, a null pointer may be returned. |
 
 ### OH_HiDebug_ProfilingCallback()
 
@@ -333,6 +333,6 @@ Triggered for the resource profiling.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_HiDebug_ProfilingResult](capi-hidebug-oh-hidebug-profilingresult.md)* result | Pointer to the parameters of the resource profiling callback function. |
+| [OH_HiDebug_ProfilingResult](capi-hidebug-oh-hidebug-profilingresult.md)\* result | Pointer to the parameters of the resource profiling callback function. |
 
 

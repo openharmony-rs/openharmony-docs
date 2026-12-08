@@ -25,7 +25,7 @@ Define interfaces for querying bluetooth switch status.
 
 | Name | Description |
 | -- | -- |
-| [Bluetooth_ResultCode OH_Bluetooth_GetBluetoothSwitchState(Bluetooth_SwitchState *state)](#oh_bluetooth_getbluetoothswitchstate) | Get the bluetooth switch state. |
+| [Bluetooth_ResultCode OH_Bluetooth_GetBluetoothSwitchState(Bluetooth_SwitchState \*state)](#oh_bluetooth_getbluetoothswitchstate) | Get the bluetooth switch state. |
 
 ## Enum type description
 
@@ -99,7 +99,7 @@ Get the bluetooth switch state.
 
 | Parameter | Description |
 | -- | -- |
-| [Bluetooth_SwitchState](capi-oh-bluetooth-h.md#bluetooth_switchstate) *state | - It is a pointer used to receive bluetooth switch status values. The caller needs to pass in a non empty boolean pointer, otherwise an error will be returned. For a detailed definition, please refer to [Bluetooth_SwitchState](capi-oh-bluetooth-h.md#bluetooth_switchstate). |
+| [Bluetooth_SwitchState](capi-oh-bluetooth-h.md#bluetooth_switchstate) \*state | - It is a pointer used to receive bluetooth switch status values. The caller needs to pass in a non empty boolean pointer, otherwise an error will be returned. For a detailed definition, please refer to [Bluetooth_SwitchState](capi-oh-bluetooth-h.md#bluetooth_switchstate). |
 
 **Returns**:
 

@@ -19,6 +19,6 @@
 | int32_t PicOrderCnt | <!--Device-int32_t PicOrderCnt--><!--Device-int32_t PicOrderCnt-End--> |
 | uint8_t temporal_id | <!--Device-uint8_t temporal_id--><!--Device-uint8_t temporal_id-End--> |
 | uint8_t reserved1[3] | <!--Device-uint8_t reserved1[3]--><!--Device-uint8_t reserved1[3]-End--> |
-| [const StdVideoEncodeH264ReferenceListsInfo*](capi--stdvideoencodeh264referencelistsinfo.md) pRefLists | <!--Device-const StdVideoEncodeH264ReferenceListsInfo* pRefLists--><!--Device-const StdVideoEncodeH264ReferenceListsInfo* pRefLists-End--> |
+| [const StdVideoEncodeH264ReferenceListsInfo\*](capi--stdvideoencodeh264referencelistsinfo.md) pRefLists | <!--Device-const StdVideoEncodeH264ReferenceListsInfo* pRefLists--><!--Device-const StdVideoEncodeH264ReferenceListsInfo* pRefLists-End--> |
 
 

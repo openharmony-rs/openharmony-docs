@@ -32,8 +32,8 @@
 | uint32_t frame_crop_top_offset | <!--Device-uint32_t frame_crop_top_offset--><!--Device-uint32_t frame_crop_top_offset-End--> |
 | uint32_t frame_crop_bottom_offset | <!--Device-uint32_t frame_crop_bottom_offset--><!--Device-uint32_t frame_crop_bottom_offset-End--> |
 | uint32_t reserved2 | <!--Device-uint32_t reserved2--><!--Device-uint32_t reserved2-End--> |
-| const int32_t* pOffsetForRefFrame | <!--Device-const int32_t* pOffsetForRefFrame--><!--Device-const int32_t* pOffsetForRefFrame-End--> |
-| [const StdVideoH264ScalingLists*](capi--stdvideoh264scalinglists.md) pScalingLists | <!--Device-const StdVideoH264ScalingLists* pScalingLists--><!--Device-const StdVideoH264ScalingLists* pScalingLists-End--> |
-| [const StdVideoH264SequenceParameterSetVui*](capi--stdvideoh264sequenceparametersetvui.md) pSequenceParameterSetVui | <!--Device-const StdVideoH264SequenceParameterSetVui* pSequenceParameterSetVui--><!--Device-const StdVideoH264SequenceParameterSetVui* pSequenceParameterSetVui-End--> |
+| const int32_t\* pOffsetForRefFrame | <!--Device-const int32_t* pOffsetForRefFrame--><!--Device-const int32_t* pOffsetForRefFrame-End--> |
+| [const StdVideoH264ScalingLists\*](capi--stdvideoh264scalinglists.md) pScalingLists | <!--Device-const StdVideoH264ScalingLists* pScalingLists--><!--Device-const StdVideoH264ScalingLists* pScalingLists-End--> |
+| [const StdVideoH264SequenceParameterSetVui\*](capi--stdvideoh264sequenceparametersetvui.md) pSequenceParameterSetVui | <!--Device-const StdVideoH264SequenceParameterSetVui* pSequenceParameterSetVui--><!--Device-const StdVideoH264SequenceParameterSetVui* pSequenceParameterSetVui-End--> |
 
 

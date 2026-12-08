@@ -49,9 +49,9 @@ Declares common types.
 
 | Name | typedef keyword | Description |
 | -- | -- | -- |
-| [typedef void (\*ffrt_function_t)(void*)](#ffrt_function_t) | ffrt_function_t | Defines the task function pointer type.<br> The function pointer defines the entry point of an FFRT task. FFRT invokes this function when the task is scheduled for execution, passing the user data pointer through the single `void*` argument. |
-| [typedef void (\*ffrt_poller_cb)(void* data, uint32_t event)](#ffrt_poller_cb) | ffrt_poller_cb | Defines the poller callback function type.<br> The callback is invoked when the poller detects a registered event. The data pointer carries user data passed in at registration time, and the event value identifies the triggered event type. |
-| [typedef void (\*ffrt_timer_cb)(void* data)](#ffrt_timer_cb) | ffrt_timer_cb | Defines the timer callback function type.<br> The callback is invoked when the timer expires. The data pointer carries user data passed in at timer registration. |
+| [typedef void (\*ffrt_function_t)(void\*)](#ffrt_function_t) | ffrt_function_t | Defines the task function pointer type.<br> The function pointer defines the entry point of an FFRT task. FFRT invokes this function when the task is scheduled for execution, passing the user data pointer through the single `void*` argument. |
+| [typedef void (\*ffrt_poller_cb)(void\* data, uint32_t event)](#ffrt_poller_cb) | ffrt_poller_cb | Defines the poller callback function type.<br> The callback is invoked when the poller detects a registered event. The data pointer carries user data passed in at registration time, and the event value identifies the triggered event type. |
+| [typedef void (\*ffrt_timer_cb)(void\* data)](#ffrt_timer_cb) | ffrt_timer_cb | Defines the timer callback function type.<br> The callback is invoked when the timer expires. The data pointer carries user data passed in at timer registration. |
 
 ### Variables
 
@@ -59,7 +59,7 @@ Declares common types.
 | -- | -- |
 | using qos = int | Defines the QoS type.<br>**Since**: 10<br>**System capability**: SystemCapability.Resourceschedule.Ffrt.Core<br><!--Device-using qos = int--><!--Device-using qos = int-End--> |
 | int ffrt_qos_t | Defines the QoS type used to set the QoS level of a task.<br>**Since**: 10<br>**System capability**: SystemCapability.Resourceschedule.Ffrt.Core<br><!--Device-int ffrt_qos_t--><!--Device-int ffrt_qos_t-End--> |
-| void* ffrt_task_handle_t | Defines the task handle, which identifies different tasks.<br>**Since**: 10<br>**System capability**: SystemCapability.Resourceschedule.Ffrt.Core<br><!--Device-void* ffrt_task_handle_t--><!--Device-void* ffrt_task_handle_t-End--> |
+| void\* ffrt_task_handle_t | Defines the task handle, which identifies different tasks.<br>**Since**: 10<br>**System capability**: SystemCapability.Resourceschedule.Ffrt.Core<br><!--Device-void* ffrt_task_handle_t--><!--Device-void* ffrt_task_handle_t-End--> |
 | int ffrt_timer_t | Defines the timer handle used to identify a created timer.<br>**Since**: 12<br>**System capability**: SystemCapability.Resourceschedule.Ffrt.Core<br><!--Device-int ffrt_timer_t--><!--Device-int ffrt_timer_t-End--> |
 | typedef int ffrt_qos_t | Defines the QoS type used to set the QoS level of a task.<br>**Since**: 10<br>**System capability**: SystemCapability.Resourceschedule.Ffrt.Core<br><!--Device-typedef int ffrt_qos_t--><!--Device-typedef int ffrt_qos_t-End--> |
 | typedef int ffrt_timer_t | Defines the timer handle used to identify a created timer.<br>**Since**: 12<br>**System capability**: SystemCapability.Resourceschedule.Ffrt.Core<br><!--Device-typedef int ffrt_timer_t--><!--Device-typedef int ffrt_timer_t-End--> |
@@ -299,7 +299,7 @@ Defines the poller callback function type.<br> The callback is invoked when the 
 
 | Parameter | Description |
 | -- | -- |
-| void* data | Indicates the user data pointer passed in at poller registration. |
+| void\* data | Indicates the user data pointer passed in at poller registration. |
 | uint32_t event | Indicates the event type that triggered the callback. |
 
 ### ffrt_timer_cb()
@@ -322,6 +322,6 @@ Defines the timer callback function type.<br> The callback is invoked when the t
 
 | Parameter | Description |
 | -- | -- |
-| void* data | Indicates the user data pointer passed in at timer registration. |
+| void\* data | Indicates the user data pointer passed in at timer registration. |
 
 

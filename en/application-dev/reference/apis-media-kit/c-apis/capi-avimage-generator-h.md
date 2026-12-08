@@ -22,10 +22,10 @@ The file declares the AVImageGenerator APIs. You can use the APIs to extract vid
 
 | Name | Description |
 | -- | -- |
-| [OH_AVImageGenerator *OH_AVImageGenerator_Create(void)](#oh_avimagegenerator_create) | Creates an OH_AVImageGenerator instance, which is used to generate video frames at given time points. |
-| [OH_AVErrCode OH_AVImageGenerator_SetFDSource(OH_AVImageGenerator* generator, int32_t fd, int64_t offset, int64_t size)](#oh_avimagegenerator_setfdsource) | Sets a data source based on the media file descriptor. |
-| [OH_AVErrCode OH_AVImageGenerator_FetchFrameByTime(OH_AVImageGenerator* generator, int64_t timeUs, OH_AVImageGenerator_QueryOptions options, OH_PixelmapNative** pixelMap)](#oh_avimagegenerator_fetchframebytime) | Extracts a video frame at a given time from a video. |
-| [OH_AVErrCode OH_AVImageGenerator_Release(OH_AVImageGenerator* generator)](#oh_avimagegenerator_release) | Releases the resources used by the OH_AVImageGenerator instance and destroys the instance. |
+| [OH_AVImageGenerator \*OH_AVImageGenerator_Create(void)](#oh_avimagegenerator_create) | Creates an OH_AVImageGenerator instance, which is used to generate video frames at given time points. |
+| [OH_AVErrCode OH_AVImageGenerator_SetFDSource(OH_AVImageGenerator\* generator, int32_t fd, int64_t offset, int64_t size)](#oh_avimagegenerator_setfdsource) | Sets a data source based on the media file descriptor. |
+| [OH_AVErrCode OH_AVImageGenerator_FetchFrameByTime(OH_AVImageGenerator\* generator, int64_t timeUs, OH_AVImageGenerator_QueryOptions options, OH_PixelmapNative\*\* pixelMap)](#oh_avimagegenerator_fetchframebytime) | Extracts a video frame at a given time from a video. |
+| [OH_AVErrCode OH_AVImageGenerator_Release(OH_AVImageGenerator\* generator)](#oh_avimagegenerator_release) | Releases the resources used by the OH_AVImageGenerator instance and destroys the instance. |
 
 ## Function description
 
@@ -47,7 +47,7 @@ Creates an OH_AVImageGenerator instance, which is used to generate video frames 
 
 | Type | Description |
 | -- | -- |
-| [OH_AVImageGenerator *](capi-avimagegenerator-oh-avimagegenerator.md) | Pointer to the OH_AVImageGenerator instance created if the operation is successful; nullptr otherwise. |
+| [OH_AVImageGenerator \*](capi-avimagegenerator-oh-avimagegenerator.md) | Pointer to the OH_AVImageGenerator instance created if the operation is successful; nullptr otherwise. |
 
 ### OH_AVImageGenerator_SetFDSource()
 
@@ -67,7 +67,7 @@ Sets a data source based on the media file descriptor.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVImageGenerator](capi-avimagegenerator-oh-avimagegenerator.md)* generator | Pointer to the OH_AVImageGenerator instance. |
+| [OH_AVImageGenerator](capi-avimagegenerator-oh-avimagegenerator.md)\* generator | Pointer to the OH_AVImageGenerator instance. |
 | int32_t fd | File descriptor of the media source. |
 | int64_t offset | Offset of the media source in the file descriptor. |
 | int64_t size | Size of the media source. |
@@ -96,10 +96,10 @@ Extracts a video frame at a given time from a video.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVImageGenerator](capi-avimagegenerator-oh-avimagegenerator.md)* generator | Pointer to the OH_AVImageGenerator instance. |
+| [OH_AVImageGenerator](capi-avimagegenerator-oh-avimagegenerator.md)\* generator | Pointer to the OH_AVImageGenerator instance. |
 | int64_t timeUs | Time point of the video frame to be extracted in the video, in μs. |
 | [OH_AVImageGenerator_QueryOptions](capi-avimage-generator-base-h.md#oh_avimagegenerator_queryoptions) options | Mappings between the given time points and video frames. |
-| [OH_PixelmapNative](../../apis-image-kit/c-apis/capi-image-nativemodule-oh-pixelmapnative.md)** pixelMap | Double pointer to the video frame object obtained. |
+| [OH_PixelmapNative](../../apis-image-kit/c-apis/capi-image-nativemodule-oh-pixelmapnative.md)\*\* pixelMap | Double pointer to the video frame object obtained. |
 
 **Returns**:
 
@@ -125,7 +125,7 @@ Releases the resources used by the OH_AVImageGenerator instance and destroys the
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVImageGenerator](capi-avimagegenerator-oh-avimagegenerator.md)* generator | Pointer to the OH_AVImageGenerator instance. |
+| [OH_AVImageGenerator](capi-avimagegenerator-oh-avimagegenerator.md)\* generator | Pointer to the OH_AVImageGenerator instance. |
 
 **Returns**:
 

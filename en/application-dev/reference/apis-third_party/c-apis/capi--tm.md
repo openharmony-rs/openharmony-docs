@@ -20,6 +20,6 @@
 | int tm_yday | <!--Device-int tm_yday--><!--Device-int tm_yday-End--> |
 | int tm_isdst | <!--Device-int tm_isdst--><!--Device-int tm_isdst-End--> |
 | long \_\_tm_gmtoff | <!--Device-long \_\_tm_gmtoff--><!--Device-long \_\_tm_gmtoff-End--> |
-| const char *\_\_tm_zone | <!--Device-const char *\_\_tm_zone--><!--Device-const char *\_\_tm_zone-End--> |
+| const char \*\_\_tm_zone | <!--Device-const char *\_\_tm_zone--><!--Device-const char *\_\_tm_zone-End--> |
 
 

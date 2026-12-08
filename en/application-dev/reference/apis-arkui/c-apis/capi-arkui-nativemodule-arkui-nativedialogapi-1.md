@@ -32,7 +32,7 @@ Provides the custom dialog box APIs for the native side.
 | [int32_t (\*resetContentAlignment)(ArkUI_NativeDialogHandle handle)](#resetcontentalignment) | Resets the alignment mode of a custom dialog box to its default settings. |
 | [int32_t (\*setModalMode)(ArkUI_NativeDialogHandle handle, bool isModal)](#setmodalmode) | Sets the modal mode for a custom dialog box. |
 | [int32_t (\*setAutoCancel)(ArkUI_NativeDialogHandle handle, bool autoCancel)](#setautocancel) | Specifies whether to allow users to touch the mask to dismiss the custom dialog box. |
-| [int32_t (\*setMask)(ArkUI_NativeDialogHandle handle, uint32_t maskColor, const ArkUI_Rect* maskRect)](#setmask) | Sets the mask for a custom dialog box. |
+| [int32_t (\*setMask)(ArkUI_NativeDialogHandle handle, uint32_t maskColor, const ArkUI_Rect\* maskRect)](#setmask) | Sets the mask for a custom dialog box. |
 | [int32_t (\*setBackgroundColor)(ArkUI_NativeDialogHandle handle, uint32_t backgroundColor)](#setbackgroundcolor) | Sets the background color for a custom dialog box. |
 | [int32_t (\*setCornerRadius)(ArkUI_NativeDialogHandle handle, float topLeft, float topRight,float bottomLeft, float bottomRight)](#setcornerradius) | Sets the background corner radius for a custom dialog box. |
 | [int32_t (\*setGridColumnCount)(ArkUI_NativeDialogHandle handle, int32_t gridCount)](#setgridcolumncount) | Sets the number of grid columns occupied by a custom dialog box. |
@@ -41,7 +41,7 @@ Provides the custom dialog box APIs for the native side.
 | [int32_t (\*registerOnWillDismiss)(ArkUI_NativeDialogHandle handle, ArkUI_OnWillDismissEvent eventHandler)](#registeronwilldismiss) | Registers a callback for a custom dialog box so that the user can decide whether to close the dialog box after they touch the Back button or press the Esc key. |
 | [int32_t (\*show)(ArkUI_NativeDialogHandle handle, bool showInSubWindow)](#show) | Shows a custom dialog box. |
 | [int32_t (\*close)(ArkUI_NativeDialogHandle handle)](#close) | Closes a custom dialog box. If the dialog box has been closed, this API does not take effect. |
-| [int32_t (\*registerOnWillDismissWithUserData)(ArkUI_NativeDialogHandle handle, void* userData, void (\*callback)(ArkUI_DialogDismissEvent* event))](#registeronwilldismisswithuserdata) | Registers a listener for the dismiss event of the custom dialog box. |
+| [int32_t (\*registerOnWillDismissWithUserData)(ArkUI_NativeDialogHandle handle, void\* userData, void (\*callback)(ArkUI_DialogDismissEvent\* event))](#registeronwilldismisswithuserdata) | Registers a listener for the dismiss event of the custom dialog box. |
 
 ## Member function description
 
@@ -106,7 +106,7 @@ Attaches the content of a custom dialog box.
 | Parameter | Description |
 | -- | -- |
 | [ArkUI_NativeDialogHandle](capi-arkui-nativemodule-arkui-nativedialog8h.md) handle | Indicates the pointer to the custom dialog box controller. |
-|  [ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md) content | Indicates the pointer to the root node of the custom dialog box content. |
+| [ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md) content | Indicates the pointer to the root node of the custom dialog box content. |
 
 **Returns**:
 
@@ -163,9 +163,9 @@ Sets the alignment mode for a custom dialog box.
 | Parameter | Description |
 | -- | -- |
 | [ArkUI_NativeDialogHandle](capi-arkui-nativemodule-arkui-nativedialog8h.md) handle | Indicates the pointer to the custom dialog box controller. |
-|  int32_t alignment | Indicates the alignment mode. The parameter type is [ArkUI_Alignment](capi-layout-h.md#arkui_alignment). |
-|  float offsetX | Indicates the horizontal offset of the custom dialog box. The value is a floating point number. |
-|  float offsetY | Indicates the vertical offset of the custom dialog box. The value is a floating point number. |
+| int32_t alignment | Indicates the alignment mode. The parameter type is [ArkUI_Alignment](capi-layout-h.md#arkui_alignment). |
+| float offsetX | Indicates the horizontal offset of the custom dialog box. The value is a floating point number. |
+| float offsetY | Indicates the vertical offset of the custom dialog box. The value is a floating point number. |
 
 **Returns**:
 
@@ -222,7 +222,7 @@ Sets the modal mode for a custom dialog box.
 | Parameter | Description |
 | -- | -- |
 | [ArkUI_NativeDialogHandle](capi-arkui-nativemodule-arkui-nativedialog8h.md) handle | Indicates the pointer to the custom dialog box controller. |
-|  bool isModal | Specifies whether the custom dialog box is a modal, which has a mask applied. The value <b>true</b> means that the custom dialog box is a modal, and <b>false</b> means the opposite. |
+| bool isModal | Specifies whether the custom dialog box is a modal, which has a mask applied. The value <b>true</b> means that the custom dialog box is a modal, and <b>false</b> means the opposite. |
 
 **Returns**:
 
@@ -251,7 +251,7 @@ Specifies whether to allow users to touch the mask to dismiss the custom dialog 
 | Parameter | Description |
 | -- | -- |
 | [ArkUI_NativeDialogHandle](capi-arkui-nativemodule-arkui-nativedialog8h.md) handle | Indicates the pointer to the custom dialog box controller. |
-|  bool autoCancel | Specifies whether to allow users to touch the mask to dismiss the dialog box. The value <b>true</b> means to allow users to do so, and <b>false</b> means the opposite. |
+| bool autoCancel | Specifies whether to allow users to touch the mask to dismiss the dialog box. The value <b>true</b> means to allow users to do so, and <b>false</b> means the opposite. |
 
 **Returns**:
 
@@ -280,8 +280,8 @@ Sets the mask for a custom dialog box.
 | Parameter | Description |
 | -- | -- |
 | [ArkUI_NativeDialogHandle](capi-arkui-nativemodule-arkui-nativedialog8h.md) handle | Indicates the pointer to the custom dialog box controller. |
-|  uint32_t maskColor | Indicates the mask color, in 0xARGB format. |
-|  const [ArkUI_Rect](capi-arkui-nativemodule-arkui-rect.md)* maskRect | Indicates the pointer to the mask area. Events outside the mask area are transparently transmitted, and events within the mask area are not. The parameter type is [ArkUI_Rect](capi-arkui-nativemodule-arkui-rect.md). |
+| uint32_t maskColor | Indicates the mask color, in 0xARGB format. |
+| const [ArkUI_Rect](capi-arkui-nativemodule-arkui-rect.md)\* maskRect | Indicates the pointer to the mask area. Events outside the mask area are transparently transmitted, and events within the mask area are not. The parameter type is [ArkUI_Rect](capi-arkui-nativemodule-arkui-rect.md). |
 
 **Returns**:
 
@@ -310,7 +310,7 @@ Sets the background color for a custom dialog box.
 | Parameter | Description |
 | -- | -- |
 | [ArkUI_NativeDialogHandle](capi-arkui-nativemodule-arkui-nativedialog8h.md) handle | Indicates the pointer to the custom dialog box controller. |
-|  uint32_t backgroundColor | Indicates the background color of the custom dialog box, in 0xARGB format. |
+| uint32_t backgroundColor | Indicates the background color of the custom dialog box, in 0xARGB format. |
 
 **Returns**:
 
@@ -339,10 +339,10 @@ Sets the background corner radius for a custom dialog box.
 | Parameter | Description |
 | -- | -- |
 | [ArkUI_NativeDialogHandle](capi-arkui-nativemodule-arkui-nativedialog8h.md) handle | Indicates the pointer to the custom dialog box controller. |
-|  float topLeft | Indicates the radius of the upper left corner of the custom dialog box background. |
-|  float topRight | Indicates the radius of the upper right corner of the custom dialog box background. |
+| float topLeft | Indicates the radius of the upper left corner of the custom dialog box background. |
+| float topRight | Indicates the radius of the upper right corner of the custom dialog box background. |
 | float bottomLeft | Indicates the radius of the lower left corner of the custom dialog box background. |
-|  float bottomRight | Indicates the radius of the lower right corner of the custom dialog box background. |
+| float bottomRight | Indicates the radius of the lower right corner of the custom dialog box background. |
 
 **Returns**:
 
@@ -371,7 +371,7 @@ Sets the number of grid columns occupied by a custom dialog box.
 | Parameter | Description |
 | -- | -- |
 | [ArkUI_NativeDialogHandle](capi-arkui-nativemodule-arkui-nativedialog8h.md) handle | Indicates the pointer to the custom dialog box controller. |
-|  int32_t gridCount | Indicates the number of grid columns occupied by the dialog box. The default value is subject to the window size, and the maximum value is the maximum number of columns supported by the system. |
+| int32_t gridCount | Indicates the number of grid columns occupied by the dialog box. The default value is subject to the window size, and the maximum value is the maximum number of columns supported by the system. |
 
 **Returns**:
 
@@ -400,7 +400,7 @@ Specifies whether to use a custom style for the custom dialog box.
 | Parameter | Description |
 | -- | -- |
 | [ArkUI_NativeDialogHandle](capi-arkui-nativemodule-arkui-nativedialog8h.md) handle | Indicates the pointer to the custom dialog box controller. |
-|  bool enableCustomStyle | Specifies whether to use a custom style for the dialog box. <b>true</b>: The dialog box automatically adapts its width to the child components; the rounded corner is 0; the background color is transparent. <b>false</b>: The dialog box automatically adapts its width to the grid system and its height to the child components; the rounded corner is 24 vp. |
+| bool enableCustomStyle | Specifies whether to use a custom style for the dialog box. <b>true</b>: The dialog box automatically adapts its width to the child components; the rounded corner is 0; the background color is transparent. <b>false</b>: The dialog box automatically adapts its width to the grid system and its height to the child components; the rounded corner is 24 vp. |
 
 **Returns**:
 
@@ -429,7 +429,7 @@ Specifies whether to use a custom animation for a custom dialog box.
 | Parameter | Description |
 | -- | -- |
 | [ArkUI_NativeDialogHandle](capi-arkui-nativemodule-arkui-nativedialog8h.md) handle | Indicates the pointer to the custom dialog box controller. |
-|  bool enableCustomAnimation | Specifies whether to use a custom animation. The value <b>true</b> means to use a custom animation, and <b>false</b> means to use the default animation. |
+| bool enableCustomAnimation | Specifies whether to use a custom animation. The value <b>true</b> means to use a custom animation, and <b>false</b> means to use the default animation. |
 
 **Returns**:
 
@@ -458,7 +458,7 @@ Registers a callback for a custom dialog box so that the user can decide whether
 | Parameter | Description |
 | -- | -- |
 | [ArkUI_NativeDialogHandle](capi-arkui-nativemodule-arkui-nativedialog8h.md) handle | Indicates the pointer to the custom dialog box controller. |
-|  [ArkUI_OnWillDismissEvent](capi-native-dialog-h.md#arkui_onwilldismissevent) eventHandler | Indicates the callback to register. The parameter type is [ArkUI_OnWillDismissEvent](capi-native-dialog-h.md#arkui_onwilldismissevent). |
+| [ArkUI_OnWillDismissEvent](capi-native-dialog-h.md#arkui_onwilldismissevent) eventHandler | Indicates the callback to register. The parameter type is [ArkUI_OnWillDismissEvent](capi-native-dialog-h.md#arkui_onwilldismissevent). |
 
 **Returns**:
 
@@ -483,7 +483,7 @@ Shows a custom dialog box.
 | Parameter | Description |
 | -- | -- |
 | [ArkUI_NativeDialogHandle](capi-arkui-nativemodule-arkui-nativedialog8h.md) handle | Indicates the pointer to the custom dialog box controller. |
-|  bool showInSubWindow | Specifies whether to show the dialog box in a sub-window. |
+| bool showInSubWindow | Specifies whether to show the dialog box in a sub-window. |
 
 **Returns**:
 
@@ -531,9 +531,9 @@ Registers a listener for the dismiss event of the custom dialog box.
 
 | Parameter | Description |
 | -- | -- |
-| handle | Indicates the pointer to the custom dialog box controller. |
-| userData | Indicates the pointer to the custom data. |
-| callback | Indicates the callback for the dismiss event of the custom dialog box. |
+| [ArkUI_NativeDialogHandle](capi-arkui-nativemodule-arkui-nativedialog8h.md) handle | Indicates the pointer to the custom dialog box controller. |
+| void\* userData | Indicates the pointer to the custom data. |
+| void (\*callback)(ArkUI_DialogDismissEvent\* event) | Indicates the callback for the dismiss event of the custom dialog box. |
 
 **Returns**:
 

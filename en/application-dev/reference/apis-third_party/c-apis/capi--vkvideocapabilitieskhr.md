@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| void* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
+| void\* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
 | VkVideoCapabilityFlagsKHR flags | <!--Device-VkVideoCapabilityFlagsKHR flags--><!--Device-VkVideoCapabilityFlagsKHR flags-End--> |
 | VkDeviceSize minBitstreamBufferOffsetAlignment | <!--Device-VkDeviceSize minBitstreamBufferOffsetAlignment--><!--Device-VkDeviceSize minBitstreamBufferOffsetAlignment-End--> |
 | VkDeviceSize minBitstreamBufferSizeAlignment | <!--Device-VkDeviceSize minBitstreamBufferSizeAlignment--><!--Device-VkDeviceSize minBitstreamBufferSizeAlignment-End--> |

@@ -24,8 +24,8 @@ Provides functions and enumerations related to the resultSet.
 
 | Name | Description |
 | -- | -- |
-| [int OH_Cursor_GetFloatVectorCount(OH_Cursor *cursor, int32_t columnIndex, size_t *length)](#oh_cursor_getfloatvectorcount) | Get float array data size of the requested column from OH_Cursor object. |
-| [int OH_Cursor_GetFloatVector(OH_Cursor *cursor, int32_t columnIndex, float *val, size_t inLen, size_t *outLen)](#oh_cursor_getfloatvector) | Obtains the value of the requested column as a float array. |
+| [int OH_Cursor_GetFloatVectorCount(OH_Cursor \*cursor, int32_t columnIndex, size_t \*length)](#oh_cursor_getfloatvectorcount) | Get float array data size of the requested column from OH_Cursor object. |
+| [int OH_Cursor_GetFloatVector(OH_Cursor \*cursor, int32_t columnIndex, float \*val, size_t inLen, size_t \*outLen)](#oh_cursor_getfloatvector) | Obtains the value of the requested column as a float array. |
 
 ## Function description
 
@@ -49,9 +49,9 @@ Get float array data size of the requested column from OH_Cursor object.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Cursor](capi-rdb-oh-cursor.md) *cursor | Represents a pointer to an instance of OH_Cursor. |
+| [OH_Cursor](capi-rdb-oh-cursor.md) \*cursor | Represents a pointer to an instance of OH_Cursor. |
 | int32_t columnIndex | Indicates the zero-based column index. |
-| size_t *length | Represents the size of float array. It is an output parameter. |
+| size_t \*length | Represents the size of float array. It is an output parameter. |
 
 **Returns**:
 
@@ -79,11 +79,11 @@ Obtains the value of the requested column as a float array.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Cursor](capi-rdb-oh-cursor.md) *cursor | Represents a pointer to an instance of OH_Cursor. |
+| [OH_Cursor](capi-rdb-oh-cursor.md) \*cursor | Represents a pointer to an instance of OH_Cursor. |
 | int32_t columnIndex | Indicates the zero-based column index. |
-| float *val | Represents a pointer to float array. The caller needs to apply for data memory. This function only fills data. Otherwise, the execution fails. |
+| float \*val | Represents a pointer to float array. The caller needs to apply for data memory. This function only fills data. Otherwise, the execution fails. |
 | size_t inLen | Represents the size of val. It can be obtained through the OH_Cursor_GetFloatVectorCount function. |
-| size_t *outLen | Represents the actual amount of data obtained. It is an output parameter. |
+| size_t \*outLen | Represents the actual amount of data obtained. It is an output parameter. |
 
 **Returns**:
 

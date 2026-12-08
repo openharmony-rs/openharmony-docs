@@ -20,10 +20,10 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| [int32_t OH_BackgroundTaskManager_RequestSuspendDelay(const char* reason, TransientTask_Callback callback, TransientTask_DelaySuspendInfo *info)](#oh_backgroundtaskmanager_requestsuspenddelay) | 申请短时任务。用于在应用进入后台或被挂起时，继续执行一些需要短时间的后台操作，如数据同步、状态保存等场景。 |
-| [int32_t OH_BackgroundTaskManager_GetRemainingDelayTime(int32_t requestId, int32_t *delayTime)](#oh_backgroundtaskmanager_getremainingdelaytime) | 获取本次短时任务的剩余时间。 |
+| [int32_t OH_BackgroundTaskManager_RequestSuspendDelay(const char\* reason, TransientTask_Callback callback, TransientTask_DelaySuspendInfo \*info)](#oh_backgroundtaskmanager_requestsuspenddelay) | 申请短时任务。用于在应用进入后台或被挂起时，继续执行一些需要短时间的后台操作，如数据同步、状态保存等场景。 |
+| [int32_t OH_BackgroundTaskManager_GetRemainingDelayTime(int32_t requestId, int32_t \*delayTime)](#oh_backgroundtaskmanager_getremainingdelaytime) | 获取本次短时任务的剩余时间。 |
 | [int32_t OH_BackgroundTaskManager_CancelSuspendDelay(int32_t requestId)](#oh_backgroundtaskmanager_cancelsuspenddelay) | 取消短时任务。 |
-| [int32_t OH_BackgroundTaskManager_GetTransientTaskInfo(TransientTask_TransientTaskInfo *transientTaskInfo)](#oh_backgroundtaskmanager_gettransienttaskinfo) | 获取所有短时任务信息，如当日剩余总配额等。 |
+| [int32_t OH_BackgroundTaskManager_GetTransientTaskInfo(TransientTask_TransientTaskInfo \*transientTaskInfo)](#oh_backgroundtaskmanager_gettransienttaskinfo) | 获取所有短时任务信息，如当日剩余总配额等。 |
 
 ## 函数说明
 
@@ -47,9 +47,9 @@ int32_t OH_BackgroundTaskManager_RequestSuspendDelay(const char* reason, Transie
 
 | 参数项 | 描述 |
 | -- | -- |
-| const char* reason | 申请短时任务的原因。 |
+| const char\* reason | 申请短时任务的原因。 |
 | [TransientTask_Callback](capi-transient-task-type-h.md#transienttask_callback) callback | 短时任务即将超时的回调，一般在超时前6秒，通过此回调通知应用。 |
-| [TransientTask_DelaySuspendInfo](capi-transienttask-transienttask-delaysuspendinfo.md) *info | 返回短时任务信息。 |
+| [TransientTask_DelaySuspendInfo](capi-transienttask-transienttask-delaysuspendinfo.md) \*info | 返回短时任务信息。 |
 
 **返回值：**
 
@@ -78,7 +78,7 @@ int32_t OH_BackgroundTaskManager_GetRemainingDelayTime(int32_t requestId, int32_
 | 参数项 | 描述 |
 | -- | -- |
 | int32_t requestId | 短时任务的请求ID。 为[OH_BackgroundTaskManager_RequestSuspendDelay][OH_BackgroundTaskManager_RequestSuspendDelay](capi-transient-task-api-h.md#oh_backgroundtaskmanager_requestsuspenddelay)成功返回的requestId。 |
-| int32_t *delayTime | 短时任务的剩余时间，单位：ms。 |
+| int32_t \*delayTime | 短时任务的剩余时间，单位：ms。 |
 
 **返回值：**
 
@@ -134,7 +134,7 @@ int32_t OH_BackgroundTaskManager_GetTransientTaskInfo(TransientTask_TransientTas
 
 | 参数项 | 描述 |
 | -- | -- |
-| [TransientTask_TransientTaskInfo](capi-transienttask-transienttask-transienttaskinfo.md) *transientTaskInfo | 所有短时任务信息， 具体请参考[TransientTask_TransientTaskInfo](capi-transienttask-transienttask-transienttaskinfo.md)。 |
+| [TransientTask_TransientTaskInfo](capi-transienttask-transienttask-transienttaskinfo.md) \*transientTaskInfo | 所有短时任务信息， 具体请参考[TransientTask_TransientTaskInfo](capi-transienttask-transienttask-transienttaskinfo.md)。 |
 
 **返回值：**
 

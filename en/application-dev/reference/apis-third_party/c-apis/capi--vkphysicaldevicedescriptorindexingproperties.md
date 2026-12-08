@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| void* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
+| void\* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
 | uint32_t maxUpdateAfterBindDescriptorsInAllPools | <!--Device-uint32_t maxUpdateAfterBindDescriptorsInAllPools--><!--Device-uint32_t maxUpdateAfterBindDescriptorsInAllPools-End--> |
 | VkBool32 shaderUniformBufferArrayNonUniformIndexingNative | <!--Device-VkBool32 shaderUniformBufferArrayNonUniformIndexingNative--><!--Device-VkBool32 shaderUniformBufferArrayNonUniformIndexingNative-End--> |
 | VkBool32 shaderSampledImageArrayNonUniformIndexingNative | <!--Device-VkBool32 shaderSampledImageArrayNonUniformIndexingNative--><!--Device-VkBool32 shaderSampledImageArrayNonUniformIndexingNative-End--> |

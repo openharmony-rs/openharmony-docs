@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| void* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
+| void\* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
 | VkBool32 integerDotProduct8BitUnsignedAccelerated | <!--Device-VkBool32 integerDotProduct8BitUnsignedAccelerated--><!--Device-VkBool32 integerDotProduct8BitUnsignedAccelerated-End--> |
 | VkBool32 integerDotProduct8BitSignedAccelerated | <!--Device-VkBool32 integerDotProduct8BitSignedAccelerated--><!--Device-VkBool32 integerDotProduct8BitSignedAccelerated-End--> |
 | VkBool32 integerDotProduct8BitMixedSignednessAccelerated | <!--Device-VkBool32 integerDotProduct8BitMixedSignednessAccelerated--><!--Device-VkBool32 integerDotProduct8BitMixedSignednessAccelerated-End--> |

@@ -20,8 +20,8 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| [const char *OH_BoardInfo_GetCpuId(void)](#oh_boardinfo_getcpuid) | 获取设备CPUID。 |
-| [int32_t OH_BoardInfo_GetBoardSn(char *boardSn)](#oh_boardinfo_getboardsn) | 获取设备Sn.value len为16。参数缓冲区容量不能低于17字节(包含结束符)。 **所需权限**:ohos.permission.ACCESS_BOARD_INFO |
+| [const char \*OH_BoardInfo_GetCpuId(void)](#oh_boardinfo_getcpuid) | 获取设备CPUID。 |
+| [int32_t OH_BoardInfo_GetBoardSn(char \*boardSn)](#oh_boardinfo_getboardsn) | 获取设备Sn.value len为16。参数缓冲区容量不能低于17字节(包含结束符)。 **所需权限**:ohos.permission.ACCESS_BOARD_INFO |
 
 ## 函数说明
 
@@ -45,7 +45,7 @@ const char *OH_BoardInfo_GetCpuId(void)
 
 | 类型 | 说明 |
 | -- | -- |
-| const char * | 返回设备CPUID。字符串类型。 |
+| const char \* | 返回设备CPUID。字符串类型。 |
 
 ### OH_BoardInfo_GetBoardSn()
 
@@ -69,7 +69,7 @@ int32_t OH_BoardInfo_GetBoardSn(char *boardSn)
 
 | 参数项 | 描述 |
 | -- | -- |
-| char *boardSn | 【out】单板序列号。缓冲区容量不能低于17字节(包含结束符)。 |
+| char \*boardSn | 【out】单板序列号。缓冲区容量不能低于17字节(包含结束符)。 |
 
 **返回值：**
 

@@ -25,25 +25,25 @@ Declare avmetadata builder related interfaces.
 
 | Name | Description |
 | -- | -- |
-| [AVMetadata_Result OH_AVMetadataBuilder_Create(OH_AVMetadataBuilder** builder)](#oh_avmetadatabuilder_create) | Creates an AVMetadataBuilder instance. |
-| [AVMetadata_Result OH_AVMetadataBuilder_Destroy(OH_AVMetadataBuilder* builder)](#oh_avmetadatabuilder_destroy) | Destroy a builder. |
-| [AVMetadata_Result OH_AVMetadataBuilder_SetAssetId(OH_AVMetadataBuilder* builder, const char* assetId)](#oh_avmetadatabuilder_setassetid) | Set current asset id of the resource |
-| [AVMetadata_Result OH_AVMetadataBuilder_SetTitle(OH_AVMetadataBuilder* builder, const char* title)](#oh_avmetadatabuilder_settitle) | Set the title of the resource |
-| [AVMetadata_Result OH_AVMetadataBuilder_SetArtist(OH_AVMetadataBuilder* builder, const char* artist)](#oh_avmetadatabuilder_setartist) | Set the artist of the resource |
-| [AVMetadata_Result OH_AVMetadataBuilder_SetAuthor(OH_AVMetadataBuilder* builder, const char* author)](#oh_avmetadatabuilder_setauthor) | Set the author of the resource |
-| [AVMetadata_Result OH_AVMetadataBuilder_SetAlbum(OH_AVMetadataBuilder* builder, const char* album)](#oh_avmetadatabuilder_setalbum) | Set the album information |
-| [AVMetadata_Result OH_AVMetadataBuilder_SetWriter(OH_AVMetadataBuilder* builder, const char* writer)](#oh_avmetadatabuilder_setwriter) | Set the writer of the resource |
-| [AVMetadata_Result OH_AVMetadataBuilder_SetComposer(OH_AVMetadataBuilder* builder, const char* composer)](#oh_avmetadatabuilder_setcomposer) | Set the composer of the resource |
-| [AVMetadata_Result OH_AVMetadataBuilder_SetDuration(OH_AVMetadataBuilder* builder, int64_t duration)](#oh_avmetadatabuilder_setduration) | Set the duration of the resource |
-| [AVMetadata_Result OH_AVMetadataBuilder_SetMediaImageUri(OH_AVMetadataBuilder* builder, const char* mediaImageUri)](#oh_avmetadatabuilder_setmediaimageuri) | Set the media image uri of the resource |
-| [AVMetadata_Result OH_AVMetadataBuilder_SetSubtitle(OH_AVMetadataBuilder* builder, const char* subtitle)](#oh_avmetadatabuilder_setsubtitle) | Set the subtitle of the resource |
-| [AVMetadata_Result OH_AVMetadataBuilder_SetDescription(OH_AVMetadataBuilder* builder, const char* description)](#oh_avmetadatabuilder_setdescription) | Set the media description of the resource |
-| [AVMetadata_Result OH_AVMetadataBuilder_SetLyric(OH_AVMetadataBuilder* builder, const char* lyric)](#oh_avmetadatabuilder_setlyric) | Set the media lyric content of the resource |
-| [AVMetadata_Result OH_AVMetadataBuilder_SetSkipIntervals(OH_AVMetadataBuilder* builder, AVMetadata_SkipIntervals intervals)](#oh_avmetadatabuilder_setskipintervals) | Set the skip intervals of the resource |
-| [AVMetadata_Result OH_AVMetadataBuilder_SetDisplayTags(OH_AVMetadataBuilder* builder, int32_t tags)](#oh_avmetadatabuilder_setdisplaytags) | Set the display tags of the resource |
-| [AVMetadata_Result OH_AVMetadataBuilder_SetFilter(OH_AVMetadataBuilder* builder, uint32_t filter)](#oh_avmetadatabuilder_setfilter) | Set the protocols supported |
-| [AVMetadata_Result OH_AVMetadataBuilder_GenerateAVMetadata(OH_AVMetadataBuilder* builder, OH_AVMetadata** avMetadata)](#oh_avmetadatabuilder_generateavmetadata) | Create the avmetadata. |
-| [AVMetadata_Result OH_AVMetadata_Destroy(OH_AVMetadata* avMetadata)](#oh_avmetadata_destroy) | Request to release the avmetadata. |
+| [AVMetadata_Result OH_AVMetadataBuilder_Create(OH_AVMetadataBuilder\*\* builder)](#oh_avmetadatabuilder_create) | Creates an AVMetadataBuilder instance. |
+| [AVMetadata_Result OH_AVMetadataBuilder_Destroy(OH_AVMetadataBuilder\* builder)](#oh_avmetadatabuilder_destroy) | Destroy a builder. |
+| [AVMetadata_Result OH_AVMetadataBuilder_SetAssetId(OH_AVMetadataBuilder\* builder, const char\* assetId)](#oh_avmetadatabuilder_setassetid) | Set current asset id of the resource |
+| [AVMetadata_Result OH_AVMetadataBuilder_SetTitle(OH_AVMetadataBuilder\* builder, const char\* title)](#oh_avmetadatabuilder_settitle) | Set the title of the resource |
+| [AVMetadata_Result OH_AVMetadataBuilder_SetArtist(OH_AVMetadataBuilder\* builder, const char\* artist)](#oh_avmetadatabuilder_setartist) | Set the artist of the resource |
+| [AVMetadata_Result OH_AVMetadataBuilder_SetAuthor(OH_AVMetadataBuilder\* builder, const char\* author)](#oh_avmetadatabuilder_setauthor) | Set the author of the resource |
+| [AVMetadata_Result OH_AVMetadataBuilder_SetAlbum(OH_AVMetadataBuilder\* builder, const char\* album)](#oh_avmetadatabuilder_setalbum) | Set the album information |
+| [AVMetadata_Result OH_AVMetadataBuilder_SetWriter(OH_AVMetadataBuilder\* builder, const char\* writer)](#oh_avmetadatabuilder_setwriter) | Set the writer of the resource |
+| [AVMetadata_Result OH_AVMetadataBuilder_SetComposer(OH_AVMetadataBuilder\* builder, const char\* composer)](#oh_avmetadatabuilder_setcomposer) | Set the composer of the resource |
+| [AVMetadata_Result OH_AVMetadataBuilder_SetDuration(OH_AVMetadataBuilder\* builder, int64_t duration)](#oh_avmetadatabuilder_setduration) | Set the duration of the resource |
+| [AVMetadata_Result OH_AVMetadataBuilder_SetMediaImageUri(OH_AVMetadataBuilder\* builder, const char\* mediaImageUri)](#oh_avmetadatabuilder_setmediaimageuri) | Set the media image uri of the resource |
+| [AVMetadata_Result OH_AVMetadataBuilder_SetSubtitle(OH_AVMetadataBuilder\* builder, const char\* subtitle)](#oh_avmetadatabuilder_setsubtitle) | Set the subtitle of the resource |
+| [AVMetadata_Result OH_AVMetadataBuilder_SetDescription(OH_AVMetadataBuilder\* builder, const char\* description)](#oh_avmetadatabuilder_setdescription) | Set the media description of the resource |
+| [AVMetadata_Result OH_AVMetadataBuilder_SetLyric(OH_AVMetadataBuilder\* builder, const char\* lyric)](#oh_avmetadatabuilder_setlyric) | Set the media lyric content of the resource |
+| [AVMetadata_Result OH_AVMetadataBuilder_SetSkipIntervals(OH_AVMetadataBuilder\* builder, AVMetadata_SkipIntervals intervals)](#oh_avmetadatabuilder_setskipintervals) | Set the skip intervals of the resource |
+| [AVMetadata_Result OH_AVMetadataBuilder_SetDisplayTags(OH_AVMetadataBuilder\* builder, int32_t tags)](#oh_avmetadatabuilder_setdisplaytags) | Set the display tags of the resource |
+| [AVMetadata_Result OH_AVMetadataBuilder_SetFilter(OH_AVMetadataBuilder\* builder, uint32_t filter)](#oh_avmetadatabuilder_setfilter) | Set the protocols supported |
+| [AVMetadata_Result OH_AVMetadataBuilder_GenerateAVMetadata(OH_AVMetadataBuilder\* builder, OH_AVMetadata\*\* avMetadata)](#oh_avmetadatabuilder_generateavmetadata) | Create the avmetadata. |
+| [AVMetadata_Result OH_AVMetadata_Destroy(OH_AVMetadata\* avMetadata)](#oh_avmetadata_destroy) | Request to release the avmetadata. |
 
 ## Function description
 
@@ -67,7 +67,7 @@ Creates an AVMetadataBuilder instance.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVMetadataBuilder](capi-ohavsession-oh-avmetadatabuilderstruct.md)** builder | The builder reference to the created result. |
+| [OH_AVMetadataBuilder](capi-ohavsession-oh-avmetadatabuilderstruct.md)\*\* builder | The builder reference to the created result. |
 
 **Returns**:
 
@@ -95,7 +95,7 @@ Destroy a builder.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVMetadataBuilder](capi-ohavsession-oh-avmetadatabuilderstruct.md)* builder | The metadata builder instance pointer |
+| [OH_AVMetadataBuilder](capi-ohavsession-oh-avmetadatabuilderstruct.md)\* builder | The metadata builder instance pointer |
 
 **Returns**:
 
@@ -123,8 +123,8 @@ Set current asset id of the resource
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVMetadataBuilder](capi-ohavsession-oh-avmetadatabuilderstruct.md)* builder | The metadata builder instance pointer |
-| const char* assetId | The current assetId of resource. |
+| [OH_AVMetadataBuilder](capi-ohavsession-oh-avmetadatabuilderstruct.md)\* builder | The metadata builder instance pointer |
+| const char\* assetId | The current assetId of resource. |
 
 **Returns**:
 
@@ -152,8 +152,8 @@ Set the title of the resource
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVMetadataBuilder](capi-ohavsession-oh-avmetadatabuilderstruct.md)* builder | The metadata builder instance pointer |
-| const char* title | The title of resource. |
+| [OH_AVMetadataBuilder](capi-ohavsession-oh-avmetadatabuilderstruct.md)\* builder | The metadata builder instance pointer |
+| const char\* title | The title of resource. |
 
 **Returns**:
 
@@ -181,8 +181,8 @@ Set the artist of the resource
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVMetadataBuilder](capi-ohavsession-oh-avmetadatabuilderstruct.md)* builder | The metadata builder instance pointer |
-| const char* artist | The artist of resource. |
+| [OH_AVMetadataBuilder](capi-ohavsession-oh-avmetadatabuilderstruct.md)\* builder | The metadata builder instance pointer |
+| const char\* artist | The artist of resource. |
 
 **Returns**:
 
@@ -210,8 +210,8 @@ Set the author of the resource
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVMetadataBuilder](capi-ohavsession-oh-avmetadatabuilderstruct.md)* builder | The metadata builder instance pointer |
-| const char* author | The author of resource. |
+| [OH_AVMetadataBuilder](capi-ohavsession-oh-avmetadatabuilderstruct.md)\* builder | The metadata builder instance pointer |
+| const char\* author | The author of resource. |
 
 **Returns**:
 
@@ -239,8 +239,8 @@ Set the album information
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVMetadataBuilder](capi-ohavsession-oh-avmetadatabuilderstruct.md)* builder | The metadata builder instance pointer |
-| const char* album | The album name |
+| [OH_AVMetadataBuilder](capi-ohavsession-oh-avmetadatabuilderstruct.md)\* builder | The metadata builder instance pointer |
+| const char\* album | The album name |
 
 **Returns**:
 
@@ -268,8 +268,8 @@ Set the writer of the resource
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVMetadataBuilder](capi-ohavsession-oh-avmetadatabuilderstruct.md)* builder | The metadata builder instance pointer |
-| const char* writer | The writer of resource. |
+| [OH_AVMetadataBuilder](capi-ohavsession-oh-avmetadatabuilderstruct.md)\* builder | The metadata builder instance pointer |
+| const char\* writer | The writer of resource. |
 
 **Returns**:
 
@@ -297,8 +297,8 @@ Set the composer of the resource
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVMetadataBuilder](capi-ohavsession-oh-avmetadatabuilderstruct.md)* builder | The metadata builder instance pointer |
-| const char* composer | The composer of resource. |
+| [OH_AVMetadataBuilder](capi-ohavsession-oh-avmetadatabuilderstruct.md)\* builder | The metadata builder instance pointer |
+| const char\* composer | The composer of resource. |
 
 **Returns**:
 
@@ -326,7 +326,7 @@ Set the duration of the resource
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVMetadataBuilder](capi-ohavsession-oh-avmetadatabuilderstruct.md)* builder | The metadata builder instance pointer |
+| [OH_AVMetadataBuilder](capi-ohavsession-oh-avmetadatabuilderstruct.md)\* builder | The metadata builder instance pointer |
 | int64_t duration | The duration of resource, in miliseconds |
 
 **Returns**:
@@ -355,8 +355,8 @@ Set the media image uri of the resource
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVMetadataBuilder](capi-ohavsession-oh-avmetadatabuilderstruct.md)* builder | The metadata builder instance pointer |
-| const char* mediaImageUri | The mediaImageUri of resource. |
+| [OH_AVMetadataBuilder](capi-ohavsession-oh-avmetadatabuilderstruct.md)\* builder | The metadata builder instance pointer |
+| const char\* mediaImageUri | The mediaImageUri of resource. |
 
 **Returns**:
 
@@ -384,8 +384,8 @@ Set the subtitle of the resource
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVMetadataBuilder](capi-ohavsession-oh-avmetadatabuilderstruct.md)* builder | The metadata builder instance pointer |
-| const char* subtitle | The subtitle of resource. |
+| [OH_AVMetadataBuilder](capi-ohavsession-oh-avmetadatabuilderstruct.md)\* builder | The metadata builder instance pointer |
+| const char\* subtitle | The subtitle of resource. |
 
 **Returns**:
 
@@ -413,8 +413,8 @@ Set the media description of the resource
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVMetadataBuilder](capi-ohavsession-oh-avmetadatabuilderstruct.md)* builder | The metadata builder instance pointer |
-| const char* description | The description of resource. |
+| [OH_AVMetadataBuilder](capi-ohavsession-oh-avmetadatabuilderstruct.md)\* builder | The metadata builder instance pointer |
+| const char\* description | The description of resource. |
 
 **Returns**:
 
@@ -442,8 +442,8 @@ Set the media lyric content of the resource
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVMetadataBuilder](capi-ohavsession-oh-avmetadatabuilderstruct.md)* builder | The metadata builder instance pointer |
-| const char* lyric | The lyric of resource. |
+| [OH_AVMetadataBuilder](capi-ohavsession-oh-avmetadatabuilderstruct.md)\* builder | The metadata builder instance pointer |
+| const char\* lyric | The lyric of resource. |
 
 **Returns**:
 
@@ -471,7 +471,7 @@ Set the skip intervals of the resource
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVMetadataBuilder](capi-ohavsession-oh-avmetadatabuilderstruct.md)* builder | The metadata builder instance pointer |
+| [OH_AVMetadataBuilder](capi-ohavsession-oh-avmetadatabuilderstruct.md)\* builder | The metadata builder instance pointer |
 | [AVMetadata_SkipIntervals](capi-native-avsession-base-h.md#avmetadata_skipintervals) intervals | The intervals of resource, only can be set : 10, 15, 30 |
 
 **Returns**:
@@ -500,7 +500,7 @@ Set the display tags of the resource
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVMetadataBuilder](capi-ohavsession-oh-avmetadatabuilderstruct.md)* builder | The metadata builder instance pointer |
+| [OH_AVMetadataBuilder](capi-ohavsession-oh-avmetadatabuilderstruct.md)\* builder | The metadata builder instance pointer |
 | int32_t tags | The display tags of resource which are supported by this app to be displayed on the media center |
 
 **Returns**:
@@ -529,7 +529,7 @@ Set the protocols supported
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVMetadataBuilder](capi-ohavsession-oh-avmetadatabuilderstruct.md)* builder | The metadata builder instance pointer |
+| [OH_AVMetadataBuilder](capi-ohavsession-oh-avmetadatabuilderstruct.md)\* builder | The metadata builder instance pointer |
 | uint32_t filter | The protocols supported by this session,if not set, the default is [TYPE_CAST_PLUS_STREAM](capi-native-avsession-base-h.md#avsession_protocoltype) |
 
 **Returns**:
@@ -558,8 +558,8 @@ Create the avmetadata.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVMetadataBuilder](capi-ohavsession-oh-avmetadatabuilderstruct.md)* builder | The metadata builder instance pointer |
-| [OH_AVMetadata](capi-ohavsession-oh-avmetadatastruct.md)** avMetadata | Pointer to a variable to receive the avMetadata object. |
+| [OH_AVMetadataBuilder](capi-ohavsession-oh-avmetadatabuilderstruct.md)\* builder | The metadata builder instance pointer |
+| [OH_AVMetadata](capi-ohavsession-oh-avmetadatastruct.md)\*\* avMetadata | Pointer to a variable to receive the avMetadata object. |
 
 **Returns**:
 
@@ -587,7 +587,7 @@ Request to release the avmetadata.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVMetadata](capi-ohavsession-oh-avmetadatastruct.md)* avMetadata | Pointer to a variable to receive the avMetadata object. |
+| [OH_AVMetadata](capi-ohavsession-oh-avmetadatastruct.md)\* avMetadata | Pointer to a variable to receive the avMetadata object. |
 
 **Returns**:
 

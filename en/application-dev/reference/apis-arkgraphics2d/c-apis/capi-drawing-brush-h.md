@@ -24,26 +24,26 @@ This file declares the functions related to the brush in the drawing module.
 
 | Name | Description |
 | -- | -- |
-| [OH_Drawing_Brush* OH_Drawing_BrushCreate(void)](#oh_drawing_brushcreate) | Creates an **OH_Drawing_Brush** object. |
-| [OH_Drawing_Brush* OH_Drawing_BrushCopy(OH_Drawing_Brush* brush)](#oh_drawing_brushcopy) | Copies an existing [OH_Drawing_Brush](capi-drawing-oh-drawing-brush.md) object to create a new one. This API may return an error code. For details, call [OH_Drawing_ErrorCodeGet](capi-drawing-error-code-h.md#oh_drawing_errorcodeget). If **brush** is NULL, **OH_DRAWING_ERROR_INVALID_PARAMETER** is returned. |
-| [void OH_Drawing_BrushDestroy(OH_Drawing_Brush* brush)](#oh_drawing_brushdestroy) | Destroys an **OH_Drawing_Brush** object and reclaims the memory occupied by the object. |
-| [bool OH_Drawing_BrushIsAntiAlias(const OH_Drawing_Brush* brush)](#oh_drawing_brushisantialias) | Checks whether anti-aliasing is enabled for a brush. Anti-aliasing makes the pixels around the shape edges semi-transparent. This API may return an error code. For details, call [OH_Drawing_ErrorCodeGet](capi-drawing-error-code-h.md#oh_drawing_errorcodeget). If **brush** is NULL, **OH_DRAWING_ERROR_INVALID_PARAMETER** is returned. |
-| [void OH_Drawing_BrushSetAntiAlias(OH_Drawing_Brush* brush, bool antiAlias)](#oh_drawing_brushsetantialias) | Enables or disables anti-aliasing for a brush. Anti-aliasing makes the pixels around the shape edges semi- transparent. This API may return an error code. For details, call [OH_Drawing_ErrorCodeGet](capi-drawing-error-code-h.md#oh_drawing_errorcodeget). If **brush** is NULL, **OH_DRAWING_ERROR_INVALID_PARAMETER** is returned. |
-| [uint32_t OH_Drawing_BrushGetColor(const OH_Drawing_Brush* brush)](#oh_drawing_brushgetcolor) | Obtains the color of a brush. The color is used by the brush to fill in a shape. This API may return an error code. For details, call [OH_Drawing_ErrorCodeGet](capi-drawing-error-code-h.md#oh_drawing_errorcodeget). If **brush** is NULL, **OH_DRAWING_ERROR_INVALID_PARAMETER** is returned. |
-| [void OH_Drawing_BrushSetColor(OH_Drawing_Brush* brush, uint32_t color)](#oh_drawing_brushsetcolor) | Sets the color for a brush. The color is used by the brush to fill in a shape. This API may return an error code. For details, call [OH_Drawing_ErrorCodeGet](capi-drawing-error-code-h.md#oh_drawing_errorcodeget). If **brush** is NULL, **OH_DRAWING_ERROR_INVALID_PARAMETER** is returned. |
-| [uint8_t OH_Drawing_BrushGetAlpha(const OH_Drawing_Brush* brush)](#oh_drawing_brushgetalpha) | Obtains the alpha value of a brush. This value is used by the alpha channel when the brush fills in a shape. This API may return an error code. For details, call [OH_Drawing_ErrorCodeGet](capi-drawing-error-code-h.md#oh_drawing_errorcodeget). If **brush** is NULL, **OH_DRAWING_ERROR_INVALID_PARAMETER** is returned. |
-| [void OH_Drawing_BrushSetAlpha(OH_Drawing_Brush* brush, uint8_t alpha)](#oh_drawing_brushsetalpha) | Sets the alpha value for a brush. This value is used by the alpha channel when the brush fills in a shape. This API may return an error code. For details, call [OH_Drawing_ErrorCodeGet](capi-drawing-error-code-h.md#oh_drawing_errorcodeget). If **brush** is NULL, **OH_DRAWING_ERROR_INVALID_PARAMETER** is returned. |
-| [OH_Drawing_ErrorCode OH_Drawing_BrushSetColor4f(OH_Drawing_Brush* brush, float a, float r, float g, float b, OH_NativeColorSpaceManager* colorSpaceManager)](#oh_drawing_brushsetcolor4f) | Sets a color for this brush. The color will be used by the brush to fill in a shape. The color is in ARGB format represented by floating-point numbers. The color space is specified by [OH_NativeColorSpaceManager](capi-drawing-oh-nativecolorspacemanager.md). If **colorSpaceManager** is a null pointer, the SRGB (standard red, green, and blue color space based on IEC 61966-2. 1:1999) color space is used as the default value. |
-| [OH_Drawing_ErrorCode OH_Drawing_BrushGetAlphaFloat(const OH_Drawing_Brush* brush, float* a)](#oh_drawing_brushgetalphafloat) | Obtains the alpha value of the brush color. |
-| [OH_Drawing_ErrorCode OH_Drawing_BrushGetRedFloat(const OH_Drawing_Brush* brush, float* r)](#oh_drawing_brushgetredfloat) | Obtains the red component of the brush color. |
-| [OH_Drawing_ErrorCode OH_Drawing_BrushGetGreenFloat(const OH_Drawing_Brush* brush, float* g)](#oh_drawing_brushgetgreenfloat) | Obtains the green component of the brush color. |
-| [OH_Drawing_ErrorCode OH_Drawing_BrushGetBlueFloat(const OH_Drawing_Brush* brush, float* b)](#oh_drawing_brushgetbluefloat) | Obtains the blue component of the brush color. |
-| [void OH_Drawing_BrushSetShaderEffect(OH_Drawing_Brush* brush, OH_Drawing_ShaderEffect* shaderEffect)](#oh_drawing_brushsetshadereffect) | Sets the shader effect for a brush. This API may return an error code. For details, call [OH_Drawing_ErrorCodeGet](capi-drawing-error-code-h.md#oh_drawing_errorcodeget). If **brush** is NULL, **OH_DRAWING_ERROR_INVALID_PARAMETER** is returned. |
-| [void OH_Drawing_BrushSetShadowLayer(OH_Drawing_Brush* brush, OH_Drawing_ShadowLayer* shadowLayer)](#oh_drawing_brushsetshadowlayer) | Sets the shadow layer for a brush. The shadow layer effect takes effect only when text is drawn. This API may return an error code. For details, call [OH_Drawing_ErrorCodeGet](capi-drawing-error-code-h.md#oh_drawing_errorcodeget). If **brush** is NULL, **OH_DRAWING_ERROR_INVALID_PARAMETER** is returned. |
-| [void OH_Drawing_BrushSetFilter(OH_Drawing_Brush* brush, OH_Drawing_Filter* filter)](#oh_drawing_brushsetfilter) | Sets the filter [OH_Drawing_Filter](capi-drawing-oh-drawing-filter.md) for a brush. The filter is a container that holds a mask filter and color filter. This API may return an error code. For details, call [OH_Drawing_ErrorCodeGet](capi-drawing-error-code-h.md#oh_drawing_errorcodeget). If **brush** is NULL, **OH_DRAWING_ERROR_INVALID_PARAMETER** is returned. |
-| [void OH_Drawing_BrushGetFilter(OH_Drawing_Brush* brush, OH_Drawing_Filter* filter)](#oh_drawing_brushgetfilter) | Obtains the [OH_Drawing_Filter](capi-drawing-oh-drawing-filter.md) object from the brush. The filter is a container that holds a mask filter and color filter. This API may return an error code. For details, call [OH_Drawing_ErrorCodeGet](capi-drawing-error-code-h.md#oh_drawing_errorcodeget). If either **brush** or **filter** is NULL, **OH_DRAWING_ERROR_INVALID_PARAMETER** is returned. |
-| [void OH_Drawing_BrushSetBlendMode(OH_Drawing_Brush* brush, OH_Drawing_BlendMode blendMode)](#oh_drawing_brushsetblendmode) | Sets a blender for a brush. The blender implements the specified blend mode. This API may return an error code. For details, call [OH_Drawing_ErrorCodeGet](capi-drawing-error-code-h.md#oh_drawing_errorcodeget). If **brush** is NULL, **OH_DRAWING_ERROR_INVALID_PARAMETER** is returned. If **blendMode** is not set to one of the enumerated values, **OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE** is returned. |
-| [void OH_Drawing_BrushReset(OH_Drawing_Brush* brush)](#oh_drawing_brushreset) | Resets a brush to the initial state. All configured attributes are cleared. This API may return an error code. For details, call [OH_Drawing_ErrorCodeGet](capi-drawing-error-code-h.md#oh_drawing_errorcodeget). If **brush** is NULL, **OH_DRAWING_ERROR_INVALID_PARAMETER** is returned. |
+| [OH_Drawing_Brush\* OH_Drawing_BrushCreate(void)](#oh_drawing_brushcreate) | Creates an **OH_Drawing_Brush** object. |
+| [OH_Drawing_Brush\* OH_Drawing_BrushCopy(OH_Drawing_Brush\* brush)](#oh_drawing_brushcopy) | Copies an existing [OH_Drawing_Brush](capi-drawing-oh-drawing-brush.md) object to create a new one. This API may return an error code. For details, call [OH_Drawing_ErrorCodeGet](capi-drawing-error-code-h.md#oh_drawing_errorcodeget). If **brush** is NULL, **OH_DRAWING_ERROR_INVALID_PARAMETER** is returned. |
+| [void OH_Drawing_BrushDestroy(OH_Drawing_Brush\* brush)](#oh_drawing_brushdestroy) | Destroys an **OH_Drawing_Brush** object and reclaims the memory occupied by the object. |
+| [bool OH_Drawing_BrushIsAntiAlias(const OH_Drawing_Brush\* brush)](#oh_drawing_brushisantialias) | Checks whether anti-aliasing is enabled for a brush. Anti-aliasing makes the pixels around the shape edges semi-transparent. This API may return an error code. For details, call [OH_Drawing_ErrorCodeGet](capi-drawing-error-code-h.md#oh_drawing_errorcodeget). If **brush** is NULL, **OH_DRAWING_ERROR_INVALID_PARAMETER** is returned. |
+| [void OH_Drawing_BrushSetAntiAlias(OH_Drawing_Brush\* brush, bool antiAlias)](#oh_drawing_brushsetantialias) | Enables or disables anti-aliasing for a brush. Anti-aliasing makes the pixels around the shape edges semi- transparent. This API may return an error code. For details, call [OH_Drawing_ErrorCodeGet](capi-drawing-error-code-h.md#oh_drawing_errorcodeget). If **brush** is NULL, **OH_DRAWING_ERROR_INVALID_PARAMETER** is returned. |
+| [uint32_t OH_Drawing_BrushGetColor(const OH_Drawing_Brush\* brush)](#oh_drawing_brushgetcolor) | Obtains the color of a brush. The color is used by the brush to fill in a shape. This API may return an error code. For details, call [OH_Drawing_ErrorCodeGet](capi-drawing-error-code-h.md#oh_drawing_errorcodeget). If **brush** is NULL, **OH_DRAWING_ERROR_INVALID_PARAMETER** is returned. |
+| [void OH_Drawing_BrushSetColor(OH_Drawing_Brush\* brush, uint32_t color)](#oh_drawing_brushsetcolor) | Sets the color for a brush. The color is used by the brush to fill in a shape. This API may return an error code. For details, call [OH_Drawing_ErrorCodeGet](capi-drawing-error-code-h.md#oh_drawing_errorcodeget). If **brush** is NULL, **OH_DRAWING_ERROR_INVALID_PARAMETER** is returned. |
+| [uint8_t OH_Drawing_BrushGetAlpha(const OH_Drawing_Brush\* brush)](#oh_drawing_brushgetalpha) | Obtains the alpha value of a brush. This value is used by the alpha channel when the brush fills in a shape. This API may return an error code. For details, call [OH_Drawing_ErrorCodeGet](capi-drawing-error-code-h.md#oh_drawing_errorcodeget). If **brush** is NULL, **OH_DRAWING_ERROR_INVALID_PARAMETER** is returned. |
+| [void OH_Drawing_BrushSetAlpha(OH_Drawing_Brush\* brush, uint8_t alpha)](#oh_drawing_brushsetalpha) | Sets the alpha value for a brush. This value is used by the alpha channel when the brush fills in a shape. This API may return an error code. For details, call [OH_Drawing_ErrorCodeGet](capi-drawing-error-code-h.md#oh_drawing_errorcodeget). If **brush** is NULL, **OH_DRAWING_ERROR_INVALID_PARAMETER** is returned. |
+| [OH_Drawing_ErrorCode OH_Drawing_BrushSetColor4f(OH_Drawing_Brush\* brush, float a, float r, float g, float b, OH_NativeColorSpaceManager\* colorSpaceManager)](#oh_drawing_brushsetcolor4f) | Sets a color for this brush. The color will be used by the brush to fill in a shape. The color is in ARGB format represented by floating-point numbers. The color space is specified by [OH_NativeColorSpaceManager](capi-drawing-oh-nativecolorspacemanager.md). If **colorSpaceManager** is a null pointer, the SRGB (standard red, green, and blue color space based on IEC 61966-2. 1:1999) color space is used as the default value. |
+| [OH_Drawing_ErrorCode OH_Drawing_BrushGetAlphaFloat(const OH_Drawing_Brush\* brush, float\* a)](#oh_drawing_brushgetalphafloat) | Obtains the alpha value of the brush color. |
+| [OH_Drawing_ErrorCode OH_Drawing_BrushGetRedFloat(const OH_Drawing_Brush\* brush, float\* r)](#oh_drawing_brushgetredfloat) | Obtains the red component of the brush color. |
+| [OH_Drawing_ErrorCode OH_Drawing_BrushGetGreenFloat(const OH_Drawing_Brush\* brush, float\* g)](#oh_drawing_brushgetgreenfloat) | Obtains the green component of the brush color. |
+| [OH_Drawing_ErrorCode OH_Drawing_BrushGetBlueFloat(const OH_Drawing_Brush\* brush, float\* b)](#oh_drawing_brushgetbluefloat) | Obtains the blue component of the brush color. |
+| [void OH_Drawing_BrushSetShaderEffect(OH_Drawing_Brush\* brush, OH_Drawing_ShaderEffect\* shaderEffect)](#oh_drawing_brushsetshadereffect) | Sets the shader effect for a brush. This API may return an error code. For details, call [OH_Drawing_ErrorCodeGet](capi-drawing-error-code-h.md#oh_drawing_errorcodeget). If **brush** is NULL, **OH_DRAWING_ERROR_INVALID_PARAMETER** is returned. |
+| [void OH_Drawing_BrushSetShadowLayer(OH_Drawing_Brush\* brush, OH_Drawing_ShadowLayer\* shadowLayer)](#oh_drawing_brushsetshadowlayer) | Sets the shadow layer for a brush. The shadow layer effect takes effect only when text is drawn. This API may return an error code. For details, call [OH_Drawing_ErrorCodeGet](capi-drawing-error-code-h.md#oh_drawing_errorcodeget). If **brush** is NULL, **OH_DRAWING_ERROR_INVALID_PARAMETER** is returned. |
+| [void OH_Drawing_BrushSetFilter(OH_Drawing_Brush\* brush, OH_Drawing_Filter\* filter)](#oh_drawing_brushsetfilter) | Sets the filter [OH_Drawing_Filter](capi-drawing-oh-drawing-filter.md) for a brush. The filter is a container that holds a mask filter and color filter. This API may return an error code. For details, call [OH_Drawing_ErrorCodeGet](capi-drawing-error-code-h.md#oh_drawing_errorcodeget). If **brush** is NULL, **OH_DRAWING_ERROR_INVALID_PARAMETER** is returned. |
+| [void OH_Drawing_BrushGetFilter(OH_Drawing_Brush\* brush, OH_Drawing_Filter\* filter)](#oh_drawing_brushgetfilter) | Obtains the [OH_Drawing_Filter](capi-drawing-oh-drawing-filter.md) object from the brush. The filter is a container that holds a mask filter and color filter. This API may return an error code. For details, call [OH_Drawing_ErrorCodeGet](capi-drawing-error-code-h.md#oh_drawing_errorcodeget). If either **brush** or **filter** is NULL, **OH_DRAWING_ERROR_INVALID_PARAMETER** is returned. |
+| [void OH_Drawing_BrushSetBlendMode(OH_Drawing_Brush\* brush, OH_Drawing_BlendMode blendMode)](#oh_drawing_brushsetblendmode) | Sets a blender for a brush. The blender implements the specified blend mode. This API may return an error code. For details, call [OH_Drawing_ErrorCodeGet](capi-drawing-error-code-h.md#oh_drawing_errorcodeget). If **brush** is NULL, **OH_DRAWING_ERROR_INVALID_PARAMETER** is returned. If **blendMode** is not set to one of the enumerated values, **OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE** is returned. |
+| [void OH_Drawing_BrushReset(OH_Drawing_Brush\* brush)](#oh_drawing_brushreset) | Resets a brush to the initial state. All configured attributes are cleared. This API may return an error code. For details, call [OH_Drawing_ErrorCodeGet](capi-drawing-error-code-h.md#oh_drawing_errorcodeget). If **brush** is NULL, **OH_DRAWING_ERROR_INVALID_PARAMETER** is returned. |
 
 ## Function description
 
@@ -67,7 +67,7 @@ Creates an **OH_Drawing_Brush** object.
 
 | Type | Description |
 | -- | -- |
-| [OH_Drawing_Brush*](capi-drawing-oh-drawing-brush.md) | Returns the pointer to the **OH_Drawing_Brush** object created. |
+| [OH_Drawing_Brush\*](capi-drawing-oh-drawing-brush.md) | Returns the pointer to the **OH_Drawing_Brush** object created. |
 
 ### OH_Drawing_BrushCopy()
 
@@ -89,13 +89,13 @@ Copies an existing [OH_Drawing_Brush](capi-drawing-oh-drawing-brush.md) object t
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Drawing_Brush](capi-drawing-oh-drawing-brush.md)* brush | Pointer to an **OH_Drawing_Brush** object. |
+| [OH_Drawing_Brush](capi-drawing-oh-drawing-brush.md)\* brush | Pointer to an **OH_Drawing_Brush** object. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [OH_Drawing_Brush*](capi-drawing-oh-drawing-brush.md) | Returns a pointer to the [OH_Drawing_Brush](capi-drawing-oh-drawing-brush.md) object created. If NULL is returned, the creation fails. The possible failure cause is that no memory is available or **brush** is NULL. |
+| [OH_Drawing_Brush\*](capi-drawing-oh-drawing-brush.md) | Returns a pointer to the [OH_Drawing_Brush](capi-drawing-oh-drawing-brush.md) object created. If NULL is returned, the creation fails. The possible failure cause is that no memory is available or **brush** is NULL. |
 
 ### OH_Drawing_BrushDestroy()
 
@@ -117,7 +117,7 @@ Destroys an **OH_Drawing_Brush** object and reclaims the memory occupied by the 
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Drawing_Brush](capi-drawing-oh-drawing-brush.md)* brush | Pointer to an **OH_Drawing_Brush** object. |
+| [OH_Drawing_Brush](capi-drawing-oh-drawing-brush.md)\* brush | Pointer to an **OH_Drawing_Brush** object. |
 
 ### OH_Drawing_BrushIsAntiAlias()
 
@@ -139,7 +139,7 @@ Checks whether anti-aliasing is enabled for a brush. Anti-aliasing makes the pix
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_Drawing_Brush](capi-drawing-oh-drawing-brush.md)* brush | Pointer to an **OH_Drawing_Brush** object. |
+| [const OH_Drawing_Brush](capi-drawing-oh-drawing-brush.md)\* brush | Pointer to an **OH_Drawing_Brush** object. |
 
 **Returns**:
 
@@ -167,7 +167,7 @@ Enables or disables anti-aliasing for a brush. Anti-aliasing makes the pixels ar
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Drawing_Brush](capi-drawing-oh-drawing-brush.md)* brush | Pointer to an **OH_Drawing_Brush** object. |
+| [OH_Drawing_Brush](capi-drawing-oh-drawing-brush.md)\* brush | Pointer to an **OH_Drawing_Brush** object. |
 | bool antiAlias | Whether to enable anti-aliasing. The value **true** means to enable anti-aliasing, and **false**<br>means the opposite. |
 
 ### OH_Drawing_BrushGetColor()
@@ -190,7 +190,7 @@ Obtains the color of a brush. The color is used by the brush to fill in a shape.
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_Drawing_Brush](capi-drawing-oh-drawing-brush.md)* brush | Pointer to an **OH_Drawing_Brush** object. |
+| [const OH_Drawing_Brush](capi-drawing-oh-drawing-brush.md)\* brush | Pointer to an **OH_Drawing_Brush** object. |
 
 **Returns**:
 
@@ -218,7 +218,7 @@ Sets the color for a brush. The color is used by the brush to fill in a shape. T
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Drawing_Brush](capi-drawing-oh-drawing-brush.md)* brush | Pointer to an **OH_Drawing_Brush** object. |
+| [OH_Drawing_Brush](capi-drawing-oh-drawing-brush.md)\* brush | Pointer to an **OH_Drawing_Brush** object. |
 | uint32_t color | Color, which is a 32-bit (ARGB) variable. |
 
 ### OH_Drawing_BrushGetAlpha()
@@ -241,7 +241,7 @@ Obtains the alpha value of a brush. This value is used by the alpha channel when
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_Drawing_Brush](capi-drawing-oh-drawing-brush.md)* brush | Pointer to an **OH_Drawing_Brush** object. |
+| [const OH_Drawing_Brush](capi-drawing-oh-drawing-brush.md)\* brush | Pointer to an **OH_Drawing_Brush** object. |
 
 **Returns**:
 
@@ -269,7 +269,7 @@ Sets the alpha value for a brush. This value is used by the alpha channel when t
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Drawing_Brush](capi-drawing-oh-drawing-brush.md)* brush | Pointer to an **OH_Drawing_Brush** object. |
+| [OH_Drawing_Brush](capi-drawing-oh-drawing-brush.md)\* brush | Pointer to an **OH_Drawing_Brush** object. |
 | uint8_t alpha | Alpha value, which is an 8-bit variable. |
 
 ### OH_Drawing_BrushSetColor4f()
@@ -292,12 +292,12 @@ Sets a color for this brush. The color will be used by the brush to fill in a sh
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Drawing_Brush](capi-drawing-oh-drawing-brush.md)* brush | Pointer to an [OH_Drawing_Brush](capi-drawing-oh-drawing-brush.md) object. |
+| [OH_Drawing_Brush](capi-drawing-oh-drawing-brush.md)\* brush | Pointer to an [OH_Drawing_Brush](capi-drawing-oh-drawing-brush.md) object. |
 | float a | Alpha value of the color, which is a floating-point number ranging from 0.0 to 1.0. Values above 1.0 default to 1.0, while values below 0.0 default to 0.0. |
 | float r | Red component of the color, which is a floating-point number ranging from 0.0 to 1.0. Values above 1.0 default to 1.0, while values below 0.0 default to 0.0. |
 | float g | Green component of the color, which is a floating-point number ranging from 0.0 to 1.0. Values above 1.0 default to 1.0, while values below 0.0 default to 0.0. |
 | float b | Blue component of the color, which is a floating-point number ranging from 0.0 to 1.0. Values above 1.0 default to 1.0, while values below 0.0 default to 0.0. |
-| [OH_NativeColorSpaceManager](capi-drawing-oh-nativecolorspacemanager.md)* colorSpaceManager | Pointer to an [OH_NativeColorSpaceManager](capi-drawing-oh-nativecolorspacemanager.md) object. |
+| [OH_NativeColorSpaceManager](capi-drawing-oh-nativecolorspacemanager.md)\* colorSpaceManager | Pointer to an [OH_NativeColorSpaceManager](capi-drawing-oh-nativecolorspacemanager.md) object. |
 
 **Returns**:
 
@@ -325,8 +325,8 @@ Obtains the alpha value of the brush color.
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_Drawing_Brush](capi-drawing-oh-drawing-brush.md)* brush | Pointer to an [OH_Drawing_Brush](capi-drawing-oh-drawing-brush.md) object. |
-| float* a | Alpha value of the color. The value is a floating-point number ranging from 0.0 to 1.0. |
+| [const OH_Drawing_Brush](capi-drawing-oh-drawing-brush.md)\* brush | Pointer to an [OH_Drawing_Brush](capi-drawing-oh-drawing-brush.md) object. |
+| float\* a | Alpha value of the color. The value is a floating-point number ranging from 0.0 to 1.0. |
 
 **Returns**:
 
@@ -354,8 +354,8 @@ Obtains the red component of the brush color.
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_Drawing_Brush](capi-drawing-oh-drawing-brush.md)* brush | Pointer to an [OH_Drawing_Brush](capi-drawing-oh-drawing-brush.md) object. |
-| float* r | Red component of the pen color. The value is a floating-point number ranging from 0.0 to 1.0. |
+| [const OH_Drawing_Brush](capi-drawing-oh-drawing-brush.md)\* brush | Pointer to an [OH_Drawing_Brush](capi-drawing-oh-drawing-brush.md) object. |
+| float\* r | Red component of the pen color. The value is a floating-point number ranging from 0.0 to 1.0. |
 
 **Returns**:
 
@@ -383,8 +383,8 @@ Obtains the green component of the brush color.
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_Drawing_Brush](capi-drawing-oh-drawing-brush.md)* brush | Pointer to an [OH_Drawing_Brush](capi-drawing-oh-drawing-brush.md) object. |
-| float* g | Green component of the pen color. The value is a floating-point number ranging from 0.0 to 1.0. |
+| [const OH_Drawing_Brush](capi-drawing-oh-drawing-brush.md)\* brush | Pointer to an [OH_Drawing_Brush](capi-drawing-oh-drawing-brush.md) object. |
+| float\* g | Green component of the pen color. The value is a floating-point number ranging from 0.0 to 1.0. |
 
 **Returns**:
 
@@ -412,8 +412,8 @@ Obtains the blue component of the brush color.
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_Drawing_Brush](capi-drawing-oh-drawing-brush.md)* brush | Pointer to an [OH_Drawing_Brush](capi-drawing-oh-drawing-brush.md) object. |
-| float* b | Blue component of the pen color. The value is a floating-point number ranging from 0.0 to 1.0. |
+| [const OH_Drawing_Brush](capi-drawing-oh-drawing-brush.md)\* brush | Pointer to an [OH_Drawing_Brush](capi-drawing-oh-drawing-brush.md) object. |
+| float\* b | Blue component of the pen color. The value is a floating-point number ranging from 0.0 to 1.0. |
 
 **Returns**:
 
@@ -441,8 +441,8 @@ Sets the shader effect for a brush. This API may return an error code. For detai
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Drawing_Brush](capi-drawing-oh-drawing-brush.md)* brush | Pointer to an **OH_Drawing_Brush** object. |
-| [OH_Drawing_ShaderEffect](capi-drawing-oh-drawing-shadereffect.md)* shaderEffect | Pointer to an **OH_Drawing_ShaderEffect** object. If NULL is passed in, the shader effect of the brush will be cleared. |
+| [OH_Drawing_Brush](capi-drawing-oh-drawing-brush.md)\* brush | Pointer to an **OH_Drawing_Brush** object. |
+| [OH_Drawing_ShaderEffect](capi-drawing-oh-drawing-shadereffect.md)\* shaderEffect | Pointer to an **OH_Drawing_ShaderEffect** object. If NULL is passed in, the shader effect of the brush will be cleared. |
 
 ### OH_Drawing_BrushSetShadowLayer()
 
@@ -464,8 +464,8 @@ Sets the shadow layer for a brush. The shadow layer effect takes effect only whe
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Drawing_Brush](capi-drawing-oh-drawing-brush.md)* brush | Pointer to an **OH_Drawing_Brush** object. |
-| [OH_Drawing_ShadowLayer](capi-drawing-oh-drawing-shadowlayer.md)* shadowLayer | Pointer to an **OH_Drawing_ShadowLayer** object. If NULL is passed in, the shadow layer effect of the brush will be cleared. |
+| [OH_Drawing_Brush](capi-drawing-oh-drawing-brush.md)\* brush | Pointer to an **OH_Drawing_Brush** object. |
+| [OH_Drawing_ShadowLayer](capi-drawing-oh-drawing-shadowlayer.md)\* shadowLayer | Pointer to an **OH_Drawing_ShadowLayer** object. If NULL is passed in, the shadow layer effect of the brush will be cleared. |
 
 ### OH_Drawing_BrushSetFilter()
 
@@ -487,8 +487,8 @@ Sets the filter [OH_Drawing_Filter](capi-drawing-oh-drawing-filter.md) for a bru
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Drawing_Brush](capi-drawing-oh-drawing-brush.md)* brush | Pointer to an **OH_Drawing_Brush** object. |
-| [OH_Drawing_Filter](capi-drawing-oh-drawing-filter.md)* filter | Pointer to an **OH_Drawing_Filter** object. If null is passed in, the filter will be cleared. |
+| [OH_Drawing_Brush](capi-drawing-oh-drawing-brush.md)\* brush | Pointer to an **OH_Drawing_Brush** object. |
+| [OH_Drawing_Filter](capi-drawing-oh-drawing-filter.md)\* filter | Pointer to an **OH_Drawing_Filter** object. If null is passed in, the filter will be cleared. |
 
 ### OH_Drawing_BrushGetFilter()
 
@@ -510,8 +510,8 @@ Obtains the [OH_Drawing_Filter](capi-drawing-oh-drawing-filter.md) object from t
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Drawing_Brush](capi-drawing-oh-drawing-brush.md)* brush | Pointer to the [OH_Drawing_Brush](capi-drawing-oh-drawing-brush.md) object. |
-| [OH_Drawing_Filter](capi-drawing-oh-drawing-filter.md)* filter | Pointer to an [OH_Drawing_Filter](capi-drawing-oh-drawing-filter.md) object. |
+| [OH_Drawing_Brush](capi-drawing-oh-drawing-brush.md)\* brush | Pointer to the [OH_Drawing_Brush](capi-drawing-oh-drawing-brush.md) object. |
+| [OH_Drawing_Filter](capi-drawing-oh-drawing-filter.md)\* filter | Pointer to an [OH_Drawing_Filter](capi-drawing-oh-drawing-filter.md) object. |
 
 ### OH_Drawing_BrushSetBlendMode()
 
@@ -533,7 +533,7 @@ Sets a blender for a brush. The blender implements the specified blend mode. Thi
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Drawing_Brush](capi-drawing-oh-drawing-brush.md)* brush | Pointer to the [OH_Drawing_Brush](capi-drawing-oh-drawing-brush.md) object. |
+| [OH_Drawing_Brush](capi-drawing-oh-drawing-brush.md)\* brush | Pointer to the [OH_Drawing_Brush](capi-drawing-oh-drawing-brush.md) object. |
 | [OH_Drawing_BlendMode](capi-drawing-types-h.md#oh_drawing_blendmode) blendMode | Enumeration of blend modes. |
 
 ### OH_Drawing_BrushReset()
@@ -556,6 +556,6 @@ Resets a brush to the initial state. All configured attributes are cleared. This
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Drawing_Brush](capi-drawing-oh-drawing-brush.md)* brush | Pointer to the [OH_Drawing_Brush](capi-drawing-oh-drawing-brush.md) object. |
+| [OH_Drawing_Brush](capi-drawing-oh-drawing-brush.md)\* brush | Pointer to the [OH_Drawing_Brush](capi-drawing-oh-drawing-brush.md) object. |
 
 

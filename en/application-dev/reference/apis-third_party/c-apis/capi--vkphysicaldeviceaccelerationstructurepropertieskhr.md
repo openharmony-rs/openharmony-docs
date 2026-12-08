@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| void* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
+| void\* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
 | uint64_t maxGeometryCount | <!--Device-uint64_t maxGeometryCount--><!--Device-uint64_t maxGeometryCount-End--> |
 | uint64_t maxInstanceCount | <!--Device-uint64_t maxInstanceCount--><!--Device-uint64_t maxInstanceCount-End--> |
 | uint64_t maxPrimitiveCount | <!--Device-uint64_t maxPrimitiveCount--><!--Device-uint64_t maxPrimitiveCount-End--> |

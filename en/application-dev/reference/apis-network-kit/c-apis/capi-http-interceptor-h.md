@@ -18,9 +18,9 @@ Defines the APIs of the HTTP global interceptor module. With interceptors, you c
 
 | Name | Description |
 | -- | -- |
-| [int32_t OH_Http_AddReadOnlyInterceptor(struct OH_Http_Interceptor *interceptor)](#oh_http_addreadonlyinterceptor) | Adds a global read-only HTTP interceptor. |
-| [int32_t OH_Http_AddWritableInterceptor(struct OH_Http_Interceptor *interceptor)](#oh_http_addwritableinterceptor) | add a writable http global interceptor for HTTP requests. |
-| [int32_t OH_Http_RemoveInterceptor(struct OH_Http_Interceptor *interceptor)](#oh_http_removeinterceptor) | Removes a specified global HTTP interceptor. |
+| [int32_t OH_Http_AddReadOnlyInterceptor(struct OH_Http_Interceptor \*interceptor)](#oh_http_addreadonlyinterceptor) | Adds a global read-only HTTP interceptor. |
+| [int32_t OH_Http_AddWritableInterceptor(struct OH_Http_Interceptor \*interceptor)](#oh_http_addwritableinterceptor) | add a writable http global interceptor for HTTP requests. |
+| [int32_t OH_Http_RemoveInterceptor(struct OH_Http_Interceptor \*interceptor)](#oh_http_removeinterceptor) | Removes a specified global HTTP interceptor. |
 | [int32_t OH_Http_RemoveAllInterceptors(int32_t groupId)](#oh_http_removeallinterceptors) | Removes all HTTP interceptors of a specified group ID. |
 | [int32_t OH_Http_StartAllInterceptors(int32_t groupId)](#oh_http_startallinterceptors) | Enables all HTTP interceptors of a specified group ID. |
 | [int32_t OH_Http_StopAllInterceptors(int32_t groupId)](#oh_http_stopallinterceptors) | Disables all HTTP interceptors of a specified group ID. |
@@ -53,7 +53,7 @@ Adds a global read-only HTTP interceptor.
 
 | Parameter | Description |
 | -- | -- |
-| [struct OH_Http_Interceptor](capi-netstack-oh-http-interceptor.md) *interceptor | Http global interceptor configuration, Pointer to [OH_Http_Interceptor](capi-netstack-oh-http-interceptor.md). |
+| [struct OH_Http_Interceptor](capi-netstack-oh-http-interceptor.md) \*interceptor | Http global interceptor configuration, Pointer to [OH_Http_Interceptor](capi-netstack-oh-http-interceptor.md). |
 
 **Returns**:
 
@@ -87,7 +87,7 @@ add a writable http global interceptor for HTTP requests.
 
 | Parameter | Description |
 | -- | -- |
-| [struct OH_Http_Interceptor](capi-netstack-oh-http-interceptor.md) *interceptor | Http global interceptor configuration, Pointer to [OH_Http_Interceptor](capi-netstack-oh-http-interceptor.md). |
+| [struct OH_Http_Interceptor](capi-netstack-oh-http-interceptor.md) \*interceptor | Http global interceptor configuration, Pointer to [OH_Http_Interceptor](capi-netstack-oh-http-interceptor.md). |
 
 **Returns**:
 
@@ -117,7 +117,7 @@ Removes a specified global HTTP interceptor.
 
 | Parameter | Description |
 | -- | -- |
-| [struct OH_Http_Interceptor](capi-netstack-oh-http-interceptor.md) *interceptor | Http global interceptor configuration, Pointer to [OH_Http_Interceptor](capi-netstack-oh-http-interceptor.md). |
+| [struct OH_Http_Interceptor](capi-netstack-oh-http-interceptor.md) \*interceptor | Http global interceptor configuration, Pointer to [OH_Http_Interceptor](capi-netstack-oh-http-interceptor.md). |
 
 **Returns**:
 

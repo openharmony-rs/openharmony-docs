@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| const void* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
+| const void\* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
 | VkPipelineRasterizationStateCreateFlags flags | <!--Device-VkPipelineRasterizationStateCreateFlags flags--><!--Device-VkPipelineRasterizationStateCreateFlags flags-End--> |
 | VkBool32 depthClampEnable | <!--Device-VkBool32 depthClampEnable--><!--Device-VkBool32 depthClampEnable-End--> |
 | VkBool32 rasterizerDiscardEnable | <!--Device-VkBool32 rasterizerDiscardEnable--><!--Device-VkBool32 rasterizerDiscardEnable-End--> |

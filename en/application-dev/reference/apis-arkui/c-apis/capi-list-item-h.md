@@ -33,27 +33,27 @@ Provides shared list item-related type and function definitions for <b>NativeNod
 
 | Name | Description |
 | -- | -- |
-| [ArkUI_ListItemSwipeActionItem* OH_ArkUI_ListItemSwipeActionItem_Create()](#oh_arkui_listitemswipeactionitem_create) | Creates a **ListItemSwipeActionItem** instance. |
-| [void OH_ArkUI_ListItemSwipeActionItem_Dispose(ArkUI_ListItemSwipeActionItem* item)](#oh_arkui_listitemswipeactionitem_dispose) | Disposes of a **ListItemSwipeActionItem** instance. |
-| [void OH_ArkUI_ListItemSwipeActionItem_SetContent(ArkUI_ListItemSwipeActionItem* item, ArkUI_NodeHandle node)](#oh_arkui_listitemswipeactionitem_setcontent) | Sets the layout content of the **ListItemSwipeActionItem**. |
-| [void OH_ArkUI_ListItemSwipeActionItem_SetActionAreaDistance(ArkUI_ListItemSwipeActionItem* item, float distance)](#oh_arkui_listitemswipeactionitem_setactionareadistance) | Sets the threshold for the long-distance sliding deletion distance of the component. |
-| [float OH_ArkUI_ListItemSwipeActionItem_GetActionAreaDistance(ArkUI_ListItemSwipeActionItem* item)](#oh_arkui_listitemswipeactionitem_getactionareadistance) | Obtains the threshold for the long-distance sliding deletion distance of the component. |
-| [void OH_ArkUI_ListItemSwipeActionItem_SetOnEnterActionArea(ArkUI_ListItemSwipeActionItem* item, void (\*callback)())](#oh_arkui_listitemswipeactionitem_setonenteractionarea) | Sets the event to be called when a sliding entry enters the deletion area. |
-| [void OH_ArkUI_ListItemSwipeActionItem_SetOnEnterActionAreaWithUserData(ArkUI_ListItemSwipeActionItem* item, void* userData, void (\*callback)(void* userData))](#oh_arkui_listitemswipeactionitem_setonenteractionareawithuserdata) | Sets the event triggered when a sliding entry enters the deletion area, with user data. |
-| [void OH_ArkUI_ListItemSwipeActionItem_SetOnAction(ArkUI_ListItemSwipeActionItem* item, void (\*callback)())](#oh_arkui_listitemswipeactionitem_setonaction) | Sets the event to be called when a component enters the long-range deletion area and deletes a ListItem. |
-| [void OH_ArkUI_ListItemSwipeActionItem_SetOnActionWithUserData(ArkUI_ListItemSwipeActionItem* item, void* userData, void (\*callback)(void* userData))](#oh_arkui_listitemswipeactionitem_setonactionwithuserdata) | Sets the event triggered when a component enters the long-range deletion area and deletes a ListItem, with user data. |
-| [void OH_ArkUI_ListItemSwipeActionItem_SetOnExitActionArea(ArkUI_ListItemSwipeActionItem* item, void (\*callback)())](#oh_arkui_listitemswipeactionitem_setonexitactionarea) | Sets the event to be called when a sliding entry exits the deletion area. |
-| [void OH_ArkUI_ListItemSwipeActionItem_SetOnExitActionAreaWithUserData(ArkUI_ListItemSwipeActionItem* item, void* userData, void (\*callback)(void* userData))](#oh_arkui_listitemswipeactionitem_setonexitactionareawithuserdata) | Sets the event triggered when a sliding entry exits the deletion area, with user data. |
-| [void OH_ArkUI_ListItemSwipeActionItem_SetOnStateChange(ArkUI_ListItemSwipeActionItem* item, void (\*callback)(ArkUI_ListItemSwipeActionState swipeActionState))](#oh_arkui_listitemswipeactionitem_setonstatechange) | Sets the event triggered when the sliding state of a ListItem changes. |
-| [void OH_ArkUI_ListItemSwipeActionItem_SetOnStateChangeWithUserData(ArkUI_ListItemSwipeActionItem* item, void* userData, void (\*callback)(ArkUI_ListItemSwipeActionState swipeActionState, void* userData))](#oh_arkui_listitemswipeactionitem_setonstatechangewithuserdata) | Sets the event triggered when the sliding state of a ListItem changes, with user data. |
-| [ArkUI_ListItemSwipeActionOption* OH_ArkUI_ListItemSwipeActionOption_Create()](#oh_arkui_listitemswipeactionoption_create) | Creates a **ListItemSwipeActionOption** instance. |
-| [void OH_ArkUI_ListItemSwipeActionOption_Dispose(ArkUI_ListItemSwipeActionOption* option)](#oh_arkui_listitemswipeactionoption_dispose) | Disposes of a **ListItemSwipeActionOption** instance. |
-| [void OH_ArkUI_ListItemSwipeActionOption_SetStart(ArkUI_ListItemSwipeActionOption* option, ArkUI_ListItemSwipeActionItem* item)](#oh_arkui_listitemswipeactionoption_setstart) | Sets the layout content on the left (vertical layout) or top (horizontal layout) of the **ListItemSwipeActionItem**. |
-| [void OH_ArkUI_ListItemSwipeActionOption_SetEnd(ArkUI_ListItemSwipeActionOption* option, ArkUI_ListItemSwipeActionItem* item)](#oh_arkui_listitemswipeactionoption_setend) | Sets the layout content on the right (vertical layout) or bottom (horizontal layout) of the **ListItemSwipeActionItem**. |
-| [void OH_ArkUI_ListItemSwipeActionOption_SetEdgeEffect(ArkUI_ListItemSwipeActionOption* option, ArkUI_ListItemSwipeEdgeEffect edgeEffect)](#oh_arkui_listitemswipeactionoption_setedgeeffect) | Sets the sliding effect. |
-| [int32_t OH_ArkUI_ListItemSwipeActionOption_GetEdgeEffect(ArkUI_ListItemSwipeActionOption* option)](#oh_arkui_listitemswipeactionoption_getedgeeffect) | Obtains the sliding effect. |
-| [void OH_ArkUI_ListItemSwipeActionOption_SetOnOffsetChange(ArkUI_ListItemSwipeActionOption* option, void (\*callback)(float offset))](#oh_arkui_listitemswipeactionoption_setonoffsetchange) | Sets the event called when the sliding operation offset changes. |
-| [void OH_ArkUI_ListItemSwipeActionOption_SetOnOffsetChangeWithUserData(ArkUI_ListItemSwipeActionOption* option, void* userData, void (\*callback)(float offset, void* userData))](#oh_arkui_listitemswipeactionoption_setonoffsetchangewithuserdata) | Sets the event triggered when the sliding operation offset changes, with user data. |
+| [ArkUI_ListItemSwipeActionItem\* OH_ArkUI_ListItemSwipeActionItem_Create()](#oh_arkui_listitemswipeactionitem_create) | Creates a **ListItemSwipeActionItem** instance. |
+| [void OH_ArkUI_ListItemSwipeActionItem_Dispose(ArkUI_ListItemSwipeActionItem\* item)](#oh_arkui_listitemswipeactionitem_dispose) | Disposes of a **ListItemSwipeActionItem** instance. |
+| [void OH_ArkUI_ListItemSwipeActionItem_SetContent(ArkUI_ListItemSwipeActionItem\* item, ArkUI_NodeHandle node)](#oh_arkui_listitemswipeactionitem_setcontent) | Sets the layout content of the **ListItemSwipeActionItem**. |
+| [void OH_ArkUI_ListItemSwipeActionItem_SetActionAreaDistance(ArkUI_ListItemSwipeActionItem\* item, float distance)](#oh_arkui_listitemswipeactionitem_setactionareadistance) | Sets the threshold for the long-distance sliding deletion distance of the component. |
+| [float OH_ArkUI_ListItemSwipeActionItem_GetActionAreaDistance(ArkUI_ListItemSwipeActionItem\* item)](#oh_arkui_listitemswipeactionitem_getactionareadistance) | Obtains the threshold for the long-distance sliding deletion distance of the component. |
+| [void OH_ArkUI_ListItemSwipeActionItem_SetOnEnterActionArea(ArkUI_ListItemSwipeActionItem\* item, void (\*callback)())](#oh_arkui_listitemswipeactionitem_setonenteractionarea) | Sets the event to be called when a sliding entry enters the deletion area. |
+| [void OH_ArkUI_ListItemSwipeActionItem_SetOnEnterActionAreaWithUserData(ArkUI_ListItemSwipeActionItem\* item, void\* userData, void (\*callback)(void\* userData))](#oh_arkui_listitemswipeactionitem_setonenteractionareawithuserdata) | Sets the event triggered when a sliding entry enters the deletion area, with user data. |
+| [void OH_ArkUI_ListItemSwipeActionItem_SetOnAction(ArkUI_ListItemSwipeActionItem\* item, void (\*callback)())](#oh_arkui_listitemswipeactionitem_setonaction) | Sets the event to be called when a component enters the long-range deletion area and deletes a ListItem. |
+| [void OH_ArkUI_ListItemSwipeActionItem_SetOnActionWithUserData(ArkUI_ListItemSwipeActionItem\* item, void\* userData, void (\*callback)(void\* userData))](#oh_arkui_listitemswipeactionitem_setonactionwithuserdata) | Sets the event triggered when a component enters the long-range deletion area and deletes a ListItem, with user data. |
+| [void OH_ArkUI_ListItemSwipeActionItem_SetOnExitActionArea(ArkUI_ListItemSwipeActionItem\* item, void (\*callback)())](#oh_arkui_listitemswipeactionitem_setonexitactionarea) | Sets the event to be called when a sliding entry exits the deletion area. |
+| [void OH_ArkUI_ListItemSwipeActionItem_SetOnExitActionAreaWithUserData(ArkUI_ListItemSwipeActionItem\* item, void\* userData, void (\*callback)(void\* userData))](#oh_arkui_listitemswipeactionitem_setonexitactionareawithuserdata) | Sets the event triggered when a sliding entry exits the deletion area, with user data. |
+| [void OH_ArkUI_ListItemSwipeActionItem_SetOnStateChange(ArkUI_ListItemSwipeActionItem\* item, void (\*callback)(ArkUI_ListItemSwipeActionState swipeActionState))](#oh_arkui_listitemswipeactionitem_setonstatechange) | Sets the event triggered when the sliding state of a ListItem changes. |
+| [void OH_ArkUI_ListItemSwipeActionItem_SetOnStateChangeWithUserData(ArkUI_ListItemSwipeActionItem\* item, void\* userData, void (\*callback)(ArkUI_ListItemSwipeActionState swipeActionState, void\* userData))](#oh_arkui_listitemswipeactionitem_setonstatechangewithuserdata) | Sets the event triggered when the sliding state of a ListItem changes, with user data. |
+| [ArkUI_ListItemSwipeActionOption\* OH_ArkUI_ListItemSwipeActionOption_Create()](#oh_arkui_listitemswipeactionoption_create) | Creates a **ListItemSwipeActionOption** instance. |
+| [void OH_ArkUI_ListItemSwipeActionOption_Dispose(ArkUI_ListItemSwipeActionOption\* option)](#oh_arkui_listitemswipeactionoption_dispose) | Disposes of a **ListItemSwipeActionOption** instance. |
+| [void OH_ArkUI_ListItemSwipeActionOption_SetStart(ArkUI_ListItemSwipeActionOption\* option, ArkUI_ListItemSwipeActionItem\* item)](#oh_arkui_listitemswipeactionoption_setstart) | Sets the layout content on the left (vertical layout) or top (horizontal layout) of the **ListItemSwipeActionItem**. |
+| [void OH_ArkUI_ListItemSwipeActionOption_SetEnd(ArkUI_ListItemSwipeActionOption\* option, ArkUI_ListItemSwipeActionItem\* item)](#oh_arkui_listitemswipeactionoption_setend) | Sets the layout content on the right (vertical layout) or bottom (horizontal layout) of the **ListItemSwipeActionItem**. |
+| [void OH_ArkUI_ListItemSwipeActionOption_SetEdgeEffect(ArkUI_ListItemSwipeActionOption\* option, ArkUI_ListItemSwipeEdgeEffect edgeEffect)](#oh_arkui_listitemswipeactionoption_setedgeeffect) | Sets the sliding effect. |
+| [int32_t OH_ArkUI_ListItemSwipeActionOption_GetEdgeEffect(ArkUI_ListItemSwipeActionOption\* option)](#oh_arkui_listitemswipeactionoption_getedgeeffect) | Obtains the sliding effect. |
+| [void OH_ArkUI_ListItemSwipeActionOption_SetOnOffsetChange(ArkUI_ListItemSwipeActionOption\* option, void (\*callback)(float offset))](#oh_arkui_listitemswipeactionoption_setonoffsetchange) | Sets the event called when the sliding operation offset changes. |
+| [void OH_ArkUI_ListItemSwipeActionOption_SetOnOffsetChangeWithUserData(ArkUI_ListItemSwipeActionOption\* option, void\* userData, void (\*callback)(float offset, void\* userData))](#oh_arkui_listitemswipeactionoption_setonoffsetchangewithuserdata) | Sets the event triggered when the sliding operation offset changes, with user data. |
 | [int32_t OH_ArkUI_ListItemSwipeAction_Expand(ArkUI_NodeHandle node, ArkUI_ListItemSwipeActionDirection direction)](#oh_arkui_listitemswipeaction_expand) | Expands the swipe action. |
 | [int32_t OH_ArkUI_ListItemSwipeAction_Collapse(ArkUI_NodeHandle node)](#oh_arkui_listitemswipeaction_collapse) | Collapses the swipe action. |
 
@@ -146,7 +146,7 @@ Creates a **ListItemSwipeActionItem** instance.
 
 | Type | Description |
 | -- | -- |
-| [ArkUI_ListItemSwipeActionItem*](capi-arkui-nativemodule-arkui-listitemswipeactionitem.md) | Pointer to the created **ListItemSwipeActionItem** instance. If a null pointer is returned, it indicates a creation failure. The possible cause is that the address space is full. |
+| [ArkUI_ListItemSwipeActionItem\*](capi-arkui-nativemodule-arkui-listitemswipeactionitem.md) | Pointer to the created **ListItemSwipeActionItem** instance. If a null pointer is returned, it indicates a creation failure. The possible cause is that the address space is full. |
 
 ### OH_ArkUI_ListItemSwipeActionItem_Dispose()
 
@@ -168,7 +168,7 @@ Disposes of a **ListItemSwipeActionItem** instance.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_ListItemSwipeActionItem](capi-arkui-nativemodule-arkui-listitemswipeactionitem.md)* item | Pointer to the **ListItemSwipeActionItem** instance to dispose of. |
+| [ArkUI_ListItemSwipeActionItem](capi-arkui-nativemodule-arkui-listitemswipeactionitem.md)\* item | Pointer to the **ListItemSwipeActionItem** instance to dispose of. |
 
 ### OH_ArkUI_ListItemSwipeActionItem_SetContent()
 
@@ -190,7 +190,7 @@ Sets the layout content of the **ListItemSwipeActionItem**.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_ListItemSwipeActionItem](capi-arkui-nativemodule-arkui-listitemswipeactionitem.md)* item | Pointer to the **ListItemSwipeActionItem** instance. |
+| [ArkUI_ListItemSwipeActionItem](capi-arkui-nativemodule-arkui-listitemswipeactionitem.md)\* item | Pointer to the **ListItemSwipeActionItem** instance. |
 | [ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md) node | Layout information. |
 
 ### OH_ArkUI_ListItemSwipeActionItem_SetActionAreaDistance()
@@ -213,7 +213,7 @@ Sets the threshold for the long-distance sliding deletion distance of the compon
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_ListItemSwipeActionItem](capi-arkui-nativemodule-arkui-listitemswipeactionitem.md)* item | Pointer to the **ListItemSwipeActionItem** instance. |
+| [ArkUI_ListItemSwipeActionItem](capi-arkui-nativemodule-arkui-listitemswipeactionitem.md)\* item | Pointer to the **ListItemSwipeActionItem** instance. |
 | float distance | Threshold for the long-distance sliding deletion distance of the component. |
 
 ### OH_ArkUI_ListItemSwipeActionItem_GetActionAreaDistance()
@@ -236,7 +236,7 @@ Obtains the threshold for the long-distance sliding deletion distance of the com
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_ListItemSwipeActionItem](capi-arkui-nativemodule-arkui-listitemswipeactionitem.md)* item | Pointer to the **ListItemSwipeActionItem** instance. |
+| [ArkUI_ListItemSwipeActionItem](capi-arkui-nativemodule-arkui-listitemswipeactionitem.md)\* item | Pointer to the **ListItemSwipeActionItem** instance. |
 
 **Returns**:
 
@@ -264,8 +264,8 @@ Sets the event to be called when a sliding entry enters the deletion area.
 
 | Parameter | Description |
 | -- | -- |
-| rkUI_ListItemSwipeActionItem* item | Pointer to the **ListItemSwipeActionItem** instance. |
-| void (*callback)() | Callback event. |
+| [ArkUI_ListItemSwipeActionItem](capi-arkui-nativemodule-arkui-listitemswipeactionitem.md)\* item | Pointer to the **ListItemSwipeActionItem** instance. |
+| void (\*callback)() | Callback event. |
 
 ### OH_ArkUI_ListItemSwipeActionItem_SetOnEnterActionAreaWithUserData()
 
@@ -287,9 +287,9 @@ Sets the event triggered when a sliding entry enters the deletion area, with use
 
 | Parameter | Description |
 | -- | -- |
-| rkUI_ListItemSwipeActionItem* item | Pointer to the **ListItemSwipeActionItem** instance. |
-| void* userData | User-defined data. |
-| void (*callback)(void* userData) | Callback event. |
+| [ArkUI_ListItemSwipeActionItem](capi-arkui-nativemodule-arkui-listitemswipeactionitem.md)\* item | Pointer to the **ListItemSwipeActionItem** instance. |
+| void\* userData | User-defined data. |
+| void (\*callback)(void\* userData) | Callback event. |
 
 ### OH_ArkUI_ListItemSwipeActionItem_SetOnAction()
 
@@ -311,8 +311,8 @@ Sets the event to be called when a component enters the long-range deletion area
 
 | Parameter | Description |
 | -- | -- |
-| rkUI_ListItemSwipeActionItem* item | Pointer to the **ListItemSwipeActionItem** instance. |
-| void (*callback)() | Callback event. |
+| [ArkUI_ListItemSwipeActionItem](capi-arkui-nativemodule-arkui-listitemswipeactionitem.md)\* item | Pointer to the **ListItemSwipeActionItem** instance. |
+| void (\*callback)() | Callback event. |
 
 ### OH_ArkUI_ListItemSwipeActionItem_SetOnActionWithUserData()
 
@@ -334,9 +334,9 @@ Sets the event triggered when a component enters the long-range deletion area an
 
 | Parameter | Description |
 | -- | -- |
-| rkUI_ListItemSwipeActionItem* item | Pointer to the **ListItemSwipeActionItem** instance. |
-| void* userData | User-defined data. |
-| void (*callback)(void* userData) | Callback event. |
+| [ArkUI_ListItemSwipeActionItem](capi-arkui-nativemodule-arkui-listitemswipeactionitem.md)\* item | Pointer to the **ListItemSwipeActionItem** instance. |
+| void\* userData | User-defined data. |
+| void (\*callback)(void\* userData) | Callback event. |
 
 ### OH_ArkUI_ListItemSwipeActionItem_SetOnExitActionArea()
 
@@ -358,8 +358,8 @@ Sets the event to be called when a sliding entry exits the deletion area.
 
 | Parameter | Description |
 | -- | -- |
-| rkUI_ListItemSwipeActionItem* item | Pointer to the **ListItemSwipeActionItem** instance. |
-| void (*callback)() | Callback event. |
+| [ArkUI_ListItemSwipeActionItem](capi-arkui-nativemodule-arkui-listitemswipeactionitem.md)\* item | Pointer to the **ListItemSwipeActionItem** instance. |
+| void (\*callback)() | Callback event. |
 
 ### OH_ArkUI_ListItemSwipeActionItem_SetOnExitActionAreaWithUserData()
 
@@ -381,9 +381,9 @@ Sets the event triggered when a sliding entry exits the deletion area, with user
 
 | Parameter | Description |
 | -- | -- |
-| rkUI_ListItemSwipeActionItem* item | Pointer to the **ListItemSwipeActionItem** instance. |
-| void* userData | User-defined data. |
-| void (*callback)(void* userData) | Callback event. |
+| [ArkUI_ListItemSwipeActionItem](capi-arkui-nativemodule-arkui-listitemswipeactionitem.md)\* item | Pointer to the **ListItemSwipeActionItem** instance. |
+| void\* userData | User-defined data. |
+| void (\*callback)(void\* userData) | Callback event. |
 
 ### OH_ArkUI_ListItemSwipeActionItem_SetOnStateChange()
 
@@ -405,8 +405,8 @@ Sets the event triggered when the sliding state of a ListItem changes.
 
 | Parameter | Description |
 | -- | -- |
-| rkUI_ListItemSwipeActionItem* item | Pointer to the **ListItemSwipeActionItem** instance. |
-| void (*callback)(ArkUI_ListItemSwipeActionState swipeActionState) | Callback event. **swipeActionState** The changed state. |
+| [ArkUI_ListItemSwipeActionItem](capi-arkui-nativemodule-arkui-listitemswipeactionitem.md)\* item | Pointer to the **ListItemSwipeActionItem** instance. |
+| void (\*callback)(ArkUI_ListItemSwipeActionState swipeActionState) | Callback event. **swipeActionState** The changed state. |
 
 ### OH_ArkUI_ListItemSwipeActionItem_SetOnStateChangeWithUserData()
 
@@ -428,9 +428,9 @@ Sets the event triggered when the sliding state of a ListItem changes, with user
 
 | Parameter | Description |
 | -- | -- |
-| rkUI_ListItemSwipeActionItem* item | Pointer to the **ListItemSwipeActionItem** instance. |
-| void* userData | User-defined data. |
-| void (*callback)(ArkUI_ListItemSwipeActionState swipeActionState | Callback event. **swipeActionState** The changed state. |
+| [ArkUI_ListItemSwipeActionItem](capi-arkui-nativemodule-arkui-listitemswipeactionitem.md)\* item | Pointer to the **ListItemSwipeActionItem** instance. |
+| void\* userData | User-defined data. |
+| void (\*callback)(ArkUI_ListItemSwipeActionState swipeActionState, void\* userData) | Callback event. **swipeActionState** The changed state. |
 
 ### OH_ArkUI_ListItemSwipeActionOption_Create()
 
@@ -452,7 +452,7 @@ Creates a **ListItemSwipeActionOption** instance.
 
 | Type | Description |
 | -- | -- |
-| [ArkUI_ListItemSwipeActionOption*](capi-arkui-nativemodule-arkui-listitemswipeactionoption.md) | Pointer to the created **ListItemSwipeActionOption** instance. If a null pointer is returned, it indicates a creation failure. The possible cause is that the address space is full. |
+| [ArkUI_ListItemSwipeActionOption\*](capi-arkui-nativemodule-arkui-listitemswipeactionoption.md) | Pointer to the created **ListItemSwipeActionOption** instance. If a null pointer is returned, it indicates a creation failure. The possible cause is that the address space is full. |
 
 ### OH_ArkUI_ListItemSwipeActionOption_Dispose()
 
@@ -474,7 +474,7 @@ Disposes of a **ListItemSwipeActionOption** instance.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_ListItemSwipeActionOption](capi-arkui-nativemodule-arkui-listitemswipeactionoption.md)* option | Pointer to the **ListItemSwipeActionOption** instance to dispose of. |
+| [ArkUI_ListItemSwipeActionOption](capi-arkui-nativemodule-arkui-listitemswipeactionoption.md)\* option | Pointer to the **ListItemSwipeActionOption** instance to dispose of. |
 
 ### OH_ArkUI_ListItemSwipeActionOption_SetStart()
 
@@ -496,8 +496,8 @@ Sets the layout content on the left (vertical layout) or top (horizontal layout)
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_ListItemSwipeActionOption](capi-arkui-nativemodule-arkui-listitemswipeactionoption.md)* option | Pointer to the **ListItemSwipeActionOption** instance. |
-| [ArkUI_ListItemSwipeActionItem](capi-arkui-nativemodule-arkui-listitemswipeactionitem.md)* item | Layout information. |
+| [ArkUI_ListItemSwipeActionOption](capi-arkui-nativemodule-arkui-listitemswipeactionoption.md)\* option | Pointer to the **ListItemSwipeActionOption** instance. |
+| [ArkUI_ListItemSwipeActionItem](capi-arkui-nativemodule-arkui-listitemswipeactionitem.md)\* item | Layout information. |
 
 ### OH_ArkUI_ListItemSwipeActionOption_SetEnd()
 
@@ -519,8 +519,8 @@ Sets the layout content on the right (vertical layout) or bottom (horizontal lay
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_ListItemSwipeActionOption](capi-arkui-nativemodule-arkui-listitemswipeactionoption.md)* option | Pointer to the **ListItemSwipeActionOption** instance. |
-| [ArkUI_ListItemSwipeActionItem](capi-arkui-nativemodule-arkui-listitemswipeactionitem.md)* item | Layout information. |
+| [ArkUI_ListItemSwipeActionOption](capi-arkui-nativemodule-arkui-listitemswipeactionoption.md)\* option | Pointer to the **ListItemSwipeActionOption** instance. |
+| [ArkUI_ListItemSwipeActionItem](capi-arkui-nativemodule-arkui-listitemswipeactionitem.md)\* item | Layout information. |
 
 ### OH_ArkUI_ListItemSwipeActionOption_SetEdgeEffect()
 
@@ -542,7 +542,7 @@ Sets the sliding effect.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_ListItemSwipeActionOption](capi-arkui-nativemodule-arkui-listitemswipeactionoption.md)* option | Pointer to the **ListItemSwipeActionOption** instance. |
+| [ArkUI_ListItemSwipeActionOption](capi-arkui-nativemodule-arkui-listitemswipeactionoption.md)\* option | Pointer to the **ListItemSwipeActionOption** instance. |
 | [ArkUI_ListItemSwipeEdgeEffect](capi-list-item-h.md#arkui_listitemswipeedgeeffect) edgeEffect | Sliding effect. |
 
 ### OH_ArkUI_ListItemSwipeActionOption_GetEdgeEffect()
@@ -565,7 +565,7 @@ Obtains the sliding effect.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_ListItemSwipeActionOption](capi-arkui-nativemodule-arkui-listitemswipeactionoption.md)* option | Pointer to the **ListItemSwipeActionOption** instance. |
+| [ArkUI_ListItemSwipeActionOption](capi-arkui-nativemodule-arkui-listitemswipeactionoption.md)\* option | Pointer to the **ListItemSwipeActionOption** instance. |
 
 **Returns**:
 
@@ -593,8 +593,8 @@ Sets the event called when the sliding operation offset changes.
 
 | Parameter | Description |
 | -- | -- |
-| rkUI_ListItemSwipeActionOption* option | Pointer to the **ListItemSwipeActionOption** instance. |
-| void (*callback)(float offset) | Callback event. **offset** Slide offset. |
+| [ArkUI_ListItemSwipeActionOption](capi-arkui-nativemodule-arkui-listitemswipeactionoption.md)\* option | Pointer to the **ListItemSwipeActionOption** instance. |
+| void (\*callback)(float offset) | Callback event. **offset** Slide offset. |
 
 ### OH_ArkUI_ListItemSwipeActionOption_SetOnOffsetChangeWithUserData()
 
@@ -616,9 +616,9 @@ Sets the event triggered when the sliding operation offset changes, with user da
 
 | Parameter | Description |
 | -- | -- |
-| rkUI_ListItemSwipeActionOption* option | Pointer to the **ListItemSwipeActionOption** instance. |
-| void* userData | User-defined data. |
-| void (*callback)(float offset | Callback event. **offset** Slide offset. |
+| [ArkUI_ListItemSwipeActionOption](capi-arkui-nativemodule-arkui-listitemswipeactionoption.md)\* option | Pointer to the **ListItemSwipeActionOption** instance. |
+| void\* userData | User-defined data. |
+| void (\*callback)(float offset, void\* userData) | Callback event. **offset** Slide offset. |
 
 ### OH_ArkUI_ListItemSwipeAction_Expand()
 
@@ -647,7 +647,7 @@ Expands the swipe action.
 
 | Type | Description |
 | -- | -- |
-| int32_t | Result code. <ul> <li><br>Returns ARKUI_ERROR_CODE_NO_ERROR if the operation is successful.</li> <li><br>Returns ARKUI_ERROR_CODE_PARAM_ERROR if the component type of the node is incorrect.</li> <li><br>Returns ARKUI_ERROR_CODE_NODE_NOT_ON_MAIN_TREE if the node is not mounted to the component tree.</li> </ul> |
+| int32_t | Result code. <ul> <li><br>Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) if the operation is successful.</li> <li><br>Returns [ARKUI_ERROR_CODE_PARAM_ERROR](capi-error-code-h.md#arkui_errorcode) if the component type of the node is incorrect.</li> <li><br>Returns [ARKUI_ERROR_CODE_NODE_NOT_ON_MAIN_TREE](capi-error-code-h.md#arkui_errorcode) if the node is not mounted to the component tree.</li> </ul> |
 
 ### OH_ArkUI_ListItemSwipeAction_Collapse()
 
@@ -675,6 +675,6 @@ Collapses the swipe action.
 
 | Type | Description |
 | -- | -- |
-| int32_t | Result code. <ul> <li><br>Returns ARKUI_ERROR_CODE_NO_ERROR if the operation is successful.</li> <li><br>Returns ARKUI_ERROR_CODE_PARAM_ERROR if the component type of the node is incorrect.</li> <li><br>Returns ARKUI_ERROR_CODE_NODE_NOT_ON_MAIN_TREE if the node is not mounted to the component tree.</li> </ul> |
+| int32_t | Result code. <ul> <li><br>Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) if the operation is successful.</li> <li><br>Returns [ARKUI_ERROR_CODE_PARAM_ERROR](capi-error-code-h.md#arkui_errorcode) if the component type of the node is incorrect.</li> <li><br>Returns [ARKUI_ERROR_CODE_NODE_NOT_ON_MAIN_TREE](capi-error-code-h.md#arkui_errorcode) if the node is not mounted to the component tree.</li> </ul> |
 
 

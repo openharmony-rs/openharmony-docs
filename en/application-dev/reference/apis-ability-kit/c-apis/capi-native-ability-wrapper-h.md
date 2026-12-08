@@ -24,9 +24,9 @@ Provides the NativeAbility data information APIs for obtaining the Ability insta
 
 | Name | Description |
 | -- | -- |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetAbilityInstanceId(const AbilityRuntime_NativeAbilityWrapper* nativeAbilityWrapper, char* buffer, const int32_t bufferSize)](#oh_abilityruntime_getabilityinstanceid) | Obtains the Ability instance ID from the NativeAbility data information. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetAbilityName(const AbilityRuntime_NativeAbilityWrapper *nativeAbilityWrapper, char *buffer, const int32_t bufferSize, int32_t *writeLength)](#oh_abilityruntime_getabilityname) | Obtains the ability name from the NativeAbility data information. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetEnv(const AbilityRuntime_NativeAbilityWrapper* nativeAbilityWrapper, napi_env* env)](#oh_abilityruntime_getenv) | Obtains the napi_env from the NativeAbility data information. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetAbilityInstanceId(const AbilityRuntime_NativeAbilityWrapper\* nativeAbilityWrapper, char\* buffer, const int32_t bufferSize)](#oh_abilityruntime_getabilityinstanceid) | Obtains the Ability instance ID from the NativeAbility data information. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetAbilityName(const AbilityRuntime_NativeAbilityWrapper \*nativeAbilityWrapper, char \*buffer, const int32_t bufferSize, int32_t \*writeLength)](#oh_abilityruntime_getabilityname) | Obtains the ability name from the NativeAbility data information. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetEnv(const AbilityRuntime_NativeAbilityWrapper\* nativeAbilityWrapper, napi_env\* env)](#oh_abilityruntime_getenv) | Obtains the napi_env from the NativeAbility data information. |
 
 ## Function description
 
@@ -50,8 +50,8 @@ Obtains the Ability instance ID from the NativeAbility data information.
 
 | Parameter | Description |
 | -- | -- |
-| [const AbilityRuntime_NativeAbilityWrapper](capi-abilityruntime-abilityruntime-nativeabilitywrapper.md)* nativeAbilityWrapper | The native ability wrapper pointer. |
-| char* buffer | A pointer to a buffer that receives the instance ID string which is UUID format, an amount of 37 bytes, 36 chars plus an ending '\0'. |
+| [const AbilityRuntime_NativeAbilityWrapper](capi-abilityruntime-abilityruntime-nativeabilitywrapper.md)\* nativeAbilityWrapper | The native ability wrapper pointer. |
+| char\* buffer | A pointer to a buffer that receives the instance ID string which is UUID format, an amount of 37 bytes, 36 chars plus an ending '\0'. |
 | const int32_t bufferSize | The length of the buffer, must be at least 37. |
 
 **Returns**:
@@ -80,10 +80,10 @@ Obtains the ability name from the NativeAbility data information.
 
 | Parameter | Description |
 | -- | -- |
-| [const AbilityRuntime_NativeAbilityWrapper](capi-abilityruntime-abilityruntime-nativeabilitywrapper.md) *nativeAbilityWrapper | The native ability wrapper pointer. |
-| char *buffer | A pointer to a buffer that receives the ability name. Pass nullptr to query the ability name length. |
+| [const AbilityRuntime_NativeAbilityWrapper](capi-abilityruntime-abilityruntime-nativeabilitywrapper.md) \*nativeAbilityWrapper | The native ability wrapper pointer. |
+| char \*buffer | A pointer to a buffer that receives the ability name. Pass nullptr to query the ability name length. |
 | const int32_t bufferSize | The length of the buffer. Make sure the buffer has at least one more byte for '\0'. |
-| int32_t *writeLength | Outputs the ability name string length. |
+| int32_t \*writeLength | Outputs the ability name string length. |
 
 **Returns**:
 
@@ -111,8 +111,8 @@ Obtains the napi_env from the NativeAbility data information.
 
 | Parameter | Description |
 | -- | -- |
-| [const AbilityRuntime_NativeAbilityWrapper](capi-abilityruntime-abilityruntime-nativeabilitywrapper.md)* nativeAbilityWrapper | The native ability wrapper pointer. |
-| napi_env* env | A pointer to the receive napi_env value. napi_env is valid until the process terminates. |
+| [const AbilityRuntime_NativeAbilityWrapper](capi-abilityruntime-abilityruntime-nativeabilitywrapper.md)\* nativeAbilityWrapper | The native ability wrapper pointer. |
+| napi_env\* env | A pointer to the receive napi_env value. napi_env is valid until the process terminates. |
 
 **Returns**:
 

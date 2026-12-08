@@ -20,37 +20,37 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| [const char *OH_GetDeviceType(void)](#oh_getdevicetype) | 获取设备类型。返回预定义的设备类型字符串。 |
-| [const char *OH_GetManufacture(void)](#oh_getmanufacture) | 获取设备制造商。 |
-| [const char *OH_GetBrand(void)](#oh_getbrand) | 获取设备品牌。 |
-| [const char *OH_GetMarketName(void)](#oh_getmarketname) | 获取外部产品系列，即外部产品名称。 |
-| [const char *OH_GetProductSeries(void)](#oh_getproductseries) | 获取产品系列。 |
-| [const char *OH_GetProductModel(void)](#oh_getproductmodel) | 获取认证型号。 |
-| [const char *OH_GetSoftwareModel(void)](#oh_getsoftwaremodel) | 获取内部软件子型号，当多个硬件型号共用同一软件版本时，该字段用于区分不同的软件分支。 |
-| [const char *OH_GetHardwareModel(void)](#oh_gethardwaremodel) | 获取硬件版本号。 |
-| [const char *OH_GetBootloaderVersion(void)](#oh_getbootloaderversion) | 获取Bootloader版本号。 |
-| [const char *OH_GetAbiList(void)](#oh_getabilist) | 获取应用二进制接口（Abi）。 |
-| [const char *OH_GetSecurityPatchTag(void)](#oh_getsecuritypatchtag) | 获取安全补丁级别。 |
-| [const char *OH_GetDisplayVersion(void)](#oh_getdisplayversion) | 获取产品版本。 |
-| [const char *OH_GetIncrementalVersion(void)](#oh_getincrementalversion) | 获取差异版本。 |
-| [const char *OH_GetOsReleaseType(void)](#oh_getosreleasetype) | 获取系统的发布类型。返回预定义的发布类型字符串。 |
-| [const char *OH_GetOSFullName(void)](#oh_getosfullname) | 获取完整的系统版本名。 |
+| [const char \*OH_GetDeviceType(void)](#oh_getdevicetype) | 获取设备类型。返回预定义的设备类型字符串。 |
+| [const char \*OH_GetManufacture(void)](#oh_getmanufacture) | 获取设备制造商。 |
+| [const char \*OH_GetBrand(void)](#oh_getbrand) | 获取设备品牌。 |
+| [const char \*OH_GetMarketName(void)](#oh_getmarketname) | 获取外部产品系列，即外部产品名称。 |
+| [const char \*OH_GetProductSeries(void)](#oh_getproductseries) | 获取产品系列。 |
+| [const char \*OH_GetProductModel(void)](#oh_getproductmodel) | 获取认证型号。 |
+| [const char \*OH_GetSoftwareModel(void)](#oh_getsoftwaremodel) | 获取内部软件子型号，当多个硬件型号共用同一软件版本时，该字段用于区分不同的软件分支。 |
+| [const char \*OH_GetHardwareModel(void)](#oh_gethardwaremodel) | 获取硬件版本号。 |
+| [const char \*OH_GetBootloaderVersion(void)](#oh_getbootloaderversion) | 获取Bootloader版本号。 |
+| [const char \*OH_GetAbiList(void)](#oh_getabilist) | 获取应用二进制接口（Abi）。 |
+| [const char \*OH_GetSecurityPatchTag(void)](#oh_getsecuritypatchtag) | 获取安全补丁级别。 |
+| [const char \*OH_GetDisplayVersion(void)](#oh_getdisplayversion) | 获取产品版本。 |
+| [const char \*OH_GetIncrementalVersion(void)](#oh_getincrementalversion) | 获取差异版本。 |
+| [const char \*OH_GetOsReleaseType(void)](#oh_getosreleasetype) | 获取系统的发布类型。返回预定义的发布类型字符串。 |
+| [const char \*OH_GetOSFullName(void)](#oh_getosfullname) | 获取完整的系统版本名。 |
 | [int OH_GetSdkApiVersion(void)](#oh_getsdkapiversion) | 获取系统软件API版本。 |
 | [int OH_GetSdkMinorApiVersion(void)](#oh_getsdkminorapiversion) | 获取系统次版本号。从API版本26.0.0起，为配合语义化版本号，新增次版本号的定义，即中间 字段的值，值为整型数。完整版本号由sdkApiVersion.sdkMinorApiVersion.sdkPatchApiVersion共同构成。 |
 | [int OH_GetSdkPatchApiVersion(void)](#oh_getsdkpatchapiversion) | 获取系统修订版本号。从API版本26.0.0起，为配合语义化版本号，新增修订版本号的定义，即第三 个字段的值，值为整型数。完整版本号由sdkApiVersion.sdkMinorApiVersion.sdkPatchApiVersion共同构成。 |
 | [int OH_GetFirstApiVersion(void)](#oh_getfirstapiversion) | 获取首个版本系统软件API版本。指设备首次发布时所支持的系统软件API版本。 |
-| [const char *OH_GetVersionId(void)](#oh_getversionid) | 获取版本ID。 |
-| [const char *OH_GetBuildType(void)](#oh_getbuildtype) | 获取系统的构建类型。 |
-| [const char *OH_GetBuildUser(void)](#oh_getbuilduser) | 获取系统的构建用户。 |
-| [const char *OH_GetBuildHost(void)](#oh_getbuildhost) | 获取系统的构建主机。 |
-| [const char *OH_GetBuildTime(void)](#oh_getbuildtime) | 获取系统的构建时间。 |
-| [const char *OH_GetBuildRootHash(void)](#oh_getbuildroothash) | 获取系统的构建版本Hash。 |
-| [const char *OH_GetDistributionOSName(void)](#oh_getdistributionosname) | 获取ISV发行版系统名称。独立软件供应商（ISV）可以使用自定义的系统名称。 |
-| [const char *OH_GetDistributionOSVersion(void)](#oh_getdistributionosversion) | 获取ISV发行版系统版本号。 |
+| [const char \*OH_GetVersionId(void)](#oh_getversionid) | 获取版本ID。 |
+| [const char \*OH_GetBuildType(void)](#oh_getbuildtype) | 获取系统的构建类型。 |
+| [const char \*OH_GetBuildUser(void)](#oh_getbuilduser) | 获取系统的构建用户。 |
+| [const char \*OH_GetBuildHost(void)](#oh_getbuildhost) | 获取系统的构建主机。 |
+| [const char \*OH_GetBuildTime(void)](#oh_getbuildtime) | 获取系统的构建时间。 |
+| [const char \*OH_GetBuildRootHash(void)](#oh_getbuildroothash) | 获取系统的构建版本Hash。 |
+| [const char \*OH_GetDistributionOSName(void)](#oh_getdistributionosname) | 获取ISV发行版系统名称。独立软件供应商（ISV）可以使用自定义的系统名称。 |
+| [const char \*OH_GetDistributionOSVersion(void)](#oh_getdistributionosversion) | 获取ISV发行版系统版本号。 |
 | [int OH_GetDistributionOSApiVersion(void)](#oh_getdistributionosapiversion) | 获取ISV发行版系统API版本。 |
-| [const char *OH_GetDistributionOSReleaseType(void)](#oh_getdistributionosreleasetype) | 获取ISV发行版系统类型。 |
-| [int32_t OH_GetDiskSN(char *diskSn)](#oh_getdisksn) | 获取磁盘序列号。参数缓冲区容量不能低于65字节。 |
-| [const char *OH_GetOdid(void)](#oh_getodid) | 获取开发者匿名设备标识符。 |
+| [const char \*OH_GetDistributionOSReleaseType(void)](#oh_getdistributionosreleasetype) | 获取ISV发行版系统类型。 |
+| [int32_t OH_GetDiskSN(char \*diskSn)](#oh_getdisksn) | 获取磁盘序列号。参数缓冲区容量不能低于65字节。 |
+| [const char \*OH_GetOdid(void)](#oh_getodid) | 获取开发者匿名设备标识符。 |
 
 ## 函数说明
 
@@ -74,7 +74,7 @@ const char *OH_GetDeviceType(void)
 
 | 类型 | 说明 |
 | -- | -- |
-| const char * | 返回设备类型字符串。可能的值包括：<br>• "phone" <br>• "default"（设备类型无法识别时的默认返回值）<br>• "wearable" <br>• "liteWearable" <br>• "tablet" <br>• "tv" <br>• "car" <br>• "smartVision" |
+| const char \* | 返回设备类型字符串。可能的值包括：<br>• "phone" <br>• "default"（设备类型无法识别时的默认返回值）<br>• "wearable" <br>• "liteWearable" <br>• "tablet" <br>• "tv" <br>• "car" <br>• "smartVision" |
 
 ### OH_GetManufacture()
 
@@ -96,7 +96,7 @@ const char *OH_GetManufacture(void)
 
 | 类型 | 说明 |
 | -- | -- |
-| const char * | 字符串类型的设备制造商。 |
+| const char \* | 字符串类型的设备制造商。 |
 
 ### OH_GetBrand()
 
@@ -118,7 +118,7 @@ const char *OH_GetBrand(void)
 
 | 类型 | 说明 |
 | -- | -- |
-| const char * | 字符串类型的设备品牌。 |
+| const char \* | 字符串类型的设备品牌。 |
 
 ### OH_GetMarketName()
 
@@ -140,7 +140,7 @@ const char *OH_GetMarketName(void)
 
 | 类型 | 说明 |
 | -- | -- |
-| const char * | 字符串类型的外部产品系列。 |
+| const char \* | 字符串类型的外部产品系列。 |
 
 ### OH_GetProductSeries()
 
@@ -162,7 +162,7 @@ const char *OH_GetProductSeries(void)
 
 | 类型 | 说明 |
 | -- | -- |
-| const char * | 字符串类型的产品系列。 |
+| const char \* | 字符串类型的产品系列。 |
 
 ### OH_GetProductModel()
 
@@ -184,7 +184,7 @@ const char *OH_GetProductModel(void)
 
 | 类型 | 说明 |
 | -- | -- |
-| const char * | 字符串类型的认证型号。 |
+| const char \* | 字符串类型的认证型号。 |
 
 ### OH_GetSoftwareModel()
 
@@ -206,7 +206,7 @@ const char *OH_GetSoftwareModel(void)
 
 | 类型 | 说明 |
 | -- | -- |
-| const char * | 字符串类型的内部软件子型号。 |
+| const char \* | 字符串类型的内部软件子型号。 |
 
 ### OH_GetHardwareModel()
 
@@ -228,7 +228,7 @@ const char *OH_GetHardwareModel(void)
 
 | 类型 | 说明 |
 | -- | -- |
-| const char * | 字符串类型的硬件版本号。常见的取值包括："TASA00CVN1"等。 |
+| const char \* | 字符串类型的硬件版本号。常见的取值包括："TASA00CVN1"等。 |
 
 ### OH_GetBootloaderVersion()
 
@@ -250,7 +250,7 @@ const char *OH_GetBootloaderVersion(void)
 
 | 类型 | 说明 |
 | -- | -- |
-| const char * | 字符串类型的Bootloader版本号。常见的取值包括："bootloader"等。 |
+| const char \* | 字符串类型的Bootloader版本号。常见的取值包括："bootloader"等。 |
 
 ### OH_GetAbiList()
 
@@ -272,7 +272,7 @@ const char *OH_GetAbiList(void)
 
 | 类型 | 说明 |
 | -- | -- |
-| const char * | 字符串类型的应用二进制接口（Abi）。返回支持的ABI列表，多个取值以英文逗号分隔。常见的取值包括："arm64-v8a"等。 |
+| const char \* | 字符串类型的应用二进制接口（Abi）。返回支持的ABI列表，多个取值以英文逗号分隔。常见的取值包括："arm64-v8a"等。 |
 
 ### OH_GetSecurityPatchTag()
 
@@ -294,7 +294,7 @@ const char *OH_GetSecurityPatchTag(void)
 
 | 类型 | 说明 |
 | -- | -- |
-| const char * | 字符串类型的安全补丁级别。格式通常为"YYYY/MM/DD"，表示安全补丁的发布日期，例如"2023/10/05"。 |
+| const char \* | 字符串类型的安全补丁级别。格式通常为"YYYY/MM/DD"，表示安全补丁的发布日期，例如"2023/10/05"。 |
 
 ### OH_GetDisplayVersion()
 
@@ -316,7 +316,7 @@ const char *OH_GetDisplayVersion(void)
 
 | 类型 | 说明 |
 | -- | -- |
-| const char * | 产品版本号，返回设备产品版本的字符串标识。 |
+| const char \* | 产品版本号，返回设备产品版本的字符串标识。 |
 
 ### OH_GetIncrementalVersion()
 
@@ -338,7 +338,7 @@ const char *OH_GetIncrementalVersion(void)
 
 | 类型 | 说明 |
 | -- | -- |
-| const char * | 字符串类型的差异版本。常见的取值包括："6.1.1.120"等。 |
+| const char \* | 字符串类型的差异版本。常见的取值包括："6.1.1.120"等。 |
 
 ### OH_GetOsReleaseType()
 
@@ -360,7 +360,7 @@ const char *OH_GetOsReleaseType(void)
 
 | 类型 | 说明 |
 | -- | -- |
-| const char * | 操作系统发布类别包括"Release"、"Beta"和"Canary"。<br> 具体的发布类型可能是"release"，"Beta1"，或其他类似的。<br>-&nbsp;Canary：面向特定开发者发布的早期预览版本，不承诺API稳定性。<br>-&nbsp;Beta：面向开发者公开发布的Beta版本，不承诺API稳定性。<br>-&nbsp;Release：面向开发者公开发布的正式版本，承诺API稳定性。 |
+| const char \* | 操作系统发布类别包括"Release"、"Beta"和"Canary"。<br> 具体的发布类型可能是"release"，"Beta1"，或其他类似的。<br>-&nbsp;Canary：面向特定开发者发布的早期预览版本，不承诺API稳定性。<br>-&nbsp;Beta：面向开发者公开发布的Beta版本，不承诺API稳定性。<br>-&nbsp;Release：面向开发者公开发布的正式版本，承诺API稳定性。 |
 
 ### OH_GetOSFullName()
 
@@ -382,7 +382,7 @@ const char *OH_GetOSFullName(void)
 
 | 类型 | 说明 |
 | -- | -- |
-| const char * | 字符串类型的完整的系统版本名。版本格式 OpenHarmony-x.x.x.x。 |
+| const char \* | 字符串类型的完整的系统版本名。版本格式 OpenHarmony-x.x.x.x。 |
 
 ### OH_GetSdkApiVersion()
 
@@ -492,7 +492,7 @@ const char *OH_GetVersionId(void)
 
 | 类型 | 说明 |
 | -- | -- |
-| const char * | 字符串类型的版本ID。 |
+| const char \* | 字符串类型的版本ID。 |
 
 ### OH_GetBuildType()
 
@@ -514,7 +514,7 @@ const char *OH_GetBuildType(void)
 
 | 类型 | 说明 |
 | -- | -- |
-| const char * | 字符串类型的系统的构建类型。默认值为：default。 |
+| const char \* | 字符串类型的系统的构建类型。默认值为：default。 |
 
 ### OH_GetBuildUser()
 
@@ -536,7 +536,7 @@ const char *OH_GetBuildUser(void)
 
 | 类型 | 说明 |
 | -- | -- |
-| const char * | 字符串类型的系统的构建用户。默认值为：default。 |
+| const char \* | 字符串类型的系统的构建用户。默认值为：default。 |
 
 ### OH_GetBuildHost()
 
@@ -558,7 +558,7 @@ const char *OH_GetBuildHost(void)
 
 | 类型 | 说明 |
 | -- | -- |
-| const char * | 字符串类型的系统的构建主机。默认值为：default。 |
+| const char \* | 字符串类型的系统的构建主机。默认值为：default。 |
 
 ### OH_GetBuildTime()
 
@@ -580,7 +580,7 @@ const char *OH_GetBuildTime(void)
 
 | 类型 | 说明 |
 | -- | -- |
-| const char * | 字符串类型的系统的构建时间，表示系统版本构建的时间戳。常见的取值包括："1783430505910"等。 |
+| const char \* | 字符串类型的系统的构建时间，表示系统版本构建的时间戳。常见的取值包括："1783430505910"等。 |
 
 ### OH_GetBuildRootHash()
 
@@ -602,7 +602,7 @@ const char *OH_GetBuildRootHash(void)
 
 | 类型 | 说明 |
 | -- | -- |
-| const char * | 字符串类型的系统的构建版本Hash。默认值为：default。 |
+| const char \* | 字符串类型的系统的构建版本Hash。默认值为：default。 |
 
 ### OH_GetDistributionOSName()
 
@@ -624,7 +624,7 @@ const char *OH_GetDistributionOSName(void)
 
 | 类型 | 说明 |
 | -- | -- |
-| const char * | ISV发行版系统名称。<br>如果没有指定ISV，它将返回一个空字符串。 |
+| const char \* | ISV发行版系统名称。<br>如果没有指定ISV，它将返回一个空字符串。 |
 
 ### OH_GetDistributionOSVersion()
 
@@ -646,7 +646,7 @@ const char *OH_GetDistributionOSVersion(void)
 
 | 类型 | 说明 |
 | -- | -- |
-| const char * | ISV发行版系统版本号。<br>如果没有指定ISV，它将返回与[OH_GetOSFullName](capi-deviceinfo-h.md#oh_getosfullname)相同的值。 |
+| const char \* | ISV发行版系统版本号。<br>如果没有指定ISV，它将返回与[OH_GetOSFullName](capi-deviceinfo-h.md#oh_getosfullname)相同的值。 |
 
 ### OH_GetDistributionOSApiVersion()
 
@@ -690,7 +690,7 @@ const char *OH_GetDistributionOSReleaseType(void)
 
 | 类型 | 说明 |
 | -- | -- |
-| const char * | ISV发行版系统类型。<br>如果没有指定ISV，它将返回与[OH_GetOsReleaseType](capi-deviceinfo-h.md#oh_getosreleasetype)相同的值。 |
+| const char \* | ISV发行版系统类型。<br>如果没有指定ISV，它将返回与[OH_GetOsReleaseType](capi-deviceinfo-h.md#oh_getosreleasetype)相同的值。 |
 
 ### OH_GetDiskSN()
 
@@ -714,7 +714,7 @@ int32_t OH_GetDiskSN(char *diskSn)
 
 | 参数项 | 描述 |
 | -- | -- |
-| char *diskSn | 【out】 磁盘序列号。参数缓冲区容量不能低于65字节。 |
+| char \*diskSn | 【out】 磁盘序列号。参数缓冲区容量不能低于65字节。 |
 
 **返回值：**
 
@@ -742,6 +742,6 @@ const char *OH_GetOdid(void)
 
 | 类型 | 说明 |
 | -- | -- |
-| const char * | 返回开发者匿名设备标识符。 |
+| const char \* | 返回开发者匿名设备标识符。 |
 
 

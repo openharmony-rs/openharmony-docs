@@ -20,17 +20,17 @@ Defines the OpenHarmony Universal KeyStore (HUKS) APIs for external key manageme
 
 | Name | Description |
 | -- | -- |
-| [struct OH_Huks_Result OH_Huks_RegisterProvider(const struct OH_Huks_Blob *providerName, const OH_Huks_ExternalCryptoParamSet *paramSet)](#oh_huks_registerprovider) | Registers an external key management extension provider. |
-| [struct OH_Huks_Result OH_Huks_UnregisterProvider(const struct OH_Huks_Blob *providerName, const OH_Huks_ExternalCryptoParamSet *paramSet)](#oh_huks_unregisterprovider) | Unregisters an external key management extension provider. |
-| [struct OH_Huks_Result OH_Huks_OpenResource(const struct OH_Huks_Blob *resourceId, const OH_Huks_ExternalCryptoParamSet *paramSet)](#oh_huks_openresource) | Opens a resource based on the specified resource ID. <br>Note: The opened resource must be closed using [OH_Huks_CloseResource](capi-native-huks-external-crypto-api-h.md#oh_huks_closeresource). |
-| [struct OH_Huks_Result OH_Huks_CloseResource(const struct OH_Huks_Blob *resourceId, const OH_Huks_ExternalCryptoParamSet *paramSet)](#oh_huks_closeresource) | Closes a resource based on the specified resource ID. |
-| [struct OH_Huks_Result OH_Huks_GetUkeyPinAuthState(const struct OH_Huks_Blob *resourceId, const OH_Huks_ExternalCryptoParamSet *paramSet, OH_Huks_ExternalPinAuthState *authState)](#oh_huks_getukeypinauthstate) | Obtains the PIN authorization state of the specified UKey resource ID. |
-| [struct OH_Huks_Result OH_Huks_GetProperty(const struct OH_Huks_Blob *resourceId, const struct OH_Huks_Blob *propertyId, const OH_Huks_ExternalCryptoParamSet *paramSetIn, OH_Huks_ExternalCryptoParamSet **paramSetOut)](#oh_huks_getproperty) | Obtains the property information of the external key management capability extension provider. |
-| [struct OH_Huks_Result OH_Huks_InitExternalCryptoParamSet(OH_Huks_ExternalCryptoParamSet **paramSet)](#oh_huks_initexternalcryptoparamset) | Initializes a parameter set. |
-| [struct OH_Huks_Result OH_Huks_AddExternalCryptoParams(OH_Huks_ExternalCryptoParamSet *paramSet, const OH_Huks_ExternalCryptoParam *params, uint32_t paramCnt)](#oh_huks_addexternalcryptoparams) | Adds parameters to a parameter set. |
-| [struct OH_Huks_Result OH_Huks_BuildExternalCryptoParamSet(OH_Huks_ExternalCryptoParamSet **paramSet)](#oh_huks_buildexternalcryptoparamset) | Builds a parameter set. |
-| [void OH_Huks_FreeExternalCryptoParamSet(OH_Huks_ExternalCryptoParamSet **paramSet)](#oh_huks_freeexternalcryptoparamset) | Destroys a parameter set and releases related memory. |
-| [struct OH_Huks_Result OH_Huks_GetExternalCryptoParam(OH_Huks_ExternalCryptoParamSet *paramSet, const uint32_t tag, OH_Huks_ExternalCryptoParam **param)](#oh_huks_getexternalcryptoparam) | Obtains a specified parameter from a parameter set. |
+| [struct OH_Huks_Result OH_Huks_RegisterProvider(const struct OH_Huks_Blob \*providerName, const OH_Huks_ExternalCryptoParamSet \*paramSet)](#oh_huks_registerprovider) | Registers an external key management extension provider. |
+| [struct OH_Huks_Result OH_Huks_UnregisterProvider(const struct OH_Huks_Blob \*providerName, const OH_Huks_ExternalCryptoParamSet \*paramSet)](#oh_huks_unregisterprovider) | Unregisters an external key management extension provider. |
+| [struct OH_Huks_Result OH_Huks_OpenResource(const struct OH_Huks_Blob \*resourceId, const OH_Huks_ExternalCryptoParamSet \*paramSet)](#oh_huks_openresource) | Opens a resource based on the specified resource ID. <br>Note: The opened resource must be closed using [OH_Huks_CloseResource](capi-native-huks-external-crypto-api-h.md#oh_huks_closeresource). |
+| [struct OH_Huks_Result OH_Huks_CloseResource(const struct OH_Huks_Blob \*resourceId, const OH_Huks_ExternalCryptoParamSet \*paramSet)](#oh_huks_closeresource) | Closes a resource based on the specified resource ID. |
+| [struct OH_Huks_Result OH_Huks_GetUkeyPinAuthState(const struct OH_Huks_Blob \*resourceId, const OH_Huks_ExternalCryptoParamSet \*paramSet, OH_Huks_ExternalPinAuthState \*authState)](#oh_huks_getukeypinauthstate) | Obtains the PIN authorization state of the specified UKey resource ID. |
+| [struct OH_Huks_Result OH_Huks_GetProperty(const struct OH_Huks_Blob \*resourceId, const struct OH_Huks_Blob \*propertyId, const OH_Huks_ExternalCryptoParamSet \*paramSetIn, OH_Huks_ExternalCryptoParamSet \*\*paramSetOut)](#oh_huks_getproperty) | Obtains the property information of the external key management capability extension provider. |
+| [struct OH_Huks_Result OH_Huks_InitExternalCryptoParamSet(OH_Huks_ExternalCryptoParamSet \*\*paramSet)](#oh_huks_initexternalcryptoparamset) | Initializes a parameter set. |
+| [struct OH_Huks_Result OH_Huks_AddExternalCryptoParams(OH_Huks_ExternalCryptoParamSet \*paramSet, const OH_Huks_ExternalCryptoParam \*params, uint32_t paramCnt)](#oh_huks_addexternalcryptoparams) | Adds parameters to a parameter set. |
+| [struct OH_Huks_Result OH_Huks_BuildExternalCryptoParamSet(OH_Huks_ExternalCryptoParamSet \*\*paramSet)](#oh_huks_buildexternalcryptoparamset) | Builds a parameter set. |
+| [void OH_Huks_FreeExternalCryptoParamSet(OH_Huks_ExternalCryptoParamSet \*\*paramSet)](#oh_huks_freeexternalcryptoparamset) | Destroys a parameter set and releases related memory. |
+| [struct OH_Huks_Result OH_Huks_GetExternalCryptoParam(OH_Huks_ExternalCryptoParamSet \*paramSet, const uint32_t tag, OH_Huks_ExternalCryptoParam \*\*param)](#oh_huks_getexternalcryptoparam) | Obtains a specified parameter from a parameter set. |
 
 ## Function description
 
@@ -56,8 +56,8 @@ Registers an external key management extension provider.
 
 | Parameter | Description |
 | -- | -- |
-| const struct OH_Huks_Blob *providerName | Pointer to the provider name. |
-| [const OH_Huks_ExternalCryptoParamSet](capi-huksexternalcryptotypeapi-oh-huks-externalcryptoparamset.md) *paramSet | Pointer to the registration parameters. |
+| const struct OH_Huks_Blob \*providerName | Pointer to the provider name. |
+| [const OH_Huks_ExternalCryptoParamSet](capi-huksexternalcryptotypeapi-oh-huks-externalcryptoparamset.md) \*paramSet | Pointer to the registration parameters. |
 
 **Returns**:
 
@@ -87,8 +87,8 @@ Unregisters an external key management extension provider.
 
 | Parameter | Description |
 | -- | -- |
-| const struct OH_Huks_Blob *providerName | Pointer to the provider name. |
-| [const OH_Huks_ExternalCryptoParamSet](capi-huksexternalcryptotypeapi-oh-huks-externalcryptoparamset.md) *paramSet | Pointer to the registration parameters. |
+| const struct OH_Huks_Blob \*providerName | Pointer to the provider name. |
+| [const OH_Huks_ExternalCryptoParamSet](capi-huksexternalcryptotypeapi-oh-huks-externalcryptoparamset.md) \*paramSet | Pointer to the registration parameters. |
 
 **Returns**:
 
@@ -116,8 +116,8 @@ Opens a resource based on the specified resource ID. <br>Note: The opened resour
 
 | Parameter | Description |
 | -- | -- |
-| const struct OH_Huks_Blob *resourceId | Pointer to the resource ID of the specified provider. |
-| [const OH_Huks_ExternalCryptoParamSet](capi-huksexternalcryptotypeapi-oh-huks-externalcryptoparamset.md) *paramSet | Pointer to the handle operation parameters. |
+| const struct OH_Huks_Blob \*resourceId | Pointer to the resource ID of the specified provider. |
+| [const OH_Huks_ExternalCryptoParamSet](capi-huksexternalcryptotypeapi-oh-huks-externalcryptoparamset.md) \*paramSet | Pointer to the handle operation parameters. |
 
 **Returns**:
 
@@ -145,8 +145,8 @@ Closes a resource based on the specified resource ID.
 
 | Parameter | Description |
 | -- | -- |
-| const struct OH_Huks_Blob *resourceId | Pointer to the resource ID of the specified provider. |
-| [const OH_Huks_ExternalCryptoParamSet](capi-huksexternalcryptotypeapi-oh-huks-externalcryptoparamset.md) *paramSet | Pointer to the handle operation parameters. |
+| const struct OH_Huks_Blob \*resourceId | Pointer to the resource ID of the specified provider. |
+| [const OH_Huks_ExternalCryptoParamSet](capi-huksexternalcryptotypeapi-oh-huks-externalcryptoparamset.md) \*paramSet | Pointer to the handle operation parameters. |
 
 **Returns**:
 
@@ -174,9 +174,9 @@ Obtains the PIN authorization state of the specified UKey resource ID.
 
 | Parameter | Description |
 | -- | -- |
-| const struct OH_Huks_Blob *resourceId | Pointer to the resource ID of the specified provider. |
-| [const OH_Huks_ExternalCryptoParamSet](capi-huksexternalcryptotypeapi-oh-huks-externalcryptoparamset.md) *paramSet | Pointer to the PIN authorization parameters. |
-| [OH_Huks_ExternalPinAuthState](capi-native-huks-external-crypto-type-h.md#oh_huks_externalpinauthstate) *authState | Pointer to whether a specified index is authorized. |
+| const struct OH_Huks_Blob \*resourceId | Pointer to the resource ID of the specified provider. |
+| [const OH_Huks_ExternalCryptoParamSet](capi-huksexternalcryptotypeapi-oh-huks-externalcryptoparamset.md) \*paramSet | Pointer to the PIN authorization parameters. |
+| [OH_Huks_ExternalPinAuthState](capi-native-huks-external-crypto-type-h.md#oh_huks_externalpinauthstate) \*authState | Pointer to whether a specified index is authorized. |
 
 **Returns**:
 
@@ -204,10 +204,10 @@ Obtains the property information of the external key management capability exten
 
 | Parameter | Description |
 | -- | -- |
-| const struct OH_Huks_Blob *resourceId | Pointer to the resource ID of the specified provider. |
-| const struct OH_Huks_Blob *propertyId | Pointer to the name of the property function defined by GMT 0016-2023. |
-| [const OH_Huks_ExternalCryptoParamSet](capi-huksexternalcryptotypeapi-oh-huks-externalcryptoparamset.md) *paramSetIn | Pointer to the input operation parameters. |
-| [OH_Huks_ExternalCryptoParamSet](capi-huksexternalcryptotypeapi-oh-huks-externalcryptoparamset.md) **paramSetOut | Double pointer to the output parameters, which must contain the **<br>OH_HUKS_EXT_CRYPTO_TAG_EXTRA_DATA** parameter. |
+| const struct OH_Huks_Blob \*resourceId | Pointer to the resource ID of the specified provider. |
+| const struct OH_Huks_Blob \*propertyId | Pointer to the name of the property function defined by GMT 0016-2023. |
+| [const OH_Huks_ExternalCryptoParamSet](capi-huksexternalcryptotypeapi-oh-huks-externalcryptoparamset.md) \*paramSetIn | Pointer to the input operation parameters. |
+| [OH_Huks_ExternalCryptoParamSet](capi-huksexternalcryptotypeapi-oh-huks-externalcryptoparamset.md) \*\*paramSetOut | Double pointer to the output parameters, which must contain the **<br>OH_HUKS_EXT_CRYPTO_TAG_EXTRA_DATA** parameter. |
 
 **Returns**:
 
@@ -235,7 +235,7 @@ Initializes a parameter set.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Huks_ExternalCryptoParamSet](capi-huksexternalcryptotypeapi-oh-huks-externalcryptoparamset.md) **paramSet | Double pointer to the parameter set to initialize. |
+| [OH_Huks_ExternalCryptoParamSet](capi-huksexternalcryptotypeapi-oh-huks-externalcryptoparamset.md) \*\*paramSet | Double pointer to the parameter set to initialize. |
 
 **Returns**:
 
@@ -263,8 +263,8 @@ Adds parameters to a parameter set.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Huks_ExternalCryptoParamSet](capi-huksexternalcryptotypeapi-oh-huks-externalcryptoparamset.md) *paramSet | Pointer to the parameter set to which parameters are to be added. |
-| [const OH_Huks_ExternalCryptoParam](capi-huksexternalcryptotypeapi-oh-huks-externalcryptoparam.md) *params | Pointer to the parameter array to be added. |
+| [OH_Huks_ExternalCryptoParamSet](capi-huksexternalcryptotypeapi-oh-huks-externalcryptoparamset.md) \*paramSet | Pointer to the parameter set to which parameters are to be added. |
+| [const OH_Huks_ExternalCryptoParam](capi-huksexternalcryptotypeapi-oh-huks-externalcryptoparam.md) \*params | Pointer to the parameter array to be added. |
 | uint32_t paramCnt | Number of parameters to be added. |
 
 **Returns**:
@@ -293,7 +293,7 @@ Builds a parameter set.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Huks_ExternalCryptoParamSet](capi-huksexternalcryptotypeapi-oh-huks-externalcryptoparamset.md) **paramSet | Double pointer to the parameter set to build. |
+| [OH_Huks_ExternalCryptoParamSet](capi-huksexternalcryptotypeapi-oh-huks-externalcryptoparamset.md) \*\*paramSet | Double pointer to the parameter set to build. |
 
 **Returns**:
 
@@ -321,7 +321,7 @@ Destroys a parameter set and releases related memory.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Huks_ExternalCryptoParamSet](capi-huksexternalcryptotypeapi-oh-huks-externalcryptoparamset.md) **paramSet | Double pointer to the parameter set to destroy. |
+| [OH_Huks_ExternalCryptoParamSet](capi-huksexternalcryptotypeapi-oh-huks-externalcryptoparamset.md) \*\*paramSet | Double pointer to the parameter set to destroy. |
 
 ### OH_Huks_GetExternalCryptoParam()
 
@@ -343,9 +343,9 @@ Obtains a specified parameter from a parameter set.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Huks_ExternalCryptoParamSet](capi-huksexternalcryptotypeapi-oh-huks-externalcryptoparamset.md) *paramSet | Pointer to the target parameter set. |
+| [OH_Huks_ExternalCryptoParamSet](capi-huksexternalcryptotypeapi-oh-huks-externalcryptoparamset.md) \*paramSet | Pointer to the target parameter set. |
 | const uint32_t tag | Tag value of the parameter to obtain. |
-| [OH_Huks_ExternalCryptoParam](capi-huksexternalcryptotypeapi-oh-huks-externalcryptoparam.md) **param | Double pointer used to return the obtained parameter. |
+| [OH_Huks_ExternalCryptoParam](capi-huksexternalcryptotypeapi-oh-huks-externalcryptoparam.md) \*\*param | Double pointer used to return the obtained parameter. |
 
 **Returns**:
 

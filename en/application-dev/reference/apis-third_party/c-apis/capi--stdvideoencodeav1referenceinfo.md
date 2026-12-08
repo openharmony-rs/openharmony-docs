@@ -15,6 +15,6 @@
 | StdVideoAV1FrameType frame_type | <!--Device-StdVideoAV1FrameType frame_type--><!--Device-StdVideoAV1FrameType frame_type-End--> |
 | uint8_t OrderHint | <!--Device-uint8_t OrderHint--><!--Device-uint8_t OrderHint-End--> |
 | uint8_t reserved1[3] | <!--Device-uint8_t reserved1[3]--><!--Device-uint8_t reserved1[3]-End--> |
-| [const StdVideoEncodeAV1ExtensionHeader*](capi--stdvideoencodeav1extensionheader.md) pExtensionHeader | <!--Device-const StdVideoEncodeAV1ExtensionHeader* pExtensionHeader--><!--Device-const StdVideoEncodeAV1ExtensionHeader* pExtensionHeader-End--> |
+| [const StdVideoEncodeAV1ExtensionHeader\*](capi--stdvideoencodeav1extensionheader.md) pExtensionHeader | <!--Device-const StdVideoEncodeAV1ExtensionHeader* pExtensionHeader--><!--Device-const StdVideoEncodeAV1ExtensionHeader* pExtensionHeader-End--> |
 
 

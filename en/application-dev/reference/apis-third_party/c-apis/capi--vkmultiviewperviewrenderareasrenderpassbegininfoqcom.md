@@ -11,8 +11,8 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| const void* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
+| const void\* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
 | uint32_t perViewRenderAreaCount | <!--Device-uint32_t perViewRenderAreaCount--><!--Device-uint32_t perViewRenderAreaCount-End--> |
-| [const VkRect2D*](capi--vkrect2d.md) pPerViewRenderAreas | <!--Device-const VkRect2D* pPerViewRenderAreas--><!--Device-const VkRect2D* pPerViewRenderAreas-End--> |
+| [const VkRect2D\*](capi--vkrect2d.md) pPerViewRenderAreas | <!--Device-const VkRect2D* pPerViewRenderAreas--><!--Device-const VkRect2D* pPerViewRenderAreas-End--> |
 
 

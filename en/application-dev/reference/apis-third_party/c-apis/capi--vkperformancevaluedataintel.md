@@ -14,6 +14,6 @@
 | uint64_t value64 | <!--Device-uint64_t value64--><!--Device-uint64_t value64-End--> |
 | float valueFloat | <!--Device-float valueFloat--><!--Device-float valueFloat-End--> |
 | VkBool32 valueBool | <!--Device-VkBool32 valueBool--><!--Device-VkBool32 valueBool-End--> |
-| const char* valueString | <!--Device-const char* valueString--><!--Device-const char* valueString-End--> |
+| const char\* valueString | <!--Device-const char* valueString--><!--Device-const char* valueString-End--> |
 
 

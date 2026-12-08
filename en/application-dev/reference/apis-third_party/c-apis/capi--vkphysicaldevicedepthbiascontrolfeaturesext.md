@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| void* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
+| void\* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
 | VkBool32 depthBiasControl | <!--Device-VkBool32 depthBiasControl--><!--Device-VkBool32 depthBiasControl-End--> |
 | VkBool32 leastRepresentableValueForceUnormRepresentation | <!--Device-VkBool32 leastRepresentableValueForceUnormRepresentation--><!--Device-VkBool32 leastRepresentableValueForceUnormRepresentation-End--> |
 | VkBool32 floatRepresentation | <!--Device-VkBool32 floatRepresentation--><!--Device-VkBool32 floatRepresentation-End--> |

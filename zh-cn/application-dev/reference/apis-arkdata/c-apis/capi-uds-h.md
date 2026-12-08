@@ -41,108 +41,108 @@
 
 | 名称 | typedef关键字 | 描述 |
 | -- | -- | -- |
-| [typedef OH_UDMF_VirtualItem* (\*OH_UDMF_VirtualFileOnStat)(void* context, const char* id)](#oh_udmf_virtualfileonstat) | OH_UDMF_VirtualFileOnStat | 需要获取虚拟文件元数据时调用。<br> 返回的节点必须由[OH_UDMF_CreateVirtualFileItem](capi-uds-h.md#oh_udmf_createvirtualfileitem)创建，其所有权将转移给UDMF，回调返回后不得销毁该节点。 |
-| [typedef int (\*OH_UDMF_VirtualFileOnRead)(void* context, const char* id, int64_t offset, uint32_t length, uint8_t* data, uint32_t* bytesRead)](#oh_udmf_virtualfileonread) | OH_UDMF_VirtualFileOnRead | 需要读取虚拟文件数据时调用。<br> 回调最多将<code>length</code>字节写入<code>data</code>，并通过<code>bytesRead</code>返回实际写入字节数。 实际字节数可以小于<code>length</code>，也可以为零。 |
-| [typedef int (\*OH_UDMF_VirtualFileOnCancel)(void* context, const char* const *idList, uint32_t count)](#oh_udmf_virtualfileoncancel) | OH_UDMF_VirtualFileOnCancel | 取消虚拟文件操作时调用。 |
-| [typedef void (\*OH_UDMF_VirtualFileFinalize)(void* context)](#oh_udmf_virtualfilefinalize) | OH_UDMF_VirtualFileFinalize | 释放UDMF持有的用户上下文。<br> 引用该上下文的全部虚拟文件对象释放后，此回调仅执行一次。回调可能在任意线程执行。 |
-| [OH_UdsPlainText* OH_UdsPlainText_Create()](#oh_udsplaintext_create) | - | 创建纯文本类型[OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)指针及实例对象。当不再需要使用指针时，请使用[OH_UdsPlainText_Destroy](capi-uds-h.md#oh_udsplaintext_destroy)销毁实例对象，否则会导致内存泄漏。 |
-| [void OH_UdsPlainText_Destroy(OH_UdsPlainText* pThis)](#oh_udsplaintext_destroy) | - | 销毁纯文本类型数据[OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)指针指向的实例对象。 |
-| [const char* OH_UdsPlainText_GetType(OH_UdsPlainText* pThis)](#oh_udsplaintext_gettype) | - | 从纯文本类型[OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)中获取类型ID。 |
-| [const char* OH_UdsPlainText_GetContent(OH_UdsPlainText* pThis)](#oh_udsplaintext_getcontent) | - | 从纯文本类型[OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)中获取纯文本内容信息。 |
-| [const char* OH_UdsPlainText_GetAbstract(OH_UdsPlainText* pThis)](#oh_udsplaintext_getabstract) | - | 从纯文本类型[OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)中获取纯文本摘要信息。 |
-| [int OH_UdsPlainText_GetDetails(OH_UdsPlainText* pThis, OH_UdsDetails* details)](#oh_udsplaintext_getdetails) | - | 从纯文本类型[OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)中获取字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)实例的指针。 |
-| [int OH_UdsPlainText_SetContent(OH_UdsPlainText* pThis, const char* content)](#oh_udsplaintext_setcontent) | - | 设置纯文本类型[OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)中的纯文本内容参数。 |
-| [int OH_UdsPlainText_SetAbstract(OH_UdsPlainText* pThis, const char* abstract)](#oh_udsplaintext_setabstract) | - | 设置纯文本类型[OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)中的纯文本摘要参数。 |
-| [int OH_UdsPlainText_SetDetails(OH_UdsPlainText* pThis, const OH_UdsDetails* details)](#oh_udsplaintext_setdetails) | - | 设置纯文本类型[OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)中的字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)参数。 |
-| [OH_UdsHyperlink* OH_UdsHyperlink_Create()](#oh_udshyperlink_create) | - | 创建超链接类型[OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)指针及实例对象。当不再需要使用指针时，请使用[OH_UdsHyperlink_Destroy](capi-uds-h.md#oh_udshyperlink_destroy)销毁实例对象，否则会导致内存泄漏。 |
-| [void OH_UdsHyperlink_Destroy(OH_UdsHyperlink* pThis)](#oh_udshyperlink_destroy) | - | 销毁超链接类型[OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)指针指向的实例对象。 |
-| [const char* OH_UdsHyperlink_GetType(OH_UdsHyperlink* pThis)](#oh_udshyperlink_gettype) | - | 从超链接类型[OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)中获取类型ID。 |
-| [const char* OH_UdsHyperlink_GetUrl(OH_UdsHyperlink* pThis)](#oh_udshyperlink_geturl) | - | 从超链接类型[OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)中获取URL参数。 |
-| [const char* OH_UdsHyperlink_GetDescription(OH_UdsHyperlink* pThis)](#oh_udshyperlink_getdescription) | - | 从超链接类型[OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)中获取描述参数。 |
-| [int OH_UdsHyperlink_GetDetails(OH_UdsHyperlink* pThis, OH_UdsDetails* details)](#oh_udshyperlink_getdetails) | - | 从超链接类型[OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)中获取字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)实例的指针。 |
-| [int OH_UdsHyperlink_SetUrl(OH_UdsHyperlink* pThis, const char* url)](#oh_udshyperlink_seturl) | - | 设置超链接类型[OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)实例中URL参数。 |
-| [int OH_UdsHyperlink_SetDescription(OH_UdsHyperlink* pThis, const char* description)](#oh_udshyperlink_setdescription) | - | 设置超链接类型[OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)实例中描述参数。 |
-| [int OH_UdsHyperlink_SetDetails(OH_UdsHyperlink* pThis, const OH_UdsDetails* details)](#oh_udshyperlink_setdetails) | - | 设置超链接类型[OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)实例中的字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)参数。 |
-| [OH_UdsHtml* OH_UdsHtml_Create()](#oh_udshtml_create) | - | 创建超文本标记语言类型[OH_UdsHtml](capi-udmf-oh-udshtml.md)指针及实例对象。当不再需要使用指针时，请使用[OH_UdsHtml_Destroy](capi-uds-h.md#oh_udshtml_destroy)销毁实例对象，否则会导致内存泄漏。 |
-| [void OH_UdsHtml_Destroy(OH_UdsHtml* pThis)](#oh_udshtml_destroy) | - | 销毁超文本标记语言类型[OH_UdsHtml](capi-udmf-oh-udshtml.md)指针指向的实例对象。 |
-| [const char* OH_UdsHtml_GetType(OH_UdsHtml* pThis)](#oh_udshtml_gettype) | - | 获取超文本标记语言类型[OH_UdsHtml](capi-udmf-oh-udshtml.md)对象中类型ID。 |
-| [const char* OH_UdsHtml_GetContent(OH_UdsHtml* pThis)](#oh_udshtml_getcontent) | - | 获取超文本标记语言类型[OH_UdsHtml](capi-udmf-oh-udshtml.md)对象中HTML格式内容参数。 |
-| [const char* OH_UdsHtml_GetPlainContent(OH_UdsHtml* pThis)](#oh_udshtml_getplaincontent) | - | 获取超文本标记语言类型[OH_UdsHtml](capi-udmf-oh-udshtml.md)对象中的纯文本内容参数。 |
-| [int OH_UdsHtml_GetDetails(OH_UdsHtml* pThis, OH_UdsDetails* details)](#oh_udshtml_getdetails) | - | 从超文本标记语言类型[OH_UdsHtml](capi-udmf-oh-udshtml.md)对象中获取字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)实例的指针。 |
-| [int OH_UdsHtml_SetContent(OH_UdsHtml* pThis, const char* content)](#oh_udshtml_setcontent) | - | 设置超文本标记语言类型[OH_UdsHtml](capi-udmf-oh-udshtml.md)中的HTML格式内容参数。 |
-| [int OH_UdsHtml_SetPlainContent(OH_UdsHtml* pThis, const char* plainContent)](#oh_udshtml_setplaincontent) | - | 设置超文本标记语言类型[OH_UdsHtml](capi-udmf-oh-udshtml.md)中的纯文本内容参数。 |
-| [int OH_UdsHtml_SetDetails(OH_UdsHtml* pThis, const OH_UdsDetails* details)](#oh_udshtml_setdetails) | - | 设置超文本标记语言类型[OH_UdsHtml](capi-udmf-oh-udshtml.md)中的字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)参数。 |
-| [int OH_UdsHtml_SetAuthPolicy(OH_UdsHtml* pThis, uint32_t authPolicy)](#oh_udshtml_setauthpolicy) | - | 给[OH_UdsHtml](capi-udmf-oh-udshtml.md)设置授权策略。<br> > **说明：**<br>> 此授权策略仅在拖拽场景下生效，其他场景不生效。 |
-| [OH_UdsAppItem* OH_UdsAppItem_Create()](#oh_udsappitem_create) | - | 创建桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)指针及实例对象。当不再需要使用指针时，请使用[OH_UdsAppItem_Destroy](capi-uds-h.md#oh_udsappitem_destroy)销毁实例对象，否则会导致内存泄漏。 |
-| [void OH_UdsAppItem_Destroy(OH_UdsAppItem* pThis)](#oh_udsappitem_destroy) | - | 销毁桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)指针指向的实例对象。 |
-| [const char* OH_UdsAppItem_GetType(OH_UdsAppItem* pThis)](#oh_udsappitem_gettype) | - | 从桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)实例获取类型ID。 |
-| [const char* OH_UdsAppItem_GetId(OH_UdsAppItem* pThis)](#oh_udsappitem_getid) | - | 从桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)实例中获取应用ID。 |
-| [const char* OH_UdsAppItem_GetName(OH_UdsAppItem* pThis)](#oh_udsappitem_getname) | - | 从桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)实例中获取应用名称。 |
-| [const char* OH_UdsAppItem_GetIconId(OH_UdsAppItem* pThis)](#oh_udsappitem_geticonid) | - | 从桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)实例中获取图片ID。 |
-| [const char* OH_UdsAppItem_GetLabelId(OH_UdsAppItem* pThis)](#oh_udsappitem_getlabelid) | - | 从桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)实例中获取标签ID。 |
-| [const char* OH_UdsAppItem_GetBundleName(OH_UdsAppItem* pThis)](#oh_udsappitem_getbundlename) | - | 从桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)实例中获取bundle名称。 |
-| [const char* OH_UdsAppItem_GetAbilityName(OH_UdsAppItem* pThis)](#oh_udsappitem_getabilityname) | - | 从桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)实例中获取ability名称。 |
-| [int OH_UdsAppItem_GetDetails(OH_UdsAppItem* pThis, OH_UdsDetails* details)](#oh_udsappitem_getdetails) | - | 从桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)实例中获取字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)实例的指针。 |
-| [int OH_UdsAppItem_SetId(OH_UdsAppItem* pThis, const char* appId)](#oh_udsappitem_setid) | - | 设置桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)对象的应用ID。 |
-| [int OH_UdsAppItem_SetName(OH_UdsAppItem* pThis, const char* appName)](#oh_udsappitem_setname) | - | 设置桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)对象的应用名称。 |
-| [int OH_UdsAppItem_SetIconId(OH_UdsAppItem* pThis, const char* appIconId)](#oh_udsappitem_seticonid) | - | 设置桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)对象的图片ID。 |
-| [int OH_UdsAppItem_SetLabelId(OH_UdsAppItem* pThis, const char* appLabelId)](#oh_udsappitem_setlabelid) | - | 设置桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)对象的标签ID。 |
-| [int OH_UdsAppItem_SetBundleName(OH_UdsAppItem* pThis, const char* bundleName)](#oh_udsappitem_setbundlename) | - | 设置桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)对象的bundle名称。 |
-| [int OH_UdsAppItem_SetAbilityName(OH_UdsAppItem* pThis, const char* abilityName)](#oh_udsappitem_setabilityname) | - | 设置桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)对象的ability名称。 |
-| [int OH_UdsAppItem_SetDetails(OH_UdsAppItem* pThis, const OH_UdsDetails* details)](#oh_udsappitem_setdetails) | - | 设置桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)对象的字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)参数。 |
-| [OH_UdsFileUri* OH_UdsFileUri_Create()](#oh_udsfileuri_create) | - | 创建文件Uri类型[OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)的实例对象以及指向它的指针。当不再需要使用指针时，请使用[OH_UdsFileUri_Destroy](capi-uds-h.md#oh_udsfileuri_destroy)销毁实例对象，否则会导致内存泄漏。 |
-| [void OH_UdsFileUri_Destroy(OH_UdsFileUri* pThis)](#oh_udsfileuri_destroy) | - | 销毁文件Uri类型[OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)的实例对象。 |
-| [const char* OH_UdsFileUri_GetType(OH_UdsFileUri* pThis)](#oh_udsfileuri_gettype) | - | 从文件Uri类型[OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)实例中获取类型ID。 |
-| [const char* OH_UdsFileUri_GetFileUri(OH_UdsFileUri* pThis)](#oh_udsfileuri_getfileuri) | - | 从文件Uri类型[OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)实例中获取文件Uri。 |
-| [const char* OH_UdsFileUri_GetFileType(OH_UdsFileUri* pThis)](#oh_udsfileuri_getfiletype) | - | 从文件Uri类型[OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)实例中获取文件类型。 |
-| [int OH_UdsFileUri_GetDetails(OH_UdsFileUri* pThis, OH_UdsDetails* details)](#oh_udsfileuri_getdetails) | - | 从文件Uri类型[OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)实例中获取字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)实例的指针。 |
-| [int OH_UdsFileUri_SetFileUri(OH_UdsFileUri* pThis, const char* fileUri)](#oh_udsfileuri_setfileuri) | - | 设置文件Uri类型[OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)对象的Uri信息。 |
-| [int OH_UdsFileUri_SetFileType(OH_UdsFileUri* pThis, const char* fileType)](#oh_udsfileuri_setfiletype) | - | 设置文件Uri类型[OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)对象的文件类型。 |
-| [int OH_UdsFileUri_SetDetails(OH_UdsFileUri* pThis, const OH_UdsDetails* details)](#oh_udsfileuri_setdetails) | - | 设置文件Uri类型[OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)对象的字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)参数。 |
-| [int OH_UdsFileUri_SetAuthPolicy(OH_UdsFileUri* pThis, uint32_t authPolicy)](#oh_udsfileuri_setauthpolicy) | - | 给[OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)设置授权策略。<br> > **说明：**<br>> 此授权策略仅在拖拽场景下生效，其他场景不生效。 |
-| [OH_UDMF_VirtualItem* OH_UDMF_CreateVirtualFileItem(const char* name, const char* id, int64_t modifyTime)](#oh_udmf_createvirtualfileitem) | - | 创建必须显式设置文件大小的虚拟文件节点。<br> 将节点添加到目录或创建虚拟文件信息前，必须调用[OH_UDMF_SetVirtualFileSize](capi-uds-h.md#oh_udmf_setvirtualfilesize)设置文件大小。 大小为零表示空文件，未设置大小时不会通过其他方式推断文件大小。 |
-| [OH_UDMF_VirtualItem* OH_UDMF_CreateVirtualDirectoryItem(const char* name, int64_t modifyTime)](#oh_udmf_createvirtualdirectoryitem) | - | 创建虚拟目录节点。 |
-| [void OH_UDMF_DestroyVirtualItem(OH_UDMF_VirtualItem* item)](#oh_udmf_destroyvirtualitem) | - | 销毁虚拟节点。 |
-| [int OH_UDMF_SetVirtualFileSize(OH_UDMF_VirtualItem* item, int64_t size)](#oh_udmf_setvirtualfilesize) | - | 设置虚拟文件节点的文件大小。 |
-| [int OH_UDMF_AddVirtualItemChild(OH_UDMF_VirtualItem* directory, const OH_UDMF_VirtualItem* child)](#oh_udmf_addvirtualitemchild) | - | 向虚拟目录添加子节点。<br> 此接口会复制<code>child</code>，调用方仍持有原节点的所有权。 |
-| [OH_UDMF_VirtualFileInfo* OH_UDMF_CreateVirtualFileInfo(const OH_UDMF_VirtualItem* itemInfo, const OH_UDMF_VirtualFileCallbacks* callbacks, void* context, OH_UDMF_VirtualFileFinalize finalize)](#oh_udmf_createvirtualfileinfo) | - | 创建虚拟文件信息。<br> 此接口会复制节点树和回调表。<code>context</code>非nullptr时必须提供<code>finalize</code>。 接口执行成功后，UDMF持有该上下文，直到最后一个引用释放。 |
-| [void OH_UDMF_DestroyVirtualFileInfo(OH_UDMF_VirtualFileInfo* info)](#oh_udmf_destroyvirtualfileinfo) | - | 销毁虚拟文件信息。<br> 虚拟文件信息已附加到文件Uri或统一数据记录时，回调状态会保持有效，直到相关引用全部释放。 |
-| [int OH_UDMF_SetFileUriVirtualEntry(OH_UdsFileUri* fileUri, const OH_UDMF_VirtualFileInfo* info)](#oh_udmf_setfileurivirtualentry) | - | 为文件Uri附加虚拟文件信息。 |
-| [int OH_UDMF_ClearFileUriVirtualEntry(OH_UdsFileUri* fileUri)](#oh_udmf_clearfileurivirtualentry) | - | 从文件Uri移除虚拟文件信息。 |
-| [OH_UdsPixelMap* OH_UdsPixelMap_Create()](#oh_udspixelmap_create) | - | 创建像素图片类型[OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md)的实例对象以及指向它的指针。当不再需要使用指针时，请使用[OH_UdsPixelMap_Destroy](capi-uds-h.md#oh_udspixelmap_destroy)销毁实例对象，否则会导致内存泄漏。 |
-| [void OH_UdsPixelMap_Destroy(OH_UdsPixelMap* pThis)](#oh_udspixelmap_destroy) | - | 销毁像素图片类型[OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md)的实例对象。 |
-| [const char* OH_UdsPixelMap_GetType(OH_UdsPixelMap* pThis)](#oh_udspixelmap_gettype) | - | 从像素图片类型[OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md)实例中获取类型ID。 |
-| [void OH_UdsPixelMap_GetPixelMap(OH_UdsPixelMap* pThis, OH_PixelmapNative* pixelmapNative)](#oh_udspixelmap_getpixelmap) | - | 从像素图片类型[OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md)实例中获取像素图片[OH_PixelmapNative](../../apis-image-kit/c-apis/capi-image-nativemodule-oh-pixelmapnative.md)实例的指针。 |
-| [int OH_UdsPixelMap_GetDetails(OH_UdsPixelMap* pThis, OH_UdsDetails* details)](#oh_udspixelmap_getdetails) | - | 从像素图片类型[OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md)实例中获取字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)实例的指针。 |
-| [int OH_UdsPixelMap_SetPixelMap(OH_UdsPixelMap* pThis, OH_PixelmapNative* pixelmapNative)](#oh_udspixelmap_setpixelmap) | - | 设置像素图片类型[OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md)对象的像素图片内容。 |
-| [int OH_UdsPixelMap_SetDetails(OH_UdsPixelMap* pThis, const OH_UdsDetails* details)](#oh_udspixelmap_setdetails) | - | 设置像素图片类型[OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md)对象的字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)参数。 |
-| [OH_UdsArrayBuffer* OH_UdsArrayBuffer_Create()](#oh_udsarraybuffer_create) | - | 创建ArrayBuffer类型[OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md)的实例对象以及指向它的指针。当不再需要使用指针时，请使用[OH_UdsArrayBuffer_Destroy](capi-uds-h.md#oh_udsarraybuffer_destroy)销毁实例对象， 否则会导致内存泄漏。 |
-| [int OH_UdsArrayBuffer_Destroy(OH_UdsArrayBuffer* buffer)](#oh_udsarraybuffer_destroy) | - | 销毁ArrayBuffer类型[OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md)的实例对象。 |
-| [int OH_UdsArrayBuffer_SetData(OH_UdsArrayBuffer* buffer, unsigned char* data, unsigned int len)](#oh_udsarraybuffer_setdata) | - | 设置ArrayBuffer类型[OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md)对象的数据内容。 |
-| [int OH_UdsArrayBuffer_GetData(OH_UdsArrayBuffer* buffer, unsigned char** data, unsigned int* len)](#oh_udsarraybuffer_getdata) | - | 从ArrayBuffer类型[OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md)实例中获取用户自定义的ArrayBuffer数据内容。 |
-| [OH_UdsContentForm* OH_UdsContentForm_Create()](#oh_udscontentform_create) | - | 创建内容卡片类型[OH_UdsContentForm](capi-udmf-oh-udscontentform.md)指针及实例对象。当不再需要使用指针时，请使用[OH_UdsContentForm_Destroy](capi-uds-h.md#oh_udscontentform_destroy)销毁实例对象，否则会导致内存泄漏。 |
-| [void OH_UdsContentForm_Destroy(OH_UdsContentForm* pThis)](#oh_udscontentform_destroy) | - | 销毁内容卡片类型数据[OH_UdsContentForm](capi-udmf-oh-udscontentform.md)指针指向的实例对象。 |
-| [const char* OH_UdsContentForm_GetType(OH_UdsContentForm* pThis)](#oh_udscontentform_gettype) | - | 从内容卡片类型[OH_UdsContentForm](capi-udmf-oh-udscontentform.md)中获取类型ID。 |
-| [int OH_UdsContentForm_GetThumbData(OH_UdsContentForm* pThis, unsigned char** thumbData, unsigned int* len)](#oh_udscontentform_getthumbdata) | - | 从内容卡片类型[OH_UdsContentForm](capi-udmf-oh-udscontentform.md)中获取图片数据。 |
-| [const char* OH_UdsContentForm_GetDescription(OH_UdsContentForm* pThis)](#oh_udscontentform_getdescription) | - | 从内容卡片类型[OH_UdsContentForm](capi-udmf-oh-udscontentform.md)中获取描述信息。 |
-| [const char* OH_UdsContentForm_GetTitle(OH_UdsContentForm* pThis)](#oh_udscontentform_gettitle) | - | 从内容卡片类型[OH_UdsContentForm](capi-udmf-oh-udscontentform.md)中获取标题信息。 |
-| [int OH_UdsContentForm_GetAppIcon(OH_UdsContentForm* pThis, unsigned char** appIcon, unsigned int* len)](#oh_udscontentform_getappicon) | - | 从内容卡片类型[OH_UdsContentForm](capi-udmf-oh-udscontentform.md)中获取应用图标数据。 |
-| [const char* OH_UdsContentForm_GetAppName(OH_UdsContentForm* pThis)](#oh_udscontentform_getappname) | - | 从内容卡片类型[OH_UdsContentForm](capi-udmf-oh-udscontentform.md)中获取应用名称信息。 |
-| [const char* OH_UdsContentForm_GetLinkUri(OH_UdsContentForm* pThis)](#oh_udscontentform_getlinkuri) | - | 从内容卡片类型[OH_UdsContentForm](capi-udmf-oh-udscontentform.md)中获取超链接信息。 |
-| [int OH_UdsContentForm_SetThumbData(OH_UdsContentForm* pThis, const unsigned char* thumbData, unsigned int len)](#oh_udscontentform_setthumbdata) | - | 设置内容卡片类型[OH_UdsContentForm](capi-udmf-oh-udscontentform.md)中的图片数据。 |
-| [int OH_UdsContentForm_SetDescription(OH_UdsContentForm* pThis, const char* description)](#oh_udscontentform_setdescription) | - | 设置内容卡片类型[OH_UdsContentForm](capi-udmf-oh-udscontentform.md)中的描述信息。 |
-| [int OH_UdsContentForm_SetTitle(OH_UdsContentForm* pThis, const char* title)](#oh_udscontentform_settitle) | - | 设置内容卡片类型[OH_UdsContentForm](capi-udmf-oh-udscontentform.md)中的标题信息。 |
-| [int OH_UdsContentForm_SetAppIcon(OH_UdsContentForm* pThis, const unsigned char* appIcon, unsigned int len)](#oh_udscontentform_setappicon) | - | 设置内容卡片类型[OH_UdsContentForm](capi-udmf-oh-udscontentform.md)中的应用图标数据。 |
-| [int OH_UdsContentForm_SetAppName(OH_UdsContentForm* pThis, const char* appName)](#oh_udscontentform_setappname) | - | 设置内容卡片类型[OH_UdsContentForm](capi-udmf-oh-udscontentform.md)中的应用名称数据。 |
-| [int OH_UdsContentForm_SetLinkUri(OH_UdsContentForm* pThis, const char* linkUri)](#oh_udscontentform_setlinkuri) | - | 设置内容卡片类型[OH_UdsContentForm](capi-udmf-oh-udscontentform.md)中的超链接数据。 |
-| [OH_UdsDetails* OH_UdsDetails_Create()](#oh_udsdetails_create) | - | 创建字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)指针及实例对象。 <br>当不再需要使用指针时，请使用[OH_UdsDetails_Destroy](capi-uds-h.md#oh_udsdetails_destroy)销毁实例对象，否则会导致内存泄漏。 |
-| [void OH_UdsDetails_Destroy(OH_UdsDetails* pThis)](#oh_udsdetails_destroy) | - | 销毁字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)指针指向的实例对象。 |
-| [bool OH_UdsDetails_HasKey(const OH_UdsDetails* pThis, const char* key)](#oh_udsdetails_haskey) | - | 检查字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)中是否存在指定键。 |
-| [int OH_UdsDetails_Remove(OH_UdsDetails* pThis, const char* key)](#oh_udsdetails_remove) | - | 删除字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)中指定键值对。 |
-| [int OH_UdsDetails_Clear(OH_UdsDetails* pThis)](#oh_udsdetails_clear) | - | 清除字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)中所有数据。 |
-| [int OH_UdsDetails_SetValue(OH_UdsDetails* pThis, const char* key, const char* value)](#oh_udsdetails_setvalue) | - | 向字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)中添加键值对数据。 |
-| [const char* OH_UdsDetails_GetValue(const OH_UdsDetails* pThis, const char* key)](#oh_udsdetails_getvalue) | - | 获取字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)中指定的键对应的值。 |
-| [char** OH_UdsDetails_GetAllKeys(OH_UdsDetails* pThis, unsigned int* count)](#oh_udsdetails_getallkeys) | - | 获取字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)中所有键的结果集。 |
+| [typedef OH_UDMF_VirtualItem\* (\*OH_UDMF_VirtualFileOnStat)(void\* context, const char\* id)](#oh_udmf_virtualfileonstat) | OH_UDMF_VirtualFileOnStat | 需要获取虚拟文件元数据时调用。<br> 返回的节点必须由[OH_UDMF_CreateVirtualFileItem](capi-uds-h.md#oh_udmf_createvirtualfileitem)创建，其所有权将转移给UDMF，回调返回后不得销毁该节点。 |
+| [typedef int (\*OH_UDMF_VirtualFileOnRead)(void\* context, const char\* id, int64_t offset, uint32_t length, uint8_t\* data, uint32_t\* bytesRead)](#oh_udmf_virtualfileonread) | OH_UDMF_VirtualFileOnRead | 需要读取虚拟文件数据时调用。<br> 回调最多将<code>length</code>字节写入<code>data</code>，并通过<code>bytesRead</code>返回实际写入字节数。 实际字节数可以小于<code>length</code>，也可以为零。 |
+| [typedef int (\*OH_UDMF_VirtualFileOnCancel)(void\* context, const char\* const \*idList, uint32_t count)](#oh_udmf_virtualfileoncancel) | OH_UDMF_VirtualFileOnCancel | 取消虚拟文件操作时调用。 |
+| [typedef void (\*OH_UDMF_VirtualFileFinalize)(void\* context)](#oh_udmf_virtualfilefinalize) | OH_UDMF_VirtualFileFinalize | 释放UDMF持有的用户上下文。<br> 引用该上下文的全部虚拟文件对象释放后，此回调仅执行一次。回调可能在任意线程执行。 |
+| [OH_UdsPlainText\* OH_UdsPlainText_Create()](#oh_udsplaintext_create) | - | 创建纯文本类型[OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)指针及实例对象。当不再需要使用指针时，请使用[OH_UdsPlainText_Destroy](capi-uds-h.md#oh_udsplaintext_destroy)销毁实例对象，否则会导致内存泄漏。 |
+| [void OH_UdsPlainText_Destroy(OH_UdsPlainText\* pThis)](#oh_udsplaintext_destroy) | - | 销毁纯文本类型数据[OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)指针指向的实例对象。 |
+| [const char\* OH_UdsPlainText_GetType(OH_UdsPlainText\* pThis)](#oh_udsplaintext_gettype) | - | 从纯文本类型[OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)中获取类型ID。 |
+| [const char\* OH_UdsPlainText_GetContent(OH_UdsPlainText\* pThis)](#oh_udsplaintext_getcontent) | - | 从纯文本类型[OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)中获取纯文本内容信息。 |
+| [const char\* OH_UdsPlainText_GetAbstract(OH_UdsPlainText\* pThis)](#oh_udsplaintext_getabstract) | - | 从纯文本类型[OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)中获取纯文本摘要信息。 |
+| [int OH_UdsPlainText_GetDetails(OH_UdsPlainText\* pThis, OH_UdsDetails\* details)](#oh_udsplaintext_getdetails) | - | 从纯文本类型[OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)中获取字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)实例的指针。 |
+| [int OH_UdsPlainText_SetContent(OH_UdsPlainText\* pThis, const char\* content)](#oh_udsplaintext_setcontent) | - | 设置纯文本类型[OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)中的纯文本内容参数。 |
+| [int OH_UdsPlainText_SetAbstract(OH_UdsPlainText\* pThis, const char\* abstract)](#oh_udsplaintext_setabstract) | - | 设置纯文本类型[OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)中的纯文本摘要参数。 |
+| [int OH_UdsPlainText_SetDetails(OH_UdsPlainText\* pThis, const OH_UdsDetails\* details)](#oh_udsplaintext_setdetails) | - | 设置纯文本类型[OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)中的字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)参数。 |
+| [OH_UdsHyperlink\* OH_UdsHyperlink_Create()](#oh_udshyperlink_create) | - | 创建超链接类型[OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)指针及实例对象。当不再需要使用指针时，请使用[OH_UdsHyperlink_Destroy](capi-uds-h.md#oh_udshyperlink_destroy)销毁实例对象，否则会导致内存泄漏。 |
+| [void OH_UdsHyperlink_Destroy(OH_UdsHyperlink\* pThis)](#oh_udshyperlink_destroy) | - | 销毁超链接类型[OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)指针指向的实例对象。 |
+| [const char\* OH_UdsHyperlink_GetType(OH_UdsHyperlink\* pThis)](#oh_udshyperlink_gettype) | - | 从超链接类型[OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)中获取类型ID。 |
+| [const char\* OH_UdsHyperlink_GetUrl(OH_UdsHyperlink\* pThis)](#oh_udshyperlink_geturl) | - | 从超链接类型[OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)中获取URL参数。 |
+| [const char\* OH_UdsHyperlink_GetDescription(OH_UdsHyperlink\* pThis)](#oh_udshyperlink_getdescription) | - | 从超链接类型[OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)中获取描述参数。 |
+| [int OH_UdsHyperlink_GetDetails(OH_UdsHyperlink\* pThis, OH_UdsDetails\* details)](#oh_udshyperlink_getdetails) | - | 从超链接类型[OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)中获取字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)实例的指针。 |
+| [int OH_UdsHyperlink_SetUrl(OH_UdsHyperlink\* pThis, const char\* url)](#oh_udshyperlink_seturl) | - | 设置超链接类型[OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)实例中URL参数。 |
+| [int OH_UdsHyperlink_SetDescription(OH_UdsHyperlink\* pThis, const char\* description)](#oh_udshyperlink_setdescription) | - | 设置超链接类型[OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)实例中描述参数。 |
+| [int OH_UdsHyperlink_SetDetails(OH_UdsHyperlink\* pThis, const OH_UdsDetails\* details)](#oh_udshyperlink_setdetails) | - | 设置超链接类型[OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)实例中的字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)参数。 |
+| [OH_UdsHtml\* OH_UdsHtml_Create()](#oh_udshtml_create) | - | 创建超文本标记语言类型[OH_UdsHtml](capi-udmf-oh-udshtml.md)指针及实例对象。当不再需要使用指针时，请使用[OH_UdsHtml_Destroy](capi-uds-h.md#oh_udshtml_destroy)销毁实例对象，否则会导致内存泄漏。 |
+| [void OH_UdsHtml_Destroy(OH_UdsHtml\* pThis)](#oh_udshtml_destroy) | - | 销毁超文本标记语言类型[OH_UdsHtml](capi-udmf-oh-udshtml.md)指针指向的实例对象。 |
+| [const char\* OH_UdsHtml_GetType(OH_UdsHtml\* pThis)](#oh_udshtml_gettype) | - | 获取超文本标记语言类型[OH_UdsHtml](capi-udmf-oh-udshtml.md)对象中类型ID。 |
+| [const char\* OH_UdsHtml_GetContent(OH_UdsHtml\* pThis)](#oh_udshtml_getcontent) | - | 获取超文本标记语言类型[OH_UdsHtml](capi-udmf-oh-udshtml.md)对象中HTML格式内容参数。 |
+| [const char\* OH_UdsHtml_GetPlainContent(OH_UdsHtml\* pThis)](#oh_udshtml_getplaincontent) | - | 获取超文本标记语言类型[OH_UdsHtml](capi-udmf-oh-udshtml.md)对象中的纯文本内容参数。 |
+| [int OH_UdsHtml_GetDetails(OH_UdsHtml\* pThis, OH_UdsDetails\* details)](#oh_udshtml_getdetails) | - | 从超文本标记语言类型[OH_UdsHtml](capi-udmf-oh-udshtml.md)对象中获取字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)实例的指针。 |
+| [int OH_UdsHtml_SetContent(OH_UdsHtml\* pThis, const char\* content)](#oh_udshtml_setcontent) | - | 设置超文本标记语言类型[OH_UdsHtml](capi-udmf-oh-udshtml.md)中的HTML格式内容参数。 |
+| [int OH_UdsHtml_SetPlainContent(OH_UdsHtml\* pThis, const char\* plainContent)](#oh_udshtml_setplaincontent) | - | 设置超文本标记语言类型[OH_UdsHtml](capi-udmf-oh-udshtml.md)中的纯文本内容参数。 |
+| [int OH_UdsHtml_SetDetails(OH_UdsHtml\* pThis, const OH_UdsDetails\* details)](#oh_udshtml_setdetails) | - | 设置超文本标记语言类型[OH_UdsHtml](capi-udmf-oh-udshtml.md)中的字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)参数。 |
+| [int OH_UdsHtml_SetAuthPolicy(OH_UdsHtml\* pThis, uint32_t authPolicy)](#oh_udshtml_setauthpolicy) | - | 给[OH_UdsHtml](capi-udmf-oh-udshtml.md)设置授权策略。<br> > **说明：**<br>> 此授权策略仅在拖拽场景下生效，其他场景不生效。 |
+| [OH_UdsAppItem\* OH_UdsAppItem_Create()](#oh_udsappitem_create) | - | 创建桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)指针及实例对象。当不再需要使用指针时，请使用[OH_UdsAppItem_Destroy](capi-uds-h.md#oh_udsappitem_destroy)销毁实例对象，否则会导致内存泄漏。 |
+| [void OH_UdsAppItem_Destroy(OH_UdsAppItem\* pThis)](#oh_udsappitem_destroy) | - | 销毁桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)指针指向的实例对象。 |
+| [const char\* OH_UdsAppItem_GetType(OH_UdsAppItem\* pThis)](#oh_udsappitem_gettype) | - | 从桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)实例获取类型ID。 |
+| [const char\* OH_UdsAppItem_GetId(OH_UdsAppItem\* pThis)](#oh_udsappitem_getid) | - | 从桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)实例中获取应用ID。 |
+| [const char\* OH_UdsAppItem_GetName(OH_UdsAppItem\* pThis)](#oh_udsappitem_getname) | - | 从桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)实例中获取应用名称。 |
+| [const char\* OH_UdsAppItem_GetIconId(OH_UdsAppItem\* pThis)](#oh_udsappitem_geticonid) | - | 从桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)实例中获取图片ID。 |
+| [const char\* OH_UdsAppItem_GetLabelId(OH_UdsAppItem\* pThis)](#oh_udsappitem_getlabelid) | - | 从桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)实例中获取标签ID。 |
+| [const char\* OH_UdsAppItem_GetBundleName(OH_UdsAppItem\* pThis)](#oh_udsappitem_getbundlename) | - | 从桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)实例中获取bundle名称。 |
+| [const char\* OH_UdsAppItem_GetAbilityName(OH_UdsAppItem\* pThis)](#oh_udsappitem_getabilityname) | - | 从桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)实例中获取ability名称。 |
+| [int OH_UdsAppItem_GetDetails(OH_UdsAppItem\* pThis, OH_UdsDetails\* details)](#oh_udsappitem_getdetails) | - | 从桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)实例中获取字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)实例的指针。 |
+| [int OH_UdsAppItem_SetId(OH_UdsAppItem\* pThis, const char\* appId)](#oh_udsappitem_setid) | - | 设置桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)对象的应用ID。 |
+| [int OH_UdsAppItem_SetName(OH_UdsAppItem\* pThis, const char\* appName)](#oh_udsappitem_setname) | - | 设置桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)对象的应用名称。 |
+| [int OH_UdsAppItem_SetIconId(OH_UdsAppItem\* pThis, const char\* appIconId)](#oh_udsappitem_seticonid) | - | 设置桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)对象的图片ID。 |
+| [int OH_UdsAppItem_SetLabelId(OH_UdsAppItem\* pThis, const char\* appLabelId)](#oh_udsappitem_setlabelid) | - | 设置桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)对象的标签ID。 |
+| [int OH_UdsAppItem_SetBundleName(OH_UdsAppItem\* pThis, const char\* bundleName)](#oh_udsappitem_setbundlename) | - | 设置桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)对象的bundle名称。 |
+| [int OH_UdsAppItem_SetAbilityName(OH_UdsAppItem\* pThis, const char\* abilityName)](#oh_udsappitem_setabilityname) | - | 设置桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)对象的ability名称。 |
+| [int OH_UdsAppItem_SetDetails(OH_UdsAppItem\* pThis, const OH_UdsDetails\* details)](#oh_udsappitem_setdetails) | - | 设置桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)对象的字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)参数。 |
+| [OH_UdsFileUri\* OH_UdsFileUri_Create()](#oh_udsfileuri_create) | - | 创建文件Uri类型[OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)的实例对象以及指向它的指针。当不再需要使用指针时，请使用[OH_UdsFileUri_Destroy](capi-uds-h.md#oh_udsfileuri_destroy)销毁实例对象，否则会导致内存泄漏。 |
+| [void OH_UdsFileUri_Destroy(OH_UdsFileUri\* pThis)](#oh_udsfileuri_destroy) | - | 销毁文件Uri类型[OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)的实例对象。 |
+| [const char\* OH_UdsFileUri_GetType(OH_UdsFileUri\* pThis)](#oh_udsfileuri_gettype) | - | 从文件Uri类型[OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)实例中获取类型ID。 |
+| [const char\* OH_UdsFileUri_GetFileUri(OH_UdsFileUri\* pThis)](#oh_udsfileuri_getfileuri) | - | 从文件Uri类型[OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)实例中获取文件Uri。 |
+| [const char\* OH_UdsFileUri_GetFileType(OH_UdsFileUri\* pThis)](#oh_udsfileuri_getfiletype) | - | 从文件Uri类型[OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)实例中获取文件类型。 |
+| [int OH_UdsFileUri_GetDetails(OH_UdsFileUri\* pThis, OH_UdsDetails\* details)](#oh_udsfileuri_getdetails) | - | 从文件Uri类型[OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)实例中获取字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)实例的指针。 |
+| [int OH_UdsFileUri_SetFileUri(OH_UdsFileUri\* pThis, const char\* fileUri)](#oh_udsfileuri_setfileuri) | - | 设置文件Uri类型[OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)对象的Uri信息。 |
+| [int OH_UdsFileUri_SetFileType(OH_UdsFileUri\* pThis, const char\* fileType)](#oh_udsfileuri_setfiletype) | - | 设置文件Uri类型[OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)对象的文件类型。 |
+| [int OH_UdsFileUri_SetDetails(OH_UdsFileUri\* pThis, const OH_UdsDetails\* details)](#oh_udsfileuri_setdetails) | - | 设置文件Uri类型[OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)对象的字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)参数。 |
+| [int OH_UdsFileUri_SetAuthPolicy(OH_UdsFileUri\* pThis, uint32_t authPolicy)](#oh_udsfileuri_setauthpolicy) | - | 给[OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)设置授权策略。<br> > **说明：**<br>> 此授权策略仅在拖拽场景下生效，其他场景不生效。 |
+| [OH_UDMF_VirtualItem\* OH_UDMF_CreateVirtualFileItem(const char\* name, const char\* id, int64_t modifyTime)](#oh_udmf_createvirtualfileitem) | - | 创建必须显式设置文件大小的虚拟文件节点。<br> 将节点添加到目录或创建虚拟文件信息前，必须调用[OH_UDMF_SetVirtualFileSize](capi-uds-h.md#oh_udmf_setvirtualfilesize)设置文件大小。 大小为零表示空文件，未设置大小时不会通过其他方式推断文件大小。 |
+| [OH_UDMF_VirtualItem\* OH_UDMF_CreateVirtualDirectoryItem(const char\* name, int64_t modifyTime)](#oh_udmf_createvirtualdirectoryitem) | - | 创建虚拟目录节点。 |
+| [void OH_UDMF_DestroyVirtualItem(OH_UDMF_VirtualItem\* item)](#oh_udmf_destroyvirtualitem) | - | 销毁虚拟节点。 |
+| [int OH_UDMF_SetVirtualFileSize(OH_UDMF_VirtualItem\* item, int64_t size)](#oh_udmf_setvirtualfilesize) | - | 设置虚拟文件节点的文件大小。 |
+| [int OH_UDMF_AddVirtualItemChild(OH_UDMF_VirtualItem\* directory, const OH_UDMF_VirtualItem\* child)](#oh_udmf_addvirtualitemchild) | - | 向虚拟目录添加子节点。<br> 此接口会复制<code>child</code>，调用方仍持有原节点的所有权。 |
+| [OH_UDMF_VirtualFileInfo\* OH_UDMF_CreateVirtualFileInfo(const OH_UDMF_VirtualItem\* itemInfo, const OH_UDMF_VirtualFileCallbacks\* callbacks, void\* context, OH_UDMF_VirtualFileFinalize finalize)](#oh_udmf_createvirtualfileinfo) | - | 创建虚拟文件信息。<br> 此接口会复制节点树和回调表。<code>context</code>非nullptr时必须提供<code>finalize</code>。 接口执行成功后，UDMF持有该上下文，直到最后一个引用释放。 |
+| [void OH_UDMF_DestroyVirtualFileInfo(OH_UDMF_VirtualFileInfo\* info)](#oh_udmf_destroyvirtualfileinfo) | - | 销毁虚拟文件信息。<br> 虚拟文件信息已附加到文件Uri或统一数据记录时，回调状态会保持有效，直到相关引用全部释放。 |
+| [int OH_UDMF_SetFileUriVirtualEntry(OH_UdsFileUri\* fileUri, const OH_UDMF_VirtualFileInfo\* info)](#oh_udmf_setfileurivirtualentry) | - | 为文件Uri附加虚拟文件信息。 |
+| [int OH_UDMF_ClearFileUriVirtualEntry(OH_UdsFileUri\* fileUri)](#oh_udmf_clearfileurivirtualentry) | - | 从文件Uri移除虚拟文件信息。 |
+| [OH_UdsPixelMap\* OH_UdsPixelMap_Create()](#oh_udspixelmap_create) | - | 创建像素图片类型[OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md)的实例对象以及指向它的指针。当不再需要使用指针时，请使用[OH_UdsPixelMap_Destroy](capi-uds-h.md#oh_udspixelmap_destroy)销毁实例对象，否则会导致内存泄漏。 |
+| [void OH_UdsPixelMap_Destroy(OH_UdsPixelMap\* pThis)](#oh_udspixelmap_destroy) | - | 销毁像素图片类型[OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md)的实例对象。 |
+| [const char\* OH_UdsPixelMap_GetType(OH_UdsPixelMap\* pThis)](#oh_udspixelmap_gettype) | - | 从像素图片类型[OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md)实例中获取类型ID。 |
+| [void OH_UdsPixelMap_GetPixelMap(OH_UdsPixelMap\* pThis, OH_PixelmapNative\* pixelmapNative)](#oh_udspixelmap_getpixelmap) | - | 从像素图片类型[OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md)实例中获取像素图片[OH_PixelmapNative](../../apis-image-kit/c-apis/capi-image-nativemodule-oh-pixelmapnative.md)实例的指针。 |
+| [int OH_UdsPixelMap_GetDetails(OH_UdsPixelMap\* pThis, OH_UdsDetails\* details)](#oh_udspixelmap_getdetails) | - | 从像素图片类型[OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md)实例中获取字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)实例的指针。 |
+| [int OH_UdsPixelMap_SetPixelMap(OH_UdsPixelMap\* pThis, OH_PixelmapNative\* pixelmapNative)](#oh_udspixelmap_setpixelmap) | - | 设置像素图片类型[OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md)对象的像素图片内容。 |
+| [int OH_UdsPixelMap_SetDetails(OH_UdsPixelMap\* pThis, const OH_UdsDetails\* details)](#oh_udspixelmap_setdetails) | - | 设置像素图片类型[OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md)对象的字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)参数。 |
+| [OH_UdsArrayBuffer\* OH_UdsArrayBuffer_Create()](#oh_udsarraybuffer_create) | - | 创建ArrayBuffer类型[OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md)的实例对象以及指向它的指针。当不再需要使用指针时，请使用[OH_UdsArrayBuffer_Destroy](capi-uds-h.md#oh_udsarraybuffer_destroy)销毁实例对象， 否则会导致内存泄漏。 |
+| [int OH_UdsArrayBuffer_Destroy(OH_UdsArrayBuffer\* buffer)](#oh_udsarraybuffer_destroy) | - | 销毁ArrayBuffer类型[OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md)的实例对象。 |
+| [int OH_UdsArrayBuffer_SetData(OH_UdsArrayBuffer\* buffer, unsigned char\* data, unsigned int len)](#oh_udsarraybuffer_setdata) | - | 设置ArrayBuffer类型[OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md)对象的数据内容。 |
+| [int OH_UdsArrayBuffer_GetData(OH_UdsArrayBuffer\* buffer, unsigned char\*\* data, unsigned int\* len)](#oh_udsarraybuffer_getdata) | - | 从ArrayBuffer类型[OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md)实例中获取用户自定义的ArrayBuffer数据内容。 |
+| [OH_UdsContentForm\* OH_UdsContentForm_Create()](#oh_udscontentform_create) | - | 创建内容卡片类型[OH_UdsContentForm](capi-udmf-oh-udscontentform.md)指针及实例对象。当不再需要使用指针时，请使用[OH_UdsContentForm_Destroy](capi-uds-h.md#oh_udscontentform_destroy)销毁实例对象，否则会导致内存泄漏。 |
+| [void OH_UdsContentForm_Destroy(OH_UdsContentForm\* pThis)](#oh_udscontentform_destroy) | - | 销毁内容卡片类型数据[OH_UdsContentForm](capi-udmf-oh-udscontentform.md)指针指向的实例对象。 |
+| [const char\* OH_UdsContentForm_GetType(OH_UdsContentForm\* pThis)](#oh_udscontentform_gettype) | - | 从内容卡片类型[OH_UdsContentForm](capi-udmf-oh-udscontentform.md)中获取类型ID。 |
+| [int OH_UdsContentForm_GetThumbData(OH_UdsContentForm\* pThis, unsigned char\*\* thumbData, unsigned int\* len)](#oh_udscontentform_getthumbdata) | - | 从内容卡片类型[OH_UdsContentForm](capi-udmf-oh-udscontentform.md)中获取图片数据。 |
+| [const char\* OH_UdsContentForm_GetDescription(OH_UdsContentForm\* pThis)](#oh_udscontentform_getdescription) | - | 从内容卡片类型[OH_UdsContentForm](capi-udmf-oh-udscontentform.md)中获取描述信息。 |
+| [const char\* OH_UdsContentForm_GetTitle(OH_UdsContentForm\* pThis)](#oh_udscontentform_gettitle) | - | 从内容卡片类型[OH_UdsContentForm](capi-udmf-oh-udscontentform.md)中获取标题信息。 |
+| [int OH_UdsContentForm_GetAppIcon(OH_UdsContentForm\* pThis, unsigned char\*\* appIcon, unsigned int\* len)](#oh_udscontentform_getappicon) | - | 从内容卡片类型[OH_UdsContentForm](capi-udmf-oh-udscontentform.md)中获取应用图标数据。 |
+| [const char\* OH_UdsContentForm_GetAppName(OH_UdsContentForm\* pThis)](#oh_udscontentform_getappname) | - | 从内容卡片类型[OH_UdsContentForm](capi-udmf-oh-udscontentform.md)中获取应用名称信息。 |
+| [const char\* OH_UdsContentForm_GetLinkUri(OH_UdsContentForm\* pThis)](#oh_udscontentform_getlinkuri) | - | 从内容卡片类型[OH_UdsContentForm](capi-udmf-oh-udscontentform.md)中获取超链接信息。 |
+| [int OH_UdsContentForm_SetThumbData(OH_UdsContentForm\* pThis, const unsigned char\* thumbData, unsigned int len)](#oh_udscontentform_setthumbdata) | - | 设置内容卡片类型[OH_UdsContentForm](capi-udmf-oh-udscontentform.md)中的图片数据。 |
+| [int OH_UdsContentForm_SetDescription(OH_UdsContentForm\* pThis, const char\* description)](#oh_udscontentform_setdescription) | - | 设置内容卡片类型[OH_UdsContentForm](capi-udmf-oh-udscontentform.md)中的描述信息。 |
+| [int OH_UdsContentForm_SetTitle(OH_UdsContentForm\* pThis, const char\* title)](#oh_udscontentform_settitle) | - | 设置内容卡片类型[OH_UdsContentForm](capi-udmf-oh-udscontentform.md)中的标题信息。 |
+| [int OH_UdsContentForm_SetAppIcon(OH_UdsContentForm\* pThis, const unsigned char\* appIcon, unsigned int len)](#oh_udscontentform_setappicon) | - | 设置内容卡片类型[OH_UdsContentForm](capi-udmf-oh-udscontentform.md)中的应用图标数据。 |
+| [int OH_UdsContentForm_SetAppName(OH_UdsContentForm\* pThis, const char\* appName)](#oh_udscontentform_setappname) | - | 设置内容卡片类型[OH_UdsContentForm](capi-udmf-oh-udscontentform.md)中的应用名称数据。 |
+| [int OH_UdsContentForm_SetLinkUri(OH_UdsContentForm\* pThis, const char\* linkUri)](#oh_udscontentform_setlinkuri) | - | 设置内容卡片类型[OH_UdsContentForm](capi-udmf-oh-udscontentform.md)中的超链接数据。 |
+| [OH_UdsDetails\* OH_UdsDetails_Create()](#oh_udsdetails_create) | - | 创建字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)指针及实例对象。 <br>当不再需要使用指针时，请使用[OH_UdsDetails_Destroy](capi-uds-h.md#oh_udsdetails_destroy)销毁实例对象，否则会导致内存泄漏。 |
+| [void OH_UdsDetails_Destroy(OH_UdsDetails\* pThis)](#oh_udsdetails_destroy) | - | 销毁字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)指针指向的实例对象。 |
+| [bool OH_UdsDetails_HasKey(const OH_UdsDetails\* pThis, const char\* key)](#oh_udsdetails_haskey) | - | 检查字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)中是否存在指定键。 |
+| [int OH_UdsDetails_Remove(OH_UdsDetails\* pThis, const char\* key)](#oh_udsdetails_remove) | - | 删除字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)中指定键值对。 |
+| [int OH_UdsDetails_Clear(OH_UdsDetails\* pThis)](#oh_udsdetails_clear) | - | 清除字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)中所有数据。 |
+| [int OH_UdsDetails_SetValue(OH_UdsDetails\* pThis, const char\* key, const char\* value)](#oh_udsdetails_setvalue) | - | 向字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)中添加键值对数据。 |
+| [const char\* OH_UdsDetails_GetValue(const OH_UdsDetails\* pThis, const char\* key)](#oh_udsdetails_getvalue) | - | 获取字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)中指定的键对应的值。 |
+| [char\*\* OH_UdsDetails_GetAllKeys(OH_UdsDetails\* pThis, unsigned int\* count)](#oh_udsdetails_getallkeys) | - | 获取字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)中所有键的结果集。 |
 
 ## 枚举类型说明
 
@@ -155,8 +155,10 @@ enum Udmf_AuthPermission
 **描述：**
 
 拖拽场景下的URI授权策略。<br>
+
 > **说明：**
 > 此授权策略仅在拖拽场景下生效，其他场景不生效。<br> 支持不授权、读、写、持久化四种权限策略，可组合使用，仅以下组合生效：<br>
+
 - 仅使用NONE：不做任何文件授权。
 - 仅使用READ：仅做单次只读授权。
 - 仅使用WRITE：做单次读、写授权（写授权包含读授权）。
@@ -206,14 +208,14 @@ typedef OH_UDMF_VirtualItem* (*OH_UDMF_VirtualFileOnStat)(void* context, const c
 
 | 参数项 | 描述 |
 | -- | -- |
-| void* context | [in] 通过[OH_UDMF_CreateVirtualFileInfo](capi-uds-h.md#oh_udmf_createvirtualfileinfo)传入的用户上下文。 |
-| const char* id | [in] 请求的虚拟文件标识。 |
+| void\* context | [in] 通过[OH_UDMF_CreateVirtualFileInfo](capi-uds-h.md#oh_udmf_createvirtualfileinfo)传入的用户上下文。 |
+| const char\* id | [in] 请求的虚拟文件标识。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_UDMF_VirtualItem*](capi-udmf-oh-udmf-virtualitem.md) | 成功时返回虚拟文件节点，失败时返回nullptr。 |
+| [OH_UDMF_VirtualItem\*](capi-udmf-oh-udmf-virtualitem.md) | 成功时返回虚拟文件节点，失败时返回nullptr。 |
 
 ### OH_UDMF_VirtualFileOnRead()
 
@@ -235,12 +237,12 @@ typedef int (*OH_UDMF_VirtualFileOnRead)(void* context, const char* id, int64_t 
 
 | 参数项 | 描述 |
 | -- | -- |
-| void* context | [in] 通过[OH_UDMF_CreateVirtualFileInfo](capi-uds-h.md#oh_udmf_createvirtualfileinfo)传入的用户上下文。 |
-| const char* id | [in] 请求的虚拟文件标识。 |
+| void\* context | [in] 通过[OH_UDMF_CreateVirtualFileInfo](capi-uds-h.md#oh_udmf_createvirtualfileinfo)传入的用户上下文。 |
+| const char\* id | [in] 请求的虚拟文件标识。 |
 | int64_t offset | [in] 读取偏移量，单位为字节。 |
 | uint32_t length | [in] 最大读取长度。 |
-| uint8_t* data | [out] UDMF提供的目标缓冲区，仅在回调执行期间有效。 |
-| uint32_t* bytesRead | [out] 实际写入<code>data</code>的字节数。 |
+| uint8_t\* data | [out] UDMF提供的目标缓冲区，仅在回调执行期间有效。 |
+| uint32_t\* bytesRead | [out] 实际写入<code>data</code>的字节数。 |
 
 **返回值：**
 
@@ -273,8 +275,8 @@ typedef int (*OH_UDMF_VirtualFileOnCancel)(void* context, const char* const *idL
 
 | 参数项 | 描述 |
 | -- | -- |
-| void* context | [in] 通过[OH_UDMF_CreateVirtualFileInfo](capi-uds-h.md#oh_udmf_createvirtualfileinfo)传入的用户上下文。 |
-| const char* const *idList | [in] 被取消的虚拟文件标识列表。 该数组及其中的字符串仅在回调执行期间有效。 |
+| void\* context | [in] 通过[OH_UDMF_CreateVirtualFileInfo](capi-uds-h.md#oh_udmf_createvirtualfileinfo)传入的用户上下文。 |
+| const char\* const \*idList | [in] 被取消的虚拟文件标识列表。 该数组及其中的字符串仅在回调执行期间有效。 |
 | uint32_t count | [in] <code>idList</code>中的标识数量。 |
 
 **返回值：**
@@ -308,7 +310,7 @@ typedef void (*OH_UDMF_VirtualFileFinalize)(void* context)
 
 | 参数项 | 描述 |
 | -- | -- |
-| void* context | [in] 待释放的用户上下文。 |
+| void\* context | [in] 待释放的用户上下文。 |
 
 ### OH_UdsPlainText_Create()
 
@@ -330,7 +332,7 @@ OH_UdsPlainText* OH_UdsPlainText_Create()
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_UdsPlainText*](capi-udmf-oh-udsplaintext.md) | 执行成功则返回一个指向纯文本类型[OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)实例对象的指针，否则返回nullptr。 |
+| [OH_UdsPlainText\*](capi-udmf-oh-udsplaintext.md) | 执行成功则返回一个指向纯文本类型[OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)实例对象的指针，否则返回nullptr。 |
 
 **参考：**
 
@@ -357,7 +359,7 @@ void OH_UdsPlainText_Destroy(OH_UdsPlainText* pThis)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)* pThis | 表示指向[OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)实例的指针。 |
+| [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)\* pThis | 表示指向[OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)实例的指针。 |
 
 **参考：**
 
@@ -384,13 +386,13 @@ const char* OH_UdsPlainText_GetType(OH_UdsPlainText* pThis)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)* pThis | 表示指向纯文本类型[OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)实例的指针。 |
+| [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)\* pThis | 表示指向纯文本类型[OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)实例的指针。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| const char* | 输入有效入参时返回类型ID的字符串指针，否则返回nullptr。 |
+| const char\* | 输入有效入参时返回类型ID的字符串指针，否则返回nullptr。 |
 
 **参考：**
 
@@ -417,13 +419,13 @@ const char* OH_UdsPlainText_GetContent(OH_UdsPlainText* pThis)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)* pThis | 表示指向纯文本类型[OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)实例的指针。 |
+| [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)\* pThis | 表示指向纯文本类型[OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)实例的指针。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| const char* | 输入有效入参时返回纯文本内容信息的字符串指针，否则返回nullptr。 |
+| const char\* | 输入有效入参时返回纯文本内容信息的字符串指针，否则返回nullptr。 |
 
 **参考：**
 
@@ -450,13 +452,13 @@ const char* OH_UdsPlainText_GetAbstract(OH_UdsPlainText* pThis)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)* pThis | 表示指向纯文本类型[OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)实例的指针。 |
+| [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)\* pThis | 表示指向纯文本类型[OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)实例的指针。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| const char* | 输入有效入参时返回纯文本摘要信息的字符串指针，否则返回nullptr。 |
+| const char\* | 输入有效入参时返回纯文本摘要信息的字符串指针，否则返回nullptr。 |
 
 **参考：**
 
@@ -483,8 +485,8 @@ int OH_UdsPlainText_GetDetails(OH_UdsPlainText* pThis, OH_UdsDetails* details)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)* pThis | 表示指向纯文本类型[OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)实例的指针。 |
-| [OH_UdsDetails](capi-udmf-oh-udsdetails.md)* details | 该参数是输出参数，表示指向字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)实例的指针，该指针不能为空。 |
+| [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)\* pThis | 表示指向纯文本类型[OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)实例的指针。 |
+| [OH_UdsDetails](capi-udmf-oh-udsdetails.md)\* details | 该参数是输出参数，表示指向字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)实例的指针，该指针不能为空。 |
 
 **返回值：**
 
@@ -517,8 +519,8 @@ int OH_UdsPlainText_SetContent(OH_UdsPlainText* pThis, const char* content)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)* pThis | 表示指向纯文本类型[OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)实例的指针。 |
-| const char* content | 表示纯文本内容参数。 |
+| [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)\* pThis | 表示指向纯文本类型[OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)实例的指针。 |
+| const char\* content | 表示纯文本内容参数。 |
 
 **返回值：**
 
@@ -551,8 +553,8 @@ int OH_UdsPlainText_SetAbstract(OH_UdsPlainText* pThis, const char* abstract)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)* pThis | 表示指向纯文本类型[OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)实例的指针。 |
-| const char* abstract | 表示纯文本摘要参数。 |
+| [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)\* pThis | 表示指向纯文本类型[OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)实例的指针。 |
+| const char\* abstract | 表示纯文本摘要参数。 |
 
 **返回值：**
 
@@ -585,8 +587,8 @@ int OH_UdsPlainText_SetDetails(OH_UdsPlainText* pThis, const OH_UdsDetails* deta
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)* pThis | 表示指向纯文本类型[OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)实例的指针。 |
-| [const OH_UdsDetails](capi-udmf-oh-udsdetails.md)* details | 表示指向字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)实例的指针，该指针不能为空。 |
+| [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)\* pThis | 表示指向纯文本类型[OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)实例的指针。 |
+| [const OH_UdsDetails](capi-udmf-oh-udsdetails.md)\* details | 表示指向字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)实例的指针，该指针不能为空。 |
 
 **返回值：**
 
@@ -619,7 +621,7 @@ OH_UdsHyperlink* OH_UdsHyperlink_Create()
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_UdsHyperlink*](capi-udmf-oh-udshyperlink.md) | 执行成功则返回一个指向超链接类型[OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)实例对象的指针，否则返回nullptr。 |
+| [OH_UdsHyperlink\*](capi-udmf-oh-udshyperlink.md) | 执行成功则返回一个指向超链接类型[OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)实例对象的指针，否则返回nullptr。 |
 
 **参考：**
 
@@ -646,7 +648,7 @@ void OH_UdsHyperlink_Destroy(OH_UdsHyperlink* pThis)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)* pThis | 表示指向超链接类型[OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)实例的指针。 |
+| [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)\* pThis | 表示指向超链接类型[OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)实例的指针。 |
 
 **参考：**
 
@@ -673,13 +675,13 @@ const char* OH_UdsHyperlink_GetType(OH_UdsHyperlink* pThis)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)* pThis | 表示指向超链接类型[OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)实例的指针。 |
+| [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)\* pThis | 表示指向超链接类型[OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)实例的指针。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| const char* | 输入有效入参时返回类型ID的字符串指针，否则返回nullptr。 |
+| const char\* | 输入有效入参时返回类型ID的字符串指针，否则返回nullptr。 |
 
 **参考：**
 
@@ -706,13 +708,13 @@ const char* OH_UdsHyperlink_GetUrl(OH_UdsHyperlink* pThis)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)* pThis | 表示指向超链接类型[OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)实例的指针。 |
+| [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)\* pThis | 表示指向超链接类型[OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)实例的指针。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| const char* | 输入有效入参时返回URL参数的字符串指针，否则返回nullptr。 |
+| const char\* | 输入有效入参时返回URL参数的字符串指针，否则返回nullptr。 |
 
 **参考：**
 
@@ -739,13 +741,13 @@ const char* OH_UdsHyperlink_GetDescription(OH_UdsHyperlink* pThis)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)* pThis | 表示指向超链接类型[OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)实例的指针。 |
+| [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)\* pThis | 表示指向超链接类型[OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)实例的指针。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| const char* | 输入有效入参时返回描述参数的字符串指针，否则返回nullptr。 |
+| const char\* | 输入有效入参时返回描述参数的字符串指针，否则返回nullptr。 |
 
 **参考：**
 
@@ -772,8 +774,8 @@ int OH_UdsHyperlink_GetDetails(OH_UdsHyperlink* pThis, OH_UdsDetails* details)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)* pThis | 表示指向超链接类型[OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)实例的指针。 |
-| [OH_UdsDetails](capi-udmf-oh-udsdetails.md)* details | 该参数是输出参数，表示指向字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)实例的指针，该指针不能为空。 |
+| [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)\* pThis | 表示指向超链接类型[OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)实例的指针。 |
+| [OH_UdsDetails](capi-udmf-oh-udsdetails.md)\* details | 该参数是输出参数，表示指向字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)实例的指针，该指针不能为空。 |
 
 **返回值：**
 
@@ -806,8 +808,8 @@ int OH_UdsHyperlink_SetUrl(OH_UdsHyperlink* pThis, const char* url)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)* pThis | 表示指向超链接类型[OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)实例的指针。 |
-| const char* url | 表示URL参数。 |
+| [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)\* pThis | 表示指向超链接类型[OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)实例的指针。 |
+| const char\* url | 表示URL参数。 |
 
 **返回值：**
 
@@ -840,8 +842,8 @@ int OH_UdsHyperlink_SetDescription(OH_UdsHyperlink* pThis, const char* descripti
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)* pThis | 表示指向超链接类型[OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)实例的指针。 |
-| const char* description | 表示描述信息。 |
+| [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)\* pThis | 表示指向超链接类型[OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)实例的指针。 |
+| const char\* description | 表示描述信息。 |
 
 **返回值：**
 
@@ -874,8 +876,8 @@ int OH_UdsHyperlink_SetDetails(OH_UdsHyperlink* pThis, const OH_UdsDetails* deta
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)* pThis | 表示指向超链接类型[OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)实例的指针。 |
-| [const OH_UdsDetails](capi-udmf-oh-udsdetails.md)* details | 表示指向字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)实例的指针，该指针不能为空。 |
+| [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)\* pThis | 表示指向超链接类型[OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)实例的指针。 |
+| [const OH_UdsDetails](capi-udmf-oh-udsdetails.md)\* details | 表示指向字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)实例的指针，该指针不能为空。 |
 
 **返回值：**
 
@@ -908,7 +910,7 @@ OH_UdsHtml* OH_UdsHtml_Create()
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_UdsHtml*](capi-udmf-oh-udshtml.md) | 执行成功则返回一个指向超文本标记语言类型[OH_UdsHtml](capi-udmf-oh-udshtml.md)实例对象的指针，否则返回nullptr。 |
+| [OH_UdsHtml\*](capi-udmf-oh-udshtml.md) | 执行成功则返回一个指向超文本标记语言类型[OH_UdsHtml](capi-udmf-oh-udshtml.md)实例对象的指针，否则返回nullptr。 |
 
 **参考：**
 
@@ -935,7 +937,7 @@ void OH_UdsHtml_Destroy(OH_UdsHtml* pThis)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsHtml](capi-udmf-oh-udshtml.md)* pThis | 表示指向超文本标记语言类型[OH_UdsHtml](capi-udmf-oh-udshtml.md)实例的指针。 |
+| [OH_UdsHtml](capi-udmf-oh-udshtml.md)\* pThis | 表示指向超文本标记语言类型[OH_UdsHtml](capi-udmf-oh-udshtml.md)实例的指针。 |
 
 **参考：**
 
@@ -962,13 +964,13 @@ const char* OH_UdsHtml_GetType(OH_UdsHtml* pThis)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsHtml](capi-udmf-oh-udshtml.md)* pThis | 表示指向超文本标记语言类型[OH_UdsHtml](capi-udmf-oh-udshtml.md)实例的指针。 |
+| [OH_UdsHtml](capi-udmf-oh-udshtml.md)\* pThis | 表示指向超文本标记语言类型[OH_UdsHtml](capi-udmf-oh-udshtml.md)实例的指针。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| const char* | 输入有效入参时返回类型ID的字符串指针，否则返回nullptr。 |
+| const char\* | 输入有效入参时返回类型ID的字符串指针，否则返回nullptr。 |
 
 **参考：**
 
@@ -995,13 +997,13 @@ const char* OH_UdsHtml_GetContent(OH_UdsHtml* pThis)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsHtml](capi-udmf-oh-udshtml.md)* pThis | 表示指向超文本标记语言类型[OH_UdsHtml](capi-udmf-oh-udshtml.md)实例的指针。 |
+| [OH_UdsHtml](capi-udmf-oh-udshtml.md)\* pThis | 表示指向超文本标记语言类型[OH_UdsHtml](capi-udmf-oh-udshtml.md)实例的指针。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| const char* | 输入有效入参时返回HTML格式内容的字符串指针，否则返回nullptr。 |
+| const char\* | 输入有效入参时返回HTML格式内容的字符串指针，否则返回nullptr。 |
 
 **参考：**
 
@@ -1028,13 +1030,13 @@ const char* OH_UdsHtml_GetPlainContent(OH_UdsHtml* pThis)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsHtml](capi-udmf-oh-udshtml.md)* pThis | 表示指向超文本标记语言类型[OH_UdsHtml](capi-udmf-oh-udshtml.md)实例的指针。 |
+| [OH_UdsHtml](capi-udmf-oh-udshtml.md)\* pThis | 表示指向超文本标记语言类型[OH_UdsHtml](capi-udmf-oh-udshtml.md)实例的指针。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| const char* | 输入有效入参时返回纯文本内容的字符串指针，否则返回nullptr。 |
+| const char\* | 输入有效入参时返回纯文本内容的字符串指针，否则返回nullptr。 |
 
 **参考：**
 
@@ -1061,8 +1063,8 @@ int OH_UdsHtml_GetDetails(OH_UdsHtml* pThis, OH_UdsDetails* details)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsHtml](capi-udmf-oh-udshtml.md)* pThis | 表示指向超文本标记语言类型[OH_UdsHtml](capi-udmf-oh-udshtml.md)实例的指针。 |
-| [OH_UdsDetails](capi-udmf-oh-udsdetails.md)* details | 该参数是输出参数，表示指向字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)实例的指针，该指针不能为空。 |
+| [OH_UdsHtml](capi-udmf-oh-udshtml.md)\* pThis | 表示指向超文本标记语言类型[OH_UdsHtml](capi-udmf-oh-udshtml.md)实例的指针。 |
+| [OH_UdsDetails](capi-udmf-oh-udsdetails.md)\* details | 该参数是输出参数，表示指向字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)实例的指针，该指针不能为空。 |
 
 **返回值：**
 
@@ -1095,8 +1097,8 @@ int OH_UdsHtml_SetContent(OH_UdsHtml* pThis, const char* content)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsHtml](capi-udmf-oh-udshtml.md)* pThis | 表示指向超文本标记语言类型[OH_UdsHtml](capi-udmf-oh-udshtml.md)实例的指针。 |
-| const char* content | 表示HTML格式内容参数。 |
+| [OH_UdsHtml](capi-udmf-oh-udshtml.md)\* pThis | 表示指向超文本标记语言类型[OH_UdsHtml](capi-udmf-oh-udshtml.md)实例的指针。 |
+| const char\* content | 表示HTML格式内容参数。 |
 
 **返回值：**
 
@@ -1129,8 +1131,8 @@ int OH_UdsHtml_SetPlainContent(OH_UdsHtml* pThis, const char* plainContent)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsHtml](capi-udmf-oh-udshtml.md)* pThis | 表示指向超文本标记语言类型[OH_UdsHtml](capi-udmf-oh-udshtml.md)实例的指针。 |
-| const char* plainContent | 表示纯文本内容参数。 |
+| [OH_UdsHtml](capi-udmf-oh-udshtml.md)\* pThis | 表示指向超文本标记语言类型[OH_UdsHtml](capi-udmf-oh-udshtml.md)实例的指针。 |
+| const char\* plainContent | 表示纯文本内容参数。 |
 
 **返回值：**
 
@@ -1163,8 +1165,8 @@ int OH_UdsHtml_SetDetails(OH_UdsHtml* pThis, const OH_UdsDetails* details)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsHtml](capi-udmf-oh-udshtml.md)* pThis | 表示指向超文本标记语言类型[OH_UdsHtml](capi-udmf-oh-udshtml.md)实例的指针。 |
-| [const OH_UdsDetails](capi-udmf-oh-udsdetails.md)* details | 表示指向字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)实例的指针，该指针不能为空。 |
+| [OH_UdsHtml](capi-udmf-oh-udshtml.md)\* pThis | 表示指向超文本标记语言类型[OH_UdsHtml](capi-udmf-oh-udshtml.md)实例的指针。 |
+| [const OH_UdsDetails](capi-udmf-oh-udsdetails.md)\* details | 表示指向字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)实例的指针，该指针不能为空。 |
 
 **返回值：**
 
@@ -1186,6 +1188,7 @@ int OH_UdsHtml_SetAuthPolicy(OH_UdsHtml* pThis, uint32_t authPolicy)
 **描述：**
 
 给[OH_UdsHtml](capi-udmf-oh-udshtml.md)设置授权策略。<br>
+
 > **说明：**
 > 此授权策略仅在拖拽场景下生效，其他场景不生效。
 
@@ -1199,7 +1202,7 @@ int OH_UdsHtml_SetAuthPolicy(OH_UdsHtml* pThis, uint32_t authPolicy)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsHtml](capi-udmf-oh-udshtml.md)* pThis | 表示指向[OH_UdsHtml](capi-udmf-oh-udshtml.md)实例的指针。 |
+| [OH_UdsHtml](capi-udmf-oh-udshtml.md)\* pThis | 表示指向[OH_UdsHtml](capi-udmf-oh-udshtml.md)实例的指针。 |
 | uint32_t authPolicy | 表示拖拽场景下的URI授权策略，默认值为READ（仅读授权），仅在img标签等场景下生效。只针对单个record使用，优先级最高。具体策略见[Udmf_AuthPermission](capi-uds-h.md#udmf_authpermission)。 |
 
 **返回值：**
@@ -1233,7 +1236,7 @@ OH_UdsAppItem* OH_UdsAppItem_Create()
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_UdsAppItem*](capi-udmf-oh-udsappitem.md) | 执行成功则返回一个指向桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)实例对象的指针，否则返回nullptr。 |
+| [OH_UdsAppItem\*](capi-udmf-oh-udsappitem.md) | 执行成功则返回一个指向桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)实例对象的指针，否则返回nullptr。 |
 
 **参考：**
 
@@ -1260,7 +1263,7 @@ void OH_UdsAppItem_Destroy(OH_UdsAppItem* pThis)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)* pThis | 表示指向桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)对象的指针。 |
+| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)\* pThis | 表示指向桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)对象的指针。 |
 
 **参考：**
 
@@ -1287,13 +1290,13 @@ const char* OH_UdsAppItem_GetType(OH_UdsAppItem* pThis)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)* pThis | 表示指向桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)对象的指针。 |
+| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)\* pThis | 表示指向桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)对象的指针。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| const char* | 输入有效入参时返回类型ID的字符串指针，否则返回nullptr。 |
+| const char\* | 输入有效入参时返回类型ID的字符串指针，否则返回nullptr。 |
 
 **参考：**
 
@@ -1320,13 +1323,13 @@ const char* OH_UdsAppItem_GetId(OH_UdsAppItem* pThis)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)* pThis | 表示指向桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)对象的指针。 |
+| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)\* pThis | 表示指向桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)对象的指针。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| const char* | 输入有效入参时返回应用ID的字符串指针，否则返回nullptr。 |
+| const char\* | 输入有效入参时返回应用ID的字符串指针，否则返回nullptr。 |
 
 **参考：**
 
@@ -1353,13 +1356,13 @@ const char* OH_UdsAppItem_GetName(OH_UdsAppItem* pThis)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)* pThis | 表示指向桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)对象的指针。 |
+| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)\* pThis | 表示指向桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)对象的指针。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| const char* | 输入有效入参时返回应用名称的字符串指针，否则返回nullptr。 |
+| const char\* | 输入有效入参时返回应用名称的字符串指针，否则返回nullptr。 |
 
 **参考：**
 
@@ -1386,13 +1389,13 @@ const char* OH_UdsAppItem_GetIconId(OH_UdsAppItem* pThis)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)* pThis | 表示指向桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)对象的指针。 |
+| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)\* pThis | 表示指向桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)对象的指针。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| const char* | 输入有效入参时返回图片ID的字符串指针，否则返回nullptr。 |
+| const char\* | 输入有效入参时返回图片ID的字符串指针，否则返回nullptr。 |
 
 **参考：**
 
@@ -1419,13 +1422,13 @@ const char* OH_UdsAppItem_GetLabelId(OH_UdsAppItem* pThis)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)* pThis | 表示指向桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)对象的指针。 |
+| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)\* pThis | 表示指向桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)对象的指针。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| const char* | 输入有效入参时返回标签ID的字符串指针，否则返回nullptr。 |
+| const char\* | 输入有效入参时返回标签ID的字符串指针，否则返回nullptr。 |
 
 **参考：**
 
@@ -1452,13 +1455,13 @@ const char* OH_UdsAppItem_GetBundleName(OH_UdsAppItem* pThis)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)* pThis | 表示指向桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)对象的指针。 |
+| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)\* pThis | 表示指向桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)对象的指针。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| const char* | 输入有效入参时返回bundle名称的字符串指针，否则返回nullptr。 |
+| const char\* | 输入有效入参时返回bundle名称的字符串指针，否则返回nullptr。 |
 
 **参考：**
 
@@ -1485,13 +1488,13 @@ const char* OH_UdsAppItem_GetAbilityName(OH_UdsAppItem* pThis)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)* pThis | 表示指向桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)对象的指针。 |
+| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)\* pThis | 表示指向桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)对象的指针。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| const char* | 输入有效入参时返回ability名称的字符串指针，否则返回nullptr。 |
+| const char\* | 输入有效入参时返回ability名称的字符串指针，否则返回nullptr。 |
 
 **参考：**
 
@@ -1518,8 +1521,8 @@ int OH_UdsAppItem_GetDetails(OH_UdsAppItem* pThis, OH_UdsDetails* details)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)* pThis | 表示指向桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)对象的指针。 |
-| [OH_UdsDetails](capi-udmf-oh-udsdetails.md)* details | 该参数是输出参数，表示指向字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)实例的指针，该指针不能为空。 |
+| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)\* pThis | 表示指向桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)对象的指针。 |
+| [OH_UdsDetails](capi-udmf-oh-udsdetails.md)\* details | 该参数是输出参数，表示指向字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)实例的指针，该指针不能为空。 |
 
 **返回值：**
 
@@ -1552,8 +1555,8 @@ int OH_UdsAppItem_SetId(OH_UdsAppItem* pThis, const char* appId)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)* pThis | 表示指向桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)对象的指针。 |
-| const char* appId | 表示应用ID。 |
+| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)\* pThis | 表示指向桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)对象的指针。 |
+| const char\* appId | 表示应用ID。 |
 
 **返回值：**
 
@@ -1586,8 +1589,8 @@ int OH_UdsAppItem_SetName(OH_UdsAppItem* pThis, const char* appName)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)* pThis | 表示指向桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)对象的指针。 |
-| const char* appName | 表示应用名称。 |
+| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)\* pThis | 表示指向桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)对象的指针。 |
+| const char\* appName | 表示应用名称。 |
 
 **返回值：**
 
@@ -1620,8 +1623,8 @@ int OH_UdsAppItem_SetIconId(OH_UdsAppItem* pThis, const char* appIconId)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)* pThis | 表示指向桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)对象的指针。 |
-| const char* appIconId | 表示图片ID。 |
+| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)\* pThis | 表示指向桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)对象的指针。 |
+| const char\* appIconId | 表示图片ID。 |
 
 **返回值：**
 
@@ -1654,8 +1657,8 @@ int OH_UdsAppItem_SetLabelId(OH_UdsAppItem* pThis, const char* appLabelId)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)* pThis | 表示指向桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)对象的指针。 |
-| const char* appLabelId | 表示标签ID。 |
+| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)\* pThis | 表示指向桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)对象的指针。 |
+| const char\* appLabelId | 表示标签ID。 |
 
 **返回值：**
 
@@ -1688,8 +1691,8 @@ int OH_UdsAppItem_SetBundleName(OH_UdsAppItem* pThis, const char* bundleName)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)* pThis | 表示指向桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)对象的指针。 |
-| const char* bundleName | 表示bundle名称。 |
+| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)\* pThis | 表示指向桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)对象的指针。 |
+| const char\* bundleName | 表示bundle名称。 |
 
 **返回值：**
 
@@ -1722,8 +1725,8 @@ int OH_UdsAppItem_SetAbilityName(OH_UdsAppItem* pThis, const char* abilityName)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)* pThis | 表示指向桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)对象的指针。 |
-| const char* abilityName | 表示ability名称。 |
+| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)\* pThis | 表示指向桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)对象的指针。 |
+| const char\* abilityName | 表示ability名称。 |
 
 **返回值：**
 
@@ -1756,8 +1759,8 @@ int OH_UdsAppItem_SetDetails(OH_UdsAppItem* pThis, const OH_UdsDetails* details)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)* pThis | 表示指向桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)对象的指针。 |
-| [const OH_UdsDetails](capi-udmf-oh-udsdetails.md)* details | 表示指向字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)实例的指针，该指针不能为空。 |
+| [OH_UdsAppItem](capi-udmf-oh-udsappitem.md)\* pThis | 表示指向桌面图标类型[OH_UdsAppItem](capi-udmf-oh-udsappitem.md)对象的指针。 |
+| [const OH_UdsDetails](capi-udmf-oh-udsdetails.md)\* details | 表示指向字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)实例的指针，该指针不能为空。 |
 
 **返回值：**
 
@@ -1790,7 +1793,7 @@ OH_UdsFileUri* OH_UdsFileUri_Create()
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_UdsFileUri*](capi-udmf-oh-udsfileuri.md) | 执行成功则返回一个指向文件Uri类型[OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)实例对象的指针，否则返回nullptr。 |
+| [OH_UdsFileUri\*](capi-udmf-oh-udsfileuri.md) | 执行成功则返回一个指向文件Uri类型[OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)实例对象的指针，否则返回nullptr。 |
 
 **参考：**
 
@@ -1817,7 +1820,7 @@ void OH_UdsFileUri_Destroy(OH_UdsFileUri* pThis)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)* pThis | 表示指向文件Uri类型[OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)实例的指针。 |
+| [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)\* pThis | 表示指向文件Uri类型[OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)实例的指针。 |
 
 **参考：**
 
@@ -1844,13 +1847,13 @@ const char* OH_UdsFileUri_GetType(OH_UdsFileUri* pThis)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)* pThis | 表示指向文件Uri类型[OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)实例的指针。 |
+| [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)\* pThis | 表示指向文件Uri类型[OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)实例的指针。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| const char* | 输入有效入参时返回类型ID的字符串指针，否则返回nullptr。 |
+| const char\* | 输入有效入参时返回类型ID的字符串指针，否则返回nullptr。 |
 
 **参考：**
 
@@ -1877,13 +1880,13 @@ const char* OH_UdsFileUri_GetFileUri(OH_UdsFileUri* pThis)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)* pThis | 表示指向文件Uri类型[OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)实例的指针。 |
+| [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)\* pThis | 表示指向文件Uri类型[OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)实例的指针。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| const char* | 输入有效入参时返回文件Uri的字符串指针，否则返回nullptr。 |
+| const char\* | 输入有效入参时返回文件Uri的字符串指针，否则返回nullptr。 |
 
 **参考：**
 
@@ -1910,13 +1913,13 @@ const char* OH_UdsFileUri_GetFileType(OH_UdsFileUri* pThis)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)* pThis | 表示指向文件Uri类型[OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)实例的指针。 |
+| [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)\* pThis | 表示指向文件Uri类型[OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)实例的指针。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| const char* | 输入有效入参时返回文件类型的字符串指针，否则返回nullptr。 |
+| const char\* | 输入有效入参时返回文件类型的字符串指针，否则返回nullptr。 |
 
 **参考：**
 
@@ -1943,8 +1946,8 @@ int OH_UdsFileUri_GetDetails(OH_UdsFileUri* pThis, OH_UdsDetails* details)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)* pThis | 表示指向文件Uri类型[OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)实例的指针。 |
-| [OH_UdsDetails](capi-udmf-oh-udsdetails.md)* details | 该参数是输出参数，表示指向字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)实例的指针，该指针不能为空。 |
+| [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)\* pThis | 表示指向文件Uri类型[OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)实例的指针。 |
+| [OH_UdsDetails](capi-udmf-oh-udsdetails.md)\* details | 该参数是输出参数，表示指向字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)实例的指针，该指针不能为空。 |
 
 **返回值：**
 
@@ -1977,8 +1980,8 @@ int OH_UdsFileUri_SetFileUri(OH_UdsFileUri* pThis, const char* fileUri)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)* pThis | 表示指向文件Uri类型[OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)实例的指针。 |
-| const char* fileUri | 表示文件Uri。 |
+| [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)\* pThis | 表示指向文件Uri类型[OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)实例的指针。 |
+| const char\* fileUri | 表示文件Uri。 |
 
 **返回值：**
 
@@ -2011,8 +2014,8 @@ int OH_UdsFileUri_SetFileType(OH_UdsFileUri* pThis, const char* fileType)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)* pThis | 表示指向文件Uri类型[OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)实例的指针。 |
-| const char* fileType | 表示文件类型。 |
+| [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)\* pThis | 表示指向文件Uri类型[OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)实例的指针。 |
+| const char\* fileType | 表示文件类型。 |
 
 **返回值：**
 
@@ -2045,8 +2048,8 @@ int OH_UdsFileUri_SetDetails(OH_UdsFileUri* pThis, const OH_UdsDetails* details)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)* pThis | 表示指向文件Uri类型[OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)实例的指针。 |
-| [const OH_UdsDetails](capi-udmf-oh-udsdetails.md)* details | 表示指向字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)实例的指针，该指针不能为空。 |
+| [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)\* pThis | 表示指向文件Uri类型[OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)实例的指针。 |
+| [const OH_UdsDetails](capi-udmf-oh-udsdetails.md)\* details | 表示指向字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)实例的指针，该指针不能为空。 |
 
 **返回值：**
 
@@ -2068,6 +2071,7 @@ int OH_UdsFileUri_SetAuthPolicy(OH_UdsFileUri* pThis, uint32_t authPolicy)
 **描述：**
 
 给[OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)设置授权策略。<br>
+
 > **说明：**
 > 此授权策略仅在拖拽场景下生效，其他场景不生效。
 
@@ -2081,7 +2085,7 @@ int OH_UdsFileUri_SetAuthPolicy(OH_UdsFileUri* pThis, uint32_t authPolicy)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)* pThis | 表示指向[OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)实例的指针。 |
+| [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)\* pThis | 表示指向[OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)实例的指针。 |
 | uint32_t authPolicy | 表示拖拽场景下的URI授权策略，默认值为READ+WRITE+PERSIST（读+写+持久化授权），只针对单个record使用，优先级最高。具体策略见 [Udmf_AuthPermission](capi-uds-h.md#udmf_authpermission)。 |
 
 **返回值：**
@@ -2117,15 +2121,15 @@ OH_UDMF_VirtualItem* OH_UDMF_CreateVirtualFileItem(const char* name, const char*
 
 | 参数项 | 描述 |
 | -- | -- |
-| const char* name | [in] 文件名，不得包含路径分隔符。 |
-| const char* id | [in] 传递给虚拟文件回调的文件标识。 |
+| const char\* name | [in] 文件名，不得包含路径分隔符。 |
+| const char\* id | [in] 传递给虚拟文件回调的文件标识。 |
 | int64_t modifyTime | [in] 文件修改时间。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_UDMF_VirtualItem*](capi-udmf-oh-udmf-virtualitem.md) | 成功时返回创建的虚拟节点；参数无效或内存分配失败时返回nullptr。 |
+| [OH_UDMF_VirtualItem\*](capi-udmf-oh-udmf-virtualitem.md) | 成功时返回创建的虚拟节点；参数无效或内存分配失败时返回nullptr。 |
 
 ### OH_UDMF_CreateVirtualDirectoryItem()
 
@@ -2149,14 +2153,14 @@ OH_UDMF_VirtualItem* OH_UDMF_CreateVirtualDirectoryItem(const char* name, int64_
 
 | 参数项 | 描述 |
 | -- | -- |
-| const char* name | [in] 目录名，不得包含路径分隔符。 |
+| const char\* name | [in] 目录名，不得包含路径分隔符。 |
 | int64_t modifyTime | [in] 目录修改时间。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_UDMF_VirtualItem*](capi-udmf-oh-udmf-virtualitem.md) | 成功时返回创建的虚拟节点；参数无效或内存分配失败时返回nullptr。 |
+| [OH_UDMF_VirtualItem\*](capi-udmf-oh-udmf-virtualitem.md) | 成功时返回创建的虚拟节点；参数无效或内存分配失败时返回nullptr。 |
 
 ### OH_UDMF_DestroyVirtualItem()
 
@@ -2178,7 +2182,7 @@ void OH_UDMF_DestroyVirtualItem(OH_UDMF_VirtualItem* item)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UDMF_VirtualItem](capi-udmf-oh-udmf-virtualitem.md)* item | [in] 待销毁的虚拟节点。 |
+| [OH_UDMF_VirtualItem](capi-udmf-oh-udmf-virtualitem.md)\* item | [in] 待销毁的虚拟节点。 |
 
 ### OH_UDMF_SetVirtualFileSize()
 
@@ -2200,7 +2204,7 @@ int OH_UDMF_SetVirtualFileSize(OH_UDMF_VirtualItem* item, int64_t size)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UDMF_VirtualItem](capi-udmf-oh-udmf-virtualitem.md)* item | [in,out] 虚拟文件节点。 |
+| [OH_UDMF_VirtualItem](capi-udmf-oh-udmf-virtualitem.md)\* item | [in,out] 虚拟文件节点。 |
 | int64_t size | [in] 文件大小，单位为字节。 |
 
 **返回值：**
@@ -2234,8 +2238,8 @@ int OH_UDMF_AddVirtualItemChild(OH_UDMF_VirtualItem* directory, const OH_UDMF_Vi
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UDMF_VirtualItem](capi-udmf-oh-udmf-virtualitem.md)* directory | [in,out] 虚拟目录节点。 |
-| [const OH_UDMF_VirtualItem](capi-udmf-oh-udmf-virtualitem.md)* child | [in] 待添加的子节点。 |
+| [OH_UDMF_VirtualItem](capi-udmf-oh-udmf-virtualitem.md)\* directory | [in,out] 虚拟目录节点。 |
+| [const OH_UDMF_VirtualItem](capi-udmf-oh-udmf-virtualitem.md)\* child | [in] 待添加的子节点。 |
 
 **返回值：**
 
@@ -2270,16 +2274,16 @@ OH_UDMF_VirtualFileInfo* OH_UDMF_CreateVirtualFileInfo(const OH_UDMF_VirtualItem
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_UDMF_VirtualItem](capi-udmf-oh-udmf-virtualitem.md)* itemInfo | [in] 虚拟根节点，树中的每个文件都必须显式设置非负文件大小。 |
-| [const OH_UDMF_VirtualFileCallbacks](capi-udmf-oh-udmf-virtualfilecallbacks.md)* callbacks | [in] 虚拟文件回调。 |
-| void* context | [in] 传递给各回调的用户上下文。 |
+| [const OH_UDMF_VirtualItem](capi-udmf-oh-udmf-virtualitem.md)\* itemInfo | [in] 虚拟根节点，树中的每个文件都必须显式设置非负文件大小。 |
+| [const OH_UDMF_VirtualFileCallbacks](capi-udmf-oh-udmf-virtualfilecallbacks.md)\* callbacks | [in] 虚拟文件回调。 |
+| void\* context | [in] 传递给各回调的用户上下文。 |
 | [OH_UDMF_VirtualFileFinalize](capi-uds-h.md#oh_udmf_virtualfilefinalize) finalize | [in] 用于释放<code>context</code>的回调。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_UDMF_VirtualFileInfo*](capi-udmf-oh-udmf-virtualfileinfo.md) | 成功时返回创建的虚拟文件信息；节点或回调无效、内存分配失败时返回nullptr。 |
+| [OH_UDMF_VirtualFileInfo\*](capi-udmf-oh-udmf-virtualfileinfo.md) | 成功时返回创建的虚拟文件信息；节点或回调无效、内存分配失败时返回nullptr。 |
 
 ### OH_UDMF_DestroyVirtualFileInfo()
 
@@ -2301,7 +2305,7 @@ void OH_UDMF_DestroyVirtualFileInfo(OH_UDMF_VirtualFileInfo* info)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UDMF_VirtualFileInfo](capi-udmf-oh-udmf-virtualfileinfo.md)* info | [in] 待销毁的虚拟文件信息。 |
+| [OH_UDMF_VirtualFileInfo](capi-udmf-oh-udmf-virtualfileinfo.md)\* info | [in] 待销毁的虚拟文件信息。 |
 
 ### OH_UDMF_SetFileUriVirtualEntry()
 
@@ -2323,8 +2327,8 @@ int OH_UDMF_SetFileUriVirtualEntry(OH_UdsFileUri* fileUri, const OH_UDMF_Virtual
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)* fileUri | [in,out] 待更新的文件Uri实例。 |
-| [const OH_UDMF_VirtualFileInfo](capi-udmf-oh-udmf-virtualfileinfo.md)* info | [in] 待附加的虚拟文件信息。 |
+| [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)\* fileUri | [in,out] 待更新的文件Uri实例。 |
+| [const OH_UDMF_VirtualFileInfo](capi-udmf-oh-udmf-virtualfileinfo.md)\* info | [in] 待附加的虚拟文件信息。 |
 
 **返回值：**
 
@@ -2357,7 +2361,7 @@ int OH_UDMF_ClearFileUriVirtualEntry(OH_UdsFileUri* fileUri)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)* fileUri | [in,out] 待更新的文件Uri实例。 |
+| [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)\* fileUri | [in,out] 待更新的文件Uri实例。 |
 
 **返回值：**
 
@@ -2390,7 +2394,7 @@ OH_UdsPixelMap* OH_UdsPixelMap_Create()
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_UdsPixelMap*](capi-udmf-oh-udspixelmap.md) | 执行成功则返回一个指向像素图片类型[OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md)实例对象的指针，否则返回nullptr。 |
+| [OH_UdsPixelMap\*](capi-udmf-oh-udspixelmap.md) | 执行成功则返回一个指向像素图片类型[OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md)实例对象的指针，否则返回nullptr。 |
 
 **参考：**
 
@@ -2417,7 +2421,7 @@ void OH_UdsPixelMap_Destroy(OH_UdsPixelMap* pThis)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md)* pThis | 表示指向像素图片类型[OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md)实例的指针。 |
+| [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md)\* pThis | 表示指向像素图片类型[OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md)实例的指针。 |
 
 **参考：**
 
@@ -2444,13 +2448,13 @@ const char* OH_UdsPixelMap_GetType(OH_UdsPixelMap* pThis)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md)* pThis | 表示指向像素图片类型[OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md)实例的指针。 |
+| [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md)\* pThis | 表示指向像素图片类型[OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md)实例的指针。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| const char* | 输入有效入参时返回类型ID的字符串指针，否则返回nullptr。 |
+| const char\* | 输入有效入参时返回类型ID的字符串指针，否则返回nullptr。 |
 
 **参考：**
 
@@ -2477,8 +2481,8 @@ void OH_UdsPixelMap_GetPixelMap(OH_UdsPixelMap* pThis, OH_PixelmapNative* pixelm
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md)* pThis | 表示指向像素图片类型[OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md)实例的指针。 |
-| [OH_PixelmapNative](../../apis-image-kit/c-apis/capi-image-nativemodule-oh-pixelmapnative.md)* pixelmapNative | 该参数是输出参数，表示指向像素图片[OH_PixelmapNative](../../apis-image-kit/c-apis/capi-image-nativemodule-oh-pixelmapnative.md)实例的指针。 |
+| [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md)\* pThis | 表示指向像素图片类型[OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md)实例的指针。 |
+| [OH_PixelmapNative](../../apis-image-kit/c-apis/capi-image-nativemodule-oh-pixelmapnative.md)\* pixelmapNative | 该参数是输出参数，表示指向像素图片[OH_PixelmapNative](../../apis-image-kit/c-apis/capi-image-nativemodule-oh-pixelmapnative.md)实例的指针。 |
 
 **参考：**
 
@@ -2505,8 +2509,8 @@ int OH_UdsPixelMap_GetDetails(OH_UdsPixelMap* pThis, OH_UdsDetails* details)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md)* pThis | 表示指向像素图片类型[OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md)实例的指针。 |
-| [OH_UdsDetails](capi-udmf-oh-udsdetails.md)* details | 该参数是输出参数，表示指向字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)实例的指针，该指针不能为空。 |
+| [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md)\* pThis | 表示指向像素图片类型[OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md)实例的指针。 |
+| [OH_UdsDetails](capi-udmf-oh-udsdetails.md)\* details | 该参数是输出参数，表示指向字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)实例的指针，该指针不能为空。 |
 
 **返回值：**
 
@@ -2539,8 +2543,8 @@ int OH_UdsPixelMap_SetPixelMap(OH_UdsPixelMap* pThis, OH_PixelmapNative* pixelma
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md)* pThis | 表示指向像素图片类型[OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md)实例的指针。 |
-| [OH_PixelmapNative](../../apis-image-kit/c-apis/capi-image-nativemodule-oh-pixelmapnative.md)* pixelmapNative | 表示指向像素图片[OH_PixelmapNative](../../apis-image-kit/c-apis/capi-image-nativemodule-oh-pixelmapnative.md)实例的指针。 |
+| [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md)\* pThis | 表示指向像素图片类型[OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md)实例的指针。 |
+| [OH_PixelmapNative](../../apis-image-kit/c-apis/capi-image-nativemodule-oh-pixelmapnative.md)\* pixelmapNative | 表示指向像素图片[OH_PixelmapNative](../../apis-image-kit/c-apis/capi-image-nativemodule-oh-pixelmapnative.md)实例的指针。 |
 
 **返回值：**
 
@@ -2573,8 +2577,8 @@ int OH_UdsPixelMap_SetDetails(OH_UdsPixelMap* pThis, const OH_UdsDetails* detail
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md)* pThis | 表示指向像素图片类型[OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md)实例的指针。 |
-| [const OH_UdsDetails](capi-udmf-oh-udsdetails.md)* details | 表示指向字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)实例的指针，该指针不能为空。 |
+| [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md)\* pThis | 表示指向像素图片类型[OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md)实例的指针。 |
+| [const OH_UdsDetails](capi-udmf-oh-udsdetails.md)\* details | 表示指向字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)实例的指针，该指针不能为空。 |
 
 **返回值：**
 
@@ -2607,7 +2611,7 @@ OH_UdsArrayBuffer* OH_UdsArrayBuffer_Create()
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_UdsArrayBuffer*](capi-udmf-oh-udsarraybuffer.md) | 执行成功则返回一个指向ArrayBuffer类型[OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md)实例对象的指针，否则返回nullptr。 |
+| [OH_UdsArrayBuffer\*](capi-udmf-oh-udsarraybuffer.md) | 执行成功则返回一个指向ArrayBuffer类型[OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md)实例对象的指针，否则返回nullptr。 |
 
 **参考：**
 
@@ -2634,7 +2638,7 @@ int OH_UdsArrayBuffer_Destroy(OH_UdsArrayBuffer* buffer)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md)* buffer | 表示指向ArrayBuffer类型[OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md)实例的指针。 |
+| [OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md)\* buffer | 表示指向ArrayBuffer类型[OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md)实例的指针。 |
 
 **返回值：**
 
@@ -2667,8 +2671,8 @@ int OH_UdsArrayBuffer_SetData(OH_UdsArrayBuffer* buffer, unsigned char* data, un
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md)* buffer | 表示指向ArrayBuffer类型[OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md)实例的指针。 |
-| unsigned char* data | 表示用户自定义的ArrayBuffer数据。 |
+| [OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md)\* buffer | 表示指向ArrayBuffer类型[OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md)实例的指针。 |
+| unsigned char\* data | 表示用户自定义的ArrayBuffer数据。 |
 | unsigned int len | 表示用户自定义的ArrayBuffer数据的大小。 |
 
 **返回值：**
@@ -2702,9 +2706,9 @@ int OH_UdsArrayBuffer_GetData(OH_UdsArrayBuffer* buffer, unsigned char** data, u
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md)* buffer | 表示指向ArrayBuffer类型[OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md)实例的指针。 |
-| unsigned char** data | 该参数是输出参数，表示用户自定义的ArrayBuffer数据。 |
-| unsigned int* len | 该参数是输出参数，表示用户自定义的ArrayBuffer数据的大小。 |
+| [OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md)\* buffer | 表示指向ArrayBuffer类型[OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md)实例的指针。 |
+| unsigned char\*\* data | 该参数是输出参数，表示用户自定义的ArrayBuffer数据。 |
+| unsigned int\* len | 该参数是输出参数，表示用户自定义的ArrayBuffer数据的大小。 |
 
 **返回值：**
 
@@ -2737,7 +2741,7 @@ OH_UdsContentForm* OH_UdsContentForm_Create()
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_UdsContentForm*](capi-udmf-oh-udscontentform.md) | 执行成功则返回一个指向内容卡片类型[OH_UdsContentForm](capi-udmf-oh-udscontentform.md)实例对象的指针，否则返回nullptr。 |
+| [OH_UdsContentForm\*](capi-udmf-oh-udscontentform.md) | 执行成功则返回一个指向内容卡片类型[OH_UdsContentForm](capi-udmf-oh-udscontentform.md)实例对象的指针，否则返回nullptr。 |
 
 **参考：**
 
@@ -2764,7 +2768,7 @@ void OH_UdsContentForm_Destroy(OH_UdsContentForm* pThis)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsContentForm](capi-udmf-oh-udscontentform.md)* pThis | 表示指向[OH_UdsContentForm](capi-udmf-oh-udscontentform.md)实例的指针。 |
+| [OH_UdsContentForm](capi-udmf-oh-udscontentform.md)\* pThis | 表示指向[OH_UdsContentForm](capi-udmf-oh-udscontentform.md)实例的指针。 |
 
 **参考：**
 
@@ -2791,13 +2795,13 @@ const char* OH_UdsContentForm_GetType(OH_UdsContentForm* pThis)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsContentForm](capi-udmf-oh-udscontentform.md)* pThis | 表示指向[OH_UdsContentForm](capi-udmf-oh-udscontentform.md)实例的指针。 |
+| [OH_UdsContentForm](capi-udmf-oh-udscontentform.md)\* pThis | 表示指向[OH_UdsContentForm](capi-udmf-oh-udscontentform.md)实例的指针。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| const char* | 输入有效入参时返回类型ID的字符串指针，否则返回nullptr。 |
+| const char\* | 输入有效入参时返回类型ID的字符串指针，否则返回nullptr。 |
 
 **参考：**
 
@@ -2824,9 +2828,9 @@ int OH_UdsContentForm_GetThumbData(OH_UdsContentForm* pThis, unsigned char** thu
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsContentForm](capi-udmf-oh-udscontentform.md)* pThis | 表示指向[OH_UdsContentForm](capi-udmf-oh-udscontentform.md)实例的指针。 |
-| unsigned char** thumbData | 该参数是输出参数，表示内容卡片中的图片二进制数据。 |
-| unsigned int* len | 该参数是输出参数，表示内容卡片中的图片二进制数据的大小。 |
+| [OH_UdsContentForm](capi-udmf-oh-udscontentform.md)\* pThis | 表示指向[OH_UdsContentForm](capi-udmf-oh-udscontentform.md)实例的指针。 |
+| unsigned char\*\* thumbData | 该参数是输出参数，表示内容卡片中的图片二进制数据。 |
+| unsigned int\* len | 该参数是输出参数，表示内容卡片中的图片二进制数据的大小。 |
 
 **返回值：**
 
@@ -2859,13 +2863,13 @@ const char* OH_UdsContentForm_GetDescription(OH_UdsContentForm* pThis)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsContentForm](capi-udmf-oh-udscontentform.md)* pThis | 表示指向[OH_UdsContentForm](capi-udmf-oh-udscontentform.md)实例的指针。 |
+| [OH_UdsContentForm](capi-udmf-oh-udscontentform.md)\* pThis | 表示指向[OH_UdsContentForm](capi-udmf-oh-udscontentform.md)实例的指针。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| const char* | 输入有效入参时返回描述信息的字符串指针，否则返回nullptr。 |
+| const char\* | 输入有效入参时返回描述信息的字符串指针，否则返回nullptr。 |
 
 **参考：**
 
@@ -2892,13 +2896,13 @@ const char* OH_UdsContentForm_GetTitle(OH_UdsContentForm* pThis)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsContentForm](capi-udmf-oh-udscontentform.md)* pThis | 表示指向[OH_UdsContentForm](capi-udmf-oh-udscontentform.md)实例的指针。 |
+| [OH_UdsContentForm](capi-udmf-oh-udscontentform.md)\* pThis | 表示指向[OH_UdsContentForm](capi-udmf-oh-udscontentform.md)实例的指针。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| const char* | 输入有效入参时返回标题信息的字符串指针，否则返回nullptr。 |
+| const char\* | 输入有效入参时返回标题信息的字符串指针，否则返回nullptr。 |
 
 **参考：**
 
@@ -2925,9 +2929,9 @@ int OH_UdsContentForm_GetAppIcon(OH_UdsContentForm* pThis, unsigned char** appIc
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsContentForm](capi-udmf-oh-udscontentform.md)* pThis | 表示指向[OH_UdsContentForm](capi-udmf-oh-udscontentform.md)实例的指针。 |
-| unsigned char** appIcon | 该参数是输出参数，表示内容卡片中的应用图标二进制数据。 |
-| unsigned int* len | 该参数是输出参数，表示内容卡片中的应用图标二进制数据的大小。 |
+| [OH_UdsContentForm](capi-udmf-oh-udscontentform.md)\* pThis | 表示指向[OH_UdsContentForm](capi-udmf-oh-udscontentform.md)实例的指针。 |
+| unsigned char\*\* appIcon | 该参数是输出参数，表示内容卡片中的应用图标二进制数据。 |
+| unsigned int\* len | 该参数是输出参数，表示内容卡片中的应用图标二进制数据的大小。 |
 
 **返回值：**
 
@@ -2960,13 +2964,13 @@ const char* OH_UdsContentForm_GetAppName(OH_UdsContentForm* pThis)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsContentForm](capi-udmf-oh-udscontentform.md)* pThis | 表示指向[OH_UdsContentForm](capi-udmf-oh-udscontentform.md)实例的指针。 |
+| [OH_UdsContentForm](capi-udmf-oh-udscontentform.md)\* pThis | 表示指向[OH_UdsContentForm](capi-udmf-oh-udscontentform.md)实例的指针。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| const char* | 输入有效入参时返回应用名称信息的字符串指针，否则返回nullptr。 |
+| const char\* | 输入有效入参时返回应用名称信息的字符串指针，否则返回nullptr。 |
 
 **参考：**
 
@@ -2993,13 +2997,13 @@ const char* OH_UdsContentForm_GetLinkUri(OH_UdsContentForm* pThis)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsContentForm](capi-udmf-oh-udscontentform.md)* pThis | 表示指向[OH_UdsContentForm](capi-udmf-oh-udscontentform.md)实例的指针。 |
+| [OH_UdsContentForm](capi-udmf-oh-udscontentform.md)\* pThis | 表示指向[OH_UdsContentForm](capi-udmf-oh-udscontentform.md)实例的指针。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| const char* | 输入有效入参时返回超链接的字符串指针，否则返回nullptr。 |
+| const char\* | 输入有效入参时返回超链接的字符串指针，否则返回nullptr。 |
 
 **参考：**
 
@@ -3026,8 +3030,8 @@ int OH_UdsContentForm_SetThumbData(OH_UdsContentForm* pThis, const unsigned char
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsContentForm](capi-udmf-oh-udscontentform.md)* pThis | 表示指向[OH_UdsContentForm](capi-udmf-oh-udscontentform.md)实例的指针。 |
-| const unsigned char* thumbData | 表示内容卡片中的图片二进制数据。 |
+| [OH_UdsContentForm](capi-udmf-oh-udscontentform.md)\* pThis | 表示指向[OH_UdsContentForm](capi-udmf-oh-udscontentform.md)实例的指针。 |
+| const unsigned char\* thumbData | 表示内容卡片中的图片二进制数据。 |
 | unsigned int len | 表示内容卡片中的图片二进制数据的大小。 |
 
 **返回值：**
@@ -3061,8 +3065,8 @@ int OH_UdsContentForm_SetDescription(OH_UdsContentForm* pThis, const char* descr
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsContentForm](capi-udmf-oh-udscontentform.md)* pThis | 表示指向[OH_UdsContentForm](capi-udmf-oh-udscontentform.md)实例的指针。 |
-| const char* description | 表示描述信息。 |
+| [OH_UdsContentForm](capi-udmf-oh-udscontentform.md)\* pThis | 表示指向[OH_UdsContentForm](capi-udmf-oh-udscontentform.md)实例的指针。 |
+| const char\* description | 表示描述信息。 |
 
 **返回值：**
 
@@ -3095,8 +3099,8 @@ int OH_UdsContentForm_SetTitle(OH_UdsContentForm* pThis, const char* title)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsContentForm](capi-udmf-oh-udscontentform.md)* pThis | 表示指向[OH_UdsContentForm](capi-udmf-oh-udscontentform.md)实例的指针。 |
-| const char* title | 表示标题信息。 |
+| [OH_UdsContentForm](capi-udmf-oh-udscontentform.md)\* pThis | 表示指向[OH_UdsContentForm](capi-udmf-oh-udscontentform.md)实例的指针。 |
+| const char\* title | 表示标题信息。 |
 
 **返回值：**
 
@@ -3129,8 +3133,8 @@ int OH_UdsContentForm_SetAppIcon(OH_UdsContentForm* pThis, const unsigned char* 
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsContentForm](capi-udmf-oh-udscontentform.md)* pThis | 表示指向[OH_UdsContentForm](capi-udmf-oh-udscontentform.md)实例的指针。 |
-| const unsigned char* appIcon | 表示内容卡片中的应用图标二进制数据。 |
+| [OH_UdsContentForm](capi-udmf-oh-udscontentform.md)\* pThis | 表示指向[OH_UdsContentForm](capi-udmf-oh-udscontentform.md)实例的指针。 |
+| const unsigned char\* appIcon | 表示内容卡片中的应用图标二进制数据。 |
 | unsigned int len | 表示内容卡片中的应用图标二进制数据的大小。 |
 
 **返回值：**
@@ -3164,8 +3168,8 @@ int OH_UdsContentForm_SetAppName(OH_UdsContentForm* pThis, const char* appName)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsContentForm](capi-udmf-oh-udscontentform.md)* pThis | 表示指向[OH_UdsContentForm](capi-udmf-oh-udscontentform.md)实例的指针。 |
-| const char* appName | 表示内容卡片中的应用名称。 |
+| [OH_UdsContentForm](capi-udmf-oh-udscontentform.md)\* pThis | 表示指向[OH_UdsContentForm](capi-udmf-oh-udscontentform.md)实例的指针。 |
+| const char\* appName | 表示内容卡片中的应用名称。 |
 
 **返回值：**
 
@@ -3198,8 +3202,8 @@ int OH_UdsContentForm_SetLinkUri(OH_UdsContentForm* pThis, const char* linkUri)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsContentForm](capi-udmf-oh-udscontentform.md)* pThis | 表示指向[OH_UdsContentForm](capi-udmf-oh-udscontentform.md)实例的指针。 |
-| const char* linkUri | 表示内容卡片中的超链接。 |
+| [OH_UdsContentForm](capi-udmf-oh-udscontentform.md)\* pThis | 表示指向[OH_UdsContentForm](capi-udmf-oh-udscontentform.md)实例的指针。 |
+| const char\* linkUri | 表示内容卡片中的超链接。 |
 
 **返回值：**
 
@@ -3232,7 +3236,7 @@ OH_UdsDetails* OH_UdsDetails_Create()
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_UdsDetails*](capi-udmf-oh-udsdetails.md) | 执行成功则返回一个指向字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)实例对象的指针，否则返回nullptr。 |
+| [OH_UdsDetails\*](capi-udmf-oh-udsdetails.md) | 执行成功则返回一个指向字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)实例对象的指针，否则返回nullptr。 |
 
 **参考：**
 
@@ -3259,7 +3263,7 @@ void OH_UdsDetails_Destroy(OH_UdsDetails* pThis)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsDetails](capi-udmf-oh-udsdetails.md)* pThis | 表示指向字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)实例的指针。 |
+| [OH_UdsDetails](capi-udmf-oh-udsdetails.md)\* pThis | 表示指向字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)实例的指针。 |
 
 **参考：**
 
@@ -3286,8 +3290,8 @@ bool OH_UdsDetails_HasKey(const OH_UdsDetails* pThis, const char* key)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_UdsDetails](capi-udmf-oh-udsdetails.md)* pThis | 表示指向字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)实例的指针。 |
-| const char* key | 表示字典类型中键值对的键。 |
+| [const OH_UdsDetails](capi-udmf-oh-udsdetails.md)\* pThis | 表示指向字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)实例的指针。 |
+| const char\* key | 表示字典类型中键值对的键。 |
 
 **返回值：**
 
@@ -3320,8 +3324,8 @@ int OH_UdsDetails_Remove(OH_UdsDetails* pThis, const char* key)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsDetails](capi-udmf-oh-udsdetails.md)* pThis | 表示指向字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)实例的指针。 |
-| const char* key | 表示字典类型中键值对的键。 |
+| [OH_UdsDetails](capi-udmf-oh-udsdetails.md)\* pThis | 表示指向字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)实例的指针。 |
+| const char\* key | 表示字典类型中键值对的键。 |
 
 **返回值：**
 
@@ -3354,7 +3358,7 @@ int OH_UdsDetails_Clear(OH_UdsDetails* pThis)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsDetails](capi-udmf-oh-udsdetails.md)* pThis | 表示指向字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)实例的指针。 |
+| [OH_UdsDetails](capi-udmf-oh-udsdetails.md)\* pThis | 表示指向字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)实例的指针。 |
 
 **返回值：**
 
@@ -3387,9 +3391,9 @@ int OH_UdsDetails_SetValue(OH_UdsDetails* pThis, const char* key, const char* va
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsDetails](capi-udmf-oh-udsdetails.md)* pThis | 表示指向字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)实例的指针。 |
-| const char* key | 表示字典类型中键值对的键。 |
-| const char* value | [in] 表示字典类型中键值对的值。 |
+| [OH_UdsDetails](capi-udmf-oh-udsdetails.md)\* pThis | 表示指向字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)实例的指针。 |
+| const char\* key | 表示字典类型中键值对的键。 |
+| const char\* value | [in] 表示字典类型中键值对的值。 |
 
 **返回值：**
 
@@ -3422,14 +3426,14 @@ const char* OH_UdsDetails_GetValue(const OH_UdsDetails* pThis, const char* key)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_UdsDetails](capi-udmf-oh-udsdetails.md)* pThis | 表示指向字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)实例的指针。 |
-| const char* key | 表示字典类型中键值对的键。 |
+| [const OH_UdsDetails](capi-udmf-oh-udsdetails.md)\* pThis | 表示指向字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)实例的指针。 |
+| const char\* key | 表示字典类型中键值对的键。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| const char* | 当入参有效时返回指向字典类型中值的指针，否则返回nullptr。 |
+| const char\* | 当入参有效时返回指向字典类型中值的指针，否则返回nullptr。 |
 
 **参考：**
 
@@ -3456,14 +3460,14 @@ char** OH_UdsDetails_GetAllKeys(OH_UdsDetails* pThis, unsigned int* count)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdsDetails](capi-udmf-oh-udsdetails.md)* pThis | 表示指向字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)实例的指针。 |
-| unsigned int* count | 该参数是输出参数，表示结果集的长度。 |
+| [OH_UdsDetails](capi-udmf-oh-udsdetails.md)\* pThis | 表示指向字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)实例的指针。 |
+| unsigned int\* count | 该参数是输出参数，表示结果集的长度。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| char** | 执行成功时返回字典类型中键的结果集，否则返回nullptr。<br>当使用[OH_UdsDetails_Destroy](capi-uds-h.md#oh_udsdetails_destroy)销毁字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)指针指向的实例对象，该返回值也会被释放。 |
+| char\*\* | 执行成功时返回字典类型中键的结果集，否则返回nullptr。<br>当使用[OH_UdsDetails_Destroy](capi-uds-h.md#oh_udsdetails_destroy)销毁字典类型[OH_UdsDetails](capi-udmf-oh-udsdetails.md)指针指向的实例对象，该返回值也会被释放。 |
 
 **参考：**
 

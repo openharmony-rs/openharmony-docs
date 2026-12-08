@@ -33,9 +33,9 @@ Declares the APIs for implementing application access control.
 
 | 名称 | typedef关键字 | 描述 |
 | -- | -- | -- |
-| [bool OH_AT_CheckSelfPermission(const char *permission)](#oh_at_checkselfpermission) | - | 校验应用是否被授予指定的权限。 |
-| [typedef void (\*OH_AT_PermissionsRequestResultCallback)(const OH_AT_PermissionsRequestResult *result, void *userData)](#oh_at_permissionsrequestresultcallback) | OH_AT_PermissionsRequestResultCallback | 权限请求结果回调函数类型。 回调可能并发触发，且触发顺序不保证。 |
-| [OH_AT_AbilityAccessControlErrorCode OH_AT_RequestPermissionsFromUser(const char *permissions[], int32_t permCount, OH_AT_PermissionsRequestResultCallback callback, void *userData)](#oh_at_requestpermissionsfromuser) | - | 支持独立二进制拉起弹窗，请求用户授权。 |
+| [bool OH_AT_CheckSelfPermission(const char \*permission)](#oh_at_checkselfpermission) | - | 校验应用是否被授予指定的权限。 |
+| [typedef void (\*OH_AT_PermissionsRequestResultCallback)(const OH_AT_PermissionsRequestResult \*result, void \*userData)](#oh_at_permissionsrequestresultcallback) | OH_AT_PermissionsRequestResultCallback | 权限请求结果回调函数类型。 回调可能并发触发，且触发顺序不保证。 |
+| [OH_AT_AbilityAccessControlErrorCode OH_AT_RequestPermissionsFromUser(const char \*permissions[], int32_t permCount, OH_AT_PermissionsRequestResultCallback callback, void \*userData)](#oh_at_requestpermissionsfromuser) | - | 支持独立二进制拉起弹窗，请求用户授权。 |
 
 ## 枚举类型说明
 
@@ -114,7 +114,7 @@ bool OH_AT_CheckSelfPermission(const char *permission)
 
 | 参数项 | 描述 |
 | -- | -- |
-| const char *permission | - 需要校验的权限名称。 |
+| const char \*permission | - 需要校验的权限名称。 |
 
 **返回值：**
 
@@ -142,8 +142,8 @@ typedef void (*OH_AT_PermissionsRequestResultCallback)(const OH_AT_PermissionsRe
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_AT_PermissionsRequestResult](capi-abilityaccesscontrol-oh-at-permissionsrequestresult.md) *result | [in] 权限请求结果。不得为NULL。仅在回调执行期间有效，回调返回后失效。调用者不得持有或释放该结果。 |
-| void *userData | [in,out] 传递给回调的用户数据。可以为空。回调可能修改 userData 指向的内容。其生命周期由调用者负责，且必须覆盖回调的整个执行过程。 |
+| [const OH_AT_PermissionsRequestResult](capi-abilityaccesscontrol-oh-at-permissionsrequestresult.md) \*result | [in] 权限请求结果。不得为NULL。仅在回调执行期间有效，回调返回后失效。调用者不得持有或释放该结果。 |
+| void \*userData | [in,out] 传递给回调的用户数据。可以为空。回调可能修改 userData 指向的内容。其生命周期由调用者负责，且必须覆盖回调的整个执行过程。 |
 
 ### OH_AT_RequestPermissionsFromUser()
 
@@ -165,10 +165,10 @@ OH_AT_AbilityAccessControlErrorCode OH_AT_RequestPermissionsFromUser(const char 
 
 | 参数项 | 描述 |
 | -- | -- |
-| const char *permissions[] | [in] 待请求的权限数组。不得为NULL，且不得包含NULL或空字符串。 权限必须在拉起方应用中进行声明。本函数返回前，系统会拷贝权限名称，因此调用者在函数返回后可释放该数组及其中的字符串。 |
+| const char \*permissions[] | [in] 待请求的权限数组。不得为NULL，且不得包含NULL或空字符串。 权限必须在拉起方应用中进行声明。本函数返回前，系统会拷贝权限名称，因此调用者在函数返回后可释放该数组及其中的字符串。 |
 | int32_t permCount | [in] 权限的数量，取值范围为(0, 1024]。 |
 | [OH_AT_PermissionsRequestResultCallback](capi-ability-access-control-h.md#oh_at_permissionsrequestresultcallback) callback | [in] 用于接收每个权限的授权结果的回调函数。不得为NULL。 传递给回调的结果仅在回调执行期间有效。如果本函数返回错误码，则不会触发回调。 |
-| void *userData | [in] 传递给回调的用户数据。可以为NULL。 其生命周期由调用者负责，且必须覆盖回调的整个执行过程。 |
+| void \*userData | [in] 传递给回调的用户数据。可以为NULL。 其生命周期由调用者负责，且必须覆盖回调的整个执行过程。 |
 
 **返回值：**
 

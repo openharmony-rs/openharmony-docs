@@ -62,32 +62,32 @@ This file defines the APIs for the cloud disk management module.
 | -- | -- |
 | [CloudDisk_ErrorCode OH_CloudDisk_RegisterSyncFolderChanges(const CloudDisk_SyncFolderPath syncFolderPath, void (\*callback)(const CloudDisk_SyncFolderPath syncFolderPath, const CloudDisk_ChangeData changeDatas[], size_t bufferLength))](#oh_clouddisk_registersyncfolderchanges) | Registers a callback to obtain file changes in the sync root path. |
 | [CloudDisk_ErrorCode OH_CloudDisk_UnregisterSyncFolderChanges(const CloudDisk_SyncFolderPath syncFolderPath)](#oh_clouddisk_unregistersyncfolderchanges) | Unregisters the callback for file changes in the sync root path. |
-| [CloudDisk_ErrorCode OH_CloudDisk_GetSyncFolderChanges(const CloudDisk_SyncFolderPath syncFolderPath, uint64_t startUsn, size_t count, CloudDisk_ChangesResult **changesResult)](#oh_clouddisk_getsyncfolderchanges) | Obtains the change history in the sync root path. |
-| [CloudDisk_ErrorCode OH_CloudDisk_RegisterSyncFolderChangesWithEvents(const CloudDisk_SyncFolderPath syncFolderPath, const OH_CloudDisk_OperationTypeArray *operationTypes, void (\*callback)(const CloudDisk_SyncFolderPath syncFolderPath, const CloudDisk_ChangeData changeDatas[], size_t bufferLength))](#oh_clouddisk_registersyncfolderchangeswithevents) | Registers a callback function for listening for synchronization folder changes and filters events by the specified operation type. |
-| [CloudDisk_ErrorCode OH_CloudDisk_GetSyncFolderChangesWithEvents(const CloudDisk_SyncFolderPath syncFolderPath, int64_t startUsn, int64_t count, const OH_CloudDisk_OperationTypeArray *operationTypes, CloudDisk_ChangesResult **changesResult)](#oh_clouddisk_getsyncfolderchangeswithevents) | This interface is used to obtain the change data filtered by operation type in a specified folder. |
-| [CloudDisk_ErrorCode OH_CloudDisk_SetFileSyncStates(const CloudDisk_SyncFolderPath syncFolderPath, const CloudDisk_FileSyncState fileSyncStates[], size_t bufferLength, CloudDisk_FailedList **failedLists, size_t *failedCount)](#oh_clouddisk_setfilesyncstates) | Sets the file sync state in the sync root path. |
-| [CloudDisk_ErrorCode OH_CloudDisk_GetFileSyncStates(const CloudDisk_SyncFolderPath syncFolderPath, const CloudDisk_PathInfo paths[], size_t bufferLength, CloudDisk_ResultList **resultLists, size_t *resultCount)](#oh_clouddisk_getfilesyncstates) | Obtains the file sync state in the sync root path. |
-| [CloudDisk_ErrorCode OH_CloudDisk_RegisterSyncFolder(const CloudDisk_SyncFolder *syncFolder)](#oh_clouddisk_registersyncfolder) | Registers a sync root. |
+| [CloudDisk_ErrorCode OH_CloudDisk_GetSyncFolderChanges(const CloudDisk_SyncFolderPath syncFolderPath, uint64_t startUsn, size_t count, CloudDisk_ChangesResult \*\*changesResult)](#oh_clouddisk_getsyncfolderchanges) | Obtains the change history in the sync root path. |
+| [CloudDisk_ErrorCode OH_CloudDisk_RegisterSyncFolderChangesWithEvents(const CloudDisk_SyncFolderPath syncFolderPath, const OH_CloudDisk_OperationTypeArray \*operationTypes, void (\*callback)(const CloudDisk_SyncFolderPath syncFolderPath, const CloudDisk_ChangeData changeDatas[], size_t bufferLength))](#oh_clouddisk_registersyncfolderchangeswithevents) | Registers a callback function for listening for synchronization folder changes and filters events by the specified operation type. |
+| [CloudDisk_ErrorCode OH_CloudDisk_GetSyncFolderChangesWithEvents(const CloudDisk_SyncFolderPath syncFolderPath, int64_t startUsn, int64_t count, const OH_CloudDisk_OperationTypeArray \*operationTypes, CloudDisk_ChangesResult \*\*changesResult)](#oh_clouddisk_getsyncfolderchangeswithevents) | This interface is used to obtain the change data filtered by operation type in a specified folder. |
+| [CloudDisk_ErrorCode OH_CloudDisk_SetFileSyncStates(const CloudDisk_SyncFolderPath syncFolderPath, const CloudDisk_FileSyncState fileSyncStates[], size_t bufferLength, CloudDisk_FailedList \*\*failedLists, size_t \*failedCount)](#oh_clouddisk_setfilesyncstates) | Sets the file sync state in the sync root path. |
+| [CloudDisk_ErrorCode OH_CloudDisk_GetFileSyncStates(const CloudDisk_SyncFolderPath syncFolderPath, const CloudDisk_PathInfo paths[], size_t bufferLength, CloudDisk_ResultList \*\*resultLists, size_t \*resultCount)](#oh_clouddisk_getfilesyncstates) | Obtains the file sync state in the sync root path. |
+| [CloudDisk_ErrorCode OH_CloudDisk_RegisterSyncFolder(const CloudDisk_SyncFolder \*syncFolder)](#oh_clouddisk_registersyncfolder) | Registers a sync root. |
 | [CloudDisk_ErrorCode OH_CloudDisk_UnregisterSyncFolder(const CloudDisk_SyncFolderPath syncFolderPath)](#oh_clouddisk_unregistersyncfolder) | Unregisters the sync root. |
 | [CloudDisk_ErrorCode OH_CloudDisk_ActiveSyncFolder(const CloudDisk_SyncFolderPath syncFolderPath)](#oh_clouddisk_activesyncfolder) | Activates the sync root. |
 | [CloudDisk_ErrorCode OH_CloudDisk_DeactiveSyncFolder(const CloudDisk_SyncFolderPath syncFolderPath)](#oh_clouddisk_deactivesyncfolder) | Deactivates the sync root. |
-| [CloudDisk_ErrorCode OH_CloudDisk_GetSyncFolders(CloudDisk_SyncFolder **syncFolders, size_t *count)](#oh_clouddisk_getsyncfolders) | Obtains all sync roots. |
-| [CloudDisk_ErrorCode OH_CloudDisk_UpdateCustomAlias(const CloudDisk_SyncFolderPath syncFolderPath, const char *customAlias, size_t customAliasLength)](#oh_clouddisk_updatecustomalias) | Updates the sync root alias. |
-| [CloudDisk_ErrorCode OH_CloudDisk_CreatePlaceholder(const CloudDisk_SyncFolderPath syncFolderPath, const CloudDisk_PathInfo relativePathInfo, const OH_CloudDisk_PlaceholderInfo placeholderInfo, const OH_CloudDisk_PlaceholderCustomInfo *customInfo)](#oh_clouddisk_createplaceholder) | Creates a placeholder file in the registered sync root path. When the placeholder file is created, the system sets the local file size to the value of **logicalSize** in **placeholderInfo**. The system does not guarantee the consistency between the size of the local placeholder file and that of the cloud file. The app needs to ensure the consistency between the metadata of the local placeholder file and that of the cloud file using **OH_CloudDisk_UpdatePlaceholder()**. |
-| [CloudDisk_ErrorCode OH_CloudDisk_IsPlaceholderFile(const CloudDisk_SyncFolderPath syncFolderPath, const CloudDisk_PathInfo relativePathInfo, bool *isPlaceholder)](#oh_clouddisk_isplaceholderfile) | Checks whether a file in a sync folder is a placeholder file. |
-| [CloudDisk_ErrorCode OH_CloudDisk_GetPlaceholderState(const CloudDisk_SyncFolderPath syncFolderPath, const CloudDisk_PathInfo relativePathInfo, OH_CloudDisk_PlaceholderState *state)](#oh_clouddisk_getplaceholderstate) | Gets the placeholder state of a file in a registered sync folder. |
+| [CloudDisk_ErrorCode OH_CloudDisk_GetSyncFolders(CloudDisk_SyncFolder \*\*syncFolders, size_t \*count)](#oh_clouddisk_getsyncfolders) | Obtains all sync roots. |
+| [CloudDisk_ErrorCode OH_CloudDisk_UpdateCustomAlias(const CloudDisk_SyncFolderPath syncFolderPath, const char \*customAlias, size_t customAliasLength)](#oh_clouddisk_updatecustomalias) | Updates the sync root alias. |
+| [CloudDisk_ErrorCode OH_CloudDisk_CreatePlaceholder(const CloudDisk_SyncFolderPath syncFolderPath, const CloudDisk_PathInfo relativePathInfo, const OH_CloudDisk_PlaceholderInfo placeholderInfo, const OH_CloudDisk_PlaceholderCustomInfo \*customInfo)](#oh_clouddisk_createplaceholder) | Creates a placeholder file in the registered sync root path. When the placeholder file is created, the system sets the local file size to the value of **logicalSize** in **placeholderInfo**. The system does not guarantee the consistency between the size of the local placeholder file and that of the cloud file. The app needs to ensure the consistency between the metadata of the local placeholder file and that of the cloud file using **OH_CloudDisk_UpdatePlaceholder()**. |
+| [CloudDisk_ErrorCode OH_CloudDisk_IsPlaceholderFile(const CloudDisk_SyncFolderPath syncFolderPath, const CloudDisk_PathInfo relativePathInfo, bool \*isPlaceholder)](#oh_clouddisk_isplaceholderfile) | Checks whether a file in a sync folder is a placeholder file. |
+| [CloudDisk_ErrorCode OH_CloudDisk_GetPlaceholderState(const CloudDisk_SyncFolderPath syncFolderPath, const CloudDisk_PathInfo relativePathInfo, OH_CloudDisk_PlaceholderState \*state)](#oh_clouddisk_getplaceholderstate) | Gets the placeholder state of a file in a registered sync folder. |
 | [CloudDisk_ErrorCode OH_CloudDisk_ConvertPlaceholderToFile(const CloudDisk_SyncFolderPath syncFolderPath, const CloudDisk_PathInfo relativePathInfo)](#oh_clouddisk_convertplaceholdertofile) | Converts a placeholder file to a 0-byte normal file. |
 | [CloudDisk_ErrorCode OH_CloudDisk_MarkFileAsPlaceholder(const CloudDisk_SyncFolderPath syncFolderPath, const CloudDisk_PathInfo relativePathInfo)](#oh_clouddisk_markfileasplaceholder) | Marks a normal file as a fully hydrated placeholder without changing its data or metadata. |
 | [CloudDisk_ErrorCode OH_CloudDisk_UnmarkPlaceholderFile(const CloudDisk_SyncFolderPath syncFolderPath, const CloudDisk_PathInfo relativePathInfo)](#oh_clouddisk_unmarkplaceholderfile) | Converts a fully hydrated placeholder to a normal file without changing its data or metadata. |
-| [CloudDisk_ErrorCode OH_CloudDisk_UpdatePlaceholder(const CloudDisk_SyncFolderPath syncFolderPath, const CloudDisk_PathInfo relativePathInfo, const OH_CloudDisk_PlaceholderInfo placeholderInfo, const OH_CloudDisk_PlaceholderCustomInfo *customInfo)](#oh_clouddisk_updateplaceholder) | Updates file metadata (supports placeholder and normal files). |
-| [CloudDisk_ErrorCode OH_CloudDisk_GetPlaceholderCustomInfo(const CloudDisk_SyncFolderPath syncFolderPath, const CloudDisk_PathInfo relativePathInfo, uint8_t *dataBuf, size_t *inOutDataLength)](#oh_clouddisk_getplaceholdercustominfo) | Gets opaque custom information associated with a placeholder. |
+| [CloudDisk_ErrorCode OH_CloudDisk_UpdatePlaceholder(const CloudDisk_SyncFolderPath syncFolderPath, const CloudDisk_PathInfo relativePathInfo, const OH_CloudDisk_PlaceholderInfo placeholderInfo, const OH_CloudDisk_PlaceholderCustomInfo \*customInfo)](#oh_clouddisk_updateplaceholder) | Updates file metadata (supports placeholder and normal files). |
+| [CloudDisk_ErrorCode OH_CloudDisk_GetPlaceholderCustomInfo(const CloudDisk_SyncFolderPath syncFolderPath, const CloudDisk_PathInfo relativePathInfo, uint8_t \*dataBuf, size_t \*inOutDataLength)](#oh_clouddisk_getplaceholdercustominfo) | Gets opaque custom information associated with a placeholder. |
 | [CloudDisk_ErrorCode OH_CloudDisk_RegisterCallbackTable(const CloudDisk_SyncFolderPath syncFolderPath, void (\*callback)(const OH_CloudDisk_CallbackReqHead reqHead, OH_CloudDisk_CallbackContext reqContext))](#oh_clouddisk_registercallbacktable) | Registers a callback table for hydration and dehydrate requests. |
 | [CloudDisk_ErrorCode OH_CloudDisk_UnregisterCallbackTable(const CloudDisk_SyncFolderPath syncFolderPath)](#oh_clouddisk_unregistercallbacktable) | Unregisters the callback table for hydration and dehydrate requests. |
 | [CloudDisk_ErrorCode OH_CloudDisk_Execute(const OH_CloudDisk_CallbackReqHead reqHead, OH_CloudDisk_CallbackContext reqContext, OH_CloudDisk_CallbackResponse rsp)](#oh_clouddisk_execute) | Responds to a callback request and writes the obtained data block to the active placeholder hydration task. The size of a single data block cannot exceed 128 KiB. Before returning a result, the function copies all input fields and data. The total amount of data to be hydrated is subject to the **fetchData.totalSize** returned for the first time. The size must be the same for subsequent calls. |
-| [CloudDisk_ErrorCode OH_CloudDisk_HydratePlaceholder(const CloudDisk_SyncFolderPath *syncFolderPath, const CloudDisk_PathInfo *filePath, OH_CloudDisk_CallbackType type, OH_CloudDisk_HydratePriority priority)](#oh_clouddisk_hydrateplaceholder) | Actively hydrates a placeholder file or cancels hydration. |
-| [CloudDisk_ErrorCode OH_CloudDisk_DehydrateFile(const CloudDisk_SyncFolderPath *syncFolderPath, const CloudDisk_PathInfo *filePath)](#oh_clouddisk_dehydratefile) | Dehydrates a fully hydrated placeholder file. |
-| [CloudDisk_ErrorCode OH_CloudDisk_RegisterSyncFolderEx(const OH_CloudDisk_SyncFolderEx *syncFolder)](#oh_clouddisk_registersyncfolderex) | Registers a sync folder with placeholder support info. |
-| [CloudDisk_ErrorCode OH_CloudDisk_GetSyncFoldersEx(OH_CloudDisk_SyncFolderEx **syncFolders, size_t *count)](#oh_clouddisk_getsyncfoldersex) | Gets the sync folders with placeholder support info. |
+| [CloudDisk_ErrorCode OH_CloudDisk_HydratePlaceholder(const CloudDisk_SyncFolderPath \*syncFolderPath, const CloudDisk_PathInfo \*filePath, OH_CloudDisk_CallbackType type, OH_CloudDisk_HydratePriority priority)](#oh_clouddisk_hydrateplaceholder) | Actively hydrates a placeholder file or cancels hydration. |
+| [CloudDisk_ErrorCode OH_CloudDisk_DehydrateFile(const CloudDisk_SyncFolderPath \*syncFolderPath, const CloudDisk_PathInfo \*filePath)](#oh_clouddisk_dehydratefile) | Dehydrates a fully hydrated placeholder file. |
+| [CloudDisk_ErrorCode OH_CloudDisk_RegisterSyncFolderEx(const OH_CloudDisk_SyncFolderEx \*syncFolder)](#oh_clouddisk_registersyncfolderex) | Registers a sync folder with placeholder support info. |
+| [CloudDisk_ErrorCode OH_CloudDisk_GetSyncFoldersEx(OH_CloudDisk_SyncFolderEx \*\*syncFolders, size_t \*count)](#oh_clouddisk_getsyncfoldersex) | Gets the sync folders with placeholder support info. |
 
 ### Variables
 
@@ -285,8 +285,8 @@ Registers a callback to obtain file changes in the sync root path.
 
 | Parameter | Description |
 | -- | -- |
-| onst CloudDisk_SyncFolderPath syncFolderPath | Sync root path. For details, see [CloudDisk_PathInfo](capi-clouddisk-clouddisk-pathinfo.md). |
-| void (*callback)(const CloudDisk_SyncFolderPath syncFolderPath | Registered callback. |
+| const CloudDisk_SyncFolderPath syncFolderPath | Sync root path. For details, see [CloudDisk_PathInfo](capi-clouddisk-clouddisk-pathinfo.md). |
+| void (\*callback)(const CloudDisk_SyncFolderPath syncFolderPath, const CloudDisk_ChangeData changeDatas[], size_t bufferLength) | Registered callback. |
 
 **Returns**:
 
@@ -345,7 +345,7 @@ Obtains the change history in the sync root path.
 | const CloudDisk_SyncFolderPath syncFolderPath | Sync root path. For details, see [CloudDisk_PathInfo](capi-clouddisk-clouddisk-pathinfo.md). |
 | uint64_t startUsn | Start change sequence number. The value range is [0, 2^64 – 1]. |
 | size_t count | Number of file changes. The value range is [1, 100]. |
-| [CloudDisk_ChangesResult](capi-clouddisk-clouddisk-changesresult.md) **changesResult | File change result. For details, see [CloudDisk_ChangesResult](capi-clouddisk-clouddisk-changesresult.md). |
+| [CloudDisk_ChangesResult](capi-clouddisk-clouddisk-changesresult.md) \*\*changesResult | File change result. For details, see [CloudDisk_ChangesResult](capi-clouddisk-clouddisk-changesresult.md). |
 
 **Returns**:
 
@@ -373,9 +373,9 @@ Registers a callback function for listening for synchronization folder changes a
 
 | Parameter | Description |
 | -- | -- |
-| onst CloudDisk_SyncFolderPath syncFolderPath | [in] indicates the synchronization root path. For details, see [CloudDisk_PathInfo](capi-clouddisk-clouddisk-pathinfo.md). |
-| [const OH_CloudDisk_OperationTypeArray](capi-clouddisk-oh-clouddisk-operationtypearray.md) *operationTypes | [in] indicates the array used to filter file changes. For details, see [OH_CloudDisk_OperationTypeArray](capi-clouddisk-oh-clouddisk-operationtypearray.md). |
-| void (*callback)(const CloudDisk_SyncFolderPath syncFolderPath | [in] Registered callback function. |
+| const CloudDisk_SyncFolderPath syncFolderPath | [in] indicates the synchronization root path. For details, see [CloudDisk_PathInfo](capi-clouddisk-clouddisk-pathinfo.md). |
+| [const OH_CloudDisk_OperationTypeArray](capi-clouddisk-oh-clouddisk-operationtypearray.md) \*operationTypes | [in] indicates the array used to filter file changes. For details, see [OH_CloudDisk_OperationTypeArray](capi-clouddisk-oh-clouddisk-operationtypearray.md). |
+| void (\*callback)(const CloudDisk_SyncFolderPath syncFolderPath, const CloudDisk_ChangeData changeDatas[], size_t bufferLength) | [in] Registered callback function. |
 
 **Returns**:
 
@@ -406,8 +406,8 @@ This interface is used to obtain the change data filtered by operation type in a
 | const CloudDisk_SyncFolderPath syncFolderPath | [in] indicates the synchronization root path. For details, see [CloudDisk_PathInfo](capi-clouddisk-clouddisk-pathinfo.md). |
 | int64_t startUsn | [in] indicates the start update sequence number. |
 | int64_t count | [in] indicates the number of files. The value ranges from 1 to 100. |
-| [const OH_CloudDisk_OperationTypeArray](capi-clouddisk-oh-clouddisk-operationtypearray.md) *operationTypes | [in] indicates the array used to filter file changes. For details, see [OH_CloudDisk_OperationTypeArray](capi-clouddisk-oh-clouddisk-operationtypearray.md). |
-| [CloudDisk_ChangesResult](capi-clouddisk-clouddisk-changesresult.md) **changesResult | [in] indicates the file change query result. For details, see [CloudDisk_ChangesResult](capi-clouddisk-clouddisk-changesresult.md). |
+| [const OH_CloudDisk_OperationTypeArray](capi-clouddisk-oh-clouddisk-operationtypearray.md) \*operationTypes | [in] indicates the array used to filter file changes. For details, see [OH_CloudDisk_OperationTypeArray](capi-clouddisk-oh-clouddisk-operationtypearray.md). |
+| [CloudDisk_ChangesResult](capi-clouddisk-clouddisk-changesresult.md) \*\*changesResult | [in] indicates the file change query result. For details, see [CloudDisk_ChangesResult](capi-clouddisk-clouddisk-changesresult.md). |
 
 **Returns**:
 
@@ -438,8 +438,8 @@ Sets the file sync state in the sync root path.
 | const CloudDisk_SyncFolderPath syncFolderPath | Sync root path. For details, see [CloudDisk_PathInfo](capi-clouddisk-clouddisk-pathinfo.md). |
 | [const CloudDisk_FileSyncState](capi-clouddisk-clouddisk-filesyncstate.md) fileSyncStates[] | The array of [CloudDisk_FileSyncState](capi-clouddisk-clouddisk-filesyncstate.md) specifying the file paths and their target sync states. |
 | size_t bufferLength | Length of the sync state array to be set. The value range is [1, 100]. |
-| [CloudDisk_FailedList](capi-clouddisk-clouddisk-failedlist.md) **failedLists | Double pointer to the [CloudDisk_FailedList](capi-clouddisk-clouddisk-failedlist.md) array that contains files whose sync states failed to be set. |
-| size_t *failedCount | Pointer to the length of the file list array whose sync states failed to be set. |
+| [CloudDisk_FailedList](capi-clouddisk-clouddisk-failedlist.md) \*\*failedLists | Double pointer to the [CloudDisk_FailedList](capi-clouddisk-clouddisk-failedlist.md) array that contains files whose sync states failed to be set. |
+| size_t \*failedCount | Pointer to the length of the file list array whose sync states failed to be set. |
 
 **Returns**:
 
@@ -470,8 +470,8 @@ Obtains the file sync state in the sync root path.
 | const CloudDisk_SyncFolderPath syncFolderPath | Sync root path. For details, see [CloudDisk_PathInfo](capi-clouddisk-clouddisk-pathinfo.md). |
 | [const CloudDisk_PathInfo](capi-clouddisk-clouddisk-pathinfo.md) paths[] | The array of file paths to query. |
 | size_t bufferLength | Length of the sync state array. The value range is [1, 100]. |
-| [CloudDisk_ResultList](capi-clouddisk-clouddisk-resultlist.md) **resultLists | Double pointer to the file sync result. For details, see [CloudDisk_ResultList](capi-clouddisk-clouddisk-resultlist.md). |
-| size_t *resultCount | Pointer to the number of files that fail to be synchronized. |
+| [CloudDisk_ResultList](capi-clouddisk-clouddisk-resultlist.md) \*\*resultLists | Double pointer to the file sync result. For details, see [CloudDisk_ResultList](capi-clouddisk-clouddisk-resultlist.md). |
+| size_t \*resultCount | Pointer to the number of files that fail to be synchronized. |
 
 **Returns**:
 
@@ -499,7 +499,7 @@ Registers a sync root.
 
 | Parameter | Description |
 | -- | -- |
-| [const CloudDisk_SyncFolder](capi-clouddisk-clouddisk-syncfolder.md) *syncFolder | Sync root path to be registered. For details, see [CloudDisk_SyncFolder](capi-clouddisk-clouddisk-syncfolder.md). |
+| [const CloudDisk_SyncFolder](capi-clouddisk-clouddisk-syncfolder.md) \*syncFolder | Sync root path to be registered. For details, see [CloudDisk_SyncFolder](capi-clouddisk-clouddisk-syncfolder.md). |
 
 **Returns**:
 
@@ -611,8 +611,8 @@ Obtains all sync roots.
 
 | Parameter | Description |
 | -- | -- |
-| [CloudDisk_SyncFolder](capi-clouddisk-clouddisk-syncfolder.md) **syncFolders | Double pointer to the sync root path array [CloudDisk_SyncFolder](capi-clouddisk-clouddisk-syncfolder.md). |
-| size_t *count | Pointer to the number of sync roots registered by the current cloud disk. |
+| [CloudDisk_SyncFolder](capi-clouddisk-clouddisk-syncfolder.md) \*\*syncFolders | Double pointer to the sync root path array [CloudDisk_SyncFolder](capi-clouddisk-clouddisk-syncfolder.md). |
+| size_t \*count | Pointer to the number of sync roots registered by the current cloud disk. |
 
 **Returns**:
 
@@ -641,7 +641,7 @@ Updates the sync root alias.
 | Parameter | Description |
 | -- | -- |
 | const CloudDisk_SyncFolderPath syncFolderPath | Sync root path. For details, see [CloudDisk_PathInfo](capi-clouddisk-clouddisk-pathinfo.md). |
-| const char *customAlias | Indicates the user-defined alias. |
+| const char \*customAlias | Indicates the user-defined alias. |
 | size_t customAliasLength | Length of the custom alias. Value range: [0, 255]. |
 
 **Returns**:
@@ -673,7 +673,7 @@ Creates a placeholder file in the registered sync root path. When the placeholde
 | const CloudDisk_SyncFolderPath syncFolderPath | Registered sync root path. |
 | [const CloudDisk_PathInfo](capi-clouddisk-clouddisk-pathinfo.md) relativePathInfo | Relative path in the sync root. |
 | [const OH_CloudDisk_PlaceholderInfo](capi-clouddisk-oh-clouddisk-placeholderinfo.md) placeholderInfo | Placeholder metadata information. |
-| [const OH_CloudDisk_PlaceholderCustomInfo](capi-clouddisk-oh-clouddisk-placeholdercustominfo.md) *customInfo | Optional opaque custom information. **NULL** indicates that the information is not provided. |
+| [const OH_CloudDisk_PlaceholderCustomInfo](capi-clouddisk-oh-clouddisk-placeholdercustominfo.md) \*customInfo | Optional opaque custom information. **NULL** indicates that the information is not provided. |
 
 **Returns**:
 
@@ -703,7 +703,7 @@ Checks whether a file in a sync folder is a placeholder file.
 | -- | -- |
 | const CloudDisk_SyncFolderPath syncFolderPath | [in] Indicates the registered sync folder path. |
 | [const CloudDisk_PathInfo](capi-clouddisk-clouddisk-pathinfo.md) relativePathInfo | [in] Indicates the relative path in the sync folder. |
-| bool *isPlaceholder | [out] Output parameter. The value is valid only when the return value is [CLOUD_DISK_OK](capi-cloud-disk-error-code-h.md#clouddisk_errorcode). Returns true if the file is a placeholder file; returns false otherwise. The value is set to false on error. |
+| bool \*isPlaceholder | [out] Output parameter. The value is valid only when the return value is [CLOUD_DISK_OK](capi-cloud-disk-error-code-h.md#clouddisk_errorcode). Returns true if the file is a placeholder file; returns false otherwise. The value is set to false on error. |
 
 **Returns**:
 
@@ -733,7 +733,7 @@ Gets the placeholder state of a file in a registered sync folder.
 | -- | -- |
 | const CloudDisk_SyncFolderPath syncFolderPath | [in] Indicates the registered sync folder path. |
 | [const CloudDisk_PathInfo](capi-clouddisk-clouddisk-pathinfo.md) relativePathInfo | [in] Indicates the relative path in the sync folder. |
-| [OH_CloudDisk_PlaceholderState](capi-oh-cloud-disk-manager-h.md#oh_clouddisk_placeholderstate) *state | [out] Output parameter. The placeholder state. The value is set to [OH_CLOUD_DISK_PLACEHOLDER_STATE_NONE](capi-oh-cloud-disk-manager-h.md#oh_clouddisk_placeholderstate) on error. |
+| [OH_CloudDisk_PlaceholderState](capi-oh-cloud-disk-manager-h.md#oh_clouddisk_placeholderstate) \*state | [out] Output parameter. The placeholder state. The value is set to [OH_CLOUD_DISK_PLACEHOLDER_STATE_NONE](capi-oh-cloud-disk-manager-h.md#oh_clouddisk_placeholderstate) on error. |
 
 **Returns**:
 
@@ -851,7 +851,7 @@ Updates file metadata (supports placeholder and normal files).
 | const CloudDisk_SyncFolderPath syncFolderPath | [in] Indicates the registered sync folder path. |
 | [const CloudDisk_PathInfo](capi-clouddisk-clouddisk-pathinfo.md) relativePathInfo | [in] Indicates the relative path in the sync folder. |
 | [const OH_CloudDisk_PlaceholderInfo](capi-clouddisk-oh-clouddisk-placeholderinfo.md) placeholderInfo | [in] Indicates the placeholder metadata. |
-| [const OH_CloudDisk_PlaceholderCustomInfo](capi-clouddisk-oh-clouddisk-placeholdercustominfo.md) *customInfo | [in] Optional opaque custom information. NULL means the existing value is preserved. |
+| [const OH_CloudDisk_PlaceholderCustomInfo](capi-clouddisk-oh-clouddisk-placeholdercustominfo.md) \*customInfo | [in] Optional opaque custom information. NULL means the existing value is preserved. |
 
 **Returns**:
 
@@ -881,8 +881,8 @@ Gets opaque custom information associated with a placeholder.
 | -- | -- |
 | const CloudDisk_SyncFolderPath syncFolderPath | [in] Indicates the registered sync folder path. |
 | [const CloudDisk_PathInfo](capi-clouddisk-clouddisk-pathinfo.md) relativePathInfo | [in] Indicates the relative path in the sync folder. |
-| uint8_t *dataBuf | [out] Caller-allocated output buffer. |
-| size_t *inOutDataLength | [out] Input buffer capacity and output actual data length. |
+| uint8_t \*dataBuf | [out] Caller-allocated output buffer. |
+| size_t \*inOutDataLength | [out] Input buffer capacity and output actual data length. |
 
 **Returns**:
 
@@ -910,8 +910,8 @@ Registers a callback table for hydration and dehydrate requests.
 
 | Parameter | Description |
 | -- | -- |
-| onst CloudDisk_SyncFolderPath syncFolderPath | [in] Indicates the registered sync folder path. |
-| void (*callback)(const OH_CloudDisk_CallbackReqHead reqHead | [in] Registered callback. |
+| const CloudDisk_SyncFolderPath syncFolderPath | [in] Indicates the registered sync folder path. |
+| void (\*callback)(const OH_CloudDisk_CallbackReqHead reqHead, OH_CloudDisk_CallbackContext reqContext) | [in] Registered callback. |
 
 **Returns**:
 
@@ -1002,8 +1002,8 @@ Actively hydrates a placeholder file or cancels hydration.
 
 | Parameter | Description |
 | -- | -- |
-| const CloudDisk_SyncFolderPath *syncFolderPath | [in] Indicates the registered sync folder path. |
-| [const CloudDisk_PathInfo](capi-clouddisk-clouddisk-pathinfo.md) *filePath | [in] Indicates the relative path in the sync folder. |
+| const CloudDisk_SyncFolderPath \*syncFolderPath | [in] Indicates the registered sync folder path. |
+| [const CloudDisk_PathInfo](capi-clouddisk-clouddisk-pathinfo.md) \*filePath | [in] Indicates the relative path in the sync folder. |
 | [OH_CloudDisk_CallbackType](capi-oh-cloud-disk-manager-h.md#oh_clouddisk_callbacktype) type | [in] Indicates the callback type for hydration or cancellation. |
 | [OH_CloudDisk_HydratePriority](capi-oh-cloud-disk-manager-h.md#oh_clouddisk_hydratepriority) priority | [in] Indicates the hydrate priority. |
 
@@ -1033,8 +1033,8 @@ Dehydrates a fully hydrated placeholder file.
 
 | Parameter | Description |
 | -- | -- |
-| const CloudDisk_SyncFolderPath *syncFolderPath | [in] Indicates the registered sync folder path. |
-| [const CloudDisk_PathInfo](capi-clouddisk-clouddisk-pathinfo.md) *filePath | [in] Indicates the relative path in the sync folder. |
+| const CloudDisk_SyncFolderPath \*syncFolderPath | [in] Indicates the registered sync folder path. |
+| [const CloudDisk_PathInfo](capi-clouddisk-clouddisk-pathinfo.md) \*filePath | [in] Indicates the relative path in the sync folder. |
 
 **Returns**:
 
@@ -1062,7 +1062,7 @@ Registers a sync folder with placeholder support info.
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_CloudDisk_SyncFolderEx](capi-clouddisk-oh-clouddisk-syncfolderex.md) *syncFolder | [in] Indicates the sync folder with placeholder support. |
+| [const OH_CloudDisk_SyncFolderEx](capi-clouddisk-oh-clouddisk-syncfolderex.md) \*syncFolder | [in] Indicates the sync folder with placeholder support. |
 
 **Returns**:
 
@@ -1090,8 +1090,8 @@ Gets the sync folders with placeholder support info.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_CloudDisk_SyncFolderEx](capi-clouddisk-oh-clouddisk-syncfolderex.md) **syncFolders | [out] Output parameter. <br> Returns the array of [OH_CloudDisk_SyncFolderEx](capi-clouddisk-oh-clouddisk-syncfolderex.md) to store the sync folders. |
-| size_t *count | [out] Output parameter. Returns the number of sync folders. |
+| [OH_CloudDisk_SyncFolderEx](capi-clouddisk-oh-clouddisk-syncfolderex.md) \*\*syncFolders | [out] Output parameter. <br> Returns the array of [OH_CloudDisk_SyncFolderEx](capi-clouddisk-oh-clouddisk-syncfolderex.md) to store the sync folders. |
+| size_t \*count | [out] Output parameter. Returns the number of sync folders. |
 
 **Returns**:
 

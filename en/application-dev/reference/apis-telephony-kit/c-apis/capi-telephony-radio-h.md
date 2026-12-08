@@ -20,8 +20,8 @@ Provides C interface for the telephony radio.
 
 | Name | Description |
 | -- | -- |
-| [Telephony_RadioResult OH_Telephony_GetNetworkState(Telephony_NetworkState *state)](#oh_telephony_getnetworkstate) | Obtains the network status. |
-| [Telephony_RadioResult OH_Telephony_GetNetworkStateForSlot(int32_t slotId, Telephony_NetworkState *state)](#oh_telephony_getnetworkstateforslot) | Obtains the network status of the SIM card in the specified slot. |
+| [Telephony_RadioResult OH_Telephony_GetNetworkState(Telephony_NetworkState \*state)](#oh_telephony_getnetworkstate) | Obtains the network status. |
+| [Telephony_RadioResult OH_Telephony_GetNetworkStateForSlot(int32_t slotId, Telephony_NetworkState \*state)](#oh_telephony_getnetworkstateforslot) | Obtains the network status of the SIM card in the specified slot. |
 
 ## Function description
 
@@ -47,7 +47,7 @@ Obtains the network status.
 
 | Parameter | Description |
 | -- | -- |
-| [Telephony_NetworkState](capi-telephony-telephony-networkstate.md) *state | Structure of the network status information received by the user. |
+| [Telephony_NetworkState](capi-telephony-telephony-networkstate.md) \*state | Structure of the network status information received by the user. |
 
 **Returns**:
 
@@ -78,7 +78,7 @@ Obtains the network status of the SIM card in the specified slot.
 | Parameter | Description |
 | -- | -- |
 | int32_t slotId | Card slot ID. |
-| [Telephony_NetworkState](capi-telephony-telephony-networkstate.md) *state | Structure of the network status information received by the user. |
+| [Telephony_NetworkState](capi-telephony-telephony-networkstate.md) \*state | Structure of the network status information received by the user. |
 
 **Returns**:
 

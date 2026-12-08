@@ -25,44 +25,44 @@ Declare avsession interface.
 
 | Name | typedef keyword | Description |
 | -- | -- | -- |
-| [typedef AVSessionCallback_Result (\*OH_AVSessionCallback_OnCommand)(OH_AVSession* session, AVSession_ControlCommand command, void* userData)](#oh_avsessioncallback_oncommand) | OH_AVSessionCallback_OnCommand | Declaring the callback struct for playback command |
-| [typedef AVSessionCallback_Result (\*OH_AVSessionCallback_OnFastForward)(OH_AVSession* session, uint32_t seekTime, void* userData)](#oh_avsessioncallback_onfastforward) | OH_AVSessionCallback_OnFastForward | Declaring the callback struct for forward command |
-| [typedef AVSessionCallback_Result (\*OH_AVSessionCallback_OnRewind)(OH_AVSession* session, uint32_t seekTime, void* userData)](#oh_avsessioncallback_onrewind) | OH_AVSessionCallback_OnRewind | Declaring the callback struct for rewind command |
-| [typedef AVSessionCallback_Result (\*OH_AVSessionCallback_OnSeek)(OH_AVSession* session, uint64_t seekTime, void* userData)](#oh_avsessioncallback_onseek) | OH_AVSessionCallback_OnSeek | Declaring the callback struct for seek command |
-| [typedef AVSessionCallback_Result (\*OH_AVSessionCallback_OnSetLoopMode)(OH_AVSession* session, AVSession_LoopMode curLoopMode, void* userData)](#oh_avsessioncallback_onsetloopmode) | OH_AVSessionCallback_OnSetLoopMode | Declaring the callback struct for set loop mode command |
-| [typedef AVSessionCallback_Result (\*OH_AVSessionCallback_OnToggleFavorite)(OH_AVSession* session, const char* assetId, void* userData)](#oh_avsessioncallback_ontogglefavorite) | OH_AVSessionCallback_OnToggleFavorite | Declaring the callback struct for toggle favorite command |
-| [typedef AVSessionCallback_Result (\*OH_AVSessionCallback_OutputDeviceChange)(OH_AVSession* session, AVSession_ConnectionState state, AVSession_OutputDeviceInfo* outputDeviceInfo)](#oh_avsessioncallback_outputdevicechange) | OH_AVSessionCallback_OutputDeviceChange | Declaring the callback struct for output device change |
-| [AVSession_ErrCode OH_AVSession_Create(AVSession_Type sessionType, const char* sessionTag, const char* bundleName, const char* abilityName, OH_AVSession** avsession)](#oh_avsession_create) | - | Request to create the avsession. |
-| [AVSession_ErrCode OH_AVSession_Destroy(OH_AVSession* avsession)](#oh_avsession_destroy) | - | Request to destroy the avsession. |
-| [AVSession_ErrCode OH_AVSession_Activate(OH_AVSession* avsession)](#oh_avsession_activate) | - | Activate the avsession. |
-| [AVSession_ErrCode OH_AVSession_Deactivate(OH_AVSession* avsession)](#oh_avsession_deactivate) | - | Deactivate the avsession. |
-| [AVSession_ErrCode OH_AVSession_GetSessionType(OH_AVSession* avsession, AVSession_Type* sessionType)](#oh_avsession_getsessiontype) | - | Get session type. |
-| [AVSession_ErrCode OH_AVSession_GetSessionId(OH_AVSession* avsession, const char** sessionId)](#oh_avsession_getsessionid) | - | Get session id. |
-| [AVSession_ErrCode OH_AVSession_SetAVMetadata(OH_AVSession* avsession, OH_AVMetadata* avmetadata)](#oh_avsession_setavmetadata) | - | Request to set av metadata. |
-| [AVSession_ErrCode OH_AVSession_SetPlaybackState(OH_AVSession* avsession, AVSession_PlaybackState playbackState)](#oh_avsession_setplaybackstate) | - | Request to set av playbackstate. |
-| [AVSession_ErrCode OH_AVSession_SetPlaybackPosition(OH_AVSession* avsession, AVSession_PlaybackPosition* playbackPosition)](#oh_avsession_setplaybackposition) | - | Request to set playback position. |
-| [AVSession_ErrCode OH_AVSession_SetFavorite(OH_AVSession* avsession, bool favorite)](#oh_avsession_setfavorite) | - | Request to set favorite state. |
-| [AVSession_ErrCode OH_AVSession_SetLoopMode(OH_AVSession* avsession, AVSession_LoopMode loopMode)](#oh_avsession_setloopmode) | - | Request to set loop mode. |
-| [AVSession_ErrCode OH_AVSession_SetRemoteCastEnabled(OH_AVSession* avsession, bool enabled)](#oh_avsession_setremotecastenabled) | - | Request to enable remote cast. |
-| [AVSession_ErrCode OH_AVSession_RegisterCommandCallback(OH_AVSession* avsession, AVSession_ControlCommand command, OH_AVSessionCallback_OnCommand callback, void* userData)](#oh_avsession_registercommandcallback) | - | Request to register command callback. |
-| [AVSession_ErrCode OH_AVSession_UnregisterCommandCallback(OH_AVSession* avsession, AVSession_ControlCommand command, OH_AVSessionCallback_OnCommand callback)](#oh_avsession_unregistercommandcallback) | - | Request to unregister command callback. |
-| [AVSession_ErrCode OH_AVSession_RegisterForwardCallback(OH_AVSession* avsession, OH_AVSessionCallback_OnFastForward callback, void* userData)](#oh_avsession_registerforwardcallback) | - | Request to register fastforward callback. |
-| [AVSession_ErrCode OH_AVSession_UnregisterForwardCallback(OH_AVSession* avsession, OH_AVSessionCallback_OnFastForward callback)](#oh_avsession_unregisterforwardcallback) | - | Request to unregister fastforward callback. |
-| [AVSession_ErrCode OH_AVSession_RegisterRewindCallback(OH_AVSession* avsession, OH_AVSessionCallback_OnRewind callback, void* userData)](#oh_avsession_registerrewindcallback) | - | Request to register rewind callback. |
-| [AVSession_ErrCode OH_AVSession_UnregisterRewindCallback(OH_AVSession* avsession, OH_AVSessionCallback_OnRewind callback)](#oh_avsession_unregisterrewindcallback) | - | Request to unregister rewind callback. |
-| [AVSession_ErrCode OH_AVSession_RegisterSeekCallback(OH_AVSession* avsession, OH_AVSessionCallback_OnSeek callback, void* userData)](#oh_avsession_registerseekcallback) | - | Request to register seek callback. |
-| [AVSession_ErrCode OH_AVSession_UnregisterSeekCallback(OH_AVSession* avsession, OH_AVSessionCallback_OnSeek callback)](#oh_avsession_unregisterseekcallback) | - | Request to unregister seek callback. |
-| [AVSession_ErrCode OH_AVSession_RegisterSetLoopModeCallback(OH_AVSession* avsession, OH_AVSessionCallback_OnSetLoopMode callback, void* userData)](#oh_avsession_registersetloopmodecallback) | - | Request to register set loopmode callback. |
-| [AVSession_ErrCode OH_AVSession_UnregisterSetLoopModeCallback(OH_AVSession* avsession, OH_AVSessionCallback_OnSetLoopMode callback)](#oh_avsession_unregistersetloopmodecallback) | - | Request to unregister set loopmode callback. |
-| [AVSession_ErrCode OH_AVSession_RegisterToggleFavoriteCallback(OH_AVSession* avsession, OH_AVSessionCallback_OnToggleFavorite callback, void* userData)](#oh_avsession_registertogglefavoritecallback) | - | Request to register toggle favorite callback. |
-| [AVSession_ErrCode OH_AVSession_UnregisterToggleFavoriteCallback(OH_AVSession* avsession, OH_AVSessionCallback_OnToggleFavorite callback)](#oh_avsession_unregistertogglefavoritecallback) | - | Request to unregister toggle favorite callback. |
-| [AVSession_ErrCode OH_AVSession_RegisterOutputDeviceChangeCallback(OH_AVSession* avsession, OH_AVSessionCallback_OutputDeviceChange callback)](#oh_avsession_registeroutputdevicechangecallback) | - | Request to register output device change callback. |
-| [AVSession_ErrCode OH_AVSession_UnregisterOutputDeviceChangeCallback(OH_AVSession* avsession, OH_AVSessionCallback_OutputDeviceChange callback)](#oh_avsession_unregisteroutputdevicechangecallback) | - | Request to unregister output device change callback. |
-| [AVSession_ErrCode OH_AVSession_AcquireSession(const char* sessionTag, const char* bundleName, const char* abilityName, OH_AVSession** avsession)](#oh_avsession_acquiresession) | - | Request to acquire an AVSession instance if already created. Call [OH_AVSession_Destroy](capi-native-avsession-h.md#oh_avsession_destroy) to release the OH_AVSession when it is not used anymore. |
-| [AVSession_ErrCode OH_AVSession_CreateAVCastController(OH_AVSession* avsession, OH_AVCastController** avcastcontroller)](#oh_avsession_createavcastcontroller) | - | Create an AVCastController object. Call [OH_AVCastController_Destroy](capi-native-avcastcontroller-h.md#oh_avcastcontroller_destroy) to release the OH_AVCastController when it is not used anymore. |
-| [AVSession_ErrCode OH_AVSession_StopCasting(OH_AVSession* avsession)](#oh_avsession_stopcasting) | - | Request to stop current cast and disconnect device connection. |
-| [AVSession_ErrCode OH_AVSession_AcquireOutputDevice(OH_AVSession* avsession, AVSession_OutputDeviceInfo** outputDeviceInfo)](#oh_avsession_acquireoutputdevice) | - | Acquire current output device. |
-| [AVSession_ErrCode OH_AVSession_ReleaseOutputDevice(OH_AVSession* avsession, AVSession_OutputDeviceInfo *outputDeviceInfo)](#oh_avsession_releaseoutputdevice) | - | Release outputDeviceInfo object. |
+| [typedef AVSessionCallback_Result (\*OH_AVSessionCallback_OnCommand)(OH_AVSession\* session, AVSession_ControlCommand command, void\* userData)](#oh_avsessioncallback_oncommand) | OH_AVSessionCallback_OnCommand | Declaring the callback struct for playback command |
+| [typedef AVSessionCallback_Result (\*OH_AVSessionCallback_OnFastForward)(OH_AVSession\* session, uint32_t seekTime, void\* userData)](#oh_avsessioncallback_onfastforward) | OH_AVSessionCallback_OnFastForward | Declaring the callback struct for forward command |
+| [typedef AVSessionCallback_Result (\*OH_AVSessionCallback_OnRewind)(OH_AVSession\* session, uint32_t seekTime, void\* userData)](#oh_avsessioncallback_onrewind) | OH_AVSessionCallback_OnRewind | Declaring the callback struct for rewind command |
+| [typedef AVSessionCallback_Result (\*OH_AVSessionCallback_OnSeek)(OH_AVSession\* session, uint64_t seekTime, void\* userData)](#oh_avsessioncallback_onseek) | OH_AVSessionCallback_OnSeek | Declaring the callback struct for seek command |
+| [typedef AVSessionCallback_Result (\*OH_AVSessionCallback_OnSetLoopMode)(OH_AVSession\* session, AVSession_LoopMode curLoopMode, void\* userData)](#oh_avsessioncallback_onsetloopmode) | OH_AVSessionCallback_OnSetLoopMode | Declaring the callback struct for set loop mode command |
+| [typedef AVSessionCallback_Result (\*OH_AVSessionCallback_OnToggleFavorite)(OH_AVSession\* session, const char\* assetId, void\* userData)](#oh_avsessioncallback_ontogglefavorite) | OH_AVSessionCallback_OnToggleFavorite | Declaring the callback struct for toggle favorite command |
+| [typedef AVSessionCallback_Result (\*OH_AVSessionCallback_OutputDeviceChange)(OH_AVSession\* session, AVSession_ConnectionState state, AVSession_OutputDeviceInfo\* outputDeviceInfo)](#oh_avsessioncallback_outputdevicechange) | OH_AVSessionCallback_OutputDeviceChange | Declaring the callback struct for output device change |
+| [AVSession_ErrCode OH_AVSession_Create(AVSession_Type sessionType, const char\* sessionTag, const char\* bundleName, const char\* abilityName, OH_AVSession\*\* avsession)](#oh_avsession_create) | - | Request to create the avsession. |
+| [AVSession_ErrCode OH_AVSession_Destroy(OH_AVSession\* avsession)](#oh_avsession_destroy) | - | Request to destroy the avsession. |
+| [AVSession_ErrCode OH_AVSession_Activate(OH_AVSession\* avsession)](#oh_avsession_activate) | - | Activate the avsession. |
+| [AVSession_ErrCode OH_AVSession_Deactivate(OH_AVSession\* avsession)](#oh_avsession_deactivate) | - | Deactivate the avsession. |
+| [AVSession_ErrCode OH_AVSession_GetSessionType(OH_AVSession\* avsession, AVSession_Type\* sessionType)](#oh_avsession_getsessiontype) | - | Get session type. |
+| [AVSession_ErrCode OH_AVSession_GetSessionId(OH_AVSession\* avsession, const char\*\* sessionId)](#oh_avsession_getsessionid) | - | Get session id. |
+| [AVSession_ErrCode OH_AVSession_SetAVMetadata(OH_AVSession\* avsession, OH_AVMetadata\* avmetadata)](#oh_avsession_setavmetadata) | - | Request to set av metadata. |
+| [AVSession_ErrCode OH_AVSession_SetPlaybackState(OH_AVSession\* avsession, AVSession_PlaybackState playbackState)](#oh_avsession_setplaybackstate) | - | Request to set av playbackstate. |
+| [AVSession_ErrCode OH_AVSession_SetPlaybackPosition(OH_AVSession\* avsession, AVSession_PlaybackPosition\* playbackPosition)](#oh_avsession_setplaybackposition) | - | Request to set playback position. |
+| [AVSession_ErrCode OH_AVSession_SetFavorite(OH_AVSession\* avsession, bool favorite)](#oh_avsession_setfavorite) | - | Request to set favorite state. |
+| [AVSession_ErrCode OH_AVSession_SetLoopMode(OH_AVSession\* avsession, AVSession_LoopMode loopMode)](#oh_avsession_setloopmode) | - | Request to set loop mode. |
+| [AVSession_ErrCode OH_AVSession_SetRemoteCastEnabled(OH_AVSession\* avsession, bool enabled)](#oh_avsession_setremotecastenabled) | - | Request to enable remote cast. |
+| [AVSession_ErrCode OH_AVSession_RegisterCommandCallback(OH_AVSession\* avsession, AVSession_ControlCommand command, OH_AVSessionCallback_OnCommand callback, void\* userData)](#oh_avsession_registercommandcallback) | - | Request to register command callback. |
+| [AVSession_ErrCode OH_AVSession_UnregisterCommandCallback(OH_AVSession\* avsession, AVSession_ControlCommand command, OH_AVSessionCallback_OnCommand callback)](#oh_avsession_unregistercommandcallback) | - | Request to unregister command callback. |
+| [AVSession_ErrCode OH_AVSession_RegisterForwardCallback(OH_AVSession\* avsession, OH_AVSessionCallback_OnFastForward callback, void\* userData)](#oh_avsession_registerforwardcallback) | - | Request to register fastforward callback. |
+| [AVSession_ErrCode OH_AVSession_UnregisterForwardCallback(OH_AVSession\* avsession, OH_AVSessionCallback_OnFastForward callback)](#oh_avsession_unregisterforwardcallback) | - | Request to unregister fastforward callback. |
+| [AVSession_ErrCode OH_AVSession_RegisterRewindCallback(OH_AVSession\* avsession, OH_AVSessionCallback_OnRewind callback, void\* userData)](#oh_avsession_registerrewindcallback) | - | Request to register rewind callback. |
+| [AVSession_ErrCode OH_AVSession_UnregisterRewindCallback(OH_AVSession\* avsession, OH_AVSessionCallback_OnRewind callback)](#oh_avsession_unregisterrewindcallback) | - | Request to unregister rewind callback. |
+| [AVSession_ErrCode OH_AVSession_RegisterSeekCallback(OH_AVSession\* avsession, OH_AVSessionCallback_OnSeek callback, void\* userData)](#oh_avsession_registerseekcallback) | - | Request to register seek callback. |
+| [AVSession_ErrCode OH_AVSession_UnregisterSeekCallback(OH_AVSession\* avsession, OH_AVSessionCallback_OnSeek callback)](#oh_avsession_unregisterseekcallback) | - | Request to unregister seek callback. |
+| [AVSession_ErrCode OH_AVSession_RegisterSetLoopModeCallback(OH_AVSession\* avsession, OH_AVSessionCallback_OnSetLoopMode callback, void\* userData)](#oh_avsession_registersetloopmodecallback) | - | Request to register set loopmode callback. |
+| [AVSession_ErrCode OH_AVSession_UnregisterSetLoopModeCallback(OH_AVSession\* avsession, OH_AVSessionCallback_OnSetLoopMode callback)](#oh_avsession_unregistersetloopmodecallback) | - | Request to unregister set loopmode callback. |
+| [AVSession_ErrCode OH_AVSession_RegisterToggleFavoriteCallback(OH_AVSession\* avsession, OH_AVSessionCallback_OnToggleFavorite callback, void\* userData)](#oh_avsession_registertogglefavoritecallback) | - | Request to register toggle favorite callback. |
+| [AVSession_ErrCode OH_AVSession_UnregisterToggleFavoriteCallback(OH_AVSession\* avsession, OH_AVSessionCallback_OnToggleFavorite callback)](#oh_avsession_unregistertogglefavoritecallback) | - | Request to unregister toggle favorite callback. |
+| [AVSession_ErrCode OH_AVSession_RegisterOutputDeviceChangeCallback(OH_AVSession\* avsession, OH_AVSessionCallback_OutputDeviceChange callback)](#oh_avsession_registeroutputdevicechangecallback) | - | Request to register output device change callback. |
+| [AVSession_ErrCode OH_AVSession_UnregisterOutputDeviceChangeCallback(OH_AVSession\* avsession, OH_AVSessionCallback_OutputDeviceChange callback)](#oh_avsession_unregisteroutputdevicechangecallback) | - | Request to unregister output device change callback. |
+| [AVSession_ErrCode OH_AVSession_AcquireSession(const char\* sessionTag, const char\* bundleName, const char\* abilityName, OH_AVSession\*\* avsession)](#oh_avsession_acquiresession) | - | Request to acquire an AVSession instance if already created. Call [OH_AVSession_Destroy](capi-native-avsession-h.md#oh_avsession_destroy) to release the OH_AVSession when it is not used anymore. |
+| [AVSession_ErrCode OH_AVSession_CreateAVCastController(OH_AVSession\* avsession, OH_AVCastController\*\* avcastcontroller)](#oh_avsession_createavcastcontroller) | - | Create an AVCastController object. Call [OH_AVCastController_Destroy](capi-native-avcastcontroller-h.md#oh_avcastcontroller_destroy) to release the OH_AVCastController when it is not used anymore. |
+| [AVSession_ErrCode OH_AVSession_StopCasting(OH_AVSession\* avsession)](#oh_avsession_stopcasting) | - | Request to stop current cast and disconnect device connection. |
+| [AVSession_ErrCode OH_AVSession_AcquireOutputDevice(OH_AVSession\* avsession, AVSession_OutputDeviceInfo\*\* outputDeviceInfo)](#oh_avsession_acquireoutputdevice) | - | Acquire current output device. |
+| [AVSession_ErrCode OH_AVSession_ReleaseOutputDevice(OH_AVSession\* avsession, AVSession_OutputDeviceInfo \*outputDeviceInfo)](#oh_avsession_releaseoutputdevice) | - | Release outputDeviceInfo object. |
 
 ## Function description
 
@@ -86,9 +86,9 @@ Declaring the callback struct for playback command
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession](capi-ohavsession-oh-avsession.md)* session | the OH_AVSession instance pointer. |
+| [OH_AVSession](capi-ohavsession-oh-avsession.md)\* session | the OH_AVSession instance pointer. |
 | [AVSession_ControlCommand](capi-native-avsession-base-h.md#avsession_controlcommand) command | playback command |
-| void* userData | userdata which is passed by register. |
+| void\* userData | userdata which is passed by register. |
 
 ### OH_AVSessionCallback_OnFastForward()
 
@@ -110,9 +110,9 @@ Declaring the callback struct for forward command
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession](capi-ohavsession-oh-avsession.md)* session | the OH_AVSession instance pointer. |
+| [OH_AVSession](capi-ohavsession-oh-avsession.md)\* session | the OH_AVSession instance pointer. |
 | uint32_t seekTime | forward time, described by milliseconds. |
-| void* userData | userdata which is passed by register. |
+| void\* userData | userdata which is passed by register. |
 
 ### OH_AVSessionCallback_OnRewind()
 
@@ -134,9 +134,9 @@ Declaring the callback struct for rewind command
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession](capi-ohavsession-oh-avsession.md)* session | the OH_AVSession instance pointer. |
+| [OH_AVSession](capi-ohavsession-oh-avsession.md)\* session | the OH_AVSession instance pointer. |
 | uint32_t seekTime | rewind time, described by milliseconds. |
-| void* userData | userdata which is passed by register. |
+| void\* userData | userdata which is passed by register. |
 
 ### OH_AVSessionCallback_OnSeek()
 
@@ -158,9 +158,9 @@ Declaring the callback struct for seek command
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession](capi-ohavsession-oh-avsession.md)* session | the OH_AVSession instance pointer. |
+| [OH_AVSession](capi-ohavsession-oh-avsession.md)\* session | the OH_AVSession instance pointer. |
 | uint64_t seekTime | position after seek, described by milliseconds. |
-| void* userData | userdata which is passed by register. |
+| void\* userData | userdata which is passed by register. |
 
 ### OH_AVSessionCallback_OnSetLoopMode()
 
@@ -182,9 +182,9 @@ Declaring the callback struct for set loop mode command
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession](capi-ohavsession-oh-avsession.md)* session | the OH_AVSession instance pointer. |
+| [OH_AVSession](capi-ohavsession-oh-avsession.md)\* session | the OH_AVSession instance pointer. |
 | [AVSession_LoopMode](capi-native-avsession-base-h.md#avsession_loopmode) curLoopMode | current loop mode. |
-| void* userData | userdata which is passed by register. |
+| void\* userData | userdata which is passed by register. |
 
 ### OH_AVSessionCallback_OnToggleFavorite()
 
@@ -206,9 +206,9 @@ Declaring the callback struct for toggle favorite command
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession](capi-ohavsession-oh-avsession.md)* session | the OH_AVSession instance pointer. |
-| const char* assetId | the assetId for which the favorite status needs to be switched. |
-| void* userData | userdata which is passed by register. |
+| [OH_AVSession](capi-ohavsession-oh-avsession.md)\* session | the OH_AVSession instance pointer. |
+| const char\* assetId | the assetId for which the favorite status needs to be switched. |
+| void\* userData | userdata which is passed by register. |
 
 ### OH_AVSessionCallback_OutputDeviceChange()
 
@@ -230,7 +230,7 @@ Declaring the callback struct for output device change
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession](capi-ohavsession-oh-avsession.md)* session | the OH_AVSession instance pointer. |
+| [OH_AVSession](capi-ohavsession-oh-avsession.md)\* session | the OH_AVSession instance pointer. |
 | [AVSession_ConnectionState](capi-native-avsession-base-h.md#avsession_connectionstate) state | the [AVSession_ConnectionState](capi-native-avsession-base-h.md#avsession_connectionstate) of output device. |
 | outputDeviceInfothe | [AVSession_OutputDeviceInfo](capi-ohavsession-avsession-outputdeviceinfo.md) pointer variable which will be set current output device info. Do not release the outputDeviceInfo pointer separately, instead call [OH_AVSession_ReleaseOutputDevice](capi-native-avsession-h.md#oh_avsession_releaseoutputdevice) to release the outputDeviceInfo when it is not used anymore. |
 
@@ -255,10 +255,10 @@ Request to create the avsession.
 | Parameter | Description |
 | -- | -- |
 | [AVSession_Type](capi-native-avsession-base-h.md#avsession_type) sessionType | The session type to set |
-| const char* sessionTag | The session tag set by the application |
-| const char* bundleName | The bundle name to set |
-| const char* abilityName | The abilityName to set |
-| [OH_AVSession](capi-ohavsession-oh-avsession.md)** avsession | Pointer to a variable to receive the OH_AVSession |
+| const char\* sessionTag | The session tag set by the application |
+| const char\* bundleName | The bundle name to set |
+| const char\* abilityName | The abilityName to set |
+| [OH_AVSession](capi-ohavsession-oh-avsession.md)\*\* avsession | Pointer to a variable to receive the OH_AVSession |
 
 **Returns**:
 
@@ -286,7 +286,7 @@ Request to destroy the avsession.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession](capi-ohavsession-oh-avsession.md)* avsession | The avsession instance pointer |
+| [OH_AVSession](capi-ohavsession-oh-avsession.md)\* avsession | The avsession instance pointer |
 
 **Returns**:
 
@@ -314,7 +314,7 @@ Activate the avsession.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession](capi-ohavsession-oh-avsession.md)* avsession | The avsession instance pointer |
+| [OH_AVSession](capi-ohavsession-oh-avsession.md)\* avsession | The avsession instance pointer |
 
 **Returns**:
 
@@ -342,7 +342,7 @@ Deactivate the avsession.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession](capi-ohavsession-oh-avsession.md)* avsession | The avsession instance pointer |
+| [OH_AVSession](capi-ohavsession-oh-avsession.md)\* avsession | The avsession instance pointer |
 
 **Returns**:
 
@@ -370,8 +370,8 @@ Get session type.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession](capi-ohavsession-oh-avsession.md)* avsession | The avsession instance pointer |
-| [AVSession_Type](capi-native-avsession-base-h.md#avsession_type)* sessionType | The returned session type |
+| [OH_AVSession](capi-ohavsession-oh-avsession.md)\* avsession | The avsession instance pointer |
+| [AVSession_Type](capi-native-avsession-base-h.md#avsession_type)\* sessionType | The returned session type |
 
 **Returns**:
 
@@ -399,8 +399,8 @@ Get session id.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession](capi-ohavsession-oh-avsession.md)* avsession | The avsession instance pointer |
-| const char** sessionId | The returned session id |
+| [OH_AVSession](capi-ohavsession-oh-avsession.md)\* avsession | The avsession instance pointer |
+| const char\*\* sessionId | The returned session id |
 
 **Returns**:
 
@@ -428,8 +428,8 @@ Request to set av metadata.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession](capi-ohavsession-oh-avsession.md)* avsession | The avsession instance pointer |
-| [OH_AVMetadata](capi-ohavsession-oh-avmetadatastruct.md)* avmetadata | The metadata to set |
+| [OH_AVSession](capi-ohavsession-oh-avsession.md)\* avsession | The avsession instance pointer |
+| [OH_AVMetadata](capi-ohavsession-oh-avmetadatastruct.md)\* avmetadata | The metadata to set |
 
 **Returns**:
 
@@ -457,7 +457,7 @@ Request to set av playbackstate.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession](capi-ohavsession-oh-avsession.md)* avsession | The avsession instance pointer |
+| [OH_AVSession](capi-ohavsession-oh-avsession.md)\* avsession | The avsession instance pointer |
 | [AVSession_PlaybackState](capi-native-avsession-base-h.md#avsession_playbackstate) playbackState | The playbackState to set |
 
 **Returns**:
@@ -486,8 +486,8 @@ Request to set playback position.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession](capi-ohavsession-oh-avsession.md)* avsession | The avsession instance pointer |
-| [AVSession_PlaybackPosition](capi-ohavsession-avsession-playbackposition.md)* playbackPosition | The playbackPosition to set |
+| [OH_AVSession](capi-ohavsession-oh-avsession.md)\* avsession | The avsession instance pointer |
+| [AVSession_PlaybackPosition](capi-ohavsession-avsession-playbackposition.md)\* playbackPosition | The playbackPosition to set |
 
 **Returns**:
 
@@ -515,7 +515,7 @@ Request to set favorite state.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession](capi-ohavsession-oh-avsession.md)* avsession | The avsession instance pointer |
+| [OH_AVSession](capi-ohavsession-oh-avsession.md)\* avsession | The avsession instance pointer |
 | bool favorite | true means making the resource to be liked, false means dislike. |
 
 **Returns**:
@@ -544,7 +544,7 @@ Request to set loop mode.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession](capi-ohavsession-oh-avsession.md)* avsession | The avsession instance pointer |
+| [OH_AVSession](capi-ohavsession-oh-avsession.md)\* avsession | The avsession instance pointer |
 | [AVSession_LoopMode](capi-native-avsession-base-h.md#avsession_loopmode) loopMode | The loopmode to be set for playback. |
 
 **Returns**:
@@ -573,7 +573,7 @@ Request to enable remote cast.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession](capi-ohavsession-oh-avsession.md)* avsession | The avsession instance pointer |
+| [OH_AVSession](capi-ohavsession-oh-avsession.md)\* avsession | The avsession instance pointer |
 | bool enabled | enable or disable remote cast |
 
 **Returns**:
@@ -602,10 +602,10 @@ Request to register command callback.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession](capi-ohavsession-oh-avsession.md)* avsession | The avsession instance pointer |
+| [OH_AVSession](capi-ohavsession-oh-avsession.md)\* avsession | The avsession instance pointer |
 | [AVSession_ControlCommand](capi-native-avsession-base-h.md#avsession_controlcommand) command | The control command type to be registered. |
 | [OH_AVSessionCallback_OnCommand](capi-native-avsession-h.md#oh_avsessioncallback_oncommand) callback | the [OH_AVSessionCallback_OnCommand](capi-native-avsession-h.md#oh_avsessioncallback_oncommand) to be registered. |
-| void* userData | User data which is passed by user. |
+| void\* userData | User data which is passed by user. |
 
 **Returns**:
 
@@ -633,7 +633,7 @@ Request to unregister command callback.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession](capi-ohavsession-oh-avsession.md)* avsession | The avsession instance pointer |
+| [OH_AVSession](capi-ohavsession-oh-avsession.md)\* avsession | The avsession instance pointer |
 | [AVSession_ControlCommand](capi-native-avsession-base-h.md#avsession_controlcommand) command | The control command type to be unregistered. |
 | [OH_AVSessionCallback_OnCommand](capi-native-avsession-h.md#oh_avsessioncallback_oncommand) callback | the [OH_AVSessionCallback_OnCommand](capi-native-avsession-h.md#oh_avsessioncallback_oncommand) to be unregistered. |
 
@@ -663,9 +663,9 @@ Request to register fastforward callback.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession](capi-ohavsession-oh-avsession.md)* avsession | The avsession instance pointer |
+| [OH_AVSession](capi-ohavsession-oh-avsession.md)\* avsession | The avsession instance pointer |
 | [OH_AVSessionCallback_OnFastForward](capi-native-avsession-h.md#oh_avsessioncallback_onfastforward) callback | the [OH_AVSessionCallback_OnFastForward](capi-native-avsession-h.md#oh_avsessioncallback_onfastforward) to be registered. |
-| void* userData | User data which is passed by user. |
+| void\* userData | User data which is passed by user. |
 
 **Returns**:
 
@@ -693,7 +693,7 @@ Request to unregister fastforward callback.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession](capi-ohavsession-oh-avsession.md)* avsession | The avsession instance pointer |
+| [OH_AVSession](capi-ohavsession-oh-avsession.md)\* avsession | The avsession instance pointer |
 | [OH_AVSessionCallback_OnFastForward](capi-native-avsession-h.md#oh_avsessioncallback_onfastforward) callback | the [OH_AVSessionCallback_OnFastForward](capi-native-avsession-h.md#oh_avsessioncallback_onfastforward) to be unregistered. |
 
 **Returns**:
@@ -722,9 +722,9 @@ Request to register rewind callback.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession](capi-ohavsession-oh-avsession.md)* avsession | The avsession instance pointer |
+| [OH_AVSession](capi-ohavsession-oh-avsession.md)\* avsession | The avsession instance pointer |
 | [OH_AVSessionCallback_OnRewind](capi-native-avsession-h.md#oh_avsessioncallback_onrewind) callback | the [OH_AVSessionCallback_OnRewind](capi-native-avsession-h.md#oh_avsessioncallback_onrewind) to be registered. |
-| void* userData | User data which is passed by user. |
+| void\* userData | User data which is passed by user. |
 
 **Returns**:
 
@@ -752,7 +752,7 @@ Request to unregister rewind callback.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession](capi-ohavsession-oh-avsession.md)* avsession | The avsession instance pointer |
+| [OH_AVSession](capi-ohavsession-oh-avsession.md)\* avsession | The avsession instance pointer |
 | [OH_AVSessionCallback_OnRewind](capi-native-avsession-h.md#oh_avsessioncallback_onrewind) callback | the [OH_AVSessionCallback_OnRewind](capi-native-avsession-h.md#oh_avsessioncallback_onrewind) to be unregistered. |
 
 **Returns**:
@@ -781,9 +781,9 @@ Request to register seek callback.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession](capi-ohavsession-oh-avsession.md)* avsession | The avsession instance pointer |
+| [OH_AVSession](capi-ohavsession-oh-avsession.md)\* avsession | The avsession instance pointer |
 | [OH_AVSessionCallback_OnSeek](capi-native-avsession-h.md#oh_avsessioncallback_onseek) callback | the [OH_AVSessionCallback_OnSeek](capi-native-avsession-h.md#oh_avsessioncallback_onseek) to be registered. |
-| void* userData | User data which is passed by user. |
+| void\* userData | User data which is passed by user. |
 
 **Returns**:
 
@@ -811,7 +811,7 @@ Request to unregister seek callback.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession](capi-ohavsession-oh-avsession.md)* avsession | The avsession instance pointer |
+| [OH_AVSession](capi-ohavsession-oh-avsession.md)\* avsession | The avsession instance pointer |
 | [OH_AVSessionCallback_OnSeek](capi-native-avsession-h.md#oh_avsessioncallback_onseek) callback | the [OH_AVSessionCallback_OnSeek](capi-native-avsession-h.md#oh_avsessioncallback_onseek) to be unregistered. |
 
 **Returns**:
@@ -840,9 +840,9 @@ Request to register set loopmode callback.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession](capi-ohavsession-oh-avsession.md)* avsession | The avsession instance pointer |
+| [OH_AVSession](capi-ohavsession-oh-avsession.md)\* avsession | The avsession instance pointer |
 | [OH_AVSessionCallback_OnSetLoopMode](capi-native-avsession-h.md#oh_avsessioncallback_onsetloopmode) callback | the [OH_AVSessionCallback_OnSetLoopMode](capi-native-avsession-h.md#oh_avsessioncallback_onsetloopmode) to be registered. |
-| void* userData | User data which is passed by user. |
+| void\* userData | User data which is passed by user. |
 
 **Returns**:
 
@@ -870,7 +870,7 @@ Request to unregister set loopmode callback.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession](capi-ohavsession-oh-avsession.md)* avsession | The avsession instance pointer |
+| [OH_AVSession](capi-ohavsession-oh-avsession.md)\* avsession | The avsession instance pointer |
 | [OH_AVSessionCallback_OnSetLoopMode](capi-native-avsession-h.md#oh_avsessioncallback_onsetloopmode) callback | the [OH_AVSessionCallback_OnSetLoopMode](capi-native-avsession-h.md#oh_avsessioncallback_onsetloopmode) to be unregistered. |
 
 **Returns**:
@@ -899,9 +899,9 @@ Request to register toggle favorite callback.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession](capi-ohavsession-oh-avsession.md)* avsession | The avsession instance pointer |
+| [OH_AVSession](capi-ohavsession-oh-avsession.md)\* avsession | The avsession instance pointer |
 | [OH_AVSessionCallback_OnToggleFavorite](capi-native-avsession-h.md#oh_avsessioncallback_ontogglefavorite) callback | the [OH_AVSessionCallback_OnToggleFavorite](capi-native-avsession-h.md#oh_avsessioncallback_ontogglefavorite) to be registered. |
-| void* userData | User data which is passed by user. |
+| void\* userData | User data which is passed by user. |
 
 **Returns**:
 
@@ -929,7 +929,7 @@ Request to unregister toggle favorite callback.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession](capi-ohavsession-oh-avsession.md)* avsession | The avsession instance pointer |
+| [OH_AVSession](capi-ohavsession-oh-avsession.md)\* avsession | The avsession instance pointer |
 | [OH_AVSessionCallback_OnToggleFavorite](capi-native-avsession-h.md#oh_avsessioncallback_ontogglefavorite) callback | the [OH_AVSessionCallback_OnToggleFavorite](capi-native-avsession-h.md#oh_avsessioncallback_ontogglefavorite) to be unregistered. |
 
 **Returns**:
@@ -958,7 +958,7 @@ Request to register output device change callback.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession](capi-ohavsession-oh-avsession.md)* avsession | The avsession instance pointer |
+| [OH_AVSession](capi-ohavsession-oh-avsession.md)\* avsession | The avsession instance pointer |
 | [OH_AVSessionCallback_OutputDeviceChange](capi-native-avsession-h.md#oh_avsessioncallback_outputdevicechange) callback | the [OH_AVSessionCallback_OutputDeviceChange](capi-native-avsession-h.md#oh_avsessioncallback_outputdevicechange) to be registered. |
 
 **Returns**:
@@ -987,7 +987,7 @@ Request to unregister output device change callback.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession](capi-ohavsession-oh-avsession.md)* avsession | The avsession instance pointer |
+| [OH_AVSession](capi-ohavsession-oh-avsession.md)\* avsession | The avsession instance pointer |
 | [OH_AVSessionCallback_OutputDeviceChange](capi-native-avsession-h.md#oh_avsessioncallback_outputdevicechange) callback | the [OH_AVSessionCallback_OutputDeviceChange](capi-native-avsession-h.md#oh_avsessioncallback_outputdevicechange) to be unregistered. |
 
 **Returns**:
@@ -1016,10 +1016,10 @@ Request to acquire an AVSession instance if already created. Call [OH_AVSession_
 
 | Parameter | Description |
 | -- | -- |
-| const char* sessionTag | The session tag set by the application |
-| const char* bundleName | The bundle name to set |
-| const char* abilityName | The abilityName name to set |
-| [OH_AVSession](capi-ohavsession-oh-avsession.md)** avsession | Pointer to a variable to receive the OH_AVSession |
+| const char\* sessionTag | The session tag set by the application |
+| const char\* bundleName | The bundle name to set |
+| const char\* abilityName | The abilityName name to set |
+| [OH_AVSession](capi-ohavsession-oh-avsession.md)\*\* avsession | Pointer to a variable to receive the OH_AVSession |
 
 **Returns**:
 
@@ -1047,8 +1047,8 @@ Create an AVCastController object. Call [OH_AVCastController_Destroy](capi-nativ
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession](capi-ohavsession-oh-avsession.md)* avsession | The avsession instance pointer |
-| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)** avcastcontroller | [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md) Pointer to a variable to receive the avcastcontroller |
+| [OH_AVSession](capi-ohavsession-oh-avsession.md)\* avsession | The avsession instance pointer |
+| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)\*\* avcastcontroller | [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md) Pointer to a variable to receive the avcastcontroller |
 
 **Returns**:
 
@@ -1076,7 +1076,7 @@ Request to stop current cast and disconnect device connection.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession](capi-ohavsession-oh-avsession.md)* avsession | The avsession instance pointer |
+| [OH_AVSession](capi-ohavsession-oh-avsession.md)\* avsession | The avsession instance pointer |
 
 **Returns**:
 
@@ -1104,8 +1104,8 @@ Acquire current output device.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession](capi-ohavsession-oh-avsession.md)* avsession | The avsession instance pointer |
-| [AVSession_OutputDeviceInfo](capi-ohavsession-avsession-outputdeviceinfo.md)** outputDeviceInfo | Pointer [AVSession_OutputDeviceInfo](capi-ohavsession-avsession-outputdeviceinfo.md) to a variable to receive the OutputDeviceInfo Do not release the outputDeviceInfo pointer separately, instead call [OH_AVSession_ReleaseOutputDevice](capi-native-avsession-h.md#oh_avsession_releaseoutputdevice) to release the outputDeviceInfo when it is not used anymore. |
+| [OH_AVSession](capi-ohavsession-oh-avsession.md)\* avsession | The avsession instance pointer |
+| [AVSession_OutputDeviceInfo](capi-ohavsession-avsession-outputdeviceinfo.md)\*\* outputDeviceInfo | Pointer [AVSession_OutputDeviceInfo](capi-ohavsession-avsession-outputdeviceinfo.md) to a variable to receive the OutputDeviceInfo Do not release the outputDeviceInfo pointer separately, instead call [OH_AVSession_ReleaseOutputDevice](capi-native-avsession-h.md#oh_avsession_releaseoutputdevice) to release the outputDeviceInfo when it is not used anymore. |
 
 **Returns**:
 
@@ -1133,8 +1133,8 @@ Release outputDeviceInfo object.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVSession](capi-ohavsession-oh-avsession.md)* avsession | The avsession instance pointer |
-| [AVSession_OutputDeviceInfo](capi-ohavsession-avsession-outputdeviceinfo.md) *outputDeviceInfo | outputdeivce should be released. |
+| [OH_AVSession](capi-ohavsession-oh-avsession.md)\* avsession | The avsession instance pointer |
+| [AVSession_OutputDeviceInfo](capi-ohavsession-avsession-outputdeviceinfo.md) \*outputDeviceInfo | outputdeivce should be released. |
 
 **Returns**:
 

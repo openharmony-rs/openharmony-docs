@@ -20,26 +20,26 @@ Declares the APIs used to access HUKS.
 
 | Name | typedef keyword | Description |
 | -- | -- | -- |
-| [struct OH_Huks_Result OH_Huks_GetSdkVersion(struct OH_Huks_Blob *sdkVersion)](#oh_huks_getsdkversion) | - | Obtains the current HUKS SDK version number. |
-| [struct OH_Huks_Result OH_Huks_GenerateKeyItem(const struct OH_Huks_Blob *keyAlias, const struct OH_Huks_ParamSet *paramSetIn, struct OH_Huks_ParamSet *paramSetOut)](#oh_huks_generatekeyitem) | - | Generates a key. |
-| [struct OH_Huks_Result OH_Huks_ImportKeyItem(const struct OH_Huks_Blob *keyAlias, const struct OH_Huks_ParamSet *paramSet, const struct OH_Huks_Blob *key)](#oh_huks_importkeyitem) | - | Imports a key in plaintext. |
-| [struct OH_Huks_Result OH_Huks_ImportWrappedKeyItem(const struct OH_Huks_Blob *keyAlias, const struct OH_Huks_Blob *wrappingKeyAlias, const struct OH_Huks_ParamSet *paramSet, const struct OH_Huks_Blob *wrappedKeyData)](#oh_huks_importwrappedkeyitem) | - | Imports a key in ciphertext. |
-| [struct OH_Huks_Result OH_Huks_ExportPublicKeyItem(const struct OH_Huks_Blob *keyAlias, const struct OH_Huks_ParamSet *paramSet, struct OH_Huks_Blob *key)](#oh_huks_exportpublickeyitem) | - | Exports the public key. |
-| [struct OH_Huks_Result OH_Huks_DeleteKeyItem(const struct OH_Huks_Blob *keyAlias, const struct OH_Huks_ParamSet *paramSet)](#oh_huks_deletekeyitem) | - | Deletes a key. |
-| [struct OH_Huks_Result OH_Huks_GetKeyItemParamSet(const struct OH_Huks_Blob *keyAlias, const struct OH_Huks_ParamSet *paramSetIn, struct OH_Huks_ParamSet *paramSetOut)](#oh_huks_getkeyitemparamset) | - | Obtains the properties of a key. |
-| [struct OH_Huks_Result OH_Huks_IsKeyItemExist(const struct OH_Huks_Blob *keyAlias, const struct OH_Huks_ParamSet *paramSet)](#oh_huks_iskeyitemexist) | - | Checks whether a key exists. |
-| [struct OH_Huks_Result OH_Huks_AttestKeyItem(const struct OH_Huks_Blob *keyAlias, const struct OH_Huks_ParamSet *paramSet, struct OH_Huks_CertChain *certChain)](#oh_huks_attestkeyitem) | - | Obtains the certificate chain of a key. This API is open only to system applications. |
-| [struct OH_Huks_Result OH_Huks_AnonAttestKeyItem(const struct OH_Huks_Blob *keyAlias, const struct OH_Huks_ParamSet *paramSet, struct OH_Huks_CertChain *certChain)](#oh_huks_anonattestkeyitem) | - | Obtains the certificate chain of a key. This is a networking duration interface caller need to get the certChain in asynchronous thread |
-| [struct OH_Huks_Result OH_Huks_AnonAttestKeyItemOffline(const struct OH_Huks_Blob *keyAlias, const struct OH_Huks_ParamSet *paramSet, struct OH_Huks_CertChain *certChain)](#oh_huks_anonattestkeyitemoffline) | - | Obtain the anonymous key certificate offline. The offline key certificate depends on the network. You need to periodically connect to the network and use this interface to update the offline certificate. The offline anonymous key proof requires that the local time is accurate. Otherwise, the peer authentication certificate may expire and cannot work properly. |
-| [typedef void (\*OH_Huks_AsyncAnonAttestCallback)(void *outOwnedCtxData, int32_t result, const struct OH_Huks_CertChain *outBorrowedCertChain)](#oh_huks_asyncanonattestcallback) | OH_Huks_AsyncAnonAttestCallback | Callback function pointer for receiving the asynchronous anonymous attestation result. |
-| [struct OH_Huks_Result OH_Huks_AsyncAnonAttestKeyItem(const struct OH_Huks_Blob *keyAlias, const struct OH_Huks_ParamSet *paramSet, const OH_Huks_AsyncAnonAttestCallback callback, void *ctxData)](#oh_huks_asyncanonattestkeyitem) | - | Obtains the certificate chain of a key. Asynchronously performs anonymous attestation for a specified key. This is a time-consuming network interface. |
-| [struct OH_Huks_Result OH_Huks_InitSession(const struct OH_Huks_Blob *keyAlias, const struct OH_Huks_ParamSet *paramSet, struct OH_Huks_Blob *handle, struct OH_Huks_Blob *token)](#oh_huks_initsession) | - | Initializes a key session. This function returns a session handle (mandatory) and a challenge value (optional) . |
-| [struct OH_Huks_Result OH_Huks_UpdateSession(const struct OH_Huks_Blob *handle, const struct OH_Huks_ParamSet *paramSet, const struct OH_Huks_Blob *inData, struct OH_Huks_Blob *outData)](#oh_huks_updatesession) | - | Adds data by segment for the key operation, performs the related key operation, and outputs the processed data. |
-| [struct OH_Huks_Result OH_Huks_FinishSession(const struct OH_Huks_Blob *handle, const struct OH_Huks_ParamSet *paramSet, const struct OH_Huks_Blob *inData, struct OH_Huks_Blob *outData)](#oh_huks_finishsession) | - | Finishes a key session. |
-| [struct OH_Huks_Result OH_Huks_AbortSession(const struct OH_Huks_Blob *handle, const struct OH_Huks_ParamSet *paramSet)](#oh_huks_abortsession) | - | Aborts a key session. |
-| [struct OH_Huks_Result OH_Huks_ListAliases(const struct OH_Huks_ParamSet *paramSet, struct OH_Huks_KeyAliasSet **outData)](#oh_huks_listaliases) | - | Obtains the key alias set. |
-| [struct OH_Huks_Result OH_Huks_WrapKey(const struct OH_Huks_Blob *keyAlias, const struct OH_Huks_ParamSet *paramSet, struct OH_Huks_Blob *wrappedKey)](#oh_huks_wrapkey) | - | Exports a wrapped key. |
-| [struct OH_Huks_Result OH_Huks_UnwrapKey(const struct OH_Huks_Blob *keyAlias, const struct OH_Huks_ParamSet *paramSet, struct OH_Huks_Blob *wrappedKey)](#oh_huks_unwrapkey) | - | Imports a wrapped key. |
+| [struct OH_Huks_Result OH_Huks_GetSdkVersion(struct OH_Huks_Blob \*sdkVersion)](#oh_huks_getsdkversion) | - | Obtains the current HUKS SDK version number. |
+| [struct OH_Huks_Result OH_Huks_GenerateKeyItem(const struct OH_Huks_Blob \*keyAlias, const struct OH_Huks_ParamSet \*paramSetIn, struct OH_Huks_ParamSet \*paramSetOut)](#oh_huks_generatekeyitem) | - | Generates a key. |
+| [struct OH_Huks_Result OH_Huks_ImportKeyItem(const struct OH_Huks_Blob \*keyAlias, const struct OH_Huks_ParamSet \*paramSet, const struct OH_Huks_Blob \*key)](#oh_huks_importkeyitem) | - | Imports a key in plaintext. |
+| [struct OH_Huks_Result OH_Huks_ImportWrappedKeyItem(const struct OH_Huks_Blob \*keyAlias, const struct OH_Huks_Blob \*wrappingKeyAlias, const struct OH_Huks_ParamSet \*paramSet, const struct OH_Huks_Blob \*wrappedKeyData)](#oh_huks_importwrappedkeyitem) | - | Imports a key in ciphertext. |
+| [struct OH_Huks_Result OH_Huks_ExportPublicKeyItem(const struct OH_Huks_Blob \*keyAlias, const struct OH_Huks_ParamSet \*paramSet, struct OH_Huks_Blob \*key)](#oh_huks_exportpublickeyitem) | - | Exports the public key. |
+| [struct OH_Huks_Result OH_Huks_DeleteKeyItem(const struct OH_Huks_Blob \*keyAlias, const struct OH_Huks_ParamSet \*paramSet)](#oh_huks_deletekeyitem) | - | Deletes a key. |
+| [struct OH_Huks_Result OH_Huks_GetKeyItemParamSet(const struct OH_Huks_Blob \*keyAlias, const struct OH_Huks_ParamSet \*paramSetIn, struct OH_Huks_ParamSet \*paramSetOut)](#oh_huks_getkeyitemparamset) | - | Obtains the properties of a key. |
+| [struct OH_Huks_Result OH_Huks_IsKeyItemExist(const struct OH_Huks_Blob \*keyAlias, const struct OH_Huks_ParamSet \*paramSet)](#oh_huks_iskeyitemexist) | - | Checks whether a key exists. |
+| [struct OH_Huks_Result OH_Huks_AttestKeyItem(const struct OH_Huks_Blob \*keyAlias, const struct OH_Huks_ParamSet \*paramSet, struct OH_Huks_CertChain \*certChain)](#oh_huks_attestkeyitem) | - | Obtains the certificate chain of a key. This API is open only to system applications. |
+| [struct OH_Huks_Result OH_Huks_AnonAttestKeyItem(const struct OH_Huks_Blob \*keyAlias, const struct OH_Huks_ParamSet \*paramSet, struct OH_Huks_CertChain \*certChain)](#oh_huks_anonattestkeyitem) | - | Obtains the certificate chain of a key. This is a networking duration interface caller need to get the certChain in asynchronous thread |
+| [struct OH_Huks_Result OH_Huks_AnonAttestKeyItemOffline(const struct OH_Huks_Blob \*keyAlias, const struct OH_Huks_ParamSet \*paramSet, struct OH_Huks_CertChain \*certChain)](#oh_huks_anonattestkeyitemoffline) | - | Obtain the anonymous key certificate offline. The offline key certificate depends on the network. You need to periodically connect to the network and use this interface to update the offline certificate. The offline anonymous key proof requires that the local time is accurate. Otherwise, the peer authentication certificate may expire and cannot work properly. |
+| [typedef void (\*OH_Huks_AsyncAnonAttestCallback)(void \*outOwnedCtxData, int32_t result, const struct OH_Huks_CertChain \*outBorrowedCertChain)](#oh_huks_asyncanonattestcallback) | OH_Huks_AsyncAnonAttestCallback | Callback function pointer for receiving the asynchronous anonymous attestation result. |
+| [struct OH_Huks_Result OH_Huks_AsyncAnonAttestKeyItem(const struct OH_Huks_Blob \*keyAlias, const struct OH_Huks_ParamSet \*paramSet, const OH_Huks_AsyncAnonAttestCallback callback, void \*ctxData)](#oh_huks_asyncanonattestkeyitem) | - | Obtains the certificate chain of a key. Asynchronously performs anonymous attestation for a specified key. This is a time-consuming network interface. |
+| [struct OH_Huks_Result OH_Huks_InitSession(const struct OH_Huks_Blob \*keyAlias, const struct OH_Huks_ParamSet \*paramSet, struct OH_Huks_Blob \*handle, struct OH_Huks_Blob \*token)](#oh_huks_initsession) | - | Initializes a key session. This function returns a session handle (mandatory) and a challenge value (optional) . |
+| [struct OH_Huks_Result OH_Huks_UpdateSession(const struct OH_Huks_Blob \*handle, const struct OH_Huks_ParamSet \*paramSet, const struct OH_Huks_Blob \*inData, struct OH_Huks_Blob \*outData)](#oh_huks_updatesession) | - | Adds data by segment for the key operation, performs the related key operation, and outputs the processed data. |
+| [struct OH_Huks_Result OH_Huks_FinishSession(const struct OH_Huks_Blob \*handle, const struct OH_Huks_ParamSet \*paramSet, const struct OH_Huks_Blob \*inData, struct OH_Huks_Blob \*outData)](#oh_huks_finishsession) | - | Finishes a key session. |
+| [struct OH_Huks_Result OH_Huks_AbortSession(const struct OH_Huks_Blob \*handle, const struct OH_Huks_ParamSet \*paramSet)](#oh_huks_abortsession) | - | Aborts a key session. |
+| [struct OH_Huks_Result OH_Huks_ListAliases(const struct OH_Huks_ParamSet \*paramSet, struct OH_Huks_KeyAliasSet \*\*outData)](#oh_huks_listaliases) | - | Obtains the key alias set. |
+| [struct OH_Huks_Result OH_Huks_WrapKey(const struct OH_Huks_Blob \*keyAlias, const struct OH_Huks_ParamSet \*paramSet, struct OH_Huks_Blob \*wrappedKey)](#oh_huks_wrapkey) | - | Exports a wrapped key. |
+| [struct OH_Huks_Result OH_Huks_UnwrapKey(const struct OH_Huks_Blob \*keyAlias, const struct OH_Huks_ParamSet \*paramSet, struct OH_Huks_Blob \*wrappedKey)](#oh_huks_unwrapkey) | - | Imports a wrapped key. |
 
 ## Function description
 
@@ -63,7 +63,7 @@ Obtains the current HUKS SDK version number.
 
 | Parameter | Description |
 | -- | -- |
-| [struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) *sdkVersion | Pointer to the SDK version (string) obtained. |
+| [struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) \*sdkVersion | Pointer to the SDK version (string) obtained. |
 
 **Returns**:
 
@@ -91,9 +91,9 @@ Generates a key.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) *keyAlias | Pointer to the alias of the key to generate. The alias must be unique in the process of the service. |
-| [const struct OH_Huks_ParamSet](capi-hukstypeapi-oh-huks-paramset.md) *paramSetIn | Pointer to the parameters for generating the key. |
-| [struct OH_Huks_ParamSet](capi-hukstypeapi-oh-huks-paramset.md) *paramSetOut | If a temporary key is generated, this parameter stores the key data. If a non-temporary key is generated, this parameter can be left empty. |
+| [const struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) \*keyAlias | Pointer to the alias of the key to generate. The alias must be unique in the process of the service. |
+| [const struct OH_Huks_ParamSet](capi-hukstypeapi-oh-huks-paramset.md) \*paramSetIn | Pointer to the parameters for generating the key. |
+| [struct OH_Huks_ParamSet](capi-hukstypeapi-oh-huks-paramset.md) \*paramSetOut | If a temporary key is generated, this parameter stores the key data. If a non-temporary key is generated, this parameter can be left empty. |
 
 **Returns**:
 
@@ -121,9 +121,9 @@ Imports a key in plaintext.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) *keyAlias | Pointer to the alias of the key to import. The alias must be unique in the process of the service. |
-| [const struct OH_Huks_ParamSet](capi-hukstypeapi-oh-huks-paramset.md) *paramSet | Pointer to the properties of the key to import. |
-| [const struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) *key | Pointer to the data of the key to import, complying with the format requirements of HUKS. For details, see [native_huks_type.h](capi-native-huks-type-h.md). |
+| [const struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) \*keyAlias | Pointer to the alias of the key to import. The alias must be unique in the process of the service. |
+| [const struct OH_Huks_ParamSet](capi-hukstypeapi-oh-huks-paramset.md) \*paramSet | Pointer to the properties of the key to import. |
+| [const struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) \*key | Pointer to the data of the key to import, complying with the format requirements of HUKS. For details, see [native_huks_type.h](capi-native-huks-type-h.md). |
 
 **Returns**:
 
@@ -151,10 +151,10 @@ Imports a key in ciphertext.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) *keyAlias | Pointer to the alias of the key to import. The alias must be unique in the process of the service. |
-| [const struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) *wrappingKeyAlias | Pointer to the alias of the key used for key negotiation or digital envelope decryption. The key corresponding to this alias must already exist. The negotiated or decrypted key is then used to decrypt the key to import. |
-| [const struct OH_Huks_ParamSet](capi-hukstypeapi-oh-huks-paramset.md) *paramSet | Pointer to the parameters for importing the key in ciphertext. |
-| [const struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) *wrappedKeyData | Pointer to the data of the key to import, complying with the format requirements of HUKS. For details, see [OH_Huks_AlgSuite](capi-native-huks-type-h.md#oh_huks_algsuite). |
+| [const struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) \*keyAlias | Pointer to the alias of the key to import. The alias must be unique in the process of the service. |
+| [const struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) \*wrappingKeyAlias | Pointer to the alias of the key used for key negotiation or digital envelope decryption. The key corresponding to this alias must already exist. The negotiated or decrypted key is then used to decrypt the key to import. |
+| [const struct OH_Huks_ParamSet](capi-hukstypeapi-oh-huks-paramset.md) \*paramSet | Pointer to the parameters for importing the key in ciphertext. |
+| [const struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) \*wrappedKeyData | Pointer to the data of the key to import, complying with the format requirements of HUKS. For details, see [OH_Huks_AlgSuite](capi-native-huks-type-h.md#oh_huks_algsuite). |
 
 **Returns**:
 
@@ -182,9 +182,9 @@ Exports the public key.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) *keyAlias | Pointer to the alias of the public key to export. It must be the same as the alias used for generating the key. |
-| [const struct OH_Huks_ParamSet](capi-hukstypeapi-oh-huks-paramset.md) *paramSet | Pointer to the parameters for exporting the public key. |
-| [struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) *key | Pointer to the public key exported. |
+| [const struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) \*keyAlias | Pointer to the alias of the public key to export. It must be the same as the alias used for generating the key. |
+| [const struct OH_Huks_ParamSet](capi-hukstypeapi-oh-huks-paramset.md) \*paramSet | Pointer to the parameters for exporting the public key. |
+| [struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) \*key | Pointer to the public key exported. |
 
 **Returns**:
 
@@ -212,8 +212,8 @@ Deletes a key.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) *keyAlias | Pointer to the alias of the key to delete. It must be the same as the alias used for generating the key. |
-| [const struct OH_Huks_ParamSet](capi-hukstypeapi-oh-huks-paramset.md) *paramSet | Pointer to the parameters for deleting the key. By default, this parameter is a null pointer. The default key storage level is [OH_HUKS_AUTH_STORAGE_LEVEL_CE](capi-native-huks-type-h.md#oh_huks_authstoragelevel). |
+| [const struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) \*keyAlias | Pointer to the alias of the key to delete. It must be the same as the alias used for generating the key. |
+| [const struct OH_Huks_ParamSet](capi-hukstypeapi-oh-huks-paramset.md) \*paramSet | Pointer to the parameters for deleting the key. By default, this parameter is a null pointer. The default key storage level is [OH_HUKS_AUTH_STORAGE_LEVEL_CE](capi-native-huks-type-h.md#oh_huks_authstoragelevel). |
 
 **Returns**:
 
@@ -241,9 +241,9 @@ Obtains the properties of a key.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) *keyAlias | Pointer to the alias of the target key. |
-| [const struct OH_Huks_ParamSet](capi-hukstypeapi-oh-huks-paramset.md) *paramSetIn | Pointer to the tag required for obtaining the properties. By default, this parameter is a null pointer. |
-| [struct OH_Huks_ParamSet](capi-hukstypeapi-oh-huks-paramset.md) *paramSetOut | Pointer to the key properties obtained. |
+| [const struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) \*keyAlias | Pointer to the alias of the target key. |
+| [const struct OH_Huks_ParamSet](capi-hukstypeapi-oh-huks-paramset.md) \*paramSetIn | Pointer to the tag required for obtaining the properties. By default, this parameter is a null pointer. |
+| [struct OH_Huks_ParamSet](capi-hukstypeapi-oh-huks-paramset.md) \*paramSetOut | Pointer to the key properties obtained. |
 
 **Returns**:
 
@@ -271,8 +271,8 @@ Checks whether a key exists.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) *keyAlias | Pointer to the alias of the key to check. |
-| [const struct OH_Huks_ParamSet](capi-hukstypeapi-oh-huks-paramset.md) *paramSet | Pointer to the parameters for checking the key. By default, this parameter is a null pointer. |
+| [const struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) \*keyAlias | Pointer to the alias of the key to check. |
+| [const struct OH_Huks_ParamSet](capi-hukstypeapi-oh-huks-paramset.md) \*paramSet | Pointer to the parameters for checking the key. By default, this parameter is a null pointer. |
 
 **Returns**:
 
@@ -302,9 +302,9 @@ Obtains the certificate chain of a key. This API is open only to system applicat
 
 | Parameter | Description |
 | -- | -- |
-| [const struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) *keyAlias | Pointer to the alias of the target key. |
-| [const struct OH_Huks_ParamSet](capi-hukstypeapi-oh-huks-paramset.md) *paramSet | Pointer to the parameters for obtaining the certificate chain. |
-| [struct OH_Huks_CertChain](capi-hukstypeapi-oh-huks-certchain.md) *certChain | Pointer to the certificate chain obtained. |
+| [const struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) \*keyAlias | Pointer to the alias of the target key. |
+| [const struct OH_Huks_ParamSet](capi-hukstypeapi-oh-huks-paramset.md) \*paramSet | Pointer to the parameters for obtaining the certificate chain. |
+| [struct OH_Huks_CertChain](capi-hukstypeapi-oh-huks-certchain.md) \*certChain | Pointer to the certificate chain obtained. |
 
 **Returns**:
 
@@ -332,9 +332,9 @@ Obtains the certificate chain of a key. This is a networking duration interface 
 
 | Parameter | Description |
 | -- | -- |
-| [const struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) *keyAlias | Pointer to the alias of the target key. |
-| [const struct OH_Huks_ParamSet](capi-hukstypeapi-oh-huks-paramset.md) *paramSet | Pointer to the parameters for obtaining the certificate chain. |
-| [struct OH_Huks_CertChain](capi-hukstypeapi-oh-huks-certchain.md) *certChain | Pointer to the certificate chain obtained. |
+| [const struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) \*keyAlias | Pointer to the alias of the target key. |
+| [const struct OH_Huks_ParamSet](capi-hukstypeapi-oh-huks-paramset.md) \*paramSet | Pointer to the parameters for obtaining the certificate chain. |
+| [struct OH_Huks_CertChain](capi-hukstypeapi-oh-huks-certchain.md) \*certChain | Pointer to the certificate chain obtained. |
 
 **Returns**:
 
@@ -362,9 +362,9 @@ Obtain the anonymous key certificate offline. The offline key certificate depend
 
 | Parameter | Description |
 | -- | -- |
-| [const struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) *keyAlias | Pointer to the key alias. |
-| [const struct OH_Huks_ParamSet](capi-hukstypeapi-oh-huks-paramset.md) *paramSet | Obtains the pointer to the certificate chain parameter. |
-| [struct OH_Huks_CertChain](capi-hukstypeapi-oh-huks-certchain.md) *certChain | Pointer to the obtained certificate chain. |
+| [const struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) \*keyAlias | Pointer to the key alias. |
+| [const struct OH_Huks_ParamSet](capi-hukstypeapi-oh-huks-paramset.md) \*paramSet | Obtains the pointer to the certificate chain parameter. |
+| [struct OH_Huks_CertChain](capi-hukstypeapi-oh-huks-certchain.md) \*certChain | Pointer to the obtained certificate chain. |
 
 **Returns**:
 
@@ -392,9 +392,9 @@ Callback function pointer for receiving the asynchronous anonymous attestation r
 
 | Parameter | Description |
 | -- | -- |
-| void *outOwnedCtxData | [out] Pointer to the user-defined context data, passed back when the callback is invoked. |
+| void \*outOwnedCtxData | [out] Pointer to the user-defined context data, passed back when the callback is invoked. |
 | int32_t result | [out] Status code indicating the execution result of the asynchronous operation. |
-| [const struct OH_Huks_CertChain](capi-hukstypeapi-oh-huks-certchain.md) *outBorrowedCertChain | [out] Pointer to the returned certificate chain structure generated asynchronously. |
+| [const struct OH_Huks_CertChain](capi-hukstypeapi-oh-huks-certchain.md) \*outBorrowedCertChain | [out] Pointer to the returned certificate chain structure generated asynchronously. |
 
 ### OH_Huks_AsyncAnonAttestKeyItem()
 
@@ -416,10 +416,10 @@ Obtains the certificate chain of a key. Asynchronously performs anonymous attest
 
 | Parameter | Description |
 | -- | -- |
-| [const struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) *keyAlias | [in] Pointer to the alias of the target key. |
-| [const struct OH_Huks_ParamSet](capi-hukstypeapi-oh-huks-paramset.md) *paramSet | [in] Pointer to the parameters for obtaining the certificate chain. |
+| [const struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) \*keyAlias | [in] Pointer to the alias of the target key. |
+| [const struct OH_Huks_ParamSet](capi-hukstypeapi-oh-huks-paramset.md) \*paramSet | [in] Pointer to the parameters for obtaining the certificate chain. |
 | [const OH_Huks_AsyncAnonAttestCallback](capi-native-huks-api-h.md#oh_huks_asyncanonattestcallback) callback | [in] Pointer to the callback function invoked when the asynchronous operation completes. |
-| void *ctxData | [in] Pointer to user-defined context data, passed directly to the callback function. |
+| void \*ctxData | [in] Pointer to user-defined context data, passed directly to the callback function. |
 
 **Returns**:
 
@@ -447,10 +447,10 @@ Initializes a key session. This function returns a session handle (mandatory) an
 
 | Parameter | Description |
 | -- | -- |
-| [const struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) *keyAlias | Pointer to the alias of the key to be operated. |
-| [const struct OH_Huks_ParamSet](capi-hukstypeapi-oh-huks-paramset.md) *paramSet | Pointer to the parameters for the initialization operation. |
-| [struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) *handle | Pointer to the handle of the key session. This handle is required for subsequent operations of the same key, including [OH_Huks_UpdateSession](capi-native-huks-api-h.md#oh_huks_updatesession), [OH_Huks_FinishSession](capi-native-huks-api-h.md#oh_huks_finishsession) and [OH_Huks_AbortSession](capi-native-huks-api-h.md#oh_huks_abortsession). |
-| [struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) *token | Pointer to the token used for key access control. |
+| [const struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) \*keyAlias | Pointer to the alias of the key to be operated. |
+| [const struct OH_Huks_ParamSet](capi-hukstypeapi-oh-huks-paramset.md) \*paramSet | Pointer to the parameters for the initialization operation. |
+| [struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) \*handle | Pointer to the handle of the key session. This handle is required for subsequent operations of the same key, including [OH_Huks_UpdateSession](capi-native-huks-api-h.md#oh_huks_updatesession), [OH_Huks_FinishSession](capi-native-huks-api-h.md#oh_huks_finishsession) and [OH_Huks_AbortSession](capi-native-huks-api-h.md#oh_huks_abortsession). |
+| [struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) \*token | Pointer to the token used for key access control. |
 
 **Returns**:
 
@@ -485,10 +485,10 @@ Adds data by segment for the key operation, performs the related key operation, 
 
 | Parameter | Description |
 | -- | -- |
-| [const struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) *handle | Pointer to the key session handle, which is returned by [OH_Huks_InitSession](capi-native-huks-api-h.md#oh_huks_initsession). |
-| [const struct OH_Huks_ParamSet](capi-hukstypeapi-oh-huks-paramset.md) *paramSet | Pointer to the parameters required for the key operation. |
-| [const struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) *inData | Pointer to the data to be processed. If there is a large amount of data to be processed, you can call this function multiple times to process data by segment. |
-| [struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) *outData | Pointer to the output data. |
+| [const struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) \*handle | Pointer to the key session handle, which is returned by [OH_Huks_InitSession](capi-native-huks-api-h.md#oh_huks_initsession). |
+| [const struct OH_Huks_ParamSet](capi-hukstypeapi-oh-huks-paramset.md) \*paramSet | Pointer to the parameters required for the key operation. |
+| [const struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) \*inData | Pointer to the data to be processed. If there is a large amount of data to be processed, you can call this function multiple times to process data by segment. |
+| [struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) \*outData | Pointer to the output data. |
 
 **Returns**:
 
@@ -523,10 +523,10 @@ Finishes a key session.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) *handle | Pointer to the key session handle, which is returned by [OH_Huks_InitSession](capi-native-huks-api-h.md#oh_huks_initsession). |
-| [const struct OH_Huks_ParamSet](capi-hukstypeapi-oh-huks-paramset.md) *paramSet | Pointer to the parameters required for the key operation. |
-| [const struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) *inData | Pointer to the data to be passed in. |
-| [struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) *outData | Pointer to the output data. |
+| [const struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) \*handle | Pointer to the key session handle, which is returned by [OH_Huks_InitSession](capi-native-huks-api-h.md#oh_huks_initsession). |
+| [const struct OH_Huks_ParamSet](capi-hukstypeapi-oh-huks-paramset.md) \*paramSet | Pointer to the parameters required for the key operation. |
+| [const struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) \*inData | Pointer to the data to be passed in. |
+| [struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) \*outData | Pointer to the output data. |
 
 **Returns**:
 
@@ -561,8 +561,8 @@ Aborts a key session.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) *handle | Pointer to the key session handle, which is returned by [OH_Huks_InitSession](capi-native-huks-api-h.md#oh_huks_initsession). |
-| [const struct OH_Huks_ParamSet](capi-hukstypeapi-oh-huks-paramset.md) *paramSet | Pointer to the parameters for aborting the key session. By default, this parameter is a null pointer. |
+| [const struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) \*handle | Pointer to the key session handle, which is returned by [OH_Huks_InitSession](capi-native-huks-api-h.md#oh_huks_initsession). |
+| [const struct OH_Huks_ParamSet](capi-hukstypeapi-oh-huks-paramset.md) \*paramSet | Pointer to the parameters for aborting the key session. By default, this parameter is a null pointer. |
 
 **Returns**:
 
@@ -597,8 +597,8 @@ Obtains the key alias set.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct OH_Huks_ParamSet](capi-hukstypeapi-oh-huks-paramset.md) *paramSet | Pointer to the parameters for obtaining the key alias set. By default, this parameter is a null pointer. |
-| [struct OH_Huks_KeyAliasSet](capi-hukstypeapi-oh-huks-keyaliasset.md) **outData | Double pointer to the obtained key alias set. After the key alias set is used, you need to use [OH_Huks_FreeKeyAliasSet](capi-native-huks-param-h.md#oh_huks_freekeyaliasset) to release the memory allocated by the system. |
+| [const struct OH_Huks_ParamSet](capi-hukstypeapi-oh-huks-paramset.md) \*paramSet | Pointer to the parameters for obtaining the key alias set. By default, this parameter is a null pointer. |
+| [struct OH_Huks_KeyAliasSet](capi-hukstypeapi-oh-huks-keyaliasset.md) \*\*outData | Double pointer to the obtained key alias set. After the key alias set is used, you need to use [OH_Huks_FreeKeyAliasSet](capi-native-huks-param-h.md#oh_huks_freekeyaliasset) to release the memory allocated by the system. |
 
 **Returns**:
 
@@ -626,9 +626,9 @@ Exports a wrapped key.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) *keyAlias | Pointer to the alias of the key to export. |
-| [const struct OH_Huks_ParamSet](capi-hukstypeapi-oh-huks-paramset.md) *paramSet | Pointer to the parameters for encrypting the exported key. |
-| [struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) *wrappedKey | Pointer to the wrapped key to export. |
+| [const struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) \*keyAlias | Pointer to the alias of the key to export. |
+| [const struct OH_Huks_ParamSet](capi-hukstypeapi-oh-huks-paramset.md) \*paramSet | Pointer to the parameters for encrypting the exported key. |
+| [struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) \*wrappedKey | Pointer to the wrapped key to export. |
 
 **Returns**:
 
@@ -656,9 +656,9 @@ Imports a wrapped key.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) *keyAlias | Pointer to the alias of the key to import. The alias must be unique in the service process. Otherwise, the key will be overwritten. |
-| [const struct OH_Huks_ParamSet](capi-hukstypeapi-oh-huks-paramset.md) *paramSet | Pointer to the parameters for encrypting the imported key. |
-| [struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) *wrappedKey | Pointer to the wrapped key to import. |
+| [const struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) \*keyAlias | Pointer to the alias of the key to import. The alias must be unique in the service process. Otherwise, the key will be overwritten. |
+| [const struct OH_Huks_ParamSet](capi-hukstypeapi-oh-huks-paramset.md) \*paramSet | Pointer to the parameters for encrypting the imported key. |
+| [struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) \*wrappedKey | Pointer to the wrapped key to import. |
 
 **Returns**:
 

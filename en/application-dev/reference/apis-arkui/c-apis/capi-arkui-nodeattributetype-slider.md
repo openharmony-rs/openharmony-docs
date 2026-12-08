@@ -242,7 +242,14 @@ NODE_SLIDER_BLOCK_LINEAR_GRADIENT_COLOR
 
 **Description**
 
-Linear gradient color of the slider thumb. This attribute can be set, reset, and obtained as required through APIs.<br> **Format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md) parameter for setting the attribute:** <ul> <li>.object: The parameter type is [ArkUI_ColorStop](capi-arkui-nativemodule-arkui-colorstop.md). It specifies an array of color stops, each of which consists of a color and its stop position. Invalid colors are automatically skipped.<br>- **colors**: colors of the color stops.<br>- **stops**: stop positions of the color stops.<br>- **size**: number of colors.</li> </ul> **Format of the return value [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md):** <ul> <li>.object: The parameter type is [ArkUI_ColorStop](capi-arkui-nativemodule-arkui-colorstop.md). It specifies an array of color stops, each of which consists of a color and its stop position. Invalid colors are automatically skipped.<br>- **colors**: colors of the color stops.<br>- **stops**: stop positions of the color stops.<br>- **size**: number of colors.</li> </ul>
+Linear gradient color of the slider thumb. This attribute can be set, reset, and obtained as required through APIs.<br> **Format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md) parameter for setting the attribute:** <ul> <li>.object: The parameter type is [ArkUI_ColorStop](capi-arkui-nativemodule-arkui-colorstop.md). It specifies an array of color stops, each of whichconsists of a color and its stop position. Invalid colors are automatically skipped.<br>
+
+- **colors**: colors of the color stops.<br>
+- **stops**: stop positions of the color stops.<br>
+- **size**: number of colors.</li> </ul> **Format of the return value [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md):** <ul> <li>.object: The parameter type is [ArkUI_ColorStop](capi-arkui-nativemodule-arkui-colorstop.md). It specifies an array of color stops, each of whichconsists of a color and its stop position. Invalid colors are automatically skipped.<br>
+- **colors**: colors of the color stops.<br>
+- **stops**: stop positions of the color stops.<br>
+- **size**: number of colors.</li> </ul>
 
 <!--Device-NODE_SLIDER_BLOCK_LINEAR_GRADIENT_COLOR--><!--Device-NODE_SLIDER_BLOCK_LINEAR_GRADIENT_COLOR-End-->
 
@@ -256,7 +263,14 @@ NODE_SLIDER_TRACK_LINEAR_GRADIENT_COLOR
 
 **Description**
 
-Linear gradient color of the slider track. This attribute can be set, reset, and obtained as required through APIs.<br> **Format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md) parameter for setting the attribute:** <ul> <li>.object: The parameter type is [ArkUI_ColorStop](capi-arkui-nativemodule-arkui-colorstop.md). It specifies an array of color stops, each of which consists of a color and its stop position. Invalid colors are automatically skipped.<br>- **colors**: colors of the color stops.<br>- **stops**: stop positions of the color stops.<br>- **size**: number of colors.</li> </ul> **Format of the return value [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md):** <ul> <li>.object: The parameter type is [ArkUI_ColorStop](capi-arkui-nativemodule-arkui-colorstop.md). It specifies an array of color stops, each of which consists of a color and its stop position. Invalid colors are automatically skipped.<br>- **colors**: colors of the color stops.<br>- **stops**: stop positions of the color stops.<br>- **size**: number of colors.</li> </ul>
+Linear gradient color of the slider track. This attribute can be set, reset, and obtained as required through APIs.<br> **Format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md) parameter for setting the attribute:** <ul> <li>.object: The parameter type is [ArkUI_ColorStop](capi-arkui-nativemodule-arkui-colorstop.md). It specifies an array of color stops, each of whichconsists of a color and its stop position. Invalid colors are automatically skipped.<br>
+
+- **colors**: colors of the color stops.<br>
+- **stops**: stop positions of the color stops.<br>
+- **size**: number of colors.</li> </ul> **Format of the return value [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md):** <ul> <li>.object: The parameter type is [ArkUI_ColorStop](capi-arkui-nativemodule-arkui-colorstop.md). It specifies an array of color stops, each of whichconsists of a color and its stop position. Invalid colors are automatically skipped.<br>
+- **colors**: colors of the color stops.<br>
+- **stops**: stop positions of the color stops.<br>
+- **size**: number of colors.</li> </ul>
 
 <!--Device-NODE_SLIDER_TRACK_LINEAR_GRADIENT_COLOR--><!--Device-NODE_SLIDER_TRACK_LINEAR_GRADIENT_COLOR-End-->
 
@@ -270,7 +284,14 @@ NODE_SLIDER_SELECTED_LINEAR_GRADIENT_COLOR
 
 **Description**
 
-Linear gradient color of the selected part of the slider track. This attribute can be set, reset, and obtained as required through APIs.<br> **Format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md) parameter for setting the attribute:** <ul> <li>.object: The parameter type is [ArkUI_ColorStop](capi-arkui-nativemodule-arkui-colorstop.md). It specifies an array of color stops, each of which consists of a color and its stop position. Invalid colors are automatically skipped.<br>- **colors**: colors of the color stops.<br>- **stops**: stop positions of the color stops.<br>- **size**: number of colors.</li> </ul> **Format of the return value [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md):** <ul> <li>.object: The parameter type is [ArkUI_ColorStop](capi-arkui-nativemodule-arkui-colorstop.md). It specifies an array of color stops, each of which consists of a color and its stop position. Invalid colors are automatically skipped.<br>- **colors**: colors of the color stops.<br>- **stops**: stop positions of the color stops.<br>- **size**: number of colors.</li> </ul>
+Linear gradient color of the selected part of the slider track. This attribute can be set, reset, and obtained as required through APIs.<br> **Format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md) parameter for setting the attribute:** <ul> <li>.object: The parameter type is [ArkUI_ColorStop](capi-arkui-nativemodule-arkui-colorstop.md). It specifies an array of color stops, each of whichconsists of a color and its stop position. Invalid colors are automatically skipped.<br>
+
+- **colors**: colors of the color stops.<br>
+- **stops**: stop positions of the color stops.<br>
+- **size**: number of colors.</li> </ul> **Format of the return value [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md):** <ul> <li>.object: The parameter type is [ArkUI_ColorStop](capi-arkui-nativemodule-arkui-colorstop.md). It specifies an array of color stops, each of whichconsists of a color and its stop position. Invalid colors are automatically skipped.<br>
+- **colors**: colors of the color stops.<br>
+- **stops**: stop positions of the color stops.<br>
+- **size**: number of colors.</li> </ul>
 
 <!--Device-NODE_SLIDER_SELECTED_LINEAR_GRADIENT_COLOR--><!--Device-NODE_SLIDER_SELECTED_LINEAR_GRADIENT_COLOR-End-->
 

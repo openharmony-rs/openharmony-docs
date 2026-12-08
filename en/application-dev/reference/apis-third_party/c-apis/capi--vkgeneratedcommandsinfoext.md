@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| const void* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
+| const void\* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
 | VkShaderStageFlags shaderStages | <!--Device-VkShaderStageFlags shaderStages--><!--Device-VkShaderStageFlags shaderStages-End--> |
 | VkIndirectExecutionSetEXT indirectExecutionSet | <!--Device-VkIndirectExecutionSetEXT indirectExecutionSet--><!--Device-VkIndirectExecutionSetEXT indirectExecutionSet-End--> |
 | VkIndirectCommandsLayoutEXT indirectCommandsLayout | <!--Device-VkIndirectCommandsLayoutEXT indirectCommandsLayout--><!--Device-VkIndirectCommandsLayoutEXT indirectCommandsLayout-End--> |

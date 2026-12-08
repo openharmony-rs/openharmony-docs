@@ -18,12 +18,12 @@ Declares the condition variable interfaces in C.
 
 | Name | Description |
 | -- | -- |
-| [FFRT_C_API int ffrt_cond_init(ffrt_cond_t* cond, const ffrt_condattr_t* attr)](#ffrt_cond_init) | Initializes a condition variable.<br> The condition variable must later be destroyed by [ffrt_cond_destroy](capi-condition-variable-h.md#ffrt_cond_destroy) when no longer in use. |
-| [FFRT_C_API int ffrt_cond_signal(ffrt_cond_t* cond)](#ffrt_cond_signal) | Unblocks at least one of the threads that are blocked on a condition variable. |
-| [FFRT_C_API int ffrt_cond_broadcast(ffrt_cond_t* cond)](#ffrt_cond_broadcast) | Unblocks all threads currently blocked on a condition variable. |
-| [FFRT_C_API int ffrt_cond_wait(ffrt_cond_t* cond, ffrt_mutex_t* mutex)](#ffrt_cond_wait) | Blocks the calling thread on a condition variable.<br> The mutex must be held by the calling thread on entry. It is atomically released while the thread is blocked, and re-acquired before the function returns, so the caller regains ownership of the mutex on wakeup. The thread is unblocked by a call to [ffrt_cond_signal](capi-condition-variable-h.md#ffrt_cond_signal) or [ffrt_cond_broadcast](capi-condition-variable-h.md#ffrt_cond_broadcast) from another thread. The caller is responsible for re-checking the predicate after wakeup to guard against spurious wakeups. |
-| [FFRT_C_API int ffrt_cond_timedwait(ffrt_cond_t* cond, ffrt_mutex_t* mutex, const struct timespec* time_point)](#ffrt_cond_timedwait) | Blocks the calling thread until a given time point.<br> If [ffrt_cond_signal](capi-condition-variable-h.md#ffrt_cond_signal) or [ffrt_cond_broadcast](capi-condition-variable-h.md#ffrt_cond_broadcast) is not called to unblock the thread before `time_point` is reached, the thread is automatically unblocked. |
-| [FFRT_C_API int ffrt_cond_destroy(ffrt_cond_t* cond)](#ffrt_cond_destroy) | Destroys a condition variable.<br> The condition variable must have been initialized by [ffrt_cond_init](capi-condition-variable-h.md#ffrt_cond_init) and must not be referenced by any thread on entry. |
+| [FFRT_C_API int ffrt_cond_init(ffrt_cond_t\* cond, const ffrt_condattr_t\* attr)](#ffrt_cond_init) | Initializes a condition variable.<br> The condition variable must later be destroyed by [ffrt_cond_destroy](capi-condition-variable-h.md#ffrt_cond_destroy) when no longer in use. |
+| [FFRT_C_API int ffrt_cond_signal(ffrt_cond_t\* cond)](#ffrt_cond_signal) | Unblocks at least one of the threads that are blocked on a condition variable. |
+| [FFRT_C_API int ffrt_cond_broadcast(ffrt_cond_t\* cond)](#ffrt_cond_broadcast) | Unblocks all threads currently blocked on a condition variable. |
+| [FFRT_C_API int ffrt_cond_wait(ffrt_cond_t\* cond, ffrt_mutex_t\* mutex)](#ffrt_cond_wait) | Blocks the calling thread on a condition variable.<br> The mutex must be held by the calling thread on entry. It is atomically released while the thread is blocked, and re-acquired before the function returns, so the caller regains ownership of the mutex on wakeup. The thread is unblocked by a call to [ffrt_cond_signal](capi-condition-variable-h.md#ffrt_cond_signal) or [ffrt_cond_broadcast](capi-condition-variable-h.md#ffrt_cond_broadcast) from another thread. The caller is responsible for re-checking the predicate after wakeup to guard against spurious wakeups. |
+| [FFRT_C_API int ffrt_cond_timedwait(ffrt_cond_t\* cond, ffrt_mutex_t\* mutex, const struct timespec\* time_point)](#ffrt_cond_timedwait) | Blocks the calling thread until a given time point.<br> If [ffrt_cond_signal](capi-condition-variable-h.md#ffrt_cond_signal) or [ffrt_cond_broadcast](capi-condition-variable-h.md#ffrt_cond_broadcast) is not called to unblock the thread before `time_point` is reached, the thread is automatically unblocked. |
+| [FFRT_C_API int ffrt_cond_destroy(ffrt_cond_t\* cond)](#ffrt_cond_destroy) | Destroys a condition variable.<br> The condition variable must have been initialized by [ffrt_cond_init](capi-condition-variable-h.md#ffrt_cond_init) and must not be referenced by any thread on entry. |
 
 ## Function description
 
@@ -47,8 +47,8 @@ Initializes a condition variable.<br> The condition variable must later be destr
 
 | Parameter | Description |
 | -- | -- |
-| [ffrt_cond_t](capi-ffrt-ffrt-cond-t.md)* cond | Indicates a pointer to the condition variable. |
-| [const ffrt_condattr_t](capi-ffrt-ffrt-condattr-t.md)* attr | Indicates a pointer to the condition variable attribute. |
+| [ffrt_cond_t](capi-ffrt-ffrt-cond-t.md)\* cond | Indicates a pointer to the condition variable. |
+| [const ffrt_condattr_t](capi-ffrt-ffrt-condattr-t.md)\* attr | Indicates a pointer to the condition variable attribute. |
 
 **Returns**:
 
@@ -76,7 +76,7 @@ Unblocks at least one of the threads that are blocked on a condition variable.
 
 | Parameter | Description |
 | -- | -- |
-| [ffrt_cond_t](capi-ffrt-ffrt-cond-t.md)* cond | Indicates a pointer to the condition variable. |
+| [ffrt_cond_t](capi-ffrt-ffrt-cond-t.md)\* cond | Indicates a pointer to the condition variable. |
 
 **Returns**:
 
@@ -109,7 +109,7 @@ Unblocks all threads currently blocked on a condition variable.
 
 | Parameter | Description |
 | -- | -- |
-| [ffrt_cond_t](capi-ffrt-ffrt-cond-t.md)* cond | Indicates a pointer to the condition variable. |
+| [ffrt_cond_t](capi-ffrt-ffrt-cond-t.md)\* cond | Indicates a pointer to the condition variable. |
 
 **Returns**:
 
@@ -142,8 +142,8 @@ Blocks the calling thread on a condition variable.<br> The mutex must be held by
 
 | Parameter | Description |
 | -- | -- |
-| [ffrt_cond_t](capi-ffrt-ffrt-cond-t.md)* cond | Indicates a pointer to the condition variable. |
-| [ffrt_mutex_t](capi-ffrt-ffrt-mutex-t.md)* mutex | Indicates a pointer to the mutex held by the calling thread. |
+| [ffrt_cond_t](capi-ffrt-ffrt-cond-t.md)\* cond | Indicates a pointer to the condition variable. |
+| [ffrt_mutex_t](capi-ffrt-ffrt-mutex-t.md)\* mutex | Indicates a pointer to the mutex held by the calling thread. |
 
 **Returns**:
 
@@ -178,9 +178,9 @@ Blocks the calling thread until a given time point.<br> If [ffrt_cond_signal](ca
 
 | Parameter | Description |
 | -- | -- |
-| [ffrt_cond_t](capi-ffrt-ffrt-cond-t.md)* cond | Indicates a pointer to the condition variable. |
-| [ffrt_mutex_t](capi-ffrt-ffrt-mutex-t.md)* mutex | Indicates a pointer to the mutex. |
-| const struct timespec* time_point | Indicates the absolute time point at which the wait expires. |
+| [ffrt_cond_t](capi-ffrt-ffrt-cond-t.md)\* cond | Indicates a pointer to the condition variable. |
+| [ffrt_mutex_t](capi-ffrt-ffrt-mutex-t.md)\* mutex | Indicates a pointer to the mutex. |
+| const struct timespec\* time_point | Indicates the absolute time point at which the wait expires. |
 
 **Returns**:
 
@@ -215,7 +215,7 @@ Destroys a condition variable.<br> The condition variable must have been initial
 
 | Parameter | Description |
 | -- | -- |
-| [ffrt_cond_t](capi-ffrt-ffrt-cond-t.md)* cond | Indicates a pointer to the condition variable. |
+| [ffrt_cond_t](capi-ffrt-ffrt-cond-t.md)\* cond | Indicates a pointer to the condition variable. |
 
 **Returns**:
 

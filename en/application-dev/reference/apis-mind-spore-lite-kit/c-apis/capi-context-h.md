@@ -23,34 +23,34 @@ Provides **Context** APIs for configuring runtime information.
 | Name | Description |
 | -- | -- |
 | [OH_AI_API OH_AI_ContextHandle OH_AI_ContextCreate(void)](#oh_ai_contextcreate) | Create a context object. |
-| [OH_AI_API void OH_AI_ContextDestroy(OH_AI_ContextHandle *context)](#oh_ai_contextdestroy) | Destroy the context object. |
+| [OH_AI_API void OH_AI_ContextDestroy(OH_AI_ContextHandle \*context)](#oh_ai_contextdestroy) | Destroy the context object. |
 | [OH_AI_API void OH_AI_ContextSetThreadNum(OH_AI_ContextHandle context, int32_t thread_num)](#oh_ai_contextsetthreadnum) | Set the number of threads at runtime. |
 | [OH_AI_API int32_t OH_AI_ContextGetThreadNum(const OH_AI_ContextHandle context)](#oh_ai_contextgetthreadnum) | Obtain the current thread number setting. |
 | [OH_AI_API void OH_AI_ContextSetThreadAffinityMode(OH_AI_ContextHandle context, int mode)](#oh_ai_contextsetthreadaffinitymode) | Set the thread affinity to CPU cores. |
 | [OH_AI_API int OH_AI_ContextGetThreadAffinityMode(const OH_AI_ContextHandle context)](#oh_ai_contextgetthreadaffinitymode) | Obtain the thread affinity of CPU cores. |
-| [OH_AI_API void OH_AI_ContextSetThreadAffinityCoreList(OH_AI_ContextHandle context, const int32_t *core_list, size_t core_num)](#oh_ai_contextsetthreadaffinitycorelist) | Set the thread lists to CPU cores.<br> If core_list and mode are set by OH_AI_ContextSetThreadAffinityMode at the same time, the core_list is effective, but the mode is not effective. |
-| [OH_AI_API const int32_t *OH_AI_ContextGetThreadAffinityCoreList(const OH_AI_ContextHandle context, size_t *core_num)](#oh_ai_contextgetthreadaffinitycorelist) | Obtain the thread lists of CPU cores. |
+| [OH_AI_API void OH_AI_ContextSetThreadAffinityCoreList(OH_AI_ContextHandle context, const int32_t \*core_list, size_t core_num)](#oh_ai_contextsetthreadaffinitycorelist) | Set the thread lists to CPU cores.<br> If core_list and mode are set by OH_AI_ContextSetThreadAffinityMode at the same time, the core_list is effective, but the mode is not effective. |
+| [OH_AI_API const int32_t \*OH_AI_ContextGetThreadAffinityCoreList(const OH_AI_ContextHandle context, size_t \*core_num)](#oh_ai_contextgetthreadaffinitycorelist) | Obtain the thread lists of CPU cores. |
 | [OH_AI_API void OH_AI_ContextSetEnableParallel(OH_AI_ContextHandle context, bool is_parallel)](#oh_ai_contextsetenableparallel) | Set the status whether to perform model inference or training in parallel. |
 | [OH_AI_API bool OH_AI_ContextGetEnableParallel(const OH_AI_ContextHandle context)](#oh_ai_contextgetenableparallel) | Obtain the status whether to perform model inference or training in parallel. |
 | [OH_AI_API void OH_AI_ContextAddDeviceInfo(OH_AI_ContextHandle context, OH_AI_DeviceInfoHandle device_info)](#oh_ai_contextadddeviceinfo) | Add device info to context object. |
 | [OH_AI_API OH_AI_DeviceInfoHandle OH_AI_DeviceInfoCreate(OH_AI_DeviceType device_type)](#oh_ai_deviceinfocreate) | Create a device info object. |
-| [OH_AI_API void OH_AI_DeviceInfoDestroy(OH_AI_DeviceInfoHandle *device_info)](#oh_ai_deviceinfodestroy) | Destroy the device info object. |
-| [OH_AI_API void OH_AI_DeviceInfoSetProvider(OH_AI_DeviceInfoHandle device_info, const char *provider)](#oh_ai_deviceinfosetprovider) | Set provider's name. |
-| [OH_AI_API const char *OH_AI_DeviceInfoGetProvider(const OH_AI_DeviceInfoHandle device_info)](#oh_ai_deviceinfogetprovider) | Obtain provider's name |
-| [OH_AI_API void OH_AI_DeviceInfoSetProviderDevice(OH_AI_DeviceInfoHandle device_info, const char *device)](#oh_ai_deviceinfosetproviderdevice) | Set provider's device type. |
-| [OH_AI_API const char *OH_AI_DeviceInfoGetProviderDevice(const OH_AI_DeviceInfoHandle device_info)](#oh_ai_deviceinfogetproviderdevice) | Obtain provider's device type. |
+| [OH_AI_API void OH_AI_DeviceInfoDestroy(OH_AI_DeviceInfoHandle \*device_info)](#oh_ai_deviceinfodestroy) | Destroy the device info object. |
+| [OH_AI_API void OH_AI_DeviceInfoSetProvider(OH_AI_DeviceInfoHandle device_info, const char \*provider)](#oh_ai_deviceinfosetprovider) | Set provider's name. |
+| [OH_AI_API const char \*OH_AI_DeviceInfoGetProvider(const OH_AI_DeviceInfoHandle device_info)](#oh_ai_deviceinfogetprovider) | Obtain provider's name |
+| [OH_AI_API void OH_AI_DeviceInfoSetProviderDevice(OH_AI_DeviceInfoHandle device_info, const char \*device)](#oh_ai_deviceinfosetproviderdevice) | Set provider's device type. |
+| [OH_AI_API const char \*OH_AI_DeviceInfoGetProviderDevice(const OH_AI_DeviceInfoHandle device_info)](#oh_ai_deviceinfogetproviderdevice) | Obtain provider's device type. |
 | [OH_AI_API OH_AI_DeviceType OH_AI_DeviceInfoGetDeviceType(const OH_AI_DeviceInfoHandle device_info)](#oh_ai_deviceinfogetdevicetype) | Obtain the device type of the device info. |
 | [OH_AI_API void OH_AI_DeviceInfoSetEnableFP16(OH_AI_DeviceInfoHandle device_info, bool is_fp16)](#oh_ai_deviceinfosetenablefp16) | Set enables to perform the float16 inference, Only valid for CPU/GPU. |
 | [OH_AI_API bool OH_AI_DeviceInfoGetEnableFP16(const OH_AI_DeviceInfoHandle device_info)](#oh_ai_deviceinfogetenablefp16) | Obtain enables to perform the float16 inference, Only valid for CPU/GPU. |
 | [OH_AI_API void OH_AI_DeviceInfoSetFrequency(OH_AI_DeviceInfoHandle device_info, int frequency)](#oh_ai_deviceinfosetfrequency) | Set the NPU frequency, Only valid for NPU. |
 | [OH_AI_API int OH_AI_DeviceInfoGetFrequency(const OH_AI_DeviceInfoHandle device_info)](#oh_ai_deviceinfogetfrequency) | Obtain the NPU frequency, Only valid for NPU. |
-| [OH_AI_API NNRTDeviceDesc *OH_AI_GetAllNNRTDeviceDescs(size_t *num)](#oh_ai_getallnnrtdevicedescs) | Obtain the all device descriptions in NNRT. |
-| [OH_AI_API NNRTDeviceDesc *OH_AI_GetElementOfNNRTDeviceDescs(NNRTDeviceDesc *descs, size_t index)](#oh_ai_getelementofnnrtdevicedescs) | Obtain the specified element in NNRT device description array. |
-| [OH_AI_API void OH_AI_DestroyAllNNRTDeviceDescs(NNRTDeviceDesc **desc)](#oh_ai_destroyallnnrtdevicedescs) | Destroy the NNRT device descriptions returned by OH_AI_GetAllNNRTDeviceDescs(). |
-| [OH_AI_API size_t OH_AI_GetDeviceIdFromNNRTDeviceDesc(const NNRTDeviceDesc *desc)](#oh_ai_getdeviceidfromnnrtdevicedesc) | Obtain the device id in NNRT device description. |
-| [OH_AI_API const char *OH_AI_GetNameFromNNRTDeviceDesc(const NNRTDeviceDesc *desc)](#oh_ai_getnamefromnnrtdevicedesc) | Obtain the device name in NNRT device description. |
-| [OH_AI_API OH_AI_NNRTDeviceType OH_AI_GetTypeFromNNRTDeviceDesc(const NNRTDeviceDesc *desc)](#oh_ai_gettypefromnnrtdevicedesc) | Obtain the device type in NNRT device description. |
-| [OH_AI_API OH_AI_DeviceInfoHandle OH_AI_CreateNNRTDeviceInfoByName(const char *name)](#oh_ai_creatennrtdeviceinfobyname) | Create the NNRT device info by exactly matching the specific device name. |
+| [OH_AI_API NNRTDeviceDesc \*OH_AI_GetAllNNRTDeviceDescs(size_t \*num)](#oh_ai_getallnnrtdevicedescs) | Obtain the all device descriptions in NNRT. |
+| [OH_AI_API NNRTDeviceDesc \*OH_AI_GetElementOfNNRTDeviceDescs(NNRTDeviceDesc \*descs, size_t index)](#oh_ai_getelementofnnrtdevicedescs) | Obtain the specified element in NNRT device description array. |
+| [OH_AI_API void OH_AI_DestroyAllNNRTDeviceDescs(NNRTDeviceDesc \*\*desc)](#oh_ai_destroyallnnrtdevicedescs) | Destroy the NNRT device descriptions returned by OH_AI_GetAllNNRTDeviceDescs(). |
+| [OH_AI_API size_t OH_AI_GetDeviceIdFromNNRTDeviceDesc(const NNRTDeviceDesc \*desc)](#oh_ai_getdeviceidfromnnrtdevicedesc) | Obtain the device id in NNRT device description. |
+| [OH_AI_API const char \*OH_AI_GetNameFromNNRTDeviceDesc(const NNRTDeviceDesc \*desc)](#oh_ai_getnamefromnnrtdevicedesc) | Obtain the device name in NNRT device description. |
+| [OH_AI_API OH_AI_NNRTDeviceType OH_AI_GetTypeFromNNRTDeviceDesc(const NNRTDeviceDesc \*desc)](#oh_ai_gettypefromnnrtdevicedesc) | Obtain the device type in NNRT device description. |
+| [OH_AI_API OH_AI_DeviceInfoHandle OH_AI_CreateNNRTDeviceInfoByName(const char \*name)](#oh_ai_creatennrtdeviceinfobyname) | Create the NNRT device info by exactly matching the specific device name. |
 | [OH_AI_API OH_AI_DeviceInfoHandle OH_AI_CreateNNRTDeviceInfoByType(OH_AI_NNRTDeviceType type)](#oh_ai_creatennrtdeviceinfobytype) | Create the NNRT device info by finding the first device with the specific device type. |
 | [OH_AI_API void OH_AI_DeviceInfoSetDeviceId(OH_AI_DeviceInfoHandle device_info, size_t device_id)](#oh_ai_deviceinfosetdeviceid) | Set the NNRT device id, Only valid for NNRT. |
 | [OH_AI_API size_t OH_AI_DeviceInfoGetDeviceId(const OH_AI_DeviceInfoHandle device_info)](#oh_ai_deviceinfogetdeviceid) | Obtain the NNRT device id, Only valid for NNRT. |
@@ -58,14 +58,14 @@ Provides **Context** APIs for configuring runtime information.
 | [OH_AI_API OH_AI_PerformanceMode OH_AI_DeviceInfoGetPerformanceMode(const OH_AI_DeviceInfoHandle device_info)](#oh_ai_deviceinfogetperformancemode) | Obtain the NNRT performance mode, Only valid for NNRT. |
 | [OH_AI_API void OH_AI_DeviceInfoSetPriority(OH_AI_DeviceInfoHandle device_info, OH_AI_Priority priority)](#oh_ai_deviceinfosetpriority) | Set the NNRT priority, Only valid for NNRT. |
 | [OH_AI_API OH_AI_Priority OH_AI_DeviceInfoGetPriority(const OH_AI_DeviceInfoHandle device_info)](#oh_ai_deviceinfogetpriority) | Obtain the NNRT priority, Only valid for NNRT. |
-| [OH_AI_API OH_AI_Status OH_AI_DeviceInfoAddExtension(OH_AI_DeviceInfoHandle device_info, const char *name, const char *value, size_t value_size)](#oh_ai_deviceinfoaddextension) | Add extension of key/value format to device info, Only valid for NNRT. |
+| [OH_AI_API OH_AI_Status OH_AI_DeviceInfoAddExtension(OH_AI_DeviceInfoHandle device_info, const char \*name, const char \*value, size_t value_size)](#oh_ai_deviceinfoaddextension) | Add extension of key/value format to device info, Only valid for NNRT. |
 
 ### Variables
 
 | Name | Description |
 | -- | -- |
-| void *OH_AI_ContextHandle | Defines a handle to a runtime context.<br>**Since**: 9<br><!--Device-void *OH_AI_ContextHandle--><!--Device-void *OH_AI_ContextHandle-End--> |
-| void *OH_AI_DeviceInfoHandle | Defines a handle to device information.<br>**Since**: 9<br><!--Device-void *OH_AI_DeviceInfoHandle--><!--Device-void *OH_AI_DeviceInfoHandle-End--> |
+| void \*OH_AI_ContextHandle | Defines a handle to a runtime context.<br>**Since**: 9<br><!--Device-void *OH_AI_ContextHandle--><!--Device-void *OH_AI_ContextHandle-End--> |
+| void \*OH_AI_DeviceInfoHandle | Defines a handle to device information.<br>**Since**: 9<br><!--Device-void *OH_AI_DeviceInfoHandle--><!--Device-void *OH_AI_DeviceInfoHandle-End--> |
 
 ## Function description
 
@@ -107,7 +107,7 @@ Destroy the context object.
 
 | Parameter | Description |
 | -- | -- |
-| OH_AI_ContextHandle *context | Context object handle address. |
+| OH_AI_ContextHandle \*context | Context object handle address. |
 
 ### OH_AI_ContextSetThreadNum()
 
@@ -222,7 +222,7 @@ Set the thread lists to CPU cores.<br> If core_list and mode are set by OH_AI_Co
 | Parameter | Description |
 | -- | -- |
 | OH_AI_ContextHandle context | Context object handle. |
-| const int32_t *core_list | an array of thread core lists. |
+| const int32_t \*core_list | an array of thread core lists. |
 | size_t core_num | The number of core. |
 
 ### OH_AI_ContextGetThreadAffinityCoreList()
@@ -244,13 +244,13 @@ Obtain the thread lists of CPU cores.
 | Parameter | Description |
 | -- | -- |
 | const OH_AI_ContextHandle context | Context object handle. |
-| size_t *core_num | The number of core. |
+| size_t \*core_num | The number of core. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| OH_AI_API const int32_t * | an array of thread core lists. |
+| OH_AI_API const int32_t \* | an array of thread core lists. |
 
 ### OH_AI_ContextSetEnableParallel()
 
@@ -364,7 +364,7 @@ Destroy the device info object.
 
 | Parameter | Description |
 | -- | -- |
-| OH_AI_DeviceInfoHandle *device_info | Device info object handle address. |
+| OH_AI_DeviceInfoHandle \*device_info | Device info object handle address. |
 
 ### OH_AI_DeviceInfoSetProvider()
 
@@ -385,7 +385,7 @@ Set provider's name.
 | Parameter | Description |
 | -- | -- |
 | OH_AI_DeviceInfoHandle device_info | Device info object handle. |
-| const char *provider | define the provider's name. |
+| const char \*provider | define the provider's name. |
 
 ### OH_AI_DeviceInfoGetProvider()
 
@@ -411,7 +411,7 @@ Obtain provider's name
 
 | Type | Description |
 | -- | -- |
-| OH_AI_API const char * | provider's name. |
+| OH_AI_API const char \* | provider's name. |
 
 ### OH_AI_DeviceInfoSetProviderDevice()
 
@@ -432,7 +432,7 @@ Set provider's device type.
 | Parameter | Description |
 | -- | -- |
 | OH_AI_DeviceInfoHandle device_info | Device info object handle. |
-| const char *device | define the provider's device type. EG: CPU. |
+| const char \*device | define the provider's device type. EG: CPU. |
 
 ### OH_AI_DeviceInfoGetProviderDevice()
 
@@ -458,7 +458,7 @@ Obtain provider's device type.
 
 | Type | Description |
 | -- | -- |
-| OH_AI_API const char * | provider's device type. |
+| OH_AI_API const char \* | provider's device type. |
 
 ### OH_AI_DeviceInfoGetDeviceType()
 
@@ -598,13 +598,13 @@ Obtain the all device descriptions in NNRT.
 
 | Parameter | Description |
 | -- | -- |
-| size_t *num | Number of NNRT device description. |
+| size_t \*num | Number of NNRT device description. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| OH_AI_API NNRTDeviceDesc * | NNRT device description array. |
+| OH_AI_API NNRTDeviceDesc \* | NNRT device description array. |
 
 ### OH_AI_GetElementOfNNRTDeviceDescs()
 
@@ -624,14 +624,14 @@ Obtain the specified element in NNRT device description array.
 
 | Parameter | Description |
 | -- | -- |
-| NNRTDeviceDesc *descs | NNRT device description array. |
+| NNRTDeviceDesc \*descs | NNRT device description array. |
 | size_t index | Element index. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| OH_AI_API NNRTDeviceDesc * | NNRT device description. |
+| OH_AI_API NNRTDeviceDesc \* | NNRT device description. |
 
 ### OH_AI_DestroyAllNNRTDeviceDescs()
 
@@ -651,7 +651,7 @@ Destroy the NNRT device descriptions returned by OH_AI_GetAllNNRTDeviceDescs().
 
 | Parameter | Description |
 | -- | -- |
-| NNRTDeviceDesc **desc | NNRT device description array. |
+| NNRTDeviceDesc \*\*desc | NNRT device description array. |
 
 ### OH_AI_GetDeviceIdFromNNRTDeviceDesc()
 
@@ -671,7 +671,7 @@ Obtain the device id in NNRT device description.
 
 | Parameter | Description |
 | -- | -- |
-| const NNRTDeviceDesc *desc | pointer to the NNRT device description instance. |
+| const NNRTDeviceDesc \*desc | pointer to the NNRT device description instance. |
 
 **Returns**:
 
@@ -697,13 +697,13 @@ Obtain the device name in NNRT device description.
 
 | Parameter | Description |
 | -- | -- |
-| const NNRTDeviceDesc *desc | pointer to the NNRT device description instance. |
+| const NNRTDeviceDesc \*desc | pointer to the NNRT device description instance. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| OH_AI_API const char * | NNRT device name. |
+| OH_AI_API const char \* | NNRT device name. |
 
 ### OH_AI_GetTypeFromNNRTDeviceDesc()
 
@@ -723,7 +723,7 @@ Obtain the device type in NNRT device description.
 
 | Parameter | Description |
 | -- | -- |
-| const NNRTDeviceDesc *desc | pointer to the NNRT device description instance. |
+| const NNRTDeviceDesc \*desc | pointer to the NNRT device description instance. |
 
 **Returns**:
 
@@ -749,7 +749,7 @@ Create the NNRT device info by exactly matching the specific device name.
 
 | Parameter | Description |
 | -- | -- |
-| const char *name | NNRT device name. |
+| const char \*name | NNRT device name. |
 
 **Returns**:
 
@@ -943,8 +943,8 @@ Add extension of key/value format to device info, Only valid for NNRT.
 | Parameter | Description |
 | -- | -- |
 | OH_AI_DeviceInfoHandle device_info | Device info object handle. |
-| const char *name | The content of key as a C string. |
-| const char *value | The pointer to the value, which is a byte array. |
+| const char \*name | The content of key as a C string. |
+| const char \*value | The pointer to the value, which is a byte array. |
 | size_t value_size | The size of the value, which is a byte array. |
 
 **Returns**:

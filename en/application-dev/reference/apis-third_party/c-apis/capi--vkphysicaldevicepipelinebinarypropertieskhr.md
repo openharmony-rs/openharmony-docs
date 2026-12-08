@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| void* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
+| void\* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
 | VkBool32 pipelineBinaryInternalCache | <!--Device-VkBool32 pipelineBinaryInternalCache--><!--Device-VkBool32 pipelineBinaryInternalCache-End--> |
 | VkBool32 pipelineBinaryInternalCacheControl | <!--Device-VkBool32 pipelineBinaryInternalCacheControl--><!--Device-VkBool32 pipelineBinaryInternalCacheControl-End--> |
 | VkBool32 pipelineBinaryPrefersInternalCache | <!--Device-VkBool32 pipelineBinaryPrefersInternalCache--><!--Device-VkBool32 pipelineBinaryPrefersInternalCache-End--> |

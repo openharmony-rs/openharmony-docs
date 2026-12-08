@@ -24,7 +24,7 @@ Declares the APIs for obtaining the time zone information.
 
 | Name | Description |
 | -- | -- |
-| [TimeService_ErrCode OH_TimeService_GetTimeZone(char *timeZone, uint32_t len)](#oh_timeservice_gettimezone) | Obtains the current system time zone. |
+| [TimeService_ErrCode OH_TimeService_GetTimeZone(char \*timeZone, uint32_t len)](#oh_timeservice_gettimezone) | Obtains the current system time zone. |
 
 ## Enum type description
 
@@ -73,7 +73,7 @@ Obtains the current system time zone.
 
 | Parameter | Description |
 | -- | -- |
-| char *timeZone | Pointer to the buffer for one time zone ID string. If the time zone is obtained, its ID is written. Otherwise, an empty string is written. The string ends with **\0**. |
+| char \*timeZone | Pointer to the buffer for one time zone ID string. If the time zone is obtained, its ID is written. Otherwise, an empty string is written. The string ends with **\0**. |
 | uint32_t len | Capacity of the buffer pointed to by **timeZone**, in bytes, including the end character **\0**. There is no maximum limit. You are advised to allocate at least 31 bytes. |
 
 **Returns**:

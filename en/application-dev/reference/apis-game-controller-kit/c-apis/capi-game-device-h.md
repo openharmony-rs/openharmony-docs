@@ -24,12 +24,12 @@ Defines APIs for game devices.
 
 | Name | Description |
 | -- | -- |
-| [GameController_ErrorCode OH_GameDevice_GetAllDeviceInfos(GameDevice_AllDeviceInfos** allDeviceInfos)](#oh_gamedevice_getalldeviceinfos) | Obtains information about all online devices. |
+| [GameController_ErrorCode OH_GameDevice_GetAllDeviceInfos(GameDevice_AllDeviceInfos\*\* allDeviceInfos)](#oh_gamedevice_getalldeviceinfos) | Obtains information about all online devices. |
 | [GameController_ErrorCode OH_GameDevice_RegisterDeviceMonitor(GameDevice_DeviceMonitorCallback deviceMonitorCallback)](#oh_gamedevice_registerdevicemonitor) | Registers a callback for device status change events. |
 | [GameController_ErrorCode OH_GameDevice_UnregisterDeviceMonitor(void)](#oh_gamedevice_unregisterdevicemonitor) | Unregisters the callback for device status change events. |
-| [GameController_ErrorCode OH_GameDevice_DestroyAllDeviceInfos(GameDevice_AllDeviceInfos** allDeviceInfos)](#oh_gamedevice_destroyalldeviceinfos) | Destroys all device information instances. |
-| [GameController_ErrorCode OH_GameDevice_AllDeviceInfos_GetCount(const struct GameDevice_AllDeviceInfos* allDeviceInfos, int32_t* count)](#oh_gamedevice_alldeviceinfos_getcount) | Obtains the number of devices. |
-| [GameController_ErrorCode OH_GameDevice_AllDeviceInfos_GetDeviceInfo(const struct GameDevice_AllDeviceInfos* allDeviceInfos, const int32_t index, GameDevice_DeviceInfo** deviceInfo)](#oh_gamedevice_alldeviceinfos_getdeviceinfo) | Obtains the device information at the specified index. |
+| [GameController_ErrorCode OH_GameDevice_DestroyAllDeviceInfos(GameDevice_AllDeviceInfos\*\* allDeviceInfos)](#oh_gamedevice_destroyalldeviceinfos) | Destroys all device information instances. |
+| [GameController_ErrorCode OH_GameDevice_AllDeviceInfos_GetCount(const struct GameDevice_AllDeviceInfos\* allDeviceInfos, int32_t\* count)](#oh_gamedevice_alldeviceinfos_getcount) | Obtains the number of devices. |
+| [GameController_ErrorCode OH_GameDevice_AllDeviceInfos_GetDeviceInfo(const struct GameDevice_AllDeviceInfos\* allDeviceInfos, const int32_t index, GameDevice_DeviceInfo\*\* deviceInfo)](#oh_gamedevice_alldeviceinfos_getdeviceinfo) | Obtains the device information at the specified index. |
 
 ## Function description
 
@@ -53,7 +53,7 @@ Obtains information about all online devices.
 
 | Parameter | Description |
 | -- | -- |
-| [GameDevice_AllDeviceInfos](capi-gamecontroller-gamedevice-alldeviceinfos.md)** allDeviceInfos | Output parameter. Double pointer to the [GameDevice_AllDeviceInfos](capi-gamecontroller-gamedevice-alldeviceinfos.md) instance. The pointer cannot be null. |
+| [GameDevice_AllDeviceInfos](capi-gamecontroller-gamedevice-alldeviceinfos.md)\*\* allDeviceInfos | Output parameter. Double pointer to the [GameDevice_AllDeviceInfos](capi-gamecontroller-gamedevice-alldeviceinfos.md) instance. The pointer cannot be null. |
 
 **Returns**:
 
@@ -141,7 +141,7 @@ Destroys all device information instances.
 
 | Parameter | Description |
 | -- | -- |
-| [GameDevice_AllDeviceInfos](capi-gamecontroller-gamedevice-alldeviceinfos.md)** allDeviceInfos | Double pointer to the [GameDevice_AllDeviceInfos](capi-gamecontroller-gamedevice-alldeviceinfos.md) instance. The pointer cannot be null. |
+| [GameDevice_AllDeviceInfos](capi-gamecontroller-gamedevice-alldeviceinfos.md)\*\* allDeviceInfos | Double pointer to the [GameDevice_AllDeviceInfos](capi-gamecontroller-gamedevice-alldeviceinfos.md) instance. The pointer cannot be null. |
 
 **Returns**:
 
@@ -169,8 +169,8 @@ Obtains the number of devices.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct GameDevice_AllDeviceInfos](capi-gamecontroller-gamedevice-alldeviceinfos.md)* allDeviceInfos | Pointer to the [GameDevice_AllDeviceInfos](capi-gamecontroller-gamedevice-alldeviceinfos.md) instance. The pointer cannot be null. |
-| int32_t* count | Output parameter. Number of devices. |
+| [const struct GameDevice_AllDeviceInfos](capi-gamecontroller-gamedevice-alldeviceinfos.md)\* allDeviceInfos | Pointer to the [GameDevice_AllDeviceInfos](capi-gamecontroller-gamedevice-alldeviceinfos.md) instance. The pointer cannot be null. |
+| int32_t\* count | Output parameter. Number of devices. |
 
 **Returns**:
 
@@ -198,9 +198,9 @@ Obtains the device information at the specified index.
 
 | Parameter | Description |
 | -- | -- |
-| [const struct GameDevice_AllDeviceInfos](capi-gamecontroller-gamedevice-alldeviceinfos.md)* allDeviceInfos | Pointer to the [GameDevice_AllDeviceInfos](capi-gamecontroller-gamedevice-alldeviceinfos.md) instance. The pointer cannot be null. |
+| [const struct GameDevice_AllDeviceInfos](capi-gamecontroller-gamedevice-alldeviceinfos.md)\* allDeviceInfos | Pointer to the [GameDevice_AllDeviceInfos](capi-gamecontroller-gamedevice-alldeviceinfos.md) instance. The pointer cannot be null. |
 | const int32_t index | Index of the device. |
-| [GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md)** deviceInfo | Output parameter. Double pointer to the device information. |
+| [GameDevice_DeviceInfo](capi-gamecontroller-gamedevice-deviceinfo.md)\*\* deviceInfo | Output parameter. Double pointer to the device information. |
 
 **Returns**:
 

@@ -26,7 +26,7 @@ Declare the Native API used for basic audio encoding and decoding functions, as 
 
 | Name | Description |
 | -- | -- |
-| const char *OH_MD_KEY_AUDIO_DSD_CODEC_TYPE | DSD decoding key ID. The value is of the int32_t type from [OH_AVCodec_DSDCodecType](capi-native-avcodec-audiobase-h.md#oh_avcodec_dsdcodectype). This key is optional for audio decoders. It is used to identify the DSD decoding type parameter. The default value is OH_AVCODEC_DSD_CODEC_LSBF_PLANAR(0).<br>**Since**: 26.1.0<br>**System capability**: SystemCapability.Multimedia.Media.CodecBase<br><!--Device-const char *OH_MD_KEY_AUDIO_DSD_CODEC_TYPE--><!--Device-const char *OH_MD_KEY_AUDIO_DSD_CODEC_TYPE-End--> |
+| const char \*OH_MD_KEY_AUDIO_DSD_CODEC_TYPE | DSD decoding key ID. The value is of the int32_t type from [OH_AVCodec_DSDCodecType](capi-native-avcodec-audiobase-h.md#oh_avcodec_dsdcodectype). This key is optional for audio decoders. It is used to identify the DSD decoding type parameter. The default value is OH_AVCODEC_DSD_CODEC_LSBF_PLANAR(0).<br>**Since**: 26.1.0<br>**System capability**: SystemCapability.Multimedia.Media.CodecBase<br><!--Device-const char *OH_MD_KEY_AUDIO_DSD_CODEC_TYPE--><!--Device-const char *OH_MD_KEY_AUDIO_DSD_CODEC_TYPE-End--> |
 
 ## Enum type description
 

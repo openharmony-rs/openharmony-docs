@@ -18,15 +18,15 @@ Declares the mutex interfaces in C, which provide mutual exclusion between concu
 
 | Name | Description |
 | -- | -- |
-| [FFRT_C_API int ffrt_mutexattr_init(ffrt_mutexattr_t* attr)](#ffrt_mutexattr_init) | Initializes a mutex attribute.<br> After successful initialization, the mutex attribute is set to its default value. The mutex attribute must later be destroyed by [ffrt_mutexattr_destroy](capi-mutex-h.md#ffrt_mutexattr_destroy). |
-| [FFRT_C_API int ffrt_mutexattr_settype(ffrt_mutexattr_t* attr, int type)](#ffrt_mutexattr_settype) | Sets the type of a mutex attribute.<br> The type can be `ffrt_mutex_normal` (a regular mutex) or `ffrt_mutex_recursive` (a recursive mutex that allows the same task to acquire the lock multiple times). |
-| [FFRT_C_API int ffrt_mutexattr_gettype(ffrt_mutexattr_t* attr, int* type)](#ffrt_mutexattr_gettype) | Gets the type of a mutex attribute.<br> After a successful call, the type value is written to the out parameter `type`. |
-| [FFRT_C_API int ffrt_mutexattr_destroy(ffrt_mutexattr_t* attr)](#ffrt_mutexattr_destroy) | Destroys a mutex attribute.<br> The mutex attribute must have been initialized by [ffrt_mutexattr_init](capi-mutex-h.md#ffrt_mutexattr_init). |
-| [FFRT_C_API int ffrt_mutex_init(ffrt_mutex_t* mutex, const ffrt_mutexattr_t* attr)](#ffrt_mutex_init) | Initializes a mutex.<br> The mutex must later be destroyed by [ffrt_mutex_destroy](capi-mutex-h.md#ffrt_mutex_destroy). Use `attr` to pass a configured mutex attribute, or a null pointer to use defaults. |
-| [FFRT_C_API int ffrt_mutex_lock(ffrt_mutex_t* mutex)](#ffrt_mutex_lock) | Locks a mutex.<br> If the mutex is already held by another thread, blocks the calling thread until the mutex becomes available. On success, the calling thread holds the mutex until a matching call to [ffrt_mutex_unlock](capi-mutex-h.md#ffrt_mutex_unlock). |
-| [FFRT_C_API int ffrt_mutex_unlock(ffrt_mutex_t* mutex)](#ffrt_mutex_unlock) | Unlocks a mutex.<br> The mutex must be held by the calling thread, having been previously locked by [ffrt_mutex_lock](capi-mutex-h.md#ffrt_mutex_lock) or [ffrt_mutex_trylock](capi-mutex-h.md#ffrt_mutex_trylock). |
-| [FFRT_C_API int ffrt_mutex_trylock(ffrt_mutex_t* mutex)](#ffrt_mutex_trylock) | Attempts to lock a mutex.<br> This is a non-blocking operation: if the mutex is held by another thread, the function returns immediately with an error code. On success, the calling thread holds the mutex until a matching call to [ffrt_mutex_unlock](capi-mutex-h.md#ffrt_mutex_unlock). |
-| [FFRT_C_API int ffrt_mutex_destroy(ffrt_mutex_t* mutex)](#ffrt_mutex_destroy) | Destroys a mutex.<br> After a successful call, the resources occupied by the mutex are released and the mutex object can no longer be used. The mutex must have been initialized by [ffrt_mutex_init](capi-mutex-h.md#ffrt_mutex_init) and no thread may hold it on entry. |
+| [FFRT_C_API int ffrt_mutexattr_init(ffrt_mutexattr_t\* attr)](#ffrt_mutexattr_init) | Initializes a mutex attribute.<br> After successful initialization, the mutex attribute is set to its default value. The mutex attribute must later be destroyed by [ffrt_mutexattr_destroy](capi-mutex-h.md#ffrt_mutexattr_destroy). |
+| [FFRT_C_API int ffrt_mutexattr_settype(ffrt_mutexattr_t\* attr, int type)](#ffrt_mutexattr_settype) | Sets the type of a mutex attribute.<br> The type can be `ffrt_mutex_normal` (a regular mutex) or `ffrt_mutex_recursive` (a recursive mutex that allows the same task to acquire the lock multiple times). |
+| [FFRT_C_API int ffrt_mutexattr_gettype(ffrt_mutexattr_t\* attr, int\* type)](#ffrt_mutexattr_gettype) | Gets the type of a mutex attribute.<br> After a successful call, the type value is written to the out parameter `type`. |
+| [FFRT_C_API int ffrt_mutexattr_destroy(ffrt_mutexattr_t\* attr)](#ffrt_mutexattr_destroy) | Destroys a mutex attribute.<br> The mutex attribute must have been initialized by [ffrt_mutexattr_init](capi-mutex-h.md#ffrt_mutexattr_init). |
+| [FFRT_C_API int ffrt_mutex_init(ffrt_mutex_t\* mutex, const ffrt_mutexattr_t\* attr)](#ffrt_mutex_init) | Initializes a mutex.<br> The mutex must later be destroyed by [ffrt_mutex_destroy](capi-mutex-h.md#ffrt_mutex_destroy). Use `attr` to pass a configured mutex attribute, or a null pointer to use defaults. |
+| [FFRT_C_API int ffrt_mutex_lock(ffrt_mutex_t\* mutex)](#ffrt_mutex_lock) | Locks a mutex.<br> If the mutex is already held by another thread, blocks the calling thread until the mutex becomes available. On success, the calling thread holds the mutex until a matching call to [ffrt_mutex_unlock](capi-mutex-h.md#ffrt_mutex_unlock). |
+| [FFRT_C_API int ffrt_mutex_unlock(ffrt_mutex_t\* mutex)](#ffrt_mutex_unlock) | Unlocks a mutex.<br> The mutex must be held by the calling thread, having been previously locked by [ffrt_mutex_lock](capi-mutex-h.md#ffrt_mutex_lock) or [ffrt_mutex_trylock](capi-mutex-h.md#ffrt_mutex_trylock). |
+| [FFRT_C_API int ffrt_mutex_trylock(ffrt_mutex_t\* mutex)](#ffrt_mutex_trylock) | Attempts to lock a mutex.<br> This is a non-blocking operation: if the mutex is held by another thread, the function returns immediately with an error code. On success, the calling thread holds the mutex until a matching call to [ffrt_mutex_unlock](capi-mutex-h.md#ffrt_mutex_unlock). |
+| [FFRT_C_API int ffrt_mutex_destroy(ffrt_mutex_t\* mutex)](#ffrt_mutex_destroy) | Destroys a mutex.<br> After a successful call, the resources occupied by the mutex are released and the mutex object can no longer be used. The mutex must have been initialized by [ffrt_mutex_init](capi-mutex-h.md#ffrt_mutex_init) and no thread may hold it on entry. |
 
 ## Function description
 
@@ -50,7 +50,7 @@ Initializes a mutex attribute.<br> After successful initialization, the mutex at
 
 | Parameter | Description |
 | -- | -- |
-| [ffrt_mutexattr_t](capi-ffrt-ffrt-mutexattr-t.md)* attr | Indicates a pointer to the mutex attribute. |
+| [ffrt_mutexattr_t](capi-ffrt-ffrt-mutexattr-t.md)\* attr | Indicates a pointer to the mutex attribute. |
 
 **Returns**:
 
@@ -78,7 +78,7 @@ Sets the type of a mutex attribute.<br> The type can be `ffrt_mutex_normal` (a r
 
 | Parameter | Description |
 | -- | -- |
-| [ffrt_mutexattr_t](capi-ffrt-ffrt-mutexattr-t.md)* attr | Indicates a pointer to the mutex attribute. |
+| [ffrt_mutexattr_t](capi-ffrt-ffrt-mutexattr-t.md)\* attr | Indicates a pointer to the mutex attribute. |
 | int type | Indicates the mutex type, which can be `ffrt_mutex_normal`, `ffrt_mutex_recursive`, or `ffrt_mutex_default` (equivalent to `ffrt_mutex_normal`). |
 
 **Returns**:
@@ -112,8 +112,8 @@ Gets the type of a mutex attribute.<br> After a successful call, the type value 
 
 | Parameter | Description |
 | -- | -- |
-| [ffrt_mutexattr_t](capi-ffrt-ffrt-mutexattr-t.md)* attr | Indicates a pointer to the mutex attribute. |
-| int* type | Indicates a pointer to the mutex type, used to receive the retrieved type value (`ffrt_mutex_normal` or `ffrt_mutex_recursive`). |
+| [ffrt_mutexattr_t](capi-ffrt-ffrt-mutexattr-t.md)\* attr | Indicates a pointer to the mutex attribute. |
+| int\* type | Indicates a pointer to the mutex type, used to receive the retrieved type value (`ffrt_mutex_normal` or `ffrt_mutex_recursive`). |
 
 **Returns**:
 
@@ -141,7 +141,7 @@ Destroys a mutex attribute.<br> The mutex attribute must have been initialized b
 
 | Parameter | Description |
 | -- | -- |
-| [ffrt_mutexattr_t](capi-ffrt-ffrt-mutexattr-t.md)* attr | Indicates a pointer to the mutex attribute. |
+| [ffrt_mutexattr_t](capi-ffrt-ffrt-mutexattr-t.md)\* attr | Indicates a pointer to the mutex attribute. |
 
 **Returns**:
 
@@ -169,8 +169,8 @@ Initializes a mutex.<br> The mutex must later be destroyed by [ffrt_mutex_destro
 
 | Parameter | Description |
 | -- | -- |
-| [ffrt_mutex_t](capi-ffrt-ffrt-mutex-t.md)* mutex | Indicates a pointer to the mutex. |
-| [const ffrt_mutexattr_t](capi-ffrt-ffrt-mutexattr-t.md)* attr | Indicates a pointer to the mutex attribute, or a null pointer to use defaults. |
+| [ffrt_mutex_t](capi-ffrt-ffrt-mutex-t.md)\* mutex | Indicates a pointer to the mutex. |
+| [const ffrt_mutexattr_t](capi-ffrt-ffrt-mutexattr-t.md)\* attr | Indicates a pointer to the mutex attribute, or a null pointer to use defaults. |
 
 **Returns**:
 
@@ -198,7 +198,7 @@ Locks a mutex.<br> If the mutex is already held by another thread, blocks the ca
 
 | Parameter | Description |
 | -- | -- |
-| [ffrt_mutex_t](capi-ffrt-ffrt-mutex-t.md)* mutex | Indicates a pointer to the mutex. |
+| [ffrt_mutex_t](capi-ffrt-ffrt-mutex-t.md)\* mutex | Indicates a pointer to the mutex. |
 
 **Returns**:
 
@@ -231,7 +231,7 @@ Unlocks a mutex.<br> The mutex must be held by the calling thread, having been p
 
 | Parameter | Description |
 | -- | -- |
-| [ffrt_mutex_t](capi-ffrt-ffrt-mutex-t.md)* mutex | Indicates a pointer to the mutex. |
+| [ffrt_mutex_t](capi-ffrt-ffrt-mutex-t.md)\* mutex | Indicates a pointer to the mutex. |
 
 **Returns**:
 
@@ -259,7 +259,7 @@ Attempts to lock a mutex.<br> This is a non-blocking operation: if the mutex is 
 
 | Parameter | Description |
 | -- | -- |
-| [ffrt_mutex_t](capi-ffrt-ffrt-mutex-t.md)* mutex | Indicates a pointer to the mutex. |
+| [ffrt_mutex_t](capi-ffrt-ffrt-mutex-t.md)\* mutex | Indicates a pointer to the mutex. |
 
 **Returns**:
 
@@ -292,7 +292,7 @@ Destroys a mutex.<br> After a successful call, the resources occupied by the mut
 
 | Parameter | Description |
 | -- | -- |
-| [ffrt_mutex_t](capi-ffrt-ffrt-mutex-t.md)* mutex | Indicates a pointer to the mutex. |
+| [ffrt_mutex_t](capi-ffrt-ffrt-mutex-t.md)\* mutex | Indicates a pointer to the mutex. |
 
 **Returns**:
 

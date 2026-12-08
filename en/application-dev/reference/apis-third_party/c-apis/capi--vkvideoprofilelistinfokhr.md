@@ -11,8 +11,8 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| const void* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
+| const void\* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
 | uint32_t profileCount | <!--Device-uint32_t profileCount--><!--Device-uint32_t profileCount-End--> |
-| [const VkVideoProfileInfoKHR*](capi--vkvideoprofileinfokhr.md) pProfiles | <!--Device-const VkVideoProfileInfoKHR* pProfiles--><!--Device-const VkVideoProfileInfoKHR* pProfiles-End--> |
+| [const VkVideoProfileInfoKHR\*](capi--vkvideoprofileinfokhr.md) pProfiles | <!--Device-const VkVideoProfileInfoKHR* pProfiles--><!--Device-const VkVideoProfileInfoKHR* pProfiles-End--> |
 
 

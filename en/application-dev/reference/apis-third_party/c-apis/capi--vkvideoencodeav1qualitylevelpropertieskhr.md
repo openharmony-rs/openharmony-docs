@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| void* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
+| void\* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
 | VkVideoEncodeAV1RateControlFlagsKHR preferredRateControlFlags | <!--Device-VkVideoEncodeAV1RateControlFlagsKHR preferredRateControlFlags--><!--Device-VkVideoEncodeAV1RateControlFlagsKHR preferredRateControlFlags-End--> |
 | uint32_t preferredGopFrameCount | <!--Device-uint32_t preferredGopFrameCount--><!--Device-uint32_t preferredGopFrameCount-End--> |
 | uint32_t preferredKeyFramePeriod | <!--Device-uint32_t preferredKeyFramePeriod--><!--Device-uint32_t preferredKeyFramePeriod-End--> |

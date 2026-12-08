@@ -56,28 +56,28 @@ The file declares the common structs, character constants, and enums used for ru
 | [OH_ScreenCaptureHighlightMode](#oh_screencapturehighlightmode) | OH_ScreenCaptureHighlightMode | Enumerates the display modes of the highlight border shown during screen capture. |
 | [OH_AVScreenCapture_FillMode](#oh_avscreencapture_fillmode) | OH_AVScreenCapture_FillMode | Enumerates the image fill modes. |
 | [OH_CapturePickerMode](#oh_capturepickermode) | OH_CapturePickerMode | Enumerates the display modes of the picker. |
-| [typedef  OH_AVScreenCapture_AutoPauseCaptureSceneEnum](#typedef  oh_avscreencapture_autopausecapturesceneenum) | - | Scene Enumeration for Auto Pause Screen Capture. |
+| [OH_AVScreenCapture_AutoPauseCaptureSceneEnum](#oh_avscreencapture_autopausecapturesceneenum) | - | Scene Enumeration for Auto Pause Screen Capture. |
 
 ### Functions
 
 | Name | typedef keyword | Description |
 | -- | -- | -- |
-| [typedef void (\*OH_AVScreenCaptureOnError)(OH_AVScreenCapture *capture, int32_t errorCode)](#oh_avscreencaptureonerror) | OH_AVScreenCaptureOnError | Called when an error occurs during the running of an OH_AVScreenCapture instance. Starting from API version 12, you are advised to use [OH_AVScreenCapture_OnError](capi-native-avscreen-capture-base-h.md#oh_avscreencapture_onerror) instead. |
-| [typedef void (\*OH_AVScreenCaptureOnAudioBufferAvailable)(OH_AVScreenCapture *capture, bool isReady, OH_AudioCaptureSourceType type)](#oh_avscreencaptureonaudiobufferavailable) | OH_AVScreenCaptureOnAudioBufferAvailable | Called when an audio buffer is available during the running of an OH_AVScreenCapture instance. Starting from API version 12, you are advised to use [OH_AVScreenCapture_OnBufferAvailable](capi-native-avscreen-capture-base-h.md#oh_avscreencapture_onbufferavailable) instead. |
-| [typedef void (\*OH_AVScreenCaptureOnVideoBufferAvailable)(OH_AVScreenCapture *capture, bool isReady)](#oh_avscreencaptureonvideobufferavailable) | OH_AVScreenCaptureOnVideoBufferAvailable | Called when a video buffer is available during the running of an OH_AVScreenCapture instance. Starting from API version 12, you are advised to use [OH_AVScreenCapture_OnBufferAvailable](capi-native-avscreen-capture-base-h.md#oh_avscreencapture_onbufferavailable) instead. |
-| [typedef void (\*OH_AVScreenCapture_OnStateChange)(struct OH_AVScreenCapture *capture, OH_AVScreenCaptureStateCode stateCode, void *userData)](#oh_avscreencapture_onstatechange) | OH_AVScreenCapture_OnStateChange | Called when the state changes during the running of an OH_AVScreenCapture instance. |
-| [typedef void (\*OH_AVScreenCapture_OnError)(OH_AVScreenCapture *capture, int32_t errorCode, void *userData)](#oh_avscreencapture_onerror) | OH_AVScreenCapture_OnError | Called when an error occurs during the running of an OH_AVScreenCapture instance. |
-| [typedef void (\*OH_AVScreenCapture_OnBufferAvailable)(OH_AVScreenCapture *capture, OH_AVBuffer *buffer, OH_AVScreenCaptureBufferType bufferType, int64_t timestamp, void *userData)](#oh_avscreencapture_onbufferavailable) | OH_AVScreenCapture_OnBufferAvailable | Called when an audio buffer or a video buffer is available during the running of an OH_AVScreenCapture instance. |
-| [typedef void (\*OH_AVScreenCapture_OnDisplaySelected)(OH_AVScreenCapture *capture, uint64_t displayId, void *userData)](#oh_avscreencapture_ondisplayselected) | OH_AVScreenCapture_OnDisplaySelected | When one of the display devices start being captured, the function pointer will be called |
-| [typedef void (\*OH_AVScreenCapture_OnCaptureContentChanged)(OH_AVScreenCapture* capture, OH_AVScreenCaptureContentChangedEvent event, OH_Rect* area, void *userData)](#oh_avscreencapture_oncapturecontentchanged) | OH_AVScreenCapture_OnCaptureContentChanged | Called when the screen capture content changes during the running of an OH_AVScreenCapture instance. |
-| [typedef void (\*OH_AVScreenCapture_OnUserSelected)(OH_AVScreenCapture* capture, OH_AVScreenCapture_UserSelectionInfo* selections, void *userData)](#oh_avscreencapture_onuserselected) | OH_AVScreenCapture_OnUserSelected | Called to return the parameters selected by the user on the authorization UI to the application. |
-| [typedef void (\*OH_AVScreenCapture_OnPrivacyProtect)(OH_AVScreenCapture* capture, OH_PrivacyProtectInfo* privacyProtect, void *userData)](#oh_avscreencapture_onprivacyprotect) | OH_AVScreenCapture_OnPrivacyProtect | Called when a privacy protection event occurs during the running of the [OH_AVScreenCapture](capi-avscreencapture-oh-avscreencapture.md) instance. |
+| [typedef void (\*OH_AVScreenCaptureOnError)(OH_AVScreenCapture \*capture, int32_t errorCode)](#oh_avscreencaptureonerror) | OH_AVScreenCaptureOnError | Called when an error occurs during the running of an OH_AVScreenCapture instance. Starting from API version 12, you are advised to use [OH_AVScreenCapture_OnError](capi-native-avscreen-capture-base-h.md#oh_avscreencapture_onerror) instead. |
+| [typedef void (\*OH_AVScreenCaptureOnAudioBufferAvailable)(OH_AVScreenCapture \*capture, bool isReady, OH_AudioCaptureSourceType type)](#oh_avscreencaptureonaudiobufferavailable) | OH_AVScreenCaptureOnAudioBufferAvailable | Called when an audio buffer is available during the running of an OH_AVScreenCapture instance. Starting from API version 12, you are advised to use [OH_AVScreenCapture_OnBufferAvailable](capi-native-avscreen-capture-base-h.md#oh_avscreencapture_onbufferavailable) instead. |
+| [typedef void (\*OH_AVScreenCaptureOnVideoBufferAvailable)(OH_AVScreenCapture \*capture, bool isReady)](#oh_avscreencaptureonvideobufferavailable) | OH_AVScreenCaptureOnVideoBufferAvailable | Called when a video buffer is available during the running of an OH_AVScreenCapture instance. Starting from API version 12, you are advised to use [OH_AVScreenCapture_OnBufferAvailable](capi-native-avscreen-capture-base-h.md#oh_avscreencapture_onbufferavailable) instead. |
+| [typedef void (\*OH_AVScreenCapture_OnStateChange)(struct OH_AVScreenCapture \*capture, OH_AVScreenCaptureStateCode stateCode, void \*userData)](#oh_avscreencapture_onstatechange) | OH_AVScreenCapture_OnStateChange | Called when the state changes during the running of an OH_AVScreenCapture instance. |
+| [typedef void (\*OH_AVScreenCapture_OnError)(OH_AVScreenCapture \*capture, int32_t errorCode, void \*userData)](#oh_avscreencapture_onerror) | OH_AVScreenCapture_OnError | Called when an error occurs during the running of an OH_AVScreenCapture instance. |
+| [typedef void (\*OH_AVScreenCapture_OnBufferAvailable)(OH_AVScreenCapture \*capture, OH_AVBuffer \*buffer, OH_AVScreenCaptureBufferType bufferType, int64_t timestamp, void \*userData)](#oh_avscreencapture_onbufferavailable) | OH_AVScreenCapture_OnBufferAvailable | Called when an audio buffer or a video buffer is available during the running of an OH_AVScreenCapture instance. |
+| [typedef void (\*OH_AVScreenCapture_OnDisplaySelected)(OH_AVScreenCapture \*capture, uint64_t displayId, void \*userData)](#oh_avscreencapture_ondisplayselected) | OH_AVScreenCapture_OnDisplaySelected | When one of the display devices start being captured, the function pointer will be called |
+| [typedef void (\*OH_AVScreenCapture_OnCaptureContentChanged)(OH_AVScreenCapture\* capture, OH_AVScreenCaptureContentChangedEvent event, OH_Rect\* area, void \*userData)](#oh_avscreencapture_oncapturecontentchanged) | OH_AVScreenCapture_OnCaptureContentChanged | Called when the screen capture content changes during the running of an OH_AVScreenCapture instance. |
+| [typedef void (\*OH_AVScreenCapture_OnUserSelected)(OH_AVScreenCapture\* capture, OH_AVScreenCapture_UserSelectionInfo\* selections, void \*userData)](#oh_avscreencapture_onuserselected) | OH_AVScreenCapture_OnUserSelected | Called to return the parameters selected by the user on the authorization UI to the application. |
+| [typedef void (\*OH_AVScreenCapture_OnPrivacyProtect)(OH_AVScreenCapture\* capture, OH_PrivacyProtectInfo\* privacyProtect, void \*userData)](#oh_avscreencapture_onprivacyprotect) | OH_AVScreenCapture_OnPrivacyProtect | Called when a privacy protection event occurs during the running of the [OH_AVScreenCapture](capi-avscreencapture-oh-avscreencapture.md) instance. |
 
 ### Variables
 
 | Name | Description |
 | -- | -- |
-| const char *OH_SCREEN_CAPTURE_CONTENT_RECT | Key for obtaining the valid content area information in the screen recording image frame. The returned value is an int32_t array. The array length is 4. The array elements are defined as [top,left,width,height]. The value can be obtained from [OH_AVFormat_GetIntBuffer](../../apis-avcodec-kit/c-apis/capi-native-avformat-h.md#oh_avformat_getintbuffer).<br>**Since**: 26.0.0<br>**System capability**: SystemCapability.Multimedia.Media.AVScreenCapture<br><!--Device-const char *OH_SCREEN_CAPTURE_CONTENT_RECT--><!--Device-const char *OH_SCREEN_CAPTURE_CONTENT_RECT-End--> |
+| const char \*OH_SCREEN_CAPTURE_CONTENT_RECT | Key for obtaining the valid content area information in the screen recording image frame. The returned value is an int32_t array. The array length is 4. The array elements are defined as [top,left,width,height]. The value can be obtained from [OH_AVFormat_GetIntBuffer](../../apis-avcodec-kit/c-apis/capi-native-avformat-h.md#oh_avformat_getintbuffer).<br>**Since**: 26.0.0<br>**System capability**: SystemCapability.Multimedia.Media.AVScreenCapture<br><!--Device-const char *OH_SCREEN_CAPTURE_CONTENT_RECT--><!--Device-const char *OH_SCREEN_CAPTURE_CONTENT_RECT-End--> |
 | uint32_t OH_AVScreenCapture_AutoPauseSceneSet | Conditional set declaration for auto pause screen capture.<br>**Since**: 26.1.0<br>**System capability**: SystemCapability.Multimedia.Media.AVScreenCapture<br><!--Device-uint32_t OH_AVScreenCapture_AutoPauseSceneSet--><!--Device-uint32_t OH_AVScreenCapture_AutoPauseSceneSet-End--> |
 | typedef uint32_t OH_AVScreenCapture_AutoPauseSceneSet | Conditional set declaration for auto pause screen capture.<br>**Since**: 26.1.0<br>**System capability**: SystemCapability.Multimedia.Media.AVScreenCapture<br><!--Device-typedef uint32_t OH_AVScreenCapture_AutoPauseSceneSet--><!--Device-typedef uint32_t OH_AVScreenCapture_AutoPauseSceneSet-End--> |
 
@@ -413,10 +413,10 @@ Enumerates the display modes of the picker.
 | OH_CAPTURE_PICKER_MODE_SCREEN_AND_APP = 5 | Show both screen and application options.<br>**Since**: 26.0.0<br><!--Device-OH_CAPTURE_PICKER_MODE_SCREEN_AND_APP = 5--><!--Device-OH_CAPTURE_PICKER_MODE_SCREEN_AND_APP = 5-End--> |
 | OH_CAPTURE_PICKER_MODE_SCREEN_WINDOW_AND_APP = 6 | Show screen, window, and application options.<br>**Since**: 26.0.0<br><!--Device-OH_CAPTURE_PICKER_MODE_SCREEN_WINDOW_AND_APP = 6--><!--Device-OH_CAPTURE_PICKER_MODE_SCREEN_WINDOW_AND_APP = 6-End--> |
 
-### typedef  OH_AVScreenCapture_AutoPauseCaptureSceneEnum
+### OH_AVScreenCapture_AutoPauseCaptureSceneEnum
 
 ```c
-enum typedef  OH_AVScreenCapture_AutoPauseCaptureSceneEnum
+enum OH_AVScreenCapture_AutoPauseCaptureSceneEnum
 ```
 
 **Description**
@@ -457,7 +457,7 @@ Called when an error occurs during the running of an OH_AVScreenCapture instance
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVScreenCapture](capi-avscreencapture-oh-avscreencapture.md) *capture | Pointer to the OH_AVScreenCapture instance. |
+| [OH_AVScreenCapture](capi-avscreencapture-oh-avscreencapture.md) \*capture | Pointer to the OH_AVScreenCapture instance. |
 | int32_t errorCode | Error code. |
 
 ### OH_AVScreenCaptureOnAudioBufferAvailable()
@@ -480,7 +480,7 @@ Called when an audio buffer is available during the running of an OH_AVScreenCap
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVScreenCapture](capi-avscreencapture-oh-avscreencapture.md) *capture | Pointer to the OH_AVScreenCapture instance. |
+| [OH_AVScreenCapture](capi-avscreencapture-oh-avscreencapture.md) \*capture | Pointer to the OH_AVScreenCapture instance. |
 | bool isReady | Whether the audio buffer is available. The values include **true** (yes) and **false** (no). |
 | [OH_AudioCaptureSourceType](capi-native-avscreen-capture-base-h.md#oh_audiocapturesourcetype) type | Audio source type. |
 
@@ -504,7 +504,7 @@ Called when a video buffer is available during the running of an OH_AVScreenCapt
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVScreenCapture](capi-avscreencapture-oh-avscreencapture.md) *capture | Pointer to the OH_AVScreenCapture instance. |
+| [OH_AVScreenCapture](capi-avscreencapture-oh-avscreencapture.md) \*capture | Pointer to the OH_AVScreenCapture instance. |
 | bool isReady | Whether the video buffer is available. The values include **true** (yes) and **false** (no). |
 
 ### OH_AVScreenCapture_OnStateChange()
@@ -527,9 +527,9 @@ Called when the state changes during the running of an OH_AVScreenCapture instan
 
 | Parameter | Description |
 | -- | -- |
-| [struct OH_AVScreenCapture](capi-avscreencapture-oh-avscreencapture.md) *capture | Pointer to the OH_AVScreenCapture instance. |
+| [struct OH_AVScreenCapture](capi-avscreencapture-oh-avscreencapture.md) \*capture | Pointer to the OH_AVScreenCapture instance. |
 | [OH_AVScreenCaptureStateCode](capi-native-avscreen-capture-base-h.md#oh_avscreencapturestatecode) stateCode | Status code. |
-| void *userData | Pointer to the user-defined data carried in the function. |
+| void \*userData | Pointer to the user-defined data carried in the function. |
 
 ### OH_AVScreenCapture_OnError()
 
@@ -551,9 +551,9 @@ Called when an error occurs during the running of an OH_AVScreenCapture instance
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVScreenCapture](capi-avscreencapture-oh-avscreencapture.md) *capture | Pointer to the OH_AVScreenCapture instance. |
+| [OH_AVScreenCapture](capi-avscreencapture-oh-avscreencapture.md) \*capture | Pointer to the OH_AVScreenCapture instance. |
 | int32_t errorCode | Error code. |
-| void *userData | Pointer to the user-defined data carried in the function. |
+| void \*userData | Pointer to the user-defined data carried in the function. |
 
 ### OH_AVScreenCapture_OnBufferAvailable()
 
@@ -575,11 +575,11 @@ Called when an audio buffer or a video buffer is available during the running of
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVScreenCapture](capi-avscreencapture-oh-avscreencapture.md) *capture | Pointer to the OH_AVScreenCapture instance. |
-| [OH_AVBuffer](../../apis-avcodec-kit/c-apis/capi-core-oh-avbuffer.md) *buffer | Pointer to the OH_AVBuffer instance. After the callback is triggered, the buffer is no longer valid. |
+| [OH_AVScreenCapture](capi-avscreencapture-oh-avscreencapture.md) \*capture | Pointer to the OH_AVScreenCapture instance. |
+| [OH_AVBuffer](../../apis-avcodec-kit/c-apis/capi-core-oh-avbuffer.md) \*buffer | Pointer to the OH_AVBuffer instance. After the callback is triggered, the buffer is no longer valid. |
 | [OH_AVScreenCaptureBufferType](capi-native-avscreen-capture-base-h.md#oh_avscreencapturebuffertype) bufferType | Type of the buffer. |
 | int64_t timestamp | Timestamp, in nanoseconds. |
-| void *userData | Pointer to the user-defined data carried in the function. |
+| void \*userData | Pointer to the user-defined data carried in the function. |
 
 ### OH_AVScreenCapture_OnDisplaySelected()
 
@@ -601,9 +601,9 @@ When one of the display devices start being captured, the function pointer will 
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVScreenCapture](capi-avscreencapture-oh-avscreencapture.md) *capture | Pointer to an OH_AVScreenCapture instance |
+| [OH_AVScreenCapture](capi-avscreencapture-oh-avscreencapture.md) \*capture | Pointer to an OH_AVScreenCapture instance |
 | uint64_t displayId | Id of the display device that being captured |
-| void *userData | Pointer to user specific data |
+| void \*userData | Pointer to user specific data |
 
 ### OH_AVScreenCapture_OnCaptureContentChanged()
 
@@ -625,10 +625,10 @@ Called when the screen capture content changes during the running of an OH_AVScr
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVScreenCapture](capi-avscreencapture-oh-avscreencapture.md)* capture | Pointer to an OH_AVScreenCapture instance |
+| [OH_AVScreenCapture](capi-avscreencapture-oh-avscreencapture.md)\* capture | Pointer to an OH_AVScreenCapture instance |
 | [OH_AVScreenCaptureContentChangedEvent](capi-native-avscreen-capture-base-h.md#oh_avscreencapturecontentchangedevent) event | enum for content change event |
-| [OH_Rect](capi-avscreencapture-oh-rect.md)* area | capture content rect position |
-| void *userData | Pointer to user specific data |
+| [OH_Rect](capi-avscreencapture-oh-rect.md)\* area | capture content rect position |
+| void \*userData | Pointer to user specific data |
 
 ### OH_AVScreenCapture_OnUserSelected()
 
@@ -650,9 +650,9 @@ Called to return the parameters selected by the user on the authorization UI to 
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVScreenCapture](capi-avscreencapture-oh-avscreencapture.md)* capture | Pointer to an OH_AVScreenCapture instance |
-| [OH_AVScreenCapture_UserSelectionInfo](capi-avscreencapture-oh-avscreencapture-userselectioninfo.md)* selections | The recording parameter information selected by the user on the authorization interface |
-| void *userData | Pointer to user specific data |
+| [OH_AVScreenCapture](capi-avscreencapture-oh-avscreencapture.md)\* capture | Pointer to an OH_AVScreenCapture instance |
+| [OH_AVScreenCapture_UserSelectionInfo](capi-avscreencapture-oh-avscreencapture-userselectioninfo.md)\* selections | The recording parameter information selected by the user on the authorization interface |
+| void \*userData | Pointer to user specific data |
 
 ### OH_AVScreenCapture_OnPrivacyProtect()
 
@@ -674,8 +674,8 @@ Called when a privacy protection event occurs during the running of the [OH_AVSc
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVScreenCapture](capi-avscreencapture-oh-avscreencapture.md)* capture | Pointer to an OH_AVScreenCapture instance |
-| [OH_PrivacyProtectInfo](capi-avscreencapture-oh-privacyprotectinfo.md)* privacyProtect | Pointer to privacy protect info |
-| void *userData | Pointer to user specific data |
+| [OH_AVScreenCapture](capi-avscreencapture-oh-avscreencapture.md)\* capture | Pointer to an OH_AVScreenCapture instance |
+| [OH_PrivacyProtectInfo](capi-avscreencapture-oh-privacyprotectinfo.md)\* privacyProtect | Pointer to privacy protect info |
+| void \*userData | Pointer to user specific data |
 
 

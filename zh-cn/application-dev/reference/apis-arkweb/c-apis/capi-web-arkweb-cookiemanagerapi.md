@@ -31,8 +31,8 @@ ArkWeb_CookieManagerAPI是Cookie管理相关Native API结构体。该结构体�
 
 | 名称 | 描述 |
 | -- | -- |
-| [ArkWeb_ErrorCode (\*fetchCookieSync)(const char* url, bool incognito, bool includeHttpOnly, char** cookieValue)](#fetchcookiesync) | 获取指定URL对应的cookie值。用于用户登录状态维护、会话管理、个性化配置读取等场景。该方法需在UI线程调用，调用前建议校验函数指针的可用性。 从API版本26.0.1开始，调用[OH_NativeArkWeb_LazyInitializeWebEngineInCookieManager](capi-native-interface-arkweb-h.md#oh_nativearkweb_lazyinitializewebengineincookiemanager)设置为true后，支持在非UI线程调用。 |
-| [ArkWeb_ErrorCode (\*configCookieSync)(const char* url,const char* cookieValue, bool incognito, bool includeHttpOnly)](#configcookiesync) | 设置指定URL的cookie值。用于保存用户偏好设置、维持登录状态、会话信息保存等场景。该方法需在UI线程调用，调用前建议校验函数指针的可用性。 从API版本26.0.1开始，调用[OH_NativeArkWeb_LazyInitializeWebEngineInCookieManager](capi-native-interface-arkweb-h.md#oh_nativearkweb_lazyinitializewebengineincookiemanager)设置为true后，支持在非UI线程调用。 |
+| [ArkWeb_ErrorCode (\*fetchCookieSync)(const char\* url, bool incognito, bool includeHttpOnly, char\*\* cookieValue)](#fetchcookiesync) | 获取指定URL对应的cookie值。用于用户登录状态维护、会话管理、个性化配置读取等场景。该方法需在UI线程调用，调用前建议校验函数指针的可用性。 从API版本26.0.1开始，调用[OH_NativeArkWeb_LazyInitializeWebEngineInCookieManager](capi-native-interface-arkweb-h.md#oh_nativearkweb_lazyinitializewebengineincookiemanager)设置为true后，支持在非UI线程调用。 |
+| [ArkWeb_ErrorCode (\*configCookieSync)(const char\* url,const char\* cookieValue, bool incognito, bool includeHttpOnly)](#configcookiesync) | 设置指定URL的cookie值。用于保存用户偏好设置、维持登录状态、会话信息保存等场景。该方法需在UI线程调用，调用前建议校验函数指针的可用性。 从API版本26.0.1开始，调用[OH_NativeArkWeb_LazyInitializeWebEngineInCookieManager](capi-native-interface-arkweb-h.md#oh_nativearkweb_lazyinitializewebengineincookiemanager)设置为true后，支持在非UI线程调用。 |
 | [bool (\*existCookies)(bool incognito)](#existcookies) | 检查cookie是否存在。用于判断用户是否已登录、检查会话是否有效、验证身份状态等场景。该方法需在UI线程调用，调用前建议校验函数指针的可用性。 从API版本26.0.1开始，调用[OH_NativeArkWeb_LazyInitializeWebEngineInCookieManager](capi-native-interface-arkweb-h.md#oh_nativearkweb_lazyinitializewebengineincookiemanager)设置为true后，支持在非UI线程调用。 |
 | [void (\*clearAllCookiesSync)(bool incognito)](#clearallcookiessync) | 清除所有cookies（包括持久化cookies和会话cookies）。用于用户退出登录、清除隐私数据、重置用户状态等场景。若仅需清除会话cookies，建议使用 [clearSessionCookiesSync](capi-web-arkweb-cookiemanagerapi.md#clearsessioncookiessync)。该方法需在UI线程调用，调用前建议校验函数指针的可用性。 从API版本26.0.1开始，调用[OH_NativeArkWeb_LazyInitializeWebEngineInCookieManager](capi-native-interface-arkweb-h.md#oh_nativearkweb_lazyinitializewebengineincookiemanager)设置为true后，支持在非UI线程调用。 |
 | [void (\*clearSessionCookiesSync)()](#clearsessioncookiessync) | 清除所有会话cookies。用于清除临时会话数据、关闭所有会话、会话超时清理等场景。该方法需在UI线程调用，调用前建议校验函数指针的可用性。 从API版本26.0.1开始，调用[OH_NativeArkWeb_LazyInitializeWebEngineInCookieManager](capi-native-interface-arkweb-h.md#oh_nativearkweb_lazyinitializewebengineincookiemanager)设置为true后，支持在非UI线程调用。 |
@@ -55,10 +55,10 @@ ArkWeb_ErrorCode (*fetchCookieSync)(const char* url, bool incognito, bool includ
 
 | 参数项 | 描述 |
 | -- | -- |
-| const char* url | 要获取的cookie所属的URL，建议使用完整的URL。 |
-|  bool incognito | true表示获取隐私模式下WebView的内存cookie（应用退出后自动清除），false表示获取非隐私模式下的cookie（持久化存储）。 |
-|  bool includeHttpOnly | true表示标记为HTTP-Only属性的cookie也将包含在cookieValue中，false表示不包含。 **说明：** 读取HTTP-Only cookie应确保符合安全合规要求。 |
-|  char** cookieValue | 输出参数，用于获取与URL对应的cookie值。内存由函数内部分配，调用方需在使用完毕后释放。返回值为字符串格式，包含所有匹配的cookie项，格式为name=value， 其中name和value分别为cookie的名称和值。 |
+| const char\* url | 要获取的cookie所属的URL，建议使用完整的URL。 |
+| bool incognito | true表示获取隐私模式下WebView的内存cookie（应用退出后自动清除），false表示获取非隐私模式下的cookie（持久化存储）。 |
+| bool includeHttpOnly | true表示标记为HTTP-Only属性的cookie也将包含在cookieValue中，false表示不包含。 **说明：** 读取HTTP-Only cookie应确保符合安全合规要求。 |
+| char\*\* cookieValue | 输出参数，用于获取与URL对应的cookie值。内存由函数内部分配，调用方需在使用完毕后释放。返回值为字符串格式，包含所有匹配的cookie项，格式为name=value， 其中name和value分别为cookie的名称和值。 |
 
 **返回值：**
 
@@ -82,10 +82,10 @@ ArkWeb_ErrorCode (*configCookieSync)(const char* url,const char* cookieValue, bo
 
 | 参数项 | 描述 |
 | -- | -- |
-| const char* url | 指定cookie所属的URL，建议填写完整的URL。 |
-| const char* cookieValue | 要设置的cookie的值。格式为name=value，其中name和value分别为cookie的名称和值。 |
-|  bool incognito | true表示在隐私模式下设置对应URL的cookie（应用退出后自动清除），false表示以非隐私模式设置对应URL的cookie（持久化存储）。 |
-|  bool includeHttpOnly | 是否包含或覆盖标记为HTTP-Only属性的cookie。如果为true，则标记为HTTP-Only属性的cookie也可以被包含在结果中或被覆盖；如果为false， 则仅处理非HTTP-Only属性的cookie。 **说明：** 覆盖HTTP-Only cookie可能影响安全性，请确保符合业务安全要求。 |
+| const char\* url | 指定cookie所属的URL，建议填写完整的URL。 |
+| const char\* cookieValue | 要设置的cookie的值。格式为name=value，其中name和value分别为cookie的名称和值。 |
+| bool incognito | true表示在隐私模式下设置对应URL的cookie（应用退出后自动清除），false表示以非隐私模式设置对应URL的cookie（持久化存储）。 |
+| bool includeHttpOnly | 是否包含或覆盖标记为HTTP-Only属性的cookie。如果为true，则标记为HTTP-Only属性的cookie也可以被包含在结果中或被覆盖；如果为false， 则仅处理非HTTP-Only属性的cookie。 **说明：** 覆盖HTTP-Only cookie可能影响安全性，请确保符合业务安全要求。 |
 
 **返回值：**
 

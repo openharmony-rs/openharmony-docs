@@ -26,7 +26,7 @@ Declares the LaunchService API used by an independent binary process. The API is
 
 | Name | typedef keyword | Description |
 | -- | -- | -- |
-| [typedef OHIPCRemoteStub *(\*OH_AbilityRuntime_LaunchService_OnConnectFunc)(OH_AbilityRuntime_LaunchServiceHandle service)](#oh_abilityruntime_launchservice_onconnectfunc) | OH_AbilityRuntime_LaunchService_OnConnectFunc | Callback triggered when a client connects to a published LaunchService. The system holds the [OHIPCRemoteProxy](../../apis-ipc-kit/c-apis/capi-ohipcparcel-ohipcremoteproxy.md) object corresponding to the [OHIPCRemoteStub](../../apis-ipc-kit/c-apis/capi-ohipcparcel-ohipcremotestub.md) returned by the callback until all clients are disconnected. |
+| [typedef OHIPCRemoteStub \*(\*OH_AbilityRuntime_LaunchService_OnConnectFunc)(OH_AbilityRuntime_LaunchServiceHandle service)](#oh_abilityruntime_launchservice_onconnectfunc) | OH_AbilityRuntime_LaunchService_OnConnectFunc | Callback triggered when a client connects to a published LaunchService. The system holds the [OHIPCRemoteProxy](../../apis-ipc-kit/c-apis/capi-ohipcparcel-ohipcremoteproxy.md) object corresponding to the [OHIPCRemoteStub](../../apis-ipc-kit/c-apis/capi-ohipcparcel-ohipcremotestub.md) returned by the callback until all clients are disconnected. |
 | [typedef void (\*OH_AbilityRuntime_LaunchService_OnDisconnectFunc)(OH_AbilityRuntime_LaunchServiceHandle service)](#oh_abilityruntime_launchservice_ondisconnectfunc) | OH_AbilityRuntime_LaunchService_OnDisconnectFunc | Callback triggered when all clients are disconnected from LaunchService. |
 | [OH_AbilityRuntime_LaunchServiceHandle OH_AbilityRuntime_LaunchService_Create(void)](#oh_abilityruntime_launchservice_create) | - | Create a LaunchService handle. The initial state of the returned handle is unpublished, and no callbacks are registered. Register lifecycle callback through [OH_AbilityRuntime_LaunchService_RegisterOnConnectFunc](capi-launch-service-h.md#oh_abilityruntime_launchservice_registeronconnectfunc) and [OH_AbilityRuntime_LaunchService_RegisterOnDisconnectFunc](capi-launch-service-h.md#oh_abilityruntime_launchservice_registerondisconnectfunc), and then invoke [OH_AbilityRuntime_LaunchService_Publish](capi-launch-service-h.md#oh_abilityruntime_launchservice_publish) to release the service. The LaunchService should be created and released once during the process initialization phase and remain valid throughout the process life cycle. Therefore, no explicit release interface is provided. |
 | [AbilityRuntime_ErrorCode OH_AbilityRuntime_LaunchService_RegisterOnConnectFunc(OH_AbilityRuntime_LaunchServiceHandle service, OH_AbilityRuntime_LaunchService_OnConnectFunc onConnectFunc)](#oh_abilityruntime_launchservice_registeronconnectfunc) | - | Register the [OH_AbilityRuntime_LaunchService_OnConnectFunc](capi-launch-service-h.md#oh_abilityruntime_launchservice_onconnectfunc) callback with LaunchService. The callback must be registered before [OH_AbilityRuntime_LaunchService_Publish](capi-launch-service-h.md#oh_abilityruntime_launchservice_publish) is called. Otherwise, the service cannot return the remote object to the connected client. Repeated registration will overwrite the previously registered callback. |
@@ -37,7 +37,7 @@ Declares the LaunchService API used by an independent binary process. The API is
 
 | Name | Description |
 | -- | -- |
-| OH_AbilityRuntime_LaunchService *OH_AbilityRuntime_LaunchServiceHandle | Defines the handle pointer type to [OH_AbilityRuntime_LaunchService](capi-abilityruntime-oh-abilityruntime-launchservice.md).<br>**Since**: 26.1.0<br>**System capability**: SystemCapability.Ability.AbilityRuntime.Core<br><!--Device-OH_AbilityRuntime_LaunchService *OH_AbilityRuntime_LaunchServiceHandle--><!--Device-OH_AbilityRuntime_LaunchService *OH_AbilityRuntime_LaunchServiceHandle-End--> |
+| OH_AbilityRuntime_LaunchService \*OH_AbilityRuntime_LaunchServiceHandle | Defines the handle pointer type to [OH_AbilityRuntime_LaunchService](capi-abilityruntime-oh-abilityruntime-launchservice.md).<br>**Since**: 26.1.0<br>**System capability**: SystemCapability.Ability.AbilityRuntime.Core<br><!--Device-OH_AbilityRuntime_LaunchService *OH_AbilityRuntime_LaunchServiceHandle--><!--Device-OH_AbilityRuntime_LaunchService *OH_AbilityRuntime_LaunchServiceHandle-End--> |
 
 ## Function description
 
@@ -67,7 +67,7 @@ Callback triggered when a client connects to a published LaunchService. The syst
 
 | Type | Description |
 | -- | -- |
-| [OHIPCRemoteStub *](../../apis-ipc-kit/c-apis/capi-ohipcparcel-ohipcremotestub.md) | Returns a pointer to [OHIPCRemoteStub](../../apis-ipc-kit/c-apis/capi-ohipcparcel-ohipcremotestub.md) for communication with the client. If NULL is returned, the connection fails. |
+| [OHIPCRemoteStub \*](../../apis-ipc-kit/c-apis/capi-ohipcparcel-ohipcremotestub.md) | Returns a pointer to [OHIPCRemoteStub](../../apis-ipc-kit/c-apis/capi-ohipcparcel-ohipcremotestub.md) for communication with the client. If NULL is returned, the connection fails. |
 
 ### OH_AbilityRuntime_LaunchService_OnDisconnectFunc()
 

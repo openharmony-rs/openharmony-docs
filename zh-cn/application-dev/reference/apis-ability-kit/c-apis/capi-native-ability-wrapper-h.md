@@ -24,9 +24,9 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetAbilityInstanceId(const AbilityRuntime_NativeAbilityWrapper* nativeAbilityWrapper, char* buffer, const int32_t bufferSize)](#oh_abilityruntime_getabilityinstanceid) | 从NativeAbility数据信息中获取Ability实例ID。 |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetAbilityName(const AbilityRuntime_NativeAbilityWrapper *nativeAbilityWrapper, char *buffer, const int32_t bufferSize, int32_t *writeLength)](#oh_abilityruntime_getabilityname) | 从NativeAbility数据信息中获取Ability名称。 |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetEnv(const AbilityRuntime_NativeAbilityWrapper* nativeAbilityWrapper, napi_env* env)](#oh_abilityruntime_getenv) | 从NativeAbility数据信息中获取napi_env。 |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetAbilityInstanceId(const AbilityRuntime_NativeAbilityWrapper\* nativeAbilityWrapper, char\* buffer, const int32_t bufferSize)](#oh_abilityruntime_getabilityinstanceid) | 从NativeAbility数据信息中获取Ability实例ID。 |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetAbilityName(const AbilityRuntime_NativeAbilityWrapper \*nativeAbilityWrapper, char \*buffer, const int32_t bufferSize, int32_t \*writeLength)](#oh_abilityruntime_getabilityname) | 从NativeAbility数据信息中获取Ability名称。 |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetEnv(const AbilityRuntime_NativeAbilityWrapper\* nativeAbilityWrapper, napi_env\* env)](#oh_abilityruntime_getenv) | 从NativeAbility数据信息中获取napi_env。 |
 
 ## 函数说明
 
@@ -50,8 +50,8 @@ AbilityRuntime_ErrorCode OH_AbilityRuntime_GetAbilityInstanceId(const AbilityRun
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const AbilityRuntime_NativeAbilityWrapper](capi-abilityruntime-abilityruntime-nativeabilitywrapper.md)* nativeAbilityWrapper | NativeAbility数据信息指针。 |
-| char* buffer | 接收实例ID字符串的缓冲区指针。实例ID为UUID格式，长度为37字节。 |
+| [const AbilityRuntime_NativeAbilityWrapper](capi-abilityruntime-abilityruntime-nativeabilitywrapper.md)\* nativeAbilityWrapper | NativeAbility数据信息指针。 |
+| char\* buffer | 接收实例ID字符串的缓冲区指针。实例ID为UUID格式，长度为37字节。 |
 | const int32_t bufferSize | 缓冲区长度，必须至少为37字节。确保缓冲区至少有额外一个字节用于'\0'。 |
 
 **返回值：**
@@ -80,10 +80,10 @@ AbilityRuntime_ErrorCode OH_AbilityRuntime_GetAbilityName(const AbilityRuntime_N
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const AbilityRuntime_NativeAbilityWrapper](capi-abilityruntime-abilityruntime-nativeabilitywrapper.md) *nativeAbilityWrapper | NativeAbility数据信息指针。 |
-| char *buffer | 接收Ability名称字符串的缓冲区指针。传入nullptr可查询Ability名称长度。 |
+| [const AbilityRuntime_NativeAbilityWrapper](capi-abilityruntime-abilityruntime-nativeabilitywrapper.md) \*nativeAbilityWrapper | NativeAbility数据信息指针。 |
+| char \*buffer | 接收Ability名称字符串的缓冲区指针。传入nullptr可查询Ability名称长度。 |
 | const int32_t bufferSize | 缓冲区长度（字节）。确保缓冲区至少有额外一个字节用于'\0'。 |
-| int32_t *writeLength | 输出Ability名称字符串长度。 |
+| int32_t \*writeLength | 输出Ability名称字符串长度。 |
 
 **返回值：**
 
@@ -111,8 +111,8 @@ AbilityRuntime_ErrorCode OH_AbilityRuntime_GetEnv(const AbilityRuntime_NativeAbi
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const AbilityRuntime_NativeAbilityWrapper](capi-abilityruntime-abilityruntime-nativeabilitywrapper.md)* nativeAbilityWrapper | NativeAbility数据信息指针。 |
-| napi_env* env | 接收napi_env值的指针。napi_env在进程终止前一直有效。 |
+| [const AbilityRuntime_NativeAbilityWrapper](capi-abilityruntime-abilityruntime-nativeabilitywrapper.md)\* nativeAbilityWrapper | NativeAbility数据信息指针。 |
+| napi_env\* env | 接收napi_env值的指针。napi_env在进程终止前一直有效。 |
 
 **返回值：**
 

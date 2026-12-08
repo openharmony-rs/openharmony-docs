@@ -24,13 +24,13 @@ Registers callbacks for the accessibility provider.
 
 | Name | Description |
 | -- | -- |
-| [int32_t (\*findAccessibilityNodeInfosById)(int64_t elementId, ArkUI_AccessibilitySearchMode mode,int32_t requestId, ArkUI_AccessibilityElementInfoList* elementList)](#findaccessibilitynodeinfosbyid) | Called to obtain element information based on a specified node. |
-| [int32_t (\*findAccessibilityNodeInfosByText)(int64_t elementId, const char* text, int32_t requestId,ArkUI_AccessibilityElementInfoList* elementList)](#findaccessibilitynodeinfosbytext) | Called to obtain element information based on a specified node and text content. |
-| [int32_t (\*findFocusedAccessibilityNode)(int64_t elementId, ArkUI_AccessibilityFocusType focusType,int32_t requestId, ArkUI_AccessibilityElementInfo* elementInfo)](#findfocusedaccessibilitynode) | Called to obtain focused element information based on a specified node. |
-| [int32_t (\*findNextFocusAccessibilityNode)(int64_t elementId, ArkUI_AccessibilityFocusMoveDirection direction,int32_t requestId, ArkUI_AccessibilityElementInfo* elementInfo)](#findnextfocusaccessibilitynode) | Called to find the next focusable node based on the reference node. |
-| [int32_t (\*executeAccessibilityAction)(int64_t elementId, ArkUI_Accessibility_ActionType action,ArkUI_AccessibilityActionArguments *actionArguments, int32_t requestId)](#executeaccessibilityaction) | Called to execute a specified action on a specified node. |
+| [int32_t (\*findAccessibilityNodeInfosById)(int64_t elementId, ArkUI_AccessibilitySearchMode mode,int32_t requestId, ArkUI_AccessibilityElementInfoList\* elementList)](#findaccessibilitynodeinfosbyid) | Called to obtain element information based on a specified node. |
+| [int32_t (\*findAccessibilityNodeInfosByText)(int64_t elementId, const char\* text, int32_t requestId,ArkUI_AccessibilityElementInfoList\* elementList)](#findaccessibilitynodeinfosbytext) | Called to obtain element information based on a specified node and text content. |
+| [int32_t (\*findFocusedAccessibilityNode)(int64_t elementId, ArkUI_AccessibilityFocusType focusType,int32_t requestId, ArkUI_AccessibilityElementInfo\* elementInfo)](#findfocusedaccessibilitynode) | Called to obtain focused element information based on a specified node. |
+| [int32_t (\*findNextFocusAccessibilityNode)(int64_t elementId, ArkUI_AccessibilityFocusMoveDirection direction,int32_t requestId, ArkUI_AccessibilityElementInfo\* elementInfo)](#findnextfocusaccessibilitynode) | Called to find the next focusable node based on the reference node. |
+| [int32_t (\*executeAccessibilityAction)(int64_t elementId, ArkUI_Accessibility_ActionType action,ArkUI_AccessibilityActionArguments \*actionArguments, int32_t requestId)](#executeaccessibilityaction) | Called to execute a specified action on a specified node. |
 | [int32_t (\*clearFocusedFocusAccessibilityNode)()](#clearfocusedfocusaccessibilitynode) | Called to clear the focus state of the current focused node. |
-| [int32_t (\*getAccessibilityNodeCursorPosition)(int64_t elementId, int32_t requestId, int32_t* index)](#getaccessibilitynodecursorposition) | Called to query the current cursor position of the specified node. |
+| [int32_t (\*getAccessibilityNodeCursorPosition)(int64_t elementId, int32_t requestId, int32_t\* index)](#getaccessibilitynodecursorposition) | Called to query the current cursor position of the specified node. |
 
 ## Member function description
 
@@ -51,9 +51,9 @@ Called to obtain element information based on a specified node.
 | Parameter | Description |
 | -- | -- |
 | int64_t elementId | Indicates the element ID. |
-|  [ArkUI_AccessibilitySearchMode](capi-native-interface-accessibility-h.md#arkui_accessibilitysearchmode) mode | Indicates accessibility search mode. |
+| [ArkUI_AccessibilitySearchMode](capi-native-interface-accessibility-h.md#arkui_accessibilitysearchmode) mode | Indicates accessibility search mode. |
 | int32_t requestId | Indicates the request ID. |
-|  [ArkUI_AccessibilityElementInfoList](capi-arkui-accessibility-arkui-accessibilityelementinfolist.md)* elementList | Indicates accessibility elementInfo list. |
+| [ArkUI_AccessibilityElementInfoList](capi-arkui-accessibility-arkui-accessibilityelementinfolist.md)\* elementList | Indicates accessibility elementInfo list. |
 
 **Returns**:
 
@@ -78,9 +78,9 @@ Called to obtain element information based on a specified node and text content.
 | Parameter | Description |
 | -- | -- |
 | int64_t elementId | Indicates the element ID. |
-|  const char* text | Indicates accessibility text. |
-|  int32_t requestId | Indicates the request ID. |
-| [ArkUI_AccessibilityElementInfoList](capi-arkui-accessibility-arkui-accessibilityelementinfolist.md)* elementList | Indicates accessibility elementInfo list. |
+| const char\* text | Indicates accessibility text. |
+| int32_t requestId | Indicates the request ID. |
+| [ArkUI_AccessibilityElementInfoList](capi-arkui-accessibility-arkui-accessibilityelementinfolist.md)\* elementList | Indicates accessibility elementInfo list. |
 
 **Returns**:
 
@@ -105,9 +105,9 @@ Called to obtain focused element information based on a specified node.
 | Parameter | Description |
 | -- | -- |
 | int64_t elementId | Indicates the element ID. |
-|  [ArkUI_AccessibilityFocusType](capi-native-interface-accessibility-h.md#arkui_accessibilityfocustype) focusType | Indicates focus type. |
+| [ArkUI_AccessibilityFocusType](capi-native-interface-accessibility-h.md#arkui_accessibilityfocustype) focusType | Indicates focus type. |
 | int32_t requestId | Indicates the request ID. |
-|  [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)* elementInfo | Indicates accessibility elementInfo. |
+| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)\* elementInfo | Indicates accessibility elementInfo. |
 
 **Returns**:
 
@@ -132,9 +132,9 @@ Called to find the next focusable node based on the reference node.
 | Parameter | Description |
 | -- | -- |
 | int64_t elementId | Indicates the element ID. |
-|  [ArkUI_AccessibilityFocusMoveDirection](capi-native-interface-accessibility-h.md#arkui_accessibilityfocusmovedirection) direction | Indicates direction. |
+| [ArkUI_AccessibilityFocusMoveDirection](capi-native-interface-accessibility-h.md#arkui_accessibilityfocusmovedirection) direction | Indicates direction. |
 | int32_t requestId | Indicates the request ID. |
-|  [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)* elementInfo | Indicates accessibility elementInfo. |
+| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)\* elementInfo | Indicates accessibility elementInfo. |
 
 **Returns**:
 
@@ -159,9 +159,9 @@ Called to execute a specified action on a specified node.
 | Parameter | Description |
 | -- | -- |
 | int64_t elementId | Indicates the element ID. |
-|  [ArkUI_Accessibility_ActionType](capi-native-interface-accessibility-h.md#arkui_accessibility_actiontype) action | Indicates action. |
-| [ArkUI_AccessibilityActionArguments](capi-arkui-accessibility-arkui-accessibilityactionarguments.md) *actionArguments | Indicates action arguments. |
-|  int32_t requestId | Indicates the request ID. |
+| [ArkUI_Accessibility_ActionType](capi-native-interface-accessibility-h.md#arkui_accessibility_actiontype) action | Indicates action. |
+| [ArkUI_AccessibilityActionArguments](capi-arkui-accessibility-arkui-accessibilityactionarguments.md) \*actionArguments | Indicates action arguments. |
+| int32_t requestId | Indicates the request ID. |
 
 **Returns**:
 
@@ -204,8 +204,8 @@ Called to query the current cursor position of the specified node.
 | Parameter | Description |
 | -- | -- |
 | int64_t elementId | Indicates the element ID. |
-|  int32_t requestId | Indicates the request ID. |
-|  int32_t* index | Indicates index. |
+| int32_t requestId | Indicates the request ID. |
+| int32_t\* index | Indicates index. |
 
 **Returns**:
 

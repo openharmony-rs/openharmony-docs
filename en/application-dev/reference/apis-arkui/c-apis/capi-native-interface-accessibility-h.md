@@ -52,67 +52,67 @@ Declares the APIs used to access the native Accessibility.
 
 | Name | Description |
 | -- | -- |
-| [int32_t OH_ArkUI_AccessibilityProviderRegisterCallback(ArkUI_AccessibilityProvider* provider, ArkUI_AccessibilityProviderCallbacks* callbacks)](#oh_arkui_accessibilityproviderregistercallback) | Registers a callback for this <b>ArkUI_AccessibilityProvider</b> instance. |
-| [int32_t OH_ArkUI_AccessibilityProviderRegisterCallbackWithInstance(const char* instanceId, ArkUI_AccessibilityProvider* provider, ArkUI_AccessibilityProviderCallbacksWithInstance* callbacks)](#oh_arkui_accessibilityproviderregistercallbackwithinstance) | Registers a callback with instance for this <b>ArkUI_AccessibilityProvider</b> instance. |
-| [void OH_ArkUI_SendAccessibilityAsyncEvent(ArkUI_AccessibilityProvider* provider, ArkUI_AccessibilityEventInfo* eventInfo, void (\*callback)(int32_t errorCode))](#oh_arkui_sendaccessibilityasyncevent) | Sends accessibility event information. |
-| [ArkUI_AccessibilityElementInfo* OH_ArkUI_AddAndGetAccessibilityElementInfo(ArkUI_AccessibilityElementInfoList* list)](#oh_arkui_addandgetaccessibilityelementinfo) | Adds and obtains the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
-| [int32_t OH_ArkUI_AccessibilityElementInfoSetElementId(ArkUI_AccessibilityElementInfo* elementInfo, int32_t elementId)](#oh_arkui_accessibilityelementinfosetelementid) | Sets the element ID for an <b>ArkUI_AccessibilityElementInfo</b> object. |
-| [int32_t OH_ArkUI_AccessibilityElementInfoSetParentId(ArkUI_AccessibilityElementInfo* elementInfo, int32_t parentId)](#oh_arkui_accessibilityelementinfosetparentid) | Sets the parent ID for an <b>ArkUI_AccessibilityElementInfo</b> object. |
-| [int32_t OH_ArkUI_AccessibilityElementInfoSetComponentType(ArkUI_AccessibilityElementInfo* elementInfo, const char* componentType)](#oh_arkui_accessibilityelementinfosetcomponenttype) | Sets the component type for an <b>ArkUI_AccessibilityElementInfo</b> object. |
-| [int32_t OH_ArkUI_AccessibilityElementInfoSetContents(ArkUI_AccessibilityElementInfo* elementInfo, const char* contents)](#oh_arkui_accessibilityelementinfosetcontents) | Sets the component content for an <b>ArkUI_AccessibilityElementInfo</b> object. |
-| [int32_t OH_ArkUI_AccessibilityElementInfoSetHintText(ArkUI_AccessibilityElementInfo* elementInfo, const char* hintText)](#oh_arkui_accessibilityelementinfosethinttext) | Sets the hint text for an <b>ArkUI_AccessibilityElementInfo</b> object. |
-| [int32_t OH_ArkUI_AccessibilityElementInfoSetAccessibilityText(ArkUI_AccessibilityElementInfo* elementInfo, const char* accessibilityText)](#oh_arkui_accessibilityelementinfosetaccessibilitytext) | Sets the accessibility text for an <b>ArkUI_AccessibilityElementInfo</b> object. |
-| [int32_t OH_ArkUI_AccessibilityElementInfoSetAccessibilityDescription(ArkUI_AccessibilityElementInfo* elementInfo, const char* accessibilityDescription)](#oh_arkui_accessibilityelementinfosetaccessibilitydescription) | Sets the accessibility description for an <b>ArkUI_AccessibilityElementInfo</b> object. |
-| [int32_t OH_ArkUI_AccessibilityElementInfoSetChildNodeIds(ArkUI_AccessibilityElementInfo* elementInfo, int32_t childCount, int64_t* childNodeIds)](#oh_arkui_accessibilityelementinfosetchildnodeids) | Set the number of child nodes and child node IDs for an <b>ArkUI_AccessibilityElementInfo</b> object. |
-| [int32_t OH_ArkUI_AccessibilityElementInfoSetOperationActions(ArkUI_AccessibilityElementInfo* elementInfo, int32_t operationCount, ArkUI_AccessibleAction* operationActions)](#oh_arkui_accessibilityelementinfosetoperationactions) | Sets the operation actions for an <b>ArkUI_AccessibilityElementInfo</b> object. |
-| [int32_t OH_ArkUI_AccessibilityElementInfoSetScreenRect(ArkUI_AccessibilityElementInfo* elementInfo, ArkUI_AccessibleRect* screenRect)](#oh_arkui_accessibilityelementinfosetscreenrect) | Sets the screen area for an <b>ArkUI_AccessibilityElementInfo</b> object. |
-| [int32_t OH_ArkUI_AccessibilityElementInfoSetCheckable(ArkUI_AccessibilityElementInfo* elementInfo, bool checkable)](#oh_arkui_accessibilityelementinfosetcheckable) | Sets whether the element is checkable for an <b>ArkUI_AccessibilityElementInfo</b> object. |
-| [int32_t OH_ArkUI_AccessibilityElementInfoSetChecked(ArkUI_AccessibilityElementInfo* elementInfo, bool checked)](#oh_arkui_accessibilityelementinfosetchecked) | Sets whether the element is checked for an <b>ArkUI_AccessibilityElementInfo</b> object. |
-| [int32_t OH_ArkUI_AccessibilityElementInfoSetFocusable(ArkUI_AccessibilityElementInfo* elementInfo, bool focusable)](#oh_arkui_accessibilityelementinfosetfocusable) | Sets whether the element is focusable for an <b>ArkUI_AccessibilityElementInfo</b> object. |
-| [int32_t OH_ArkUI_AccessibilityElementInfoSetFocused(ArkUI_AccessibilityElementInfo* elementInfo, bool isFocused)](#oh_arkui_accessibilityelementinfosetfocused) | Sets whether the element is focused for an <b>ArkUI_AccessibilityElementInfo</b> object. |
-| [int32_t OH_ArkUI_AccessibilityElementInfoSetVisible(ArkUI_AccessibilityElementInfo* elementInfo, bool isVisible)](#oh_arkui_accessibilityelementinfosetvisible) | Sets whether the element is visible for an <b>ArkUI_AccessibilityElementInfo</b> object. |
-| [int32_t OH_ArkUI_AccessibilityElementInfoSetAccessibilityFocused(ArkUI_AccessibilityElementInfo* elementInfo, bool accessibilityFocused)](#oh_arkui_accessibilityelementinfosetaccessibilityfocused) | Sets the accessibility focus state for an <b>ArkUI_AccessibilityElementInfo</b> object. |
-| [int32_t OH_ArkUI_AccessibilityElementInfoSetSelected(ArkUI_AccessibilityElementInfo* elementInfo, bool selected)](#oh_arkui_accessibilityelementinfosetselected) | Sets whether the element is selected for an <b>ArkUI_AccessibilityElementInfo</b> object. |
-| [int32_t OH_ArkUI_AccessibilityElementInfoSetClickable(ArkUI_AccessibilityElementInfo* elementInfo, bool clickable)](#oh_arkui_accessibilityelementinfosetclickable) | Sets whether the element is clickable for an <b>ArkUI_AccessibilityElementInfo</b> object. |
-| [int32_t OH_ArkUI_AccessibilityElementInfoSetLongClickable(ArkUI_AccessibilityElementInfo* elementInfo, bool longClickable)](#oh_arkui_accessibilityelementinfosetlongclickable) | Sets whether the element is long clickable for an <b>ArkUI_AccessibilityElementInfo</b> object. |
-| [int32_t OH_ArkUI_AccessibilityElementInfoSetEnabled(ArkUI_AccessibilityElementInfo* elementInfo, bool isEnabled)](#oh_arkui_accessibilityelementinfosetenabled) | Sets whether the element is enabled for an <b>ArkUI_AccessibilityElementInfo</b> object. |
-| [int32_t OH_ArkUI_AccessibilityElementInfoSetIsPassword(ArkUI_AccessibilityElementInfo* elementInfo, bool isPassword)](#oh_arkui_accessibilityelementinfosetispassword) | Sets whether the element is a password for an <b>ArkUI_AccessibilityElementInfo</b> object. |
-| [int32_t OH_ArkUI_AccessibilityElementInfoSetScrollable(ArkUI_AccessibilityElementInfo* elementInfo, bool scrollable)](#oh_arkui_accessibilityelementinfosetscrollable) | Sets whether the element is scrollable for an <b>ArkUI_AccessibilityElementInfo</b> object. |
-| [int32_t OH_ArkUI_AccessibilityElementInfoSetEditable(ArkUI_AccessibilityElementInfo* elementInfo, bool editable)](#oh_arkui_accessibilityelementinfoseteditable) | Sets whether the element is editable for an <b>ArkUI_AccessibilityElementInfo</b> object. |
-| [int32_t OH_ArkUI_AccessibilityElementInfoSetIsHint(ArkUI_AccessibilityElementInfo* elementInfo, bool isHint)](#oh_arkui_accessibilityelementinfosetishint) | Sets whether the element is a hint for an <b>ArkUI_AccessibilityElementInfo</b> object. |
-| [int32_t OH_ArkUI_AccessibilityElementInfoSetRangeInfo(ArkUI_AccessibilityElementInfo* elementInfo, ArkUI_AccessibleRangeInfo* rangeInfo)](#oh_arkui_accessibilityelementinfosetrangeinfo) | Sets the range information for an <b>ArkUI_AccessibilityElementInfo</b> object. |
-| [int32_t OH_ArkUI_AccessibilityElementInfoSetGridInfo(ArkUI_AccessibilityElementInfo* elementInfo, ArkUI_AccessibleGridInfo* gridInfo)](#oh_arkui_accessibilityelementinfosetgridinfo) | Sets the grid information for an <b>ArkUI_AccessibilityElementInfo</b> object. |
-| [int32_t OH_ArkUI_AccessibilityElementInfoSetGridItemInfo(ArkUI_AccessibilityElementInfo* elementInfo, ArkUI_AccessibleGridItemInfo* gridItem)](#oh_arkui_accessibilityelementinfosetgriditeminfo) | Sets the grid item for an <b>ArkUI_AccessibilityElementInfo</b> object. |
-| [int32_t OH_ArkUI_AccessibilityElementInfoSetSelectedTextStart(ArkUI_AccessibilityElementInfo* elementInfo, int32_t selectedTextStart)](#oh_arkui_accessibilityelementinfosetselectedtextstart) | Sets the starting index of the selected text for an <b>ArkUI_AccessibilityElementInfo</b> object. |
-| [int32_t OH_ArkUI_AccessibilityElementInfoSetSelectedTextEnd(ArkUI_AccessibilityElementInfo* elementInfo, int32_t selectedTextEnd)](#oh_arkui_accessibilityelementinfosetselectedtextend) | Sets the end index of the selected text for an <b>ArkUI_AccessibilityElementInfo</b> object. |
-| [int32_t OH_ArkUI_AccessibilityElementInfoSetCurrentItemIndex(ArkUI_AccessibilityElementInfo* elementInfo, int32_t currentItemIndex)](#oh_arkui_accessibilityelementinfosetcurrentitemindex) | Sets the index of the currently selected item for an <b>ArkUI_AccessibilityElementInfo</b> object. |
-| [int32_t OH_ArkUI_AccessibilityElementInfoSetStartItemIndex(ArkUI_AccessibilityElementInfo* elementInfo, int32_t startItemIndex)](#oh_arkui_accessibilityelementinfosetstartitemindex) | Sets the index of the first item for an <b>ArkUI_AccessibilityElementInfo</b> object. |
-| [int32_t OH_ArkUI_AccessibilityElementInfoSetEndItemIndex(ArkUI_AccessibilityElementInfo* elementInfo, int32_t endItemIndex)](#oh_arkui_accessibilityelementinfosetenditemindex) | Sets the index of the last item for an <b>ArkUI_AccessibilityElementInfo</b> object. |
-| [int32_t OH_ArkUI_AccessibilityElementInfoSetItemCount(ArkUI_AccessibilityElementInfo* elementInfo, int32_t itemCount)](#oh_arkui_accessibilityelementinfosetitemcount) | Sets the number of items for an <b>ArkUI_AccessibilityElementInfo</b> object. |
-| [int32_t OH_ArkUI_AccessibilityElementInfoSetAccessibilityOffset(ArkUI_AccessibilityElementInfo* elementInfo, int32_t offset)](#oh_arkui_accessibilityelementinfosetaccessibilityoffset) | Sets the offset for an <b>ArkUI_AccessibilityElementInfo</b> object. |
-| [int32_t OH_ArkUI_AccessibilityElementInfoSetAccessibilityGroup(ArkUI_AccessibilityElementInfo* elementInfo, bool accessibilityGroup)](#oh_arkui_accessibilityelementinfosetaccessibilitygroup) | Sets the accessibility group for an <b>ArkUI_AccessibilityElementInfo</b> object. |
-| [int32_t OH_ArkUI_AccessibilityElementInfoSetAccessibilityLevel(ArkUI_AccessibilityElementInfo* elementInfo, const char* accessibilityLevel)](#oh_arkui_accessibilityelementinfosetaccessibilitylevel) | Sets the accessibility level for an <b>ArkUI_AccessibilityElementInfo</b> object. |
-| [int32_t OH_ArkUI_AccessibilityElementInfoSetZIndex(ArkUI_AccessibilityElementInfo* elementInfo, int32_t zIndex)](#oh_arkui_accessibilityelementinfosetzindex) | Sets the z-index for an <b>ArkUI_AccessibilityElementInfo</b> object. |
-| [int32_t OH_ArkUI_AccessibilityElementInfoSetAccessibilityOpacity(ArkUI_AccessibilityElementInfo* elementInfo, float opacity)](#oh_arkui_accessibilityelementinfosetaccessibilityopacity) | Sets the opacity for an <b>ArkUI_AccessibilityElementInfo</b> object. |
-| [int32_t OH_ArkUI_AccessibilityElementInfoSetBackgroundColor(ArkUI_AccessibilityElementInfo* elementInfo, const char* backgroundColor)](#oh_arkui_accessibilityelementinfosetbackgroundcolor) | Sets the background color for an <b>ArkUI_AccessibilityElementInfo</b> object. |
-| [int32_t OH_ArkUI_AccessibilityElementInfoSetBackgroundImage(ArkUI_AccessibilityElementInfo* elementInfo, const char* backgroundImage)](#oh_arkui_accessibilityelementinfosetbackgroundimage) | Sets the background image for an <b>ArkUI_AccessibilityElementInfo</b> object. |
-| [int32_t OH_ArkUI_AccessibilityElementInfoSetBlur(ArkUI_AccessibilityElementInfo* elementInfo, const char* blur)](#oh_arkui_accessibilityelementinfosetblur) | Sets the blur effect for an <b>ArkUI_AccessibilityElementInfo</b> object. |
-| [int32_t OH_ArkUI_AccessibilityElementInfoSetHitTestBehavior(ArkUI_AccessibilityElementInfo* elementInfo, const char* hitTestBehavior)](#oh_arkui_accessibilityelementinfosethittestbehavior) | Sets the hit test behavior for an <b>ArkUI_AccessibilityElementInfo</b> object. |
-| [ArkUI_AccessibilityElementInfo* OH_ArkUI_CreateAccessibilityElementInfo(void)](#oh_arkui_createaccessibilityelementinfo) | Creates an <b>ArkUI_AccessibilityElementInfo</b> object. |
-| [void OH_ArkUI_DestoryAccessibilityElementInfo(ArkUI_AccessibilityElementInfo* elementInfo)](#oh_arkui_destoryaccessibilityelementinfo) | Destroys an <b>ArkUI_AccessibilityElementInfo</b> object. |
-| [ArkUI_AccessibilityEventInfo* OH_ArkUI_CreateAccessibilityEventInfo(void)](#oh_arkui_createaccessibilityeventinfo) | Creates an <b>ArkUI_AccessibilityEventInfo</b> object. |
-| [void OH_ArkUI_DestoryAccessibilityEventInfo(ArkUI_AccessibilityEventInfo* eventInfo)](#oh_arkui_destoryaccessibilityeventinfo) | Destroys an <b>ArkUI_AccessibilityEventInfo</b> object. |
-| [int32_t OH_ArkUI_AccessibilityEventSetEventType(ArkUI_AccessibilityEventInfo* eventInfo, ArkUI_AccessibilityEventType eventType)](#oh_arkui_accessibilityeventseteventtype) | Sets the event type for an <b>ArkUI_AccessibilityEventInfo</b> object. |
-| [int32_t OH_ArkUI_AccessibilityEventSetTextAnnouncedForAccessibility(ArkUI_AccessibilityEventInfo* eventInfo, const char* textAnnouncedForAccessibility)](#oh_arkui_accessibilityeventsettextannouncedforaccessibility) | Sets the text announced for accessibility for an <b>ArkUI_AccessibilityEventInfo</b> object. |
-| [int32_t OH_ArkUI_AccessibilityEventSetRequestFocusId(ArkUI_AccessibilityEventInfo* eventInfo, int32_t requestFocusId)](#oh_arkui_accessibilityeventsetrequestfocusid) | Sets the request focus ID for an <b>ArkUI_AccessibilityEventInfo</b> object. |
-| [int32_t OH_ArkUI_AccessibilityEventSetElementInfo(ArkUI_AccessibilityEventInfo* eventInfo, ArkUI_AccessibilityElementInfo* elementInfo)](#oh_arkui_accessibilityeventsetelementinfo) | Sets the element information for an <b>ArkUI_AccessibilityEventInfo</b> object. |
-| [int32_t OH_ArkUI_FindAccessibilityActionArgumentByKey(ArkUI_AccessibilityActionArguments* arguments, const char* key, char** value)](#oh_arkui_findaccessibilityactionargumentbykey) | Obtains the value of a key from an <b>ArkUI_AccessibilityActionArguments</b> object. |
-| [int32_t OH_ArkUI_NativeModule_GetNativeAccessibilityProvider(ArkUI_NodeHandle* node, ArkUI_AccessibilityProvider** provider)](#oh_arkui_nativemodule_getnativeaccessibilityprovider) | Obtains the pointer to the <b> ArkUI_AccessibilityProvider</b> instance of this <b>ArkUI_NodeHandle</b> instance. |
-| [int32_t OH_ArkUI_AccessibilityElementInfoSetComponentIdentifier(ArkUI_AccessibilityElementInfo* elementInfo, const char* identifier)](#oh_arkui_accessibilityelementinfosetcomponentidentifier) | Sets the component identifier for an <b>ArkUI_AccessibilityElementInfo</b> object. |
-| [int32_t OH_ArkUI_Accessibility_BindExportTree(ArkUI_NodeHandle owner, int64_t bindId, ArkUI_NodeHandle exportedRoot)](#oh_arkui_accessibility_bindexporttree) | Binds an external ArkUI sub-tree to the third-party framework's accessibility tree at the specified placeholder node.<br> When a third-party framework (for example, CMP) renders pages using RenderNode and has mixed ArkUI native components on the RenderNode tree, those ArkUI native components form an external sub-tree that is not accessible to the accessibility service. This function binds the external ArkUI sub-tree to a placeholder node in the third-party framework's accessibility tree, so that accessibility focus traversal can enter the mixed ArkUI sub-tree, traverse through its internal components, and then return to the third-party framework's accessibility tree to continue traversal.<br> This API must be called on the UI main thread. The call is executed synchronously, does not invoke any callbacks back into the caller, and must not be called from a signal handler. If the third-party framework's accessibility tree has not yet been registered with the accessibility service when this API is called, the binding takes effect asynchronously once that registration completes.<br> Bindings are identified by the (owner, bindId) pair. Multiple bindings with different bindId values on the same owner are supported, and each exported sub-tree can have at most one active binding. Calling this API again with the same (owner, bindId) pair neither replaces nor merges the binding: the existing binding is kept unchanged and ARKUI_ERROR_CODE_NO_ERROR is returned; binding an exportedRoot that already has an active binding is rejected with ARKUI_ERROR_CODE_PARAM_INVALID. After [OH_ArkUI_Accessibility_UnbindExportTree](capi-native-interface-accessibility-h.md#oh_arkui_accessibility_unbindexporttree) completes, the bound sub-tree is fully detached from the accessibility tree, all binding resources are released, and binding the same (owner, bindId) pair again performs the complete registration flow. |
-| [int32_t OH_ArkUI_Accessibility_UnbindExportTree(ArkUI_NodeHandle owner, int64_t bindId)](#oh_arkui_accessibility_unbindexporttree) | Unbinds a previously bound external ArkUI sub-tree from the third-party framework's accessibility tree.<br> When the mixed ArkUI sub-tree is destroyed or replaced, this function should be called to remove the binding relationship established by [OH_ArkUI_Accessibility_BindExportTree](capi-native-interface-accessibility-h.md#oh_arkui_accessibility_bindexporttree). After unbinding, the accessibility service will no longer traverse into the previously bound ArkUI sub-tree.<br> This API must be called on the UI main thread. The call is executed synchronously, does not invoke any callbacks back into the caller, and must not be called from a signal handler. Only the binding identified by the (owner, bindId) pair is removed; other bindings on the same owner are not affected. Unbinding an unknown or already unbound (owner, bindId) pair is idempotent and returns success. When a binding exists, after this API returns ARKUI_ERROR_CODE_NO_ERROR the bound sub-tree is fully detached from the accessibility tree and all binding resources are released; the same (owner, bindId) pair can be bound again by calling [OH_ArkUI_Accessibility_BindExportTree](capi-native-interface-accessibility-h.md#oh_arkui_accessibility_bindexporttree), which then performs the complete registration flow. |
-| [int32_t OH_ArkUI_Accessibility_RegisterAccessibilityHoverEventHandler(ArkUI_NodeHandle node, void *userData, void (\*handleAccessibilityHoverEvent)(void *userData, int32_t x, int32_t y, int32_t requestId, ArkUI_AccessibilityElementInfo *elementInfo))](#oh_arkui_accessibility_registeraccessibilityhovereventhandler) | Registers an accessibility hover event handler on a host node of a third-party framework.<br> When the screen reader is enabled and the user touches the host node area, ArkUI synchronously invokes the registered callback with coordinates relative to the host node. The third-party framework performs its own hit test and fills the output **elementInfo** with information about the hit node before the callback returns. ArkUI then reports the corresponding accessibility hover event to the screen reader to focus the returned node. The third-party framework does not report the event itself. Hover event types, such as enter, move, and exit, are maintained by ArkUI and are not passed to the callback.<br> While the handler is registered, hover hit testing for the host subtree uses the third-party framework's result instead of the system's node-tree hit test result. Swipe focus navigation is unchanged. Nodes without a registered handler retain their existing hover behavior. Registering again on the same node replaces the previous callback and **userData** and returns ARKUI_ERROR_CODE_NO_ERROR; subsequent callbacks use only the new registration.<br> This function is not thread-safe. The callback runs synchronously on the UI main thread and should return promptly to avoid blocking touch processing. |
-| [int32_t OH_ArkUI_Accessibility_UnregisterAccessibilityHoverEventHandler(ArkUI_NodeHandle node)](#oh_arkui_accessibility_unregisteraccessibilityhovereventhandler) | Unregisters the accessibility hover event handler from the specified node.<br> After unregistration, the ArkUI accessibility framework will no longer invoke the callback registered by [OH_ArkUI_Accessibility_RegisterAccessibilityHoverEventHandler](capi-native-interface-accessibility-h.md#oh_arkui_accessibility_registeraccessibilityhovereventhandler), and the node resumes its existing hover behavior. Unregistering a handler from a supported node that has no registered handler returns ARKUI_ERROR_CODE_NO_ERROR and leaves its hover behavior unchanged. ArkUI does not release the memory pointed to by **userData**; the caller manages its lifetime.<br> This function is not thread-safe. |
+| [int32_t OH_ArkUI_AccessibilityProviderRegisterCallback(ArkUI_AccessibilityProvider\* provider, ArkUI_AccessibilityProviderCallbacks\* callbacks)](#oh_arkui_accessibilityproviderregistercallback) | Registers a callback for this <b>ArkUI_AccessibilityProvider</b> instance. |
+| [int32_t OH_ArkUI_AccessibilityProviderRegisterCallbackWithInstance(const char\* instanceId, ArkUI_AccessibilityProvider\* provider, ArkUI_AccessibilityProviderCallbacksWithInstance\* callbacks)](#oh_arkui_accessibilityproviderregistercallbackwithinstance) | Registers a callback with instance for this <b>ArkUI_AccessibilityProvider</b> instance. |
+| [void OH_ArkUI_SendAccessibilityAsyncEvent(ArkUI_AccessibilityProvider\* provider, ArkUI_AccessibilityEventInfo\* eventInfo, void (\*callback)(int32_t errorCode))](#oh_arkui_sendaccessibilityasyncevent) | Sends accessibility event information. |
+| [ArkUI_AccessibilityElementInfo\* OH_ArkUI_AddAndGetAccessibilityElementInfo(ArkUI_AccessibilityElementInfoList\* list)](#oh_arkui_addandgetaccessibilityelementinfo) | Adds and obtains the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [int32_t OH_ArkUI_AccessibilityElementInfoSetElementId(ArkUI_AccessibilityElementInfo\* elementInfo, int32_t elementId)](#oh_arkui_accessibilityelementinfosetelementid) | Sets the element ID for an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [int32_t OH_ArkUI_AccessibilityElementInfoSetParentId(ArkUI_AccessibilityElementInfo\* elementInfo, int32_t parentId)](#oh_arkui_accessibilityelementinfosetparentid) | Sets the parent ID for an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [int32_t OH_ArkUI_AccessibilityElementInfoSetComponentType(ArkUI_AccessibilityElementInfo\* elementInfo, const char\* componentType)](#oh_arkui_accessibilityelementinfosetcomponenttype) | Sets the component type for an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [int32_t OH_ArkUI_AccessibilityElementInfoSetContents(ArkUI_AccessibilityElementInfo\* elementInfo, const char\* contents)](#oh_arkui_accessibilityelementinfosetcontents) | Sets the component content for an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [int32_t OH_ArkUI_AccessibilityElementInfoSetHintText(ArkUI_AccessibilityElementInfo\* elementInfo, const char\* hintText)](#oh_arkui_accessibilityelementinfosethinttext) | Sets the hint text for an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [int32_t OH_ArkUI_AccessibilityElementInfoSetAccessibilityText(ArkUI_AccessibilityElementInfo\* elementInfo, const char\* accessibilityText)](#oh_arkui_accessibilityelementinfosetaccessibilitytext) | Sets the accessibility text for an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [int32_t OH_ArkUI_AccessibilityElementInfoSetAccessibilityDescription(ArkUI_AccessibilityElementInfo\* elementInfo, const char\* accessibilityDescription)](#oh_arkui_accessibilityelementinfosetaccessibilitydescription) | Sets the accessibility description for an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [int32_t OH_ArkUI_AccessibilityElementInfoSetChildNodeIds(ArkUI_AccessibilityElementInfo\* elementInfo, int32_t childCount, int64_t\* childNodeIds)](#oh_arkui_accessibilityelementinfosetchildnodeids) | Set the number of child nodes and child node IDs for an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [int32_t OH_ArkUI_AccessibilityElementInfoSetOperationActions(ArkUI_AccessibilityElementInfo\* elementInfo, int32_t operationCount, ArkUI_AccessibleAction\* operationActions)](#oh_arkui_accessibilityelementinfosetoperationactions) | Sets the operation actions for an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [int32_t OH_ArkUI_AccessibilityElementInfoSetScreenRect(ArkUI_AccessibilityElementInfo\* elementInfo, ArkUI_AccessibleRect\* screenRect)](#oh_arkui_accessibilityelementinfosetscreenrect) | Sets the screen area for an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [int32_t OH_ArkUI_AccessibilityElementInfoSetCheckable(ArkUI_AccessibilityElementInfo\* elementInfo, bool checkable)](#oh_arkui_accessibilityelementinfosetcheckable) | Sets whether the element is checkable for an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [int32_t OH_ArkUI_AccessibilityElementInfoSetChecked(ArkUI_AccessibilityElementInfo\* elementInfo, bool checked)](#oh_arkui_accessibilityelementinfosetchecked) | Sets whether the element is checked for an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [int32_t OH_ArkUI_AccessibilityElementInfoSetFocusable(ArkUI_AccessibilityElementInfo\* elementInfo, bool focusable)](#oh_arkui_accessibilityelementinfosetfocusable) | Sets whether the element is focusable for an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [int32_t OH_ArkUI_AccessibilityElementInfoSetFocused(ArkUI_AccessibilityElementInfo\* elementInfo, bool isFocused)](#oh_arkui_accessibilityelementinfosetfocused) | Sets whether the element is focused for an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [int32_t OH_ArkUI_AccessibilityElementInfoSetVisible(ArkUI_AccessibilityElementInfo\* elementInfo, bool isVisible)](#oh_arkui_accessibilityelementinfosetvisible) | Sets whether the element is visible for an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [int32_t OH_ArkUI_AccessibilityElementInfoSetAccessibilityFocused(ArkUI_AccessibilityElementInfo\* elementInfo, bool accessibilityFocused)](#oh_arkui_accessibilityelementinfosetaccessibilityfocused) | Sets the accessibility focus state for an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [int32_t OH_ArkUI_AccessibilityElementInfoSetSelected(ArkUI_AccessibilityElementInfo\* elementInfo, bool selected)](#oh_arkui_accessibilityelementinfosetselected) | Sets whether the element is selected for an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [int32_t OH_ArkUI_AccessibilityElementInfoSetClickable(ArkUI_AccessibilityElementInfo\* elementInfo, bool clickable)](#oh_arkui_accessibilityelementinfosetclickable) | Sets whether the element is clickable for an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [int32_t OH_ArkUI_AccessibilityElementInfoSetLongClickable(ArkUI_AccessibilityElementInfo\* elementInfo, bool longClickable)](#oh_arkui_accessibilityelementinfosetlongclickable) | Sets whether the element is long clickable for an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [int32_t OH_ArkUI_AccessibilityElementInfoSetEnabled(ArkUI_AccessibilityElementInfo\* elementInfo, bool isEnabled)](#oh_arkui_accessibilityelementinfosetenabled) | Sets whether the element is enabled for an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [int32_t OH_ArkUI_AccessibilityElementInfoSetIsPassword(ArkUI_AccessibilityElementInfo\* elementInfo, bool isPassword)](#oh_arkui_accessibilityelementinfosetispassword) | Sets whether the element is a password for an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [int32_t OH_ArkUI_AccessibilityElementInfoSetScrollable(ArkUI_AccessibilityElementInfo\* elementInfo, bool scrollable)](#oh_arkui_accessibilityelementinfosetscrollable) | Sets whether the element is scrollable for an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [int32_t OH_ArkUI_AccessibilityElementInfoSetEditable(ArkUI_AccessibilityElementInfo\* elementInfo, bool editable)](#oh_arkui_accessibilityelementinfoseteditable) | Sets whether the element is editable for an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [int32_t OH_ArkUI_AccessibilityElementInfoSetIsHint(ArkUI_AccessibilityElementInfo\* elementInfo, bool isHint)](#oh_arkui_accessibilityelementinfosetishint) | Sets whether the element is a hint for an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [int32_t OH_ArkUI_AccessibilityElementInfoSetRangeInfo(ArkUI_AccessibilityElementInfo\* elementInfo, ArkUI_AccessibleRangeInfo\* rangeInfo)](#oh_arkui_accessibilityelementinfosetrangeinfo) | Sets the range information for an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [int32_t OH_ArkUI_AccessibilityElementInfoSetGridInfo(ArkUI_AccessibilityElementInfo\* elementInfo, ArkUI_AccessibleGridInfo\* gridInfo)](#oh_arkui_accessibilityelementinfosetgridinfo) | Sets the grid information for an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [int32_t OH_ArkUI_AccessibilityElementInfoSetGridItemInfo(ArkUI_AccessibilityElementInfo\* elementInfo, ArkUI_AccessibleGridItemInfo\* gridItem)](#oh_arkui_accessibilityelementinfosetgriditeminfo) | Sets the grid item for an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [int32_t OH_ArkUI_AccessibilityElementInfoSetSelectedTextStart(ArkUI_AccessibilityElementInfo\* elementInfo, int32_t selectedTextStart)](#oh_arkui_accessibilityelementinfosetselectedtextstart) | Sets the starting index of the selected text for an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [int32_t OH_ArkUI_AccessibilityElementInfoSetSelectedTextEnd(ArkUI_AccessibilityElementInfo\* elementInfo, int32_t selectedTextEnd)](#oh_arkui_accessibilityelementinfosetselectedtextend) | Sets the end index of the selected text for an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [int32_t OH_ArkUI_AccessibilityElementInfoSetCurrentItemIndex(ArkUI_AccessibilityElementInfo\* elementInfo, int32_t currentItemIndex)](#oh_arkui_accessibilityelementinfosetcurrentitemindex) | Sets the index of the currently selected item for an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [int32_t OH_ArkUI_AccessibilityElementInfoSetStartItemIndex(ArkUI_AccessibilityElementInfo\* elementInfo, int32_t startItemIndex)](#oh_arkui_accessibilityelementinfosetstartitemindex) | Sets the index of the first item for an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [int32_t OH_ArkUI_AccessibilityElementInfoSetEndItemIndex(ArkUI_AccessibilityElementInfo\* elementInfo, int32_t endItemIndex)](#oh_arkui_accessibilityelementinfosetenditemindex) | Sets the index of the last item for an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [int32_t OH_ArkUI_AccessibilityElementInfoSetItemCount(ArkUI_AccessibilityElementInfo\* elementInfo, int32_t itemCount)](#oh_arkui_accessibilityelementinfosetitemcount) | Sets the number of items for an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [int32_t OH_ArkUI_AccessibilityElementInfoSetAccessibilityOffset(ArkUI_AccessibilityElementInfo\* elementInfo, int32_t offset)](#oh_arkui_accessibilityelementinfosetaccessibilityoffset) | Sets the offset for an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [int32_t OH_ArkUI_AccessibilityElementInfoSetAccessibilityGroup(ArkUI_AccessibilityElementInfo\* elementInfo, bool accessibilityGroup)](#oh_arkui_accessibilityelementinfosetaccessibilitygroup) | Sets the accessibility group for an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [int32_t OH_ArkUI_AccessibilityElementInfoSetAccessibilityLevel(ArkUI_AccessibilityElementInfo\* elementInfo, const char\* accessibilityLevel)](#oh_arkui_accessibilityelementinfosetaccessibilitylevel) | Sets the accessibility level for an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [int32_t OH_ArkUI_AccessibilityElementInfoSetZIndex(ArkUI_AccessibilityElementInfo\* elementInfo, int32_t zIndex)](#oh_arkui_accessibilityelementinfosetzindex) | Sets the z-index for an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [int32_t OH_ArkUI_AccessibilityElementInfoSetAccessibilityOpacity(ArkUI_AccessibilityElementInfo\* elementInfo, float opacity)](#oh_arkui_accessibilityelementinfosetaccessibilityopacity) | Sets the opacity for an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [int32_t OH_ArkUI_AccessibilityElementInfoSetBackgroundColor(ArkUI_AccessibilityElementInfo\* elementInfo, const char\* backgroundColor)](#oh_arkui_accessibilityelementinfosetbackgroundcolor) | Sets the background color for an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [int32_t OH_ArkUI_AccessibilityElementInfoSetBackgroundImage(ArkUI_AccessibilityElementInfo\* elementInfo, const char\* backgroundImage)](#oh_arkui_accessibilityelementinfosetbackgroundimage) | Sets the background image for an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [int32_t OH_ArkUI_AccessibilityElementInfoSetBlur(ArkUI_AccessibilityElementInfo\* elementInfo, const char\* blur)](#oh_arkui_accessibilityelementinfosetblur) | Sets the blur effect for an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [int32_t OH_ArkUI_AccessibilityElementInfoSetHitTestBehavior(ArkUI_AccessibilityElementInfo\* elementInfo, const char\* hitTestBehavior)](#oh_arkui_accessibilityelementinfosethittestbehavior) | Sets the hit test behavior for an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [ArkUI_AccessibilityElementInfo\* OH_ArkUI_CreateAccessibilityElementInfo(void)](#oh_arkui_createaccessibilityelementinfo) | Creates an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [void OH_ArkUI_DestoryAccessibilityElementInfo(ArkUI_AccessibilityElementInfo\* elementInfo)](#oh_arkui_destoryaccessibilityelementinfo) | Destroys an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [ArkUI_AccessibilityEventInfo\* OH_ArkUI_CreateAccessibilityEventInfo(void)](#oh_arkui_createaccessibilityeventinfo) | Creates an <b>ArkUI_AccessibilityEventInfo</b> object. |
+| [void OH_ArkUI_DestoryAccessibilityEventInfo(ArkUI_AccessibilityEventInfo\* eventInfo)](#oh_arkui_destoryaccessibilityeventinfo) | Destroys an <b>ArkUI_AccessibilityEventInfo</b> object. |
+| [int32_t OH_ArkUI_AccessibilityEventSetEventType(ArkUI_AccessibilityEventInfo\* eventInfo, ArkUI_AccessibilityEventType eventType)](#oh_arkui_accessibilityeventseteventtype) | Sets the event type for an <b>ArkUI_AccessibilityEventInfo</b> object. |
+| [int32_t OH_ArkUI_AccessibilityEventSetTextAnnouncedForAccessibility(ArkUI_AccessibilityEventInfo\* eventInfo, const char\* textAnnouncedForAccessibility)](#oh_arkui_accessibilityeventsettextannouncedforaccessibility) | Sets the text announced for accessibility for an <b>ArkUI_AccessibilityEventInfo</b> object. |
+| [int32_t OH_ArkUI_AccessibilityEventSetRequestFocusId(ArkUI_AccessibilityEventInfo\* eventInfo, int32_t requestFocusId)](#oh_arkui_accessibilityeventsetrequestfocusid) | Sets the request focus ID for an <b>ArkUI_AccessibilityEventInfo</b> object. |
+| [int32_t OH_ArkUI_AccessibilityEventSetElementInfo(ArkUI_AccessibilityEventInfo\* eventInfo, ArkUI_AccessibilityElementInfo\* elementInfo)](#oh_arkui_accessibilityeventsetelementinfo) | Sets the element information for an <b>ArkUI_AccessibilityEventInfo</b> object. |
+| [int32_t OH_ArkUI_FindAccessibilityActionArgumentByKey(ArkUI_AccessibilityActionArguments\* arguments, const char\* key, char\*\* value)](#oh_arkui_findaccessibilityactionargumentbykey) | Obtains the value of a key from an <b>ArkUI_AccessibilityActionArguments</b> object. |
+| [int32_t OH_ArkUI_NativeModule_GetNativeAccessibilityProvider(ArkUI_NodeHandle\* node, ArkUI_AccessibilityProvider\*\* provider)](#oh_arkui_nativemodule_getnativeaccessibilityprovider) | Obtains the pointer to the <b> ArkUI_AccessibilityProvider</b> instance of this <b>ArkUI_NodeHandle</b> instance. |
+| [int32_t OH_ArkUI_AccessibilityElementInfoSetComponentIdentifier(ArkUI_AccessibilityElementInfo\* elementInfo, const char\* identifier)](#oh_arkui_accessibilityelementinfosetcomponentidentifier) | Sets the component identifier for an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [int32_t OH_ArkUI_Accessibility_BindExportTree(ArkUI_NodeHandle owner, int64_t bindId, ArkUI_NodeHandle exportedRoot)](#oh_arkui_accessibility_bindexporttree) | Binds an external ArkUI sub-tree to the third-party framework's accessibility tree at the specified placeholder node.<br> When a third-party framework (for example, CMP) renders pages using RenderNode and has mixed ArkUI native components on the RenderNode tree, those ArkUI native components form an external sub-tree that is not accessible to the accessibility service. This function binds the external ArkUI sub-tree to a placeholder node in the third-party framework's accessibility tree, so that accessibility focus traversal can enter the mixed ArkUI sub-tree, traverse through its internal components, and then return to the third-party framework's accessibility tree to continue traversal.<br> This API must be called on the UI main thread. The call is executed synchronously, does not invoke any callbacks back into the caller, and must not be called from a signal handler. If the third-party framework's accessibility tree has not yet been registered with the accessibility service when this API is called, the binding takes effect asynchronously once that registration completes.<br> Bindings are identified by the (owner, bindId) pair. Multiple bindings with different bindId values on the same owner are supported, and each exported sub-tree can have at most one active binding. Calling this API again with the same (owner, bindId) pair neither replaces nor merges the binding: the existing binding is kept unchanged and [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) is returned; binding an exportedRoot that already has an active binding is rejected with [ARKUI_ERROR_CODE_PARAM_INVALID](capi-error-code-h.md#arkui_errorcode). After [OH_ArkUI_Accessibility_UnbindExportTree](capi-native-interface-accessibility-h.md#oh_arkui_accessibility_unbindexporttree) completes, the bound sub-tree is fully detached from the accessibility tree, all binding resources are released, and binding the same (owner, bindId) pair again performs the complete registration flow. |
+| [int32_t OH_ArkUI_Accessibility_UnbindExportTree(ArkUI_NodeHandle owner, int64_t bindId)](#oh_arkui_accessibility_unbindexporttree) | Unbinds a previously bound external ArkUI sub-tree from the third-party framework's accessibility tree.<br> When the mixed ArkUI sub-tree is destroyed or replaced, this function should be called to remove the binding relationship established by [OH_ArkUI_Accessibility_BindExportTree](capi-native-interface-accessibility-h.md#oh_arkui_accessibility_bindexporttree). After unbinding, the accessibility service will no longer traverse into the previously bound ArkUI sub-tree.<br> This API must be called on the UI main thread. The call is executed synchronously, does not invoke any callbacks back into the caller, and must not be called from a signal handler. Only the binding identified by the (owner, bindId) pair is removed; other bindings on the same owner are not affected. Unbinding an unknown or already unbound (owner, bindId) pair is idempotent and returns success. When a binding exists, after this API returns [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) the bound sub-tree is fully detached from the accessibility tree and all binding resources are released; the same (owner, bindId) pair can be bound again by calling [OH_ArkUI_Accessibility_BindExportTree](capi-native-interface-accessibility-h.md#oh_arkui_accessibility_bindexporttree), which then performs the complete registration flow. |
+| [int32_t OH_ArkUI_Accessibility_RegisterAccessibilityHoverEventHandler(ArkUI_NodeHandle node, void \*userData, void (\*handleAccessibilityHoverEvent)(void \*userData, int32_t x, int32_t y, int32_t requestId, ArkUI_AccessibilityElementInfo \*elementInfo))](#oh_arkui_accessibility_registeraccessibilityhovereventhandler) | Registers an accessibility hover event handler on a host node of a third-party framework.<br> When the screen reader is enabled and the user touches the host node area, ArkUI synchronously invokes the registered callback with coordinates relative to the host node. The third-party framework performs its own hit test and fills the output **elementInfo** with information about the hit node before the callback returns. ArkUI then reports the corresponding accessibility hover event to the screen reader to focus the returned node. The third-party framework does not report the event itself. Hover event types, such as enter, move, and exit, are maintained by ArkUI and are not passed to the callback.<br> While the handler is registered, hover hit testing for the host subtree uses the third-party framework's result instead of the system's node-tree hit test result. Swipe focus navigation is unchanged. Nodes without a registered handler retain their existing hover behavior. Registering again on the same node replaces the previous callback and **userData** and returns [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode); subsequent callbacks use only the new registration.<br> This function is not thread-safe. The callback runs synchronously on the UI main thread and should return promptly to avoid blocking touch processing. |
+| [int32_t OH_ArkUI_Accessibility_UnregisterAccessibilityHoverEventHandler(ArkUI_NodeHandle node)](#oh_arkui_accessibility_unregisteraccessibilityhovereventhandler) | Unregisters the accessibility hover event handler from the specified node.<br> After unregistration, the ArkUI accessibility framework will no longer invoke the callback registered by [OH_ArkUI_Accessibility_RegisterAccessibilityHoverEventHandler](capi-native-interface-accessibility-h.md#oh_arkui_accessibility_registeraccessibilityhovereventhandler), and the node resumes its existing hover behavior. Unregistering a handler from a supported node that has no registered handler returns [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) and leaves its hover behavior unchanged. ArkUI does not release the memory pointed to by **userData**; the caller manages its lifetime.<br> This function is not thread-safe. |
 
 ## Enum type description
 
@@ -302,8 +302,8 @@ Registers a callback for this <b>ArkUI_AccessibilityProvider</b> instance.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_AccessibilityProvider](capi-arkui-accessibility-arkui-accessibilityprovider.md)* provider | Indicates the pointer to the <b>ArkUI_AccessibilityProvider</b> instance. |
-| [ArkUI_AccessibilityProviderCallbacks](capi-arkui-accessibility-arkui-accessibilityprovidercallbacks.md)* callbacks | Indicates the pointer to the <b>GetAccessibilityNodeCursorPosition</b> callback. |
+| [ArkUI_AccessibilityProvider](capi-arkui-accessibility-arkui-accessibilityprovider.md)\* provider | Indicates the pointer to the <b>ArkUI_AccessibilityProvider</b> instance. |
+| [ArkUI_AccessibilityProviderCallbacks](capi-arkui-accessibility-arkui-accessibilityprovidercallbacks.md)\* callbacks | Indicates the pointer to the <b>GetAccessibilityNodeCursorPosition</b> callback. |
 
 **Returns**:
 
@@ -331,9 +331,9 @@ Registers a callback with instance for this <b>ArkUI_AccessibilityProvider</b> i
 
 | Parameter | Description |
 | -- | -- |
-| const char* instanceId | Indicates ID of third-party framework instance. |
-| [ArkUI_AccessibilityProvider](capi-arkui-accessibility-arkui-accessibilityprovider.md)* provider | Indicates the pointer to the <b>ArkUI_AccessibilityProvider</b> instance. |
-| [ArkUI_AccessibilityProviderCallbacksWithInstance](capi-arkui-accessibility-arkui-accessibilityprovidercallbackswithinstance.md)* callbacks | Indicates the pointer to the <b>ArkUI_AccessibilityProviderCallbacksWithInstance</b> callback. |
+| const char\* instanceId | Indicates ID of third-party framework instance. |
+| [ArkUI_AccessibilityProvider](capi-arkui-accessibility-arkui-accessibilityprovider.md)\* provider | Indicates the pointer to the <b>ArkUI_AccessibilityProvider</b> instance. |
+| [ArkUI_AccessibilityProviderCallbacksWithInstance](capi-arkui-accessibility-arkui-accessibilityprovidercallbackswithinstance.md)\* callbacks | Indicates the pointer to the <b>ArkUI_AccessibilityProviderCallbacksWithInstance</b> callback. |
 
 **Returns**:
 
@@ -361,9 +361,9 @@ Sends accessibility event information.
 
 | Parameter | Description |
 | -- | -- |
-| rkUI_AccessibilityProvider* provider | Indicates the pointer to the <b>ArkUI_AccessibilityProvider</b> instance. |
-| [ArkUI_AccessibilityEventInfo](capi-arkui-accessibility-arkui-accessibilityeventinfo.md)* eventInfo | Indicates the pointer to the accessibility event information. |
-| void (*callback)(int32_t errorCode) | Indicates the pointer to the callback that is called after the event is sent. |
+| [ArkUI_AccessibilityProvider](capi-arkui-accessibility-arkui-accessibilityprovider.md)\* provider | Indicates the pointer to the <b>ArkUI_AccessibilityProvider</b> instance. |
+| [ArkUI_AccessibilityEventInfo](capi-arkui-accessibility-arkui-accessibilityeventinfo.md)\* eventInfo | Indicates the pointer to the accessibility event information. |
+| void (\*callback)(int32_t errorCode) | Indicates the pointer to the callback that is called after the event is sent. |
 
 ### OH_ArkUI_AddAndGetAccessibilityElementInfo()
 
@@ -385,13 +385,13 @@ Adds and obtains the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_AccessibilityElementInfoList](capi-arkui-accessibility-arkui-accessibilityelementinfolist.md)* list | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfoList</b> object. |
+| [ArkUI_AccessibilityElementInfoList](capi-arkui-accessibility-arkui-accessibilityelementinfolist.md)\* list | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfoList</b> object. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [ArkUI_AccessibilityElementInfo*](capi-arkui-accessibility-arkui-accessibilityelementinfo.md) | Returns the pointer to the <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [ArkUI_AccessibilityElementInfo\*](capi-arkui-accessibility-arkui-accessibilityelementinfo.md) | Returns the pointer to the <b>ArkUI_AccessibilityElementInfo</b> object. |
 
 ### OH_ArkUI_AccessibilityElementInfoSetElementId()
 
@@ -413,7 +413,7 @@ Sets the element ID for an <b>ArkUI_AccessibilityElementInfo</b> object.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)\* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
 | int32_t elementId | Indicates the element ID. |
 
 **Returns**:
@@ -442,7 +442,7 @@ Sets the parent ID for an <b>ArkUI_AccessibilityElementInfo</b> object.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)\* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
 | int32_t parentId | Indicates the parent ID. |
 
 **Returns**:
@@ -471,8 +471,8 @@ Sets the component type for an <b>ArkUI_AccessibilityElementInfo</b> object.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
-| const char* componentType | Indicates the component type. |
+| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)\* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| const char\* componentType | Indicates the component type. |
 
 **Returns**:
 
@@ -500,8 +500,8 @@ Sets the component content for an <b>ArkUI_AccessibilityElementInfo</b> object.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
-| const char* contents | Indicates the component content. |
+| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)\* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| const char\* contents | Indicates the component content. |
 
 **Returns**:
 
@@ -529,8 +529,8 @@ Sets the hint text for an <b>ArkUI_AccessibilityElementInfo</b> object.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
-| const char* hintText | Indicates the hint text. |
+| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)\* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| const char\* hintText | Indicates the hint text. |
 
 **Returns**:
 
@@ -558,8 +558,8 @@ Sets the accessibility text for an <b>ArkUI_AccessibilityElementInfo</b> object.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
-| const char* accessibilityText | Indicates the accessibility text. |
+| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)\* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| const char\* accessibilityText | Indicates the accessibility text. |
 
 **Returns**:
 
@@ -587,8 +587,8 @@ Sets the accessibility description for an <b>ArkUI_AccessibilityElementInfo</b> 
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
-| const char* accessibilityDescription | Indicates the accessibility description. |
+| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)\* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| const char\* accessibilityDescription | Indicates the accessibility description. |
 
 **Returns**:
 
@@ -616,9 +616,9 @@ Set the number of child nodes and child node IDs for an <b>ArkUI_AccessibilityEl
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)\* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
 | int32_t childCount | Indicates the number of child nodes. |
-| int64_t* childNodeIds | Indicates an array of child node IDs. |
+| int64_t\* childNodeIds | Indicates an array of child node IDs. |
 
 **Returns**:
 
@@ -646,9 +646,9 @@ Sets the operation actions for an <b>ArkUI_AccessibilityElementInfo</b> object.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)\* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
 | int32_t operationCount | Indicates the operation count. |
-| [ArkUI_AccessibleAction](capi-arkui-accessibility-arkui-accessibleaction.md)* operationActions | Indicates the operation actions. |
+| [ArkUI_AccessibleAction](capi-arkui-accessibility-arkui-accessibleaction.md)\* operationActions | Indicates the operation actions. |
 
 **Returns**:
 
@@ -676,8 +676,8 @@ Sets the screen area for an <b>ArkUI_AccessibilityElementInfo</b> object.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
-| [ArkUI_AccessibleRect](capi-arkui-accessibility-arkui-accessiblerect.md)* screenRect | Indicates the screen area. |
+| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)\* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [ArkUI_AccessibleRect](capi-arkui-accessibility-arkui-accessiblerect.md)\* screenRect | Indicates the screen area. |
 
 **Returns**:
 
@@ -705,7 +705,7 @@ Sets whether the element is checkable for an <b>ArkUI_AccessibilityElementInfo</
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)\* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
 | bool checkable | Indicates whether the element is checkable. |
 
 **Returns**:
@@ -734,7 +734,7 @@ Sets whether the element is checked for an <b>ArkUI_AccessibilityElementInfo</b>
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)\* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
 | bool checked | Indicates whether the element is checked. |
 
 **Returns**:
@@ -763,7 +763,7 @@ Sets whether the element is focusable for an <b>ArkUI_AccessibilityElementInfo</
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)\* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
 | bool focusable | Indicates whether the element is focusable. |
 
 **Returns**:
@@ -792,7 +792,7 @@ Sets whether the element is focused for an <b>ArkUI_AccessibilityElementInfo</b>
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)\* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
 | bool isFocused | Indicates whether the element is focused. |
 
 **Returns**:
@@ -821,7 +821,7 @@ Sets whether the element is visible for an <b>ArkUI_AccessibilityElementInfo</b>
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)\* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
 | bool isVisible | Indicates whether the element is visible. |
 
 **Returns**:
@@ -850,7 +850,7 @@ Sets the accessibility focus state for an <b>ArkUI_AccessibilityElementInfo</b> 
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)\* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
 | bool accessibilityFocused | Indicates whether the element has accessibility focus. |
 
 **Returns**:
@@ -879,7 +879,7 @@ Sets whether the element is selected for an <b>ArkUI_AccessibilityElementInfo</b
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)\* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
 | bool selected | Indicates whether the element is selected. |
 
 **Returns**:
@@ -908,7 +908,7 @@ Sets whether the element is clickable for an <b>ArkUI_AccessibilityElementInfo</
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)\* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
 | bool clickable | Indicates whether the element is clickable. |
 
 **Returns**:
@@ -937,7 +937,7 @@ Sets whether the element is long clickable for an <b>ArkUI_AccessibilityElementI
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)\* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
 | bool longClickable | Indicates whether the element is long clickable. |
 
 **Returns**:
@@ -966,7 +966,7 @@ Sets whether the element is enabled for an <b>ArkUI_AccessibilityElementInfo</b>
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)\* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
 | bool isEnabled | Indicates whether the element is enabled. |
 
 **Returns**:
@@ -995,7 +995,7 @@ Sets whether the element is a password for an <b>ArkUI_AccessibilityElementInfo<
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)\* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
 | bool isPassword | Indicates whether the element is a password. |
 
 **Returns**:
@@ -1024,7 +1024,7 @@ Sets whether the element is scrollable for an <b>ArkUI_AccessibilityElementInfo<
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)\* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
 | bool scrollable | Indicates whether the element is scrollable. |
 
 **Returns**:
@@ -1053,7 +1053,7 @@ Sets whether the element is editable for an <b>ArkUI_AccessibilityElementInfo</b
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)\* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
 | bool editable | Indicates whether the element is editable. |
 
 **Returns**:
@@ -1082,7 +1082,7 @@ Sets whether the element is a hint for an <b>ArkUI_AccessibilityElementInfo</b> 
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)\* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
 | bool isHint | Indicates whether the element is a hint. |
 
 **Returns**:
@@ -1111,8 +1111,8 @@ Sets the range information for an <b>ArkUI_AccessibilityElementInfo</b> object.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
-| [ArkUI_AccessibleRangeInfo](capi-arkui-accessibility-arkui-accessiblerangeinfo.md)* rangeInfo | Indicates the range information. |
+| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)\* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [ArkUI_AccessibleRangeInfo](capi-arkui-accessibility-arkui-accessiblerangeinfo.md)\* rangeInfo | Indicates the range information. |
 
 **Returns**:
 
@@ -1140,8 +1140,8 @@ Sets the grid information for an <b>ArkUI_AccessibilityElementInfo</b> object.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
-| [ArkUI_AccessibleGridInfo](capi-arkui-accessibility-arkui-accessiblegridinfo.md)* gridInfo | Indicates the grid information. |
+| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)\* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [ArkUI_AccessibleGridInfo](capi-arkui-accessibility-arkui-accessiblegridinfo.md)\* gridInfo | Indicates the grid information. |
 
 **Returns**:
 
@@ -1169,8 +1169,8 @@ Sets the grid item for an <b>ArkUI_AccessibilityElementInfo</b> object.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
-| [ArkUI_AccessibleGridItemInfo](capi-arkui-accessibility-arkui-accessiblegriditeminfo.md)* gridItem | Indicates the grid item. |
+| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)\* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [ArkUI_AccessibleGridItemInfo](capi-arkui-accessibility-arkui-accessiblegriditeminfo.md)\* gridItem | Indicates the grid item. |
 
 **Returns**:
 
@@ -1198,7 +1198,7 @@ Sets the starting index of the selected text for an <b>ArkUI_AccessibilityElemen
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)\* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
 | int32_t selectedTextStart | Indicates the starting index of the selected text |
 
 **Returns**:
@@ -1227,7 +1227,7 @@ Sets the end index of the selected text for an <b>ArkUI_AccessibilityElementInfo
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)\* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
 | int32_t selectedTextEnd | Indicates the end index of the selected text |
 
 **Returns**:
@@ -1256,7 +1256,7 @@ Sets the index of the currently selected item for an <b>ArkUI_AccessibilityEleme
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)\* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
 | int32_t currentItemIndex | Indicates the index of the currently selected item. |
 
 **Returns**:
@@ -1285,7 +1285,7 @@ Sets the index of the first item for an <b>ArkUI_AccessibilityElementInfo</b> ob
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)\* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
 | int32_t startItemIndex | Indicates the index of the first item. |
 
 **Returns**:
@@ -1314,7 +1314,7 @@ Sets the index of the last item for an <b>ArkUI_AccessibilityElementInfo</b> obj
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)\* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
 | int32_t endItemIndex | Indicates the index of the last item. |
 
 **Returns**:
@@ -1343,7 +1343,7 @@ Sets the number of items for an <b>ArkUI_AccessibilityElementInfo</b> object.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)\* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
 | int32_t itemCount | Indicates the number of items. |
 
 **Returns**:
@@ -1372,7 +1372,7 @@ Sets the offset for an <b>ArkUI_AccessibilityElementInfo</b> object.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)\* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
 | int32_t offset | Indicates the scroll pixel offset relative to the top of the element. |
 
 **Returns**:
@@ -1401,7 +1401,7 @@ Sets the accessibility group for an <b>ArkUI_AccessibilityElementInfo</b> object
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)\* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
 | bool accessibilityGroup | Indicates the accessibility group. |
 
 **Returns**:
@@ -1430,8 +1430,8 @@ Sets the accessibility level for an <b>ArkUI_AccessibilityElementInfo</b> object
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
-| const char* accessibilityLevel | Indicates the accessibility level. |
+| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)\* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| const char\* accessibilityLevel | Indicates the accessibility level. |
 
 **Returns**:
 
@@ -1459,7 +1459,7 @@ Sets the z-index for an <b>ArkUI_AccessibilityElementInfo</b> object.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)\* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
 | int32_t zIndex | Indicates the z-index value. |
 
 **Returns**:
@@ -1488,7 +1488,7 @@ Sets the opacity for an <b>ArkUI_AccessibilityElementInfo</b> object.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)\* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
 | float opacity | Indicates the opacity. |
 
 **Returns**:
@@ -1517,8 +1517,8 @@ Sets the background color for an <b>ArkUI_AccessibilityElementInfo</b> object.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
-| const char* backgroundColor | Indicates the background color. |
+| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)\* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| const char\* backgroundColor | Indicates the background color. |
 
 **Returns**:
 
@@ -1546,8 +1546,8 @@ Sets the background image for an <b>ArkUI_AccessibilityElementInfo</b> object.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
-| const char* backgroundImage | Indicates the backgroundImage. |
+| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)\* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| const char\* backgroundImage | Indicates the backgroundImage. |
 
 **Returns**:
 
@@ -1575,8 +1575,8 @@ Sets the blur effect for an <b>ArkUI_AccessibilityElementInfo</b> object.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
-| const char* blur | Indicates the blur effect. |
+| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)\* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| const char\* blur | Indicates the blur effect. |
 
 **Returns**:
 
@@ -1604,8 +1604,8 @@ Sets the hit test behavior for an <b>ArkUI_AccessibilityElementInfo</b> object.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
-| const char* hitTestBehavior | Indicates the hit test behavior. |
+| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)\* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| const char\* hitTestBehavior | Indicates the hit test behavior. |
 
 **Returns**:
 
@@ -1633,7 +1633,7 @@ Creates an <b>ArkUI_AccessibilityElementInfo</b> object.
 
 | Type | Description |
 | -- | -- |
-| [ArkUI_AccessibilityElementInfo*](capi-arkui-accessibility-arkui-accessibilityelementinfo.md) | Returns the <b>ArkUI_AccessibilityElementInfo</b> object, or NULL if it fails to create. The possible reason for failure is that the memory error occurred during object creation. |
+| [ArkUI_AccessibilityElementInfo\*](capi-arkui-accessibility-arkui-accessibilityelementinfo.md) | Returns the <b>ArkUI_AccessibilityElementInfo</b> object, or NULL if it fails to create. The possible reason for failure is that the memory error occurred during object creation. |
 
 ### OH_ArkUI_DestoryAccessibilityElementInfo()
 
@@ -1655,7 +1655,7 @@ Destroys an <b>ArkUI_AccessibilityElementInfo</b> object.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)* elementInfo | Indicates the pointer to the <b>ArkUI_AccessibilityElementInfo</b> object to destroy. |
+| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)\* elementInfo | Indicates the pointer to the <b>ArkUI_AccessibilityElementInfo</b> object to destroy. |
 
 ### OH_ArkUI_CreateAccessibilityEventInfo()
 
@@ -1677,7 +1677,7 @@ Creates an <b>ArkUI_AccessibilityEventInfo</b> object.
 
 | Type | Description |
 | -- | -- |
-| [ArkUI_AccessibilityEventInfo*](capi-arkui-accessibility-arkui-accessibilityeventinfo.md) | Returns the <b>ArkUI_AccessibilityEventInfo</b> object, or NULL if it fails to create. The possible reason for failure is that the memory error occurred during object creation. |
+| [ArkUI_AccessibilityEventInfo\*](capi-arkui-accessibility-arkui-accessibilityeventinfo.md) | Returns the <b>ArkUI_AccessibilityEventInfo</b> object, or NULL if it fails to create. The possible reason for failure is that the memory error occurred during object creation. |
 
 ### OH_ArkUI_DestoryAccessibilityEventInfo()
 
@@ -1699,7 +1699,7 @@ Destroys an <b>ArkUI_AccessibilityEventInfo</b> object.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_AccessibilityEventInfo](capi-arkui-accessibility-arkui-accessibilityeventinfo.md)* eventInfo | Indicates the pointer to the <b>ArkUI_AccessibilityEventInfo</b> object to destroy. |
+| [ArkUI_AccessibilityEventInfo](capi-arkui-accessibility-arkui-accessibilityeventinfo.md)\* eventInfo | Indicates the pointer to the <b>ArkUI_AccessibilityEventInfo</b> object to destroy. |
 
 ### OH_ArkUI_AccessibilityEventSetEventType()
 
@@ -1721,7 +1721,7 @@ Sets the event type for an <b>ArkUI_AccessibilityEventInfo</b> object.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_AccessibilityEventInfo](capi-arkui-accessibility-arkui-accessibilityeventinfo.md)* eventInfo | Indicates the pointer to an <b>ArkUI_AccessibilityEventInfo</b> object. |
+| [ArkUI_AccessibilityEventInfo](capi-arkui-accessibility-arkui-accessibilityeventinfo.md)\* eventInfo | Indicates the pointer to an <b>ArkUI_AccessibilityEventInfo</b> object. |
 | [ArkUI_AccessibilityEventType](capi-native-interface-accessibility-h.md#arkui_accessibilityeventtype) eventType | Indicates the event type. |
 
 **Returns**:
@@ -1750,8 +1750,8 @@ Sets the text announced for accessibility for an <b>ArkUI_AccessibilityEventInfo
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_AccessibilityEventInfo](capi-arkui-accessibility-arkui-accessibilityeventinfo.md)* eventInfo | Indicates the pointer to an <b>ArkUI_AccessibilityEventInfo</b> object. |
-| const char* textAnnouncedForAccessibility | Indicates the text announced for accessibility. |
+| [ArkUI_AccessibilityEventInfo](capi-arkui-accessibility-arkui-accessibilityeventinfo.md)\* eventInfo | Indicates the pointer to an <b>ArkUI_AccessibilityEventInfo</b> object. |
+| const char\* textAnnouncedForAccessibility | Indicates the text announced for accessibility. |
 
 **Returns**:
 
@@ -1779,7 +1779,7 @@ Sets the request focus ID for an <b>ArkUI_AccessibilityEventInfo</b> object.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_AccessibilityEventInfo](capi-arkui-accessibility-arkui-accessibilityeventinfo.md)* eventInfo | Indicates the pointer to an <b>ArkUI_AccessibilityEventInfo</b> object. |
+| [ArkUI_AccessibilityEventInfo](capi-arkui-accessibility-arkui-accessibilityeventinfo.md)\* eventInfo | Indicates the pointer to an <b>ArkUI_AccessibilityEventInfo</b> object. |
 | int32_t requestFocusId | Indicates the request focus ID. |
 
 **Returns**:
@@ -1808,8 +1808,8 @@ Sets the element information for an <b>ArkUI_AccessibilityEventInfo</b> object.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_AccessibilityEventInfo](capi-arkui-accessibility-arkui-accessibilityeventinfo.md)* eventInfo | Indicates the pointer to an <b>ArkUI_AccessibilityEventInfo</b> object. |
-| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| [ArkUI_AccessibilityEventInfo](capi-arkui-accessibility-arkui-accessibilityeventinfo.md)\* eventInfo | Indicates the pointer to an <b>ArkUI_AccessibilityEventInfo</b> object. |
+| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)\* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
 
 **Returns**:
 
@@ -1837,9 +1837,9 @@ Obtains the value of a key from an <b>ArkUI_AccessibilityActionArguments</b> obj
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_AccessibilityActionArguments](capi-arkui-accessibility-arkui-accessibilityactionarguments.md)* arguments | Indicates the pointer to an <b>ArkUI_AccessibilityActionArguments</b> object. |
-| const char* key | Indicates the key. |
-| char** value | Indicates the value. |
+| [ArkUI_AccessibilityActionArguments](capi-arkui-accessibility-arkui-accessibilityactionarguments.md)\* arguments | Indicates the pointer to an <b>ArkUI_AccessibilityActionArguments</b> object. |
+| const char\* key | Indicates the key. |
+| char\*\* value | Indicates the value. |
 
 **Returns**:
 
@@ -1867,8 +1867,8 @@ Obtains the pointer to the <b> ArkUI_AccessibilityProvider</b> instance of this 
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md)* node | Indicates the pointer to the <b>ArkUI_NodeHandle</b> instance. |
-| [ArkUI_AccessibilityProvider](capi-arkui-accessibility-arkui-accessibilityprovider.md)** provider | Indicates the pointer to the <b>ArkUI_AccessibilityProvider</b> instance. |
+| [ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md)\* node | Indicates the pointer to the <b>ArkUI_NodeHandle</b> instance. |
+| [ArkUI_AccessibilityProvider](capi-arkui-accessibility-arkui-accessibilityprovider.md)\*\* provider | Indicates the pointer to the <b>ArkUI_AccessibilityProvider</b> instance. |
 
 **Returns**:
 
@@ -1896,8 +1896,8 @@ Sets the component identifier for an <b>ArkUI_AccessibilityElementInfo</b> objec
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
-| const char* identifier | Indicates the component identifier. A string up to 1024 bytes. |
+| [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md)\* elementInfo | Indicates the pointer to an <b>ArkUI_AccessibilityElementInfo</b> object. |
+| const char\* identifier | Indicates the component identifier. A string up to 1024 bytes. |
 
 **Returns**:
 
@@ -1913,7 +1913,7 @@ int32_t OH_ArkUI_Accessibility_BindExportTree(ArkUI_NodeHandle owner, int64_t bi
 
 **Description**
 
-Binds an external ArkUI sub-tree to the third-party framework's accessibility tree at the specified placeholder node.<br> When a third-party framework (for example, CMP) renders pages using RenderNode and has mixed ArkUI native components on the RenderNode tree, those ArkUI native components form an external sub-tree that is not accessible to the accessibility service. This function binds the external ArkUI sub-tree to a placeholder node in the third-party framework's accessibility tree, so that accessibility focus traversal can enter the mixed ArkUI sub-tree, traverse through its internal components, and then return to the third-party framework's accessibility tree to continue traversal.<br> This API must be called on the UI main thread. The call is executed synchronously, does not invoke any callbacks back into the caller, and must not be called from a signal handler. If the third-party framework's accessibility tree has not yet been registered with the accessibility service when this API is called, the binding takes effect asynchronously once that registration completes.<br> Bindings are identified by the (owner, bindId) pair. Multiple bindings with different bindId values on the same owner are supported, and each exported sub-tree can have at most one active binding. Calling this API again with the same (owner, bindId) pair neither replaces nor merges the binding: the existing binding is kept unchanged and ARKUI_ERROR_CODE_NO_ERROR is returned; binding an exportedRoot that already has an active binding is rejected with ARKUI_ERROR_CODE_PARAM_INVALID. After [OH_ArkUI_Accessibility_UnbindExportTree](capi-native-interface-accessibility-h.md#oh_arkui_accessibility_unbindexporttree) completes, the bound sub-tree is fully detached from the accessibility tree, all binding resources are released, and binding the same (owner, bindId) pair again performs the complete registration flow.
+Binds an external ArkUI sub-tree to the third-party framework's accessibility tree at the specified placeholder node.<br> When a third-party framework (for example, CMP) renders pages using RenderNode and has mixed ArkUI native components on the RenderNode tree, those ArkUI native components form an external sub-tree that is not accessible to the accessibility service. This function binds the external ArkUI sub-tree to a placeholder node in the third-party framework's accessibility tree, so that accessibility focus traversal can enter the mixed ArkUI sub-tree, traverse through its internal components, and then return to the third-party framework's accessibility tree to continue traversal.<br> This API must be called on the UI main thread. The call is executed synchronously, does not invoke any callbacks back into the caller, and must not be called from a signal handler. If the third-party framework's accessibility tree has not yet been registered with the accessibility service when this API is called, the binding takes effect asynchronously once that registration completes.<br> Bindings are identified by the (owner, bindId) pair. Multiple bindings with different bindId values on the same owner are supported, and each exported sub-tree can have at most one active binding. Calling this API again with the same (owner, bindId) pair neither replaces nor merges the binding: the existing binding is kept unchanged and [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) is returned; binding an exportedRoot that already has an active binding is rejected with [ARKUI_ERROR_CODE_PARAM_INVALID](capi-error-code-h.md#arkui_errorcode). After [OH_ArkUI_Accessibility_UnbindExportTree](capi-native-interface-accessibility-h.md#oh_arkui_accessibility_unbindexporttree) completes, the bound sub-tree is fully detached from the accessibility tree, all binding resources are released, and binding the same (owner, bindId) pair again performs the complete registration flow.
 
 <!--Device-int32_t OH_ArkUI_Accessibility_BindExportTree(ArkUI_NodeHandle owner, int64_t bindId, ArkUI_NodeHandle exportedRoot)--><!--Device-int32_t OH_ArkUI_Accessibility_BindExportTree(ArkUI_NodeHandle owner, int64_t bindId, ArkUI_NodeHandle exportedRoot)-End-->
 
@@ -1933,7 +1933,7 @@ Binds an external ArkUI sub-tree to the third-party framework's accessibility tr
 
 | Type | Description |
 | -- | -- |
-| int32_t | <ul> <li>Status code.</li> <li>ARKUI_ERROR_CODE_NO_ERROR if the operation is successful.</li> <li>ARKUI_ERROR_CODE_PARAM_INVALID if a parameter error occurs.</li> <li><br>Parameter error: 1. The input parameter **owner** or **exportedRoot** is a null pointer or an invalid handle.</li> <li><br>2. The **exportedRoot** already has an active binding.</li> <li><br>Both errors are deterministic validation results with no side effects: no binding is created and existing bindings are not modified. After correcting the arguments (for error 2, call [OH_ArkUI_Accessibility_UnbindExportTree](capi-native-interface-accessibility-h.md#oh_arkui_accessibility_unbindexporttree) first or use another sub-tree), the call can be retried safely.</li> </ul> |
+| int32_t | <ul> <li>Status code.</li> <li>[ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) if the operation is successful.</li> <li>[ARKUI_ERROR_CODE_PARAM_INVALID](capi-error-code-h.md#arkui_errorcode) if a parameter error occurs.</li> <li><br>Parameter error: 1. The input parameter **owner** or **exportedRoot** is a null pointer or an invalid handle.</li> <li><br>2. The **exportedRoot** already has an active binding.</li> <li><br>Both errors are deterministic validation results with no side effects: no binding is created and existing bindings are not modified. After correcting the arguments (for error 2, call [OH_ArkUI_Accessibility_UnbindExportTree](capi-native-interface-accessibility-h.md#oh_arkui_accessibility_unbindexporttree) first or use another sub-tree), the call can be retried safely.</li> </ul> |
 
 **Reference**:
 
@@ -1948,7 +1948,7 @@ int32_t OH_ArkUI_Accessibility_UnbindExportTree(ArkUI_NodeHandle owner, int64_t 
 
 **Description**
 
-Unbinds a previously bound external ArkUI sub-tree from the third-party framework's accessibility tree.<br> When the mixed ArkUI sub-tree is destroyed or replaced, this function should be called to remove the binding relationship established by [OH_ArkUI_Accessibility_BindExportTree](capi-native-interface-accessibility-h.md#oh_arkui_accessibility_bindexporttree). After unbinding, the accessibility service will no longer traverse into the previously bound ArkUI sub-tree.<br> This API must be called on the UI main thread. The call is executed synchronously, does not invoke any callbacks back into the caller, and must not be called from a signal handler. Only the binding identified by the (owner, bindId) pair is removed; other bindings on the same owner are not affected. Unbinding an unknown or already unbound (owner, bindId) pair is idempotent and returns success. When a binding exists, after this API returns ARKUI_ERROR_CODE_NO_ERROR the bound sub-tree is fully detached from the accessibility tree and all binding resources are released; the same (owner, bindId) pair can be bound again by calling [OH_ArkUI_Accessibility_BindExportTree](capi-native-interface-accessibility-h.md#oh_arkui_accessibility_bindexporttree), which then performs the complete registration flow.
+Unbinds a previously bound external ArkUI sub-tree from the third-party framework's accessibility tree.<br> When the mixed ArkUI sub-tree is destroyed or replaced, this function should be called to remove the binding relationship established by [OH_ArkUI_Accessibility_BindExportTree](capi-native-interface-accessibility-h.md#oh_arkui_accessibility_bindexporttree). After unbinding, the accessibility service will no longer traverse into the previously bound ArkUI sub-tree.<br> This API must be called on the UI main thread. The call is executed synchronously, does not invoke any callbacks back into the caller, and must not be called from a signal handler. Only the binding identified by the (owner, bindId) pair is removed; other bindings on the same owner are not affected. Unbinding an unknown or already unbound (owner, bindId) pair is idempotent and returns success. When a binding exists, after this API returns [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) the bound sub-tree is fully detached from the accessibility tree and all binding resources are released; the same (owner, bindId) pair can be bound again by calling [OH_ArkUI_Accessibility_BindExportTree](capi-native-interface-accessibility-h.md#oh_arkui_accessibility_bindexporttree), which then performs the complete registration flow.
 
 <!--Device-int32_t OH_ArkUI_Accessibility_UnbindExportTree(ArkUI_NodeHandle owner, int64_t bindId)--><!--Device-int32_t OH_ArkUI_Accessibility_UnbindExportTree(ArkUI_NodeHandle owner, int64_t bindId)-End-->
 
@@ -1961,13 +1961,13 @@ Unbinds a previously bound external ArkUI sub-tree from the third-party framewor
 | Parameter | Description |
 | -- | -- |
 | [ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md) owner | [in] Pointer to the ArkUI host node of the third-party framework. This must be the same node that was passed to [OH_ArkUI_Accessibility_BindExportTree](capi-native-interface-accessibility-h.md#oh_arkui_accessibility_bindexporttree) when the binding was created. The node must be a valid ArkUI_NodeHandle. The handle is used only to identify the binding within this call and is not retained after the call returns; it does not need to remain valid afterwards. If the node has already been destroyed, its bindings have become inactive automatically and no explicit unbinding is required; their remaining internal resources are released when the host window is destroyed. |
-| int64_t bindId | [in] Accessibility ID of the placeholder node in the third-party framework's internal accessibility tree. This must be the same bindId that was passed to [OH_ArkUI_Accessibility_BindExportTree](capi-native-interface-accessibility-h.md#oh_arkui_accessibility_bindexporttree) when the binding was created. No values are reserved; unbinding an (owner, bindId) pair that has no active binding is idempotent and returns ARKUI_ERROR_CODE_NO_ERROR. |
+| int64_t bindId | [in] Accessibility ID of the placeholder node in the third-party framework's internal accessibility tree. This must be the same bindId that was passed to [OH_ArkUI_Accessibility_BindExportTree](capi-native-interface-accessibility-h.md#oh_arkui_accessibility_bindexporttree) when the binding was created. No values are reserved; unbinding an (owner, bindId) pair that has no active binding is idempotent and returns [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode). |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| int32_t | <ul> <li>Status code.</li> <li>ARKUI_ERROR_CODE_NO_ERROR if the operation is successful.</li> <li>ARKUI_ERROR_CODE_PARAM_INVALID if a parameter error occurs.</li> <li><br>Parameter error: 1. The input parameter **owner** is a null pointer or an invalid handle.</li> <li><br>This error is a deterministic validation result with no side effects: no binding is removed and existing bindings are not modified. After correcting the arguments, the call can be retried safely.</li> </ul> |
+| int32_t | <ul> <li>Status code.</li> <li>[ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) if the operation is successful.</li> <li>[ARKUI_ERROR_CODE_PARAM_INVALID](capi-error-code-h.md#arkui_errorcode) if a parameter error occurs.</li> <li><br>Parameter error: 1. The input parameter **owner** is a null pointer or an invalid handle.</li> <li><br>This error is a deterministic validation result with no side effects: no binding is removed and existing bindings are not modified. After correcting the arguments, the call can be retried safely.</li> </ul> |
 
 ### OH_ArkUI_Accessibility_RegisterAccessibilityHoverEventHandler()
 
@@ -1977,7 +1977,7 @@ int32_t OH_ArkUI_Accessibility_RegisterAccessibilityHoverEventHandler(ArkUI_Node
 
 **Description**
 
-Registers an accessibility hover event handler on a host node of a third-party framework.<br> When the screen reader is enabled and the user touches the host node area, ArkUI synchronously invokes the registered callback with coordinates relative to the host node. The third-party framework performs its own hit test and fills the output **elementInfo** with information about the hit node before the callback returns. ArkUI then reports the corresponding accessibility hover event to the screen reader to focus the returned node. The third-party framework does not report the event itself. Hover event types, such as enter, move, and exit, are maintained by ArkUI and are not passed to the callback.<br> While the handler is registered, hover hit testing for the host subtree uses the third-party framework's result instead of the system's node-tree hit test result. Swipe focus navigation is unchanged. Nodes without a registered handler retain their existing hover behavior. Registering again on the same node replaces the previous callback and **userData** and returns ARKUI_ERROR_CODE_NO_ERROR; subsequent callbacks use only the new registration.<br> This function is not thread-safe. The callback runs synchronously on the UI main thread and should return promptly to avoid blocking touch processing.
+Registers an accessibility hover event handler on a host node of a third-party framework.<br> When the screen reader is enabled and the user touches the host node area, ArkUI synchronously invokes the registered callback with coordinates relative to the host node. The third-party framework performs its own hit test and fills the output **elementInfo** with information about the hit node before the callback returns. ArkUI then reports the corresponding accessibility hover event to the screen reader to focus the returned node. The third-party framework does not report the event itself. Hover event types, such as enter, move, and exit, are maintained by ArkUI and are not passed to the callback.<br> While the handler is registered, hover hit testing for the host subtree uses the third-party framework's result instead of the system's node-tree hit test result. Swipe focus navigation is unchanged. Nodes without a registered handler retain their existing hover behavior. Registering again on the same node replaces the previous callback and **userData** and returns [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode); subsequent callbacks use only the new registration.<br> This function is not thread-safe. The callback runs synchronously on the UI main thread and should return promptly to avoid blocking touch processing.
 
 <!--Device-int32_t OH_ArkUI_Accessibility_RegisterAccessibilityHoverEventHandler(ArkUI_NodeHandle node, void *userData, void (*handleAccessibilityHoverEvent)(void *userData, int32_t x, int32_t y, int32_t requestId, ArkUI_AccessibilityElementInfo *elementInfo))--><!--Device-int32_t OH_ArkUI_Accessibility_RegisterAccessibilityHoverEventHandler(ArkUI_NodeHandle node, void *userData, void (*handleAccessibilityHoverEvent)(void *userData, int32_t x, int32_t y, int32_t requestId, ArkUI_AccessibilityElementInfo *elementInfo))-End-->
 
@@ -1989,15 +1989,15 @@ Registers an accessibility hover event handler on a host node of a third-party f
 
 | Parameter | Description |
 | -- | -- |
-| rkUI_NodeHandle node | [in] Indicates the host node of the third-party framework. Only <b>ARKUI_NODE_XCOMPONENT</b>, <b>ARKUI_NODE_CUSTOM</b>, and <b>ARKUI_NODE_XCOMPONENT_TEXTURE</b> nodes are supported. This parameter must not be null. |
-| void *userData | [in] Indicates the custom data passed by the developer. This data will be passed back unchanged when the callback is invoked. The caller manages its lifetime; ArkUI does not release the memory pointed to by **userData**. |
-| void (*handleAccessibilityHoverEvent)(void *userData | [in] Indicates the callback used to determine the hit node. This parameter must not be null. The callback parameters are as follows: <ul> <li><b>userData</b> [in]: Custom data supplied during registration.</li> <li><b>x</b> [in]: X coordinate relative to the host node, in px.</li> <li><b>y</b> [in]: Y coordinate relative to the host node, in px.</li> <li><b>requestId</b> [in]: Identifier of the current hover request, supplied by ArkUI.</li> <li><b>elementInfo</b> [out]: Pointer to an [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md) object provided by ArkUI. The third-party framework fills this object with the hit node's information using the element-info setter APIs. ArkUI manages its allocation and release. The pointer is valid only during the callback and must not be retained or released by the third-party framework.</li> </ul> |
+| [ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md) node | [in] Indicates the host node of the third-party framework. Only <b>ARKUI_NODE_XCOMPONENT</b>, <b>ARKUI_NODE_CUSTOM</b>, and <b>ARKUI_NODE_XCOMPONENT_TEXTURE</b> nodes are supported. This parameter must not be null. |
+| void \*userData | [in] Indicates the custom data passed by the developer. This data will be passed back unchanged when the callback is invoked. The caller manages its lifetime; ArkUI does not release the memory pointed to by **userData**. |
+| void (\*handleAccessibilityHoverEvent)(void \*userData, int32_t x, int32_t y, int32_t requestId, ArkUI_AccessibilityElementInfo \*elementInfo) | [in] Indicates the callback used to determine the hit node. This parameter must not be null. The callback parameters are as follows: <ul> <li><b>userData</b> [in]: Custom data supplied during registration.</li> <li><b>x</b> [in]: X coordinate relative to the host node, in px.</li> <li><b>y</b> [in]: Y coordinate relative to the host node, in px.</li> <li><b>requestId</b> [in]: Identifier of the current hover request, supplied by ArkUI.</li> <li><b>elementInfo</b> [out]: Pointer to an [ArkUI_AccessibilityElementInfo](capi-arkui-accessibility-arkui-accessibilityelementinfo.md) object provided by ArkUI. The third-party framework fills this object with the hit node's information using the element-info setter APIs. ArkUI manages its allocation and release. The pointer is valid only during the callback and must not be retained or released by the third-party framework.</li> </ul> |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| int32_t | <ul> <li>Status code.</li> <li>ARKUI_ERROR_CODE_NO_ERROR if the operation is successful.</li> <li>ARKUI_ERROR_CODE_PARAM_INVALID if **node** is a null pointer.</li> <li>ARKUI_ERROR_CODE_PARAM_ERROR if **handleAccessibilityHoverEvent** is a null pointer.</li> <li>ARKUI_ERROR_CODE_ATTRIBUTE_OR_EVENT_NOT_SUPPORTED if the **node** type is not <b>ARKUI_NODE_XCOMPONENT</b>, <b>ARKUI_NODE_CUSTOM</b>, or <b>ARKUI_NODE_XCOMPONENT_TEXTURE</b>.</li> </ul> |
+| int32_t | <ul> <li>Status code.</li> <li>[ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) if the operation is successful.</li> <li>[ARKUI_ERROR_CODE_PARAM_INVALID](capi-error-code-h.md#arkui_errorcode) if **node** is a null pointer.</li> <li>[ARKUI_ERROR_CODE_PARAM_ERROR](capi-error-code-h.md#arkui_errorcode) if **handleAccessibilityHoverEvent** is a null pointer.</li> <li>[ARKUI_ERROR_CODE_ATTRIBUTE_OR_EVENT_NOT_SUPPORTED](capi-error-code-h.md#arkui_errorcode) if the **node** type is not <b>ARKUI_NODE_XCOMPONENT</b>, <b>ARKUI_NODE_CUSTOM</b>, or <b>ARKUI_NODE_XCOMPONENT_TEXTURE</b>.</li> </ul> |
 
 **Reference**:
 
@@ -2012,7 +2012,7 @@ int32_t OH_ArkUI_Accessibility_UnregisterAccessibilityHoverEventHandler(ArkUI_No
 
 **Description**
 
-Unregisters the accessibility hover event handler from the specified node.<br> After unregistration, the ArkUI accessibility framework will no longer invoke the callback registered by [OH_ArkUI_Accessibility_RegisterAccessibilityHoverEventHandler](capi-native-interface-accessibility-h.md#oh_arkui_accessibility_registeraccessibilityhovereventhandler), and the node resumes its existing hover behavior. Unregistering a handler from a supported node that has no registered handler returns ARKUI_ERROR_CODE_NO_ERROR and leaves its hover behavior unchanged. ArkUI does not release the memory pointed to by **userData**; the caller manages its lifetime.<br> This function is not thread-safe.
+Unregisters the accessibility hover event handler from the specified node.<br> After unregistration, the ArkUI accessibility framework will no longer invoke the callback registered by [OH_ArkUI_Accessibility_RegisterAccessibilityHoverEventHandler](capi-native-interface-accessibility-h.md#oh_arkui_accessibility_registeraccessibilityhovereventhandler), and the node resumes its existing hover behavior. Unregistering a handler from a supported node that has no registered handler returns [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) and leaves its hover behavior unchanged. ArkUI does not release the memory pointed to by **userData**; the caller manages its lifetime.<br> This function is not thread-safe.
 
 <!--Device-int32_t OH_ArkUI_Accessibility_UnregisterAccessibilityHoverEventHandler(ArkUI_NodeHandle node)--><!--Device-int32_t OH_ArkUI_Accessibility_UnregisterAccessibilityHoverEventHandler(ArkUI_NodeHandle node)-End-->
 
@@ -2030,7 +2030,7 @@ Unregisters the accessibility hover event handler from the specified node.<br> A
 
 | Type | Description |
 | -- | -- |
-| int32_t | <ul> <li>Status code.</li> <li>ARKUI_ERROR_CODE_NO_ERROR if the operation is successful, including when no handler is registered on the node.</li> <li>ARKUI_ERROR_CODE_PARAM_INVALID if **node** is a null pointer.</li> <li>ARKUI_ERROR_CODE_ATTRIBUTE_OR_EVENT_NOT_SUPPORTED if the **node** type is not <b>ARKUI_NODE_XCOMPONENT</b>, <b>ARKUI_NODE_CUSTOM</b>, or <b>ARKUI_NODE_XCOMPONENT_TEXTURE</b>.</li> </ul> |
+| int32_t | <ul> <li>Status code.</li> <li>[ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) if the operation is successful, including when no handler is registered on the node.</li> <li>[ARKUI_ERROR_CODE_PARAM_INVALID](capi-error-code-h.md#arkui_errorcode) if **node** is a null pointer.</li> <li>[ARKUI_ERROR_CODE_ATTRIBUTE_OR_EVENT_NOT_SUPPORTED](capi-error-code-h.md#arkui_errorcode) if the **node** type is not <b>ARKUI_NODE_XCOMPONENT</b>, <b>ARKUI_NODE_CUSTOM</b>, or <b>ARKUI_NODE_XCOMPONENT_TEXTURE</b>.</li> </ul> |
 
 **Reference**:
 

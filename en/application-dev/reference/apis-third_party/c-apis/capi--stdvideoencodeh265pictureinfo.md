@@ -19,8 +19,8 @@
 | int32_t PicOrderCntVal | <!--Device-int32_t PicOrderCntVal--><!--Device-int32_t PicOrderCntVal-End--> |
 | uint8_t TemporalId | <!--Device-uint8_t TemporalId--><!--Device-uint8_t TemporalId-End--> |
 | uint8_t reserved1[7] | <!--Device-uint8_t reserved1[7]--><!--Device-uint8_t reserved1[7]-End--> |
-| [const StdVideoEncodeH265ReferenceListsInfo*](capi--stdvideoencodeh265referencelistsinfo.md) pRefLists | <!--Device-const StdVideoEncodeH265ReferenceListsInfo* pRefLists--><!--Device-const StdVideoEncodeH265ReferenceListsInfo* pRefLists-End--> |
-| [const StdVideoH265ShortTermRefPicSet*](capi--stdvideoh265shorttermrefpicset.md) pShortTermRefPicSet | <!--Device-const StdVideoH265ShortTermRefPicSet* pShortTermRefPicSet--><!--Device-const StdVideoH265ShortTermRefPicSet* pShortTermRefPicSet-End--> |
-| [const StdVideoEncodeH265LongTermRefPics*](capi--stdvideoencodeh265longtermrefpics.md) pLongTermRefPics | <!--Device-const StdVideoEncodeH265LongTermRefPics* pLongTermRefPics--><!--Device-const StdVideoEncodeH265LongTermRefPics* pLongTermRefPics-End--> |
+| [const StdVideoEncodeH265ReferenceListsInfo\*](capi--stdvideoencodeh265referencelistsinfo.md) pRefLists | <!--Device-const StdVideoEncodeH265ReferenceListsInfo* pRefLists--><!--Device-const StdVideoEncodeH265ReferenceListsInfo* pRefLists-End--> |
+| [const StdVideoH265ShortTermRefPicSet\*](capi--stdvideoh265shorttermrefpicset.md) pShortTermRefPicSet | <!--Device-const StdVideoH265ShortTermRefPicSet* pShortTermRefPicSet--><!--Device-const StdVideoH265ShortTermRefPicSet* pShortTermRefPicSet-End--> |
+| [const StdVideoEncodeH265LongTermRefPics\*](capi--stdvideoencodeh265longtermrefpics.md) pLongTermRefPics | <!--Device-const StdVideoEncodeH265LongTermRefPics* pLongTermRefPics--><!--Device-const StdVideoEncodeH265LongTermRefPics* pLongTermRefPics-End--> |
 
 

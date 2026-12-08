@@ -19,13 +19,13 @@
 | 名称 | typedef关键字 | 描述 |
 | -- | -- | -- |
 | [AbilityRuntime_ExtensionInstance](capi-abilityruntime-abilityruntime-extensioninstance.md) | - | 定义AbilityRuntime_ExtensionInstance结构体类型。 |
-| [AbilityRuntime_ExtensionInstance*](capi-abilityruntime-abilityruntime-extensioninstance8h.md) | AbilityRuntime_ExtensionInstanceHandle | 定义AbilityRuntime_ExtensionInstance对象指针。 |
+| [AbilityRuntime_ExtensionInstance\*](capi-abilityruntime-abilityruntime-extensioninstance8h.md) | AbilityRuntime_ExtensionInstanceHandle | 定义AbilityRuntime_ExtensionInstance对象指针。 |
 
 ### 函数
 
 | 名称 | 描述 |
 | -- | -- |
-| [typedef void AbilityRuntime_Extension_CreateFunc(AbilityRuntime_ExtensionInstanceHandle handle, const char *abilityName)](#abilityruntime_extension_createfunc) | ExtensionAbility创建回调函数类型。ExtensionAbility中必须实现的回调函数类型，用于实例化ExtensionAbility。 |
+| [typedef void AbilityRuntime_Extension_CreateFunc(AbilityRuntime_ExtensionInstanceHandle handle, const char \*abilityName)](#abilityruntime_extension_createfunc) | ExtensionAbility创建回调函数类型。ExtensionAbility中必须实现的回调函数类型，用于实例化ExtensionAbility。 |
 
 ### 变量
 

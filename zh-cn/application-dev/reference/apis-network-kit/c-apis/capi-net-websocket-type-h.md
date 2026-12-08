@@ -36,10 +36,10 @@
 
 | 名称 | typedef关键字 | 描述 |
 | -- | -- | -- |
-| [typedef void (\*WebSocket_OnOpenCallback)(struct WebSocket *client, WebSocket_OpenResult openResult)](#websocket_onopencallback) | WebSocket_OnOpenCallback | WebSocket客户端接收open消息的回调函数定义。 |
-| [typedef void (\*WebSocket_OnMessageCallback)(struct WebSocket *client, char *data, uint32_t length)](#websocket_onmessagecallback) | WebSocket_OnMessageCallback | WebSocket客户端接收数据的回调函数定义。 |
-| [typedef void (\*WebSocket_OnErrorCallback)(struct WebSocket *client, WebSocket_ErrorResult errorResult)](#websocket_onerrorcallback) | WebSocket_OnErrorCallback | WebSocket客户端接收error错误消息的回调函数定义。 |
-| [typedef void (\*WebSocket_OnCloseCallback)(struct WebSocket *client, WebSocket_CloseResult closeResult)](#websocket_onclosecallback) | WebSocket_OnCloseCallback | WebSocket客户端接收close消息的回调函数定义。 |
+| [typedef void (\*WebSocket_OnOpenCallback)(struct WebSocket \*client, WebSocket_OpenResult openResult)](#websocket_onopencallback) | WebSocket_OnOpenCallback | WebSocket客户端接收open消息的回调函数定义。 |
+| [typedef void (\*WebSocket_OnMessageCallback)(struct WebSocket \*client, char \*data, uint32_t length)](#websocket_onmessagecallback) | WebSocket_OnMessageCallback | WebSocket客户端接收数据的回调函数定义。 |
+| [typedef void (\*WebSocket_OnErrorCallback)(struct WebSocket \*client, WebSocket_ErrorResult errorResult)](#websocket_onerrorcallback) | WebSocket_OnErrorCallback | WebSocket客户端接收error错误消息的回调函数定义。 |
+| [typedef void (\*WebSocket_OnCloseCallback)(struct WebSocket \*client, WebSocket_CloseResult closeResult)](#websocket_onclosecallback) | WebSocket_OnCloseCallback | WebSocket客户端接收close消息的回调函数定义。 |
 
 ## 枚举类型说明
 
@@ -104,7 +104,7 @@ WebSocket客户端接收open消息的回调函数定义。
 
 | 参数项 | 描述 |
 | -- | -- |
-| [struct WebSocket](capi-netstack-websocket.md) *client | WebSocket客户端。 |
+| [struct WebSocket](capi-netstack-websocket.md) \*client | WebSocket客户端。 |
 | [WebSocket_OpenResult](capi-netstack-websocket-openresult.md) openResult | WebSocket客户端接收建立连接消息的内容。 |
 
 ### WebSocket_OnMessageCallback()
@@ -127,8 +127,8 @@ WebSocket客户端接收数据的回调函数定义。
 
 | 参数项 | 描述 |
 | -- | -- |
-| [struct WebSocket](capi-netstack-websocket.md) *client | WebSocket客户端。 |
-| char *data | WebSocket客户端接收的数据。 |
+| [struct WebSocket](capi-netstack-websocket.md) \*client | WebSocket客户端。 |
+| char \*data | WebSocket客户端接收的数据。 |
 | uint32_t length | WebSocket客户端接收数据的长度。 |
 
 ### WebSocket_OnErrorCallback()
@@ -151,7 +151,7 @@ WebSocket客户端接收error错误消息的回调函数定义。
 
 | 参数项 | 描述 |
 | -- | -- |
-| [struct WebSocket](capi-netstack-websocket.md) *client | WebSocket客户端。 |
+| [struct WebSocket](capi-netstack-websocket.md) \*client | WebSocket客户端。 |
 | [WebSocket_ErrorResult](capi-netstack-websocket-errorresult.md) errorResult | WebSocket客户端接收连接错误消息的内容。 |
 
 ### WebSocket_OnCloseCallback()
@@ -174,7 +174,7 @@ WebSocket客户端接收close消息的回调函数定义。
 
 | 参数项 | 描述 |
 | -- | -- |
-| [struct WebSocket](capi-netstack-websocket.md) *client | WebSocket客户端。 |
+| [struct WebSocket](capi-netstack-websocket.md) \*client | WebSocket客户端。 |
 | [WebSocket_CloseResult](capi-netstack-websocket-closeresult.md) closeResult | WebSocket客户端接收的关闭消息内容。 |
 
 

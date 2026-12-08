@@ -33,12 +33,12 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| [OH_Crypto_ErrCode OH_CryptoKdfParams_Create(const char *algoName, OH_CryptoKdfParams **params)](#oh_cryptokdfparams_create) | 创建KDF参数。 |
-| [OH_Crypto_ErrCode OH_CryptoKdfParams_SetParam(OH_CryptoKdfParams *params, CryptoKdf_ParamType type, Crypto_DataBlob *value)](#oh_cryptokdfparams_setparam) | 设置KDF参数。 |
-| [void OH_CryptoKdfParams_Destroy(OH_CryptoKdfParams *params)](#oh_cryptokdfparams_destroy) | 销毁KDF参数。 |
-| [OH_Crypto_ErrCode OH_CryptoKdf_Create(const char *algoName, OH_CryptoKdf **ctx)](#oh_cryptokdf_create) | 根据给定的算法名称创建KDF上下文。 |
-| [OH_Crypto_ErrCode OH_CryptoKdf_Derive(OH_CryptoKdf *ctx, const OH_CryptoKdfParams *params, int keyLen, Crypto_DataBlob *key)](#oh_cryptokdf_derive) | 派生密钥。 |
-| [void OH_CryptoKdf_Destroy(OH_CryptoKdf *ctx)](#oh_cryptokdf_destroy) | 销毁KDF上下文。 |
+| [OH_Crypto_ErrCode OH_CryptoKdfParams_Create(const char \*algoName, OH_CryptoKdfParams \*\*params)](#oh_cryptokdfparams_create) | 创建KDF参数。 |
+| [OH_Crypto_ErrCode OH_CryptoKdfParams_SetParam(OH_CryptoKdfParams \*params, CryptoKdf_ParamType type, Crypto_DataBlob \*value)](#oh_cryptokdfparams_setparam) | 设置KDF参数。 |
+| [void OH_CryptoKdfParams_Destroy(OH_CryptoKdfParams \*params)](#oh_cryptokdfparams_destroy) | 销毁KDF参数。 |
+| [OH_Crypto_ErrCode OH_CryptoKdf_Create(const char \*algoName, OH_CryptoKdf \*\*ctx)](#oh_cryptokdf_create) | 根据给定的算法名称创建KDF上下文。 |
+| [OH_Crypto_ErrCode OH_CryptoKdf_Derive(OH_CryptoKdf \*ctx, const OH_CryptoKdfParams \*params, int keyLen, Crypto_DataBlob \*key)](#oh_cryptokdf_derive) | 派生密钥。 |
+| [void OH_CryptoKdf_Destroy(OH_CryptoKdf \*ctx)](#oh_cryptokdf_destroy) | 销毁KDF上下文。 |
 
 ## 枚举类型说明
 
@@ -94,8 +94,8 @@ OH_Crypto_ErrCode OH_CryptoKdfParams_Create(const char *algoName, OH_CryptoKdfPa
 
 | 参数项 | 描述 |
 | -- | -- |
-| const char *algoName | [in] KDF参数算法名称，不能为NULL。取值如下： - 从API version 20开始支持"HKDF"、"PBKDF2"、"SCRYPT"。 - 从API version 22开始支持"X963KDF"。 |
-| [OH_CryptoKdfParams](capi-cryptokdfapi-oh-cryptokdfparams.md) **params | [out] 指向KDF参数指针的指针。params不能为NULL，*params必须为NULL。 |
+| const char \*algoName | [in] KDF参数算法名称，不能为NULL。取值如下： - 从API version 20开始支持"HKDF"、"PBKDF2"、"SCRYPT"。 - 从API version 22开始支持"X963KDF"。 |
+| [OH_CryptoKdfParams](capi-cryptokdfapi-oh-cryptokdfparams.md) \*\*params | [out] 指向KDF参数指针的指针。params不能为NULL，*params必须为NULL。 |
 
 **返回值：**
 
@@ -128,9 +128,9 @@ OH_Crypto_ErrCode OH_CryptoKdfParams_SetParam(OH_CryptoKdfParams *params, Crypto
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_CryptoKdfParams](capi-cryptokdfapi-oh-cryptokdfparams.md) *params | [in] KDF参数。不能为NULL。 |
+| [OH_CryptoKdfParams](capi-cryptokdfapi-oh-cryptokdfparams.md) \*params | [in] KDF参数。不能为NULL。 |
 | [CryptoKdf_ParamType](capi-crypto-kdf-h.md#cryptokdf_paramtype) type | [in] KDF参数类型。 |
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *value | [in] KDF参数值。本接口会对value中的数据进行深拷贝，调用者在接口返回后可立即释放value。不能为NULL。 |
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) \*value | [in] KDF参数值。本接口会对value中的数据进行深拷贝，调用者在接口返回后可立即释放value。不能为NULL。 |
 
 **返回值：**
 
@@ -158,7 +158,7 @@ void OH_CryptoKdfParams_Destroy(OH_CryptoKdfParams *params)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_CryptoKdfParams](capi-cryptokdfapi-oh-cryptokdfparams.md) *params | [in] KDF参数。 |
+| [OH_CryptoKdfParams](capi-cryptokdfapi-oh-cryptokdfparams.md) \*params | [in] KDF参数。 |
 
 ### OH_CryptoKdf_Create()
 
@@ -182,8 +182,8 @@ OH_Crypto_ErrCode OH_CryptoKdf_Create(const char *algoName, OH_CryptoKdf **ctx)
 
 | 参数项 | 描述 |
 | -- | -- |
-| const char *algoName | [in] KDF算法名称。不能为NULL。格式为"KDF类型\|摘要算法"，取值如下： - 从API version 20开始支持"PBKDF2\|SHA1"、"PBKDF2\|SHA224"、"PBKDF2\|SHA256"、 "PBKDF2\|SHA384"、"PBKDF2\|SHA512"、"PBKDF2\|SM3"。 从API version 26.0.0开始支持"PBKDF2\|SHA3-256"、"PBKDF2\|SHA3-384"、"PBKDF2\|SHA3-512"。 - 从API version 20开始支持"HKDF\|SHA1"、"HKDF\|SHA224"、"HKDF\|SHA256"、"HKDF\|SHA384"、"HKDF\|SHA512"、"HKDF\|SM3"。 HKDF支持可选的第三个参数指定模式："EXTRACT_AND_EXPAND"（默认）、 "EXTRACT_ONLY"、"EXPAND_ONLY"，示例："HKDF\|SHA256\|EXTRACT_ONLY"。 从API version 26.0.0开始支持"HKDF\|SHA3-256"、"HKDF\|SHA3-384"、"HKDF\|SHA3-512"。 - 从API version 20开始支持"SCRYPT"。 - 从API version 22开始支持"X963KDF\|SHA1"、"X963KDF\|SHA224"、 "X963KDF\|SHA256"、"X963KDF\|SHA384"、"X963KDF\|SHA512"。 从API version 26.0.0开始支持"X963KDF\|SHA3-256"、"X963KDF\|SHA3-384"、"X963KDF\|SHA3-512"。 |
-| [OH_CryptoKdf](capi-cryptokdfapi-oh-cryptokdf.md) **ctx | [out] 指向KDF上下文指针的指针。ctx不能为NULL，*ctx必须为NULL。 |
+| const char \*algoName | [in] KDF算法名称。不能为NULL。格式为"KDF类型\|摘要算法"，取值如下： - 从API version 20开始支持"PBKDF2\|SHA1"、"PBKDF2\|SHA224"、"PBKDF2\|SHA256"、 "PBKDF2\|SHA384"、"PBKDF2\|SHA512"、"PBKDF2\|SM3"。 从API version 26.0.0开始支持"PBKDF2\|SHA3-256"、"PBKDF2\|SHA3-384"、"PBKDF2\|SHA3-512"。 - 从API version 20开始支持"HKDF\|SHA1"、"HKDF\|SHA224"、"HKDF\|SHA256"、"HKDF\|SHA384"、"HKDF\|SHA512"、"HKDF\|SM3"。 HKDF支持可选的第三个参数指定模式："EXTRACT_AND_EXPAND"（默认）、 "EXTRACT_ONLY"、"EXPAND_ONLY"，示例："HKDF\|SHA256\|EXTRACT_ONLY"。 从API version 26.0.0开始支持"HKDF\|SHA3-256"、"HKDF\|SHA3-384"、"HKDF\|SHA3-512"。 - 从API version 20开始支持"SCRYPT"。 - 从API version 22开始支持"X963KDF\|SHA1"、"X963KDF\|SHA224"、 "X963KDF\|SHA256"、"X963KDF\|SHA384"、"X963KDF\|SHA512"。 从API version 26.0.0开始支持"X963KDF\|SHA3-256"、"X963KDF\|SHA3-384"、"X963KDF\|SHA3-512"。 |
+| [OH_CryptoKdf](capi-cryptokdfapi-oh-cryptokdf.md) \*\*ctx | [out] 指向KDF上下文指针的指针。ctx不能为NULL，*ctx必须为NULL。 |
 
 **返回值：**
 
@@ -218,10 +218,10 @@ OH_Crypto_ErrCode OH_CryptoKdf_Derive(OH_CryptoKdf *ctx, const OH_CryptoKdfParam
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_CryptoKdf](capi-cryptokdfapi-oh-cryptokdf.md) *ctx | [in] KDF上下文。不能为NULL。 |
-| [const OH_CryptoKdfParams](capi-cryptokdfapi-oh-cryptokdfparams.md) *params | [in] KDF参数。不能为NULL。 |
+| [OH_CryptoKdf](capi-cryptokdfapi-oh-cryptokdf.md) \*ctx | [in] KDF上下文。不能为NULL。 |
+| [const OH_CryptoKdfParams](capi-cryptokdfapi-oh-cryptokdfparams.md) \*params | [in] KDF参数。不能为NULL。 |
 | int keyLen | [in] 派生密钥的字节长度。 |
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *key | [out] 指向用于存储派生密钥的Crypto_DataBlob结构体的指针。不能为NULL。 调用前需将key初始化为{0}，不要预分配 key->data内存。 |
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) \*key | [out] 指向用于存储派生密钥的Crypto_DataBlob结构体的指针。不能为NULL。 调用前需将key初始化为{0}，不要预分配 key->data内存。 |
 
 **返回值：**
 
@@ -249,6 +249,6 @@ void OH_CryptoKdf_Destroy(OH_CryptoKdf *ctx)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_CryptoKdf](capi-cryptokdfapi-oh-cryptokdf.md) *ctx | [in] KDF上下文。 |
+| [OH_CryptoKdf](capi-cryptokdfapi-oh-cryptokdf.md) \*ctx | [in] KDF上下文。 |
 
 

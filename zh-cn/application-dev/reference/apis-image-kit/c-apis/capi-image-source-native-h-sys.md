@@ -26,15 +26,15 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| [Image_ErrorCode OH_ImageSourceNative_SetSvgResourceLimitLevel(OH_ImageSourceNative *source, OH_ImageSource_SVGResourceLimitLevel level)（系统接口）](#oh_imagesourcenative_setsvgresourcelimitlevel) | 设置图像源的SVG资源限制级别。 仅对SVG格式图片生效。对于非SVG图片，此函数无效果。 必须在[OH_ImageSourceNative_CreatePixelmap](capi-image-source-native-h.md#oh_imagesourcenative_createpixelmap)之前调用，以确保限制在DOM解析和渲染阶段均生效。<br>**系统接口：** 此接口为系统接口。 |
-| [Image_ErrorCode OH_ImageSourceNative_GetSvgResourceLimitLevel(OH_ImageSourceNative *source, OH_ImageSource_SVGResourceLimitLevel *level)（系统接口）](#oh_imagesourcenative_getsvgresourcelimitlevel) | 获取图像源的SVG资源限制级别。<br>**系统接口：** 此接口为系统接口。 |
-| [Image_ErrorCode OH_DecodingOptionsForPicture_GetNeedsDecodeDfxData(OH_DecodingOptionsForPicture *options, bool *needsDecodeDfxData)（系统接口）](#oh_decodingoptionsforpicture_getneedsdecodedfxdata) | 获取解码选项中的needsDecodeDfxData参数。<br>**系统接口：** 此接口为系统接口。 |
-| [Image_ErrorCode OH_DecodingOptionsForPicture_SetNeedsDecodeDfxData(OH_DecodingOptionsForPicture *options, bool needsDecodeDfxData)（系统接口）](#oh_decodingoptionsforpicture_setneedsdecodedfxdata) | 设置解码选项中的needsDecodeDfxData参数。<br>**系统接口：** 此接口为系统接口。 |
-| [Image_ErrorCode OH_DecodingOptionsForPicture_GetDesiredSizeForMainPixelmap(OH_DecodingOptionsForPicture *options, Image_Size *desiredSizeForMainPixelmap)（系统接口）](#oh_decodingoptionsforpicture_getdesiredsizeformainpixelmap) | 获取DecodingOptionsForPicture结构体中的主图期望尺寸。<br>**系统接口：** 此接口为系统接口。 |
-| [Image_ErrorCode OH_DecodingOptionsForPicture_SetDesiredSizeForMainPixelmap(OH_DecodingOptionsForPicture *options, Image_Size desiredSizeForMainPixelmap)（系统接口）](#oh_decodingoptionsforpicture_setdesiredsizeformainpixelmap) | 设置DecodingOptionsForPicture结构体中的主图期望尺寸。<br>**系统接口：** 此接口为系统接口。 |
-| [Image_ErrorCode OH_DecodingOptionsForPicture_GetDesiredPixelFormat(OH_DecodingOptionsForPicture *options, PIXEL_FORMAT *desiredPixelFormat)（系统接口）](#oh_decodingoptionsforpicture_getdesiredpixelformat) | 获取DecodingOptionsForPicture结构体中的像素格式。<br>**系统接口：** 此接口为系统接口。 |
-| [Image_ErrorCode OH_DecodingOptionsForPicture_SetDesiredPixelFormat(OH_DecodingOptionsForPicture *options, PIXEL_FORMAT desiredPixelFormat)（系统接口）](#oh_decodingoptionsforpicture_setdesiredpixelformat) | 设置DecodingOptionsForPicture结构体中的像素格式。<br>**系统接口：** 此接口为系统接口。 |
-| [Image_ErrorCode OH_ImageSourceNative_ReadImageMetadataByType(OH_ImageSourceNative *source, uint32_t index, Image_MetadataType *metadataTypes, size_t typeCount, OH_PictureMetadata **outMetadataArray, size_t *metadataCount)（系统接口）](#oh_imagesourcenative_readimagemetadatabytype) | 读取图像源的元数据，使用metadataTypes参数指定要读取的元数据类型。如果未指定metadataTypes，将返回所有支持的元数据。<br>**系统接口：** 此接口为系统接口。 |
+| [Image_ErrorCode OH_ImageSourceNative_SetSvgResourceLimitLevel(OH_ImageSourceNative \*source, OH_ImageSource_SVGResourceLimitLevel level)（系统接口）](#oh_imagesourcenative_setsvgresourcelimitlevel) | 设置图像源的SVG资源限制级别。 仅对SVG格式图片生效。对于非SVG图片，此函数无效果。 必须在[OH_ImageSourceNative_CreatePixelmap](capi-image-source-native-h.md#oh_imagesourcenative_createpixelmap)之前调用，以确保限制在DOM解析和渲染阶段均生效。<br>**系统接口：** 此接口为系统接口。 |
+| [Image_ErrorCode OH_ImageSourceNative_GetSvgResourceLimitLevel(OH_ImageSourceNative \*source, OH_ImageSource_SVGResourceLimitLevel \*level)（系统接口）](#oh_imagesourcenative_getsvgresourcelimitlevel) | 获取图像源的SVG资源限制级别。<br>**系统接口：** 此接口为系统接口。 |
+| [Image_ErrorCode OH_DecodingOptionsForPicture_GetNeedsDecodeDfxData(OH_DecodingOptionsForPicture \*options, bool \*needsDecodeDfxData)（系统接口）](#oh_decodingoptionsforpicture_getneedsdecodedfxdata) | 获取解码选项中的needsDecodeDfxData参数。<br>**系统接口：** 此接口为系统接口。 |
+| [Image_ErrorCode OH_DecodingOptionsForPicture_SetNeedsDecodeDfxData(OH_DecodingOptionsForPicture \*options, bool needsDecodeDfxData)（系统接口）](#oh_decodingoptionsforpicture_setneedsdecodedfxdata) | 设置解码选项中的needsDecodeDfxData参数。<br>**系统接口：** 此接口为系统接口。 |
+| [Image_ErrorCode OH_DecodingOptionsForPicture_GetDesiredSizeForMainPixelmap(OH_DecodingOptionsForPicture \*options, Image_Size \*desiredSizeForMainPixelmap)（系统接口）](#oh_decodingoptionsforpicture_getdesiredsizeformainpixelmap) | 获取DecodingOptionsForPicture结构体中的主图期望尺寸。<br>**系统接口：** 此接口为系统接口。 |
+| [Image_ErrorCode OH_DecodingOptionsForPicture_SetDesiredSizeForMainPixelmap(OH_DecodingOptionsForPicture \*options, Image_Size desiredSizeForMainPixelmap)（系统接口）](#oh_decodingoptionsforpicture_setdesiredsizeformainpixelmap) | 设置DecodingOptionsForPicture结构体中的主图期望尺寸。<br>**系统接口：** 此接口为系统接口。 |
+| [Image_ErrorCode OH_DecodingOptionsForPicture_GetDesiredPixelFormat(OH_DecodingOptionsForPicture \*options, PIXEL_FORMAT \*desiredPixelFormat)（系统接口）](#oh_decodingoptionsforpicture_getdesiredpixelformat) | 获取DecodingOptionsForPicture结构体中的像素格式。<br>**系统接口：** 此接口为系统接口。 |
+| [Image_ErrorCode OH_DecodingOptionsForPicture_SetDesiredPixelFormat(OH_DecodingOptionsForPicture \*options, PIXEL_FORMAT desiredPixelFormat)（系统接口）](#oh_decodingoptionsforpicture_setdesiredpixelformat) | 设置DecodingOptionsForPicture结构体中的像素格式。<br>**系统接口：** 此接口为系统接口。 |
+| [Image_ErrorCode OH_ImageSourceNative_ReadImageMetadataByType(OH_ImageSourceNative \*source, uint32_t index, Image_MetadataType \*metadataTypes, size_t typeCount, OH_PictureMetadata \*\*outMetadataArray, size_t \*metadataCount)（系统接口）](#oh_imagesourcenative_readimagemetadatabytype) | 读取图像源的元数据，使用metadataTypes参数指定要读取的元数据类型。如果未指定metadataTypes，将返回所有支持的元数据。<br>**系统接口：** 此接口为系统接口。 |
 
 ## 枚举类型说明
 
@@ -88,8 +88,8 @@ Image_ErrorCode OH_ImageSourceNative_SetSvgResourceLimitLevel(OH_ImageSourceNati
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) *source | 指向图像源的指针。 |
-| OH_ImageSource_SVGResourceLimitLevel level | SVG资源限制级别。详见[OH_ImageSource_SVGResourceLimitLevel](capi-image-source-native-h.md#oh_imagesource_svgresourcelimitlevel)。 |
+| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) \*source | 指向图像源的指针。 |
+| OH_ImageSource_SVGResourceLimitLevel level | SVG资源限制级别。详见[OH_ImageSource_SVGResourceLimitLevel](capi-image-source-native-h-sys.md#oh_imagesource_svgresourcelimitlevel)。 |
 
 **返回值：**
 
@@ -119,8 +119,8 @@ Image_ErrorCode OH_ImageSourceNative_GetSvgResourceLimitLevel(OH_ImageSourceNati
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) *source | 指向图像源的指针。 |
-| OH_ImageSource_SVGResourceLimitLevel *level | 用于接收SVG资源限制级别的指针。 详见[OH_ImageSource_SVGResourceLimitLevel](capi-image-source-native-h.md#oh_imagesource_svgresourcelimitlevel)。 |
+| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) \*source | 指向图像源的指针。 |
+| OH_ImageSource_SVGResourceLimitLevel \*level | 用于接收SVG资源限制级别的指针。 详见[OH_ImageSource_SVGResourceLimitLevel](capi-image-source-native-h-sys.md#oh_imagesource_svgresourcelimitlevel)。 |
 
 **返回值：**
 
@@ -150,8 +150,8 @@ Image_ErrorCode OH_DecodingOptionsForPicture_GetNeedsDecodeDfxData(OH_DecodingOp
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_DecodingOptionsForPicture](capi-image-nativemodule-oh-decodingoptionsforpicture.md) *options | 指向OH_DecodingOptionsForPicture结构体的指针。 |
-| bool *needsDecodeDfxData | 图像DFX数据是否需要解码。true表示图像DFX数据需要解码，false表示图像DFX数据不需要解码。 |
+| [OH_DecodingOptionsForPicture](capi-image-nativemodule-oh-decodingoptionsforpicture.md) \*options | 指向OH_DecodingOptionsForPicture结构体的指针。 |
+| bool \*needsDecodeDfxData | 图像DFX数据是否需要解码。true表示图像DFX数据需要解码，false表示图像DFX数据不需要解码。 |
 
 **返回值：**
 
@@ -181,7 +181,7 @@ Image_ErrorCode OH_DecodingOptionsForPicture_SetNeedsDecodeDfxData(OH_DecodingOp
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_DecodingOptionsForPicture](capi-image-nativemodule-oh-decodingoptionsforpicture.md) *options | 指向OH_DecodingOptionsForPicture结构体的指针。 |
+| [OH_DecodingOptionsForPicture](capi-image-nativemodule-oh-decodingoptionsforpicture.md) \*options | 指向OH_DecodingOptionsForPicture结构体的指针。 |
 | bool needsDecodeDfxData | 图像DFX数据是否需要解码。true表示图像DFX数据需要解码，false表示图像DFX数据不需要解码。 |
 
 **返回值：**
@@ -212,8 +212,8 @@ Image_ErrorCode OH_DecodingOptionsForPicture_GetDesiredSizeForMainPixelmap(OH_De
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_DecodingOptionsForPicture](capi-image-nativemodule-oh-decodingoptionsforpicture.md) *options | 指向OH_DecodingOptionsForPicture结构体的指针。 |
-| [Image_Size](capi-image-nativemodule-image-size.md) *desiredSizeForMainPixelmap | 主图的期望尺寸。 |
+| [OH_DecodingOptionsForPicture](capi-image-nativemodule-oh-decodingoptionsforpicture.md) \*options | 指向OH_DecodingOptionsForPicture结构体的指针。 |
+| [Image_Size](capi-image-nativemodule-image-size.md) \*desiredSizeForMainPixelmap | 主图的期望尺寸。 |
 
 **返回值：**
 
@@ -243,7 +243,7 @@ Image_ErrorCode OH_DecodingOptionsForPicture_SetDesiredSizeForMainPixelmap(OH_De
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_DecodingOptionsForPicture](capi-image-nativemodule-oh-decodingoptionsforpicture.md) *options | 指向OH_DecodingOptionsForPicture结构体的指针。 |
+| [OH_DecodingOptionsForPicture](capi-image-nativemodule-oh-decodingoptionsforpicture.md) \*options | 指向OH_DecodingOptionsForPicture结构体的指针。 |
 | [Image_Size](capi-image-nativemodule-image-size.md) desiredSizeForMainPixelmap | 主图的期望尺寸。 |
 
 **返回值：**
@@ -274,8 +274,8 @@ Image_ErrorCode OH_DecodingOptionsForPicture_GetDesiredPixelFormat(OH_DecodingOp
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_DecodingOptionsForPicture](capi-image-nativemodule-oh-decodingoptionsforpicture.md) *options | 指向OH_DecodingOptionsForPicture结构体的指针。 |
-| [PIXEL_FORMAT](capi-pixelmap-native-h.md#pixel_format) *desiredPixelFormat | 解码选项中的像素格式。 |
+| [OH_DecodingOptionsForPicture](capi-image-nativemodule-oh-decodingoptionsforpicture.md) \*options | 指向OH_DecodingOptionsForPicture结构体的指针。 |
+| [PIXEL_FORMAT](capi-pixelmap-native-h.md#pixel_format) \*desiredPixelFormat | 解码选项中的像素格式。 |
 
 **返回值：**
 
@@ -305,7 +305,7 @@ Image_ErrorCode OH_DecodingOptionsForPicture_SetDesiredPixelFormat(OH_DecodingOp
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_DecodingOptionsForPicture](capi-image-nativemodule-oh-decodingoptionsforpicture.md) *options | 指向OH_DecodingOptionsForPicture结构体的指针。 |
+| [OH_DecodingOptionsForPicture](capi-image-nativemodule-oh-decodingoptionsforpicture.md) \*options | 指向OH_DecodingOptionsForPicture结构体的指针。 |
 | [PIXEL_FORMAT](capi-pixelmap-native-h.md#pixel_format) desiredPixelFormat | 解码选项中的像素格式。 |
 
 **返回值：**
@@ -338,12 +338,12 @@ Image_ErrorCode OH_ImageSourceNative_ReadImageMetadataByType(OH_ImageSourceNativ
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) *source | 指向图像源的指针。 |
+| [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) \*source | 指向图像源的指针。 |
 | uint32_t index | 图片索引。 |
-| [Image_MetadataType](capi-image-common-h.md#image_metadatatype) *metadataTypes | 指定的元数据类型。 |
+| [Image_MetadataType](capi-image-common-h.md#image_metadatatype) \*metadataTypes | 指定的元数据类型。 |
 | size_t typeCount | 指定的元数据类型的数量。 |
-| [OH_PictureMetadata](capi-image-nativemodule-oh-picturemetadata.md) **outMetadataArray | 输出参数，用于接收本函数分配的元数据数组。使用完成后调用者需要释放该对象。 |
-| size_t *metadataCount | 输出的元数据数组中返回的OH_PictureMetadata元素数量。 |
+| [OH_PictureMetadata](capi-image-nativemodule-oh-picturemetadata.md) \*\*outMetadataArray | 输出参数，用于接收本函数分配的元数据数组。使用完成后调用者需要释放该对象。 |
+| size_t \*metadataCount | 输出的元数据数组中返回的OH_PictureMetadata元素数量。 |
 
 **返回值：**
 

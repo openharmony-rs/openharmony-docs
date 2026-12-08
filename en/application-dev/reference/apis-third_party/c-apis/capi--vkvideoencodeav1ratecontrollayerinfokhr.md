@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| const void* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
+| const void\* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
 | VkBool32 useMinQIndex | <!--Device-VkBool32 useMinQIndex--><!--Device-VkBool32 useMinQIndex-End--> |
 | [VkVideoEncodeAV1QIndexKHR](capi--vkvideoencodeav1qindexkhr.md) minQIndex | <!--Device-VkVideoEncodeAV1QIndexKHR minQIndex--><!--Device-VkVideoEncodeAV1QIndexKHR minQIndex-End--> |
 | VkBool32 useMaxQIndex | <!--Device-VkBool32 useMaxQIndex--><!--Device-VkBool32 useMaxQIndex-End--> |

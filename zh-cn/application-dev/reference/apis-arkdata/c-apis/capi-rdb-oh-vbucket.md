@@ -32,13 +32,13 @@ typedef struct OH_VBucket {...} OH_VBucket
 
 | 名称 | 描述 |
 | -- | -- |
-| [int (\*putText)(OH_VBucket *bucket, const char *field, const char *value)](#puttext) | 将char*值放入给定列名的OH_VBucket对象中。 |
-| [int (\*putInt64)(OH_VBucket *bucket, const char *field, int64_t value)](#putint64) | 将int64_t值放入给定列名的OH_VBucket对象中。 |
-| [int (\*putReal)(OH_VBucket *bucket, const char *field, double value)](#putreal) | 将double值放入给定列名的OH_VBucket对象中。 |
-| [int (\*putBlob)(OH_VBucket *bucket, const char *field, const uint8_t *value, uint32_t size)](#putblob) | 将const uint8_t *值放入给定列名的OH_VBucket对象中。 |
-| [int (\*putNull)(OH_VBucket *bucket, const char *field)](#putnull) | 将NULL值放入给定列名的OH_VBucket对象中。 |
-| [int (\*clear)(OH_VBucket *bucket)](#clear) | 清空[OH_VBucket](capi-rdb-oh-vbucket.md)对象。 |
-| [int (\*destroy)(OH_VBucket *bucket)](#destroy) | 销毁[OH_VBucket](capi-rdb-oh-vbucket.md)对象，并回收该对象占用的内存。 |
+| [int (\*putText)(OH_VBucket \*bucket, const char \*field, const char \*value)](#puttext) | 将char*值放入给定列名的OH_VBucket对象中。 |
+| [int (\*putInt64)(OH_VBucket \*bucket, const char \*field, int64_t value)](#putint64) | 将int64_t值放入给定列名的OH_VBucket对象中。 |
+| [int (\*putReal)(OH_VBucket \*bucket, const char \*field, double value)](#putreal) | 将double值放入给定列名的OH_VBucket对象中。 |
+| [int (\*putBlob)(OH_VBucket \*bucket, const char \*field, const uint8_t \*value, uint32_t size)](#putblob) | 将const uint8_t *值放入给定列名的OH_VBucket对象中。 |
+| [int (\*putNull)(OH_VBucket \*bucket, const char \*field)](#putnull) | 将NULL值放入给定列名的OH_VBucket对象中。 |
+| [int (\*clear)(OH_VBucket \*bucket)](#clear) | 清空[OH_VBucket](capi-rdb-oh-vbucket.md)对象。 |
+| [int (\*destroy)(OH_VBucket \*bucket)](#destroy) | 销毁[OH_VBucket](capi-rdb-oh-vbucket.md)对象，并回收该对象占用的内存。 |
 
 ## 成员函数说明
 
@@ -60,9 +60,9 @@ int (*putText)(OH_VBucket *bucket, const char *field, const char *value)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_VBucket](capi-rdb-oh-vbucket.md) *bucket | 表示指向[OH_VBucket](capi-rdb-oh-vbucket.md)实例的指针。 |
-|  const char *field | 表示数据库表中的列名，不能为空指针。 |
-|  const char *value | 数据库表中指定列名对应的值。 |
+| [OH_VBucket](capi-rdb-oh-vbucket.md) \*bucket | 表示指向[OH_VBucket](capi-rdb-oh-vbucket.md)实例的指针。 |
+| const char \*field | 表示数据库表中的列名，不能为空指针。 |
+| const char \*value | 数据库表中指定列名对应的值。 |
 
 **返回值：**
 
@@ -93,9 +93,9 @@ int (*putInt64)(OH_VBucket *bucket, const char *field, int64_t value)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_VBucket](capi-rdb-oh-vbucket.md) *bucket | 表示指向[OH_VBucket](capi-rdb-oh-vbucket.md)实例的指针。 |
-|  const char *field | 表示数据库表中的列名，不能为空指针。 |
-|  int64_t value | 数据库表中指定列名对应的值。 |
+| [OH_VBucket](capi-rdb-oh-vbucket.md) \*bucket | 表示指向[OH_VBucket](capi-rdb-oh-vbucket.md)实例的指针。 |
+| const char \*field | 表示数据库表中的列名，不能为空指针。 |
+| int64_t value | 数据库表中指定列名对应的值。 |
 
 **返回值：**
 
@@ -126,9 +126,9 @@ int (*putReal)(OH_VBucket *bucket, const char *field, double value)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_VBucket](capi-rdb-oh-vbucket.md) *bucket | 表示指向[OH_VBucket](capi-rdb-oh-vbucket.md)实例的指针。 |
-|  const char *field | 表示数据库表中的列名，不能为空指针。 |
-|  double value | 数据库表中指定列名对应的值。 |
+| [OH_VBucket](capi-rdb-oh-vbucket.md) \*bucket | 表示指向[OH_VBucket](capi-rdb-oh-vbucket.md)实例的指针。 |
+| const char \*field | 表示数据库表中的列名，不能为空指针。 |
+| double value | 数据库表中指定列名对应的值。 |
 
 **返回值：**
 
@@ -159,10 +159,10 @@ int (*putBlob)(OH_VBucket *bucket, const char *field, const uint8_t *value, uint
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_VBucket](capi-rdb-oh-vbucket.md) *bucket | 表示指向[OH_VBucket](capi-rdb-oh-vbucket.md)实例的指针。 |
-|  const char *field | 表示数据库表中的列名，不能为空指针。 |
-|  const uint8_t *value | 表示const uint8_t *类型的值。 |
-|  uint32_t size | 表示value的长度。 |
+| [OH_VBucket](capi-rdb-oh-vbucket.md) \*bucket | 表示指向[OH_VBucket](capi-rdb-oh-vbucket.md)实例的指针。 |
+| const char \*field | 表示数据库表中的列名，不能为空指针。 |
+| const uint8_t \*value | 表示const uint8_t *类型的值。 |
+| uint32_t size | 表示value的长度。 |
 
 **返回值：**
 
@@ -193,8 +193,8 @@ int (*putNull)(OH_VBucket *bucket, const char *field)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_VBucket](capi-rdb-oh-vbucket.md) *bucket | 表示指向[OH_VBucket](capi-rdb-oh-vbucket.md)实例的指针。 |
-|  const char *field | 表示数据库表中的列名，不能为空指针。 |
+| [OH_VBucket](capi-rdb-oh-vbucket.md) \*bucket | 表示指向[OH_VBucket](capi-rdb-oh-vbucket.md)实例的指针。 |
+| const char \*field | 表示数据库表中的列名，不能为空指针。 |
 
 **返回值：**
 
@@ -225,7 +225,7 @@ int (*clear)(OH_VBucket *bucket)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_VBucket](capi-rdb-oh-vbucket.md) *bucket | 表示指向[OH_VBucket](capi-rdb-oh-vbucket.md)实例的指针。 |
+| [OH_VBucket](capi-rdb-oh-vbucket.md) \*bucket | 表示指向[OH_VBucket](capi-rdb-oh-vbucket.md)实例的指针。 |
 
 **返回值：**
 
@@ -256,7 +256,7 @@ int (*destroy)(OH_VBucket *bucket)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_VBucket](capi-rdb-oh-vbucket.md) *bucket | 表示指向[OH_VBucket](capi-rdb-oh-vbucket.md)实例的指针。 |
+| [OH_VBucket](capi-rdb-oh-vbucket.md) \*bucket | 表示指向[OH_VBucket](capi-rdb-oh-vbucket.md)实例的指针。 |
 
 **返回值：**
 

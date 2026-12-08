@@ -42,17 +42,17 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| [I18n_ErrorCode OH_i18n_GetTimeZoneRules(const char* timeZoneID, TimeZoneRules* rules)](#oh_i18n_gettimezonerules) | 通过时区ID，获取完整的时区规则。 |
-| [I18n_ErrorCode OH_i18n_GetFirstStartFromTimeArrayTimeZoneRule(TimeArrayTimeZoneRule* rule, TimeZoneRuleQuery* query)](#oh_i18n_getfirststartfromtimearraytimezonerule) | 根据TimeArrayTimeZoneRule，获取时区规则的首次生效时间。 |
-| [I18n_ErrorCode OH_i18n_GetFirstStartFromAnnualTimeZoneRule(AnnualTimeZoneRule* rule, TimeZoneRuleQuery* query)](#oh_i18n_getfirststartfromannualtimezonerule) | 根据AnnualTimeZoneRule，获取时区规则的首次生效时间。 |
-| [I18n_ErrorCode OH_i18n_GetFinalStartFromTimeArrayTimeZoneRule(TimeArrayTimeZoneRule* rule, TimeZoneRuleQuery* query)](#oh_i18n_getfinalstartfromtimearraytimezonerule) | 根据TimeArrayTimeZoneRule，获取时区规则的最后一次生效时间。 |
-| [I18n_ErrorCode OH_i18n_GetFinalStartFromAnnualTimeZoneRule(AnnualTimeZoneRule* rule, TimeZoneRuleQuery* query)](#oh_i18n_getfinalstartfromannualtimezonerule) | 根据AnnualTimeZoneRule，获取时区规则的最后一次生效时间。 |
-| [I18n_ErrorCode OH_i18n_GetNextStartFromTimeArrayTimeZoneRule(TimeArrayTimeZoneRule* rule, TimeZoneRuleQuery* query)](#oh_i18n_getnextstartfromtimearraytimezonerule) | 根据TimeArrayTimeZoneRule，获取时区规则在基准时间之后的下一次生效时间。 |
-| [I18n_ErrorCode OH_i18n_GetNextStartFromAnnualTimeZoneRule(AnnualTimeZoneRule* rule, TimeZoneRuleQuery* query)](#oh_i18n_getnextstartfromannualtimezonerule) | 根据AnnualTimeZoneRule，获取时区规则在基准时间之后的下一次生效时间。 |
-| [I18n_ErrorCode OH_i18n_GetPrevStartFromTimeArrayTimeZoneRule(TimeArrayTimeZoneRule* rule, TimeZoneRuleQuery* query)](#oh_i18n_getprevstartfromtimearraytimezonerule) | 根据TimeArrayTimeZoneRule，获取时区规则在基准时间之前的上一次生效时间。 |
-| [I18n_ErrorCode OH_i18n_GetPrevStartFromAnnualTimeZoneRule(AnnualTimeZoneRule* rule, TimeZoneRuleQuery* query)](#oh_i18n_getprevstartfromannualtimezonerule) | 根据AnnualTimeZoneRule，获取时区规则在基准时间之前的上一次生效时间。 |
-| [I18n_ErrorCode OH_i18n_GetStartTimeAt(TimeArrayTimeZoneRule* rule, int32_t index, double* result)](#oh_i18n_getstarttimeat) | 根据TimeArrayTimeZoneRule，获取时区规则指定索引的起始时间。 |
-| [I18n_ErrorCode OH_i18n_GetStartInYear(AnnualTimeZoneRule* rule, int32_t year, TimeZoneRuleQuery* query)](#oh_i18n_getstartinyear) | 根据AnnualTimeZoneRule，获取时区规则在指定年份的生效时间。 |
+| [I18n_ErrorCode OH_i18n_GetTimeZoneRules(const char\* timeZoneID, TimeZoneRules\* rules)](#oh_i18n_gettimezonerules) | 通过时区ID，获取完整的时区规则。 |
+| [I18n_ErrorCode OH_i18n_GetFirstStartFromTimeArrayTimeZoneRule(TimeArrayTimeZoneRule\* rule, TimeZoneRuleQuery\* query)](#oh_i18n_getfirststartfromtimearraytimezonerule) | 根据TimeArrayTimeZoneRule，获取时区规则的首次生效时间。 |
+| [I18n_ErrorCode OH_i18n_GetFirstStartFromAnnualTimeZoneRule(AnnualTimeZoneRule\* rule, TimeZoneRuleQuery\* query)](#oh_i18n_getfirststartfromannualtimezonerule) | 根据AnnualTimeZoneRule，获取时区规则的首次生效时间。 |
+| [I18n_ErrorCode OH_i18n_GetFinalStartFromTimeArrayTimeZoneRule(TimeArrayTimeZoneRule\* rule, TimeZoneRuleQuery\* query)](#oh_i18n_getfinalstartfromtimearraytimezonerule) | 根据TimeArrayTimeZoneRule，获取时区规则的最后一次生效时间。 |
+| [I18n_ErrorCode OH_i18n_GetFinalStartFromAnnualTimeZoneRule(AnnualTimeZoneRule\* rule, TimeZoneRuleQuery\* query)](#oh_i18n_getfinalstartfromannualtimezonerule) | 根据AnnualTimeZoneRule，获取时区规则的最后一次生效时间。 |
+| [I18n_ErrorCode OH_i18n_GetNextStartFromTimeArrayTimeZoneRule(TimeArrayTimeZoneRule\* rule, TimeZoneRuleQuery\* query)](#oh_i18n_getnextstartfromtimearraytimezonerule) | 根据TimeArrayTimeZoneRule，获取时区规则在基准时间之后的下一次生效时间。 |
+| [I18n_ErrorCode OH_i18n_GetNextStartFromAnnualTimeZoneRule(AnnualTimeZoneRule\* rule, TimeZoneRuleQuery\* query)](#oh_i18n_getnextstartfromannualtimezonerule) | 根据AnnualTimeZoneRule，获取时区规则在基准时间之后的下一次生效时间。 |
+| [I18n_ErrorCode OH_i18n_GetPrevStartFromTimeArrayTimeZoneRule(TimeArrayTimeZoneRule\* rule, TimeZoneRuleQuery\* query)](#oh_i18n_getprevstartfromtimearraytimezonerule) | 根据TimeArrayTimeZoneRule，获取时区规则在基准时间之前的上一次生效时间。 |
+| [I18n_ErrorCode OH_i18n_GetPrevStartFromAnnualTimeZoneRule(AnnualTimeZoneRule\* rule, TimeZoneRuleQuery\* query)](#oh_i18n_getprevstartfromannualtimezonerule) | 根据AnnualTimeZoneRule，获取时区规则在基准时间之前的上一次生效时间。 |
+| [I18n_ErrorCode OH_i18n_GetStartTimeAt(TimeArrayTimeZoneRule\* rule, int32_t index, double\* result)](#oh_i18n_getstarttimeat) | 根据TimeArrayTimeZoneRule，获取时区规则指定索引的起始时间。 |
+| [I18n_ErrorCode OH_i18n_GetStartInYear(AnnualTimeZoneRule\* rule, int32_t year, TimeZoneRuleQuery\* query)](#oh_i18n_getstartinyear) | 根据AnnualTimeZoneRule，获取时区规则在指定年份的生效时间。 |
 
 ## 枚举类型说明
 
@@ -124,8 +124,8 @@ I18n_ErrorCode OH_i18n_GetTimeZoneRules(const char* timeZoneID, TimeZoneRules* r
 
 | 参数项 | 描述 |
 | -- | -- |
-| const char* timeZoneID | 时区ID，例如“Asia/Shanghai”。 |
-| [TimeZoneRules](capi-i18n-timezonerules.md)* rules | 与时区ID对应的完整时区规则TimeZoneRules。 |
+| const char\* timeZoneID | 时区ID，例如“Asia/Shanghai”。 |
+| [TimeZoneRules](capi-i18n-timezonerules.md)\* rules | 与时区ID对应的完整时区规则TimeZoneRules。 |
 
 **返回值：**
 
@@ -153,8 +153,8 @@ I18n_ErrorCode OH_i18n_GetFirstStartFromTimeArrayTimeZoneRule(TimeArrayTimeZoneR
 
 | 参数项 | 描述 |
 | -- | -- |
-| [TimeArrayTimeZoneRule](capi-i18n-timearraytimezonerule.md)* rule | 起始时间戳数组定义的时区规则[TimeArrayTimeZoneRule][TimeArrayTimeZoneRule](capi-i18n-timearraytimezonerule.md)。 |
-| [TimeZoneRuleQuery](capi-i18n-timezonerulequery.md)* query | 用于传入查询的信息，并接收查询的结果。 |
+| [TimeArrayTimeZoneRule](capi-i18n-timearraytimezonerule.md)\* rule | 起始时间戳数组定义的时区规则[TimeArrayTimeZoneRule][TimeArrayTimeZoneRule](capi-i18n-timearraytimezonerule.md)。 |
+| [TimeZoneRuleQuery](capi-i18n-timezonerulequery.md)\* query | 用于传入查询的信息，并接收查询的结果。 |
 
 **返回值：**
 
@@ -182,8 +182,8 @@ I18n_ErrorCode OH_i18n_GetFirstStartFromAnnualTimeZoneRule(AnnualTimeZoneRule* r
 
 | 参数项 | 描述 |
 | -- | -- |
-| [AnnualTimeZoneRule](capi-i18n-annualtimezonerule.md)* rule | 每年生效的时区规则[AnnualTimeZoneRule][AnnualTimeZoneRule](capi-i18n-annualtimezonerule.md)。 |
-| [TimeZoneRuleQuery](capi-i18n-timezonerulequery.md)* query | 用于传入查询的信息，并接收查询的结果。 |
+| [AnnualTimeZoneRule](capi-i18n-annualtimezonerule.md)\* rule | 每年生效的时区规则[AnnualTimeZoneRule][AnnualTimeZoneRule](capi-i18n-annualtimezonerule.md)。 |
+| [TimeZoneRuleQuery](capi-i18n-timezonerulequery.md)\* query | 用于传入查询的信息，并接收查询的结果。 |
 
 **返回值：**
 
@@ -211,8 +211,8 @@ I18n_ErrorCode OH_i18n_GetFinalStartFromTimeArrayTimeZoneRule(TimeArrayTimeZoneR
 
 | 参数项 | 描述 |
 | -- | -- |
-| [TimeArrayTimeZoneRule](capi-i18n-timearraytimezonerule.md)* rule | 起始时间戳数组定义的时区规则[TimeArrayTimeZoneRule][TimeArrayTimeZoneRule](capi-i18n-timearraytimezonerule.md)。 |
-| [TimeZoneRuleQuery](capi-i18n-timezonerulequery.md)* query | 用于传入查询的信息，并接收查询的结果。 |
+| [TimeArrayTimeZoneRule](capi-i18n-timearraytimezonerule.md)\* rule | 起始时间戳数组定义的时区规则[TimeArrayTimeZoneRule][TimeArrayTimeZoneRule](capi-i18n-timearraytimezonerule.md)。 |
+| [TimeZoneRuleQuery](capi-i18n-timezonerulequery.md)\* query | 用于传入查询的信息，并接收查询的结果。 |
 
 **返回值：**
 
@@ -240,8 +240,8 @@ I18n_ErrorCode OH_i18n_GetFinalStartFromAnnualTimeZoneRule(AnnualTimeZoneRule* r
 
 | 参数项 | 描述 |
 | -- | -- |
-| [AnnualTimeZoneRule](capi-i18n-annualtimezonerule.md)* rule | 每年生效的时区规则[AnnualTimeZoneRule][AnnualTimeZoneRule](capi-i18n-annualtimezonerule.md)。 |
-| [TimeZoneRuleQuery](capi-i18n-timezonerulequery.md)* query | 用于传入查询的信息，并接收查询的结果。 |
+| [AnnualTimeZoneRule](capi-i18n-annualtimezonerule.md)\* rule | 每年生效的时区规则[AnnualTimeZoneRule][AnnualTimeZoneRule](capi-i18n-annualtimezonerule.md)。 |
+| [TimeZoneRuleQuery](capi-i18n-timezonerulequery.md)\* query | 用于传入查询的信息，并接收查询的结果。 |
 
 **返回值：**
 
@@ -269,8 +269,8 @@ I18n_ErrorCode OH_i18n_GetNextStartFromTimeArrayTimeZoneRule(TimeArrayTimeZoneRu
 
 | 参数项 | 描述 |
 | -- | -- |
-| [TimeArrayTimeZoneRule](capi-i18n-timearraytimezonerule.md)* rule | 起始时间戳数组定义的时区规则[TimeArrayTimeZoneRule][TimeArrayTimeZoneRule](capi-i18n-timearraytimezonerule.md)。 |
-| [TimeZoneRuleQuery](capi-i18n-timezonerulequery.md)* query | 用于传入查询的信息，并接收查询的结果。 |
+| [TimeArrayTimeZoneRule](capi-i18n-timearraytimezonerule.md)\* rule | 起始时间戳数组定义的时区规则[TimeArrayTimeZoneRule][TimeArrayTimeZoneRule](capi-i18n-timearraytimezonerule.md)。 |
+| [TimeZoneRuleQuery](capi-i18n-timezonerulequery.md)\* query | 用于传入查询的信息，并接收查询的结果。 |
 
 **返回值：**
 
@@ -298,8 +298,8 @@ I18n_ErrorCode OH_i18n_GetNextStartFromAnnualTimeZoneRule(AnnualTimeZoneRule* ru
 
 | 参数项 | 描述 |
 | -- | -- |
-| [AnnualTimeZoneRule](capi-i18n-annualtimezonerule.md)* rule | 每年生效的时区规则[AnnualTimeZoneRule][AnnualTimeZoneRule](capi-i18n-annualtimezonerule.md)。 |
-| [TimeZoneRuleQuery](capi-i18n-timezonerulequery.md)* query | 用于传入查询的信息，并接收查询的结果。 |
+| [AnnualTimeZoneRule](capi-i18n-annualtimezonerule.md)\* rule | 每年生效的时区规则[AnnualTimeZoneRule][AnnualTimeZoneRule](capi-i18n-annualtimezonerule.md)。 |
+| [TimeZoneRuleQuery](capi-i18n-timezonerulequery.md)\* query | 用于传入查询的信息，并接收查询的结果。 |
 
 **返回值：**
 
@@ -327,8 +327,8 @@ I18n_ErrorCode OH_i18n_GetPrevStartFromTimeArrayTimeZoneRule(TimeArrayTimeZoneRu
 
 | 参数项 | 描述 |
 | -- | -- |
-| [TimeArrayTimeZoneRule](capi-i18n-timearraytimezonerule.md)* rule | 起始时间戳数组定义的时区规则[TimeArrayTimeZoneRule][TimeArrayTimeZoneRule](capi-i18n-timearraytimezonerule.md)。 |
-| [TimeZoneRuleQuery](capi-i18n-timezonerulequery.md)* query | 用于传入查询的信息，并接收查询的结果。 |
+| [TimeArrayTimeZoneRule](capi-i18n-timearraytimezonerule.md)\* rule | 起始时间戳数组定义的时区规则[TimeArrayTimeZoneRule][TimeArrayTimeZoneRule](capi-i18n-timearraytimezonerule.md)。 |
+| [TimeZoneRuleQuery](capi-i18n-timezonerulequery.md)\* query | 用于传入查询的信息，并接收查询的结果。 |
 
 **返回值：**
 
@@ -356,8 +356,8 @@ I18n_ErrorCode OH_i18n_GetPrevStartFromAnnualTimeZoneRule(AnnualTimeZoneRule* ru
 
 | 参数项 | 描述 |
 | -- | -- |
-| [AnnualTimeZoneRule](capi-i18n-annualtimezonerule.md)* rule | 每年生效的时区规则[AnnualTimeZoneRule][AnnualTimeZoneRule](capi-i18n-annualtimezonerule.md)。 |
-| [TimeZoneRuleQuery](capi-i18n-timezonerulequery.md)* query | 用于传入查询的信息，并接收查询的结果。 |
+| [AnnualTimeZoneRule](capi-i18n-annualtimezonerule.md)\* rule | 每年生效的时区规则[AnnualTimeZoneRule][AnnualTimeZoneRule](capi-i18n-annualtimezonerule.md)。 |
+| [TimeZoneRuleQuery](capi-i18n-timezonerulequery.md)\* query | 用于传入查询的信息，并接收查询的结果。 |
 
 **返回值：**
 
@@ -385,9 +385,9 @@ I18n_ErrorCode OH_i18n_GetStartTimeAt(TimeArrayTimeZoneRule* rule, int32_t index
 
 | 参数项 | 描述 |
 | -- | -- |
-| [TimeArrayTimeZoneRule](capi-i18n-timearraytimezonerule.md)* rule | 起始时间戳数组定义的时区规则[TimeArrayTimeZoneRule][TimeArrayTimeZoneRule](capi-i18n-timearraytimezonerule.md)。 |
+| [TimeArrayTimeZoneRule](capi-i18n-timearraytimezonerule.md)\* rule | 起始时间戳数组定义的时区规则[TimeArrayTimeZoneRule][TimeArrayTimeZoneRule](capi-i18n-timearraytimezonerule.md)。 |
 | int32_t index | 起始时间的索引。取值范围：[0, rule.numStartTimes - 1]。 |
-| double* result | 规则生效的起始时间，单位为毫秒（ms），采用Unix时间戳格式。 |
+| double\* result | 规则生效的起始时间，单位为毫秒（ms），采用Unix时间戳格式。 |
 
 **返回值：**
 
@@ -415,9 +415,9 @@ I18n_ErrorCode OH_i18n_GetStartInYear(AnnualTimeZoneRule* rule, int32_t year, Ti
 
 | 参数项 | 描述 |
 | -- | -- |
-| [AnnualTimeZoneRule](capi-i18n-annualtimezonerule.md)* rule | 每年生效的时区规则[AnnualTimeZoneRule][AnnualTimeZoneRule](capi-i18n-annualtimezonerule.md)。 |
+| [AnnualTimeZoneRule](capi-i18n-annualtimezonerule.md)\* rule | 每年生效的时区规则[AnnualTimeZoneRule][AnnualTimeZoneRule](capi-i18n-annualtimezonerule.md)。 |
 | int32_t year | 查询的年份。 |
-| [TimeZoneRuleQuery](capi-i18n-timezonerulequery.md)* query | 用于传入查询的信息，并接收查询的结果。 |
+| [TimeZoneRuleQuery](capi-i18n-timezonerulequery.md)\* query | 用于传入查询的信息，并接收查询的结果。 |
 
 **返回值：**
 

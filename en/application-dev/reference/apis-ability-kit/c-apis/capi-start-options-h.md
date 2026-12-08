@@ -24,52 +24,52 @@ Defines the start options APIs.
 
 | Name | Description |
 | -- | -- |
-| [AbilityRuntime_StartOptions* OH_AbilityRuntime_CreateStartOptions(void)](#oh_abilityruntime_createstartoptions) | Create start options. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_DestroyStartOptions(AbilityRuntime_StartOptions **startOptions)](#oh_abilityruntime_destroystartoptions) | Destroy input start options. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsWindowMode(AbilityRuntime_StartOptions *startOptions, AbilityRuntime_WindowMode windowMode)](#oh_abilityruntime_setstartoptionswindowmode) | Set window mode for start options. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsWindowMode(AbilityRuntime_StartOptions *startOptions, AbilityRuntime_WindowMode &windowMode)](#oh_abilityruntime_getstartoptionswindowmode) | Get window mode from start options. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsDisplayId(AbilityRuntime_StartOptions *startOptions, int32_t displayId)](#oh_abilityruntime_setstartoptionsdisplayid) | Set display id for start options. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsDisplayId(AbilityRuntime_StartOptions *startOptions, int32_t &displayId)](#oh_abilityruntime_getstartoptionsdisplayid) | Get display id from start options. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsWithAnimation(AbilityRuntime_StartOptions *startOptions, bool withAnimation)](#oh_abilityruntime_setstartoptionswithanimation) | Set with animation flag for start options. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsWithAnimation(AbilityRuntime_StartOptions *startOptions, bool &withAnimation)](#oh_abilityruntime_getstartoptionswithanimation) | Get with animation from start options. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsWindowLeft(AbilityRuntime_StartOptions *startOptions, int32_t windowLeft)](#oh_abilityruntime_setstartoptionswindowleft) | Set window left for start options. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsWindowLeft(AbilityRuntime_StartOptions *startOptions, int32_t &windowLeft)](#oh_abilityruntime_getstartoptionswindowleft) | Get window left from start options. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsWindowTop(AbilityRuntime_StartOptions *startOptions, int32_t windowTop)](#oh_abilityruntime_setstartoptionswindowtop) | Set window top for start options. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsWindowTop(AbilityRuntime_StartOptions *startOptions, int32_t &windowTop)](#oh_abilityruntime_getstartoptionswindowtop) | Get window top from start options. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsWindowHeight(AbilityRuntime_StartOptions *startOptions, int32_t windowHeight)](#oh_abilityruntime_setstartoptionswindowheight) | Set window height for start options. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsWindowHeight(AbilityRuntime_StartOptions *startOptions, int32_t &windowHeight)](#oh_abilityruntime_getstartoptionswindowheight) | Get window height from start options. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsWindowWidth(AbilityRuntime_StartOptions *startOptions, int32_t windowWidth)](#oh_abilityruntime_setstartoptionswindowwidth) | Set window width for start options. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsWindowWidth(AbilityRuntime_StartOptions *startOptions, int32_t &windowWidth)](#oh_abilityruntime_getstartoptionswindowwidth) | Get window width from start options. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsStartVisibility(AbilityRuntime_StartOptions *startOptions, AbilityRuntime_StartVisibility startVisibility)](#oh_abilityruntime_setstartoptionsstartvisibility) | Set start visibility for start options. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsStartVisibility(AbilityRuntime_StartOptions *startOptions, AbilityRuntime_StartVisibility &startVisibility)](#oh_abilityruntime_getstartoptionsstartvisibility) | Get start visibility from start options. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsStartWindowIcon(AbilityRuntime_StartOptions *startOptions, OH_PixelmapNative *startWindowIcon)](#oh_abilityruntime_setstartoptionsstartwindowicon) | Set start window icon for start options. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsStartWindowIcon(AbilityRuntime_StartOptions *startOptions, OH_PixelmapNative **startWindowIcon)](#oh_abilityruntime_getstartoptionsstartwindowicon) | Get start window icon from start options. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsStartWindowBackgroundColor(AbilityRuntime_StartOptions *startOptions, const char *startWindowBackgroundColor)](#oh_abilityruntime_setstartoptionsstartwindowbackgroundcolor) | Set start window background color for start options. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsStartWindowBackgroundColor(AbilityRuntime_StartOptions *startOptions, char **startWindowBackgroundColor, size_t &size)](#oh_abilityruntime_getstartoptionsstartwindowbackgroundcolor) | Get start window background color from start options. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsSupportedWindowModes(AbilityRuntime_StartOptions *startOptions, AbilityRuntime_SupportedWindowMode *supportedWindowModes, size_t size)](#oh_abilityruntime_setstartoptionssupportedwindowmodes) | Set start window modes for start options. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsSupportedWindowModes(AbilityRuntime_StartOptions *startOptions, AbilityRuntime_SupportedWindowMode **supportedWindowModes, size_t &size)](#oh_abilityruntime_getstartoptionssupportedwindowmodes) | Get the supported start window modes from start options. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsMinWindowWidth(AbilityRuntime_StartOptions *startOptions, int32_t minWindowWidth)](#oh_abilityruntime_setstartoptionsminwindowwidth) | Set min window width for start options. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsMinWindowWidth(AbilityRuntime_StartOptions *startOptions, int32_t &minWindowWidth)](#oh_abilityruntime_getstartoptionsminwindowwidth) | Get min window width from start options. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsMaxWindowWidth(AbilityRuntime_StartOptions *startOptions, int32_t maxWindowWidth)](#oh_abilityruntime_setstartoptionsmaxwindowwidth) | Set max window width for start options. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsMaxWindowWidth(AbilityRuntime_StartOptions *startOptions, int32_t &maxWindowWidth)](#oh_abilityruntime_getstartoptionsmaxwindowwidth) | Get max window width from start options. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsMinWindowHeight(AbilityRuntime_StartOptions *startOptions, int32_t minWindowHeight)](#oh_abilityruntime_setstartoptionsminwindowheight) | Set min window height for start options. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsMinWindowHeight(AbilityRuntime_StartOptions *startOptions, int32_t &minWindowHeight)](#oh_abilityruntime_getstartoptionsminwindowheight) | Get min window height from start options. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsMaxWindowHeight(AbilityRuntime_StartOptions *startOptions, int32_t maxWindowHeight)](#oh_abilityruntime_setstartoptionsmaxwindowheight) | Set max window height for start options. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsMaxWindowHeight(AbilityRuntime_StartOptions *startOptions, int32_t &maxWindowHeight)](#oh_abilityruntime_getstartoptionsmaxwindowheight) | Get max window height from start options. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsWindowModeValue(AbilityRuntime_StartOptions *startOptions, AbilityRuntime_WindowMode *windowMode)](#oh_abilityruntime_getstartoptionswindowmodevalue) | Get the window mode from start options. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsDisplayIdValue(AbilityRuntime_StartOptions *startOptions, int32_t *displayId)](#oh_abilityruntime_getstartoptionsdisplayidvalue) | Get the display ID from start options. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsWithAnimationValue(AbilityRuntime_StartOptions *startOptions, bool *withAnimation)](#oh_abilityruntime_getstartoptionswithanimationvalue) | Get whether animation is enabled from start options. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsWindowLeftValue(AbilityRuntime_StartOptions *startOptions, int32_t *windowLeft)](#oh_abilityruntime_getstartoptionswindowleftvalue) | Get the window left position from start options. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsWindowTopValue(AbilityRuntime_StartOptions *startOptions, int32_t *windowTop)](#oh_abilityruntime_getstartoptionswindowtopvalue) | Get the window top position from start options. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsWindowHeightValue(AbilityRuntime_StartOptions *startOptions, int32_t *windowHeight)](#oh_abilityruntime_getstartoptionswindowheightvalue) | Get the window height from start options. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsWindowWidthValue(AbilityRuntime_StartOptions *startOptions, int32_t *windowWidth)](#oh_abilityruntime_getstartoptionswindowwidthvalue) | Get the window width from start options. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsStartVisibilityValue(AbilityRuntime_StartOptions *startOptions, AbilityRuntime_StartVisibility *startVisibility)](#oh_abilityruntime_getstartoptionsstartvisibilityvalue) | Get the start visibility from start options. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsStartWindowBackgroundColorValue(AbilityRuntime_StartOptions *startOptions, char **startWindowBackgroundColor, size_t *size)](#oh_abilityruntime_getstartoptionsstartwindowbackgroundcolorvalue) | Get the start window background color from start options. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsSupportedWindowModesValue(AbilityRuntime_StartOptions *startOptions, AbilityRuntime_SupportedWindowMode **supportedWindowModes, size_t *size)](#oh_abilityruntime_getstartoptionssupportedwindowmodesvalue) | Get the supported start window modes from start options. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsMinWindowWidthValue(AbilityRuntime_StartOptions *startOptions, int32_t *minWindowWidth)](#oh_abilityruntime_getstartoptionsminwindowwidthvalue) | Get the minimum window width from start options. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsMaxWindowWidthValue(AbilityRuntime_StartOptions *startOptions, int32_t *maxWindowWidth)](#oh_abilityruntime_getstartoptionsmaxwindowwidthvalue) | Get the maximum window width from start options. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsMinWindowHeightValue(AbilityRuntime_StartOptions *startOptions, int32_t *minWindowHeight)](#oh_abilityruntime_getstartoptionsminwindowheightvalue) | Get the minimum window height from start options. |
-| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsMaxWindowHeightValue(AbilityRuntime_StartOptions *startOptions, int32_t *maxWindowHeight)](#oh_abilityruntime_getstartoptionsmaxwindowheightvalue) | Get the maximum window height from start options. |
+| [AbilityRuntime_StartOptions\* OH_AbilityRuntime_CreateStartOptions(void)](#oh_abilityruntime_createstartoptions) | Create start options. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_DestroyStartOptions(AbilityRuntime_StartOptions \*\*startOptions)](#oh_abilityruntime_destroystartoptions) | Destroy input start options. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsWindowMode(AbilityRuntime_StartOptions \*startOptions, AbilityRuntime_WindowMode windowMode)](#oh_abilityruntime_setstartoptionswindowmode) | Set window mode for start options. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsWindowMode(AbilityRuntime_StartOptions \*startOptions, AbilityRuntime_WindowMode &windowMode)](#oh_abilityruntime_getstartoptionswindowmode) | Get window mode from start options. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsDisplayId(AbilityRuntime_StartOptions \*startOptions, int32_t displayId)](#oh_abilityruntime_setstartoptionsdisplayid) | Set display id for start options. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsDisplayId(AbilityRuntime_StartOptions \*startOptions, int32_t &displayId)](#oh_abilityruntime_getstartoptionsdisplayid) | Get display id from start options. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsWithAnimation(AbilityRuntime_StartOptions \*startOptions, bool withAnimation)](#oh_abilityruntime_setstartoptionswithanimation) | Set with animation flag for start options. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsWithAnimation(AbilityRuntime_StartOptions \*startOptions, bool &withAnimation)](#oh_abilityruntime_getstartoptionswithanimation) | Get with animation from start options. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsWindowLeft(AbilityRuntime_StartOptions \*startOptions, int32_t windowLeft)](#oh_abilityruntime_setstartoptionswindowleft) | Set window left for start options. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsWindowLeft(AbilityRuntime_StartOptions \*startOptions, int32_t &windowLeft)](#oh_abilityruntime_getstartoptionswindowleft) | Get window left from start options. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsWindowTop(AbilityRuntime_StartOptions \*startOptions, int32_t windowTop)](#oh_abilityruntime_setstartoptionswindowtop) | Set window top for start options. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsWindowTop(AbilityRuntime_StartOptions \*startOptions, int32_t &windowTop)](#oh_abilityruntime_getstartoptionswindowtop) | Get window top from start options. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsWindowHeight(AbilityRuntime_StartOptions \*startOptions, int32_t windowHeight)](#oh_abilityruntime_setstartoptionswindowheight) | Set window height for start options. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsWindowHeight(AbilityRuntime_StartOptions \*startOptions, int32_t &windowHeight)](#oh_abilityruntime_getstartoptionswindowheight) | Get window height from start options. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsWindowWidth(AbilityRuntime_StartOptions \*startOptions, int32_t windowWidth)](#oh_abilityruntime_setstartoptionswindowwidth) | Set window width for start options. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsWindowWidth(AbilityRuntime_StartOptions \*startOptions, int32_t &windowWidth)](#oh_abilityruntime_getstartoptionswindowwidth) | Get window width from start options. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsStartVisibility(AbilityRuntime_StartOptions \*startOptions, AbilityRuntime_StartVisibility startVisibility)](#oh_abilityruntime_setstartoptionsstartvisibility) | Set start visibility for start options. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsStartVisibility(AbilityRuntime_StartOptions \*startOptions, AbilityRuntime_StartVisibility &startVisibility)](#oh_abilityruntime_getstartoptionsstartvisibility) | Get start visibility from start options. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsStartWindowIcon(AbilityRuntime_StartOptions \*startOptions, OH_PixelmapNative \*startWindowIcon)](#oh_abilityruntime_setstartoptionsstartwindowicon) | Set start window icon for start options. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsStartWindowIcon(AbilityRuntime_StartOptions \*startOptions, OH_PixelmapNative \*\*startWindowIcon)](#oh_abilityruntime_getstartoptionsstartwindowicon) | Get start window icon from start options. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsStartWindowBackgroundColor(AbilityRuntime_StartOptions \*startOptions, const char \*startWindowBackgroundColor)](#oh_abilityruntime_setstartoptionsstartwindowbackgroundcolor) | Set start window background color for start options. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsStartWindowBackgroundColor(AbilityRuntime_StartOptions \*startOptions, char \*\*startWindowBackgroundColor, size_t &size)](#oh_abilityruntime_getstartoptionsstartwindowbackgroundcolor) | Get start window background color from start options. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsSupportedWindowModes(AbilityRuntime_StartOptions \*startOptions, AbilityRuntime_SupportedWindowMode \*supportedWindowModes, size_t size)](#oh_abilityruntime_setstartoptionssupportedwindowmodes) | Set start window modes for start options. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsSupportedWindowModes(AbilityRuntime_StartOptions \*startOptions, AbilityRuntime_SupportedWindowMode \*\*supportedWindowModes, size_t &size)](#oh_abilityruntime_getstartoptionssupportedwindowmodes) | Get the supported start window modes from start options. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsMinWindowWidth(AbilityRuntime_StartOptions \*startOptions, int32_t minWindowWidth)](#oh_abilityruntime_setstartoptionsminwindowwidth) | Set min window width for start options. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsMinWindowWidth(AbilityRuntime_StartOptions \*startOptions, int32_t &minWindowWidth)](#oh_abilityruntime_getstartoptionsminwindowwidth) | Get min window width from start options. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsMaxWindowWidth(AbilityRuntime_StartOptions \*startOptions, int32_t maxWindowWidth)](#oh_abilityruntime_setstartoptionsmaxwindowwidth) | Set max window width for start options. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsMaxWindowWidth(AbilityRuntime_StartOptions \*startOptions, int32_t &maxWindowWidth)](#oh_abilityruntime_getstartoptionsmaxwindowwidth) | Get max window width from start options. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsMinWindowHeight(AbilityRuntime_StartOptions \*startOptions, int32_t minWindowHeight)](#oh_abilityruntime_setstartoptionsminwindowheight) | Set min window height for start options. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsMinWindowHeight(AbilityRuntime_StartOptions \*startOptions, int32_t &minWindowHeight)](#oh_abilityruntime_getstartoptionsminwindowheight) | Get min window height from start options. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_SetStartOptionsMaxWindowHeight(AbilityRuntime_StartOptions \*startOptions, int32_t maxWindowHeight)](#oh_abilityruntime_setstartoptionsmaxwindowheight) | Set max window height for start options. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsMaxWindowHeight(AbilityRuntime_StartOptions \*startOptions, int32_t &maxWindowHeight)](#oh_abilityruntime_getstartoptionsmaxwindowheight) | Get max window height from start options. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsWindowModeValue(AbilityRuntime_StartOptions \*startOptions, AbilityRuntime_WindowMode \*windowMode)](#oh_abilityruntime_getstartoptionswindowmodevalue) | Get the window mode from start options. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsDisplayIdValue(AbilityRuntime_StartOptions \*startOptions, int32_t \*displayId)](#oh_abilityruntime_getstartoptionsdisplayidvalue) | Get the display ID from start options. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsWithAnimationValue(AbilityRuntime_StartOptions \*startOptions, bool \*withAnimation)](#oh_abilityruntime_getstartoptionswithanimationvalue) | Get whether animation is enabled from start options. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsWindowLeftValue(AbilityRuntime_StartOptions \*startOptions, int32_t \*windowLeft)](#oh_abilityruntime_getstartoptionswindowleftvalue) | Get the window left position from start options. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsWindowTopValue(AbilityRuntime_StartOptions \*startOptions, int32_t \*windowTop)](#oh_abilityruntime_getstartoptionswindowtopvalue) | Get the window top position from start options. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsWindowHeightValue(AbilityRuntime_StartOptions \*startOptions, int32_t \*windowHeight)](#oh_abilityruntime_getstartoptionswindowheightvalue) | Get the window height from start options. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsWindowWidthValue(AbilityRuntime_StartOptions \*startOptions, int32_t \*windowWidth)](#oh_abilityruntime_getstartoptionswindowwidthvalue) | Get the window width from start options. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsStartVisibilityValue(AbilityRuntime_StartOptions \*startOptions, AbilityRuntime_StartVisibility \*startVisibility)](#oh_abilityruntime_getstartoptionsstartvisibilityvalue) | Get the start visibility from start options. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsStartWindowBackgroundColorValue(AbilityRuntime_StartOptions \*startOptions, char \*\*startWindowBackgroundColor, size_t \*size)](#oh_abilityruntime_getstartoptionsstartwindowbackgroundcolorvalue) | Get the start window background color from start options. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsSupportedWindowModesValue(AbilityRuntime_StartOptions \*startOptions, AbilityRuntime_SupportedWindowMode \*\*supportedWindowModes, size_t \*size)](#oh_abilityruntime_getstartoptionssupportedwindowmodesvalue) | Get the supported start window modes from start options. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsMinWindowWidthValue(AbilityRuntime_StartOptions \*startOptions, int32_t \*minWindowWidth)](#oh_abilityruntime_getstartoptionsminwindowwidthvalue) | Get the minimum window width from start options. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsMaxWindowWidthValue(AbilityRuntime_StartOptions \*startOptions, int32_t \*maxWindowWidth)](#oh_abilityruntime_getstartoptionsmaxwindowwidthvalue) | Get the maximum window width from start options. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsMinWindowHeightValue(AbilityRuntime_StartOptions \*startOptions, int32_t \*minWindowHeight)](#oh_abilityruntime_getstartoptionsminwindowheightvalue) | Get the minimum window height from start options. |
+| [AbilityRuntime_ErrorCode OH_AbilityRuntime_GetStartOptionsMaxWindowHeightValue(AbilityRuntime_StartOptions \*startOptions, int32_t \*maxWindowHeight)](#oh_abilityruntime_getstartoptionsmaxwindowheightvalue) | Get the maximum window height from start options. |
 
 ## Function description
 
@@ -93,7 +93,7 @@ Create start options.
 
 | Type | Description |
 | -- | -- |
-| [AbilityRuntime_StartOptions*](capi-abilityruntime-abilityruntime-startoptions.md) | Returns the newly created AbilityRuntime_StartOptions object. |
+| [AbilityRuntime_StartOptions\*](capi-abilityruntime-abilityruntime-startoptions.md) | Returns the newly created AbilityRuntime_StartOptions object. |
 
 ### OH_AbilityRuntime_DestroyStartOptions()
 
@@ -115,7 +115,7 @@ Destroy input start options.
 
 | Parameter | Description |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) **startOptions | The options to be deleted. |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*\*startOptions | The options to be deleted. |
 
 **Returns**:
 
@@ -143,7 +143,7 @@ Set window mode for start options.
 
 | Parameter | Description |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | The options to set window mode for. |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | The options to set window mode for. |
 | [AbilityRuntime_WindowMode](capi-context-constant-h.md#abilityruntime_windowmode) windowMode | The window mode. |
 
 **Returns**:
@@ -172,8 +172,8 @@ Get window mode from start options.
 
 | Parameter | Description |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | The options to get window mode from. |
-| windowMode | The obtained window mode. |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | The options to get window mode from. |
+| [AbilityRuntime_WindowMode](capi-context-constant-h.md#abilityruntime_windowmode) &windowMode | The obtained window mode. |
 
 **Returns**:
 
@@ -201,7 +201,7 @@ Set display id for start options.
 
 | Parameter | Description |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | The options to set display id for. |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | The options to set display id for. |
 | int32_t displayId | The display id. |
 
 **Returns**:
@@ -230,8 +230,8 @@ Get display id from start options.
 
 | Parameter | Description |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | The options to get display id from. |
-| displayId | The obtained display id. |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | The options to get display id from. |
+| int32_t &displayId | The obtained display id. |
 
 **Returns**:
 
@@ -259,7 +259,7 @@ Set with animation flag for start options.
 
 | Parameter | Description |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | The options to set with animation for. |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | The options to set with animation for. |
 | bool withAnimation | The with animation. |
 
 **Returns**:
@@ -288,8 +288,8 @@ Get with animation from start options.
 
 | Parameter | Description |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | The options to get with animation from. |
-| withAnimation | The obtained with animation. |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | The options to get with animation from. |
+| bool &withAnimation | The obtained with animation. |
 
 **Returns**:
 
@@ -317,7 +317,7 @@ Set window left for start options.
 
 | Parameter | Description |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | The options to set window left for. |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | The options to set window left for. |
 | int32_t windowLeft | The window left. |
 
 **Returns**:
@@ -346,8 +346,8 @@ Get window left from start options.
 
 | Parameter | Description |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | The options to get window left from. |
-| windowLeft | The obtained window left. |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | The options to get window left from. |
+| int32_t &windowLeft | The obtained window left. |
 
 **Returns**:
 
@@ -375,7 +375,7 @@ Set window top for start options.
 
 | Parameter | Description |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | The options to set window top for. |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | The options to set window top for. |
 | int32_t windowTop | The window top. |
 
 **Returns**:
@@ -404,8 +404,8 @@ Get window top from start options.
 
 | Parameter | Description |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | The options to get window top from. |
-| windowTop | The obtained window top. |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | The options to get window top from. |
+| int32_t &windowTop | The obtained window top. |
 
 **Returns**:
 
@@ -433,7 +433,7 @@ Set window height for start options.
 
 | Parameter | Description |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | The options to set window height for. |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | The options to set window height for. |
 | int32_t windowHeight | The window height. |
 
 **Returns**:
@@ -462,8 +462,8 @@ Get window height from start options.
 
 | Parameter | Description |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | The options to get window height from. |
-| windowHeight | The obtained window height. |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | The options to get window height from. |
+| int32_t &windowHeight | The obtained window height. |
 
 **Returns**:
 
@@ -491,7 +491,7 @@ Set window width for start options.
 
 | Parameter | Description |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | The options to set window width for. |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | The options to set window width for. |
 | int32_t windowWidth | The window width. |
 
 **Returns**:
@@ -520,8 +520,8 @@ Get window width from start options.
 
 | Parameter | Description |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | The options to get window width from. |
-| windowWidth | The obtained window width. |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | The options to get window width from. |
+| int32_t &windowWidth | The obtained window width. |
 
 **Returns**:
 
@@ -549,7 +549,7 @@ Set start visibility for start options.
 
 | Parameter | Description |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | The options to set start visibility for. |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | The options to set start visibility for. |
 | [AbilityRuntime_StartVisibility](capi-context-constant-h.md#abilityruntime_startvisibility) startVisibility | The start visibility. |
 
 **Returns**:
@@ -578,8 +578,8 @@ Get start visibility from start options.
 
 | Parameter | Description |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | The options to get start visibility from. |
-| startVisibility | The obtained start visibility. |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | The options to get start visibility from. |
+| [AbilityRuntime_StartVisibility](capi-context-constant-h.md#abilityruntime_startvisibility) &startVisibility | The obtained start visibility. |
 
 **Returns**:
 
@@ -607,8 +607,8 @@ Set start window icon for start options.
 
 | Parameter | Description |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | The options to set start window icon for. |
-| [OH_PixelmapNative](../../apis-image-kit/c-apis/capi-image-nativemodule-oh-pixelmapnative.md) *startWindowIcon | The start window icon. |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | The options to set start window icon for. |
+| [OH_PixelmapNative](../../apis-image-kit/c-apis/capi-image-nativemodule-oh-pixelmapnative.md) \*startWindowIcon | The start window icon. |
 
 **Returns**:
 
@@ -636,8 +636,8 @@ Get start window icon from start options.
 
 | Parameter | Description |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | The options to get start window icon from. |
-| [OH_PixelmapNative](../../apis-image-kit/c-apis/capi-image-nativemodule-oh-pixelmapnative.md) **startWindowIcon | The obtained start window icon. |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | The options to get start window icon from. |
+| [OH_PixelmapNative](../../apis-image-kit/c-apis/capi-image-nativemodule-oh-pixelmapnative.md) \*\*startWindowIcon | The obtained start window icon. |
 
 **Returns**:
 
@@ -665,8 +665,8 @@ Set start window background color for start options.
 
 | Parameter | Description |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | The options to set start window background color for. |
-| const char *startWindowBackgroundColor | The start window background color. |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | The options to set start window background color for. |
+| const char \*startWindowBackgroundColor | The start window background color. |
 
 **Returns**:
 
@@ -694,9 +694,9 @@ Get start window background color from start options.
 
 | Parameter | Description |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | The options to get start window background color from. |
-| char **startWindowBackgroundColor | The obtained start window background color. |
-| size | The size of start window background color. |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | The options to get start window background color from. |
+| char \*\*startWindowBackgroundColor | The obtained start window background color. |
+| size_t &size | The size of start window background color. |
 
 **Returns**:
 
@@ -724,8 +724,8 @@ Set start window modes for start options.
 
 | Parameter | Description |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | The options to set start window modes for. |
-| [AbilityRuntime_SupportedWindowMode](capi-context-constant-h.md#abilityruntime_supportedwindowmode) *supportedWindowModes | The start window modes. |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | The options to set start window modes for. |
+| [AbilityRuntime_SupportedWindowMode](capi-context-constant-h.md#abilityruntime_supportedwindowmode) \*supportedWindowModes | The start window modes. |
 | size_t size | The size of start window modes. |
 
 **Returns**:
@@ -756,9 +756,9 @@ Get the supported start window modes from start options.
 
 | Parameter | Description |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | [in] The start options to read. |
-| [AbilityRuntime_SupportedWindowMode](capi-context-constant-h.md#abilityruntime_supportedwindowmode) **supportedWindowModes | [out] The pointer used to receive the supported start window modes. It must not be NULL and must point to NULL before the call. |
-| size | [out] The number of returned supported start window modes. |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | [in] The start options to read. |
+| [AbilityRuntime_SupportedWindowMode](capi-context-constant-h.md#abilityruntime_supportedwindowmode) \*\*supportedWindowModes | [out] The pointer used to receive the supported start window modes. It must not be NULL and must point to NULL before the call. |
+| size_t &size | [out] The number of returned supported start window modes. |
 
 **Returns**:
 
@@ -786,7 +786,7 @@ Set min window width for start options.
 
 | Parameter | Description |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | The options to set min window width for. |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | The options to set min window width for. |
 | int32_t minWindowWidth | The min window width. |
 
 **Returns**:
@@ -815,8 +815,8 @@ Get min window width from start options.
 
 | Parameter | Description |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | The options to get min window width from. |
-| minWindowWidth | The obtained min window width. |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | The options to get min window width from. |
+| int32_t &minWindowWidth | The obtained min window width. |
 
 **Returns**:
 
@@ -844,7 +844,7 @@ Set max window width for start options.
 
 | Parameter | Description |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | The options to set max window width for. |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | The options to set max window width for. |
 | int32_t maxWindowWidth | The max window width. |
 
 **Returns**:
@@ -873,8 +873,8 @@ Get max window width from start options.
 
 | Parameter | Description |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | The options to get max window width from. |
-| maxWindowWidth | The obtained max window width. |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | The options to get max window width from. |
+| int32_t &maxWindowWidth | The obtained max window width. |
 
 **Returns**:
 
@@ -902,7 +902,7 @@ Set min window height for start options.
 
 | Parameter | Description |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | The options to set min window height for. |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | The options to set min window height for. |
 | int32_t minWindowHeight | The min window height. |
 
 **Returns**:
@@ -931,8 +931,8 @@ Get min window height from start options.
 
 | Parameter | Description |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | The options to get min window height from. |
-| minWindowHeight | The obtained min window height. |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | The options to get min window height from. |
+| int32_t &minWindowHeight | The obtained min window height. |
 
 **Returns**:
 
@@ -960,7 +960,7 @@ Set max window height for start options.
 
 | Parameter | Description |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | The options to set max window height for. |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | The options to set max window height for. |
 | int32_t maxWindowHeight | The max window height. |
 
 **Returns**:
@@ -989,8 +989,8 @@ Get max window height from start options.
 
 | Parameter | Description |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | The options to get max window height from. |
-| maxWindowHeight | The obtained max window height. |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | The options to get max window height from. |
+| int32_t &maxWindowHeight | The obtained max window height. |
 
 **Returns**:
 
@@ -1018,8 +1018,8 @@ Get the window mode from start options.
 
 | Parameter | Description |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | [in] The start options to read. |
-| [AbilityRuntime_WindowMode](capi-context-constant-h.md#abilityruntime_windowmode) *windowMode | [out] The obtained window mode. It must not be NULL. |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | [in] The start options to read. |
+| [AbilityRuntime_WindowMode](capi-context-constant-h.md#abilityruntime_windowmode) \*windowMode | [out] The obtained window mode. It must not be NULL. |
 
 **Returns**:
 
@@ -1047,8 +1047,8 @@ Get the display ID from start options.
 
 | Parameter | Description |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | [in] The start options to read. |
-| int32_t *displayId | [out] The obtained display ID. It must not be NULL. |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | [in] The start options to read. |
+| int32_t \*displayId | [out] The obtained display ID. It must not be NULL. |
 
 **Returns**:
 
@@ -1076,8 +1076,8 @@ Get whether animation is enabled from start options.
 
 | Parameter | Description |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | [in] The start options to read. |
-| bool *withAnimation | [out] The obtained animation flag. It must not be NULL. |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | [in] The start options to read. |
+| bool \*withAnimation | [out] The obtained animation flag. It must not be NULL. |
 
 **Returns**:
 
@@ -1105,8 +1105,8 @@ Get the window left position from start options.
 
 | Parameter | Description |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | [in] The start options to read. |
-| int32_t *windowLeft | [out] The obtained window left position. It must not be NULL. |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | [in] The start options to read. |
+| int32_t \*windowLeft | [out] The obtained window left position. It must not be NULL. |
 
 **Returns**:
 
@@ -1134,8 +1134,8 @@ Get the window top position from start options.
 
 | Parameter | Description |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | [in] The start options to read. |
-| int32_t *windowTop | [out] The obtained window top position. It must not be NULL. |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | [in] The start options to read. |
+| int32_t \*windowTop | [out] The obtained window top position. It must not be NULL. |
 
 **Returns**:
 
@@ -1163,8 +1163,8 @@ Get the window height from start options.
 
 | Parameter | Description |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | [in] The start options to read. |
-| int32_t *windowHeight | [out] The obtained window height. It must not be NULL. |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | [in] The start options to read. |
+| int32_t \*windowHeight | [out] The obtained window height. It must not be NULL. |
 
 **Returns**:
 
@@ -1192,8 +1192,8 @@ Get the window width from start options.
 
 | Parameter | Description |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | [in] The start options to read. |
-| int32_t *windowWidth | [out] The obtained window width. It must not be NULL. |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | [in] The start options to read. |
+| int32_t \*windowWidth | [out] The obtained window width. It must not be NULL. |
 
 **Returns**:
 
@@ -1221,8 +1221,8 @@ Get the start visibility from start options.
 
 | Parameter | Description |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | [in] The start options to read. |
-| [AbilityRuntime_StartVisibility](capi-context-constant-h.md#abilityruntime_startvisibility) *startVisibility | [out] The obtained start visibility. It must not be NULL. |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | [in] The start options to read. |
+| [AbilityRuntime_StartVisibility](capi-context-constant-h.md#abilityruntime_startvisibility) \*startVisibility | [out] The obtained start visibility. It must not be NULL. |
 
 **Returns**:
 
@@ -1256,9 +1256,9 @@ Get the start window background color from start options.
 
 | Parameter | Description |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | [in] The start options to read. |
-| char **startWindowBackgroundColor | [out] The pointer used to receive the UTF-8 background color string. It must not be NULL and must point to NULL before the call. |
-| size_t *size | [out] The length of the background color string, excluding the trailing NUL. It must not be NULL. |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | [in] The start options to read. |
+| char \*\*startWindowBackgroundColor | [out] The pointer used to receive the UTF-8 background color string. It must not be NULL and must point to NULL before the call. |
+| size_t \*size | [out] The length of the background color string, excluding the trailing NUL. It must not be NULL. |
 
 **Returns**:
 
@@ -1292,9 +1292,9 @@ Get the supported start window modes from start options.
 
 | Parameter | Description |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | [in] The start options to read. |
-| [AbilityRuntime_SupportedWindowMode](capi-context-constant-h.md#abilityruntime_supportedwindowmode) **supportedWindowModes | [out] The pointer used to receive the supported start window modes. It must not be NULL and must point to NULL before the call. |
-| size_t *size | [out] The number of returned supported start window modes. It must not be NULL. |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | [in] The start options to read. |
+| [AbilityRuntime_SupportedWindowMode](capi-context-constant-h.md#abilityruntime_supportedwindowmode) \*\*supportedWindowModes | [out] The pointer used to receive the supported start window modes. It must not be NULL and must point to NULL before the call. |
+| size_t \*size | [out] The number of returned supported start window modes. It must not be NULL. |
 
 **Returns**:
 
@@ -1322,8 +1322,8 @@ Get the minimum window width from start options.
 
 | Parameter | Description |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | [in] The start options to read. |
-| int32_t *minWindowWidth | [out] The obtained minimum window width. It must not be NULL. |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | [in] The start options to read. |
+| int32_t \*minWindowWidth | [out] The obtained minimum window width. It must not be NULL. |
 
 **Returns**:
 
@@ -1351,8 +1351,8 @@ Get the maximum window width from start options.
 
 | Parameter | Description |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | [in] The start options to read. |
-| int32_t *maxWindowWidth | [out] The obtained maximum window width. It must not be NULL. |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | [in] The start options to read. |
+| int32_t \*maxWindowWidth | [out] The obtained maximum window width. It must not be NULL. |
 
 **Returns**:
 
@@ -1380,8 +1380,8 @@ Get the minimum window height from start options.
 
 | Parameter | Description |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | [in] The start options to read. |
-| int32_t *minWindowHeight | [out] The obtained minimum window height. It must not be NULL. |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | [in] The start options to read. |
+| int32_t \*minWindowHeight | [out] The obtained minimum window height. It must not be NULL. |
 
 **Returns**:
 
@@ -1409,8 +1409,8 @@ Get the maximum window height from start options.
 
 | Parameter | Description |
 | -- | -- |
-| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) *startOptions | [in] The start options to read. |
-| int32_t *maxWindowHeight | [out] The obtained maximum window height. It must not be NULL. |
+| [AbilityRuntime_StartOptions](capi-abilityruntime-abilityruntime-startoptions.md) \*startOptions | [in] The start options to read. |
+| int32_t \*maxWindowHeight | [out] The obtained maximum window height. It must not be NULL. |
 
 **Returns**:
 

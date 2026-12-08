@@ -24,9 +24,9 @@ This file declares the functions related to the GPU context in the drawing modul
 
 | Name | Description |
 | -- | -- |
-| [OH_Drawing_GpuContext* OH_Drawing_GpuContextCreateFromGL(OH_Drawing_GpuContextOptions gpuContextOptions)](#oh_drawing_gpucontextcreatefromgl) | Creates an **OH_Drawing_GpuContext** object that uses OpenGL as the backend interface.(Deprecated) |
-| [OH_Drawing_GpuContext* OH_Drawing_GpuContextCreate(void)](#oh_drawing_gpucontextcreate) | Creates an **OH_Drawing_GpuContext** object, for which the backend type depends on the device. |
-| [void OH_Drawing_GpuContextDestroy(OH_Drawing_GpuContext* gpuContext)](#oh_drawing_gpucontextdestroy) | Destroys an **OH_Drawing_GpuContext** object and reclaims the memory occupied by the object. |
+| [OH_Drawing_GpuContext\* OH_Drawing_GpuContextCreateFromGL(OH_Drawing_GpuContextOptions gpuContextOptions)](#oh_drawing_gpucontextcreatefromgl) | Creates an **OH_Drawing_GpuContext** object that uses OpenGL as the backend interface.(Deprecated) |
+| [OH_Drawing_GpuContext\* OH_Drawing_GpuContextCreate(void)](#oh_drawing_gpucontextcreate) | Creates an **OH_Drawing_GpuContext** object, for which the backend type depends on the device. |
+| [void OH_Drawing_GpuContextDestroy(OH_Drawing_GpuContext\* gpuContext)](#oh_drawing_gpucontextdestroy) | Destroys an **OH_Drawing_GpuContext** object and reclaims the memory occupied by the object. |
 
 ## Function description
 
@@ -60,7 +60,7 @@ Creates an **OH_Drawing_GpuContext** object that uses OpenGL as the backend inte
 
 | Type | Description |
 | -- | -- |
-| [OH_Drawing_GpuContext*](capi-drawing-oh-drawing-gpucontext.md) | Returns the pointer to the [OH_Drawing_GpuContext](capi-drawing-oh-drawing-gpucontext.md) object created. |
+| [OH_Drawing_GpuContext\*](capi-drawing-oh-drawing-gpucontext.md) | Returns the pointer to the [OH_Drawing_GpuContext](capi-drawing-oh-drawing-gpucontext.md) object created. |
 
 ### OH_Drawing_GpuContextCreate()
 
@@ -82,7 +82,7 @@ Creates an **OH_Drawing_GpuContext** object, for which the backend type depends 
 
 | Type | Description |
 | -- | -- |
-| [OH_Drawing_GpuContext*](capi-drawing-oh-drawing-gpucontext.md) | Returns the pointer to the [OH_Drawing_GpuContext](capi-drawing-oh-drawing-gpucontext.md) object created. |
+| [OH_Drawing_GpuContext\*](capi-drawing-oh-drawing-gpucontext.md) | Returns the pointer to the [OH_Drawing_GpuContext](capi-drawing-oh-drawing-gpucontext.md) object created. |
 
 ### OH_Drawing_GpuContextDestroy()
 
@@ -104,6 +104,6 @@ Destroys an **OH_Drawing_GpuContext** object and reclaims the memory occupied by
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Drawing_GpuContext](capi-drawing-oh-drawing-gpucontext.md)* gpuContext | Pointer to an [OH_Drawing_GpuContext](capi-drawing-oh-drawing-gpucontext.md) object. |
+| [OH_Drawing_GpuContext](capi-drawing-oh-drawing-gpucontext.md)\* gpuContext | Pointer to an [OH_Drawing_GpuContext](capi-drawing-oh-drawing-gpucontext.md) object. |
 
 

@@ -25,11 +25,11 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| [AVSession_ErrCode OH_DeviceInfo_GetAVCastCategory(AVSession_DeviceInfo *deviceInfo, AVSession_AVCastCategory *aVCastCategory)](#oh_deviceinfo_getavcastcategory) | 获取目标设备的投播类别。 |
-| [AVSession_ErrCode OH_DeviceInfo_GetDeviceId(AVSession_DeviceInfo *deviceInfo, char **deviceId)](#oh_deviceinfo_getdeviceid) | 获取目标设备的设备ID。 |
-| [AVSession_ErrCode OH_DeviceInfo_GetDeviceName(AVSession_DeviceInfo *deviceInfo, char **deviceName)](#oh_deviceinfo_getdevicename) | 获取目标设备的设备名称。 |
-| [AVSession_ErrCode OH_DeviceInfo_GetDeviceType(AVSession_DeviceInfo *deviceInfo, AVSession_DeviceType *deviceType)](#oh_deviceinfo_getdevicetype) | 获取目标设备的设备类型。 |
-| [AVSession_ErrCode OH_DeviceInfo_GetSupportedProtocols(AVSession_DeviceInfo *deviceInfo, uint32_t *deviceProtocolType)](#oh_deviceinfo_getsupportedprotocols) | 获取目标设备支持的协议。 |
+| [AVSession_ErrCode OH_DeviceInfo_GetAVCastCategory(AVSession_DeviceInfo \*deviceInfo, AVSession_AVCastCategory \*aVCastCategory)](#oh_deviceinfo_getavcastcategory) | 获取目标设备的投播类别。 |
+| [AVSession_ErrCode OH_DeviceInfo_GetDeviceId(AVSession_DeviceInfo \*deviceInfo, char \*\*deviceId)](#oh_deviceinfo_getdeviceid) | 获取目标设备的设备ID。 |
+| [AVSession_ErrCode OH_DeviceInfo_GetDeviceName(AVSession_DeviceInfo \*deviceInfo, char \*\*deviceName)](#oh_deviceinfo_getdevicename) | 获取目标设备的设备名称。 |
+| [AVSession_ErrCode OH_DeviceInfo_GetDeviceType(AVSession_DeviceInfo \*deviceInfo, AVSession_DeviceType \*deviceType)](#oh_deviceinfo_getdevicetype) | 获取目标设备的设备类型。 |
+| [AVSession_ErrCode OH_DeviceInfo_GetSupportedProtocols(AVSession_DeviceInfo \*deviceInfo, uint32_t \*deviceProtocolType)](#oh_deviceinfo_getsupportedprotocols) | 获取目标设备支持的协议。 |
 
 ## 函数说明
 
@@ -53,8 +53,8 @@ AVSession_ErrCode OH_DeviceInfo_GetAVCastCategory(AVSession_DeviceInfo *deviceIn
 
 | 参数项 | 描述 |
 | -- | -- |
-| [AVSession_DeviceInfo](capi-ohavsession-avsession-deviceinfo.md) *deviceInfo | 表示设备信息实例指针。 |
-| [AVSession_AVCastCategory](capi-native-avsession-base-h.md#avsession_avcastcategory) *aVCastCategory | 返回aVCastCategory值的指针变量。 |
+| [AVSession_DeviceInfo](capi-ohavsession-avsession-deviceinfo.md) \*deviceInfo | 表示设备信息实例指针。 |
+| [AVSession_AVCastCategory](capi-native-avsession-base-h.md#avsession_avcastcategory) \*aVCastCategory | 返回aVCastCategory值的指针变量。 |
 
 **返回值：**
 
@@ -82,8 +82,8 @@ AVSession_ErrCode OH_DeviceInfo_GetDeviceId(AVSession_DeviceInfo *deviceInfo, ch
 
 | 参数项 | 描述 |
 | -- | -- |
-| [AVSession_DeviceInfo](capi-ohavsession-avsession-deviceinfo.md) *deviceInfo | 表示设备信息实例指针。 |
-| char **deviceId | 用于获取设备ID字符串指针。 |
+| [AVSession_DeviceInfo](capi-ohavsession-avsession-deviceinfo.md) \*deviceInfo | 表示设备信息实例指针。 |
+| char \*\*deviceId | 用于获取设备ID字符串指针。 |
 
 **返回值：**
 
@@ -111,8 +111,8 @@ AVSession_ErrCode OH_DeviceInfo_GetDeviceName(AVSession_DeviceInfo *deviceInfo, 
 
 | 参数项 | 描述 |
 | -- | -- |
-| [AVSession_DeviceInfo](capi-ohavsession-avsession-deviceinfo.md) *deviceInfo | 表示设备信息实例指针。 |
-| char **deviceName | 用于获取设备名称字符串指针。 |
+| [AVSession_DeviceInfo](capi-ohavsession-avsession-deviceinfo.md) \*deviceInfo | 表示设备信息实例指针。 |
+| char \*\*deviceName | 用于获取设备名称字符串指针。 |
 
 **返回值：**
 
@@ -140,8 +140,8 @@ AVSession_ErrCode OH_DeviceInfo_GetDeviceType(AVSession_DeviceInfo *deviceInfo, 
 
 | 参数项 | 描述 |
 | -- | -- |
-| [AVSession_DeviceInfo](capi-ohavsession-avsession-deviceinfo.md) *deviceInfo | 表示设备信息实例指针。 |
-| [AVSession_DeviceType](capi-native-avsession-base-h.md#avsession_devicetype) *deviceType | 返回设备类型的指针变量。 |
+| [AVSession_DeviceInfo](capi-ohavsession-avsession-deviceinfo.md) \*deviceInfo | 表示设备信息实例指针。 |
+| [AVSession_DeviceType](capi-native-avsession-base-h.md#avsession_devicetype) \*deviceType | 返回设备类型的指针变量。 |
 
 **返回值：**
 
@@ -169,8 +169,8 @@ AVSession_ErrCode OH_DeviceInfo_GetSupportedProtocols(AVSession_DeviceInfo *devi
 
 | 参数项 | 描述 |
 | -- | -- |
-| [AVSession_DeviceInfo](capi-ohavsession-avsession-deviceinfo.md) *deviceInfo | 表示设备信息实例指针。 |
-| uint32_t *deviceProtocolType | 用于获取设备支持协议类型的指针。 |
+| [AVSession_DeviceInfo](capi-ohavsession-avsession-deviceinfo.md) \*deviceInfo | 表示设备信息实例指针。 |
+| uint32_t \*deviceProtocolType | 用于获取设备支持协议类型的指针。 |
 
 **返回值：**
 

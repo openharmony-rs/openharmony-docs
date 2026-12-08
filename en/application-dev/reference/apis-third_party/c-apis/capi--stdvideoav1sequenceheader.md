@@ -22,7 +22,7 @@
 | uint8_t seq_force_integer_mv | <!--Device-uint8_t seq_force_integer_mv--><!--Device-uint8_t seq_force_integer_mv-End--> |
 | uint8_t seq_force_screen_content_tools | <!--Device-uint8_t seq_force_screen_content_tools--><!--Device-uint8_t seq_force_screen_content_tools-End--> |
 | uint8_t reserved1[5] | <!--Device-uint8_t reserved1[5]--><!--Device-uint8_t reserved1[5]-End--> |
-| [const StdVideoAV1ColorConfig*](capi--stdvideoav1colorconfig.md) pColorConfig | <!--Device-const StdVideoAV1ColorConfig* pColorConfig--><!--Device-const StdVideoAV1ColorConfig* pColorConfig-End--> |
-| [const StdVideoAV1TimingInfo*](capi--stdvideoav1timinginfo.md) pTimingInfo | <!--Device-const StdVideoAV1TimingInfo* pTimingInfo--><!--Device-const StdVideoAV1TimingInfo* pTimingInfo-End--> |
+| [const StdVideoAV1ColorConfig\*](capi--stdvideoav1colorconfig.md) pColorConfig | <!--Device-const StdVideoAV1ColorConfig* pColorConfig--><!--Device-const StdVideoAV1ColorConfig* pColorConfig-End--> |
+| [const StdVideoAV1TimingInfo\*](capi--stdvideoav1timinginfo.md) pTimingInfo | <!--Device-const StdVideoAV1TimingInfo* pTimingInfo--><!--Device-const StdVideoAV1TimingInfo* pTimingInfo-End--> |
 
 

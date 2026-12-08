@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| void* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
+| void\* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
 | VkPerformanceCounterUnitKHR unit | <!--Device-VkPerformanceCounterUnitKHR unit--><!--Device-VkPerformanceCounterUnitKHR unit-End--> |
 | VkPerformanceCounterScopeKHR scope | <!--Device-VkPerformanceCounterScopeKHR scope--><!--Device-VkPerformanceCounterScopeKHR scope-End--> |
 | VkPerformanceCounterStorageKHR storage | <!--Device-VkPerformanceCounterStorageKHR storage--><!--Device-VkPerformanceCounterStorageKHR storage-End--> |

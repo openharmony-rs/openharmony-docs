@@ -20,12 +20,12 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| [int32_t OH_ArkUI_NativeModule_GetNodeHandleFromAniValue(ani_env* env, ani_object frameNode, ArkUI_NodeHandle* handle)](#oh_arkui_nativemodule_getnodehandlefromanivalue) | 获取ArkTS侧创建的FrameNode节点对象映射到Native侧的ArkUI_NodeHandle。 |
-| [int32_t OH_ArkUI_NativeModule_GetContextFromAniValue(ani_env* env, ani_object context, ArkUI_ContextHandle* handle)](#oh_arkui_nativemodule_getcontextfromanivalue) | 获取ArkTS侧创建的UIContext对象映射到Native侧的ArkUI_ContextHandle。 |
-| [int32_t OH_ArkUI_NativeModule_GetNodeContentFromAniValue(ani_env *env, ani_object nodeContent, ArkUI_NodeContentHandle *content)](#oh_arkui_nativemodule_getnodecontentfromanivalue) | 获取ArkTS侧创建的NodeContent对象映射到Native侧的ArkUI_NodeContentHandle。 |
-| [ArkUI_ErrorCode OH_ArkUI_NativeModule_GetNavDestinationAniParam(ArkUI_NodeHandle node, ani_env* env, ani_value* param)](#oh_arkui_nativemodule_getnavdestinationaniparam) | 获取指定节点所在的NavDestination页面的参数。 |
-| [int32_t OH_ArkUI_NativeModule_GetDrawableDescriptorFromAniValue(ani_env *env, ani_object drawable, ArkUI_DrawableDescriptor **drawableDescriptor)](#oh_arkui_nativemodule_getdrawabledescriptorfromanivalue) | 获取ArkTS侧的<b>DrawableDescriptor</b>对象，并将其映射到Native侧的<b>ArkUI_DrawableDescriptor</b>对象。 |
-| [int32_t OH_ArkUI_NativeModule_GetDrawableDescriptorFromResourceAniValue(ani_env *env, ani_object resource, ArkUI_DrawableDescriptor **drawableDescriptor)](#oh_arkui_nativemodule_getdrawabledescriptorfromresourceanivalue) | 获取ArkTS侧的<b>Resource</b>对象，并将其映射到Native侧的<b>ArkUI_DrawableDescriptor</b>对象。 |
+| [int32_t OH_ArkUI_NativeModule_GetNodeHandleFromAniValue(ani_env\* env, ani_object frameNode, ArkUI_NodeHandle\* handle)](#oh_arkui_nativemodule_getnodehandlefromanivalue) | 获取ArkTS侧创建的FrameNode节点对象映射到Native侧的ArkUI_NodeHandle。 |
+| [int32_t OH_ArkUI_NativeModule_GetContextFromAniValue(ani_env\* env, ani_object context, ArkUI_ContextHandle\* handle)](#oh_arkui_nativemodule_getcontextfromanivalue) | 获取ArkTS侧创建的UIContext对象映射到Native侧的ArkUI_ContextHandle。 |
+| [int32_t OH_ArkUI_NativeModule_GetNodeContentFromAniValue(ani_env \*env, ani_object nodeContent, ArkUI_NodeContentHandle \*content)](#oh_arkui_nativemodule_getnodecontentfromanivalue) | 获取ArkTS侧创建的NodeContent对象映射到Native侧的ArkUI_NodeContentHandle。 |
+| [ArkUI_ErrorCode OH_ArkUI_NativeModule_GetNavDestinationAniParam(ArkUI_NodeHandle node, ani_env\* env, ani_value\* param)](#oh_arkui_nativemodule_getnavdestinationaniparam) | 获取指定节点所在的NavDestination页面的参数。 |
+| [int32_t OH_ArkUI_NativeModule_GetDrawableDescriptorFromAniValue(ani_env \*env, ani_object drawable, ArkUI_DrawableDescriptor \*\*drawableDescriptor)](#oh_arkui_nativemodule_getdrawabledescriptorfromanivalue) | 获取ArkTS侧的<b>DrawableDescriptor</b>对象，并将其映射到Native侧的<b>ArkUI_DrawableDescriptor</b>对象。 |
+| [int32_t OH_ArkUI_NativeModule_GetDrawableDescriptorFromResourceAniValue(ani_env \*env, ani_object resource, ArkUI_DrawableDescriptor \*\*drawableDescriptor)](#oh_arkui_nativemodule_getdrawabledescriptorfromresourceanivalue) | 获取ArkTS侧的<b>Resource</b>对象，并将其映射到Native侧的<b>ArkUI_DrawableDescriptor</b>对象。 |
 
 ## 函数说明
 
@@ -49,9 +49,9 @@ int32_t OH_ArkUI_NativeModule_GetNodeHandleFromAniValue(ani_env* env, ani_object
 
 | 参数项 | 描述 |
 | -- | -- |
-| ani_env* env | ANI的环境指针。 |
+| ani_env\* env | ANI的环境指针。 |
 | ani_object frameNode | ArkTS侧创建的FrameNode对象。 |
-| ArkUI_NodeHandle* handle | ArkUI_NodeHandle指针。 |
+| ArkUI_NodeHandle\* handle | ArkUI_NodeHandle指针。 |
 
 **返回值：**
 
@@ -79,9 +79,9 @@ int32_t OH_ArkUI_NativeModule_GetContextFromAniValue(ani_env* env, ani_object co
 
 | 参数项 | 描述 |
 | -- | -- |
-| ani_env* env | ANI的环境指针。 |
+| ani_env\* env | ANI的环境指针。 |
 | ani_object context | ArkTS侧创建的UIContext对象。 |
-| ArkUI_ContextHandle* handle | ArkUI_ContextHandle指针。 |
+| ArkUI_ContextHandle\* handle | ArkUI_ContextHandle指针。 |
 
 **返回值：**
 
@@ -109,9 +109,9 @@ int32_t OH_ArkUI_NativeModule_GetNodeContentFromAniValue(ani_env *env, ani_objec
 
 | 参数项 | 描述 |
 | -- | -- |
-| ani_env *env | ANI的环境指针。 |
+| ani_env \*env | ANI的环境指针。 |
 | ani_object nodeContent | ArkTS侧创建的NodeContent对象。 |
-| ArkUI_NodeContentHandle *content | ArkUI_NodeContentHandle指针。 |
+| ArkUI_NodeContentHandle \*content | ArkUI_NodeContentHandle指针。 |
 
 **返回值：**
 
@@ -140,8 +140,8 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_GetNavDestinationAniParam(ArkUI_NodeHandle
 | 参数项 | 描述 |
 | -- | -- |
 | ArkUI_NodeHandle node | 指定的节点。 |
-| ani_env* env | ANI的环境指针。 |
-| ani_value* param | 返回的页面参数。 |
+| ani_env\* env | ANI的环境指针。 |
+| ani_value\* param | 返回的页面参数。 |
 
 **返回值：**
 
@@ -169,9 +169,9 @@ int32_t OH_ArkUI_NativeModule_GetDrawableDescriptorFromAniValue(ani_env *env, an
 
 | 参数项 | 描述 |
 | -- | -- |
-| ani_env *env | 表示ANI环境指针。 |
+| ani_env \*env | 表示ANI环境指针。 |
 | ani_object drawable | 表示在ArkTS侧创建的<b>DrawableDescriptor</b>对象。 |
-| ArkUI_DrawableDescriptor **drawableDescriptor | 表示指向<b>ArkUI_DrawableDescriptor</b>对象的指针。 |
+| ArkUI_DrawableDescriptor \*\*drawableDescriptor | 表示指向<b>ArkUI_DrawableDescriptor</b>对象的指针。 |
 
 **返回值：**
 
@@ -199,9 +199,9 @@ int32_t OH_ArkUI_NativeModule_GetDrawableDescriptorFromResourceAniValue(ani_env 
 
 | 参数项 | 描述 |
 | -- | -- |
-| ani_env *env | 表示ANI环境指针。 |
+| ani_env \*env | 表示ANI环境指针。 |
 | ani_object resource | 表示在ArkTS端创建的<b>Resource</b>对象。 |
-| ArkUI_DrawableDescriptor **drawableDescriptor | 表示指向<b>ArkUI_DrawableDescriptor</b>对象的指针。 |
+| ArkUI_DrawableDescriptor \*\*drawableDescriptor | 表示指向<b>ArkUI_DrawableDescriptor</b>对象的指针。 |
 
 **返回值：**
 

@@ -26,13 +26,13 @@
 | uint8_t reserved2[3] | <!--Device-uint8_t reserved2[3]--><!--Device-uint8_t reserved2[3]-End--> |
 | uint8_t OrderHints[STD_VIDEO_AV1_NUM_REF_FRAMES] | <!--Device-uint8_t OrderHints[STD_VIDEO_AV1_NUM_REF_FRAMES]--><!--Device-uint8_t OrderHints[STD_VIDEO_AV1_NUM_REF_FRAMES]-End--> |
 | uint32_t expectedFrameId[STD_VIDEO_AV1_NUM_REF_FRAMES] | <!--Device-uint32_t expectedFrameId[STD_VIDEO_AV1_NUM_REF_FRAMES]--><!--Device-uint32_t expectedFrameId[STD_VIDEO_AV1_NUM_REF_FRAMES]-End--> |
-| [const StdVideoAV1TileInfo*](capi--stdvideoav1tileinfo.md) pTileInfo | <!--Device-const StdVideoAV1TileInfo* pTileInfo--><!--Device-const StdVideoAV1TileInfo* pTileInfo-End--> |
-| [const StdVideoAV1Quantization*](capi--stdvideoav1quantization.md) pQuantization | <!--Device-const StdVideoAV1Quantization* pQuantization--><!--Device-const StdVideoAV1Quantization* pQuantization-End--> |
-| [const StdVideoAV1Segmentation*](capi--stdvideoav1segmentation.md) pSegmentation | <!--Device-const StdVideoAV1Segmentation* pSegmentation--><!--Device-const StdVideoAV1Segmentation* pSegmentation-End--> |
-| [const StdVideoAV1LoopFilter*](capi--stdvideoav1loopfilter.md) pLoopFilter | <!--Device-const StdVideoAV1LoopFilter* pLoopFilter--><!--Device-const StdVideoAV1LoopFilter* pLoopFilter-End--> |
-| [const StdVideoAV1CDEF*](capi--stdvideoav1cdef.md) pCDEF | <!--Device-const StdVideoAV1CDEF* pCDEF--><!--Device-const StdVideoAV1CDEF* pCDEF-End--> |
-| [const StdVideoAV1LoopRestoration*](capi--stdvideoav1looprestoration.md) pLoopRestoration | <!--Device-const StdVideoAV1LoopRestoration* pLoopRestoration--><!--Device-const StdVideoAV1LoopRestoration* pLoopRestoration-End--> |
-| [const StdVideoAV1GlobalMotion*](capi--stdvideoav1globalmotion.md) pGlobalMotion | <!--Device-const StdVideoAV1GlobalMotion* pGlobalMotion--><!--Device-const StdVideoAV1GlobalMotion* pGlobalMotion-End--> |
-| [const StdVideoAV1FilmGrain*](capi--stdvideoav1filmgrain.md) pFilmGrain | <!--Device-const StdVideoAV1FilmGrain* pFilmGrain--><!--Device-const StdVideoAV1FilmGrain* pFilmGrain-End--> |
+| [const StdVideoAV1TileInfo\*](capi--stdvideoav1tileinfo.md) pTileInfo | <!--Device-const StdVideoAV1TileInfo* pTileInfo--><!--Device-const StdVideoAV1TileInfo* pTileInfo-End--> |
+| [const StdVideoAV1Quantization\*](capi--stdvideoav1quantization.md) pQuantization | <!--Device-const StdVideoAV1Quantization* pQuantization--><!--Device-const StdVideoAV1Quantization* pQuantization-End--> |
+| [const StdVideoAV1Segmentation\*](capi--stdvideoav1segmentation.md) pSegmentation | <!--Device-const StdVideoAV1Segmentation* pSegmentation--><!--Device-const StdVideoAV1Segmentation* pSegmentation-End--> |
+| [const StdVideoAV1LoopFilter\*](capi--stdvideoav1loopfilter.md) pLoopFilter | <!--Device-const StdVideoAV1LoopFilter* pLoopFilter--><!--Device-const StdVideoAV1LoopFilter* pLoopFilter-End--> |
+| [const StdVideoAV1CDEF\*](capi--stdvideoav1cdef.md) pCDEF | <!--Device-const StdVideoAV1CDEF* pCDEF--><!--Device-const StdVideoAV1CDEF* pCDEF-End--> |
+| [const StdVideoAV1LoopRestoration\*](capi--stdvideoav1looprestoration.md) pLoopRestoration | <!--Device-const StdVideoAV1LoopRestoration* pLoopRestoration--><!--Device-const StdVideoAV1LoopRestoration* pLoopRestoration-End--> |
+| [const StdVideoAV1GlobalMotion\*](capi--stdvideoav1globalmotion.md) pGlobalMotion | <!--Device-const StdVideoAV1GlobalMotion* pGlobalMotion--><!--Device-const StdVideoAV1GlobalMotion* pGlobalMotion-End--> |
+| [const StdVideoAV1FilmGrain\*](capi--stdvideoav1filmgrain.md) pFilmGrain | <!--Device-const StdVideoAV1FilmGrain* pFilmGrain--><!--Device-const StdVideoAV1FilmGrain* pFilmGrain-End--> |
 
 

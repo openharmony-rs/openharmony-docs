@@ -35,7 +35,7 @@
 
 | 名称 | typedef关键字 | 描述 |
 | -- | -- | -- |
-| [typedef OH_Interceptor_Result (\*OH_Http_InterceptorHandler)(OH_Http_Interceptor_Request *request, OH_Http_Interceptor_Response *response, int32_t *isModified)](#oh_http_interceptorhandler) | OH_Http_InterceptorHandler | 定义HTTP拦截器处理函数。 |
+| [typedef OH_Interceptor_Result (\*OH_Http_InterceptorHandler)(OH_Http_Interceptor_Request \*request, OH_Http_Interceptor_Response \*response, int32_t \*isModified)](#oh_http_interceptorhandler) | OH_Http_InterceptorHandler | 定义HTTP拦截器处理函数。 |
 
 ## 枚举类型说明
 
@@ -125,9 +125,9 @@ typedef OH_Interceptor_Result (*OH_Http_InterceptorHandler)(OH_Http_Interceptor_
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_Http_Interceptor_Request](capi-netstack-oh-http-interceptor-request.md) *request | HTTP请求数据包指针（仅在请求阶段有效）。 |
-| [OH_Http_Interceptor_Response](capi-netstack-oh-http-interceptor-response.md) *response | HTTP响应数据包指针（仅在响应阶段有效）。 |
-| int32_t *isModified | 标识拦截器是否修改了数据包。对OH_TYPE_READ_ONLY类型拦截器无效，可配置为nullptr。 <br>- 0表示未对数据执行修改操作。 <br>- 非0表示已对数据执行修改操作。 |
+| [OH_Http_Interceptor_Request](capi-netstack-oh-http-interceptor-request.md) \*request | HTTP请求数据包指针（仅在请求阶段有效）。 |
+| [OH_Http_Interceptor_Response](capi-netstack-oh-http-interceptor-response.md) \*response | HTTP响应数据包指针（仅在响应阶段有效）。 |
+| int32_t \*isModified | 标识拦截器是否修改了数据包。对OH_TYPE_READ_ONLY类型拦截器无效，可配置为nullptr。 <br>- 0表示未对数据执行修改操作。 <br>- 非0表示已对数据执行修改操作。 |
 
 **返回值：**
 

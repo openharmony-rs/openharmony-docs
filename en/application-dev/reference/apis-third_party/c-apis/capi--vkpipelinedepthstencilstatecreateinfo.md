@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| const void* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
+| const void\* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
 | VkPipelineDepthStencilStateCreateFlags flags | <!--Device-VkPipelineDepthStencilStateCreateFlags flags--><!--Device-VkPipelineDepthStencilStateCreateFlags flags-End--> |
 | VkBool32 depthTestEnable | <!--Device-VkBool32 depthTestEnable--><!--Device-VkBool32 depthTestEnable-End--> |
 | VkBool32 depthWriteEnable | <!--Device-VkBool32 depthWriteEnable--><!--Device-VkBool32 depthWriteEnable-End--> |

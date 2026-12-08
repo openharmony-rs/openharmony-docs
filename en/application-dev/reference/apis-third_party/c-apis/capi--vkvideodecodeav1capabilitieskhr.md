@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| void* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
+| void\* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
 | StdVideoAV1Level maxLevel | <!--Device-StdVideoAV1Level maxLevel--><!--Device-StdVideoAV1Level maxLevel-End--> |
 
 

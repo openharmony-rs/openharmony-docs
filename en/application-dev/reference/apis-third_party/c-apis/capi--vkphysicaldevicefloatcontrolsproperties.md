@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| void* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
+| void\* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
 | VkShaderFloatControlsIndependence denormBehaviorIndependence | <!--Device-VkShaderFloatControlsIndependence denormBehaviorIndependence--><!--Device-VkShaderFloatControlsIndependence denormBehaviorIndependence-End--> |
 | VkShaderFloatControlsIndependence roundingModeIndependence | <!--Device-VkShaderFloatControlsIndependence roundingModeIndependence--><!--Device-VkShaderFloatControlsIndependence roundingModeIndependence-End--> |
 | VkBool32 shaderSignedZeroInfNanPreserveFloat16 | <!--Device-VkBool32 shaderSignedZeroInfNanPreserveFloat16--><!--Device-VkBool32 shaderSignedZeroInfNanPreserveFloat16-End--> |

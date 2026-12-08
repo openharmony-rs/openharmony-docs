@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| void* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
+| void\* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
 | VkBool32 shaderInputAttachmentArrayDynamicIndexing | <!--Device-VkBool32 shaderInputAttachmentArrayDynamicIndexing--><!--Device-VkBool32 shaderInputAttachmentArrayDynamicIndexing-End--> |
 | VkBool32 shaderUniformTexelBufferArrayDynamicIndexing | <!--Device-VkBool32 shaderUniformTexelBufferArrayDynamicIndexing--><!--Device-VkBool32 shaderUniformTexelBufferArrayDynamicIndexing-End--> |
 | VkBool32 shaderStorageTexelBufferArrayDynamicIndexing | <!--Device-VkBool32 shaderStorageTexelBufferArrayDynamicIndexing--><!--Device-VkBool32 shaderStorageTexelBufferArrayDynamicIndexing-End--> |

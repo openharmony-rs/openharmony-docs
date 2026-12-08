@@ -33,26 +33,26 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| [OH_RDB_TransOptions *OH_RdbTrans_CreateOptions(void)](#oh_rdbtrans_createoptions) | 创建事务配置对象。 |
-| [int OH_RdbTrans_DestroyOptions(OH_RDB_TransOptions *options)](#oh_rdbtrans_destroyoptions) | 销毁事务配置对象。 |
-| [int OH_RdbTransOption_SetType(OH_RDB_TransOptions *options, OH_RDB_TransType type)](#oh_rdbtransoption_settype) | 设置关系型数据库事务类型。 |
-| [int OH_RdbTrans_Commit(OH_Rdb_Transaction *trans)](#oh_rdbtrans_commit) | 提交事务。 |
-| [int OH_RdbTrans_Rollback(OH_Rdb_Transaction *trans)](#oh_rdbtrans_rollback) | 回滚事务。 |
-| [int OH_RdbTrans_Insert(OH_Rdb_Transaction *trans, const char *table, const OH_VBucket *row, int64_t *rowId)](#oh_rdbtrans_insert) | 将一行数据插入到目标表中。 |
-| [int OH_RdbTrans_InsertWithConflictResolution(OH_Rdb_Transaction *trans, const char *table, const OH_VBucket *row, Rdb_ConflictResolution resolution, int64_t *rowId)](#oh_rdbtrans_insertwithconflictresolution) | 将一行数据插入到目标表中，支持冲突解决。 |
-| [int OH_RdbTrans_Update(OH_Rdb_Transaction *trans, const OH_VBucket *row, const OH_Predicates *predicates, int64_t *changes)](#oh_rdbtrans_update) | 根据指定的条件更新数据库中的数据。 |
-| [int OH_RdbTrans_UpdateWithConflictResolution(OH_Rdb_Transaction *trans, const OH_VBucket *row, const OH_Predicates *predicates, Rdb_ConflictResolution resolution, int64_t *changes)](#oh_rdbtrans_updatewithconflictresolution) | 根据指定条件更新数据库中的数据，并支持冲突解决。 |
-| [int OH_RdbTrans_Delete(OH_Rdb_Transaction *trans, const OH_Predicates *predicates, int64_t *changes)](#oh_rdbtrans_delete) | 根据指定条件从数据库中删除数据。 |
-| [OH_Cursor *OH_RdbTrans_Query(OH_Rdb_Transaction *trans, const OH_Predicates *predicates, const char *columns[], int len)](#oh_rdbtrans_query) | 根据指定的条件查询数据库中的数据。 |
-| [OH_Cursor *OH_RdbTrans_QueryWithoutRowCount(OH_Rdb_Transaction *trans, const OH_Predicates *predicates, const char *const columns[], int len)](#oh_rdbtrans_querywithoutrowcount) | 根据指定的条件查询数据库中的数据，不计算行数。 |
-| [OH_Cursor *OH_RdbTrans_QuerySql(OH_Rdb_Transaction *trans, const char *sql, const OH_Data_Values *args)](#oh_rdbtrans_querysql) | 根据SQL语句查询数据库中的数据。 |
-| [OH_Cursor *OH_RdbTrans_QuerySqlWithoutRowCount(OH_Rdb_Transaction *trans, const char *sql, const OH_Data_Values *args)](#oh_rdbtrans_querysqlwithoutrowcount) | 根据SQL语句查询数据库中的数据，不计算行数。 |
-| [int OH_RdbTrans_Execute(OH_Rdb_Transaction *trans, const char *sql, const OH_Data_Values *args, OH_Data_Value **result)](#oh_rdbtrans_execute) | 执行包含指定参数的SQL语句。 <br>不支持开头包含注释的语句。 |
-| [int OH_RdbTrans_Destroy(OH_Rdb_Transaction *trans)](#oh_rdbtrans_destroy) | 销毁事务对象。 |
-| [int OH_RdbTrans_BatchInsert(OH_Rdb_Transaction *trans, const char *table, const OH_Data_VBuckets *rows, Rdb_ConflictResolution resolution, int64_t *changes)](#oh_rdbtrans_batchinsert) | 将一组数据批量插入到目标表中。 <br>单次插入参数的最大数量限制为32766，超出上限会返回RDB_E_INVALID_ARGS错误码。参数数量计算方式为插入数据条数乘以插入数据的所有字段的并集大小。 <br>例如：插入数据的所有字段的并集大小为10，则最多可以插入3276条数据（3276*10=32760）。 <br>请确保在调用接口时遵守此限制，以避免因参数数量过多而导致错误。 |
-| [int OH_RdbTrans_BatchInsertWithReturning(OH_Rdb_Transaction *trans, const char *table, const OH_Data_VBuckets *rows, Rdb_ConflictResolution resolution, OH_RDB_ReturningContext *context)](#oh_rdbtrans_batchinsertwithreturning) | 将批量数据插入目标表，并将变更信息输出到上下文中。 <br>一次最多可以插入32766个参数。如果参数数量超过上限，则返回错误代码RDB_E_INVALID_ARGS。 <br>参数数量计算方式为插入数据条数乘以插入数据时所有字段的并集大小。 <br>例如：插入数据的所有字段的并集大小为10则最多可以插入3276条数据（3276*10=32760）。 <br>请确保在调用接口时遵守此限制，以避免因参数数量过多而导致错误。 |
-| [int OH_RdbTrans_UpdateWithReturning(OH_Rdb_Transaction *trans, OH_VBucket *row, OH_Predicates *predicates, Rdb_ConflictResolution resolution, OH_RDB_ReturningContext *context)](#oh_rdbtrans_updatewithreturning) | 根据指定条件更新数据库中的数据并输出更改信息到上下文。 |
-| [int OH_RdbTrans_DeleteWithReturning(OH_Rdb_Transaction *trans, OH_Predicates *predicates, OH_RDB_ReturningContext *context)](#oh_rdbtrans_deletewithreturning) | 根据指定条件从数据库中删除数据并输出更改信息到上下文。 |
+| [OH_RDB_TransOptions \*OH_RdbTrans_CreateOptions(void)](#oh_rdbtrans_createoptions) | 创建事务配置对象。 |
+| [int OH_RdbTrans_DestroyOptions(OH_RDB_TransOptions \*options)](#oh_rdbtrans_destroyoptions) | 销毁事务配置对象。 |
+| [int OH_RdbTransOption_SetType(OH_RDB_TransOptions \*options, OH_RDB_TransType type)](#oh_rdbtransoption_settype) | 设置关系型数据库事务类型。 |
+| [int OH_RdbTrans_Commit(OH_Rdb_Transaction \*trans)](#oh_rdbtrans_commit) | 提交事务。 |
+| [int OH_RdbTrans_Rollback(OH_Rdb_Transaction \*trans)](#oh_rdbtrans_rollback) | 回滚事务。 |
+| [int OH_RdbTrans_Insert(OH_Rdb_Transaction \*trans, const char \*table, const OH_VBucket \*row, int64_t \*rowId)](#oh_rdbtrans_insert) | 将一行数据插入到目标表中。 |
+| [int OH_RdbTrans_InsertWithConflictResolution(OH_Rdb_Transaction \*trans, const char \*table, const OH_VBucket \*row, Rdb_ConflictResolution resolution, int64_t \*rowId)](#oh_rdbtrans_insertwithconflictresolution) | 将一行数据插入到目标表中，支持冲突解决。 |
+| [int OH_RdbTrans_Update(OH_Rdb_Transaction \*trans, const OH_VBucket \*row, const OH_Predicates \*predicates, int64_t \*changes)](#oh_rdbtrans_update) | 根据指定的条件更新数据库中的数据。 |
+| [int OH_RdbTrans_UpdateWithConflictResolution(OH_Rdb_Transaction \*trans, const OH_VBucket \*row, const OH_Predicates \*predicates, Rdb_ConflictResolution resolution, int64_t \*changes)](#oh_rdbtrans_updatewithconflictresolution) | 根据指定条件更新数据库中的数据，并支持冲突解决。 |
+| [int OH_RdbTrans_Delete(OH_Rdb_Transaction \*trans, const OH_Predicates \*predicates, int64_t \*changes)](#oh_rdbtrans_delete) | 根据指定条件从数据库中删除数据。 |
+| [OH_Cursor \*OH_RdbTrans_Query(OH_Rdb_Transaction \*trans, const OH_Predicates \*predicates, const char \*columns[], int len)](#oh_rdbtrans_query) | 根据指定的条件查询数据库中的数据。 |
+| [OH_Cursor \*OH_RdbTrans_QueryWithoutRowCount(OH_Rdb_Transaction \*trans, const OH_Predicates \*predicates, const char \*const columns[], int len)](#oh_rdbtrans_querywithoutrowcount) | 根据指定的条件查询数据库中的数据，不计算行数。 |
+| [OH_Cursor \*OH_RdbTrans_QuerySql(OH_Rdb_Transaction \*trans, const char \*sql, const OH_Data_Values \*args)](#oh_rdbtrans_querysql) | 根据SQL语句查询数据库中的数据。 |
+| [OH_Cursor \*OH_RdbTrans_QuerySqlWithoutRowCount(OH_Rdb_Transaction \*trans, const char \*sql, const OH_Data_Values \*args)](#oh_rdbtrans_querysqlwithoutrowcount) | 根据SQL语句查询数据库中的数据，不计算行数。 |
+| [int OH_RdbTrans_Execute(OH_Rdb_Transaction \*trans, const char \*sql, const OH_Data_Values \*args, OH_Data_Value \*\*result)](#oh_rdbtrans_execute) | 执行包含指定参数的SQL语句。 <br>不支持开头包含注释的语句。 |
+| [int OH_RdbTrans_Destroy(OH_Rdb_Transaction \*trans)](#oh_rdbtrans_destroy) | 销毁事务对象。 |
+| [int OH_RdbTrans_BatchInsert(OH_Rdb_Transaction \*trans, const char \*table, const OH_Data_VBuckets \*rows, Rdb_ConflictResolution resolution, int64_t \*changes)](#oh_rdbtrans_batchinsert) | 将一组数据批量插入到目标表中。 <br>单次插入参数的最大数量限制为32766，超出上限会返回RDB_E_INVALID_ARGS错误码。参数数量计算方式为插入数据条数乘以插入数据的所有字段的并集大小。 <br>例如：插入数据的所有字段的并集大小为10，则最多可以插入3276条数据（3276*10=32760）。 <br>请确保在调用接口时遵守此限制，以避免因参数数量过多而导致错误。 |
+| [int OH_RdbTrans_BatchInsertWithReturning(OH_Rdb_Transaction \*trans, const char \*table, const OH_Data_VBuckets \*rows, Rdb_ConflictResolution resolution, OH_RDB_ReturningContext \*context)](#oh_rdbtrans_batchinsertwithreturning) | 将批量数据插入目标表，并将变更信息输出到上下文中。 <br>一次最多可以插入32766个参数。如果参数数量超过上限，则返回错误代码RDB_E_INVALID_ARGS。 <br>参数数量计算方式为插入数据条数乘以插入数据时所有字段的并集大小。 <br>例如：插入数据的所有字段的并集大小为10则最多可以插入3276条数据（3276*10=32760）。 <br>请确保在调用接口时遵守此限制，以避免因参数数量过多而导致错误。 |
+| [int OH_RdbTrans_UpdateWithReturning(OH_Rdb_Transaction \*trans, OH_VBucket \*row, OH_Predicates \*predicates, Rdb_ConflictResolution resolution, OH_RDB_ReturningContext \*context)](#oh_rdbtrans_updatewithreturning) | 根据指定条件更新数据库中的数据并输出更改信息到上下文。 |
+| [int OH_RdbTrans_DeleteWithReturning(OH_Rdb_Transaction \*trans, OH_Predicates \*predicates, OH_RDB_ReturningContext \*context)](#oh_rdbtrans_deletewithreturning) | 根据指定条件从数据库中删除数据并输出更改信息到上下文。 |
 
 ## 枚举类型说明
 
@@ -102,7 +102,7 @@ OH_RDB_TransOptions *OH_RdbTrans_CreateOptions(void)
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_RDB_TransOptions *](capi-rdb-oh-rdb-transoptions.md) | 执行成功时返回指向[OH_RDB_TransOptions](capi-rdb-oh-rdb-transoptions.md)实例的指针。否则返回nullptr。<br>使用完成后，必须通过[OH_RdbTrans_DestroyOptions](capi-oh-rdb-transaction-h.md#oh_rdbtrans_destroyoptions)接口释放内存。 |
+| [OH_RDB_TransOptions \*](capi-rdb-oh-rdb-transoptions.md) | 执行成功时返回指向[OH_RDB_TransOptions](capi-rdb-oh-rdb-transoptions.md)实例的指针。否则返回nullptr。<br>使用完成后，必须通过[OH_RdbTrans_DestroyOptions](capi-oh-rdb-transaction-h.md#oh_rdbtrans_destroyoptions)接口释放内存。 |
 
 **参考：**
 
@@ -129,7 +129,7 @@ int OH_RdbTrans_DestroyOptions(OH_RDB_TransOptions *options)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_RDB_TransOptions](capi-rdb-oh-rdb-transoptions.md) *options | 指向[OH_RDB_TransOptions](capi-rdb-oh-rdb-transoptions.md)实例的指针。 |
+| [OH_RDB_TransOptions](capi-rdb-oh-rdb-transoptions.md) \*options | 指向[OH_RDB_TransOptions](capi-rdb-oh-rdb-transoptions.md)实例的指针。 |
 
 **返回值：**
 
@@ -157,7 +157,7 @@ int OH_RdbTransOption_SetType(OH_RDB_TransOptions *options, OH_RDB_TransType typ
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_RDB_TransOptions](capi-rdb-oh-rdb-transoptions.md) *options | 指向[OH_RDB_TransOptions](capi-rdb-oh-rdb-transoptions.md)实例的指针。 |
+| [OH_RDB_TransOptions](capi-rdb-oh-rdb-transoptions.md) \*options | 指向[OH_RDB_TransOptions](capi-rdb-oh-rdb-transoptions.md)实例的指针。 |
 | [OH_RDB_TransType](capi-oh-rdb-transaction-h.md#oh_rdb_transtype) type | 表示关系型数据库事务类型。 |
 
 **返回值：**
@@ -186,7 +186,7 @@ int OH_RdbTrans_Commit(OH_Rdb_Transaction *trans)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md) *trans | 指向[OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md)实例的指针。 |
+| [OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md) \*trans | 指向[OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md)实例的指针。 |
 
 **返回值：**
 
@@ -214,7 +214,7 @@ int OH_RdbTrans_Rollback(OH_Rdb_Transaction *trans)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md) *trans | 指向[OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md)实例的指针。 |
+| [OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md) \*trans | 指向[OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md)实例的指针。 |
 
 **返回值：**
 
@@ -242,10 +242,10 @@ int OH_RdbTrans_Insert(OH_Rdb_Transaction *trans, const char *table, const OH_VB
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md) *trans | 指向[OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md)实例的指针。 |
-| const char *table | 要插入的目标表名。 |
-| [const OH_VBucket](capi-rdb-oh-vbucket.md) *row | 要插入到表中的数据行。 |
-| int64_t *rowId | 输出参数，表示插入后返回的行号。 |
+| [OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md) \*trans | 指向[OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md)实例的指针。 |
+| const char \*table | 要插入的目标表名。 |
+| [const OH_VBucket](capi-rdb-oh-vbucket.md) \*row | 要插入到表中的数据行。 |
+| int64_t \*rowId | 输出参数，表示插入后返回的行号。 |
 
 **返回值：**
 
@@ -273,11 +273,11 @@ int OH_RdbTrans_InsertWithConflictResolution(OH_Rdb_Transaction *trans, const ch
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md) *trans | 指向[OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md)实例的指针。 |
-| const char *table | 要插入的目标表名。 |
-| [const OH_VBucket](capi-rdb-oh-vbucket.md) *row | 表示要插入到表中的数据。 |
+| [OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md) \*trans | 指向[OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md)实例的指针。 |
+| const char \*table | 要插入的目标表名。 |
+| [const OH_VBucket](capi-rdb-oh-vbucket.md) \*row | 表示要插入到表中的数据。 |
 | Rdb_ConflictResolution resolution | 表示发生冲突时的解决策略。 |
-| int64_t *rowId | 输出参数，表示插入成功后返回的行号。 |
+| int64_t \*rowId | 输出参数，表示插入成功后返回的行号。 |
 
 **返回值：**
 
@@ -305,10 +305,10 @@ int OH_RdbTrans_Update(OH_Rdb_Transaction *trans, const OH_VBucket *row, const O
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md) *trans | 指向[OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md)实例的指针。 |
-| [const OH_VBucket](capi-rdb-oh-vbucket.md) *row | 表示要更新到表中的数据行。 |
-| [const OH_Predicates](capi-rdb-oh-predicates.md) *predicates | 表示[OH_Predicates](capi-rdb-oh-predicates.md)指定的更新条件。 |
-| int64_t *changes | 输出参数，表示更新成功的行数。 |
+| [OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md) \*trans | 指向[OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md)实例的指针。 |
+| [const OH_VBucket](capi-rdb-oh-vbucket.md) \*row | 表示要更新到表中的数据行。 |
+| [const OH_Predicates](capi-rdb-oh-predicates.md) \*predicates | 表示[OH_Predicates](capi-rdb-oh-predicates.md)指定的更新条件。 |
+| int64_t \*changes | 输出参数，表示更新成功的行数。 |
 
 **返回值：**
 
@@ -336,11 +336,11 @@ int OH_RdbTrans_UpdateWithConflictResolution(OH_Rdb_Transaction *trans, const OH
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md) *trans | 指向[OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md)实例的指针。 |
-| [const OH_VBucket](capi-rdb-oh-vbucket.md) *row | 表示要更新到表中的数据。 |
-| [const OH_Predicates](capi-rdb-oh-predicates.md) *predicates | 表示[OH_Predicates](capi-rdb-oh-predicates.md)指定的更新条件。 |
+| [OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md) \*trans | 指向[OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md)实例的指针。 |
+| [const OH_VBucket](capi-rdb-oh-vbucket.md) \*row | 表示要更新到表中的数据。 |
+| [const OH_Predicates](capi-rdb-oh-predicates.md) \*predicates | 表示[OH_Predicates](capi-rdb-oh-predicates.md)指定的更新条件。 |
 | Rdb_ConflictResolution resolution | 表示发生冲突时的解决策略。 |
-| int64_t *changes | 输出参数，表示更新成功的行数。 |
+| int64_t \*changes | 输出参数，表示更新成功的行数。 |
 
 **返回值：**
 
@@ -368,9 +368,9 @@ int OH_RdbTrans_Delete(OH_Rdb_Transaction *trans, const OH_Predicates *predicate
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md) *trans | 指向[OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md)实例的指针。 |
-| [const OH_Predicates](capi-rdb-oh-predicates.md) *predicates | 表示[OH_Predicates](capi-rdb-oh-predicates.md)指定的删除条件。 |
-| int64_t *changes | 输出参数，表示删除成功的次数。 |
+| [OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md) \*trans | 指向[OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md)实例的指针。 |
+| [const OH_Predicates](capi-rdb-oh-predicates.md) \*predicates | 表示[OH_Predicates](capi-rdb-oh-predicates.md)指定的删除条件。 |
+| int64_t \*changes | 输出参数，表示删除成功的次数。 |
 
 **返回值：**
 
@@ -398,16 +398,16 @@ OH_Cursor *OH_RdbTrans_Query(OH_Rdb_Transaction *trans, const OH_Predicates *pre
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md) *trans | 指向[OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md)实例的指针。 |
-| [const OH_Predicates](capi-rdb-oh-predicates.md) *predicates | 表示[OH_Predicates](capi-rdb-oh-predicates.md)指定的查询条件。 |
-| const char *columns[] | 表示要查询的列。如果值为空数组，则查询适用于所有列。 |
+| [OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md) \*trans | 指向[OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md)实例的指针。 |
+| [const OH_Predicates](capi-rdb-oh-predicates.md) \*predicates | 表示[OH_Predicates](capi-rdb-oh-predicates.md)指定的查询条件。 |
+| const char \*columns[] | 表示要查询的列。如果值为空数组，则查询适用于所有列。 |
 | int len | 传入的columns数组的长度。若len大于columns数组的实际长度，则会访问越界。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_Cursor *](capi-rdb-oh-cursor.md) | 如果执行成功，则返回指向[OH_Cursor](capi-rdb-oh-cursor.md)实例的指针。如果数据库已关闭或数据库没有响应，则返回空。 |
+| [OH_Cursor \*](capi-rdb-oh-cursor.md) | 如果执行成功，则返回指向[OH_Cursor](capi-rdb-oh-cursor.md)实例的指针。如果数据库已关闭或数据库没有响应，则返回空。 |
 
 ### OH_RdbTrans_QueryWithoutRowCount()
 
@@ -429,16 +429,16 @@ OH_Cursor *OH_RdbTrans_QueryWithoutRowCount(OH_Rdb_Transaction *trans, const OH_
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md) *trans | 指向[OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md)实例的指针。 |
-| [const OH_Predicates](capi-rdb-oh-predicates.md) *predicates | [OH_Predicates](capi-rdb-oh-predicates.md)指定的查询条件。 |
-| const char *const columns[] | 要查询的列，如果传入空值，则查询所有列。 |
+| [OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md) \*trans | 指向[OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md)实例的指针。 |
+| [const OH_Predicates](capi-rdb-oh-predicates.md) \*predicates | [OH_Predicates](capi-rdb-oh-predicates.md)指定的查询条件。 |
+| const char \*const columns[] | 要查询的列，如果传入空值，则查询所有列。 |
 | int len | 传入的columns数组的长度。若len大于columns数组的实际长度，则会访问越界。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_Cursor *](capi-rdb-oh-cursor.md) | 如果执行成功，则返回指向[OH_Cursor](capi-rdb-oh-cursor.md)实例的指针。如果数据库已关闭或数据库没有响应，则返回nullptr。 |
+| [OH_Cursor \*](capi-rdb-oh-cursor.md) | 如果执行成功，则返回指向[OH_Cursor](capi-rdb-oh-cursor.md)实例的指针。如果数据库已关闭或数据库没有响应，则返回nullptr。 |
 
 ### OH_RdbTrans_QuerySql()
 
@@ -460,15 +460,15 @@ OH_Cursor *OH_RdbTrans_QuerySql(OH_Rdb_Transaction *trans, const char *sql, cons
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md) *trans | 指向[OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md)实例的指针。 |
-| const char *sql | 表示要执行的SQL语句。 |
-| [const OH_Data_Values](capi-rdb-oh-data-values.md) *args | 指向[OH_Data_Values](capi-rdb-oh-data-values.md)的指针。 |
+| [OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md) \*trans | 指向[OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md)实例的指针。 |
+| const char \*sql | 表示要执行的SQL语句。 |
+| [const OH_Data_Values](capi-rdb-oh-data-values.md) \*args | 指向[OH_Data_Values](capi-rdb-oh-data-values.md)的指针。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_Cursor *](capi-rdb-oh-cursor.md) | 如果执行成功，则返回指向[OH_Cursor](capi-rdb-oh-cursor.md)实例的指针。如果数据库已关闭或数据库没有响应，则返回空。 |
+| [OH_Cursor \*](capi-rdb-oh-cursor.md) | 如果执行成功，则返回指向[OH_Cursor](capi-rdb-oh-cursor.md)实例的指针。如果数据库已关闭或数据库没有响应，则返回空。 |
 
 ### OH_RdbTrans_QuerySqlWithoutRowCount()
 
@@ -490,15 +490,15 @@ OH_Cursor *OH_RdbTrans_QuerySqlWithoutRowCount(OH_Rdb_Transaction *trans, const 
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md) *trans | 指向[OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md)实例的指针。 |
-| const char *sql | 要执行的SQL语句。 |
-| [const OH_Data_Values](capi-rdb-oh-data-values.md) *args | 指向[OH_Data_Values](capi-rdb-oh-data-values.md)的指针。 |
+| [OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md) \*trans | 指向[OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md)实例的指针。 |
+| const char \*sql | 要执行的SQL语句。 |
+| [const OH_Data_Values](capi-rdb-oh-data-values.md) \*args | 指向[OH_Data_Values](capi-rdb-oh-data-values.md)的指针。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_Cursor *](capi-rdb-oh-cursor.md) | 如果执行成功，则返回指向[OH_Cursor](capi-rdb-oh-cursor.md)实例的指针。如果数据库已关闭或数据库没有响应，则返回nullptr。 |
+| [OH_Cursor \*](capi-rdb-oh-cursor.md) | 如果执行成功，则返回指向[OH_Cursor](capi-rdb-oh-cursor.md)实例的指针。如果数据库已关闭或数据库没有响应，则返回nullptr。 |
 
 ### OH_RdbTrans_Execute()
 
@@ -520,10 +520,10 @@ int OH_RdbTrans_Execute(OH_Rdb_Transaction *trans, const char *sql, const OH_Dat
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md) *trans | 指向[OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md)实例的指针。 |
-| const char *sql | 表示要执行的SQL语句。 |
-| [const OH_Data_Values](capi-rdb-oh-data-values.md) *args | SQL语句中包含的参数。 |
-| OH_Data_Value **result | 执行成功时指向[OH_Data_Value](capi-rdb-oh-data-value.md)实例的指针。使用完成后，必须通过[OH_Value_Destroy](capi-oh-data-value-h.md#oh_value_destroy)接口释放内存。 |
+| [OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md) \*trans | 指向[OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md)实例的指针。 |
+| const char \*sql | 表示要执行的SQL语句。 |
+| [const OH_Data_Values](capi-rdb-oh-data-values.md) \*args | SQL语句中包含的参数。 |
+| OH_Data_Value \*\*result | 执行成功时指向[OH_Data_Value](capi-rdb-oh-data-value.md)实例的指针。使用完成后，必须通过[OH_Value_Destroy](capi-oh-data-value-h.md#oh_value_destroy)接口释放内存。 |
 
 **返回值：**
 
@@ -556,7 +556,7 @@ int OH_RdbTrans_Destroy(OH_Rdb_Transaction *trans)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md) *trans | 指向[OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md)实例的指针。 |
+| [OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md) \*trans | 指向[OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md)实例的指针。 |
 
 **返回值：**
 
@@ -584,11 +584,11 @@ int OH_RdbTrans_BatchInsert(OH_Rdb_Transaction *trans, const char *table, const 
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md) *trans | 指向[OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md)实例的指针。 |
-| const char *table | 要插入的目标表名。 |
-| [const OH_Data_VBuckets](capi-rdb-oh-data-vbuckets.md) *rows | 表示要插入到表中的一组数据。 |
+| [OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md) \*trans | 指向[OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md)实例的指针。 |
+| const char \*table | 要插入的目标表名。 |
+| [const OH_Data_VBuckets](capi-rdb-oh-data-vbuckets.md) \*rows | 表示要插入到表中的一组数据。 |
 | Rdb_ConflictResolution resolution | 表示发生冲突时的解决策略。 |
-| int64_t *changes | 输出参数，表示插入成功的次数。 |
+| int64_t \*changes | 输出参数，表示插入成功的次数。 |
 
 **返回值：**
 
@@ -616,11 +616,11 @@ int OH_RdbTrans_BatchInsertWithReturning(OH_Rdb_Transaction *trans, const char *
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md) *trans | 指向[OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md)实例的指针。 |
-| const char *table | 要插入的目标表名。 |
-| [const OH_Data_VBuckets](capi-rdb-oh-data-vbuckets.md) *rows | 要插入到表中的行数据。 |
+| [OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md) \*trans | 指向[OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md)实例的指针。 |
+| const char \*table | 要插入的目标表名。 |
+| [const OH_Data_VBuckets](capi-rdb-oh-data-vbuckets.md) \*rows | 要插入到表中的行数据。 |
 | Rdb_ConflictResolution resolution | 发生冲突时的解决策略[Rdb_ConflictResolution](capi-oh-rdb-types-h.md#rdb_conflictresolution)，不建议使用RDB_CONFLICT_FAIL，因为失败时会抛异常， <br>无法正常获取实际的变更数据。 |
-| OH_RDB_ReturningContext *context | 指向[OH_RDB_ReturningContext](capi-rdb-oh-rdb-returningcontext.md)实例的指针。 |
+| OH_RDB_ReturningContext \*context | 指向[OH_RDB_ReturningContext](capi-rdb-oh-rdb-returningcontext.md)实例的指针。 |
 
 **返回值：**
 
@@ -653,11 +653,11 @@ int OH_RdbTrans_UpdateWithReturning(OH_Rdb_Transaction *trans, OH_VBucket *row, 
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md) *trans | 指向[OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md)实例的指针。 |
-| [OH_VBucket](capi-rdb-oh-vbucket.md) *row | 要更新到表中的行数据。 |
-| [OH_Predicates](capi-rdb-oh-predicates.md) *predicates | 指向[OH_Predicates](capi-rdb-oh-predicates.md)实例的指针。 |
+| [OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md) \*trans | 指向[OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md)实例的指针。 |
+| [OH_VBucket](capi-rdb-oh-vbucket.md) \*row | 要更新到表中的行数据。 |
+| [OH_Predicates](capi-rdb-oh-predicates.md) \*predicates | 指向[OH_Predicates](capi-rdb-oh-predicates.md)实例的指针。 |
 | Rdb_ConflictResolution resolution | 发生冲突时的解决策略[Rdb_ConflictResolution](capi-oh-rdb-types-h.md#rdb_conflictresolution)，不建议使用RDB_CONFLICT_FAIL，因为失败时会抛异常， <br>无法正常获取实际的变更数据。 |
-| OH_RDB_ReturningContext *context | 指向[OH_RDB_ReturningContext](capi-rdb-oh-rdb-returningcontext.md)实例的指针。 |
+| OH_RDB_ReturningContext \*context | 指向[OH_RDB_ReturningContext](capi-rdb-oh-rdb-returningcontext.md)实例的指针。 |
 
 **返回值：**
 
@@ -690,9 +690,9 @@ int OH_RdbTrans_DeleteWithReturning(OH_Rdb_Transaction *trans, OH_Predicates *pr
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md) *trans | 指向[OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md)实例的指针。 |
-| [OH_Predicates](capi-rdb-oh-predicates.md) *predicates | 指向[OH_Predicates](capi-rdb-oh-predicates.md)实例的指针。 |
-| OH_RDB_ReturningContext *context | 指向[OH_RDB_ReturningContext](capi-rdb-oh-rdb-returningcontext.md)实例的指针。 |
+| [OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md) \*trans | 指向[OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md)实例的指针。 |
+| [OH_Predicates](capi-rdb-oh-predicates.md) \*predicates | 指向[OH_Predicates](capi-rdb-oh-predicates.md)实例的指针。 |
+| OH_RDB_ReturningContext \*context | 指向[OH_RDB_ReturningContext](capi-rdb-oh-rdb-returningcontext.md)实例的指针。 |
 
 **返回值：**
 

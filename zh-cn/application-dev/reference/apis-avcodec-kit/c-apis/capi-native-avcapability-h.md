@@ -35,39 +35,39 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| [OH_AVCapability *OH_AVCodec_GetCapability(const char *mime, bool isEncoder)](#oh_avcodec_getcapability) | 获取系统推荐的编解码器能力。 |
-| [OH_AVCapability *OH_AVCodec_GetCapabilityByCategory(const char *mime, bool isEncoder, OH_AVCodecCategory category)](#oh_avcodec_getcapabilitybycategory) | 获取指定类别中的编解码器能力。 通过指定类别，匹配的编解码器仅限于硬件编解码器或软件编解码器。 |
-| [OH_AVCapability **OH_AVCodec_GetCapabilityList(OH_AVCodecType codecType, uint32_t *count)](#oh_avcodec_getcapabilitylist) | 获取指定编解码器类型的能力列表。<br> 此功能会根据提供的编解码器类型检索出系统支持的所有匹配的编解码器能力。 |
-| [bool OH_AVCapability_IsHardware(OH_AVCapability *capability)](#oh_avcapability_ishardware) | 检查能力实例是否描述了硬件编解码器。 |
-| [bool OH_AVCapability_IsSecure(OH_AVCapability *capability)](#oh_avcapability_issecure) | 检查能力实例是否描述了一个DRM(Digital Rights Management)解码器。 |
-| [const char *OH_AVCapability_GetName(OH_AVCapability *capability)](#oh_avcapability_getname) | 获取编解码器名称。 |
-| [const char *OH_AVCapability_GetMimeType(OH_AVCapability *capability)](#oh_avcapability_getmimetype) | 获取编解码器的MIME类型。 |
-| [bool OH_AVCapability_CheckMimeType(OH_AVCapability *capability, const char *mimeType)](#oh_avcapability_checkmimetype) | 检查编解码器的MIME类型是否与指定的MIME类型匹配。 |
-| [int32_t OH_AVCapability_GetMaxSupportedInstances(OH_AVCapability *capability)](#oh_avcapability_getmaxsupportedinstances) | 获取编解码器支持的最大实例数。 |
-| [OH_AVErrCode OH_AVCapability_GetEncoderBitrateRange(OH_AVCapability *capability, OH_AVRange *bitrateRange)](#oh_avcapability_getencoderbitraterange) | 获取编码器支持的比特率范围。 |
-| [bool OH_AVCapability_IsEncoderBitrateModeSupported(OH_AVCapability *capability, OH_BitrateMode bitrateMode)](#oh_avcapability_isencoderbitratemodesupported) | 检查编码器是否支持特定的比特率模式。 |
-| [OH_AVErrCode OH_AVCapability_GetEncoderQualityRange(OH_AVCapability *capability, OH_AVRange *qualityRange)](#oh_avcapability_getencoderqualityrange) | 获取编码器支持的质量范围。 |
-| [OH_AVErrCode OH_AVCapability_GetEncoderComplexityRange(OH_AVCapability *capability, OH_AVRange *complexityRange)](#oh_avcapability_getencodercomplexityrange) | 获取编码器支持的编码器复杂性范围。 |
-| [OH_AVErrCode OH_AVCapability_GetAudioSupportedSampleRates(OH_AVCapability *capability, const int32_t **sampleRates, uint32_t *sampleRateNum)](#oh_avcapability_getaudiosupportedsamplerates) | 获取音频编解码器支持的采样率。 |
-| [OH_AVErrCode OH_AVCapability_GetAudioChannelCountRange(OH_AVCapability *capability, OH_AVRange *channelCountRange)](#oh_avcapability_getaudiochannelcountrange) | 获取音频编解码器支持的音频通道计数范围。 |
-| [OH_AVErrCode OH_AVCapability_GetVideoWidthAlignment(OH_AVCapability *capability, int32_t *widthAlignment)](#oh_avcapability_getvideowidthalignment) | 获取视频编解码器支持的视频宽度对齐。 |
-| [OH_AVErrCode OH_AVCapability_GetVideoHeightAlignment(OH_AVCapability *capability, int32_t *heightAlignment)](#oh_avcapability_getvideoheightalignment) | 获取视频编解码器支持的视频高度对齐。 |
-| [OH_AVErrCode OH_AVCapability_GetVideoWidthRangeForHeight(OH_AVCapability *capability, int32_t height, OH_AVRange *widthRange)](#oh_avcapability_getvideowidthrangeforheight) | 获取指定高度情况下视频编解码器支持的视频宽度范围。 |
-| [OH_AVErrCode OH_AVCapability_GetVideoHeightRangeForWidth(OH_AVCapability *capability, int32_t width, OH_AVRange *heightRange)](#oh_avcapability_getvideoheightrangeforwidth) | 获取指定宽度情况下视频编解码器支持的视频高度范围。 |
-| [OH_AVErrCode OH_AVCapability_GetVideoWidthRange(OH_AVCapability *capability, OH_AVRange *widthRange)](#oh_avcapability_getvideowidthrange) | 获取视频编解码器支持的视频宽度范围。 |
-| [OH_AVErrCode OH_AVCapability_GetVideoHeightRange(OH_AVCapability *capability, OH_AVRange *heightRange)](#oh_avcapability_getvideoheightrange) | 获取视频编解码器支持的视频高度范围。 |
-| [bool OH_AVCapability_IsVideoSizeSupported(OH_AVCapability *capability, int32_t width, int32_t height)](#oh_avcapability_isvideosizesupported) | 检查视频编解码器是否支持特定的视频大小。 |
-| [OH_AVErrCode OH_AVCapability_GetVideoFrameRateRange(OH_AVCapability *capability, OH_AVRange *frameRateRange)](#oh_avcapability_getvideoframeraterange) | 获取视频编解码器支持的视频帧率范围。 |
-| [OH_AVErrCode OH_AVCapability_GetVideoFrameRateRangeForSize(OH_AVCapability *capability, int32_t width, int32_t height, OH_AVRange *frameRateRange)](#oh_avcapability_getvideoframeraterangeforsize) | 获取指定视频大小的视频编解码器支持的视频帧率范围。 |
-| [bool OH_AVCapability_AreVideoSizeAndFrameRateSupported(OH_AVCapability *capability, int32_t width, int32_t height, int32_t frameRate)](#oh_avcapability_arevideosizeandframeratesupported) | 检查视频编解码器是否支持视频大小和帧率的特定组合。 |
-| [OH_AVErrCode OH_AVCapability_GetVideoSupportedPixelFormats(OH_AVCapability *capability, const int32_t **pixelFormats, uint32_t *pixelFormatNum)](#oh_avcapability_getvideosupportedpixelformats) | 获取视频编解码器支持的视频像素格式。 |
-| [OH_AVErrCode OH_AVCapability_GetVideoSupportedNativeBufferFormats(OH_AVCapability *capability, const OH_NativeBuffer_Format **nativeBufferFormats, uint32_t *nativeBufferFormatNum)](#oh_avcapability_getvideosupportednativebufferformats) | 获取视频编解码器支持的OH_NativeBuffer格式。该函数提供了视频编解码器能够处理的OH_NativeBuffer格式信息，具体取值可见OH_NativeBuffer_Format。 |
-| [OH_AVErrCode OH_AVCapability_GetSupportedProfiles(OH_AVCapability *capability, const int32_t **profiles, uint32_t *profileNum)](#oh_avcapability_getsupportedprofiles) | 获取编解码器支持的档次。 |
-| [OH_AVErrCode OH_AVCapability_GetSupportedLevelsForProfile(OH_AVCapability *capability, int32_t profile, const int32_t **levels, uint32_t *levelNum)](#oh_avcapability_getsupportedlevelsforprofile) | 获取特定档次支持的编解码器级别。 |
-| [bool OH_AVCapability_AreProfileAndLevelSupported(OH_AVCapability *capability, int32_t profile, int32_t level)](#oh_avcapability_areprofileandlevelsupported) | 检查编解码器是否支持档次和级别的特定组合。 |
-| [bool OH_AVCapability_IsFeatureSupported(OH_AVCapability *capability, OH_AVCapabilityFeature feature)](#oh_avcapability_isfeaturesupported) | 检查编解码器是否支持指定特性。 |
-| [OH_AVFormat *OH_AVCapability_GetFeatureProperties(OH_AVCapability *capability, OH_AVCapabilityFeature feature)](#oh_avcapability_getfeatureproperties) | 获取指定特性的属性。需要注意的是，返回值指向的OH_AVFormat实例的生命周期需要调用者手动释放。 |
-| [OH_AVErrCode OH_AVCapability_GetAudioSupportedSampleRateRanges(OH_AVCapability *capability, OH_AVRange **sampleRateRanges, uint32_t *rangesNum)](#oh_avcapability_getaudiosupportedsamplerateranges) | 获取音频编解码器支持的采样率范围。 |
+| [OH_AVCapability \*OH_AVCodec_GetCapability(const char \*mime, bool isEncoder)](#oh_avcodec_getcapability) | 获取系统推荐的编解码器能力。 |
+| [OH_AVCapability \*OH_AVCodec_GetCapabilityByCategory(const char \*mime, bool isEncoder, OH_AVCodecCategory category)](#oh_avcodec_getcapabilitybycategory) | 获取指定类别中的编解码器能力。 通过指定类别，匹配的编解码器仅限于硬件编解码器或软件编解码器。 |
+| [OH_AVCapability \*\*OH_AVCodec_GetCapabilityList(OH_AVCodecType codecType, uint32_t \*count)](#oh_avcodec_getcapabilitylist) | 获取指定编解码器类型的能力列表。<br> 此功能会根据提供的编解码器类型检索出系统支持的所有匹配的编解码器能力。 |
+| [bool OH_AVCapability_IsHardware(OH_AVCapability \*capability)](#oh_avcapability_ishardware) | 检查能力实例是否描述了硬件编解码器。 |
+| [bool OH_AVCapability_IsSecure(OH_AVCapability \*capability)](#oh_avcapability_issecure) | 检查能力实例是否描述了一个DRM(Digital Rights Management)解码器。 |
+| [const char \*OH_AVCapability_GetName(OH_AVCapability \*capability)](#oh_avcapability_getname) | 获取编解码器名称。 |
+| [const char \*OH_AVCapability_GetMimeType(OH_AVCapability \*capability)](#oh_avcapability_getmimetype) | 获取编解码器的MIME类型。 |
+| [bool OH_AVCapability_CheckMimeType(OH_AVCapability \*capability, const char \*mimeType)](#oh_avcapability_checkmimetype) | 检查编解码器的MIME类型是否与指定的MIME类型匹配。 |
+| [int32_t OH_AVCapability_GetMaxSupportedInstances(OH_AVCapability \*capability)](#oh_avcapability_getmaxsupportedinstances) | 获取编解码器支持的最大实例数。 |
+| [OH_AVErrCode OH_AVCapability_GetEncoderBitrateRange(OH_AVCapability \*capability, OH_AVRange \*bitrateRange)](#oh_avcapability_getencoderbitraterange) | 获取编码器支持的比特率范围。 |
+| [bool OH_AVCapability_IsEncoderBitrateModeSupported(OH_AVCapability \*capability, OH_BitrateMode bitrateMode)](#oh_avcapability_isencoderbitratemodesupported) | 检查编码器是否支持特定的比特率模式。 |
+| [OH_AVErrCode OH_AVCapability_GetEncoderQualityRange(OH_AVCapability \*capability, OH_AVRange \*qualityRange)](#oh_avcapability_getencoderqualityrange) | 获取编码器支持的质量范围。 |
+| [OH_AVErrCode OH_AVCapability_GetEncoderComplexityRange(OH_AVCapability \*capability, OH_AVRange \*complexityRange)](#oh_avcapability_getencodercomplexityrange) | 获取编码器支持的编码器复杂性范围。 |
+| [OH_AVErrCode OH_AVCapability_GetAudioSupportedSampleRates(OH_AVCapability \*capability, const int32_t \*\*sampleRates, uint32_t \*sampleRateNum)](#oh_avcapability_getaudiosupportedsamplerates) | 获取音频编解码器支持的采样率。 |
+| [OH_AVErrCode OH_AVCapability_GetAudioChannelCountRange(OH_AVCapability \*capability, OH_AVRange \*channelCountRange)](#oh_avcapability_getaudiochannelcountrange) | 获取音频编解码器支持的音频通道计数范围。 |
+| [OH_AVErrCode OH_AVCapability_GetVideoWidthAlignment(OH_AVCapability \*capability, int32_t \*widthAlignment)](#oh_avcapability_getvideowidthalignment) | 获取视频编解码器支持的视频宽度对齐。 |
+| [OH_AVErrCode OH_AVCapability_GetVideoHeightAlignment(OH_AVCapability \*capability, int32_t \*heightAlignment)](#oh_avcapability_getvideoheightalignment) | 获取视频编解码器支持的视频高度对齐。 |
+| [OH_AVErrCode OH_AVCapability_GetVideoWidthRangeForHeight(OH_AVCapability \*capability, int32_t height, OH_AVRange \*widthRange)](#oh_avcapability_getvideowidthrangeforheight) | 获取指定高度情况下视频编解码器支持的视频宽度范围。 |
+| [OH_AVErrCode OH_AVCapability_GetVideoHeightRangeForWidth(OH_AVCapability \*capability, int32_t width, OH_AVRange \*heightRange)](#oh_avcapability_getvideoheightrangeforwidth) | 获取指定宽度情况下视频编解码器支持的视频高度范围。 |
+| [OH_AVErrCode OH_AVCapability_GetVideoWidthRange(OH_AVCapability \*capability, OH_AVRange \*widthRange)](#oh_avcapability_getvideowidthrange) | 获取视频编解码器支持的视频宽度范围。 |
+| [OH_AVErrCode OH_AVCapability_GetVideoHeightRange(OH_AVCapability \*capability, OH_AVRange \*heightRange)](#oh_avcapability_getvideoheightrange) | 获取视频编解码器支持的视频高度范围。 |
+| [bool OH_AVCapability_IsVideoSizeSupported(OH_AVCapability \*capability, int32_t width, int32_t height)](#oh_avcapability_isvideosizesupported) | 检查视频编解码器是否支持特定的视频大小。 |
+| [OH_AVErrCode OH_AVCapability_GetVideoFrameRateRange(OH_AVCapability \*capability, OH_AVRange \*frameRateRange)](#oh_avcapability_getvideoframeraterange) | 获取视频编解码器支持的视频帧率范围。 |
+| [OH_AVErrCode OH_AVCapability_GetVideoFrameRateRangeForSize(OH_AVCapability \*capability, int32_t width, int32_t height, OH_AVRange \*frameRateRange)](#oh_avcapability_getvideoframeraterangeforsize) | 获取指定视频大小的视频编解码器支持的视频帧率范围。 |
+| [bool OH_AVCapability_AreVideoSizeAndFrameRateSupported(OH_AVCapability \*capability, int32_t width, int32_t height, int32_t frameRate)](#oh_avcapability_arevideosizeandframeratesupported) | 检查视频编解码器是否支持视频大小和帧率的特定组合。 |
+| [OH_AVErrCode OH_AVCapability_GetVideoSupportedPixelFormats(OH_AVCapability \*capability, const int32_t \*\*pixelFormats, uint32_t \*pixelFormatNum)](#oh_avcapability_getvideosupportedpixelformats) | 获取视频编解码器支持的视频像素格式。 |
+| [OH_AVErrCode OH_AVCapability_GetVideoSupportedNativeBufferFormats(OH_AVCapability \*capability, const OH_NativeBuffer_Format \*\*nativeBufferFormats, uint32_t \*nativeBufferFormatNum)](#oh_avcapability_getvideosupportednativebufferformats) | 获取视频编解码器支持的OH_NativeBuffer格式。该函数提供了视频编解码器能够处理的OH_NativeBuffer格式信息，具体取值可见OH_NativeBuffer_Format。 |
+| [OH_AVErrCode OH_AVCapability_GetSupportedProfiles(OH_AVCapability \*capability, const int32_t \*\*profiles, uint32_t \*profileNum)](#oh_avcapability_getsupportedprofiles) | 获取编解码器支持的档次。 |
+| [OH_AVErrCode OH_AVCapability_GetSupportedLevelsForProfile(OH_AVCapability \*capability, int32_t profile, const int32_t \*\*levels, uint32_t \*levelNum)](#oh_avcapability_getsupportedlevelsforprofile) | 获取特定档次支持的编解码器级别。 |
+| [bool OH_AVCapability_AreProfileAndLevelSupported(OH_AVCapability \*capability, int32_t profile, int32_t level)](#oh_avcapability_areprofileandlevelsupported) | 检查编解码器是否支持档次和级别的特定组合。 |
+| [bool OH_AVCapability_IsFeatureSupported(OH_AVCapability \*capability, OH_AVCapabilityFeature feature)](#oh_avcapability_isfeaturesupported) | 检查编解码器是否支持指定特性。 |
+| [OH_AVFormat \*OH_AVCapability_GetFeatureProperties(OH_AVCapability \*capability, OH_AVCapabilityFeature feature)](#oh_avcapability_getfeatureproperties) | 获取指定特性的属性。需要注意的是，返回值指向的OH_AVFormat实例的生命周期需要调用者手动释放。 |
+| [OH_AVErrCode OH_AVCapability_GetAudioSupportedSampleRateRanges(OH_AVCapability \*capability, OH_AVRange \*\*sampleRateRanges, uint32_t \*rangesNum)](#oh_avcapability_getaudiosupportedsamplerateranges) | 获取音频编解码器支持的采样率范围。 |
 
 ## 枚举类型说明
 
@@ -167,14 +167,14 @@ OH_AVCapability *OH_AVCodec_GetCapability(const char *mime, bool isEncoder)
 
 | 参数项 | 描述 |
 | -- | -- |
-| const char *mime | MIME类型描述字符串，请参阅AVCODEC_MIME_TYPE。 |
+| const char \*mime | MIME类型描述字符串，请参阅AVCODEC_MIME_TYPE。 |
 | bool isEncoder | 编码器为true，解码器为false。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_AVCapability *](capi-avcapability-oh-avcapability.md) | 如果现有编解码器匹配，则返回能力实例，如果指定的MIME类型与任何现有编解码器不匹配，则返回NULL。 |
+| [OH_AVCapability \*](capi-avcapability-oh-avcapability.md) | 如果现有编解码器匹配，则返回能力实例，如果指定的MIME类型与任何现有编解码器不匹配，则返回NULL。 |
 
 ### OH_AVCodec_GetCapabilityByCategory()
 
@@ -196,7 +196,7 @@ OH_AVCapability *OH_AVCodec_GetCapabilityByCategory(const char *mime, bool isEnc
 
 | 参数项 | 描述 |
 | -- | -- |
-| const char *mime | MIME类型描述字符串，请参阅AVCODEC_MIME_TYPE。 |
+| const char \*mime | MIME类型描述字符串，请参阅AVCODEC_MIME_TYPE。 |
 | bool isEncoder | 编码器为true，解码器为false。 |
 | [OH_AVCodecCategory](capi-native-avcapability-h.md#oh_avcodeccategory) category | 编解码器类别。 |
 
@@ -204,7 +204,7 @@ OH_AVCapability *OH_AVCodec_GetCapabilityByCategory(const char *mime, bool isEnc
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_AVCapability *](capi-avcapability-oh-avcapability.md) | 如果现有编解码器匹配，则返回能力实例，如果指定的MIME类型与任何现有编解码器不匹配，则返回NULL。 |
+| [OH_AVCapability \*](capi-avcapability-oh-avcapability.md) | 如果现有编解码器匹配，则返回能力实例，如果指定的MIME类型与任何现有编解码器不匹配，则返回NULL。 |
 
 ### OH_AVCodec_GetCapabilityList()
 
@@ -231,13 +231,13 @@ OH_AVCapability **OH_AVCodec_GetCapabilityList(OH_AVCodecType codecType, uint32_
 | 参数项 | 描述 |
 | -- | -- |
 | [OH_AVCodecType](capi-native-avcapability-h.md#oh_avcodectype) codecType | 指定要查询的编解码器类型。 |
-| uint32_t *count | 输出参数。指向一个uint32_t变量的指针，用于存储匹配到的编解码器能力数量。 |
+| uint32_t \*count | 输出参数。指向一个uint32_t变量的指针，用于存储匹配到的编解码器能力数量。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_AVCapability **](capi-avcapability-oh-avcapability.md) | 如果找到匹配项，则返回指向OH_AVCapability实例数组的指针。<br>如果未找到匹配的编解码器或发生错误，则返回NULL。 |
+| [OH_AVCapability \*\*](capi-avcapability-oh-avcapability.md) | 如果找到匹配项，则返回指向OH_AVCapability实例数组的指针。<br>如果未找到匹配的编解码器或发生错误，则返回NULL。 |
 
 ### OH_AVCapability_IsHardware()
 
@@ -259,7 +259,7 @@ bool OH_AVCapability_IsHardware(OH_AVCapability *capability)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVCapability](capi-avcapability-oh-avcapability.md) *capability | 编解码能力指针。 |
+| [OH_AVCapability](capi-avcapability-oh-avcapability.md) \*capability | 编解码能力指针。 |
 
 **返回值：**
 
@@ -287,7 +287,7 @@ bool OH_AVCapability_IsSecure(OH_AVCapability *capability)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVCapability](capi-avcapability-oh-avcapability.md) *capability | 编解码能力指针。 |
+| [OH_AVCapability](capi-avcapability-oh-avcapability.md) \*capability | 编解码能力指针。 |
 
 **返回值：**
 
@@ -315,13 +315,13 @@ const char *OH_AVCapability_GetName(OH_AVCapability *capability)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVCapability](capi-avcapability-oh-avcapability.md) *capability | 编解码能力指针。 |
+| [OH_AVCapability](capi-avcapability-oh-avcapability.md) \*capability | 编解码能力指针。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| const char * | 返回编解码器名称字符串。 |
+| const char \* | 返回编解码器名称字符串。 |
 
 ### OH_AVCapability_GetMimeType()
 
@@ -343,13 +343,13 @@ const char *OH_AVCapability_GetMimeType(OH_AVCapability *capability)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVCapability](capi-avcapability-oh-avcapability.md) *capability | 编解码能力指针。 |
+| [OH_AVCapability](capi-avcapability-oh-avcapability.md) \*capability | 编解码能力指针。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| const char * | 返回编解码器的MIME类型字符串。 |
+| const char \* | 返回编解码器的MIME类型字符串。 |
 
 ### OH_AVCapability_CheckMimeType()
 
@@ -371,8 +371,8 @@ bool OH_AVCapability_CheckMimeType(OH_AVCapability *capability, const char *mime
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVCapability](capi-avcapability-oh-avcapability.md) *capability | 编解码能力指针。 |
-| const char *mimeType | 要检查的目标MIME类型字符串。 |
+| [OH_AVCapability](capi-avcapability-oh-avcapability.md) \*capability | 编解码能力指针。 |
+| const char \*mimeType | 要检查的目标MIME类型字符串。 |
 
 **返回值：**
 
@@ -400,7 +400,7 @@ int32_t OH_AVCapability_GetMaxSupportedInstances(OH_AVCapability *capability)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVCapability](capi-avcapability-oh-avcapability.md) *capability | 编解码能力指针。 |
+| [OH_AVCapability](capi-avcapability-oh-avcapability.md) \*capability | 编解码能力指针。 |
 
 **返回值：**
 
@@ -428,8 +428,8 @@ OH_AVErrCode OH_AVCapability_GetEncoderBitrateRange(OH_AVCapability *capability,
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVCapability](capi-avcapability-oh-avcapability.md) *capability | 编码器能力指针。如果给的是解码器能力指针，会导致未定义行为。 |
-| [OH_AVRange](capi-avcapability-oh-avrange.md) *bitrateRange | 输出参数。编码器码率范围。 |
+| [OH_AVCapability](capi-avcapability-oh-avcapability.md) \*capability | 编码器能力指针。如果给的是解码器能力指针，会导致未定义行为。 |
+| [OH_AVRange](capi-avcapability-oh-avrange.md) \*bitrateRange | 输出参数。编码器码率范围。 |
 
 **返回值：**
 
@@ -457,7 +457,7 @@ bool OH_AVCapability_IsEncoderBitrateModeSupported(OH_AVCapability *capability, 
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVCapability](capi-avcapability-oh-avcapability.md) *capability | 编码器能力指针。如果给的是解码器能力指针，会导致未定义行为。 |
+| [OH_AVCapability](capi-avcapability-oh-avcapability.md) \*capability | 编码器能力指针。如果给的是解码器能力指针，会导致未定义行为。 |
 | [OH_BitrateMode](capi-native-avcodec-base-h.md#oh_bitratemode) bitrateMode | 比特率模式。 |
 
 **返回值：**
@@ -486,8 +486,8 @@ OH_AVErrCode OH_AVCapability_GetEncoderQualityRange(OH_AVCapability *capability,
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVCapability](capi-avcapability-oh-avcapability.md) *capability | 编码器能力指针。如果给的是解码器能力指针，会导致未定义行为。 |
-| [OH_AVRange](capi-avcapability-oh-avrange.md) *qualityRange | 输出参数。编码器质量范围。 |
+| [OH_AVCapability](capi-avcapability-oh-avcapability.md) \*capability | 编码器能力指针。如果给的是解码器能力指针，会导致未定义行为。 |
+| [OH_AVRange](capi-avcapability-oh-avrange.md) \*qualityRange | 输出参数。编码器质量范围。 |
 
 **返回值：**
 
@@ -515,8 +515,8 @@ OH_AVErrCode OH_AVCapability_GetEncoderComplexityRange(OH_AVCapability *capabili
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVCapability](capi-avcapability-oh-avcapability.md) *capability | 编码器能力指针。如果给的是解码器能力指针，会导致未定义行为。 |
-| [OH_AVRange](capi-avcapability-oh-avrange.md) *complexityRange | 输出参数。编码器复杂度范围。 |
+| [OH_AVCapability](capi-avcapability-oh-avcapability.md) \*capability | 编码器能力指针。如果给的是解码器能力指针，会导致未定义行为。 |
+| [OH_AVRange](capi-avcapability-oh-avrange.md) \*complexityRange | 输出参数。编码器复杂度范围。 |
 
 **返回值：**
 
@@ -544,9 +544,9 @@ OH_AVErrCode OH_AVCapability_GetAudioSupportedSampleRates(OH_AVCapability *capab
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVCapability](capi-avcapability-oh-avcapability.md) *capability | 音频编解码能力指针。如果给的是视频编解码器能力指针，会导致未定义行为。 |
-| const int32_t **sampleRates | 输出参数。指向采样率数组的指针。 |
-| uint32_t *sampleRateNum | 输出参数。采样率数组的元素数目。 |
+| [OH_AVCapability](capi-avcapability-oh-avcapability.md) \*capability | 音频编解码能力指针。如果给的是视频编解码器能力指针，会导致未定义行为。 |
+| const int32_t \*\*sampleRates | 输出参数。指向采样率数组的指针。 |
+| uint32_t \*sampleRateNum | 输出参数。采样率数组的元素数目。 |
 
 **返回值：**
 
@@ -574,8 +574,8 @@ OH_AVErrCode OH_AVCapability_GetAudioChannelCountRange(OH_AVCapability *capabili
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVCapability](capi-avcapability-oh-avcapability.md) *capability | 音频编解码能力指针。如果给的是视频编解码器能力指针，会导致未定义行为。 |
-| [OH_AVRange](capi-avcapability-oh-avrange.md) *channelCountRange | 输出参数。音频通道计数范围。 |
+| [OH_AVCapability](capi-avcapability-oh-avcapability.md) \*capability | 音频编解码能力指针。如果给的是视频编解码器能力指针，会导致未定义行为。 |
+| [OH_AVRange](capi-avcapability-oh-avrange.md) \*channelCountRange | 输出参数。音频通道计数范围。 |
 
 **返回值：**
 
@@ -603,8 +603,8 @@ OH_AVErrCode OH_AVCapability_GetVideoWidthAlignment(OH_AVCapability *capability,
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVCapability](capi-avcapability-oh-avcapability.md) *capability | 视频编解码能力指针。如果给的是音频编解码器能力指针，会导致未定义行为。 |
-| int32_t *widthAlignment | 输出参数。视频宽度对齐。 |
+| [OH_AVCapability](capi-avcapability-oh-avcapability.md) \*capability | 视频编解码能力指针。如果给的是音频编解码器能力指针，会导致未定义行为。 |
+| int32_t \*widthAlignment | 输出参数。视频宽度对齐。 |
 
 **返回值：**
 
@@ -632,8 +632,8 @@ OH_AVErrCode OH_AVCapability_GetVideoHeightAlignment(OH_AVCapability *capability
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVCapability](capi-avcapability-oh-avcapability.md) *capability | 视频编解码能力指针。如果给的是音频编解码器能力指针，会导致未定义行为。 |
-| int32_t *heightAlignment | 输出参数。视频高度对齐。 |
+| [OH_AVCapability](capi-avcapability-oh-avcapability.md) \*capability | 视频编解码能力指针。如果给的是音频编解码器能力指针，会导致未定义行为。 |
+| int32_t \*heightAlignment | 输出参数。视频高度对齐。 |
 
 **返回值：**
 
@@ -661,9 +661,9 @@ OH_AVErrCode OH_AVCapability_GetVideoWidthRangeForHeight(OH_AVCapability *capabi
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVCapability](capi-avcapability-oh-avcapability.md) *capability | 视频编解码能力指针。如果给的是音频编解码器能力指针，会导致未定义行为。 |
+| [OH_AVCapability](capi-avcapability-oh-avcapability.md) \*capability | 视频编解码能力指针。如果给的是音频编解码器能力指针，会导致未定义行为。 |
 | int32_t height | 视频垂直像素数。 |
-| [OH_AVRange](capi-avcapability-oh-avrange.md) *widthRange | 输出参数。视频宽度范围。 |
+| [OH_AVRange](capi-avcapability-oh-avrange.md) \*widthRange | 输出参数。视频宽度范围。 |
 
 **返回值：**
 
@@ -691,9 +691,9 @@ OH_AVErrCode OH_AVCapability_GetVideoHeightRangeForWidth(OH_AVCapability *capabi
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVCapability](capi-avcapability-oh-avcapability.md) *capability | 视频编解码能力指针。如果给的是音频编解码器能力指针，会导致未定义行为。 |
+| [OH_AVCapability](capi-avcapability-oh-avcapability.md) \*capability | 视频编解码能力指针。如果给的是音频编解码器能力指针，会导致未定义行为。 |
 | int32_t width | 视频水平像素数。 |
-| [OH_AVRange](capi-avcapability-oh-avrange.md) *heightRange | 输出参数。视频高度范围。 |
+| [OH_AVRange](capi-avcapability-oh-avrange.md) \*heightRange | 输出参数。视频高度范围。 |
 
 **返回值：**
 
@@ -721,8 +721,8 @@ OH_AVErrCode OH_AVCapability_GetVideoWidthRange(OH_AVCapability *capability, OH_
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVCapability](capi-avcapability-oh-avcapability.md) *capability | 视频编解码能力指针。如果给的是音频编解码器能力指针，会导致未定义行为。 |
-| [OH_AVRange](capi-avcapability-oh-avrange.md) *widthRange | 输出参数。视频宽度范围。 |
+| [OH_AVCapability](capi-avcapability-oh-avcapability.md) \*capability | 视频编解码能力指针。如果给的是音频编解码器能力指针，会导致未定义行为。 |
+| [OH_AVRange](capi-avcapability-oh-avrange.md) \*widthRange | 输出参数。视频宽度范围。 |
 
 **返回值：**
 
@@ -750,8 +750,8 @@ OH_AVErrCode OH_AVCapability_GetVideoHeightRange(OH_AVCapability *capability, OH
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVCapability](capi-avcapability-oh-avcapability.md) *capability | 视频编解码能力指针。如果给的是音频编解码器能力指针，会导致未定义行为。 |
-| [OH_AVRange](capi-avcapability-oh-avrange.md) *heightRange | 输出参数。视频高度范围。 |
+| [OH_AVCapability](capi-avcapability-oh-avcapability.md) \*capability | 视频编解码能力指针。如果给的是音频编解码器能力指针，会导致未定义行为。 |
+| [OH_AVRange](capi-avcapability-oh-avrange.md) \*heightRange | 输出参数。视频高度范围。 |
 
 **返回值：**
 
@@ -779,7 +779,7 @@ bool OH_AVCapability_IsVideoSizeSupported(OH_AVCapability *capability, int32_t w
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVCapability](capi-avcapability-oh-avcapability.md) *capability | 视频编解码能力指针。如果给的是音频编解码器能力指针，会导致未定义行为。 |
+| [OH_AVCapability](capi-avcapability-oh-avcapability.md) \*capability | 视频编解码能力指针。如果给的是音频编解码器能力指针，会导致未定义行为。 |
 | int32_t width | 视频水平像素数。 |
 | int32_t height | 视频垂直像素数。 |
 
@@ -809,8 +809,8 @@ OH_AVErrCode OH_AVCapability_GetVideoFrameRateRange(OH_AVCapability *capability,
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVCapability](capi-avcapability-oh-avcapability.md) *capability | 视频编解码能力指针。如果给的是音频编解码器能力指针，会导致未定义行为。 |
-| [OH_AVRange](capi-avcapability-oh-avrange.md) *frameRateRange | 输出参数。视频帧率范围。 |
+| [OH_AVCapability](capi-avcapability-oh-avcapability.md) \*capability | 视频编解码能力指针。如果给的是音频编解码器能力指针，会导致未定义行为。 |
+| [OH_AVRange](capi-avcapability-oh-avrange.md) \*frameRateRange | 输出参数。视频帧率范围。 |
 
 **返回值：**
 
@@ -838,10 +838,10 @@ OH_AVErrCode OH_AVCapability_GetVideoFrameRateRangeForSize(OH_AVCapability *capa
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVCapability](capi-avcapability-oh-avcapability.md) *capability | 视频编解码能力指针。如果给的是音频编解码器能力指针，会导致未定义行为。 |
+| [OH_AVCapability](capi-avcapability-oh-avcapability.md) \*capability | 视频编解码能力指针。如果给的是音频编解码器能力指针，会导致未定义行为。 |
 | int32_t width | 视频水平像素数。 |
 | int32_t height | 视频垂直像素数。 |
-| [OH_AVRange](capi-avcapability-oh-avrange.md) *frameRateRange | 输出参数。视频帧率范围。 |
+| [OH_AVRange](capi-avcapability-oh-avrange.md) \*frameRateRange | 输出参数。视频帧率范围。 |
 
 **返回值：**
 
@@ -869,7 +869,7 @@ bool OH_AVCapability_AreVideoSizeAndFrameRateSupported(OH_AVCapability *capabili
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVCapability](capi-avcapability-oh-avcapability.md) *capability | 视频编解码能力指针。如果给的是音频编解码器能力指针，会导致未定义行为。 |
+| [OH_AVCapability](capi-avcapability-oh-avcapability.md) \*capability | 视频编解码能力指针。如果给的是音频编解码器能力指针，会导致未定义行为。 |
 | int32_t width | 视频水平像素数。 |
 | int32_t height | 视频垂直像素数。 |
 | int32_t frameRate | 每秒帧数。 |
@@ -900,9 +900,9 @@ OH_AVErrCode OH_AVCapability_GetVideoSupportedPixelFormats(OH_AVCapability *capa
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVCapability](capi-avcapability-oh-avcapability.md) *capability | 视频编解码能力指针。如果给的是音频编解码器能力指针，会导致未定义行为。 |
-| const int32_t **pixelFormats | 输出参数。指向视频像素格式数组的指针。 |
-| uint32_t *pixelFormatNum | 输出参数。像素格式数组的元素数目。 |
+| [OH_AVCapability](capi-avcapability-oh-avcapability.md) \*capability | 视频编解码能力指针。如果给的是音频编解码器能力指针，会导致未定义行为。 |
+| const int32_t \*\*pixelFormats | 输出参数。指向视频像素格式数组的指针。 |
+| uint32_t \*pixelFormatNum | 输出参数。像素格式数组的元素数目。 |
 
 **返回值：**
 
@@ -930,9 +930,9 @@ OH_AVErrCode OH_AVCapability_GetVideoSupportedNativeBufferFormats(OH_AVCapabilit
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVCapability](capi-avcapability-oh-avcapability.md) *capability | 视频编解码能力指针。 |
-| const OH_NativeBuffer_Format **nativeBufferFormats | 输出参数。指向OH_NativeBuffer_Format数组的指针。 |
-| uint32_t *nativeBufferFormatNum | 输出参数。OH_NativeBuffer_Format数组的元素数目。 |
+| [OH_AVCapability](capi-avcapability-oh-avcapability.md) \*capability | 视频编解码能力指针。 |
+| const OH_NativeBuffer_Format \*\*nativeBufferFormats | 输出参数。指向OH_NativeBuffer_Format数组的指针。 |
+| uint32_t \*nativeBufferFormatNum | 输出参数。OH_NativeBuffer_Format数组的元素数目。 |
 
 **返回值：**
 
@@ -960,9 +960,9 @@ OH_AVErrCode OH_AVCapability_GetSupportedProfiles(OH_AVCapability *capability, c
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVCapability](capi-avcapability-oh-avcapability.md) *capability | 编解码能力指针。 |
-| const int32_t **profiles | 输出参数。指向档次数组的指针。 |
-| uint32_t *profileNum | 输出参数。档次数组的元素数目。 |
+| [OH_AVCapability](capi-avcapability-oh-avcapability.md) \*capability | 编解码能力指针。 |
+| const int32_t \*\*profiles | 输出参数。指向档次数组的指针。 |
+| uint32_t \*profileNum | 输出参数。档次数组的元素数目。 |
 
 **返回值：**
 
@@ -990,10 +990,10 @@ OH_AVErrCode OH_AVCapability_GetSupportedLevelsForProfile(OH_AVCapability *capab
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVCapability](capi-avcapability-oh-avcapability.md) *capability | 编解码能力指针。 |
+| [OH_AVCapability](capi-avcapability-oh-avcapability.md) \*capability | 编解码能力指针。 |
 | int32_t profile | 编解码器档次。 |
-| const int32_t **levels | 输出参数。指向级别数组的指针。 |
-| uint32_t *levelNum | 输出参数。级别数组的元素数目。 |
+| const int32_t \*\*levels | 输出参数。指向级别数组的指针。 |
+| uint32_t \*levelNum | 输出参数。级别数组的元素数目。 |
 
 **返回值：**
 
@@ -1021,7 +1021,7 @@ bool OH_AVCapability_AreProfileAndLevelSupported(OH_AVCapability *capability, in
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVCapability](capi-avcapability-oh-avcapability.md) *capability | 编解码能力指针。 |
+| [OH_AVCapability](capi-avcapability-oh-avcapability.md) \*capability | 编解码能力指针。 |
 | int32_t profile | 编解码器档次。 |
 | int32_t level | 编解码器级别。 |
 
@@ -1051,7 +1051,7 @@ bool OH_AVCapability_IsFeatureSupported(OH_AVCapability *capability, OH_AVCapabi
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVCapability](capi-avcapability-oh-avcapability.md) *capability | 编解码能力指针。 |
+| [OH_AVCapability](capi-avcapability-oh-avcapability.md) \*capability | 编解码能力指针。 |
 | [OH_AVCapabilityFeature](capi-native-avcapability-h.md#oh_avcapabilityfeature) feature | 编解码特性。 |
 
 **返回值：**
@@ -1080,14 +1080,14 @@ OH_AVFormat *OH_AVCapability_GetFeatureProperties(OH_AVCapability *capability, O
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVCapability](capi-avcapability-oh-avcapability.md) *capability | 编解码能力指针。 |
+| [OH_AVCapability](capi-avcapability-oh-avcapability.md) \*capability | 编解码能力指针。 |
 | [OH_AVCapabilityFeature](capi-native-avcapability-h.md#oh_avcapabilityfeature) feature | 编解码特性。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_AVFormat *](capi-core-oh-avformat.md) | 返回指向OH_AVFormat实例的指针。 |
+| [OH_AVFormat \*](capi-core-oh-avformat.md) | 返回指向OH_AVFormat实例的指针。 |
 
 ### OH_AVCapability_GetAudioSupportedSampleRateRanges()
 
@@ -1109,9 +1109,9 @@ OH_AVErrCode OH_AVCapability_GetAudioSupportedSampleRateRanges(OH_AVCapability *
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVCapability](capi-avcapability-oh-avcapability.md) *capability | 音频编解码能力指针。如果给的是视频编解码器能力指针，会导致未定义行为。 |
-| [OH_AVRange](capi-avcapability-oh-avrange.md) **sampleRateRanges | 输出参数。指向采样率范围数组的指针。 |
-| uint32_t *rangesNum | 输出参数。采样率范围数组的元素数目。 |
+| [OH_AVCapability](capi-avcapability-oh-avcapability.md) \*capability | 音频编解码能力指针。如果给的是视频编解码器能力指针，会导致未定义行为。 |
+| [OH_AVRange](capi-avcapability-oh-avrange.md) \*\*sampleRateRanges | 输出参数。指向采样率范围数组的指针。 |
+| uint32_t \*rangesNum | 输出参数。采样率范围数组的元素数目。 |
 
 **返回值：**
 

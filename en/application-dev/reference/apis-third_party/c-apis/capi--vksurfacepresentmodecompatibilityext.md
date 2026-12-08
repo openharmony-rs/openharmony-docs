@@ -11,8 +11,8 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| void* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
+| void\* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
 | uint32_t presentModeCount | <!--Device-uint32_t presentModeCount--><!--Device-uint32_t presentModeCount-End--> |
-| VkPresentModeKHR* pPresentModes | <!--Device-VkPresentModeKHR* pPresentModes--><!--Device-VkPresentModeKHR* pPresentModes-End--> |
+| VkPresentModeKHR\* pPresentModes | <!--Device-VkPresentModeKHR* pPresentModes--><!--Device-VkPresentModeKHR* pPresentModes-End--> |
 
 

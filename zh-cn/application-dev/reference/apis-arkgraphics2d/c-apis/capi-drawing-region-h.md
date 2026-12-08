@@ -24,22 +24,22 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| [OH_Drawing_Region* OH_Drawing_RegionCreate(void)](#oh_drawing_regioncreate) | 用于创建一个区域对象，实现更精确的图形控制。 |
-| [OH_Drawing_Region* OH_Drawing_RegionCopy(const OH_Drawing_Region* region)](#oh_drawing_regioncopy) | 用于创建一个区域对象的拷贝。 |
-| [bool OH_Drawing_RegionContains(OH_Drawing_Region* region, int32_t x, int32_t y)](#oh_drawing_regioncontains) | 判断区域是否包含指定坐标点。 <br>本接口会产生错误码，可以通过[OH_Drawing_ErrorCodeGet](capi-drawing-error-code-h.md#oh_drawing_errorcodeget)查看错误码的取值。 <br>region为NULL时返回OH_DRAWING_ERROR_INVALID_PARAMETER。 |
-| [bool OH_Drawing_RegionOp(OH_Drawing_Region* region, const OH_Drawing_Region* other, OH_Drawing_RegionOpMode op)](#oh_drawing_regionop) | 将两个区域按照指定的区域操作类型合并。 <br>本接口会产生错误码，可以通过[OH_Drawing_ErrorCodeGet](capi-drawing-error-code-h.md#oh_drawing_errorcodeget)查看错误码的取值。 <br>region、other任意一个为NULL时返回OH_DRAWING_ERROR_INVALID_PARAMETER； <br>op不在枚举范围内时返回OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE。 |
-| [bool OH_Drawing_RegionSetRect(OH_Drawing_Region* region, const OH_Drawing_Rect* rect)](#oh_drawing_regionsetrect) | 用于尝试给区域对象设置矩形边界。 <br>本接口会产生错误码，可以通过[OH_Drawing_ErrorCodeGet](capi-drawing-error-code-h.md#oh_drawing_errorcodeget)查看错误码的取值。 <br>region、rect任意一个为NULL时返回OH_DRAWING_ERROR_INVALID_PARAMETER。 |
-| [bool OH_Drawing_RegionSetPath(OH_Drawing_Region* region, const OH_Drawing_Path* path, const OH_Drawing_Region* clip)](#oh_drawing_regionsetpath) | 将区域对象设置为指定区域内路径表示的范围。 <br>本接口会产生错误码，可以通过[OH_Drawing_ErrorCodeGet](capi-drawing-error-code-h.md#oh_drawing_errorcodeget)查看错误码的取值。 <br>region、path、clip任意一个为NULL时返回OH_DRAWING_ERROR_INVALID_PARAMETER。 |
-| [void OH_Drawing_RegionDestroy(OH_Drawing_Region* region)](#oh_drawing_regiondestroy) | 用于销毁区域对象并回收该对象占用的内存。 |
-| [OH_Drawing_ErrorCode OH_Drawing_RegionEmpty(OH_Drawing_Region* region)](#oh_drawing_regionempty) | 设置当前区域为空。 |
-| [OH_Drawing_ErrorCode OH_Drawing_RegionGetBoundaryPath(const OH_Drawing_Region* region, OH_Drawing_Path* path)](#oh_drawing_regiongetboundarypath) | 设置路径为区域的边界。如果区域为空，则路径也将为空。 |
-| [OH_Drawing_ErrorCode OH_Drawing_RegionGetBounds(const OH_Drawing_Region* region, OH_Drawing_Rect* rect)](#oh_drawing_regiongetbounds) | 获取包含该区域的最小边界矩形。 |
-| [OH_Drawing_ErrorCode OH_Drawing_RegionIsComplex(const OH_Drawing_Region* region, bool* isComplex)](#oh_drawing_regioniscomplex) | 检查该区域是否包含多个（两个及两个以上）矩形。 |
-| [OH_Drawing_ErrorCode OH_Drawing_RegionIsEmpty(const OH_Drawing_Region* region, bool* isEmpty)](#oh_drawing_regionisempty) | 检查该区域是否为空。 |
-| [OH_Drawing_ErrorCode OH_Drawing_RegionIsRect(const OH_Drawing_Region* region, bool* isRect)](#oh_drawing_regionisrect) | 检查该区域是否等同于一个矩形。 |
-| [OH_Drawing_ErrorCode OH_Drawing_RegionQuickContains(const OH_Drawing_Region* region, int32_t left, int32_t top, int32_t right, int32_t bottom, bool* isContained)](#oh_drawing_regionquickcontains) | 检查该区域是否等同于单个矩形并且包含指定的矩形。 |
-| [OH_Drawing_ErrorCode OH_Drawing_RegionQuickReject(const OH_Drawing_Region* region, int32_t left, int32_t top, int32_t right, int32_t bottom, bool* isReject)](#oh_drawing_regionquickreject) | 检查当前区域是否为空或是否与指定矩形不相交。 |
-| [OH_Drawing_ErrorCode OH_Drawing_RegionTranslate(OH_Drawing_Region* region, int32_t dx, int32_t dy)](#oh_drawing_regiontranslate) | 将当前区域在x轴和y轴上按指定距离平移。如果当前区域为空，则不执行任何操作。 |
+| [OH_Drawing_Region\* OH_Drawing_RegionCreate(void)](#oh_drawing_regioncreate) | 用于创建一个区域对象，实现更精确的图形控制。 |
+| [OH_Drawing_Region\* OH_Drawing_RegionCopy(const OH_Drawing_Region\* region)](#oh_drawing_regioncopy) | 用于创建一个区域对象的拷贝。 |
+| [bool OH_Drawing_RegionContains(OH_Drawing_Region\* region, int32_t x, int32_t y)](#oh_drawing_regioncontains) | 判断区域是否包含指定坐标点。 <br>本接口会产生错误码，可以通过[OH_Drawing_ErrorCodeGet](capi-drawing-error-code-h.md#oh_drawing_errorcodeget)查看错误码的取值。 <br>region为NULL时返回OH_DRAWING_ERROR_INVALID_PARAMETER。 |
+| [bool OH_Drawing_RegionOp(OH_Drawing_Region\* region, const OH_Drawing_Region\* other, OH_Drawing_RegionOpMode op)](#oh_drawing_regionop) | 将两个区域按照指定的区域操作类型合并。 <br>本接口会产生错误码，可以通过[OH_Drawing_ErrorCodeGet](capi-drawing-error-code-h.md#oh_drawing_errorcodeget)查看错误码的取值。 <br>region、other任意一个为NULL时返回OH_DRAWING_ERROR_INVALID_PARAMETER； <br>op不在枚举范围内时返回OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE。 |
+| [bool OH_Drawing_RegionSetRect(OH_Drawing_Region\* region, const OH_Drawing_Rect\* rect)](#oh_drawing_regionsetrect) | 用于尝试给区域对象设置矩形边界。 <br>本接口会产生错误码，可以通过[OH_Drawing_ErrorCodeGet](capi-drawing-error-code-h.md#oh_drawing_errorcodeget)查看错误码的取值。 <br>region、rect任意一个为NULL时返回OH_DRAWING_ERROR_INVALID_PARAMETER。 |
+| [bool OH_Drawing_RegionSetPath(OH_Drawing_Region\* region, const OH_Drawing_Path\* path, const OH_Drawing_Region\* clip)](#oh_drawing_regionsetpath) | 将区域对象设置为指定区域内路径表示的范围。 <br>本接口会产生错误码，可以通过[OH_Drawing_ErrorCodeGet](capi-drawing-error-code-h.md#oh_drawing_errorcodeget)查看错误码的取值。 <br>region、path、clip任意一个为NULL时返回OH_DRAWING_ERROR_INVALID_PARAMETER。 |
+| [void OH_Drawing_RegionDestroy(OH_Drawing_Region\* region)](#oh_drawing_regiondestroy) | 用于销毁区域对象并回收该对象占用的内存。 |
+| [OH_Drawing_ErrorCode OH_Drawing_RegionEmpty(OH_Drawing_Region\* region)](#oh_drawing_regionempty) | 设置当前区域为空。 |
+| [OH_Drawing_ErrorCode OH_Drawing_RegionGetBoundaryPath(const OH_Drawing_Region\* region, OH_Drawing_Path\* path)](#oh_drawing_regiongetboundarypath) | 设置路径为区域的边界。如果区域为空，则路径也将为空。 |
+| [OH_Drawing_ErrorCode OH_Drawing_RegionGetBounds(const OH_Drawing_Region\* region, OH_Drawing_Rect\* rect)](#oh_drawing_regiongetbounds) | 获取包含该区域的最小边界矩形。 |
+| [OH_Drawing_ErrorCode OH_Drawing_RegionIsComplex(const OH_Drawing_Region\* region, bool\* isComplex)](#oh_drawing_regioniscomplex) | 检查该区域是否包含多个（两个及两个以上）矩形。 |
+| [OH_Drawing_ErrorCode OH_Drawing_RegionIsEmpty(const OH_Drawing_Region\* region, bool\* isEmpty)](#oh_drawing_regionisempty) | 检查该区域是否为空。 |
+| [OH_Drawing_ErrorCode OH_Drawing_RegionIsRect(const OH_Drawing_Region\* region, bool\* isRect)](#oh_drawing_regionisrect) | 检查该区域是否等同于一个矩形。 |
+| [OH_Drawing_ErrorCode OH_Drawing_RegionQuickContains(const OH_Drawing_Region\* region, int32_t left, int32_t top, int32_t right, int32_t bottom, bool\* isContained)](#oh_drawing_regionquickcontains) | 检查该区域是否等同于单个矩形并且包含指定的矩形。 |
+| [OH_Drawing_ErrorCode OH_Drawing_RegionQuickReject(const OH_Drawing_Region\* region, int32_t left, int32_t top, int32_t right, int32_t bottom, bool\* isReject)](#oh_drawing_regionquickreject) | 检查当前区域是否为空或是否与指定矩形不相交。 |
+| [OH_Drawing_ErrorCode OH_Drawing_RegionTranslate(OH_Drawing_Region\* region, int32_t dx, int32_t dy)](#oh_drawing_regiontranslate) | 将当前区域在x轴和y轴上按指定距离平移。如果当前区域为空，则不执行任何操作。 |
 
 ## 枚举类型说明
 
@@ -91,7 +91,7 @@ OH_Drawing_Region* OH_Drawing_RegionCreate(void)
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_Drawing_Region*](capi-drawing-oh-drawing-region.md) | 函数会返回一个指针，指针指向创建的区域对象OH_Drawing_Region。 |
+| [OH_Drawing_Region\*](capi-drawing-oh-drawing-region.md) | 函数会返回一个指针，指针指向创建的区域对象OH_Drawing_Region。 |
 
 ### OH_Drawing_RegionCopy()
 
@@ -113,13 +113,13 @@ OH_Drawing_Region* OH_Drawing_RegionCopy(const OH_Drawing_Region* region)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_Drawing_Region](capi-drawing-oh-drawing-region.md)* region | 指向区域对象OH_Drawing_Region的指针。 |
+| [const OH_Drawing_Region](capi-drawing-oh-drawing-region.md)\* region | 指向区域对象OH_Drawing_Region的指针。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_Drawing_Region*](capi-drawing-oh-drawing-region.md) | 函数会返回一个指针，指针指向创建的新区域对象。 |
+| [OH_Drawing_Region\*](capi-drawing-oh-drawing-region.md) | 函数会返回一个指针，指针指向创建的新区域对象。 |
 
 ### OH_Drawing_RegionContains()
 
@@ -141,7 +141,7 @@ bool OH_Drawing_RegionContains(OH_Drawing_Region* region, int32_t x, int32_t y)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_Drawing_Region](capi-drawing-oh-drawing-region.md)* region | 指向区域对象OH_Drawing_Region的指针。 |
+| [OH_Drawing_Region](capi-drawing-oh-drawing-region.md)\* region | 指向区域对象OH_Drawing_Region的指针。 |
 | int32_t x | 表示指定坐标点的x轴坐标，单位为物理像素px。 |
 | int32_t y | 表示指定坐标点的y轴坐标，单位为物理像素px。 |
 
@@ -171,8 +171,8 @@ bool OH_Drawing_RegionOp(OH_Drawing_Region* region, const OH_Drawing_Region* oth
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_Drawing_Region](capi-drawing-oh-drawing-region.md)* region | 指向区域对象OH_Drawing_Region的指针，操作完成后的区域结果将会保存在此区域对象中。 |
-| [const OH_Drawing_Region](capi-drawing-oh-drawing-region.md)* other | 指向参与合并操作的另一个区域对象OH_Drawing_Region的指针， 将与region参数指定的区域按照op操作类型进行合并。 |
+| [OH_Drawing_Region](capi-drawing-oh-drawing-region.md)\* region | 指向区域对象OH_Drawing_Region的指针，操作完成后的区域结果将会保存在此区域对象中。 |
+| [const OH_Drawing_Region](capi-drawing-oh-drawing-region.md)\* other | 指向参与合并操作的另一个区域对象OH_Drawing_Region的指针， 将与region参数指定的区域按照op操作类型进行合并。 |
 | [OH_Drawing_RegionOpMode](capi-drawing-region-h.md#oh_drawing_regionopmode) op | 区域操作枚举类型，支持的可选模式见OH_Drawing_RegionOpMode枚举。 |
 
 **返回值：**
@@ -201,8 +201,8 @@ bool OH_Drawing_RegionSetRect(OH_Drawing_Region* region, const OH_Drawing_Rect* 
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_Drawing_Region](capi-drawing-oh-drawing-region.md)* region | 指向区域对象OH_Drawing_Region的指针。 |
-| [const OH_Drawing_Rect](capi-drawing-oh-drawing-rect.md)* rect | 指向矩形对象OH_Drawing_Rect的指针。 |
+| [OH_Drawing_Region](capi-drawing-oh-drawing-region.md)\* region | 指向区域对象OH_Drawing_Region的指针。 |
+| [const OH_Drawing_Rect](capi-drawing-oh-drawing-rect.md)\* rect | 指向矩形对象OH_Drawing_Rect的指针。 |
 
 **返回值：**
 
@@ -230,9 +230,9 @@ bool OH_Drawing_RegionSetPath(OH_Drawing_Region* region, const OH_Drawing_Path* 
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_Drawing_Region](capi-drawing-oh-drawing-region.md)* region | 指向区域对象OH_Drawing_Region的指针。 |
-| [const OH_Drawing_Path](capi-drawing-oh-drawing-path.md)* path | 指向路径对象OH_Drawing_Path的指针。 |
-| [const OH_Drawing_Region](capi-drawing-oh-drawing-region.md)* clip | 指向作为裁剪区域的区域对象OH_Drawing_Region的指针。 |
+| [OH_Drawing_Region](capi-drawing-oh-drawing-region.md)\* region | 指向区域对象OH_Drawing_Region的指针。 |
+| [const OH_Drawing_Path](capi-drawing-oh-drawing-path.md)\* path | 指向路径对象OH_Drawing_Path的指针。 |
+| [const OH_Drawing_Region](capi-drawing-oh-drawing-region.md)\* clip | 指向作为裁剪区域的区域对象OH_Drawing_Region的指针。 |
 
 **返回值：**
 
@@ -260,7 +260,7 @@ void OH_Drawing_RegionDestroy(OH_Drawing_Region* region)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_Drawing_Region](capi-drawing-oh-drawing-region.md)* region | 指向区域对象OH_Drawing_Region的指针。 |
+| [OH_Drawing_Region](capi-drawing-oh-drawing-region.md)\* region | 指向区域对象OH_Drawing_Region的指针。 |
 
 ### OH_Drawing_RegionEmpty()
 
@@ -282,7 +282,7 @@ OH_Drawing_ErrorCode OH_Drawing_RegionEmpty(OH_Drawing_Region* region)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_Drawing_Region](capi-drawing-oh-drawing-region.md)* region | 指向区域对象OH_Drawing_Region的指针。 |
+| [OH_Drawing_Region](capi-drawing-oh-drawing-region.md)\* region | 指向区域对象OH_Drawing_Region的指针。 |
 
 **返回值：**
 
@@ -310,8 +310,8 @@ OH_Drawing_ErrorCode OH_Drawing_RegionGetBoundaryPath(const OH_Drawing_Region* r
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_Drawing_Region](capi-drawing-oh-drawing-region.md)* region | 指向区域对象OH_Drawing_Region的指针。 |
-| [OH_Drawing_Path](capi-drawing-oh-drawing-path.md)* path | 指向路径对象OH_Drawing_Path的指针。作为出参使用。 |
+| [const OH_Drawing_Region](capi-drawing-oh-drawing-region.md)\* region | 指向区域对象OH_Drawing_Region的指针。 |
+| [OH_Drawing_Path](capi-drawing-oh-drawing-path.md)\* path | 指向路径对象OH_Drawing_Path的指针。作为出参使用。 |
 
 **返回值：**
 
@@ -339,8 +339,8 @@ OH_Drawing_ErrorCode OH_Drawing_RegionGetBounds(const OH_Drawing_Region* region,
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_Drawing_Region](capi-drawing-oh-drawing-region.md)* region | 指向区域对象OH_Drawing_Region的指针。 |
-| [OH_Drawing_Rect](capi-drawing-oh-drawing-rect.md)* rect | 指向矩形对象OH_Drawing_Rect的指针。作为出参使用。 |
+| [const OH_Drawing_Region](capi-drawing-oh-drawing-region.md)\* region | 指向区域对象OH_Drawing_Region的指针。 |
+| [OH_Drawing_Rect](capi-drawing-oh-drawing-rect.md)\* rect | 指向矩形对象OH_Drawing_Rect的指针。作为出参使用。 |
 
 **返回值：**
 
@@ -368,8 +368,8 @@ OH_Drawing_ErrorCode OH_Drawing_RegionIsComplex(const OH_Drawing_Region* region,
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_Drawing_Region](capi-drawing-oh-drawing-region.md)* region | 指向区域对象OH_Drawing_Region的指针。 |
-| bool* isComplex | 表示该区域是否包含多个矩形。作为出参使用。true表示该区域包含多个矩形，false表示该区域不包含多个矩形。 |
+| [const OH_Drawing_Region](capi-drawing-oh-drawing-region.md)\* region | 指向区域对象OH_Drawing_Region的指针。 |
+| bool\* isComplex | 表示该区域是否包含多个矩形。作为出参使用。true表示该区域包含多个矩形，false表示该区域不包含多个矩形。 |
 
 **返回值：**
 
@@ -397,8 +397,8 @@ OH_Drawing_ErrorCode OH_Drawing_RegionIsEmpty(const OH_Drawing_Region* region, b
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_Drawing_Region](capi-drawing-oh-drawing-region.md)* region | 指向区域对象OH_Drawing_Region的指针。 |
-| bool* isEmpty | 表示该区域是否为空。作为出参使用。true表示该区域为空，false表示该区域不为空。 |
+| [const OH_Drawing_Region](capi-drawing-oh-drawing-region.md)\* region | 指向区域对象OH_Drawing_Region的指针。 |
+| bool\* isEmpty | 表示该区域是否为空。作为出参使用。true表示该区域为空，false表示该区域不为空。 |
 
 **返回值：**
 
@@ -426,8 +426,8 @@ OH_Drawing_ErrorCode OH_Drawing_RegionIsRect(const OH_Drawing_Region* region, bo
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_Drawing_Region](capi-drawing-oh-drawing-region.md)* region | 指向区域对象OH_Drawing_Region的指针。 |
-| bool* isRect | 表示该区域是否等同于一个矩形。作为出参使用。true表示该区域等同于一个矩形，false表示该区域不等同于一个矩形。 |
+| [const OH_Drawing_Region](capi-drawing-oh-drawing-region.md)\* region | 指向区域对象OH_Drawing_Region的指针。 |
+| bool\* isRect | 表示该区域是否等同于一个矩形。作为出参使用。true表示该区域等同于一个矩形，false表示该区域不等同于一个矩形。 |
 
 **返回值：**
 
@@ -455,12 +455,12 @@ OH_Drawing_ErrorCode OH_Drawing_RegionQuickContains(const OH_Drawing_Region* reg
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_Drawing_Region](capi-drawing-oh-drawing-region.md)* region | 指向区域对象OH_Drawing_Region的指针。 |
+| [const OH_Drawing_Region](capi-drawing-oh-drawing-region.md)\* region | 指向区域对象OH_Drawing_Region的指针。 |
 | int32_t left | 表示指定矩形左上角的x轴坐标，单位为物理像素px。 |
 | int32_t top | 表示指定矩形左上角的y轴坐标，单位为物理像素px。 |
 | int32_t right | 表示指定矩形右下角的x轴坐标，单位为物理像素px。 |
 | int32_t bottom | 表示指定矩形右下角的y轴坐标，单位为物理像素px。 |
-| bool* isContained | 指示该区域是否等同于单个矩形并且包含指定的矩形。作为出参使用。 <br>true表示该区域等同于单个矩形并且包含指定的矩形，false表示该区域不等同于单个矩形或不包含指定的矩形。 |
+| bool\* isContained | 指示该区域是否等同于单个矩形并且包含指定的矩形。作为出参使用。 <br>true表示该区域等同于单个矩形并且包含指定的矩形，false表示该区域不等同于单个矩形或不包含指定的矩形。 |
 
 **返回值：**
 
@@ -488,12 +488,12 @@ OH_Drawing_ErrorCode OH_Drawing_RegionQuickReject(const OH_Drawing_Region* regio
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_Drawing_Region](capi-drawing-oh-drawing-region.md)* region | 指向区域对象OH_Drawing_Region的指针。 |
+| [const OH_Drawing_Region](capi-drawing-oh-drawing-region.md)\* region | 指向区域对象OH_Drawing_Region的指针。 |
 | int32_t left | 表示指定矩形左上角的x轴坐标，单位为物理像素px。 |
 | int32_t top | 表示指定矩形左上角的y轴坐标，单位为物理像素px。 |
 | int32_t right | 表示指定矩形右下角的x轴坐标，单位为物理像素px。 |
 | int32_t bottom | 表示指定矩形右下角的y轴坐标，单位为物理像素px。 |
-| bool* isReject | 表示检查区域是否为空或指定的矩形是否与区域不相交。作为出参使用。 <br>true表示当前区域为空或与指定矩形不相交；false表示当前区域不为空且与指定矩形相交。 |
+| bool\* isReject | 表示检查区域是否为空或指定的矩形是否与区域不相交。作为出参使用。 <br>true表示当前区域为空或与指定矩形不相交；false表示当前区域不为空且与指定矩形相交。 |
 
 **返回值：**
 
@@ -521,7 +521,7 @@ OH_Drawing_ErrorCode OH_Drawing_RegionTranslate(OH_Drawing_Region* region, int32
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_Drawing_Region](capi-drawing-oh-drawing-region.md)* region | 指向区域对象OH_Drawing_Region的指针。 |
+| [OH_Drawing_Region](capi-drawing-oh-drawing-region.md)\* region | 指向区域对象OH_Drawing_Region的指针。 |
 | int32_t dx | 表示在x轴上要平移的距离，单位为物理像素px。 |
 | int32_t dy | 表示在y轴上要平移的距离，单位为物理像素px。 |
 

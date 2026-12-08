@@ -32,12 +32,12 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| [OH_NativeColorSpaceManager* OH_NativeColorSpaceManager_CreateFromName(ColorSpaceName colorSpaceName)](#oh_nativecolorspacemanager_createfromname) | 通过colorSpaceName创建OH_NativeColorSpaceManager实例。 <br>每次调用此函数时，都会创建一个新的OH_NativeColorSpaceManager实例。 |
-| [OH_NativeColorSpaceManager* OH_NativeColorSpaceManager_CreateFromPrimariesAndGamma(ColorSpacePrimaries primaries, float gamma)](#oh_nativecolorspacemanager_createfromprimariesandgamma) | 通过原色和伽马值创建OH_NativeColorSpaceManager实例。 <br>每次调用此函数时，都会创建一个新的OH_NativeColorSpaceManager实例。 |
-| [void OH_NativeColorSpaceManager_Destroy(OH_NativeColorSpaceManager* nativeColorSpaceManager)](#oh_nativecolorspacemanager_destroy) | 销毁OH_NativeColorSpaceManager实例。当不再需要OH_NativeColorSpaceManager实例时，需要调用此函数进行销毁以释放内存。 |
-| [int OH_NativeColorSpaceManager_GetColorSpaceName(OH_NativeColorSpaceManager* nativeColorSpaceManager)](#oh_nativecolorspacemanager_getcolorspacename) | 获取色彩空间名称。 |
-| [WhitePointArray OH_NativeColorSpaceManager_GetWhitePoint(OH_NativeColorSpaceManager* nativeColorSpaceManager)](#oh_nativecolorspacemanager_getwhitepoint) | 获取白点。 |
-| [float OH_NativeColorSpaceManager_GetGamma(OH_NativeColorSpaceManager* nativeColorSpaceManager)](#oh_nativecolorspacemanager_getgamma) | 获取伽马值。 |
+| [OH_NativeColorSpaceManager\* OH_NativeColorSpaceManager_CreateFromName(ColorSpaceName colorSpaceName)](#oh_nativecolorspacemanager_createfromname) | 通过colorSpaceName创建OH_NativeColorSpaceManager实例。 <br>每次调用此函数时，都会创建一个新的OH_NativeColorSpaceManager实例。 |
+| [OH_NativeColorSpaceManager\* OH_NativeColorSpaceManager_CreateFromPrimariesAndGamma(ColorSpacePrimaries primaries, float gamma)](#oh_nativecolorspacemanager_createfromprimariesandgamma) | 通过原色和伽马值创建OH_NativeColorSpaceManager实例。 <br>每次调用此函数时，都会创建一个新的OH_NativeColorSpaceManager实例。 |
+| [void OH_NativeColorSpaceManager_Destroy(OH_NativeColorSpaceManager\* nativeColorSpaceManager)](#oh_nativecolorspacemanager_destroy) | 销毁OH_NativeColorSpaceManager实例。当不再需要OH_NativeColorSpaceManager实例时，需要调用此函数进行销毁以释放内存。 |
+| [int OH_NativeColorSpaceManager_GetColorSpaceName(OH_NativeColorSpaceManager\* nativeColorSpaceManager)](#oh_nativecolorspacemanager_getcolorspacename) | 获取色彩空间名称。 |
+| [WhitePointArray OH_NativeColorSpaceManager_GetWhitePoint(OH_NativeColorSpaceManager\* nativeColorSpaceManager)](#oh_nativecolorspacemanager_getwhitepoint) | 获取白点。 |
+| [float OH_NativeColorSpaceManager_GetGamma(OH_NativeColorSpaceManager\* nativeColorSpaceManager)](#oh_nativecolorspacemanager_getgamma) | 获取伽马值。 |
 
 ## 枚举类型说明
 
@@ -122,7 +122,7 @@ OH_NativeColorSpaceManager* OH_NativeColorSpaceManager_CreateFromName(ColorSpace
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_NativeColorSpaceManager*](capi-nativecolorspacemanager-oh-nativecolorspacemanager.md) | 返回一个指向[OH_NativeColorSpaceManager](capi-nativecolorspacemanager-oh-nativecolorspacemanager.md)实例的指针。内存不足时，会导致创建OH_NativeColorSpaceManager实例失败。 |
+| [OH_NativeColorSpaceManager\*](capi-nativecolorspacemanager-oh-nativecolorspacemanager.md) | 返回一个指向[OH_NativeColorSpaceManager](capi-nativecolorspacemanager-oh-nativecolorspacemanager.md)实例的指针。内存不足时，会导致创建OH_NativeColorSpaceManager实例失败。 |
 
 ### OH_NativeColorSpaceManager_CreateFromPrimariesAndGamma()
 
@@ -151,7 +151,7 @@ OH_NativeColorSpaceManager* OH_NativeColorSpaceManager_CreateFromPrimariesAndGam
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_NativeColorSpaceManager*](capi-nativecolorspacemanager-oh-nativecolorspacemanager.md) | 返回一个指向[OH_NativeColorSpaceManager](capi-nativecolorspacemanager-oh-nativecolorspacemanager.md)实例的指针。<br>内存不足时，会导致创建OH_NativeColorSpaceManager实例失败。 |
+| [OH_NativeColorSpaceManager\*](capi-nativecolorspacemanager-oh-nativecolorspacemanager.md) | 返回一个指向[OH_NativeColorSpaceManager](capi-nativecolorspacemanager-oh-nativecolorspacemanager.md)实例的指针。<br>内存不足时，会导致创建OH_NativeColorSpaceManager实例失败。 |
 
 ### OH_NativeColorSpaceManager_Destroy()
 
@@ -173,7 +173,7 @@ void OH_NativeColorSpaceManager_Destroy(OH_NativeColorSpaceManager* nativeColorS
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_NativeColorSpaceManager](capi-nativecolorspacemanager-oh-nativecolorspacemanager.md)* nativeColorSpaceManager | 表示指向OH_NativeColorSpaceManager实例的指针。 |
+| [OH_NativeColorSpaceManager](capi-nativecolorspacemanager-oh-nativecolorspacemanager.md)\* nativeColorSpaceManager | 表示指向OH_NativeColorSpaceManager实例的指针。 |
 
 ### OH_NativeColorSpaceManager_GetColorSpaceName()
 
@@ -195,7 +195,7 @@ int OH_NativeColorSpaceManager_GetColorSpaceName(OH_NativeColorSpaceManager* nat
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_NativeColorSpaceManager](capi-nativecolorspacemanager-oh-nativecolorspacemanager.md)* nativeColorSpaceManager | 表示指向OH_NativeColorSpaceManager实例的指针。 |
+| [OH_NativeColorSpaceManager](capi-nativecolorspacemanager-oh-nativecolorspacemanager.md)\* nativeColorSpaceManager | 表示指向OH_NativeColorSpaceManager实例的指针。 |
 
 **返回值：**
 
@@ -223,7 +223,7 @@ WhitePointArray OH_NativeColorSpaceManager_GetWhitePoint(OH_NativeColorSpaceMana
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_NativeColorSpaceManager](capi-nativecolorspacemanager-oh-nativecolorspacemanager.md)* nativeColorSpaceManager | 表示指向OH_NativeColorSpaceManager实例的指针。 |
+| [OH_NativeColorSpaceManager](capi-nativecolorspacemanager-oh-nativecolorspacemanager.md)\* nativeColorSpaceManager | 表示指向OH_NativeColorSpaceManager实例的指针。 |
 
 **返回值：**
 
@@ -251,7 +251,7 @@ float OH_NativeColorSpaceManager_GetGamma(OH_NativeColorSpaceManager* nativeColo
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_NativeColorSpaceManager](capi-nativecolorspacemanager-oh-nativecolorspacemanager.md)* nativeColorSpaceManager | 表示指向OH_NativeColorSpaceManager实例的指针。 |
+| [OH_NativeColorSpaceManager](capi-nativecolorspacemanager-oh-nativecolorspacemanager.md)\* nativeColorSpaceManager | 表示指向OH_NativeColorSpaceManager实例的指针。 |
 
 **返回值：**
 

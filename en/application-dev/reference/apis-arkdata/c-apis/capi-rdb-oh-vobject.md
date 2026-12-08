@@ -31,11 +31,11 @@ Define the OH_VObject structure type.
 
 | Name | Description |
 | -- | -- |
-| [int (\*putInt64)(OH_VObject *valueObject, int64_t *value, uint32_t count)](#putint64) | Convert the int64 input parameter to a value of type [OH_VObject](capi-rdb-oh-vobject.md). |
-| [int (\*putDouble)(OH_VObject *valueObject, double *value, uint32_t count)](#putdouble) | Convert the double input parameter to a value of type [OH_VObject](capi-rdb-oh-vobject.md). |
-| [int (\*putText)(OH_VObject *valueObject, const char *value)](#puttext) | Convert the char input parameter to a value of type [OH_VObject](capi-rdb-oh-vobject.md). |
-| [int (\*putTexts)(OH_VObject *valueObject, const char **value, uint32_t count)](#puttexts) | Convert the char * array input parameter to a value of type [OH_VObject](capi-rdb-oh-vobject.md). |
-| [int (\*destroy)(OH_VObject *valueObject)](#destroy) | Destroy the [OH_VObject](capi-rdb-oh-vobject.md) object and reclaim the memory occupied by the object. |
+| [int (\*putInt64)(OH_VObject \*valueObject, int64_t \*value, uint32_t count)](#putint64) | Convert the int64 input parameter to a value of type [OH_VObject](capi-rdb-oh-vobject.md). |
+| [int (\*putDouble)(OH_VObject \*valueObject, double \*value, uint32_t count)](#putdouble) | Convert the double input parameter to a value of type [OH_VObject](capi-rdb-oh-vobject.md). |
+| [int (\*putText)(OH_VObject \*valueObject, const char \*value)](#puttext) | Convert the char input parameter to a value of type [OH_VObject](capi-rdb-oh-vobject.md). |
+| [int (\*putTexts)(OH_VObject \*valueObject, const char \*\*value, uint32_t count)](#puttexts) | Convert the char * array input parameter to a value of type [OH_VObject](capi-rdb-oh-vobject.md). |
+| [int (\*destroy)(OH_VObject \*valueObject)](#destroy) | Destroy the [OH_VObject](capi-rdb-oh-vobject.md) object and reclaim the memory occupied by the object. |
 
 ## Member function description
 
@@ -57,9 +57,9 @@ Convert the int64 input parameter to a value of type [OH_VObject](capi-rdb-oh-vo
 
 | Parameter | Description |
 | -- | -- |
-| [OH_VObject](capi-rdb-oh-vobject.md) *valueObject | Represents a pointer to an [OH_VObject](capi-rdb-oh-vobject.md) instance. |
-|  int64_t *value | Represents a pointer to an int64_t input parameter or the array of type int64_t. |
-|  uint32_t count | If value is a pointer to a single numerical value, count = 1; if value is a pointer to an array, count is the size of the array. |
+| [OH_VObject](capi-rdb-oh-vobject.md) \*valueObject | Represents a pointer to an [OH_VObject](capi-rdb-oh-vobject.md) instance. |
+| int64_t \*value | Represents a pointer to an int64_t input parameter or the array of type int64_t. |
+| uint32_t count | If value is a pointer to a single numerical value, count = 1; if value is a pointer to an array, count is the size of the array. |
 
 **Returns**:
 
@@ -90,9 +90,9 @@ Convert the double input parameter to a value of type [OH_VObject](capi-rdb-oh-v
 
 | Parameter | Description |
 | -- | -- |
-| [OH_VObject](capi-rdb-oh-vobject.md) *valueObject | Represents a pointer to an [OH_VObject](capi-rdb-oh-vobject.md) instance. |
-|  double *value | Represents a pointer to an double input parameter or the array of type double. |
-|  uint32_t count | If value is a pointer to a single numerical value, count = 1; if value is a pointer to an array, count is the size of the array. |
+| [OH_VObject](capi-rdb-oh-vobject.md) \*valueObject | Represents a pointer to an [OH_VObject](capi-rdb-oh-vobject.md) instance. |
+| double \*value | Represents a pointer to an double input parameter or the array of type double. |
+| uint32_t count | If value is a pointer to a single numerical value, count = 1; if value is a pointer to an array, count is the size of the array. |
 
 **Returns**:
 
@@ -123,8 +123,8 @@ Convert the char input parameter to a value of type [OH_VObject](capi-rdb-oh-vob
 
 | Parameter | Description |
 | -- | -- |
-| [OH_VObject](capi-rdb-oh-vobject.md) *valueObject | Represents a pointer to an [OH_VObject](capi-rdb-oh-vobject.md) instance. |
-|  const char *value | Indicates the const char * input parameter. |
+| [OH_VObject](capi-rdb-oh-vobject.md) \*valueObject | Represents a pointer to an [OH_VObject](capi-rdb-oh-vobject.md) instance. |
+| const char \*value | Indicates the const char * input parameter. |
 
 **Returns**:
 
@@ -155,9 +155,9 @@ Convert the char * array input parameter to a value of type [OH_VObject](capi-rd
 
 | Parameter | Description |
 | -- | -- |
-| [OH_VObject](capi-rdb-oh-vobject.md) *valueObject | Represents a pointer to an [OH_VObject](capi-rdb-oh-vobject.md) instance. |
-|  const char **value | Indicates the const char * array input parameter. |
-|  uint32_t count | Indicates the size of the value. |
+| [OH_VObject](capi-rdb-oh-vobject.md) \*valueObject | Represents a pointer to an [OH_VObject](capi-rdb-oh-vobject.md) instance. |
+| const char \*\*value | Indicates the const char * array input parameter. |
+| uint32_t count | Indicates the size of the value. |
 
 **Returns**:
 
@@ -188,7 +188,7 @@ Destroy the [OH_VObject](capi-rdb-oh-vobject.md) object and reclaim the memory o
 
 | Parameter | Description |
 | -- | -- |
-| [OH_VObject](capi-rdb-oh-vobject.md) *valueObject | Represents a pointer to an [OH_VObject](capi-rdb-oh-vobject.md) instance. |
+| [OH_VObject](capi-rdb-oh-vobject.md) \*valueObject | Represents a pointer to an [OH_VObject](capi-rdb-oh-vobject.md) instance. |
 
 **Returns**:
 

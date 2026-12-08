@@ -35,47 +35,47 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| [Image_ErrorCode OH_ComposeOptions_Create(OH_ComposeOptions **options)](#oh_composeoptions_create) | 创建OH_ComposeOptions实例。 |
-| [Image_ErrorCode OH_ComposeOptions_SetDesiredPixelFormat(OH_ComposeOptions *options, PIXEL_FORMAT desiredPixelFormat)](#oh_composeoptions_setdesiredpixelformat) | 设置OH_ComposeOptions中的目标像素格式。 |
-| [Image_ErrorCode OH_ComposeOptions_GetDesiredPixelFormat(OH_ComposeOptions *options, PIXEL_FORMAT *desiredPixelFormat)](#oh_composeoptions_getdesiredpixelformat) | 获取OH_ComposeOptions中的像素格式。 |
-| [Image_ErrorCode OH_ComposeOptions_Release(OH_ComposeOptions *options)](#oh_composeoptions_release) | 释放OH_ComposeOptions指针。 |
-| [Image_ErrorCode OH_PictureNative_CreatePicture(OH_PixelmapNative *mainPixelmap, OH_PictureNative **picture)](#oh_picturenative_createpicture) | 创建OH_PictureNative指针。 |
-| [Image_ErrorCode OH_PictureNative_GetMainPixelmap(OH_PictureNative *picture, OH_PixelmapNative **mainPixelmap)](#oh_picturenative_getmainpixelmap) | 获取主图的OH_PixelmapNative指针。 |
-| [Image_ErrorCode OH_PictureNative_GetHdrComposedPixelmap(OH_PictureNative *picture, OH_PixelmapNative **hdrPixelmap)](#oh_picturenative_gethdrcomposedpixelmap) | 获取hdr图的OH_PixelmapNative指针。 <br>使用约束：picture和hdrPixelmap均不能为空指针。Picture不支持HDR合成时，接口会返回IMAGE_UNSUPPORTED_OPERATION。 |
-| [Image_ErrorCode OH_PictureNative_GetHdrComposedPixelmapWithOptions(OH_PictureNative *picture, OH_ComposeOptions *options, OH_PixelmapNative **hdrPixelmap)](#oh_picturenative_gethdrcomposedpixelmapwithoptions) | 通过设置合成选项OH_ComposeOptions获取HDR图的OH_PixelmapNative指针。 <br>使用约束：picture、options和hdrPixelmap均不能为空指针。Picture不支持HDR合成时，接口会返回IMAGE_UNSUPPORTED_OPERATION。 |
-| [Image_ErrorCode OH_PictureNative_GetGainmapPixelmap(OH_PictureNative *picture, OH_PixelmapNative **gainmapPixelmap)](#oh_picturenative_getgainmappixelmap) | 获取增益图的OH_PixelmapNative指针。 |
-| [Image_ErrorCode OH_PictureNative_SetAuxiliaryPicture(OH_PictureNative *picture, Image_AuxiliaryPictureType type, OH_AuxiliaryPictureNative *auxiliaryPicture)](#oh_picturenative_setauxiliarypicture) | 设置辅助图。 <br>使用约束：picture和auxiliaryPicture均不能为空指针，type必须为当前支持的辅助图类型，且必须与auxiliaryPicture对象自身的辅助图类型一致。 |
-| [Image_ErrorCode OH_PictureNative_GetAuxiliaryPicture(OH_PictureNative *picture, Image_AuxiliaryPictureType type, OH_AuxiliaryPictureNative **auxiliaryPicture)](#oh_picturenative_getauxiliarypicture) | 根据类型获取辅助图。 <br>使用约束：picture和auxiliaryPicture均不能为空指针，type必须为当前支持的辅助图类型。 |
-| [Image_ErrorCode OH_PictureNative_GetMetadata(OH_PictureNative *picture, Image_MetadataType metadataType, OH_PictureMetadata **metadata)](#oh_picturenative_getmetadata) | 获取主图的元数据。 <br>使用约束：picture和metadata均不能为空指针，metadataType必须为Picture允许的元数据类型；不支持的元数据类型会返回IMAGE_UNSUPPORTED_METADATA。 |
-| [Image_ErrorCode OH_PictureNative_SetMetadata(OH_PictureNative *picture, Image_MetadataType metadataType, OH_PictureMetadata *metadata)](#oh_picturenative_setmetadata) | 设置主图的元数据。 <br>使用约束：picture和metadata均不能为空指针，metadataType必须为Picture允许的元数据类型。 |
-| [Image_ErrorCode OH_PictureNative_GetAuxiliaryPictureCount(OH_PictureNative *picture, uint32_t *count)](#oh_picturenative_getauxiliarypicturecount) | 获取辅助图数量。 |
-| [Image_ErrorCode OH_PictureNative_GetAuxiliaryPictureTypes(OH_PictureNative *picture, Image_AuxiliaryPictureType *auxiliaryPictureTypes, uint32_t *count)](#oh_picturenative_getauxiliarypicturetypes) | 获取辅助图类型。 |
-| [Image_ErrorCode OH_PictureNative_GetMetadataCount(OH_PictureNative *picture, uint32_t *count)](#oh_picturenative_getmetadatacount) | 获取Picture对象中元数据的数量。 |
-| [Image_ErrorCode OH_PictureNative_GetMetadataTypes(OH_PictureNative *picture, Image_MetadataType *metadataTypes, uint32_t *count)](#oh_picturenative_getmetadatatypes) | 获取Picture对象中元数据的类型。 |
-| [Image_ErrorCode OH_PictureNative_RemoveAuxiliaryPicture(OH_PictureNative *picture, Image_AuxiliaryPictureType type)](#oh_picturenative_removeauxiliarypicture) | 从Picture对象中移除辅助图。 |
-| [Image_ErrorCode OH_PictureNative_RemoveMetadata(OH_PictureNative *picture, Image_MetadataType type)](#oh_picturenative_removemetadata) | 从Picture对象中移除元数据。 |
-| [Image_ErrorCode OH_PictureNative_DeepCopyWithItems(OH_PictureNative *source, const OH_PictureNative_AuxiliaryPictureCopyItem *auxiliaryPictureCopyItems, uint32_t auxiliaryPictureCopyCount, const OH_PictureNative_MetadataCopyItem *metadataCopyItems, uint32_t metadataCopyCount, Image_AuxiliaryPictureType *sourceAuxPictureAsMainPixelMap, OH_PictureNative **picture)](#oh_picturenative_deepcopywithitems) | 创建PictureNative对象的深拷贝，并将指定的辅助图和元数据拷贝到指定的目标类型。 |
-| [Image_ErrorCode OH_PictureNative_Release(OH_PictureNative *picture)](#oh_picturenative_release) | 释放OH_PictureNative指针。 |
-| [Image_ErrorCode OH_AuxiliaryPictureNative_Create(uint8_t *data, size_t dataLength, Image_Size *size, Image_AuxiliaryPictureType type, OH_AuxiliaryPictureNative **auxiliaryPicture)](#oh_auxiliarypicturenative_create) | 创建OH_AuxiliaryPictureNative指针。该接口仅支持传入[PIXEL_FORMAT](capi-pixelmap-native-h.md#pixel_format)为BGRA_8888的连续像素数据，会创建出RGBA_8888的辅助图。 |
-| [Image_ErrorCode OH_AuxiliaryPictureNative_WritePixels(OH_AuxiliaryPictureNative *auxiliaryPicture, uint8_t *source, size_t bufferSize)](#oh_auxiliarypicturenative_writepixels) | 读取缓冲区的图像像素数据，并将结果写入辅助图中。 <br>使用约束：auxiliaryPicture和source均不能为空指针，bufferSize需与待写入像素数据大小匹配。 |
-| [Image_ErrorCode OH_AuxiliaryPictureNative_ReadPixels(OH_AuxiliaryPictureNative *auxiliaryPicture, uint8_t *destination, size_t *bufferSize)](#oh_auxiliarypicturenative_readpixels) | 读取辅助图的像素数据，结果写入缓冲区。 <br>使用约束：auxiliaryPicture、destination和bufferSize均不能为空指针，bufferSize需表示destination可写入的缓冲区大小；接口执行成功后， bufferSize会更新为实际读取的数据大小。 |
-| [Image_ErrorCode OH_AuxiliaryPictureNative_GetType(OH_AuxiliaryPictureNative *auxiliaryPicture, Image_AuxiliaryPictureType *type)](#oh_auxiliarypicturenative_gettype) | 获取辅助图类型。 |
-| [Image_ErrorCode OH_AuxiliaryPictureNative_GetInfo(OH_AuxiliaryPictureNative *auxiliaryPicture, OH_AuxiliaryPictureInfo **info)](#oh_auxiliarypicturenative_getinfo) | 获取辅助图信息。 <br>资源管理：接口成功返回的OH_AuxiliaryPictureInfo对象由调用方管理，使用完成后应调用OH_AuxiliaryPictureInfo_Release()释放。 |
-| [Image_ErrorCode OH_AuxiliaryPictureNative_SetInfo(OH_AuxiliaryPictureNative *auxiliaryPicture, OH_AuxiliaryPictureInfo *info)](#oh_auxiliarypicturenative_setinfo) | 设置辅助图信息。 <br>资源管理：接口会读取并保存OH_AuxiliaryPictureInfo中的信息值，接口返回后调用方仍需自行管理该OH_AuxiliaryPictureInfo对象的生命周期。 |
-| [Image_ErrorCode OH_AuxiliaryPictureNative_GetMetadata(OH_AuxiliaryPictureNative *auxiliaryPicture, Image_MetadataType metadataType, OH_PictureMetadata **metadata)](#oh_auxiliarypicturenative_getmetadata) | 获取辅助图的元数据。 |
-| [Image_ErrorCode OH_AuxiliaryPictureNative_SetMetadata(OH_AuxiliaryPictureNative *auxiliaryPicture, Image_MetadataType metadataType, OH_PictureMetadata *metadata)](#oh_auxiliarypicturenative_setmetadata) | 设置辅助图的元数据。 |
-| [Image_ErrorCode OH_AuxiliaryPictureNative_AcquirePixelmap(OH_AuxiliaryPictureNative *auxiliaryPicture, OH_PixelmapNative **pixelmap)](#oh_auxiliarypicturenative_acquirepixelmap) | 获取辅助图的OH_PixelmapNative对象。 |
-| [Image_ErrorCode OH_AuxiliaryPictureNative_Release(OH_AuxiliaryPictureNative *picture)](#oh_auxiliarypicturenative_release) | 释放OH_AuxiliaryPictureNative指针。 |
-| [Image_ErrorCode OH_AuxiliaryPictureInfo_Create(OH_AuxiliaryPictureInfo **info)](#oh_auxiliarypictureinfo_create) | 创建一个OH_AuxiliaryPictureInfo对象。 |
-| [Image_ErrorCode OH_AuxiliaryPictureInfo_GetType(OH_AuxiliaryPictureInfo *info, Image_AuxiliaryPictureType *type)](#oh_auxiliarypictureinfo_gettype) | 获取OH_AuxiliaryPictureInfo中的辅助图类型。 |
-| [Image_ErrorCode OH_AuxiliaryPictureInfo_SetType(OH_AuxiliaryPictureInfo *info, Image_AuxiliaryPictureType type)](#oh_auxiliarypictureinfo_settype) | 设置OH_AuxiliaryPictureInfo中的辅助图类型。 |
-| [Image_ErrorCode OH_AuxiliaryPictureInfo_GetSize(OH_AuxiliaryPictureInfo *info, Image_Size *size)](#oh_auxiliarypictureinfo_getsize) | 获取OH_AuxiliaryPictureInfo中的图片尺寸。 |
-| [Image_ErrorCode OH_AuxiliaryPictureInfo_SetSize(OH_AuxiliaryPictureInfo *info, Image_Size *size)](#oh_auxiliarypictureinfo_setsize) | Sets the image size in **OH_AuxiliaryPictureInfo**. |
-| [Image_ErrorCode OH_AuxiliaryPictureInfo_GetRowStride(OH_AuxiliaryPictureInfo *info, uint32_t *rowStride)](#oh_auxiliarypictureinfo_getrowstride) | 获取OH_AuxiliaryPictureInfo中的行跨距。 |
-| [Image_ErrorCode OH_AuxiliaryPictureInfo_SetRowStride(OH_AuxiliaryPictureInfo *info, uint32_t rowStride)](#oh_auxiliarypictureinfo_setrowstride) | 设置OH_AuxiliaryPictureInfo中的行跨距。 |
-| [Image_ErrorCode OH_AuxiliaryPictureInfo_GetPixelFormat(OH_AuxiliaryPictureInfo *info, PIXEL_FORMAT *pixelFormat)](#oh_auxiliarypictureinfo_getpixelformat) | 获取OH_AuxiliaryPictureInfo中的像素格式。 |
-| [Image_ErrorCode OH_AuxiliaryPictureInfo_SetPixelFormat(OH_AuxiliaryPictureInfo *info, PIXEL_FORMAT pixelFormat)](#oh_auxiliarypictureinfo_setpixelformat) | 设置OH_AuxiliaryPictureInfo中的像素格式。 |
-| [Image_ErrorCode OH_AuxiliaryPictureInfo_Release(OH_AuxiliaryPictureInfo *info)](#oh_auxiliarypictureinfo_release) | 释放OH_AuxiliaryPictureInfo指针。 |
+| [Image_ErrorCode OH_ComposeOptions_Create(OH_ComposeOptions \*\*options)](#oh_composeoptions_create) | 创建OH_ComposeOptions实例。 |
+| [Image_ErrorCode OH_ComposeOptions_SetDesiredPixelFormat(OH_ComposeOptions \*options, PIXEL_FORMAT desiredPixelFormat)](#oh_composeoptions_setdesiredpixelformat) | 设置OH_ComposeOptions中的目标像素格式。 |
+| [Image_ErrorCode OH_ComposeOptions_GetDesiredPixelFormat(OH_ComposeOptions \*options, PIXEL_FORMAT \*desiredPixelFormat)](#oh_composeoptions_getdesiredpixelformat) | 获取OH_ComposeOptions中的像素格式。 |
+| [Image_ErrorCode OH_ComposeOptions_Release(OH_ComposeOptions \*options)](#oh_composeoptions_release) | 释放OH_ComposeOptions指针。 |
+| [Image_ErrorCode OH_PictureNative_CreatePicture(OH_PixelmapNative \*mainPixelmap, OH_PictureNative \*\*picture)](#oh_picturenative_createpicture) | 创建OH_PictureNative指针。 |
+| [Image_ErrorCode OH_PictureNative_GetMainPixelmap(OH_PictureNative \*picture, OH_PixelmapNative \*\*mainPixelmap)](#oh_picturenative_getmainpixelmap) | 获取主图的OH_PixelmapNative指针。 |
+| [Image_ErrorCode OH_PictureNative_GetHdrComposedPixelmap(OH_PictureNative \*picture, OH_PixelmapNative \*\*hdrPixelmap)](#oh_picturenative_gethdrcomposedpixelmap) | 获取hdr图的OH_PixelmapNative指针。 <br>使用约束：picture和hdrPixelmap均不能为空指针。Picture不支持HDR合成时，接口会返回IMAGE_UNSUPPORTED_OPERATION。 |
+| [Image_ErrorCode OH_PictureNative_GetHdrComposedPixelmapWithOptions(OH_PictureNative \*picture, OH_ComposeOptions \*options, OH_PixelmapNative \*\*hdrPixelmap)](#oh_picturenative_gethdrcomposedpixelmapwithoptions) | 通过设置合成选项OH_ComposeOptions获取HDR图的OH_PixelmapNative指针。 <br>使用约束：picture、options和hdrPixelmap均不能为空指针。Picture不支持HDR合成时，接口会返回IMAGE_UNSUPPORTED_OPERATION。 |
+| [Image_ErrorCode OH_PictureNative_GetGainmapPixelmap(OH_PictureNative \*picture, OH_PixelmapNative \*\*gainmapPixelmap)](#oh_picturenative_getgainmappixelmap) | 获取增益图的OH_PixelmapNative指针。 |
+| [Image_ErrorCode OH_PictureNative_SetAuxiliaryPicture(OH_PictureNative \*picture, Image_AuxiliaryPictureType type, OH_AuxiliaryPictureNative \*auxiliaryPicture)](#oh_picturenative_setauxiliarypicture) | 设置辅助图。 <br>使用约束：picture和auxiliaryPicture均不能为空指针，type必须为当前支持的辅助图类型，且必须与auxiliaryPicture对象自身的辅助图类型一致。 |
+| [Image_ErrorCode OH_PictureNative_GetAuxiliaryPicture(OH_PictureNative \*picture, Image_AuxiliaryPictureType type, OH_AuxiliaryPictureNative \*\*auxiliaryPicture)](#oh_picturenative_getauxiliarypicture) | 根据类型获取辅助图。 <br>使用约束：picture和auxiliaryPicture均不能为空指针，type必须为当前支持的辅助图类型。 |
+| [Image_ErrorCode OH_PictureNative_GetMetadata(OH_PictureNative \*picture, Image_MetadataType metadataType, OH_PictureMetadata \*\*metadata)](#oh_picturenative_getmetadata) | 获取主图的元数据。 <br>使用约束：picture和metadata均不能为空指针，metadataType必须为Picture允许的元数据类型；不支持的元数据类型会返回IMAGE_UNSUPPORTED_METADATA。 |
+| [Image_ErrorCode OH_PictureNative_SetMetadata(OH_PictureNative \*picture, Image_MetadataType metadataType, OH_PictureMetadata \*metadata)](#oh_picturenative_setmetadata) | 设置主图的元数据。 <br>使用约束：picture和metadata均不能为空指针，metadataType必须为Picture允许的元数据类型。 |
+| [Image_ErrorCode OH_PictureNative_GetAuxiliaryPictureCount(OH_PictureNative \*picture, uint32_t \*count)](#oh_picturenative_getauxiliarypicturecount) | 获取辅助图数量。 |
+| [Image_ErrorCode OH_PictureNative_GetAuxiliaryPictureTypes(OH_PictureNative \*picture, Image_AuxiliaryPictureType \*auxiliaryPictureTypes, uint32_t \*count)](#oh_picturenative_getauxiliarypicturetypes) | 获取辅助图类型。 |
+| [Image_ErrorCode OH_PictureNative_GetMetadataCount(OH_PictureNative \*picture, uint32_t \*count)](#oh_picturenative_getmetadatacount) | 获取Picture对象中元数据的数量。 |
+| [Image_ErrorCode OH_PictureNative_GetMetadataTypes(OH_PictureNative \*picture, Image_MetadataType \*metadataTypes, uint32_t \*count)](#oh_picturenative_getmetadatatypes) | 获取Picture对象中元数据的类型。 |
+| [Image_ErrorCode OH_PictureNative_RemoveAuxiliaryPicture(OH_PictureNative \*picture, Image_AuxiliaryPictureType type)](#oh_picturenative_removeauxiliarypicture) | 从Picture对象中移除辅助图。 |
+| [Image_ErrorCode OH_PictureNative_RemoveMetadata(OH_PictureNative \*picture, Image_MetadataType type)](#oh_picturenative_removemetadata) | 从Picture对象中移除元数据。 |
+| [Image_ErrorCode OH_PictureNative_DeepCopyWithItems(OH_PictureNative \*source, const OH_PictureNative_AuxiliaryPictureCopyItem \*auxiliaryPictureCopyItems, uint32_t auxiliaryPictureCopyCount, const OH_PictureNative_MetadataCopyItem \*metadataCopyItems, uint32_t metadataCopyCount, Image_AuxiliaryPictureType \*sourceAuxPictureAsMainPixelMap, OH_PictureNative \*\*picture)](#oh_picturenative_deepcopywithitems) | 创建PictureNative对象的深拷贝，并将指定的辅助图和元数据拷贝到指定的目标类型。 |
+| [Image_ErrorCode OH_PictureNative_Release(OH_PictureNative \*picture)](#oh_picturenative_release) | 释放OH_PictureNative指针。 |
+| [Image_ErrorCode OH_AuxiliaryPictureNative_Create(uint8_t \*data, size_t dataLength, Image_Size \*size, Image_AuxiliaryPictureType type, OH_AuxiliaryPictureNative \*\*auxiliaryPicture)](#oh_auxiliarypicturenative_create) | 创建OH_AuxiliaryPictureNative指针。该接口仅支持传入[PIXEL_FORMAT](capi-pixelmap-native-h.md#pixel_format)为BGRA_8888的连续像素数据，会创建出RGBA_8888的辅助图。 |
+| [Image_ErrorCode OH_AuxiliaryPictureNative_WritePixels(OH_AuxiliaryPictureNative \*auxiliaryPicture, uint8_t \*source, size_t bufferSize)](#oh_auxiliarypicturenative_writepixels) | 读取缓冲区的图像像素数据，并将结果写入辅助图中。 <br>使用约束：auxiliaryPicture和source均不能为空指针，bufferSize需与待写入像素数据大小匹配。 |
+| [Image_ErrorCode OH_AuxiliaryPictureNative_ReadPixels(OH_AuxiliaryPictureNative \*auxiliaryPicture, uint8_t \*destination, size_t \*bufferSize)](#oh_auxiliarypicturenative_readpixels) | 读取辅助图的像素数据，结果写入缓冲区。 <br>使用约束：auxiliaryPicture、destination和bufferSize均不能为空指针，bufferSize需表示destination可写入的缓冲区大小；接口执行成功后， bufferSize会更新为实际读取的数据大小。 |
+| [Image_ErrorCode OH_AuxiliaryPictureNative_GetType(OH_AuxiliaryPictureNative \*auxiliaryPicture, Image_AuxiliaryPictureType \*type)](#oh_auxiliarypicturenative_gettype) | 获取辅助图类型。 |
+| [Image_ErrorCode OH_AuxiliaryPictureNative_GetInfo(OH_AuxiliaryPictureNative \*auxiliaryPicture, OH_AuxiliaryPictureInfo \*\*info)](#oh_auxiliarypicturenative_getinfo) | 获取辅助图信息。 <br>资源管理：接口成功返回的OH_AuxiliaryPictureInfo对象由调用方管理，使用完成后应调用OH_AuxiliaryPictureInfo_Release()释放。 |
+| [Image_ErrorCode OH_AuxiliaryPictureNative_SetInfo(OH_AuxiliaryPictureNative \*auxiliaryPicture, OH_AuxiliaryPictureInfo \*info)](#oh_auxiliarypicturenative_setinfo) | 设置辅助图信息。 <br>资源管理：接口会读取并保存OH_AuxiliaryPictureInfo中的信息值，接口返回后调用方仍需自行管理该OH_AuxiliaryPictureInfo对象的生命周期。 |
+| [Image_ErrorCode OH_AuxiliaryPictureNative_GetMetadata(OH_AuxiliaryPictureNative \*auxiliaryPicture, Image_MetadataType metadataType, OH_PictureMetadata \*\*metadata)](#oh_auxiliarypicturenative_getmetadata) | 获取辅助图的元数据。 |
+| [Image_ErrorCode OH_AuxiliaryPictureNative_SetMetadata(OH_AuxiliaryPictureNative \*auxiliaryPicture, Image_MetadataType metadataType, OH_PictureMetadata \*metadata)](#oh_auxiliarypicturenative_setmetadata) | 设置辅助图的元数据。 |
+| [Image_ErrorCode OH_AuxiliaryPictureNative_AcquirePixelmap(OH_AuxiliaryPictureNative \*auxiliaryPicture, OH_PixelmapNative \*\*pixelmap)](#oh_auxiliarypicturenative_acquirepixelmap) | 获取辅助图的OH_PixelmapNative对象。 |
+| [Image_ErrorCode OH_AuxiliaryPictureNative_Release(OH_AuxiliaryPictureNative \*picture)](#oh_auxiliarypicturenative_release) | 释放OH_AuxiliaryPictureNative指针。 |
+| [Image_ErrorCode OH_AuxiliaryPictureInfo_Create(OH_AuxiliaryPictureInfo \*\*info)](#oh_auxiliarypictureinfo_create) | 创建一个OH_AuxiliaryPictureInfo对象。 |
+| [Image_ErrorCode OH_AuxiliaryPictureInfo_GetType(OH_AuxiliaryPictureInfo \*info, Image_AuxiliaryPictureType \*type)](#oh_auxiliarypictureinfo_gettype) | 获取OH_AuxiliaryPictureInfo中的辅助图类型。 |
+| [Image_ErrorCode OH_AuxiliaryPictureInfo_SetType(OH_AuxiliaryPictureInfo \*info, Image_AuxiliaryPictureType type)](#oh_auxiliarypictureinfo_settype) | 设置OH_AuxiliaryPictureInfo中的辅助图类型。 |
+| [Image_ErrorCode OH_AuxiliaryPictureInfo_GetSize(OH_AuxiliaryPictureInfo \*info, Image_Size \*size)](#oh_auxiliarypictureinfo_getsize) | 获取OH_AuxiliaryPictureInfo中的图片尺寸。 |
+| [Image_ErrorCode OH_AuxiliaryPictureInfo_SetSize(OH_AuxiliaryPictureInfo \*info, Image_Size \*size)](#oh_auxiliarypictureinfo_setsize) | Sets the image size in **OH_AuxiliaryPictureInfo**. |
+| [Image_ErrorCode OH_AuxiliaryPictureInfo_GetRowStride(OH_AuxiliaryPictureInfo \*info, uint32_t \*rowStride)](#oh_auxiliarypictureinfo_getrowstride) | 获取OH_AuxiliaryPictureInfo中的行跨距。 |
+| [Image_ErrorCode OH_AuxiliaryPictureInfo_SetRowStride(OH_AuxiliaryPictureInfo \*info, uint32_t rowStride)](#oh_auxiliarypictureinfo_setrowstride) | 设置OH_AuxiliaryPictureInfo中的行跨距。 |
+| [Image_ErrorCode OH_AuxiliaryPictureInfo_GetPixelFormat(OH_AuxiliaryPictureInfo \*info, PIXEL_FORMAT \*pixelFormat)](#oh_auxiliarypictureinfo_getpixelformat) | 获取OH_AuxiliaryPictureInfo中的像素格式。 |
+| [Image_ErrorCode OH_AuxiliaryPictureInfo_SetPixelFormat(OH_AuxiliaryPictureInfo \*info, PIXEL_FORMAT pixelFormat)](#oh_auxiliarypictureinfo_setpixelformat) | 设置OH_AuxiliaryPictureInfo中的像素格式。 |
+| [Image_ErrorCode OH_AuxiliaryPictureInfo_Release(OH_AuxiliaryPictureInfo \*info)](#oh_auxiliarypictureinfo_release) | 释放OH_AuxiliaryPictureInfo指针。 |
 
 ## 枚举类型说明
 
@@ -128,7 +128,7 @@ Image_ErrorCode OH_ComposeOptions_Create(OH_ComposeOptions **options)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_ComposeOptions](capi-image-nativemodule-oh-composeoptions.md) **options | 被操作的OH_ComposeOptions指针。 |
+| [OH_ComposeOptions](capi-image-nativemodule-oh-composeoptions.md) \*\*options | 被操作的OH_ComposeOptions指针。 |
 
 **返回值：**
 
@@ -156,7 +156,7 @@ Image_ErrorCode OH_ComposeOptions_SetDesiredPixelFormat(OH_ComposeOptions *optio
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_ComposeOptions](capi-image-nativemodule-oh-composeoptions.md) *options | 被操作的OH_ComposeOptions指针。 |
+| [OH_ComposeOptions](capi-image-nativemodule-oh-composeoptions.md) \*options | 被操作的OH_ComposeOptions指针。 |
 | [PIXEL_FORMAT](capi-pixelmap-native-h.md#pixel_format) desiredPixelFormat | 被设置的像素格式，支持RGBA_1010102、YCBCR_P010和YCRCB_P010格式。 |
 
 **返回值：**
@@ -185,8 +185,8 @@ Image_ErrorCode OH_ComposeOptions_GetDesiredPixelFormat(OH_ComposeOptions *optio
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_ComposeOptions](capi-image-nativemodule-oh-composeoptions.md) *options | 被操作的OH_ComposeOptions指针。 |
-| [PIXEL_FORMAT](capi-pixelmap-native-h.md#pixel_format) *desiredPixelFormat | 合成选项中的像素格式。 |
+| [OH_ComposeOptions](capi-image-nativemodule-oh-composeoptions.md) \*options | 被操作的OH_ComposeOptions指针。 |
+| [PIXEL_FORMAT](capi-pixelmap-native-h.md#pixel_format) \*desiredPixelFormat | 合成选项中的像素格式。 |
 
 **返回值：**
 
@@ -214,7 +214,7 @@ Image_ErrorCode OH_ComposeOptions_Release(OH_ComposeOptions *options)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_ComposeOptions](capi-image-nativemodule-oh-composeoptions.md) *options | 被操作的OH_ComposeOptions指针。 |
+| [OH_ComposeOptions](capi-image-nativemodule-oh-composeoptions.md) \*options | 被操作的OH_ComposeOptions指针。 |
 
 **返回值：**
 
@@ -242,8 +242,8 @@ Image_ErrorCode OH_PictureNative_CreatePicture(OH_PixelmapNative *mainPixelmap, 
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *mainPixelmap | 主图的OH_PixelmapNative指针。 |
-| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) **picture | 被创建的OH_PictureNative指针。 |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*mainPixelmap | 主图的OH_PixelmapNative指针。 |
+| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) \*\*picture | 被创建的OH_PictureNative指针。 |
 
 **返回值：**
 
@@ -271,8 +271,8 @@ Image_ErrorCode OH_PictureNative_GetMainPixelmap(OH_PictureNative *picture, OH_P
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) *picture | 被操作的OH_PictureNative指针。 |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) **mainPixelmap | 获取的OH_PixelmapNative指针。 |
+| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) \*picture | 被操作的OH_PictureNative指针。 |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*\*mainPixelmap | 获取的OH_PixelmapNative指针。 |
 
 **返回值：**
 
@@ -300,8 +300,8 @@ Image_ErrorCode OH_PictureNative_GetHdrComposedPixelmap(OH_PictureNative *pictur
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) *picture | 被操作的OH_PictureNative指针。 |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) **hdrPixelmap | 获取的hdr图OH_PixelmapNative指针。 |
+| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) \*picture | 被操作的OH_PictureNative指针。 |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*\*hdrPixelmap | 获取的hdr图OH_PixelmapNative指针。 |
 
 **返回值：**
 
@@ -329,9 +329,9 @@ Image_ErrorCode OH_PictureNative_GetHdrComposedPixelmapWithOptions(OH_PictureNat
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) *picture | 被操作的OH_PictureNative指针。 |
-| [OH_ComposeOptions](capi-image-nativemodule-oh-composeoptions.md) *options | 合成选项OH_ComposeOptions指针。 |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) **hdrPixelmap | 获取的HDR图OH_PixelmapNative指针。 |
+| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) \*picture | 被操作的OH_PictureNative指针。 |
+| [OH_ComposeOptions](capi-image-nativemodule-oh-composeoptions.md) \*options | 合成选项OH_ComposeOptions指针。 |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*\*hdrPixelmap | 获取的HDR图OH_PixelmapNative指针。 |
 
 **返回值：**
 
@@ -359,8 +359,8 @@ Image_ErrorCode OH_PictureNative_GetGainmapPixelmap(OH_PictureNative *picture, O
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) *picture | 被操作的OH_PictureNative指针。 |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) **gainmapPixelmap | 获取的增益图OH_PixelmapNative指针。 |
+| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) \*picture | 被操作的OH_PictureNative指针。 |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*\*gainmapPixelmap | 获取的增益图OH_PixelmapNative指针。 |
 
 **返回值：**
 
@@ -388,9 +388,9 @@ Image_ErrorCode OH_PictureNative_SetAuxiliaryPicture(OH_PictureNative *picture, 
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) *picture | 被操作的OH_PictureNative指针。 |
+| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) \*picture | 被操作的OH_PictureNative指针。 |
 | [Image_AuxiliaryPictureType](capi-picture-native-h.md#image_auxiliarypicturetype) type | 辅助图的类型。 |
-| [OH_AuxiliaryPictureNative](capi-image-nativemodule-oh-auxiliarypicturenative.md) *auxiliaryPicture | 设置的OH_AuxiliaryPictureNative指针。 |
+| [OH_AuxiliaryPictureNative](capi-image-nativemodule-oh-auxiliarypicturenative.md) \*auxiliaryPicture | 设置的OH_AuxiliaryPictureNative指针。 |
 
 **返回值：**
 
@@ -418,9 +418,9 @@ Image_ErrorCode OH_PictureNative_GetAuxiliaryPicture(OH_PictureNative *picture, 
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) *picture | 被操作的OH_PictureNative指针。 |
+| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) \*picture | 被操作的OH_PictureNative指针。 |
 | [Image_AuxiliaryPictureType](capi-picture-native-h.md#image_auxiliarypicturetype) type | 辅助图类型。 |
-| [OH_AuxiliaryPictureNative](capi-image-nativemodule-oh-auxiliarypicturenative.md) **auxiliaryPicture | 获取的OH_AuxiliaryPictureNative指针。 |
+| [OH_AuxiliaryPictureNative](capi-image-nativemodule-oh-auxiliarypicturenative.md) \*\*auxiliaryPicture | 获取的OH_AuxiliaryPictureNative指针。 |
 
 **返回值：**
 
@@ -448,9 +448,9 @@ Image_ErrorCode OH_PictureNative_GetMetadata(OH_PictureNative *picture, Image_Me
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) *picture | 被操作的OH_PictureNative指针。 |
+| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) \*picture | 被操作的OH_PictureNative指针。 |
 | [Image_MetadataType](capi-image-common-h.md#image_metadatatype) metadataType | 元数据类型。 |
-| [OH_PictureMetadata](capi-image-nativemodule-oh-picturemetadata.md) **metadata | 主图的元数据。 |
+| [OH_PictureMetadata](capi-image-nativemodule-oh-picturemetadata.md) \*\*metadata | 主图的元数据。 |
 
 **返回值：**
 
@@ -478,9 +478,9 @@ Image_ErrorCode OH_PictureNative_SetMetadata(OH_PictureNative *picture, Image_Me
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) *picture | 被操作的OH_PictureNative指针。 |
+| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) \*picture | 被操作的OH_PictureNative指针。 |
 | [Image_MetadataType](capi-image-common-h.md#image_metadatatype) metadataType | 元数据类型。 |
-| [OH_PictureMetadata](capi-image-nativemodule-oh-picturemetadata.md) *metadata | 将设置的元数据。 |
+| [OH_PictureMetadata](capi-image-nativemodule-oh-picturemetadata.md) \*metadata | 将设置的元数据。 |
 
 **返回值：**
 
@@ -508,8 +508,8 @@ Image_ErrorCode OH_PictureNative_GetAuxiliaryPictureCount(OH_PictureNative *pict
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) *picture | 指向OH_PictureNative对象的指针。 |
-| uint32_t *count | 辅助图数量。 |
+| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) \*picture | 指向OH_PictureNative对象的指针。 |
+| uint32_t \*count | 辅助图数量。 |
 
 **返回值：**
 
@@ -537,9 +537,9 @@ Image_ErrorCode OH_PictureNative_GetAuxiliaryPictureTypes(OH_PictureNative *pict
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) *picture | 指向OH_PictureNative对象的指针。 |
-| [Image_AuxiliaryPictureType](capi-picture-native-h.md#image_auxiliarypicturetype) *auxiliaryPictureTypes | 指向接收辅助图类型的数组的指针。 |
-| uint32_t *count | 输入时，为辅助图类型数组的大小。输出时，为辅助图的实际数量。 |
+| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) \*picture | 指向OH_PictureNative对象的指针。 |
+| [Image_AuxiliaryPictureType](capi-picture-native-h.md#image_auxiliarypicturetype) \*auxiliaryPictureTypes | 指向接收辅助图类型的数组的指针。 |
+| uint32_t \*count | 输入时，为辅助图类型数组的大小。输出时，为辅助图的实际数量。 |
 
 **返回值：**
 
@@ -567,8 +567,8 @@ Image_ErrorCode OH_PictureNative_GetMetadataCount(OH_PictureNative *picture, uin
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) *picture | 指向OH_PictureNative对象的指针。 |
-| uint32_t *count | 元数据数量。 |
+| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) \*picture | 指向OH_PictureNative对象的指针。 |
+| uint32_t \*count | 元数据数量。 |
 
 **返回值：**
 
@@ -596,9 +596,9 @@ Image_ErrorCode OH_PictureNative_GetMetadataTypes(OH_PictureNative *picture, Ima
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) *picture | 指向OH_PictureNative对象的指针。 |
-| [Image_MetadataType](capi-image-common-h.md#image_metadatatype) *metadataTypes | 接收元数据类型的数组指针。 |
-| uint32_t *count | 输入时，metadataTypes数组的大小。输出时，元数据的实际数量。 |
+| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) \*picture | 指向OH_PictureNative对象的指针。 |
+| [Image_MetadataType](capi-image-common-h.md#image_metadatatype) \*metadataTypes | 接收元数据类型的数组指针。 |
+| uint32_t \*count | 输入时，metadataTypes数组的大小。输出时，元数据的实际数量。 |
 
 **返回值：**
 
@@ -626,7 +626,7 @@ Image_ErrorCode OH_PictureNative_RemoveAuxiliaryPicture(OH_PictureNative *pictur
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) *picture | 指向OH_PictureNative对象的指针。 |
+| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) \*picture | 指向OH_PictureNative对象的指针。 |
 | [Image_AuxiliaryPictureType](capi-picture-native-h.md#image_auxiliarypicturetype) type | 移除的辅助图类型。 |
 
 **返回值：**
@@ -655,7 +655,7 @@ Image_ErrorCode OH_PictureNative_RemoveMetadata(OH_PictureNative *picture, Image
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) *picture | 指向OH_PictureNative对象的指针。 |
+| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) \*picture | 指向OH_PictureNative对象的指针。 |
 | [Image_MetadataType](capi-image-common-h.md#image_metadatatype) type | 移除的元数据类型。 |
 
 **返回值：**
@@ -686,13 +686,13 @@ Image_ErrorCode OH_PictureNative_DeepCopyWithItems(OH_PictureNative *source, con
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) *source | 源PictureNative对象，不能为NULL。 |
-| [const OH_PictureNative_AuxiliaryPictureCopyItem](capi-image-nativemodule-oh-picturenative-auxiliarypicturecopyitem.md) *auxiliaryPictureCopyItems | 描述需要拷贝的辅助图的结构体。包括源辅助图和目标辅助图类型。如果auxiliaryPictureCopyCount为0，可以为NULL。 |
+| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) \*source | 源PictureNative对象，不能为NULL。 |
+| [const OH_PictureNative_AuxiliaryPictureCopyItem](capi-image-nativemodule-oh-picturenative-auxiliarypicturecopyitem.md) \*auxiliaryPictureCopyItems | 描述需要拷贝的辅助图的结构体。包括源辅助图和目标辅助图类型。如果auxiliaryPictureCopyCount为0，可以为NULL。 |
 | uint32_t auxiliaryPictureCopyCount | 需要拷贝的辅助图数量。 |
-| [const OH_PictureNative_MetadataCopyItem](capi-image-nativemodule-oh-picturenative-metadatacopyitem.md) *metadataCopyItems | 描述需要拷贝的元数据的结构体。包括源元数据类型和目标元数据类型。如果metadataCopyCount为0，可以为NULL。 |
+| [const OH_PictureNative_MetadataCopyItem](capi-image-nativemodule-oh-picturenative-metadatacopyitem.md) \*metadataCopyItems | 描述需要拷贝的元数据的结构体。包括源元数据类型和目标元数据类型。如果metadataCopyCount为0，可以为NULL。 |
 | uint32_t metadataCopyCount | 需要拷贝的元数据数量。 |
-| [Image_AuxiliaryPictureType](capi-picture-native-h.md#image_auxiliarypicturetype) *sourceAuxPictureAsMainPixelMap | 指定源图片中作为拷贝图片主图的辅助图类型。如果应使用原始主图，可以为NULL。 |
-| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) **picture | 输出参数，用于接收新创建的PictureNative对象。当调用者不再需要时释放该对象。 |
+| [Image_AuxiliaryPictureType](capi-picture-native-h.md#image_auxiliarypicturetype) \*sourceAuxPictureAsMainPixelMap | 指定源图片中作为拷贝图片主图的辅助图类型。如果应使用原始主图，可以为NULL。 |
+| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) \*\*picture | 输出参数，用于接收新创建的PictureNative对象。当调用者不再需要时释放该对象。 |
 
 **返回值：**
 
@@ -720,7 +720,7 @@ Image_ErrorCode OH_PictureNative_Release(OH_PictureNative *picture)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) *picture | 被操作的OH_PictureNative指针。 |
+| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) \*picture | 被操作的OH_PictureNative指针。 |
 
 **返回值：**
 
@@ -748,11 +748,11 @@ Image_ErrorCode OH_AuxiliaryPictureNative_Create(uint8_t *data, size_t dataLengt
 
 | 参数项 | 描述 |
 | -- | -- |
-| uint8_t *data | 图像数据。 |
+| uint8_t \*data | 图像数据。 |
 | size_t dataLength | 图像数据长度。 |
-| [Image_Size](capi-image-nativemodule-image-size.md) *size | 辅助图尺寸。 |
+| [Image_Size](capi-image-nativemodule-image-size.md) \*size | 辅助图尺寸。 |
 | [Image_AuxiliaryPictureType](capi-picture-native-h.md#image_auxiliarypicturetype) type | 辅助图类型。 |
-| [OH_AuxiliaryPictureNative](capi-image-nativemodule-oh-auxiliarypicturenative.md) **auxiliaryPicture | 被创建的OH_AuxiliaryPictureNative指针。 |
+| [OH_AuxiliaryPictureNative](capi-image-nativemodule-oh-auxiliarypicturenative.md) \*\*auxiliaryPicture | 被创建的OH_AuxiliaryPictureNative指针。 |
 
 **返回值：**
 
@@ -780,8 +780,8 @@ Image_ErrorCode OH_AuxiliaryPictureNative_WritePixels(OH_AuxiliaryPictureNative 
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AuxiliaryPictureNative](capi-image-nativemodule-oh-auxiliarypicturenative.md) *auxiliaryPicture | 被操作的OH_AuxiliaryPictureNative指针。 |
-| uint8_t *source | 将被写入的图像像素数据。 |
+| [OH_AuxiliaryPictureNative](capi-image-nativemodule-oh-auxiliarypicturenative.md) \*auxiliaryPicture | 被操作的OH_AuxiliaryPictureNative指针。 |
+| uint8_t \*source | 将被写入的图像像素数据。 |
 | size_t bufferSize | 图像像素数据长度。 |
 
 **返回值：**
@@ -810,9 +810,9 @@ Image_ErrorCode OH_AuxiliaryPictureNative_ReadPixels(OH_AuxiliaryPictureNative *
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AuxiliaryPictureNative](capi-image-nativemodule-oh-auxiliarypicturenative.md) *auxiliaryPicture | 被操作的OH_AuxiliaryPictureNative指针。 |
-| uint8_t *destination | 缓冲区，获取的辅助图像素数据写入到该内存区域内。 |
-| size_t *bufferSize | 缓冲区大小。 |
+| [OH_AuxiliaryPictureNative](capi-image-nativemodule-oh-auxiliarypicturenative.md) \*auxiliaryPicture | 被操作的OH_AuxiliaryPictureNative指针。 |
+| uint8_t \*destination | 缓冲区，获取的辅助图像素数据写入到该内存区域内。 |
+| size_t \*bufferSize | 缓冲区大小。 |
 
 **返回值：**
 
@@ -840,8 +840,8 @@ Image_ErrorCode OH_AuxiliaryPictureNative_GetType(OH_AuxiliaryPictureNative *aux
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AuxiliaryPictureNative](capi-image-nativemodule-oh-auxiliarypicturenative.md) *auxiliaryPicture | 被操作的OH_AuxiliaryPictureNative指针。 |
-| [Image_AuxiliaryPictureType](capi-picture-native-h.md#image_auxiliarypicturetype) *type | 辅助图类型。 |
+| [OH_AuxiliaryPictureNative](capi-image-nativemodule-oh-auxiliarypicturenative.md) \*auxiliaryPicture | 被操作的OH_AuxiliaryPictureNative指针。 |
+| [Image_AuxiliaryPictureType](capi-picture-native-h.md#image_auxiliarypicturetype) \*type | 辅助图类型。 |
 
 **返回值：**
 
@@ -869,8 +869,8 @@ Image_ErrorCode OH_AuxiliaryPictureNative_GetInfo(OH_AuxiliaryPictureNative *aux
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AuxiliaryPictureNative](capi-image-nativemodule-oh-auxiliarypicturenative.md) *auxiliaryPicture | 被操作的OH_AuxiliaryPictureNative指针。 |
-| [OH_AuxiliaryPictureInfo](capi-image-nativemodule-oh-auxiliarypictureinfo.md) **info | 辅助图信息。 |
+| [OH_AuxiliaryPictureNative](capi-image-nativemodule-oh-auxiliarypicturenative.md) \*auxiliaryPicture | 被操作的OH_AuxiliaryPictureNative指针。 |
+| [OH_AuxiliaryPictureInfo](capi-image-nativemodule-oh-auxiliarypictureinfo.md) \*\*info | 辅助图信息。 |
 
 **返回值：**
 
@@ -898,8 +898,8 @@ Image_ErrorCode OH_AuxiliaryPictureNative_SetInfo(OH_AuxiliaryPictureNative *aux
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AuxiliaryPictureNative](capi-image-nativemodule-oh-auxiliarypicturenative.md) *auxiliaryPicture | 将操作的OH_AuxiliaryPictureNative指针。 |
-| [OH_AuxiliaryPictureInfo](capi-image-nativemodule-oh-auxiliarypictureinfo.md) *info | 将要设置的辅助图信息。 |
+| [OH_AuxiliaryPictureNative](capi-image-nativemodule-oh-auxiliarypicturenative.md) \*auxiliaryPicture | 将操作的OH_AuxiliaryPictureNative指针。 |
+| [OH_AuxiliaryPictureInfo](capi-image-nativemodule-oh-auxiliarypictureinfo.md) \*info | 将要设置的辅助图信息。 |
 
 **返回值：**
 
@@ -927,9 +927,9 @@ Image_ErrorCode OH_AuxiliaryPictureNative_GetMetadata(OH_AuxiliaryPictureNative 
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AuxiliaryPictureNative](capi-image-nativemodule-oh-auxiliarypicturenative.md) *auxiliaryPicture | 将操作的OH_AuxiliaryPictureNative指针。 |
+| [OH_AuxiliaryPictureNative](capi-image-nativemodule-oh-auxiliarypicturenative.md) \*auxiliaryPicture | 将操作的OH_AuxiliaryPictureNative指针。 |
 | [Image_MetadataType](capi-image-common-h.md#image_metadatatype) metadataType | 元数据类型。 |
-| [OH_PictureMetadata](capi-image-nativemodule-oh-picturemetadata.md) **metadata | 获取的元数据。 |
+| [OH_PictureMetadata](capi-image-nativemodule-oh-picturemetadata.md) \*\*metadata | 获取的元数据。 |
 
 **返回值：**
 
@@ -957,9 +957,9 @@ Image_ErrorCode OH_AuxiliaryPictureNative_SetMetadata(OH_AuxiliaryPictureNative 
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AuxiliaryPictureNative](capi-image-nativemodule-oh-auxiliarypicturenative.md) *auxiliaryPicture | 将操作的OH_AuxiliaryPictureNative指针。 |
+| [OH_AuxiliaryPictureNative](capi-image-nativemodule-oh-auxiliarypicturenative.md) \*auxiliaryPicture | 将操作的OH_AuxiliaryPictureNative指针。 |
 | [Image_MetadataType](capi-image-common-h.md#image_metadatatype) metadataType | 元数据类型。 |
-| [OH_PictureMetadata](capi-image-nativemodule-oh-picturemetadata.md) *metadata | 将要设置的元数据。 |
+| [OH_PictureMetadata](capi-image-nativemodule-oh-picturemetadata.md) \*metadata | 将要设置的元数据。 |
 
 **返回值：**
 
@@ -989,8 +989,8 @@ Image_ErrorCode OH_AuxiliaryPictureNative_AcquirePixelmap(OH_AuxiliaryPictureNat
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AuxiliaryPictureNative](capi-image-nativemodule-oh-auxiliarypicturenative.md) *auxiliaryPicture | 指向OH_AuxiliaryPictureNative对象的指针。 |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) **pixelmap | 输出参数，用于接收获取到的OH_PixelmapNative对象地址。 |
+| [OH_AuxiliaryPictureNative](capi-image-nativemodule-oh-auxiliarypicturenative.md) \*auxiliaryPicture | 指向OH_AuxiliaryPictureNative对象的指针。 |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) \*\*pixelmap | 输出参数，用于接收获取到的OH_PixelmapNative对象地址。 |
 
 **返回值：**
 
@@ -1018,7 +1018,7 @@ Image_ErrorCode OH_AuxiliaryPictureNative_Release(OH_AuxiliaryPictureNative *pic
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AuxiliaryPictureNative](capi-image-nativemodule-oh-auxiliarypicturenative.md) *picture | 将操作的OH_AuxiliaryPictureNative指针。 |
+| [OH_AuxiliaryPictureNative](capi-image-nativemodule-oh-auxiliarypicturenative.md) \*picture | 将操作的OH_AuxiliaryPictureNative指针。 |
 
 **返回值：**
 
@@ -1046,7 +1046,7 @@ Image_ErrorCode OH_AuxiliaryPictureInfo_Create(OH_AuxiliaryPictureInfo **info)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AuxiliaryPictureInfo](capi-image-nativemodule-oh-auxiliarypictureinfo.md) **info | 将操作的OH_AuxiliaryPictureInfo指针。 |
+| [OH_AuxiliaryPictureInfo](capi-image-nativemodule-oh-auxiliarypictureinfo.md) \*\*info | 将操作的OH_AuxiliaryPictureInfo指针。 |
 
 **返回值：**
 
@@ -1074,8 +1074,8 @@ Image_ErrorCode OH_AuxiliaryPictureInfo_GetType(OH_AuxiliaryPictureInfo *info, I
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AuxiliaryPictureInfo](capi-image-nativemodule-oh-auxiliarypictureinfo.md) *info | 将操作的OH_AuxiliaryPictureInfo指针。 |
-| [Image_AuxiliaryPictureType](capi-picture-native-h.md#image_auxiliarypicturetype) *type | 获取的辅助图类型。 |
+| [OH_AuxiliaryPictureInfo](capi-image-nativemodule-oh-auxiliarypictureinfo.md) \*info | 将操作的OH_AuxiliaryPictureInfo指针。 |
+| [Image_AuxiliaryPictureType](capi-picture-native-h.md#image_auxiliarypicturetype) \*type | 获取的辅助图类型。 |
 
 **返回值：**
 
@@ -1103,7 +1103,7 @@ Image_ErrorCode OH_AuxiliaryPictureInfo_SetType(OH_AuxiliaryPictureInfo *info, I
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AuxiliaryPictureInfo](capi-image-nativemodule-oh-auxiliarypictureinfo.md) *info | 将操作的OH_AuxiliaryPictureInfo指针。 |
+| [OH_AuxiliaryPictureInfo](capi-image-nativemodule-oh-auxiliarypictureinfo.md) \*info | 将操作的OH_AuxiliaryPictureInfo指针。 |
 | [Image_AuxiliaryPictureType](capi-picture-native-h.md#image_auxiliarypicturetype) type | 将要设置的辅助图类型。 |
 
 **返回值：**
@@ -1132,8 +1132,8 @@ Image_ErrorCode OH_AuxiliaryPictureInfo_GetSize(OH_AuxiliaryPictureInfo *info, I
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AuxiliaryPictureInfo](capi-image-nativemodule-oh-auxiliarypictureinfo.md) *info | 将操作的OH_AuxiliaryPictureInfo指针。 |
-| [Image_Size](capi-image-nativemodule-image-size.md) *size | 获取的图片尺寸。 |
+| [OH_AuxiliaryPictureInfo](capi-image-nativemodule-oh-auxiliarypictureinfo.md) \*info | 将操作的OH_AuxiliaryPictureInfo指针。 |
+| [Image_Size](capi-image-nativemodule-image-size.md) \*size | 获取的图片尺寸。 |
 
 **返回值：**
 
@@ -1161,8 +1161,8 @@ Sets the image size in **OH_AuxiliaryPictureInfo**.
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AuxiliaryPictureInfo](capi-image-nativemodule-oh-auxiliarypictureinfo.md) *info | Pointer to the OH_AuxiliaryPictureInfo object. |
-| [Image_Size](capi-image-nativemodule-image-size.md) *size | Pointer to the size. |
+| [OH_AuxiliaryPictureInfo](capi-image-nativemodule-oh-auxiliarypictureinfo.md) \*info | Pointer to the OH_AuxiliaryPictureInfo object. |
+| [Image_Size](capi-image-nativemodule-image-size.md) \*size | Pointer to the size. |
 
 **返回值：**
 
@@ -1190,8 +1190,8 @@ Image_ErrorCode OH_AuxiliaryPictureInfo_GetRowStride(OH_AuxiliaryPictureInfo *in
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AuxiliaryPictureInfo](capi-image-nativemodule-oh-auxiliarypictureinfo.md) *info | 将操作的OH_AuxiliaryPictureInfo指针。 |
-| uint32_t *rowStride | 跨距，内存中每行像素所占的空间。 |
+| [OH_AuxiliaryPictureInfo](capi-image-nativemodule-oh-auxiliarypictureinfo.md) \*info | 将操作的OH_AuxiliaryPictureInfo指针。 |
+| uint32_t \*rowStride | 跨距，内存中每行像素所占的空间。 |
 
 **返回值：**
 
@@ -1219,7 +1219,7 @@ Image_ErrorCode OH_AuxiliaryPictureInfo_SetRowStride(OH_AuxiliaryPictureInfo *in
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AuxiliaryPictureInfo](capi-image-nativemodule-oh-auxiliarypictureinfo.md) *info | 将操作的OH_AuxiliaryPictureInfo指针。 |
+| [OH_AuxiliaryPictureInfo](capi-image-nativemodule-oh-auxiliarypictureinfo.md) \*info | 将操作的OH_AuxiliaryPictureInfo指针。 |
 | uint32_t rowStride | 跨距，内存中每行像素所占的空间。 |
 
 **返回值：**
@@ -1248,8 +1248,8 @@ Image_ErrorCode OH_AuxiliaryPictureInfo_GetPixelFormat(OH_AuxiliaryPictureInfo *
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AuxiliaryPictureInfo](capi-image-nativemodule-oh-auxiliarypictureinfo.md) *info | 将操作的OH_AuxiliaryPictureInfo指针。 |
-| [PIXEL_FORMAT](capi-pixelmap-native-h.md#pixel_format) *pixelFormat | 获取的像素格式。 |
+| [OH_AuxiliaryPictureInfo](capi-image-nativemodule-oh-auxiliarypictureinfo.md) \*info | 将操作的OH_AuxiliaryPictureInfo指针。 |
+| [PIXEL_FORMAT](capi-pixelmap-native-h.md#pixel_format) \*pixelFormat | 获取的像素格式。 |
 
 **返回值：**
 
@@ -1277,7 +1277,7 @@ Image_ErrorCode OH_AuxiliaryPictureInfo_SetPixelFormat(OH_AuxiliaryPictureInfo *
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AuxiliaryPictureInfo](capi-image-nativemodule-oh-auxiliarypictureinfo.md) *info | 将操作的OH_AuxiliaryPictureInfo指针。 |
+| [OH_AuxiliaryPictureInfo](capi-image-nativemodule-oh-auxiliarypictureinfo.md) \*info | 将操作的OH_AuxiliaryPictureInfo指针。 |
 | [PIXEL_FORMAT](capi-pixelmap-native-h.md#pixel_format) pixelFormat | 将要设置的像素格式。 |
 
 **返回值：**
@@ -1306,7 +1306,7 @@ Image_ErrorCode OH_AuxiliaryPictureInfo_Release(OH_AuxiliaryPictureInfo *info)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AuxiliaryPictureInfo](capi-image-nativemodule-oh-auxiliarypictureinfo.md) *info | 将操作的OH_AuxiliaryPictureInfo指针。 |
+| [OH_AuxiliaryPictureInfo](capi-image-nativemodule-oh-auxiliarypictureinfo.md) \*info | 将操作的OH_AuxiliaryPictureInfo指针。 |
 
 **返回值：**
 

@@ -42,24 +42,24 @@ Defines **Picker** node types for **NativeNode** APIs, which support various pic
 
 | Name | Description |
 | -- | -- |
-| [ArkUI_TextPickerRangeContentArray* OH_ArkUI_TextPickerRangeContentArray_Create(int32_t length)](#oh_arkui_textpickerrangecontentarray_create) | Creates an **ArkUI_TextPickerRangeContentArray** array object, which is used to construct the data list of a single-column sliding data picker, commonly seen in scenarios such as date selection, time selection, and list selection. After creation, you must call **OH_ArkUI_TextPickerRangeContentArray_Destroy** to release resources after use; otherwise, a memory leak occurs. |
-| [void OH_ArkUI_TextPickerRangeContentArray_SetIconAtIndex(ArkUI_TextPickerRangeContentArray* handle, char* icon, int32_t index)](#oh_arkui_textpickerrangecontentarray_seticonatindex) | Sets the icon data at the specified position of the **ArkUI_TextPickerRangeContentArray** array, which is used to set options with icons in a single-column text picker, commonly seen in scenarios such as mixed text-and- image lists and option lists with icon hints. |
-| [void OH_ArkUI_TextPickerRangeContentArray_SetTextAtIndex(ArkUI_TextPickerRangeContentArray* handle, char* text, int32_t index)](#oh_arkui_textpickerrangecontentarray_settextatindex) | Sets the text data at the specified position of the **ArkUI_TextPickerRangeContentArray** array, which is used to set the text content in a data picker. This is an essential step for constructing picker options. This API is commonly used in scenarios such as setting date text in a date picker, setting city names in a city picker, and setting category names in a product category picker. |
-| [void OH_ArkUI_TextPickerRangeContentArray_Destroy(ArkUI_TextPickerRangeContentArray* handle)](#oh_arkui_textpickerrangecontentarray_destroy) | Destroys the **ArkUI_TextPickerRangeContentArray** array object. This API must be used in pair with **<br>OH_ArkUI_TextPickerRangeContentArray_Create** to release the created array object resources. |
-| [ArkUI_TextCascadePickerRangeContentArray* OH_ArkUI_TextCascadePickerRangeContentArray_Create(int32_t length)](#oh_arkui_textcascadepickerrangecontentarray_create) | Creates an **ArkUI_TextCascadePickerRangeContentArray** array object, which is used to construct a multi-column cascade data picker, commonly seen in scenarios such as year-month-day linkage selection and province-city-district three-level linkage selection. After creation, you must call **OH_ArkUI_TextCascadePickerRangeContentArray_Destroy** to release resources after use; otherwise, a memory leak occurs. |
-| [void OH_ArkUI_TextCascadePickerRangeContentArray_SetTextAtIndex(ArkUI_TextCascadePickerRangeContentArray* handle, char* text, int32_t index)](#oh_arkui_textcascadepickerrangecontentarray_settextatindex) | Sets the text data at the specified position of the **ArkUI_TextCascadePickerRangeContentArray** array, which is used to set the text content of a multi-column cascade picker. This API is commonly used in scenarios such as setting province names in a province-city-district three-level cascade picker, setting years in a year-month-day cascade picker, and setting brand names in a brand-vehicle model cascade picker. |
-| [void OH_ArkUI_TextCascadePickerRangeContentArray_SetChildAtIndex(ArkUI_TextCascadePickerRangeContentArray* handle, ArkUI_TextCascadePickerRangeContentArray* child, int32_t index)](#oh_arkui_textcascadepickerrangecontentarray_setchildatindex) | Sets the child data at the specified position of the **ArkUI_TextCascadePickerRangeContentArray** array, which is used to set the child-level data of a multi-column cascade picker to implement the linkage effect. This API is commonly used in scenarios such as setting the city-level data corresponding to a province in a province-city- district three-level cascade picker, setting the date data corresponding to a month in a year-month-day cascade picker, and setting the model list corresponding to a brand in a brand-vehicle model cascade picker. |
-| [void OH_ArkUI_TextCascadePickerRangeContentArray_Destroy(ArkUI_TextCascadePickerRangeContentArray* handle)](#oh_arkui_textcascadepickerrangecontentarray_destroy) | Destroys the **ArkUI_TextCascadePickerRangeContentArray** array object. This API must be used in pair with **<br>OH_ArkUI_TextCascadePickerRangeContentArray_Create** to release the created array object resources. |
-| [ArkUI_PickerIndicatorStyle* OH_ArkUI_PickerIndicatorStyle_Create(ArkUI_PickerIndicatorType type)](#oh_arkui_pickerindicatorstyle_create) | Creates a style instance of the selected item indicator, which is used to highlight the option currently selected by the user and improve the user interaction experience. After creation, you must call **<br>OH_ArkUI_PickerIndicatorStyle_Dispose** to release resources after use; otherwise, a memory leak occurs. |
-| [void OH_ArkUI_PickerIndicatorStyle_Dispose(ArkUI_PickerIndicatorStyle* style)](#oh_arkui_pickerindicatorstyle_dispose) | Disposes of the style instance of the selected item indicator. This API must be used in pair with **<br>OH_ArkUI_PickerIndicatorStyle_Create** to release the created style instance resources. |
-| [ArkUI_PickerComponentTextStyle* OH_ArkUI_PickerComponentTextStyle_Create(void)](#oh_arkui_pickercomponenttextstyle_create) | Creates a text style instance of the Selector component. Destroy the instance by calling [OH_ArkUI_PickerComponentTextStyle_Dispose](capi-picker-h.md#oh_arkui_pickercomponenttextstyle_dispose). |
-| [void OH_ArkUI_PickerComponentTextStyle_Dispose(ArkUI_PickerComponentTextStyle* style)](#oh_arkui_pickercomponenttextstyle_dispose) | Destroys a text style instance of the selector component. This parameter must be used in pairs with [OH_ArkUI_PickerComponentTextStyle_Create](capi-picker-h.md#oh_arkui_pickercomponenttextstyle_create). Otherwise, memory leakage may occur. |
-| [ArkUI_ErrorCode OH_ArkUI_PickerComponentTextStyle_SetColor(ArkUI_PickerComponentTextStyle* style, uint32_t color)](#oh_arkui_pickercomponenttextstyle_setcolor) | Sets the font color for the Selector component text style. |
-| [ArkUI_ErrorCode OH_ArkUI_PickerComponentTextStyle_SetFontSize(ArkUI_PickerComponentTextStyle* style, float fontSize)](#oh_arkui_pickercomponenttextstyle_setfontsize) | Sets the font size for the Selector component text style. |
-| [ArkUI_ErrorCode OH_ArkUI_PickerComponentTextStyle_SetFontWeight(ArkUI_PickerComponentTextStyle* style, ArkUI_FontWeight fontWeight)](#oh_arkui_pickercomponenttextstyle_setfontweight) | Sets the font weight for the Selector component text style. |
-| [ArkUI_ErrorCode OH_ArkUI_PickerComponentTextStyle_SetMinFontSize(ArkUI_PickerComponentTextStyle* style, float minFontSize)](#oh_arkui_pickercomponenttextstyle_setminfontsize) | Sets the minimum font size for the selector component text style. Use with **maxFontSize** to enable font size scaling. When **minFontSize** andIf * **maxFontSize** is set at the same time, **fontSize** does not take effect. |
-| [ArkUI_ErrorCode OH_ArkUI_PickerComponentTextStyle_SetMaxFontSize(ArkUI_PickerComponentTextStyle* style, float maxFontSize)](#oh_arkui_pickercomponenttextstyle_setmaxfontsize) | Sets the maximum font size for the Selector component text style. Use with **minFontSize** to enable font size scaling. When **minFontSize** andIf * **maxFontSize** is set at the same time, **fontSize** does not take effect. |
-| [ArkUI_ErrorCode OH_ArkUI_PickerComponentTextStyle_SetOverflow(ArkUI_PickerComponentTextStyle* style, ArkUI_TextOverflow overflow)](#oh_arkui_pickercomponenttextstyle_setoverflow) | Sets how text overflow is handled for selector component text styles. This parameter does not take effect when this parameter is set to <b>ARKUI_TEXT_OVERFLOW_MARQUEE</b>. |
+| [ArkUI_TextPickerRangeContentArray\* OH_ArkUI_TextPickerRangeContentArray_Create(int32_t length)](#oh_arkui_textpickerrangecontentarray_create) | Creates an **ArkUI_TextPickerRangeContentArray** array object, which is used to construct the data list of a single-column sliding data picker, commonly seen in scenarios such as date selection, time selection, and list selection. After creation, you must call **OH_ArkUI_TextPickerRangeContentArray_Destroy** to release resources after use; otherwise, a memory leak occurs. |
+| [void OH_ArkUI_TextPickerRangeContentArray_SetIconAtIndex(ArkUI_TextPickerRangeContentArray\* handle, char\* icon, int32_t index)](#oh_arkui_textpickerrangecontentarray_seticonatindex) | Sets the icon data at the specified position of the **ArkUI_TextPickerRangeContentArray** array, which is used to set options with icons in a single-column text picker, commonly seen in scenarios such as mixed text-and- image lists and option lists with icon hints. |
+| [void OH_ArkUI_TextPickerRangeContentArray_SetTextAtIndex(ArkUI_TextPickerRangeContentArray\* handle, char\* text, int32_t index)](#oh_arkui_textpickerrangecontentarray_settextatindex) | Sets the text data at the specified position of the **ArkUI_TextPickerRangeContentArray** array, which is used to set the text content in a data picker. This is an essential step for constructing picker options. This API is commonly used in scenarios such as setting date text in a date picker, setting city names in a city picker, and setting category names in a product category picker. |
+| [void OH_ArkUI_TextPickerRangeContentArray_Destroy(ArkUI_TextPickerRangeContentArray\* handle)](#oh_arkui_textpickerrangecontentarray_destroy) | Destroys the **ArkUI_TextPickerRangeContentArray** array object. This API must be used in pair with **<br>OH_ArkUI_TextPickerRangeContentArray_Create** to release the created array object resources. |
+| [ArkUI_TextCascadePickerRangeContentArray\* OH_ArkUI_TextCascadePickerRangeContentArray_Create(int32_t length)](#oh_arkui_textcascadepickerrangecontentarray_create) | Creates an **ArkUI_TextCascadePickerRangeContentArray** array object, which is used to construct a multi-column cascade data picker, commonly seen in scenarios such as year-month-day linkage selection and province-city-district three-level linkage selection. After creation, you must call **OH_ArkUI_TextCascadePickerRangeContentArray_Destroy** to release resources after use; otherwise, a memory leak occurs. |
+| [void OH_ArkUI_TextCascadePickerRangeContentArray_SetTextAtIndex(ArkUI_TextCascadePickerRangeContentArray\* handle, char\* text, int32_t index)](#oh_arkui_textcascadepickerrangecontentarray_settextatindex) | Sets the text data at the specified position of the **ArkUI_TextCascadePickerRangeContentArray** array, which is used to set the text content of a multi-column cascade picker. This API is commonly used in scenarios such as setting province names in a province-city-district three-level cascade picker, setting years in a year-month-day cascade picker, and setting brand names in a brand-vehicle model cascade picker. |
+| [void OH_ArkUI_TextCascadePickerRangeContentArray_SetChildAtIndex(ArkUI_TextCascadePickerRangeContentArray\* handle, ArkUI_TextCascadePickerRangeContentArray\* child, int32_t index)](#oh_arkui_textcascadepickerrangecontentarray_setchildatindex) | Sets the child data at the specified position of the **ArkUI_TextCascadePickerRangeContentArray** array, which is used to set the child-level data of a multi-column cascade picker to implement the linkage effect. This API is commonly used in scenarios such as setting the city-level data corresponding to a province in a province-city- district three-level cascade picker, setting the date data corresponding to a month in a year-month-day cascade picker, and setting the model list corresponding to a brand in a brand-vehicle model cascade picker. |
+| [void OH_ArkUI_TextCascadePickerRangeContentArray_Destroy(ArkUI_TextCascadePickerRangeContentArray\* handle)](#oh_arkui_textcascadepickerrangecontentarray_destroy) | Destroys the **ArkUI_TextCascadePickerRangeContentArray** array object. This API must be used in pair with **<br>OH_ArkUI_TextCascadePickerRangeContentArray_Create** to release the created array object resources. |
+| [ArkUI_PickerIndicatorStyle\* OH_ArkUI_PickerIndicatorStyle_Create(ArkUI_PickerIndicatorType type)](#oh_arkui_pickerindicatorstyle_create) | Creates a style instance of the selected item indicator, which is used to highlight the option currently selected by the user and improve the user interaction experience. After creation, you must call **<br>OH_ArkUI_PickerIndicatorStyle_Dispose** to release resources after use; otherwise, a memory leak occurs. |
+| [void OH_ArkUI_PickerIndicatorStyle_Dispose(ArkUI_PickerIndicatorStyle\* style)](#oh_arkui_pickerindicatorstyle_dispose) | Disposes of the style instance of the selected item indicator. This API must be used in pair with **<br>OH_ArkUI_PickerIndicatorStyle_Create** to release the created style instance resources. |
+| [ArkUI_PickerComponentTextStyle\* OH_ArkUI_PickerComponentTextStyle_Create(void)](#oh_arkui_pickercomponenttextstyle_create) | Creates a text style instance of the Selector component. Destroy the instance by calling [OH_ArkUI_PickerComponentTextStyle_Dispose](capi-picker-h.md#oh_arkui_pickercomponenttextstyle_dispose). |
+| [void OH_ArkUI_PickerComponentTextStyle_Dispose(ArkUI_PickerComponentTextStyle\* style)](#oh_arkui_pickercomponenttextstyle_dispose) | Destroys a text style instance of the selector component. This parameter must be used in pairs with [OH_ArkUI_PickerComponentTextStyle_Create](capi-picker-h.md#oh_arkui_pickercomponenttextstyle_create). Otherwise, memory leakage may occur. |
+| [ArkUI_ErrorCode OH_ArkUI_PickerComponentTextStyle_SetColor(ArkUI_PickerComponentTextStyle\* style, uint32_t color)](#oh_arkui_pickercomponenttextstyle_setcolor) | Sets the font color for the Selector component text style. |
+| [ArkUI_ErrorCode OH_ArkUI_PickerComponentTextStyle_SetFontSize(ArkUI_PickerComponentTextStyle\* style, float fontSize)](#oh_arkui_pickercomponenttextstyle_setfontsize) | Sets the font size for the Selector component text style. |
+| [ArkUI_ErrorCode OH_ArkUI_PickerComponentTextStyle_SetFontWeight(ArkUI_PickerComponentTextStyle\* style, ArkUI_FontWeight fontWeight)](#oh_arkui_pickercomponenttextstyle_setfontweight) | Sets the font weight for the Selector component text style. |
+| [ArkUI_ErrorCode OH_ArkUI_PickerComponentTextStyle_SetMinFontSize(ArkUI_PickerComponentTextStyle\* style, float minFontSize)](#oh_arkui_pickercomponenttextstyle_setminfontsize) | Sets the minimum font size for the selector component text style. Use with **maxFontSize** to enable font size scaling. When **minFontSize** andIf * **maxFontSize** is set at the same time, **fontSize** does not take effect. |
+| [ArkUI_ErrorCode OH_ArkUI_PickerComponentTextStyle_SetMaxFontSize(ArkUI_PickerComponentTextStyle\* style, float maxFontSize)](#oh_arkui_pickercomponenttextstyle_setmaxfontsize) | Sets the maximum font size for the Selector component text style. Use with **minFontSize** to enable font size scaling. When **minFontSize** andIf * **maxFontSize** is set at the same time, **fontSize** does not take effect. |
+| [ArkUI_ErrorCode OH_ArkUI_PickerComponentTextStyle_SetOverflow(ArkUI_PickerComponentTextStyle\* style, ArkUI_TextOverflow overflow)](#oh_arkui_pickercomponenttextstyle_setoverflow) | Sets how text overflow is handled for selector component text styles. This parameter does not take effect when this parameter is set to <b>ARKUI_TEXT_OVERFLOW_MARQUEE</b>. |
 
 ## Enum type description
 
@@ -182,7 +182,7 @@ Creates an **ArkUI_TextPickerRangeContentArray** array object, which is used to 
 
 | Type | Description |
 | -- | -- |
-| [ArkUI_TextPickerRangeContentArray*](capi-arkui-nativemodule-arkui-textpickerrangecontentarray.md) | Pointer to the **ArkUI_TextPickerRangeContentArray** array object (the array length is specified by the ** length** parameter). If a null pointer is returned, the creation fails. |
+| [ArkUI_TextPickerRangeContentArray\*](capi-arkui-nativemodule-arkui-textpickerrangecontentarray.md) | Pointer to the **ArkUI_TextPickerRangeContentArray** array object (the array length is specified by the ** length** parameter). If a null pointer is returned, the creation fails. |
 
 ### OH_ArkUI_TextPickerRangeContentArray_SetIconAtIndex()
 
@@ -204,8 +204,8 @@ Sets the icon data at the specified position of the **ArkUI_TextPickerRangeConte
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_TextPickerRangeContentArray](capi-arkui-nativemodule-arkui-textpickerrangecontentarray.md)* handle | Pointer to the **ArkUI_TextPickerRangeContentArray** array, which must first be created through **<br>OH_ArkUI_TextPickerRangeContentArray_Create**. |
-| char* icon | Pointer to the icon path, which supports a relative path or an absolute path. A relative path is relative to the application resource directory. The path must point to a valid icon resource file. |
+| [ArkUI_TextPickerRangeContentArray](capi-arkui-nativemodule-arkui-textpickerrangecontentarray.md)\* handle | Pointer to the **ArkUI_TextPickerRangeContentArray** array, which must first be created through **<br>OH_ArkUI_TextPickerRangeContentArray_Create**. |
+| char\* icon | Pointer to the icon path, which supports a relative path or an absolute path. A relative path is relative to the application resource directory. The path must point to a valid icon resource file. |
 | int32_t index | Array index, with a value range of [0, Array length - 1], starting from 0. The value is not effective when out of range. If an icon was already set at <b>index</b>, the previous buffer is released before assigning the new value. |
 
 ### OH_ArkUI_TextPickerRangeContentArray_SetTextAtIndex()
@@ -228,8 +228,8 @@ Sets the text data at the specified position of the **ArkUI_TextPickerRangeConte
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_TextPickerRangeContentArray](capi-arkui-nativemodule-arkui-textpickerrangecontentarray.md)* handle | Pointer to the **ArkUI_TextPickerRangeContentArray** array, which must first be created through **<br>OH_ArkUI_TextPickerRangeContentArray_Create**. |
-| char* text | Pointer to the text content. |
+| [ArkUI_TextPickerRangeContentArray](capi-arkui-nativemodule-arkui-textpickerrangecontentarray.md)\* handle | Pointer to the **ArkUI_TextPickerRangeContentArray** array, which must first be created through **<br>OH_ArkUI_TextPickerRangeContentArray_Create**. |
+| char\* text | Pointer to the text content. |
 | int32_t index | Array index, with a value range of [0, Array length - 1], starting from 0. The value is not effective when out of range. If text was already set at <b>index</b>, the previous buffer is released before assigning the new value. |
 
 ### OH_ArkUI_TextPickerRangeContentArray_Destroy()
@@ -252,7 +252,7 @@ Destroys the **ArkUI_TextPickerRangeContentArray** array object. This API must b
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_TextPickerRangeContentArray](capi-arkui-nativemodule-arkui-textpickerrangecontentarray.md)* handle | Pointer to the **ArkUI_TextPickerRangeContentArray** array. After this call, <b>handle</b> must not be used. Do not pass pointers that were not returned by [OH_ArkUI_TextPickerRangeContentArray_Create](capi-picker-h.md#oh_arkui_textpickerrangecontentarray_create). |
+| [ArkUI_TextPickerRangeContentArray](capi-arkui-nativemodule-arkui-textpickerrangecontentarray.md)\* handle | Pointer to the **ArkUI_TextPickerRangeContentArray** array. After this call, <b>handle</b> must not be used. Do not pass pointers that were not returned by [OH_ArkUI_TextPickerRangeContentArray_Create](capi-picker-h.md#oh_arkui_textpickerrangecontentarray_create). |
 
 ### OH_ArkUI_TextCascadePickerRangeContentArray_Create()
 
@@ -282,7 +282,7 @@ Creates an **ArkUI_TextCascadePickerRangeContentArray** array object, which is u
 
 | Type | Description |
 | -- | -- |
-| [ArkUI_TextCascadePickerRangeContentArray*](capi-arkui-nativemodule-arkui-textcascadepickerrangecontentarray.md) | Pointer to the **ArkUI_TextCascadePickerRangeContentArray** array object (the array length is specified by the **length** parameter). If a null pointer is returned, the creation fails. |
+| [ArkUI_TextCascadePickerRangeContentArray\*](capi-arkui-nativemodule-arkui-textcascadepickerrangecontentarray.md) | Pointer to the **ArkUI_TextCascadePickerRangeContentArray** array object (the array length is specified by the **length** parameter). If a null pointer is returned, the creation fails. |
 
 ### OH_ArkUI_TextCascadePickerRangeContentArray_SetTextAtIndex()
 
@@ -304,8 +304,8 @@ Sets the text data at the specified position of the **ArkUI_TextCascadePickerRan
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_TextCascadePickerRangeContentArray](capi-arkui-nativemodule-arkui-textcascadepickerrangecontentarray.md)* handle | Pointer to the  **ArkUI_TextCascadePickerRangeContentArray** array, which must first be created through **OH_ArkUI_TextCascadePickerRangeContentArray_Create**. |
-| char* text | Pointer to the text content. |
+| [ArkUI_TextCascadePickerRangeContentArray](capi-arkui-nativemodule-arkui-textcascadepickerrangecontentarray.md)\* handle | Pointer to the  **ArkUI_TextCascadePickerRangeContentArray** array, which must first be created through **OH_ArkUI_TextCascadePickerRangeContentArray_Create**. |
+| char\* text | Pointer to the text content. |
 | int32_t index | Array index, with a value range of [0, Array length - 1], starting from 0. The value is not effective when out of range. If text was already set at <b>index</b>, the previous buffer is released before assigning the new value. |
 
 ### OH_ArkUI_TextCascadePickerRangeContentArray_SetChildAtIndex()
@@ -328,8 +328,8 @@ Sets the child data at the specified position of the **ArkUI_TextCascadePickerRa
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_TextCascadePickerRangeContentArray](capi-arkui-nativemodule-arkui-textcascadepickerrangecontentarray.md)* handle | Pointer to the  **ArkUI_TextCascadePickerRangeContentArray** array, which must first be created through **OH_ArkUI_TextCascadePickerRangeContentArray_Create**. |
-| [ArkUI_TextCascadePickerRangeContentArray](capi-arkui-nativemodule-arkui-textcascadepickerrangecontentarray.md)* child | Pointer to the child data list at the specified position of the cascade picker, which must first be created through **OH_ArkUI_TextCascadePickerRangeContentArray_Create**. |
+| [ArkUI_TextCascadePickerRangeContentArray](capi-arkui-nativemodule-arkui-textcascadepickerrangecontentarray.md)\* handle | Pointer to the  **ArkUI_TextCascadePickerRangeContentArray** array, which must first be created through **OH_ArkUI_TextCascadePickerRangeContentArray_Create**. |
+| [ArkUI_TextCascadePickerRangeContentArray](capi-arkui-nativemodule-arkui-textcascadepickerrangecontentarray.md)\* child | Pointer to the child data list at the specified position of the cascade picker, which must first be created through **OH_ArkUI_TextCascadePickerRangeContentArray_Create**. |
 | int32_t index | Array index, with a value range of [0, Array length - 1], starting from 0. The value is not effective when out of range. |
 
 ### OH_ArkUI_TextCascadePickerRangeContentArray_Destroy()
@@ -352,7 +352,7 @@ Destroys the **ArkUI_TextCascadePickerRangeContentArray** array object. This API
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_TextCascadePickerRangeContentArray](capi-arkui-nativemodule-arkui-textcascadepickerrangecontentarray.md)* handle | Pointer to the  **ArkUI_TextCascadePickerRangeContentArray** array. After this call, <b>handle</b> must not be used. Do not pass pointers that were not returned by [OH_ArkUI_TextCascadePickerRangeContentArray_Create](capi-picker-h.md#oh_arkui_textcascadepickerrangecontentarray_create). Do not call [OH_ArkUI_TextCascadePickerRangeContentArray_Destroy](capi-picker-h.md#oh_arkui_textcascadepickerrangecontentarray_destroy) on a <b>child</b> while it is still stored in a parent's {@code children}. |
+| [ArkUI_TextCascadePickerRangeContentArray](capi-arkui-nativemodule-arkui-textcascadepickerrangecontentarray.md)\* handle | Pointer to the  **ArkUI_TextCascadePickerRangeContentArray** array. After this call, <b>handle</b> must not be used. Do not pass pointers that were not returned by [OH_ArkUI_TextCascadePickerRangeContentArray_Create](capi-picker-h.md#oh_arkui_textcascadepickerrangecontentarray_create). Do not call [OH_ArkUI_TextCascadePickerRangeContentArray_Destroy](capi-picker-h.md#oh_arkui_textcascadepickerrangecontentarray_destroy) on a <b>child</b> while it is still stored in a parent's {@code children}. |
 
 ### OH_ArkUI_PickerIndicatorStyle_Create()
 
@@ -380,7 +380,7 @@ Creates a style instance of the selected item indicator, which is used to highli
 
 | Type | Description |
 | -- | -- |
-| [ArkUI_PickerIndicatorStyle*](capi-arkui-nativemodule-arkui-pickerindicatorstyle.md) | Pointer to the **ArkUI_PickerIndicatorStyle** instance. If a null pointer is returned, the creation fails. The failure may be caused by a full address space or an unsupported type. |
+| [ArkUI_PickerIndicatorStyle\*](capi-arkui-nativemodule-arkui-pickerindicatorstyle.md) | Pointer to the **ArkUI_PickerIndicatorStyle** instance. If a null pointer is returned, the creation fails. The failure may be caused by a full address space or an unsupported type. |
 
 ### OH_ArkUI_PickerIndicatorStyle_Dispose()
 
@@ -402,7 +402,7 @@ Disposes of the style instance of the selected item indicator. This API must be 
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_PickerIndicatorStyle](capi-arkui-nativemodule-arkui-pickerindicatorstyle.md)* style | Pointer to the [ArkUI_PickerIndicatorStyle](capi-arkui-nativemodule-arkui-pickerindicatorstyle.md) instance to be disposed of. |
+| [ArkUI_PickerIndicatorStyle](capi-arkui-nativemodule-arkui-pickerindicatorstyle.md)\* style | Pointer to the [ArkUI_PickerIndicatorStyle](capi-arkui-nativemodule-arkui-pickerindicatorstyle.md) instance to be disposed of. |
 
 ### OH_ArkUI_PickerComponentTextStyle_Create()
 
@@ -426,7 +426,7 @@ Creates a text style instance of the Selector component. Destroy the instance by
 
 | Type | Description |
 | -- | -- |
-| [ArkUI_PickerComponentTextStyle*](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md) | Pointer to the [ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md) instance. If a null pointer is returned, the creation fails. |
+| [ArkUI_PickerComponentTextStyle\*](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md) | Pointer to the [ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md) instance. If a null pointer is returned, the creation fails. |
 
 ### OH_ArkUI_PickerComponentTextStyle_Dispose()
 
@@ -448,7 +448,7 @@ Destroys a text style instance of the selector component. This parameter must be
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md)* style | [in] Pointer to the [ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md) instance to be destroyed. If a null pointer is passed, no operation is performed. |
+| [ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md)\* style | [in] Pointer to the [ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md) instance to be destroyed. If a null pointer is passed, no operation is performed. |
 
 ### OH_ArkUI_PickerComponentTextStyle_SetColor()
 
@@ -470,14 +470,14 @@ Sets the font color for the Selector component text style.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md)* style | [in] Pointer to the [ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md) instance, Obtain the value from {@OH_ArkUI_PickerComponentTextStyle_Create}. If a null pointer is passed, no operation is performed. |
+| [ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md)\* style | [in] Pointer to the [ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md) instance, Obtain the value from {@OH_ArkUI_PickerComponentTextStyle_Create}. If a null pointer is passed, no operation is performed. |
 | uint32_t color | [in] Font color. The format is 0xARGB, for example, 0xFF182431. Default value: sys.color.font_primary. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| ArkUI_ErrorCode | Return the result. <ul> <li>If ARKUI_ERROR_CODE_NO_ERROR is returned, the operation is successful. </li> <li>If ARKUI_ERROR_CODE_PARAM_INVALID is returned, the **style** parameter is a null pointer. </li> </ul> |
+| ArkUI_ErrorCode | Return the result. <ul> <li>If [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) is returned, the operation is successful. </li> <li>If [ARKUI_ERROR_CODE_PARAM_INVALID](capi-error-code-h.md#arkui_errorcode) is returned, the **style** parameter is a null pointer. </li> </ul> |
 
 ### OH_ArkUI_PickerComponentTextStyle_SetFontSize()
 
@@ -499,14 +499,14 @@ Sets the font size for the Selector component text style.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md)* style | [in] Pointer to the [ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md) instance, Obtain the value from {@OH_ArkUI_PickerComponentTextStyle_Create}. If a null pointer is passed, no operation is performed. |
+| [ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md)\* style | [in] Pointer to the [ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md) instance, Obtain the value from {@OH_ArkUI_PickerComponentTextStyle_Create}. If a null pointer is passed, no operation is performed. |
 | float fontSize | [in] Font size, in fp. Default value: 20.0. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| ArkUI_ErrorCode | Return the result. <ul> <li>If ARKUI_ERROR_CODE_NO_ERROR is returned, the operation is successful. </li> <li>If ARKUI_ERROR_CODE_PARAM_INVALID is returned, the **style** parameter is a null pointer. </li> </ul> |
+| ArkUI_ErrorCode | Return the result. <ul> <li>If [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) is returned, the operation is successful. </li> <li>If [ARKUI_ERROR_CODE_PARAM_INVALID](capi-error-code-h.md#arkui_errorcode) is returned, the **style** parameter is a null pointer. </li> </ul> |
 
 ### OH_ArkUI_PickerComponentTextStyle_SetFontWeight()
 
@@ -528,14 +528,14 @@ Sets the font weight for the Selector component text style.
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md)* style | [in] Pointer to the [ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md) instance, Obtain the value from {@OH_ArkUI_PickerComponentTextStyle_Create}. If a null pointer is passed, no operation is performed. |
+| [ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md)\* style | [in] Pointer to the [ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md) instance, Obtain the value from {@OH_ArkUI_PickerComponentTextStyle_Create}. If a null pointer is passed, no operation is performed. |
 | [ArkUI_FontWeight](capi-text-h.md#arkui_fontweight) fontWeight | [in] Font thickness. The value is an enumerated value of [ArkUI_FontWeight](capi-text-h.md#arkui_fontweight). Default value: ArkUI_FontWeight.Normal. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| ArkUI_ErrorCode | Return the result. <ul> <li>If ARKUI_ERROR_CODE_NO_ERROR is returned, the operation is successful. </li> <li>If ARKUI_ERROR_CODE_PARAM_INVALID is returned, the **style** parameter is a null pointer. </li> </ul> |
+| ArkUI_ErrorCode | Return the result. <ul> <li>If [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) is returned, the operation is successful. </li> <li>If [ARKUI_ERROR_CODE_PARAM_INVALID](capi-error-code-h.md#arkui_errorcode) is returned, the **style** parameter is a null pointer. </li> </ul> |
 
 ### OH_ArkUI_PickerComponentTextStyle_SetMinFontSize()
 
@@ -557,14 +557,14 @@ Sets the minimum font size for the selector component text style. Use with **max
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md)* style | [in] Pointer to the [ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md) instance, Obtain the value from {@OH_ArkUI_PickerComponentTextStyle_Create}. If a null pointer is passed, no operation is performed. |
+| [ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md)\* style | [in] Pointer to the [ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md) instance, Obtain the value from {@OH_ArkUI_PickerComponentTextStyle_Create}. If a null pointer is passed, no operation is performed. |
 | float minFontSize | [in] Minimum font size, in fp. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| ArkUI_ErrorCode | Return the result. <ul> <li>If ARKUI_ERROR_CODE_NO_ERROR is returned, the operation is successful. </li> <li>If ARKUI_ERROR_CODE_PARAM_INVALID is returned, the **style** parameter is a null pointer. </li> </ul> |
+| ArkUI_ErrorCode | Return the result. <ul> <li>If [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) is returned, the operation is successful. </li> <li>If [ARKUI_ERROR_CODE_PARAM_INVALID](capi-error-code-h.md#arkui_errorcode) is returned, the **style** parameter is a null pointer. </li> </ul> |
 
 ### OH_ArkUI_PickerComponentTextStyle_SetMaxFontSize()
 
@@ -586,14 +586,14 @@ Sets the maximum font size for the Selector component text style. Use with **min
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md)* style | [in] Pointer to the [ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md) instance, Obtain the value from {@OH_ArkUI_PickerComponentTextStyle_Create}. If a null pointer is passed, no operation is performed. |
+| [ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md)\* style | [in] Pointer to the [ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md) instance, Obtain the value from {@OH_ArkUI_PickerComponentTextStyle_Create}. If a null pointer is passed, no operation is performed. |
 | float maxFontSize | [in] Maximum font size, in fp. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| ArkUI_ErrorCode | Return the result. <ul> <li>If ARKUI_ERROR_CODE_NO_ERROR is returned, the operation is successful. </li> <li>If ARKUI_ERROR_CODE_PARAM_INVALID is returned, the **style** parameter is a null pointer. </li> </ul> |
+| ArkUI_ErrorCode | Return the result. <ul> <li>If [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) is returned, the operation is successful. </li> <li>If [ARKUI_ERROR_CODE_PARAM_INVALID](capi-error-code-h.md#arkui_errorcode) is returned, the **style** parameter is a null pointer. </li> </ul> |
 
 ### OH_ArkUI_PickerComponentTextStyle_SetOverflow()
 
@@ -615,13 +615,13 @@ Sets how text overflow is handled for selector component text styles. This param
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md)* style | [in] Pointer to the [ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md) instance, Obtain the value from {@OH_ArkUI_PickerComponentTextStyle_Create}. If a null pointer is passed, no operation is performed. |
+| [ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md)\* style | [in] Pointer to the [ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md) instance, Obtain the value from {@OH_ArkUI_PickerComponentTextStyle_Create}. If a null pointer is passed, no operation is performed. |
 | [ArkUI_TextOverflow](capi-text-common-h.md#arkui_textoverflow) overflow | [in] Text overflow processing mode. The value is an enumerated value of [ArkUI_TextOverflow](capi-text-common-h.md#arkui_textoverflow). |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| ArkUI_ErrorCode | Return the result. <ul> <li>If ARKUI_ERROR_CODE_NO_ERROR is returned, the operation is successful. </li> <li>If ARKUI_ERROR_CODE_PARAM_INVALID is returned, the **style** parameter is a null pointer. </li> </ul> |
+| ArkUI_ErrorCode | Return the result. <ul> <li>If [ARKUI_ERROR_CODE_NO_ERROR](capi-error-code-h.md#arkui_errorcode) is returned, the operation is successful. </li> <li>If [ARKUI_ERROR_CODE_PARAM_INVALID](capi-error-code-h.md#arkui_errorcode) is returned, the **style** parameter is a null pointer. </li> </ul> |
 
 

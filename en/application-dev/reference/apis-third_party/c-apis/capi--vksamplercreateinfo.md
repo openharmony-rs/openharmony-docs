@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| const void* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
+| const void\* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
 | VkSamplerCreateFlags flags | <!--Device-VkSamplerCreateFlags flags--><!--Device-VkSamplerCreateFlags flags-End--> |
 | VkFilter magFilter | <!--Device-VkFilter magFilter--><!--Device-VkFilter magFilter-End--> |
 | VkFilter minFilter | <!--Device-VkFilter minFilter--><!--Device-VkFilter minFilter-End--> |

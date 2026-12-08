@@ -18,8 +18,8 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| [OsAccount_ErrCode OH_OsAccount_GetName(char *buffer, size_t buffer_size)](#oh_osaccount_getname) | 获取调用方进程所属的系统账号的名称。 |
-| [OsAccount_ErrCode OH_OsAccount_GetNameByLocalId(int32_t localId, char *name, size_t name_size)](#oh_osaccount_getnamebylocalid) | 根据本地ID获取目标系统账号的名称。 |
+| [OsAccount_ErrCode OH_OsAccount_GetName(char \*buffer, size_t buffer_size)](#oh_osaccount_getname) | 获取调用方进程所属的系统账号的名称。 |
+| [OsAccount_ErrCode OH_OsAccount_GetNameByLocalId(int32_t localId, char \*name, size_t name_size)](#oh_osaccount_getnamebylocalid) | 根据本地ID获取目标系统账号的名称。 |
 
 ## 函数说明
 
@@ -43,7 +43,7 @@ OsAccount_ErrCode OH_OsAccount_GetName(char *buffer, size_t buffer_size)
 
 | 参数项 | 描述 |
 | -- | -- |
-| char *buffer | 名称字符数组，其应具有能够存放名称和结束字符（'\0'）的空间，且最大长度为LOGIN_NAME_MAX。 |
+| char \*buffer | 名称字符数组，其应具有能够存放名称和结束字符（'\0'）的空间，且最大长度为LOGIN_NAME_MAX。 |
 | size_t buffer_size | 名称字符数组的大小。 |
 
 **返回值：**
@@ -75,7 +75,7 @@ OsAccount_ErrCode OH_OsAccount_GetNameByLocalId(int32_t localId, char *name, siz
 | 参数项 | 描述 |
 | -- | -- |
 | int32_t localId | 目标系统账号的本地ID。 |
-| char *name | 名称字符数组，其应具有能够存放名称和结束字符（'\0'）的空间，最大长度为LOGIN_NAME_MAX。 |
+| char \*name | 名称字符数组，其应具有能够存放名称和结束字符（'\0'）的空间，最大长度为LOGIN_NAME_MAX。 |
 | size_t name_size | 名称字符数组的大小。 |
 
 **返回值：**

@@ -25,6 +25,6 @@
 | uint8_t chroma_sample_loc_type_top_field | <!--Device-uint8_t chroma_sample_loc_type_top_field--><!--Device-uint8_t chroma_sample_loc_type_top_field-End--> |
 | uint8_t chroma_sample_loc_type_bottom_field | <!--Device-uint8_t chroma_sample_loc_type_bottom_field--><!--Device-uint8_t chroma_sample_loc_type_bottom_field-End--> |
 | uint32_t reserved1 | <!--Device-uint32_t reserved1--><!--Device-uint32_t reserved1-End--> |
-| [const StdVideoH264HrdParameters*](capi--stdvideoh264hrdparameters.md) pHrdParameters | <!--Device-const StdVideoH264HrdParameters* pHrdParameters--><!--Device-const StdVideoH264HrdParameters* pHrdParameters-End--> |
+| [const StdVideoH264HrdParameters\*](capi--stdvideoh264hrdparameters.md) pHrdParameters | <!--Device-const StdVideoH264HrdParameters* pHrdParameters--><!--Device-const StdVideoH264HrdParameters* pHrdParameters-End--> |
 
 

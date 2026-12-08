@@ -38,12 +38,12 @@ Provides a collection of native-side APIs of the Node type provided by ArkUI, su
 | [int32_t (\*insertChildAfter)(ArkUI_NodeHandle parent, ArkUI_NodeHandle child, ArkUI_NodeHandle sibling)](#insertchildafter) | Attaches a component to a parent node, with the position after the **sibling** node. This API is used for node operations, and you are advised to call this API in the main thread. |
 | [int32_t (\*insertChildBefore)(ArkUI_NodeHandle parent, ArkUI_NodeHandle child, ArkUI_NodeHandle sibling)](#insertchildbefore) | Attaches a component to a parent node, with the position before the **sibling** node. This API is used for node operations, and you are advised to call this API in the main thread. |
 | [int32_t (\*insertChildAt)(ArkUI_NodeHandle parent, ArkUI_NodeHandle child, int32_t position)](#insertchildat) | Attaches a component to a parent node, with the position specified by **position**. This API is used for node operations, and you are advised to call this API in the main thread. |
-| [int32_t (\*setAttribute)(ArkUI_NodeHandle node, ArkUI_NodeAttributeType attribute, const ArkUI_AttributeItem* item)](#setattribute) | Sets attributes. You are advised to call this API in the main thread. In actual service scenarios, if the attributes set for a component contain the heap memory you apply for, ensure that the component no longer uses the heap memory before calling the corresponding release API. For example, **NODE_TEXT_CONTENT_WITH_STYLED_STRING** in [ArkUI_NodeAttributeType](capi-native-node-h.md#arkui_nodeattributetype). |
-| [const ArkUI_AttributeItem* (\*getAttribute)(ArkUI_NodeHandle node, ArkUI_NodeAttributeType attribute)](#getattribute) | Obtains attributes. The pointer returned by this API is an internal buffer pointer of the ArkUI framework. As such, you do not need to call **delete** to free the memory. However, the pointer must be used before this API is called next time. Otherwise, the pointer may be overwritten by other values. |
+| [int32_t (\*setAttribute)(ArkUI_NodeHandle node, ArkUI_NodeAttributeType attribute, const ArkUI_AttributeItem\* item)](#setattribute) | Sets attributes. You are advised to call this API in the main thread. In actual service scenarios, if the attributes set for a component contain the heap memory you apply for, ensure that the component no longer uses the heap memory before calling the corresponding release API. For example, **NODE_TEXT_CONTENT_WITH_STYLED_STRING** in [ArkUI_NodeAttributeType](capi-arkui-nodeattributetype.md#arkui_nodeattributetype). |
+| [const ArkUI_AttributeItem\* (\*getAttribute)(ArkUI_NodeHandle node, ArkUI_NodeAttributeType attribute)](#getattribute) | Obtains attributes. The pointer returned by this API is an internal buffer pointer of the ArkUI framework. As such, you do not need to call **delete** to free the memory. However, the pointer must be used before this API is called next time. Otherwise, the pointer may be overwritten by other values. |
 | [int32_t (\*resetAttribute)(ArkUI_NodeHandle node, ArkUI_NodeAttributeType attribute)](#resetattribute) | Resets attributes. You are advised to call this API in the main thread. |
-| [int32_t (\*registerNodeEvent)(ArkUI_NodeHandle node, ArkUI_NodeEventType eventType,int32_t targetId, void* userData)](#registernodeevent) | Registers an event for the specified node. After the event is triggered, it can be received through the component-level callback added by [addNodeEventReceiver](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#addnodeeventreceiver) or the global callback registered by [registerNodeEventReceiver](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#registernodeeventreceiver). When the event is no longer needed, call [unregisterNodeEvent](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#unregisternodeevent) to unregister it. |
+| [int32_t (\*registerNodeEvent)(ArkUI_NodeHandle node, ArkUI_NodeEventType eventType,int32_t targetId, void\* userData)](#registernodeevent) | Registers an event for the specified node. After the event is triggered, it can be received through the component-level callback added by [addNodeEventReceiver](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#addnodeeventreceiver) or the global callback registered by [registerNodeEventReceiver](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#registernodeeventreceiver). When the event is no longer needed, call [unregisterNodeEvent](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#unregisternodeevent) to unregister it. |
 | [void (\*unregisterNodeEvent)(ArkUI_NodeHandle node, ArkUI_NodeEventType eventType)](#unregisternodeevent) | Unregisters an event for the specified node, which is previously registered through [registerNodeEvent](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#registernodeevent). After unregistration, the event no longer triggers the corresponding callback. |
-| [void (\*registerNodeEventReceiver)(void (\*eventReceiver)(ArkUI_NodeEvent* event))](#registernodeeventreceiver) | Registers a unified entry point for event callbacks. The ArkUI framework collects component events generated during processing and returns them through the registered **eventReceiver** API. <br>Repeated calls will override the previously registered API. <br>Avoid directly saving pointers to [ArkUI_NodeEvent](capi-arkui-nativemodule-arkui-nodeevent.md) objects, as the data is destroyed after the callback is complete. <br>To bind with a component instance, you can use the [addNodeEventReceiver](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#addnodeeventreceiver) API. <br>When the global callback is no longer needed, call [unregisterNodeEventReceiver](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#unregisternodeeventreceiver) to unregister it. |
+| [void (\*registerNodeEventReceiver)(void (\*eventReceiver)(ArkUI_NodeEvent\* event))](#registernodeeventreceiver) | Registers a unified entry point for event callbacks. The ArkUI framework collects component events generated during processing and returns them through the registered **eventReceiver** API. <br>Repeated calls will override the previously registered API. <br>Avoid directly saving pointers to [ArkUI_NodeEvent](capi-arkui-nativemodule-arkui-nodeevent.md) objects, as the data is destroyed after the callback is complete. <br>To bind with a component instance, you can use the [addNodeEventReceiver](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#addnodeeventreceiver) API. <br>When the global callback is no longer needed, call [unregisterNodeEventReceiver](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#unregisternodeeventreceiver) to unregister it. |
 | [void (\*unregisterNodeEventReceiver)()](#unregisternodeeventreceiver) | Unregisters the unified entry point for event callbacks, which is previously registered through [registerNodeEventReceiver](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#registernodeeventreceiver). After unregistration, the global entry no longer receives component events. |
 | [void (\*markDirty)(ArkUI_NodeHandle node, ArkUI_NodeDirtyFlag dirtyFlag)](#markdirty) | Forcibly marks the current node for re-measurement, re-layout, or re-drawing. Regarding updates to system attributes, the ArkUI framework automatically marks nodes and re-executes measurement, layout, or drawing; you do not need to call this API actively. This API can be called to trigger the corresponding process when you modify custom measurement, layout, or drawing data that the framework cannot automatically detect. |
 | [uint32_t (\*getTotalChildCount)(ArkUI_NodeHandle node)](#gettotalchildcount) | Obtains the number of child nodes. |
@@ -52,22 +52,22 @@ Provides a collection of native-side APIs of the Node type provided by ArkUI, su
 | [ArkUI_NodeHandle (\*getLastChild)(ArkUI_NodeHandle node)](#getlastchild) | Obtains the last child node. |
 | [ArkUI_NodeHandle (\*getPreviousSibling)(ArkUI_NodeHandle node)](#getprevioussibling) | Obtains the previous sibling node. |
 | [ArkUI_NodeHandle (\*getNextSibling)(ArkUI_NodeHandle node)](#getnextsibling) | Obtains the next sibling node. |
-| [int32_t (\*registerNodeCustomEvent)(ArkUI_NodeHandle node, ArkUI_NodeCustomEventType eventType, int32_t targetId, void* userData)](#registernodecustomevent) | Registers a custom event for a node. After the event is triggered, it can be received through the component-level callback added by [addNodeCustomEventReceiver](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#addnodecustomeventreceiver) or the global callback registered by [registerNodeCustomEventReceiver](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#registernodecustomeventreceiver). When the event is no longer needed, call [unregisterNodeCustomEvent](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#unregisternodecustomevent) to unregister it. |
+| [int32_t (\*registerNodeCustomEvent)(ArkUI_NodeHandle node, ArkUI_NodeCustomEventType eventType, int32_t targetId, void\* userData)](#registernodecustomevent) | Registers a custom event for a node. After the event is triggered, it can be received through the component-level callback added by [addNodeCustomEventReceiver](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#addnodecustomeventreceiver) or the global callback registered by [registerNodeCustomEventReceiver](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#registernodecustomeventreceiver). When the event is no longer needed, call [unregisterNodeCustomEvent](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#unregisternodecustomevent) to unregister it. |
 | [void (\*unregisterNodeCustomEvent)(ArkUI_NodeHandle node, ArkUI_NodeCustomEventType eventType)](#unregisternodecustomevent) | Unregisters a custom event for a node, which is previously registered through [registerNodeCustomEvent](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#registernodecustomevent). After unregistration, the event no longer triggers the corresponding callback. |
-| [void (\*registerNodeCustomEventReceiver)(void (\*eventReceiver)(ArkUI_NodeCustomEvent* event))](#registernodecustomeventreceiver) | Registers a unified entry point for custom node event callbacks. The ArkUI framework collects custom component events generated during processing and returns them through the custom event entry point function registered using **registerNodeCustomEventReceiver**. <br>Repeated calls will override the previously registered API. <br>Avoid directly saving pointers to [ArkUI_NodeCustomEvent](capi-arkui-nativemodule-arkui-nodecustomevent.md) objects, as the data will be destroyed after the callback is complete. <br>To bind with a component instance, you can use the [addNodeCustomEventReceiver](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#addnodecustomeventreceiver) API. <br>When the global callback is no longer needed, call [unregisterNodeCustomEventReceiver](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#unregisternodecustomeventreceiver) to unregister it. |
+| [void (\*registerNodeCustomEventReceiver)(void (\*eventReceiver)(ArkUI_NodeCustomEvent\* event))](#registernodecustomeventreceiver) | Registers a unified entry point for custom node event callbacks. The ArkUI framework collects custom component events generated during processing and returns them through the custom event entry point function registered using **registerNodeCustomEventReceiver**. <br>Repeated calls will override the previously registered API. <br>Avoid directly saving pointers to [ArkUI_NodeCustomEvent](capi-arkui-nativemodule-arkui-nodecustomevent.md) objects, as the data will be destroyed after the callback is complete. <br>To bind with a component instance, you can use the [addNodeCustomEventReceiver](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#addnodecustomeventreceiver) API. <br>When the global callback is no longer needed, call [unregisterNodeCustomEventReceiver](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#unregisternodecustomeventreceiver) to unregister it. |
 | [void (\*unregisterNodeCustomEventReceiver)()](#unregisternodecustomeventreceiver) | Unregisters the unified entry point function for custom node event callbacks, which is previously registered through [registerNodeCustomEventReceiver](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#registernodecustomeventreceiver). After unregistration, the global entry no longer receives custom component events. |
 | [int32_t (\*setMeasuredSize)(ArkUI_NodeHandle node, int32_t width, int32_t height)](#setmeasuredsize) | Sets the width and height of the component after measurement is complete in the measurement callback function. |
-| [int32_t (\*setLayoutPosition)(ArkUI_NodeHandle node, int32_t positionX, int32_t positionY)](#setlayoutposition) | Sets the layout position of the component relative to its parent component in the layout callback function. This API has a lower priority than [NODE_POSITION](capi-native-node-h.md#arkui_nodeattributetype) in **ArkUI_NodeAttributeType**. |
+| [int32_t (\*setLayoutPosition)(ArkUI_NodeHandle node, int32_t positionX, int32_t positionY)](#setlayoutposition) | Sets the layout position of the component relative to its parent component in the layout callback function. This API has a lower priority than [NODE_POSITION](capi-arkui-nodeattributetype.md#arkui_nodeattributetype) in **ArkUI_NodeAttributeType**. |
 | [ArkUI_IntSize (\*getMeasuredSize)(ArkUI_NodeHandle node)](#getmeasuredsize) | Obtains the width and height of a component after measurement. |
 | [ArkUI_IntOffset (\*getLayoutPosition)(ArkUI_NodeHandle node)](#getlayoutposition) | Obtains the offset of a node relative to its parent node after component layout is completed. The unit is px. The offset is the result after the parent container lays out the node. Therefore, the **offset** attribute that takes effect after the layout and the **position** attribute that does not participate in the layout do not affect the offset value. |
-| [int32_t (\*measureNode)(ArkUI_NodeHandle node, ArkUI_LayoutConstraint* Constraint)](#measurenode) | Measures a node. You can use the **getMeasuredSize** API to obtain the size after the measurement. |
+| [int32_t (\*measureNode)(ArkUI_NodeHandle node, ArkUI_LayoutConstraint\* Constraint)](#measurenode) | Measures a node. You can use the **getMeasuredSize** API to obtain the size after the measurement. |
 | [int32_t (\*layoutNode)(ArkUI_NodeHandle node, int32_t positionX, int32_t positionY)](#layoutnode) | Lays out a node and specifies the expected position of the node relative to its parent node. |
-| [int32_t (\*addNodeEventReceiver)(ArkUI_NodeHandle node, void (\*eventReceiver)(ArkUI_NodeEvent* event))](#addnodeeventreceiver) | Adds a component event callback function to a component to receive component events generated by it. Unlike the global registration function **registerNodeEventReceiver**, this API allows multiple event receivers to be added to the same component. <br>The callback added by this function is triggered before the global callback registered by **registerNodeEventReceiver**. <br>Avoid directly saving pointers to [ArkUI_NodeEvent](capi-arkui-nativemodule-arkui-nodeevent.md) objects, as the data is destroyed after the callback is complete. <br>When the callback is no longer needed, call [removeNodeEventReceiver](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#removenodeeventreceiver) to remove it. |
-| [int32_t (\*removeNodeEventReceiver)(ArkUI_NodeHandle node, void (\*eventReceiver)(ArkUI_NodeEvent* event))](#removenodeeventreceiver) | Removes the event callback function previously added to the component through [addNodeEventReceiver](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#addnodeeventreceiver). After being removed, the callback no longer receives events generated by this component. |
-| [int32_t (\*addNodeCustomEventReceiver)(ArkUI_NodeHandle node, void (\*eventReceiver)(ArkUI_NodeCustomEvent* event))](#addnodecustomeventreceiver) | Adds a custom event callback function to a component to receive custom events (such as layout and drawing events) generated by it. Unlike the global registration function **registerNodeCustomEventReceiver**, this API allows multiple event receivers to be added to the same component. <br>The callback added by this function is triggered before the global callback registered by **registerNodeCustomEventReceiver**. <br>Avoid directly saving pointers to [ArkUI_NodeCustomEvent](capi-arkui-nativemodule-arkui-nodecustomevent.md) objects, as the data is destroyed after the callback is complete. <br>When the callback is no longer needed, call [removeNodeCustomEventReceiver](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#removenodecustomeventreceiver) to remove it. |
-| [int32_t (\*removeNodeCustomEventReceiver)(ArkUI_NodeHandle node,void (\*eventReceiver)(ArkUI_NodeCustomEvent* event))](#removenodecustomeventreceiver) | Removes the custom event callback function previously added to the component through [addNodeCustomEventReceiver](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#addnodecustomeventreceiver). After removed, the callback no longer receives custom events generated by this component. |
-| [int32_t (\*setUserData)(ArkUI_NodeHandle node, void* userData)](#setuserdata) | Saves custom data on a component. |
-| [void* (\*getUserData)(ArkUI_NodeHandle node)](#getuserdata) | Obtains the custom data stored on a component. |
+| [int32_t (\*addNodeEventReceiver)(ArkUI_NodeHandle node, void (\*eventReceiver)(ArkUI_NodeEvent\* event))](#addnodeeventreceiver) | Adds a component event callback function to a component to receive component events generated by it. Unlike the global registration function **registerNodeEventReceiver**, this API allows multiple event receivers to be added to the same component. <br>The callback added by this function is triggered before the global callback registered by **registerNodeEventReceiver**. <br>Avoid directly saving pointers to [ArkUI_NodeEvent](capi-arkui-nativemodule-arkui-nodeevent.md) objects, as the data is destroyed after the callback is complete. <br>When the callback is no longer needed, call [removeNodeEventReceiver](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#removenodeeventreceiver) to remove it. |
+| [int32_t (\*removeNodeEventReceiver)(ArkUI_NodeHandle node, void (\*eventReceiver)(ArkUI_NodeEvent\* event))](#removenodeeventreceiver) | Removes the event callback function previously added to the component through [addNodeEventReceiver](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#addnodeeventreceiver). After being removed, the callback no longer receives events generated by this component. |
+| [int32_t (\*addNodeCustomEventReceiver)(ArkUI_NodeHandle node, void (\*eventReceiver)(ArkUI_NodeCustomEvent\* event))](#addnodecustomeventreceiver) | Adds a custom event callback function to a component to receive custom events (such as layout and drawing events) generated by it. Unlike the global registration function **registerNodeCustomEventReceiver**, this API allows multiple event receivers to be added to the same component. <br>The callback added by this function is triggered before the global callback registered by **registerNodeCustomEventReceiver**. <br>Avoid directly saving pointers to [ArkUI_NodeCustomEvent](capi-arkui-nativemodule-arkui-nodecustomevent.md) objects, as the data is destroyed after the callback is complete. <br>When the callback is no longer needed, call [removeNodeCustomEventReceiver](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#removenodecustomeventreceiver) to remove it. |
+| [int32_t (\*removeNodeCustomEventReceiver)(ArkUI_NodeHandle node,void (\*eventReceiver)(ArkUI_NodeCustomEvent\* event))](#removenodecustomeventreceiver) | Removes the custom event callback function previously added to the component through [addNodeCustomEventReceiver](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#addnodecustomeventreceiver). After removed, the callback no longer receives custom events generated by this component. |
+| [int32_t (\*setUserData)(ArkUI_NodeHandle node, void\* userData)](#setuserdata) | Saves custom data on a component. |
+| [void\* (\*getUserData)(ArkUI_NodeHandle node)](#getuserdata) | Obtains the custom data stored on a component. |
 | [int32_t (\*setLengthMetricUnit)(ArkUI_NodeHandle node, ArkUI_LengthMetricUnit unit)](#setlengthmetricunit) | Sets the unit used when setting length-type attributes of a component through the native API of the Node type. When the service needs to uniformly use px, vp, or fp to set length-type attributes of a component, this API can be called to specify the unit. |
 | [ArkUI_NodeHandle (\*getParent)(ArkUI_NodeHandle node)](#getparent) | Obtains the parent node. |
 | [int32_t (\*removeAllChildren)(ArkUI_NodeHandle parent)](#removeallchildren) | Removes all child nodes from the parent component. |
@@ -139,7 +139,7 @@ Attaches a component to a parent node. This API is used for node operations, and
 | Parameter | Description |
 | -- | -- |
 | [ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md) parent | Pointer to the parent node. |
-|  [ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md) child | Pointer to the child node. |
+| [ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md) child | Pointer to the child node. |
 
 **Returns**:
 
@@ -166,7 +166,7 @@ Removes a component from its parent node. This API is used for node operations, 
 | Parameter | Description |
 | -- | -- |
 | [ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md) parent | Pointer to the parent node. |
-|  [ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md) child | Pointer to the child node. |
+| [ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md) child | Pointer to the child node. |
 
 **Returns**:
 
@@ -193,8 +193,8 @@ Attaches a component to a parent node, with the position after the **sibling** n
 | Parameter | Description |
 | -- | -- |
 | [ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md) parent | Pointer to the parent node. |
-|  [ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md) child | Pointer to the child node. |
-|  [ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md) sibling | Pointer to the sibling node after which the target node is to be inserted. If the value is null, the node is inserted at the end of the parent node. |
+| [ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md) child | Pointer to the child node. |
+| [ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md) sibling | Pointer to the sibling node after which the target node is to be inserted. If the value is null, the node is inserted at the end of the parent node. |
 
 **Returns**:
 
@@ -221,8 +221,8 @@ Attaches a component to a parent node, with the position before the **sibling** 
 | Parameter | Description |
 | -- | -- |
 | [ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md) parent | Pointer to the parent node. |
-|  [ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md) child | Pointer to the child node. |
-|  [ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md) sibling | Pointer to the sibling node before which the target node is to be inserted. If the value is null, the node is inserted at the end of the parent node. |
+| [ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md) child | Pointer to the child node. |
+| [ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md) sibling | Pointer to the sibling node before which the target node is to be inserted. If the value is null, the node is inserted at the end of the parent node. |
 
 **Returns**:
 
@@ -249,8 +249,8 @@ Attaches a component to a parent node, with the position specified by **position
 | Parameter | Description |
 | -- | -- |
 | [ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md) parent | Pointer to the parent node. |
-|  [ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md) child | Pointer to the child node. |
-|  int32_t position | Inserting position. The value range is [0, current child count]. If the value is a negative number or invalid, the component is inserted at the end of the parent node. |
+| [ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md) child | Pointer to the child node. |
+| int32_t position | Inserting position. The value range is [0, current child count]. If the value is a negative number or invalid, the component is inserted at the end of the parent node. |
 
 **Returns**:
 
@@ -266,7 +266,7 @@ int32_t (*setAttribute)(ArkUI_NodeHandle node, ArkUI_NodeAttributeType attribute
 
 **Description**
 
-Sets attributes. You are advised to call this API in the main thread. In actual service scenarios, if the attributes set for a component contain the heap memory you apply for, ensure that the component no longer uses the heap memory before calling the corresponding release API. For example, **NODE_TEXT_CONTENT_WITH_STYLED_STRING** in [ArkUI_NodeAttributeType](capi-native-node-h.md#arkui_nodeattributetype).
+Sets attributes. You are advised to call this API in the main thread. In actual service scenarios, if the attributes set for a component contain the heap memory you apply for, ensure that the component no longer uses the heap memory before calling the corresponding release API. For example, **NODE_TEXT_CONTENT_WITH_STYLED_STRING** in [ArkUI_NodeAttributeType](capi-arkui-nodeattributetype.md#arkui_nodeattributetype).
 
 <!--Device-int32_t (*setAttribute)(ArkUI_NodeHandle node, ArkUI_NodeAttributeType attribute, const ArkUI_AttributeItem* item)--><!--Device-int32_t (*setAttribute)(ArkUI_NodeHandle node, ArkUI_NodeAttributeType attribute, const ArkUI_AttributeItem* item)-End-->
 
@@ -277,8 +277,8 @@ Sets attributes. You are advised to call this API in the main thread. In actual 
 | Parameter | Description |
 | -- | -- |
 | [ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md) node | Node whose attribute needs to be set. |
-|  [ArkUI_NodeAttributeType](capi-arkui-nodeattributetype.md) attribute | Type of attribute to set. |
-|  const [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)* item | Attribute value to set. |
+| [ArkUI_NodeAttributeType](capi-arkui-nodeattributetype.md) attribute | Type of attribute to set. |
+| const [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)\* item | Attribute value to set. |
 
 **Returns**:
 
@@ -305,13 +305,13 @@ Obtains attributes. The pointer returned by this API is an internal buffer point
 | Parameter | Description |
 | -- | -- |
 | [ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md) node | Node whose attribute needs to be obtained. |
-|  [ArkUI_NodeAttributeType](capi-arkui-nodeattributetype.md) attribute | Type of the attribute to obtain. |
+| [ArkUI_NodeAttributeType](capi-arkui-nodeattributetype.md) attribute | Type of the attribute to obtain. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [const ArkUI_AttributeItem*](capi-arkui-nativemodule-arkui-attributeitem.md) | Attribute value. If the operation fails, a null pointer is returned. |
+| [const ArkUI_AttributeItem\*](capi-arkui-nativemodule-arkui-attributeitem.md) | Attribute value. If the operation fails, a null pointer is returned. |
 
 ### resetAttribute()
 
@@ -332,7 +332,7 @@ Resets attributes. You are advised to call this API in the main thread.
 | Parameter | Description |
 | -- | -- |
 | [ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md) node | Node whose attribute needs to be reset. |
-|  [ArkUI_NodeAttributeType](capi-arkui-nodeattributetype.md) attribute | Type of the attribute to reset. |
+| [ArkUI_NodeAttributeType](capi-arkui-nodeattributetype.md) attribute | Type of the attribute to reset. |
 
 **Returns**:
 
@@ -359,9 +359,9 @@ Registers an event for the specified node. After the event is triggered, it can 
 | Parameter | Description |
 | -- | -- |
 | [ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md) node | Target node. |
-|  [ArkUI_NodeEventType](capi-arkui-nodeeventtype.md) eventType | Type of the event to register. |
+| [ArkUI_NodeEventType](capi-arkui-nodeeventtype.md) eventType | Type of the event to register. |
 | int32_t targetId | Custom event ID, which is passed in the callback of [ArkUI_NodeEvent](capi-arkui-nativemodule-arkui-nodeevent.md) when the event is triggered. |
-|  void* userData | Custom event parameter, which is passed in the callback of [ArkUI_NodeEvent](capi-arkui-nativemodule-arkui-nodeevent.md) when the event is triggered. |
+| void\* userData | Custom event parameter, which is passed in the callback of [ArkUI_NodeEvent](capi-arkui-nativemodule-arkui-nodeevent.md) when the event is triggered. |
 
 **Returns**:
 
@@ -388,7 +388,7 @@ Unregisters an event for the specified node, which is previously registered thro
 | Parameter | Description |
 | -- | -- |
 | [ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md) node | Target node. |
-|  [ArkUI_NodeEventType](capi-arkui-nodeeventtype.md) eventType | Type of the event to unregister. |
+| [ArkUI_NodeEventType](capi-arkui-nodeeventtype.md) eventType | Type of the event to unregister. |
 
 ### registerNodeEventReceiver()
 
@@ -408,7 +408,7 @@ Registers a unified entry point for event callbacks. The ArkUI framework collect
 
 | Parameter | Description |
 | -- | -- |
-| eventReceiver | Unified entry point for event callbacks to register. |
+| void (\*eventReceiver)(ArkUI_NodeEvent\* event) | Unified entry point for event callbacks to register. |
 
 ### unregisterNodeEventReceiver()
 
@@ -443,7 +443,7 @@ Forcibly marks the current node for re-measurement, re-layout, or re-drawing. Re
 | Parameter | Description |
 | -- | -- |
 | [ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md) node | Node object that needs to be marked for re-measurement, re-layout, or re-drawing. |
-|  [ArkUI_NodeDirtyFlag](capi-native-node-h.md#arkui_nodedirtyflag) dirtyFlag | Type of the process to be re-executed. |
+| [ArkUI_NodeDirtyFlag](capi-native-node-h.md#arkui_nodedirtyflag) dirtyFlag | Type of the process to be re-executed. |
 
 ### getTotalChildCount()
 
@@ -490,7 +490,7 @@ Obtains the child node at the specified index.
 | Parameter | Description |
 | -- | -- |
 | [ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md) node | Target node. |
-|  int32_t position | Zero-based index of the target node in the child node list. The value range is [0, Number of child nodes - 1). **NULL** is returned if the index is out of range. |
+| int32_t position | Zero-based index of the target node in the child node list. The value range is [0, Number of child nodes - 1). **NULL** is returned if the index is out of range. |
 
 **Returns**:
 
@@ -621,9 +621,9 @@ Registers a custom event for a node. After the event is triggered, it can be rec
 | Parameter | Description |
 | -- | -- |
 | [ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md) node | Target node. |
-|  [ArkUI_NodeCustomEventType](capi-custom-attributes-h.md#arkui_nodecustomeventtype) eventType | Type of the event to register. |
-|  int32_t targetId | Custom event ID, which is passed in the callback of [ArkUI_NodeCustomEvent](capi-arkui-nativemodule-arkui-nodecustomevent.md) when the event is triggered. |
-|  void* userData | Custom event parameter, which is passed in the callback of [ArkUI_NodeCustomEvent](capi-arkui-nativemodule-arkui-nodecustomevent.md) when the event is triggered. |
+| [ArkUI_NodeCustomEventType](capi-custom-attributes-h.md#arkui_nodecustomeventtype) eventType | Type of the event to register. |
+| int32_t targetId | Custom event ID, which is passed in the callback of [ArkUI_NodeCustomEvent](capi-arkui-nativemodule-arkui-nodecustomevent.md) when the event is triggered. |
+| void\* userData | Custom event parameter, which is passed in the callback of [ArkUI_NodeCustomEvent](capi-arkui-nativemodule-arkui-nodecustomevent.md) when the event is triggered. |
 
 **Returns**:
 
@@ -650,7 +650,7 @@ Unregisters a custom event for a node, which is previously registered through [r
 | Parameter | Description |
 | -- | -- |
 | [ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md) node | Target node. |
-|  [ArkUI_NodeCustomEventType](capi-custom-attributes-h.md#arkui_nodecustomeventtype) eventType | Type of the event to unregister. |
+| [ArkUI_NodeCustomEventType](capi-custom-attributes-h.md#arkui_nodecustomeventtype) eventType | Type of the event to unregister. |
 
 ### registerNodeCustomEventReceiver()
 
@@ -670,7 +670,7 @@ Registers a unified entry point for custom node event callbacks. The ArkUI frame
 
 | Parameter | Description |
 | -- | -- |
-| eventReceiver | Unified entry point for event callbacks to register. |
+| void (\*eventReceiver)(ArkUI_NodeCustomEvent\* event) | Unified entry point for event callbacks to register. |
 
 ### unregisterNodeCustomEventReceiver()
 
@@ -705,8 +705,8 @@ Sets the width and height of the component after measurement is complete in the 
 | Parameter | Description |
 | -- | -- |
 | [ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md) node | Target node. |
-|  int32_t width | Width of the component after measurement, in px. If the value is less than 0, 0 is used. |
-|  int32_t height | Height of the component after measurement, in px. If the value is less than 0, 0 is used. |
+| int32_t width | Width of the component after measurement, in px. If the value is less than 0, 0 is used. |
+| int32_t height | Height of the component after measurement, in px. If the value is less than 0, 0 is used. |
 
 **Returns**:
 
@@ -722,7 +722,7 @@ int32_t (*setLayoutPosition)(ArkUI_NodeHandle node, int32_t positionX, int32_t p
 
 **Description**
 
-Sets the layout position of the component relative to its parent component in the layout callback function. This API has a lower priority than [NODE_POSITION](capi-native-node-h.md#arkui_nodeattributetype) in **ArkUI_NodeAttributeType**.
+Sets the layout position of the component relative to its parent component in the layout callback function. This API has a lower priority than [NODE_POSITION](capi-arkui-nodeattributetype.md#arkui_nodeattributetype) in **ArkUI_NodeAttributeType**.
 
 <!--Device-int32_t (*setLayoutPosition)(ArkUI_NodeHandle node, int32_t positionX, int32_t positionY)--><!--Device-int32_t (*setLayoutPosition)(ArkUI_NodeHandle node, int32_t positionX, int32_t positionY)-End-->
 
@@ -733,8 +733,8 @@ Sets the layout position of the component relative to its parent component in th
 | Parameter | Description |
 | -- | -- |
 | [ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md) node | Target node. |
-|  int32_t positionX | X-axis layout coordinate of the component relative to its parent component, in px. |
-|  int32_t positionY | Y-axis layout coordinate of the component relative to its parent component, in px. |
+| int32_t positionX | X-axis layout coordinate of the component relative to its parent component, in px. |
+| int32_t positionY | Y-axis layout coordinate of the component relative to its parent component, in px. |
 
 **Returns**:
 
@@ -813,7 +813,7 @@ Measures a node. You can use the **getMeasuredSize** API to obtain the size afte
 | Parameter | Description |
 | -- | -- |
 | [ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md) node | Target node. |
-|  [ArkUI_LayoutConstraint](capi-arkui-nativemodule-arkui-layoutconstraint.md)* Constraint | Pointer to the size constraint used during measurement of the target component. The unit is px. |
+| [ArkUI_LayoutConstraint](capi-arkui-nativemodule-arkui-layoutconstraint.md)\* Constraint | Pointer to the size constraint used during measurement of the target component. The unit is px. |
 
 **Returns**:
 
@@ -840,8 +840,8 @@ Lays out a node and specifies the expected position of the node relative to its 
 | Parameter | Description |
 | -- | -- |
 | [ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md) node | Target node. |
-|  int32_t positionX | Expected X-axis coordinate of the target component relative to its parent component, in px. |
-|  int32_t positionY | Expected Y-axis coordinate of the target component relative to its parent component, in px. |
+| int32_t positionX | Expected X-axis coordinate of the target component relative to its parent component, in px. |
+| int32_t positionY | Expected Y-axis coordinate of the target component relative to its parent component, in px. |
 
 **Returns**:
 
@@ -867,8 +867,8 @@ Adds a component event callback function to a component to receive component eve
 
 | Parameter | Description |
 | -- | -- |
-| node | Component for which you want to add the event callback function. |
-| eventReceiver | Event callback for the component. |
+| [ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md) node | Component for which you want to add the event callback function. |
+| void (\*eventReceiver)(ArkUI_NodeEvent\* event) | Event callback for the component. |
 
 **Returns**:
 
@@ -894,8 +894,8 @@ Removes the event callback function previously added to the component through [a
 
 | Parameter | Description |
 | -- | -- |
-| node | Component for which you want to remove the event callback function. |
-| eventReceiver | Pointer to the component event callback function to be removed. It must be the same as the function pointer passed when [addNodeEventReceiver](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#addnodeeventreceiver) is called. |
+| [ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md) node | Component for which you want to remove the event callback function. |
+| void (\*eventReceiver)(ArkUI_NodeEvent\* event) | Pointer to the component event callback function to be removed. It must be the same as the function pointer passed when [addNodeEventReceiver](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#addnodeeventreceiver) is called. |
 
 **Returns**:
 
@@ -921,8 +921,8 @@ Adds a custom event callback function to a component to receive custom events (s
 
 | Parameter | Description |
 | -- | -- |
-| node | Component for which you want to add the custom event callback function. |
-| eventReceiver | Custom event callback for the component. |
+| [ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md) node | Component for which you want to add the custom event callback function. |
+| void (\*eventReceiver)(ArkUI_NodeCustomEvent\* event) | Custom event callback for the component. |
 
 **Returns**:
 
@@ -948,8 +948,8 @@ Removes the custom event callback function previously added to the component thr
 
 | Parameter | Description |
 | -- | -- |
-| node | Component for which you want to remove the custom event callback function. |
-| eventReceiver | Pointer to the custom component event callback to be removed. It must be the same as the function pointer passed when [addNodeCustomEventReceiver](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#addnodecustomeventreceiver) is called. |
+| [ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md) node | Component for which you want to remove the custom event callback function. |
+| void (\*eventReceiver)(ArkUI_NodeCustomEvent\* event) | Pointer to the custom component event callback to be removed. It must be the same as the function pointer passed when [addNodeCustomEventReceiver](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#addnodecustomeventreceiver) is called. |
 
 **Returns**:
 
@@ -976,7 +976,7 @@ Saves custom data on a component.
 | Parameter | Description |
 | -- | -- |
 | [ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md) node | Component on which the custom data will be saved. |
-|  void* userData | Custom data to be saved. |
+| void\* userData | Custom data to be saved. |
 
 **Returns**:
 
@@ -1008,7 +1008,7 @@ Obtains the custom data stored on a component.
 
 | Type | Description |
 | -- | -- |
-| void* | Pointer to the user-defined data previously saved on this component through [setUserData](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#setuserdata). |
+| void\* | Pointer to the user-defined data previously saved on this component through [setUserData](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#setuserdata). |
 
 ### setLengthMetricUnit()
 
@@ -1029,7 +1029,7 @@ Sets the unit used when setting length-type attributes of a component through th
 | Parameter | Description |
 | -- | -- |
 | [ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md) node | Component for which you want to set the unit. |
-|  [ArkUI_LengthMetricUnit](capi-native-type-h.md#arkui_lengthmetricunit) unit | Unit type for component length attributes. The default value is **ARKUI_LENGTH_METRIC_UNIT_DEFAULT**. When the default value is used, the unit for font-related attributes is fp, and the unit for non-font attributes is vp. |
+| [ArkUI_LengthMetricUnit](capi-native-type-h.md#arkui_lengthmetricunit) unit | Unit type for component length attributes. The default value is **ARKUI_LENGTH_METRIC_UNIT_DEFAULT**. When the default value is used, the unit for font-related attributes is fp, and the unit for non-font attributes is vp. |
 
 **Returns**:
 

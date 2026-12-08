@@ -25,7 +25,7 @@ Defines the pointer to an <b>OH_NativeBuffer</b> struct.
 | Name | Description |
 | -- | -- |
 | VkStructureType            sType | Struct type.<br><!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| const void*                pNext | Pointer to the next-level struct.<br><!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
-| [struct OH_NativeBuffer*](capi-vulkan-oh-nativebuffer.md)    buffer | Pointer to an <b>OH_NativeBuffer</b> struct.<br><!--Device-struct OH_NativeBuffer* buffer--><!--Device-struct OH_NativeBuffer* buffer-End--> |
+| const void\*                pNext | Pointer to the next-level struct.<br><!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
+| [struct OH_NativeBuffer\*](capi-vulkan-oh-nativebuffer.md)    buffer | Pointer to an <b>OH_NativeBuffer</b> struct.<br><!--Device-struct OH_NativeBuffer* buffer--><!--Device-struct OH_NativeBuffer* buffer-End--> |
 
 

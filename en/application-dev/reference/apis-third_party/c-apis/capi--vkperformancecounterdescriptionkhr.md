@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| void* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
+| void\* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
 | VkPerformanceCounterDescriptionFlagsKHR flags | <!--Device-VkPerformanceCounterDescriptionFlagsKHR flags--><!--Device-VkPerformanceCounterDescriptionFlagsKHR flags-End--> |
 | char name[VK_MAX_DESCRIPTION_SIZE] | <!--Device-char name[VK_MAX_DESCRIPTION_SIZE]--><!--Device-char name[VK_MAX_DESCRIPTION_SIZE]-End--> |
 | char category[VK_MAX_DESCRIPTION_SIZE] | <!--Device-char category[VK_MAX_DESCRIPTION_SIZE]--><!--Device-char category[VK_MAX_DESCRIPTION_SIZE]-End--> |

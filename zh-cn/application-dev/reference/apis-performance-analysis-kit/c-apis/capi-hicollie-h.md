@@ -34,18 +34,18 @@ HiCollie模块提供检测业务线程卡死卡顿以及上报卡死事件的能
 | 名称 | typedef关键字 | 描述 |
 | -- | -- | -- |
 | [typedef void (\*OH_HiCollie_Task)(void)](#oh_hicollie_task) | OH_HiCollie_Task | 在业务线程卡死检测中，通过实现该函数来检测业务线程是否卡住。 HiCollie将在业务线程中每3秒调用一次该函数。 例如：该函数可实现向业务线程发送消息，在业务线程接收到消息之后，设置一个标记，检查这个标记，确定业务线程是否卡住。 |
-| [typedef void (\*OH_HiCollie_BeginFunc)(const char* eventName)](#oh_hicollie_beginfunc) | OH_HiCollie_BeginFunc | 卡顿检测中，需要在业务线程处理事件前后各插入一个桩函数。该函数在每个事件处理前插入。 由HiCollie检查事件的执行时间。如果超过预设阈值，上报jank事件。 该函数在每个事件处理前插入。 |
-| [typedef void (\*OH_HiCollie_EndFunc)(const char* eventName)](#oh_hicollie_endfunc) | OH_HiCollie_EndFunc | 卡顿检测中，该函数用于记录业务线程处理事件的结束时间。该函数在每个事件处理后插入。 由HiCollie检查事件的执行时间。如果超过预设阈值，上报jank事件。 该函数在每个事件处理后插入。 |
+| [typedef void (\*OH_HiCollie_BeginFunc)(const char\* eventName)](#oh_hicollie_beginfunc) | OH_HiCollie_BeginFunc | 卡顿检测中，需要在业务线程处理事件前后各插入一个桩函数。该函数在每个事件处理前插入。 由HiCollie检查事件的执行时间。如果超过预设阈值，上报jank事件。 该函数在每个事件处理前插入。 |
+| [typedef void (\*OH_HiCollie_EndFunc)(const char\* eventName)](#oh_hicollie_endfunc) | OH_HiCollie_EndFunc | 卡顿检测中，该函数用于记录业务线程处理事件的结束时间。该函数在每个事件处理后插入。 由HiCollie检查事件的执行时间。如果超过预设阈值，上报jank事件。 该函数在每个事件处理后插入。 |
 | [HiCollie_ErrorCode OH_HiCollie_Init_StuckDetection(OH_HiCollie_Task task)](#oh_hicollie_init_stuckdetection) | - | 注册应用业务线程卡死的周期性检测任务。用户实现回调函数, 用于定时检测业务线程卡死情况。 默认检测时间：3s上报BUSSINESS_THREAD_BLOCK_3S告警事件，6s上报BUSSINESS_THREAD_BLOCK_6S卡死事件。 |
 | [HiCollie_ErrorCode OH_HiCollie_Init_StuckDetectionWithTimeout(OH_HiCollie_Task task, uint32_t stuckTimeout)](#oh_hicollie_init_stuckdetectionwithtimeout) | - | 注册应用业务线程卡死的周期性检测任务。用户实现回调函数, 用于定时检测业务线程卡死情况。 开发者可以设置卡死检测时间，可设置的时间范围：[3, 15]，单位：秒。 |
-| [HiCollie_ErrorCode OH_HiCollie_Init_JankDetection(OH_HiCollie_BeginFunc* beginFunc, OH_HiCollie_EndFunc* endFunc, HiCollie_DetectionParam param)](#oh_hicollie_init_jankdetection) | - | 注册应用业务线程卡顿检测的回调函数。 线程卡顿监控功能需要开发者实现两个卡顿检测回调函数, 分别放在业务线程处理事件的前后。作为插桩函数，监控业务线程处理事件执行情况。 |
-| [HiCollie_ErrorCode OH_HiCollie_Report(bool* isSixSecond)](#oh_hicollie_report) | - | 上报应用业务线程卡死事件，生成卡死故障日志，辅助定位应用卡死问题。 先调用OH_HiCollie_Init_StuckDetection或OH_HiCollie_Init_StuckDetectionWithTimeout接口，初始化检测的task； 如果task任务超时，结合业务逻辑，调用OH_HiCollie_Report接口上报卡死事件。 |
+| [HiCollie_ErrorCode OH_HiCollie_Init_JankDetection(OH_HiCollie_BeginFunc\* beginFunc, OH_HiCollie_EndFunc\* endFunc, HiCollie_DetectionParam param)](#oh_hicollie_init_jankdetection) | - | 注册应用业务线程卡顿检测的回调函数。 线程卡顿监控功能需要开发者实现两个卡顿检测回调函数, 分别放在业务线程处理事件的前后。作为插桩函数，监控业务线程处理事件执行情况。 |
+| [HiCollie_ErrorCode OH_HiCollie_Report(bool\* isSixSecond)](#oh_hicollie_report) | - | 上报应用业务线程卡死事件，生成卡死故障日志，辅助定位应用卡死问题。 先调用OH_HiCollie_Init_StuckDetection或OH_HiCollie_Init_StuckDetectionWithTimeout接口，初始化检测的task； 如果task任务超时，结合业务逻辑，调用OH_HiCollie_Report接口上报卡死事件。 |
 | [HiCollie_ErrorCode OH_HiCollie_ReportInputBlock()](#oh_hicollie_reportinputblock) | - | 上报应用输入无响应事件，生成卡死故障日志，辅助定位应用卡死问题。如果在PC或平板设备上，还会弹窗提示用户继续等待或关闭应用，其他设备不会弹窗。建议如下两种方式使用该接口。 方式一（推荐）：配合OH_HiCollie_Report、OH_HiCollie_Init_StuckDetection或OH_HiCollie_Init_StuckDetectionWithTimeout接口使用， 业务线程通过上述接口周期性检测自身卡死情况，当满足业务线程卡死且有输入事件（如屏幕点击、鼠标点击、键盘输入等）条件时再调用OH_HiCollie_ReportInputBlock接口。 方式二：业务线程不通过OH_HiCollie_Report、OH_HiCollie_Init_StuckDetection或OH_HiCollie_Init_StuckDetectionWithTimeout接口也能检测自身卡死情况， 则应用结合业务线程卡死情况和输入事件再调用OH_HiCollie_ReportInputBlock接口。 |
-| [typedef void (\*OH_HiCollie_Callback)(void*)](#oh_hicollie_callback) | OH_HiCollie_Callback | 当用户调用[OH_HiCollie_SetTimer](capi-hicollie-h.md#oh_hicollie_settimer)后，未在其自定义的任务超时时间阈值内调用[OH_HiCollie_CancelTimer](capi-hicollie-h.md#oh_hicollie_canceltimer)，回调函数将被执行。 |
-| [HiCollie_ErrorCode OH_HiCollie_SetTimer(HiCollie_SetTimerParam param, int *id)](#oh_hicollie_settimer) | - | 注册定时器，用于检测函数或代码块执行是否超过自定义时间。 结合OH_HiCollie_CancelTimer接口配套使用，应在调用耗时的函数之前使用。 |
+| [typedef void (\*OH_HiCollie_Callback)(void\*)](#oh_hicollie_callback) | OH_HiCollie_Callback | 当用户调用[OH_HiCollie_SetTimer](capi-hicollie-h.md#oh_hicollie_settimer)后，未在其自定义的任务超时时间阈值内调用[OH_HiCollie_CancelTimer](capi-hicollie-h.md#oh_hicollie_canceltimer)，回调函数将被执行。 |
+| [HiCollie_ErrorCode OH_HiCollie_SetTimer(HiCollie_SetTimerParam param, int \*id)](#oh_hicollie_settimer) | - | 注册定时器，用于检测函数或代码块执行是否超过自定义时间。 结合OH_HiCollie_CancelTimer接口配套使用，应在调用耗时的函数之前使用。 |
 | [void OH_HiCollie_CancelTimer(int id)](#oh_hicollie_canceltimer) | - | 取消定时器。 结合OH_HiCollie_SetTimer接口配套使用，执行函数或代码块后使用，OH_HiCollie_CancelTimer通过id将该任务取消； 若未在自定义时间内取消，则执行回调函数，在特定自定义超时动作下，生成故障日志。 |
-| [typedef size_t (\*OH_HiCollie_FreezeCallback)(OH_HiCollie_Freeze_Type type, void* buffer, size_t size)](#oh_hicollie_freezecallback) | OH_HiCollie_FreezeCallback | 冻屏事件使用的回调。 |
-| [void* OH_HiCollie_SetFreezeCallback(OH_HiCollie_FreezeCallback callback)](#oh_hicollie_setfreezecallback) | - | 将冻屏回调设置进系统，系统将在冻屏事件发生时回调此函数。 |
+| [typedef size_t (\*OH_HiCollie_FreezeCallback)(OH_HiCollie_Freeze_Type type, void\* buffer, size_t size)](#oh_hicollie_freezecallback) | OH_HiCollie_FreezeCallback | 冻屏事件使用的回调。 |
+| [void\* OH_HiCollie_SetFreezeCallback(OH_HiCollie_FreezeCallback callback)](#oh_hicollie_setfreezecallback) | - | 将冻屏回调设置进系统，系统将在冻屏事件发生时回调此函数。 |
 | [HiCollie_ErrorCode OH_HiCollie_AssociateProcessReport(bool isFreezeEvent)](#oh_hicollie_associateprocessreport) | - | 报告一个进程的冻屏事件，此时会生成APP_HICOLLIE类型HiAppEvent事件。 |
 
 ## 枚举类型说明
@@ -167,7 +167,7 @@ typedef void (*OH_HiCollie_BeginFunc)(const char* eventName)
 
 | 参数项 | 描述 |
 | -- | -- |
-| const char* eventName | 业务线程处理事件的名字。 |
+| const char\* eventName | 业务线程处理事件的名字。 |
 
 ### OH_HiCollie_EndFunc()
 
@@ -189,7 +189,7 @@ typedef void (*OH_HiCollie_EndFunc)(const char* eventName)
 
 | 参数项 | 描述 |
 | -- | -- |
-| const char* eventName | 业务线程处理事件的名字。 |
+| const char\* eventName | 业务线程处理事件的名字。 |
 
 ### OH_HiCollie_Init_StuckDetection()
 
@@ -268,8 +268,8 @@ HiCollie_ErrorCode OH_HiCollie_Init_JankDetection(OH_HiCollie_BeginFunc* beginFu
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_HiCollie_BeginFunc](capi-hicollie-h.md#oh_hicollie_beginfunc)* beginFunc | 检测业务线程处理事件前的函数。 |
-| [OH_HiCollie_EndFunc](capi-hicollie-h.md#oh_hicollie_endfunc)* endFunc | 检测业务线程处理事件后的函数。 |
+| [OH_HiCollie_BeginFunc](capi-hicollie-h.md#oh_hicollie_beginfunc)\* beginFunc | 检测业务线程处理事件前的函数。 |
+| [OH_HiCollie_EndFunc](capi-hicollie-h.md#oh_hicollie_endfunc)\* endFunc | 检测业务线程处理事件后的函数。 |
 | [HiCollie_DetectionParam](capi-hicollie-hicollie-detectionparam.md) param | 扩展参数以供将来使用。 |
 
 **返回值：**
@@ -298,7 +298,7 @@ HiCollie_ErrorCode OH_HiCollie_Report(bool* isSixSecond)
 
 | 参数项 | 描述 |
 | -- | -- |
-| bool* isSixSecond | 布尔指针。如果卡住6秒，则为true。如果卡住3秒，则为false。 |
+| bool\* isSixSecond | 布尔指针。如果卡住6秒，则为true。如果卡住3秒，则为false。 |
 
 **返回值：**
 
@@ -365,7 +365,7 @@ HiCollie_ErrorCode OH_HiCollie_SetTimer(HiCollie_SetTimerParam param, int *id)
 | 参数项 | 描述 |
 | -- | -- |
 | [HiCollie_SetTimerParam](capi-hicollie-hicollie-settimerparam.md) param | 定义定时器的参数，参考[HiCollie_SetTimerParam](capi-hicollie-hicollie-settimerparam.md)输入参数。 |
-| int *id | 返回的计时器id的指针不应为NULL。 |
+| int \*id | 返回的计时器id的指针不应为NULL。 |
 
 **返回值：**
 
@@ -416,7 +416,7 @@ typedef size_t (*OH_HiCollie_FreezeCallback)(OH_HiCollie_Freeze_Type type, void*
 | 参数项 | 描述 |
 | -- | -- |
 | [OH_HiCollie_Freeze_Type](capi-hicollie-h.md#oh_hicollie_freeze_type) type | 冻屏事件类型。 |
-| void* buffer | 系统提供的日志缓冲区，其内容将被迁移到APP_FREEZE或APP_HICOLLIE事件中。 |
+| void\* buffer | 系统提供的日志缓冲区，其内容将被迁移到APP_FREEZE或APP_HICOLLIE事件中。 |
 | size_t size | 可使用的缓冲区大小，最大值为64KB。 |
 
 **返回值：**
@@ -451,7 +451,7 @@ void* OH_HiCollie_SetFreezeCallback(OH_HiCollie_FreezeCallback callback)
 
 | 类型 | 说明 |
 | -- | -- |
-| void* | 本进程内上次传入的回调函数。 |
+| void\* | 本进程内上次传入的回调函数。 |
 
 ### OH_HiCollie_AssociateProcessReport()
 

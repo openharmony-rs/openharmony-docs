@@ -18,18 +18,18 @@ The file declares the APIs for a window to filter multimodal key events. When a 
 
 | Name | typedef keyword | Description |
 | -- | -- | -- |
-| [typedef bool (\*OH_NativeWindowManager_KeyEventFilter)(Input_KeyEvent* keyEvent)](#oh_nativewindowmanager_keyeventfilter) | OH_NativeWindowManager_KeyEventFilter | Defines a function for filtering multimodal key events. |
+| [typedef bool (\*OH_NativeWindowManager_KeyEventFilter)(Input_KeyEvent\* keyEvent)](#oh_nativewindowmanager_keyeventfilter) | OH_NativeWindowManager_KeyEventFilter | Defines a function for filtering multimodal key events. |
 | [WindowManager_ErrorCode OH_NativeWindowManager_RegisterKeyEventFilter(int32_t windowId, OH_NativeWindowManager_KeyEventFilter keyEventFilter)](#oh_nativewindowmanager_registerkeyeventfilter) | - | Registers a function for filtering multimodal key events. |
 | [WindowManager_ErrorCode OH_NativeWindowManager_UnregisterKeyEventFilter(int32_t windowId)](#oh_nativewindowmanager_unregisterkeyeventfilter) | - | Unregisters a function for filtering multimodal key events. |
-| [typedef bool (\*OH_NativeWindowManager_MouseEventFilter)(Input_MouseEvent* mouseEvent)](#oh_nativewindowmanager_mouseeventfilter) | OH_NativeWindowManager_MouseEventFilter | Defines a function for filtering multimodal mouse events. |
+| [typedef bool (\*OH_NativeWindowManager_MouseEventFilter)(Input_MouseEvent\* mouseEvent)](#oh_nativewindowmanager_mouseeventfilter) | OH_NativeWindowManager_MouseEventFilter | Defines a function for filtering multimodal mouse events. |
 | [WindowManager_ErrorCode OH_NativeWindowManager_RegisterMouseEventFilter(int32_t windowId, OH_NativeWindowManager_MouseEventFilter mouseEventFilter)](#oh_nativewindowmanager_registermouseeventfilter) | - | Registers a function for filtering multimodal mouse events. |
 | [WindowManager_ErrorCode OH_NativeWindowManager_UnregisterMouseEventFilter(int32_t windowId)](#oh_nativewindowmanager_unregistermouseeventfilter) | - | Unregisters a function for filtering multimodal mouse events. |
-| [typedef bool (\*OH_NativeWindowManager_TouchEventFilter)(Input_TouchEvent* touchEvent)](#oh_nativewindowmanager_toucheventfilter) | OH_NativeWindowManager_TouchEventFilter | Defines a function for filtering multimodal touch events. |
+| [typedef bool (\*OH_NativeWindowManager_TouchEventFilter)(Input_TouchEvent\* touchEvent)](#oh_nativewindowmanager_toucheventfilter) | OH_NativeWindowManager_TouchEventFilter | Defines a function for filtering multimodal touch events. |
 | [WindowManager_ErrorCode OH_NativeWindowManager_RegisterTouchEventFilter(int32_t windowId, OH_NativeWindowManager_TouchEventFilter touchEventFilter)](#oh_nativewindowmanager_registertoucheventfilter) | - | Registers a function for filtering multimodal touch events. |
 | [WindowManager_ErrorCode OH_NativeWindowManager_UnregisterTouchEventFilter(int32_t windowId)](#oh_nativewindowmanager_unregistertoucheventfilter) | - | Unregisters a function for filtering multimodal touch events. |
-| [WindowManager_ErrorCode OH_NativeWindowManager_GetKeyEventFilter(int32_t windowId, OH_NativeWindowManager_KeyEventFilter* outKeyEventFilter)](#oh_nativewindowmanager_getkeyeventfilter) | - | Gets the key event filter callback for the window. |
-| [WindowManager_ErrorCode OH_NativeWindowManager_GetMouseEventFilter(int32_t windowId, OH_NativeWindowManager_MouseEventFilter* outMouseEventFilter)](#oh_nativewindowmanager_getmouseeventfilter) | - | Gets the mouse event filter callback for the window. |
-| [WindowManager_ErrorCode OH_NativeWindowManager_GetTouchEventFilter(int32_t windowId, OH_NativeWindowManager_TouchEventFilter* outTouchEventFilter)](#oh_nativewindowmanager_gettoucheventfilter) | - | Gets the touch event filter callback for the window. |
+| [WindowManager_ErrorCode OH_NativeWindowManager_GetKeyEventFilter(int32_t windowId, OH_NativeWindowManager_KeyEventFilter\* outKeyEventFilter)](#oh_nativewindowmanager_getkeyeventfilter) | - | Gets the key event filter callback for the window. |
+| [WindowManager_ErrorCode OH_NativeWindowManager_GetMouseEventFilter(int32_t windowId, OH_NativeWindowManager_MouseEventFilter\* outMouseEventFilter)](#oh_nativewindowmanager_getmouseeventfilter) | - | Gets the mouse event filter callback for the window. |
+| [WindowManager_ErrorCode OH_NativeWindowManager_GetTouchEventFilter(int32_t windowId, OH_NativeWindowManager_TouchEventFilter\* outTouchEventFilter)](#oh_nativewindowmanager_gettoucheventfilter) | - | Gets the touch event filter callback for the window. |
 
 ## Function description
 
@@ -53,7 +53,7 @@ Defines a function for filtering multimodal key events.
 
 | Parameter | Description |
 | -- | -- |
-| [Input_KeyEvent](../../apis-input-kit/c-apis/capi-input-input-keyevent.md)* keyEvent | multimodal key event. For details, see [Input_KeyEvent](../../apis-input-kit/c-apis/capi-input-input-keyevent.md). |
+| [Input_KeyEvent](../../apis-input-kit/c-apis/capi-input-input-keyevent.md)\* keyEvent | multimodal key event. For details, see [Input_KeyEvent](../../apis-input-kit/c-apis/capi-input-input-keyevent.md). |
 
 **Returns**:
 
@@ -138,7 +138,7 @@ Defines a function for filtering multimodal mouse events.
 
 | Parameter | Description |
 | -- | -- |
-| [Input_MouseEvent](../../apis-input-kit/c-apis/capi-input-input-mouseevent.md)* mouseEvent | multimodal mouse event. For details, see [Input_MouseEvent](../../apis-input-kit/c-apis/capi-input-input-mouseevent.md). |
+| [Input_MouseEvent](../../apis-input-kit/c-apis/capi-input-input-mouseevent.md)\* mouseEvent | multimodal mouse event. For details, see [Input_MouseEvent](../../apis-input-kit/c-apis/capi-input-input-mouseevent.md). |
 
 **Returns**:
 
@@ -223,7 +223,7 @@ Defines a function for filtering multimodal touch events.
 
 | Parameter | Description |
 | -- | -- |
-| [Input_TouchEvent](../../apis-input-kit/c-apis/capi-input-input-touchevent.md)* touchEvent | multimodal touchEvent. For details, see [Input_TouchEvent](../../apis-input-kit/c-apis/capi-input-input-touchevent.md). |
+| [Input_TouchEvent](../../apis-input-kit/c-apis/capi-input-input-touchevent.md)\* touchEvent | multimodal touchEvent. For details, see [Input_TouchEvent](../../apis-input-kit/c-apis/capi-input-input-touchevent.md). |
 
 **Returns**:
 
@@ -309,7 +309,7 @@ Gets the key event filter callback for the window.
 | Parameter | Description |
 | -- | -- |
 | int32_t windowId | ID of the window. |
-| [OH_NativeWindowManager_KeyEventFilter](capi-oh-window-event-filter-h.md#oh_nativewindowmanager_keyeventfilter)* outKeyEventFilter | Output parameter for the registered key event filter callback. If no filter has been registered, *outKeyEventFilter will return NULL. |
+| [OH_NativeWindowManager_KeyEventFilter](capi-oh-window-event-filter-h.md#oh_nativewindowmanager_keyeventfilter)\* outKeyEventFilter | Output parameter for the registered key event filter callback. If no filter has been registered, *outKeyEventFilter will return NULL. |
 
 **Returns**:
 
@@ -338,7 +338,7 @@ Gets the mouse event filter callback for the window.
 | Parameter | Description |
 | -- | -- |
 | int32_t windowId | ID of the window. |
-| [OH_NativeWindowManager_MouseEventFilter](capi-oh-window-event-filter-h.md#oh_nativewindowmanager_mouseeventfilter)* outMouseEventFilter | Output parameter for the registered mouse event filter callback. If no filter has been registered, *outMouseEventFilter will return NULL. |
+| [OH_NativeWindowManager_MouseEventFilter](capi-oh-window-event-filter-h.md#oh_nativewindowmanager_mouseeventfilter)\* outMouseEventFilter | Output parameter for the registered mouse event filter callback. If no filter has been registered, *outMouseEventFilter will return NULL. |
 
 **Returns**:
 
@@ -367,7 +367,7 @@ Gets the touch event filter callback for the window.
 | Parameter | Description |
 | -- | -- |
 | int32_t windowId | ID of the window. |
-| [OH_NativeWindowManager_TouchEventFilter](capi-oh-window-event-filter-h.md#oh_nativewindowmanager_toucheventfilter)* outTouchEventFilter | Output parameter for the registered touch event filter callback. If no filter has been registered, *outTouchEventFilter will return NULL. |
+| [OH_NativeWindowManager_TouchEventFilter](capi-oh-window-event-filter-h.md#oh_nativewindowmanager_toucheventfilter)\* outTouchEventFilter | Output parameter for the registered touch event filter callback. If no filter has been registered, *outTouchEventFilter will return NULL. |
 
 **Returns**:
 

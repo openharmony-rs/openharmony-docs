@@ -34,16 +34,16 @@
 
 | 名称 | typedef关键字 | 描述 |
 | -- | -- | -- |
-| [typedef void (\*Scan_ScannerDiscoveryCallback)(Scan_ScannerDevice** devices, int32_t deviceCount)](#scan_scannerdiscoverycallback) | Scan_ScannerDiscoveryCallback | 扫描仪设备发现回调，通过[OH_Scan_StartScannerDiscovery](capi-ohscan-h.md#oh_scan_startscannerdiscovery)注册。 |
+| [typedef void (\*Scan_ScannerDiscoveryCallback)(Scan_ScannerDevice\*\* devices, int32_t deviceCount)](#scan_scannerdiscoverycallback) | Scan_ScannerDiscoveryCallback | 扫描仪设备发现回调，通过[OH_Scan_StartScannerDiscovery](capi-ohscan-h.md#oh_scan_startscannerdiscovery)注册。 |
 | [int32_t OH_Scan_Init()](#oh_scan_init) | - | 此API检查并拉起扫描服务，初始化扫描客户端，并建立与扫描服务的连接。应先调用此API初始化扫描服务，再调用其他扫描API。在使用完毕后，需调用 [OH_Scan_Exit](capi-ohscan-h.md#oh_scan_exit) 释放资源。 |
 | [int32_t OH_Scan_StartScannerDiscovery(Scan_ScannerDiscoveryCallback callback)](#oh_scan_startscannerdiscovery) | - | 此API开始发现扫描仪，注册回调函数处理发现的扫描仪设备。注册的回调将在调用 [OH_Scan_Exit](capi-ohscan-h.md#oh_scan_exit) 时注销。 |
-| [int32_t OH_Scan_OpenScanner(const char* scannerId)](#oh_scan_openscanner) | - | 此API连接到扫描仪设备。设备使用完毕后，可调用 [OH_Scan_CloseScanner](capi-ohscan-h.md#oh_scan_closescanner) 关闭。 |
-| [int32_t OH_Scan_CloseScanner(const char* scannerId)](#oh_scan_closescanner) | - | 此API用于关闭已连接的扫描仪设备。一般在扫描仪使用完毕后调用此API关闭连接。 |
-| [Scan_ScannerOptions* OH_Scan_GetScannerParameter(const char* scannerId, int32_t* errorCode)](#oh_scan_getscannerparameter) | - | 此API可用于获取扫描仪可设置的选项列表。返回的结构体指针指向的内存会在[OH_Scan_Exit](capi-ohscan-h.md#oh_scan_exit)时自动释放，每个扫描仪型号在内存中只会存储一份副本。 |
-| [int32_t OH_Scan_SetScannerParameter(const char* scannerId, const int32_t option, const char* value)](#oh_scan_setscannerparameter) | - | 此API可用于设置扫描仪的某个选项参数。传入的选项和值从[OH_Scan_GetScannerParameter](capi-ohscan-h.md#oh_scan_getscannerparameter)获取。 |
-| [int32_t OH_Scan_StartScan(const char* scannerId, bool batchMode)](#oh_scan_startscan) | - | 此API用于启动扫描仪的扫描任务。成功初始化扫描服务，并连接扫描仪完成参数设置后，可以调用此API开始扫描。扫描过程中可调用 [OH_Scan_GetPictureScanProgress](capi-ohscan-h.md#oh_scan_getpicturescanprogress) 获取扫描进度， 可调用 [OH_Scan_CancelScan](capi-ohscan-h.md#oh_scan_cancelscan) 取消扫描。 |
-| [int32_t OH_Scan_CancelScan(const char* scannerId)](#oh_scan_cancelscan) | - | 此API用于取消扫描仪正在进行的扫描任务。 |
-| [int32_t OH_Scan_GetPictureScanProgress(const char* scannerId, Scan_PictureScanProgress* prog)](#oh_scan_getpicturescanprogress) | - | 此API可获取扫描仪扫描图片的进度。 |
+| [int32_t OH_Scan_OpenScanner(const char\* scannerId)](#oh_scan_openscanner) | - | 此API连接到扫描仪设备。设备使用完毕后，可调用 [OH_Scan_CloseScanner](capi-ohscan-h.md#oh_scan_closescanner) 关闭。 |
+| [int32_t OH_Scan_CloseScanner(const char\* scannerId)](#oh_scan_closescanner) | - | 此API用于关闭已连接的扫描仪设备。一般在扫描仪使用完毕后调用此API关闭连接。 |
+| [Scan_ScannerOptions\* OH_Scan_GetScannerParameter(const char\* scannerId, int32_t\* errorCode)](#oh_scan_getscannerparameter) | - | 此API可用于获取扫描仪可设置的选项列表。返回的结构体指针指向的内存会在[OH_Scan_Exit](capi-ohscan-h.md#oh_scan_exit)时自动释放，每个扫描仪型号在内存中只会存储一份副本。 |
+| [int32_t OH_Scan_SetScannerParameter(const char\* scannerId, const int32_t option, const char\* value)](#oh_scan_setscannerparameter) | - | 此API可用于设置扫描仪的某个选项参数。传入的选项和值从[OH_Scan_GetScannerParameter](capi-ohscan-h.md#oh_scan_getscannerparameter)获取。 |
+| [int32_t OH_Scan_StartScan(const char\* scannerId, bool batchMode)](#oh_scan_startscan) | - | 此API用于启动扫描仪的扫描任务。成功初始化扫描服务，并连接扫描仪完成参数设置后，可以调用此API开始扫描。扫描过程中可调用 [OH_Scan_GetPictureScanProgress](capi-ohscan-h.md#oh_scan_getpicturescanprogress) 获取扫描进度， 可调用 [OH_Scan_CancelScan](capi-ohscan-h.md#oh_scan_cancelscan) 取消扫描。 |
+| [int32_t OH_Scan_CancelScan(const char\* scannerId)](#oh_scan_cancelscan) | - | 此API用于取消扫描仪正在进行的扫描任务。 |
+| [int32_t OH_Scan_GetPictureScanProgress(const char\* scannerId, Scan_PictureScanProgress\* prog)](#oh_scan_getpicturescanprogress) | - | 此API可获取扫描仪扫描图片的进度。 |
 | [int32_t OH_Scan_Exit()](#oh_scan_exit) | - | 此API可用于退出扫描服务，释放扫描框架内存，并注销扫描仪设备发现回调。扫描服务退出后，将无法再调用其他扫描API。 |
 
 ## 枚举类型说明
@@ -105,7 +105,7 @@ typedef void (*Scan_ScannerDiscoveryCallback)(Scan_ScannerDevice** devices, int3
 
 | 参数项 | 描述 |
 | -- | -- |
-| [Scan_ScannerDevice](capi-oh-scan-scan-scannerdevice.md)** devices | 所有发现的扫描仪设备列表，devices指针指向的内存将在回调函数结束时释放 |
+| [Scan_ScannerDevice](capi-oh-scan-scan-scannerdevice.md)\*\* devices | 所有发现的扫描仪设备列表，devices指针指向的内存将在回调函数结束时释放 |
 | int32_t deviceCount | 发现的扫描仪数量 |
 
 ### OH_Scan_Init()
@@ -184,7 +184,7 @@ int32_t OH_Scan_OpenScanner(const char* scannerId)
 
 | 参数项 | 描述 |
 | -- | -- |
-| const char* scannerId | 用于连接扫描仪的ID，取值应为已发现的有效扫描仪设备ID。 |
+| const char\* scannerId | 用于连接扫描仪的ID，取值应为已发现的有效扫描仪设备ID。 |
 
 **返回值：**
 
@@ -214,7 +214,7 @@ int32_t OH_Scan_CloseScanner(const char* scannerId)
 
 | 参数项 | 描述 |
 | -- | -- |
-| const char* scannerId | 用于断开扫描仪连接的ID，取值应为已连接的有效扫描仪设备ID。 |
+| const char\* scannerId | 用于断开扫描仪连接的ID，取值应为已连接的有效扫描仪设备ID。 |
 
 **返回值：**
 
@@ -244,14 +244,14 @@ Scan_ScannerOptions* OH_Scan_GetScannerParameter(const char* scannerId, int32_t*
 
 | 参数项 | 描述 |
 | -- | -- |
-| const char* scannerId | 用于获取扫描仪参数的ID，取值应为已连接的有效扫描仪设备ID。 |
-| int32_t* errorCode | 不能为NULL。如果执行成功，errorCode返回[SCAN_ERROR_NONE](capi-ohscan-h.md#scan_errorcode)，否则返回特定的错误码，参考[Scan_ErrorCode](capi-ohscan-h.md#scan_errorcode)。 |
+| const char\* scannerId | 用于获取扫描仪参数的ID，取值应为已连接的有效扫描仪设备ID。 |
+| int32_t\* errorCode | 不能为NULL。如果执行成功，errorCode返回[SCAN_ERROR_NONE](capi-ohscan-h.md#scan_errorcode)，否则返回特定的错误码，参考[Scan_ErrorCode](capi-ohscan-h.md#scan_errorcode)。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| [Scan_ScannerOptions*](capi-oh-scan-scan-scanneroptions.md) | 成功时返回扫描仪参数选项结构体指针，可用于获取和设置扫描仪参数选项；失败时返回NULL。 |
+| [Scan_ScannerOptions\*](capi-oh-scan-scan-scanneroptions.md) | 成功时返回扫描仪参数选项结构体指针，可用于获取和设置扫描仪参数选项；失败时返回NULL。 |
 
 ### OH_Scan_SetScannerParameter()
 
@@ -275,9 +275,9 @@ int32_t OH_Scan_SetScannerParameter(const char* scannerId, const int32_t option,
 
 | 参数项 | 描述 |
 | -- | -- |
-| const char* scannerId | 此ID用于设置特定扫描仪的选项，取值应为已连接的有效扫描仪设备ID。 |
+| const char\* scannerId | 此ID用于设置特定扫描仪的选项，取值应为已连接的有效扫描仪设备ID。 |
 | const int32_t option | 要设置的选项编号。取值范围从0到optionCount - 1，从[Scan_ScannerOptions](capi-oh-scan-scan-scanneroptions.md)获取。 |
-| const char* value | 要设置的选项值，有效值从[Scan_ScannerOptions](capi-oh-scan-scan-scanneroptions.md)的ranges中获取。 |
+| const char\* value | 要设置的选项值，有效值从[Scan_ScannerOptions](capi-oh-scan-scan-scanneroptions.md)的ranges中获取。 |
 
 **返回值：**
 
@@ -307,7 +307,7 @@ int32_t OH_Scan_StartScan(const char* scannerId, bool batchMode)
 
 | 参数项 | 描述 |
 | -- | -- |
-| const char* scannerId | 此ID用于启动指定扫描仪的扫描任务，取值应为已连接的有效扫描仪设备ID。 |
+| const char\* scannerId | 此ID用于启动指定扫描仪的扫描任务，取值应为已连接的有效扫描仪设备ID。 |
 | bool batchMode | 是否以批处理模式启动扫描仪。true表示开启批处理模式，扫描仪可连续扫描多页文档（通常经文档进纸器连续进纸）；false表示关闭批处理模式，仅扫描单页。 |
 
 **返回值：**
@@ -338,7 +338,7 @@ int32_t OH_Scan_CancelScan(const char* scannerId)
 
 | 参数项 | 描述 |
 | -- | -- |
-| const char* scannerId | 此ID用于取消指定扫描仪的扫描任务，取值应为已连接的有效扫描仪设备ID。 |
+| const char\* scannerId | 此ID用于取消指定扫描仪的扫描任务，取值应为已连接的有效扫描仪设备ID。 |
 
 **返回值：**
 
@@ -368,8 +368,8 @@ int32_t OH_Scan_GetPictureScanProgress(const char* scannerId, Scan_PictureScanPr
 
 | 参数项 | 描述 |
 | -- | -- |
-| const char* scannerId | 用于查询扫描仪图片扫描进度的ID，取值应为已连接的有效扫描仪设备ID。 |
-| [Scan_PictureScanProgress](capi-oh-scan-scan-picturescanprogress.md)* prog | 扫描图片的[Scan_PictureScanProgress](capi-oh-scan-scan-picturescanprogress.md)，必须传入非空值，扫描进度将写入prog指针指向的结构体。 |
+| const char\* scannerId | 用于查询扫描仪图片扫描进度的ID，取值应为已连接的有效扫描仪设备ID。 |
+| [Scan_PictureScanProgress](capi-oh-scan-scan-picturescanprogress.md)\* prog | 扫描图片的[Scan_PictureScanProgress](capi-oh-scan-scan-picturescanprogress.md)，必须传入非空值，扫描进度将写入prog指针指向的结构体。 |
 
 **返回值：**
 

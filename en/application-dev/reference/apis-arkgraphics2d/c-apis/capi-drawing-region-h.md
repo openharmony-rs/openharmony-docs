@@ -24,22 +24,22 @@ This file declares the functions related to the region in the drawing module, in
 
 | Name | Description |
 | -- | -- |
-| [OH_Drawing_Region* OH_Drawing_RegionCreate(void)](#oh_drawing_regioncreate) | Creates an **OH_Drawing_Region** object for more accurate graphical control. |
-| [OH_Drawing_Region* OH_Drawing_RegionCopy(const OH_Drawing_Region* region)](#oh_drawing_regioncopy) | Creates a copy of a region object. |
-| [bool OH_Drawing_RegionContains(OH_Drawing_Region* region, int32_t x, int32_t y)](#oh_drawing_regioncontains) | Checks whether a region contains the specified point. This API may return an error code. For details, call [OH_Drawing_ErrorCodeGet](capi-drawing-error-code-h.md#oh_drawing_errorcodeget). If **region** is NULL, **OH_DRAWING_ERROR_INVALID_PARAMETER** is returned. |
-| [bool OH_Drawing_RegionOp(OH_Drawing_Region* region, const OH_Drawing_Region* other, OH_Drawing_RegionOpMode op)](#oh_drawing_regionop) | Merges two regions based on the specified region operation type. <br>This API generates an error code, which can be obtained through [OH_Drawing_ErrorCodeGet](capi-drawing-error-code-h.md#oh_drawing_errorcodeget). <br>Returns OH_DRAWING_ERROR_INVALID_PARAMETER if either region or other is NULL. <br>Returns OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE if op is not within the enum range. |
-| [bool OH_Drawing_RegionSetRect(OH_Drawing_Region* region, const OH_Drawing_Rect* rect)](#oh_drawing_regionsetrect) | Sets the boundary for an **OH_Drawing_Region** object. This API may return an error code. For details, call [OH_Drawing_ErrorCodeGet](capi-drawing-error-code-h.md#oh_drawing_errorcodeget). If either **region** or **rect** is NULL, **OH_DRAWING_ERROR_INVALID_PARAMETER** is returned. |
-| [bool OH_Drawing_RegionSetPath(OH_Drawing_Region* region, const OH_Drawing_Path* path, const OH_Drawing_Region* clip)](#oh_drawing_regionsetpath) | Sets a region to the area described by the path. This API may return an error code. For details, call [OH_Drawing_ErrorCodeGet](capi-drawing-error-code-h.md#oh_drawing_errorcodeget). If **region**, **path**, or **clip** is NULL, **OH_DRAWING_ERROR_INVALID_PARAMETER** is returned. |
-| [void OH_Drawing_RegionDestroy(OH_Drawing_Region* region)](#oh_drawing_regiondestroy) | Destroys an **OH_Drawing_Region** object and reclaims the memory occupied by the object. |
-| [OH_Drawing_ErrorCode OH_Drawing_RegionEmpty(OH_Drawing_Region* region)](#oh_drawing_regionempty) | Sets the existing region to empty. |
-| [OH_Drawing_ErrorCode OH_Drawing_RegionGetBoundaryPath(const OH_Drawing_Region* region, OH_Drawing_Path* path)](#oh_drawing_regiongetboundarypath) | Sets the path as the boundary of the region. If the region is empty, the path is also empty. |
-| [OH_Drawing_ErrorCode OH_Drawing_RegionGetBounds(const OH_Drawing_Region* region, OH_Drawing_Rect* rect)](#oh_drawing_regiongetbounds) | Obtains the smallest bounding rectangle that contains the region. |
-| [OH_Drawing_ErrorCode OH_Drawing_RegionIsComplex(const OH_Drawing_Region* region, bool* isComplex)](#oh_drawing_regioniscomplex) | Checks whether the region contains two or more rectangles. |
-| [OH_Drawing_ErrorCode OH_Drawing_RegionIsEmpty(const OH_Drawing_Region* region, bool* isEmpty)](#oh_drawing_regionisempty) | Checks whether the region is empty. |
-| [OH_Drawing_ErrorCode OH_Drawing_RegionIsRect(const OH_Drawing_Region* region, bool* isRect)](#oh_drawing_regionisrect) | Checks whether the region the same as a rectangle. |
-| [OH_Drawing_ErrorCode OH_Drawing_RegionQuickContains(const OH_Drawing_Region* region, int32_t left, int32_t top, int32_t right, int32_t bottom, bool* isContained)](#oh_drawing_regionquickcontains) | Checks whether the region is the same as a single rectangle and contains the specified rectangle. |
-| [OH_Drawing_ErrorCode OH_Drawing_RegionQuickReject(const OH_Drawing_Region* region, int32_t left, int32_t top, int32_t right, int32_t bottom, bool* isReject)](#oh_drawing_regionquickreject) | Checks whether the region is empty or does not intersect the specified rectangle. |
-| [OH_Drawing_ErrorCode OH_Drawing_RegionTranslate(OH_Drawing_Region* region, int32_t dx, int32_t dy)](#oh_drawing_regiontranslate) | Translates the region by a specified distance on the X and Y axes. If the region is empty, no operation is performed. |
+| [OH_Drawing_Region\* OH_Drawing_RegionCreate(void)](#oh_drawing_regioncreate) | Creates an **OH_Drawing_Region** object for more accurate graphical control. |
+| [OH_Drawing_Region\* OH_Drawing_RegionCopy(const OH_Drawing_Region\* region)](#oh_drawing_regioncopy) | Creates a copy of a region object. |
+| [bool OH_Drawing_RegionContains(OH_Drawing_Region\* region, int32_t x, int32_t y)](#oh_drawing_regioncontains) | Checks whether a region contains the specified point. This API may return an error code. For details, call [OH_Drawing_ErrorCodeGet](capi-drawing-error-code-h.md#oh_drawing_errorcodeget). If **region** is NULL, **OH_DRAWING_ERROR_INVALID_PARAMETER** is returned. |
+| [bool OH_Drawing_RegionOp(OH_Drawing_Region\* region, const OH_Drawing_Region\* other, OH_Drawing_RegionOpMode op)](#oh_drawing_regionop) | Merges two regions based on the specified region operation type. <br>This API generates an error code, which can be obtained through [OH_Drawing_ErrorCodeGet](capi-drawing-error-code-h.md#oh_drawing_errorcodeget). <br>Returns OH_DRAWING_ERROR_INVALID_PARAMETER if either region or other is NULL. <br>Returns OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE if op is not within the enum range. |
+| [bool OH_Drawing_RegionSetRect(OH_Drawing_Region\* region, const OH_Drawing_Rect\* rect)](#oh_drawing_regionsetrect) | Sets the boundary for an **OH_Drawing_Region** object. This API may return an error code. For details, call [OH_Drawing_ErrorCodeGet](capi-drawing-error-code-h.md#oh_drawing_errorcodeget). If either **region** or **rect** is NULL, **OH_DRAWING_ERROR_INVALID_PARAMETER** is returned. |
+| [bool OH_Drawing_RegionSetPath(OH_Drawing_Region\* region, const OH_Drawing_Path\* path, const OH_Drawing_Region\* clip)](#oh_drawing_regionsetpath) | Sets a region to the area described by the path. This API may return an error code. For details, call [OH_Drawing_ErrorCodeGet](capi-drawing-error-code-h.md#oh_drawing_errorcodeget). If **region**, **path**, or **clip** is NULL, **OH_DRAWING_ERROR_INVALID_PARAMETER** is returned. |
+| [void OH_Drawing_RegionDestroy(OH_Drawing_Region\* region)](#oh_drawing_regiondestroy) | Destroys an **OH_Drawing_Region** object and reclaims the memory occupied by the object. |
+| [OH_Drawing_ErrorCode OH_Drawing_RegionEmpty(OH_Drawing_Region\* region)](#oh_drawing_regionempty) | Sets the existing region to empty. |
+| [OH_Drawing_ErrorCode OH_Drawing_RegionGetBoundaryPath(const OH_Drawing_Region\* region, OH_Drawing_Path\* path)](#oh_drawing_regiongetboundarypath) | Sets the path as the boundary of the region. If the region is empty, the path is also empty. |
+| [OH_Drawing_ErrorCode OH_Drawing_RegionGetBounds(const OH_Drawing_Region\* region, OH_Drawing_Rect\* rect)](#oh_drawing_regiongetbounds) | Obtains the smallest bounding rectangle that contains the region. |
+| [OH_Drawing_ErrorCode OH_Drawing_RegionIsComplex(const OH_Drawing_Region\* region, bool\* isComplex)](#oh_drawing_regioniscomplex) | Checks whether the region contains two or more rectangles. |
+| [OH_Drawing_ErrorCode OH_Drawing_RegionIsEmpty(const OH_Drawing_Region\* region, bool\* isEmpty)](#oh_drawing_regionisempty) | Checks whether the region is empty. |
+| [OH_Drawing_ErrorCode OH_Drawing_RegionIsRect(const OH_Drawing_Region\* region, bool\* isRect)](#oh_drawing_regionisrect) | Checks whether the region the same as a rectangle. |
+| [OH_Drawing_ErrorCode OH_Drawing_RegionQuickContains(const OH_Drawing_Region\* region, int32_t left, int32_t top, int32_t right, int32_t bottom, bool\* isContained)](#oh_drawing_regionquickcontains) | Checks whether the region is the same as a single rectangle and contains the specified rectangle. |
+| [OH_Drawing_ErrorCode OH_Drawing_RegionQuickReject(const OH_Drawing_Region\* region, int32_t left, int32_t top, int32_t right, int32_t bottom, bool\* isReject)](#oh_drawing_regionquickreject) | Checks whether the region is empty or does not intersect the specified rectangle. |
+| [OH_Drawing_ErrorCode OH_Drawing_RegionTranslate(OH_Drawing_Region\* region, int32_t dx, int32_t dy)](#oh_drawing_regiontranslate) | Translates the region by a specified distance on the X and Y axes. If the region is empty, no operation is performed. |
 
 ## Enum type description
 
@@ -91,7 +91,7 @@ Creates an **OH_Drawing_Region** object for more accurate graphical control.
 
 | Type | Description |
 | -- | -- |
-| [OH_Drawing_Region*](capi-drawing-oh-drawing-region.md) | Returns the pointer to the [OH_Drawing_Region](capi-drawing-oh-drawing-region.md) object created. |
+| [OH_Drawing_Region\*](capi-drawing-oh-drawing-region.md) | Returns the pointer to the [OH_Drawing_Region](capi-drawing-oh-drawing-region.md) object created. |
 
 ### OH_Drawing_RegionCopy()
 
@@ -113,13 +113,13 @@ Creates a copy of a region object.
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_Drawing_Region](capi-drawing-oh-drawing-region.md)* region | Pointer to the [OH_Drawing_Region](capi-drawing-oh-drawing-region.md) object to be copied. |
+| [const OH_Drawing_Region](capi-drawing-oh-drawing-region.md)\* region | Pointer to the [OH_Drawing_Region](capi-drawing-oh-drawing-region.md) object to be copied. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [OH_Drawing_Region*](capi-drawing-oh-drawing-region.md) | Returns the pointer to the **OH_Drawing_Region** object created. |
+| [OH_Drawing_Region\*](capi-drawing-oh-drawing-region.md) | Returns the pointer to the **OH_Drawing_Region** object created. |
 
 ### OH_Drawing_RegionContains()
 
@@ -141,7 +141,7 @@ Checks whether a region contains the specified point. This API may return an err
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Drawing_Region](capi-drawing-oh-drawing-region.md)* region | Pointer to the [OH_Drawing_Region](capi-drawing-oh-drawing-region.md) object. |
+| [OH_Drawing_Region](capi-drawing-oh-drawing-region.md)\* region | Pointer to the [OH_Drawing_Region](capi-drawing-oh-drawing-region.md) object. |
 | int32_t x | X coordinate of the point. |
 | int32_t y | Y coordinate of the point. |
 
@@ -171,8 +171,8 @@ Merges two regions based on the specified region operation type. <br>This API ge
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Drawing_Region](capi-drawing-oh-drawing-region.md)* region | Pointer to the region object OH_Drawing_Region. The region result after the operation is stored in this region object. |
-| [const OH_Drawing_Region](capi-drawing-oh-drawing-region.md)* other | Pointer to another region object OH_Drawing_Region that participates in the merge operation. It is merged with the region specified by the region parameter according to the operation type op. |
+| [OH_Drawing_Region](capi-drawing-oh-drawing-region.md)\* region | Pointer to the region object OH_Drawing_Region. The region result after the operation is stored in this region object. |
+| [const OH_Drawing_Region](capi-drawing-oh-drawing-region.md)\* other | Pointer to another region object OH_Drawing_Region that participates in the merge operation. It is merged with the region specified by the region parameter according to the operation type op. |
 | [OH_Drawing_RegionOpMode](capi-drawing-region-h.md#oh_drawing_regionopmode) op | Region operation enum type. For the supported modes, see the OH_Drawing_RegionOpMode enum. |
 
 **Returns**:
@@ -201,8 +201,8 @@ Sets the boundary for an **OH_Drawing_Region** object. This API may return an er
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Drawing_Region](capi-drawing-oh-drawing-region.md)* region | Pointer to the [OH_Drawing_Region](capi-drawing-oh-drawing-region.md) object. |
-| [const OH_Drawing_Rect](capi-drawing-oh-drawing-rect.md)* rect | Pointer to an **OH_Drawing_Rect** object. |
+| [OH_Drawing_Region](capi-drawing-oh-drawing-region.md)\* region | Pointer to the [OH_Drawing_Region](capi-drawing-oh-drawing-region.md) object. |
+| [const OH_Drawing_Rect](capi-drawing-oh-drawing-rect.md)\* rect | Pointer to an **OH_Drawing_Rect** object. |
 
 **Returns**:
 
@@ -230,9 +230,9 @@ Sets a region to the area described by the path. This API may return an error co
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Drawing_Region](capi-drawing-oh-drawing-region.md)* region | Pointer to the [OH_Drawing_Region](capi-drawing-oh-drawing-region.md) object. |
-| [const OH_Drawing_Path](capi-drawing-oh-drawing-path.md)* path | Pointer to the [OH_Drawing_Path](capi-drawing-oh-drawing-path.md) object. |
-| [const OH_Drawing_Region](capi-drawing-oh-drawing-region.md)* clip | Pointer to the [OH_Drawing_Region](capi-drawing-oh-drawing-region.md) object. |
+| [OH_Drawing_Region](capi-drawing-oh-drawing-region.md)\* region | Pointer to the [OH_Drawing_Region](capi-drawing-oh-drawing-region.md) object. |
+| [const OH_Drawing_Path](capi-drawing-oh-drawing-path.md)\* path | Pointer to the [OH_Drawing_Path](capi-drawing-oh-drawing-path.md) object. |
+| [const OH_Drawing_Region](capi-drawing-oh-drawing-region.md)\* clip | Pointer to the [OH_Drawing_Region](capi-drawing-oh-drawing-region.md) object. |
 
 **Returns**:
 
@@ -260,7 +260,7 @@ Destroys an **OH_Drawing_Region** object and reclaims the memory occupied by the
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Drawing_Region](capi-drawing-oh-drawing-region.md)* region | Pointer to the [OH_Drawing_Region](capi-drawing-oh-drawing-region.md) object. |
+| [OH_Drawing_Region](capi-drawing-oh-drawing-region.md)\* region | Pointer to the [OH_Drawing_Region](capi-drawing-oh-drawing-region.md) object. |
 
 ### OH_Drawing_RegionEmpty()
 
@@ -282,7 +282,7 @@ Sets the existing region to empty.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Drawing_Region](capi-drawing-oh-drawing-region.md)* region | Pointer to the [OH_Drawing_Region](capi-drawing-oh-drawing-region.md) object. |
+| [OH_Drawing_Region](capi-drawing-oh-drawing-region.md)\* region | Pointer to the [OH_Drawing_Region](capi-drawing-oh-drawing-region.md) object. |
 
 **Returns**:
 
@@ -310,8 +310,8 @@ Sets the path as the boundary of the region. If the region is empty, the path is
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_Drawing_Region](capi-drawing-oh-drawing-region.md)* region | Pointer to the [OH_Drawing_Region](capi-drawing-oh-drawing-region.md) object. |
-| [OH_Drawing_Path](capi-drawing-oh-drawing-path.md)* path | Pointer to the [OH_Drawing_Path](capi-drawing-oh-drawing-path.md) object. It is used as an output parameter. |
+| [const OH_Drawing_Region](capi-drawing-oh-drawing-region.md)\* region | Pointer to the [OH_Drawing_Region](capi-drawing-oh-drawing-region.md) object. |
+| [OH_Drawing_Path](capi-drawing-oh-drawing-path.md)\* path | Pointer to the [OH_Drawing_Path](capi-drawing-oh-drawing-path.md) object. It is used as an output parameter. |
 
 **Returns**:
 
@@ -339,8 +339,8 @@ Obtains the smallest bounding rectangle that contains the region.
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_Drawing_Region](capi-drawing-oh-drawing-region.md)* region | Pointer to the [OH_Drawing_Region](capi-drawing-oh-drawing-region.md) object. |
-| [OH_Drawing_Rect](capi-drawing-oh-drawing-rect.md)* rect | Pointer to the [OH_Drawing_Rect](capi-drawing-oh-drawing-rect.md) object. It is used as an output parameter. |
+| [const OH_Drawing_Region](capi-drawing-oh-drawing-region.md)\* region | Pointer to the [OH_Drawing_Region](capi-drawing-oh-drawing-region.md) object. |
+| [OH_Drawing_Rect](capi-drawing-oh-drawing-rect.md)\* rect | Pointer to the [OH_Drawing_Rect](capi-drawing-oh-drawing-rect.md) object. It is used as an output parameter. |
 
 **Returns**:
 
@@ -368,8 +368,8 @@ Checks whether the region contains two or more rectangles.
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_Drawing_Region](capi-drawing-oh-drawing-region.md)* region | Pointer to the [OH_Drawing_Region](capi-drawing-oh-drawing-region.md) object. |
-| bool* isComplex | Whether this region contains multiple rectangles. It is used as an output parameter. **true** means yes; **false** otherwise. |
+| [const OH_Drawing_Region](capi-drawing-oh-drawing-region.md)\* region | Pointer to the [OH_Drawing_Region](capi-drawing-oh-drawing-region.md) object. |
+| bool\* isComplex | Whether this region contains multiple rectangles. It is used as an output parameter. **true** means yes; **false** otherwise. |
 
 **Returns**:
 
@@ -397,8 +397,8 @@ Checks whether the region is empty.
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_Drawing_Region](capi-drawing-oh-drawing-region.md)* region | Pointer to the [OH_Drawing_Region](capi-drawing-oh-drawing-region.md) object. |
-| bool* isEmpty | Whether the region is empty. It is used as an output parameter. **true** means yes; **false**<br>otherwise. |
+| [const OH_Drawing_Region](capi-drawing-oh-drawing-region.md)\* region | Pointer to the [OH_Drawing_Region](capi-drawing-oh-drawing-region.md) object. |
+| bool\* isEmpty | Whether the region is empty. It is used as an output parameter. **true** means yes; **false**<br>otherwise. |
 
 **Returns**:
 
@@ -426,8 +426,8 @@ Checks whether the region the same as a rectangle.
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_Drawing_Region](capi-drawing-oh-drawing-region.md)* region | Pointer to the [OH_Drawing_Region](capi-drawing-oh-drawing-region.md) object. |
-| bool* isRect | Whether the region the same as a rectangle. It is used as an output parameter. **true** means yes; **<br>false** otherwise. |
+| [const OH_Drawing_Region](capi-drawing-oh-drawing-region.md)\* region | Pointer to the [OH_Drawing_Region](capi-drawing-oh-drawing-region.md) object. |
+| bool\* isRect | Whether the region the same as a rectangle. It is used as an output parameter. **true** means yes; **<br>false** otherwise. |
 
 **Returns**:
 
@@ -455,12 +455,12 @@ Checks whether the region is the same as a single rectangle and contains the spe
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_Drawing_Region](capi-drawing-oh-drawing-region.md)* region | Pointer to the [OH_Drawing_Region](capi-drawing-oh-drawing-region.md) object. |
+| [const OH_Drawing_Region](capi-drawing-oh-drawing-region.md)\* region | Pointer to the [OH_Drawing_Region](capi-drawing-oh-drawing-region.md) object. |
 | int32_t left | X coordinate of the upper left corner of the specified rectangle. |
 | int32_t top | Y coordinate of the upper left corner of the specified rectangle. |
 | int32_t right | X coordinate of the lower right corner of the specified rectangle. |
 | int32_t bottom | Y coordinate of the lower right corner of the specified rectangle. |
-| bool* isContained | Whether the region is the same as a single rectangle and contains the specified rectangle. It is used as an output parameter. **true** if the current region is the same as a single rectangle and contains the specified rectangle; **false**<br>otherwise. |
+| bool\* isContained | Whether the region is the same as a single rectangle and contains the specified rectangle. It is used as an output parameter. **true** if the current region is the same as a single rectangle and contains the specified rectangle; **false**<br>otherwise. |
 
 **Returns**:
 
@@ -488,12 +488,12 @@ Checks whether the region is empty or does not intersect the specified rectangle
 
 | Parameter | Description |
 | -- | -- |
-| [const OH_Drawing_Region](capi-drawing-oh-drawing-region.md)* region | Pointer to the [OH_Drawing_Region](capi-drawing-oh-drawing-region.md) object. |
+| [const OH_Drawing_Region](capi-drawing-oh-drawing-region.md)\* region | Pointer to the [OH_Drawing_Region](capi-drawing-oh-drawing-region.md) object. |
 | int32_t left | X coordinate of the upper left corner of the specified rectangle. |
 | int32_t top | Y coordinate of the upper left corner of the specified rectangle. |
 | int32_t right | X coordinate of the lower right corner of the specified rectangle. |
 | int32_t bottom | Y coordinate of the lower right corner of the specified rectangle. |
-| bool* isReject | Whether the region is empty or whether the specified rectangle does not intersect with the region. It is used as an output parameter. **true** means yes; **false** otherwise. |
+| bool\* isReject | Whether the region is empty or whether the specified rectangle does not intersect with the region. It is used as an output parameter. **true** means yes; **false** otherwise. |
 
 **Returns**:
 
@@ -521,7 +521,7 @@ Translates the region by a specified distance on the X and Y axes. If the region
 
 | Parameter | Description |
 | -- | -- |
-| [OH_Drawing_Region](capi-drawing-oh-drawing-region.md)* region | Pointer to the [OH_Drawing_Region](capi-drawing-oh-drawing-region.md) object. |
+| [OH_Drawing_Region](capi-drawing-oh-drawing-region.md)\* region | Pointer to the [OH_Drawing_Region](capi-drawing-oh-drawing-region.md) object. |
 | int32_t dx | Distance to be translated on the X axis, in pixels. |
 | int32_t dy | Distance to be translated on the Y axis, in pixels. |
 

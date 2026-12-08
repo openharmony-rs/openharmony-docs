@@ -32,12 +32,12 @@ This file declares the functions for creating and using a color space.
 
 | Name | Description |
 | -- | -- |
-| [OH_NativeColorSpaceManager* OH_NativeColorSpaceManager_CreateFromName(ColorSpaceName colorSpaceName)](#oh_nativecolorspacemanager_createfromname) | Creates an **OH_NativeColorSpaceManager** instance based on a color space name. <br>A new **OH_NativeColorSpaceManager** instance is created each time this function is called. |
-| [OH_NativeColorSpaceManager* OH_NativeColorSpaceManager_CreateFromPrimariesAndGamma(ColorSpacePrimaries primaries, float gamma)](#oh_nativecolorspacemanager_createfromprimariesandgamma) | Creates an **OH_NativeColorSpaceManager** instance based on the color primaries and gamma value. <br>A new **OH_NativeColorSpaceManager** instance is created each time this function is called. |
-| [void OH_NativeColorSpaceManager_Destroy(OH_NativeColorSpaceManager* nativeColorSpaceManager)](#oh_nativecolorspacemanager_destroy) | Destroys an **OH_NativeColorSpaceManager** instance. When the OH_NativeColorSpaceManager instance is no longer needed, you need to call this function to destroy the instance to release the memory. |
-| [int OH_NativeColorSpaceManager_GetColorSpaceName(OH_NativeColorSpaceManager* nativeColorSpaceManager)](#oh_nativecolorspacemanager_getcolorspacename) | Obtains the color space name. |
-| [WhitePointArray OH_NativeColorSpaceManager_GetWhitePoint(OH_NativeColorSpaceManager* nativeColorSpaceManager)](#oh_nativecolorspacemanager_getwhitepoint) | Obtains the white points. |
-| [float OH_NativeColorSpaceManager_GetGamma(OH_NativeColorSpaceManager* nativeColorSpaceManager)](#oh_nativecolorspacemanager_getgamma) | Obtains the gamma value. |
+| [OH_NativeColorSpaceManager\* OH_NativeColorSpaceManager_CreateFromName(ColorSpaceName colorSpaceName)](#oh_nativecolorspacemanager_createfromname) | Creates an **OH_NativeColorSpaceManager** instance based on a color space name. <br>A new **OH_NativeColorSpaceManager** instance is created each time this function is called. |
+| [OH_NativeColorSpaceManager\* OH_NativeColorSpaceManager_CreateFromPrimariesAndGamma(ColorSpacePrimaries primaries, float gamma)](#oh_nativecolorspacemanager_createfromprimariesandgamma) | Creates an **OH_NativeColorSpaceManager** instance based on the color primaries and gamma value. <br>A new **OH_NativeColorSpaceManager** instance is created each time this function is called. |
+| [void OH_NativeColorSpaceManager_Destroy(OH_NativeColorSpaceManager\* nativeColorSpaceManager)](#oh_nativecolorspacemanager_destroy) | Destroys an **OH_NativeColorSpaceManager** instance. When the OH_NativeColorSpaceManager instance is no longer needed, you need to call this function to destroy the instance to release the memory. |
+| [int OH_NativeColorSpaceManager_GetColorSpaceName(OH_NativeColorSpaceManager\* nativeColorSpaceManager)](#oh_nativecolorspacemanager_getcolorspacename) | Obtains the color space name. |
+| [WhitePointArray OH_NativeColorSpaceManager_GetWhitePoint(OH_NativeColorSpaceManager\* nativeColorSpaceManager)](#oh_nativecolorspacemanager_getwhitepoint) | Obtains the white points. |
+| [float OH_NativeColorSpaceManager_GetGamma(OH_NativeColorSpaceManager\* nativeColorSpaceManager)](#oh_nativecolorspacemanager_getgamma) | Obtains the gamma value. |
 
 ## Enum type description
 
@@ -122,7 +122,7 @@ Creates an **OH_NativeColorSpaceManager** instance based on a color space name. 
 
 | Type | Description |
 | -- | -- |
-| [OH_NativeColorSpaceManager*](capi-nativecolorspacemanager-oh-nativecolorspacemanager.md) | Returns a pointer to the [OH_NativeColorSpaceManager](capi-nativecolorspacemanager-oh-nativecolorspacemanager.md) instance. If the memory is insufficient, the ** OH_NativeColorSpaceManager** instance fails to be created. |
+| [OH_NativeColorSpaceManager\*](capi-nativecolorspacemanager-oh-nativecolorspacemanager.md) | Returns a pointer to the [OH_NativeColorSpaceManager](capi-nativecolorspacemanager-oh-nativecolorspacemanager.md) instance. If the memory is insufficient, the ** OH_NativeColorSpaceManager** instance fails to be created. |
 
 ### OH_NativeColorSpaceManager_CreateFromPrimariesAndGamma()
 
@@ -151,7 +151,7 @@ Creates an **OH_NativeColorSpaceManager** instance based on the color primaries 
 
 | Type | Description |
 | -- | -- |
-| [OH_NativeColorSpaceManager*](capi-nativecolorspacemanager-oh-nativecolorspacemanager.md) | Returns a pointer to the [OH_NativeColorSpaceManager](capi-nativecolorspacemanager-oh-nativecolorspacemanager.md) instance. <br>If the memory is insufficient, the **OH_NativeColorSpaceManager** instance fails to be created. |
+| [OH_NativeColorSpaceManager\*](capi-nativecolorspacemanager-oh-nativecolorspacemanager.md) | Returns a pointer to the [OH_NativeColorSpaceManager](capi-nativecolorspacemanager-oh-nativecolorspacemanager.md) instance. <br>If the memory is insufficient, the **OH_NativeColorSpaceManager** instance fails to be created. |
 
 ### OH_NativeColorSpaceManager_Destroy()
 
@@ -173,7 +173,7 @@ Destroys an **OH_NativeColorSpaceManager** instance. When the OH_NativeColorSpac
 
 | Parameter | Description |
 | -- | -- |
-| [OH_NativeColorSpaceManager](capi-nativecolorspacemanager-oh-nativecolorspacemanager.md)* nativeColorSpaceManager | Pointer to an **OH_NativeColorSpaceManager** instance. |
+| [OH_NativeColorSpaceManager](capi-nativecolorspacemanager-oh-nativecolorspacemanager.md)\* nativeColorSpaceManager | Pointer to an **OH_NativeColorSpaceManager** instance. |
 
 ### OH_NativeColorSpaceManager_GetColorSpaceName()
 
@@ -195,7 +195,7 @@ Obtains the color space name.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_NativeColorSpaceManager](capi-nativecolorspacemanager-oh-nativecolorspacemanager.md)* nativeColorSpaceManager | Pointer to an **OH_NativeColorSpaceManager** instance. |
+| [OH_NativeColorSpaceManager](capi-nativecolorspacemanager-oh-nativecolorspacemanager.md)\* nativeColorSpaceManager | Pointer to an **OH_NativeColorSpaceManager** instance. |
 
 **Returns**:
 
@@ -223,7 +223,7 @@ Obtains the white points.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_NativeColorSpaceManager](capi-nativecolorspacemanager-oh-nativecolorspacemanager.md)* nativeColorSpaceManager | Pointer to an **OH_NativeColorSpaceManager** instance. |
+| [OH_NativeColorSpaceManager](capi-nativecolorspacemanager-oh-nativecolorspacemanager.md)\* nativeColorSpaceManager | Pointer to an **OH_NativeColorSpaceManager** instance. |
 
 **Returns**:
 
@@ -251,7 +251,7 @@ Obtains the gamma value.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_NativeColorSpaceManager](capi-nativecolorspacemanager-oh-nativecolorspacemanager.md)* nativeColorSpaceManager | Pointer to an **OH_NativeColorSpaceManager** instance. |
+| [OH_NativeColorSpaceManager](capi-nativecolorspacemanager-oh-nativecolorspacemanager.md)\* nativeColorSpaceManager | Pointer to an **OH_NativeColorSpaceManager** instance. |
 
 **Returns**:
 

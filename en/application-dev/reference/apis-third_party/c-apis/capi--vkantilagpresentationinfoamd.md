@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| void* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
+| void\* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
 | VkAntiLagStageAMD stage | <!--Device-VkAntiLagStageAMD stage--><!--Device-VkAntiLagStageAMD stage-End--> |
 | uint64_t frameIndex | <!--Device-uint64_t frameIndex--><!--Device-uint64_t frameIndex-End--> |
 

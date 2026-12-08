@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| const void* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
+| const void\* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
 | [VkXYColorEXT](capi--vkxycolorext.md) displayPrimaryRed | <!--Device-VkXYColorEXT displayPrimaryRed--><!--Device-VkXYColorEXT displayPrimaryRed-End--> |
 | [VkXYColorEXT](capi--vkxycolorext.md) displayPrimaryGreen | <!--Device-VkXYColorEXT displayPrimaryGreen--><!--Device-VkXYColorEXT displayPrimaryGreen-End--> |
 | [VkXYColorEXT](capi--vkxycolorext.md) displayPrimaryBlue | <!--Device-VkXYColorEXT displayPrimaryBlue--><!--Device-VkXYColorEXT displayPrimaryBlue-End--> |

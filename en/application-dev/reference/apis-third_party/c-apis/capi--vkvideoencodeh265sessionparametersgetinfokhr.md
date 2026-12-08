@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| const void* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
+| const void\* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
 | VkBool32 writeStdVPS | <!--Device-VkBool32 writeStdVPS--><!--Device-VkBool32 writeStdVPS-End--> |
 | VkBool32 writeStdSPS | <!--Device-VkBool32 writeStdSPS--><!--Device-VkBool32 writeStdSPS-End--> |
 | VkBool32 writeStdPPS | <!--Device-VkBool32 writeStdPPS--><!--Device-VkBool32 writeStdPPS-End--> |

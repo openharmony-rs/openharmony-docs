@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| const void* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
-| [VkRenderPassCreationFeedbackInfoEXT*](capi--vkrenderpasscreationfeedbackinfoext.md) pRenderPassFeedback | <!--Device-VkRenderPassCreationFeedbackInfoEXT* pRenderPassFeedback--><!--Device-VkRenderPassCreationFeedbackInfoEXT* pRenderPassFeedback-End--> |
+| const void\* pNext | <!--Device-const void* pNext--><!--Device-const void* pNext-End--> |
+| [VkRenderPassCreationFeedbackInfoEXT\*](capi--vkrenderpasscreationfeedbackinfoext.md) pRenderPassFeedback | <!--Device-VkRenderPassCreationFeedbackInfoEXT* pRenderPassFeedback--><!--Device-VkRenderPassCreationFeedbackInfoEXT* pRenderPassFeedback-End--> |
 
 

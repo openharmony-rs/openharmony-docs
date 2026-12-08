@@ -24,11 +24,11 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| [OH_AudioCommon_Result OH_AudioManager_GetAudioDebuggingManager(OH_AudioDebuggingManager **manager)](#oh_audiomanager_getaudiodebuggingmanager) | 获取音频调试管理器实例，该实例为单例，用于调用其他音频调试功能接口。 |
-| [OH_AudioCommon_Result OH_AudioDebuggingManager_PrintAppInfo(OH_AudioDebuggingManager *manager, int32_t fd)](#oh_audiodebuggingmanager_printappinfo) | 打印当前进程中所有音频模块的快照信息。 <br>应用快照包含当前应用进程中所有播放快照、录音快照、耳返快照和会话快照信息，是不同场景快照的汇总， 适用于需要一次性获取整体音频运行状态的场景。 |
-| [OH_AudioCommon_Result OH_AudioDebuggingManager_PrintRendererInfo(OH_AudioDebuggingManager *manager, OH_AudioRenderer *renderer, int32_t fd)](#oh_audiodebuggingmanager_printrendererinfo) | 打印指定音频播放实例的快照信息。 <br>音频播放快照记录播放流参数、通路信息、音量、设备信息、焦点状态、历史错误记录等信息， 适用于排查播放无声、音量异常、焦点被抢占等问题。 |
-| [OH_AudioCommon_Result OH_AudioDebuggingManager_PrintCapturerInfo(OH_AudioDebuggingManager *manager, OH_AudioCapturer *capturer, int32_t fd)](#oh_audiodebuggingmanager_printcapturerinfo) | 打印指定录音实例的快照信息。 <br>录音快照记录录音流参数、通路信息、录音时间戳、设备信息、溢出计数、历史错误记录等信息， 适用于排查录音无数据、录音卡顿等问题。 |
-| [OH_AudioCommon_Result OH_AudioDebuggingManager_PrintSessionInfo(OH_AudioDebuggingManager *manager, OH_AudioSessionManager *session, int32_t fd)](#oh_audiodebuggingmanager_printsessioninfo) | 打印指定音频会话的快照信息。 <br>音频会话快照记录会话状态、并发策略、场景类型、设备信息、关联音频流等信息， 适用于排查会话激活异常、并发策略不生效等问题。 |
+| [OH_AudioCommon_Result OH_AudioManager_GetAudioDebuggingManager(OH_AudioDebuggingManager \*\*manager)](#oh_audiomanager_getaudiodebuggingmanager) | 获取音频调试管理器实例，该实例为单例，用于调用其他音频调试功能接口。 |
+| [OH_AudioCommon_Result OH_AudioDebuggingManager_PrintAppInfo(OH_AudioDebuggingManager \*manager, int32_t fd)](#oh_audiodebuggingmanager_printappinfo) | 打印当前进程中所有音频模块的快照信息。 <br>应用快照包含当前应用进程中所有播放快照、录音快照、耳返快照和会话快照信息，是不同场景快照的汇总， 适用于需要一次性获取整体音频运行状态的场景。 |
+| [OH_AudioCommon_Result OH_AudioDebuggingManager_PrintRendererInfo(OH_AudioDebuggingManager \*manager, OH_AudioRenderer \*renderer, int32_t fd)](#oh_audiodebuggingmanager_printrendererinfo) | 打印指定音频播放实例的快照信息。 <br>音频播放快照记录播放流参数、通路信息、音量、设备信息、焦点状态、历史错误记录等信息， 适用于排查播放无声、音量异常、焦点被抢占等问题。 |
+| [OH_AudioCommon_Result OH_AudioDebuggingManager_PrintCapturerInfo(OH_AudioDebuggingManager \*manager, OH_AudioCapturer \*capturer, int32_t fd)](#oh_audiodebuggingmanager_printcapturerinfo) | 打印指定录音实例的快照信息。 <br>录音快照记录录音流参数、通路信息、录音时间戳、设备信息、溢出计数、历史错误记录等信息， 适用于排查录音无数据、录音卡顿等问题。 |
+| [OH_AudioCommon_Result OH_AudioDebuggingManager_PrintSessionInfo(OH_AudioDebuggingManager \*manager, OH_AudioSessionManager \*session, int32_t fd)](#oh_audiodebuggingmanager_printsessioninfo) | 打印指定音频会话的快照信息。 <br>音频会话快照记录会话状态、并发策略、场景类型、设备信息、关联音频流等信息， 适用于排查会话激活异常、并发策略不生效等问题。 |
 
 ## 函数说明
 
@@ -52,7 +52,7 @@ OH_AudioCommon_Result OH_AudioManager_GetAudioDebuggingManager(OH_AudioDebugging
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AudioDebuggingManager](capi-ohaudio-oh-audiodebuggingmanager.md) **manager | [out] 指向OH_AudioDebuggingManager指针的地址，用于接收音频调试管理器实例。 |
+| [OH_AudioDebuggingManager](capi-ohaudio-oh-audiodebuggingmanager.md) \*\*manager | [out] 指向OH_AudioDebuggingManager指针的地址，用于接收音频调试管理器实例。 |
 
 **返回值：**
 
@@ -80,7 +80,7 @@ OH_AudioCommon_Result OH_AudioDebuggingManager_PrintAppInfo(OH_AudioDebuggingMan
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AudioDebuggingManager](capi-ohaudio-oh-audiodebuggingmanager.md) *manager | [in] 通过[OH_AudioManager_GetAudioDebuggingManager](capi-native-audio-debugging-manager-h.md#oh_audiomanager_getaudiodebuggingmanager)获取的音频调试管理器实例。 |
+| [OH_AudioDebuggingManager](capi-ohaudio-oh-audiodebuggingmanager.md) \*manager | [in] 通过[OH_AudioManager_GetAudioDebuggingManager](capi-native-audio-debugging-manager-h.md#oh_audiomanager_getaudiodebuggingmanager)获取的音频调试管理器实例。 |
 | int32_t fd | [in] 文件描述符。当fd小于0或不可写时，快照信息将输出到运行日志，否则输出到fd指向的文件。 |
 
 **返回值：**
@@ -109,8 +109,8 @@ OH_AudioCommon_Result OH_AudioDebuggingManager_PrintRendererInfo(OH_AudioDebuggi
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AudioDebuggingManager](capi-ohaudio-oh-audiodebuggingmanager.md) *manager | [in] 通过[OH_AudioManager_GetAudioDebuggingManager](capi-native-audio-debugging-manager-h.md#oh_audiomanager_getaudiodebuggingmanager)获取的音频调试管理器实例。 |
-| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md) *renderer | [in] 指向目标音频播放实例的指针，用于打印快照信息。 |
+| [OH_AudioDebuggingManager](capi-ohaudio-oh-audiodebuggingmanager.md) \*manager | [in] 通过[OH_AudioManager_GetAudioDebuggingManager](capi-native-audio-debugging-manager-h.md#oh_audiomanager_getaudiodebuggingmanager)获取的音频调试管理器实例。 |
+| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md) \*renderer | [in] 指向目标音频播放实例的指针，用于打印快照信息。 |
 | int32_t fd | [in] 文件描述符。当fd小于0或不可写时，快照信息将输出到运行日志，否则输出到fd指向的文件。 |
 
 **返回值：**
@@ -139,8 +139,8 @@ OH_AudioCommon_Result OH_AudioDebuggingManager_PrintCapturerInfo(OH_AudioDebuggi
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AudioDebuggingManager](capi-ohaudio-oh-audiodebuggingmanager.md) *manager | [in] 通过[OH_AudioManager_GetAudioDebuggingManager](capi-native-audio-debugging-manager-h.md#oh_audiomanager_getaudiodebuggingmanager)获取的音频调试管理器实例。 |
-| [OH_AudioCapturer](capi-ohaudio-oh-audiocapturerstruct.md) *capturer | [in] 指向目标录音实例的指针，用于打印快照信息。 |
+| [OH_AudioDebuggingManager](capi-ohaudio-oh-audiodebuggingmanager.md) \*manager | [in] 通过[OH_AudioManager_GetAudioDebuggingManager](capi-native-audio-debugging-manager-h.md#oh_audiomanager_getaudiodebuggingmanager)获取的音频调试管理器实例。 |
+| [OH_AudioCapturer](capi-ohaudio-oh-audiocapturerstruct.md) \*capturer | [in] 指向目标录音实例的指针，用于打印快照信息。 |
 | int32_t fd | [in] 文件描述符。当fd小于0或不可写时，快照信息将输出到运行日志，否则输出到fd指向的文件。 |
 
 **返回值：**
@@ -169,8 +169,8 @@ OH_AudioCommon_Result OH_AudioDebuggingManager_PrintSessionInfo(OH_AudioDebuggin
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AudioDebuggingManager](capi-ohaudio-oh-audiodebuggingmanager.md) *manager | [in] 通过[OH_AudioManager_GetAudioDebuggingManager](capi-native-audio-debugging-manager-h.md#oh_audiomanager_getaudiodebuggingmanager)获取的音频调试管理器实例。 |
-| [OH_AudioSessionManager](capi-ohaudio-oh-audiosessionmanager.md) *session | [in] 指向目标会话管理器实例的指针，用于打印快照信息。 |
+| [OH_AudioDebuggingManager](capi-ohaudio-oh-audiodebuggingmanager.md) \*manager | [in] 通过[OH_AudioManager_GetAudioDebuggingManager](capi-native-audio-debugging-manager-h.md#oh_audiomanager_getaudiodebuggingmanager)获取的音频调试管理器实例。 |
+| [OH_AudioSessionManager](capi-ohaudio-oh-audiosessionmanager.md) \*session | [in] 指向目标会话管理器实例的指针，用于打印快照信息。 |
 | int32_t fd | [in] 文件描述符。当fd小于0或不可写时，快照信息将输出到运行日志，否则输出到fd指向的文件。 |
 
 **返回值：**

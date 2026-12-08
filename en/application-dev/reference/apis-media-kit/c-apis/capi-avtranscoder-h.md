@@ -16,27 +16,27 @@ The file declares the native APIs provided by the AVTranscoder. You can use the 
 
 | Name | Description |
 | -- | -- |
-| [OH_AVTranscoder_Config *OH_AVTranscoderConfig_Create()](#oh_avtranscoderconfig_create) | Creates an instance of the transcoding configuration parameters. |
-| [OH_AVErrCode OH_AVTranscoderConfig_Release(OH_AVTranscoder_Config* config)](#oh_avtranscoderconfig_release) | Releases the resources of the transcoding configuration parameters. After a successful call, the instance specified by **config** is released and set to nullptr. |
-| [OH_AVErrCode OH_AVTranscoderConfig_SetSrcFD(OH_AVTranscoder_Config *config, int32_t srcFd, int64_t srcOffset, int64_t length)](#oh_avtranscoderconfig_setsrcfd) | Sets the file descriptor of the source video for transcoding. This function must be called before [OH_AVTranscoder_Prepare](capi-avtranscoder-h.md#oh_avtranscoder_prepare). |
-| [OH_AVErrCode OH_AVTranscoderConfig_SetDstFD(OH_AVTranscoder_Config *config, int32_t dstFd)](#oh_avtranscoderconfig_setdstfd) | Sets the file descriptor of the output video for transcoding. This function must be called before [OH_AVTranscoder_Prepare](capi-avtranscoder-h.md#oh_avtranscoder_prepare). |
-| [OH_AVErrCode OH_AVTranscoderConfig_SetDstVideoType(OH_AVTranscoder_Config *config, const char *mimeType)](#oh_avtranscoderconfig_setdstvideotype) | Sets the encoding format of the output video for transcoding. Currently, only AVC and HEVC are supported. If the source video is in HEVC format, the default value is **HEVC**. Otherwise, the default value is **AVC**. This function must be called before [OH_AVTranscoder_Prepare](capi-avtranscoder-h.md#oh_avtranscoder_prepare). |
-| [OH_AVErrCode OH_AVTranscoderConfig_SetDstAudioType(OH_AVTranscoder_Config *config, const char *mimeType)](#oh_avtranscoderconfig_setdstaudiotype) | Sets the encoding format of the output audio for transcoding. Currently, only AAC is supported. If this parameter is not set, AAC is used by default. This function must be called before [OH_AVTranscoder_Prepare](capi-avtranscoder-h.md#oh_avtranscoder_prepare). |
-| [OH_AVErrCode OH_AVTranscoderConfig_SetDstFileType(OH_AVTranscoder_Config *config, OH_AVOutputFormat mimeType)](#oh_avtranscoderconfig_setdstfiletype) | Sets the container format of the output video file for transcoding. Currently, only MP4 is supported. This function must be called before [OH_AVTranscoder_Prepare](capi-avtranscoder-h.md#oh_avtranscoder_prepare). |
-| [OH_AVErrCode OH_AVTranscoderConfig_SetDstAudioBitrate(OH_AVTranscoder_Config *config, int32_t bitrate)](#oh_avtranscoderconfig_setdstaudiobitrate) | Sets the bit rate of the output audio for transcoding. This function must be called before [OH_AVTranscoder_Prepare](capi-avtranscoder-h.md#oh_avtranscoder_prepare). |
-| [OH_AVErrCode OH_AVTranscoderConfig_SetDstVideoBitrate(OH_AVTranscoder_Config *config, int32_t bitrate)](#oh_avtranscoderconfig_setdstvideobitrate) | Sets the bit rate of the output video for transcoding. This function must be called before [OH_AVTranscoder_Prepare](capi-avtranscoder-h.md#oh_avtranscoder_prepare). |
-| [OH_AVErrCode OH_AVTranscoderConfig_SetDstVideoResolution(OH_AVTranscoder_Config *config, int32_t width, int32_t height)](#oh_avtranscoderconfig_setdstvideoresolution) | Sets the resolution of the output video for transcoding, in px, where **width** is the width of the output video frame and **height** is the height of the output video frame. This function must be called before [OH_AVTranscoder_Prepare](capi-avtranscoder-h.md#oh_avtranscoder_prepare). |
-| [OH_AVTranscoder *OH_AVTranscoder_Create(void)](#oh_avtranscoder_create) | Creates an AVTranscoder instance. |
-| [OH_AVErrCode OH_AVTranscoder_Prepare(OH_AVTranscoder *transcoder, OH_AVTranscoder_Config *config)](#oh_avtranscoder_prepare) | Sets the parameters for video transcoding and prepares for transcoding. This function must be called before [OH_AVTranscoder_Start](capi-avtranscoder-h.md#oh_avtranscoder_start). Upon a successful call to this function, the AVTranscoder enters the AVTRANSCODER_PREPARED state. |
-| [OH_AVErrCode OH_AVTranscoder_Start(OH_AVTranscoder *transcoder)](#oh_avtranscoder_start) | Starts transcoding. This function must be called after a successful call to [OH_AVTranscoder_Prepare](capi-avtranscoder-h.md#oh_avtranscoder_prepare). Upon a successful call to this function, the AVTranscoder enters the AVTRANSCODER_STARTED state. |
-| [OH_AVErrCode OH_AVTranscoder_Pause(OH_AVTranscoder *transcoder)](#oh_avtranscoder_pause) | Pauses transcoding. This function must be called when the AVTranscoder is in the AVTRANSCODER_STARTED state. Upon a successful call to this function, the AVTranscoder enters the AVTRANSCODER_PAUSED state. |
-| [OH_AVErrCode OH_AVTranscoder_Resume(OH_AVTranscoder *transcoder)](#oh_avtranscoder_resume) | Resumes transcoding. This function must be called when the AVTranscoder is in the AVTRANSCODER_PAUSED state. Upon a successful call to this function, the AVTranscoder enters the AVTRANSCODER_STARTED state again. |
-| [OH_AVErrCode OH_AVTranscoder_Cancel(OH_AVTranscoder *transcoder)](#oh_avtranscoder_cancel) | Cancels transcoding. This function must be called when the AVTranscoder is in the AVTRANSCODER_STARTED or AVTRANSCODER_PAUSED state. Upon a successful call to this function, the AVTranscoder enters the AVTRANSCODER_CANCELLED state. |
-| [OH_AVErrCode OH_AVTranscoder_Release(OH_AVTranscoder *transcoder)](#oh_avtranscoder_release) | Releases an AVTranscoder instance. |
-| [OH_AVErrCode OH_AVTranscoder_SetStateCallback(OH_AVTranscoder *transcoder, OH_AVTranscoder_OnStateChange callback, void *userData)](#oh_avtranscoder_setstatecallback) | Registers a callback for transcoding state change events. This callback is invoked when the state of the transcoding process changes. An application can subscribe to only one transcoding state change event. When the application initiates multiple subscriptions to this event, the last subscription is applied. The callback must be registered before [OH_AVTranscoder_Prepare](capi-avtranscoder-h.md#oh_avtranscoder_prepare) is called. |
-| [OH_AVErrCode OH_AVTranscoder_SetErrorCallback(OH_AVTranscoder *transcoder, OH_AVTranscoder_OnError callback, void *userData)](#oh_avtranscoder_seterrorcallback) | Registers a callback for transcoding error events. This callback is invoked when an error occurs during the transcoding process. If this event is reported, call [OH_AVTranscoder_Release](capi-avtranscoder-h.md#oh_avtranscoder_release) to exit the transcoding. An application can subscribe to only one transcoding error event. When the application initiates multiple subscriptions to this event, the last subscription is applied. The callback must be registered before [OH_AVTranscoder_Prepare](capi-avtranscoder-h.md#oh_avtranscoder_prepare) is called. |
-| [OH_AVErrCode OH_AVTranscoder_SetProgressUpdateCallback(OH_AVTranscoder *transcoder, OH_AVTranscoder_OnProgressUpdate callback, void *userData)](#oh_avtranscoder_setprogressupdatecallback) | Registers a callback for transcoding progress update events. This callback is invoked when the progress of the transcoding process is updated. An application can subscribe to only one transcoding error event. When the application initiates multiple subscriptions to this event, the last subscription is applied. The callback must be registered before [OH_AVTranscoder_Prepare](capi-avtranscoder-h.md#oh_avtranscoder_prepare) is called. |
-| [OH_AVErrCode OH_AVTranscoderConfig_EnableBFrame(OH_AVTranscoder_Config *config, bool enabled)](#oh_avtranscoderconfig_enablebframe) | Enables B-frame encoding for the output video during transcoding. For details about the constraints on B-frame video encoding, see Constraints in B-Frame Video Encoding. If the current environment does not meet these constraints, B-frames will be skipped, and encoding will proceed as if B-frame video encoding were not enabled. |
+| [OH_AVTranscoder_Config \*OH_AVTranscoderConfig_Create()](#oh_avtranscoderconfig_create) | Creates an instance of the transcoding configuration parameters. |
+| [OH_AVErrCode OH_AVTranscoderConfig_Release(OH_AVTranscoder_Config\* config)](#oh_avtranscoderconfig_release) | Releases the resources of the transcoding configuration parameters. After a successful call, the instance specified by **config** is released and set to nullptr. |
+| [OH_AVErrCode OH_AVTranscoderConfig_SetSrcFD(OH_AVTranscoder_Config \*config, int32_t srcFd, int64_t srcOffset, int64_t length)](#oh_avtranscoderconfig_setsrcfd) | Sets the file descriptor of the source video for transcoding. This function must be called before [OH_AVTranscoder_Prepare](capi-avtranscoder-h.md#oh_avtranscoder_prepare). |
+| [OH_AVErrCode OH_AVTranscoderConfig_SetDstFD(OH_AVTranscoder_Config \*config, int32_t dstFd)](#oh_avtranscoderconfig_setdstfd) | Sets the file descriptor of the output video for transcoding. This function must be called before [OH_AVTranscoder_Prepare](capi-avtranscoder-h.md#oh_avtranscoder_prepare). |
+| [OH_AVErrCode OH_AVTranscoderConfig_SetDstVideoType(OH_AVTranscoder_Config \*config, const char \*mimeType)](#oh_avtranscoderconfig_setdstvideotype) | Sets the encoding format of the output video for transcoding. Currently, only AVC and HEVC are supported. If the source video is in HEVC format, the default value is **HEVC**. Otherwise, the default value is **AVC**. This function must be called before [OH_AVTranscoder_Prepare](capi-avtranscoder-h.md#oh_avtranscoder_prepare). |
+| [OH_AVErrCode OH_AVTranscoderConfig_SetDstAudioType(OH_AVTranscoder_Config \*config, const char \*mimeType)](#oh_avtranscoderconfig_setdstaudiotype) | Sets the encoding format of the output audio for transcoding. Currently, only AAC is supported. If this parameter is not set, AAC is used by default. This function must be called before [OH_AVTranscoder_Prepare](capi-avtranscoder-h.md#oh_avtranscoder_prepare). |
+| [OH_AVErrCode OH_AVTranscoderConfig_SetDstFileType(OH_AVTranscoder_Config \*config, OH_AVOutputFormat mimeType)](#oh_avtranscoderconfig_setdstfiletype) | Sets the container format of the output video file for transcoding. Currently, only MP4 is supported. This function must be called before [OH_AVTranscoder_Prepare](capi-avtranscoder-h.md#oh_avtranscoder_prepare). |
+| [OH_AVErrCode OH_AVTranscoderConfig_SetDstAudioBitrate(OH_AVTranscoder_Config \*config, int32_t bitrate)](#oh_avtranscoderconfig_setdstaudiobitrate) | Sets the bit rate of the output audio for transcoding. This function must be called before [OH_AVTranscoder_Prepare](capi-avtranscoder-h.md#oh_avtranscoder_prepare). |
+| [OH_AVErrCode OH_AVTranscoderConfig_SetDstVideoBitrate(OH_AVTranscoder_Config \*config, int32_t bitrate)](#oh_avtranscoderconfig_setdstvideobitrate) | Sets the bit rate of the output video for transcoding. This function must be called before [OH_AVTranscoder_Prepare](capi-avtranscoder-h.md#oh_avtranscoder_prepare). |
+| [OH_AVErrCode OH_AVTranscoderConfig_SetDstVideoResolution(OH_AVTranscoder_Config \*config, int32_t width, int32_t height)](#oh_avtranscoderconfig_setdstvideoresolution) | Sets the resolution of the output video for transcoding, in px, where **width** is the width of the output video frame and **height** is the height of the output video frame. This function must be called before [OH_AVTranscoder_Prepare](capi-avtranscoder-h.md#oh_avtranscoder_prepare). |
+| [OH_AVTranscoder \*OH_AVTranscoder_Create(void)](#oh_avtranscoder_create) | Creates an AVTranscoder instance. |
+| [OH_AVErrCode OH_AVTranscoder_Prepare(OH_AVTranscoder \*transcoder, OH_AVTranscoder_Config \*config)](#oh_avtranscoder_prepare) | Sets the parameters for video transcoding and prepares for transcoding. This function must be called before [OH_AVTranscoder_Start](capi-avtranscoder-h.md#oh_avtranscoder_start). Upon a successful call to this function, the AVTranscoder enters the AVTRANSCODER_PREPARED state. |
+| [OH_AVErrCode OH_AVTranscoder_Start(OH_AVTranscoder \*transcoder)](#oh_avtranscoder_start) | Starts transcoding. This function must be called after a successful call to [OH_AVTranscoder_Prepare](capi-avtranscoder-h.md#oh_avtranscoder_prepare). Upon a successful call to this function, the AVTranscoder enters the AVTRANSCODER_STARTED state. |
+| [OH_AVErrCode OH_AVTranscoder_Pause(OH_AVTranscoder \*transcoder)](#oh_avtranscoder_pause) | Pauses transcoding. This function must be called when the AVTranscoder is in the AVTRANSCODER_STARTED state. Upon a successful call to this function, the AVTranscoder enters the AVTRANSCODER_PAUSED state. |
+| [OH_AVErrCode OH_AVTranscoder_Resume(OH_AVTranscoder \*transcoder)](#oh_avtranscoder_resume) | Resumes transcoding. This function must be called when the AVTranscoder is in the AVTRANSCODER_PAUSED state. Upon a successful call to this function, the AVTranscoder enters the AVTRANSCODER_STARTED state again. |
+| [OH_AVErrCode OH_AVTranscoder_Cancel(OH_AVTranscoder \*transcoder)](#oh_avtranscoder_cancel) | Cancels transcoding. This function must be called when the AVTranscoder is in the AVTRANSCODER_STARTED or AVTRANSCODER_PAUSED state. Upon a successful call to this function, the AVTranscoder enters the AVTRANSCODER_CANCELLED state. |
+| [OH_AVErrCode OH_AVTranscoder_Release(OH_AVTranscoder \*transcoder)](#oh_avtranscoder_release) | Releases an AVTranscoder instance. |
+| [OH_AVErrCode OH_AVTranscoder_SetStateCallback(OH_AVTranscoder \*transcoder, OH_AVTranscoder_OnStateChange callback, void \*userData)](#oh_avtranscoder_setstatecallback) | Registers a callback for transcoding state change events. This callback is invoked when the state of the transcoding process changes. An application can subscribe to only one transcoding state change event. When the application initiates multiple subscriptions to this event, the last subscription is applied. The callback must be registered before [OH_AVTranscoder_Prepare](capi-avtranscoder-h.md#oh_avtranscoder_prepare) is called. |
+| [OH_AVErrCode OH_AVTranscoder_SetErrorCallback(OH_AVTranscoder \*transcoder, OH_AVTranscoder_OnError callback, void \*userData)](#oh_avtranscoder_seterrorcallback) | Registers a callback for transcoding error events. This callback is invoked when an error occurs during the transcoding process. If this event is reported, call [OH_AVTranscoder_Release](capi-avtranscoder-h.md#oh_avtranscoder_release) to exit the transcoding. An application can subscribe to only one transcoding error event. When the application initiates multiple subscriptions to this event, the last subscription is applied. The callback must be registered before [OH_AVTranscoder_Prepare](capi-avtranscoder-h.md#oh_avtranscoder_prepare) is called. |
+| [OH_AVErrCode OH_AVTranscoder_SetProgressUpdateCallback(OH_AVTranscoder \*transcoder, OH_AVTranscoder_OnProgressUpdate callback, void \*userData)](#oh_avtranscoder_setprogressupdatecallback) | Registers a callback for transcoding progress update events. This callback is invoked when the progress of the transcoding process is updated. An application can subscribe to only one transcoding error event. When the application initiates multiple subscriptions to this event, the last subscription is applied. The callback must be registered before [OH_AVTranscoder_Prepare](capi-avtranscoder-h.md#oh_avtranscoder_prepare) is called. |
+| [OH_AVErrCode OH_AVTranscoderConfig_EnableBFrame(OH_AVTranscoder_Config \*config, bool enabled)](#oh_avtranscoderconfig_enablebframe) | Enables B-frame encoding for the output video during transcoding. For details about the constraints on B-frame video encoding, see Constraints in B-Frame Video Encoding. If the current environment does not meet these constraints, B-frames will be skipped, and encoding will proceed as if B-frame video encoding were not enabled. |
 
 ## Function description
 
@@ -58,7 +58,7 @@ Creates an instance of the transcoding configuration parameters.
 
 | Type | Description |
 | -- | -- |
-| [OH_AVTranscoder_Config *](capi-avtranscoder-oh-avtranscoder-config.md) | Pointer to the OH_AVTranscoder_Config instance created. If the operation fails, nullptr is returned. |
+| [OH_AVTranscoder_Config \*](capi-avtranscoder-oh-avtranscoder-config.md) | Pointer to the OH_AVTranscoder_Config instance created. If the operation fails, nullptr is returned. |
 
 ### OH_AVTranscoderConfig_Release()
 
@@ -78,7 +78,7 @@ Releases the resources of the transcoding configuration parameters. After a succ
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVTranscoder_Config](capi-avtranscoder-oh-avtranscoder-config.md)* config | Pointer to an OH_AVTranscoder_Config instance. |
+| [OH_AVTranscoder_Config](capi-avtranscoder-oh-avtranscoder-config.md)\* config | Pointer to an OH_AVTranscoder_Config instance. |
 
 **Returns**:
 
@@ -104,7 +104,7 @@ Sets the file descriptor of the source video for transcoding. This function must
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVTranscoder_Config](capi-avtranscoder-oh-avtranscoder-config.md) *config | Pointer to an OH_AVTranscoder_Config instance. |
+| [OH_AVTranscoder_Config](capi-avtranscoder-oh-avtranscoder-config.md) \*config | Pointer to an OH_AVTranscoder_Config instance. |
 | int32_t srcFd | Source file descriptor. |
 | int64_t srcOffset | The offset into the file where the data to be read, in bytes. |
 | int64_t length | The length in bytes of the data to be read |
@@ -133,7 +133,7 @@ Sets the file descriptor of the output video for transcoding. This function must
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVTranscoder_Config](capi-avtranscoder-oh-avtranscoder-config.md) *config | Pointer to an OH_AVTranscoder_Config instance |
+| [OH_AVTranscoder_Config](capi-avtranscoder-oh-avtranscoder-config.md) \*config | Pointer to an OH_AVTranscoder_Config instance |
 | int32_t dstFd | Destination file descriptor |
 
 **Returns**:
@@ -160,8 +160,8 @@ Sets the encoding format of the output video for transcoding. Currently, only AV
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVTranscoder_Config](capi-avtranscoder-oh-avtranscoder-config.md) *config | Pointer to an OH_AVTranscoder_Config instance |
-| const char *mimeType | Destination video mime type. See native_avcodec_base.h |
+| [OH_AVTranscoder_Config](capi-avtranscoder-oh-avtranscoder-config.md) \*config | Pointer to an OH_AVTranscoder_Config instance |
+| const char \*mimeType | Destination video mime type. See native_avcodec_base.h |
 
 **Returns**:
 
@@ -187,8 +187,8 @@ Sets the encoding format of the output audio for transcoding. Currently, only AA
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVTranscoder_Config](capi-avtranscoder-oh-avtranscoder-config.md) *config | Pointer to an OH_AVTranscoder_Config instance |
-| const char *mimeType | Destination audio mime type. See native_avcodec_base.h |
+| [OH_AVTranscoder_Config](capi-avtranscoder-oh-avtranscoder-config.md) \*config | Pointer to an OH_AVTranscoder_Config instance |
+| const char \*mimeType | Destination audio mime type. See native_avcodec_base.h |
 
 **Returns**:
 
@@ -214,7 +214,7 @@ Sets the container format of the output video file for transcoding. Currently, o
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVTranscoder_Config](capi-avtranscoder-oh-avtranscoder-config.md) *config | Pointer to an OH_AVTranscoder_Config instance |
+| [OH_AVTranscoder_Config](capi-avtranscoder-oh-avtranscoder-config.md) \*config | Pointer to an OH_AVTranscoder_Config instance |
 | [OH_AVOutputFormat](../../apis-avcodec-kit/c-apis/capi-native-avcodec-base-h.md#oh_avoutputformat) mimeType | Destination file type. See native_avcodec_base.h |
 
 **Returns**:
@@ -241,7 +241,7 @@ Sets the bit rate of the output audio for transcoding. This function must be cal
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVTranscoder_Config](capi-avtranscoder-oh-avtranscoder-config.md) *config | Pointer to an OH_AVTranscoder_Config instance |
+| [OH_AVTranscoder_Config](capi-avtranscoder-oh-avtranscoder-config.md) \*config | Pointer to an OH_AVTranscoder_Config instance |
 | int32_t bitrate | Destination audio bitrate, in bit/s. |
 
 **Returns**:
@@ -268,7 +268,7 @@ Sets the bit rate of the output video for transcoding. This function must be cal
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVTranscoder_Config](capi-avtranscoder-oh-avtranscoder-config.md) *config | Pointer to an OH_AVTranscoder_Config instance |
+| [OH_AVTranscoder_Config](capi-avtranscoder-oh-avtranscoder-config.md) \*config | Pointer to an OH_AVTranscoder_Config instance |
 | int32_t bitrate | Destination video bitrate, in bit/s. |
 
 **Returns**:
@@ -295,7 +295,7 @@ Sets the resolution of the output video for transcoding, in px, where **width** 
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVTranscoder_Config](capi-avtranscoder-oh-avtranscoder-config.md) *config | Pointer to an OH_AVTranscoder_Config instance |
+| [OH_AVTranscoder_Config](capi-avtranscoder-oh-avtranscoder-config.md) \*config | Pointer to an OH_AVTranscoder_Config instance |
 | int32_t width | Destination for video width, in px. |
 | int32_t height | Destination for video height, in px. |
 
@@ -323,7 +323,7 @@ Creates an AVTranscoder instance.
 
 | Type | Description |
 | -- | -- |
-| [OH_AVTranscoder *](capi-avtranscoder-oh-avtranscoder.md) | Pointer to the OH_AVTranscoder instance created. If the operation fails, nullptr is returned. |
+| [OH_AVTranscoder \*](capi-avtranscoder-oh-avtranscoder.md) | Pointer to the OH_AVTranscoder instance created. If the operation fails, nullptr is returned. |
 
 ### OH_AVTranscoder_Prepare()
 
@@ -343,8 +343,8 @@ Sets the parameters for video transcoding and prepares for transcoding. This fun
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVTranscoder](capi-avtranscoder-oh-avtranscoder.md) *transcoder | Pointer to an OH_AVTranscoder instance |
-| [OH_AVTranscoder_Config](capi-avtranscoder-oh-avtranscoder-config.md) *config | Pointer to an OH_AVTranscoder_Config instance, see [OH_AVTranscoder_Config](capi-avtranscoder-oh-avtranscoder-config.md) |
+| [OH_AVTranscoder](capi-avtranscoder-oh-avtranscoder.md) \*transcoder | Pointer to an OH_AVTranscoder instance |
+| [OH_AVTranscoder_Config](capi-avtranscoder-oh-avtranscoder-config.md) \*config | Pointer to an OH_AVTranscoder_Config instance, see [OH_AVTranscoder_Config](capi-avtranscoder-oh-avtranscoder-config.md) |
 
 **Returns**:
 
@@ -370,7 +370,7 @@ Starts transcoding. This function must be called after a successful call to [OH_
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVTranscoder](capi-avtranscoder-oh-avtranscoder.md) *transcoder | Pointer to an OH_AVTranscoder instance |
+| [OH_AVTranscoder](capi-avtranscoder-oh-avtranscoder.md) \*transcoder | Pointer to an OH_AVTranscoder instance |
 
 **Returns**:
 
@@ -396,7 +396,7 @@ Pauses transcoding. This function must be called when the AVTranscoder is in the
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVTranscoder](capi-avtranscoder-oh-avtranscoder.md) *transcoder | Pointer to an OH_AVTranscoder instance |
+| [OH_AVTranscoder](capi-avtranscoder-oh-avtranscoder.md) \*transcoder | Pointer to an OH_AVTranscoder instance |
 
 **Returns**:
 
@@ -422,7 +422,7 @@ Resumes transcoding. This function must be called when the AVTranscoder is in th
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVTranscoder](capi-avtranscoder-oh-avtranscoder.md) *transcoder | Pointer to an OH_AVTranscoder instance |
+| [OH_AVTranscoder](capi-avtranscoder-oh-avtranscoder.md) \*transcoder | Pointer to an OH_AVTranscoder instance |
 
 **Returns**:
 
@@ -448,7 +448,7 @@ Cancels transcoding. This function must be called when the AVTranscoder is in th
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVTranscoder](capi-avtranscoder-oh-avtranscoder.md) *transcoder | Pointer to an OH_AVTranscoder instance |
+| [OH_AVTranscoder](capi-avtranscoder-oh-avtranscoder.md) \*transcoder | Pointer to an OH_AVTranscoder instance |
 
 **Returns**:
 
@@ -474,7 +474,7 @@ Releases an AVTranscoder instance.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVTranscoder](capi-avtranscoder-oh-avtranscoder.md) *transcoder | Pointer to an OH_AVTranscoder instance |
+| [OH_AVTranscoder](capi-avtranscoder-oh-avtranscoder.md) \*transcoder | Pointer to an OH_AVTranscoder instance |
 
 **Returns**:
 
@@ -500,9 +500,9 @@ Registers a callback for transcoding state change events. This callback is invok
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVTranscoder](capi-avtranscoder-oh-avtranscoder.md) *transcoder | Pointer to an OH_AVTranscoder instance |
+| [OH_AVTranscoder](capi-avtranscoder-oh-avtranscoder.md) \*transcoder | Pointer to an OH_AVTranscoder instance |
 | [OH_AVTranscoder_OnStateChange](capi-avtranscoder-base-h.md#oh_avtranscoder_onstatechange) callback | State callback function, see [OH_AVTranscoder_OnStateChange](capi-avtranscoder-base-h.md#oh_avtranscoder_onstatechange) |
-| void *userData | Pointer to user specific data |
+| void \*userData | Pointer to user specific data |
 
 **Returns**:
 
@@ -528,9 +528,9 @@ Registers a callback for transcoding error events. This callback is invoked when
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVTranscoder](capi-avtranscoder-oh-avtranscoder.md) *transcoder | Pointer to an OH_AVTranscoder instance |
+| [OH_AVTranscoder](capi-avtranscoder-oh-avtranscoder.md) \*transcoder | Pointer to an OH_AVTranscoder instance |
 | [OH_AVTranscoder_OnError](capi-avtranscoder-base-h.md#oh_avtranscoder_onerror) callback | Error callback function, see [OH_AVTranscoder_OnError](capi-avtranscoder-base-h.md#oh_avtranscoder_onerror) |
-| void *userData | Pointer to user specific data |
+| void \*userData | Pointer to user specific data |
 
 **Returns**:
 
@@ -556,9 +556,9 @@ Registers a callback for transcoding progress update events. This callback is in
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVTranscoder](capi-avtranscoder-oh-avtranscoder.md) *transcoder | Pointer to an OH_AVTranscoder instance |
+| [OH_AVTranscoder](capi-avtranscoder-oh-avtranscoder.md) \*transcoder | Pointer to an OH_AVTranscoder instance |
 | [OH_AVTranscoder_OnProgressUpdate](capi-avtranscoder-base-h.md#oh_avtranscoder_onprogressupdate) callback | Uri callback function, see [OH_AVTranscoder_OnProgressUpdate](capi-avtranscoder-base-h.md#oh_avtranscoder_onprogressupdate) |
-| void *userData | Pointer to user specific data |
+| void \*userData | Pointer to user specific data |
 
 **Returns**:
 
@@ -584,7 +584,7 @@ Enables B-frame encoding for the output video during transcoding. For details ab
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVTranscoder_Config](capi-avtranscoder-oh-avtranscoder-config.md) *config | Pointer to an OH_AVTranscoder_Config instance |
+| [OH_AVTranscoder_Config](capi-avtranscoder-oh-avtranscoder-config.md) \*config | Pointer to an OH_AVTranscoder_Config instance |
 | bool enabled | Whether enable B Frame. If this function is not called, B Frame is disabled. |
 
 **Returns**:

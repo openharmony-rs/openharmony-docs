@@ -33,39 +33,39 @@ Declare the Native API used for querying encoding and decoding capabilities.
 
 | Name | Description |
 | -- | -- |
-| [OH_AVCapability *OH_AVCodec_GetCapability(const char *mime, bool isEncoder)](#oh_avcodec_getcapability) | Get a system-recommended codec's capability. |
-| [OH_AVCapability *OH_AVCodec_GetCapabilityByCategory(const char *mime, bool isEncoder, OH_AVCodecCategory category)](#oh_avcodec_getcapabilitybycategory) | Get a codec's capability within the specified category. By specifying the category, the matched codec is limited to either hardware codecs or software codecs. |
-| [OH_AVCapability **OH_AVCodec_GetCapabilityList(OH_AVCodecType codecType, uint32_t *count)](#oh_avcodec_getcapabilitylist) | Obtains a list of codec capabilities for a specified codec type.<br> This function retrieves all matching codec capabilities based on the provided codec type. |
-| [bool OH_AVCapability_IsHardware(OH_AVCapability *capability)](#oh_avcapability_ishardware) | Check if the capability instance is describing a hardware codec. |
-| [bool OH_AVCapability_IsSecure(OH_AVCapability *capability)](#oh_avcapability_issecure) | Checks whether the capability instance describes a DRM decoder. |
-| [const char *OH_AVCapability_GetName(OH_AVCapability *capability)](#oh_avcapability_getname) | Get the codec name. |
-| [const char *OH_AVCapability_GetMimeType(OH_AVCapability *capability)](#oh_avcapability_getmimetype) | Get the codec mime type. |
-| [bool OH_AVCapability_CheckMimeType(OH_AVCapability *capability, const char *mimeType)](#oh_avcapability_checkmimetype) | Check if the mime type of the codec of the capability matches the specified mime type. |
-| [int32_t OH_AVCapability_GetMaxSupportedInstances(OH_AVCapability *capability)](#oh_avcapability_getmaxsupportedinstances) | Get the supported max instance number of the codec. |
-| [OH_AVErrCode OH_AVCapability_GetEncoderBitrateRange(OH_AVCapability *capability, OH_AVRange *bitrateRange)](#oh_avcapability_getencoderbitraterange) | Get the encoder's supported bitrate range. |
-| [bool OH_AVCapability_IsEncoderBitrateModeSupported(OH_AVCapability *capability, OH_BitrateMode bitrateMode)](#oh_avcapability_isencoderbitratemodesupported) | Check if the encoder supports the specific bitrate mode. |
-| [OH_AVErrCode OH_AVCapability_GetEncoderQualityRange(OH_AVCapability *capability, OH_AVRange *qualityRange)](#oh_avcapability_getencoderqualityrange) | Get the encoder's supported quality range. |
-| [OH_AVErrCode OH_AVCapability_GetEncoderComplexityRange(OH_AVCapability *capability, OH_AVRange *complexityRange)](#oh_avcapability_getencodercomplexityrange) | Get the encoder's supported encoder complexity range. |
-| [OH_AVErrCode OH_AVCapability_GetAudioSupportedSampleRates(OH_AVCapability *capability, const int32_t **sampleRates, uint32_t *sampleRateNum)](#oh_avcapability_getaudiosupportedsamplerates) | Get the audio codec's supported sample rates. |
-| [OH_AVErrCode OH_AVCapability_GetAudioSupportedSampleRateRanges(OH_AVCapability *capability, OH_AVRange **sampleRateRanges, uint32_t *rangesNum)](#oh_avcapability_getaudiosupportedsamplerateranges) | Get the audio codec's supported sample rate ranges. |
-| [OH_AVErrCode OH_AVCapability_GetAudioChannelCountRange(OH_AVCapability *capability, OH_AVRange *channelCountRange)](#oh_avcapability_getaudiochannelcountrange) | Get the audio codec's supported audio channel count range. |
-| [OH_AVErrCode OH_AVCapability_GetVideoWidthAlignment(OH_AVCapability *capability, int32_t *widthAlignment)](#oh_avcapability_getvideowidthalignment) | Get the video codec's supported video width alignment. |
-| [OH_AVErrCode OH_AVCapability_GetVideoHeightAlignment(OH_AVCapability *capability, int32_t *heightAlignment)](#oh_avcapability_getvideoheightalignment) | Get the video codec's supported video height alignment. |
-| [OH_AVErrCode OH_AVCapability_GetVideoWidthRangeForHeight(OH_AVCapability *capability, int32_t height, OH_AVRange *widthRange)](#oh_avcapability_getvideowidthrangeforheight) | Get the video codec's supported video width range for a specific height. |
-| [OH_AVErrCode OH_AVCapability_GetVideoHeightRangeForWidth(OH_AVCapability *capability, int32_t width, OH_AVRange *heightRange)](#oh_avcapability_getvideoheightrangeforwidth) | Get the video codec's supported video height range for a specific width. |
-| [OH_AVErrCode OH_AVCapability_GetVideoWidthRange(OH_AVCapability *capability, OH_AVRange *widthRange)](#oh_avcapability_getvideowidthrange) | Get the video codec's supported video width range. |
-| [OH_AVErrCode OH_AVCapability_GetVideoHeightRange(OH_AVCapability *capability, OH_AVRange *heightRange)](#oh_avcapability_getvideoheightrange) | Get the video codec's supported video height range. |
-| [bool OH_AVCapability_IsVideoSizeSupported(OH_AVCapability *capability, int32_t width, int32_t height)](#oh_avcapability_isvideosizesupported) | Check if the video codec supports the specific video size. |
-| [OH_AVErrCode OH_AVCapability_GetVideoFrameRateRange(OH_AVCapability *capability, OH_AVRange *frameRateRange)](#oh_avcapability_getvideoframeraterange) | Get the video codec's supported video frame rate range. |
-| [OH_AVErrCode OH_AVCapability_GetVideoFrameRateRangeForSize(OH_AVCapability *capability, int32_t width, int32_t height, OH_AVRange *frameRateRange)](#oh_avcapability_getvideoframeraterangeforsize) | Get the Video codec's supported video frame rate range for a specified video size. |
-| [bool OH_AVCapability_AreVideoSizeAndFrameRateSupported(OH_AVCapability *capability, int32_t width, int32_t height, int32_t frameRate)](#oh_avcapability_arevideosizeandframeratesupported) | Check if the video codec supports the specific combination of video size and frame rate. |
-| [OH_AVErrCode OH_AVCapability_GetVideoSupportedPixelFormats(OH_AVCapability *capability, const int32_t **pixelFormats, uint32_t *pixelFormatNum)](#oh_avcapability_getvideosupportedpixelformats) | Get the video codec's supported video pixel format. |
-| [OH_AVErrCode OH_AVCapability_GetVideoSupportedNativeBufferFormats(OH_AVCapability *capability, const OH_NativeBuffer_Format **nativeBufferFormats, uint32_t *nativeBufferFormatNum)](#oh_avcapability_getvideosupportednativebufferformats) | Obtains the OH_NativeBuffer formats supported by a video codec. This function provides the OH_NativeBuffer formats that can be processed by a video codec. For details, see OH_NativeBuffer_Format. |
-| [OH_AVErrCode OH_AVCapability_GetSupportedProfiles(OH_AVCapability *capability, const int32_t **profiles, uint32_t *profileNum)](#oh_avcapability_getsupportedprofiles) | Get the codec's supported profiles. |
-| [OH_AVErrCode OH_AVCapability_GetSupportedLevelsForProfile(OH_AVCapability *capability, int32_t profile, const int32_t **levels, uint32_t *levelNum)](#oh_avcapability_getsupportedlevelsforprofile) | Get codec's supported levels for a specific profile. |
-| [bool OH_AVCapability_AreProfileAndLevelSupported(OH_AVCapability *capability, int32_t profile, int32_t level)](#oh_avcapability_areprofileandlevelsupported) | Check if the codec supports the specific combination of the profile and level. |
-| [bool OH_AVCapability_IsFeatureSupported(OH_AVCapability *capability, OH_AVCapabilityFeature feature)](#oh_avcapability_isfeaturesupported) | Check if the codec supports the specified feature. |
-| [OH_AVFormat *OH_AVCapability_GetFeatureProperties(OH_AVCapability *capability, OH_AVCapabilityFeature feature)](#oh_avcapability_getfeatureproperties) | Get the properties of the specified feature. It should be noted that the life cycle of the OH_AVFormat instance pointed to by the return value * needs to be manually released by the caller. |
+| [OH_AVCapability \*OH_AVCodec_GetCapability(const char \*mime, bool isEncoder)](#oh_avcodec_getcapability) | Get a system-recommended codec's capability. |
+| [OH_AVCapability \*OH_AVCodec_GetCapabilityByCategory(const char \*mime, bool isEncoder, OH_AVCodecCategory category)](#oh_avcodec_getcapabilitybycategory) | Get a codec's capability within the specified category. By specifying the category, the matched codec is limited to either hardware codecs or software codecs. |
+| [OH_AVCapability \*\*OH_AVCodec_GetCapabilityList(OH_AVCodecType codecType, uint32_t \*count)](#oh_avcodec_getcapabilitylist) | Obtains a list of codec capabilities for a specified codec type.<br> This function retrieves all matching codec capabilities based on the provided codec type. |
+| [bool OH_AVCapability_IsHardware(OH_AVCapability \*capability)](#oh_avcapability_ishardware) | Check if the capability instance is describing a hardware codec. |
+| [bool OH_AVCapability_IsSecure(OH_AVCapability \*capability)](#oh_avcapability_issecure) | Checks whether the capability instance describes a DRM decoder. |
+| [const char \*OH_AVCapability_GetName(OH_AVCapability \*capability)](#oh_avcapability_getname) | Get the codec name. |
+| [const char \*OH_AVCapability_GetMimeType(OH_AVCapability \*capability)](#oh_avcapability_getmimetype) | Get the codec mime type. |
+| [bool OH_AVCapability_CheckMimeType(OH_AVCapability \*capability, const char \*mimeType)](#oh_avcapability_checkmimetype) | Check if the mime type of the codec of the capability matches the specified mime type. |
+| [int32_t OH_AVCapability_GetMaxSupportedInstances(OH_AVCapability \*capability)](#oh_avcapability_getmaxsupportedinstances) | Get the supported max instance number of the codec. |
+| [OH_AVErrCode OH_AVCapability_GetEncoderBitrateRange(OH_AVCapability \*capability, OH_AVRange \*bitrateRange)](#oh_avcapability_getencoderbitraterange) | Get the encoder's supported bitrate range. |
+| [bool OH_AVCapability_IsEncoderBitrateModeSupported(OH_AVCapability \*capability, OH_BitrateMode bitrateMode)](#oh_avcapability_isencoderbitratemodesupported) | Check if the encoder supports the specific bitrate mode. |
+| [OH_AVErrCode OH_AVCapability_GetEncoderQualityRange(OH_AVCapability \*capability, OH_AVRange \*qualityRange)](#oh_avcapability_getencoderqualityrange) | Get the encoder's supported quality range. |
+| [OH_AVErrCode OH_AVCapability_GetEncoderComplexityRange(OH_AVCapability \*capability, OH_AVRange \*complexityRange)](#oh_avcapability_getencodercomplexityrange) | Get the encoder's supported encoder complexity range. |
+| [OH_AVErrCode OH_AVCapability_GetAudioSupportedSampleRates(OH_AVCapability \*capability, const int32_t \*\*sampleRates, uint32_t \*sampleRateNum)](#oh_avcapability_getaudiosupportedsamplerates) | Get the audio codec's supported sample rates. |
+| [OH_AVErrCode OH_AVCapability_GetAudioSupportedSampleRateRanges(OH_AVCapability \*capability, OH_AVRange \*\*sampleRateRanges, uint32_t \*rangesNum)](#oh_avcapability_getaudiosupportedsamplerateranges) | Get the audio codec's supported sample rate ranges. |
+| [OH_AVErrCode OH_AVCapability_GetAudioChannelCountRange(OH_AVCapability \*capability, OH_AVRange \*channelCountRange)](#oh_avcapability_getaudiochannelcountrange) | Get the audio codec's supported audio channel count range. |
+| [OH_AVErrCode OH_AVCapability_GetVideoWidthAlignment(OH_AVCapability \*capability, int32_t \*widthAlignment)](#oh_avcapability_getvideowidthalignment) | Get the video codec's supported video width alignment. |
+| [OH_AVErrCode OH_AVCapability_GetVideoHeightAlignment(OH_AVCapability \*capability, int32_t \*heightAlignment)](#oh_avcapability_getvideoheightalignment) | Get the video codec's supported video height alignment. |
+| [OH_AVErrCode OH_AVCapability_GetVideoWidthRangeForHeight(OH_AVCapability \*capability, int32_t height, OH_AVRange \*widthRange)](#oh_avcapability_getvideowidthrangeforheight) | Get the video codec's supported video width range for a specific height. |
+| [OH_AVErrCode OH_AVCapability_GetVideoHeightRangeForWidth(OH_AVCapability \*capability, int32_t width, OH_AVRange \*heightRange)](#oh_avcapability_getvideoheightrangeforwidth) | Get the video codec's supported video height range for a specific width. |
+| [OH_AVErrCode OH_AVCapability_GetVideoWidthRange(OH_AVCapability \*capability, OH_AVRange \*widthRange)](#oh_avcapability_getvideowidthrange) | Get the video codec's supported video width range. |
+| [OH_AVErrCode OH_AVCapability_GetVideoHeightRange(OH_AVCapability \*capability, OH_AVRange \*heightRange)](#oh_avcapability_getvideoheightrange) | Get the video codec's supported video height range. |
+| [bool OH_AVCapability_IsVideoSizeSupported(OH_AVCapability \*capability, int32_t width, int32_t height)](#oh_avcapability_isvideosizesupported) | Check if the video codec supports the specific video size. |
+| [OH_AVErrCode OH_AVCapability_GetVideoFrameRateRange(OH_AVCapability \*capability, OH_AVRange \*frameRateRange)](#oh_avcapability_getvideoframeraterange) | Get the video codec's supported video frame rate range. |
+| [OH_AVErrCode OH_AVCapability_GetVideoFrameRateRangeForSize(OH_AVCapability \*capability, int32_t width, int32_t height, OH_AVRange \*frameRateRange)](#oh_avcapability_getvideoframeraterangeforsize) | Get the Video codec's supported video frame rate range for a specified video size. |
+| [bool OH_AVCapability_AreVideoSizeAndFrameRateSupported(OH_AVCapability \*capability, int32_t width, int32_t height, int32_t frameRate)](#oh_avcapability_arevideosizeandframeratesupported) | Check if the video codec supports the specific combination of video size and frame rate. |
+| [OH_AVErrCode OH_AVCapability_GetVideoSupportedPixelFormats(OH_AVCapability \*capability, const int32_t \*\*pixelFormats, uint32_t \*pixelFormatNum)](#oh_avcapability_getvideosupportedpixelformats) | Get the video codec's supported video pixel format. |
+| [OH_AVErrCode OH_AVCapability_GetVideoSupportedNativeBufferFormats(OH_AVCapability \*capability, const OH_NativeBuffer_Format \*\*nativeBufferFormats, uint32_t \*nativeBufferFormatNum)](#oh_avcapability_getvideosupportednativebufferformats) | Obtains the OH_NativeBuffer formats supported by a video codec. This function provides the OH_NativeBuffer formats that can be processed by a video codec. For details, see OH_NativeBuffer_Format. |
+| [OH_AVErrCode OH_AVCapability_GetSupportedProfiles(OH_AVCapability \*capability, const int32_t \*\*profiles, uint32_t \*profileNum)](#oh_avcapability_getsupportedprofiles) | Get the codec's supported profiles. |
+| [OH_AVErrCode OH_AVCapability_GetSupportedLevelsForProfile(OH_AVCapability \*capability, int32_t profile, const int32_t \*\*levels, uint32_t \*levelNum)](#oh_avcapability_getsupportedlevelsforprofile) | Get codec's supported levels for a specific profile. |
+| [bool OH_AVCapability_AreProfileAndLevelSupported(OH_AVCapability \*capability, int32_t profile, int32_t level)](#oh_avcapability_areprofileandlevelsupported) | Check if the codec supports the specific combination of the profile and level. |
+| [bool OH_AVCapability_IsFeatureSupported(OH_AVCapability \*capability, OH_AVCapabilityFeature feature)](#oh_avcapability_isfeaturesupported) | Check if the codec supports the specified feature. |
+| [OH_AVFormat \*OH_AVCapability_GetFeatureProperties(OH_AVCapability \*capability, OH_AVCapabilityFeature feature)](#oh_avcapability_getfeatureproperties) | Get the properties of the specified feature. It should be noted that the life cycle of the OH_AVFormat instance pointed to by the return value * needs to be manually released by the caller. |
 
 ## Enum type description
 
@@ -165,14 +165,14 @@ Get a system-recommended codec's capability.
 
 | Parameter | Description |
 | -- | -- |
-| const char *mime | Pointer to a string that describes the MIME type. For details, see AVCODEC_MIME_TYPE. |
+| const char \*mime | Pointer to a string that describes the MIME type. For details, see AVCODEC_MIME_TYPE. |
 | bool isEncoder | True for encoder, false for decoder |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [OH_AVCapability *](capi-avcapability-oh-avcapability.md) | Returns a capability instance if an existing codec matches, if the specified mime type doesn't match any existing codec, returns NULL. |
+| [OH_AVCapability \*](capi-avcapability-oh-avcapability.md) | Returns a capability instance if an existing codec matches, if the specified mime type doesn't match any existing codec, returns NULL. |
 
 ### OH_AVCodec_GetCapabilityByCategory()
 
@@ -194,7 +194,7 @@ Get a codec's capability within the specified category. By specifying the catego
 
 | Parameter | Description |
 | -- | -- |
-| const char *mime | Pointer to a string that describes the MIME type. For details, see AVCODEC_MIME_TYPE. |
+| const char \*mime | Pointer to a string that describes the MIME type. For details, see AVCODEC_MIME_TYPE. |
 | bool isEncoder | True for encoder, false for decoder |
 | [OH_AVCodecCategory](capi-native-avcapability-h.md#oh_avcodeccategory) category | The codec category |
 
@@ -202,7 +202,7 @@ Get a codec's capability within the specified category. By specifying the catego
 
 | Type | Description |
 | -- | -- |
-| [OH_AVCapability *](capi-avcapability-oh-avcapability.md) | Returns a capability instance if an existing codec matches, if the specified mime type doesn't match any existing codec, returns NULL |
+| [OH_AVCapability \*](capi-avcapability-oh-avcapability.md) | Returns a capability instance if an existing codec matches, if the specified mime type doesn't match any existing codec, returns NULL |
 
 ### OH_AVCodec_GetCapabilityList()
 
@@ -229,13 +229,13 @@ Obtains a list of codec capabilities for a specified codec type.<br> This functi
 | Parameter | Description |
 | -- | -- |
 | [OH_AVCodecType](capi-native-avcapability-h.md#oh_avcodectype) codecType | The type of codec to filter by, refer to [OH_AVCodecType](capi-native-avcapability-h.md#oh_avcodectype). |
-| uint32_t *count | Output parameter. A pointer to a uint32_t variable that will store the number of matched codec capabilities found. |
+| uint32_t \*count | Output parameter. A pointer to a uint32_t variable that will store the number of matched codec capabilities found. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [OH_AVCapability **](capi-avcapability-oh-avcapability.md) | Returns a pointer to an array of [OH_AVCapability](capi-avcapability-oh-avcapability.md) instances if matches are found; returns NULL if no matching codecs are found or if an error occurs. |
+| [OH_AVCapability \*\*](capi-avcapability-oh-avcapability.md) | Returns a pointer to an array of [OH_AVCapability](capi-avcapability-oh-avcapability.md) instances if matches are found; returns NULL if no matching codecs are found or if an error occurs. |
 
 ### OH_AVCapability_IsHardware()
 
@@ -257,7 +257,7 @@ Check if the capability instance is describing a hardware codec.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCapability](capi-avcapability-oh-avcapability.md) *capability | Codec capability pointer |
+| [OH_AVCapability](capi-avcapability-oh-avcapability.md) \*capability | Codec capability pointer |
 
 **Returns**:
 
@@ -285,7 +285,7 @@ Checks whether the capability instance describes a DRM decoder.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCapability](capi-avcapability-oh-avcapability.md) *capability | Codec capability pointer |
+| [OH_AVCapability](capi-avcapability-oh-avcapability.md) \*capability | Codec capability pointer |
 
 **Returns**:
 
@@ -313,13 +313,13 @@ Get the codec name.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCapability](capi-avcapability-oh-avcapability.md) *capability | Codec capability pointer |
+| [OH_AVCapability](capi-avcapability-oh-avcapability.md) \*capability | Codec capability pointer |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| const char * | Returns codec name string |
+| const char \* | Returns codec name string |
 
 ### OH_AVCapability_GetMimeType()
 
@@ -341,13 +341,13 @@ Get the codec mime type.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCapability](capi-avcapability-oh-avcapability.md) *capability | Codec capability pointer |
+| [OH_AVCapability](capi-avcapability-oh-avcapability.md) \*capability | Codec capability pointer |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| const char * | Returns codec mime type string |
+| const char \* | Returns codec mime type string |
 
 ### OH_AVCapability_CheckMimeType()
 
@@ -369,8 +369,8 @@ Check if the mime type of the codec of the capability matches the specified mime
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCapability](capi-avcapability-oh-avcapability.md) *capability | Codec capability pointer |
-| const char *mimeType | target mime type string to check |
+| [OH_AVCapability](capi-avcapability-oh-avcapability.md) \*capability | Codec capability pointer |
+| const char \*mimeType | target mime type string to check |
 
 **Returns**:
 
@@ -398,7 +398,7 @@ Get the supported max instance number of the codec.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCapability](capi-avcapability-oh-avcapability.md) *capability | Codec capability pointer |
+| [OH_AVCapability](capi-avcapability-oh-avcapability.md) \*capability | Codec capability pointer |
 
 **Returns**:
 
@@ -426,8 +426,8 @@ Get the encoder's supported bitrate range.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCapability](capi-avcapability-oh-avcapability.md) *capability | Encoder capability pointer. If a decoder capability pointer is given, undefined behavior occurs |
-| [OH_AVRange](capi-avcapability-oh-avrange.md) *bitrateRange | Output parameter. Encoder bitrate range |
+| [OH_AVCapability](capi-avcapability-oh-avcapability.md) \*capability | Encoder capability pointer. If a decoder capability pointer is given, undefined behavior occurs |
+| [OH_AVRange](capi-avcapability-oh-avrange.md) \*bitrateRange | Output parameter. Encoder bitrate range |
 
 **Returns**:
 
@@ -455,7 +455,7 @@ Check if the encoder supports the specific bitrate mode.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCapability](capi-avcapability-oh-avcapability.md) *capability | Encoder capability pointer. If a decoder capability pointer is given, undefined behavior occurs |
+| [OH_AVCapability](capi-avcapability-oh-avcapability.md) \*capability | Encoder capability pointer. If a decoder capability pointer is given, undefined behavior occurs |
 | [OH_BitrateMode](capi-native-avcodec-base-h.md#oh_bitratemode) bitrateMode | Bitrate mode |
 
 **Returns**:
@@ -484,8 +484,8 @@ Get the encoder's supported quality range.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCapability](capi-avcapability-oh-avcapability.md) *capability | Encoder capability pointer. If a decoder capability pointer is given, undefined behavior occurs |
-| [OH_AVRange](capi-avcapability-oh-avrange.md) *qualityRange | Output parameter. Encoder quality range |
+| [OH_AVCapability](capi-avcapability-oh-avcapability.md) \*capability | Encoder capability pointer. If a decoder capability pointer is given, undefined behavior occurs |
+| [OH_AVRange](capi-avcapability-oh-avrange.md) \*qualityRange | Output parameter. Encoder quality range |
 
 **Returns**:
 
@@ -513,8 +513,8 @@ Get the encoder's supported encoder complexity range.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCapability](capi-avcapability-oh-avcapability.md) *capability | Encoder capability pointer. If a decoder capability pointer is given, undefined behavior occurs |
-| [OH_AVRange](capi-avcapability-oh-avrange.md) *complexityRange | Output parameter. Encoder complexity range |
+| [OH_AVCapability](capi-avcapability-oh-avcapability.md) \*capability | Encoder capability pointer. If a decoder capability pointer is given, undefined behavior occurs |
+| [OH_AVRange](capi-avcapability-oh-avrange.md) \*complexityRange | Output parameter. Encoder complexity range |
 
 **Returns**:
 
@@ -542,9 +542,9 @@ Get the audio codec's supported sample rates.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCapability](capi-avcapability-oh-avcapability.md) *capability | Audio codec capability pointer. If a video codec capability pointer is given, undefined behavior occurs |
-| const int32_t **sampleRates | Output parameter. A pointer to the sample rates array |
-| uint32_t *sampleRateNum | Output parameter. The element number of the sample rates array |
+| [OH_AVCapability](capi-avcapability-oh-avcapability.md) \*capability | Audio codec capability pointer. If a video codec capability pointer is given, undefined behavior occurs |
+| const int32_t \*\*sampleRates | Output parameter. A pointer to the sample rates array |
+| uint32_t \*sampleRateNum | Output parameter. The element number of the sample rates array |
 
 **Returns**:
 
@@ -572,9 +572,9 @@ Get the audio codec's supported sample rate ranges.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCapability](capi-avcapability-oh-avcapability.md) *capability | Audio codec capability pointer. Do not give a video codec capability pointer |
-| [OH_AVRange](capi-avcapability-oh-avrange.md) **sampleRateRanges | Output parameter. A pointer to the sample rate ranges array |
-| uint32_t *rangesNum | Output parameter. The element number of the sample rate ranges array |
+| [OH_AVCapability](capi-avcapability-oh-avcapability.md) \*capability | Audio codec capability pointer. Do not give a video codec capability pointer |
+| [OH_AVRange](capi-avcapability-oh-avrange.md) \*\*sampleRateRanges | Output parameter. A pointer to the sample rate ranges array |
+| uint32_t \*rangesNum | Output parameter. The element number of the sample rate ranges array |
 
 **Returns**:
 
@@ -602,8 +602,8 @@ Get the audio codec's supported audio channel count range.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCapability](capi-avcapability-oh-avcapability.md) *capability | Audio codec capability pointer. If a video codec capability pointer is given, undefined behavior occurs |
-| [OH_AVRange](capi-avcapability-oh-avrange.md) *channelCountRange | Output parameter. Audio channel count range |
+| [OH_AVCapability](capi-avcapability-oh-avcapability.md) \*capability | Audio codec capability pointer. If a video codec capability pointer is given, undefined behavior occurs |
+| [OH_AVRange](capi-avcapability-oh-avrange.md) \*channelCountRange | Output parameter. Audio channel count range |
 
 **Returns**:
 
@@ -631,8 +631,8 @@ Get the video codec's supported video width alignment.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCapability](capi-avcapability-oh-avcapability.md) *capability | Video codec capability pointer. If an audio codec capability pointer is given, undefined behavior occurs |
-| int32_t *widthAlignment | Output parameter. Video width alignment |
+| [OH_AVCapability](capi-avcapability-oh-avcapability.md) \*capability | Video codec capability pointer. If an audio codec capability pointer is given, undefined behavior occurs |
+| int32_t \*widthAlignment | Output parameter. Video width alignment |
 
 **Returns**:
 
@@ -660,8 +660,8 @@ Get the video codec's supported video height alignment.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCapability](capi-avcapability-oh-avcapability.md) *capability | Video codec capability pointer. If an audio codec capability pointer is given, undefined behavior occurs |
-| int32_t *heightAlignment | Output parameter. Video height alignment |
+| [OH_AVCapability](capi-avcapability-oh-avcapability.md) \*capability | Video codec capability pointer. If an audio codec capability pointer is given, undefined behavior occurs |
+| int32_t \*heightAlignment | Output parameter. Video height alignment |
 
 **Returns**:
 
@@ -689,9 +689,9 @@ Get the video codec's supported video width range for a specific height.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCapability](capi-avcapability-oh-avcapability.md) *capability | video codec capability pointer. If an audio codec capability pointer is given, undefined behavior occurs |
+| [OH_AVCapability](capi-avcapability-oh-avcapability.md) \*capability | video codec capability pointer. If an audio codec capability pointer is given, undefined behavior occurs |
 | int32_t height | Vertical pixel number of the video |
-| [OH_AVRange](capi-avcapability-oh-avrange.md) *widthRange | Output parameter. Video width range |
+| [OH_AVRange](capi-avcapability-oh-avrange.md) \*widthRange | Output parameter. Video width range |
 
 **Returns**:
 
@@ -719,9 +719,9 @@ Get the video codec's supported video height range for a specific width.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCapability](capi-avcapability-oh-avcapability.md) *capability | Video codec capability pointer. If an audio codec capability pointer is given, undefined behavior occurs |
+| [OH_AVCapability](capi-avcapability-oh-avcapability.md) \*capability | Video codec capability pointer. If an audio codec capability pointer is given, undefined behavior occurs |
 | int32_t width | Horizontal pixel number of the video |
-| [OH_AVRange](capi-avcapability-oh-avrange.md) *heightRange | Output parameter. Video height range |
+| [OH_AVRange](capi-avcapability-oh-avrange.md) \*heightRange | Output parameter. Video height range |
 
 **Returns**:
 
@@ -749,8 +749,8 @@ Get the video codec's supported video width range.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCapability](capi-avcapability-oh-avcapability.md) *capability | Video codec capability pointer. If an audio codec capability pointer is given, undefined behavior occurs |
-| [OH_AVRange](capi-avcapability-oh-avrange.md) *widthRange | Output parameter. Video width range |
+| [OH_AVCapability](capi-avcapability-oh-avcapability.md) \*capability | Video codec capability pointer. If an audio codec capability pointer is given, undefined behavior occurs |
+| [OH_AVRange](capi-avcapability-oh-avrange.md) \*widthRange | Output parameter. Video width range |
 
 **Returns**:
 
@@ -778,8 +778,8 @@ Get the video codec's supported video height range.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCapability](capi-avcapability-oh-avcapability.md) *capability | Video codec capability pointer. If an audio codec capability pointer is given, undefined behavior occurs |
-| [OH_AVRange](capi-avcapability-oh-avrange.md) *heightRange | Output parameter. Video height range |
+| [OH_AVCapability](capi-avcapability-oh-avcapability.md) \*capability | Video codec capability pointer. If an audio codec capability pointer is given, undefined behavior occurs |
+| [OH_AVRange](capi-avcapability-oh-avrange.md) \*heightRange | Output parameter. Video height range |
 
 **Returns**:
 
@@ -807,7 +807,7 @@ Check if the video codec supports the specific video size.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCapability](capi-avcapability-oh-avcapability.md) *capability | Video codec capability pointer. If an audio codec capability pointer is given, undefined behavior occurs |
+| [OH_AVCapability](capi-avcapability-oh-avcapability.md) \*capability | Video codec capability pointer. If an audio codec capability pointer is given, undefined behavior occurs |
 | int32_t width | Horizontal pixel number of the video |
 | int32_t height | Vertical pixel number of the video |
 
@@ -837,8 +837,8 @@ Get the video codec's supported video frame rate range.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCapability](capi-avcapability-oh-avcapability.md) *capability | Video codec capability pointer. If an audio codec capability pointer is given, undefined behavior occurs |
-| [OH_AVRange](capi-avcapability-oh-avrange.md) *frameRateRange | Output parameter. Video frame rate range |
+| [OH_AVCapability](capi-avcapability-oh-avcapability.md) \*capability | Video codec capability pointer. If an audio codec capability pointer is given, undefined behavior occurs |
+| [OH_AVRange](capi-avcapability-oh-avrange.md) \*frameRateRange | Output parameter. Video frame rate range |
 
 **Returns**:
 
@@ -866,10 +866,10 @@ Get the Video codec's supported video frame rate range for a specified video siz
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCapability](capi-avcapability-oh-avcapability.md) *capability | Video codec capability pointer. If an audio codec capability pointer is given, undefined behavior occurs |
+| [OH_AVCapability](capi-avcapability-oh-avcapability.md) \*capability | Video codec capability pointer. If an audio codec capability pointer is given, undefined behavior occurs |
 | int32_t width | Horizontal pixel number of the video |
 | int32_t height | Vertical pixel number of the video |
-| [OH_AVRange](capi-avcapability-oh-avrange.md) *frameRateRange | Output parameter. Frame rate range |
+| [OH_AVRange](capi-avcapability-oh-avrange.md) \*frameRateRange | Output parameter. Frame rate range |
 
 **Returns**:
 
@@ -897,7 +897,7 @@ Check if the video codec supports the specific combination of video size and fra
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCapability](capi-avcapability-oh-avcapability.md) *capability | Video codec capability pointer. If an audio codec capability pointer is given, undefined behavior occurs |
+| [OH_AVCapability](capi-avcapability-oh-avcapability.md) \*capability | Video codec capability pointer. If an audio codec capability pointer is given, undefined behavior occurs |
 | int32_t width | Horizontal pixel number of the video |
 | int32_t height | Vertical pixel number of the video |
 | int32_t frameRate | Frame number per second |
@@ -928,9 +928,9 @@ Get the video codec's supported video pixel format.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCapability](capi-avcapability-oh-avcapability.md) *capability | Video codec capability pointer. If an audio codec capability pointer is given, undefined behavior occurs |
-| const int32_t **pixelFormats | Output parameter. A pointer to the video pixel format array |
-| uint32_t *pixelFormatNum | Output parameter. The element number of the pixel format array |
+| [OH_AVCapability](capi-avcapability-oh-avcapability.md) \*capability | Video codec capability pointer. If an audio codec capability pointer is given, undefined behavior occurs |
+| const int32_t \*\*pixelFormats | Output parameter. A pointer to the video pixel format array |
+| uint32_t \*pixelFormatNum | Output parameter. The element number of the pixel format array |
 
 **Returns**:
 
@@ -958,9 +958,9 @@ Obtains the OH_NativeBuffer formats supported by a video codec. This function pr
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCapability](capi-avcapability-oh-avcapability.md) *capability | A pointer to a valid video codec capability instance. |
-| [const OH_NativeBuffer_Format](../../apis-arkgraphics2d/c-apis/capi-buffer-common-h.md#oh_nativebuffer_format) **nativeBufferFormats | Output parameter. A pointer to the native buffer format array, refer to [OH_NativeBuffer_Format](../../apis-arkgraphics2d/c-apis/capi-buffer-common-h.md#oh_nativebuffer_format) |
-| uint32_t *nativeBufferFormatNum | Output parameter. The element number of the native buffer format array |
+| [OH_AVCapability](capi-avcapability-oh-avcapability.md) \*capability | A pointer to a valid video codec capability instance. |
+| [const OH_NativeBuffer_Format](../../apis-arkgraphics2d/c-apis/capi-buffer-common-h.md#oh_nativebuffer_format) \*\*nativeBufferFormats | Output parameter. A pointer to the native buffer format array, refer to [OH_NativeBuffer_Format](../../apis-arkgraphics2d/c-apis/capi-buffer-common-h.md#oh_nativebuffer_format) |
+| uint32_t \*nativeBufferFormatNum | Output parameter. The element number of the native buffer format array |
 
 **Returns**:
 
@@ -988,9 +988,9 @@ Get the codec's supported profiles.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCapability](capi-avcapability-oh-avcapability.md) *capability | Codec capability pointer |
-| const int32_t **profiles | Output parameter. A pointer to the profile array |
-| uint32_t *profileNum | Output parameter. The element number of the profile array |
+| [OH_AVCapability](capi-avcapability-oh-avcapability.md) \*capability | Codec capability pointer |
+| const int32_t \*\*profiles | Output parameter. A pointer to the profile array |
+| uint32_t \*profileNum | Output parameter. The element number of the profile array |
 
 **Returns**:
 
@@ -1018,10 +1018,10 @@ Get codec's supported levels for a specific profile.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCapability](capi-avcapability-oh-avcapability.md) *capability | Codec capability pointer |
+| [OH_AVCapability](capi-avcapability-oh-avcapability.md) \*capability | Codec capability pointer |
 | int32_t profile | Codec profile |
-| const int32_t **levels | Output parameter. A pointer to the level array |
-| uint32_t *levelNum | Output parameter. The element number of the level array |
+| const int32_t \*\*levels | Output parameter. A pointer to the level array |
+| uint32_t \*levelNum | Output parameter. The element number of the level array |
 
 **Returns**:
 
@@ -1049,7 +1049,7 @@ Check if the codec supports the specific combination of the profile and level.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCapability](capi-avcapability-oh-avcapability.md) *capability | Codec capability pointer |
+| [OH_AVCapability](capi-avcapability-oh-avcapability.md) \*capability | Codec capability pointer |
 | int32_t profile | Codec profile |
 | int32_t level | Codec level |
 
@@ -1079,7 +1079,7 @@ Check if the codec supports the specified feature.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCapability](capi-avcapability-oh-avcapability.md) *capability | Codec capability pointer |
+| [OH_AVCapability](capi-avcapability-oh-avcapability.md) \*capability | Codec capability pointer |
 | [OH_AVCapabilityFeature](capi-native-avcapability-h.md#oh_avcapabilityfeature) feature | Feature enum, refer to [OH_AVCapabilityFeature](capi-native-avcapability-h.md#oh_avcapabilityfeature) for details |
 
 **Returns**:
@@ -1108,13 +1108,13 @@ Get the properties of the specified feature. It should be noted that the life cy
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVCapability](capi-avcapability-oh-avcapability.md) *capability | Codec capability pointer |
+| [OH_AVCapability](capi-avcapability-oh-avcapability.md) \*capability | Codec capability pointer |
 | [OH_AVCapabilityFeature](capi-native-avcapability-h.md#oh_avcapabilityfeature) feature | Feature enum, refer to [OH_AVCapabilityFeature](capi-native-avcapability-h.md#oh_avcapabilityfeature) for details |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| [OH_AVFormat *](capi-core-oh-avformat.md) | Returns a pointer to an OH_AVFormat instance |
+| [OH_AVFormat \*](capi-core-oh-avformat.md) | Returns a pointer to an OH_AVFormat instance |
 
 

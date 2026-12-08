@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| void* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
+| void\* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
 | VkBool32 cooperativeMatrixWorkgroupScope | <!--Device-VkBool32 cooperativeMatrixWorkgroupScope--><!--Device-VkBool32 cooperativeMatrixWorkgroupScope-End--> |
 | VkBool32 cooperativeMatrixFlexibleDimensions | <!--Device-VkBool32 cooperativeMatrixFlexibleDimensions--><!--Device-VkBool32 cooperativeMatrixFlexibleDimensions-End--> |
 | VkBool32 cooperativeMatrixReductions | <!--Device-VkBool32 cooperativeMatrixReductions--><!--Device-VkBool32 cooperativeMatrixReductions-End--> |

@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| void* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
+| void\* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
 | VkBool32 shaderIntegerDotProduct | <!--Device-VkBool32 shaderIntegerDotProduct--><!--Device-VkBool32 shaderIntegerDotProduct-End--> |
 
 

@@ -25,7 +25,7 @@ Provides the error code definitions for the ContentEmbed module and the type enu
 
 | Name | Description |
 | -- | -- |
-| MAX_OEID_LENGTH (1 * 40) | Indicates the maximum string length of the OEID of an embedded document.<br>**Since**: 24 |
+| MAX_OEID_LENGTH (1 \* 40) | Indicates the maximum string length of the OEID of an embedded document.<br>**Since**: 24 |
 
 ## Enum type description
 

@@ -35,9 +35,9 @@ The file declares the struct and enums used by the AVTranscoder.
 
 | Name | typedef keyword | Description |
 | -- | -- | -- |
-| [typedef void (\*OH_AVTranscoder_OnStateChange)(OH_AVTranscoder *transcoder, OH_AVTranscoder_State state, void *userData)](#oh_avtranscoder_onstatechange) | OH_AVTranscoder_OnStateChange | Defines a callback invoked when the state of the transcoding process changes. |
-| [typedef void (\*OH_AVTranscoder_OnError)(OH_AVTranscoder *transcoder, int32_t errorCode, const char *errorMsg, void *userData)](#oh_avtranscoder_onerror) | OH_AVTranscoder_OnError | Defines a callback invoked when an error occurs during the transcoding process. |
-| [typedef void (\*OH_AVTranscoder_OnProgressUpdate)(OH_AVTranscoder *transcoder, int32_t progress, void *userData)](#oh_avtranscoder_onprogressupdate) | OH_AVTranscoder_OnProgressUpdate | Defines a callback invoked when the progress of the transcoding process is updated. |
+| [typedef void (\*OH_AVTranscoder_OnStateChange)(OH_AVTranscoder \*transcoder, OH_AVTranscoder_State state, void \*userData)](#oh_avtranscoder_onstatechange) | OH_AVTranscoder_OnStateChange | Defines a callback invoked when the state of the transcoding process changes. |
+| [typedef void (\*OH_AVTranscoder_OnError)(OH_AVTranscoder \*transcoder, int32_t errorCode, const char \*errorMsg, void \*userData)](#oh_avtranscoder_onerror) | OH_AVTranscoder_OnError | Defines a callback invoked when an error occurs during the transcoding process. |
+| [typedef void (\*OH_AVTranscoder_OnProgressUpdate)(OH_AVTranscoder \*transcoder, int32_t progress, void \*userData)](#oh_avtranscoder_onprogressupdate) | OH_AVTranscoder_OnProgressUpdate | Defines a callback invoked when the progress of the transcoding process is updated. |
 
 ## Enum type description
 
@@ -84,9 +84,9 @@ Defines a callback invoked when the state of the transcoding process changes.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVTranscoder](capi-avtranscoder-oh-avtranscoder.md) *transcoder | The pointer to an OH_AVTranscoder instance. |
+| [OH_AVTranscoder](capi-avtranscoder-oh-avtranscoder.md) \*transcoder | The pointer to an OH_AVTranscoder instance. |
 | [OH_AVTranscoder_State](capi-avtranscoder-base-h.md#oh_avtranscoder_state) state | Indicates the transcoder state. For details, see [OH_AVTranscoder_State](capi-avtranscoder-base-h.md#oh_avtranscoder_state). |
-| void *userData | Pointer to user specific data. |
+| void \*userData | Pointer to user specific data. |
 
 ### OH_AVTranscoder_OnError()
 
@@ -106,10 +106,10 @@ Defines a callback invoked when an error occurs during the transcoding process.
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVTranscoder](capi-avtranscoder-oh-avtranscoder.md) *transcoder | Pointer to an OH_AVTranscoder instance. |
+| [OH_AVTranscoder](capi-avtranscoder-oh-avtranscoder.md) \*transcoder | Pointer to an OH_AVTranscoder instance. |
 | int32_t errorCode | Error code. [AV_ERR_NO_MEMORY](../../apis-avcodec-kit/c-apis/capi-native-averrors-h.md#oh_averrcode): memory is insufficient. [AV_ERR_IO](../../apis-avcodec-kit/c-apis/capi-native-averrors-h.md#oh_averrcode): IO access failed. [AV_ERR_INVALID_STATE](../../apis-avcodec-kit/c-apis/capi-native-averrors-h.md#oh_averrcode): current state does not support this operation. [AV_ERR_UNSUPPORT](../../apis-avcodec-kit/c-apis/capi-native-averrors-h.md#oh_averrcode): unsupported function. [AV_ERR_INVALID_VAL](../../apis-avcodec-kit/c-apis/capi-native-averrors-h.md#oh_averrcode): the parameter check failed. [AV_ERR_OPERATE_NOT_PERMIT](../../apis-avcodec-kit/c-apis/capi-native-averrors-h.md#oh_averrcode): operation not allowed. |
-| const char *errorMsg | Error message. |
-| void *userData | Pointer to user specific data. |
+| const char \*errorMsg | Error message. |
+| void \*userData | Pointer to user specific data. |
 
 ### OH_AVTranscoder_OnProgressUpdate()
 
@@ -129,8 +129,8 @@ Defines a callback invoked when the progress of the transcoding process is updat
 
 | Parameter | Description |
 | -- | -- |
-| [OH_AVTranscoder](capi-avtranscoder-oh-avtranscoder.md) *transcoder | Pointer to an OH_AVTranscoder instance. |
+| [OH_AVTranscoder](capi-avtranscoder-oh-avtranscoder.md) \*transcoder | Pointer to an OH_AVTranscoder instance. |
 | int32_t progress | Transcoding progress, in percentage. |
-| void *userData | Pointer to user specific data. |
+| void \*userData | Pointer to user specific data. |
 
 

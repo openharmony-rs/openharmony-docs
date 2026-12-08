@@ -26,14 +26,14 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| OH_ArkUI_GetModuleInterface(nativeAPIVariantKind, structType, structPtr)                      do {                                                                                              void* anyNativeAPI = OH_ArkUI_QueryModuleInterfaceByName(nativeAPIVariantKind, #structType);  if (anyNativeAPI) {                                                                           structPtr = (structType*)(anyNativeAPI);                                                  }                                                                                             } while (0) | 初始化C-API环境，并基于结构体类型获取对应结构体指针。 适用于已确定Native接口集合类型和接口结构体类型，需要获取具体Native接口结构体指针以调用ArkUI Native C API的场景。<br>**起始版本：** 12 |
+| OH_ArkUI_GetModuleInterface(nativeAPIVariantKind, structType, structPtr)                      do {                                                                                              void\* anyNativeAPI = OH_ArkUI_QueryModuleInterfaceByName(nativeAPIVariantKind, #structType);  if (anyNativeAPI) {                                                                           structPtr = (structType\*)(anyNativeAPI);                                                  }                                                                                             } while (0) | 初始化C-API环境，并基于结构体类型获取对应结构体指针。 适用于已确定Native接口集合类型和接口结构体类型，需要获取具体Native接口结构体指针以调用ArkUI Native C API的场景。<br>**起始版本：** 12 |
 
 ### 函数
 
 | 名称 | 描述 |
 | -- | -- |
-| [void* OH_ArkUI_QueryModuleInterfaceByName(ArkUI_NativeAPIVariantKind type, const char* structName)](#oh_arkui_querymoduleinterfacebyname) | 需调用该函数初始化C-API环境，并获取指定类型的Native模块接口集合。 |
-| [const char* OH_ArkUI_NativeModule_GetErrorMessage()](#oh_arkui_nativemodule_geterrormessage) | 获取最新的错误消息，该消息包含错误码、方法名称及错误原因。 当其他接口返回错误码时，会保存对应的错误信息， 通过此接口可获取当前存储的错误消息。 此接口返回的信息可能随版本演进，仅用于输出以辅助分析和定位问题， 不得用于逻辑判断。<br> 返回的字符串为系统创建的全局字符串，可能被其他线程修改。调用方不能对其内容进行修改，如果有对齐编辑的需要，自行创建字符串拷贝内容。无需调用方进行内存释放。 |
+| [void\* OH_ArkUI_QueryModuleInterfaceByName(ArkUI_NativeAPIVariantKind type, const char\* structName)](#oh_arkui_querymoduleinterfacebyname) | 需调用该函数初始化C-API环境，并获取指定类型的Native模块接口集合。 |
+| [const char\* OH_ArkUI_NativeModule_GetErrorMessage()](#oh_arkui_nativemodule_geterrormessage) | 获取最新的错误消息，该消息包含错误码、方法名称及错误原因。 当其他接口返回错误码时，会保存对应的错误信息， 通过此接口可获取当前存储的错误消息。 此接口返回的信息可能随版本演进，仅用于输出以辅助分析和定位问题， 不得用于逻辑判断。<br> 返回的字符串为系统创建的全局字符串，可能被其他线程修改。调用方不能对其内容进行修改，如果有对齐编辑的需要，自行创建字符串拷贝内容。无需调用方进行内存释放。 |
 | [ArkUI_ErrorCode OH_ArkUI_NativeModule_SetRuntimeCheckMode(OH_ArkUI_NativeModule_RuntimeCheckType checkType, OH_ArkUI_NativeModule_RuntimeCheckMode mode)](#oh_arkui_nativemodule_setruntimecheckmode) | 设置ArkUI C API的进程级运行时检查模式。<br> 本函数配置特定运行时检查类型在检测到误用时的行为。 该设置为进程级，在针对同一检查类型的下一次成功调用之前持续有效。<br> <b>线程要求：</b>本函数必须在UI线程上调用。 从其他线程调用将立即终止应用程序，不会返回。 线程检查在参数校验之前执行。<br> <b>默认行为：</b>如果未针对某个检查类型调用本函数， debug应用构建默认为ARKUI_RUNTIME_CHECK_MODE_CRASH， release应用构建默认为ARKUI_RUNTIME_CHECK_MODE_DISABLED。 |
 
 ## 枚举类型说明
@@ -131,13 +131,13 @@ void* OH_ArkUI_QueryModuleInterfaceByName(ArkUI_NativeAPIVariantKind type, const
 | 参数项 | 描述 |
 | -- | -- |
 | [ArkUI_NativeAPIVariantKind](capi-native-interface-h.md#arkui_nativeapivariantkind) type | 表示ArkUI提供的Native接口集合大类，例如<b>ARKUI_NATIVE_NODE</b>、<b>ARKUI_NATIVE_GESTURE</b>。 |
-| const char* structName | 表示Native接口结构体的名称，可通过查询对应头文件内的结构体定义获取， 例如<arkui/native_node.h>中的<b>ArkUI_NativeNodeAPI_1</b>。 |
+| const char\* structName | 表示Native接口结构体的名称，可通过查询对应头文件内的结构体定义获取， 例如<arkui/native_node.h>中的<b>ArkUI_NativeNodeAPI_1</b>。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| void* | 返回Native接口抽象指针，在转换为具体类型后进行使用。 |
+| void\* | 返回Native接口抽象指针，在转换为具体类型后进行使用。 |
 
 ### OH_ArkUI_NativeModule_GetErrorMessage()
 
@@ -159,7 +159,7 @@ const char* OH_ArkUI_NativeModule_GetErrorMessage()
 
 | 类型 | 说明 |
 | -- | -- |
-| const char* | 返回最新的错误信息。 |
+| const char\* | 返回最新的错误信息。 |
 
 ### OH_ArkUI_NativeModule_SetRuntimeCheckMode()
 

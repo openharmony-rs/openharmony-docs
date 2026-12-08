@@ -11,7 +11,7 @@
 | Name | Description |
 | -- | -- |
 | VkStructureType sType | <!--Device-VkStructureType sType--><!--Device-VkStructureType sType-End--> |
-| void* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
+| void\* pNext | <!--Device-void* pNext--><!--Device-void* pNext-End--> |
 | uint32_t maxVerticesPerCluster | <!--Device-uint32_t maxVerticesPerCluster--><!--Device-uint32_t maxVerticesPerCluster-End--> |
 | uint32_t maxTrianglesPerCluster | <!--Device-uint32_t maxTrianglesPerCluster--><!--Device-uint32_t maxTrianglesPerCluster-End--> |
 | uint32_t clusterScratchByteAlignment | <!--Device-uint32_t clusterScratchByteAlignment--><!--Device-uint32_t clusterScratchByteAlignment-End--> |

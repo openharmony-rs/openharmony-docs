@@ -20,13 +20,13 @@ Defines APIs for querying the list and details of different types of certificate
 
 | 名称 | 描述 |
 | -- | -- |
-| [int32_t OH_CertManager_GetUkeyCertificate(const OH_CM_Blob *keyUri, const OH_CM_UkeyInfo *ukeyInfo, OH_CM_CredentialDetailList *certificateList)](#oh_certmanager_getukeycertificate) | 获取USB证书凭据的详情信息列表。调用完成后，需要调用OH_CertManager_FreeUkeyCertificate释放certificateList内存。 |
-| [int32_t OH_CertManager_GetPrivateCertificate(const OH_CM_Blob *keyUri, OH_CM_Credential *certificate)](#oh_certmanager_getprivatecertificate) | 获取特定应用私有证书凭据详细信息。 |
-| [int32_t OH_CertManager_GetPublicCertificate(const OH_CM_Blob *keyUri, OH_CM_Credential *certificate)](#oh_certmanager_getpubliccertificate) | 获取特定用户公共证书凭据详细信息。调用完成后，需要调用OH_CertManager_FreeCredential释放certificate内存。 |
-| [void OH_CertManager_FreeUkeyCertificate(OH_CM_CredentialDetailList *certificateList)](#oh_certmanager_freeukeycertificate) | 销毁证书详情信息列表。 |
-| [void OH_CertManager_FreeCredential(OH_CM_Credential *certificate)](#oh_certmanager_freecredential) | 销毁证书详情。 |
-| [int32_t OH_CertManager_GetUkeyCertificateList(const OH_CM_Blob *ukeyProvider, const OH_CM_UkeyInfo *ukeyInfo, OH_CM_CredentialDetailList *certificateList)](#oh_certmanager_getukeycertificatelist) | 查询USB Key证书凭据列表。调用完成后，需要调用OH_CertManager_FreeUkeyCertificate释放certificateList内存。 |
-| [int32_t OH_CertManager_ImportUkeyCert(const OH_CM_Blob *keyUri, const OH_CM_Blob *cert, const OH_CM_UkeyInfo *ukeyInfo)](#oh_certmanager_importukeycert) | 导入证书到USB Key设备。 |
+| [int32_t OH_CertManager_GetUkeyCertificate(const OH_CM_Blob \*keyUri, const OH_CM_UkeyInfo \*ukeyInfo, OH_CM_CredentialDetailList \*certificateList)](#oh_certmanager_getukeycertificate) | 获取USB证书凭据的详情信息列表。调用完成后，需要调用OH_CertManager_FreeUkeyCertificate释放certificateList内存。 |
+| [int32_t OH_CertManager_GetPrivateCertificate(const OH_CM_Blob \*keyUri, OH_CM_Credential \*certificate)](#oh_certmanager_getprivatecertificate) | 获取特定应用私有证书凭据详细信息。 |
+| [int32_t OH_CertManager_GetPublicCertificate(const OH_CM_Blob \*keyUri, OH_CM_Credential \*certificate)](#oh_certmanager_getpubliccertificate) | 获取特定用户公共证书凭据详细信息。调用完成后，需要调用OH_CertManager_FreeCredential释放certificate内存。 |
+| [void OH_CertManager_FreeUkeyCertificate(OH_CM_CredentialDetailList \*certificateList)](#oh_certmanager_freeukeycertificate) | 销毁证书详情信息列表。 |
+| [void OH_CertManager_FreeCredential(OH_CM_Credential \*certificate)](#oh_certmanager_freecredential) | 销毁证书详情。 |
+| [int32_t OH_CertManager_GetUkeyCertificateList(const OH_CM_Blob \*ukeyProvider, const OH_CM_UkeyInfo \*ukeyInfo, OH_CM_CredentialDetailList \*certificateList)](#oh_certmanager_getukeycertificatelist) | 查询USB Key证书凭据列表。调用完成后，需要调用OH_CertManager_FreeUkeyCertificate释放certificateList内存。 |
+| [int32_t OH_CertManager_ImportUkeyCert(const OH_CM_Blob \*keyUri, const OH_CM_Blob \*cert, const OH_CM_UkeyInfo \*ukeyInfo)](#oh_certmanager_importukeycert) | 导入证书到USB Key设备。 |
 
 ## 函数说明
 
@@ -52,9 +52,9 @@ int32_t OH_CertManager_GetUkeyCertificate(const OH_CM_Blob *keyUri, const OH_CM_
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_CM_Blob](capi-certmanagertype-oh-cm-blob.md) *keyUri | 存放USB证书凭据的唯一标识符（字符串格式）。 |
-| [const OH_CM_UkeyInfo](capi-certmanagertype-oh-cm-ukeyinfo.md) *ukeyInfo | USB证书凭据属性信息。 |
-| [OH_CM_CredentialDetailList](capi-certmanagertype-oh-cm-credentialdetaillist.md) *certificateList | 获取到的USB证书凭据详情列表。 |
+| [const OH_CM_Blob](capi-certmanagertype-oh-cm-blob.md) \*keyUri | 存放USB证书凭据的唯一标识符（字符串格式）。 |
+| [const OH_CM_UkeyInfo](capi-certmanagertype-oh-cm-ukeyinfo.md) \*ukeyInfo | USB证书凭据属性信息。 |
+| [OH_CM_CredentialDetailList](capi-certmanagertype-oh-cm-credentialdetaillist.md) \*certificateList | 获取到的USB证书凭据详情列表。 |
 
 **返回值：**
 
@@ -84,8 +84,8 @@ int32_t OH_CertManager_GetPrivateCertificate(const OH_CM_Blob *keyUri, OH_CM_Cre
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_CM_Blob](capi-certmanagertype-oh-cm-blob.md) *keyUri | 存放应用私有证书凭据的唯一标识符（字符串格式）。 |
-| [OH_CM_Credential](capi-certmanagertype-oh-cm-credential.md) *certificate | 获取到的应用私有凭据的详情。 |
+| [const OH_CM_Blob](capi-certmanagertype-oh-cm-blob.md) \*keyUri | 存放应用私有证书凭据的唯一标识符（字符串格式）。 |
+| [OH_CM_Credential](capi-certmanagertype-oh-cm-credential.md) \*certificate | 获取到的应用私有凭据的详情。 |
 
 **返回值：**
 
@@ -115,8 +115,8 @@ int32_t OH_CertManager_GetPublicCertificate(const OH_CM_Blob *keyUri, OH_CM_Cred
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_CM_Blob](capi-certmanagertype-oh-cm-blob.md) *keyUri | 存放用户公共证书凭据的唯一标识符（字符串格式）。 |
-| [OH_CM_Credential](capi-certmanagertype-oh-cm-credential.md) *certificate | 获取到的用户公共证书凭据的详情。 |
+| [const OH_CM_Blob](capi-certmanagertype-oh-cm-blob.md) \*keyUri | 存放用户公共证书凭据的唯一标识符（字符串格式）。 |
+| [OH_CM_Credential](capi-certmanagertype-oh-cm-credential.md) \*certificate | 获取到的用户公共证书凭据的详情。 |
 
 **返回值：**
 
@@ -144,7 +144,7 @@ void OH_CertManager_FreeUkeyCertificate(OH_CM_CredentialDetailList *certificateL
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_CM_CredentialDetailList](capi-certmanagertype-oh-cm-credentialdetaillist.md) *certificateList | 待销毁的证书凭据详细列表。 |
+| [OH_CM_CredentialDetailList](capi-certmanagertype-oh-cm-credentialdetaillist.md) \*certificateList | 待销毁的证书凭据详细列表。 |
 
 ### OH_CertManager_FreeCredential()
 
@@ -166,7 +166,7 @@ void OH_CertManager_FreeCredential(OH_CM_Credential *certificate)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_CM_Credential](capi-certmanagertype-oh-cm-credential.md) *certificate | 待销毁的证书凭据详情。 |
+| [OH_CM_Credential](capi-certmanagertype-oh-cm-credential.md) \*certificate | 待销毁的证书凭据详情。 |
 
 ### OH_CertManager_GetUkeyCertificateList()
 
@@ -190,9 +190,9 @@ int32_t OH_CertManager_GetUkeyCertificateList(const OH_CM_Blob *ukeyProvider, co
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_CM_Blob](capi-certmanagertype-oh-cm-blob.md) *ukeyProvider | [入参] USB Key设备提供商名称。 |
-| [const OH_CM_UkeyInfo](capi-certmanagertype-oh-cm-ukeyinfo.md) *ukeyInfo | [入参] USB证书凭据属性信息。 |
-| [OH_CM_CredentialDetailList](capi-certmanagertype-oh-cm-credentialdetaillist.md) *certificateList | [出参] 获取到的USB证书凭据列表。 |
+| [const OH_CM_Blob](capi-certmanagertype-oh-cm-blob.md) \*ukeyProvider | [入参] USB Key设备提供商名称。 |
+| [const OH_CM_UkeyInfo](capi-certmanagertype-oh-cm-ukeyinfo.md) \*ukeyInfo | [入参] USB证书凭据属性信息。 |
+| [OH_CM_CredentialDetailList](capi-certmanagertype-oh-cm-credentialdetaillist.md) \*certificateList | [出参] 获取到的USB证书凭据列表。 |
 
 **返回值：**
 
@@ -222,9 +222,9 @@ int32_t OH_CertManager_ImportUkeyCert(const OH_CM_Blob *keyUri, const OH_CM_Blob
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const OH_CM_Blob](capi-certmanagertype-oh-cm-blob.md) *keyUri | [入参] 存放USB证书凭据的唯一标识符（字符串格式）。 |
-| [const OH_CM_Blob](capi-certmanagertype-oh-cm-blob.md) *cert | [入参] 待导入的证书文件。 |
-| [const OH_CM_UkeyInfo](capi-certmanagertype-oh-cm-ukeyinfo.md) *ukeyInfo | [入参] USB证书凭据属性信息。 |
+| [const OH_CM_Blob](capi-certmanagertype-oh-cm-blob.md) \*keyUri | [入参] 存放USB证书凭据的唯一标识符（字符串格式）。 |
+| [const OH_CM_Blob](capi-certmanagertype-oh-cm-blob.md) \*cert | [入参] 待导入的证书文件。 |
+| [const OH_CM_UkeyInfo](capi-certmanagertype-oh-cm-ukeyinfo.md) \*ukeyInfo | [入参] USB证书凭据属性信息。 |
 
 **返回值：**
 

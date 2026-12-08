@@ -24,14 +24,14 @@ typedef struct ArkUI_NativeGestureAPI_2 {...} ArkUI_NativeGestureAPI_2
 
 | 名称 | 描述 |
 | -- | -- |
-| [ArkUI_NativeGestureAPI_1*](capi-arkui-nativemodule-arkui-nativegestureapi-1.md) gestureApi1 | 指向ArkUI_NativeGestureAPI_1结构体的指针。<br><!--Device-ArkUI_NativeGestureAPI_1* gestureApi1--><!--Device-ArkUI_NativeGestureAPI_1* gestureApi1-End--> |
+| [ArkUI_NativeGestureAPI_1\*](capi-arkui-nativemodule-arkui-nativegestureapi-1.md) gestureApi1 | 指向ArkUI_NativeGestureAPI_1结构体的指针。<br><!--Device-ArkUI_NativeGestureAPI_1* gestureApi1--><!--Device-ArkUI_NativeGestureAPI_1* gestureApi1-End--> |
 
 
 ### 成员函数
 
 | 名称 | 描述 |
 | -- | -- |
-| [int32_t (\*setGestureInterrupterToNode)(ArkUI_NodeHandle node, void* userData, ArkUI_GestureInterruptResult (\*interrupter)(ArkUI_GestureInterruptInfo* info))](#setgestureinterruptertonode) | Sets the callback for gesture interruption events. |
+| [int32_t (\*setGestureInterrupterToNode)(ArkUI_NodeHandle node, void\* userData, ArkUI_GestureInterruptResult (\*interrupter)(ArkUI_GestureInterruptInfo\* info))](#setgestureinterruptertonode) | Sets the callback for gesture interruption events. |
 
 ## 成员函数说明
 
@@ -51,9 +51,9 @@ Sets the callback for gesture interruption events.
 
 | 参数项 | 描述 |
 | -- | -- |
-| node | Pointer to the ArkUI node for which you want to set a gesture interruption callback. |
-| userData | Pointer to user-defined data. |
-| interrupter | Gesture interruption callback to set. <b>info</b> indicates the gesture interruption data. If <b>interrupter</b> returns <b>GESTURE_INTERRUPT_RESULT_CONTINUE</b>, the gesture recognition process proceeds properly. If it returns <b>GESTURE_INTERRUPT_RESULT_REJECT</b>, the gesture recognition process is paused. |
+| ArkUI_NodeHandle node | Pointer to the ArkUI node for which you want to set a gesture interruption callback. |
+| void\* userData | Pointer to user-defined data. |
+| ArkUI_GestureInterruptResult (\*interrupter)(ArkUI_GestureInterruptInfo\* info) | Gesture interruption callback to set. <b>info</b> indicates the gesture interruption data. If <b>interrupter</b> returns <b>GESTURE_INTERRUPT_RESULT_CONTINUE</b>, the gesture recognition process proceeds properly. If it returns <b>GESTURE_INTERRUPT_RESULT_REJECT</b>, the gesture recognition process is paused. |
 
 **返回值：**
 

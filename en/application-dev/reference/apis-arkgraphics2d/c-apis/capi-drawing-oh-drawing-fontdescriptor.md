@@ -24,11 +24,11 @@ This struct describes the detailed information about a system font.
 
 | Name | Description |
 | -- | -- |
-| char* path | File path of the system font.<br><!--Device-char* path--><!--Device-char* path-End--> |
-| char* postScriptName | PostScript name that uniquely identifies the system font.<br><!--Device-char* postScriptName--><!--Device-char* postScriptName-End--> |
-| char* fullName | Full name of the system font.<br><!--Device-char* fullName--><!--Device-char* fullName-End--> |
-| char* fontFamily | Family of the system font.<br><!--Device-char* fontFamily--><!--Device-char* fontFamily-End--> |
-| char* fontSubfamily | Subfamily of the system font.<br><!--Device-char* fontSubfamily--><!--Device-char* fontSubfamily-End--> |
+| char\* path | File path of the system font.<br><!--Device-char* path--><!--Device-char* path-End--> |
+| char\* postScriptName | PostScript name that uniquely identifies the system font.<br><!--Device-char* postScriptName--><!--Device-char* postScriptName-End--> |
+| char\* fullName | Full name of the system font.<br><!--Device-char* fullName--><!--Device-char* fullName-End--> |
+| char\* fontFamily | Family of the system font.<br><!--Device-char* fontFamily--><!--Device-char* fontFamily-End--> |
+| char\* fontSubfamily | Subfamily of the system font.<br><!--Device-char* fontSubfamily--><!--Device-char* fontSubfamily-End--> |
 | int weight | Weight of the system font.<br><!--Device-int weight--><!--Device-int weight-End--> |
 | int width | Width of the system font.<br><!--Device-int width--><!--Device-int width-End--> |
 | int italic | Slope of the system font.<br><!--Device-int italic--><!--Device-int italic-End--> |

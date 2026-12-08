@@ -42,17 +42,17 @@ Provides the capability of obtaining time zone information.
 
 | Name | Description |
 | -- | -- |
-| [I18n_ErrorCode OH_i18n_GetTimeZoneRules(const char* timeZoneID, TimeZoneRules* rules)](#oh_i18n_gettimezonerules) | Obtains the timezone rules by timezone ID. |
-| [I18n_ErrorCode OH_i18n_GetFirstStartFromTimeArrayTimeZoneRule(TimeArrayTimeZoneRule* rule, TimeZoneRuleQuery* query)](#oh_i18n_getfirststartfromtimearraytimezonerule) | Obtains the time when the TimeArrayTimeZoneRule first took effect. |
-| [I18n_ErrorCode OH_i18n_GetFirstStartFromAnnualTimeZoneRule(AnnualTimeZoneRule* rule, TimeZoneRuleQuery* query)](#oh_i18n_getfirststartfromannualtimezonerule) | Obtains the time when the AnnualTimeZoneRule first took effect. |
-| [I18n_ErrorCode OH_i18n_GetFinalStartFromTimeArrayTimeZoneRule(TimeArrayTimeZoneRule* rule, TimeZoneRuleQuery* query)](#oh_i18n_getfinalstartfromtimearraytimezonerule) | Obtains the time when the TimeArrayTimeZoneRule final took effect. |
-| [I18n_ErrorCode OH_i18n_GetFinalStartFromAnnualTimeZoneRule(AnnualTimeZoneRule* rule, TimeZoneRuleQuery* query)](#oh_i18n_getfinalstartfromannualtimezonerule) | Obtains the time when the AnnualTimeZoneRule final took effect. |
-| [I18n_ErrorCode OH_i18n_GetNextStartFromTimeArrayTimeZoneRule(TimeArrayTimeZoneRule* rule, TimeZoneRuleQuery* query)](#oh_i18n_getnextstartfromtimearraytimezonerule) | Obtains the time when the TimeArrayTimeZoneRule next took effect. |
-| [I18n_ErrorCode OH_i18n_GetNextStartFromAnnualTimeZoneRule(AnnualTimeZoneRule* rule, TimeZoneRuleQuery* query)](#oh_i18n_getnextstartfromannualtimezonerule) | Obtains the time when the AnnualTimeZoneRule next took effect. |
-| [I18n_ErrorCode OH_i18n_GetPrevStartFromTimeArrayTimeZoneRule(TimeArrayTimeZoneRule* rule, TimeZoneRuleQuery* query)](#oh_i18n_getprevstartfromtimearraytimezonerule) | Obtains the time when the TimeArrayTimeZoneRule previous took effect. |
-| [I18n_ErrorCode OH_i18n_GetPrevStartFromAnnualTimeZoneRule(AnnualTimeZoneRule* rule, TimeZoneRuleQuery* query)](#oh_i18n_getprevstartfromannualtimezonerule) | Obtains the time when the AnnualTimeZoneRule previous took effect. |
-| [I18n_ErrorCode OH_i18n_GetStartTimeAt(TimeArrayTimeZoneRule* rule, int32_t index, double* result)](#oh_i18n_getstarttimeat) | Obtain the effective start time of a specific rule in the TimeArrayTimeZoneRule. |
-| [I18n_ErrorCode OH_i18n_GetStartInYear(AnnualTimeZoneRule* rule, int32_t year, TimeZoneRuleQuery* query)](#oh_i18n_getstartinyear) | Obtain the effective start time of a specific rule for target year in the AnnualTimeZoneRule. |
+| [I18n_ErrorCode OH_i18n_GetTimeZoneRules(const char\* timeZoneID, TimeZoneRules\* rules)](#oh_i18n_gettimezonerules) | Obtains the timezone rules by timezone ID. |
+| [I18n_ErrorCode OH_i18n_GetFirstStartFromTimeArrayTimeZoneRule(TimeArrayTimeZoneRule\* rule, TimeZoneRuleQuery\* query)](#oh_i18n_getfirststartfromtimearraytimezonerule) | Obtains the time when the TimeArrayTimeZoneRule first took effect. |
+| [I18n_ErrorCode OH_i18n_GetFirstStartFromAnnualTimeZoneRule(AnnualTimeZoneRule\* rule, TimeZoneRuleQuery\* query)](#oh_i18n_getfirststartfromannualtimezonerule) | Obtains the time when the AnnualTimeZoneRule first took effect. |
+| [I18n_ErrorCode OH_i18n_GetFinalStartFromTimeArrayTimeZoneRule(TimeArrayTimeZoneRule\* rule, TimeZoneRuleQuery\* query)](#oh_i18n_getfinalstartfromtimearraytimezonerule) | Obtains the time when the TimeArrayTimeZoneRule final took effect. |
+| [I18n_ErrorCode OH_i18n_GetFinalStartFromAnnualTimeZoneRule(AnnualTimeZoneRule\* rule, TimeZoneRuleQuery\* query)](#oh_i18n_getfinalstartfromannualtimezonerule) | Obtains the time when the AnnualTimeZoneRule final took effect. |
+| [I18n_ErrorCode OH_i18n_GetNextStartFromTimeArrayTimeZoneRule(TimeArrayTimeZoneRule\* rule, TimeZoneRuleQuery\* query)](#oh_i18n_getnextstartfromtimearraytimezonerule) | Obtains the time when the TimeArrayTimeZoneRule next took effect. |
+| [I18n_ErrorCode OH_i18n_GetNextStartFromAnnualTimeZoneRule(AnnualTimeZoneRule\* rule, TimeZoneRuleQuery\* query)](#oh_i18n_getnextstartfromannualtimezonerule) | Obtains the time when the AnnualTimeZoneRule next took effect. |
+| [I18n_ErrorCode OH_i18n_GetPrevStartFromTimeArrayTimeZoneRule(TimeArrayTimeZoneRule\* rule, TimeZoneRuleQuery\* query)](#oh_i18n_getprevstartfromtimearraytimezonerule) | Obtains the time when the TimeArrayTimeZoneRule previous took effect. |
+| [I18n_ErrorCode OH_i18n_GetPrevStartFromAnnualTimeZoneRule(AnnualTimeZoneRule\* rule, TimeZoneRuleQuery\* query)](#oh_i18n_getprevstartfromannualtimezonerule) | Obtains the time when the AnnualTimeZoneRule previous took effect. |
+| [I18n_ErrorCode OH_i18n_GetStartTimeAt(TimeArrayTimeZoneRule\* rule, int32_t index, double\* result)](#oh_i18n_getstarttimeat) | Obtain the effective start time of a specific rule in the TimeArrayTimeZoneRule. |
+| [I18n_ErrorCode OH_i18n_GetStartInYear(AnnualTimeZoneRule\* rule, int32_t year, TimeZoneRuleQuery\* query)](#oh_i18n_getstartinyear) | Obtain the effective start time of a specific rule for target year in the AnnualTimeZoneRule. |
 
 ## Enum type description
 
@@ -124,8 +124,8 @@ Obtains the timezone rules by timezone ID.
 
 | Parameter | Description |
 | -- | -- |
-| const char* timeZoneID | Indicates the timezone ID, such as **Asia/Shanghai**. |
-| [TimeZoneRules](capi-i18n-timezonerules.md)* rules | Indicates the TimeZoneRules[TimeZoneRules](capi-i18n-timezonerules.md) of timezoneID. |
+| const char\* timeZoneID | Indicates the timezone ID, such as **Asia/Shanghai**. |
+| [TimeZoneRules](capi-i18n-timezonerules.md)\* rules | Indicates the TimeZoneRules[TimeZoneRules](capi-i18n-timezonerules.md) of timezoneID. |
 
 **Returns**:
 
@@ -153,8 +153,8 @@ Obtains the time when the TimeArrayTimeZoneRule first took effect.
 
 | Parameter | Description |
 | -- | -- |
-| [TimeArrayTimeZoneRule](capi-i18n-timearraytimezonerule.md)* rule | Indicates the rule defined by TimeArrayTimeZoneRule[TimeArrayTimeZoneRule](capi-i18n-timearraytimezonerule.md). |
-| [TimeZoneRuleQuery](capi-i18n-timezonerulequery.md)* query | Indicates the query information and query result. |
+| [TimeArrayTimeZoneRule](capi-i18n-timearraytimezonerule.md)\* rule | Indicates the rule defined by TimeArrayTimeZoneRule[TimeArrayTimeZoneRule](capi-i18n-timearraytimezonerule.md). |
+| [TimeZoneRuleQuery](capi-i18n-timezonerulequery.md)\* query | Indicates the query information and query result. |
 
 **Returns**:
 
@@ -182,8 +182,8 @@ Obtains the time when the AnnualTimeZoneRule first took effect.
 
 | Parameter | Description |
 | -- | -- |
-| [AnnualTimeZoneRule](capi-i18n-annualtimezonerule.md)* rule | Indicates the rule defined by AnnualTimeZoneRule[AnnualTimeZoneRule](capi-i18n-annualtimezonerule.md). |
-| [TimeZoneRuleQuery](capi-i18n-timezonerulequery.md)* query | Indicates the query information and query result. |
+| [AnnualTimeZoneRule](capi-i18n-annualtimezonerule.md)\* rule | Indicates the rule defined by AnnualTimeZoneRule[AnnualTimeZoneRule](capi-i18n-annualtimezonerule.md). |
+| [TimeZoneRuleQuery](capi-i18n-timezonerulequery.md)\* query | Indicates the query information and query result. |
 
 **Returns**:
 
@@ -211,8 +211,8 @@ Obtains the time when the TimeArrayTimeZoneRule final took effect.
 
 | Parameter | Description |
 | -- | -- |
-| [TimeArrayTimeZoneRule](capi-i18n-timearraytimezonerule.md)* rule | Indicates the rule defined by TimeArrayTimeZoneRule[TimeArrayTimeZoneRule](capi-i18n-timearraytimezonerule.md). |
-| [TimeZoneRuleQuery](capi-i18n-timezonerulequery.md)* query | Indicates the query information and query result. |
+| [TimeArrayTimeZoneRule](capi-i18n-timearraytimezonerule.md)\* rule | Indicates the rule defined by TimeArrayTimeZoneRule[TimeArrayTimeZoneRule](capi-i18n-timearraytimezonerule.md). |
+| [TimeZoneRuleQuery](capi-i18n-timezonerulequery.md)\* query | Indicates the query information and query result. |
 
 **Returns**:
 
@@ -240,8 +240,8 @@ Obtains the time when the AnnualTimeZoneRule final took effect.
 
 | Parameter | Description |
 | -- | -- |
-| [AnnualTimeZoneRule](capi-i18n-annualtimezonerule.md)* rule | Indicates the rule defined by AnnualTimeZoneRule[AnnualTimeZoneRule](capi-i18n-annualtimezonerule.md). |
-| [TimeZoneRuleQuery](capi-i18n-timezonerulequery.md)* query | Indicates the query information and query result. |
+| [AnnualTimeZoneRule](capi-i18n-annualtimezonerule.md)\* rule | Indicates the rule defined by AnnualTimeZoneRule[AnnualTimeZoneRule](capi-i18n-annualtimezonerule.md). |
+| [TimeZoneRuleQuery](capi-i18n-timezonerulequery.md)\* query | Indicates the query information and query result. |
 
 **Returns**:
 
@@ -269,8 +269,8 @@ Obtains the time when the TimeArrayTimeZoneRule next took effect.
 
 | Parameter | Description |
 | -- | -- |
-| [TimeArrayTimeZoneRule](capi-i18n-timearraytimezonerule.md)* rule | Indicates the rule defined by TimeArrayTimeZoneRule[TimeArrayTimeZoneRule](capi-i18n-timearraytimezonerule.md). |
-| [TimeZoneRuleQuery](capi-i18n-timezonerulequery.md)* query | Indicates the query information and query result. |
+| [TimeArrayTimeZoneRule](capi-i18n-timearraytimezonerule.md)\* rule | Indicates the rule defined by TimeArrayTimeZoneRule[TimeArrayTimeZoneRule](capi-i18n-timearraytimezonerule.md). |
+| [TimeZoneRuleQuery](capi-i18n-timezonerulequery.md)\* query | Indicates the query information and query result. |
 
 **Returns**:
 
@@ -298,8 +298,8 @@ Obtains the time when the AnnualTimeZoneRule next took effect.
 
 | Parameter | Description |
 | -- | -- |
-| [AnnualTimeZoneRule](capi-i18n-annualtimezonerule.md)* rule | Indicates the rule defined by AnnualTimeZoneRule[AnnualTimeZoneRule](capi-i18n-annualtimezonerule.md). |
-| [TimeZoneRuleQuery](capi-i18n-timezonerulequery.md)* query | Indicates the query information and query result. |
+| [AnnualTimeZoneRule](capi-i18n-annualtimezonerule.md)\* rule | Indicates the rule defined by AnnualTimeZoneRule[AnnualTimeZoneRule](capi-i18n-annualtimezonerule.md). |
+| [TimeZoneRuleQuery](capi-i18n-timezonerulequery.md)\* query | Indicates the query information and query result. |
 
 **Returns**:
 
@@ -327,8 +327,8 @@ Obtains the time when the TimeArrayTimeZoneRule previous took effect.
 
 | Parameter | Description |
 | -- | -- |
-| [TimeArrayTimeZoneRule](capi-i18n-timearraytimezonerule.md)* rule | Indicates the rule defined by TimeArrayTimeZoneRule[TimeArrayTimeZoneRule](capi-i18n-timearraytimezonerule.md). |
-| [TimeZoneRuleQuery](capi-i18n-timezonerulequery.md)* query | Indicates the query information and query result. |
+| [TimeArrayTimeZoneRule](capi-i18n-timearraytimezonerule.md)\* rule | Indicates the rule defined by TimeArrayTimeZoneRule[TimeArrayTimeZoneRule](capi-i18n-timearraytimezonerule.md). |
+| [TimeZoneRuleQuery](capi-i18n-timezonerulequery.md)\* query | Indicates the query information and query result. |
 
 **Returns**:
 
@@ -356,8 +356,8 @@ Obtains the time when the AnnualTimeZoneRule previous took effect.
 
 | Parameter | Description |
 | -- | -- |
-| [AnnualTimeZoneRule](capi-i18n-annualtimezonerule.md)* rule | Indicates the rule defined by AnnualTimeZoneRule[AnnualTimeZoneRule](capi-i18n-annualtimezonerule.md). |
-| [TimeZoneRuleQuery](capi-i18n-timezonerulequery.md)* query | Indicates the query information and query result. |
+| [AnnualTimeZoneRule](capi-i18n-annualtimezonerule.md)\* rule | Indicates the rule defined by AnnualTimeZoneRule[AnnualTimeZoneRule](capi-i18n-annualtimezonerule.md). |
+| [TimeZoneRuleQuery](capi-i18n-timezonerulequery.md)\* query | Indicates the query information and query result. |
 
 **Returns**:
 
@@ -385,9 +385,9 @@ Obtain the effective start time of a specific rule in the TimeArrayTimeZoneRule.
 
 | Parameter | Description |
 | -- | -- |
-| [TimeArrayTimeZoneRule](capi-i18n-timearraytimezonerule.md)* rule | Indicates the rule defined by TimeArrayTimeZoneRule[TimeArrayTimeZoneRule](capi-i18n-timearraytimezonerule.md). |
+| [TimeArrayTimeZoneRule](capi-i18n-timearraytimezonerule.md)\* rule | Indicates the rule defined by TimeArrayTimeZoneRule[TimeArrayTimeZoneRule](capi-i18n-timearraytimezonerule.md). |
 | int32_t index | Index of the start time. Value range: [0, rule.numStartTimes - 1]. |
-| double* result | Time when the rule takes effect, in milliseconds. The value is Unix timestamp. |
+| double\* result | Time when the rule takes effect, in milliseconds. The value is Unix timestamp. |
 
 **Returns**:
 
@@ -415,9 +415,9 @@ Obtain the effective start time of a specific rule for target year in the Annual
 
 | Parameter | Description |
 | -- | -- |
-| [AnnualTimeZoneRule](capi-i18n-annualtimezonerule.md)* rule | Indicates the rule defined by AnnualTimeZoneRule[AnnualTimeZoneRule](capi-i18n-annualtimezonerule.md). |
+| [AnnualTimeZoneRule](capi-i18n-annualtimezonerule.md)\* rule | Indicates the rule defined by AnnualTimeZoneRule[AnnualTimeZoneRule](capi-i18n-annualtimezonerule.md). |
 | int32_t year | Indicates the year used to get the rule defined by AnnualTimeZoneRule. |
-| [TimeZoneRuleQuery](capi-i18n-timezonerulequery.md)* query | Indicates the query information and result. |
+| [TimeZoneRuleQuery](capi-i18n-timezonerulequery.md)\* query | Indicates the query information and result. |
 
 **Returns**:
 

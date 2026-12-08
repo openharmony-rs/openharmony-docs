@@ -24,7 +24,7 @@ Defines the operator information passed in a callback.
 
 | Name | Description |
 | -- | -- |
-| char *node_name | Name of kernel node<br>**Since**: 9<br><!--Device-char *node_name--><!--Device-char *node_name-End--> |
-| char *node_type | Type of kernel node.<br>**Since**: 9<br><!--Device-char *node_type--><!--Device-char *node_type-End--> |
+| char \*node_name | Name of kernel node<br>**Since**: 9<br><!--Device-char *node_name--><!--Device-char *node_name-End--> |
+| char \*node_type | Type of kernel node.<br>**Since**: 9<br><!--Device-char *node_type--><!--Device-char *node_type-End--> |
 
 

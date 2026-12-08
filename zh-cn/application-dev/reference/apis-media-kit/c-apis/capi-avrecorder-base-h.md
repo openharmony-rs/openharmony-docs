@@ -51,9 +51,9 @@
 
 | 名称 | typedef关键字 | 描述 |
 | -- | -- | -- |
-| [typedef void (\*OH_AVRecorder_OnStateChange)(OH_AVRecorder *recorder, OH_AVRecorder_State state, OH_AVRecorder_StateChangeReason reason, void *userData)](#oh_avrecorder_onstatechange) | OH_AVRecorder_OnStateChange | 当录制状态发生变化时调用。 |
-| [typedef void (\*OH_AVRecorder_OnError)(OH_AVRecorder *recorder, int32_t errorCode, const char *errorMsg, void *userData)](#oh_avrecorder_onerror) | OH_AVRecorder_OnError | 当录制过程中发生错误时调用。 |
-| [typedef void (\*OH_AVRecorder_OnUri)(OH_AVRecorder *recorder, OH_MediaAsset *asset, void *userData)](#oh_avrecorder_onuri) | OH_AVRecorder_OnUri | 当录制文件的生成模式为[OH_AVRecorder_FileGenerationMode](capi-avrecorder-base-h.md#oh_avrecorder_filegenerationmode).AVRECORDER_AUTO_CREATE_CAMERA_SCENE时调用，用于通知应用获取录制生成的媒体资源。 |
+| [typedef void (\*OH_AVRecorder_OnStateChange)(OH_AVRecorder \*recorder, OH_AVRecorder_State state, OH_AVRecorder_StateChangeReason reason, void \*userData)](#oh_avrecorder_onstatechange) | OH_AVRecorder_OnStateChange | 当录制状态发生变化时调用。 |
+| [typedef void (\*OH_AVRecorder_OnError)(OH_AVRecorder \*recorder, int32_t errorCode, const char \*errorMsg, void \*userData)](#oh_avrecorder_onerror) | OH_AVRecorder_OnError | 当录制过程中发生错误时调用。 |
+| [typedef void (\*OH_AVRecorder_OnUri)(OH_AVRecorder \*recorder, OH_MediaAsset \*asset, void \*userData)](#oh_avrecorder_onuri) | OH_AVRecorder_OnUri | 当录制文件的生成模式为[OH_AVRecorder_FileGenerationMode](capi-avrecorder-base-h.md#oh_avrecorder_filegenerationmode).AVRECORDER_AUTO_CREATE_CAMERA_SCENE时调用，用于通知应用获取录制生成的媒体资源。 |
 
 ## 枚举类型说明
 
@@ -246,10 +246,10 @@ typedef void (*OH_AVRecorder_OnStateChange)(OH_AVRecorder *recorder, OH_AVRecord
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVRecorder](capi-avrecorder-oh-avrecorder.md) *recorder | OH_AVRecorder实例的指针。 |
+| [OH_AVRecorder](capi-avrecorder-oh-avrecorder.md) \*recorder | OH_AVRecorder实例的指针。 |
 | [OH_AVRecorder_State](capi-avrecorder-base-h.md#oh_avrecorder_state) state | 表示录制状态。 |
 | [OH_AVRecorder_StateChangeReason](capi-avrecorder-base-h.md#oh_avrecorder_statechangereason) reason | 录制状态变化的原因。 |
-| void *userData | 用户注册回调时传入的自定义数据指针，在回调触发时由系统回传给调用方。 |
+| void \*userData | 用户注册回调时传入的自定义数据指针，在回调触发时由系统回传给调用方。 |
 
 ### OH_AVRecorder_OnError()
 
@@ -271,10 +271,10 @@ typedef void (*OH_AVRecorder_OnError)(OH_AVRecorder *recorder, int32_t errorCode
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVRecorder](capi-avrecorder-oh-avrecorder.md) *recorder | OH_AVRecorder实例的指针。 |
+| [OH_AVRecorder](capi-avrecorder-oh-avrecorder.md) \*recorder | OH_AVRecorder实例的指针。 |
 | int32_t errorCode | 错误码，详细说明请参见[OH_AVErrCode](../../apis-avcodec-kit/c-apis/capi-native-averrors-h.md#oh_averrcode)。 |
-| const char *errorMsg | 描述错误详情的字符串。 |
-| void *userData | 用户注册回调时传入的自定义数据指针，在回调触发时由系统回传给调用方。 |
+| const char \*errorMsg | 描述错误详情的字符串。 |
+| void \*userData | 用户注册回调时传入的自定义数据指针，在回调触发时由系统回传给调用方。 |
 
 ### OH_AVRecorder_OnUri()
 
@@ -296,8 +296,8 @@ typedef void (*OH_AVRecorder_OnUri)(OH_AVRecorder *recorder, OH_MediaAsset *asse
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AVRecorder](capi-avrecorder-oh-avrecorder.md) *recorder | OH_AVRecorder实例的指针。 |
-| [OH_MediaAsset](../../apis-media-library-kit/c-apis/capi-mediaassetmanager-oh-mediaasset.md) *asset | OH_MediaAsset实例的指针，用于返回系统自动创建的媒体资源对象，应用可通过该对象访问录制生成的媒体文件。 |
-| void *userData | 用户注册回调时传入的自定义数据指针，在回调触发时由系统回传给调用方。 |
+| [OH_AVRecorder](capi-avrecorder-oh-avrecorder.md) \*recorder | OH_AVRecorder实例的指针。 |
+| [OH_MediaAsset](../../apis-media-library-kit/c-apis/capi-mediaassetmanager-oh-mediaasset.md) \*asset | OH_MediaAsset实例的指针，用于返回系统自动创建的媒体资源对象，应用可通过该对象访问录制生成的媒体文件。 |
+| void \*userData | 用户注册回调时传入的自定义数据指针，在回调触发时由系统回传给调用方。 |
 
 
