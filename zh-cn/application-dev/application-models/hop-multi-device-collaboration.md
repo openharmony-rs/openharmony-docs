@@ -3,8 +3,8 @@
 <!--Subsystem: DistributedAbilityManager-->
 <!--Owner: @hobbycao-->
 <!--Designer: @gsxiaowen-->
-<!--Tester: @hanjiawei-->
-<!--Adviser: @w_Machine_cc-->
+<!--Tester: @zhaodengqi-->
+<!--Adviser: @hu-zhiqiang1-->
 ## 功能描述
 
 多端协同主要包括如下场景：
@@ -561,7 +561,7 @@
 
 ## 通过跨设备Call调用实现多端协同
 
-跨设备Call调用的基本原理与设备内Call调用相同，请参见[通过Call调用实现UIAbility交互（仅对系统应用开放）](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md#call通过call调用实现uiability交互仅对系统应用开放)。
+跨设备Call调用的基本原理与设备内Call调用相同，请参见[后台通信能力](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md#后台通信能力)。
 
 下面介绍跨设备Call调用实现多端协同的方法。
 
