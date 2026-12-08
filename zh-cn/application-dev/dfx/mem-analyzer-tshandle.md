@@ -31,7 +31,7 @@
 mem-analyzer tshandle [参数] <文件路径>
 ```
 
-`<文件路径>`指定待分析的跨语言内存日志文件，即[hiprofiler](hiprofiler.md#抓取指定进程三合一维测日志)采集的跨语言内存日志压缩包（ZIP格式）。tshandle子命令忽略文件扩展名，默认将输入内容按ZIP格式处理，且一次仅分析一个文件。若文件不是有效的ZIP格式或缺少必需的`.htrace`文件，分析流程将异常终止，错误信息和解决方案见[报错说明](#报错说明)。
+`<文件路径>`指定待分析的跨语言内存日志文件，即跨语言内存日志压缩包（ZIP格式），可通过[hiprofiler](hiprofiler.md#抓取指定进程三合一维测日志)抓取，或使用mem-analyzer的[profiler子命令](mem-analyzer-profiler.md)一键采集。tshandle子命令忽略文件扩展名，默认将输入内容按ZIP格式处理，且一次仅分析一个文件。若文件不是有效的ZIP格式或缺少必需的`.htrace`文件，分析流程将异常终止，错误信息和解决方案见[报错说明](#报错说明)。
 
 ZIP包内文件说明如下：
 
@@ -61,7 +61,7 @@ tshandle子命令支持的参数及其功能如下：
 
 ## 使用示例
 
-当应用发生ArkTS句柄内存泄漏（如GlobalHandle未释放导致对象无法回收）时，可通过[hiprofiler](hiprofiler.md#抓取指定进程三合一维测日志)抓取记录句柄分配调用栈的跨语言内存日志文件，或使用mem-analyzer的[profiler子命令](mem-analyzer-profiler.md)一键采集，然后使用`tshandle`子命令分析，得到包含Top对象的HTML分析报告来分析定位可疑泄漏点。
+当应用发生ArkTS句柄内存泄漏（如GlobalHandle未释放导致对象无法回收）时，可使用`tshandle`子命令分析跨语言内存日志文件，得到包含Top对象的HTML分析报告来分析定位可疑泄漏点。跨语言内存日志文件的获取方式见[参数列表](#参数列表)中`<文件路径>`的说明。
 
 ### 分析句柄内存
 
