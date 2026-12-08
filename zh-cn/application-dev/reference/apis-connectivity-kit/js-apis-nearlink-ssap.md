@@ -1167,7 +1167,7 @@ try {
 
 sendResponse(response: ServerResponse): void
 
-回复客户端读写请求。收到[ssap.onPropertyRead](#onpropertyread)或[ssap.onPropertyWrite](#onpropertywrite)上报的请求后，调用本接口向对应客户端回复数据。
+回复客户端读写请求。收到[onPropertyRead](#onpropertyread)或[onPropertyWrite](#onpropertywrite)上报的请求后，调用本接口向对应客户端回复数据。
 
 **起始版本：** 26.0.0
 

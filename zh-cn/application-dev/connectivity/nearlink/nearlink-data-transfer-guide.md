@@ -180,7 +180,7 @@ status: active
     }
     ```
 
-9. 销毁端口。数据传输完成后，应用销毁端口，释放端口通道及相关资源。
+9. 数据传输完成后，应用销毁端口通道，释放端口通道及相关资源。
 
     <!-- @[datatransfer_destroy_port](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ConnectivityKit/NearLink/entry/src/main/ets/nearlink/pages/DataTransferPage.ets) -->
     
