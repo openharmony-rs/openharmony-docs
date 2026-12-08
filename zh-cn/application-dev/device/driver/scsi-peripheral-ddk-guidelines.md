@@ -137,7 +137,7 @@ libscsi.z.so
    ```
 
    <!-- @[driver_scsi_step2_2](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DriverDevelopmentKit/ScsiPeripheralDemo/entry/src/main/cpp/hello.cpp) --> 
-
+   
    ``` C++
    // 初始化USB DDK，获取配置描述符中的bInterfaceNumber
    ret = OH_Usb_Init();
