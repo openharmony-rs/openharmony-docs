@@ -164,7 +164,9 @@ function callback(err: BusinessError, focusState: camera.FocusState): void {
 }
 
 function registerFocusStateChange(secureSession: camera.SecureSession): void {
-  secureSession.on('focusStateChange', callback);
+  if (secureSession.getFocusMode() == camera.FocusMode.FOCUS_MODE_AUTO) {
+    secureSession.on('focusStateChange', callback);
+  }
 }
 ```
 

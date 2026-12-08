@@ -122,7 +122,7 @@
        if (ret == CAMERA_OK) {
            OH_LOG_INFO(LOG_APP, "OH_VideoOutput_Start success.");
        } else {
-           OH_LOG_ERROR(LOG_APP, "OH_VideoOutput_Start failed. %d ", ret);
+           OH_LOG_ERROR(LOG_APP, "OH_VideoOutput_Start failed. %{public}d.", ret);
        }
        return ret;
    }

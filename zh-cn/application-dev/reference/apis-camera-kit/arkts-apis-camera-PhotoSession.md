@@ -210,7 +210,9 @@ function callback(err: BusinessError, focusState: camera.FocusState): void {
 }
 
 function registerFocusStateChange(photoSession: camera.PhotoSession): void {
-  photoSession.on('focusStateChange', callback);
+  if (photoSession.getFocusMode() == camera.FocusMode.FOCUS_MODE_AUTO) {
+    photoSession.on('focusStateChange', callback);
+  }
 }
 ```
 
