@@ -90,6 +90,7 @@ async function getUkeyPinAuthState(): Promise<huksExternalCrypto.HuksExternalPin
     /* 2.调用getUkeyPinAuthState */
     await huksExternalCrypto.getUkeyPinAuthState(testResourceId, extProperties)
       .then((data) => {
+        ret = data;
         console.info(`promise: getUkeyPinAuthState success , data : ${data}`);
       }).catch((error: BusinessError) => {
         console.error(`promise: getUkeyPinAuthState failed, errCode : ${error.code}, errMsg : ${error.message}`);
@@ -115,7 +116,7 @@ async function testGetUkeyPinAuthState() {
 
 <!-- @[query_auth_state_cpp](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/UniversalKeystoreKit/UkeyExtension/entry/src/main/cpp/napi_init.cpp) -->
 
-```c++
+``` C++
 static const char *QUERY_RESOURCE_ID =
     "{\"providerName\":\"testProviderName\","
     "\"abilityName\":\"CryptoExtension\","
@@ -134,8 +135,16 @@ static napi_value GetUkeyPinAuthState(napi_env env, napi_callback_info info)
     OH_Huks_ExternalPinAuthState authState = OH_HUKS_EXT_CRYPTO_PIN_NO_AUTH;
     OH_Huks_Result ohResult;
     do {
-        ohResult = InitParamSet(&pinStateParamSet, g_getPinStateParamsTest,
+        ohResult = OH_Huks_InitExternalCryptoParamSet(&pinStateParamSet);
+        if (ohResult.errorCode != OH_HUKS_SUCCESS) {
+            break;
+        }
+        ohResult = OH_Huks_AddExternalCryptoParams(pinStateParamSet, g_getPinStateParamsTest,
             sizeof(g_getPinStateParamsTest) / sizeof(OH_Huks_ExternalCryptoParam));
+        if (ohResult.errorCode != OH_HUKS_SUCCESS) {
+            break;
+        }
+        ohResult = OH_Huks_BuildExternalCryptoParamSet(&pinStateParamSet);
         if (ohResult.errorCode != OH_HUKS_SUCCESS) {
             break;
         }

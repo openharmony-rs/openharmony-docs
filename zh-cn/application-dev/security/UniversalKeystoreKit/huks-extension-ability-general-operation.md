@@ -247,7 +247,7 @@ import { util } from '@kit.ArkTS';
 let providerName: string = 'testProviderName';
 let abilityName: string = 'CryptoExtension';
 let bundleName: string = 'com.example.cryptoapplication';
-// 资源信息，格式和内容由密钥管理扩展服务实现方定义
+// 资源信息，格式和内容由密钥管理扩展实现方定义
 let resourceInfo: string = 'vendor_defined_resource_info';
 
 function stringToUint8Array(str: string): Uint8Array {

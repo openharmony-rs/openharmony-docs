@@ -199,11 +199,11 @@ async function signAndVerify() {
   try {
     // 签名流程
     await huksExternalCrypto.openResource(keyAlias);
-    // 进行PIN认证
+    // 进行PIN码认证
     await sign(keyAlias);
     await huksExternalCrypto.closeResource(keyAlias);
 
-    // 验签流程（不需要PIN认证）
+    // 验签流程（不需要PIN码认证）
     await huksExternalCrypto.openResource(keyAlias);
     await verify(keyAlias);
     await huksExternalCrypto.closeResource(keyAlias);
@@ -217,7 +217,7 @@ async function signAndVerify() {
 
 <!-- @[ukey_sign_cpp](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/UniversalKeystoreKit/UkeyExtension/entry/src/main/cpp/napi_init.cpp) -->
 
-```c++
+``` C++
 /* 调用huks三段式接口获取签名后的数据 */
 static struct OH_Huks_Param g_signParamsTest[] = {
     {
@@ -234,7 +234,7 @@ static struct OH_Huks_Param g_signParamsTest[] = {
         .uint32Param = OH_HUKS_PADDING_PSS
     }, {
         .tag = OH_HUKS_TAG_DIGEST,
-        .uint32Param = OH_HUKS_DIGEST_SHA384
+        .uint32Param = OH_HUKS_DIGEST_SHA256
     }, {
         .tag = OH_HUKS_TAG_KEY_CLASS,
         .uint32Param = OH_HUKS_KEY_CLASS_EXTENSION

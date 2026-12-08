@@ -440,7 +440,7 @@ async function unregisterProvider(): Promise<void> {
   }
 }
 
-async function testRegisterProvider() {
+async function testUnregisterProvider() {
   await unregisterProvider();
 }
 ```
@@ -471,7 +471,7 @@ async function unregisterProvider(): Promise<void> {
   }
 }
 
-async function testRegisterProvider() {
+async function testUnregisterProvider() {
   await unregisterProvider();
 }
 ```
