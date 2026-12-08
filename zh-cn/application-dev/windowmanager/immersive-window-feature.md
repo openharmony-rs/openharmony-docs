@@ -413,13 +413,13 @@ interface AvoidAreaInsets {
    3. 获取避让区边衬后，避让区边衬返回的各方向值已经是需要避让的距离，可直接在布局中通过padding避让顶部、底部和左右区域，示例代码如下：
 
          <!--@[ImmersiveLayoutInsets_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayoutInsets/entry/src/main/ets/pages/Index.ets)-->
-   
+         
          ``` TypeScript
          import { window } from '@kit.ArkUI';
          import { hilog } from '@kit.PerformanceAnalysisKit';
-   
+         
          const DOMAIN = 0xF811;
-   
+         
          @Entry
          @Component
          struct Index {
