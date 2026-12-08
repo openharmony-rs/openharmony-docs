@@ -54,10 +54,10 @@ mem-analyzer工具的子命令及其功能如下：
 
 | 平台 | 压缩包格式 |
 |---|---|
-| Windows x64 | `mem-analyzer-{version}-win64.zip` |
-| macOS arm64 | `mem-analyzer-{version}-mac-arm64.zip` |
-| macOS x64 | `mem-analyzer-{version}-mac-x64.zip` |
-| Linux x64 | `mem-analyzer-{version}-linux.tar.gz` |
+| Windows x64 | mem-analyzer-{version}-win64.zip |
+| macOS arm64 | mem-analyzer-{version}-mac-arm64.zip |
+| macOS x64 | mem-analyzer-{version}-mac-x64.zip |
+| Linux x64 | mem-analyzer-{version}-linux.tar.gz |
 
 > **说明：**
 >
@@ -144,7 +144,7 @@ out/
 │   ├── native.html        # 分析HTML报告
 │   └── native.json        # 或JSON数据
 ├── snapshot/
-    └── snapshot.html
+│   └── snapshot.html
 └── handle_data/
     └── handle_data.html
 ```
