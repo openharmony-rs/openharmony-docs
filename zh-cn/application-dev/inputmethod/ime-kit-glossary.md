@@ -74,10 +74,6 @@ Extension能力的上下文环境，提供销毁自身（destroy）、和拉起�
 
 输入法的不同输入模式或语言，如中文键盘、英文键盘。
 
-### input_method_config.json；子类型配置文件
-
-配置输入法子类型信息的JSON文件，包含子类型数组（subtypes）定义各子类型的icon、id、label、locale等属性。
-
 ### IME command tool；IME命令工具
 
 使用IME命令管理输入法，包括查询输入法、启用/禁用输入法、切换输入法访问模式、切换当前输入法。
