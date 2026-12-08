@@ -682,7 +682,7 @@ function GetMetadataFunc(picture: image.Picture): void {
 
 getXMPMetadata(): Promise\<XMPMetadata | undefined>
 
-获取主图的XMP元数据对象。使用Promise异步回调。
+获取主图的XMP（Extensible Metadata Platform）元数据对象。使用Promise异步回调。
 
 **起始版本：** 26.1.0
 
@@ -694,7 +694,7 @@ getXMPMetadata(): Promise\<XMPMetadata | undefined>
 
 | 类型           | 说明                     |
 | -------------- | ----------------------- |
-| Promise\<[XMPMetadata](arkts-apis-image-XMPMetadata.md) \| undefined> | Promise对象，返回[XMPMetadata](arkts-apis-image-XMPMetadata.md)对象；若XMP元数据不存在，则返回undefined。 |
+| Promise\<[XMPMetadata](arkts-apis-image-XMPMetadata.md) \| undefined> | Promise对象，返回XMPMetadata对象；若XMP元数据不存在，则返回undefined。 |
 
 **示例：**
 
@@ -704,6 +704,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 async function getPictureXMPMetadata(picture: image.Picture) {
   try {
+    //获取Picture对象中的XMP元数据。
     let xmpMetadata: image.XMPMetadata | undefined = await picture.getXMPMetadata();
     if (xmpMetadata === undefined) {
       console.info('The picture has no XMP metadata.');
@@ -724,7 +725,7 @@ setXMPMetadata(xmpMetadata: XMPMetadata): Promise\<void>
 
 设置主图的XMP元数据对象。使用Promise异步回调。
 
-若要将XMP元数据持久化到输出文件中，请在编码时将[PackingOption.needsPackXMP](arkts-apis-image-i.md#packingoption)设置为true。
+若要将XMP元数据编码封装到输出文件中，请在编码时将[PackingOption.needsPackXMP](arkts-apis-image-i.md#packingoption)设置为true。
 
 **起始版本：** 26.1.0
 
@@ -752,8 +753,10 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 async function setPictureXMPMetadata(picture: image.Picture) {
   try {
+    //创建一个空的XMP元数据实例。
     let xmpMetadata: image.XMPMetadata = image.XMPMetadata.createInstance();
     await xmpMetadata.setValue(`${image.XMP_BASIC.prefix}:title`, image.XMPTagType.STRING, 'My Title');
+    //设置XMP元数据到Picture对象中，为后续编码准备数据。
     await picture.setXMPMetadata(xmpMetadata);
     console.info('Succeeded in setting picture XMP metadata.');
   } catch (error) {
