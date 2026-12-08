@@ -60,7 +60,7 @@ CLI工具执行的结果。包含CLI工具的退出码、标准输出、标准�
 
 ## SessionStatus
 
-执行CLI工具时，系统会为调用方和CLI工具建立一个会话，此字段描述会话状态。
+执行CLI工具时，系统会为调用方和CLI工具建立一个会话，此枚举描述会话状态。
 
 **起始版本：** 26.0.1
 
@@ -76,7 +76,7 @@ CLI工具执行的结果。包含CLI工具的退出码、标准输出、标准�
 
 ## CliSessionInfo
 
-执行CLI工具时，系统会为调用方和CLI工具建立一个会话，此字段描述会话信息的格式。
+执行CLI工具时，系统会为调用方和CLI工具建立一个会话，此接口描述会话信息的格式。
 
 **起始版本：** 26.0.1
 
@@ -86,7 +86,7 @@ CLI工具执行的结果。包含CLI工具的退出码、标准输出、标准�
 
 | 名称      | 类型 | 只读 | 可选 | 说明 |
 | --------- | ---- | ---- | --- | ------------------ |
-| sessionId  | string | 否 | 否 | 会话id。 |
+| sessionId  | string | 否 | 否 | 会话ID。 |
 | toolName  | string | 否 | 否 | 工具名称。 |
 | status  | [SessionStatus](#sessionstatus) | 否 | 否 | 会话状态。 |
 | result  | [ExecResult](#execresult) | 否 | 是 | 工具执行结果。默认值：undefined。 |
@@ -326,7 +326,7 @@ try {
 
 subscribeSession(sessionId: string, callback: ToolEventCallback): Promise\<void\>
 
-订阅指定CLI工具会话的事件。会话运行期间，CLI工具产生的标准输出、标准错误、退出或错误事件通过回调返回。
+订阅指定CLI工具会话的事件。会话运行期间，CLI工具产生的标准输出、标准错误输出、退出或错误事件通过回调返回。
 
 > **说明：**
 >
@@ -337,7 +337,7 @@ subscribeSession(sessionId: string, callback: ToolEventCallback): Promise\<void\
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
-**需要权限**：ohos.permission.EXEC_CLI_TOOL（系统应用可配置）或 ohos.permission.EXEC_PUBLIC_CLI_TOOL
+**需要权限**：ohos.permission.EXEC_CLI_TOOL（仅系统应用可配置）或 ohos.permission.EXEC_PUBLIC_CLI_TOOL
 
 **系统能力**：SystemCapability.Ability.AgentRuntime.Core
 
@@ -407,7 +407,7 @@ clearSession(sessionId: string): Promise\<void\>
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
-**需要权限**：ohos.permission.EXEC_CLI_TOOL（系统应用可配置）或 ohos.permission.EXEC_PUBLIC_CLI_TOOL
+**需要权限**：ohos.permission.EXEC_CLI_TOOL（仅系统应用可配置）或 ohos.permission.EXEC_PUBLIC_CLI_TOOL
 
 **系统能力**：SystemCapability.Ability.AgentRuntime.Core
 
@@ -529,7 +529,7 @@ sendMessage(sessionId: string, message: string): Promise\<void\>
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
-**需要权限**：ohos.permission.EXEC_CLI_TOOL（系统应用可配置）或 ohos.permission.EXEC_PUBLIC_CLI_TOOL
+**需要权限**：ohos.permission.EXEC_CLI_TOOL（仅系统应用可配置）或 ohos.permission.EXEC_PUBLIC_CLI_TOOL
 
 **系统能力**：SystemCapability.Ability.AgentRuntime.Core
 
