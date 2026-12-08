@@ -456,23 +456,23 @@ interface AvoidAreaInsets {
          旋转场景下，避让区边衬会随窗口方向变化，开发者可注册onAvoidAreaInsetsChange()监听变化，在回调中一次性获取最新的窗口尺寸和避让区边衬重新布局。
 
          <!--@[RotationAdaptation_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayoutInsets/entry/src/main/ets/entryability/EntryAbility.ets)-->
-   
+         
          ``` TypeScript
          class RotationEntryAbility extends UIAbility {
            private mainWindow: window.Window | undefined = undefined;
-   
+         
            onWindowStageDestroy(): void {
              this.mainWindow?.offAvoidAreaInsetsChange();
            }
-   
+         
            private async initializeMainWindow(windowStage: window.WindowStage): Promise<void> {
              try {
                this.mainWindow = windowStage.getMainWindowSync();
                await this.mainWindow.setWindowLayoutFullScreen(true);
-   
+         
                // 初始获取避让区边衬并更新布局
                this.updateLayout();
-   
+         
                // 监听避让区边衬变化，旋转/折叠时窗口尺寸随之更新，在回调中获取最新窗口尺寸
                this.mainWindow.onAvoidAreaInsetsChange(() => {
                  this.updateLayout();
@@ -481,7 +481,7 @@ interface AvoidAreaInsets {
                hilog.error(DOMAIN, '[Sample_RotationAdaptation]', 'Failed to initialize. Code: %{public}d, message: %{public}s', err.code, err.message);
              }
            }
-   
+         
            // 统一的布局更新方法，使用最新的窗口尺寸和避让区边衬
            private updateLayout(): void {
              if (!this.mainWindow) {
