@@ -250,7 +250,7 @@ status: active
        // ...
    
        let devDescriptor: audio.AudioDeviceDescriptors = audioCapturerChangeInfoArray[i].deviceDescriptors;
-       for (let j = 0; j < audioCapturerChangeInfoArray[i].deviceDescriptors.length; j++) {
+       for (let j = 0; j < devDescriptor.length; j++) {
          console.info(`Id: ${i} : ${audioCapturerChangeInfoArray[i].deviceDescriptors[j].id}`);
          console.info(`Type: ${i} : ${audioCapturerChangeInfoArray[i].deviceDescriptors[j].deviceType}`);
          console.info(`Role: ${i} : ${audioCapturerChangeInfoArray[i].deviceDescriptors[j].deviceRole}`);
