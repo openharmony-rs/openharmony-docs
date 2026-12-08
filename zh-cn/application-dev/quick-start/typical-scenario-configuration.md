@@ -116,4 +116,4 @@ status: active
 
 ## 隐藏快捷方式
 
-可以通过[setShortcutVisibleForSelf](../reference/apis-ability-kit/js-apis-shortcutManager.md#shortcutmanagersetshortcutvisibleforself)接口隐藏或展示快捷方式。
+从API version 20开始支持设置当前应用指定的快捷方式是否显示，可以通过[setShortcutVisibleForSelf](../reference/apis-ability-kit/js-apis-shortcutManager.md#shortcutmanagersetshortcutvisibleforself)接口隐藏或展示快捷方式。
