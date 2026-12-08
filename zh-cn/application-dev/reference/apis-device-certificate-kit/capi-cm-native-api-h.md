@@ -161,7 +161,7 @@ void OH_CertManager_FreeCredential(OH_CM_Credential *certificate)
 int32_t OH_CertManager_GetUkeyCertificateList(const OH_CM_Blob *ukeyProvider, const OH_CM_UkeyInfo *ukeyInfo, OH_CM_CredentialDetailList *certificateList)
 ```
 
-**描述**
+**描述：**
 
 查询USB Key证书凭据列表。调用完成后，需要调用[OH_CertManager_FreeUkeyCertificate()](#oh_certmanager_freeukeycertificate)释放certificateList内存。
 
@@ -191,7 +191,7 @@ int32_t OH_CertManager_GetUkeyCertificateList(const OH_CM_Blob *ukeyProvider, co
 int32_t OH_CertManager_ImportUkeyCert(const OH_CM_Blob *keyUri, const OH_CM_Blob *cert, const OH_CM_UkeyInfo *ukeyInfo)
 ```
 
-**描述**
+**描述：**
 
 导入证书到USB Key设备。
 
