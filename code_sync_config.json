@@ -56517,5 +56517,30 @@
 				]
 			}
 		]
+	},
+	{
+		"file_path":"zh-cn/application-dev/device/driver/scsi-peripheral-ddk-guidelines.md",
+		"sample_files":[
+			{
+				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/DriverDevelopmentKit/ScsiPeripheralDemo/entry/src/main/cpp/hello.cpp",
+				"functions":[
+					{
+						"end_line":124,
+						"name":"driver_scsi_step2_1",
+						"start_line":118
+					},
+					{
+						"end_line":144,
+						"name":"driver_scsi_step2_2",
+						"start_line":126
+					},
+					{
+						"end_line":152,
+						"name":"driver_scsi_step2_3",
+						"start_line":150
+					}
+				]
+			}
+		]
 	}
 ]
