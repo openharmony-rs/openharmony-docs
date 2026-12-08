@@ -26,7 +26,7 @@
 
 | 名称 | typedef关键字 | 描述 |
 | -- | -- | -- |
-| [OH_AudioDeviceEnhanceManager](capi-ohaudio-oh-audiodeviceenhancemanager.md) | OH_AudioDeviceEnhanceManager | 定义音频设备增强管理器的句柄类型，音频设备增强管理功能，用于应用级音频设备选择及流维度音频设备选择。 |
+| [OH_AudioDeviceEnhanceManager](capi-ohaudio-oh-audiodeviceenhancemanager.md) | OH_AudioDeviceEnhanceManager | 定义音频设备增强管理器的句柄类型。音频设备增强管理功能用于应用级音频设备选择及流维度音频设备选择。 |
 
 ### 函数
 
@@ -53,7 +53,7 @@ OH_AudioCommon_Result OH_AudioManager_GetAudioDeviceEnhanceManager(OH_AudioDevic
 
 > **说明：** 
 >
-> 该句柄应作为增强音频设备管理相关接口的第一个参数传入。
+> 该句柄应作为音频设备增强管理相关接口的第一个参数传入。
 > 该管理器提供的能力仅在特定设备上可用。
 > 应用在使用前应先调用[OH_AudioDeviceEnhanceManager_IsEnhancedRoutingSupported](capi-native-audio-device-enhance-manager-h.md#oh_audiodeviceenhancemanager_isenhancedroutingsupported)，确认系统是否支持音频设备增强管理功能。
 
@@ -215,7 +215,7 @@ OH_AudioCommon_Result OH_AudioDeviceEnhanceManager_SelectInputDeviceForAudioCapt
 > **说明：** 
 > 
 > 应用需要确保指定的音频录制流有效。
-> 此选择仅对指定流生效，应用内其他录制流会继续使用应用级选择设备或系统默认输入设备。
+> 此选择仅对指定流生效，应用内其他录制流会继续使用应用级选择的设备或系统默认输入设备。
 > 应用退出或所选设备离线后，此选择会失效。应用重启或设备重新上线后，需要重新设置才会生效。
 > 当系统不支持此功能时，会为该音频录制流选择默认输入设备。
 

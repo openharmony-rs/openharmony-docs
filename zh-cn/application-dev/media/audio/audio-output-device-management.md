@@ -621,7 +621,7 @@ async function getActiveOutputDeviceDescriptors() {
 ```
 <!--DelEnd-->
 
-## 相关主题推荐
+## 相关资源
 
 - [实现音频输出设备路由切换](audio-output-device-switcher.md)
 - [查询和监听音频输入设备](audio-input-device-management.md)
