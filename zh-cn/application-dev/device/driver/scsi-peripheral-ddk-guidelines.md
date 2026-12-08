@@ -161,7 +161,7 @@ libscsi.z.so
    获取到 ddkDeviceId 和interfaceIndex 后，调用 **OH_ScsiPeripheral_Open** 打开SCSI设备。
 
    <!-- @[driver_scsi_step2_3](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DriverDevelopmentKit/ScsiPeripheralDemo/entry/src/main/cpp/hello.cpp) --> 
-
+   
    ``` C++
    ret = OH_ScsiPeripheral_Open(ddkDeviceId, interfaceIndex, &g_scsiPeripheralDevice);
    ```
