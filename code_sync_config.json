@@ -56557,5 +56557,20 @@
 				]
 			}
 		]
+	},
+	{
+		"file_path":"zh-cn/application-dev/napi/use-napi-load-module.md",
+		"sample_files":[
+			{
+				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/ArkTS/NodeAPI/NodeAPIClassicUseCases/NodeAPILoadModule/entry/build-profile.json5",
+				"functions":[
+					{
+						"end_line":47,
+						"name":"napi_load_module_napi_build",
+						"start_line":18
+					}
+				]
+			}
+		]
 	}
 ]
