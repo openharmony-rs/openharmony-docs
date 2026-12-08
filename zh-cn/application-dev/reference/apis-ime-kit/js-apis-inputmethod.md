@@ -934,7 +934,7 @@ try {
 
 injectTextWithWindowId(windowId: number, text: string): Promise&lt;void&gt;
 
-向指定窗口关联的编辑对象插入文本，适用于目标编辑框未持有焦点的跨窗口插入场景。使用Promise异步回调。
+向指定窗口关联的编辑对象插入文本，适用于目标编辑框未持有焦点的跨窗口插入场景。使用Promise异步回调。仅支持PC设备。
 
 需要在当前调用中同步取得请求发送结果时，请使用[injectTextWithWindowIdSync](#inputmethodinjecttextwithwindowidsync)。
 
@@ -973,6 +973,7 @@ injectTextWithWindowId(windowId: number, text: string): Promise&lt;void&gt;
 | -------- | -------------------------------------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+| 801 | Capability not supported. |
 | 12800003 | input method client error. Possible causes: 1. no valid focused and bound editing target. 2. the editing target is invalidated. |
 | 12800008 | input method manager service error. Possible cause: a system error, such as null pointer, IPC exception. |
 | 12800016 | input method client is not editable. |
@@ -998,7 +999,7 @@ inputMethod.injectTextWithWindowId(windowId, text).then(() => {
 
 injectTextWithWindowIdSync(windowId: number, text: string): void
 
-同步向指定窗口关联的编辑对象插入文本，适用于目标编辑框未持有焦点的跨窗口插入场景。
+同步向指定窗口关联的编辑对象插入文本，适用于目标编辑框未持有焦点的跨窗口插入场景。仅支持PC设备。
 
 > **说明：**
 >
@@ -1029,6 +1030,7 @@ injectTextWithWindowIdSync(windowId: number, text: string): void
 | -------- | -------------------------------------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+| 801 | Capability not supported. |
 | 12800003 | input method client error. Possible causes: 1. no valid focused and bound editing target. 2. the editing target is invalidated. |
 | 12800008 | input method manager service error. Possible cause: a system error, such as null pointer, IPC exception. |
 | 12800016 | input method client is not editable. |
