@@ -38623,6 +38623,41 @@
 						"start_line":320
 					}
 				]
+			},
+			{
+				"file_name":"openharmony/applications_app_samples/master/code/BasicFeature/Media/AudioNoiseReduction/entry/src/main/ets/pages/NoiseReductionSimpleExample.ets",
+				"functions":[
+					{
+						"end_line":98,
+						"name":"getSupportedNoiseReductionModes",
+						"start_line":18
+					},
+					{
+						"end_line":43,
+						"name":"getNoiseReductionMode",
+						"start_line":21
+					},
+					{
+						"end_line":128,
+						"name":"onNoiseReductionModeChanged",
+						"start_line":20
+					},
+					{
+						"end_line":148,
+						"name":"offNoiseReductionModeChanged",
+						"start_line":142
+					},
+					{
+						"end_line":39,
+						"name":"setNoiseReductionMode",
+						"start_line":19
+					},
+					{
+						"end_line":141,
+						"name":"all_noiseReductionRecording",
+						"start_line":17
+					}
+				]
 			}
 		]
 	},
@@ -38866,6 +38901,46 @@
 						"end_line":492,
 						"name":"cset_mute_hint",
 						"start_line":483
+					}
+				]
+			},
+			{
+				"file_name":"openharmony/applications_app_samples/master/code/BasicFeature/Media/AudioNoiseReduction/entry/src/main/cpp/NoiseReductionSimpleExample.cpp",
+				"functions":[
+					{
+						"end_line":37,
+						"name":"OH_AudioCapturer_GetSupportedNoiseReductionModes",
+						"start_line":33
+					},
+					{
+						"end_line":42,
+						"name":"OH_AudioCapturer_GetNoiseReductionMode",
+						"start_line":39
+					},
+					{
+						"end_line":60,
+						"name":"OnNoiseReductionModeChange",
+						"start_line":44
+					},
+					{
+						"end_line":65,
+						"name":"OH_AudioCapturer_RegisterNoiseReductionModeChangeCallback",
+						"start_line":62
+					},
+					{
+						"end_line":70,
+						"name":"OH_AudioCapturer_UnregisterNoiseReductionModeChangeCallback",
+						"start_line":67
+					},
+					{
+						"end_line":75,
+						"name":"OH_AudioCapturer_SetNoiseReductionMode",
+						"start_line":72
+					},
+					{
+						"end_line":134,
+						"name":"all_noiseReductionRecordingC",
+						"start_line":77
 					}
 				]
 			}
