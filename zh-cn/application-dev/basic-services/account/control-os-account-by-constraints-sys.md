@@ -76,7 +76,7 @@
    ``` ts
     accountManager.isOsAccountConstraintEnabled(localId, constraint).then((isEnabled: boolean) => {
       if (isEnabled) {
-        // your business logic
+        // 业务代码内容
         // ···
       }
     });

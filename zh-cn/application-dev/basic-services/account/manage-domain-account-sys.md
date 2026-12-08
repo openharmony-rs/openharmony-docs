@@ -7,7 +7,7 @@
 <!--Tester: @zhaimengchao-->
 <!--Adviser: @zengyawen-->
 
-用户可以在系统中添加域账号，后续可以域账号身份登录、使用系统。
+用户可以在系统中添加域账号，之后以该账号身份登录并使用系统。
 
 ## 开发准备
 
@@ -156,7 +156,7 @@
             console.error(`call getAccountInfo failed, code is ${err.code}, message is ${err.message}`);
             // ···
           } else {
-            console.info('getAccountInfo result: ' + result);
+            console.info('getAccountInfo result: ' + JSON.stringify(result));
             // ···
           }
         });
