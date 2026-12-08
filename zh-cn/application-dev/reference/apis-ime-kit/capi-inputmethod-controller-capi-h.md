@@ -284,6 +284,9 @@ InputMethod_ErrorCode OH_InputMethodController_InjectTextWithWindowId(int32_t wi
 1. 必须先调用OH_InputMethodController_Attach或OH_InputMethodController_AttachWithUIContext成功绑定输入法，且目标窗口中的编辑框已与输入法应用绑定并处于编辑状态。
 2. windowId对应的窗口必须存在且支持此操作，否则分别返回IME_ERR_WINDOW_NOT_EXIST、IME_ERR_WINDOW_NOT_SUPPORT_OPERATION。
 
+约束限制：
+- 仅支持PC上的Stage模型应用。在其他设备上调用返回OH_INPUTMETHOD_ERR_DEVICE_NOT_SUPPORTED。
+
 调用顺序：
 1. OH_TextEditorProxy_Create → 创建TextEditorProxy并注册回调
 2. OH_AttachOptions_Create → 创建AttachOptions
