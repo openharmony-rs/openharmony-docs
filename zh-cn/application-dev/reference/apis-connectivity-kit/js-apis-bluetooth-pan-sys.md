@@ -33,8 +33,6 @@ connect(deviceId: string): void
 - 可通过订阅[on('connectionStateChange')](js-apis-bluetooth-baseProfile.md#baseprofileonconnectionstatechange)事件来感知连接是否成功。
 - 当不需要连接时需调用[disconnect](#disconnect)断开连接。
 
-**起始版本**：26.0.0
-
 **系统接口**：此接口为系统接口。
 
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
@@ -42,6 +40,10 @@ connect(deviceId: string): void
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：26.0.0
+
+**ArkTS-Sta起始版本**：26.1.0
 
 **参数**：
 
@@ -88,6 +90,10 @@ disconnect(deviceId: string): void
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：26.1.0
+
 **参数**：
 
 | 参数名    | 类型     | 必填   | 说明      |
@@ -120,7 +126,6 @@ try {
 }
 ```
 
-
 ### setTethering
 
 setTethering(enable: boolean): void
@@ -137,6 +142,10 @@ setTethering(enable: boolean): void
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：26.1.0
 
 **参数**：
 

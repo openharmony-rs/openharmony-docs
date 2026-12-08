@@ -812,3 +812,8 @@ async function release() {
 ```
 
 当同优先级或高优先级音频流要使用输出设备时，当前音频流会被中断，应用可以自行响应中断事件并做出处理。具体的音频并发处理方式可参考[处理音频焦点事件](audio-playback-concurrency.md)。
+
+## 相关资源
+
+- [推荐使用OHAudio开发音频播放功能(C/C++)](using-ohaudio-for-playback.md)
+- [选择合适的播放流类型](using-right-streamusage-for-playback.md)

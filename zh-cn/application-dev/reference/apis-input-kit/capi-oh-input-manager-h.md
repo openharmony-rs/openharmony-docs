@@ -5275,6 +5275,8 @@ Input_Result OH_Input_EventHandler_Create(OH_Input_EventTypeMask mask, OH_Input_
 
 **起始版本：** 26.1.0
 
+**设备行为差异**：该接口仅在PC/2in1设备上生效，在其他设备上返回801错误码。
+
 
 **参数：**
 

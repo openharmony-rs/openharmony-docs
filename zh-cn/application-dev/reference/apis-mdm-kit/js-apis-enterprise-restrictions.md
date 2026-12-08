@@ -1368,6 +1368,116 @@ try {
 }
 ```
 
+## restrictions.setDisallowedPolicyForAccount
+
+setDisallowedPolicyForAccount(feature: FeatureForAccount, disallow: boolean, accountId: number): void
+
+设置禁用/启用指定用户的某特性。
+
+**起始版本：** 26.1.0
+
+> **说明：**
+>
+> 在多个MDM应用场景下，遵循[从严管控](../../mdm/mdm-kit-multi-mdm.md#规则1从严管控)规则。
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_RESTRICTIONS
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名    | 类型                                                    | 必填 | 说明                                                         |
+| --------- | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
+| feature   | [FeatureForAccount](#featureforaccount)                 | 是   | 要禁用或允许的用户特性。 |
+| disallow  | boolean                                                 | 是   | true表示禁用，false表示启用。                                |
+| accountId | number                                                  | 是   | 用户ID，取值范围：大于等于0。<br>accountId可以通过[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。<br>当feature值为SUPER_HUB时，accountId仅支持传入当前用户的用户ID，不支持跨用户设置。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 801      | Capability not supported. Possible causes: 1. The hardware does not support the capability. 2. The chip does not support the capability. 3. A dependent service feature is not supported. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200006  | The specified account ID is invalid.                         |
+| 9200010  | A conflict policy has been configured.                       |
+| 9200012  | Parameter verification failed.                               |
+| 9200016  | Service timeout.                                             |
+
+**示例：**
+
+```ts
+import { restrictions } from '@kit.MDMKit';
+
+try {
+    // 参数需根据实际情况进行替换
+    restrictions.setDisallowedPolicyForAccount(restrictions.FeatureForAccount.INSTALL_DEVICE_CERTIFICATE, true, 100);
+    console.info('Succeeded in setting install device certificate disabled');
+  } catch (err) {
+    console.error(`Failed to set install device certificate disabled. Code is ${err.code}, message is ${err.message}`);
+  }
+```
+
+## restrictions.getDisallowedPolicyForAccount
+
+getDisallowedPolicyForAccount(feature: FeatureForAccount, accountId: number, queryPolicy?: common.QueryPolicy): boolean
+
+获取指定用户的某特性状态。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_RESTRICTIONS
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名      | 类型                                                         | 必填 | 说明                                                         |
+| ----------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
+| feature     | [FeatureForAccount](#featureforaccount)                      | 是   | 指定要查询的用户特性。                                       |
+| accountId   | number                                                       | 是   | 用户ID，取值范围：大于等于0。<br>accountId可以通过[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
+| queryPolicy | [common.QueryPolicy](./js-apis-enterprise-common.md#querypolicy) | 否   | 查询策略。如果不指定该参数，则默认使用[common.QueryPolicy.SELF](./js-apis-enterprise-common.md#querypolicy)，即查询当前设备管理应用设置的策略；传入[common.QueryPolicy.ALL](./js-apis-enterprise-common.md#querypolicy)时，可查询当前设备设置的策略。|
+
+**返回值：**
+
+| 类型    | 说明                                                         |
+| ------- | ------------------------------------------------------------ |
+| boolean | 返回true表示参数feature对应的特性被禁用，false表示参数feature对应的特性未被禁用。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200006  | The specified account ID is invalid.                         |
+| 9200012  | Parameter verification failed.                               |
+| 9200016  | Service timeout.                                             |
+
+**示例：**
+
+```ts
+import { restrictions } from '@kit.MDMKit';
+
+try {
+    // 参数需根据实际情况进行替换
+    let result: boolean = restrictions.getDisallowedPolicyForAccount(restrictions.FeatureForAccount.INSTALL_DEVICE_CERTIFICATE, 100);
+    console.info(`Succeeded in querying whether the install device certificate is disabled: ${result}`);
+  } catch (err) {
+    console.error(`Failed to get whether install device certificate is disabled. Code is ${err.code}, message is ${err.message}`);
+  }
+```
+
 ## FeatureForDevice<sup>24+</sup>
 
 设备特性枚举。
@@ -1393,7 +1503,7 @@ try {
 | HDC   | 12   | 被其他设备通过hdc连接、调试的能力。设置禁用后，其他设备无法通过hdc连接、调试此设备。支持[BDA](../../mdm/mdm-kit-term.md#byod-device-admin-bdabyod设备管理员)调用。<br>**起始版本：** 26.0.0 |
 | MICROPHONE   | 13   | 设备麦克风能力。支持[BDA](../../mdm/mdm-kit-term.md#byod-device-admin-bdabyod设备管理员)调用。<br>**起始版本：** 26.0.0 |
 | FINGERPRINT   | 14   | 设备指纹认证能力。当已经通过[setDisallowedPolicyForAccount](#restrictionssetdisallowedpolicyforaccount)设置了某用户禁用设备指纹认证能力时，再启用设备指纹认证能力，会报策略冲突。<br>**起始版本：** 26.0.0 |
-| USB   | 15   | 设备USB能力。禁用后外接的USB设备无法使用，即在当前设备为HOST模式时，无法外接其他DEVICE设备。支持[BDA](../../mdm/mdm-kit-term.md#byod-device-admin-bdabyod设备管理员)调用。<br/>以下六种情况再禁用设备USB能力，会报策略冲突。<br/>1）通过[addAllowedUsbDevices](js-apis-enterprise-usbManager.md#usbmanageraddallowedusbdevices)接口添加了USB设备可用名单。<br/>2）通过[setUsbStorageDeviceAccessPolicy](js-apis-enterprise-usbManager.md#usbmanagersetusbstoragedeviceaccesspolicy)接口设置了USB存储设备访问策略为只读/禁用。<br/>3）通过[addDisallowedUsbDevices](js-apis-enterprise-usbManager.md#usbmanageradddisallowedusbdevices14)接口添加了禁止使用的USB设备类型。<br/>4）通过[setDisallowedPolicyForAccount](#restrictionssetdisallowedpolicyforaccount)接口禁用了某用户USB存储设备写入能力。<br/>5）禁用USB转串口（[USB_SERIAL](#featurefordevice24)）。<br/>6）通过[setExternalStorageInterceptEnable](js-apis-enterprise-usbManager.md#usbmanagersetexternalstorageinterceptenable)接口启用了外置存储设备挂载拦截。<br>**起始版本：** 26.0.0 |
+| USB   | 15   | 设备USB能力。禁用后外接的USB设备无法使用，即在当前设备为HOST模式时，无法外接其他DEVICE设备。支持[BDA](../../mdm/mdm-kit-term.md#byod-device-admin-bdabyod设备管理员)调用。<br/>以下七种情况再禁用设备USB能力，会报策略冲突。<br/>1）通过[addAllowedUsbDevices](js-apis-enterprise-usbManager.md#usbmanageraddallowedusbdevices)接口添加了USB设备可用名单。<br/>2）通过[setUsbStorageDeviceAccessPolicy](js-apis-enterprise-usbManager.md#usbmanagersetusbstoragedeviceaccesspolicy)接口设置了USB存储设备访问策略为只读/禁用。<br/>3）通过[addDisallowedUsbDevices](js-apis-enterprise-usbManager.md#usbmanageradddisallowedusbdevices14)接口添加了禁止使用的USB设备类型。<br/>4）通过[setDisallowedPolicyForAccount](#restrictionssetdisallowedpolicyforaccount)接口禁用了某用户USB存储设备写入能力。<br/>5）禁用USB转串口（[USB_SERIAL](#featurefordevice24)）。<br/>6）通过[setExternalStorageInterceptEnable](js-apis-enterprise-usbManager.md#usbmanagersetexternalstorageinterceptenable)接口启用了外置存储设备挂载拦截。<br/>7）通过[setUsbInterceptEnable](js-apis-enterprise-usbManager.md#usbmanagersetusbinterceptenable)接口启用了USB拦截。<br>**起始版本：** 26.0.0 |
 | WIFI   | 16   | 设备Wi-Fi能力。支持[BDA](../../mdm/mdm-kit-term.md#byod-device-admin-bdabyod设备管理员)调用。<br>**起始版本：** 26.0.0 |
 | TETHERING   | 17   | 网络共享能力（设备已有网络共享给其他设备的能力，即共享热点能力）。支持[BDA](../../mdm/mdm-kit-term.md#byod-device-admin-bdabyod设备管理员)调用。<br>**起始版本：** 26.0.0 |
 | INACTIVE_USER_FREEZE   | 18   | 非活跃用户运行能力。禁用后，非UIAbility进程一般不会被冻结，UIAbility申请短时任务、长时任务、延迟任务或能效资源等后台运行任务也不会被冻结。当前仅支持PC/2in1设备使用。企业空间场景下，系统切换到企业空间用户，个人空间用户属于非活跃用户。<br>**起始版本：** 26.0.0 |
@@ -1452,8 +1562,8 @@ try {
 | 名称      | 值   | 说明     |
 | --------- | ---- | -------- |
 | MULTI_WINDOW | 0    | 系统多窗口。当前仅支持手机、平板设备使用，禁用后无法使用系统多窗口功能（分屏、一键分屏、智慧多窗、悬浮窗口）。若系统多窗口功能已开启，本次使用不受影响，但关闭后将无法再次使用。 |
-| DISTRIBUTED_TRANSMISSION | 1    | [分布式管理服务](../../distributedservice/distributedservice-kit-intro.md#运作机制)。禁用后无法使用设备分布式管理服务中的发现、认证、查询、监听等功能。|
-| SUPER_HUB | 2    | 中转站。当前仅支持手机、平板设备使用，禁用后无法使用中转站功能。若中转站已开启，本次使用不受影响，但关闭后将无法再次使用。 |
+| DISTRIBUTED_TRANSMISSION | 1    | [分布式管理服务](../../distributedservice/distributedservice-kit-intro.md#运作机制)。禁用后无法使用设备分布式管理服务中的发现、认证、查询、监听等功能。<br>如果已经通过[setDisallowedPolicyForAccount](#restrictionssetdisallowedpolicyforaccountdeprecated)接口禁用设备间分布式单向传输数据的能力，再调用本接口禁用分布式管理服务，会发生策略冲突，抛出9200010错误码。可以通过[setDisallowedPolicyForAccount](#restrictionssetdisallowedpolicyforaccountdeprecated)接口取消禁用设备间分布式单向传输数据来解决冲突。|
+| SUPER_HUB | 2    | 中转站。当前仅支持手机、平板设备使用，禁用后无法使用中转站功能。若中转站已开启，本次使用不受影响，但关闭后将无法再次使用。<br>如果已经通过[addUserNonStopApps](./js-apis-enterprise-applicationManager.md#applicationmanageraddusernonstopapps22)接口将中转站添加到当前用户下不可关停的应用列表中，再调用本接口禁用中转站，会发生策略冲突，抛出9200010错误码。可以通过[removeUserNonStopApps](./js-apis-enterprise-applicationManager.md#applicationmanagerremoveusernonstopapps22)接口将中转站从当前用户下不可关停的应用列表中移除来解决冲突。 |
 | FINGERPRINT | 3    | 设备指纹认证能力，当前仅支持PC/2in1设备使用。使用时有以下规则：<br/>1. 禁用设备指纹认证能力（[FeatureForDevice.FINGERPRINT](#featurefordevice24)）后，再禁用某用户的设备指纹认证能力，会报策略冲突。<br/>2. 禁用/启用指定用户的设备指纹认证能力后，再禁用设备指纹认证能力（[FeatureForDevice.FINGERPRINT](#featurefordevice24)）时，后者会覆盖前者的策略。此后再启用设备指纹认证能力（[FeatureForDevice.FINGERPRINT](#featurefordevice24)），则所有用户都允许使用设备指纹认证能力。 |
 | PRINT | 4    | 设备打印能力。如果禁用了指定用户的设备打印能力，再启用设备打印能力（[FeatureForDevice.PRINTER](#featurefordevice24)），该用户下的设备打印能力仍然被禁用。 |
 | MTP_CLIENT | 5    | MTP客户端能力（仅包含写入），当前仅支持PC/2in1设备使用。MTP（Media Transfer Protocol，媒体传输协议），该协议允许用户在移动设备上线性访问媒体文件。以手机为例，针对文件操作，手机可以拖动到电脑，电脑无法拖动到手机。当已禁用设备MTP客户端能力（[FeatureForDevice.MTP_CLIENT](#featurefordevice24)）时，再禁用某用户MTP客户端写入能力，会报策略冲突。 |
@@ -1463,6 +1573,7 @@ try {
 | DISTRIBUTED_TRANSMISSION_OUTGOING | 9    | 设备间分布式单向传输数据的能力（仅包含向其他设备传输数据），<!--RP8--><!--RP8End-->当已禁用分布式管理服务（[DISTRIBUTED_TRANSMISSION](#featureforaccount)），再禁用设备间分布式单向传输数据的能力，会报策略冲突。 |
 | OPEN_FILE_BOOST | 10    | <!--RP6-->文件打开加速能力<!--RP6End-->，为应用提供文件打开加速状态感知能力。应用可以通过接入对应API，感知文件的加速状态，进而应用可以实现对已加速文件给出独特的UI（user interface）标识等功能，优化用户文件打开体验，当前仅支持PC/2in1设备使用。 |
 | FREE_WINDOW | 14    | 自由多窗模式。禁用后无法打开[自由多窗模式](../../windowmanager/freeform-window-overview.md#自由多窗模式)。若自由多窗模式已开启，禁用后会关闭自由多窗模式，已打开的自由多窗窗口立即关闭，控制中心中自由多窗入口置灰不可操作。当前仅支持手机、平板设备使用；其他设备调用设置接口返回801错误码，调用查询接口返回false。<br>**起始版本：** 26.1.0 |
+| INSTALL_DEVICE_CERTIFICATE | 15    | 设备级证书安装能力。<br>**起始版本：** 26.1.0 |
 | SCREEN_SHOT | 17    | 截屏能力，禁用后无法进行截屏操作。<br>**起始版本：** 26.1.0 |
 | SCREEN_RECORD | 18    | 录屏能力，禁用后无法进行录屏操作。<br>**起始版本：** 26.1.0 |
 

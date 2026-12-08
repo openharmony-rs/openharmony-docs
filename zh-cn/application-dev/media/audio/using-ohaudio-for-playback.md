@@ -426,3 +426,8 @@ if (result == AUDIOSTREAM_SUCCESS) {
 
 <!--RP1-->
 <!--RP1End-->
+
+## 相关资源
+
+- [低时延音频播放(C/C++)](audio-fast-playback.md)
+- [选择合适的播放流类型](using-right-streamusage-for-playback.md)

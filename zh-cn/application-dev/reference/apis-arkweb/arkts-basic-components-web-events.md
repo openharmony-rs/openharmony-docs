@@ -870,6 +870,7 @@ ArkTS-Dyn示例：
             if (event) {
               console.error('getErrorInfo:' + event.error.getErrorInfo());
               console.error('getErrorCode:' + event.error.getErrorCode());
+              console.error('getCustomErrorCode:' + event.error.getCustomErrorCode());
               console.info('url:' + event.request.getRequestUrl());
               console.info('isMainFrame:' + event.request.isMainFrame());
               console.info('isRedirect:' + event.request.isRedirect());
@@ -905,6 +906,7 @@ ArkTS-Sta示例：
             if (event) {
               console.error('getErrorInfo:' + event.error.getErrorInfo());
               console.error('getErrorCode:' + event.error.getErrorCode());
+              console.error('getCustomErrorCode:' + event.error.getCustomErrorCode());
               console.info('url:' + event.request.getRequestUrl());
               console.info('isMainFrame:' + event.request.isMainFrame());
               console.info('isRedirect:' + event.request.isRedirect());

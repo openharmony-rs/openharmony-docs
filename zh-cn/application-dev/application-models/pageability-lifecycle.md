@@ -54,7 +54,7 @@ PageAbility生命周期回调与生命周期状态的关系如下图所示。
 > **说明：**
 >
 > 1. PageAbility的生命周期回调均为同步接口。
-> 2. 目前app.js环境中仅支持onCreate和onDestroy回调，app.ets环境支持全量生命周期回调。
+> 2. 目前app.js环境中仅支持onCreate()和onDestroy()回调，app.ets环境支持全量生命周期回调。
 
 
 ## 开发指导
@@ -123,7 +123,7 @@ PageAbility生命周期回调与生命周期状态的关系如下图所示。
     export default new Test()
     ```
 
-2. Index.ets页面提供一个"terminateSelf"按钮，点击后调用[featureAbility.terminateSelf](../reference/apis-ability-kit/js-apis-ability-featureAbility.md#featureabilityterminateself7-1)接口关闭Ability，从而触发`onDestroy`生命周期回调。
+2. Index.ets页面提供一个"terminateSelf"按钮，点击后调用[featureAbility.terminateSelf()](../reference/apis-ability-kit/js-apis-ability-featureAbility.md#featureabilityterminateself7-1)接口关闭Ability，从而触发`onDestroy`生命周期回调。
 
     <!--code_no_check-->
     ```ts

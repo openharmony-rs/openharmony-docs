@@ -34,6 +34,10 @@ disconnect(deviceId: string): void
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
+**ArkTS-Dyn起始版本**：11
+
+**ArkTS-Sta起始版本**：26.1.0
+
 **参数：**
 
 | 参数名    | 类型     | 必填   | 说明      |
@@ -78,6 +82,10 @@ setMessageAccessAuthorization(deviceId: string, authorization: AccessAuthorizati
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH 和 ohos.permission.MANAGE_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS-Dyn起始版本**：11
+
+**ArkTS-Sta起始版本**：26.1.0
 
 **参数：**
 
@@ -132,6 +140,10 @@ getMessageAccessAuthorization(deviceId: string): Promise&lt;AccessAuthorization&
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH 和 ohos.permission.MANAGE_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS-Dyn起始版本**：11
+
+**ArkTS-Sta起始版本**：26.1.0
 
 **参数：**
 

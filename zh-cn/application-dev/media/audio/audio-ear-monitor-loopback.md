@@ -877,3 +877,7 @@ async function disable(updateCallback?: (msg: string, isError: boolean) => void)
   }
 }
 ```
+
+## 相关资源
+
+- [实现自定义耳返](audio-ear-monitor.md)

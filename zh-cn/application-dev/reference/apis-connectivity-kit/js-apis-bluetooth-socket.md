@@ -32,7 +32,9 @@ import { socket } from '@kit.ConnectivityKit';
 
 ## socket.sppListen
 
-sppListen(name: string, options: SppOptions, callback: AsyncCallback&lt;number&gt;): void
+ArkTS-Dyn: sppListen(name: string, options: SppOptions, callback: AsyncCallback&lt;number&gt;): void
+
+ArkTS-Sta: sppListen(name: string, options: SppOptions, callback: AsyncCallback&lt;int&gt;): void
 
 服务端使用，创建一个服务端监听套接字。使用Callback异步回调。
 - 通过入参[socket.SppOptions](#sppoptions)的type参数，可以创建不同链路类型的服务端套接字，适用于不同的场景。该操作会在蓝牙子系统中注册对应的服务，表示服务端支持的能力。
@@ -43,13 +45,17 @@ sppListen(name: string, options: SppOptions, callback: AsyncCallback&lt;number&g
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：26.1.0
+
 **参数：**
 
 | 参数名      | 类型                          | 必填   | 说明                      |
 | -------- | --------------------------- | ---- | ----------------------- |
 | name     | string                      | 是    | 服务的名称，该字符串的字符个数范围为[0, 256]。                  |
 | options   | [SppOptions](#sppoptions)     | 是    | 用于监听的套接字配置参数。              |
-| callback | AsyncCallback&lt;number&gt; | 是    | 回调函数。当创建服务端套接字成功，err为undefined，data为获取到的服务端套接字的ID，有效值为非负值；否则为错误对象。 |
+| callback | ArkTS-Dyn: AsyncCallback&lt;number&gt;<br>ArkTS-Sta: AsyncCallback&lt;int&gt; | 是 | 回调函数。当创建服务端套接字成功，err为undefined，data为获取到的服务端套接字的ID，有效值为非负值；否则为错误对象。 |
 
 **错误码**：
 
@@ -66,6 +72,8 @@ sppListen(name: string, options: SppOptions, callback: AsyncCallback&lt;number&g
 |2900099 | Operation failed.                        |
 
 **示例：**
+
+ArkTS-Dyn示例：
 
 ```js
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -90,8 +98,37 @@ try {
 }
 ```
 
+ArkTS-Sta示例：
+
+```ts
+import { BusinessError } from '@ohos.base';
+import socket from '@ohos.bluetooth.socket';
+
+let serverNumber: int = -1;
+let serverSocket = (code: BusinessError, number: int) => {
+  if (code) {
+    console.error('sppListen error, code is ' + code);
+    return;
+  } else {
+    serverNumber = number;
+    console.info('sppListen success, serverNumber = ' + serverNumber);
+  }
+}
+
+// 以RFCOMM链路类型套接字为例
+let sppOption: socket.SppOptions = {uuid: '00001810-0000-1000-8000-00805F9B34FB', secure: false, type: socket.SppType.SPP_RFCOMM};
+try {
+    socket.sppListen('server1', sppOption, serverSocket);
+} catch (err: BusinessError) {
+console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+}
+```
+
 ## socket.getL2capPsm<sup>20+</sup>
-getL2capPsm(serverSocket: number): number
+
+ArkTS-Dyn: getL2capPsm(serverSocket: number): number
+
+ArkTS-Sta: getL2capPsm(serverSocket: int): int
 
 获取服务端L2CAP链路类型套接字的协议/服务多路复用器值（Protocol/Service Multiplexer, [PSM](../../connectivity/bluetooth/terminology.md#psm)），该值用于标识特定的服务数据传输通道。
 
@@ -101,19 +138,25 @@ getL2capPsm(serverSocket: number): number
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
+**ArkTS-Dyn起始版本**：20
+
+**ArkTS-Sta起始版本**：26.1.0
+
 **参数：**
 
 | 参数名          | 类型                          | 必填   | 说明                      |
 | ------------ | --------------------------- | ---- | ----------------------- |
-| serverSocket | number | 是 | 服务端套接字的ID。<br>该值是调用[socket.sppListen](#socketspplisten)接口后，通过其异步callback获取到的。           |
+| serverSocket | ArkTS-Dyn: number<br>ArkTS-Sta: int | 是 | 服务端套接字的ID。<br>该值是调用[socket.sppListen](#socketspplisten)接口后，通过其异步callback获取到的。 |
 
 **返回值：**
 
 | 类型                                       | 说明                         |
 | ---------------------------------------- | -------------------------- |
-| number | 返回L2CAP链路类型套接字的psm值。<br>- [SppType](#spptype)设置为SPP_L2CAP_BLE时，返回值的有效值范围为[0x01, 0xFF]。<br>- [SppType](#spptype)设置为SPP_L2CAP时，返回值的有效值范围为[0x0000, 0xFFFF]。<br>- 服务端通道建立异常或[SppType](#spptype)非L2CAP链路类型时，返回-1。|
+| ArkTS-Dyn: number<br>ArkTS-Sta: int | 返回L2CAP链路类型套接字的psm值。<br>- [SppType](#spptype)设置为SPP_L2CAP_BLE时，返回值的有效值范围为[0x01, 0xFF]。<br>- [SppType](#spptype)设置为SPP_L2CAP时，返回值的有效值范围为[0x0000, 0xFFFF]。<br>- 服务端通道建立异常或[SppType](#spptype)非L2CAP链路类型时，返回-1。 |
 
 **示例：**
+
+ArkTS-Dyn示例：
 
 ```js
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -125,25 +168,45 @@ try {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
 }
 ```
+
+ArkTS-Sta示例：
+
+```ts
+import { BusinessError } from '@ohos.base';
+import socket from '@ohos.bluetooth.socket';
+
+let serverNumber: int = 1; // 此处serverNumber需赋值为调用sppListen接口后，回调中得到的serverNumber。
+try {
+    let l2capPsm: int = socket.getL2capPsm(serverNumber);
+} catch (err: BusinessError) {
+console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+}
+```
 ## socket.sppAccept
 
-sppAccept(serverSocket: number, callback: AsyncCallback&lt;number&gt;): void
+ArkTS-Dyn: sppAccept(serverSocket: number, callback: AsyncCallback&lt;number&gt;): void
+
+ArkTS-Sta: sppAccept(serverSocket: int, callback: AsyncCallback&lt;int&gt;): void
 
 服务端使用，接受客户端的套接字连接请求。使用Callback异步回调。
 - 须在调用[socket.sppListen](#socketspplisten)创建服务端套接字成功后，才能调用该接口监听客户端的连接请求。
 - 该接口是阻塞式接口，直到收到客户端的连接请求。
 - 客户端可通过[socket.sppConnect](#socketsppconnect)向该服务端发起连接请求。
-- 连接建立成功后，即可通过[socket.sppWrite](#socketsppwrite)、[socket.sppWriteAsync](#socketsppwriteasync18)、[socket.sppReadAsync](#socketsppreadasync18)等接口，同客户端进行数据传输。
+- 连接建立成功后，即可通过[socket.sppWrite](#socketsppwrite)、[socket.sppWriteAsync](#socketsppwriteasync18)、[socket.sppReadAsync](#socketsppreadasync18)等接口，与客户端进行数据传输。
 - 当服务端不再需要已建立的连接时，可通过[socket.sppCloseClientSocket](#socketsppcloseclientsocket)主动断开指定的客户端套接字连接。
 
-**系统能力：** SystemCapability.Communication.Bluetooth.Core
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：26.1.0
 
 **参数：**
 
 | 参数名          | 类型                          | 必填   | 说明                      |
 | ------------ | --------------------------- | ---- | ----------------------- |
-| serverSocket | number                      | 是    | 服务端套接字的ID。<br>该值是调用[socket.sppListen](#socketspplisten)接口后，通过其异步callback获取到的。           |
-| callback     | AsyncCallback&lt;number&gt; | 是    | 回调函数。当收到客户端的连接请求且连接建立成功时，err为undefined，data是用于标识发起此次连接请求的客户端套接字ID，有效值为非负值；否则err为错误对象。 |
+| serverSocket | ArkTS-Dyn: number<br>ArkTS-Sta: int | 是 | 服务端套接字的ID。<br>该值是调用[socket.sppListen](#socketspplisten)接口后，通过其异步callback获取到的。 |
+| callback | ArkTS-Dyn: AsyncCallback&lt;number&gt;<br>ArkTS-Sta: AsyncCallback&lt;int&gt; | 是 | 回调函数。当收到客户端的连接请求且连接建立成功时，err为undefined，data是用于标识发起此次连接请求的客户端套接字ID，有效值为非负值；否则err为错误对象。 |
 
 **错误码：**
 
@@ -159,6 +222,8 @@ sppAccept(serverSocket: number, callback: AsyncCallback&lt;number&gt;): void
 |2900099 | Operation failed.                        |
 
 **示例：**
+
+ArkTS-Dyn示例：
 
 ```js
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -181,10 +246,35 @@ try {
 }
 ```
 
+ArkTS-Sta示例：
+
+```ts
+import { BusinessError } from '@ohos.base';
+import socket from '@ohos.bluetooth.socket';
+
+let clientNumber: int = -1;
+let serverNumber: int = 1;
+let acceptClientSocket = (code: BusinessError, number: int) => {
+  if (code) {
+    console.error('sppAccept error, code is ' + code);
+    return;
+  } else {
+    clientNumber = number; // 获取的clientNumber用作客户端后续读/写操作socket的id。
+    console.info('sppAccept success, clientNumber = ' + clientNumber);
+  }
+}
+try {
+    socket.sppAccept(serverNumber, acceptClientSocket); // serverNumber是sppListen回调中得到的serverNumber。
+} catch (err: BusinessError) {
+console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+}
+```
 
 ## socket.sppConnect
 
-sppConnect(deviceId: string, options: SppOptions, callback: AsyncCallback&lt;number&gt;): void
+ArkTS-Dyn: sppConnect(deviceId: string, options: SppOptions, callback: AsyncCallback&lt;number&gt;): void
+
+ArkTS-Sta: sppConnect(deviceId: string, options: SppOptions, callback: AsyncCallback&lt;int&gt;): void
 
 客户端使用，创建一个客户端套接字，并向服务端的特定服务发起连接请求。
 - 通过[SppOptions](#sppoptions)参数的type表示需要连接的服务类型。
@@ -196,13 +286,17 @@ sppConnect(deviceId: string, options: SppOptions, callback: AsyncCallback&lt;num
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：26.1.0
+
 **参数：**
 
 | 参数名      | 类型                          | 必填   | 说明                             |
 | -------- | --------------------------- | ---- | ------------------------------ |
 | deviceId | string                      | 是    | 对端设备地址，例如："11:22:33:44:55:66"。|
 | options   | [SppOptions](#sppoptions)     | 是    | 客户端套接字连接配置参数。                  |
-| callback | AsyncCallback&lt;number&gt; | 是    | 回调函数。当客户端发起连接成功，err为undefined，data为当前客户端套接字的ID，有效值为非负值；否则为错误对象。        |
+| callback | ArkTS-Dyn: AsyncCallback&lt;number&gt;<br>ArkTS-Sta: AsyncCallback&lt;int&gt; | 是 | 回调函数。当客户端发起连接成功，err为undefined，data为当前客户端套接字的ID，有效值为非负值；否则为错误对象。 |
 
 **错误码**：
 
@@ -219,6 +313,8 @@ sppConnect(deviceId: string, options: SppOptions, callback: AsyncCallback&lt;num
 |2900099 | Operation failed.                        |
 
 **示例：**
+
+ArkTS-Dyn示例：
 
 ```js
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -242,20 +338,50 @@ try {
 }
 ```
 
+ArkTS-Sta示例：
+
+```ts
+import { BusinessError } from '@ohos.base';
+import socket from '@ohos.bluetooth.socket';
+
+let clientSocket = (code: BusinessError, number: int) => {
+  if (code) {
+    console.error('sppConnect error, code is ' + code);
+    return;
+  } else {
+    // 获取的number用作客户端后续读/写操作的socket id。
+    console.info('bluetooth clientSocket Number: ' + number);
+  }
+}
+
+// 以RFCOMM链路类型套接字为例
+let sppOption: socket.SppOptions = {uuid: '00001810-0000-1000-8000-00805F9B34FB', secure: false, type: socket.SppType.SPP_RFCOMM};
+try {
+    socket.sppConnect('11:22:33:44:55:66', sppOption, clientSocket);
+} catch (err: BusinessError) {
+console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+}
+```
 
 ## socket.getDeviceId<sup>17+</sup>
 
-getDeviceId(clientSocket: number): string
+ArkTS-Dyn: getDeviceId(clientSocket: number): string
+
+ArkTS-Sta: getDeviceId(clientSocket: int): string
 
 客户端和服务端均可使用，获取套接字连接中的对端设备蓝牙地址。若客户端使用，需在调用[socket.sppConnect](#socketsppconnect)后，且连接成功后使用。若服务端使用，需在调用[socket.sppAccept](#socketsppaccept)后，且连接成功后使用。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
+**ArkTS-Dyn起始版本**：17
+
+**ArkTS-Sta起始版本**：26.1.0
+
 **参数：**
 
 | 参数名      | 类型                          | 必填   | 说明                             |
 | -------- | ------------------------------- | ---- | ------------------------------ |
-| clientSocket | number                      | 是    | 客户端套接字的ID。<br>该值是调用[socket.sppAccept](#socketsppaccept)或[socket.sppConnect](#socketsppconnect)接口后，通过其异步callback获取到的。 |
+| clientSocket | ArkTS-Dyn: number<br>ArkTS-Sta: int | 是 | 客户端套接字的ID。<br>该值是调用[socket.sppAccept](#socketsppaccept)或[socket.sppConnect](#socketsppconnect)接口后，通过其异步callback获取到的。 |
 
 **返回值：**
 
@@ -293,10 +419,11 @@ try {
 }
 ```
 
-
 ## socket.sppCloseServerSocket
 
-sppCloseServerSocket(socket: number): void
+ArkTS-Dyn: sppCloseServerSocket(socket: number): void
+
+ArkTS-Sta: sppCloseServerSocket(socket: int): void
 
 服务端使用，删除指定的服务端套接字。
 - 需先调用[socket.sppListen](#socketspplisten)并获取到有效的服务端监听套接字标识符。
@@ -305,11 +432,15 @@ sppCloseServerSocket(socket: number): void
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：26.1.0
+
 **参数：**
 
 | 参数名    | 类型     | 必填   | 说明              |
 | ------ | ------ | ---- | --------------- |
-| socket | number | 是    | 服务端监听套接字的ID。<br>该值是调用[socket.sppListen](#socketspplisten)接口，通过其异步callback获取到的。 |
+| socket | ArkTS-Dyn: number<br>ArkTS-Sta: int | 是 | 服务端监听套接字的ID。<br>该值是调用[socket.sppListen](#socketspplisten)接口，通过其异步callback获取到的。 |
 
 **错误码**：
 
@@ -335,10 +466,11 @@ try {
 }
 ```
 
-
 ## socket.sppCloseClientSocket
 
-sppCloseClientSocket(socket: number): void
+ArkTS-Dyn: sppCloseClientSocket(socket: number): void
+
+ArkTS-Sta: sppCloseClientSocket(socket: int): void
 
 客户端和服务端均可使用，关闭指定的客户端套接字，并断开客户端和服务端之间的连接。
 - 若客户端使用，需在调用[socket.sppConnect](#socketsppconnect)后，且连接成功后使用。
@@ -347,11 +479,15 @@ sppCloseClientSocket(socket: number): void
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：26.1.0
+
 **参数：**
 
 | 参数名    | 类型     | 必填   | 说明       |
 | ------ | ------ | ---- | ------------- |
-| socket | number | 是    | 客户端套接字的ID。<br>该值是调用[socket.sppAccept](#socketsppaccept)或[socket.sppConnect](#socketsppconnect)接口，通过其异步callback获取到的。 |
+| socket | ArkTS-Dyn: number<br>ArkTS-Sta: int | 是 | 客户端套接字的ID。<br>该值是调用[socket.sppAccept](#socketsppaccept)或[socket.sppConnect](#socketsppconnect)接口，通过其异步callback获取到的。 |
 
 **错误码**：
 
@@ -377,10 +513,11 @@ try {
 }
 ```
 
-
 ## socket.sppWrite
 
-sppWrite(clientSocket: number, data: ArrayBuffer): void
+ArkTS-Dyn: sppWrite(clientSocket: number, data: ArrayBuffer): void
+
+ArkTS-Sta: sppWrite(clientSocket: int, data: ArrayBuffer): void
 
 客户端和服务端均可使用，向对端设备发送数据。
 - 仅在双方成功建立连接后，调用本接口才有效。
@@ -393,11 +530,15 @@ sppWrite(clientSocket: number, data: ArrayBuffer): void
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：26.1.0
+
 **参数：**
 
 | 参数名          | 类型          | 必填   | 说明            |
 | ------------ | ----------- | ---- | ------------- |
-| clientSocket | number      | 是    | 客户端套接字的ID。<br>该值是调用[socket.sppAccept](#socketsppaccept)或[socket.sppConnect](#socketsppconnect)接口，通过其异步callback获取到的。 |
+| clientSocket | ArkTS-Dyn: number<br>ArkTS-Sta: int | 是 | 客户端套接字的ID。<br>该值是调用[socket.sppAccept](#socketsppaccept)或[socket.sppConnect](#socketsppconnect)接口，通过其异步callback获取到的。 |
 | data         | ArrayBuffer | 是    | 写入的数据。<br>对于L2CAP链路类型（SPP_L2CAP/SPP_L2CAP_BLE），数据大小不能超过当前链路的最大发送数据大小，可通过[socket.getMaxTransmitDataSize](#socketgetmaxtransmitdatasize22)接口获取。        |
 
 **错误码**：
@@ -427,7 +568,6 @@ try {
 }
 ```
 
-
 ## socket.on('sppRead')
 
 on(type: 'sppRead', clientSocket: number, callback: Callback&lt;ArrayBuffer&gt;): void
@@ -441,6 +581,12 @@ on(type: 'sppRead', clientSocket: number, callback: Callback&lt;ArrayBuffer&gt;)
 <!--RP2--><!--RP2End-->
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**相关接口**：该接口对应的ArkTS-Sta接口是[socket.onSppRead](#socketonsppread-1)。
+
+**ArkTS-Dyn起始版本**：10
 
 **参数：**
 
@@ -478,6 +624,53 @@ try {
 }
 ```
 
+## socket.onSppRead
+
+onSppRead(clientSocket: int, callback: Callback&lt;ArrayBuffer&gt;): void
+
+客户端和服务端均可使用，订阅套接字读请求事件。使用callback异步回调。调用该接口后，当收到对端发送的数据会执行订阅的回调函数。
+
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS模式**：该接口仅适用于ArkTS-Sta。
+
+**相关接口**：该接口对应的ArkTS-Dyn接口是[socket.on('sppRead')](#socketonsppread)。
+
+**ArkTS-Sta起始版本**：26.1.0
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| clientSocket | int | 是 | 客户端套接字ID，由socket.sppAccept或socket.sppConnect接口获取。 |
+| callback | Callback&lt;ArrayBuffer&gt; | 是 | 回调函数，返回读到的数据。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 801 | Capability not supported. |
+| 2901054 | IO error. |
+| 2900099 | Operation failed. |
+
+**示例：**
+
+```js
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let clientNumber = 1; // 入参clientNumber由sppAccept或sppConnect接口获取。
+let dataRead = (dataBuffer: ArrayBuffer) => {
+    let data = new Uint8Array(dataBuffer);
+    console.info('bluetooth data length is: ' + data.byteLength);
+}
+try {
+    socket.onSppRead(clientNumber, dataRead);
+} catch (err) {
+    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+}
+```
 
 ## socket.off('sppRead')
 
@@ -490,6 +683,12 @@ off(type: 'sppRead', clientSocket: number, callback?: Callback&lt;ArrayBuffer&gt
 - 若服务端使用，需在调用[socket.sppAccept](#socketsppaccept)后，且连接成功后使用。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**相关接口**：该接口对应的ArkTS-Sta接口是[socket.offSppRead](#socketoffsppread-1)。
+
+**ArkTS-Dyn起始版本**：10
 
 **参数：**
 
@@ -521,10 +720,53 @@ try {
 }
 ```
 
+## socket.offSppRead
+
+offSppRead(clientSocket: int, callback?: Callback&lt;ArrayBuffer&gt;): void
+
+取消订阅套接字读请求事件。使用callback异步回调。
+
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS模式**：该接口仅适用于ArkTS-Sta。
+
+**相关接口**：该接口对应的ArkTS-Dyn接口是[socket.off('sppRead')](#socketoffsppread)。
+
+**ArkTS-Sta起始版本**：26.1.0
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| clientSocket | int | 是 | 客户端套接字ID，由socket.sppAccept或socket.sppConnect接口获取。 |
+| callback | Callback&lt;ArrayBuffer&gt; | 否 | 回调函数，与[socket.onSppRead](#socketonsppread-1)中注册的回调函数一致。<br>该参数为可选参数，若不填写，则取消订阅该事件的所有回调函数。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 801 | Capability not supported. |
+
+**示例：**
+
+```js
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let clientNumber = 1; // 入参clientNumber由sppAccept或sppConnect接口获取。
+try {
+    socket.offSppRead(clientNumber);
+} catch (err) {
+    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+}
+```
 
 ## socket.sppWriteAsync<sup>18+</sup>
 
-sppWriteAsync(clientSocket: number, data: ArrayBuffer): Promise&lt;void&gt;
+ArkTS-Dyn: sppWriteAsync(clientSocket: number, data: ArrayBuffer): Promise&lt;void&gt;
+
+ArkTS-Sta: sppWriteAsync(clientSocket: int, data: ArrayBuffer): Promise&lt;void&gt;
 
 客户端和服务端均可使用，向对端设备发送数据。使用Promise异步回调。当连接断开时，该接口会抛出错误码并返回。
 - 仅在双方成功建立连接后，调用本接口才有效。
@@ -536,11 +778,15 @@ sppWriteAsync(clientSocket: number, data: ArrayBuffer): Promise&lt;void&gt;
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
+**ArkTS-Dyn起始版本**：18
+
+**ArkTS-Sta起始版本**：26.1.0
+
 **参数：**
 
 | 参数名          | 类型                          | 必填   | 说明                                       |
 | ------------ | --------------------------- | ---- | ---------------------------------------- |
-| clientSocket | number                      | 是    | 客户端套接字的ID。<br>该值是调用[sppAccept](#socketsppaccept)或[sppConnect](#socketsppconnect)接口，通过其异步callback获取到的。                            |
+| clientSocket | ArkTS-Dyn: number<br>ArkTS-Sta: int | 是 | 客户端套接字的ID。<br>该值是调用[sppAccept](#socketsppaccept)或[sppConnect](#socketsppconnect)接口，通过其异步callback获取到的。 |
 | data         | ArrayBuffer                 | 是    | 写入的数据。 |
 
 **返回值：**
@@ -576,10 +822,11 @@ try {
 }
 ```
 
-
 ## socket.sppReadAsync<sup>18+</sup>
 
-sppReadAsync(clientSocket: number): Promise&lt;ArrayBuffer&gt;
+ArkTS-Dyn: sppReadAsync(clientSocket: number): Promise&lt;ArrayBuffer&gt;
+
+ArkTS-Sta: sppReadAsync(clientSocket: int): Promise&lt;ArrayBuffer&gt;
 
 客户端和服务端均可使用，读取对端发送数据的异步接口。使用Promise异步回调。当连接断开时，该接口会抛出错误码并返回。
 
@@ -592,11 +839,15 @@ sppReadAsync(clientSocket: number): Promise&lt;ArrayBuffer&gt;
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
+**ArkTS-Dyn起始版本**：18
+
+**ArkTS-Sta起始版本**：26.1.0
+
 **参数：**
 
 | 参数名          | 类型                          | 必填   | 说明                                       |
 | ------------ | --------------------------- | ---- | ---------------------------------------- |
-| clientSocket | number                      | 是    | 客户端套接字的ID。<br>该值是调用[sppAccept](#socketsppaccept)或[sppConnect](#socketsppconnect)接口，通过其异步callback获取到的。                            |
+| clientSocket | ArkTS-Dyn: number<br>ArkTS-Sta: int | 是 | 客户端套接字的ID。<br>该值是调用[sppAccept](#socketsppaccept)或[sppConnect](#socketsppconnect)接口，通过其异步callback获取到的。 |
 
 **返回值：**
 
@@ -615,6 +866,8 @@ sppReadAsync(clientSocket: number): Promise&lt;ArrayBuffer&gt;
 |2900099 | Operation failed. |
 
 **示例：**
+
+ArkTS-Dyn示例：
 
 ```js
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -638,9 +891,36 @@ async function readAsync(clientNumber: number) {
 }
 ```
 
+ArkTS-Sta示例：
+
+```ts
+import { BusinessError } from '@ohos.base';
+import socket from '@ohos.bluetooth.socket';
+
+// 入参clientNumber由sppAccept或sppConnect接口获取。
+async function readAsync(clientNumber: int) {
+  let flag = 1;
+  try {
+    while (flag) { // 该接口需业务循环调用读取，具体循环形式按业务需要来实现，这里只是示例。
+      let buffer = await socket.sppReadAsync(clientNumber); // 使用await确保顺序读取。
+      let data = new Uint8Array(buffer);
+      if (data) {
+        console.info('sppRead success, data length = ' + data.byteLength);
+        // 在此处理接收到的数据。
+      }
+    }
+  } catch (err: BusinessError) {
+console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    socket.sppCloseClientSocket(clientNumber); // 发生错误时关闭连接。
+  }
+}
+```
+
 ## socket.getMaxReceiveDataSize<sup>22+</sup>
 
-getMaxReceiveDataSize(clientSocket: number): number
+ArkTS-Dyn: getMaxReceiveDataSize(clientSocket: number): number
+
+ArkTS-Sta: getMaxReceiveDataSize(clientSocket: int): int
 
 客户端和服务端均可使用，获取当前套接字链路类型下最大接收数据的大小。通过[socket.sppReadAsync](#socketsppreadasync18)或[socket.on('sppRead')](#socketonsppread)接收数据时，单次接收的数据大小受此返回值约束（SPP_RFCOMM链路类型无此限制）。例如在文件传输、数据同步等需要接收大量数据的场景中，可调用此接口获取单次接收的最大数据量，以便对接收数据进行分片处理。
 
@@ -648,22 +928,27 @@ getMaxReceiveDataSize(clientSocket: number): number
 - 若服务端使用，需在调用[socket.sppAccept](#socketsppaccept)后，且连接成功后使用。
 - 若套接字链路类型为[SPP_RFCOMM](#spptype)时，最大接收数据大小无限制且返回值为0。
 
-
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS-Dyn起始版本**：22
+
+**ArkTS-Sta起始版本**：26.1.0
 
 **参数：**
 
 | 参数名          | 类型                          | 必填   | 说明                                       |
 | ------------ | --------------------------- | ---- | ---------------------------------------- |
-| clientSocket | number                      | 是    | 客户端套接字的ID。<br>该值是调用[sppAccept](#socketsppaccept)或[sppConnect](#socketsppconnect)接口，通过其异步callback获取到的。                            |
+| clientSocket | ArkTS-Dyn: number<br>ArkTS-Sta: int | 是 | 客户端套接字的ID。<br>该值是调用[sppAccept](#socketsppaccept)或[sppConnect](#socketsppconnect)接口，通过其异步callback获取到的。 |
 
 **返回值：**
 
 | 类型                            | 说明         |
 | ----------------------------- | ---------- |
-| number | 返回最大接收数据的大小，单位：Byte。 |
+| ArkTS-Dyn: number<br>ArkTS-Sta: int | 返回最大接收数据的大小，单位：Byte。 |
 
 **示例：**
+
+ArkTS-Dyn示例：
 
 ```js
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -677,9 +962,26 @@ try {
 }
 ```
 
+ArkTS-Sta示例：
+
+```ts
+import { BusinessError } from '@ohos.base';
+import socket from '@ohos.bluetooth.socket';
+
+// 入参clientNumber由sppAccept或sppConnect接口获取。
+let clientSocket: int = 1;
+try {
+    let result: int = socket.getMaxReceiveDataSize(clientSocket);
+} catch (err: BusinessError) {
+console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+}
+```
+
 ## socket.getMaxTransmitDataSize<sup>22+</sup>
 
-getMaxTransmitDataSize(clientSocket: number): number
+ArkTS-Dyn: getMaxTransmitDataSize(clientSocket: number): number
+
+ArkTS-Sta: getMaxTransmitDataSize(clientSocket: int): int
 
 客户端和服务端均可使用，获取套接字当前链路类型下最大发送数据的大小。调用[socket.sppWrite](#socketsppwrite)或[socket.sppWriteAsync](#socketsppwriteasync18)发送数据时，单次发送的数据大小不应超过此返回值（SPP_RFCOMM链路类型无此限制）。例如在文件传输、音视频数据传输等需要发送大量数据的场景中，可调用此接口获取单次发送的最大数据量，以便对发送数据进行分片处理。
 
@@ -689,19 +991,25 @@ getMaxTransmitDataSize(clientSocket: number): number
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
+**ArkTS-Dyn起始版本**：22
+
+**ArkTS-Sta起始版本**：26.1.0
+
 **参数：**
 
 | 参数名          | 类型                          | 必填   | 说明                                       |
 | ------------ | --------------------------- | ---- | ---------------------------------------- |
-| clientSocket | number                      | 是    | 客户端套接字的ID。<br>该值是调用[sppAccept](#socketsppaccept)或[sppConnect](#socketsppconnect)接口，通过其异步callback获取到的。                            |
+| clientSocket | ArkTS-Dyn: number<br>ArkTS-Sta: int | 是 | 客户端套接字的ID。<br>该值是调用[sppAccept](#socketsppaccept)或[sppConnect](#socketsppconnect)接口，通过其异步callback获取到的。 |
 
 **返回值：**
 
 | 类型                            | 说明         |
 | ----------------------------- | ---------- |
-| number | 返回最大发送数据的大小，单位：Byte。 |
+| ArkTS-Dyn: number<br>ArkTS-Sta: int | 返回最大发送数据的大小，单位：Byte。 |
 
 **示例：**
+
+ArkTS-Dyn示例：
 
 ```js
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -715,19 +1023,40 @@ try {
 }
 ```
 
+ArkTS-Sta示例：
+
+```ts
+import { BusinessError } from '@ohos.base';
+import socket from '@ohos.bluetooth.socket';
+
+// 入参clientNumber由sppAccept或sppConnect接口获取。
+let clientSocket: int = 1;
+try {
+    let result: int = socket.getMaxTransmitDataSize(clientSocket);
+} catch (err: BusinessError) {
+console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+}
+```
+
 ## socket.isConnected<sup>22+</sup>
 
-isConnected(clientSocket: number): boolean
+ArkTS-Dyn: isConnected(clientSocket: number): boolean
+
+ArkTS-Sta: isConnected(clientSocket: int): boolean
 
 客户端和服务端均可使用，检查当前链路是否已连接。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
+**ArkTS-Dyn起始版本**：22
+
+**ArkTS-Sta起始版本**：26.1.0
+
 **参数：**
 
 | 参数名          | 类型                          | 必填   | 说明                                       |
 | ------------ | --------------------------- | ---- | ---------------------------------------- |
-| clientSocket | number                      | 是    | 客户端套接字的ID。<br>该值是调用[sppAccept](#socketsppaccept)或[sppConnect](#socketsppconnect)接口，通过其异步callback获取到的。                            |
+| clientSocket | ArkTS-Dyn: number<br>ArkTS-Sta: int | 是 | 客户端套接字的ID。<br>该值是调用[sppAccept](#socketsppaccept)或[sppConnect](#socketsppconnect)接口，通过其异步callback获取到的。 |
 
 **返回值：**
 
@@ -758,12 +1087,10 @@ try {
 <!--Table: 10%; 10%; 10%; 10%; 60%-->
 | 名称     | 类型                | 只读   | 可选   | 说明          |
 | ------ | ------------------- | ---- | ---- | ----------- |
-| uuid   | string              | 否    | 否    | RFCOMM套接字链路类型的服务UUID，例如"00001101-0000-1000-8000-00805F9B34FB"。<br>- 建议开发者使用自定义的服务UUID（可通过工具函数[util.generateRandomUUID](../apis-arkts/js-apis-util.md#utilgeneraterandomuuid9)生成），也可以使用标准协议定义的Serial Port UUID服务(00001101-0000-1000-8000-00805F9B34FB)。<br>- SppType设置为SPP_RFCOMM时该参数必选。<br>- SppType设置为SPP_L2CAP或SPP_L2CAP_BLE时设置为空字符串。|
-| secure | boolean             | 否    | 否    | 是否是安全通道。true表示是安全通道，false表示非安全通道。    |
-| type   | [SppType](#spptype)            | 否    | 否    | 蓝牙套接字链路类型。    |
-| psm<sup>20+</sup>   | number              | 否    | 是    |协议/服务多路复用器值，用于标识特定的服务数据传输通道。不填写该参数时默认值为-1。<br>对于客户端：<br>- SppType设置为SPP_RFCOMM时，该参数不填。<br>- SppType设置为SPP_L2CAP_BLE或SPP_L2CAP时，需和服务端的psm值保持一致。<br>对于服务端：<br>- SppType设置为SPP_RFCOMM时，该参数不填。<br>- SppType设置为SPP_L2CAP_BLE时，psm值必须由系统自动分配，有效值范围为[0x01, 0xFF]。<br>- SppType设置为SPP_L2CAP时，psm值可以主动设置或蓝牙子系统分配，若为主动设置，其有效范围为[0x01, 0xFEFF]，并且需要满足低位字节最低位必须为1，高位字节最低位必须为0；若为蓝牙子系统分配，该参数不填，可以通过[socket.getL2capPsm](#socketgetl2cappsm20)接口获取psm值。|
-
-
+| uuid | string | 否 | 否 | RFCOMM套接字链路类型的服务UUID，例如"00001101-0000-1000-8000-00805F9B34FB"。<br>- 建议开发者使用自定义的服务UUID（可通过工具函数[util.generateRandomUUID](../apis-arkts/js-apis-util.md#utilgeneraterandomuuid9)生成），也可以使用标准协议定义的Serial Port UUID服务(00001101-0000-1000-8000-00805F9B34FB)。<br>- SppType设置为SPP_RFCOMM时该参数必选。<br>- SppType设置为SPP_L2CAP或SPP_L2CAP_BLE时设置为空字符串。<br>**ArkTS-Dyn起始版本**：10<br>**ArkTS-Sta起始版本**：26.1.0 |
+| secure | boolean | 否 | 否 | 是否是安全通道。true表示是安全通道，false表示非安全通道。<br>**ArkTS-Dyn起始版本**：10<br>**ArkTS-Sta起始版本**：26.1.0 |
+| type | [SppType](#spptype) | 否 | 否 | 蓝牙套接字链路类型。<br>**ArkTS-Dyn起始版本**：10<br>**ArkTS-Sta起始版本**：26.1.0 |
+| psm<sup>20+</sup> | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否 | 是 | 协议/服务多路复用器值，用于标识特定的服务数据传输通道。不填写该参数时默认值为-1。<br>对于客户端：<br>- SppType设置为SPP_RFCOMM时，该参数不填。<br>- SppType设置为SPP_L2CAP_BLE或SPP_L2CAP时，需和服务端的psm值保持一致。<br>对于服务端：<br>- SppType设置为SPP_RFCOMM时，该参数不填。<br>- SppType设置为SPP_L2CAP_BLE时，psm值必须由系统自动分配，有效值范围为[0x01, 0xFF]。<br>- SppType设置为SPP_L2CAP时，psm值可以主动设置或蓝牙子系统分配，若为主动设置，其有效范围为[0x01, 0xFEFF]，并且需要满足低位字节最低位必须为1，高位字节最低位必须为0；若为蓝牙子系统分配，该参数不填，可以通过[socket.getL2capPsm](#socketgetl2cappsm20)接口获取psm值。<br>**ArkTS-Dyn起始版本**：20<br>**ArkTS-Sta起始版本**：26.1.0 |
 
 
 ## SppType
@@ -778,6 +1105,6 @@ try {
 
 | 名称         | 值  | 说明            |
 | ---------- | ---- | ------------- |
-| SPP_RFCOMM | 0    | 基于传统蓝牙（BR/EDR）的RFCOMM链路。 |
-| SPP_L2CAP<sup>20+</sup> | 1    | 基于传统蓝牙（BR/EDR）的L2CAP链路。 |
-| SPP_L2CAP_BLE<sup>20+</sup> | 2    | 基于低功耗蓝牙（BLE）的L2CAP链路。 |
+| SPP_RFCOMM | 0 | 基于传统蓝牙（BR/EDR）的RFCOMM链路。<br>**ArkTS-Dyn起始版本**：10<br>**ArkTS-Sta起始版本**：26.1.0 |
+| SPP_L2CAP<sup>20+</sup> | 1 | 基于传统蓝牙（BR/EDR）的L2CAP链路。<br>**ArkTS-Dyn起始版本**：20<br>**ArkTS-Sta起始版本**：26.1.0 |
+| SPP_L2CAP_BLE<sup>20+</sup> | 2 | 基于低功耗蓝牙（BLE）的L2CAP链路。<br>**ArkTS-Dyn起始版本**：20<br>**ArkTS-Sta起始版本**：26.1.0 |

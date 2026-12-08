@@ -11,6 +11,7 @@ a2dp模块提供了访问蓝牙音频接口的方法。
 
 > **说明：**
 >
+> 本模块同时支持ArkTS-Dyn、ArkTS-Sta。
 > 本模块首批接口从API version 10开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
 > 当前页面仅包含本模块的系统接口，其他公开接口参见[@ohos.bluetooth.a2dp (蓝牙a2dp模块)](js-apis-bluetooth-a2dp.md)。
 
@@ -20,6 +21,16 @@ a2dp模块提供了访问蓝牙音频接口的方法。
 ```js
 import { a2dp } from '@kit.ConnectivityKit';
 ```
+
+
+## A2dpSourceProfile
+
+该实例表示蓝牙媒体音频中的[A2DP Source](../../connectivity/bluetooth/terminology.md#a2dp-source)角色。
+- 该类继承于[BaseProfile](js-apis-bluetooth-a2dp.md#baseprofile)，因此可以使用其父类中的方法。
+- 使用该类的接口前，需通过[createA2dpSrcProfile](js-apis-bluetooth-a2dp.md#a2dpcreatea2dpsrcprofile)接口构造该类的实例。
+- 和该实例角色相对应的是[A2DP Sink](../../connectivity/bluetooth/terminology.md#a2dp-sink)角色。
+
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 
 ### connect
@@ -33,6 +44,10 @@ connect(deviceId: string): void
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
 
 **参数：**
 
@@ -80,6 +95,10 @@ disconnect(deviceId: string): void
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
+
 **参数：**
 
 | 参数名    | 类型     | 必填   | 说明      |
@@ -125,6 +144,10 @@ isAbsoluteVolumeSupported(deviceId: string, callback: AsyncCallback&lt;boolean&g
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS-Dyn起始版本**：11
+
+**ArkTS-Sta起始版本**：23
 
 **参数：**
 
@@ -173,6 +196,10 @@ isAbsoluteVolumeSupported(deviceId: string): Promise&lt;boolean&gt;
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS-Dyn起始版本**：11
+
+**ArkTS-Sta起始版本**：23
 
 **参数：**
 
@@ -226,6 +253,10 @@ isAbsoluteVolumeEnabled(deviceId: string, callback: AsyncCallback&lt;boolean&gt;
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
+**ArkTS-Dyn起始版本**：11
+
+**ArkTS-Sta起始版本**：23
+
 **参数：**
 
 | 参数名    | 类型     | 必填   | 说明      |
@@ -273,6 +304,10 @@ isAbsoluteVolumeEnabled(deviceId: string): Promise&lt;boolean&gt;
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS-Dyn起始版本**：11
+
+**ArkTS-Sta起始版本**：23
 
 **参数：**
 
@@ -326,6 +361,10 @@ enableAbsoluteVolume(deviceId: string, callback: AsyncCallback&lt;void&gt;): voi
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
+**ArkTS-Dyn起始版本**：11
+
+**ArkTS-Sta起始版本**：23
+
 **参数：**
 
 | 参数名    | 类型     | 必填   | 说明      |
@@ -375,6 +414,10 @@ enableAbsoluteVolume(deviceId: string): Promise&lt;void&gt;
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH 和 ohos.permission.MANAGE_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS-Dyn起始版本**：11
+
+**ArkTS-Sta起始版本**：23
 
 **参数：**
 
@@ -429,6 +472,10 @@ disableAbsoluteVolume(deviceId: string, callback: AsyncCallback&lt;void&gt;): vo
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
+**ArkTS-Dyn起始版本**：11
+
+**ArkTS-Sta起始版本**：23
+
 **参数：**
 
 | 参数名    | 类型     | 必填   | 说明      |
@@ -478,6 +525,10 @@ disableAbsoluteVolume(deviceId: string): Promise&lt;void&gt;
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH 和 ohos.permission.MANAGE_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS-Dyn起始版本**：11
+
+**ArkTS-Sta起始版本**：23
 
 **参数：**
 
@@ -531,6 +582,10 @@ getCurrentCodecInfo(deviceId: string): CodecInfo
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
+**ArkTS-Dyn起始版本**：11
+
+**ArkTS-Sta起始版本**：23
+
 **参数：**
 
 | 参数名    | 类型     | 必填   | 说明      |
@@ -580,6 +635,10 @@ getCurrentFullCodecInfo(deviceId: string): CodecInfoList[]
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS-Dyn起始版本**：19
+
+**ArkTS-Sta起始版本**：26.1.0
 
 **参数：**
 
@@ -631,6 +690,10 @@ setCurrentCodecInfo(deviceId: string, codecInfo: CodecInfo): void
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
+**ArkTS-Dyn起始版本**：11
+
+**ArkTS-Sta起始版本**：23
+
 **参数：**
 
 | 参数名    | 类型     | 必填   | 说明      |
@@ -673,7 +736,9 @@ try {
 
 ### disableAutoPlay<sup>12+</sup>
 
-disableAutoPlay(deviceId: string, duration: number): Promise&lt;void&gt;
+ArkTS-Dyn: disableAutoPlay(deviceId: string, duration: number): Promise&lt;void&gt;
+
+ArkTS-Sta: disableAutoPlay(deviceId: string, duration: int): Promise&lt;void&gt;
 
 限制设备在连接成功的若干毫秒内播放音乐。使用Promise异步回调。
 
@@ -683,12 +748,16 @@ disableAutoPlay(deviceId: string, duration: number): Promise&lt;void&gt;
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
+**ArkTS-Dyn起始版本**：12
+
+**ArkTS-Sta起始版本**：23
+
 **参数：**
 
 | 参数名    | 类型     | 必填   | 说明      |
 | ------ | ------ | ---- | ------- |
 | deviceId | string | 是    | 远端设备地址，例如："11:22:33:44:55:66"。 |
-| duration | number | 是    | 拦截时长，取值范围：[3000, 20000]，单位：ms。 |
+| duration | ArkTS-Dyn: number<br>ArkTS-Sta: int | 是    | 拦截时长，取值范围：[3000, 20000]，单位：ms。 |
 
 **返回值：**
 
@@ -712,6 +781,8 @@ disableAutoPlay(deviceId: string, duration: number): Promise&lt;void&gt;
 
 **示例：**
 
+ArkTS-Dyn示例：
+
 ```js
 import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 try {
@@ -722,6 +793,21 @@ try {
     });
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+}
+```
+
+ArkTS-Sta示例：
+
+```ts
+import { BusinessError } from '@ohos.base';
+let a2dpSrc: a2dp.A2dpSourceProfile = a2dp.createA2dpSrcProfile();
+try {
+    let durationNumber: int = 1000;
+    a2dpSrc.disableAutoPlay('11:22:33:44:55:66', durationNumber).then(() => {
+        console.info('disableAutoPlay success');
+    });
+} catch (err: BusinessError) {
+console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
 }
 ```
 
@@ -737,6 +823,10 @@ enableAutoPlay(deviceId: string): Promise&lt;void&gt;
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH 和 ohos.permission.MANAGE_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS-Dyn起始版本**：12
+
+**ArkTS-Sta起始版本**：23
 
 **参数：**
 
@@ -781,7 +871,9 @@ try {
 
 ### getAutoPlayDisabledDuration<sup>12+</sup>
 
-getAutoPlayDisabledDuration(deviceId: string): Promise&lt;number&gt;
+ArkTS-Dyn: getAutoPlayDisabledDuration(deviceId: string): Promise&lt;number&gt;
+
+ArkTS-Sta: getAutoPlayDisabledDuration(deviceId: string): Promise&lt;int&gt;
 
 获取拦截时长或自动播放开关。使用Promise异步回调。
 
@@ -790,6 +882,10 @@ getAutoPlayDisabledDuration(deviceId: string): Promise&lt;number&gt;
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH 和 ohos.permission.MANAGE_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS-Dyn起始版本**：12
+
+**ArkTS-Sta起始版本**：23
 
 **参数：**
 
@@ -801,7 +897,7 @@ getAutoPlayDisabledDuration(deviceId: string): Promise&lt;number&gt;
 
 | 类型                            | 说明         |
 | ----------------------------- | ---------- |
-| Promise&lt;number&gt; | 以Promise的形式返回结果。number为返回的拦截时长，单位：ms。如果返回-1，则表示允许设备在连接成功后自动播放音乐。 |
+| ArkTS-Dyn: Promise&lt;number&gt;<br>ArkTS-Sta: Promise&lt;int&gt; | 以Promise的形式返回结果。number为返回的拦截时长，单位：ms。如果返回-1，则表示允许设备在连接成功后自动播放音乐。 |
 
 **错误码**：
 
@@ -819,6 +915,8 @@ getAutoPlayDisabledDuration(deviceId: string): Promise&lt;number&gt;
 
 **示例：**
 
+ArkTS-Dyn示例：
+
 ```js
 import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 try {
@@ -826,6 +924,196 @@ try {
     a2dpSrc.getAutoPlayDisabledDuration('11:22:33:44:55:66').then((data: number) => {
         console.info('number' + JSON.stringify(data));
     });
+} catch (err) {
+    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+}
+```
+
+ArkTS-Sta示例：
+
+```ts
+import { BusinessError } from '@ohos.base';
+let a2dpSrc: a2dp.A2dpSourceProfile = a2dp.createA2dpSrcProfile();
+try {
+    a2dpSrc.getAutoPlayDisabledDuration('11:22:33:44:55:66').then((data: int) => {
+        console.info('getAutoPlayDisabledDuration success');
+    });
+} catch (err: BusinessError) {
+console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+}
+```
+
+
+## A2dpSinkProfile
+
+该实例表示蓝牙媒体音频中的[A2DP Sink](../../connectivity/bluetooth/terminology.md#a2dp-sink)角色。
+- 该类继承于[BaseProfile](js-apis-bluetooth-a2dp.md#baseprofile)，因此可以使用其父类中的方法。
+- 使用该类的接口前，需通过[createA2dpSnkProfile](js-apis-bluetooth-a2dp.md#a2dpcreatea2dpsnkprofile)接口构造该类的实例。
+- 和该实例角色相对应的是[A2DP Source](../../connectivity/bluetooth/terminology.md#a2dp-source)角色。
+
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：26.0.1
+
+**ArkTS-Sta起始版本**：26.1.0
+
+
+### connect
+
+connect(deviceId: string): void
+
+向远端设备发起A2DP Sink连接。
+
+**系统接口**：此接口为系统接口。
+
+**需要权限**：ohos.permission.ACCESS_BLUETOOTH
+
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS-Dyn起始版本**：26.0.1
+
+**ArkTS-Sta起始版本**：26.1.0
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名    | 类型     | 必填   | 说明      |
+| ------ | ------ | ---- | ------- |
+| deviceId | string | 是    | 远端设备地址，例如："11:22:33:44:55:66"。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | ---------------------------- |
+|201 | Permission verification failed. The application does not have the permission required to call the API. |
+|202 | Permission verification failed. A non-system application calls a system API. |
+|801 | Capability not supported. |
+|2900003 | Bluetooth disabled. |
+|2900004 | Profile not supported. |
+|2900099 | Internal system error. For example, IPC error. Detailed error messages can be used to assist in locating the problem. |
+|2904000 | The a2dp sink service is not running. |
+|2904002 | The connection is rejected due to the connection policy. For example, connection limit restrictions. |
+
+**示例：**
+
+```js
+import { BusinessError } from '@kit.BasicServicesKit';
+try {
+    let a2dpSink = a2dp.createA2dpSnkProfile();
+    a2dpSink.connect('11:22:33:44:55:66');
+} catch (err) {
+    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+}
+```
+
+
+### disconnect
+
+disconnect(deviceId: string): void
+
+断开与远端设备的A2DP Sink连接。
+
+**系统接口**：此接口为系统接口。
+
+**需要权限**：ohos.permission.ACCESS_BLUETOOTH
+
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS-Dyn起始版本**：26.0.1
+
+**ArkTS-Sta起始版本**：26.1.0
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名    | 类型     | 必填   | 说明      |
+| ------ | ------ | ---- | ------- |
+| deviceId | string | 是    | 远端设备地址，例如："11:22:33:44:55:66"。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | ---------------------------- |
+|201 | Permission verification failed. The application does not have the permission required to call the API. |
+|202 | Permission verification failed. A non-system application calls a system API. |
+|801 | Capability not supported. |
+|2900003 | Bluetooth disabled. |
+|2900004 | Profile not supported. |
+|2900099 | Internal system error. For example, IPC error. Detailed error messages can be used to assist in locating the problem. |
+|2904000 | The a2dp sink service is not running. |
+
+**示例：**
+
+```js
+import { BusinessError } from '@kit.BasicServicesKit';
+try {
+    let a2dpSink = a2dp.createA2dpSnkProfile();
+    a2dpSink.disconnect('11:22:33:44:55:66');
+} catch (err) {
+    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+}
+```
+
+
+### getPlayingState
+
+getPlayingState(deviceId: string): PlayingState
+
+获取设备播放状态。
+
+**系统接口**：此接口为系统接口。
+
+**需要权限**：ohos.permission.ACCESS_BLUETOOTH
+
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS-Dyn起始版本**：26.0.1
+
+**ArkTS-Sta起始版本**：26.1.0
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名    | 类型     | 必填   | 说明      |
+| ------ | ------ | ---- | ------- |
+| deviceId | string | 是    | 远端设备地址，例如："11:22:33:44:55:66"。 |
+
+**返回值：**
+
+| 类型                            | 说明         |
+| ----------------------------- | ---------- |
+| [PlayingState](js-apis-bluetooth-a2dp.md#playingstate) | 返回播放状态。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | ---------------------------- |
+|201 | Permission verification failed. The application does not have the permission required to call the API. |
+|202 | Permission verification failed. A non-system application calls a system API. |
+|801 | Capability not supported. |
+|2900003 | Bluetooth disabled. |
+|2900004 | Profile not supported. |
+|2900099 | Internal system error. For example, IPC error. Detailed error messages can be used to assist in locating the problem. |
+|2904001 | The a2dp sink not connected. |
+
+**示例：**
+
+```js
+import { BusinessError } from '@kit.BasicServicesKit';
+try {
+    let a2dpSink = a2dp.createA2dpSnkProfile();
+    let state = a2dpSink.getPlayingState('11:22:33:44:55:66');
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
 }

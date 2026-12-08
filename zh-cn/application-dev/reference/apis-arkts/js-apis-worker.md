@@ -84,7 +84,11 @@ Worker线程的优先级枚举，各优先级对应关系请参考[QoS等级定�
 | onmessage<sup>9+</sup> | (event: [MessageEvents](#messageevents9)) => void | 否 | 是 | 回调函数。表示宿主线程接收到来自其创建的Worker通过workerPort.[postMessage](#postmessage9-3)或workerPort.[postMessageWithSharedSendable](#postmessagewithsharedsendable12-1)接口发送的消息时被调用的事件处理程序，处理程序在宿主线程中执行。其中回调函数中event类型为[MessageEvents](#messageevents9)，表示收到的Worker线程发送的消息数据。默认值为undefined。<br/>以下错误码的详细介绍请参见[语言基础类库错误码](errorcode-utils.md)。<br/>- 10200004：The Worker instance is not running.<br/>- 10200005：The called API is not supported in the worker thread.<br/>**原子化服务API**：从API version 11开始，该属性支持在原子化服务中使用。|
 | onmessageerror<sup>9+</sup> | (event: [MessageEvents](#messageevents9)) => void | 否 | 是 | 回调函数。用于处理Worker对象接收到的无法被序列化的消息。该处理程序在宿主线程中执行，event类型为[MessageEvents](#messageevents9)，表示收到的Worker消息数据。默认值为undefined。<br/>以下错误码的详细介绍请参见[语言基础类库错误码](errorcode-utils.md)。<br/>- 10200004：The Worker instance is not running.<br/>- 10200005：The called API is not supported in the worker thread.<br/>**原子化服务API**：从API version 11开始，该属性支持在原子化服务中使用。|
 
-使用Worker模块时，API version 18及之后的版本建议在宿主线程中注册onAllErrors回调，以捕获Worker线程生命周期内的各种异常。API version 18之前的版本应注册onerror回调。如果未注册onAllErrors或onerror回调，当Worker线程出现异常时会发生崩溃问题。注意，onerror接口仅能捕获onmessage回调中的同步异常，捕获异常后，Worker线程将进入销毁流程，无法继续使用。
+使用Worker模块时，API version 18及之后的版本建议在宿主线程中注册onAllErrors回调，以捕获Worker线程生命周期内的各种异常。API version 18之前的版本应注册onerror回调。
+
+> **注意：**
+>
+> onerror接口仅能捕获onmessage回调中的同步异常，捕获异常后，Worker线程将进入销毁流程，无法继续使用。
 
 onAllErrors接口与onerror接口之间的行为差异如下：
 
@@ -100,7 +104,13 @@ onAllErrors接口与onerror接口之间的行为差异如下：
 
     onerror接口捕获异常后，Worker线程会进入销毁流程，无法继续使用。这意味着在onerror触发后，Worker线程将被终止，后续操作将无法进行。
 
-3. 适用场景
+3. 回调未注册或注册值为undefined时的行为
+
+    onAllErrors未注册或注册值为undefined时，Worker线程中发生的异常会被静默吞掉，不会向外抛出，Worker线程也不会终止。
+
+    onerror未注册或注册值为undefined时，Worker线程中发生的异常仍会以JS Error形式抛出，可能导致应用崩溃。
+
+4. 适用场景
 
     onAllErrors接口适用于捕获Worker线程中所有类型异常的场景，特别是确保异常发生后Worker线程仍能继续运行的复杂场景。
 

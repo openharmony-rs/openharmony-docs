@@ -701,7 +701,7 @@ MultithreadingDetectionOptions是一个接口类，用于配置[ArkTSVM.setMulti
 
 ## ArkTSVM<sup>23+</sup>
 
-ArkTSVM是一个类，用于给开发者提供虚拟机的诊断与维护能力，包括多线程安全检测、堆内存信息获取、内存泄漏防护、全局引用追踪、全局句柄数量查询、堆内存预警和GC触发提示等功能。
+ArkTSVM是一个类，用于给开发者提供虚拟机的诊断与维护能力，包括多线程安全检测、堆内存信息获取、内存泄漏防护、全局引用追踪、全局句柄数量查询、堆内存预警、GC触发提示以及句柄/原始类型存储收缩优化等功能。
 
 ### setMultithreadingDetectionEnabled<sup>23+</sup>
 
@@ -1084,6 +1084,36 @@ import { util } from '@kit.ArkTS';
 
 let count: number = util.ArkTSVM.getGlobalHandleCount();
 console.info(`current global handle count: ${count}`);
+```
+
+### enableHandleMemoryOptimization
+
+static enableHandleMemoryOptimization(): void
+
+开启按比例的句柄/原始类型存储收缩优化。默认关闭；一旦开启将无法关闭。开启前使用传统的保守收缩策略。
+
+适用于开发者期望在虚拟机收缩句柄存储与原始类型存储时，按实际使用比例进行回收，从而获得更优内存占用收益的场景。
+
+> **说明：**
+>
+> - 该接口开启后不可关闭，在进程生命周期内持续生效。
+> - 该接口仅在动态执行模式下生效。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**ArkTS模式：** 该接口仅适用于ArkTS-Dyn。
+
+**系统能力：** SystemCapability.Utils.Lang
+
+**ArkTS-Dyn起始版本：** 26.1.0
+
+**示例：**
+
+```ts
+import { util } from '@kit.ArkTS';
+
+// 在应用启动早期调用一次即可全局生效，无需重复调用
+util.ArkTSVM.enableHandleMemoryOptimization();
 ```
 
 ## HeapMemoryThreshold<sup>24+</sup>
