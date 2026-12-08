@@ -159,9 +159,9 @@ CounterV2InlineStyleOptions定义了数值内联型CounterV2的属性和事件�
 
 | 名称      | 类型                   | 只读 | 可选 | 说明                                                   |
 | --------- | ---------------------- | ---- | ---- | ------------------------------------------------------ |
-| value     | number                 | 否  | 是  | 设置CounterV2的初始值。<br>默认值：0<br>有效值范围：[min, max]，其中min和max分别对应CounterV2的最小值和最大值。<br>值为undefined时，按默认值处理。<br>边界处理：若value小于min则按min处理，若value大于max则按max处理。 |
+| value     | number                 | 否  | 是  | 设置CounterV2的初始值。<br>默认值：0<br>取值范围：[min, max]，其中min和max分别对应CounterV2的最小值和最大值。<br>值为undefined时，按默认值处理。<br>边界处理：若value小于min则按min处理，若value大于max则按max处理。 |
 | min       | number                 | 否  | 是  | 设置CounterV2的最小值。<br>默认值：0<br>取值范围：(-∞, max]<br>超出取值范围时（即设置值大于max），按max处理。<br>值为undefined时，按默认值处理。 |
-| max       | number                 | 否  | 是  | 设置CounterV2的最大值。<br>默认值：999<br>取值范围：[min, +∞)<br>超出取值范围时（即设置值小于min），按min处理。<br>值为undefined时，按默认值处理。 |
+| max       | number                 | 否  | 是  | 设置CounterV2的最大值。<br>默认值：999<br>取值范围：[min, +∞)<br>超出取值范围时（即设置值小于min），min按max处理。<br>值为undefined时，按默认值处理。 |
 | textWidth | number                 | 否  | 是  | 设置数值文本的宽度。<br>默认值：自适应文本宽度。<br>取值范围：[0, +∞)<br>单位：vp<br>超出取值范围时（即设置值小于0），按0处理。<br>值为undefined时，按默认值处理。 |
 | onChange  | [OnInlineCounterV2Change](#oninlinecounterv2change) | 否  | 是  | 数值改变时，触发该回调。回调参数value表示当前显示的数值。<br>使用场景：当需要在数值变化时执行自定义操作（如更新关联数据、触发业务逻辑、记录日志等）时传入此回调。<br>默认值：undefined，表示数值改变时不触发该回调。<br>值为undefined时，按默认值处理。 |
 
@@ -223,9 +223,9 @@ CounterV2DateData的构造函数用于初始化日期对象。
 
 | 参数名 | 类型 | 必填 | 说明 |
 | ---------- | ------ |  ------ | ---------------------------- |
-| year       | number |  是 | 日期内联型的年份。取值范围：[1, 5000]。超出取值范围按默认值处理。 |
-| month      | number |  是 | 日期内联型的月份。取值范围：[1, 12]。超出取值范围按默认值处理。 |
-| day        | number |  是 | 日期内联型的日。取值范围：[1, 31]。必须为合法日期，如month为2月时，day传入30将视为异常值，按默认值处理。超出取值范围按默认值处理。 |
+| year       | number |  是 | 日期内联型的年份。取值范围：[1, 5000]。默认值：1。超出取值范围按默认值处理。 |
+| month      | number |  是 | 日期内联型的月份。取值范围：[1, 12]。默认值：1。超出取值范围按默认值处理。 |
+| day        | number |  是 | 日期内联型的日。取值范围：[1, 31]。默认值：1。必须为合法日期，如month为2月时，day传入30将视为异常值，按默认值处理。超出取值范围按默认值处理。 |
 
 ### toString
 
