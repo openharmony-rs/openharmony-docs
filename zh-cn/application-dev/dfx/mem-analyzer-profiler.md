@@ -21,7 +21,7 @@ profiler子命令（别名`prof`）是mem-analyzer工具的采集入口，通过
 - **连接设备**：通过USB连接OpenHarmony设备，并在开发者选项中开启USB调试。可在命令行运行`hdc list targets`验证设备是否连接成功，连接成功会输出设备序列号。
 - **设备API版本满足要求**：各采集类型对设备API版本的要求见[采集类型说明](#采集类型说明)。
 - **目标应用已安装**：采集`snapshot`和句柄类（`globalhandle`、`allhandle`、`localhandle`）数据时，目标必须是设备上已安装的应用；采集其余类型（`nativeheap`、`nativeleaks`、`fd`、`dma`、`thread`、`ashmem`）数据时也可为系统进程，详见[参数列表](#参数列表)中`<目标应用>`的说明。可通过`mem-analyzer profiler --list-apps`查看设备上已安装的应用列表。
-- **目标应用签名**：非root设备上无法采集release签名应用，会提示`permission check failed`错误；请使用debug签名版本的应用，或在已root的OpenHarmony设备上采集。
+- **目标应用签名**：采集的目标应用仅支持[使用调试证书签名的debug应用](hiprofiler.md#使用调试证书签名的应用)。<!--Del-->已root的设备上支持采集release应用。<!--DelEnd-->
 
 ## 参数列表
 
