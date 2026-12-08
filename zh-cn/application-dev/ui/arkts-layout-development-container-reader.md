@@ -493,8 +493,6 @@ import {ContainerReader,  Size} from '@kit.ArkUI';
 struct AdaptiveCard {
   @State containerSize: Size = { width: 0, height: 0 };
   @State widthBp: WidthBreakpoint = WidthBreakpoint.WIDTH_MD;
-  @Prop title: string = 'Card Title';
-  @Prop content: string = 'Card content text';
 
   build() {
     ContainerReader({
@@ -525,10 +523,7 @@ struct AdaptiveCardExample {
         .fontColor('#707070')
         .alignSelf(ItemAlign.Start)
 
-      AdaptiveCard({
-        title: 'Small Card',
-        content: 'This card adapts to small containers with vertical layout.'
-      })
+      AdaptiveCard()
         .width(200)
         .height(200)
 
@@ -537,10 +532,7 @@ struct AdaptiveCardExample {
         .fontColor('#707070')
         .alignSelf(ItemAlign.Start)
 
-      AdaptiveCard({
-        title: 'Large Card',
-        content: 'This card adapts to large containers with horizontal layout.'
-      })
+      AdaptiveCard()
         .width(300)
         .height(150)
     }
