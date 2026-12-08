@@ -77,7 +77,7 @@ C/C++开发建议搭配[OH_AudioStreamBuilderStruct](../../reference/apis-audio-
 
    > **说明：**
    >
-   > 内录启动时还会进行用户授权检查，部分设备会展示系统授权或隐私提示弹窗，授权结果通过`requestPlaybackCaptureStart()`回调返回。
+   > 内录启动时还会进行用户授权检查，部分设备会展示系统授权或隐私提示弹框，授权结果通过`requestPlaybackCaptureStart()`回调返回。
 
    <!-- @[SetPlaybackCaptureMode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioCaptureSampleJS/entry/src/main/ets/pages/PlaybackCapture.ets) --> 
    

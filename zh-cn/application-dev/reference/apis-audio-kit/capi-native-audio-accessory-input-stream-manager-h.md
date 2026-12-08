@@ -151,7 +151,7 @@ typedef bool (*OH_AudioAccessoryInputStream_ReleaseCallback)(OH_AudioAccessory *
 | 名称 | 描述 |
 | -- | -- |
 | [OH_AudioAccessory](capi-ohaudio-oh-audioaccessory.md) *accessory | 该输入流所属的音频配件。 |
-| [OH_AudioAccessoryInputStream](capi-ohaudio-oh-audioaccessoryinputstream.md) *stream | 即将释放的输入流（录音/采集流）句柄。 |
+| [OH_AudioAccessoryInputStream](capi-ohaudio-oh-audioaccessoryinputstream.md) *stream | 即将释放的输入流句柄。 |
 
 **返回：**
 
@@ -214,7 +214,7 @@ typedef bool (*OH_AudioAccessoryInputStream_GetFramePositionCallback)(OH_AudioAc
 
 | 类型 | 说明 |
 | -- | -- |
-| bool | true：获取帧位置成功。<br>false：获取帧位置失败。 |
+| bool | true：获取采集位置成功。<br>false：获取采集位置失败。 |
 
 ### OH_AudioAccessoryInputStreamManager_RegisterStartCallback()
 
@@ -403,7 +403,7 @@ OH_AudioCommon_Result OH_AudioAccessoryInputStreamManager_Write(OH_AudioAccessor
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_AudioCommon_Result](capi-native-audio-common-h.md#oh_audiocommon_result) | AUDIOCOMMON_RESULT_SUCCESS：函数执行成功。<br>AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM：参数为空。<br>AUDIOCOMMON_RESULT_ERROR_FRAME_LENGTH_MISMATCH：音频数据帧长度与当前输入流配置不匹配。<br>AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE：输入流未启动或需注册的流回调未全部注册。<br>AUDIOCOMMON_RESULT_ERROR_SYSTEM：音频服务进程死亡。 |
+| [OH_AudioCommon_Result](capi-native-audio-common-h.md#oh_audiocommon_result) | AUDIOCOMMON_RESULT_SUCCESS：函数执行成功。<br>AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM：参数为空。<br>AUDIOCOMMON_RESULT_ERROR_FRAME_LENGTH_MISMATCH：音频数据帧长度与当前输入流配置不匹配。<br>AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE：输入流未启动、需注册的流回调未全部注册，或与同一输入流的停止或释放回调并发调用时停止或释放操作先完成。<br>AUDIOCOMMON_RESULT_ERROR_SYSTEM：音频服务进程死亡。 |
 
 ### OH_AudioAccessoryInputStreamManager_GetWritableSize()
 
@@ -427,7 +427,7 @@ OH_AudioCommon_Result OH_AudioAccessoryInputStreamManager_GetWritableSize(OH_Aud
 | 名称 | 描述 |
 | -- | -- |
 | [OH_AudioAccessoryInputStream](capi-ohaudio-oh-audioaccessoryinputstream.md) *stream | 输入流句柄指针。 |
-| uint32_t *writableSize | 输出参数，返回可写入大小，单位为字节（Byte）。 |
+| uint32_t *writableSize | 输出参数，返回可写大小，单位为字节（Byte）。 |
 
 **返回：**
 
