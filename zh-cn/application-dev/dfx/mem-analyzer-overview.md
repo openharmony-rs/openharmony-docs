@@ -73,7 +73,7 @@ mem-analyzer工具的子命令及其功能如下：
 > shasum -a 256 mem-analyzer-{version}-mac-arm64.tar.gz
 > shasum -a 256 mem-analyzer-{version}-mac-x64.tar.gz
 >
-># linux
+> # linux
 > shasum -a 256 mem-analyzer-{version}-linux.tar.gz
 > ```
 
