@@ -1,11 +1,11 @@
 # oh_device_manager.h
 <!--Kit: Distributed Service Kit-->
-<!--Subsystem: DistributedSched-->
+<!--Subsystem: DistributedHardware-->
 <!--Owner: @liwei_hw-->
 <!--Designer: @hwzhangchuang-->
 <!--Tester: @zhaodengqi-->
-<!--Adviser: @hu-zhiqiong-->
-<!-- md-trans-meta sourceCommit=0b22f00bae61f1d2be7eb85b15ea1e049250c919 translatedAt=2026-11-03T10:53:52.956Z pushedAt=2026-11-03T11:23:49.089Z nl=1 -->
+<!--Adviser: @hu-zhiqiang1-->
+<!-- md-trans-meta sourceCommit=779c5aed00d4c156fd9fb43d69171815e990e7f1 translatedAt=2026-12-03T11:49:55.044Z pushedAt=2026-12-08T11:40:30.576Z nl=1 -->
 
 ## Overview
 
@@ -40,7 +40,7 @@ int32_t OH_DeviceManager_GetLocalDeviceName(char **localDeviceName, unsigned int
 
 **Description**
 
-Obtains the local device display name.<br> The device display name involves the user's privacy. The app is required to provide a privacy statement to declare the purpose of the device display name.
+Obtains the local device display name.<br> The device display name involves the user's privacy data. The application is required to provide a relevant privacy statement to declare the purpose of the device display name.<br>This API supports only C++ calls. For C projects, use [OH_DeviceManager_GetLocalDeviceNameC()](#oh_devicemanager_getlocaldevicenamec). During migration, the len parameter is changed from a reference to an address (&len -> *len).
 
 **Required permissions**: ohos.permission.READ_LOCAL_DEVICE_NAME
 
@@ -54,7 +54,7 @@ Obtains the local device display name.<br> The device display name involves the 
 
 | Parameter| Description|
 | -- | -- |
-| char **localDeviceName | Pointer to the name string of the local device display name. You need to manually release the space resources after use. If the app has the **ohos.permission.READ_LOCAL_DEVICE_NAME** permission, the device display name is returned; otherwise, the default device name is returned. |
+| char **localDeviceName | Pointer to the address of the string representing the local device display name. After use, call **delete[]** to free memory (**delete[] *localDeviceName;**). If the application has the **ohos.permission.READ_LOCAL_DEVICE_NAME** permission, the device display name is returned; otherwise, the default device name is returned. |
 | unsigned int &len | Length of the name string of the local device display name, in bytes. |
 
 **Return value**
@@ -81,8 +81,8 @@ Obtains the local device display name.<br> The device display name involves the 
 
 | Name | Description |
 | -- | -- |
-| char **localDeviceName | Pointer to the address of the local device display name string. You need to manually release the space resources after use. If the app has the **ohos.permission.READ_LOCAL_DEVICE_NAME** permission, the device display name is returned; otherwise, the default device name is returned. |
-| unsigned int *len | Pointer to the address of the length of the local device display name string. You need to manually release the space resources after use. Unit: byte. |
+| char **localDeviceName | Pointer to the address of the string representing the local device display name. After use, call **delete[]** to free memory (**delete[] *localDeviceName;**). If the application has the **ohos.permission.READ_LOCAL_DEVICE_NAME** permission, the device display name is returned; otherwise, the default device name is returned. |
+| unsigned int *len | Pointer to the address of the length of the local device display name string, in bytes. |
 
 **Return**
 

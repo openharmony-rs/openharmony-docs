@@ -6,6 +6,7 @@
 <!--Designer: @JiDong-CS1-->
 <!--Tester: @pan9f-->
 <!--Adviser: @zengyawen-->
+<!-- md-trans-meta sourceCommit=4e935159638f9fa18dd30c2579c564ae63120895 translatedAt=2026-12-03T11:24:02.672Z pushedAt=2026-12-09T06:50:30.171Z nl=1 -->
 
 This module provides APIs for managing local OS account authorization. You can use the APIs in this namespace to request authorization for specified [privileges](#privilege). These privileges are granted based on authorization policies and user consent.
 
@@ -84,9 +85,9 @@ When the app is in the foreground and there is no valid authorization, the autho
 
 For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
 
-| ID| Error Message                                                    |
+| ID | Error Message                                                     |
 | -------- | ------------------------------------------------------------ |
-| 201      | Permission denied.                                           |
+| 201      | Permission verification failed. The application does not have the permission required to call the API.|
 | 12300001 | The system service works abnormally.                         |
 | 12300302 | User interaction is required but not allowed.<br>Possible causes: 1. The specified UI context is invalid; 2. The application is not in the foreground.<br>Suggested solutions: Ensure the application is in the foreground and pass a valid UIAbilityContext.                |
 | 12300304 | Authorization service is busy. <br>Possible cause: Another authorization is being processed.                               |
@@ -97,7 +98,7 @@ For details about the error codes, see [Account Management Error Codes](errorcod
 import { authorization, BusinessError } from '@kit.BasicServicesKit';
 import { common } from '@kit.AbilityKit';
 
-// Obtain UIAbilityContext.
+// Obtain the UIAbilityContext.
 let context = this.getUIContext().getHostContext() as common.UIAbilityContext;
 
 try {
@@ -114,11 +115,80 @@ try {
 }
 ```
 
+### requestBatchAuthorization
+
+requestBatchAuthorization(privileges: Array&lt;Privilege&gt;, context: UIAbilityContext): Promise&lt;Map&lt;Privilege, AuthorizationResult&gt;&gt;
+
+Requests batch authorization of specified privileges to the current process. This API uses a promise to return the result.
+
+When the app is in the foreground and no valid authorization exists, the authorization dialog box is displayed as a modal application dialog box. If a valid authorization already exists, it is reused directly.
+
+**Since:** 26.1.0
+
+**System capability**: SystemCapability.Account.OsAccount
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Required permissions:** ohos.permission.REQUEST_LOCAL_ACCOUNT_AUTHORIZATION
+
+**Parameters**
+
+| Name       | Type                                                                                      | Mandatory | Description                        |
+| ---------- | ----------------------------------------------------------------------------------------- | ---- | --------------------------- |
+| privileges | Array&lt;[Privilege](#privilege)&gt;                                                      | Yes   | Array of target privileges, which must be a non-empty array with a maximum length of 5. |
+| context    | [UIAbilityContext](../apis-ability-kit/js-apis-inner-application-uiAbilityContext.md)    | Yes   | Context of the UIAbility that hosts the authorization dialog box. |
+
+**Return value**
+
+| Type                                                                                                            | Description                                                              |
+| --------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| Promise&lt;Map&lt;[Privilege](#privilege), [AuthorizationResult](#authorizationresult)&gt;&gt;                  | Promise used to return the authorization result. Each input privilege corresponds to an [AuthorizationResult](#authorizationresult). |
+
+**Error codes**
+
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+
+| ID| Error Message                                                    |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 12300001 | The system service works abnormally.                         |
+| 12300002 | The privileges array is empty or exceeds the batch limit.   |
+| 12300302 | User interaction is required but not allowed.<br>Possible causes: 1. The specified UI context is invalid; 2. The application is not in the foreground.<br>Suggested solutions: Ensure the application is in the foreground and pass a valid UIAbilityContext.                |
+| 12300304 | Authorization service is busy. <br>Possible cause: Another authorization is being processed.                               |
+
+**Example**
+
+```ts
+import { authorization, BusinessError } from '@kit.BasicServicesKit';
+import { common } from '@kit.AbilityKit';
+
+// Obtain UIAbilityContext.
+let context = this.getUIContext().getHostContext() as common.UIAbilityContext;
+
+try {
+  authorization.getAuthorizationManager().requestBatchAuthorization(
+    [
+      authorization.Privilege.PRIVILEGE_OPERATE_RAW_NET_PACKETS,
+      authorization.Privilege.PRIVILEGE_MONITOR_RAW_USB_PACKETS
+    ], context
+  ).then((result: Map<authorization.Privilege, authorization.AuthorizationResult>) => {
+    result.forEach((value: authorization.AuthorizationResult, key: authorization.Privilege) => {
+      console.info(`requestBatchAuthorization: privilege=${key}, resultCode=${value.resultCode}`);
+    });
+  }).catch((err: BusinessError) => {
+    console.error(`requestBatchAuthorization failed, code is ${err.code}, message is ${err.message}`);
+  });
+} catch (e) {
+  const err = e as BusinessError;
+  console.error(`requestBatchAuthorization exception: code is ${err.code}, message is ${err.message}`);
+}
+```
+
 ### hasAuthorization
 
 hasAuthorization(privilege: Privilege): Promise&lt;boolean&gt;
 
-Checks whether the current process has specified authorization. This API uses a promise to return the result.
+Checks whether the current process has authorization for the specified privilege. This API uses a promise to return the result.
 
 **Since:** 26.0.1
 

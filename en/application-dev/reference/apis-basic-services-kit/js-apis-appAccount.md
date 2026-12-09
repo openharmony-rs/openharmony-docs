@@ -6,6 +6,7 @@
 <!--Designer: @JiDong-CS1-->
 <!--Tester: @pan9f-->
 <!--Adviser: @zengyawen-->
+<!-- md-trans-meta sourceCommit=87d2e4aee53e699c8642edaa72bd3483051265c2 translatedAt=2026-12-03T11:13:33.760Z pushedAt=2026-12-09T02:36:05.375Z nl=1 -->
 
 The **appAccount** module provides APIs for adding, deleting, modifying, and querying application account information. The application-level account isolation mechanism is used for application account management. The account information of each application is managed separately.
 
@@ -60,11 +61,10 @@ Creates an application account with the given name. This API uses an asynchronou
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message|
 | ------- | ------- |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.|
 | 12300001 | System service exception. |
 | 12300002 | Invalid name. |
 | 12300004 | Account already exists. |
@@ -107,11 +107,10 @@ Creates an application account with custom data. This API uses an asynchronous c
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message|
 | ------- | ------- |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.|
 | 12300001 | System service exception. |
 | 12300002 | Invalid name or options. |
 | 12300004 | Account already exists. |
@@ -164,11 +163,10 @@ Creates an application account with custom data. This API uses a promise to retu
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message|
 | ------- | -------|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.|
 | 12300001 | System service exception. |
 | 12300002 | Invalid name or options. |
 | 12300004 | Account already exists. |
@@ -213,11 +211,10 @@ Creates an application account automatically by the authenticator based on the s
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message|
 | ------- | -------|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.|
 | 12300001 | System service exception. |
 | 12300002 | Invalid owner. |
 | 12300007 | The number of accounts reaches the upper limit. |
@@ -288,11 +285,10 @@ Creates an application account implicitly based on the specified account owner a
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message|
 | ------- | ------- |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.|
 | 12300001 | System service exception. |
 | 12300002 | Invalid owner or options. |
 | 12300007 | The number of accounts reaches the upper limit. |
@@ -366,11 +362,10 @@ Removes an application account. This API uses an asynchronous callback to return
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message|
 | ------- | ------- |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.|
 | 12300001 | System service exception. |
 | 12300002 | Invalid name. |
 | 12300003 | Account not found. |
@@ -416,11 +411,10 @@ Removes an application account. This API uses a promise to return the result.
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message|
 | ------- | ------- |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.|
 | 12300001 | System service exception. |
 | 12300002 | Invalid name. |
 | 12300003 | Account not found. |
@@ -461,7 +455,7 @@ Sets the access to the data of an account for an application. This API uses an a
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message|
 | ------- | -------|
@@ -514,7 +508,7 @@ Sets the access to the data of an account for an application. This API uses a pr
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message|
 | ------- | -------|
@@ -559,11 +553,10 @@ Checks whether the caller can access the account data that belongs to the target
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message|
 | ------- | ------- |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.|
 | 12300001 | System service exception. |
 | 12300002 | Invalid name or bundleName. |
 | 12300003 | Account not found. |
@@ -611,11 +604,10 @@ Checks whether the caller can access the account data that belongs to the target
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message|
 | ------- | -------|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.|
 | 12300001 | System service exception. |
 | 12300002 | Invalid name or bundleName. |
 | 12300003 | Account not found. |
@@ -661,8 +653,7 @@ For details about the error codes, see [Account Management Error Codes](errorcod
 
 | ID| Error Message|
 | ------- | -------|
-| 201 | Permission denied.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
 | 12300001 | System service exception. |
 | 12300002 | Invalid name. |
 | 12300003 | Account not found. |
@@ -711,8 +702,7 @@ For details about the error codes, see [Account Management Error Codes](errorcod
 
 | ID| Error Message|
 | ------- | ------- |
-| 201 | Permission denied.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
 | 12300001 | System service exception. |
 | 12300002 | Invalid name. |
 | 12300003 | Account not found. |
@@ -757,8 +747,7 @@ For details about the error codes, see [Account Management Error Codes](errorcod
 
 | ID| Error Message|
 | ------- | ------- |
-| 201 | Permission denied.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
 | 12300001 | System service exception. |
 | 12300002 | Invalid name. |
 | 12300003 | Account not found. |
@@ -810,8 +799,7 @@ For details about the error codes, see [Account Management Error Codes](errorcod
 
 | ID| Error Message|
 | ------- | -------|
-| 201 | Permission denied.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
 | 12300001 | System service exception. |
 | 12300002 | Invalid name. |
 | 12300003 | Account not found. |
@@ -852,11 +840,10 @@ Sets a credential for an application account. This API uses an asynchronous call
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message|
 | ------- | -------|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.|
 | 12300001 | System service exception. |
 | 12300002 | Invalid name, credentialType or credential. |
 | 12300003 | Account not found. |
@@ -904,11 +891,10 @@ Sets a credential for an application account. This API uses a promise to return 
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message|
 | ------- | -------|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.|
 | 12300001 | System service exception. |
 | 12300002 | Invalid name, credentialType or credential. |
 | 12300003 | Account not found. |
@@ -948,11 +934,10 @@ Obtains the credential of an application account. This API uses an asynchronous 
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message|
 | ------- | ------- |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.|
 | 12300001 | System service exception. |
 | 12300002 | Invalid name or credentialType. |
 | 12300003 | Account not found. |
@@ -1000,11 +985,10 @@ Obtains the credential of an application account. This API uses a promise to ret
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message|
 | ------- | ------- |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.|
 | 12300001 | System service exception. |
 | 12300002 | Invalid name or credentialType. |
 | 12300003 | Account not found. |
@@ -1046,11 +1030,10 @@ Sets custom data for an application account. This API uses an asynchronous callb
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message|
 | ------- | -------|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.|
 | 12300001 | System service exception. |
 | 12300002 | Invalid name, key or value. |
 | 12300003 | Account not found. |
@@ -1099,11 +1082,10 @@ Sets custom data for an application account. This API uses a promise to return t
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message|
 | ------- | -------|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.|
 | 12300001 | System service exception. |
 | 12300002 | Invalid name, key or value. |
 | 12300003 | Account not found. |
@@ -1144,11 +1126,10 @@ Obtains the custom data of an application account based on the specified key. Th
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message|
 | ------- | -------|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.|
 | 12300001 | System service exception. |
 | 12300002 | Invalid name or key. |
 | 12300003 | Account not found. |
@@ -1196,11 +1177,10 @@ Obtains the custom data of an application account based on the specified key. Th
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message|
 | ------- | -------|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.|
 | 12300001 | System service exception. |
 | 12300002 | Invalid name or key. |
 | 12300003 | Account not found. |
@@ -1246,11 +1226,10 @@ Obtains the custom data of an application account based on the specified key. Th
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message|
 | ------- | -------|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.|
 | 12300001 | System service exception. |
 | 12300002 | Invalid name or key. |
 | 12300003 | Account not found. |
@@ -1286,11 +1265,10 @@ Obtains information about all accessible application accounts. This API uses an 
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message|
 | ------- | -------|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.|
 | 12300001 | System service exception. |
 
 **Example**
@@ -1368,7 +1346,7 @@ Obtains the application accounts that can be accessed by the invoker based on th
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message|
 | ------- | -------|
@@ -1418,7 +1396,7 @@ Obtains the application accounts that can be accessed by the invoker based on th
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message|
 | ------- | -------|
@@ -1462,7 +1440,7 @@ Subscribes to account information changes of apps.
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message|
 | ------- | ------- |
@@ -1504,11 +1482,10 @@ Unsubscribes from account information changes.
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message|
 | ------- | -------|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.|
 | 12300001 | System service exception. |
 | 12300002 | Invalid type. |
 
@@ -1554,11 +1531,10 @@ Authenticates an application account. This API uses an asynchronous callback to 
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message|
 | ------- | -------|
-| 401 |Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
 | 12300001 | System service exception. |
 | 12300002 | Invalid name, owner or authType. |
 | 12300003 | Account not found. |
@@ -1632,11 +1608,10 @@ Authenticates an application account. This API uses an asynchronous callback to 
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message|
 | ------- | -------|
-| 401 |Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
 | 12300001 | System service exception. |
 | 12300002 | Invalid name, owner, authType or options. |
 | 12300003 | Account not found. |
@@ -1712,11 +1687,10 @@ Obtains the authorization token of the specified authorization type for an appli
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message|
 | ------- | -------|
-| 401 |Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
 | 12300001 | System service exception. |
 | 12300002 | Invalid name, owner or authType. |
 | 12300003 | Account not found. |
@@ -1766,11 +1740,10 @@ Obtains the authorization token of the specified authorization type for an appli
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message|
 | ------- | ------- |
-| 401 |Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
 | 12300001 | System service exception. |
 | 12300002 | Invalid name, owner or authType. |
 | 12300003 | Account not found. |
@@ -1812,11 +1785,10 @@ Sets an authorization token of the specific authorization type for an applicatio
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message|
 | ------- | -------|
-| 401 |Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
 | 12300001 | System service exception. |
 | 12300002 | Invalid name, authType or token. |
 | 12300003 | Account not found. |
@@ -1865,11 +1837,10 @@ Sets an authorization token of the specific authorization type for an applicatio
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message|
 | ------- | -------|
-| 401 |Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
 | 12300001 | System service exception. |
 | 12300002 | Invalid name, authType or token. |
 | 12300003 | Account not found. |
@@ -1912,11 +1883,10 @@ Deletes the authorization token of the specified authorization type for an appli
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message|
 | ------- | ------- |
-| 401 |Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
 | 12300001 | System service exception. |
 | 12300002 | Invalid name, owner, authType or token. |
 | 12300003 | Account not found. |
@@ -1967,11 +1937,10 @@ Deletes the authorization token of the specified authorization type for an appli
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message|
 | ------- | ------- |
-| 401 |Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
 | 12300001 | System service exception. |
 | 12300002 | Invalid name, owner, authType or token. |
 | 12300003 | Account not found. |
@@ -2014,7 +1983,7 @@ Sets the visibility of an authorization token to an application. This API uses a
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message|
 | ------- | -------|
@@ -2070,7 +2039,7 @@ Sets the visibility of an authorization token to an application. This API uses a
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message|
 | ------- | -------|
@@ -2117,11 +2086,10 @@ Checks the visibility of an authorization token of the specified authorization t
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message|
 | ------- | -------|
-| 401 |Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
 | 12300001 | System service exception. |
 | 12300002 | Invalid name, authType or bundleName. |
 | 12300003 | Account not found. |
@@ -2171,11 +2139,10 @@ Checks the visibility of an authorization token of the specified authorization t
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message|
 | ------- | -------|
-| 401 |Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
 | 12300001 | System service exception. |
 | 12300002 | Invalid name, authType or bundleName. |
 | 12300003 | Account not found. |
@@ -2217,11 +2184,10 @@ Obtains all tokens visible to the invoker for an application account. This API u
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message|
 | ------- | -------|
-| 401 |Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
 | 12300001 | System service exception. |
 | 12300002 | Invalid name or owner. |
 | 12300003 | Account not found. |
@@ -2269,11 +2235,10 @@ Obtains all tokens visible to the invoker for an application account. This API u
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message|
 | ------- | -------|
-| 401 |Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
 | 12300001 | System service exception. |
 | 12300002 | Invalid name or owner. |
 | 12300003 | Account not found. |
@@ -2314,11 +2279,10 @@ Obtains the authorization list of the specified authorization type for an applic
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message|
 | ------- | -------|
-| 401 |Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
 | 12300001 | System service exception. |
 | 12300002 | Invalid name or authType. |
 | 12300003 | Account not found. |
@@ -2366,11 +2330,10 @@ Obtains the authorization list of the specified authorization type for an applic
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message|
 | ------- | -------|
-| 401 |Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
 | 12300001 | System service exception. |
 | 12300002 | Invalid name or authType. |
 | 12300003 | Account not found. |
@@ -2410,11 +2373,10 @@ Obtains the authenticator callback for an authentication session. This API uses 
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message|
 | ------- | ------- |
-| 401 |Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
 | 12300001 | System service exception. |
 | 12300002 | Invalid sessionId. |
 | 12300108 | Session not found. |
@@ -2476,11 +2438,10 @@ Obtains the authenticator callback for an authentication session. This API uses 
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message|
 | ------- | ------- |
-| 401 |Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
 | 12300001 | System service exception. |
 | 12300002 | Invalid sessionId. |
 | 12300108 | Session not found. |
@@ -2535,11 +2496,10 @@ Obtains the authenticator information of an application. This API uses an asynch
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message|
 | ------- | -------|
-| 401 |Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
 | 12300001 | System service exception. |
 | 12300002 | Invalid owner. |
 | 12300113 | Authenticator service not found. |
@@ -2586,11 +2546,10 @@ Obtains the authenticator information of an application. This API uses a promise
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message|
 | ------- | -------|
-| 401 |Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
 | 12300001 | System service exception. |
 | 12300002 | Invalid owner. |
 | 12300113 | Authenticator service not found. |
@@ -2632,11 +2591,10 @@ Checks whether an application account has specific labels. This API uses an asyn
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message|
 | ------- | ------- |
-| 401 |Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
 | 12300001 | System service exception. |
 | 12300002 | Invalid name, owner or labels. |
 | 12300003 | Account not found. |
@@ -2689,11 +2647,10 @@ Checks whether an application account has specific labels. This API uses a promi
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message|
 | ------- | ------- |
-| 401 |Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
 | 12300001 | System service exception. |
 | 12300002 | Invalid name, owner or labels. |
 | 12300003 | Account not found. |
@@ -2738,11 +2695,10 @@ Deletes the credential for the specified type of an application account. This AP
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message|
 | ------- | ------- |
-| 401 |Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
 | 12300001 | System service exception. |
 | 12300002 | Invalid name or credentialType. |
 | 12300003 | Account not found. |
@@ -2790,11 +2746,10 @@ Deletes the credential for the specified type of an application account. This AP
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message|
 | ------- | ------- |
-| 401 |Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
 | 12300001 | System service exception. |
 | 12300002 | Invalid name or credentialType. |
 | 12300003 | Account not found. |
@@ -2834,11 +2789,10 @@ Selects the accounts that can be accessed by the invoker based on the options. T
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message|
 | ------- | ------- |
-| 401 |Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
 | 12300001 | System service exception. |
 | 12300002 | Invalid options. |
 | 12300010 | Account service busy. |
@@ -2890,11 +2844,10 @@ Selects the accounts that can be accessed by the invoker based on the options. T
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message|
 | ------- | ------- |
-| 401 |Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
 | 12300001 | System service exception. |
 | 12300002 | Invalid options. |
 | 12300010 | Account service busy. |
@@ -2938,11 +2891,10 @@ Verifies the validity of a specified account credential. This API uses an asynch
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message|
 | ------- | -------|
-| 401 |Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
 | 12300001 | System service exception. |
 | 12300002 | Invalid name or owner. |
 | 12300003 | Account not found. |
@@ -2991,11 +2943,10 @@ Verifies the credential of an application account. This API uses an asynchronous
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message|
 | ------- | -------|
-| 401 |Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
 | 12300001 | System service exception. |
 | 12300002 | Invalid name, owner or options. |
 | 12300003 | Account not found. |
@@ -3046,11 +2997,10 @@ Sets the authenticator attributes of an application. This API uses an asynchrono
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message|
 | ------- | ------- |
-| 401 |Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
 | 12300001 | System service exception. |
 | 12300002 | Invalid owner. |
 | 12300010 | Account service busy. |
@@ -3097,11 +3047,10 @@ Sets the authenticator attributes of an application. This API uses an asynchrono
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message|
 | ------- | ------- |
-| 401 |Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
 | 12300001 | System service exception. |
 | 12300002 | Invalid owner or options. |
 | 12300010 | Account service busy. |
@@ -3179,7 +3128,7 @@ Adds an application account name and additional information. This API uses an as
 | Name      | Type                       | Mandatory  | Description                                      |
 | --------- | ------------------------- | ---- | ---------------------------------------- |
 | name      | string                    | Yes   | Name of the application account. The value contains a maximum of 512 characters.                             |
-| extraInfo | string                    | Yes   | Additional information (information that can be converted to the string type). It cannot contain sensitive information, such as the application account password and token. The value contains a maximum of 1024 characters.  |
+| extraInfo | string                    | Yes    | Additional information (other information of the type that can be converted to a string). The additional information cannot be sensitive information of the application account (such as the application account password or token). The value contains a maximum of 1024 characters. |
 | callback  | AsyncCallback&lt;void&gt; | Yes   | Callback used to return the result. If the operation is successful, **err** is **null**. Otherwise, **err** is an error object.            |
 
 **Example**
@@ -3198,7 +3147,7 @@ addAccount(name: string, extraInfo?: string): Promise&lt;void&gt;
 
 Adds an application account name and additional information. This API uses a promise to return the result.
 
-> **NOTE** 
+> **NOTE**  
 > This API is supported since API version 7 and deprecated since API version 9. You are advised to use [createAccount](#createaccount9-2) instead.
 
 **System capability**: SystemCapability.Account.AppAccount
@@ -3208,7 +3157,7 @@ Adds an application account name and additional information. This API uses a pro
 | Name      | Type    | Mandatory  | Description                                      |
 | --------- | ------ | ---- | ---------------------------------------- |
 | name      | string | Yes   | Name of the application account. The value contains a maximum of 512 characters.                           |
-| extraInfo | string | No   | Additional information (information that can be converted to the string type). <br>The additional information cannot be sensitive information (such as the password and token) of the application account. The value contains a maximum of 1024 characters. <br>By default, no value is passed, which means no additional information needs to be added for the account.|
+| extraInfo | string | No    | Additional information (information that can be converted to the string type). <br>The additional information cannot be sensitive information (such as the password and token) of the application account.<br>By default, no value is passed, which means no additional information needs to be added for the account. The value contains a maximum of 1024 characters. |
 
 **Return value**
 
@@ -3359,7 +3308,7 @@ Deletes an application account. This API uses a promise to return the result.
 
 disableAppAccess(name: string, bundleName: string, callback: AsyncCallback&lt;void&gt;): void
 
-Disables access to the third-party application with the specified package name using the specified third-party application account. This API uses an asynchronous callback to return the result.
+Disables access to the third-party application with the specified bundle name using the specified third-party application account. This API uses an asynchronous callback to return the result.
 
 > **NOTE**
 >
@@ -3373,7 +3322,7 @@ Disables access to the third-party application with the specified package name u
 | ---------- | ------------------------- | ---- | --------------------------------- |
 | name       | string                    | Yes   | Name of the application account. The value contains a maximum of 512 characters.                 |
 | bundleName | string                    | Yes   | Bundle name of the application. The value contains a maximum of 512 characters.                        |
-| callback   | AsyncCallback&lt;void&gt; | Yes   | Callback used to return the result. If access to the third-party application with the specified package name using the specified third-party application account is disabled successfully, **err** is **null**. Otherwise, **err** is an error object.|
+| callback   | AsyncCallback&lt;void&gt; | Yes   | Callback used to return the result. If access to the third-party application with the specified bundle name using the specified third-party application account is disabled successfully, **err** is **null**. Otherwise, **err** is an error object.|
 
 **Example**
 
@@ -3656,7 +3605,7 @@ Sets additional information for an application account. This API uses an asynchr
 | Name      | Type                       | Mandatory  | Description             |
 | --------- | ------------------------- | ---- | --------------- |
 | name      | string                    | Yes   | Name of the application account. The value contains a maximum of 512 characters.        |
-| extraInfo | string                    | Yes   | Additional information (information that can be converted to the string type). It cannot contain sensitive information, such as the application account password and token. The value contains a maximum of 1024 characters.      |
+| extraInfo | string                    | Yes    | Additional information (other information of the type that can be converted to the string type). The additional information cannot be sensitive information of the application account (such as the application account password or token). The value contains a maximum of 1024 characters. |
 | callback  | AsyncCallback&lt;void&gt; | Yes   | Callback used to return the result. If the operation is successful, **err** is **null**. Otherwise, **err** is an error object.|
 
 **Example**
@@ -3690,7 +3639,7 @@ Sets additional information for an application account. This API uses a promise 
 | Name      | Type    | Mandatory  | Description       |
 | --------- | ------ | ---- | --------- |
 | name      | string | Yes   | Name of the application account. The value contains a maximum of 512 characters.  |
-| extraInfo | string | Yes   | Additional information (information that can be converted to the string type). It cannot contain sensitive information, such as the application account password and token. The value contains a maximum of 1024 characters.  |
+| extraInfo | string | Yes | Additional information (other information of the type that can be converted to the string type). The additional information cannot be sensitive information of the application account (such as the application account password or token). The value contains a maximum of 1024 characters. |
 
 **Return value**
 
@@ -5157,23 +5106,23 @@ Enumerates the constants.
 
 | Name                           | Value                   | Description                  |
 | -------------------------------- | ---------------------- | ----------------------- |
-| ACTION_ADD_ACCOUNT_IMPLICITLY<sup>(deprecated)</sup>    | 'addAccountImplicitly' | Action for adding an account implicitly.<br>Note: This API is supported since API version 8 and deprecated since API version 9. Use **ACTION_CREATE_ACCOUNT_IMPLICITLY** instead. |
-| ACTION_AUTHENTICATE<sup>(deprecated)</sup>              | 'authenticate'         | Authentication operation.<br>Note: This API is supported since API version 8 and deprecated since API version 9. Use **ACTION_AUTH** instead.        |
-| ACTION_CREATE_ACCOUNT_IMPLICITLY<sup>9+</sup>    | 'createAccountImplicitly' | Action for creating an account implicitly. |
-| ACTION_AUTH<sup>9+</sup>              | 'auth'         | Authentication operation.        |
-| ACTION_VERIFY_CREDENTIAL<sup>9+</sup>    | 'verifyCredential' | Action for verifying credentials. |
-| ACTION_SET_AUTHENTICATOR_PROPERTIES<sup>9+</sup> | 'setAuthenticatorProperties' | Action for setting authenticator properties.     |
-| KEY_NAME                         | 'name'                 | Name of the application account. |
-| KEY_OWNER                        | 'owner'                | Bundle name of the application account owner.|
-| KEY_TOKEN                        | 'token'                | Token.        |
-| KEY_ACTION                       | 'action'               | Operation.        |
-| KEY_AUTH_TYPE                    | 'authType'             | Authorization type.    |
-| KEY_SESSION_ID                   | 'sessionId'            | Session ID.    |
-| KEY_CALLER_PID                   | 'callerPid'            | PID of the caller.   |
-| KEY_CALLER_UID                   | 'callerUid'            | UID of the caller.   |
-| KEY_CALLER_BUNDLE_NAME           | 'callerBundleName'     | Bundle name of the caller.   |
-| KEY_REQUIRED_LABELS<sup>9+</sup> | 'requiredLabels'       | Required labels.   |
-| KEY_BOOLEAN_RESULT<sup>9+</sup>  | 'booleanResult'        | Return value of the Boolean type.   |
+| ACTION_ADD_ACCOUNT_IMPLICITLY<sup>(deprecated)</sup>    | "addAccountImplicitly" | Action for adding an account implicitly.<br>Note: This API is supported since API version 8 and deprecated since API version 9. Use **ACTION_CREATE_ACCOUNT_IMPLICITLY** instead.  |
+| ACTION_AUTHENTICATE<sup>(deprecated)</sup>              | "authenticate"         | Authentication operation.<br>Note: This API is supported since API version 8 and deprecated since API version 9. Use **ACTION_AUTH** instead.         |
+| ACTION_CREATE_ACCOUNT_IMPLICITLY<sup>9+</sup>    | "createAccountImplicitly" | Action for creating an account implicitly.  |
+| ACTION_AUTH<sup>9+</sup>              | "auth"         | Authentication operation.         |
+| ACTION_VERIFY_CREDENTIAL<sup>9+</sup>    | "verifyCredential" | Action for verifying credentials.  |
+| ACTION_SET_AUTHENTICATOR_PROPERTIES<sup>9+</sup> | "setAuthenticatorProperties" | Action for setting authenticator properties.      |
+| KEY_NAME                         | "name"                 | Name of the application account.  |
+| KEY_OWNER                        | "owner"                | Bundle name of the application account owner.|
+| KEY_TOKEN                        | "token"                | Token.         |
+| KEY_ACTION                       | "action"               | Operation.         |
+| KEY_AUTH_TYPE                    | "authType"             | Authorization type.     |
+| KEY_SESSION_ID                   | "sessionId"            | Session ID.     |
+| KEY_CALLER_PID                   | "callerPid"            | PID of the caller.    |
+| KEY_CALLER_UID                   | "callerUid"            | UID of the caller.    |
+| KEY_CALLER_BUNDLE_NAME           | "callerBundleName"     | Bundle name of the caller.    |
+| KEY_REQUIRED_LABELS<sup>9+</sup> | "requiredLabels"       | Required labels.    |
+| KEY_BOOLEAN_RESULT<sup>9+</sup>  | "booleanResult"        | Return value of the Boolean type.    |
 
 ## ResultCode<sup>(deprecated)</sup>
 
@@ -5436,7 +5385,7 @@ Adds an application account implicitly based on the specified authorization type
 
 > **NOTE**
 >
-> This API is supported since API version 8 and deprecated since API version 9. You are advised to use [createAccountImplicitly](#createaccountimplicitly9-2) instead.
+> This API is supported since API version 8 and deprecated since API version 9. Use [createAccountImplicitly](#createaccountimplicitly9-2) instead.
 
 **System capability**: SystemCapability.Account.AppAccount
 
@@ -5474,7 +5423,7 @@ Authenticates an application account to obtain the OAuth token. This API uses an
 
 > **NOTE**
 >
-> This API is supported since API version 8 and deprecated since API version 9. You are advised to use [auth](#auth9-2) instead.
+> This API is supported since API version 8 and deprecated since API version 9. Use [auth](#auth9-2) instead.
 
 **System capability**: SystemCapability.Account.AppAccount
 
@@ -5592,6 +5541,30 @@ This API must be used together with the **getRemoteObject** API. For details, se
   import { Want } from '@kit.AbilityKit';
 
   class MyAuthenticator extends appAccount.Authenticator {
+    createAccountImplicitly(
+      options: appAccount.CreateAccountImplicitlyOptions, callback: appAccount.AuthCallback) {
+      let want: Want = {
+        bundleName: 'com.example.accountjsdemo',
+        abilityName: 'com.example.accountjsdemo.loginAbility',
+      };
+      callback.onRequestRedirected(want);
+    }
+
+    auth(name: string, authType: string,
+      options: Record<string, Object>, callback: appAccount.AuthCallback) {
+      let result: appAccount.AuthResult = {
+        account: {
+          name: 'Lisi',
+          owner: 'com.example.accountjsdemo',
+        },
+        tokenInfo: {
+          token: 'xxxxxx',
+          authType: 'getSocialData',
+        }
+      };
+      callback.onResult(0, result);
+    }
+
     verifyCredential(name: string,
       options: appAccount.VerifyCredentialOptions, callback: appAccount.AuthCallback) {
         let want: Want = {

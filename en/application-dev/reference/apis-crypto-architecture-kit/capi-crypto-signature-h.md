@@ -6,7 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=cb7e311b492f6d37e7deede89bf01986e08a66fc translatedAt=2026-09-14T01:45:46.179Z pushedAt=2026-09-14T11:47:33.921Z -->
+<!-- md-trans-meta sourceCommit=e0df6fbe36074670a9ac1470e8ed74f9ab74e32e translatedAt=2026-12-03T11:37:47.832Z pushedAt=2026-12-08T08:20:05.504Z nl=1 -->
 
 ## Overview
 
@@ -42,27 +42,27 @@ Defines APIs for signature verification.
 
 | Name| Description|
 | -- | -- |
-| [OH_Crypto_ErrCode OH_CryptoVerify_Create(const char *algoName, OH_CryptoVerify **verify)](#oh_cryptoverify_create) | Creates a signature verification context based on the given algorithm name.<br> Note: The created resource must be destroyed by calling [OH_CryptoVerify_Destroy](capi-crypto-signature-h.md#oh_cryptoverify_destroy). |
+| [OH_Crypto_ErrCode OH_CryptoVerify_Create(const char *algoName, OH_CryptoVerify **verify)](#oh_cryptoverify_create) | Creates a signature verification context based on the given algorithm name.<br> Note: The created resource must be destroyed by calling [OH_CryptoVerify_Destroy()](capi-crypto-signature-h.md#oh_cryptoverify_destroy). |
 | [OH_Crypto_ErrCode OH_CryptoVerify_Init(OH_CryptoVerify *ctx, OH_CryptoPubKey *pubKey)](#oh_cryptoverify_init) | Initializes the signature verification context using the given public key.|
 | [OH_Crypto_ErrCode OH_CryptoVerify_Update(OH_CryptoVerify *ctx, Crypto_DataBlob *in)](#oh_cryptoverify_update) | Updates the message data to be verified.|
 | [bool OH_CryptoVerify_Final(OH_CryptoVerify *ctx, Crypto_DataBlob *in, Crypto_DataBlob *signData)](#oh_cryptoverify_final) | Defines the signature verification message data.|
-| [OH_Crypto_ErrCode OH_CryptoVerify_Recover(OH_CryptoVerify *ctx, Crypto_DataBlob *signData, Crypto_DataBlob *rawSignData)](#oh_cryptoverify_recover) | Restores the signing data. Only the RSA algorithm is supported.<br> Note: After the use is complete, the memory for storing the **rawSignData** parameter must be released by calling [OH_Crypto_FreeDataBlob](capi-crypto-common-h.md#oh_crypto_freedatablob).|
+| [OH_Crypto_ErrCode OH_CryptoVerify_Recover(OH_CryptoVerify *ctx, Crypto_DataBlob *signData, Crypto_DataBlob *rawSignData)](#oh_cryptoverify_recover) | Restores the signing data. Only the RSA algorithm is supported.<br> Note: After the use is complete, the memory for storing the **rawSignData** parameter must be released by calling [OH_Crypto_FreeDataBlob()](capi-crypto-common-h.md#oh_crypto_freedatablob).|
 | [const char *OH_CryptoVerify_GetAlgoName(OH_CryptoVerify *ctx)](#oh_cryptoverify_getalgoname) | Obtains the name of the algorithm used for generating the signature verification context.|
 | [OH_Crypto_ErrCode OH_CryptoVerify_SetParam(OH_CryptoVerify *ctx, CryptoSignature_ParamType type, Crypto_DataBlob *value)](#oh_cryptoverify_setparam) | Sets parameters of a signature verification context.|
-| [OH_Crypto_ErrCode OH_CryptoVerify_GetParam(OH_CryptoVerify *ctx, CryptoSignature_ParamType type, Crypto_DataBlob *value)](#oh_cryptoverify_getparam) | Obtains parameters of a signature verification context.<br> Note: After the use is complete, the memory for storing the **value** parameter must be released by calling [OH_Crypto_FreeDataBlob](capi-crypto-common-h.md#oh_crypto_freedatablob). |
+| [OH_Crypto_ErrCode OH_CryptoVerify_GetParam(OH_CryptoVerify *ctx, CryptoSignature_ParamType type, Crypto_DataBlob *value)](#oh_cryptoverify_getparam) | Obtains parameters of a signature verification context.<br> Note: After the use is complete, the memory for storing the **value** parameter must be released by calling [OH_Crypto_FreeDataBlob()](capi-crypto-common-h.md#oh_crypto_freedatablob). |
 | [void OH_CryptoVerify_Destroy(OH_CryptoVerify *ctx)](#oh_cryptoverify_destroy) | Destroys the signature verification context.|
 | [OH_Crypto_ErrCode OH_CryptoSign_Create(const char *algoName, OH_CryptoSign **sign)](#oh_cryptosign_create) | Creates a signing context based on the given algorithm name.<br> Note: The created resource must be destroyed by calling [OH_CryptoSign_Destroy](capi-crypto-signature-h.md#oh_cryptosign_destroy). |
 | [OH_Crypto_ErrCode OH_CryptoSign_Init(OH_CryptoSign *ctx, OH_CryptoPrivKey *privKey)](#oh_cryptosign_init) | Initializes the signing context.|
 | [OH_Crypto_ErrCode OH_CryptoSign_Update(OH_CryptoSign *ctx, const Crypto_DataBlob *in)](#oh_cryptosign_update) | Updates the data to be signed.|
-| [OH_Crypto_ErrCode OH_CryptoSign_Final(OH_CryptoSign *ctx, const Crypto_DataBlob *in, Crypto_DataBlob *out)](#oh_cryptosign_final) | Finalizes the signing operation.<br> Note: After the use is complete, the memory for storing the **out** parameter must be released by calling [OH_Crypto_FreeDataBlob](capi-crypto-common-h.md#oh_crypto_freedatablob).|
+| [OH_Crypto_ErrCode OH_CryptoSign_Final(OH_CryptoSign *ctx, const Crypto_DataBlob *in, Crypto_DataBlob *out)](#oh_cryptosign_final) | Finalizes the signing operation.<br> Note: After the use is complete, the memory for storing the **out** parameter must be released by calling [OH_Crypto_FreeDataBlob()](capi-crypto-common-h.md#oh_crypto_freedatablob).|
 | [const char *OH_CryptoSign_GetAlgoName(OH_CryptoSign *ctx)](#oh_cryptosign_getalgoname) | Obtains the name of the algorithm used for generating the signing context.|
 | [OH_Crypto_ErrCode OH_CryptoSign_SetParam(OH_CryptoSign *ctx, CryptoSignature_ParamType type, const Crypto_DataBlob *value)](#oh_cryptosign_setparam) | Sets parameters of a signing context.|
-| [OH_Crypto_ErrCode OH_CryptoSign_GetParam(OH_CryptoSign *ctx, CryptoSignature_ParamType type, Crypto_DataBlob *value)](#oh_cryptosign_getparam) | Obtains parameters of a signing context.<br> Note: After the use is complete, the memory for storing the **value** parameter must be released by calling [OH_Crypto_FreeDataBlob](capi-crypto-common-h.md#oh_crypto_freedatablob). |
+| [OH_Crypto_ErrCode OH_CryptoSign_GetParam(OH_CryptoSign *ctx, CryptoSignature_ParamType type, Crypto_DataBlob *value)](#oh_cryptosign_getparam) | Obtains parameters of a signing context.<br> Note: After the use is complete, the memory for storing the **value** parameter must be released by calling [OH_Crypto_FreeDataBlob()](capi-crypto-common-h.md#oh_crypto_freedatablob). |
 | [void OH_CryptoSign_Destroy(OH_CryptoSign *ctx)](#oh_cryptosign_destroy) | Destroys the signing context.|
 | [OH_Crypto_ErrCode OH_CryptoEccSignatureSpec_Create(Crypto_DataBlob *eccSignature, OH_CryptoEccSignatureSpec **spec)](#oh_cryptoeccsignaturespec_create) | Creates ECC signing specifications. The specifications also support SM2 signing.<br> Note: The created resource must be destroyed by calling [OH_CryptoEccSignatureSpec_Destroy](capi-crypto-signature-h.md#oh_cryptoeccsignaturespec_destroy). |
-| [OH_Crypto_ErrCode OH_CryptoEccSignatureSpec_GetRAndS(OH_CryptoEccSignatureSpec *spec, Crypto_DataBlob *r, Crypto_DataBlob *s)](#oh_cryptoeccsignaturespec_getrands) | Obtains the **r** and **s** values in ECC signing specifications.<br> Note: After the use is complete, the memory for storing the **r** and **s** parameters must be released by calling [OH_Crypto_FreeDataBlob](capi-crypto-common-h.md#oh_crypto_freedatablob).|
+| [OH_Crypto_ErrCode OH_CryptoEccSignatureSpec_GetRAndS(OH_CryptoEccSignatureSpec *spec, Crypto_DataBlob *r, Crypto_DataBlob *s)](#oh_cryptoeccsignaturespec_getrands) | Obtains the **r** and **s** values in ECC signing specifications.<br> Note: After the use is complete, the memory for storing the **r** and **s** parameters must be released by calling [OH_Crypto_FreeDataBlob()](capi-crypto-common-h.md#oh_crypto_freedatablob).|
 | [OH_Crypto_ErrCode OH_CryptoEccSignatureSpec_SetRAndS(OH_CryptoEccSignatureSpec *spec, Crypto_DataBlob *r, Crypto_DataBlob *s)](#oh_cryptoeccsignaturespec_setrands) | Sets the **r** and **s** values in ECC signing specifications.|
-| [OH_Crypto_ErrCode OH_CryptoEccSignatureSpec_Encode(OH_CryptoEccSignatureSpec *spec, Crypto_DataBlob *out)](#oh_cryptoeccsignaturespec_encode) | Encodes ECC signing specifications into signing data in DER format.<br> Note: After the use is complete, the memory for storing the **out** parameter must be released by calling [OH_Crypto_FreeDataBlob](capi-crypto-common-h.md#oh_crypto_freedatablob).|
+| [OH_Crypto_ErrCode OH_CryptoEccSignatureSpec_Encode(OH_CryptoEccSignatureSpec *spec, Crypto_DataBlob *out)](#oh_cryptoeccsignaturespec_encode) | Encodes ECC signing specifications into signing data in DER format.<br> Note: After the use is complete, the memory for storing the **out** parameter must be released by calling [OH_Crypto_FreeDataBlob()](capi-crypto-common-h.md#oh_crypto_freedatablob).|
 | [void OH_CryptoEccSignatureSpec_Destroy(OH_CryptoEccSignatureSpec *spec)](#oh_cryptoeccsignaturespec_destroy) | Destroys ECC signing specifications.|
 
 ## Enum Description
@@ -109,8 +109,8 @@ Note: The created resource must be destroyed by calling [OH_CryptoVerify_Destroy
 
 | Name| Description|
 | -- | -- |
-| const char *algoName | Input parameter, indicating the signature verification algorithm name, which cannot be null. The options are as follows:<br>- RSA PKCS1 mode: The value is in the format of **RSA\|PKCS1\|Digest**, for example, **RSA\|PKCS1\|SHA256** or **RSA\|PKCS1\|SHA512**. The MD can be set to **MD5**, **SHA1**, **SHA224**, **SHA256**, **SHA384**, or **SHA512**.<br>- RSA PSS mode: The value is in the format of **RSA\|PSS\|Digest\|MGF1 Digest**, for example, **RSA\|PSS\|SHA256\|MGF1_SHA256**. The MD can be set to **MD5**, **SHA1**, **SHA224**, **SHA256**, **SHA384**, or **SHA512**. The MGF1 MD can be set to **MGF1_MD5**, **MGF1_SHA1**, **MGF1_SHA224**, **MGF1_SHA256**, **MGF1_SHA384**, or **MGF1_SHA512**.<br>- RSA signature verification recovery: The value is in the format of **RSA\|PKCS1\|Digest\|Recover**, for example, **RSA\|PKCS1\|SHA256\|Recover** or **RSA\|PKCS1\|SHA512\|Recover**. The MD can be set to **NoHash**, **MD5**, **SHA1**, **SHA224**, **SHA256**, **SHA384**, or **SHA512**.<br>- ECDSA algorithm: The value is in the format of **ECC\|Digest**, for example, **ECC\|SHA256** or **ECC\|SHA384**. The MD can be set to **SHA1**, **SHA224**, **SHA256**, **SHA384**, or **SHA512**.<br>- DSA algorithm: The value is in the format of **DSA\|Digest**, for example, **DSA\|SHA256** or **DSA\|SHA384**. The MD can be set to **NoHash**, **SHA1**, **SHA224**, **SHA256**, **SHA384**, or **SHA512**.<br>- SM2 algorithm: The value is **SM2\|SM3**.<br>- Ed25519 algorithm: The value is **Ed25519**.|
-| [OH_CryptoVerify](capi-cryptosignatureapi-oh-cryptoverify.md) **verify | Output parameter, indicating a pointer to the signature verification context. The value of **verify** cannot be null, but the value of ***verify** must be null.|
+| const char *algoName | [in] Signature verification algorithm name, which cannot be null. The options are as follows:<br>- RSA PKCS1 mode: The value is in the format of **RSA\|PKCS1\|Digest**, for example, **RSA\|PKCS1\|SHA256** or **RSA\|PKCS1\|SHA512**. The MD can be set to **MD5**, **SHA1**, **SHA224**, **SHA256**, **SHA384**, or **SHA512**.<br>- RSA PSS mode: The value is in the format of **RSA\|PSS\|Digest\|MGF1 Digest**, for example, **RSA\|PSS\|SHA256\|MGF1_SHA256**. The MD can be set to **MD5**, **SHA1**, **SHA224**, **SHA256**, **SHA384**, or **SHA512**. The MGF1 MD can be set to **MGF1_MD5**, **MGF1_SHA1**, **MGF1_SHA224**, **MGF1_SHA256**, **MGF1_SHA384**, or **MGF1_SHA512**.<br>- RSA signature verification recovery: The value is in the format of **RSA\|PKCS1\|Digest\|Recover**, for example, **RSA\|PKCS1\|SHA256\|Recover** or **RSA\|PKCS1\|SHA512\|Recover**. The MD can be set to **NoHash**, **MD5**, **SHA1**, **SHA224**, **SHA256**, **SHA384**, or **SHA512**.<br>- ECDSA algorithm: The value is in the format of **ECC\|Digest**, for example, **ECC\|SHA256** or **ECC\|SHA384**. The MD can be set to **SHA1**, **SHA224**, **SHA256**, **SHA384**, or **SHA512**.<br>- DSA algorithm: The value is in the format of **DSA\|Digest**, for example, **DSA\|SHA256** or **DSA\|SHA384**. The MD can be set to **NoHash**, **SHA1**, **SHA224**, **SHA256**, **SHA384**, or **SHA512**.<br>- SM2 algorithm: The value is **SM2\|SM3**.<br>- Ed25519 algorithm: The value is **Ed25519**.|
+| [OH_CryptoVerify](capi-cryptosignatureapi-oh-cryptoverify.md) **verify | [out] Pointer to the signature verification context. The value of **verify** cannot be null, but the value of ***verify** must be null.|
 
 **Returns**
 
@@ -139,8 +139,8 @@ Initializes the signature verification context using the given public key.
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoVerify](capi-cryptosignatureapi-oh-cryptoverify.md) *ctx | Input parameter, indicating the signature verification context. The value cannot be null.|
-| [OH_CryptoPubKey](capi-cryptoasymkeyapi-oh-cryptopubkey.md) *pubKey | Input parameter, indicating a public key. The value cannot be null.|
+| [OH_CryptoVerify](capi-cryptosignatureapi-oh-cryptoverify.md) *ctx | [in] Signature verification context. The value cannot be null.|
+| [OH_CryptoPubKey](capi-cryptoasymkeyapi-oh-cryptopubkey.md) *pubKey | [in] Public key. The value cannot be null.|
 
 **Returns**
 
@@ -150,11 +150,11 @@ Initializes the signature verification context using the given public key.
 
 **Reference**
 
-[OH_CryptoVerify_Update](capi-crypto-signature-h.md#oh_cryptoverify_update) for updating the message data to be verified.
+[OH_CryptoVerify_Update()](capi-crypto-signature-h.md#oh_cryptoverify_update) for updating the message data to be verified.
 
-[OH_CryptoVerify_Final](capi-crypto-signature-h.md#oh_cryptoverify_final) for defining signature verification message data.
+[OH_CryptoVerify_Final()](capi-crypto-signature-h.md#oh_cryptoverify_final) for defining signature verification message data.
 
-[OH_CryptoVerify_Recover](capi-crypto-signature-h.md#oh_cryptoverify_recover) for restoring the signing data.
+[OH_CryptoVerify_Recover()](capi-crypto-signature-h.md#oh_cryptoverify_recover) for restoring the signing data.
 
 
 ### OH_CryptoVerify_Update()
@@ -173,8 +173,8 @@ Updates the message data to be verified.
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoVerify](capi-cryptosignatureapi-oh-cryptoverify.md) *ctx | Input parameter, indicating the signature verification context. The value cannot be null.|
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *in | Input parameter, indicating a pointer to the data with the signature to be verified. The value cannot be null.|
+| [OH_CryptoVerify](capi-cryptosignatureapi-oh-cryptoverify.md) *ctx | [in] Signature verification context. The value cannot be null.|
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *in | [in] Pointer to the data with the signature to be verified. The value cannot be null.|
 
 **Returns**
 
@@ -184,7 +184,7 @@ Updates the message data to be verified.
 
 **Reference**
 
-[OH_CryptoVerify_Final](capi-crypto-signature-h.md#oh_cryptoverify_final) for defining signature verification message data.
+[OH_CryptoVerify_Final()](capi-crypto-signature-h.md#oh_cryptoverify_final) for defining signature verification message data.
 
 
 ### OH_CryptoVerify_Final()
@@ -203,9 +203,9 @@ Defines the signature verification message data.
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoVerify](capi-cryptosignatureapi-oh-cryptoverify.md) *ctx | Input parameter, indicating the signature verification context. The value cannot be null.|
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *in | Input parameter, indicating a pointer to the data with the signature to be verified. If all data has been updated by calling [OH_CryptoVerify_Update](capi-crypto-signature-h.md#oh_cryptoverify_update), this parameter can be null.|
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *signData | Input parameter, indicating a pointer to the data to sign. The value cannot be null.|
+| [OH_CryptoVerify](capi-cryptosignatureapi-oh-cryptoverify.md) *ctx | [in] Signature verification context. The value cannot be null.|
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *in | [in] Pointer to the data with the signature to be verified. If all data has been updated by calling [OH_CryptoVerify_Update()](capi-crypto-signature-h.md#oh_cryptoverify_update), this parameter can be null.|
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *signData | [in] Pointer to the data to sign. The value cannot be null.|
 
 **Returns**
 
@@ -223,7 +223,7 @@ OH_Crypto_ErrCode OH_CryptoVerify_Recover(OH_CryptoVerify *ctx, Crypto_DataBlob 
 
 Restores the signing data. Only the RSA algorithm is supported.
 
-Note: After the use is complete, the memory for storing the **rawSignData** parameter must be released by calling [OH_Crypto_FreeDataBlob](capi-crypto-common-h.md#oh_crypto_freedatablob).
+Note: After the use is complete, the memory for storing the **rawSignData** parameter must be released by calling [OH_Crypto_FreeDataBlob()](capi-crypto-common-h.md#oh_crypto_freedatablob).
 
 **Since**: 12
 
@@ -231,9 +231,9 @@ Note: After the use is complete, the memory for storing the **rawSignData** para
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoVerify](capi-cryptosignatureapi-oh-cryptoverify.md) *ctx | Input parameter, indicating the signature verification context. The value cannot be null.|
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *signData | Input parameter, indicating a pointer to the data to sign. The value cannot be null.|
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *rawSignData | Output parameter, indicating a pointer to the **Crypto_DataBlob** struct used to store the raw signature data. The value cannot be null. Before calling this method, initialize **rawSignData** to 0. Do not set the **data** field of **rawSignData**.|
+| [OH_CryptoVerify](capi-cryptosignatureapi-oh-cryptoverify.md) *ctx | [in] Signature verification context. The value cannot be null.|
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *signData | [in] Pointer to the data to sign. The value cannot be null.|
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *rawSignData | [out] Pointer to the **Crypto_DataBlob** struct used to store the raw signature data. The value cannot be null. Before calling this method, initialize **rawSignData** to 0. Do not set the **data** field of **rawSignData**.|
 
 **Returns**
 
@@ -257,7 +257,7 @@ Obtains the name of the algorithm used for generating the signature verification
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoVerify](capi-cryptosignatureapi-oh-cryptoverify.md) *ctx | Input parameter, indicating the signature verification context. The value cannot be null.|
+| [OH_CryptoVerify](capi-cryptosignatureapi-oh-cryptoverify.md) *ctx | [in] Signature verification context. The value cannot be null.|
 
 **Returns**
 
@@ -281,9 +281,9 @@ Sets parameters of a signature verification context.
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoVerify](capi-cryptosignatureapi-oh-cryptoverify.md) *ctx | Input parameter, indicating the signature verification context. The value cannot be null.|
-| [CryptoSignature_ParamType](capi-crypto-signature-h.md#cryptosignature_paramtype) type | Input parameter, indicating a pointer to the signature parameter type.|
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *value | Input parameter, indicating the input data. This API performs deep copy of the data in **value**. The caller can immediately release **value** after the API returns a result. The value cannot be null.|
+| [OH_CryptoVerify](capi-cryptosignatureapi-oh-cryptoverify.md) *ctx | [in] Signature verification context. The value cannot be null.|
+| [CryptoSignature_ParamType](capi-crypto-signature-h.md#cryptosignature_paramtype) type | [in] Pointer to the signature parameter type.|
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *value | [in] Input data. This API performs deep copy of the data in **value**. The caller can immediately release **value** after the API returns a result. The value cannot be null.|
 
 **Returns**
 
@@ -301,7 +301,7 @@ OH_Crypto_ErrCode OH_CryptoVerify_GetParam(OH_CryptoVerify *ctx, CryptoSignature
 
 Obtains parameters of a signature verification context.
 
-Note: After the use is complete, the memory for storing the **value** parameter must be released by calling [OH_Crypto_FreeDataBlob](capi-crypto-common-h.md#oh_crypto_freedatablob).
+Note: After the use is complete, the memory for storing the **value** parameter must be released by calling [OH_Crypto_FreeDataBlob()](capi-crypto-common-h.md#oh_crypto_freedatablob).
 
 **Since**: 12
 
@@ -309,9 +309,9 @@ Note: After the use is complete, the memory for storing the **value** parameter 
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoVerify](capi-cryptosignatureapi-oh-cryptoverify.md) *ctx | Input parameter, indicating the signature verification context. The value cannot be null.|
-| [CryptoSignature_ParamType](capi-crypto-signature-h.md#cryptosignature_paramtype) type | Input parameter, indicating a pointer to the signature parameter type.|
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *value | Output parameter, indicating a pointer to the **Crypto_DataBlob** struct used to store the output data. The value cannot be null. Before calling this method, initialize **value** to 0. Do not set the **data** field of **value**.|
+| [OH_CryptoVerify](capi-cryptosignatureapi-oh-cryptoverify.md) *ctx | [in] Signature verification context. The value cannot be null.|
+| [CryptoSignature_ParamType](capi-crypto-signature-h.md#cryptosignature_paramtype) type | [in] Pointer to the signature parameter type.|
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *value | [out] Pointer to the **Crypto_DataBlob** struct used to store the output data. The value cannot be null. Before calling this method, initialize **value** to 0. Do not set the **data** field of **value**.|
 
 **Returns**
 
@@ -335,7 +335,7 @@ Destroys the signature verification context.
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoVerify](capi-cryptosignatureapi-oh-cryptoverify.md) *ctx | Input parameter, indicating the signature verification context.|
+| [OH_CryptoVerify](capi-cryptosignatureapi-oh-cryptoverify.md) *ctx | [in] Signature verification context.|
 
 ### OH_CryptoSign_Create()
 
@@ -355,8 +355,8 @@ Note: The created resource must be destroyed by calling [OH_CryptoSign_Destroy](
 
 | Name| Description|
 | -- | -- |
-| const char *algoName | Input parameter, indicating the signing algorithm name, which cannot be null. The options are as follows:<br>- RSA PKCS1 mode: The value is in the format of **RSA\|PKCS1\|Digest**, for example, **RSA\|PKCS1\|SHA256** or **RSA\|PKCS1\|SHA512**. The MD can be set to **MD5**, **SHA1**, **SHA224**, **SHA256**, **SHA384**, or **SHA512**.<br>- RSA PSS mode: The value is in the format of **RSA\|PSS\|Digest\|MGF1 Digest**, for example, **RSA\|PSS\|SHA256\|MGF1_SHA256**. The MD can be set to **MD5**, **SHA1**, **SHA224**, **SHA256**, **SHA384**, or **SHA512**. The MGF1 MD can be set to **MGF1_MD5**, **MGF1_SHA1**, **MGF1_SHA224**, **MGF1_SHA256**, **MGF1_SHA384**, or **MGF1_SHA512**.<br>- RSA signing only: The value is in the format of **RSA\|PKCS1\|Digest\|OnlySign**, for example, **RSA\|PKCS1\|SHA256\|OnlySign** or **RSA\|PKCS1\|SHA512\|OnlySign**. The MD can be set to **NoHash**, **MD5**, **SHA1**, **SHA224**, **SHA256**, **SHA384**, or **SHA512**.<br>- ECDSA algorithm: The value is in the format of **ECC\|Digest**, for example, **ECC\|SHA256** or **ECC\|SHA384**. The MD can be set to **SHA1**, **SHA224**, **SHA256**, **SHA384**, or **SHA512**.<br>- DSA algorithm: The value is in the format of **DSA\|Digest**, for example, **DSA\|SHA256** or **DSA\|SHA384**. The MD can be set to **NoHash**, **SHA1**, **SHA224**, **SHA256**, **SHA384**, or **SHA512**.<br>- SM2 algorithm: The value is **SM2\|SM3**.<br>- Ed25519 algorithm: The value is **Ed25519**.|
-| [OH_CryptoSign](capi-cryptosignatureapi-oh-cryptosign.md) **sign | Output parameter, indicating a pointer to the signing context. The value of **sign** cannot be null, but the value of ***sign** must be null.|
+| const char *algoName | [in] Signing algorithm name, which cannot be null. The options are as follows:<br>- RSA PKCS1 mode: The value is in the format of **RSA\|PKCS1\|Digest**, for example, **RSA\|PKCS1\|SHA256** or **RSA\|PKCS1\|SHA512**. The MD can be set to **MD5**, **SHA1**, **SHA224**, **SHA256**, **SHA384**, or **SHA512**.<br>- RSA PSS mode: The value is in the format of **RSA\|PSS\|Digest\|MGF1 Digest**, for example, **RSA\|PSS\|SHA256\|MGF1_SHA256**. The MD can be set to **MD5**, **SHA1**, **SHA224**, **SHA256**, **SHA384**, or **SHA512**. The MGF1 MD can be set to **MGF1_MD5**, **MGF1_SHA1**, **MGF1_SHA224**, **MGF1_SHA256**, **MGF1_SHA384**, or **MGF1_SHA512**.<br>- RSA signing only: The value is in the format of **RSA\|PKCS1\|Digest\|OnlySign**, for example, **RSA\|PKCS1\|SHA256\|OnlySign** or **RSA\|PKCS1\|SHA512\|OnlySign**. The MD can be set to **NoHash**, **MD5**, **SHA1**, **SHA224**, **SHA256**, **SHA384**, or **SHA512**.<br>- ECDSA algorithm: The value is in the format of **ECC\|Digest**, for example, **ECC\|SHA256** or **ECC\|SHA384**. The MD can be set to **SHA1**, **SHA224**, **SHA256**, **SHA384**, or **SHA512**.<br>- DSA algorithm: The value is in the format of **DSA\|Digest**, for example, **DSA\|SHA256** or **DSA\|SHA384**. The MD can be set to **NoHash**, **SHA1**, **SHA224**, **SHA256**, **SHA384**, or **SHA512**.<br>- SM2 algorithm: The value is **SM2\|SM3**.<br>- Ed25519 algorithm: The value is **Ed25519**.|
+| [OH_CryptoSign](capi-cryptosignatureapi-oh-cryptosign.md) **sign | [out] Pointer to the signing context. The value of **sign** cannot be null, but the value of ***sign** must be null.|
 
 **Returns**
 
@@ -385,8 +385,8 @@ Initializes the signing context.
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoSign](capi-cryptosignatureapi-oh-cryptosign.md) *ctx | Input parameter, indicating the signing context. The value cannot be null.|
-| [OH_CryptoPrivKey](capi-cryptoasymkeyapi-oh-cryptoprivkey.md) *privKey | Input parameter, indicating a private key. The value cannot be null.|
+| [OH_CryptoSign](capi-cryptosignatureapi-oh-cryptosign.md) *ctx | [in] Signing context. The value cannot be null.|
+| [OH_CryptoPrivKey](capi-cryptoasymkeyapi-oh-cryptoprivkey.md) *privKey | [in] Private key. The value cannot be null.|
 
 **Returns**
 
@@ -396,9 +396,9 @@ Initializes the signing context.
 
 **Reference**
 
-[OH_CryptoSign_Update](capi-crypto-signature-h.md#oh_cryptosign_update) for updating the data to be signed.
+[OH_CryptoSign_Update()](capi-crypto-signature-h.md#oh_cryptosign_update) for updating the data to be signed.
 
-[OH_CryptoSign_Final](capi-crypto-signature-h.md#oh_cryptosign_final) for finalizing the signing operation.
+[OH_CryptoSign_Final()](capi-crypto-signature-h.md#oh_cryptosign_final) for finalizing the signing operation.
 
 
 ### OH_CryptoSign_Update()
@@ -417,8 +417,8 @@ Updates the data to be signed.
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoSign](capi-cryptosignatureapi-oh-cryptosign.md) *ctx | Input parameter, indicating the signing context. The value cannot be null.|
-| [const Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *in | Input parameter, indicating the data to be signed. The value cannot be null.|
+| [OH_CryptoSign](capi-cryptosignatureapi-oh-cryptosign.md) *ctx | [in] Signing context. The value cannot be null.|
+| [const Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *in | [in] Data to be signed. The value cannot be null.|
 
 **Returns**
 
@@ -441,7 +441,7 @@ OH_Crypto_ErrCode OH_CryptoSign_Final(OH_CryptoSign *ctx, const Crypto_DataBlob 
 
 Finalizes the signing operation.
 
-Note: After the use is complete, the memory for storing the **out** parameter must be released by calling [OH_Crypto_FreeDataBlob](capi-crypto-common-h.md#oh_crypto_freedatablob).
+Note: After the use is complete, the memory for storing the **out** parameter must be released by calling [OH_Crypto_FreeDataBlob()](capi-crypto-common-h.md#oh_crypto_freedatablob).
 
 **Since**: 20
 
@@ -449,9 +449,9 @@ Note: After the use is complete, the memory for storing the **out** parameter mu
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoSign](capi-cryptosignatureapi-oh-cryptosign.md) *ctx | Input parameter, indicating the signing context. The value cannot be null.|
-| [const Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *in | Input parameter, indicating the data to be signed. If all data has been updated by calling [OH_CryptoSign_Update](capi-crypto-signature-h.md#oh_cryptosign_update), this parameter can be null.|
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *out | Output parameter, indicating a pointer to the **Crypto_DataBlob** struct used to store the signature result. The value cannot be null. Before calling this method, initialize **out** to 0. Do not set the **data** field of **out**.|
+| [OH_CryptoSign](capi-cryptosignatureapi-oh-cryptosign.md) *ctx | [in] Signing context. The value cannot be null.|
+| [const Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *in | [in] Data to be signed. If all data has been updated by calling [OH_CryptoSign_Update()](capi-crypto-signature-h.md#oh_cryptosign_update), this parameter can be null.|
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *out | [out] Pointer to the **Crypto_DataBlob** struct used to store the signature result. The value cannot be null. Before calling this method, initialize **out** to 0. Do not set the **data** field of **out**.|
 
 **Returns**
 
@@ -475,7 +475,7 @@ Obtains the name of the algorithm used for generating the signing context.
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoSign](capi-cryptosignatureapi-oh-cryptosign.md) *ctx | Input parameter, indicating the signing context. The value cannot be null.|
+| [OH_CryptoSign](capi-cryptosignatureapi-oh-cryptosign.md) *ctx | [in] Signing context. The value cannot be null.|
 
 **Returns**
 
@@ -499,9 +499,9 @@ Sets parameters of a signing context.
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoSign](capi-cryptosignatureapi-oh-cryptosign.md) *ctx | Input parameter, indicating the signing context. The value cannot be null.|
-| [CryptoSignature_ParamType](capi-crypto-signature-h.md#cryptosignature_paramtype) type | Input parameter, indicating a pointer to the signature parameter type.|
-| [const Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *value | Input parameter, indicating the input data. This API performs deep copy of the data in **value**. The caller can immediately release **value** after the API returns a result. The value cannot be null.|
+| [OH_CryptoSign](capi-cryptosignatureapi-oh-cryptosign.md) *ctx | [in] Signing context. The value cannot be null.|
+| [CryptoSignature_ParamType](capi-crypto-signature-h.md#cryptosignature_paramtype) type | [in] Pointer to the signature parameter type.|
+| [const Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *value | [in] Input data. This API performs deep copy of the data in **value**. The caller can immediately release **value** after the API returns a result. The value cannot be null.|
 
 **Returns**
 
@@ -519,7 +519,7 @@ OH_Crypto_ErrCode OH_CryptoSign_GetParam(OH_CryptoSign *ctx, CryptoSignature_Par
 
 Obtains parameters of a signing context.
 
-Note: After the use is complete, the memory for storing the **value** parameter must be released by calling [OH_Crypto_FreeDataBlob](capi-crypto-common-h.md#oh_crypto_freedatablob).
+Note: After the use is complete, the memory for storing the **value** parameter must be released by calling [OH_Crypto_FreeDataBlob()](capi-crypto-common-h.md#oh_crypto_freedatablob).
 
 **Since**: 20
 
@@ -527,9 +527,9 @@ Note: After the use is complete, the memory for storing the **value** parameter 
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoSign](capi-cryptosignatureapi-oh-cryptosign.md) *ctx | Input parameter, indicating the signing context. The value cannot be null.|
-| [CryptoSignature_ParamType](capi-crypto-signature-h.md#cryptosignature_paramtype) type | Input parameter, indicating a pointer to the signature parameter type.|
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *value | Output parameter, indicating a pointer to the **Crypto_DataBlob** struct used to store the output data. The value cannot be null. Before calling this method, initialize **value** to 0. Do not set the **data** field of **value**.|
+| [OH_CryptoSign](capi-cryptosignatureapi-oh-cryptosign.md) *ctx | [in] Signing context. The value cannot be null.|
+| [CryptoSignature_ParamType](capi-crypto-signature-h.md#cryptosignature_paramtype) type | [in] Pointer to the signature parameter type.|
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *value | [out] Pointer to the **Crypto_DataBlob** struct used to store the output data. The value cannot be null. Before calling this method, initialize **value** to 0. Do not set the **data** field of **value**.|
 
 **Returns**
 
@@ -553,7 +553,7 @@ Destroys the signing context.
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoSign](capi-cryptosignatureapi-oh-cryptosign.md) *ctx | Input parameter, indicating the signing context.|
+| [OH_CryptoSign](capi-cryptosignatureapi-oh-cryptosign.md) *ctx | [in] Signing context.|
 
 ### OH_CryptoEccSignatureSpec_Create()
 
@@ -573,14 +573,14 @@ Note: The created resource must be destroyed by calling [OH_CryptoEccSignatureSp
 
 | Name| Description|
 | -- | -- |
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *eccSignature | Input parameter, indicating the ECC signing data in DER format. If the value is null, an empty signing specification is created.|
-| [OH_CryptoEccSignatureSpec](capi-cryptosignatureapi-oh-cryptoeccsignaturespec.md) **spec | Output parameter, indicating a pointer to the ECC signing specification. The value of **spec** cannot be null, but the value of ***spec** must be null.|
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *eccSignature | [in] ECC signing data in DER format. If the value is null, an empty signing specification is created.|
+| [OH_CryptoEccSignatureSpec](capi-cryptosignatureapi-oh-cryptoeccsignaturespec.md) **spec | [out] Pointer to the ECC signing specification. The value of **spec** cannot be null, but the value of ***spec** must be null.|
 
 **Returns**
 
 | Type| Description|
 | -- | -- |
-| [OH_Crypto_ErrCode](capi-crypto-common-h.md#oh_crypto_errcode) | **CRYPTO_SUCCESS**: The operation is successful.<br>**CRYPTO_PARAMETER_CHECK_FAILED**: **spec** is null or ***spec** is not null.<br>**CRYPTO_NOT_SUPPORTED**: The operation or algorithm is not supported.<br>**CRYPTO_MEMORY_ERROR**: The memory operation fails.<br>**CRYPTO_OPERTION_ERROR**: **eccSignature** fails to be parsed, or **eccSignature** contains an invalid **ECDSA-Sig-Value** encoded in DER format.|
+| [OH_Crypto_ErrCode](capi-crypto-common-h.md#oh_crypto_errcode) | **CRYPTO_SUCCESS**: The operation is successful.<br>**CRYPTO_PARAMETER_CHECK_FAILED**: **spec** is **NULL** or ***spec** is not **NULL**.<br>**CRYPTO_NOT_SUPPORTED**: The operation or algorithm is not supported.<br>**CRYPTO_MEMORY_ERROR**: The memory operation failed.<br>**CRYPTO_OPERTION_ERROR**: Failed to parse **eccSignature**, or **eccSignature** contains invalid DER-encoded **ECDSA-Sig-Value**. |
 
 **Reference**
 
@@ -599,7 +599,7 @@ OH_Crypto_ErrCode OH_CryptoEccSignatureSpec_GetRAndS(OH_CryptoEccSignatureSpec *
 
 Obtains the **r** and **s** values in ECC signing specifications.
 
-Note: After the use is complete, the memory for storing the **r** and **s** parameters must be released by calling [OH_Crypto_FreeDataBlob](capi-crypto-common-h.md#oh_crypto_freedatablob).
+Note: After the use is complete, the memory for storing the **r** and **s** parameters must be released by calling [OH_Crypto_FreeDataBlob()](capi-crypto-common-h.md#oh_crypto_freedatablob).
 
 **Since**: 20
 
@@ -607,9 +607,9 @@ Note: After the use is complete, the memory for storing the **r** and **s** para
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoEccSignatureSpec](capi-cryptosignatureapi-oh-cryptoeccsignaturespec.md) *spec | Input parameter, indicating a pointer to the ECC signing specifications. The value cannot be null.|
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *r | Output parameter, indicating a pointer to the **Crypto_DataBlob** struct used to store the **r** value. The value cannot be null. Before calling this method, initialize **r** to 0. Do not set the **data** field of **r**.|
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *s | Output parameter, indicating a pointer to the **Crypto_DataBlob** struct used to store the **s** value. The value cannot be null. Before calling this method, initialize **s** to 0. Do not set the **data** field of **s**.|
+| [OH_CryptoEccSignatureSpec](capi-cryptosignatureapi-oh-cryptoeccsignaturespec.md) *spec | [in] Pointer to the ECC signing specifications. The value cannot be null.|
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *r | [out] Pointer to the **Crypto_DataBlob** struct used to store the **r** value. The value cannot be null. Before calling this method, initialize **r** to 0. Do not set the **data** field of **r**.|
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *s | [out] Pointer to the **Crypto_DataBlob** struct used to store the **s** value. The value cannot be null. Before calling this method, initialize **s** to 0. Do not set the **data** field of **s**.|
 
 **Returns**
 
@@ -633,9 +633,9 @@ Sets the **r** and **s** values in ECC signing specifications.
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoEccSignatureSpec](capi-cryptosignatureapi-oh-cryptoeccsignaturespec.md) *spec | Input parameter, indicating a pointer to the ECC signing specifications. The value cannot be null.|
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *r | Input parameter, indicating a pointer to the **r** value. This API performs deep copy of the data in **r** and **s**. The caller can immediately release **r** and **s** after the API returns a result. The value cannot be null.|
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *s | Input parameter, indicating a pointer to the **s** value. The value cannot be null.|
+| [OH_CryptoEccSignatureSpec](capi-cryptosignatureapi-oh-cryptoeccsignaturespec.md) *spec | [in] Pointer to the ECC signing specifications. The value cannot be null.|
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *r | [in] Pointer to the **r** value. This API performs deep copy of the data in **r** and **s**. The caller can immediately release **r** and **s** after the API returns a result. The value cannot be null.|
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *s | [in] Pointer to the **s** value. The value cannot be null.|
 
 **Returns**
 
@@ -658,7 +658,7 @@ OH_Crypto_ErrCode OH_CryptoEccSignatureSpec_Encode(OH_CryptoEccSignatureSpec *sp
 
 Encodes ECC signing specifications into signing data in DER format.
 
-Note: After the use is complete, the memory for storing the **out** parameter must be released by calling [OH_Crypto_FreeDataBlob](capi-crypto-common-h.md#oh_crypto_freedatablob).
+Note: After the use is complete, the memory for storing the **out** parameter must be released by calling [OH_Crypto_FreeDataBlob()](capi-crypto-common-h.md#oh_crypto_freedatablob).
 
 **Since**: 20
 
@@ -666,8 +666,8 @@ Note: After the use is complete, the memory for storing the **out** parameter mu
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoEccSignatureSpec](capi-cryptosignatureapi-oh-cryptoeccsignaturespec.md) *spec | Input parameter, indicating a pointer to the ECC signing specifications. The value cannot be null.|
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *out | Output parameter, indicating a pointer to the **Crypto_DataBlob** struct used to store the encoded signature data. The value cannot be null. Before calling this method, initialize **out** to 0. Do not set the **data** field of **out**.|
+| [OH_CryptoEccSignatureSpec](capi-cryptosignatureapi-oh-cryptoeccsignaturespec.md) *spec | [in] Pointer to the ECC signing specifications. The value cannot be null.|
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *out | [out] Pointer to the **Crypto_DataBlob** struct used to store the encoded signature data. The value cannot be null. Before calling this method, initialize **out** to 0. Do not set the **data** field of **out**.|
 
 **Returns**
 
@@ -691,6 +691,6 @@ Destroys ECC signing specifications.
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoEccSignatureSpec](capi-cryptosignatureapi-oh-cryptoeccsignaturespec.md) *spec | Input parameter, indicating a pointer to the ECC signing specifications.|
+| [OH_CryptoEccSignatureSpec](capi-cryptosignatureapi-oh-cryptoeccsignaturespec.md) *spec | [in] Pointer to the ECC signing specifications.|
 
 

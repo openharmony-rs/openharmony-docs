@@ -5,6 +5,7 @@
 <!--Designer: @hu-kai45-->
 <!--Tester: @liuhaonan2-->
 <!--Adviser: @fang-jinxu-->
+<!-- md-trans-meta sourceCommit=719eadbd0d4ab3763d69557b2f46f36b29132b09 translatedAt=2026-12-03T11:05:54.993Z pushedAt=2026-12-08T12:19:52.217Z nl=1 -->
 
 > **NOTE**
 >
@@ -22,7 +23,7 @@ This error code is reported when the **create**, **uploadFile**, or **downloadFi
 
 **Possible Causes**
 
-The file permission is insufficient. For details, see the error message in [BusinessError](js-apis-base.md#businesserror).
+This error code indicates a file operation exception, possibly caused by insufficient file permissions. For details, see the error message in [BusinessError](js-apis-base.md#businesserror) and the method about how to handle error 13400001.
 
 **Solution**
 
@@ -76,11 +77,11 @@ This error code is reported when other error occurs in invoking the **uploadFile
 
 **Possible Causes**
 
-The task fails to be created.
+This error code indicates an undefined error other than the error codes listed above, possibly caused by an unknown exception or other system issue during task execution.
 
 **Solution**
 
-Verify the task settings.
+Please locate the specific cause based on the called API and the detailed error message returned, and then retry.
 
 
 ## 21900004 Application Task Queue Full

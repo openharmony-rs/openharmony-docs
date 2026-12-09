@@ -4,8 +4,8 @@
 <!--Owner: @hwzhangchuang-->
 <!--Designer: @hwzhangchuang-->
 <!--Tester: @zhaodengqi-->
-<!--Adviser: @hu-zhiqiong-->
-<!-- md-trans-meta sourceCommit=de574f1d5345cee4beccdf4872c91ac8f76a4074 translatedAt=2026-11-03T11:01:23.967Z pushedAt=2026-11-03T12:06:47.101Z nl=1 -->
+<!--Adviser: @hu-zhiqiang1-->
+<!-- md-trans-meta sourceCommit=779c5aed00d4c156fd9fb43d69171815e990e7f1 translatedAt=2026-12-03T11:51:58.894Z pushedAt=2026-12-08T11:41:18.839Z nl=1 -->
 
 This module provides distributed device management capabilities, including device discovery, authentication, status listening, and information query. Based on the device trust model, device management discovers nearby devices and performs authentication and binding to establish trusted connections. Authenticated trusted devices can be used for distributed services.
 
@@ -49,11 +49,13 @@ Creates a device management instance, which serves as the entry point for callin
 
 **Error codes**
 
-For details about the error codes, see [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Device Management Error Codes](errorcode-device-manager.md).
 
 | ID | Error Message                                                        |
 | -------- | --------------------------------------------------------------- |
 | 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter type; 3. Parameter verification failed. |
+| 11600101 | Failed to execute the function. |
+| 11600102 | Failed to obtain the service. |
 
 **Example**
 

@@ -5,7 +5,7 @@
 <!--Designer: @wangsen1994-->
 <!--Tester: @wanghong1997-->
 <!--Adviser: @fang-jinxu-->
-<!-- md-trans-meta sourceCommit=75c0f0cf34944e262b28608d43f8d720a6e6e07e translatedAt=2026-11-12T04:18:09.463Z pushedAt=2026-11-12T12:18:55.402Z nl=1 -->
+<!-- md-trans-meta sourceCommit=7cc0ac41fc24bb6d3b1c9732e77b7637ad41a6d6 translatedAt=2026-12-03T11:14:41.552Z pushedAt=2026-12-09T02:38:12.805Z nl=1 -->
 
 This module provides APIs to publish, subscribe to, and unsubscribe from common events. This module provides a system-level event notification mechanism that allows an app to send notifications to other apps that have subscribed to the event when the system status changes (such as power-on completion, battery level change, and screen on/off) or a custom service event occurs. This mechanism enables transferring information across components and apps.
 
@@ -20,7 +20,7 @@ The event communication of this module involves three processes: subscription, p
 
 **Subscription process: Create a subscriber, subscribe to an event, receive the event, and cancel the subscription.**
 
-1. Configure the subscriber information, declare the name of the event to be subscribed to, and set the subscription priority, publisher permission, and package name as required.
+1. Configure the subscriber information, declare the name of the event to be subscribed to, and set the subscription priority, publisher permission, and bundle name as required.
 2. Create a subscriber object using **commonEventManager.createSubscriberSync**.
 3. Subscribe to an event using **commonEventManager.subscribe**. When an event is published, use a callback to receive **CommonEventData**, and process the event data in the callback.
 4. Unsubscribe from the event using **commonEventManager.unsubscribe** when it is no longer needed.
@@ -36,11 +36,9 @@ The event communication of this module involves three processes: subscription, p
 2. The subscriber with a higher priority receives the event first, who can modify the code and data in the callback using methods such as **setCodeAndData** for subsequent subscribers to receive.
 3. After the processing is complete, call **finishCommonEvent** to deliver the event to the subscriber with the next highest priority. To stop delivering the event, call **abortCommonEvent** to mark the event as aborted.
 
-> **Description**
+> **NOTE**
 >
 > The processing duration of an ordered common event for each subscriber is limited (the timeout interval is 10 seconds). If a subscriber does not call [finishCommonEvent](js-apis-inner-commonEvent-commonEventSubscriber.md#finishcommonevent9) within the timeout interval after receiving an ordered common event, the system considers that the subscriber has completed the processing and automatically delivers the event to the subscriber with the next highest priority. In this case, the system does not send a timeout notification to the current subscriber. After that, the **setCode**, **setData**, **setCodeAndData**, and **finishCommonEvent** APIs called by the subscriber will no longer take effect.
-
-> **NOTE**
 >
 > The initial APIs of this module are supported since API version 9. Newly added APIs will be marked with a superscript to indicate their earliest API version.
 

@@ -1,11 +1,11 @@
 # Print_PrinterInfo
  <!--Kit: Basic Services Kit-->
  <!--Subsystem: Print-->
- <!--Owner: @guoshengbang-->
+ <!--Owner: @Zouhaifeng1-->
  <!--Designer: @baozewei-->
  <!--Tester: @baozewei-->
  <!--Adviser: @fang-jinxu-->
-<!-- md-trans-meta sourceCommit=a077482f26289b96749dbeb1a0c6856695ebea0a translatedAt=2026-09-01T03:09:35.716Z pushedAt=2026-09-03T11:08:19.089Z -->
+<!-- md-trans-meta sourceCommit=8ee0eefda2c8f7c51afc8d61427d4e7289d6c89f translatedAt=2026-12-03T10:59:49.076Z pushedAt=2026-12-08T12:07:53.741Z nl=1 -->
 
 ```cpp
 typedef struct {...} Print_PrinterInfo
@@ -17,7 +17,7 @@ Represents the printer information, including the printer status, capabilities, 
 
 **Since**: 12
 
-**Related module**: [OH_Print](capi-oh-print.md)
+**Related module**: [Print](capi-oh-print.md)
 
 **Header file**: [ohprint.h](capi-ohprint-h.md)
 
@@ -31,13 +31,13 @@ Represents the printer information, including the printer status, capabilities, 
 | [Print_PrinterCapability](capi-oh-print-print-printercapability.md) capability | Capabilities supported by the printer, such as the paper sizes and color modes. |
 | [Print_DefaultValue](capi-oh-print-print-defaultvalue.md) defaultValue | Default attributes of the printer, such as the default paper size and color mode. |
 | bool isDefaultPrinter | Whether the printer is the default one. The value **true** indicates that the printer is the default one, and the value **false** indicates the opposite. |
-| char *printerId | Printer ID.|
+| char *printerId | Printer ID. |
 | char *printerName | Printer name.|
 | char *description | Printer description.|
 | char *location | Printer location.|
 | char *makeAndModel | Brand and model of the printer.|
 | char *printerUri | Printer URI, which is used to locate and access the printer. The value is in the format of **scheme://[user@]host[:port]/resource**. |
-| char *detailInfo | Details in JSON format.<br>The supported keys are as follows:<br>- **printerAlias**: printer alias, the value is of the string type. This key is supported since API version 24.<br>- **vendorId**: USB printer VID, the value is of the int type and within the range of [0, 65535]. This key is supported since API version 12.<br>- **productId**: USB printer PID, the value is of the int type and within the range of [0, 65535]. This key is supported since API version 12.<br>- **protocol**: array of protocols supported by the printer. The value is of the string type, and the options include **ipp**, **ipps**, **lpd**, and **socket**. This key is supported since API version 24.<br>- **ipp**: printer URI of the IPP protocol, the value is of the string type. This key is supported since API version 24.<br>- **ipps**: printer URI of the IPPS protocol, the value is of the string type. This key is supported since API version 24.<br>- **lpd**: printer URI of the LPD protocol, the value is of the string type. This key is supported since API version 24.<br>- **socket**: printer URI of the Socket protocol, the value is of the string type. This key is supported since API version 24. |
+| char *detailInfo | Detailed information in JSON format.<br>Supported keys include:<br>- **printerAlias**: string type, indicating the printer alias. **Since:** 24.<br>- **vendorId**: int type, indicating the VID of the USB printer, in the range [0, 65535]. **Since:** 12.<br>- **productId**: int type, indicating the PID of the USB printer, in the range [0, 65535]. **Since:** 12.<br>- **protocol**: string array, indicating the list of protocols supported by the detected printer. The values include ipp, ipps, lpd, and socket. **Since:** 24.<br>- **ipp**: string type, indicating the printer URI corresponding to the detected IPP protocol. **Since:** 24.<br>- **ipps**: string type, indicating the printer URI corresponding to the detected IPPS protocol. **Since:** 24.<br>- **lpd**: string type, indicating the printer URI corresponding to the detected LPD protocol. **Since:** 24.<br>- **socket**: string type, indicating the printer URI corresponding to the detected Socket protocol. **Since:** 24. |
 
 
 

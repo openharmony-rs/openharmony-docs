@@ -1,11 +1,11 @@
 # Print_Resolution
  <!--Kit: Basic Services Kit-->
  <!--Subsystem: Print-->
- <!--Owner: @guoshengbang-->
+ <!--Owner: @Zouhaifeng1-->
  <!--Designer: @baozewei-->
  <!--Tester: @baozewei-->
  <!--Adviser: @fang-jinxu-->
-<!-- md-trans-meta sourceCommit=aba42e15abed86996b578549f00ed4ce1a370af8 translatedAt=2026-09-01T03:11:06.228Z pushedAt=2026-09-03T11:52:18.368Z -->
+<!-- md-trans-meta sourceCommit=8ee0eefda2c8f7c51afc8d61427d4e7289d6c89f translatedAt=2026-12-03T11:02:14.749Z pushedAt=2026-12-08T12:09:06.610Z nl=1 -->
 
 ```cpp
 typedef struct {...} Print_Resolution
@@ -17,7 +17,7 @@ Represents the printing resolution, in dpi. This API can be used to control the 
 
 **Since**: 12
 
-**Related module**: [OH_Print](capi-oh-print.md)
+**Related module**: [Print](capi-oh-print.md)
 
 **Header file**: [ohprint.h](capi-ohprint-h.md)
 

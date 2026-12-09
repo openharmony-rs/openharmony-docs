@@ -6,7 +6,7 @@
 <!--Designer: @chande-->
 <!--Tester: @zhangzhi1995-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=8a54c99d7a6ab1055195fa30ea4d9e4162688d25 translatedAt=2026-10-30T06:45:23.151Z pushedAt=2026-11-03T03:27:12.206Z nl=1 -->
+<!-- md-trans-meta sourceCommit=7fd65c0ad9eaae904d6e617db1870fc2a86d5e8a translatedAt=2026-12-03T11:46:11.850Z pushedAt=2026-12-08T10:52:26.560Z nl=1 -->
 
 The **certManagerDialog** module provides APIs for opening the certificate management pages, on which the certificates are installed, uninstalled, and authorized.
 
@@ -184,9 +184,9 @@ Defines the request parameters of the certificate installation dialog box.
 | Name | Type | Read-Only | Optional | Description |
 | ----------------- | ------- | ---- | ---- | ---------------------------- |
 | certType | [CertificateType](#certificatetype14) | No | No | Type of certificate to install. Currently supported types are **CA_CERT**, **CREDENTIAL_USER**, and **CREDENTIAL_SYSTEM**. |
-| certScope | [CertificateScope](#certificatescope14) | No | No | Usage scope of the certificate to install. Currently supported scopes are **CURRENT_USER** and **NOT_SPECIFIED**. |
+| certScope | [CertificateScope](#certificatescope14)   | No   | No   | Usage scope of the certificate to install. Only **CURRENT_USER** and **NOT_SPECIFIED** are currently supported. |
 | cert | Uint8Array | No | No |Certificate data, with a size not exceeding 8 KB.<br>When **certType** is **CA_CERT**, the certificate data must be in PEM or DER encoding format.<br>When **certType** is **CREDENTIAL_USER** or **CREDENTIAL_SYSTEM**, the certificate data must be certificate credential data in P12 encoding format. |
-| keystorePwd | string | No | Yes | Password of the keystore file, with a maximum length of 128.<br>This parameter is valid only when **certType** is set to **CREDENTIAL_USER** or **CREDENTIAL_SYSTEM**. If this parameter is specified, the user does not need to enter the password in the dialog box. |
+| keystorePwd | string   | No   | Yes   | Password of the keystore file. The maximum length is 32 bytes.<br>This parameter is valid only when the value of **certType** is **CREDENTIAL_USER** or **CREDENTIAL_SYSTEM**. If this parameter is specified, no user password input is required in the dialog box. |
 
 ## certificateManagerDialog.openCertificateManagerDialog
 
@@ -714,7 +714,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | 801      | Capability not supported because the certificate management application hap is not preinstalled in the system.                                 |
 | 29700001 | Internal error. Possible causes: 1. IPC communication failed; 2. Memory operation error; 3. File operation error. Please try again.           |
 | 29700002 | The user cancels the authentication operation or operation timed out.                                                                             |
-| 29700003 | The authentication operation failed, such as: The USB key certificate does not exist. The USB key status is abnormal, Please ask the user to check the status of the Ukey. The Ukey authentication dialog box cannot be opened concurrently. Please try again later. |
+| 29700003 | The authentication operation failed, such as: The USB key certificate does not exist. The USB key status is abnormal. Please ask the user to check the status of the Ukey. The Ukey authentication dialog box cannot be opened concurrently. Please try again later. |
 | 29700006 | Indicates that the input parameters validation failed. For example, the parameter format is incorrect or the value range is invalid.            |
 
 **Example**
@@ -823,7 +823,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | 801      | Capability not supported because the certificate management application hap is not preinstalled in the system.                                 |
 | 29700001 | The certificate manager service processing failed. Possible causes: 1. IPC communication failed; 2. Memory operation error; 3. File operation error. Please try again. |
 | 29700002 | The user cancels the authentication operation.                                                                                                   |
-| 29700003 | The authentication operation failed, such as: The USB key certificate does not exist. The USB key status is abnormal, Please ask the user to check the status of the Ukey. |
+| 29700003 | The authentication operation failed, such as: The USB key certificate does not exist. The USB key status is abnormal. Please ask the user to check the status of the Ukey. |
 | 29700005 | The operation does not comply with the device security policy. Only the PC/2in1 device can open the dialog box of the UkeyAuthExtensionAbility type.  |
 | 29700006 | Indicates that the input parameters validation failed. For example, the parameter format is incorrect or the value range is invalid.            |
 | 29700009 | The operation in the Ukey authentication dialog box timed out.                                                                                  |

@@ -2,11 +2,11 @@
 
 <!--Kit: Device Certificate Kit-->
 <!--Subsystem: Security-->
-<!--Owner: @chaceli-->
+<!--Owner: @liutianqi-->
 <!--Designer: @chande-->
 <!--Tester: @zhangzhi1995-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=53b838af8a2bc0c126d1e46bed4fda83371a4951 translatedAt=2026-10-30T06:40:14.711Z pushedAt=2026-11-03T02:58:46.998Z nl=1 -->
+<!-- md-trans-meta sourceCommit=e8a1d99891520686de5b4aa90d6ae11c9bbc1cbc translatedAt=2026-12-03T11:46:02.481Z pushedAt=2026-12-08T10:51:52.131Z nl=1 -->
 
 The **certManager** module provides system-level certificate management capabilities to implement management and secure use of certificates throughout their lifecycle (installation, storage, use, and destruction).
 
@@ -306,6 +306,73 @@ try {
 } catch (error) {
   console.error(`Failed to get system trusted certificates. Code: ${error.code}, message: ${error.message}`);
 }
+```
+
+## certificateManager.getSystemTrustedCertificateList
+
+getSystemTrustedCertificateList(certAlg: CertAlgorithm): Promise\<CMResult>
+
+Obtains the list of CA certificates trusted by the system. This API is called only by the certificate management application. This API uses a promise to return the result.
+
+**Since:** 26.1.0
+
+**Required permissions**: ohos.permission.ACCESS_CERT_MANAGER and ohos.permission.ACCESS_CERT_MANAGER_INTERNAL
+
+**System capability**: SystemCapability.Security.CertificateManager
+
+**System API:** This is a system API.
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Parameters**
+
+| Name   | Type                                              | Mandatory | Description                       |
+| -------- | ------------------------------------------------- | ---- | -------------------------- |
+| certAlg | [CertAlgorithm](js-apis-certManager.md#certalgorithm20) | Yes   | Certificate algorithm type of the system root certificate store. SM algorithms are not supported on overseas devices. |
+
+**Return value**
+
+| Type                            | Description                                                         |
+| ------------------------------- | ------------------------------------------------------------ |
+| Promise\<[CMResult](js-apis-certManager.md#cmresult)> | Promise used to return the result of obtaining the system-trusted CA certificate list, that is, **certList** and **certStoreInfo** in the [CMResult](js-apis-certManager.md#cmresult) object. |
+
+**Error codes**
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Certificate Management Error Codes](errorcode-certManager.md).
+
+| ID | Error Message      |
+| -------- | ------------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 17500001 | Internal error. Possible causes: 1. IPC communication failed; 2. Memory operation error; 3. File operation error. Please try again. |
+| 17500011 | The input parameters validation failed. For example, the parameter format is incorrect or the value range is invalid. |
+
+**Example**
+```ts
+import { certificateManager } from '@kit.DeviceCertificateKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+const certAlg: certificateManager.CertAlgorithm = certificateManager.CertAlgorithm.INTERNATIONAL;
+certificateManager.getSystemTrustedCertificateList(certAlg)
+  .then((cmResult: certificateManager.CMResult) => {
+    if (cmResult === undefined) {
+      console.info('The count of system trusted certificates is 0.');
+      return;
+    }
+    if (cmResult.certList === undefined) {
+      console.info('certList is undefined.');
+      return;
+    }
+    const list: Array<certificateManager.CertAbstract> = cmResult.certList;
+    console.info(`Succeeded, count: ${list.length}`);
+    if (cmResult.certStoreInfo !== undefined) {
+      console.info(`certStoreVersion: ${cmResult.certStoreInfo.certStoreVersion}`);
+      console.info(`smCertStoreVersion: ${cmResult.certStoreInfo.smCertStoreVersion}`);
+    }
+  })
+  .catch((error: BusinessError) => {
+    console.error(`Failed to get system trusted certificates. Code: ${error.code}, message: ${error.message}`);
+  });
 ```
 
 ## certificateManager.setCertificateStatus
@@ -1090,5 +1157,114 @@ try {
   })
 } catch (error) {
   console.error(`Failed to uninstall all app certificates. Code: ${error.code}, message: ${error.message}`);
+}
+```
+
+## CMResult
+
+Represents the return result of the API. For other public fields of CMResult, see [CMResult](js-apis-certManager.md#cmresult).
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+**System capability**: SystemCapability.Security.CertificateManager
+
+**System API:** This is a system API.
+
+| Name | Type | Read-Only | Optional | Description |
+| -------- | -------- | -------- | -------- | -------- |
+| certStoreInfo | [CertStoreInfo](#certstoreinfo) | No | Yes | Certificate library information. |
+
+## CertStoreInfo
+
+Represents the certificate library information.
+
+**Since:** 26.1.0
+
+**System capability**: SystemCapability.Security.CertificateManager
+
+**System API:** This is a system API.
+
+**Model restriction:** This API can be used only in the stage model.
+
+| Name | Type | Read-Only | Optional | Description |
+| -------- | -------- | -------- | -------- | -------- |
+| certStoreVersion | string | No | No | Version number of the international algorithm system certificate store. |
+| smCertStoreVersion | string | No | Yes | Version number of the SM algorithm system certificate store. |
+
+## ConfigItem
+
+Represents a certificate management configuration item.
+
+**Since:** 26.1.0
+
+**System capability**: SystemCapability.Security.CertificateManager
+
+**System API:** This is a system API.
+
+**Model restriction:** This API can be used only in the stage model.
+
+| Name | Type | Read-Only | Optional | Description |
+| -------- | -------- | -------- | -------- | -------- |
+| name | string | No | No | Configuration item name. |
+| value | string | No | No | Configuration item value. |
+
+## certificateManager.getCertManagerConfig
+
+getCertManagerConfig(configNames: Array\<string>) : Promise\<Array\<ConfigItem>>
+
+Obtains the configuration information of  certificate management system. This API uses a promise to return the result.
+
+**Since:** 26.1.0
+
+**Required permissions**: ohos.permission.ACCESS_CERT_MANAGER
+
+**System capability**: SystemCapability.Security.CertificateManager
+
+**System API:** This is a system API.
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| -------- | -------- | -------- | -------- |
+| configNames | Array\<string> | Yes | Name of the certificate management configuration item.<br>The maximum length is 16 and it cannot be empty. |
+
+**Return value**
+
+| Type | Description |
+| -------- | -------- |
+| Promise\<Array\<[ConfigItem](#configitem)>> | Promise used to return the configuration data. |
+
+**Error codes**
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Certificate Management Error Codes](errorcode-certManager.md).
+
+| ID | Error Message |
+| -------- | -------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 17500001 | Internal error. Possible causes: 1. IPC communication failed; 2. Memory operation error; 3. File operation error. Please try again. |
+| 17500011 | The input parameters validation failed. Possible causes: The length of configNames exceeds the limit, or the array is empty, or the array element value is invalid. |
+
+**Example**
+
+```ts
+import { certificateManager } from '@kit.DeviceCertificateKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let configNames: Array<string> = ['installGlobalUserCA_defaultConfig'];
+try {
+  certificateManager.getCertManagerConfig(configNames).then((configList) => {
+    console.info('Succeeded in getting cert manager config.');
+    console.info('Config name: ' + configList[0].name + ', value: ' + configList[0].value);
+  }).catch((error: Error) => {
+    let err = error as BusinessError;
+    console.error(`Failed to get cert manager config. Code: ${err.code}, message: ${err.message}`);
+  });
+} catch (error) {
+  console.error(`Failed to get cert manager config. Code: ${error.code}, message: ${error.message}`);
 }
 ```

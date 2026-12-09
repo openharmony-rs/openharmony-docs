@@ -5,11 +5,11 @@
 <!--Designer: @chenjinxiang3-->
 <!--Tester: @liuhaonan2-->
 <!--Adviser: @fang-jinxu-->
-<!-- md-trans-meta sourceCommit=992c662205f99e18e75d57fa5952c4f3a33d2bfb translatedAt=2026-11-12T03:54:55.306Z pushedAt=2026-11-12T12:07:39.109Z nl=1 -->
+<!-- md-trans-meta sourceCommit=fc89543b63033ae08c4e5fa5c634d240c5038709 translatedAt=2026-12-03T10:58:28.657Z pushedAt=2026-12-08T12:01:50.457Z nl=1 -->
 
 ## Overview
 
-Declares the APIs for querying device information. This module provides the capability of obtaining basic device information, such as the device type, manufacturer, brand, model, and version. It can be used to adapt device features, collect device information, or manage devices. These APIs obtain device information by reading system properties. The return value is a pointer to a constant string. The pointer points to the data stored in the system. The caller does not need to release the memory.
+Declares the APIs for querying terminal device information. This module provides the capability to obtain basic device information such as the device type, brand, model, system version, security patch level, and unique device identifier. It is applicable to scenarios that require adaptation based on device characteristics, device information statistics, or device management. These APIs obtain device information by reading system properties, and the return value is a pointer to a constant string. The pointer points to data stored internally by the system, and the caller does not need to release the memory.
 
 **File to include**: <deviceinfo.h>
 
@@ -36,7 +36,7 @@ Declares the APIs for querying device information. This module provides the capa
 | [const char *OH_GetSoftwareModel(void)](#oh_getsoftwaremodel) | Obtains the software model. |
 | [const char *OH_GetHardwareModel(void)](#oh_gethardwaremodel) | Obtains the hardware model. |
 | [const char *OH_GetBootloaderVersion(void)](#oh_getbootloaderversion) | Obtains the Bootloader version. |
-| [const char *OH_GetAbiList(void)](#oh_getabilist) | Obtains the application binary interface (ABI) list. |
+| [const char *OH_GetAbiList(void)](#oh_getabilist) | Obtains the application binary interface (ABI). |
 | [const char *OH_GetSecurityPatchTag(void)](#oh_getsecuritypatchtag) | Obtains the security patch tag. |
 | [const char *OH_GetDisplayVersion(void)](#oh_getdisplayversion) | Obtains the display version. |
 | [const char *OH_GetIncrementalVersion(void)](#oh_getincrementalversion) | Obtains the incremental version. |
@@ -54,9 +54,9 @@ Declares the APIs for querying device information. This module provides the capa
 | [const char *OH_GetBuildRootHash(void)](#oh_getbuildroothash) | Obtains the build root hash. |
 | [const char *OH_GetDistributionOSName(void)](#oh_getdistributionosname) | Obtains the ISV distribution OS name. ISVs can use their own OS names. |
 | [const char *OH_GetDistributionOSVersion(void)](#oh_getdistributionosversion) | Obtains the ISV distribution OS version. |
-| [int OH_GetDistributionOSApiVersion(void)](#oh_getdistributionosapiversion) | Obtains the ISV distribution OS version. |
+| [int OH_GetDistributionOSApiVersion(void)](#oh_getdistributionosapiversion) | Obtains the ISV distribution API version. |
 | [const char *OH_GetDistributionOSReleaseType(void)](#oh_getdistributionosreleasetype) | Obtains the ISV distribution OS release type. |
-| [int32_t OH_GetDiskSN(char *diskSn)](#oh_getdisksn) | Obtains the disk serial number. |
+| [int32_t OH_GetDiskSN(char *diskSn)](#oh_getdisksn) | Obtains the disk serial number. The parameter buffer capacity must not be less than 65 bytes. |
 | [const char *OH_GetOdid(void)](#oh_getodid) | Obtains the developer anonymous device identifier. |
 
 ## Function Description
@@ -555,7 +555,7 @@ int OH_GetDistributionOSApiVersion(void)
 
 **Description**
 
-Obtains the ISV distribution OS version.
+Obtains the ISV distribution API version.
 
 **Since**: 10
 
@@ -591,7 +591,7 @@ int32_t OH_GetDiskSN(char *diskSn)
 
 **Description**
 
-Obtains the disk serial number.
+Obtains the disk serial number. The buffer capacity must not be less than 65 bytes.
 
 **Required permissions:** ohos.permission.ACCESS_DISK_PHY_INFO
 
@@ -599,7 +599,7 @@ Obtains the disk serial number.
 
 | Name | Description |
 | --  | -- |
-| char* diskSn | Disk serial number. |
+| char* diskSn | Disk serial number. The parameter buffer capacity must not be less than 65 bytes. |
 
 **Since:** 26.1.0
 
@@ -607,7 +607,7 @@ Obtains the disk serial number.
 
 | Type | Description                                                                              |
 | -- |---------------------------------------------------------------------------------|
-| int32_t | <ul><li>Returns **0** if the operation is successful.</li><li>Returns **201** if the caller does not have **ohos.permission.ACCESS_DISK_PHY_INFO**.</li></ul> |
+| int32_t | <ul><li>Returns **0** if the operation is successful.</li><li>Returns **201** if the caller does not have **ohos.permission.ACCESS_DISK_PHY_INFO**.</li><li>Returns **401** if the input parameter passed by the caller is invalid.</li></ul> |
 
 ### OH_GetOdid()
 

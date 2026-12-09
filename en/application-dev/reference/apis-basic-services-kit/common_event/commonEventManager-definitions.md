@@ -5,7 +5,7 @@
 <!--Designer: @wangsen1994-->
 <!--Tester: @wanghong1997-->
 <!--Adviser: @fang-jinxu-->
-<!-- md-trans-meta sourceCommit=f262022edb325591fe74a49c669ddf14a854d5f4 translatedAt=2026-11-12T03:48:05.701Z pushedAt=2026-11-12T12:03:51.815Z nl=1 -->
+<!-- md-trans-meta sourceCommit=734000d7541e45073c1418b7d3adb90d2d5defac translatedAt=2026-12-03T10:52:58.541Z pushedAt=2026-12-08T11:52:50.891Z nl=1 -->
 
 This document provides a list of system-defined common events.
 Common event types are defined in [Support enumeration of the ohos.commonEventManager module](../js-apis-commonEventManager.md#support).
@@ -263,7 +263,7 @@ When the youth mode is enabled on a device, the event notification service is tr
 
 **Required Permissions:** none
 
-**Atomic service API**: This API can be used in atomic services since API version 12.
+**Atomic service API:** This API can be used in atomic services since API version 12.
 
 **Value:** "usual.event.MINORSMODE_ON"
 
@@ -279,7 +279,7 @@ When minor mode is turned off on the device, the event notification service will
 
 **Required Permissions:** none
 
-**Atomic service API**: This API can be used in atomic services since API version 12.
+**Atomic service API:** This API can be used in atomic services since API version 12.
 
 **Value:** "usual.event.MINORSMODE_OFF"
 
@@ -297,7 +297,7 @@ After the DataShare service is started, the event notification service is trigge
 
 **Required Permissions:** none
 
-**Atomic service API**: This API can be used in atomic services since API version 12.
+**Atomic service API:** This API can be used in atomic services since API version 12.
 
 **Value:** "usual.event.DATA_SHARE_READY"
 
@@ -486,7 +486,7 @@ APIs associated with this common event: setOsAccountDistributedInfo and updateOs
 
 **Required Permissions:** none
 
-**Atomic service API**: This API can be used in atomic services since API version 12.
+**Atomic service API:** This API can be used in atomic services since API version 12.
 
 **Value:** "common.event.DISTRIBUTED_ACCOUNT_LOGIN"
 
@@ -503,7 +503,7 @@ APIs associated with this common event: setOsAccountDistributedInfo and updateOs
 
 **Required Permissions:** none
 
-**Atomic service API**: This API can be used in atomic services since API version 12.
+**Atomic service API:** This API can be used in atomic services since API version 12.
 
 **Value:** "common.event.DISTRIBUTED_ACCOUNT_LOGOUT"
 
@@ -520,7 +520,7 @@ APIs associated with this common event: setOsAccountDistributedInfo and updateOs
 
 **Required Permissions:** none
 
-**Atomic service API**: This API can be used in atomic services since API version 12.
+**Atomic service API:** This API can be used in atomic services since API version 12.
 
 **Value:** "common.event.DISTRIBUTED_ACCOUNT_TOKEN_INVALID"
 
@@ -538,7 +538,7 @@ APIs associated with this common event: setOsAccountDistributedInfo and updateOs
 
 **Required Permissions:** none
 
-**Atomic service API**: This API can be used in atomic services since API version 12.
+**Atomic service API:** This API can be used in atomic services since API version 12.
 
 **Value:** "common.event.DISTRIBUTED_ACCOUNT_LOGOFF"
 
@@ -1774,7 +1774,7 @@ Value: **"usual.event.bluetooth.handsfree.ag.CONNECT_STATE_UPDATE"**
 
   > **NOTE**
   >
-  > This event is supported since API version 9 and deprecated since API version 20.
+  > This API is supported since API version 9 and deprecated since API version 20.
 
 **System capability**: SystemCapability.Notification.CommonEvent
 
@@ -1788,7 +1788,7 @@ Value: **"usual.event.bluetooth.handsfree.ag.CONNECT_STATE_UPDATE"**
 
   > **NOTE**
   >
-  > This event is supported since API version 9 and deprecated since API version 20.
+  > This API is supported since API version 9 and deprecated since API version 20.
 
 **System capability**: SystemCapability.Notification.CommonEvent
 
@@ -1820,7 +1820,7 @@ Value: **"usual.event.bluetooth.handsfree.ag.CONNECT_STATE_UPDATE"**
 
   > **NOTE**
   >
-  > This event is supported since API version 9 and deprecated since API version 20.
+  > This API is supported since API version 9 and deprecated since API version 20.
 
 **System capability**: SystemCapability.Notification.CommonEvent
 
@@ -1850,7 +1850,7 @@ Value: **"usual.event.bluetooth.handsfree.ag.CONNECT_STATE_UPDATE"**
 
   > **NOTE**
   >
-  > This event is supported since API version 9 and deprecated since API version 20.
+  > This API is supported since API version 9 and deprecated since API version 20.
 
 **System capability**: SystemCapability.Notification.CommonEvent
 
@@ -1894,7 +1894,7 @@ Value: **"usual.event.bluetooth.handsfree.ag.CONNECT_STATE_UPDATE"**
 
   > **NOTE**
   >
-  > This event is supported since API version 9 and deprecated since API version 20.
+  > This API is supported since API version 9 and deprecated since API version 20.
 
 **System capability**: SystemCapability.Notification.CommonEvent
 
@@ -1910,7 +1910,7 @@ Value: **"usual.event.bluetooth.handsfree.ag.CONNECT_STATE_UPDATE"**
 
   > **NOTE**
   >
-  > This event is supported since API version 9 and deprecated since API version 20.
+  > This API is supported since API version 9 and deprecated since API version 20.
 
 **System capability**: SystemCapability.Notification.CommonEvent
 
@@ -1953,7 +1953,7 @@ Value: **"usual.event.bluetooth.handsfree.ag.CONNECT_STATE_UPDATE"**
 
   > **NOTE**
   >
-  > This event is supported since API version 9 and deprecated since API version 20.
+  > This API is supported since API version 9 and deprecated since API version 20.
 
 **System capability**: SystemCapability.Notification.CommonEvent
 
@@ -1982,7 +1982,7 @@ Value: **"usual.event.bluetooth.handsfree.ag.CONNECT_STATE_UPDATE"**
 
   > **NOTE**
   >
-  > This event is supported since API version 9 and deprecated since API version 20.
+  > This API is supported since API version 9 and deprecated since API version 20.
 
 **System capability**: SystemCapability.Notification.CommonEvent
 
@@ -1996,7 +1996,7 @@ Value: **usual.event.bluetooth.remotedevice.BATTERY_VALUE_UPDATE**
 
   > **NOTE**
   >
-  > This event is supported since API version 9 and deprecated since API version 20.
+  > This API is supported since API version 9 and deprecated since API version 20.
 
 **System capability**: SystemCapability.Notification.CommonEvent
 
@@ -2010,7 +2010,7 @@ Action of the common event for the UUID connection status of a remote Bluetooth 
 
   > **NOTE**
   >
-  > This event is supported since API version 9 and deprecated since API version 20.
+  > This API is supported since API version 9 and deprecated since API version 20.
 
 **System capability**: SystemCapability.Notification.CommonEvent
 
@@ -2024,7 +2024,7 @@ Action of the common event for the UUID connection status of a remote Bluetooth 
 
   > **NOTE**
   >
-  > Supported since API version 9 and deprecated since API version 20.
+  > This API is supported since API version 9 and deprecated since API version 20.
 
 **System capability**: SystemCapability.Notification.CommonEvent
 
@@ -2038,7 +2038,7 @@ Action of the common event for the UUID connection status of a remote Bluetooth 
 
   > **NOTE**
   >
-  > Supported since API version 9 and deprecated since API version 20.
+  > This API is supported since API version 9 and deprecated since API version 20.
 
 **System capability**: SystemCapability.Notification.CommonEvent
 
@@ -2052,7 +2052,7 @@ Action of the common event for the UUID connection status of a remote Bluetooth 
 
   > **NOTE**
   >
-  > Supported since API version 9 and deprecated since API version 20.
+  > This API is supported since API version 9 and deprecated since API version 20.
 
 **System capability**: SystemCapability.Notification.CommonEvent
 
@@ -2066,7 +2066,7 @@ Action of the common event for the UUID connection status of a remote Bluetooth 
 
   > **NOTE**
   >
-  > Supported since API version 9 and deprecated since API version 20.
+  > This API is supported since API version 9 and deprecated since API version 20.
 
 **System capability**: SystemCapability.Notification.CommonEvent
 
@@ -2080,7 +2080,7 @@ Action of the common event for the UUID connection status of a remote Bluetooth 
 
   > **NOTE**
   >
-  > Supported since API version 9 and deprecated since API version 20.
+  > This API is supported since API version 9 and deprecated since API version 20.
 
 **System capability**: SystemCapability.Notification.CommonEvent
 
@@ -2094,7 +2094,7 @@ Action of the common event for the UUID connection status of a remote Bluetooth 
 
   > **NOTE**
   >
-  > Supported since API version 9 and deprecated since API version 20.
+  > This API is supported since API version 9 and deprecated since API version 20.
 
 **System capability**: SystemCapability.Notification.CommonEvent
 
@@ -2108,7 +2108,7 @@ Action of the common event for the UUID connection status of a remote Bluetooth 
 
   > **NOTE**
   >
-  > Supported since API version 9 and deprecated since API version 20.
+  > This API is supported since API version 9 and deprecated since API version 20.
 
 **System capability**: SystemCapability.Notification.CommonEvent
 
@@ -2122,7 +2122,7 @@ Action of the common event for the UUID connection status of a remote Bluetooth 
 
   > **NOTE**
   >
-  > Supported since API version 9 and deprecated since API version 20.
+  > This API is supported since API version 9 and deprecated since API version 20.
 
 **System capability**: SystemCapability.Notification.CommonEvent
 
@@ -2136,7 +2136,7 @@ Action of the common event for the UUID connection status of a remote Bluetooth 
 
   > **NOTE**
   >
-  > Supported since API version 9 and deprecated since API version 20.
+  > This API is supported since API version 9 and deprecated since API version 20.
 
 **System capability**: SystemCapability.Notification.CommonEvent
 
@@ -2150,7 +2150,7 @@ Indicates the action of the common event that the Bluetooth adapter state has ch
 
   > **NOTE**
   >
-  > Supported since API version 9 and deprecated since API version 20.
+  > This API is supported since API version 9 and deprecated since API version 20.
 
 **System capability**: SystemCapability.Notification.CommonEvent
 
@@ -2163,7 +2163,7 @@ Indicates the action of the common event that the Bluetooth adapter state has ch
 
   > **NOTE**
   >
-  > Supported since API version 9 and deprecated since API version 20.
+  > This API is supported since API version 9 and deprecated since API version 20.
 
 (Reserved event, not yet supported) Indicates the action of the common event that a user allows a Bluetooth scan request.
 
@@ -2179,7 +2179,7 @@ Indicates the action of the common event that the Bluetooth adapter state has ch
 
   > **NOTE**
   >
-  > Supported since API version 9 and deprecated since API version 20.
+  > This API is supported since API version 9 and deprecated since API version 20.
 
 **System capability**: SystemCapability.Notification.CommonEvent
 
@@ -2194,7 +2194,7 @@ Value: **"usual.event.bluetooth.host.REQ_ENABLE"**
 
   > **NOTE**
   >
-  > Supported since API version 9 and deprecated since API version 20.
+  > This API is supported since API version 9 and deprecated since API version 20.
 
 **System capability**: SystemCapability.Notification.CommonEvent
 
@@ -2208,7 +2208,7 @@ Value: **"usual.event.bluetooth.host.REQ_ENABLE"**
 
   > **NOTE**
   >
-  > Supported since API version 9 and deprecated since API version 20.
+  > This API is supported since API version 9 and deprecated since API version 20.
 
 **System capability**: SystemCapability.Notification.CommonEvent
 
@@ -2224,7 +2224,7 @@ Action of the common event indicating that Bluetooth scanning has started on the
 
   > **NOTE**
   >
-  > Supported since API version 9 and deprecated since API version 20.
+  > This API is supported since API version 9 and deprecated since API version 20.
 
 **System capability**: SystemCapability.Notification.CommonEvent
 
@@ -2238,7 +2238,7 @@ Action of the common event indicating that Bluetooth scanning is finished on the
 
   > **NOTE**
   >
-  > Supported since API version 9 and deprecated since API version 20.
+  > This API is supported since API version 9 and deprecated since API version 20.
 
 **System capability**: SystemCapability.Notification.CommonEvent
 
@@ -2252,7 +2252,7 @@ Indicates the operation of the common event that the name of the device Bluetoot
 
   > **NOTE**
   >
-  > Supported since API version 9 and deprecated since API version 20.
+  > This API is supported since API version 9 and deprecated since API version 20.
 
 **System capability**: SystemCapability.Notification.CommonEvent
 
@@ -2266,7 +2266,7 @@ Indicates the operation of the common event that the name of the device Bluetoot
 
   > **NOTE**
   >
-  > Supported since API version 9 and deprecated since API version 20.
+  > This API is supported since API version 9 and deprecated since API version 20.
 
 **System capability**: SystemCapability.Notification.CommonEvent
 
@@ -2281,7 +2281,7 @@ Indicates the operation of the common event that the name of the device Bluetoot
 
   > **NOTE**
   >
-  > Supported since API version 9 and deprecated since API version 20.
+  > This API is supported since API version 9 and deprecated since API version 20.
 
 **System capability**: SystemCapability.Notification.CommonEvent
 
@@ -2295,7 +2295,7 @@ Indicates the operation of the common event that the name of the device Bluetoot
 
   > **NOTE**
   >
-  > Supported since API version 9 and deprecated since API version 20.
+  > This API is supported since API version 9 and deprecated since API version 20.
 
 **System capability**: SystemCapability.Notification.CommonEvent
 

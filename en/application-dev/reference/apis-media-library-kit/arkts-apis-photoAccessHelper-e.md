@@ -5,6 +5,7 @@
 <!--Designer: @liweilu1-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
+<!-- md-trans-meta sourceCommit=f7e8c3c2c9aa85bf432d5ecee9e32223a646fd99 translatedAt=2026-12-09T07:26:53.190Z pushedAt=2026-12-09T08:04:55.683Z nl=1 -->
 
 > **NOTE**
 >
@@ -157,6 +158,7 @@ Enumerates the types of the resources to write.
 | ----- |  ---- |  ---- |
 | IMAGE_RESOURCE |  1 |  Image resource.|
 | VIDEO_RESOURCE |  2 |  Video resource.|
+| PRIVATE_MOVING_PHOTO_RESOURCE |  4 |  Private moving photo resource. **Since:** 26.1.0 |
 
 ## ImageFileType<sup>13+</sup>
 

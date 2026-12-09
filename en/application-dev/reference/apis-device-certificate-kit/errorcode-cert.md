@@ -6,7 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=dfe2e67712d0f6e828ed16ffd0de94a48864106f translatedAt=2026-10-30T06:36:02.701Z pushedAt=2026-11-03T01:23:24.886Z nl=1 -->
+<!-- md-trans-meta sourceCommit=231a496090a72dd35dfe91945f0007ed07d9eb1e translatedAt=2026-12-03T11:43:55.953Z pushedAt=2026-12-08T10:48:18.154Z nl=1 -->
 
 > **NOTE**
 >
@@ -202,7 +202,7 @@ The key cannot be used for digital signature.
 
 Check whether the certificate is correct.
 
-## 19030008 Incorrect Private Key Password
+## 19030008 Private Key Password May Be Incorrect
 
 **Error Message**
 
@@ -210,11 +210,11 @@ Maybe wrong password.
 
 **Description**
 
-The password for the private key is incorrect.
+The private key password may be incorrect.
 
 **Possible Causes**
 
-The password for the private key is incorrect.
+The private key password may be incorrect.
 
 **Solution**
 
@@ -466,13 +466,13 @@ The OCSP response data is in an incorrect format, cannot be parsed, or has expir
 
 **Solution**
 
-1. Check whether the OCSP response data is correct.
+Check whether the OCSP response data is correct.
 
 ## 19030022 OCSP Signature Verification Failure
 
 **Error Message**
 
-Failed to verify the OCSP signature. 
+Failed to verify the OCSP signature.
 
 **Description**
 

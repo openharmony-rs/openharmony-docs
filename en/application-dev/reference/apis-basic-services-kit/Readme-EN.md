@@ -5,7 +5,7 @@
 <!--Designer: @lingminghw-->
 <!--Tester: @RayShih-->
 <!--Adviser: @fang-jinxu-->
-<!-- md-trans-meta sourceCommit=8ee0eefda2c8f7c51afc8d61427d4e7289d6c89f translatedAt=2026-11-12T05:22:22.718Z pushedAt=2026-11-12T12:30:20.409Z nl=1 -->
+<!-- md-trans-meta sourceCommit=41b6b8e803e9f09a5a16e9520d365eb09c2dbbf8 translatedAt=2026-12-03T12:10:21.111Z pushedAt=2026-12-09T07:24:48.681Z nl=1 -->
 
 - ArkTS API<!--basic-services-arkts-->
   - Account Management<!--account-management-arkts-->
@@ -121,6 +121,7 @@
   - Module<!--basic-services-module-->
     - [OH_CommonEvent](capi-oh-commonevent.md)
     - [DeviceInfo](capi-deviceinfo.md)
+    - [BoardInfo](capi-boardinfo.md)
     - [OsAccount](capi-osaccount.md)
     - [OH_BatteryInfo](capi-oh-batteryinfo.md)
     - [Scan](capi-oh-scan.md)
@@ -130,6 +131,7 @@
     - [UsbManager](capi-usbmanager.md)
   - Header Files<!--basic-services-headerfile-->
     - [deviceinfo.h](capi-deviceinfo-h.md)
+    - [boardinfo.h](capi-boardinfo-h.md)
     - [ohbattery_info.h](capi-ohbattery-info-h.md)
     - [oh_commonevent.h](capi-oh-commonevent-h.md)
     - [oh_commonevent_support.h](capi-oh-commonevent-support-h.md)
