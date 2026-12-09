@@ -35,7 +35,7 @@
 **约束**
 
 * 本文中所有采用代码形式描述的内容均遵循[ArkTS语法](../quick-start/arkts-language-guide-basics.md)。
-* 本文仅适用于版本号为12.0.6.0的方舟字节码（版本号为方舟编译器内部保留字段，开发者无需关注）。
+* 本文仅适用于版本号为12.0.6.0及之后的方舟字节码（版本号为方舟编译器内部保留字段，开发者无需关注）。
 
 ### 字节码构成
 
@@ -368,8 +368,12 @@ function foo3(a: number, b: number): void {}
 |  IMM8_ID16_ID16_IMM16_V8   |  8位操作码，8位立即数，2个16位id，16位立即数，8位寄存器。   |
 |  IMM8_ID16_IMM8    |  8位操作码，8位立即数，16位id，8位立即数。   |
 |  IMM8_ID16_V8  |  8位操作码，8位立即数，16位id，8位寄存器。   |
+|  IMM8_ID16_V8_V8  |  8位操作码，8位立即数，16位id，2个8位寄存器。   |
+|  IMM8_ID16_V8_V8_V8   |  8位操作码，8位立即数，16位id，3个8位寄存器。   |
+|  IMM8_ID16_V8_V8_V8_V8  |  8位操作码，8位立即数，16位id，4个8位寄存器。   |
 |  IMM8_IMM16    |  8位操作码，8位立即数，16位立即数。   |
 |  IMM8_IMM8     |  8位操作码，2个8位立即数。   |
+|  IMM8_IMM8_ID16_V8  |  8位操作码，2个8位立即数，16位id，8位寄存器。   |
 |  IMM8_IMM8_V8  |  8位操作码，2个8位立即数，8位寄存器。   |
 |  IMM8_V8   |  8位操作码，8位立即数，8位寄存器。   |
 |  IMM8_V8_IMM16     |  8位操作码，8位立即数，8位寄存器，16位立即数。   |
@@ -379,6 +383,7 @@ function foo3(a: number, b: number): void {}
 |  NONE  |  8位操作码。   |
 |  PREF_IMM16    |  16位前缀操作码，16位立即数。   |
 |  PREF_IMM16_ID16   |  16位前缀操作码，16位立即数，16位id。   |
+|  PREF_IMM16_ID16_V8  |  16位前缀操作码，16位立即数，16位id，8位寄存器。   |
 |  PREF_IMM16_V8     |  16位前缀操作码，16位立即数，8位寄存器。   |
 |  PREF_IMM16_V8_V8  |  16位前缀操作码，16位立即数，2个8位寄存器。   |
 |  PREF_IMM8     |  16位前缀操作码，8位立即数。   |
@@ -629,6 +634,11 @@ function foo3(a: number, b: number): void {}
 |  0xda |  IMM8_IMM16_IMM16 |  testin RR, +AAAA, +BBBB  |  默认入参：acc：对象<br>A：词法环境层级<br>B：槽位号  |  加载A个层次外的词法环境的B号槽位上的值，计算是否`in acc`，将结果存放到acc中。   |
 |  0xdb |  IMM8_ID16_V8 |  definefieldbyname RR, @AAAA, vBB |  默认入参：acc：值<br>A：string id<br>B：对象 |  为对象B定义一个键值为A的属性，并将acc中的值存放到其中。   |
 |  0xdc |  IMM8_ID16_V8 |  definepropertybyname RR, @AAAA, vBB  |  默认入参：acc：值<br>A：string id<br>B：对象 |  为对象B定义一个键值为A的属性，并将acc中的值存放到其中。   |
+|  0xdd |  IMM8_ID16_V8  |  callthis0withname RR, @AAAA, vBB    |  默认入参：acc：函数对象<br>R：方舟运行时内部使用的8位保留数字<br>A：string id<br>B：对象 |  将`this`的值设置为B，不传递参数，调用acc中存放的函数对象，并将结果存放到acc中。当acc中存放的函数对象不可调用时，使用索引A对应的字符串作为函数名，抛出TypeError。<br>此指令自字节码版本24.0.0.0起支持。   |
+|  0xde |  IMM8_ID16_V8_V8   |  callthis1withname RR, @AAAA, vBB, vCC   |  默认入参：acc：函数对象<br>R：方舟运行时内部使用的8位保留数字<br>A：string id<br>B：对象<br>C：参数  |  将`this`的值设置为B，以C作为参数，调用acc中存放的函数对象，并将计算结果存放到acc中。当acc中存放的函数对象不可调用时，使用索引A对应的字符串作为函数名，抛出TypeError。<br>此指令自字节码版本24.0.0.0起支持。   |
+|  0xdf |  IMM8_ID16_V8_V8_V8    |  callthis2withname RR, @AAAA, vBB, vCC, vDD  |  默认入参：acc：函数对象<br>R：方舟运行时内部使用的8位保留数字<br>A：string id<br>B：对象<br>C, D：参数  |  将`this`的值设置为B，以C，D作为参数，调用acc中存放的函数对象，并将计算结果存放到acc中。当acc中存放的函数对象不可调用时，使用索引A对应的字符串作为函数名，抛出TypeError。<br>此指令自字节码版本24.0.0.0起支持。   |
+|  0xe0 |  IMM8_ID16_V8_V8_V8_V8 |  callthis3withname RR, @AAAA, vBB, vCC, vDD, vEE |  默认入参：acc：函数对象<br>R：方舟运行时内部使用的8位保留数字<br>A：string id<br>B：对象<br>C, D, E：参数  |  将`this`的值设置为B，以C, D, E作为参数，调用acc中存放的函数对象，并将计算结果存放到acc中。当acc中存放的函数对象不可调用时，使用索引A对应的字符串作为函数名，抛出TypeError。<br>此指令自字节码版本24.0.0.0起支持。   |
+|  0xe1 |  IMM8_IMM8_ID16_V8 |  callthisrangewithname RR, +AA, @BBBB, vCC   |  默认入参：acc：函数对象<br>R：方舟运行时内部使用的8位保留数字<br>A：参数数量<br>B：string id<br>C：对象；C + 1, ..., C + A：参数   |  将`this`的值设置为C，以C + 1，...，C + A作为参数，调用acc中存放的函数对象，并将计算结果存放到acc中。当acc中存放的函数对象不可调用时，使用索引B对应的字符串作为函数名，抛出TypeError。<br>此指令自字节码版本24.0.0.0起支持。   |
 |  0xfb |  PREF_NONE    |  callruntime.notifyconcurrentresult   |  默认入参：acc：并发函数的返回值  |  将并发函数的返回值通知运行时。<br>此指令仅出现在并发函数中。   |
 |  0xfc |  (deprecated)  | - | - | （弃用的操作码） |
 |  0xfd |  PREF_IMM16_V8_V8 |  wide.createobjectwithexcludedkeys +AAAA, vBB, vCC    |  A：范围寄存器数量<br>B：对象<br>C, ..., C + A：属性键值  |  基于对象B，创建一个排除了键值C, ..., C + A的对象，并将其存放到acc中。<br>这个指令用于支持使用析构和扩展语法创建对象。   |
@@ -645,11 +655,11 @@ function foo3(a: number, b: number): void {}
 |  0x03fc   |  (deprecated)  | - | - | （弃用的操作码） |
 |  0x03fd   |  PREF_IMM16_ID16  |  wide.newlexenvwithname +AAAA, @BBBB  |  A：词法环境中的槽位数量<br>B：literal id |  使用索引B对应的字面量数组中所存放的词法变量名称，创建一个具有A个槽位的词法环境，将这个词法环境存放到acc中，并进入该词法环境。   |
 |  0x03fe   |  PREF_NONE    |  throw.deletesuperproperty    | - |   抛出异常：删除父类的属性。   |
-|  0x04fb   |  PREF_IMM_16_ID16 |  callruntime.createprivateproperty +AAAA, @BBBB   |  A：要创建的符号数量<br>B：literal id |  创建A个符号；从索引B对应的字面量数组中获取存放的私有方法，如果其中存在私有实例方法，则额外创建一个符号（"method"），将所有创建出的符号按照创建顺序，依次放到当前类所在的词法环境的末尾。<br>此指令仅出现在定义类的时候。   |
+|  0x04fb   |  PREF_IMM16_ID16 |  callruntime.createprivateproperty +AAAA, @BBBB   |  A：要创建的符号数量<br>B：literal id |  创建A个符号；从索引B对应的字面量数组中获取存放的私有方法，如果其中存在私有实例方法，则额外创建一个符号（"method"），将所有创建出的符号按照创建顺序，依次放到当前类所在的词法环境的末尾。<br>此指令仅出现在定义类的时候。   |
 |  0x04fc   |  (deprecated)  | - | - | （弃用的操作码） |
 |  0x04fd   |  PREF_IMM16_V8    |  wide.callrange +AAAA, vBB    |  默认入参：acc：函数对象<br>A：参数数量<br>B, ..., B + A - 1：参数    |  以B, ..., B + A - 1作为参数，调用acc中存放的函数对象，并将结果存放到acc中。   |
 |  0x04fe   |  PREF_V8  |  throw.constassignment vAA    |  A：常量变量的名称    |  抛出异常：对常量变量进行赋值。   |
-|  0x05fb   |  PREF_IMM8_IMM_16_IMM_16_V8   |  callruntime.defineprivateproperty RR, +AAAA, +BBBB, vCC  |  默认入参：acc：值<br>A：词法环境层数<br>B：槽位号<br>C：对象 |  加载A个层次外的词法环境的B号槽位上的符号，赋值为acc，将其作为私有属性添加到对象C上。   |
+|  0x05fb   |  PREF_IMM8_IMM16_IMM16_V8   |  callruntime.defineprivateproperty RR, +AAAA, +BBBB, vCC  |  默认入参：acc：值<br>A：词法环境层数<br>B：槽位号<br>C：对象 |  加载A个层次外的词法环境的B号槽位上的符号，赋值为acc，将其作为私有属性添加到对象C上。   |
 |  0x05fc   |  (deprecated)  | - | - | （弃用的操作码） |
 |  0x05fd   |  PREF_IMM16_V8    |  wide.callthisrange +AAAA, vBB    |  默认入参：acc：函数对象<br>A：参数数量<br>B：对象<br>B + 1, ..., B + A：参数 |  将`this`的值设置为B，以B + 1，...，B + A作为参数，调用acc中存放的函数对象，并将计算结果存放到acc中。   |
 |  0x05fe   |  PREF_V8  |  throw.ifnotobject vAA    |  A：对象  |  如果A不是一个对象，抛出异常。   |
@@ -678,28 +688,29 @@ function foo3(a: number, b: number): void {}
 |  0x0cfb   |  PREF_IMM16   |  callruntime.widenewsendableenv +AAAA |  A：共享词法环境中的槽位数目  | 创建一个槽位数为A的共享词法环境，并进入该词法环境。   |
 |  0x0cfc   |  (deprecated)  | - | - | （弃用的操作码） |
 |  0x0cfd   |  PREF_IMM16_IMM16 |  wide.ldlexvar +AAAA, +BBBB   |  A：词法环境层级<br>B：槽位号 |  将A个层次外的词法环境的B号槽位上的值存放到acc中。   |
-|  0x0dfb   |  PREF_IMM4_IMM4   |  callruntime.stsendablevar +A +B  |   默认入参：acc：值<br>A：共享词法环境层级<br>B：槽位号 |  将acc中的值存放到A个层次外的共享词法环境的B号槽位上。   |
+|  0x0dfb   |  PREF_IMM4_IMM4   |  callruntime.stsendablevar +A, +B  |   默认入参：acc：值<br>A：共享词法环境层级<br>B：槽位号 |  将acc中的值存放到A个层次外的共享词法环境的B号槽位上。   |
 |  0x0dfc   |  (deprecated)  | - | - | （弃用的操作码） |
 |  0x0dfd   |  PREF_IMM16_IMM16 |  wide.stlexvar +AAAA, +BBBB   |  默认入参：acc：值<br>A：词法环境层级<br>B：槽位号    |  将acc中的值存放到A个层次外的词法环境的B号槽位上。   |
-|  0x0efb   |  PREF_IMM8_IMM8   |  callruntime.stsendablevar +AA +BB    | 默认入参：acc：值<br>A：共享词法环境层级<br>B：槽位号   | 将acc中的值存放到A个层次外的共享词法环境的B号槽位上。   |
+|  0x0efb   |  PREF_IMM8_IMM8   |  callruntime.stsendablevar +AA, +BB    | 默认入参：acc：值<br>A：共享词法环境层级<br>B：槽位号   | 将acc中的值存放到A个层次外的共享词法环境的B号槽位上。   |
 |  0x0efc   |  (deprecated)  | - | - | （弃用的操作码） |
 |  0x0efd   |  PREF_IMM16   |  wide.getmodulenamespace +AAAA    |  A：模块索引  |  对第A个模块，执行[GetModuleNamespace](https://262.ecma-international.org/12.0/#sec-getmodulenamespace)，并将结果存放到acc中。   |
-|  0x0ffb   |  PREF_IMM16_IMM16 |  callruntime.widestsendablevar +AAAA +BBBB    |  默认入参：acc：值<br>A：共享词法环境层级<br>B：槽位号 |  将acc中的值存放到A个层次外的共享词法环境的B号槽位上。   |
+|  0x0ffb   |  PREF_IMM16_IMM16 |  callruntime.widestsendablevar +AAAA, +BBBB    |  默认入参：acc：值<br>A：共享词法环境层级<br>B：槽位号 |  将acc中的值存放到A个层次外的共享词法环境的B号槽位上。   |
 |  0x0ffc   |  (deprecated)  | - | - | （弃用的操作码） |
 |  0x0ffd   |  PREF_IMM16   |  wide.stmodulevar +AAAA   |  默认入参：acc：值<br>A：槽位号   |  将acc中的值存放到槽位号为A的模块变量中。   |
-|  0x10fb   |  PREF_IMM4_IMM4   |  callruntime.ldsendablevar +A +B  |  A：共享词法环境层级<br>B：槽位号  | 将A个层次外的共享词法环境的B号槽位上的值存放到acc中。   |
+|  0x10fb   |  PREF_IMM4_IMM4   |  callruntime.ldsendablevar +A, +B  |  A：共享词法环境层级<br>B：槽位号  | 将A个层次外的共享词法环境的B号槽位上的值存放到acc中。   |
 |  0x10fc   |  (deprecated)  | - | - | （弃用的操作码） |
 |  0x10fd   |  PREF_IMM16   |  wide.ldlocalmodulevar +AAAA  |  A：槽位号    |  将槽位号为A的局部模块变量存放到acc中。 |
-|  0x11fb   |  PREF_IMM8_IMM8   |  callruntime.ldsendablevar +AA + BB   |  A：共享词法环境层级<br>B：槽位号  | 将A个层次外的共享词法环境的B号槽位上的值存放到acc中。   |
+|  0x11fb   |  PREF_IMM8_IMM8   |  callruntime.ldsendablevar +AA, +BB   |  A：共享词法环境层级<br>B：槽位号  | 将A个层次外的共享词法环境的B号槽位上的值存放到acc中。   |
 |  0x11fc   |  (deprecated)  | - | - | （弃用的操作码） |
 |  0x11fd   |  PREF_IMM16   |  wide.ldexternalmodulevar +AAAA   |  A：槽位号    |  将槽位号为A的外部模块变量存放到acc中。|
-|  0x12fb   |  PREF_IMM16_IMM16 |  callruntime.wideldsendablevar +AAAA +BBBB    |  A：共享词法环境层级<br>B：槽位号 |  将A个层次外的共享词法环境的B号槽位上的值存放到acc中。   |
+|  0x12fb   |  PREF_IMM16_IMM16 |  callruntime.wideldsendablevar +AAAA, +BBBB    |  A：共享词法环境层级<br>B：槽位号 |  将A个层次外的共享词法环境的B号槽位上的值存放到acc中。   |
 |  0x12fc   |  (deprecated)  | - | - | （弃用的操作码） |
 |  0x12fd   |  PREF_IMM16   |  wide.ldpatchvar +AAAA    |  A：补丁变量槽位号    |  将槽位号为A的补丁变量加载到acc中。<br>此指令仅出现在补丁模式编译场景下。|
 |  0x13fb   |  PREF_IMM8    |  callruntime.istrue +RR   |   默认入参：acc：操作数<br>R：方舟运行时内部使用的8位保留数字 |  计算acc == true，并将计算结果存放到acc中。   |
 |  0x13fc   |  (deprecated)  | - | - | （弃用的操作码） |
 |  0x13fd   |  PREF_IMM16   |  wide.stpatchvar +AAAA    |  默认入参：acc：值<br>A：补丁变量槽位号   |  将acc中的值存放进槽位号为A的补丁变量中。<br>此指令仅出现在补丁模式编译场景下。 |
 |  0x14fb   |  PREF_IMM8    |  callruntime.isfalse +RR  |   默认入参：acc：操作数<br>R：方舟运行时内部使用的8位保留数字 |  计算acc == false，并将计算结果存放到acc中。   |
+|  0x14fd   |  PREF_IMM16_ID16_V8    |  wide.callthisrangewithname +AAAA, @BBBB, vCC    |  默认入参：acc：函数对象<br>A：参数数量<br>B：string id<br>C：对象<br>C + 1, ..., C + A：参数 |  将`this`的值设置为C，以C + 1，...，C + A作为参数，调用acc中存放的函数对象，并将计算结果存放到acc中。当acc中存放的函数对象不可调用时，使用索引B对应的字符串作为函数名，抛出TypeError。<br>此指令自字节码版本24.0.0.0起支持。   |
 |  0x15fb   |  PREF_IMM8    |  callruntime.ldlazymodulevar +AA  |  A：槽位号    |   将槽位号为A的外部模块变量存放到acc中。此指令仅适用于通过[lazy import](arkts-lazy-import.md)导入的模块变量。   |
 |  0x16fb   |  PREF_IMM16   |  callruntime.wideldlazymodulevar +AAAA    |  A：槽位号    |   将槽位号为A的外部模块变量存放到acc中。此指令仅适用于通过lazy import导入的模块变量。   |
 |  0x17fb   |  PREF_IMM8    |  callruntime.ldlazysendablemodulevar +AA  |  A：槽位号    |   将槽位号为A的外部模块变量存放到acc中。此指令仅适用于通过lazy import导入的模块变量且仅出现在sendable class和sendable function中。   |
