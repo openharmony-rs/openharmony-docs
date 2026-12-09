@@ -277,8 +277,10 @@ status: active
    
    stopControl() {
      Log.info(TAG, 'stopControl');
+     this.currentController?.off('sessionDestroy');
      avSession.offSessionCreate();
      avSession.offTopSessionChange();
+     avSession.offSessionDestroy();
      Log.info(TAG, 'stopControl done');
    }
    ```
