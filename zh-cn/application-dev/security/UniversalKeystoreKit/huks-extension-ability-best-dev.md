@@ -359,7 +359,7 @@
    如果已认证，ArkWeb组件可以直接调用HUKS的三段式接口进行签名。
 
    <!-- @[ukey_sign_cpp](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/UniversalKeystoreKit/UkeyExtension/entry/src/main/cpp/napi_init.cpp) -->
-
+   
    ``` C++
    /* 调用huks三段式接口获取签名后的数据 */
    static struct OH_Huks_Param g_signParamsTest[] = {
@@ -377,17 +377,17 @@
            .uint32Param = OH_HUKS_PADDING_PSS
        }, {
            .tag = OH_HUKS_TAG_DIGEST,
-           .uint32Param = OH_HUKS_DIGEST_SHA384
+           .uint32Param = OH_HUKS_DIGEST_SHA256
        }, {
            .tag = OH_HUKS_TAG_KEY_CLASS,
            .uint32Param = OH_HUKS_KEY_CLASS_EXTENSION
        }
    };
-
+   
    static const uint32_t RSA_COMMON_SIZE = 1024;
    static const char *DATA_TO_SIGN = "testData";
    static const char *KEY_ALIAS = "testKeyAlias";
-
+   
    static napi_value Sign(napi_env env, napi_callback_info info)
    {
        struct OH_Huks_Blob keyAlias = {
@@ -420,7 +420,7 @@
            }
        } while (0);
        OH_Huks_FreeParamSet(&signParamSet);
-
+   
        napi_value ret;
        napi_create_int32(env, ohResult.errorCode, &ret);
        return ret;
