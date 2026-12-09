@@ -24,8 +24,8 @@
 | 名称缓存输出 | [`-print-namecache`](#-print-namecache) | 10 |
 | 名称缓存复用 | [`-apply-namecache`](#-apply-namecache) | 10 |
 | 输出未混淆名单 | [`-print-kept-names`](#-print-kept-names) | 18 |
-| 缩减语言预置白名单 | [`-extra-options strip-language-default`](#-extra-options-strip-language-default) | 18 |
-| 缩减系统预置白名单 | [`-extra-options strip-system-api-args`](#-extra-options-strip-system-api-args) | 18 |
+| 缩减预置语言白名单 | [`-extra-options strip-language-default`](#-extra-options-strip-language-default) | 18 |
+| 缩减预置系统白名单 | [`-extra-options strip-system-api-args`](#-extra-options-strip-system-api-args) | 18 |
 | 不保留未参与编译模块名称 | [`-extra-options strip-not-compiled-module-name`](#-extra-options-strip-not-compiled-module-name) | 22 |
 | 保留声明文件参数 | [`-keep-parameter-names`](#-keep-parameter-names) | 18 |
 | 合并依赖模块选项 | [`-enable-lib-obfuscation-options`](#-enable-lib-obfuscation-options) | 18 |
@@ -446,7 +446,7 @@
 
 一次全量编译流程中收集到的白名单分为以下七种：
 
-(1)'sdk'：表示系统api。
+(1)'sdk'：表示系统API。
 
 (2)'lang'：表示语言中的关键字。
 
@@ -477,7 +477,7 @@
    }
    ```
     
-    enum白名单内容为['member1', 'member2']。这是由于历史版本的har模块的编译中间产物为js文件，在js文件中enum类型会转换为一个立即执行函数，而enum成员会被转化为一个字符串属性和一个字符串常量。因此，为了保证开启属性混淆的情况下功能正常，需要将enum成员名称收集为白名单。在编译新版字节码har模块时，此特性仍然被保留。
+    enum白名单内容为['member1', 'member2']。这是由于历史版本的HAR模块的编译中间产物为JS文件，在JS文件中enum类型会转换为一个立即执行函数，而enum成员会被转化为一个字符串属性和一个字符串常量。因此，为了保证开启属性混淆的情况下功能正常，需要将enum成员名称收集为白名单。在编译新版字节码HAR模块时，此特性仍然被保留。
 
 2. 在编译HAP/HSP/字节码HAR模块且开启属性混淆的情况下，当enum的成员被初始化时，'enum'白名单会收集初始化表达式中包含的变量名称。
 
@@ -516,9 +516,9 @@
 
 系统API白名单文件（systemApiCache.json）的ReservedLocalNames、ReservedPropertyNames和ReservedGlobalNames字段可以查看系统API白名单的具体内容。系统API白名单文件位于模块目录下build/default/cache/{...}/release/obfuscation路径中，记录了SDK中的接口与属性名称，与其重名的源码不会被混淆。
 
-开发者可通过以下方式确定系统白名单减少的具体范围：
+开发者可通过以下方式确定系统API白名单减少的具体范围：
 
-通过对比开启和关闭`-extra-options strip-system-api-args`选项时系统API白名单文件（systemApiCache.json）中ReservedLocalNames和ReservedPropertyNames字段的内容差异，该差异即为系统白名单的具体减少范围，ReservedGlobalNames字段的内容不会产生变化。
+通过对比开启和关闭`-extra-options strip-system-api-args`选项时系统API白名单文件（systemApiCache.json）中ReservedLocalNames和ReservedPropertyNames字段的内容差异，该差异即为系统API白名单的具体减少范围，ReservedGlobalNames字段的内容不会产生变化。
 
 ## -extra-options strip-not-compiled-module-name
 
@@ -840,7 +840,7 @@ const stringPropertyObj = {
 
 1. 开启属性混淆时，如果配置了-keep-object-props选项，对于对象字面量中的属性名称，将不会被混淆。
 
-   混淆配置选项文件obfuscation-rules.txt如下：
+   混淆配置文件obfuscation-rules.txt如下：
    ```text
    -keep-object-props
    -enable-property-obfuscation
@@ -850,7 +850,7 @@ const stringPropertyObj = {
 
 2. 开启属性混淆和字符串属性混淆时，如果配置了-keep-object-props选项，对于对象字面量中的属性名称和字符串属性名称，将不会被混淆。
 
-   混淆配置选项文件obfuscation-rules.txt如下：
+   混淆配置文件obfuscation-rules.txt如下：
    ```text
    -keep-object-props
    -enable-property-obfuscation
@@ -875,7 +875,7 @@ interface TypeLiteralDemo {
   'typeLiteral5': string
 }
 
-// -keep-object-props不生效场景：Symbol.iterator、dynamic、Property均为复杂的计算属性，在开启属性混淆或者开启属性混淆和字符串属性混淆的前提下，开启-keep-object-props选项前后均不会被混淆。
+// -keep-object-props不生效场景：Symbol.iterator及"dynamic"+"Property"均为复杂的计算属性，在开启属性混淆或者开启属性混淆和字符串属性混淆的前提下，开启-keep-object-props选项前后均不会被混淆。
 const complexComputedPropertyObj = {
   [Symbol.iterator]: 'value',
   ["dynamic" + "Property"]: 'value'
