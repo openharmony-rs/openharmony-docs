@@ -237,7 +237,7 @@ console.info(`${stringContainer.getValue()}`); // 'World'
 
 ### 泛型类中的属性与方法
 
-泛型类的属性和方法可以使用类型参数，实现类型安全的容器和操作。例如`GenericCollection<T>`的`add(item: T)`确保只能添加`T`类型元素，`get(index: number): T`返回值自动推断为`T`类型，无需类型断言。
+泛型类的属性和方法可以使用类型参数，实现类型安全的容器和操作。例如`GenericCollection<T>`的`add(item: T)`确保只能添加`T`类型元素，`get(index: number): T | undefined`返回值自动推断为`T | undefined`类型（下标越界时返回`undefined`），无需类型断言。使用前需判空，或用`??`提供默认值。
 
 <!-- @[generic_collection_class](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Generics.ets) -->
 
@@ -686,7 +686,7 @@ class Product implements Serializable {
   }
 }
 
-// 约束泛型参数必须实现Serializable接口
+// 约束类型参数必须实现Serializable接口
 function saveToStorage<T extends Serializable>(entity: T): void {
   let serialized = entity.serialize();
   console.info(`Saving: ${serialized}`);
@@ -715,7 +715,7 @@ interface HasName {
   name: string;
 }
 
-// 约束泛型参数必须包含id属性
+// 约束类型参数必须包含id属性
 function findById<T extends HasId>(items: T[], id: number): T | null {
   for (let item of items) {
     if (item.id === id) {
@@ -725,7 +725,7 @@ function findById<T extends HasId>(items: T[], id: number): T | null {
   return null;
 }
 
-// 约束泛型参数必须包含name属性
+// 约束类型参数必须包含name属性
 function findByName<T extends HasName>(items: T[], name: string): T | null {
   for (let item of items) {
     if (item.name === name) {
@@ -757,7 +757,7 @@ console.info(`${userByName ? userByName.id : 0}`); // 2
 
 ### 通用数据结构
 
-泛型数据结构（队列、栈、链表等）适用于任意元素类型。
+通用数据结构（如队列）适用于任意元素类型。
 
 <!-- @[generic_data_structures](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Generics.ets) -->
 
@@ -799,7 +799,7 @@ console.info(`${stringQueue.size()}`);    // 2
 
 ### 通用工具函数
 
-泛型工具函数如`map`、`filter`适用于任意类型的集合操作。
+通用工具函数如`getFirst()`、`last()`、`shuffle()`、`unique()`适用于任意类型的集合操作。
 
 <!-- @[generic_array_utilities](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Generics.ets) -->
 
@@ -971,7 +971,7 @@ let userTable = new TableComponent<ComponentsUser>({
 console.info(`${userTable.render()}`);
 ```
 
-### 接口请求封装
+### 网络请求封装
 
 泛型封装网络请求，统一处理不同接口的请求和响应类型。
 

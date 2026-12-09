@@ -24,7 +24,7 @@ ArkTS提供的Sendable对象序列化与反序列化工具，功能类似于JSON
 
 ### es2abc
 
-ArkTS源码到ArkTS字节码（abc文件）的编译器。负责将ArkTS源代码编译生成方舟字节码，是ArkCompiler编译工具链的核心组件之一。
+ArkTS源码到方舟字节码（abc文件）的编译器。负责将ArkTS源代码编译生成方舟字节码，是ArkCompiler编译工具链的核心组件之一。
 
 ## S
 
