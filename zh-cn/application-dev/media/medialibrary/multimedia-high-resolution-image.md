@@ -184,7 +184,7 @@ function getImageMimeType(filePath: string): string {
 
 <!-- @[CMakeList.txt](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/MediaLibraryKit/HighResolutionImageCppSample/entry/src/main/cpp/CMakeLists.txt) --> 
 
-```cmake
+``` Text
 target_link_libraries(entry PUBLIC libimage_source.so libimage_common.so)
 ```
 
