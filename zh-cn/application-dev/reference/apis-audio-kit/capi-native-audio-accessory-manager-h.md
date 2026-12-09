@@ -212,7 +212,7 @@ OH_AudioCommon_Result OH_AudioAccessoryManager_SetNoiseReductionMode(OH_AudioAcc
 | -- | -- |
 | [OH_AudioAccessoryManager](capi-ohaudio-oh-audioaccessorymanager.md) *manager | 指向通过OH_AudioManager_GetAccessoryManager获取的音频配件管理器实例。 |
 | [OH_AudioAccessory](capi-ohaudio-oh-audioaccessory.md) *accessory | 指向通过OH_AudioAccessoryManager_CreateInput获取的音频配件实例。 |
-| [OH_AudioNoiseReductionMode](capi-native-audio-common-h.md#oh_audionoisereductionmode) mode | 要设置的降噪模式。应为通过RegisterNoiseReductionCapability注册的模式之一。 |
+| [OH_AudioNoiseReductionMode](capi-native-audio-common-h.md#oh_audionoisereductionmode) mode | 要设置的降噪模式。应为通过OH_AudioAccessoryManager_RegisterNoiseReductionCapability注册的模式之一。 |
 
 **返回：**
 
@@ -232,9 +232,9 @@ OH_AudioCommon_Result OH_AudioAccessoryManager_Connected(OH_AudioAccessoryManage
 
 > **说明：**
 >
-> - 调用此函数前，需通过OH_AudioManager_GetAccessoryManager获取的音频配件管理器实例，并通过OH_AudioAccessoryManager_CreateInput创建accessory实例。
+> - 调用此函数前，需通过OH_AudioManager_GetAccessoryManager获取音频配件管理器实例，并通过OH_AudioAccessoryManager_CreateInput创建音频配件实例。
 > - 建议音频配件管理程序优先接入智慧生活应用，为用户提供设备发现与连接体验的一致性。
-> - 若以独立音频配件管理应用方式，需要申请ACL权限ohos.permission.MANAGE_AUDIO_ACCESSORY。
+> - 若以独立音频配件管理应用方式接入，需要申请ACL权限ohos.permission.MANAGE_AUDIO_ACCESSORY。
 
 **需要权限：** ohos.permission.MANAGE_AUDIO_ACCESSORY
 
