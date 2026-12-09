@@ -9,7 +9,7 @@
 
 A single-file moving photo is a moving photo that encapsulates an image and a video in the same file. The file is formed by concatenating the image data and the video data in sequence, with the video data placed after the image data. Compared with the dual-file form in which the image and video are saved separately, a single-file moving photo is easier to transfer, back up, and share.
 
-This class provides the capabilities of checking, splitting, and merging single-file moving photos, and obtaining the video offset. For the related development guide, see [Using Single-File Moving Photos](../../media/medialibrary/photoAccessHelper-singlefile-movingphoto.md).
+This class provides the capabilities of checking, splitting, and merging single-file moving photos, and obtaining the video offset. For the related development guide, see [Using Single-File Moving Photos].
 
 **Since:** 26.1.0
 
