@@ -730,7 +730,7 @@ The app clone index is invalid.
 
 **错误信息**
 
-The caller does not exist.
+The caller application does not exist.
 
 **错误描述**
 
@@ -752,20 +752,22 @@ The caller does not exist.
 
 **错误信息**
 
-BackToCaller is not supported.
+Current application does not support back to caller application.
 
 **错误描述**
 
-不支持通过backToCallerAbilityWithResult或backToCallerAppWithResult接口返回到调用方时，返回该错误码。
+通过backToCallerAbilityWithResult或backToCallerAppWithResult接口返回结果时，如果本次启动请求不支持将调用方拉回前台，则返回该错误码。调用方仍可通过原启动请求接收结果。
 
 **可能原因**
 
-当前应用未进行linkFeature配置或未通过系统审核。
+本次启动未满足系统的返回调用方规则。例如，在需要linkFeature的跨应用链接场景中，目标应用可能未为匹配的链接配置对应的linkFeature，或未通过相关审核。
 
 **处理步骤**
 
-1. 确认当前应用已在module.json5文件中配置linkFeature字段。
-2. 确认当前应用声明的linkFeature取值正确，linkFeature描述的功能与应用链接对应的实际功能一致，且应用通过系统审核。
+在需要linkFeature的跨应用链接场景中，检查返回结果的目标应用。
+
+1. 确认目标应用已在module.json5中为本次启动匹配的链接配置对应的linkFeature。
+2. 确认linkFeature取值与链接的实际功能一致，并确认应用已通过相关审核。
 
 ## 16000076 指定的APP_INSTANCE_KEY不存在
 
