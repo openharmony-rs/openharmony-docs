@@ -14,39 +14,15 @@
 
 ## C
 
-### Candidate Panel；候选词态
-
-输入法面板显示用户输入候选词的状态类型，对应@ohos.inputMethod.Panel模块中的FLAG_CANDIDATE。@ohos.inputMethodEngine模块中对应名称为FLAG_CANDIDATE。
-
 ### CustomInput；自定义输入框
 
 开发者自定义的文本输入控件，通过集成[InputMethodController](../reference/apis-ime-kit/js-apis-inputmethod.md#inputmethodcontroller)实现与输入法的绑定。
-
-## D
-
-### Dark ImmersiveMode；深色沉浸模式
-
-输入法沉浸式模式的一种，使输入法面板呈现深色主题的沉浸效果。
 
 ## E
 
 ### EditorAttribute；编辑框属性
 
 描述编辑框的特征属性，包含inputPattern、enterKeyType、immersiveMode等字段。
-
-### ExtensionContext；扩展能力上下文
-
-Extension能力的上下文环境，提供销毁自身（destroy）、和拉起目标应用（startAbility）的能力。
-
-## F
-
-### Fixed Panel；固定态
-
-输入法面板位置固定在屏幕底部的状态类型。对应@ohos.inputMethod.Panel模块中的FLAG_FIXED。@ohos.inputMethodEngine模块中对应名称为FLG_FIXED。
-
-### Floating Panel；悬浮态
-
-输入法面板可浮动移动的状态类型。对应@ohos.inputMethod.Panel模块中的FLAG_FLOATING。@ohos.inputMethodEngine模块中对应名称为FLG_FLOATING。
 
 ### Full Access Mode；完整访问模式
 
@@ -70,6 +46,10 @@ Extension能力的上下文环境，提供销毁自身（destroy）、和拉起�
 
 输入法面板的沉浸显示模式，包括浅色沉浸、深色沉浸，由输入法应用设置。
 
+### InputMethodExtensionContext；输入法扩展能力上下文
+
+输入法Extension能力的上下文环境，提供销毁自身（destroy）、和拉起目标应用（startAbility）的能力。
+
 ### InputMethodExtensionAbility；输入法扩展能力
 
 输入法Extension ability组件，支持开发者自行开发输入法应用。
@@ -80,7 +60,7 @@ Extension能力的上下文环境，提供销毁自身（destroy）、和拉起�
 
 ## K
 
-### KeyboardAppearance；键盘显示模式
+### KeyboardAppearance；键盘显示外观
 
 编辑框期望的键盘外观，包括沉浸模式和非沉浸模式。
 
@@ -88,29 +68,11 @@ Extension能力的上下文环境，提供销毁自身（destroy）、和拉起�
 
 输入法中控制软键盘隐藏和退出当前输入类型能力的控制器类。
 
-## L
-
-### Light ImmersiveMode；浅色沉浸模式
-
-输入法沉浸模式的一种，使输入法面板呈现浅色主题的沉浸效果。
-
 ## P
 
 ### Panel；输入法面板
 
 输入法应用创建的窗口组件，用于显示软键盘或状态栏。
-
-### PanelFlag；面板状态类型
-
-输入法面板的状态类型枚举，包括固定态（FLAG_FIXED）、悬浮态（FLAG_FLOATING）、候选词态（FLAG_CANDIDATE）。
-
-### PanelInfo；面板配置信息
-
-创建输入法面板时的配置信息，包含type（面板类型）和flag（面板状态）。
-
-### PanelType；面板类型枚举
-
-输入法面板的类型枚举，包括软键盘类型（SOFT_KEYBOARD）和状态栏类型（STATUS_BAR）。
 
 ### PreviewText；预上屏
 
