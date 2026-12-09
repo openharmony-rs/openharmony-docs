@@ -62,7 +62,7 @@ installLocalPlugin(pluginFilePaths: Array\<string>): Promise\<void>
 | 17700012 | Failed to install the plugin because the HSP path is invalid or the HSP is too large. |
 | 17700015 | Failed to install the plugin because they have different configuration information. |
 | 17700016 | Failed to install the plugin because of insufficient system disk space. |
-| 17700017 | Failed to install the plugin since the version of the plugin to install is too early. |
+| 17700017 | Failed to install the plugin because the version of the plugin to install is too early. |
 | 17700048 | Failed to install the plugin because the code signature verification failed. |
 | 17700052 | Failed to install the plugin because debug bundle cannot be installed under non-developer mode. |
 | 17700073 | Failed to install the plugin because a plugin with the same bundle name but different signature information exists on the device. |
