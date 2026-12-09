@@ -418,7 +418,7 @@ enableAutoConnect(): Promise&lt;void&gt;
 
 > **说明：**
 >
-> 星闪关闭、调用方应用退出或调用[disableAutoConnect](#disableautoconnect)后，自动连接的使能失效，需重新调用本接口使能。本接口返回的Promise表示使能结果，而非连接结果。
+> 星闪关闭、调用方应用退出或调用disableAutoConnect后，自动连接的使能失效，需重新调用本接口使能。本接口返回的Promise表示使能结果，而非连接结果。
 
 **起始版本：** 26.1.0
 
