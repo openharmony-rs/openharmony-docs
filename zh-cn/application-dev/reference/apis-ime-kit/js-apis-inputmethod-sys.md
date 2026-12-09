@@ -343,7 +343,7 @@ enableInputMethod(bundleName: string, extensionName: string, enabledState: Enabl
   | -------- | -------- | -------- | -------- |
   | bundleName |  string | 是 | 输入法包名。 |
   | extensionName |  string | 是 | 输入法扩展名。 |
-  | enabledState |  [EnabledState](js-apis-inputmethod.md#enabledstate15) | 是 | 输入法启用状态。设置为BASIC_MODE表示启用基础模式，设置为FULL_EXPERIENCE_MODE表示启用完整体验模式。 |
+  | enabledState |  [EnabledState](js-apis-inputmethod.md#enabledstate15) | 是 | 输入法启用状态。设置为BASIC_MODE表示启用基础访问模式，设置为FULL_EXPERIENCE_MODE表示启用完整访问模式。 |
 
 **返回值：**
 
