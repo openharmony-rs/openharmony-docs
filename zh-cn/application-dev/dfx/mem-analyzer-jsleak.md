@@ -7,7 +7,7 @@
 <!--Tester: @gcw_KuLfPSbe-->
 <!--Adviser: @jinqiuheng-->
 
-`jsleak`是mem-analyzer工具的子命令（别名`jl`），用于分析ArkTS虚拟机堆快照（`.heapsnapshot`/`.rawheap`），帮助开发者定位ArkUI组件与ArkTS对象的内存泄漏。jsleak可独立分析任意堆快照，也可结合[jsLeakWatcher](../reference/apis-performance-analysis-kit/js-apis-jsleakwatcher.md)泄漏检测，分析用户感兴趣的自定义ArkTS对象。
+`jsleak`是[mem-analyzer工具](mem-analyzer-overview.md)的子命令（别名`jl`），用于分析ArkTS虚拟机堆快照（`.heapsnapshot`/`.rawheap`），帮助开发者定位ArkUI组件与ArkTS对象的内存泄漏。jsleak可独立分析任意堆快照，也可结合[jsLeakWatcher](../reference/apis-performance-analysis-kit/js-apis-jsleakwatcher.md)泄漏检测，分析用户感兴趣的自定义ArkTS对象。
 
 jsleak完整功能如下：
 
@@ -28,7 +28,7 @@ jsleak子命令的调用格式如下：
 mem-analyzer jsleak [参数] <输入文件>
 ```
 
-命令中的`<输入文件>`为待分析的堆快照文件，支持`.heapsnapshot`（V8 JSON格式）与`.rawheap`（原始格式，分析前自动转换）两种类型。堆快照可通过[jsLeakWatcher](../reference/apis-performance-analysis-kit/js-apis-jsleakwatcher.md)的导出接口获取，也可通过[hidumper](hidumper.md)的`--mem-jsheap`命令导出，或收集线上的OOM快照使用此命令行分析。
+命令中的`<输入文件>`为待分析的堆快照文件，支持`.heapsnapshot`（V8 JSON格式）与`.rawheap`（原始格式，分析前自动转换）两种类型。堆快照可通过[jsLeakWatcher](../reference/apis-performance-analysis-kit/js-apis-jsleakwatcher.md)的导出接口获取，也可通过[hidumper](hidumper.md)的`--mem-jsheap`命令导出，还可通过mem-analyzer工具的[profiler子命令](mem-analyzer-profiler.md)一键采集，或收集线上的OOM快照使用此命令行分析。
 
 各参数及其说明如下：
 

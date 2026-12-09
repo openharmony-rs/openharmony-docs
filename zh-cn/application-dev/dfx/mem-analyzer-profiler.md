@@ -7,7 +7,7 @@
 <!--Tester: @gcw_KuLfPSbe-->
 <!--Adviser: @jinqiuheng-->
 
-profiler子命令（别名`prof`）是mem-analyzer工具的采集入口，通过hdc连接OpenHarmony设备，实时抓取目标进程的内存维测数据。支持采集ArkTS堆快照（snapshot）、native堆分配（nativeheap、nativeleaks）、ArkTS句柄分配（globalhandle、localhandle、allhandle）、文件描述符（fd）、DMA（dma）、线程（thread）、匿名共享内存（ashmem）共10种采集类型的内存数据，并可在采集完成后自动调用对应的分析子命令生成HTML报告。
+profiler子命令（别名`prof`）是[mem-analyzer工具](mem-analyzer-overview.md)的采集入口，通过hdc连接OpenHarmony设备，实时抓取目标进程的内存维测数据。支持采集ArkTS堆快照（snapshot）、native堆分配（nativeheap、nativeleaks）、ArkTS句柄分配（globalhandle、localhandle、allhandle）、文件描述符（fd）、DMA（dma）、线程（thread）、匿名共享内存（ashmem）共10种采集类型的内存数据，并可在采集完成后自动调用对应的分析子命令生成HTML报告。
 
 > **说明：**
 >
