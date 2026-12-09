@@ -71592,9 +71592,9 @@
 						"start_line":475
 					},
 					{
-						"end_line":456,
+						"end_line":476,
 						"name":"decoder_sync_get_outputbuffer",
-						"start_line":397
+						"start_line":413
 					},
 					{
 						"end_line":537,
@@ -71642,9 +71642,9 @@
 						"start_line":39
 					},
 					{
-						"end_line":482,
+						"end_line":495,
 						"name":"decoder_sync_output_buffer",
-						"start_line":447
+						"start_line":460
 					}
 				]
 			},
