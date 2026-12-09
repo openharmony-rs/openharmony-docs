@@ -248,23 +248,6 @@
 
    **ArkTS-Sta示例：**
 
-   ```ts
-   public on: () => void = (() => {
-     Logger.info('On start');
-     if (kvStore === undefined) {
-       Logger.info('On: kvStore not initialized');
-       return;
-     }
-     try {
-       kvStore!.onDataChange(distributedKVStore.SubscribeType.SUBSCRIBE_TYPE_LOCAL, (data: distributedKVStore.ChangeNotification): void => {
-         console.info(`dataChange callback call data: ${data}`);
-       });
-     } catch (e) {
-       let error = e as BusinessError;
-       Logger.error(`An unexpected error occurred. code:${error.code},message:${error.message}`);
-     }
-   });
-   ```
 
 6. 调用put()方法将数据写入分布式数据库。
 
