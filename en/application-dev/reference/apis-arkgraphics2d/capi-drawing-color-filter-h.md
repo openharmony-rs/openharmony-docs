@@ -58,7 +58,7 @@ Creates a color filter with a blend mode, which is suitable for scenarios where 
 | Name| Description|
 | -- | -- |
 | uint32_t color | Color, which is a 32-bit (ARGB) variable.|
-| [OH_Drawing_BlendMode](capi-drawing-types-h.md#oh_drawing_blendmode) blendMode | Blend mode. | For details about the supported blend modes, see the [OH_Drawing_BlendMode](capi-drawing-types-h.md#oh_drawing_blendmode) enum. |
+| [OH_Drawing_BlendMode](capi-drawing-types-h.md#oh_drawing_blendmode) blendMode | Blend mode. For details about the supported blend modes, see the [OH_Drawing_BlendMode](capi-drawing-types-h.md#oh_drawing_blendmode) enum. |
 
 **Returns**
 
