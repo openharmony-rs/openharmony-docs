@@ -85,9 +85,11 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
 
 <!-- @[set_favorite_object](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/MediaLibraryKit/SystemAlbumUsageSample/entry/src/main/ets/setfavoriteobjectability/SetFavoriteObjectAbility.ets) -->
 
-```ts
+``` TypeScript
 import { dataSharePredicates } from '@kit.ArkData';
 import { photoAccessHelper } from '@kit.MediaLibraryKit';
+
+// ...
 
 async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
   let predicates: dataSharePredicates.DataSharePredicates = new dataSharePredicates.DataSharePredicates();
@@ -98,9 +100,12 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
   };
 
   try {
-    let photoFetchResult: photoAccessHelper.FetchResult<photoAccessHelper.PhotoAsset> = await phAccessHelper.getAssets(fetchOptions);
-    let photoAsset: photoAccessHelper.PhotoAsset = await photoFetchResult.getFirstObject();
-    let assetChangeRequest: photoAccessHelper.MediaAssetChangeRequest = new photoAccessHelper.MediaAssetChangeRequest(photoAsset);
+    let photoFetchResult: photoAccessHelper.FetchResult<photoAccessHelper.PhotoAsset> =
+      await phAccessHelper.getAssets(fetchOptions);
+    let photoAsset: photoAccessHelper.PhotoAsset =
+      await photoFetchResult.getFirstObject();
+    let assetChangeRequest: photoAccessHelper.MediaAssetChangeRequest =
+      new photoAccessHelper.MediaAssetChangeRequest(photoAsset);
     let favoriteState = true;
     assetChangeRequest.setFavorite(favoriteState);
     await phAccessHelper.applyChanges(assetChangeRequest);
@@ -190,27 +195,37 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
 
 <!-- @[cancel_favorite_object_ability](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/MediaLibraryKit/SystemAlbumUsageSample/entry/src/main/ets/cancelfavoriteobjectability/CancelFavoriteObjectAbility.ets) -->
 
-```ts
+``` TypeScript
 import { dataSharePredicates } from '@kit.ArkData';
 import { photoAccessHelper } from '@kit.MediaLibraryKit';
 
-async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
-  let predicates: dataSharePredicates.DataSharePredicates = new dataSharePredicates.DataSharePredicates();
+// ...
+async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper){
+  let predicates: dataSharePredicates.DataSharePredicates =
+    new dataSharePredicates.DataSharePredicates();
   let fetchOptions: photoAccessHelper.FetchOptions = {
     fetchColumns: [],
     predicates: predicates
   };
 
   try {
-    let albumFetchResult: photoAccessHelper.FetchResult<photoAccessHelper.Album> = await phAccessHelper.getAlbums(photoAccessHelper.AlbumType.SYSTEM, photoAccessHelper.AlbumSubtype.FAVORITE);
+    let albumFetchResult: photoAccessHelper.FetchResult<photoAccessHelper.Album> =
+      await phAccessHelper.getAlbums(
+        photoAccessHelper.AlbumType.SYSTEM,
+        photoAccessHelper.AlbumSubtype.FAVORITE
+      );
     let album: photoAccessHelper.Album = await albumFetchResult.getFirstObject();
     console.info('get favorite album successfully, albumUri: ' + album.albumUri);
 
-    let photoFetchResult: photoAccessHelper.FetchResult<photoAccessHelper.PhotoAsset> = await album.getAssets(fetchOptions);
-    let photoAsset: photoAccessHelper.PhotoAsset = await photoFetchResult.getFirstObject();
-    console.info('favorite album getAssets successfully, photoAsset displayName: ' + photoAsset.displayName);
+    let photoFetchResult: photoAccessHelper.FetchResult<photoAccessHelper.PhotoAsset> =
+      await album.getAssets(fetchOptions);
+    let photoAsset: photoAccessHelper.PhotoAsset =
+      await photoFetchResult.getFirstObject();
+    console.info('favorite album getAssets successfully, photoAsset displayName: ' +
+      photoAsset.displayName);
 
-    let assetChangeRequest: photoAccessHelper.MediaAssetChangeRequest = new photoAccessHelper.MediaAssetChangeRequest(photoAsset);
+    let assetChangeRequest: photoAccessHelper.MediaAssetChangeRequest =
+      new photoAccessHelper.MediaAssetChangeRequest(photoAsset);
     let favoriteState = false;
     assetChangeRequest.setFavorite(favoriteState);
     await phAccessHelper.applyChanges(assetChangeRequest);
@@ -337,12 +352,18 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
 
 <!-- @[get_screenshot_album_objects](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/MediaLibraryKit/SystemAlbumUsageSample/entry/src/main/ets/getscreenshotalbumobjects/GetScreenShotAlbumObjects.ets) -->
 
-```ts
+``` TypeScript
+import { dataSharePredicates } from '@kit.ArkData';
 import { photoAccessHelper } from '@kit.MediaLibraryKit';
 
+// ...
+
 async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
-  try {
-    let fetchResult: photoAccessHelper.FetchResult<photoAccessHelper.Album> = await phAccessHelper.getAlbums(photoAccessHelper.AlbumType.SYSTEM, photoAccessHelper.AlbumSubtype.SCREENSHOT);
+   try {
+    let fetchResult: photoAccessHelper.FetchResult<photoAccessHelper.Album> = await phAccessHelper.getAlbums(
+      photoAccessHelper.AlbumType.SYSTEM,
+      photoAccessHelper.AlbumSubtype.SCREENSHOT
+    );
     let album: photoAccessHelper.Album = await fetchResult.getFirstObject();
     console.info('get screenshot album successfully, albumUri: ' + album.albumUri);
     fetchResult.close();
@@ -372,23 +393,29 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
 
 <!-- @[get_screenshot_media_assets](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/MediaLibraryKit/SystemAlbumUsageSample/entry/src/main/ets/getscreenshotmediaassets/GetScreenShotMediaAssets.ets) -->
 
-```ts
+``` TypeScript
 import { dataSharePredicates } from '@kit.ArkData';
 import { photoAccessHelper } from '@kit.MediaLibraryKit';
 
+// ...
+
 async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
-  let predicates: dataSharePredicates.DataSharePredicates = new dataSharePredicates.DataSharePredicates();
+ let predicates: dataSharePredicates.DataSharePredicates = new dataSharePredicates.DataSharePredicates();
   let fetchOptions: photoAccessHelper.FetchOptions = {
     fetchColumns: [],
     predicates: predicates
   };
 
   try {
-    let albumFetchResult: photoAccessHelper.FetchResult<photoAccessHelper.Album> = await phAccessHelper.getAlbums(photoAccessHelper.AlbumType.SYSTEM, photoAccessHelper.AlbumSubtype.SCREENSHOT);
+    let albumFetchResult: photoAccessHelper.FetchResult<photoAccessHelper.Album> = await phAccessHelper.getAlbums(
+      photoAccessHelper.AlbumType.SYSTEM,
+      photoAccessHelper.AlbumSubtype.SCREENSHOT
+    );
     let album: photoAccessHelper.Album = await albumFetchResult.getFirstObject();
     console.info('get screenshot album successfully, albumUri: ' + album.albumUri);
 
-    let screenshotFetchResult: photoAccessHelper.FetchResult<photoAccessHelper.PhotoAsset> = await album.getAssets(fetchOptions);
+    let screenshotFetchResult: photoAccessHelper.FetchResult<photoAccessHelper.PhotoAsset> =
+      await album.getAssets(fetchOptions);
     let photoAsset: photoAccessHelper.PhotoAsset = await screenshotFetchResult.getFirstObject();
     console.info('screenshot album getAssets successfully, photoAsset displayName: ' + photoAsset.displayName);
     screenshotFetchResult.close();
