@@ -224,6 +224,10 @@ static napi_value DeactiveSyncFolder(napi_env env, napi_callback_info info)
 
 应用启动或配置页需要展示当前已注册的全部同步根、或判断是否已达注册上限时，可调用OH_CloudDisk_GetSyncFolders()接口查询所有已注册的同步根列表。
 
+> **注意：**
+>
+> 接口返回的同步根数组及其内部字符串由网盘服务分配，使用完毕后需自行释放：先逐元素delete[]释放`path.value`与`displayNameInfo.customAlias`，再delete[]释放数组本身；count为0时同样需要释放返回的数组指针。
+
 <!-- @[get_sync_folders](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/CloudDisk/entry/src/main/cpp/napi_init.cpp) -->
 
 ``` C++
@@ -238,20 +242,28 @@ static napi_value GetAllSyncFolder(napi_env env, napi_callback_info info)
     } else {
         LOGI("OH_CloudDisk_GetSyncFolders success, count: %{public}zu.", count);
     }
-    if (ret != CLOUD_DISK_OK || count == 0) {
-        // 无同步根时返回空数组，避免JS侧判空逻辑复杂化
+    if (ret != CLOUD_DISK_OK) {
+        // 查询失败：接口未分配内存（输出参保持nullptr），无需释放
         napi_value emptyArray;
         napi_create_array_with_length(env, 0, &emptyArray);
         return emptyArray;
     }
 
-    // 创建JS数组，并把每个C结构体转换为JS对象放入数组
+    // 创建JS数组，并把每个C结构体转换为JS对象放入数组（count为0时自然得到空数组）
     napi_value jsArray;
     napi_create_array_with_length(env, count, &jsArray);
     for (size_t i = 0; i < count; i++) {
         napi_value syncFolderValue = ParseNapiSyncFolder(env, &syncFolders[i]);
         napi_set_element(env, jsArray, i, syncFolderValue);
     }
+
+    // 使用完毕后释放网盘服务分配的内存：先释放每个元素内部的字符串，再释放数组本身
+    // （count为0时接口同样分配了0长度数组，delete[]一并覆盖该情形）
+    for (size_t i = 0; i < count; i++) {
+        delete[] syncFolders[i].path.value;
+        delete[] syncFolders[i].displayNameInfo.customAlias;
+    }
+    delete[] syncFolders;
     return jsArray;
 }
 ```
@@ -316,6 +328,10 @@ static napi_value UpdateDisplayName(napi_env env, napi_callback_info info)
 
 应用需要实时感知同步根下文件的增删改以驱动自身同步逻辑时，可调用OH_CloudDisk_RegisterSyncFolderChanges()接口注册同步根变更监听，注册成功后文件变更会通过回调实时通知应用。<br>
 
+> **注意：**
+>
+> 回调数据（`syncFolderPath.value`、`changeDatas`数组及其内部字符串）由网盘服务分配且回调返回后不再回收，需在回调函数内使用完毕后自行释放（字符串与数组使用delete[]）。与[按需水合与脱水开发指导](#按需水合与脱水开发指导)中回调表机制的`reqHead`/`reqContext`不同：后者为借用指针，回调返回后即失效，不需要也不应释放。
+
 1. OnChangeDataCallback()监听回调函数。
 
    <!-- @[on_change_data_callback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/CloudDisk/entry/src/main/cpp/napi_init.cpp) -->
@@ -337,6 +353,17 @@ static napi_value UpdateDisplayName(napi_env env, napi_callback_info info)
            std::string msg = "CloudDiskChange";
            napi_call_threadsafe_function(g_tsFn, new std::string(msg), napi_tsfn_blocking);
        }
+
+       // 回调数据由网盘服务分配且回调返回后不再回收，需在回调内用完即释放：
+       // 1) 释放每条变更内部的字符串；2) 释放变更数据数组；3) 释放同步根路径字符串
+       // 数组形参带const修饰，释放时需去除const；delete[]空指针是安全的
+       for (size_t i = 0; i < length; ++i) {
+           delete[] changeDatas[i].fileId.value;
+           delete[] changeDatas[i].parentFileId.value;
+           delete[] changeDatas[i].relativePathInfo.value;
+       }
+       delete[] const_cast<CloudDisk_ChangeData*>(changeDatas);
+       delete[] syncFolderPath.value;
    }
    ```
 2. OH_CloudDisk_RegisterSyncFolderChanges()注册同步根变化监听。
@@ -414,6 +441,8 @@ static napi_value UnregisterSyncFolderChange(napi_env env, napi_callback_info in
 > **注意：**
 >
 > 单次最大允许查询100条。
+>
+> 接口返回的CloudDisk_ChangesResult本体由malloc分配，其内部每条变更的fileId、parentFileId、relativePathInfo字符串由new[]分配：使用完毕后需先逐条delete[]释放内部字符串，再free()释放结果本体。
 
 <!-- @[get_sync_folder_changes](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/CloudDisk/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -453,7 +482,17 @@ static napi_value GetSyncFolderChanges(napi_env env, napi_callback_info info)
         return nullVal;
     }
     // 把C结构体转换为JS对象（ChangesResult）返回
-    return ParseNapiChangesResult(env, changesResult);
+    napi_value jsResult = ParseNapiChangesResult(env, changesResult);
+
+    // 使用完毕后释放网盘服务分配的内存：先释放每条变更内部的字符串（new[]分配），
+    // 再释放CloudDisk_ChangesResult本体（malloc分配，需用free）
+    for (size_t i = 0; i < changesResult->bufferLength; ++i) {
+        delete[] changesResult->changeDatas[i].fileId.value;
+        delete[] changesResult->changeDatas[i].parentFileId.value;
+        delete[] changesResult->changeDatas[i].relativePathInfo.value;
+    }
+    free(changesResult);
+    return jsResult;
 }
 ```
 
@@ -464,16 +503,51 @@ static napi_value GetSyncFolderChanges(napi_env env, napi_callback_info info)
 > **注意：**
 >
 > 单次最大允许传入100个文件路径。
+>
+> 接口返回的failedLists数组及其内部路径字符串由网盘服务分配：使用完毕后需先逐元素delete[]释放`pathInfo.value`，再delete[]释放数组本身；设置失败数量为0时返回nullptr，无需释放。
 
 <!-- @[set_file_sync_states](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/CloudDisk/entry/src/main/cpp/napi_init.cpp) -->
 
 ``` C++
+// 打印设置失败的文件项（路径 + 错误原因），便于问题定位
+static void LogFailedLists(const CloudDisk_FailedList* failedLists, size_t failedCount)
+{
+    if (failedCount == 0 || failedLists == nullptr) {
+        return;
+    }
+    for (size_t i = 0; i < failedCount; i++) {
+        LOGE("  failed[%{public}zu]: path=%{public}s, reason=%{public}d.",
+             i, failedLists[i].pathInfo.value ? failedLists[i].pathInfo.value : "(null)",
+             failedLists[i].errorReason);
+    }
+}
+
+// 释放内存：入参转换的NAPI侧数组、网盘服务返回的失败列表与入参路径字符串
+static void ReleaseSetFileSyncStatesMemory(CloudDisk_FileSyncState* fileSyncStates, size_t arraySize,
+                                           CloudDisk_FailedList* failedLists, size_t failedCount, char* path)
+{
+    // 释放转换过程中申请的内存
+    if (fileSyncStates != nullptr) {
+        for (size_t i = 0; i < arraySize; i++) {
+            free(fileSyncStates[i].filePathInfo.value);
+        }
+        free(fileSyncStates);
+    }
+    // 释放网盘服务返回的失败列表：先释放每个元素内部的路径字符串，再释放数组本身
+    if (failedLists != nullptr) {
+        for (size_t i = 0; i < failedCount; i++) {
+            delete[] failedLists[i].pathInfo.value;
+        }
+        delete[] failedLists;
+    }
+    delete[] path;
+}
+
 static napi_value SetFileSyncStates(napi_env env, napi_callback_info info)
 {
     size_t argc = 3;
     napi_value args[3] = {nullptr};
     GetArgs(env, info, argc, args);
-
     // SetFileSyncStates参数索引定义
     enum ArgIndex {
         ARG_SYNC_PATH = 0,
@@ -490,12 +564,10 @@ static napi_value SetFileSyncStates(napi_env env, napi_callback_info info)
         return result;
     }
     uint64_t length = static_cast<uint64_t>(GetNumberParam(env, args[ARG_LENGTH]));
-
     // 把JS数组转换为C结构体数组（内部new内存，用后需free）
     CloudDisk_FileSyncState* fileSyncStates = nullptr;
     size_t arraySize = 0;
     ConvertToFileSyncStates(env, args[ARG_STATE_ARRAY], &fileSyncStates, &arraySize);
-
     // 批量设置同步状态，失败项会写入failedLists（路径 + 失败原因）
     CloudDisk_FailedList* failedLists = nullptr;
     size_t failedCount = 0;
@@ -511,22 +583,9 @@ static napi_value SetFileSyncStates(napi_env env, napi_callback_info info)
     }
 
     // 打印失败项（路径 + 错误原因），便于问题定位
-    if (failedCount != 0 && failedLists) {
-        for (size_t i = 0; i < failedCount; i++) {
-            LOGE("  failed[%{public}zu]: path=%{public}s, reason=%{public}d.",
-                 i, failedLists[i].pathInfo.value ? failedLists[i].pathInfo.value : "(null)",
-                 failedLists[i].errorReason);
-        }
-    }
-
-    // 释放转换过程中申请的内存
-    if (fileSyncStates) {
-        for (size_t i = 0; i < arraySize; i++) {
-            free(fileSyncStates[i].filePathInfo.value);
-        }
-        free(fileSyncStates);
-    }
-    delete[] path;
+    LogFailedLists(failedLists, failedCount);
+    // 释放内存：入参转换数组、网盘服务返回的失败列表与入参路径字符串
+    ReleaseSetFileSyncStatesMemory(fileSyncStates, arraySize, failedLists, failedCount, path);
 
     napi_value val;
     napi_create_int32(env, ret, &val);
@@ -541,16 +600,37 @@ static napi_value SetFileSyncStates(napi_env env, napi_callback_info info)
 > **注意：**
 >
 > 单次最大允许查询100个文件。
+>
+> 接口返回的resultLists数组及其内部路径字符串由网盘服务分配：使用完毕后需先逐元素delete[]释放`pathInfo.value`，再delete[]释放数组本身；查询结果数量为0时返回nullptr，无需释放。
 
 <!-- @[get_file_sync_states](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/CloudDisk/entry/src/main/cpp/napi_init.cpp) -->
 
 ``` C++
+// 释放内存：入参转换的NAPI侧数组与网盘服务返回的查询结果
+static void ReleaseGetFileSyncStatesMemory(CloudDisk_PathInfo* paths, size_t arraySize,
+                                           CloudDisk_ResultList* resultLists, size_t resultCount)
+{
+    // 释放转换过程中申请的内存
+    if (paths != nullptr) {
+        for (size_t i = 0; i < arraySize; i++) {
+            free(paths[i].value);
+        }
+        free(paths);
+    }
+    // 释放网盘服务返回的查询结果：先释放每个元素内部的路径字符串，再释放数组本身
+    if (resultLists != nullptr) {
+        for (size_t i = 0; i < resultCount; i++) {
+            delete[] resultLists[i].pathInfo.value;
+        }
+        delete[] resultLists;
+    }
+}
+
 static napi_value GetFileSyncStates(napi_env env, napi_callback_info info)
 {
     size_t argc = 3;
     napi_value args[3] = {nullptr};
     GetArgs(env, info, argc, args);
-
     // GetFileSyncStates参数索引定义
     enum ArgIndex {
         ARG_SYNC_PATH = 0,
@@ -567,12 +647,10 @@ static napi_value GetFileSyncStates(napi_env env, napi_callback_info info)
         return nullVal;
     }
     uint64_t length = static_cast<uint64_t>(GetNumberParam(env, args[ARG_LENGTH]));
-
     // 把JS路径数组转换为C结构体数组（内部new内存，用后需释放）
     CloudDisk_PathInfo* paths = nullptr;
     size_t arraySize = 0;
     ConvertToPathInfos(env, args[ARG_PATH_ARRAY], &paths, &arraySize);
-
     // 批量查询，返回每个文件的状态结果列表
     CloudDisk_ResultList* resultLists = nullptr;
     size_t resultCount = 0;
@@ -602,14 +680,8 @@ static napi_value GetFileSyncStates(napi_env env, napi_callback_info info)
         napi_value resultValue = ParseNapiResultList(env, &resultLists[i]);
         napi_set_element(env, jsArray, i, resultValue);
     }
-
-    // 释放转换过程中申请的内存
-    if (paths) {
-        for (size_t i = 0; i < arraySize; i++) {
-            free(paths[i].value);
-        }
-        free(paths);
-    }
+    // 释放内存：查询结果与入参转换数组
+    ReleaseGetFileSyncStatesMemory(paths, arraySize, resultLists, resultCount);
 
     return jsArray;
 }
