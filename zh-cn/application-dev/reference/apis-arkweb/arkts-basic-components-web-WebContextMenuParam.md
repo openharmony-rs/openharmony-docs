@@ -526,4 +526,4 @@ isOverTextFragment(): boolean
 
 **示例：**
 
-示例代码请参考[onContextMenuUpdate](./arkts-basic-components-web-events.md#oncontextmenuupdate)。
+Text Fragment相关接口使用示例请参考[onContextMenuUpdate](./arkts-basic-components-web-events.md#oncontextmenuupdate)。

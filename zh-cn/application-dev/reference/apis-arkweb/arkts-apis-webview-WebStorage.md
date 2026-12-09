@@ -624,7 +624,7 @@ static deleteAllData(incognito?: boolean): void
 
 | 参数名 | 类型   | 必填 | 说明               |
 | ------ | ------ | ---- | ------------------ |
-| incognito<sup>11+</sup>    | boolean | 否   | true表示删除所有隐私模式下内存中的web数据，false表示删除正常非隐私模式下被JavaScript存储API使用的所有存储数据，这包括Web SQL数据库和HTML5支持的Web存储API。<br>默认值：false。<br>传入undefined或null时为false。 |
+| incognito<sup>11+</sup>    | boolean | 否   | 是否删除隐私模式下内存中的Web数据。true表示删除所有隐私模式下内存中的Web数据，false表示删除正常非隐私模式下被JavaScript存储API使用的所有存储数据，这包括Web SQL数据库和HTML5支持的Web存储API。<br>默认值：false。<br>传入undefined或null时为false。 |
 
 **示例：**
 
