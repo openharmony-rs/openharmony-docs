@@ -45,9 +45,9 @@ status: active
 
 ## 如何选择内录接口
 
-如果仅需要获取系统播放音频的PCM数据，或需要将音频数据接入自定义编码、算法和传输链路，使用[AudioCapturer](../../reference/apis-audio-kit/arkts-apis-audio-AudioCapturer.md)（ArkTS API）或[native_audiocapturer.h](../../reference/apis-audio-kit/capi-native-audiocapturer-h.md)（C API）。如果需要同时录制屏幕画面和系统音频，使用[AVScreenCapture录屏基础流程](../media/avscreencapture-c-basic-process.md)。
+如果仅需要获取系统播放音频的PCM数据，或需要将音频数据接入自定义编码、算法和传输链路，使用[AudioCapturer](../../reference/apis-audio-kit/arkts-apis-audio-AudioCapturer.md)（ArkTS API）或[native_audiocapturer.h](../../reference/apis-audio-kit/capi-native-audiocapturer-h.md)（C API）。如果需要同时录制屏幕画面和系统音频，使用[AVScreenCapture录屏基础流程(C/C++)](../media/avscreencapture-c-basic-process.md)。
 
 | 接口类型 | 开放版本 | 适用场景 | 开发指导 |
 | -------- | ------------ | -------- | -------- |
 | AudioCapturer或native_audiocapturer.h | API版本26.0.0 | 仅需要录制系统音频，或需要将PCM数据接入自定义编码、算法和传输链路，例如直播推流、在线会议、听歌识曲和音频分析。 | [实现录制系统音频](implement-system-audio-recording.md) |
-| AVScreenCapture录屏基础流程 | API版本10 | 需要同时录制屏幕视频和系统音频，例如屏幕录制、制作教学视频和游戏录像。 | [AVScreenCapture录屏基础流程](../media/avscreencapture-c-basic-process.md) |
+| AVScreenCapture录屏基础流程(C/C++) | API版本10 | 需要同时录制屏幕视频和系统音频，例如屏幕录制、制作教学视频和游戏录像。 | [AVScreenCapture录屏基础流程(C/C++)](../media/avscreencapture-c-basic-process.md) |
