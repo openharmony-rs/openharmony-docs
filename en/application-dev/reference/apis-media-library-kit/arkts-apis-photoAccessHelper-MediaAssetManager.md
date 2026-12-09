@@ -5,6 +5,7 @@
 <!--Designer: @liweilu1-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
+<!-- md-trans-meta sourceCommit=633eb562128d9f8d415f29fa2fb801779c8aea08 translatedAt=2026-11-30T08:24:35.061Z pushedAt=2026-11-30T11:59:51.936Z nl=1 -->
 
 The MediaAssetManager class is used for manipulating the read and write operations of media assets.
 
@@ -308,8 +309,9 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | ID| Error Message|
 | -------- | ---------------------------------------- |
 | 201      |  Permission denied         |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. | 
+| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 801  | Capability not supported. <br> Applicable versions: 15+     |
+| 23800151 | Scene parameters validate failed, possible causes: A request with the same parameters is currently being processed.<br>Applicable versions: 22+ |
 | 14000011       | System inner fail.<br>Possible causes: 1. The database is corrupted; 2. The file system is abnormal; 3. The IPC request timed out. |
 
 **Example**

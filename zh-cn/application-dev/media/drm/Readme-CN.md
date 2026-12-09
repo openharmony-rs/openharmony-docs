@@ -15,3 +15,4 @@
 <!--DelEnd-->
 - [基于AVPlayer播放DRM节目(ArkTS)](drm-avplayer-arkts-integration.md)
 - [基于AVCodec播放DRM节目(C/C++)](drm-avcodec-integration.md)
+- [DRM Kit术语](drm-glossary.md)

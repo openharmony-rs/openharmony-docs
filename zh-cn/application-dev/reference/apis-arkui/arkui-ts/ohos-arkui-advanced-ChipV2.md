@@ -6,7 +6,7 @@
 <!--Tester: @weixin_45530366-->
 <!--Adviser: @Brilliantry_Rui-->
 
-ChipV2是提供丰富样式和交互能力的操作块组件，支持前缀图标、后缀图标、激活状态、关闭按钮等特性，支持Symbol和Image两种图标类型，并提供完善的无障碍访问能力。该组件适用于搜索历史记录、邮件发送列表、标签选择、过滤器、联系人展示等场景。
+ChipV2是提供丰富样式和交互能力的操作块组件，支持前缀图标、后缀图标、激活状态、关闭图标等特性，支持Symbol和Image两种图标类型，并提供完善的无障碍访问能力。该组件适用于搜索历史记录、邮件发送列表、标签选择、过滤器、联系人展示等场景。
 
 该组件基于[状态管理（V2）](../../../ui/state-management/arkts-state-management-overview.md#状态管理v2)实现，相较于[状态管理（V1）](../../../ui/state-management/arkts-state-management-overview.md#状态管理v1)，状态管理（V2）增强了对数据对象的深度观察与管理能力，不再局限于组件层级。借助状态管理（V2），开发者可以更灵活地控制组件的数据和状态，实现更高效的用户界面刷新。
 
@@ -95,10 +95,10 @@ ChipV2Options定义ChipV2的样式及具体样式参数。
 | 名称            | 类型                                                         | 只读 | 可选 | 说明                                                         |
 | --------------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | label            | [ChipV2Label](#chipv2label) | 否   | 否  | ChipV2文本属性。<br>**装饰器类型：** @Trace |
-| prefixIcon      | [ChipV2Icon](#chipv2icon)                      | 否  | 是  | ChipV2前缀图标。<br>默认值：不显示前缀图标。<br>值为undefined时，按默认值处理。<br>图标为Symbol类型时，fontColor默认值为：normalFontColor：`[$r('sys.color.chip_usually_icon_color')]`、activatedFontColor：`[$r('sys.color.chip_active_icon_color')]`。fontSize默认值为16。<br>图标为Image类型时，fillColor默认值为：`$r('sys.color.chip_usually_icon_color')`，activatedFillColor默认值为：`$r('sys.color.chip_active_icon_color')`，fillColor和activatedFillColor对颜色的解析与Image组件保持一致。仅在图片格式为SVG时，fillColor与activatedFillColor属性才生效；非SVG图片不应用默认值。<br>**装饰器类型：** @Trace |
-| suffixIcon      | [ChipV2Icon](#chipv2icon)                      | 否  | 是  | ChipV2后缀图标。<br>默认值：不显示后缀图标。<br>值为undefined时，按默认值处理。<br>说明：当suffixIcon有传入参数时，allowClose属性不生效。<br>图标为Symbol类型时，fontColor默认值为：normalFontColor：`[$r('sys.color.chip_usually_icon_color')]`、activatedFontColor：`[$r('sys.color.chip_active_icon_color')]`。fontSize默认值为16。<br>图标为Image类型时，fillColor默认值为：`$r('sys.color.chip_usually_icon_color')`，activatedFillColor默认值为：`$r('sys.color.chip_active_icon_color')`。fillColor和activatedFillColor对颜色的解析与Image组件保持一致，仅在图片格式为SVG时，fillColor与activatedFillColor属性才生效。<br>**装饰器类型：** @Trace |
+| prefixIcon      | [ChipV2Icon](#chipv2icon)                      | 否  | 是  | ChipV2前缀图标。<br>默认值：不显示前缀图标。<br>值为undefined时，按默认值处理。<br>图标为Symbol类型时，非激活态下图标颜色fontColor默认值为`[$r('sys.color.chip_usually_icon_color')]`，激活态下图标颜色fontColor默认值为`[$r('sys.color.chip_active_icon_color')]`。fontSize默认值为16。<br>图标为Image类型时，fillColor默认值为：`$r('sys.color.chip_usually_icon_color')`，activatedFillColor默认值为：`$r('sys.color.chip_active_icon_color')`，fillColor和activatedFillColor对颜色的解析与Image组件保持一致。仅在图片格式为SVG时，fillColor与activatedFillColor属性才生效；非SVG图片不应用默认值。<br>**装饰器类型：** @Trace |
+| suffixIcon      | [ChipV2Icon](#chipv2icon)                      | 否  | 是  | ChipV2后缀图标。<br>默认值：不显示后缀图标。<br>值为undefined时，按默认值处理。<br>说明：当suffixIcon有传入参数时，allowClose属性不生效。<br>图标为Symbol类型时，非激活态下图标颜色fontColor默认值为`[$r('sys.color.chip_usually_icon_color')]`，激活态下图标颜色fontColor默认值为`[$r('sys.color.chip_active_icon_color')]`。fontSize默认值为16。<br>图标为Image类型时，fillColor默认值为：`$r('sys.color.chip_usually_icon_color')`，activatedFillColor默认值为：`$r('sys.color.chip_active_icon_color')`。fillColor和activatedFillColor对颜色的解析与Image组件保持一致，仅在图片格式为SVG时，fillColor与activatedFillColor属性才生效。<br>**装饰器类型：** @Trace |
 | allowClose      | boolean                                                      | 否  | 是  | 关闭图标是否显示。<br>当`suffixIcon`有传入参数时，`allowClose`不生效；`suffixIcon`没有传入参数时，`allowClose`决定是否显示关闭图标。<br>默认值：true<br>true：关闭图标显示；false：关闭图标不显示。<br>值为undefined时，按默认值处理。<br>**装饰器类型：** @Trace |
-| closeIcon | [ChipV2CloseIcon](#chipv2closeicon) | 否 | 是 | 关闭图标的配置，包括无障碍属性配置。当需要自定义关闭图标的大小或无障碍属性时设置此属性。<br>默认值：<br>- 尺寸默认值：size为ChipV2Size.SMALL时，默认值为`$r('sys.float.chip_small_font_size')`；其他情况默认值为`$r('sys.float.chip_normal_font_size')`。<br>- 无障碍默认值：无无障碍描述。<br>fontSize不支持百分比设置，异常值按默认值处理。<br>值为undefined时，按默认值处理。<br>**装饰器类型：** @Trace |
+| closeIcon | [ChipV2CloseIcon](#chipv2closeicon) | 否 | 是 | 关闭图标的配置，包括无障碍属性配置。当需要自定义关闭图标的大小或无障碍属性时设置此属性。<br>默认值：<br>- 尺寸默认值：size为ChipV2Size.SMALL时，默认值为`$r('sys.float.chip_small_font_size')`；其他情况默认值为`$r('sys.float.chip_normal_font_size')`。<br>- 无障碍默认值：无无障碍描述。<br>fontSize不支持百分比设置，传入百分比时按默认值处理。<br>值为undefined时，按默认值处理。<br>**装饰器类型：** @Trace |
 | enabled         | boolean                                                      | 否  | 是  | ChipV2是否可用。<br>默认值：true<br>true：ChipV2可用；false：ChipV2不可用。<br>值为undefined时，按默认值处理。<br>**装饰器类型：** @Trace |
 | activated    | boolean                                        | 否  | 是  | ChipV2是否为激活态。<br>默认值：false<br>true：ChipV2为激活态；false：ChipV2为非激活态。<br>值为undefined时，按默认值处理。<br>**装饰器类型：** @Trace |
 | backgroundColor | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12)                   | 否  | 是  | ChipV2背景颜色。<br>默认值：$r('sys.color.chip_background_color')<br>值为undefined时，按默认值处理。<br>值为非法值时，背景颜色透明。<br>**装饰器类型：** @Trace |
@@ -581,7 +581,7 @@ ChipV2ImageIcon定义图标图片的基类。
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
 | src | [ResourceStr](ts-types.md#resourcestr) | 否 | 否 | 图标图片或图片地址引用。<br>**装饰器类型：** @Trace |
-| size | [SizeT](../js-apis-arkui-graphics.md#sizett12)\<[LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12)> | 否 | 是 | 图标大小，不支持百分比。异常值按默认值处理。<br>默认值：<br>- 当ChipV2Options.size为ChipV2Size.SMALL时，默认值为：{width: $r('sys.float.chip_small_icon_size'), height: $r('sys.float.chip_small_icon_size')}。<br>- 当ChipV2Options.size为ChipV2Size.NORMAL时，默认值为：{width: $r('sys.float.chip_normal_icon_size'), height: $r('sys.float.chip_normal_icon_size')}。<br>单位：vp<br>值为undefined时，按默认值处理。<br>**装饰器类型：** @Trace |
+| size | [SizeT](../js-apis-arkui-graphics.md#sizett12)\<[LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12)> | 否 | 是 | 图标大小，不支持百分比。传入百分比时按默认值处理。<br>默认值：<br>- 当ChipV2Options.size为ChipV2Size.SMALL时，默认值为：{width: $r('sys.float.chip_small_icon_size'), height: $r('sys.float.chip_small_icon_size')}。<br>- 当ChipV2Options.size为ChipV2Size.NORMAL时，默认值为：{width: $r('sys.float.chip_normal_icon_size'), height: $r('sys.float.chip_normal_icon_size')}。<br>单位：vp<br>值为undefined时，按默认值处理。<br>**装饰器类型：** @Trace |
 | fillColor | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12) | 否 | 是 | 图标填充颜色。<br>默认值：$r('sys.color.chip_usually_icon_color')，非SVG图片不应用默认值。<br>值为undefined时，按默认值处理。<br>仅在图片格式为SVG时，fillColor属性才生效。<br>**装饰器类型：** @Trace |
 | activatedFillColor | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12) | 否 | 是 | ChipV2激活时图标填充颜色。<br>默认值：$r('sys.color.chip_active_icon_color')，非SVG图片不应用默认值。<br>值为undefined时，按默认值处理。<br>仅在图片格式为SVG时，activatedFillColor属性才生效。<br>**装饰器类型：** @Trace |
 | modifier | [ImageModifier](ts-universal-attributes-attribute-modifier.md#自定义modifier) | 否 | 是 | 图标修饰器，用于设置图标的通用属性。当需要通过modifier动态修改图标属性（如opacity、objectFit等）时传入此参数。不传入或传入undefined时，不应用修饰器，图标使用默认属性设置。<br>默认值：undefined，不应用修饰器。<br>**装饰器类型：** @Trace |
@@ -606,7 +606,7 @@ ChipV2ImageIcon的构造函数。
 
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | ---- | ---- | ---- |
-| config | [ChipV2ImageIconConfig](#chipv2imageiconconfig) | 是 | 图标共通属性配置，用于设置Image类型图标的基本显示属性，包含src、size、fillColor、activatedFillColor等配置项。 |
+| config | [ChipV2ImageIconConfig](#chipv2imageiconconfig) | 是 | 图标通用属性配置，用于设置Image类型图标的基本显示属性，包含src、size、fillColor、activatedFillColor等配置项。 |
 
 ## ChipV2ImageIconConfig
 
@@ -919,7 +919,7 @@ ChipV2AccessibilityConfig定义无障碍属性配置。
 
 ## ChipV2Size
 
-ChipV2Size是ChipV2可指定的尺寸类型，如普通型ChipV2。
+ChipV2Size是ChipV2可指定的尺寸类型，如普通尺寸ChipV2。
 
 **起始版本：** 26.0.0
 
@@ -1208,7 +1208,6 @@ struct Index {
     borderRadius: LengthMetrics.resource($r('sys.float.ohos_id_corner_radius_button')),
     enabled: true,
   });
-  @Local currentPadding: number = 20;
 
   @Builder
   NavigationTitle() {

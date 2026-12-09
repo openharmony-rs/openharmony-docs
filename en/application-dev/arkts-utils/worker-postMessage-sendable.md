@@ -5,7 +5,7 @@
 <!--Designer: @huanghello-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=354aaf2b88462afa3a548efc47aadf9e83e04919 translatedAt=2026-11-04T09:41:51.381Z pushedAt=2026-11-04T09:43:06.156Z nl=1 -->
+<!-- md-trans-meta sourceCommit=2e8070c3477b1302e6328ffb1d2c3a6830be155c translatedAt=2026-12-01T04:36:55.681Z pushedAt=2026-12-02T07:41:19.341Z nl=1 -->
 
 It is a common requirement for communication between multi-level [Workers](worker-introduction.md) (where child Workers are created by parent Workers, forming a hierarchy). Since you are responsible for managing the lifecycles of Worker threads, it is crucial to properly manage the lifecycles of multi-level Workers. You should ensure that all child Workers are destroyed before the parent Worker is destroyed.
 
@@ -143,7 +143,6 @@ This document describes how to implement high-performance message communication 
    <!-- @[multi_worker_high_performance_communication](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTsConcurrent/ConcurrentThreadCommunication/InterThreadCommunicationScenario/entry/src/main/ets/managers/WorkerPostMessageSendable.ets) -->   
    
    ``` TypeScript
-   // Index.ets
    import { worker, collections } from '@kit.ArkTS';
    import { CopyEntry } from '../Sendable/CopyEntry';
    

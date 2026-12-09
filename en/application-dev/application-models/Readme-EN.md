@@ -60,8 +60,8 @@
   - Mission Management (available only to system applications)<!--mission-management-->
     - [Mission Management Scenario Overview (available only to system applications)](mission-management-overview-sys.md)
     - [Mission and Launch Type (available only to system applications)](mission-management-launch-type-sys.md)
-    - [Page Stack and Mission Chain (available only to system applications)](page-mission-stack-sys.md)
-    - [Setting the Icon and Name of a Task Snapshot (available only to system applications)](mission-set-icon-name-for-task-snapshot-sys.md)
+    - [Page Stack and MissionList (for System Applications Only)](page-mission-stack-sys.md)
+    - [Setting the Icon and Name of a Task Snapshot (for System Applications Only)](mission-set-icon-name-for-task-snapshot-sys.md)
   <!--DelEnd-->
   - [Application Configuration File](config-file-stage.md)
 - Application Lifecycle<!--app-lifecycle-->
@@ -80,7 +80,7 @@
   - Launch the Specified Application<!--directional-redirection-->
     - [Overview of Starting a Specified Application](app-startup-overview.md)
     - [(Optional) Using canOpenLink to Check Whether an Application Is Accessible](canopenlink.md)
-    - [Obtaining the URL Information of the Target Application](obtaining-target-app-url-info.md)
+    - [Obtaining the URL of the Target Application](obtaining-target-app-url-info.md)
     - [Using Deep Linking for Application Redirection](deep-linking-startup.md)
     - [Using App Linking for Application Redirection](app-linking-startup.md)
     - [Explicit Want Redirection to App Linking Redirection Adaptation Guide](uiability-startup-adjust.md)

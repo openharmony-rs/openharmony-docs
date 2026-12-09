@@ -6,7 +6,7 @@
 <!--Designer: @tangjia15-->
 <!--Tester: @wangfeng517-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=8a0e36109bea79cc35522d2aee4c1b8ad683b256 translatedAt=2026-11-18T03:52:40.675Z pushedAt=2026-11-20T09:06:24.624Z nl=1 -->
+<!-- md-trans-meta sourceCommit=a2cc7f7c1fbcf2a1868db7c5951217995eb49873 translatedAt=2026-11-30T07:35:25.928Z pushedAt=2026-11-30T11:03:42.093Z nl=1 -->
 
 The **access** module provides APIs for enabling and disabling Bluetooth and obtaining the Bluetooth status.
 
@@ -352,7 +352,7 @@ Stores the virtual MAC address of a Bluetooth device persistently. This API uses
 
 | Name     | Type                                      | Mandatory  | Description                                      |
 | -------- | ---------------------------------------- | ---- | ---------------------------------------- |
-| deviceId     | string                                   | Yes   | Virtual MAC address of the peer device, for example, XX:XX:XX:XX:XX:XX.<br>This address is typically obtained from Bluetooth scan results, which can be retrieved, for example, by calling [startScan](js-apis-bluetooth-ble.md#startscan15) or [connection.startBluetoothDiscovery](js-apis-bluetooth-connection.md#connectionstartbluetoothdiscovery). |
+| deviceId     | string                                   | Yes    | Virtual MAC address of the peer device, for example, **11:22:33:44:55:66**.<br>This address is typically obtained from Bluetooth scan results, which can be retrieved, for example, by calling [startScan](js-apis-bluetooth-ble.md#startscan15) or [connection.startBluetoothDiscovery](js-apis-bluetooth-connection.md#connectionstartbluetoothdiscovery).  |
 
 **Return value**
 
@@ -403,7 +403,7 @@ Deletes the persistently stored virtual MAC address of a Bluetooth device. This 
 
 | Name     | Type                                      | Mandatory  | Description                                      |
 | -------- | ---------------------------------------- | ---- | ---------------------------------------- |
-| deviceId     | string                                   | Yes   | Virtual MAC address of the peer device, for example, XX:XX:XX:XX:XX:XX.<br>This address is typically obtained from Bluetooth scan results, which can be retrieved, for example, by calling [startScan](js-apis-bluetooth-ble.md#startscan15) or [connection.startBluetoothDiscovery](js-apis-bluetooth-connection.md#connectionstartbluetoothdiscovery).          |
+| deviceId     | string                                   | Yes    | Virtual MAC address of the peer device, for example, **11:22:33:44:55:66**.<br>This address is typically obtained from Bluetooth scan results, which can be retrieved, for example, by calling [startScan](js-apis-bluetooth-ble.md#startscan15) or [connection.startBluetoothDiscovery](js-apis-bluetooth-connection.md#connectionstartbluetoothdiscovery).           |
 
 **Return value**
 
@@ -494,7 +494,7 @@ Checks whether the virtual MAC address of the peer device is valid.
 
 | Name     | Type                                      | Mandatory  | Description                                      |
 | -------- | ---------------------------------------- | ---- | ---------------------------------------- |
-| deviceId     | string                                   | Yes   | Virtual MAC address of the peer device, for example, XX:XX:XX:XX:XX:XX.          |
+| deviceId     | string                                   | Yes    | Virtual MAC address of the peer device, for example, **11:22:33:44:55:66**.           |
 
 **Return value**
 

@@ -6,7 +6,7 @@
 <!--Designer: @z7o-->
 <!--Tester: @A_qqq-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=b694783163486a092c911bbc0cbe5fa1e69674a3 translatedAt=2026-11-04T10:10:10.657Z pushedAt=2026-11-04T10:23:15.293Z nl=1 -->
+<!-- md-trans-meta sourceCommit=34a1279991050573e39a5a250f72090b78a9f78c translatedAt=2026-12-07T05:12:29.648Z pushedAt=2026-12-07T08:59:15.578Z nl=1 -->
 
 AccessibilityExtensionAbility provides the accessibility extension service capability based on the ExtensionAbility framework.
 
@@ -283,6 +283,10 @@ Enumerates the touch exploration event types. Touch exploration is an interactio
 ## AccessibilityExtensionAbility
 
 AccessibilityExtensionAbility provides the accessibility extension service capability based on the ExtensionAbility framework.
+
+> **NOTE**
+>
+> The AccessibilityExtensionAbility API is deprecated since API version 12. It is not supported in the current version, and no alternative API is available.
 
 ### Properties
 

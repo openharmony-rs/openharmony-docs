@@ -5,7 +5,7 @@
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=aaff6a3ca5ca4e20b7e45c8ad96885be0be5accc translatedAt=2026-11-18T03:12:23.119Z pushedAt=2026-11-19T09:11:12.629Z nl=1 -->
+<!-- md-trans-meta sourceCommit=677ee3c9417c1bc4e07307012ae17f16f1027cb1 translatedAt=2026-11-30T08:37:41.719Z pushedAt=2026-11-30T10:52:40.748Z nl=1 -->
 
 The module provides basic audio management capabilities, including audio volume and audio device management, and audio data collection and rendering.
 
@@ -406,6 +406,25 @@ Describes the event received by the application when the volume is changed.
 | volumeGroupId | number                           | No| No| Volume group ID. It can be used as an input parameter of **getGroupManager**.|
 | networkId  | string                              | No| No| Network ID.|
 | percentage<sup>23+</sup> | number | No| Yes| Volume percentage. The value range is [0, 100].|
+
+## VolumeLimitExceededEvent
+
+Describes the notification event when the volume exceeds the threshold. After receiving the notification, the application must send a confirmation result through `confirmVolumeLimitExceeded` before continuing to adjust the volume.
+
+**Since:** 26.0.1
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System API**: This is a system API.
+
+**System capability**: SystemCapability.Multimedia.Audio.Volume
+
+| Name | Type | Read-Only | Optional | Description |
+| ---- | ---- | ---- | ---- | ---- |
+| uid | number | No | No | UID of the process that triggers the volume limit exceeded event. |
+| volumeType | [AudioVolumeType](#audiovolumetype) | No | No | Current volume type. |
+| currentVolume | number | No | No | Current volume level. The value range is between the values obtained by `getMinSystemVolume()` and `getMaxSystemVolume()`. |
+| volumeThreshold | number | No | No | Volume threshold of the current volume type. The value range is between the values obtained by `getMinSystemVolume()` and `getMaxSystemVolume()`. |
 
 ## ConnectType<sup>9+</sup>
 
@@ -1692,6 +1711,131 @@ let volumePercentageChangeCallback = (volumeEvent: audio.VolumeEvent) => {
 audioVolumeManager.onVolumePercentageChange(volumePercentageChangeCallback);
 
 audioVolumeManager.offVolumePercentageChange(volumePercentageChangeCallback);
+```
+
+### onVolumeLimitExceeded
+
+onVolumeLimitExceeded(callback: Callback\<VolumeLimitExceededEvent>): void
+
+Listens for the event that the current volume exceeds the volume protection threshold.
+
+**Since:** 26.0.1
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System API**: This is a system API.
+
+**System capability**: SystemCapability.Multimedia.Audio.Volume
+
+**Parameters**
+
+| **Name** | Type | **Mandatory** | Description |
+| ------ | ---- | ---- | ---- |
+| callback | Callback\<[VolumeLimitExceededEvent](#volumelimitexceededevent)> | Yes | Callback invoked to return the volume limit event. |
+
+**Error codes**:
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Audio Error Codes](errorcode-audio.md).
+
+| ID | Error Message |
+| -------- | -------- |
+| 202 | Not system App. |
+| 6800101 | Parameter verification failed. |
+
+**Example:**
+
+```ts
+audioVolumeManager.onVolumeLimitExceeded((event: audio.VolumeLimitExceededEvent) => {
+  console.info(`UID: ${event.uid}`);
+  console.info(`Volume type: ${event.volumeType}`);
+  console.info(`Current volume: ${event.currentVolume}`);
+  console.info(`Volume threshold: ${event.volumeThreshold}`);
+});
+```
+
+### offVolumeLimitExceeded
+
+offVolumeLimitExceeded(callback?: Callback\<VolumeLimitExceededEvent>): void
+
+Cancels listening for whether the current volume exceeds the volume protection threshold.
+
+**Since:** 26.0.1
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System API**: This is a system API.
+
+**System capability**: SystemCapability.Multimedia.Audio.Volume
+
+**Parameters**
+
+| **Name** | Type | **Mandatory** | Description |
+| ------ | ---- | ---- | ---- |
+| callback | Callback\<[VolumeLimitExceededEvent](#volumelimitexceededevent)> | No | Callback for the volume limit exceeded event. |
+
+**Error codes**:
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Audio Error Codes](errorcode-audio.md).
+
+| ID | Error Message |
+| -------- | -------- |
+| 202 | Not system App. |
+| 6800101 | Parameter verification failed. |
+
+**Example:**
+
+```ts
+let volumeLimitExceededCallback = (event: audio.VolumeLimitExceededEvent) => {
+  console.info(`UID: ${event.uid}`);
+  console.info(`Volume type: ${event.volumeType}`);
+  console.info(`Current volume: ${event.currentVolume}`);
+  console.info(`Volume threshold: ${event.volumeThreshold}`);
+};
+
+audioVolumeManager.onVolumeLimitExceeded(volumeLimitExceededCallback);
+audioVolumeManager.offVolumeLimitExceeded(volumeLimitExceededCallback);
+
+// Cancel all listeners for this event.
+audioVolumeManager.offVolumeLimitExceeded();
+```
+
+### confirmVolumeLimitExceeded
+
+confirmVolumeLimitExceeded(volumeType: AudioVolumeType, result: boolean): void
+
+Confirms the volume adjustment result that exceeds the volume protection threshold.
+
+**Since:** 26.0.1
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System API**: This is a system API.
+
+**System capability**: SystemCapability.Multimedia.Audio.Volume
+
+**Parameters**
+
+| **Name** | Type | **Mandatory** | Description |
+| ------ | ---- | ---- | ---- |
+| volumeType | [AudioVolumeType](#audiovolumetype) | Yes | Audio volume type. Different volume types have different thresholds. volumeType identifies the threshold of the current volume type. |
+| result | boolean | Yes | Confirms that the volume adjustment exceeds the volume protection threshold. true indicates that the threshold is exceeded, and false indicates that it is not. |
+
+**Error codes**:
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Audio Error Codes](errorcode-audio.md).
+
+| ID | Error Message |
+| -------- | -------- |
+| 202 | Not system App. |
+| 6800101 | Parameter verification failed. |
+| 6800301 | System error. |
+
+**Example:**
+
+```ts
+audioVolumeManager.onVolumeLimitExceeded((event: audio.VolumeLimitExceededEvent) => {
+  audioVolumeManager.confirmVolumeLimitExceeded(event.volumeType, true);
+});
 ```
 
 ## AudioVolumeGroupManager<sup>9+</sup>

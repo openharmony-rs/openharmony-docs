@@ -3,8 +3,9 @@
 <!--Subsystem: Ability-->
 <!--Owner: @yzkp-->
 <!--Designer: @yzkp-->
-<!--Tester: @lixueqing513-->
-<!--Adviser: @huipeizi-->
+<!--Tester: @liangchengguang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=5bb247b05c17392f13f8ef23a0a57c57e37f2a5a translatedAt=2026-12-07T03:41:32.640Z pushedAt=2026-12-07T06:35:20.484Z nl=1 -->
 
 The module provides capabilities related to startup tasks in [AppStartup](../../application-models/app-startup.md).
 
@@ -30,7 +31,11 @@ Provides capabilities related to startup tasks. It is decorated by [@Sendable](.
 
 onDependencyCompleted?(dependency: string, result: Object): void
 
-Called when the dependent startup task is complete.
+Called when the dependent startup task is complete. Developers can process the execution result of the dependent task in this method.
+
+> **NOTE**
+>
+> Triggered once each time a dependent task is complete. This method is called before the [init](#init) method and can be used to process the execution result of a single dependent task. The init method is called once after all dependent tasks are complete.
 
 **System capability**: SystemCapability.Ability.AppStartup
 
@@ -101,7 +106,7 @@ export default class StartupTask_001 extends StartupTask {
     hilog.info(0x0000, 'testTag', 'StartupTask_001 init.');
     // ...
     
-    return "StartupTask_001";
+    return 'StartupTask_001';
   }
 
   onDependencyCompleted(dependency: string, result: Object): void {

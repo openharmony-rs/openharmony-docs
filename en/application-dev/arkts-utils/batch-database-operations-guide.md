@@ -5,7 +5,7 @@
 <!--Designer: @weng-changcheng-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=404e8f67bcb9eb1f1bc6bc4c58c9e48ab651c853 translatedAt=2026-11-04T09:08:58.704Z pushedAt=2026-11-04T09:40:59.095Z nl=1 -->
+<!-- md-trans-meta sourceCommit=a3bf7e30868fbd08b3052ad1d283043520bc8f27 translatedAt=2026-12-01T04:07:31.435Z pushedAt=2026-12-03T06:25:40.692Z nl=1 -->
 
 ## Using TaskPool for Frequent Database Operations
 
@@ -35,12 +35,12 @@ async function create(context: Context) {
   console.info(`Get Store.db successfully!`);
 
   // Create the table.
-  const CREATE_TABLE_SQL = 'CREATE TABLE IF NOT EXISTS test (' +
-    'id INTEGER PRIMARY KEY AUTOINCREMENT, ' +
-    'name TEXT NOT NULL, ' +
-    'age INTEGER, ' +
-    'salary REAL, ' +
-    'blobType BLOB)';
+  const CREATE_TABLE_SQL = `CREATE TABLE IF NOT EXISTS test (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    age INTEGER,
+    salary REAL,
+    blobType BLOB)`;
   await store.executeSql(CREATE_TABLE_SQL);
   console.info(`Create table test successfully!`);
 }
@@ -202,12 +202,12 @@ When handling large volumes of database data, cross-thread data transfer may sti
      console.info(`Get Store.db successfully!`);
    
      // Create the table.
-     const CREATE_TABLE_SQL = 'CREATE TABLE IF NOT EXISTS test (' +
-       'id INTEGER PRIMARY KEY AUTOINCREMENT, ' +
-       'name TEXT NOT NULL, ' +
-       'age INTEGER, ' +
-       'salary REAL, ' +
-       'blobType BLOB)';
+     const CREATE_TABLE_SQL = `CREATE TABLE IF NOT EXISTS test (
+       id INTEGER PRIMARY KEY AUTOINCREMENT,
+       name TEXT NOT NULL,
+       age INTEGER,
+       salary REAL,
+       blobType BLOB)`;
      await store.executeSql(CREATE_TABLE_SQL);
      console.info(`Create table test successfully!`);
    }
@@ -414,12 +414,12 @@ For complex regular class instances, you can first wrap the relevant database da
        console.info('Get Store.db successfully!');
    
        // Create a table.
-       const CREATE_TABLE_SQL = 'CREATE TABLE IF NOT EXISTS test (' +
-         'id INTEGER PRIMARY KEY AUTOINCREMENT, ' +
-         'name TEXT NOT NULL, ' +
-         'age INTEGER, ' +
-         'salary REAL, ' +
-         'blobType BLOB)';
+       const CREATE_TABLE_SQL = `CREATE TABLE IF NOT EXISTS test (
+         id INTEGER PRIMARY KEY AUTOINCREMENT,
+         name TEXT NOT NULL,
+         age INTEGER,
+         salary REAL,
+         blobType BLOB)`;
        await store.executeSql(CREATE_TABLE_SQL);
        console.info('Create table test successfully!');
        return true;

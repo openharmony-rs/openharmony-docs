@@ -1,16 +1,17 @@
 # ConnectOptions
 <!--Kit: Ability Kit-->
 <!--Subsystem: Ability-->
-<!--Owner: @yewei0794-->
+<!--Owner: @xialiangwei-->
 <!--Designer: @jsjzju-->
-<!--Tester: @lixueqing513-->
-<!--Adviser: @huipeizi-->
+<!--Tester: @liangchengguang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=1fcc3d32c60ee5360e6d6c35dd058257192ad1e5 translatedAt=2026-12-07T04:16:37.729Z pushedAt=2026-12-07T07:22:15.807Z nl=1 -->
 
 **ConnectOptions** can be used as an input parameter to receive status changes during the connection to a background service. For example, it is used as an input parameter of [connectServiceExtensionAbility](js-apis-inner-application-uiAbilityContext.md#connectserviceextensionability) to connect to a ServiceExtensionAbility.
 
 > **NOTE**
 > 
-> The initial APIs of this module are supported since API version 7. Newly added APIs will be marked with a superscript to indicate their earliest API version. 
+> The initial APIs of this module are supported since API version 7. Newly added APIs will be marked with a superscript to indicate their earliest API version.  
 
 ## Modules to Import
 
@@ -19,6 +20,8 @@ import { common } from '@kit.AbilityKit';
 ```
 
 ## ConnectOptions
+
+Used as an input parameter when connecting to a specified background service to receive status changes during the connection. For example, when used as an input parameter of [connectServiceExtensionAbility](js-apis-inner-application-uiAbilityContext.md#connectserviceextensionability), it connects to the specified ServiceExtensionAbility.
 
 ### onConnect
 

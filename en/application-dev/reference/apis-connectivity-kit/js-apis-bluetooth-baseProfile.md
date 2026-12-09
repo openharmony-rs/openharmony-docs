@@ -6,7 +6,7 @@
 <!--Designer: @tangjia15-->
 <!--Tester: @wangfeng517-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=b3aa0ef704509594cd35548b2bd7a001db669ca4 translatedAt=2026-11-18T03:57:06.785Z pushedAt=2026-11-20T09:08:10.586Z nl=1 -->
+<!-- md-trans-meta sourceCommit=a2cc7f7c1fbcf2a1868db7c5951217995eb49873 translatedAt=2026-11-30T07:37:05.252Z pushedAt=2026-11-30T11:04:39.608Z nl=1 -->
 
 This module provides the basic common methods for different Bluetooth technology protocols. It offers common capabilities such as querying the connection status, subscribing to connection status updates, and unsubscribing from connection status updates for Bluetooth [profiles](../../connectivity/bluetooth/terminology.md#profile) such as [A2DP](../../connectivity/bluetooth/terminology.md#a2dp), [HFP](../../connectivity/bluetooth/terminology.md#hfp) and [PAN](../../connectivity/bluetooth/terminology.md#pan). This module is suitable for scenarios where the connection status of multiple Bluetooth profiles needs to be managed in a unified manner within an app.
 
@@ -47,7 +47,7 @@ Defines the parameters for the profile connection status change between the loca
 
 | Name    | Type                          | Read-Only| Optional| Description                           |
 | -------- | ----------------------------- | ---- | ---- | ------------------------------- |
-| deviceId | string                        | No  | No  | Address of the peer device, for example, XX:XX:XX:XX:XX:XX.  |
+| deviceId | string                        | No   | No   | Peer device address, for example, **11:22:33:44:55:66**.   |
 | state    | [ProfileConnectionState](js-apis-bluetooth-constant.md#profileconnectionstate)        | No  | No  | Profile connection status.|
 | cause<sup>12+</sup>| [DisconnectCause](#disconnectcause12) | No| No| Reason of profile disconnection.|
 | role| [PanRole](#panrole) | No | Yes | [PAN](../../connectivity/bluetooth/terminology.md#pan) role of the current peer device. This field is returned only when the PAN profile connection status changes. It does not exist in non-PAN scenarios.<br> **Since:** 26.0.0|
@@ -150,7 +150,7 @@ Obtains the profile connection status between the local and peer devices. For ex
 
 | Name   | Type    | Mandatory  | Description     |
 | ------ | ------ | ---- | ------- |
-| deviceId | string | Yes   | Address of the peer device, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId | string | Yes | Peer device address, for example, **11:22:33:44:55:66**. |
 
 **Return value**
 
@@ -180,7 +180,7 @@ import { a2dp } from '@kit.ConnectivityKit';
 
 try {
     let a2dpSrc = a2dp.createA2dpSrcProfile(); // A2DP is used as an example.
-    let ret = a2dpSrc.getConnectionState('XX:XX:XX:XX:XX:XX');
+    let ret = a2dpSrc.getConnectionState('11:22:33:44:55:66');
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
 }

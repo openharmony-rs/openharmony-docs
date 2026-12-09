@@ -1,4 +1,4 @@
-# App Exit
+# Application Exit
 
 <!--Kit: Ability Kit-->
 <!--Subsystem: Ability-->
@@ -6,7 +6,7 @@
 <!--Designer: @ccllee1-->
 <!--Tester: @lixueqing513-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=19050225e664e6cdf992c6f93572590dc5afb573 translatedAt=2026-08-18T01:29:10.203Z pushedAt=2026-08-18T03:58:13.968Z -->
+<!-- md-trans-meta sourceCommit=ffae249cba8372405792dfebd7735d396e9522cb translatedAt=2026-12-01T03:27:43.645Z pushedAt=2026-12-03T08:42:53.687Z nl=1 -->
 
 ## Overview
 
@@ -28,10 +28,44 @@ The following table lists the lifecycle execution of UIAbility in different exit
 | Application-Initiated Exit (Normal Exit) | The developer explicitly calls terminateSelf() to terminate the current app process. Common scenarios include: the app detects a fatal error and proactively terminates the process to avoid data corruption; after completing core tasks such as one-tap cache clearing within the app, it proactively ends its lifecycle. |  Yes |
 | System-Forced Termination (Abnormal Exit) | The app process crashes or is forcibly terminated by the system (for example, jscrash or pointer exceptions); the system automatically clears the UIAbility for reasons such as resource reclamation (for example, system memory pressure, power optimization, or permission changes). |  No |
 
+
+## Application Exit Process
+
+In application development, understanding the exit relationship among UIAbility components, AbilityStage, and the application process is crucial to application development. Component destruction (such as UIAbility) only destroys a specific instance, while its host process remains resident in the background. Only when all components within a process are destroyed does the process trigger the destruction process. An application is not truly exited until all processes belonging to the application are completely destroyed by the operating system and all memory and threads are reclaimed.
+
+**Relationship Among UIAbility, AbilityStage, and Process**
+
+An application process can contain multiple AbilityStages, each corresponding to a Module. An AbilityStage can contain multiple UIAbilities. The hierarchical relationship among them is as follows:
+
+```plaintext
+Application process
+├── AbilityStage (Module A)
+│   ├── UIAbility 1
+│   └── UIAbility 2
+├── AbilityStage (Module B)
+│   └── UIAbility 3
+└── ...
+```
+
+**Exit Process**
+
+When an application exits, the system destroys them in the order of "UIAbility -> AbilityStage -> process". The specific process is as follows:
+
+1. **UIAbility destruction**: When a UIAbility instance is destroyed, the system sequentially calls back the [onWindowStageWillDestroy()](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md#onwindowstagewilldestroy12), [onWindowStageDestroy()](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md#onwindowstagedestroy), and finally [onDestroy()](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md#ondestroy) lifecycle callbacks. Developers can perform resource release operations for the UIAbility instance in `onDestroy()`, such as closing network connections and releasing file handles.
+
+2. **AbilityStage destruction**: When all UIAbility objects under an AbilityStage are destroyed, the system calls back the [onDestroy()](../reference/apis-ability-kit/js-apis-app-ability-abilityStage.md#ondestroy12) lifecycle of that AbilityStage. Developers can perform Module-level resource release operations in this callback, such as releasing Module-level caches and closing Module-level database connections.
+
+3. **Process exit**: When all AbilityStages within the application process are destroyed, the application process exits, and the operating system reclaims all memory and thread resources of that process.
+
+
+> **NOTE**
+>
+> For the complete UIAbility lifecycle callback sequence, see [UIAbility Component Lifecycle](../application-models/uiability-lifecycle.md).
+
+
 ## User-Initiated Exit
 
 ### Exiting by Pressing the Back Key
-
 **Scenario**: On phone-type devices, when the user presses the back key, the system calls the [onBackPressed()](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md#onbackpressed10) callback of the UIAbility. This callback returns **true** by default, and the system moves the UIAbility to the background instead of destroying it.
 
 **Implementation**: Developers can override the [onBackPressed()](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md#onbackpressed10) method to return **true** to change the default behavior of the back key. For example, call terminateSelf() in onBackPressed() to directly exit the UIAbility when the back key is pressed.
@@ -73,10 +107,11 @@ export default class OnBackPressedAbility extends UIAbility {
 Users can proactively exit a UIAbility in various ways:
 
 - **Single-task cleanup**: Swipe up to clear a single task card. The corresponding UIAbility instance exits and invokes the onDestroy lifecycle callback.
-
 - **One-tap cleanup**: Tap the "Clear All" button to clear all task cards in batches. All UIAbility instances exit and invoke the onDestroy lifecycle callback.
-
 - **Exit from the Dock**: On PC/2-in-1 or tablet devices, when the user exits through the Dock, the onDestroy callback of the UIAbility is not guaranteed.
+
+<!--RP1-->
+<!--RP1End-->
 
 ## Application-Initiated Exit
 
@@ -86,10 +121,10 @@ When an app exits on its own initiative, the UIAbility components it contains al
 
 **Implementation**: After the business logic is complete, developers can call [terminateSelf()](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#terminateself-1) to proactively exit the current UIAbility.
 
+
 **How to Develop**:
 
 1. Obtain the UIAbilityContext instance in the UIAbility.
-
 2. Call terminateSelf() to exit the UIAbility.
 
 <!-- @[appStop_terminateSelf](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Ability/GuideForAppExit/terminateSelf/src/main/ets/terminateselfability/TerminateSelfAbility.ets) -->

@@ -78,7 +78,7 @@ import { assessment } from '@kit.AutomaticSceneConfigurationKit';
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | -------- | -------- | -------- | -------- | -------- |
 | code | [AssessmentErrorCode](#assessmenterrorcode) | 否 | 否 | 中断原因码。 |
-| message | string | 否 | 否 | 中断原因的详细描述信息。 |
+| message | string | 否 | 否 | 中断原因的详细描述信息。此字段为可选字段，若未提供则默认为空。 |
 
 ## IAssessmentCallback
 

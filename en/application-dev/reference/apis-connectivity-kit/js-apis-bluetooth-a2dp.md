@@ -6,7 +6,7 @@
 <!--Designer: @tangjia15-->
 <!--Tester: @wangfeng517-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=1533e3b9c2e1f6338d66cec2b3bebc32c9125cd1 translatedAt=2026-11-18T03:53:26.265Z pushedAt=2026-11-20T09:05:53.965Z nl=1 -->
+<!-- md-trans-meta sourceCommit=a2cc7f7c1fbcf2a1868db7c5951217995eb49873 translatedAt=2026-11-30T07:34:01.458Z pushedAt=2026-11-30T11:03:05.245Z nl=1 -->
 
 The **a2dp** module provides Bluetooth media audio capabilities based on the Advanced Audio Distribution Profile ([A2DP](../../connectivity/bluetooth/terminology.md#a2dp)), such as obtaining the media playback status and connection status.
 
@@ -133,7 +133,7 @@ Obtains the media audio playback status between the local and peer devices. For 
 
 | Name    | Type     | Mandatory   | Description      |
 | ------ | ------ | ---- | ------- |
-| deviceId | string | Yes    | Address of the remote device, for example, XX:XX:XX:XX:XX:XX. |
+| deviceId | string | Yes | Address of the peer device, for example, **11:22:33:44:55:66**. |
 
 **Return value**
 
@@ -161,7 +161,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let a2dpSrc = a2dp.createA2dpSrcProfile();
-    let state = a2dpSrc.getPlayingState('XX:XX:XX:XX:XX:XX');
+    let state = a2dpSrc.getPlayingState('11:22:33:44:55:66');
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
 }

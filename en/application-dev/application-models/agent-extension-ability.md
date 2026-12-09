@@ -1,4 +1,4 @@
-# Using the AgentExtensionAbility Component to Implement Agent Services
+# Implement Agent Services Using the AgentExtensionAbility Component
 
 <!--Kit: Ability Kit-->
 <!--Subsystem: Ability-->
@@ -6,7 +6,7 @@
 <!--Designer: @ccllee1-->
 <!--Tester: @liangchengguang-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=b7286236f07669dfc3e12dcda7340166731612d2 translatedAt=2026-07-28T07:26:01.866Z pushedAt=2026-07-29T02:31:53.165Z -->
+<!-- md-trans-meta sourceCommit=0b389d4ab056e712315f81a9963dca752f9df481 translatedAt=2026-12-01T03:24:30.555Z pushedAt=2026-12-03T08:37:09.372Z nl=1 -->
 
 ## Overview
 
@@ -33,7 +33,7 @@ Manually create an [AgentExtensionAbility](../reference/apis-ability-kit/js-apis
 3. In the AgentExtAbility.ets file, add the import module for [AgentExtensionAbility](../reference/apis-ability-kit/js-apis-app-agent-agentExtensionAbility.md), and define a custom class AgentExtAbility that inherits from [AgentExtensionAbility](../reference/apis-ability-kit/js-apis-app-agent-agentExtensionAbility.md) and implements the lifecycle callbacks.
 
     <!-- @[ability_agent_service_one](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Ability/AgentExtensionAbility/entry/src/main/ets/agentextability/AgentExtAbility.ets) -->
-
+    
     ``` TypeScript
     import { common, AgentExtensionAbility, Want } from '@kit.AbilityKit';
     import { hilog } from '@kit.PerformanceAnalysisKit';
@@ -88,9 +88,10 @@ Manually create an [AgentExtensionAbility](../reference/apis-ability-kit/js-apis
     }
     ```
 
+
 4. Register the AgentExtensionAbility in the [module.json5 Configuration File](../quick-start/module-configuration-file.md) of the project module. Set the type tag to "agent", and use the srcEntry tag to specify the code path of the current ExtensionAbility component.
 
-    ```json
+    ```json5
     {
       "module": {
         "extensionAbilities": [
@@ -104,7 +105,7 @@ Manually create an [AgentExtensionAbility](../reference/apis-ability-kit/js-apis
             "metadata": [
               {
                 "name": "ohos.extension.agent",
-                "resource": "$profile:agent_config",
+                "resource": "$profile:agent_config"
               }
             ]
           }
@@ -165,10 +166,9 @@ export default class AgentExtAbility extends AgentExtensionAbility {
     } catch (err) {
       let code = (err as BusinessError).code;
       let msg = (err as BusinessError).message;
-      console.error(`sendData failed, err code: ${code}, err msg: ${msg}.`);
+      console.error(`authorize failed, err code: ${code}, err msg: ${msg}.`);
     }
   }
   // ...
 }
 ```
-<!--no_check-->

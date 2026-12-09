@@ -6,7 +6,7 @@
 <!--Designer: @z7o-->
 <!--Tester: @A_qqq-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=b694783163486a092c911bbc0cbe5fa1e69674a3 translatedAt=2026-11-16T03:58:57.733Z pushedAt=2026-11-16T06:31:13.995Z nl=1 -->
+<!-- md-trans-meta sourceCommit=34a1279991050573e39a5a250f72090b78a9f78c translatedAt=2026-12-07T05:13:18.339Z pushedAt=2026-12-07T09:28:43.662Z nl=1 -->
 
 The **AccessibilityExtensionContext** module, inherited from **ExtensionContext**, provides context for **AccessibilityExtensionAbility**.
 
@@ -64,7 +64,7 @@ Provides attribute names and value types of a node element.
 | isActive             | boolean                                                            | No  | No  | Whether the element is active. The value **true** indicates that the element is active and **false** indicates the opposite.<br>Default value: **true**.|
 | isEnable             | boolean                                                            | No  | No  | Whether the element is enabled. The value **true** indicates that the element is enabled, and **false** indicates the opposite.<br>Default value: **false**.|
 | isHint               | boolean                                                            | No  | No  | Whether the element is a hint. The value **true** indicates that the element is a hint, and **false** indicates the opposite.<br>Default value: **false**.|
-| isFocused            | boolean                                                            | No  | No  | Whether the element is focused. The value **true** indicates that the element is focused, and **false** indicates the opposite.<br>Default value: **false**.|
+| isFocused            | boolean                                                            | No   | No   | Whether the element is focused. The value **true** indicates that the element is focused, and **false** indicates the opposite.<br>Default value: **false**. |
 | isPassword           | boolean                                                            | No  | No  | Whether the element is a password. The value **true** indicates that the element is a password, and **false** indicates the opposite.<br>Default value: **false**.|
 | isVisible            | boolean                                                            | No  | No  | Whether the element is visible. The value **true** indicates that the element is visible, and **false** indicates the opposite.<br>Default value: **false**.|
 | itemCount            | number                                                             | No   | No   | Total number of items. The value range is greater than or equal to 0. The default value is **0**. |

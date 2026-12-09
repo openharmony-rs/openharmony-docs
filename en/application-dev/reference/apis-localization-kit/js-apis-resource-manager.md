@@ -6,7 +6,7 @@
 <!--Designer: @buda_wy-->
 <!--Tester: @lpw_work-->
 <!--Adviser: @ningningW-->
-<!-- md-trans-meta sourceCommit=b422afa050b695d2e84ef2eef35ad43c2f5ae706 translatedAt=2026-11-04T04:24:06.675Z pushedAt=2026-11-04T10:13:14.938Z nl=1 -->
+<!-- md-trans-meta sourceCommit=f3441a8e05fc449d6eeff06ef340135c5d77d01d translatedAt=2026-11-30T08:12:29.040Z pushedAt=2026-11-30T11:57:10.565Z nl=1 -->
 
 This module provides the capabilities to access application resources and system resources. It allows applications to obtain the best-matching application or system resources based on the current [configuration](#configuration), supporting internationalization resource matching and multi-device adaptation. For details about the matching rules, see [Matching Resources](../../quick-start/resource-categories-and-access.md#matching-resources).
 
@@ -7515,7 +7515,7 @@ Obtains an integer or float number based on the specified resource object. This 
 
 | Type    | Description             |
 | ------ | --------------- |
-| number | Integer or float number.<br>For resources of the integer type, the original value defined in the resource file is returned.<br>For resources of the float type, the original value defined in the resource file is returned if no unit is specified. If the unit is vp or fp, the converted pixel (px) value is returned. The conversion formula is: Pixel value = Original value × `densityPixels`.|
+| number | Numeric value corresponding to the resource object. For both the integer type and the float type, the original numeric value defined in the resource file is returned. |
 
 **Error codes**
 

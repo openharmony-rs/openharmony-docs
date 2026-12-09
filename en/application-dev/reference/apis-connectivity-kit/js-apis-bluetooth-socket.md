@@ -6,7 +6,7 @@
 <!--Designer: @tangjia15-->
 <!--Tester: @wangfeng517-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=daf75f1f61239abee91676a77a75fa10337682b8 translatedAt=2026-11-18T04:11:50.685Z pushedAt=2026-11-20T09:25:50.522Z nl=1 -->
+<!-- md-trans-meta sourceCommit=a2cc7f7c1fbcf2a1868db7c5951217995eb49873 translatedAt=2026-11-30T07:49:06.119Z pushedAt=2026-11-30T11:27:49.305Z nl=1 -->
 
 The **socket** module provides the Bluetooth socket function, which can be used to implement inter-device connection and data transmission. When two devices communicate via Bluetooth sockets, they can be distinguished as client and server based on their respective functions.
 
@@ -201,7 +201,7 @@ Creates a client socket and sends a connection request to the specific service o
 
 | Name     | Type                         | Mandatory  | Description                            |
 | -------- | --------------------------- | ---- | ------------------------------ |
-| deviceId | string                      | Yes   | Address of the remote device, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId | string                      | Yes    | Peer device address, for example, **11:22:33:44:55:66**. |
 | options   | [SppOptions](#sppoptions)     | Yes   | Socket configuration parameters.                 |
 | callback | AsyncCallback&lt;number&gt; | Yes   | Callback used to return the result. If the connection is successfully initiated by the client, **err** is **undefined**, and data is the ID (a non-negative number) of the current client socket. Otherwise, **err** is an error object.       |
 
@@ -237,7 +237,7 @@ let clientSocket = (code: BusinessError, number: number) => {
 // Use the RFCOMM socket as an example.
 let sppOption:socket.SppOptions = {uuid: '00001810-0000-1000-8000-00805F9B34FB', secure: false, type: socket.SppType.SPP_RFCOMM};
 try {
-    socket.sppConnect('XX:XX:XX:XX:XX:XX', sppOption, clientSocket);
+    socket.sppConnect('11:22:33:44:55:66', sppOption, clientSocket);
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
 }

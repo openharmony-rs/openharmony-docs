@@ -4,8 +4,9 @@
 <!--Subsystem: Ability-->
 <!--Owner: @hanchen45; @Luobniz21-->
 <!--Designer: @ccllee1-->
-<!--Tester: @lixueqing513-->
-<!--Adviser: @huipeizi-->
+<!--Tester: @liangchengguang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=79e2b0709a488b07e5881d61578e00850aa4f234 translatedAt=2026-12-01T03:31:53.847Z pushedAt=2026-12-02T10:43:55.254Z nl=1 -->
 
 ## Overview
 
@@ -304,7 +305,7 @@ Before implementing auto-fill for accounts and passwords, manually create an Aut
 
 ### Implementing Scenario-specific Auto-Fill
 
-For details about the types of scenario-specific auto-fill, see [AutoFillType](../reference/apis-ability-kit/js-apis-inner-application-autoFillType-sys.md).
+For the specific types of contextual autofill, see [AutoFillType](../reference/apis-ability-kit/js-apis-inner-application-autoFillType-sys.md).
 
 Before implementing scenario-specific auto-fill, you need to create a SmartAutoFillExtensionAbility object in the DevEco Studio project.
 
@@ -504,3 +505,4 @@ struct Index {
   }
 }
 ```
+

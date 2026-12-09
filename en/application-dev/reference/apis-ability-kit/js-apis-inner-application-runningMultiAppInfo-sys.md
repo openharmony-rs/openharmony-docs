@@ -4,8 +4,9 @@
 <!--Subsystem: Ability-->
 <!--Owner: @wendel-->
 <!--Designer: @wendel-->
-<!--Tester: @lixueqing513-->
-<!--Adviser: @huipeizi-->
+<!--Tester: @liangchengguang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=5bb247b05c17392f13f8ef23a0a57c57e37f2a5a translatedAt=2026-12-07T04:37:06.745Z pushedAt=2026-12-07T08:17:53.439Z nl=1 -->
 
 The RunningMultiAppInfo module defines the information of an application in multi-app mode in the running state.
 
@@ -44,11 +45,11 @@ try {
     .then((info: appManager.RunningMultiAppInfo) => {
       console.info(`getRunningMultiAppInfo success, data: ${JSON.stringify(info)}`);
     }).catch((err: BusinessError) => {
-    console.error(`getRunningMultiAppInfo failed, code: ${err.code}, msg:${err.message}`);
+    console.error(`getRunningMultiAppInfo failed, code: ${err.code}, message: ${err.message}`);
   })
 } catch (err) {
   let code = (err as BusinessError).code;
   let msg = (err as BusinessError).message;
-  console.error(`getRunningMultiAppInfo error, code: ${code}, msg:${msg}`);
+  console.error(`getRunningMultiAppInfo error, code: ${code}, message: ${msg}`);
 }
 ```

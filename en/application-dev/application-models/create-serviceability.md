@@ -3,8 +3,9 @@
 <!--Subsystem: Ability-->
 <!--Owner: @xialiangwei-->
 <!--Designer: @jsjzju-->
-<!--Tester: @lixueqing513-->
-<!--Adviser: @huipeizi-->
+<!--Tester: @liangchengguang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=79e2b0709a488b07e5881d61578e00850aa4f234 translatedAt=2026-12-01T03:36:58.518Z pushedAt=2026-12-02T06:50:50.457Z nl=1 -->
 
 
 1. Create a ServiceAbility.
@@ -71,7 +72,7 @@
 
 2. Register the ServiceAbility.
    
-    Declare the ServiceAbility in the **config.json** file by setting its **type** attribute to **service**. The **visible** attribute specifies whether the ServiceAbility can be called by other applications. The value **true** means that the ServiceAbility can be called by other applications, and **false** means that the ServiceAbility can be called only within the application. To enable the ServiceAbility to be called by other applications, set **visible** to **true** when registering the ServiceAbility and enable associated startup. For details about the startup rules, see [Component Startup Rules](component-startup-rules.md).
+    A ServiceAbility must be registered in the application configuration file config.json, and the registration type "type" must be set to "service". The "visible" attribute indicates whether the ServiceAbility can be called by other applications. The value true means that it can be called by other applications, and false means that it cannot be called by other applications (it can be called only within the application). If a ServiceAbility needs to be called by other applications, set "visible" to true when registering the ServiceAbility, and also enable associated startup. For details about the ServiceAbility startup rules, see the [FA Model Component Startup Rules](component-startup-rules-fa.md) section.
     
     ```json5
     {
@@ -95,3 +96,4 @@
       }
     }
     ```
+

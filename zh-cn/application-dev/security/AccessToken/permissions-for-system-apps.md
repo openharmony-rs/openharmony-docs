@@ -485,6 +485,20 @@
 
 **起始版本**：26.0.1
 
+## ohos.permission.vehicle.FAULT_MANAGER_PLATFORM
+
+允许应用访问车机故障管理的接口。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Car
+
+**起始版本**：26.0.1
+
 ## ohos.permission.vehicle.CONTROL_HVAC
 
 允许应用设置空调对手件状态。
@@ -2259,6 +2273,34 @@
 
 **支持设备**：Car
 
+**起始版本**：26.0.1
+
+## ohos.permission.vehicle.ACCESS_DFT_LOG
+ 
+允许系统应用读取车机日志服务、蓝牙、稳定性、升级等日志目录。
+ 
+**权限级别**：system_basic
+ 
+**授权方式**：系统授权（system_grant）
+ 
+**是否支持证书授权**：true
+ 
+**支持设备**：Car
+ 
+**起始版本**：26.0.1
+
+## ohos.permission.vehicle.CAR_LOG_SERVICE
+ 
+允许系统应用发送指令以获取日志。
+ 
+**权限级别**：system_basic
+ 
+**授权方式**：系统授权（system_grant）
+ 
+**是否支持证书授权**：true
+ 
+**支持设备**：Car
+ 
 **起始版本**：26.0.1
 
 ## ohos.permission.ASSIST_DEVICE_UPDATE
@@ -8914,6 +8956,34 @@
  
 **起始版本**：26.0.1
 
+## ohos.permission.vehicle.MMA_OCCUPANT
+ 
+允许车载应用获取车内乘员状态，包括乘员占位情况、乘员类型等。
+ 
+**权限级别**：system_basic
+ 
+**授权方式**：system_grant
+ 
+**是否支持证书授权**：true
+ 
+**支持设备**：Car
+ 
+**起始版本**：26.0.1
+ 
+## ohos.permission.vehicle.MMA_CARSTATUS
+ 
+允许车载应用获取车辆零部件的即时状态。
+ 
+**权限级别**：system_basic
+ 
+**授权方式**：system_grant
+ 
+**是否支持证书授权**：true
+ 
+**支持设备**：Car
+ 
+**起始版本**：26.0.1
+
 ## ohos.permission.vehicle.SHUTDOWN
 
 允许系统应用关闭座舱电源。
@@ -9268,6 +9338,78 @@
 ## ohos.permission.SWB_MONITOR
 
 允许应用订阅方控应用（SWB）的按键事件。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Car
+
+**起始版本**：26.0.1
+
+## ohos.permission.vehicle.AALE_LIGHTRES_SERVICE
+
+允许应用绑定灯效资源管理服务（LightResManagerService）。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Car
+
+**起始版本**：26.0.1
+
+## ohos.permission.vehicle.AALE_AMBIENT_SERVICE
+
+允许应用绑定车载氛围灯引擎服务（AaleService）。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Car
+
+**起始版本**：26.0.1
+
+## ohos.permission.vehicle.ACCESS_HUD_SERVICE
+
+允许系统应用接入抬头显示管理服务（HUD）。
+
+获取此权限后，应用可以打开/关闭HUD、调整HUD的高度和亮度，以及获取HUD的标定参数。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Car
+
+**起始版本**：26.0.1
+
+## ohos.permission.vehicle.DISTRACTION_STRATEGY
+
+允许系统应用接入驾驶安全防分心能力。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Car
+
+**起始版本**：26.0.1
+
+## ohos.permission.vehicle.VEHICLE_CONTROL_STRATEGY
+
+允许系统应用接入驾驶安全和车控安全能力。
 
 **权限级别**：system_basic
 

@@ -6,9 +6,7 @@
 <!--Designer: @linshuqing; @hehehe-li-->
 <!--Tester: @leiyuqian-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=279f58a08395cb7d60f140e1aaa1ae4b3733282e translatedAt=2026-06-11T08:16:21.253Z pushedAt=2026-06-11T12:37:24.979Z -->
-
-## Module Overview
+<!-- md-trans-meta sourceCommit=65518c308157dc8642680c5e16fddb388aaf4afe translatedAt=2026-12-07T04:58:19.437Z pushedAt=2026-12-07T08:33:47.746Z nl=1 -->
 
 The **PermissionRequestResult** module defines the permission request result returned by [requestPermissionsFromUser](js-apis-abilityAccessCtrl.md#requestpermissionsfromuser9).
 
@@ -39,9 +37,9 @@ import { PermissionRequestResult } from '@kit.AbilityKit';
 PermissionRequestResult is the result object of a permission request. Developers need to first create an atManager instance, and then call the requestPermissionsFromUser method to request permissions. This method returns a PermissionRequestResult object, through which developers can determine the permission request result based on its properties. For details about the overall permission request process and atManager, see [@ohos.abilityAccessCtrl (Application Access Control)](js-apis-abilityAccessCtrl.md).
 
 **Example**
+
 For details about how to obtain the context in the example, see [Obtaining the Context of UIAbility](../../application-models/uiability-usage.md#obtaining-the-context-of-uiability).
 <!--code_no_check-->
-
 ```ts
 import { abilityAccessCtrl, Context, common } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';

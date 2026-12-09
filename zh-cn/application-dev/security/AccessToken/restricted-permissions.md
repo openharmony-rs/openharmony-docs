@@ -341,6 +341,8 @@ HarmonyAppProvision配置文件示例如下所示，修改"bundle-info" &gt; "ap
 
 **授权方式**：系统授权（system_grant）
 
+**支持设备**：PC/2in1 | Tablet
+
 **起始版本**：14
 
 ## ohos.permission.kernel.ALLOW_WRITABLE_CODE_MEMORY
@@ -547,6 +549,7 @@ HarmonyAppProvision配置文件示例如下所示，修改"bundle-info" &gt; "ap
 
 **变更信息**：API 8-15该权限仅向系统应用开放；从API 16开始，在PC/2in1设备上面向普通应用开放，在其余设备上仍仅面向系统应用开放。
 
+<!--Del-->
 ## ohos.permission.kernel.ALLOW_USE_JITFORT_INTERFACE
 
 允许应用调用JITFort接口更新MAP_FORT内存的内容。
@@ -558,6 +561,7 @@ HarmonyAppProvision配置文件示例如下所示，修改"bundle-info" &gt; "ap
 **授权方式**：系统授权（system_grant）
 
 **起始版本**：16
+<!--DelEnd-->
 
 ## ohos.permission.GET_ETHERNET_LOCAL_MAC
 
@@ -1088,6 +1092,7 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 
 **起始版本**：22
 
+<!--Del-->
 ## ohos.permission.atomicService.MANAGE_AGING
 
 允许原子化服务申请差异化的老化策略。
@@ -1101,6 +1106,7 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 **支持设备**: Phone | PC/2in1 | Tablet
 
 **起始版本**: 23
+<!--DelEnd-->
 
 ## ohos.permission.ACCESS_USER_FULL_DISK
 
@@ -1297,6 +1303,22 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 **支持设备**：General
 
 **起始版本**：24
+
+## ohos.permission.GET_NETWORK_STATS
+
+允许应用查询其他应用的流量数据。
+
+<!--RP81--><!--RP81End-->
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**支持设备**：General
+
+**起始版本**：10
+
+**变更信息**：API 10-11，是否支持证书授权为false；从API 12开始，变更为true。对于API版本10-24，权限的开放范围为系统应用；从API版本26.0.0开始，开放范围变更为普通应用。
 
 ## ohos.permission.ACCESS_DLP_SERVICE
 
@@ -1590,6 +1612,48 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 
 **起始版本**：26.0.1
 
+## ohos.permission.vehicle.MMA_ENERGYREFILL
+
+允许车上应用获取当前车辆的补能状态。
+
+<!--RP104--><!--RP104End-->
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**支持设备**：Car
+
+**起始版本**：26.0.1
+
+## ohos.permission.vehicle.MMA_WEATHER
+
+允许车上应用获取车辆所处环境的实时天气。
+
+<!--RP105--><!--RP105End-->
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**支持设备**：Car
+
+**起始版本**：26.0.1
+
+## ohos.permission.vehicle.MMA_SPATIALACTION
+
+允许车载应用调用空间手势接口，完成乘客与屏幕隔空交互。
+
+<!--RP106--><!--RP106End-->
+
+**权限级别**：system_basic  
+
+**授权方式**：系统授权（system_grant）
+
+**支持设备**：Car
+
+**起始版本**：26.0.1
+
 ## ohos.permission.kernel.LOAD_CERTSIGN_LIBRARY
 
 允许应用加载二进制证书签名与调试证书签名的共享库。
@@ -1629,20 +1693,6 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 **授权方式**：用户授权（user_grant）
 
 **支持设备**：PC/2in1
-
-**起始版本**：26.0.1
-
-## ohos.permission.ASSESSMENT_CONFIGURATION
-
-允许应用进入考试场景，系统服务将弹窗提醒用户进入考试模式后会限制系统能力，防止用户考试作弊或泄密，在保障考试公平的同时保护用户权益。
-
-<!--RP112--><!--RP112End-->
-
-**权限级别**：system_basic
-
-**授权方式**：系统授权（system_grant）
-
-**支持设备**：Phone | PC/2in1 | Tablet
 
 **起始版本**：26.0.1
 
@@ -1692,19 +1742,18 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 
 **起始版本**：26.0.1
 
-## ohos.permission.HIDDEN_CAMERA_DETECTION
+## ohos.permission.vehicle.MDCS_SEAMLESS_SHOW
 
-允许应用检测隐藏摄像头。
+允许应用访问多屏贯穿显示的能力。
 
-获取该权限后，在酒店、民宿等地点，应用可辅助使用人员以检测当前空间是否存在隐藏摄像头，保护用户隐私。
+获取此权限后，在车辆支持贯穿显示的基础上，应用可实现在中控屏幕和副驾驶屏幕上贯穿显示。
 
-<!--RP120--><!--RP120End-->
+<!--RP132--><!--RP132End-->
 
 **权限级别**：system_basic
 
 **授权方式**：系统授权（system_grant）
 
-**支持设备**：Phone
+**支持设备**：Car
 
 **起始版本**：26.0.1
-

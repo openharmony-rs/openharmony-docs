@@ -6,7 +6,7 @@
 <!--Designer: @li-weifeng2024-->
 <!--Tester: @liangchengguang-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=3eb7d58aa53b6fa741fb6f554967ffe195cc4992 translatedAt=2026-08-18T15:25:55.670Z pushedAt=2026-08-19T01:20:13.443Z -->
+<!-- md-trans-meta sourceCommit=74f3464c7ef1e27ca2f01f452c50ecb77790f261 translatedAt=2026-12-07T02:59:28.033Z pushedAt=2026-12-07T03:39:34.436Z nl=1 -->
 
 You can use this module to create a [Context](../../application-models/application-context-stage.md).
 
@@ -20,7 +20,6 @@ You can use this module to create a [Context](../../application-models/applicati
 ```ts
 import { application } from '@kit.AbilityKit';
 ```
-
 ## application.createModuleContext
 
 createModuleContext(context: Context, bundleName: string, moduleName: string): Promise\<Context>
@@ -125,6 +124,7 @@ For details about the error codes, see [Ability Error Codes](errorcode-ability.m
 | 202 | Permission denied, non-system app called system api.|
 | 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
 
+
 **Example**
 
 ```ts
@@ -148,7 +148,6 @@ export default class EntryAbility extends UIAbility {
 }
 
 ```
-
 ## application.createPluginModuleContextForHostBundle<sup>20+</sup>
 
 createPluginModuleContextForHostBundle(context: Context, pluginBundleName: string, pluginModuleName: string, hostBundleName: string): Promise\<Context>
@@ -203,7 +202,7 @@ export default class EntryAbility extends UIAbility {
         .catch((error: BusinessError) => {
           console.error(`createPluginModuleContextForHostBundle failed, error.code: ${error.code}, error.message: ${error.message}`);
         });
-    } catch (error: BusinessError) {
+    } catch (error) {
       console.error(`createPluginModuleContextForHostBundle failed, error.code: ${error.code}, error.message: ${error.message}`);
     }
   }

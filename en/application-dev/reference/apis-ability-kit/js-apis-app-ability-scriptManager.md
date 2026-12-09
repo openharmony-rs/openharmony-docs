@@ -1,21 +1,27 @@
 # @ohos.app.ability.scriptManager (Script Management)
-
 <!--Kit: Ability Kit-->
 <!--Subsystem: Ability-->
 <!--Owner: @RuiChen_01-->
 <!--Designer: @li-weifeng2024-->
 <!--Tester: @liangchengguang-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=e1df335f2763c581aa5314209b9b06278aa8397f translatedAt=2026-08-13T13:24:37.562Z pushedAt=2026-08-14T09:25:02.709Z -->
+<!-- md-trans-meta sourceCommit=74f3464c7ef1e27ca2f01f452c50ecb77790f261 translatedAt=2026-12-07T03:27:19.794Z pushedAt=2026-12-07T03:28:48.644Z nl=1 -->
 
 This module provides the capability to manage and organize script information, and supports reporting the execution results of ArkTS scripts in an app.
 
+**Since**: 26.0.0
+
 > **NOTE**
 >
-> - The ArkTS script of an app must be bound to an ability. Configure the corresponding ability in the [skillProfiles](../../quick-start/module-configuration-file.md#skillprofiles) of [module.json5](../../quick-start/module-configuration-file.md).
-> - The script is exported through `export default class`. The first parameter of its entry function is fixed as [ArkTSScriptInfo](#arktsscriptinfo), which is used to receive the script context information passed by the system. Developers can add custom parameters after the first parameter.
+> - For the development of the application's ArkTS script, refer to [ArkTS Script-Based Application Skill Development Guide](../../application-models/arkts-skill-development-guide.md).
+> - The ArkTS script of the application must be bound to an Ability. Configure the corresponding Ability in the [skillProfiles tag](../../quick-start/module-configuration-file.md#skillprofiles) of [module.json5](../../quick-start/module-configuration-file.md).
+> - The script is exported through `export default class`. The first parameter of the entry function is fixed as [ArkTSScriptInfo](#arktsscriptinfo), which is used to receive the script context information passed by the system. The developer can add custom parameters after the first parameter.
 
-**Since**: 26.0.0
+## Modules to Import
+
+```ts
+import { scriptManager } from '@kit.AbilityKit';
+```
 
 ## ExecuteResult
 

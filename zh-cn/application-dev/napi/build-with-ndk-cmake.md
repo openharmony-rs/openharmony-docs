@@ -1,7 +1,7 @@
 # 使用命令行CMake构建NDK工程
 <!--Kit: ArkTS-->
 <!--Subsystem: arkcompiler-->
-<!--Owner: @liyiming13-->
+<!--Owner: @da_wei_li11-->
 <!--Designer: @liyiming13-->
 <!--Tester: @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
@@ -60,7 +60,7 @@ mac使用 SDK 包解压完成效果如下图所示：
 
    + 配置 windows 下的环境变量
 
-      右键点击我的电脑，在下拉框中选择【属性】，然后点击【高级系统设置】，进入【环境变量】，找到【Path】并点击【编辑】，接着点击【新建】添加路径，保存后退出。最后打开cmd（若下一步不能够实现，请重启电脑尝试）。
+      右键点击我的电脑，在下拉框中选择【属性】，然后点击【高级系统设置】，进入【环境变量】，找到【Path】并点击【编辑】，接着点击【新建】添加路径，保存后退出。其中添加的路径为SDK目录下的 `native\build-tools\cmake\bin`。最后打开cmd（若下一步不能够实现，请重启电脑尝试）。
 
       ![windows-path-log](figures/windows-path-log.PNG)
 
@@ -74,7 +74,7 @@ mac使用 SDK 包解压完成效果如下图所示：
       ```shell
       #在命令行输入which命令查询当前CMake所在路径
       which cmake
-      #结果路径与.bashrc中设置一致
+      #结果路径与前面配置的环境变量一致
       ~/ohos-sdk/ohos-sdk/linux/native/build-tools/cmake/bin/cmake
       ```
    + windows 系统环境下，cmake 安装路径为自己所配置的环境变量路径
@@ -89,7 +89,7 @@ mac使用 SDK 包解压完成效果如下图所示：
 
 ### demo工程内容
 
-下面是一个CMake的demo工程内容，此工程包含两个目录，include目录包含此库的头文件，src目录包含全部源码；src目录包含两个文件，sum.cpp的算法文件，以及hello.cpp的调用算法的主入口文件，目标是编译成一个可执行程序，以及一个算法动态库。
+下面是一个CMake的demo工程，包含include和src两个目录。include目录存放库的头文件；src目录存放全部源码，其中sum.cpp实现算法，hello.cpp是调用算法的主入口文件。该工程的目标是编译出一个可执行程序和一个算法动态库。
 
 **demo目录图**
 
@@ -216,24 +216,28 @@ int sum(int a, int b)
 
 ![cmake-ninja-bin](figures/cmake-ninja-bin.png)
 
-Step 1. 同样在工程目录的模块目录下创建 build 文件夹，进入build目录并执行以下指令：
-```shell
- F:\windows\native\build-tools\cmake\bin\cmake.exe -G "Ninja" -D OHOS_STL=c++_shared -D OHOS_ARCH=arm64-v8a -D OHOS_PLATFORM=OHOS -D CMAKE_TOOLCHAIN_FILE=F:\windows\native\build\cmake\ohos.toolchain.cmake ..
-```
-> **注意**：
->
-> 如需debug调试，增加参数 -D CMAKE_BUILD_TYPE=Debug；cmake路径和编译工具链ohos.toolchain.cmake路径都是下载好的ndk路径。<br>执行结果如下图：
+1. 同样在工程目录的模块目录下创建 build 文件夹，进入build目录并执行以下指令：
 
-![cmake-config-log](figures/cmake-config-log.png)
+   ```shell
+    F:\windows\native\build-tools\cmake\bin\cmake.exe -G "Ninja" -D OHOS_STL=c++_shared -D OHOS_ARCH=arm64-v8a -D OHOS_PLATFORM=OHOS -D CMAKE_TOOLCHAIN_FILE=F:\windows\native\build\cmake\ohos.toolchain.cmake ..
+   ```
 
-这里生成的build.ninja文件就是我们需要的。
+   > **注意**：
+   >
+   > 如需debug调试，增加参数 -D CMAKE_BUILD_TYPE=Debug；cmake路径和编译工具链ohos.toolchain.cmake路径都是下载好的ndk路径。<br>
+   
+   执行结果如下图：
 
-Step 2. 让我们用ninja指令来编译生成目标文件，其位置如下图所示：
+   ![cmake-config-log](figures/cmake-config-log.png)
 
-![build-dir-list](figures/build-dir-list.png)
+   这里生成的build.ninja文件就是我们需要的。
 
-ninja -f build.ninja 或者用 cmake --build .   执行结果如下：
+2. 执行ninja命令编译生成目标文件，产物位置如下图所示：
 
-![ninja-build-log](figures/ninja-build-log.png)
+   ![build-dir-list](figures/build-dir-list.png)
 
-编译生成的可执行文件位于创建的build目录下的src目录中。
+   ninja -f build.ninja 或者用 cmake --build .   执行结果如下：
+
+   ![ninja-build-log](figures/ninja-build-log.png)
+
+   编译生成的可执行文件位于创建的build目录下的src目录中。

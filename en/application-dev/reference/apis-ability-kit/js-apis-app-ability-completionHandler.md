@@ -3,8 +3,9 @@
 <!--Subsystem: Ability-->
 <!--Owner: @littlejerry1; @yangxuguang-huawei; @Luobniz21-->
 <!--Designer: @ccllee1-->
-<!--Tester: @lixueqing513-->
-<!--Adviser: @huipeizi-->
+<!--Tester: @liangchengguang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=8655fb8063e6fdd51b952cca96b6d4464851a91d translatedAt=2026-12-07T03:08:06.069Z pushedAt=2026-12-07T03:27:27.831Z nl=1 -->
 
 **CompletionHandler** is an optional parameter of [StartOptions](js-apis-app-ability-startOptions.md#startoptions) and [OpenLinkOptions](js-apis-app-ability-openLinkOptions.md#openlinkoptions). It is used to process the result of an application launch request.
 
@@ -37,13 +38,13 @@ import { CompletionHandler } from '@kit.AbilityKit';
 
 ## CompletionHandler
 
-CompletionHandler provides two callback functions, [onRequestSuccess](#onrequestsuccess) and [onRequestFailure](#onrequestfailure), to handle the results of successful and failed application launch requests, respectively.
+CompletionHandler provides two callback functions, [onRequestSuccess](#onrequestsuccess) and [onRequestFailure](#onrequestfailure), to handle the results of a successful and a failed application launch, respectively.
 
 ### onRequestSuccess
 
 onRequestSuccess(elementName: ElementName, message: string): void
 
-Called when the application is successfully launched.
+Callback invoked when the application is launched successfully. It is used to receive and process the result information after the application is launched successfully.
 
 **Atomic service API**: This API can be used in atomic services since API version 20.
 
@@ -64,7 +65,7 @@ See [Usage of CompletionHandler](#usage-of-completionhandler).
 
 onRequestFailure(elementName: ElementName, message: string): void
 
-Called when the application fails to be launched.
+Callback invoked when the application fails to be launched. It is used to receive and process the error information after the application fails to be launched.
 
 **Atomic service API**: This API can be used in atomic services since API version 20.
 

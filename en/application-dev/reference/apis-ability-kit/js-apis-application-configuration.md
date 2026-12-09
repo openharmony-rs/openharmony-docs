@@ -4,15 +4,16 @@
 <!--Subsystem: Ability-->
 <!--Owner: @wkljy-->
 <!--Designer: @li-weifeng2024-->
-<!--Tester: @lixueqing513-->
-<!--Adviser: @huipeizi-->
+<!--Tester: @liangchengguang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=e01350d88b673bbd3dab4c76e0fbd0aea5a52870 translatedAt=2026-12-07T03:47:53.545Z pushedAt=2026-12-07T06:35:26.252Z nl=1 -->
 
 The module defines environment change information. Configuration is an interface definition and is used only for field declaration.
 
 > **NOTE**
 >
 > The initial APIs of this module are supported since API version 8. Newly added APIs will be marked with a superscript to indicate their earliest API version.
-> This module is deprecated since API version 9. You are advised to use [@ohos.app.ability.Configuration](js-apis-app-ability-configuration.md) instead.
+> This module is deprecated since API version 9. You are advised to use [@ohos.app.ability.Configuration (Environment Variables)](js-apis-app-ability-configuration.md) instead.
 
 ## Modules to Import
 
@@ -28,8 +29,6 @@ import Configuration from '@ohos.application.Configuration';
 | -------- | -------- | -------- | -------- | -------- |
 | language<sup>8+</sup> | string | No| Yes| Language of the application, for example, **zh**.|
 | colorMode<sup>8+</sup> | [ConfigurationConstant.ColorMode](js-apis-application-configurationConstant.md#colormode) | No| Yes| Color mode, which can be **COLOR_MODE_LIGHT** or **COLOR_MODE_DARK**. The default value is **COLOR_MODE_LIGHT**.|
-
-For details about the fields, see the **ohos.application.Configuration.d.ts** file.
 
 **Example**
 ```ts
@@ -76,3 +75,4 @@ export default class EntryAbility extends UIAbility {
   }
 }
 ```
+

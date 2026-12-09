@@ -596,7 +596,7 @@ asset.batchUpdate(srcAttrs, destAttrs).then((res: asset.BatchResult) => {
 
 preQuery(query: AssetMap): Promise\<Uint8Array>
 
-查询的预处理，用于需要用户认证的关键资产。在用户认证成功后，应当随后调用[asset.query](#assetquery)和[asset.postQuery](#assetpostquery)接口。使用Promise异步回调。
+查询的预处理，用于需要用户认证的关键资产。在用户认证成功后，应当随后调用[asset.query()](#assetquery)和[asset.postQuery()](#assetpostquery)接口。使用Promise异步回调。
 
 **原子化服务API：** 从API version 14开始，该接口支持在原子化服务中使用。
 
@@ -657,7 +657,7 @@ asset.preQuery(query).then((challenge: Uint8Array) => {
 
 preQuerySync(query: AssetMap): Uint8Array
 
-查询的预处理，用于需要用户认证的关键资产。在用户认证成功后，应当随后调用[asset.querySync](#assetquerysync12)、[asset.postQuerySync](#assetpostquerysync12)。使用同步方式返回结果。
+查询的预处理，用于需要用户认证的关键资产。在用户认证成功后，应当随后调用[asset.querySync()](#assetquerysync12)、[asset.postQuerySync()](#assetpostquerysync12)。使用同步方式返回结果。
 
 **原子化服务API：** 从API version 14开始，该接口支持在原子化服务中使用。
 
@@ -717,7 +717,7 @@ console.info(`Succeeded in pre-querying with sync, the challenge is: `, challeng
 
 query(query: AssetMap): Promise\<Array\<AssetMap>>
 
-查询一条或多条符合条件的关键资产。若查询需要用户认证的关键资产，则需要在本函数前调用[asset.preQuery](#assetprequery)接口，在本函数后调用[asset.postQuery](#assetpostquery)接口，开发步骤请参考[开发指导](../../security/AssetStoreKit/asset-js-query-auth.md)。使用Promise异步回调。
+查询一条或多条符合条件的关键资产。若查询需要用户认证的关键资产，则需要在本函数前调用[asset.preQuery()](#assetprequery)接口，在本函数后调用[asset.postQuery()](#assetpostquery)接口，开发步骤请参考[开发指导](../../security/AssetStoreKit/asset-js-query-auth.md)。使用Promise异步回调。
 
 如果未查询到符合条件的关键资产，将抛出“未找到关键资产”的异常，而非返回空的查询结果列表。
 
@@ -787,7 +787,7 @@ asset.query(query).then((res: Array<asset.AssetMap>) => {
 
 querySync(query: AssetMap): Array\<AssetMap>
 
-查询一条或多条符合条件的关键资产。若查询需要用户认证的关键资产，则需要在本函数前调用[asset.preQuerySync](#assetprequerysync12)，在本函数后调用[asset.postQuerySync](#assetpostquerysync12)，开发步骤请参考[开发指导](../../security/AssetStoreKit/asset-js-query-auth.md)。使用同步方式返回结果。
+查询一条或多条符合条件的关键资产。若查询需要用户认证的关键资产，则需要在本函数前调用[asset.preQuerySync()](#assetprequerysync12)，在本函数后调用[asset.postQuerySync()](#assetpostquerysync12)，开发步骤请参考[开发指导](../../security/AssetStoreKit/asset-js-query-auth.md)。使用同步方式返回结果。
 
 如果未查询到符合条件的关键资产，将抛出“未找到关键资产”的异常，而非返回空的查询结果列表。
 
@@ -856,7 +856,7 @@ console.info(`Succeeded in querying Asset.`);
 
 postQuery(handle: AssetMap): Promise\<void>
 
-查询的后置处理，用于需要用户认证的关键资产（与[asset.preQuery](#assetprequery)函数成对出现）。使用Promise异步回调。
+查询的后置处理，用于需要用户认证的关键资产（与[asset.preQuery()](#assetprequery)函数成对出现）。使用Promise异步回调。
 
 **原子化服务API：** 从API version 14开始，该接口支持在原子化服务中使用。
 
@@ -866,7 +866,7 @@ postQuery(handle: AssetMap): Promise\<void>
 
 | 参数名 | 类型     | 必填 | 说明                                                         |
 | ------ | -------- | ---- | ------------------------------------------------------------ |
-| handle | [AssetMap](#assetmap) | 是   | 待处理的查询句柄，包含[asset.preQuery](#assetprequery)执行成功返回的挑战值。 |
+| handle | [AssetMap](#assetmap) | 是   | 待处理的查询句柄，包含[asset.preQuery()](#assetprequery)执行成功返回的挑战值。 |
 
 **返回值：**
 
@@ -905,7 +905,7 @@ asset.postQuery(handle).then(() => {
 
 postQuerySync(handle: AssetMap): void
 
-查询的后置处理，用于需要用户认证的关键资产。需与[asset.preQuerySync](#assetprequerysync12)函数成对出现。使用同步方式返回结果。
+查询的后置处理，用于需要用户认证的关键资产。需与[asset.preQuerySync()](#assetprequerysync12)函数成对出现。使用同步方式返回结果。
 
 **原子化服务API：** 从API version 14开始，该接口支持在原子化服务中使用。
 
@@ -915,7 +915,7 @@ postQuerySync(handle: AssetMap): void
 
 | 参数名 | 类型     | 必填 | 说明                                                         |
 | ------ | -------- | ---- | ------------------------------------------------------------ |
-| handle | [AssetMap](#assetmap) | 是   | 待处理的查询句柄，包含[asset.preQuerySync](#assetprequerysync12)执行成功返回的挑战值。 |
+| handle | [AssetMap](#assetmap) | 是   | 待处理的查询句柄，包含[asset.preQuerySync()](#assetprequerysync12)执行成功返回的挑战值。 |
 
 **错误码：**
 
@@ -1195,7 +1195,7 @@ type AssetMap = Map\<Tag, Value>
 
 ## BatchResult
 
-[batchAdd](#assetbatchadd)、[batchUpdate](#assetbatchupdate)和[batchRemove](#assetbatchremove)批量操作的结果。
+[batchAdd()](#assetbatchadd)、[batchUpdate()](#assetbatchupdate)和[batchRemove()](#assetbatchremove)批量操作的结果。
 
 **起始版本：** 26.0.0
 

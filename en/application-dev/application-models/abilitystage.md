@@ -6,7 +6,7 @@
 <!--Designer: @li-weifeng2024-->
 <!--Tester: @liangchengguang-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=79e2b0709a488b07e5881d61578e00850aa4f234 translatedAt=2026-09-17T08:17:08.561Z pushedAt=2026-09-21T11:20:19.402Z -->
+<!-- md-trans-meta sourceCommit=f4e8993c99c5d2f5592d2b999068645df3db1066 translatedAt=2026-12-01T03:24:50.703Z pushedAt=2026-12-02T07:58:56.005Z nl=1 -->
 
 ## Overview
 
@@ -14,7 +14,7 @@
 
 AbilityStage has the lifecycle callbacks [onCreate()](../reference/apis-ability-kit/js-apis-app-ability-abilityStage.md#oncreate) and [onDestroy()](../reference/apis-ability-kit/js-apis-app-ability-abilityStage.md#ondestroy12) and the event callbacks [onAcceptWant()](../reference/apis-ability-kit/js-apis-app-ability-abilityStage.md#onacceptwant), [onConfigurationUpdate()](../reference/apis-ability-kit/js-apis-app-ability-abilityStage.md#onconfigurationupdate), [onMemoryLevel()](../reference/apis-ability-kit/js-apis-app-ability-abilityStage.md#onmemorylevel), [onNewProcessRequest()](../reference/apis-ability-kit/js-apis-app-ability-abilityStage.md#onnewprocessrequest11), and [onPrepareTermination()](../reference/apis-ability-kit/js-apis-app-ability-abilityStage.md#onpreparetermination15).
 
-- **onCreate()** lifecycle callback: Before the first application component (such as the [UIAbility](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md) or the [ExtensionAbility](../reference/apis-ability-kit/js-apis-app-ability-extensionAbility.md)) instance of the corresponding module is loaded, an AbilityStage instance is created. This callback is invoked when the AbilityStage instance is created. The AbilityStage module notifies you of when you can perform module initialization such as resource pre-loading and thread creation during module loading.
+- onCreate() lifecycle callback: Before the first application component (such as [@ohos.app.ability.UIAbility (UI component)](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md) or [@ohos.app.ability.ExtensionAbility (base class for extension abilities)](../reference/apis-ability-kit/js-apis-app-ability-extensionAbility.md)) instance of the corresponding module is loaded, an AbilityStage instance is created. This callback is invoked after the AbilityStage instance is created. The AbilityStage module notifies developers when the module is loaded, so that they can perform module initialization (such as resource pre-loading and thread creation).
 
 - onAcceptWant() event callback: triggered when UIAbility is started in the [specified mode](uiability-launch-type.md#specified). For details, see [UIAbility Launch Type Overview](uiability-launch-type.md).
 
@@ -36,26 +36,30 @@ AbilityStage has the lifecycle callbacks [onCreate()](../reference/apis-ability-
 AbilityStage is not automatically generated in the default project of DevEco Studio. To use AbilityStage, you can manually create an AbilityStage file. The procedure is as follows:
 
 
-1. In the **ets** directory of the **Module** project, right-click and choose **New > Directory** to create a directory named **exampleabilitystage**.
+1. In the **ets** directory of the **Module** project, right-click and choose **New > Directory** to create a directory named **myabilitystage**.
 
-2. In the **exampleabilitystage** directory, right-click and choose **New > ArkTS File** to create a file named **MyAbilityStage.ets**.
+2. In the **myabilitystage** directory, right-click and choose **New > ArkTS File** to create a file named **MyAbilityStage.ets**.
 
 3. Open the **MyAbilityStage.ets** file, and import the dependency package of AbilityStage. Customize a class that inherits from AbilityStage, and add the required lifecycle callbacks. The following code snippet adds the [onCreate()](../reference/apis-ability-kit/js-apis-app-ability-abilityStage.md#oncreate) lifecycle callback.
 
-    <!-- @[my_example_ability_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Ability/AbilityStage/entry/src/main/ets/exampleabilitystage/MyAbilityStage.ets) -->
-
+    <!-- @[myAbility_start_one](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Ability/AbilityStage/entry/src/main/ets/myabilitystage/MyAbilityStage.ets) -->
+    
     ``` TypeScript
-    import { AbilityStage, Want } from '@kit.AbilityKit';
-
+    import { EnvironmentCallback, AbilityStage, Want } from '@kit.AbilityKit';
+    import { BusinessError } from '@kit.BasicServicesKit';
+    
     export default class MyAbilityStage extends AbilityStage {
+    
       onCreate(): void {
         // This callback is triggered when the HAP is loaded for the first time. In this callback, you can initialize the module (for example, pre-load resources and create threads).
+        console.info('AbilityStage onCreate');
+        // ...
       }
-
       onAcceptWant(want: Want): string {
         // Triggered only for the UIAbility with the specified launch type.
         return 'MyAbilityStage';
       }
+      // ...
     }
     ```
 
@@ -84,14 +88,16 @@ Here is an example of how to use the callback functions of the AbilityStage comp
 
 - When the application process is terminated, the **onDestroy()** callback of the AbilityStage component is triggered.
 
-  <!-- @[myAbility_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Ability/AbilityStage/entry/src/main/ets/myabilitystage/MyAbilityStage.ets) -->
-
+  <!-- @[myAbility_start_two](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Ability/AbilityStage/entry/src/main/ets/myabilitystage/MyAbilityStage.ets) -->
+  
   ``` TypeScript
-  import { EnvironmentCallback, AbilityStage } from '@kit.AbilityKit';
+  import { EnvironmentCallback, AbilityStage, Want } from '@kit.AbilityKit';
   import { BusinessError } from '@kit.BasicServicesKit';
-
+  
   export default class MyAbilityStage extends AbilityStage {
+  
     onCreate(): void {
+      // Triggered on first load of the application HAP. You can execute this Module's initialization operation here (such as resource preloading, thread creation, etc.).
       console.info('AbilityStage onCreate');
       let envCallback: EnvironmentCallback = {
         onConfigurationUpdated(config) {
@@ -114,7 +120,7 @@ Here is an example of how to use the callback functions of the AbilityStage comp
         console.error(`error: ${(paramError as BusinessError).code}, ${(paramError as BusinessError).message}`);
       }
     }
-
+    // ...
     onDestroy(): void {
       // Use onDestroy() to listen for the ability destruction event.
       console.info('AbilityStage onDestroy');

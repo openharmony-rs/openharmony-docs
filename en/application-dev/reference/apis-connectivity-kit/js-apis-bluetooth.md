@@ -6,7 +6,7 @@
 <!--Designer: @tangjia15-->
 <!--Tester: @wangfeng517-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=ab463549ba53ac7ad9c9f586570526c5d592d467 translatedAt=2026-10-09T13:14:11.118Z pushedAt=2026-10-10T07:11:41.950Z -->
+<!-- md-trans-meta sourceCommit=a2cc7f7c1fbcf2a1868db7c5951217995eb49873 translatedAt=2026-11-30T07:55:22.349Z pushedAt=2026-11-30T11:32:36.539Z nl=1 -->
 
 The **Bluetooth** module provides classic Bluetooth capabilities and [Bluetooth Low Energy (BLE)](../../connectivity/bluetooth/terminology.md#ble) scan and advertising.
 
@@ -202,7 +202,7 @@ Initiates Bluetooth pairing.
 
 | Name     | Type    | Mandatory  | Description                                 |
 | -------- | ------ | ---- | ----------------------------------- |
-| deviceId | string | Yes   | Address of the remote device to pair, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId | string | Yes | Remote device address for pairing, for example, **11:22:33:44:55:66**. |
 
 **Return value**
 
@@ -214,7 +214,7 @@ Initiates Bluetooth pairing.
 
 ```js
 // The address can be scanned.
-let result : boolean = bluetooth.pairDevice("XX:XX:XX:XX:XX:XX");
+let result : boolean = bluetooth.pairDevice("11:22:33:44:55:66");
 ```
 
 
@@ -267,7 +267,7 @@ Obtains the name of the remote Bluetooth device.
 
 | Name     | Type    | Mandatory  | Description                               |
 | -------- | ------ | ---- | --------------------------------- |
-| deviceId | string | Yes   | Address of the remote device, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId | string | Yes | Remote device address, for example, **11:22:33:44:55:66**. |
 
 **Return value**
 
@@ -278,7 +278,7 @@ Obtains the name of the remote Bluetooth device.
 **Example**
 
 ```js
-let remoteDeviceName : string = bluetooth.getRemoteDeviceName("XX:XX:XX:XX:XX:XX");
+let remoteDeviceName : string = bluetooth.getRemoteDeviceName("11:22:33:44:55:66");
 ```
 
 
@@ -299,7 +299,7 @@ Obtains the class of the remote Bluetooth device.
 
 | Name     | Type    | Mandatory  | Description                               |
 | -------- | ------ | ---- | --------------------------------- |
-| deviceId | string | Yes   | Address of the remote device, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId | string | Yes | Remote device address, for example, **11:22:33:44:55:66**. |
 
 **Return value**
 
@@ -310,7 +310,7 @@ Obtains the class of the remote Bluetooth device.
 **Example**
 
 ```js
-let remoteDeviceClass : bluetooth.DeviceClass = bluetooth.getRemoteDeviceClass("XX:XX:XX:XX:XX:XX");
+let remoteDeviceClass : bluetooth.DeviceClass = bluetooth.getRemoteDeviceClass("11:22:33:44:55:66");
 ```
 
 
@@ -475,7 +475,7 @@ Sets the device pairing confirmation.
 
 | Name   | Type     | Mandatory  | Description                              |
 | ------ | ------- | ---- | -------------------------------- |
-| device | string  | Yes   | Address of the remote device, for example, XX:XX:XX:XX:XX:XX.|
+| device | string  | Yes    | Remote device address, for example, **11:22:33:44:55:66**. |
 | accept | boolean | Yes   | Whether to accept the pairing request. The value **true** means to accept the pairing request, and the value **false** means the opposite.       |
 
 **Return value**
@@ -871,7 +871,7 @@ Initiates an SPP connection to a remote device from the client.
 
 | Name     | Type                         | Mandatory  | Description                            |
 | -------- | --------------------------- | ---- | ------------------------------ |
-| device   | string                      | Yes   | Address of the remote device, for example, XX:XX:XX:XX:XX:XX.|
+| device   | string                      | Yes    | Peer device address, for example, **11:22:33:44:55:66**. |
 | option   | [SppOption](#sppoptiondeprecated)     | Yes   | Configuration for connecting to the SPP client.                 |
 | callback | AsyncCallback&lt;number&gt; | Yes   | Callback used to return the client socket ID.       |
 
@@ -889,7 +889,7 @@ function clientSocket(code : BusinessError, number : number) {
   clientNumber = number;
 }
 let sppOption : bluetooth.SppOption = {uuid: '00001810-0000-1000-8000-00805F9B34FB', secure: false, type: 0};
-bluetooth.sppConnect('XX:XX:XX:XX:XX:XX', sppOption, clientSocket);
+bluetooth.sppConnect('11:22:33:44:55:66', sppOption, clientSocket);
 ```
 
 
@@ -1163,7 +1163,7 @@ Creates a **GattClientDevice** instance.
 
 | Name     | Type    | Mandatory  | Description                                  |
 | -------- | ------ | ---- | ------------------------------------ |
-| deviceId | string | Yes   | Address of the remote device, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId | string | Yes | Remote device address, for example, **11:22:33:44:55:66**. |
 
 **Return value**
 
@@ -1174,7 +1174,7 @@ Creates a **GattClientDevice** instance.
 **Example**
 
 ```js
-let device : bluetooth.GattClientDevice = bluetooth.BLE.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+let device : bluetooth.GattClientDevice = bluetooth.BLE.createGattClientDevice('11:22:33:44:55:66');
 ```
 
 
@@ -1242,7 +1242,7 @@ let scanOptions : bluetooth.ScanOptions = {
 }
 
 let scanFilter : bluetooth.ScanFilter = {
-    deviceId:"XX:XX:XX:XX:XX:XX",
+    deviceId:"11:22:33:44:55:66",
     name:"test",
     serviceUuid:"00001888-0000-1000-8000-00805f9b34fb"
 }
@@ -1405,7 +1405,7 @@ Obtains the connection state of the profile.
 
 ```js
 let a2dpSrc : bluetooth.A2dpSourceProfile = bluetooth.getProfile(bluetooth.ProfileId.PROFILE_A2DP_SOURCE) as bluetooth.A2dpSourceProfile;
-let ret : bluetooth.ProfileConnectionState = a2dpSrc.getDeviceState('XX:XX:XX:XX:XX:XX');
+let ret : bluetooth.ProfileConnectionState = a2dpSrc.getDeviceState('11:22:33:44:55:66');
 ```
 
 ## A2dpSourceProfile
@@ -1442,7 +1442,7 @@ Sets up an Advanced Audio Distribution Profile (A2DP) connection.
 
 ```js
 let a2dpSrc : bluetooth.A2dpSourceProfile = bluetooth.getProfile(bluetooth.ProfileId.PROFILE_A2DP_SOURCE) as bluetooth.A2dpSourceProfile;
-let ret : boolean = a2dpSrc.connect('XX:XX:XX:XX:XX:XX');
+let ret : boolean = a2dpSrc.connect('11:22:33:44:55:66');
 ```
 
 
@@ -1475,7 +1475,7 @@ Disconnects an A2DP connection.
 
 ```js
 let a2dpSrc : bluetooth.A2dpSourceProfile = bluetooth.getProfile(bluetooth.ProfileId.PROFILE_A2DP_SOURCE) as bluetooth.A2dpSourceProfile;
-let ret : boolean = a2dpSrc.disconnect('XX:XX:XX:XX:XX:XX');
+let ret : boolean = a2dpSrc.disconnect('11:22:33:44:55:66');
 ```
 
 
@@ -1573,7 +1573,7 @@ Obtains the playing state of a device.
 
 ```js
 let a2dpSrc : bluetooth.A2dpSourceProfile = bluetooth.getProfile(bluetooth.ProfileId.PROFILE_A2DP_SOURCE) as bluetooth.A2dpSourceProfile;
-let state : bluetooth.PlayingState = a2dpSrc.getPlayingState('XX:XX:XX:XX:XX:XX');
+let state : bluetooth.PlayingState = a2dpSrc.getPlayingState('11:22:33:44:55:66');
 ```
 
 
@@ -1612,7 +1612,7 @@ Sets up a Hands-free Profile (HFP) connection of a device.
 ```js
 let hfpAg : bluetooth.HandsFreeAudioGatewayProfile= bluetooth.getProfile(bluetooth.ProfileId
     .PROFILE_HANDS_FREE_AUDIO_GATEWAY);
-let ret : boolean = hfpAg.connect('XX:XX:XX:XX:XX:XX');
+let ret : boolean = hfpAg.connect('11:22:33:44:55:66');
 ```
 
 
@@ -1646,7 +1646,7 @@ Disconnects the HFP connection of a device.
 ```js
 let hfpAg : bluetooth.HandsFreeAudioGatewayProfile = bluetooth.getProfile(bluetooth.ProfileId
     .PROFILE_HANDS_FREE_AUDIO_GATEWAY);
-let ret : boolean = hfpAg.disconnect('XX:XX:XX:XX:XX:XX');
+let ret : boolean = hfpAg.disconnect('11:22:33:44:55:66');
 ```
 
 
@@ -1955,7 +1955,7 @@ Notifies the connected client device when a characteristic value changes.
 
 | Name                 | Type                                      | Mandatory  | Description                                     |
 | -------------------- | ---------------------------------------- | ---- | --------------------------------------- |
-| deviceId             | string                                   | Yes   | Address of the client that receives notifications, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId             | string                                   | Yes    | Remote device address of the client that receives the notification, for example, **11:22:33:44:55:66**. |
 | notifyCharacteristic | [NotifyCharacteristic](#notifycharacteristicdeprecated) | Yes   | New characteristic value.                              |
 
 **Return value**
@@ -1982,7 +1982,7 @@ let characteristic : bluetooth.BLECharacteristic = {serviceUuid: '00001810-0000-
 let notifyCharacteristic : bluetooth.NotifyCharacteristic = {serviceUuid: '00001810-0000-1000-8000-00805F9B34FB',
   characteristicUuid: '00001821-0000-1000-8000-00805F9B34FB', characteristicValue: characteristic.characteristicValue, confirm: false};
 let server : bluetooth.GattServer = bluetooth.BLE.createGattServer();
-server.notifyCharacteristicChanged('XX:XX:XX:XX:XX:XX', notifyCharacteristic);
+server.notifyCharacteristicChanged('11:22:33:44:55:66', notifyCharacteristic);
 ```
 
 
@@ -2019,7 +2019,7 @@ let arrayBufferCCC = new ArrayBuffer(8);
 let cccValue = new Uint8Array(arrayBufferCCC);
 cccValue[0] = 1;
 let serverResponse : bluetooth.ServerResponse = {
-    "deviceId": "XX:XX:XX:XX:XX:XX",
+    "deviceId": "11:22:33:44:55:66",
     "transId": 0,
     "status": 0,
     "offset": 0,
@@ -2473,7 +2473,7 @@ Initiates a connection to the remote BLE device on the client.
 **Example**
 
 ```js
-let device : bluetooth.GattClientDevice = bluetooth.BLE.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+let device : bluetooth.GattClientDevice = bluetooth.BLE.createGattClientDevice('11:22:33:44:55:66');
 let ret : boolean = device.connect();
 ```
 
@@ -2500,7 +2500,7 @@ Disconnects from the remote BLE device.
 **Example**
 
 ```js
-let device : bluetooth.GattClientDevice = bluetooth.BLE.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+let device : bluetooth.GattClientDevice = bluetooth.BLE.createGattClientDevice('11:22:33:44:55:66');
 let ret : boolean = device.disconnect();
 ```
 
@@ -2527,7 +2527,7 @@ Closes this GATT client to unregister it from the protocol stack. After this met
 **Example**
 
 ```js
-let device : bluetooth.GattClientDevice = bluetooth.BLE.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+let device : bluetooth.GattClientDevice = bluetooth.BLE.createGattClientDevice('11:22:33:44:55:66');
 let ret : boolean = device.close();
 ```
 
@@ -2573,7 +2573,7 @@ function getServices(code : BusinessError, gattServices : Array<bluetooth.GattSe
   }
 }
 
-let device : bluetooth.GattClientDevice = bluetooth.BLE.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+let device : bluetooth.GattClientDevice = bluetooth.BLE.createGattClientDevice('11:22:33:44:55:66');
 device.connect();
 device.getServices(getServices);
 ```
@@ -2602,7 +2602,7 @@ Obtains all services of the remote BLE device. This API uses a promise to return
 
 ```js
 // Promise
-let device : bluetooth.GattClientDevice= bluetooth.BLE.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+let device : bluetooth.GattClientDevice= bluetooth.BLE.createGattClientDevice('11:22:33:44:55:66');
 device.connect();
 device.getServices().then((result : Array<bluetooth.GattService>) => {
     console.info("getServices successfully:" + JSON.stringify(result));
@@ -2646,7 +2646,7 @@ function readCcc(code : BusinessError, BLECharacteristic : bluetooth.BLECharacte
   let value = new Uint8Array(BLECharacteristic.characteristicValue);
 }
 
-let device : bluetooth.GattClientDevice = bluetooth.BLE.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+let device : bluetooth.GattClientDevice = bluetooth.BLE.createGattClientDevice('11:22:33:44:55:66');
 let descriptors : Array<bluetooth.BLEDescriptor> = [];
 let bufferDesc : ArrayBuffer = new ArrayBuffer(8);
 let descV : Uint8Array = new Uint8Array(bufferDesc);
@@ -2695,7 +2695,7 @@ Reads the characteristic value of the specific service of the remote BLE device 
 **Example**
 
 ```js
-let device : bluetooth.GattClientDevice = bluetooth.BLE.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+let device : bluetooth.GattClientDevice = bluetooth.BLE.createGattClientDevice('11:22:33:44:55:66');
 let descriptors : Array<bluetooth.BLEDescriptor> = [];
 let bufferDesc = new ArrayBuffer(8);
 let descV = new Uint8Array(bufferDesc);
@@ -2752,7 +2752,7 @@ function readDesc(code : BusinessError, BLEDescriptor : bluetooth.BLEDescriptor)
   let value = new Uint8Array(BLEDescriptor.descriptorValue);
 }
 
-let device : bluetooth.GattClientDevice = bluetooth.BLE.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+let device : bluetooth.GattClientDevice = bluetooth.BLE.createGattClientDevice('11:22:33:44:55:66');
 let bufferDesc = new ArrayBuffer(8);
 let descV = new Uint8Array(bufferDesc);
 descV[0] = 11;
@@ -2791,7 +2791,7 @@ Reads the descriptor contained in the specific characteristic of the remote BLE 
 **Example**
 
 ```js
-let device : bluetooth.GattClientDevice = bluetooth.BLE.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+let device : bluetooth.GattClientDevice = bluetooth.BLE.createGattClientDevice('11:22:33:44:55:66');
 let bufferDesc = new ArrayBuffer(8);
 let descV = new Uint8Array(bufferDesc);
 descV[0] = 11;
@@ -2830,7 +2830,7 @@ Writes a characteristic value to the remote BLE device.
 **Example**
 
 ```js
-let device : bluetooth.GattClientDevice = bluetooth.BLE.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+let device : bluetooth.GattClientDevice = bluetooth.BLE.createGattClientDevice('11:22:33:44:55:66');
 let descriptors : Array<bluetooth.BLEDescriptor> = [];
 let bufferDesc = new ArrayBuffer(8);
 let descV = new Uint8Array(bufferDesc);
@@ -2883,7 +2883,7 @@ Writes binary data to the specific descriptor of the remote BLE device.
 **Example**
 
 ```js
-let device : bluetooth.GattClientDevice = bluetooth.BLE.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+let device : bluetooth.GattClientDevice = bluetooth.BLE.createGattClientDevice('11:22:33:44:55:66');
 let bufferDesc = new ArrayBuffer(8);
 let descV = new Uint8Array(bufferDesc);
 descV[0] = 22;
@@ -2927,7 +2927,7 @@ Sets the maximum transmission unit (MTU) that can be transmitted between the GAT
 **Example**
 
 ```js
-let device : bluetooth.GattClientDevice = bluetooth.BLE.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+let device : bluetooth.GattClientDevice = bluetooth.BLE.createGattClientDevice('11:22:33:44:55:66');
 device.setBLEMtuSize(128);
 ```
 
@@ -2973,7 +2973,7 @@ descriptors[0] = descriptor;
 let arrayBufferC = new ArrayBuffer(8);
 let characteristic : bluetooth.BLECharacteristic = {serviceUuid: '00001810-0000-1000-8000-00805F9B34FB',
   characteristicUuid: '00001820-0000-1000-8000-00805F9B34FB', characteristicValue: arrayBufferC, descriptors:descriptors};
-let device : bluetooth.GattClientDevice = bluetooth.BLE.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+let device : bluetooth.GattClientDevice = bluetooth.BLE.createGattClientDevice('11:22:33:44:55:66');
 device.setNotifyCharacteristicChanged(characteristic, false);
 ```
 
@@ -3010,7 +3010,7 @@ function CharacteristicChange(CharacteristicChangeReq : bluetooth.BLECharacteris
   let characteristicUuid : string = CharacteristicChangeReq.characteristicUuid;
   let value = new Uint8Array(CharacteristicChangeReq.characteristicValue);
 }
-let device : bluetooth.GattClientDevice = bluetooth.BLE.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+let device : bluetooth.GattClientDevice = bluetooth.BLE.createGattClientDevice('11:22:33:44:55:66');
 device.on('BLECharacteristicChange', CharacteristicChange);
 ```
 
@@ -3042,7 +3042,7 @@ No value is returned.
 **Example**
 
 ```js
-let device : bluetooth.GattClientDevice = bluetooth.BLE.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+let device : bluetooth.GattClientDevice = bluetooth.BLE.createGattClientDevice('11:22:33:44:55:66');
 device.off('BLECharacteristicChange');
 ```
 
@@ -3078,7 +3078,7 @@ function ConnectStateChanged(state : bluetooth.BLEConnectChangedState) {
   console.info('bluetooth connect state changed');
   let connectState : bluetooth.ProfileConnectionState = state.state;
 }
-let device : bluetooth.GattClientDevice = bluetooth.BLE.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+let device : bluetooth.GattClientDevice = bluetooth.BLE.createGattClientDevice('11:22:33:44:55:66');
 device.on('BLEConnectionStateChange', ConnectStateChanged);
 ```
 
@@ -3110,7 +3110,7 @@ No value is returned.
 **Example**
 
 ```js
-let device : bluetooth.GattClientDevice = bluetooth.BLE.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+let device : bluetooth.GattClientDevice = bluetooth.BLE.createGattClientDevice('11:22:33:44:55:66');
 device.off('BLEConnectionStateChange');
 ```
 
@@ -3143,7 +3143,7 @@ No value is returned.
 ```js
 import { BusinessError } from '@ohos.base';
 // callback
-let gattClient : bluetooth.GattClientDevice = bluetooth.BLE.createGattClientDevice("XX:XX:XX:XX:XX:XX");
+let gattClient : bluetooth.GattClientDevice = bluetooth.BLE.createGattClientDevice("11:22:33:44:55:66");
 let deviceName : void = gattClient.getDeviceName((err : BusinessError, data : string)=> {
     console.info('device name err ' + JSON.stringify(err));
     console.info('device name' + JSON.stringify(data));
@@ -3174,7 +3174,7 @@ Obtains the name of the remote BLE device on the client. This API uses a promise
 
 ```js
 // promise
-let gattClient : bluetooth.GattClientDevice = bluetooth.BLE.createGattClientDevice("XX:XX:XX:XX:XX:XX");
+let gattClient : bluetooth.GattClientDevice = bluetooth.BLE.createGattClientDevice("11:22:33:44:55:66");
 gattClient.getDeviceName().then((data) => {
     console.info('device name' + JSON.stringify(data));
 })
@@ -3209,7 +3209,7 @@ No value is returned.
 ```js
 import { BusinessError } from '@ohos.base';
 // callback
-let gattClient : bluetooth.GattClientDevice = bluetooth.BLE.createGattClientDevice("XX:XX:XX:XX:XX:XX");
+let gattClient : bluetooth.GattClientDevice = bluetooth.BLE.createGattClientDevice("11:22:33:44:55:66");
 let ret : boolean = gattClient.connect();
 gattClient.getRssiValue((err : BusinessError, data : number)=> {
     console.info('rssi err ' + JSON.stringify(err));
@@ -3241,7 +3241,7 @@ Obtains the RSSI of the remote BLE device on the client. This API uses a promise
 
 ```js
 // promise
-let gattClient : bluetooth.GattClientDevice = bluetooth.BLE.createGattClientDevice("XX:XX:XX:XX:XX:XX");
+let gattClient : bluetooth.GattClientDevice = bluetooth.BLE.createGattClientDevice("11:22:33:44:55:66");
 gattClient.getRssiValue().then((data : number) => {
     console.info('rssi' + JSON.stringify(data));
 })
@@ -3390,7 +3390,7 @@ Defines the parameters of the **CharacteristicReadReq** event received by the se
 
 | Name                | Type  | Read-Only  | Optional  | Description                                      |
 | ------------------ | ------ | ---- | ---- | ---------------------------------------- |
-| deviceId           | string | No   | No   | Address of the remote device that sends the **CharacteristicReadReq** event, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId           | string | No    | No    | Remote device address that sends a characteristic read request, for example, **11:22:33:44:55:66**. |
 | transId            | number | No   | No   | Transmission ID of the read request. The response returned by the server must use the same transmission ID.      |
 | offset             | number | No   | No   | Start position from which the characteristic value is read. For example, **k** means to read from the kth byte. The response returned by the server must use the same offset.|
 | characteristicUuid | string | No   | No   | UUID of the characteristic, for example, **00002a11-0000-1000-8000-00805f9b34fb**.|
@@ -3408,7 +3408,7 @@ Defines the parameters of the **CharacteristicWriteReq** event received by the s
 
 | Name                | Type  | Read-Only  | Optional  | Description                                      |
 | ------------------ | ------ | ---- | ---- | ---------------------------------------- |
-| deviceId           | string | No   | No   | Address of the remote device that sends the **CharacteristicWriteReq** event, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId           | string | No    | No    | Remote device address that sends the characteristic write request, for example, **11:22:33:44:55:66**. |
 | transId            | number | No   | No   | Transmission ID of the write request. The response returned by the server must use the same transmission ID.      |
 | offset             | number | No   | No   | Start position for writing the characteristic value. For example, **k** means to write from the kth byte. The response returned by the server must use the same offset.|
 | isPrep             | boolean | No   | No   | Whether the write request is executed immediately. The value **true** means to execute the write request immediately.|
@@ -3429,7 +3429,7 @@ Defines the parameters of the **DescriptorReadReq** event received by the server
 
 | Name                | Type  | Read-Only  | Optional  | Description                                      |
 | ------------------ | ------ | ---- | ---- | ---------------------------------------- |
-| deviceId           | string | No   | No   | Address of the remote device that sends the **DescriptorReadReq** event, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId           | string | No    | No    | Remote device address that sends a descriptor read request, for example, **11:22:33:44:55:66**. |
 | transId            | number | No   | No   | Transmission ID of the read request. The response returned by the server must use the same transmission ID.      |
 | offset             | number | No   | No   | Start position from which the descriptor is read. For example, **k** means to read from the kth byte. The response returned by the server must use the same offset.|
 | descriptorUuid     | string | No   | No   | UUID of the descriptor, for example, **00002902-0000-1000-8000-00805f9b34fb**.|
@@ -3448,7 +3448,7 @@ Defines the parameters of the **DescriptorWriteReq** event received by the serve
 
 | Name                | Type       | Read-Only  | Optional  | Description                                      |
 | ------------------ | ----------- | ---- | ---- | ---------------------------------------- |
-| deviceId           | string      | No   | No   | Address of the remote device that sends the **DescriptorWriteReq** event, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId           | string      | No    | No    | Address of the remote device that sends the descriptor write request, for example, **11:22:33:44:55:66**. |
 | transId            | number      | No   | No   | Transmission ID of the write request. The response returned by the server must use the same transmission ID.      |
 | offset             | number      | No   | No   | Start position for writing the descriptor. For example, **k** means to write from the kth byte. The response returned by the server must use the same offset.|
 | isPrep             | boolean     | No   | No   | Whether the write request is executed immediately.                            |
@@ -3470,7 +3470,7 @@ Defines the parameters of the server's response to the GATT client's read/write 
 
 | Name      | Type       | Read-Only  | Optional  | Description                                    |
 | -------- | ----------- | ---- | ---- | -------------------------------------- |
-| deviceId | string      | No   | No   | Address of the remote device, for example, XX:XX:XX:XX:XX:XX.      |
+| deviceId | string      | No    | No    | Remote device address, for example, **11:22:33:44:55:66**.       |
 | transId  | number      | No   | No   | Transmission ID of the request. The value must be the same as the ID carried in the read/write request received.       |
 | status   | number      | No   | No   | Response state. Set this parameter to **0**, which indicates a normal response.                  |
 | offset   | number      | No   | No   | Start read/write position. The value must be the same as the offset carried in the read/write request.|
@@ -3488,7 +3488,7 @@ Defines the parameters of **BLEConnectChangedState**.
 
 | Name    | Type                                         | Read-Only| Optional| Description                                         |
 | -------- | ------------------------------------------------- | ---- | ---- | --------------------------------------------- |
-| deviceId | string                                            | No  | No  | Address of the remote device, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId | string                                            | No   | No   | Remote device address, for example, **11:22:33:44:55:66**. |
 | state    | [ProfileConnectionState](#profileconnectionstatedeprecated) | No  | No  | BLE connection state.                      |
 
 
@@ -3520,7 +3520,7 @@ Defines the scan filter parameters.
 
 | Name                                    | Type   | Read-Only| Optional| Description                                                        |
 | ---------------------------------------- | ----------- | ---- | ---- | ------------------------------------------------------------ |
-| deviceId                                 | string      | No  | Yes  | Address of the BLE device to filter, for example, XX:XX:XX:XX:XX:XX.          |
+| deviceId                                 | string      | No   | Yes   | BLE device address to filter, for example, **11:22:33:44:55:66**.           |
 | name                                     | string      | No  | Yes  | Name of the BLE device to filter.                                       |
 | serviceUuid                              | string      | No  | Yes  | Service UUID of the device to filter, for example, **00001888-0000-1000-8000-00805f9b34fb**.|
 
@@ -3583,7 +3583,7 @@ Defines the scan result.
 
 | Name      | Type       | Read-Only  | Optional  | Description                                |
 | -------- | ----------- | ---- | ---- | ---------------------------------- |
-| deviceId | string      | No   | No   | Address of the device discovered, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId | string      | No    | No    | Scanned device address, for example, **11:22:33:44:55:66**. |
 | rssi     | number      | No   | No   | RSSI of the device.                   |
 | data     | ArrayBuffer | No   | No   | Advertisement packets sent by the device.                   |
 

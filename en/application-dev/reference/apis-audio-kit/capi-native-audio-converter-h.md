@@ -5,7 +5,7 @@
 <!--Designer: @jay-liusong-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=d6506b8559154e3a0dc3db9c278b0fa55f713aec translatedAt=2026-11-09T10:24:50.972Z pushedAt=2026-11-09T11:22:36.631Z nl=1 -->
+<!-- md-trans-meta sourceCommit=efec6f11acc9c31e0b1213470dc2092d2b81f486 translatedAt=2026-11-30T08:30:36.529Z pushedAt=2026-11-30T10:47:56.197Z nl=1 -->
 
 ## Overview
 
@@ -136,7 +136,7 @@ Creates an audio format converter.
 
 | Type| Description|
 | -- | -- |
-| [OH_AudioConverter_Result](capi-native-audio-converter-h.md#oh_audioconverter_result) | Result code.<br> Returns AUDIOCONVERTER_SUCCESS if the audio format converter is created successfully and subsequent processes can be performed normally.<br> Returns AUDIOCONVERTER_ERROR_INVALID_PARAM if the function input parameter is invalid. Check whether the pointer to the audio format converter is not nullptr.<br> Returns AUDIOCONVERTER_ERROR_UNSUPPORTED_FORMAT if the combination of the audio input and output formats is not supported, or the input or output format is out of the allowed range. Check the configured audio format.<br> Returns AUDIOCONVERTER_ERROR_SYSTEM if a system error occurs. Check whether a destroyed audio format converter is used to perform format conversion. |
+| [OH_AudioConverter_Result](capi-native-audio-converter-h.md#oh_audioconverter_result) | **AUDIOCONVERTER_SUCCESS**: The audio format converter is successfully created, and subsequent operations can proceed normally.<br>         **AUDIOCONVERTER_ERROR_INVALID_PARAM**: The input parameter is invalid. Check whether the passed-in audio format converter pointer is not nullptr.<br>         **AUDIOCONVERTER_ERROR_UNSUPPORTED_FORMAT**: The audio input/output format combination is not supported. The input/output format is out of the allowed range. Verify the configured audio formats.<br>          **AUDIOCONVERTER_ERROR_MEMORY_ALLOC_FAILED**: Buffer allocation failed when creating the audio format converter.<br>          **AUDIOCONVERTER_ERROR_SYSTEM**: A system error occurred. Check whether a destroyed audio format converter is used to perform format conversion. |
 
 ### OH_AudioConverter_Destroy()
 

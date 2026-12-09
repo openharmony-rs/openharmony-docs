@@ -42,7 +42,7 @@ import { window } from '@kit.ArkUI';
         console.info('loadContent failed. errorCode: ' + err.code);
         return;
       }
-      let windowClass: window.Window = windowStage.getMainWindowSync(); // Obtain the main window of the application.
+      let windowClass: window.Window = windowStage.getMainWindowSync();
       if (!windowClass) {
         console.info('windowClass is null');
         return;
@@ -194,7 +194,7 @@ import { createNWeb } from '../pages/Common';
         console.info('loadContent failed. errorCode: ' + err.code);
         return;
       }
-      let windowClass: window.Window = windowStage.getMainWindowSync(); // Obtain the main window of the application.
+      let windowClass: window.Window = windowStage.getMainWindowSync();
       if (!windowClass) {
         console.info('windowClass is null');
         return;
@@ -374,7 +374,7 @@ import { window } from '@kit.ArkUI';
         console.info('loadContent failed. errorCode: ' + err.code);
         return;
       }
-      let windowClass: window.Window = windowStage.getMainWindowSync(); // Obtain the main window of the application.
+      let windowClass: window.Window = windowStage.getMainWindowSync();
       if (!windowClass) {
         console.info('windowClass is null');
         return;
@@ -635,13 +635,11 @@ export const restoreNWebs = (uiContext: UIContext | undefined = undefined) => {
 
 ``` TypeScript
 onForeground(): void {
-  // Ability has brought to foreground
   hilog.info(0x0000, 'testTag', '%{public}s', 'Ability onForeground');
   restoreNWebs()
 }
 
 onBackground(): void {
-  // Ability has back to background
   hilog.info(0x0000, 'testTag', '%{public}s', 'Ability onBackground');
   recycleNWebs()
 }
@@ -653,27 +651,27 @@ onBackground(): void {
 
 示例包括Index页面、Home页面、Page1页面和Page2页面4个UI页面，其中每个UI页面的核心功能如下：
 
-* Index页面作为入口页面，演示页面跳转、离线Web组件的回收，恢复及统计信息展示。
-  * 用于跳转至Home页面的按钮；
-  * 回收离线Web组件按钮（仅回收没有被绑定的离线Web组件）。
-  * 强制回收离线Web组件按钮（演示强制回收所有离线Web组件，包括已绑定和未绑定的组件，会导致对应的NodeContainer白屏）。
-  * 恢复离线Web组件按钮。
-  * 显示离线Web组件的数量、状态及URL等详细信息。
-* Home页面为UI主页，演示离线Web组件的创建，预渲染的执行方法和时机：
-  * 页面在创建时会创建3个离线组件，其中一个加载指定网页并进行预渲染，另外两个为空白离线Web组件。
-  * 页面提供导航按钮用于跳转至Page1或Page2页面。
-* Page1页面同时显示了两个Web页面，每个页面使用了一个离线Web组件，加载并显示相同URL的内容。该页面用于演示预渲染与不预渲染的效果对比，以及如何复用离线组件。
-  * 第一个离线Web组件执行了预渲染，可以直接显示页面内容，比第二个离线Web组件更快。 
-  * 第二个离线Web组件是复用空闲的离线Web组件，其在UI页面的aboutToAppear的生命周期中动态加载这个url。
+- Index页面作为入口页面，演示页面跳转、离线Web组件的回收，恢复及统计信息展示。
+  - 用于跳转至Home页面的按钮；
+  - 回收离线Web组件按钮（仅回收没有被绑定的离线Web组件）。
+  - 强制回收离线Web组件按钮（演示强制回收所有离线Web组件，包括已绑定和未绑定的组件，会导致对应的NodeContainer白屏）。
+  - 恢复离线Web组件按钮。
+  - 显示离线Web组件的数量、状态及URL等详细信息。
+- Home页面为UI主页，演示离线Web组件的创建，预渲染的执行方法和时机：
+  - 页面在创建时会创建3个离线组件，其中一个加载指定网页并进行预渲染，另外两个为空白离线Web组件。
+  - 页面提供导航按钮用于跳转至Page1或Page2页面。
+- Page1页面同时显示了两个Web页面，每个页面使用了一个离线Web组件，加载并显示相同URL的内容。该页面用于演示预渲染与不预渲染的效果对比，以及如何复用离线组件。
+  - 第一个离线Web组件执行了预渲染，可以直接显示页面内容，比第二个离线Web组件更快。 
+  - 第二个离线Web组件是复用空闲的离线Web组件，其在UI页面的aboutToAppear的生命周期中动态加载这个url。
 
   ![web-offline-preload-compare](figures/offline-nweb-preload-compare.gif)
 
-* Page2页面显示单个Web页面，使用复用空闲离线Web组件的方式加载指定url。
-  * Page2页面可以通过传入参数加载指定url，并允许用户在加载后跳转到其他url。
-  * Page2会在NavDestination的onWillHide回调中，让当前Web组件加载空白页并取消与当前UI的关联，为下次复用做准备。
-  * Page2页面支持嵌套，即使有多层UI页面嵌套，由于采用复用离线Web组件的方式，Web组件数量不会增加。
+- Page2页面显示单个Web页面，使用复用空闲离线Web组件的方式加载指定url。
+  - Page2页面可以通过传入参数加载指定url，并允许用户在加载后跳转到其他url。
+  - Page2会在NavDestination的onWillHide回调中，让当前Web组件加载空白页并取消与当前UI的关联，为下次复用做准备。
+  - Page2页面支持嵌套，即使有多层UI页面嵌套，由于采用复用离线Web组件的方式，Web组件数量不会增加。
 
-![web-offline-reuse-recycle-restore](figures/offline-nweb-reuse-recycle-restore.gif)
+![web-offline-recycle-restore](figures/offline-nweb-recycle-restore.gif)
 
 **完整示例**
 
@@ -685,35 +683,35 @@ onBackground(): void {
 
 1. 排查应用上网权限配置。
 
-    检查是否已在module.json5中添加网络权限，添加方法请参考[在配置文件中声明权限](../security/AccessToken/declare-permissions.md#在配置文件中声明权限)。
+   检查是否已在module.json5中添加网络权限，添加方法请参考[在配置文件中声明权限](../security/AccessToken/declare-permissions.md#在配置文件中声明权限)。
 
-    <!-- @[add_network_permission](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/UseOfflineWebComp/entry2/src/main/module.json5) -->
+   <!-- @[add_network_permission](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/UseOfflineWebComp/entry2/src/main/module.json5) -->
 
-``` JSON5
-"requestPermissions":[
-  {
-    "name" : "ohos.permission.INTERNET"
-  }
-],
-```
+   ``` JSON5
+   "requestPermissions":[
+     {
+       "name" : "ohos.permission.INTERNET"
+     }
+   ],
+   ```
 
 
 2. 排查[NodeContainer](../reference/apis-arkui/arkui-ts/ts-basic-components-nodecontainer.md)与节点绑定的逻辑。
 
-    检查节点是否已上组件树，建议在已有的Web组件上方加上Text（请参考以下例子），如果白屏的时候没有出现Text，建议检查[NodeContainer](../reference/apis-arkui/arkui-ts/ts-basic-components-nodecontainer.md)与节点绑定的情况。
+   检查节点是否已上组件树，建议在已有的Web组件上方加上Text（请参考以下例子），如果白屏的时候没有出现Text，建议检查[NodeContainer](../reference/apis-arkui/arkui-ts/ts-basic-components-nodecontainer.md)与节点绑定的情况。
 
-    ```ts
-    @Builder
-    function WebBuilder(data:Data) {
-      Column() {
-        Text('test')
-        Web({ src: data.url, controller: data.controller })
-          .width("100%")
-          .height("100%")
-      }
-    }
-    ```
+   ```ts
+   @Builder
+   function WebBuilder(data:Data) {
+     Column() {
+       Text('test')
+       Web({ src: data.url, controller: data.controller })
+         .width("100%")
+         .height("100%")
+     }
+   }
+   ```
 
 3. 排查Web可见性状态。
 
-    如果整个节点已上树，可通过日志[WebPattern::OnVisibleAreaChange](../reference/apis-arkui/arkui-ts/ts-universal-component-visible-area-change-event.md#onvisibleareachange)查看Web组件可见性状态是否正确，不可见的Web组件可能会造成白屏。
+   如果整个节点已上树，可通过日志[WebPattern::OnVisibleAreaChange](../reference/apis-arkui/arkui-ts/ts-universal-component-visible-area-change-event.md#onvisibleareachange)查看Web组件可见性状态是否正确，不可见的Web组件可能会造成白屏。

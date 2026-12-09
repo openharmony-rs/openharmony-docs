@@ -4,10 +4,11 @@
 <!--Subsystem: Ability-->
 <!--Owner: @xialiangwei-->
 <!--Designer: @yzkp-->
-<!--Tester: @lixueqing513-->
-<!--Adviser: @huipeizi-->
+<!--Tester: @liangchengguang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=5bb247b05c17392f13f8ef23a0a57c57e37f2a5a translatedAt=2026-12-07T04:24:00.702Z pushedAt=2026-12-07T07:47:51.892Z nl=1 -->
 
-The module defines process information. You can use [getProcessInfo](js-apis-inner-app-context.md#contextgetprocessinfo7) to obtain information about the processes running on the current ability.
+Process information object. Developers can use [getProcessInfo](js-apis-inner-app-context.md#contextgetprocessinfo7) to obtain the process information of the current Ability in scenarios such as debugging, performance monitoring, and multi-process management.
 
 > **NOTE**
 > 
@@ -44,3 +45,4 @@ context.getProcessInfo((error, data) => {
     }
 });
 ```
+

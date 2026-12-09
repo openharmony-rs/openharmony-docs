@@ -3,8 +3,9 @@
 <!--Subsystem: Ability-->
 <!--Owner: @SKY2001-->
 <!--Designer: @yzkp-->
-<!--Tester: @lixueqing513-->
-<!--Adviser: @huipeizi-->
+<!--Tester: @liangchengguang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=5bb247b05c17392f13f8ef23a0a57c57e37f2a5a translatedAt=2026-12-07T04:35:52.701Z pushedAt=2026-12-07T08:15:43.011Z nl=1 -->
 
 The module defines process data. If a lifecycle change listener is registered by calling [appManager.on('applicationState')](js-apis-app-ability-appManager.md#appmanageronapplicationstate14), the [onProcessCreated](js-apis-inner-application-applicationStateObserver.md#applicationstateobserveronprocesscreated) callback in [ApplicationStateObserver](js-apis-inner-application-applicationStateObserver.md) is invoked when the lifecycle of an application or ability changes.
 
@@ -29,7 +30,7 @@ import { appManager } from '@kit.AbilityKit';
 | uid         | number   | No  | No|UID of the application.                 |
 | isContinuousTask | boolean   | No  | No| Whether the task is a continuous task. **true** if yes, **false** otherwise.                |
 | isKeepAlive      | boolean   | No  | No|Whether the process is a resident task. **true** if yes, **false** otherwise.                  |
-| state       | number   | No  |  No|Application state. The options are as follows:<br>**0**: The application process is being initialized.<br>**1**: The application process has been initialized and is ready.<br>**2**: The application is running in the foreground.<br>**4**: The application is running in the background.<br>**5**: The application process is terminated.    |
+| state       | number   | No   |  No | State of the process. The value can be:<br>0 - Initial state. The process is being initialized.<br>1 - Ready state. The process has been initialized.<br>2 - Foreground.<br>4 - Background.<br>5 - Terminated.     |
 
 **Example**
 ```ts

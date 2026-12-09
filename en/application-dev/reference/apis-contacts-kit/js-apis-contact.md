@@ -6,7 +6,7 @@
 <!--Designer: @jiayanhong-hw-->
 <!--Tester: @shangzhijie-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=c29fddd1963856732074221b60268a8bce7c6d5d translatedAt=2026-11-25T12:42:06.421Z pushedAt=2026-11-26T12:24:23.242Z nl=2 -->
+<!-- md-trans-meta sourceCommit=b1e323200f66404cf0cea4a6e34f8393a97f9b37 translatedAt=2026-11-30T07:59:29.245Z pushedAt=2026-11-30T11:39:32.104Z nl=2 -->
 
 The **contact** module provides contact management functions, such as adding, deleting, and updating contacts.
 
@@ -4911,7 +4911,7 @@ Defines a contact.
 | nickName          | [NickName](#nickname)                   | No  | Yes  | Contact nickname.                        |
 | note              | [Note](#note)                           | No  | Yes  | Contact notes.                        |
 | organization      | [Organization](#organization)           | No  | Yes  | Organization of the contact.                    |
-| significantDates      | [SignificantDate](#significantdate)[]           | No   | Yes   | Important dates of the contact, such as birthday and anniversary.<br> **Since:** 26.0.1                    |
+| significantDates      | [SignificantDate](#significantdate)[]           | No   | Yes   | List of important dates of the contact, such as birthday and anniversary.<br> **Since:** 26.0.1 <br> **Atomic service API:** Starting from API version 26.0.1, this API supports use in atomic services.<br> **Model restriction:** this API can only be used in the Stage model.                 |
 
 **Example**
 

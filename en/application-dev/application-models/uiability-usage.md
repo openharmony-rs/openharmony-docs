@@ -4,21 +4,24 @@
 <!--Subsystem: Ability-->
 <!--Owner: @wendel-->
 <!--Designer: @wendel-->
-<!--Tester: @lixueqing513-->
-<!--Adviser: @huipeizi-->
+<!--Tester: @liangchengguang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=4bad8126d6f63924da12d96cf1b3dfae2cb11cb2 translatedAt=2026-12-01T04:04:56.334Z pushedAt=2026-12-03T03:04:59.271Z nl=1 -->
 
-When using the [UIAbility](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md) component, you must specify a startup page and obtain the context, [UIAbilityContext](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md).
-
+This document mainly describes the basic usage of the [UIAbility](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md) component, including:
+- Specifying the start page of UIAbility.
+- Obtaining the context [UIAbilityContext](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md) of UIAbility.
+- Obtaining information of the UIAbility launcher.
 
 ## Specifying the Startup Page of UIAbility
 
-If no startup page is specified, a white screen occurs after the application is started. You can use [loadContent()](../reference/apis-arkui/arkts-apis-window-Window.md#loadcontent9) of [WindowStage](../reference/apis-arkui/arkts-apis-window-WindowStage.md) to set the startup page in the [onWindowStageCreate()](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md#onwindowstagecreate) callback of the [UIAbility](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md) instance.
+During the startup process, the [UIAbility](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md) in an application needs to specify a start page. Otherwise, a blank screen is displayed after the application starts because no page is loaded by default. You can set the start page through the [loadContent()](../reference/apis-arkui/arkts-apis-window-WindowStage.md#loadcontent9) method of the [WindowStage](../reference/apis-arkui/arkts-apis-window-WindowStage.md) object in the [onWindowStageCreate()](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md#onwindowstagecreate) lifecycle callback of UIAbility.
 
 
 <!-- @[onWindowStageCreate](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Ability/UIAbilityUsage/entry/src/main/ets/entryability/EntryAbility.ets) -->  
 
 ``` TypeScript
-import { UIAbility } from '@kit.AbilityKit';
+import { AbilityConstant, UIAbility, Want } from '@kit.AbilityKit';
 import { window } from '@kit.ArkUI';
 // ···
 
@@ -44,7 +47,7 @@ export default class EntryAbility extends UIAbility {
 
 The [UIAbility](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md) class has its own context, which is an instance of the [UIAbilityContext](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md) class. The [UIAbilityContext](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md) class has attributes such as **abilityInfo** and **currentHapModuleInfo**. UIAbilityContext can be used to obtain the UIAbility configuration information, such as the code path, bundle name, ability name, and environment status required by the application. It can also be used to obtain methods to operate the UIAbility instance, such as [startAbility()](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#startability), [connectServiceExtensionAbility()](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#connectserviceextensionability), and [terminateSelf()](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#terminateself).
 
-The [getHostContext](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#gethostcontext12) API enables you to obtain the context of the ability (either UIAbilityContext or [ExtensionContext](../reference/apis-ability-kit/js-apis-inner-application-extensionContext.md)) on the current page.
+If you need to obtain the context of the current Ability in the page, call the [getUIContext()](../reference/apis-arkui/arkui-ts/ts-custom-component-api.md#getuicontext) method of the component to obtain the [UIContext](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md) object, and then call the [getHostContext()](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#gethostcontext12) method of the UIContext object to obtain the UIAbilityContext or [ExtensionContext](../reference/apis-ability-kit/js-apis-inner-application-extensionContext.md) associated with the current page.
 
 - You can use **this.context** to obtain the context of a UIAbility instance.
 
@@ -169,7 +172,7 @@ The [getHostContext](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#g
 
 ## Obtaining Information About the UIAbility Launcher
 
-When the launcher ability (UIAbilityA) starts the target ability (UIAbilityB) using **startAbility**, UIAbilityB can obtain information about UIAbilityA, such as its PID, bundle name, and ability name, through the [parameters](../reference/apis-ability-kit/js-apis-app-ability-want.md) parameter.
+When the launcher (UIAbilityA) starts the callee (UIAbilityB) through startAbility, UIAbilityB can obtain information such as the Pid, BundleName, and AbilityName of UIAbilityA through the parameters parameter in [@ohos.app.ability.Want](../reference/apis-ability-kit/js-apis-app-ability-want.md).
 
 
 1. Tap the **Start UIAbilityB** button in UIAbilityA to start UIAbilityB.
@@ -220,7 +223,7 @@ When the launcher ability (UIAbilityA) starts the target ability (UIAbilityB) us
     }
     ```
 
-2. In the [onCreate](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md#oncreate) lifecycle of UIAbilityB, obtain and print the PID, bundle name, and ability name of UIAbilityA.
+2. In the [onCreate()](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md#oncreate) lifecycle of UIAbilityB, obtain the Pid, BundleName, and AbilityName of UIAbilityA, and output them through logs.
 
     <!-- @[UIAbilityB](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Ability/UIAbilityUsage/entry/src/main/ets/entryability/UIAbilityB.ets) -->
 

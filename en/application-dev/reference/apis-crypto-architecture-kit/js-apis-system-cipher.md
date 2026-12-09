@@ -6,7 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=fbe7639c44eb969b3a2fe3201636d350b78526cf translatedAt=2026-11-25T12:50:36.887Z pushedAt=2026-11-26T12:24:23.272Z nl=1 -->
+<!-- md-trans-meta sourceCommit=150a7a662f4788ffc4e67a88df18bf40e78c9187 translatedAt=2026-11-30T08:07:22.394Z pushedAt=2026-11-30T11:52:38.271Z nl=1 -->
 
 > **NOTE**
 >

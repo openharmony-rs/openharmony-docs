@@ -6,6 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
+<!-- md-trans-meta sourceCommit=150a7a662f4788ffc4e67a88df18bf40e78c9187 translatedAt=2026-11-30T08:01:55.260Z pushedAt=2026-11-30T11:42:51.621Z nl=1 -->
 
 ## Overview
 
@@ -60,7 +61,7 @@ Note: The created resource must be destroyed by calling [OH_DigestCrypto_Destroy
 
 | Name| Description|
 | -- | -- |
-| const char *algoName | Input parameter, indicating the digest algorithm name, which cannot be null. The options are as follows:<br>- Since API version 12, **SHA1**, **SHA224**, **SHA256**, **SHA384**, **SHA512**, **MD5**, and **SM3** are supported.<br>- Since API version 22, **SHA3-256**, **SHA3-384**, and **SHA3-512** are supported.|
+| const char *algoName | [in] Digest algorithm name, which must not be NULL. The value can be one of the following:<br>- "SHA1", "SHA224", "SHA256", "SHA384", "SHA512", "MD5", and "SM3" are supported since API version 12.<br>- "SHA3-256", "SHA3-384", and "SHA3-512" are supported since API version 22. |
 | [OH_CryptoDigest](capi-cryptodigestapi-oh-cryptodigest.md) **ctx | Output parameter, indicating a pointer to the digest context. The value of **ctx** cannot be null, but the value of ***ctx** must be null.|
 
 **Returns**
@@ -196,3 +197,5 @@ Destroys the digest context.
 | Name| Description|
 | -- | -- |
 | [OH_CryptoDigest](capi-cryptodigestapi-oh-cryptodigest.md) *ctx | Input parameter, indicating the digest context.|
+
+

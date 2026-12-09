@@ -4,8 +4,9 @@
 <!--Subsystem: Ability-->
 <!--Owner: @zhu-feimo; @Luobniz21-->
 <!--Designer: @ccllee1-->
-<!--Tester: @lixueqing513-->
-<!--Adviser: @huipeizi-->
+<!--Tester: @liangchengguang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=249c9154cca3bfd8d247bc281ba57ee999bfbe43 translatedAt=2026-12-07T03:04:05.559Z pushedAt=2026-12-07T03:41:59.530Z nl=1 -->
 
 The autoStartupManager module provides APIs for an application to query whether it is configured to start automatically at boot time.
 
@@ -65,6 +66,39 @@ export default class EntryAbility extends UIAbility {
       let msg = (err as BusinessError).message;
       console.error(`getAutoStartupStatusForSelf failed, err code: ${code}, err msg: ${msg}.`);
     }
+  }
+}
+```
+
+## autoStartupManager.isAutoStartupSupported
+
+isAutoStartupSupported(): boolean
+
+Checks whether the current device supports auto-start on boot.
+
+> **NOTE**
+>
+> It is recommended that you call this API to check the device capability before calling [autoStartupManager.getAutoStartupStatusForSelf](#autostartupmanagergetautostartupstatusforself). If false is returned, the current device does not support auto-start on boot.
+
+**System capability**: SystemCapability.Ability.AbilityRuntime.Core
+
+**Since**: 26.0.0
+
+**Returns**
+
+| Type | Description |
+| -------- | -------------------------------------------- |
+| boolean | Whether the current device supports auto-start on boot. The value true means that auto-start on boot is supported, and false means the opposite.|
+
+**Example**
+
+```ts
+import { autoStartupManager, UIAbility } from '@kit.AbilityKit';
+
+export default class EntryAbility extends UIAbility {
+  onCreate() {
+    const isSupported: boolean = autoStartupManager.isAutoStartupSupported();
+    console.info(`isAutoStartupSupported: ${isSupported}.`);
   }
 }
 ```

@@ -6,7 +6,7 @@
 <!--Designer: @tangjia15-->
 <!--Tester: @wangfeng517-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=ab463549ba53ac7ad9c9f586570526c5d592d467 translatedAt=2026-10-09T13:05:17.251Z pushedAt=2026-10-10T07:08:52.020Z -->
+<!-- md-trans-meta sourceCommit=a2cc7f7c1fbcf2a1868db7c5951217995eb49873 translatedAt=2026-11-30T07:42:46.851Z pushedAt=2026-11-30T11:24:40.355Z nl=1 -->
 
 The **hid** module provides methods for accessing Bluetooth [human interface device (HID)](../../connectivity/bluetooth/terminology.md#hid) functions. It allows you to connect to and disconnect from the HIDHost profile, making it suitable for managing connections to human interface devices such as Bluetooth keyboards and mouse devices.
 
@@ -42,7 +42,7 @@ Connects to the HidHost service of a device. Use scenarios: When an app needs to
 
 | Name   | Type    | Mandatory  | Description     |
 | ------ | ------ | ---- | ------- |
-| deviceId | string | Yes   | Address of the remote device, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId | string | Yes | Remote device address, for example, **11:22:33:44:55:66**. |
 
 **Error codes**
 
@@ -65,7 +65,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let hidHostProfile = hid.createHidHostProfile();
-    hidHostProfile.connect('XX:XX:XX:XX:XX:XX');
+    hidHostProfile.connect('11:22:33:44:55:66');
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
 }
@@ -88,7 +88,7 @@ Disconnects from the HidHost service of a device. Use scenarios: When the HID de
 
 | Name   | Type    | Mandatory  | Description     |
 | ------ | ------ | ---- | ------- |
-| deviceId | string | Yes   | Address of the remote device, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId | string | Yes | Remote device address, for example, **11:22:33:44:55:66**. |
 
 **Error codes**
 
@@ -111,7 +111,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let hidHostProfile = hid.createHidHostProfile();
-    hidHostProfile.disconnect('XX:XX:XX:XX:XX:XX');
+    hidHostProfile.disconnect('11:22:33:44:55:66');
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
 }

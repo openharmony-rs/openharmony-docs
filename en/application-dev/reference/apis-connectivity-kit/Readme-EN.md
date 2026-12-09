@@ -6,6 +6,8 @@
 <!--Designer: @qq_43802146-->
 <!--Tester: @furryfurry123-->
 <!--Adviser: @zhang_yixin13-->
+<!-- md-trans-meta sourceCommit=1982edf12d46272531ec28237e1c186a69e18f6f translatedAt=2026-11-30T07:52:48.064Z pushedAt=2026-11-30T11:38:27.178Z nl=2 -->
+
 - ArkTS APIs<!--connectivity-arkts-->
   - [@ohos.bluetooth.a2dp (Bluetooth A2DP Module)](js-apis-bluetooth-a2dp.md)
   - [@ohos.bluetooth.access (Bluetooth Access Module)](js-apis-bluetooth-access.md)
@@ -75,6 +77,8 @@
   - Header Files<!--connectivity-headerfile-->
     - [oh_bluetooth.h](capi-oh-bluetooth-h.md)
     - [oh_wifi.h](capi-oh-wifi-h.md)
+  - Structs<!--connectivity-struct-->
+    - [OH_WifiLinkedInfo](capi-wifi-oh-wifilinkedinfo.md)
 - Error Codes<!--connectivity-arkts-errcode-->
   - [Bluetooth Error Codes](errorcode-bluetoothManager.md)
   - [Wi-Fi Error Codes](errorcode-wifi.md)

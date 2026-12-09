@@ -4,13 +4,14 @@
 <!--Subsystem: Ability-->
 <!--Owner: @lidongrui-->
 <!--Designer: @ccllee1-->
-<!--Tester: @lixueqing513-->
-<!--Adviser: @huipeizi-->
+<!--Tester: @liangchengguang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=79e2b0709a488b07e5881d61578e00850aa4f234 translatedAt=2026-12-01T03:50:18.601Z pushedAt=2026-12-03T02:44:18.870Z nl=1 -->
 
 If an application needs to obtain user privacy information or use system capabilities, for example, obtaining location information or using the camera to take photos or record videos, it must request the respective permission from users.
 
 
-During application development, you must declare the required permission in the **config.json** file and call **requestPermissionsFromUser** to request the permission from users in the form of a dialog box.
+During development, the developer must first identify the sensitive permissions involved and declare these permissions in config.json. Then, at runtime, request authorization from the user through the requestPermissionsFromUser API by displaying a dynamic dialog.
 
 
 To declare a permission in **config.json**, add **reqPermissions** under **module** and list the permission.

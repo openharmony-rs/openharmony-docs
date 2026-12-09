@@ -6,6 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
+<!-- md-trans-meta sourceCommit=150a7a662f4788ffc4e67a88df18bf40e78c9187 translatedAt=2026-11-30T08:02:41.189Z pushedAt=2026-11-30T11:43:43.137Z nl=1 -->
 
 ## Overview
 
@@ -93,7 +94,7 @@ Note: The created resource must be destroyed by calling [OH_CryptoKdfParams_Dest
 
 | Name| Description|
 | -- | -- |
-| const char *algoName | Input parameter, indicating the KDF algorithm name, which cannot be null. The options are as follows:<br>- Since API version 20, **HKDF**, **PBKDF2**, and **SCRYPT** are supported.<br>- Since API version 22, **X963KDF** is supported.|
+| const char *algoName | [in] KDF algorithm name, which cannot be null. The options are as follows:<br>- Since API version 20, "HKDF", "PBKDF2", and "SCRYPT" are supported.<br>- Since API version 22, "X963KDF" is supported. |
 | [OH_CryptoKdfParams](capi-cryptokdfapi-oh-cryptokdfparams.md) **params | Output parameter, indicating a pointer to the KDF parameter. The value of **params** cannot be null, but the value of ***params** must be null.|
 
 **Returns**
@@ -169,7 +170,7 @@ Note: The created resource must be destroyed by calling [OH_CryptoKdf_Destroy](c
 
 | Name| Description|
 | -- | -- |
-| const char *algoName | Input parameter, indicating the KDF algorithm name. The value cannot be null. The value is in the format of **KDF type\|digest algorithm**. The options are as follows:<br>- Since API version 20, **PBKDF2\|SHA1**, **PBKDF2\|SHA224**, **PBKDF2\|SHA256**, **PBKDF2\|SHA384**, **PBKDF2\|SHA512**, and **PBKDF2\|SM3** are supported. - Since API version 26.0.0, **PBKDF2\|SHA3-256**, **PBKDF2\|SHA3-384**, and **PBKDF2\|SHA3-512** are supported.<br>- Since API version 20, **HKDF\|SHA1**, **HKDF\|SHA224**, **HKDF\|SHA256**, **HKDF\|SHA384**, **HKDF\|SHA512**, and **HKDF\|SM3** are supported. An optional third parameter can be used for HKDF to specify the mode: **EXTRACT_AND_EXPAND** (default), **EXTRACT_ONLY**, or **EXPAND_ONLY**. For example, **HKDF\|SHA256\|EXTRACT_ONLY**. - Since API version 26.0.0, **HKDF\|SHA3-256**, **HKDF\|SHA3-384**, and **HKDF\|SHA3-512** are supported.<br>- Since API version 20, **SCRYPT** is supported.<br>- Since API version 22, **X963KDF\|SHA1**, **X963KDF\|SHA224**, **X963KDF\|SHA256**, **X963KDF\|SHA384**, and **X963KDF\|SHA512** are supported. - Since API version 26.0.0, **X963KDF\|SHA3-256**, **X963KDF\|SHA3-384** and **X963KDF\|SHA3-512** are supported.|
+| const char *algoName | [in] KDF algorithm name. It cannot be NULL. The format is "KDF type \| digest algorithm", with the following values:<br>- Supported since API version 20: "PBKDF2\|SHA1", "PBKDF2\|SHA224", "PBKDF2\|SHA256", "PBKDF2\|SHA384", "PBKDF2\|SHA512", "PBKDF2\|SM3". Supported since API version 26.0.0: "PBKDF2\|SHA3-256", "PBKDF2\|SHA3-384", "PBKDF2\|SHA3-512".<br>- Supported since API version 20: "HKDF\|SHA1", "HKDF\|SHA224", "HKDF\|SHA256", "HKDF\|SHA384", "HKDF\|SHA512", "HKDF\|SM3". HKDF supports an optional third parameter to specify the mode: "EXTRACT_AND_EXPAND" (default), "EXTRACT_ONLY", "EXPAND_ONLY". Example: "HKDF\|SHA256\|EXTRACT_ONLY". Supported since API version 26.0.0: "HKDF\|SHA3-256", "HKDF\|SHA3-384", "HKDF\|SHA3-512".<br>- Supported since API version 20: "SCRYPT".<br>- Supported since API version 22: "X963KDF\|SHA1", "X963KDF\|SHA224", "X963KDF\|SHA256", "X963KDF\|SHA384", "X963KDF\|SHA512". Supported since API version 26.0.0: "X963KDF\|SHA3-256", "X963KDF\|SHA3-384", "X963KDF\|SHA3-512". |
 | [OH_CryptoKdf](capi-cryptokdfapi-oh-cryptokdf.md) **ctx | Output parameter, indicating a pointer to the KDF context. The value of **ctx** cannot be null, but the value of ***ctx** must be null.|
 
 **Returns**
@@ -229,3 +230,5 @@ Destroys the KDF context.
 | Name| Description|
 | -- | -- |
 | [OH_CryptoKdf](capi-cryptokdfapi-oh-cryptokdf.md) *ctx | Input parameter, indicating the KDF context.|
+
+

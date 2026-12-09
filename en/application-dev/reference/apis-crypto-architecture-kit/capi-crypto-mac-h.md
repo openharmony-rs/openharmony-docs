@@ -6,6 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
+<!-- md-trans-meta sourceCommit=150a7a662f4788ffc4e67a88df18bf40e78c9187 translatedAt=2026-11-30T08:04:09.172Z pushedAt=2026-11-30T11:46:42.493Z nl=1 -->
 
 ## Overview
 
@@ -63,7 +64,7 @@ Defines the parameter type for the MAC algorithm.
 
 | Enum Item| Description|
 | -- | -- |
-| CRYPTO_MAC_DIGEST_NAME_STR = 0 | Name of the HMAC message digest algorithm, which is set using [OH_CryptoMac_SetParam](capi-crypto-mac-h.md#oh_cryptomac_setparam). The options include **SHA1**, **SHA224**, **SHA256**, **SHA384**, **SHA512**, **SM3**, and **MD5**. - Since API version 26.0.0, **SHA3-256**, **SHA3-384**, and **SHA3-512** are supported.<br>**Since**: 20|
+| CRYPTO_MAC_DIGEST_NAME_STR = 0 | Name of the HMAC message digest algorithm, which is set using [OH_CryptoMac_SetParam](capi-crypto-mac-h.md#oh_cryptomac_setparam). The options include **SHA1**, **SHA224**, **SHA256**, **SHA384**, **SHA512**, **SM3**, and **MD5**. Since API version 26.0.0, **SHA3-256**, **SHA3-384**, and **SHA3-512** are supported.<br>**Since:** 20 |
 | CRYPTO_MAC_CIPHER_NAME_STR = 1 | Name of the CMAC symmetric encryption algorithm, which is set using [OH_CryptoMac_SetParam](capi-crypto-mac-h.md#oh_cryptomac_setparam). The options include **AES128** and **AES256**.<br>**Since**: 20|
 
 
@@ -261,3 +262,5 @@ Destroys the MAC context.
 | Name| Description|
 | -- | -- |
 | [OH_CryptoMac](capi-cryptomacapi-oh-cryptomac.md) *ctx | Input parameter, indicating the MAC context.|
+
+

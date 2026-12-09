@@ -6,7 +6,7 @@
 <!--Designer: @Kun_Wu-->
 <!--Tester: @dyx118186878-->
 <!--Adviser: @fang-jinxu-->
-<!-- md-trans-meta sourceCommit=7723421f3cd6590d3d48799b0e8f48feb3b59829 translatedAt=2026-11-23T02:12:25.702Z pushedAt=2026-11-23T12:27:46.341Z nl=1 -->
+<!-- md-trans-meta sourceCommit=569a4a5e261d24d0a4f819a9da0b401a74db678d translatedAt=2026-11-30T07:54:22.496Z pushedAt=2026-11-30T10:59:53.686Z nl=1 -->
 
 The **settings** module provides APIs for setting data items.
 
@@ -634,6 +634,9 @@ Registers an observer in the specified context so that the specified data item c
 
 **System capability**: SystemCapability.Applications.Settings.Core
 
+**Required permissions**:    
+- Observing the **USER_SECURITY** field requires the **ohos.permission.MANAGE_SECURE_SETTINGS** permission, which is available only to system applications.
+
 **Parameters**
 
 | Name  | Type                  | Mandatory| Description                                                                                                                                                                                                                                               |
@@ -673,6 +676,9 @@ Unregisters the observer under the specified domain name. This API returns the r
 **Model restriction**: This API can be used only in the stage model.
 
 **System capability**: SystemCapability.Applications.Settings.Core
+
+**Required permissions**:    
+- Observing the **USER_SECURITY** field requires the **ohos.permission.MANAGE_SECURE_SETTINGS** permission, which is available only to system applications.
 
 **Parameters**
 

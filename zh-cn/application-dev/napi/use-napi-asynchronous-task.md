@@ -42,9 +42,11 @@ napi_queue_async_work接口使用uv_queue_work能力，并管理回调中napi_va
    include_directories(${NATIVERENDER_ROOT_PATH}
                        ${NATIVERENDER_ROOT_PATH}/include)
 
+   # entry为本节Promise方式示例所使用的模块，对应napi_init.cpp
    add_library(entry SHARED napi_init.cpp)
    target_link_libraries(entry PUBLIC libace_napi.z.so)
 
+   # entry1为下方callback方式示例所使用的模块，对应callback.cpp
    add_library(entry1 SHARED callback.cpp)
    target_link_libraries(entry1 PUBLIC libace_napi.z.so)
    ```

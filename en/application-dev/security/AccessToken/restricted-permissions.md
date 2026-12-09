@@ -1087,6 +1087,7 @@ This permission is applicable only to network connection or identification, not 
 
 **Since**: 22
 
+<!--Del-->
 ## ohos.permission.atomicService.MANAGE_AGING
 
 Allows an atomic service to request differentiated aging policies.
@@ -1100,6 +1101,7 @@ Allows an atomic service to request differentiated aging policies.
 **Supported devices**: phones | PCs/2-in-1 devices | tablets
 
 **Since**: 23
+<!--DelEnd-->
 
 ## ohos.permission.ACCESS_USER_FULL_DISK
 
@@ -1296,6 +1298,22 @@ Allows an application to query the system for matching call records within a spe
 **Supported devices**: general devices
 
 **Since**: 24
+
+## ohos.permission.GET_NETWORK_STATS
+
+Allows an application to query the traffic data of other applications.
+
+<!--RP81--><!--RP81End-->
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Supported devices**: general devices
+
+**Since**: 10
+
+**Changelog**: **Certificate-based authorization** is **false** for this permission in API versions 10 to 11, and is changed to **true** since API version 12. For API versions 10 to 24, this permission is available to system applications. Since API version 26.0.0, this permission is available to normal applications.
 
 ## ohos.permission.ACCESS_DLP_SERVICE
 
@@ -1589,6 +1607,48 @@ Allows an application to be set as the user's default browser.
  
 **Since**: 26.0.1
 
+## ohos.permission.vehicle.MMA_ENERGYREFILL
+
+Allows in-vehicle applications to obtain the current energy refill status of the vehicle.
+
+<!--RP104--><!--RP104End-->
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Supported devices**: cars
+
+**Since**: 26.0.1
+
+## ohos.permission.vehicle.MMA_WEATHER
+
+Allows in-vehicle applications to obtain the real-time weather of the environment where the vehicle is located.
+
+<!--RP105--><!--RP105End-->
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Supported devices**: cars
+
+**Since**: 26.0.1
+
+## ohos.permission.vehicle.MMA_SPATIALACTION
+
+Allows an in-vehicle application to call spatial gesture APIs to enable contactless interaction for passengers.
+
+<!--RP106--><!--RP106End-->
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Supported devices**: cars
+
+**Since**: 26.0.1
+
 ## ohos.permission.kernel.LOAD_CERTSIGN_LIBRARY
  
 Allows an application to load shared libraries that are signed with either binary or debug certificates.
@@ -1706,3 +1766,19 @@ With this permission, the application can assist users in detecting whether hidd
 **Supported devices**: phones
 
 **Valid since**: 26.0.1
+
+## ohos.permission.vehicle.MDCS_SEAMLESS_SHOW
+
+Allows an application to use the multi-screen seamless show capability.
+
+With this permission, on the premise that the vehicle supports seamless show, the application can achieve seamless show across the control display screen and the front passenger screen.
+
+<!--RP132--><!--RP132End-->
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Supported devices**: cars
+
+**Since**: 26.0.1
