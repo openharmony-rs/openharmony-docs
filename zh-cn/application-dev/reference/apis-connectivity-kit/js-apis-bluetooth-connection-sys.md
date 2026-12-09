@@ -11,6 +11,7 @@ connection模块提供了蓝牙设备配对、配对取消、连接断开、设�
 
 > **说明：**
 >
+> 本模块同时支持ArkTS-Dyn、ArkTS-Sta。
 > 本模块首批接口从API version 10开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
 > 当前页面仅包含本模块的系统接口，其他公开接口参见[@ohos.bluetooth.connection (蓝牙connection模块)](js-apis-bluetooth-connection.md)。
 
@@ -35,6 +36,10 @@ pairCredibleDevice(deviceId: string, transport: BluetoothTransport, callback: As
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
 
 **参数：**
 
@@ -91,6 +96,10 @@ pairCredibleDevice(deviceId: string, transport: BluetoothTransport): Promise&lt;
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
+
 **参数：**
 
 | 参数名      | 类型     | 必填   | 说明                                  |
@@ -134,56 +143,6 @@ try {
 ```
 
 
-## connection.cancelPairedDevice
-
-cancelPairedDevice(deviceId: string, callback: AsyncCallback&lt;void&gt;): void
-
-删除配对的远程设备。使用Callback异步回调。
-
-**系统接口**：此接口为系统接口。
-
-**需要权限**：ohos.permission.ACCESS_BLUETOOTH
-
-**系统能力**：SystemCapability.Communication.Bluetooth.Core
-
-**模型约束**：此接口仅可在Stage模型下使用。
-
-**参数：**
-
-| 参数名      | 类型     | 必填   | 说明                                    |
-| -------- | ------ | ---- | ------------------------------------- |
-| deviceId | string | 是    | 表示要删除的远程设备的地址，例如："11:22:33:44:55:66"。 |
-| callback | AsyncCallback&lt;void&gt; | 是    | 回调函数。当删除远程配对设备成功，err为undefined，否则为错误对象。   |
-
-**错误码**：
-
-以下错误码的详细介绍请参见[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
-
-| 错误码ID | 错误信息 |
-| -------- | ---------------------------- |
-|201 | Permission denied.                 |
-|202 | Non-system applications are not allowed to use system APIs. |
-|401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
-|801 | Capability not supported.          |
-|2900001 | Service stopped.                         |
-|2900003 | Bluetooth disabled.                 |
-|2900099 | Operation failed.                        |
-
-**示例：**
-
-```js
-import { BusinessError } from '@kit.BasicServicesKit';
-// callback
-try {
-    connection.cancelPairedDevice('11:22:33:44:55:66', (err: BusinessError) => {
-        console.info('cancelPairedDevice, device name err:' + JSON.stringify(err));
-    });
-} catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
-}
-```
-
-
 ## connection.getLocalProfileUuids
 
 getLocalProfileUuids(callback: AsyncCallback&lt;Array&lt;ProfileUuids&gt;&gt;): void
@@ -197,6 +156,10 @@ getLocalProfileUuids(callback: AsyncCallback&lt;Array&lt;ProfileUuids&gt;&gt;): 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
 
 **参数：**
 
@@ -246,6 +209,10 @@ getLocalProfileUuids(): Promise&lt;Array&lt;ProfileUuids&gt;&gt;
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
+
 **返回值：**
 
 | 类型                  | 说明            |
@@ -293,6 +260,12 @@ disconnectAllowedProfiles(deviceId: string, callback: AsyncCallback&lt;void&gt;)
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH 和 ohos.permission.MANAGE_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：11
+
+**ArkTS-Sta起始版本**：23
 
 **参数：**
 
@@ -348,6 +321,10 @@ getRemoteProductId(deviceId: string): string
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：11
+
+**ArkTS-Sta起始版本**：23
+
 **参数：**
 
 | 参数名      | 类型     | 必填   | 说明                                |
@@ -397,6 +374,10 @@ setRemoteDeviceType(deviceId: string, type: DeviceType): Promise&lt;void&gt;
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：12
+
+**ArkTS-Sta起始版本**：23
 
 **参数：**
 
@@ -452,6 +433,10 @@ getRemoteDeviceType(deviceId: string): Promise&lt;DeviceType&gt;
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：12
+
+**ArkTS-Sta起始版本**：23
+
 **参数**：
 
 | 参数名    | 类型      | 必填   | 说明                               |
@@ -504,6 +489,10 @@ controlDeviceAction(controlDeviceActionParams: ControlDeviceActionParams): Promi
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：15
+
+**ArkTS-Sta起始版本**：23
 
 **参数：**
 
@@ -566,6 +555,10 @@ updateCloudBluetoothDevice(trustedPairedDevices: TrustedPairedDevices): Promise&
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：15
+
+**ArkTS-Sta起始版本**：23
 
 **参数：**
 
@@ -653,6 +646,10 @@ pairDeviceOutOfBand(transport: BluetoothTransport, p192Data: OobData | null, p25
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：23
+
+**ArkTS-Sta起始版本**：26.1.0
+
 **参数：**
 
 | 参数名      | 类型     | 必填   | 说明                                  |
@@ -710,7 +707,6 @@ try {
 }
 ```
 
-
 ## connection.generateLocalOobData<sup>23+</sup>
 
 generateLocalOobData(transport: BluetoothTransport): Promise&lt;OobData&gt;
@@ -724,6 +720,10 @@ generateLocalOobData(transport: BluetoothTransport): Promise&lt;OobData&gt;
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：23
+
+**ArkTS-Sta起始版本**：26.1.0
 
 **参数：**
 
@@ -771,13 +771,15 @@ setCarKeyDfxData(deviceId: string, action: CarKeyActionType): void
 
 把车钥匙执行开卡、删卡操作的事件通知蓝牙，以便蓝牙模块记录相应的维测（DFX）数据用于后续问题定位。
 
-**起始版本**：26.0.0
-
 **系统接口**：此接口为系统接口。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：26.0.0
+
+**ArkTS-Sta起始版本**：26.1.0
 
 **参数**：
 
@@ -807,20 +809,21 @@ try {
 }
 ```
 
-
 ## connection.getCarKeyDfxData
 
 getCarKeyDfxData(): string
 
 获取车钥匙维测数据，例如蓝牙车钥匙连接、配对等维测数据。
 
-**起始版本**：26.0.0
-
 **系统接口**：此接口为系统接口。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：26.0.0
+
+**ArkTS-Sta起始版本**：26.1.0
 
 **返回值**：
 
@@ -849,7 +852,6 @@ try {
 }
 ```
 
-
 ## connection.getBleMacByBrMac
 
 getBleMacByBrMac(brMac: string): string
@@ -858,8 +860,6 @@ getBleMacByBrMac(brMac: string): string
 
 当双模设备的BR地址与BLE地址不同时，该设备会在已配对列表中呈现为BR和BLE两个条目，本接口用于识别这两个条目是否属于同一设备。参数brMac是某个已配对远程设备的实际BR地址，返回值则是同一远程设备的实际BLE地址。
 
-**起始版本**： 26.0.1
-
 **模型约束**： 此接口仅可在Stage模型下使用。
 
 **系统接口**： 此接口为系统接口。
@@ -867,6 +867,10 @@ getBleMacByBrMac(brMac: string): string
 **需要权限**： ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**： SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS-Dyn起始版本**：26.0.1
+
+**ArkTS-Sta起始版本**：26.1.0
 
 **参数**：
 
@@ -908,7 +912,6 @@ try {
 }
 ```
 
-
 ## PinRequiredParam
 
 描述配对请求参数。
@@ -916,6 +919,10 @@ try {
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**： 此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
 
 | 名称       | 类型   | 只读   | 可选   | 说明          |
 | -------- | ------ | ---- | ---- | ----------- |
@@ -930,6 +937,10 @@ try {
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**： 此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：15
+
+**ArkTS-Sta起始版本**：23
 
 | 名称       | 类型   | 只读   | 可选   | 说明          |
 | -------- | ------ | ---- | ---- | ----------- |
@@ -948,17 +959,20 @@ try {
 
 **模型约束**： 此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
+
 | 名称                               | 值    | 说明              |
 | -------------------------------- | ------ | --------------- |
 | PIN_TYPE_ENTER_PIN_CODE | 0 | 用户需要输入对端设备上显示的PIN码。<br/>此接口为系统接口。 |
-| PIN_TYPE_ENTER_PASSKEY  | 1 | 用户需要输入对端设备上显示的PASSKEY。<br/>此接口为系统接口。  |
-| PIN_TYPE_CONFIRM_PASSKEY  | 2 | 用户需要确认本地设备上显示的PASSKEY。<br/>此接口为系统接口。  |
-| PIN_TYPE_NO_PASSKEY_CONSENT  | 3 | 无PASSKEY，用户需要接受或拒绝配对请求。<br/>此接口为系统接口。  |
-| PIN_TYPE_NOTIFY_PASSKEY   | 4 | 本地设备显示PASSKEY，用户需要在对端设备上输入该PASSKEY。<br/>此接口为系统接口。  |
-| PIN_TYPE_DISPLAY_PIN_CODE    | 5 | bluetooth 2.0设备，用户需要输入对端设备上显示的PIN码。<br/>此接口为系统接口。  |
-| PIN_TYPE_OOB_CONSENT    | 6 | 用户需要接受或拒绝OOB配对请求。<br/>此接口为系统接口。  |
-| PIN_TYPE_PIN_16_DIGITS    | 7 | 用户需要输入对端设备上显示的16位PIN码。<br/>此接口为系统接口。  |
-
+| PIN_TYPE_ENTER_PASSKEY | 1 | 用户需要输入对端设备上显示的PASSKEY。<br/>此接口为系统接口。 |
+| PIN_TYPE_CONFIRM_PASSKEY | 2 | 用户需要确认本地设备上显示的PASSKEY。<br/>此接口为系统接口。 |
+| PIN_TYPE_NO_PASSKEY_CONSENT | 3 | 无PASSKEY，用户需要接受或拒绝配对请求。<br/>此接口为系统接口。 |
+| PIN_TYPE_NOTIFY_PASSKEY | 4 | 本地设备显示PASSKEY，用户需要在对端设备上输入该PASSKEY。<br/>此接口为系统接口。 |
+| PIN_TYPE_DISPLAY_PIN_CODE | 5 | bluetooth 2.0设备，用户需要输入对端设备上显示的PIN码。<br/>此接口为系统接口。 |
+| PIN_TYPE_OOB_CONSENT | 6 | 用户需要接受或拒绝OOB配对请求。<br/>此接口为系统接口。 |
+| PIN_TYPE_PIN_16_DIGITS | 7 | 用户需要输入对端设备上显示的16位PIN码。<br/>此接口为系统接口。 |
 
 
 ## DeviceType<sup>12+</sup>
@@ -971,16 +985,20 @@ try {
 
 **模型约束**： 此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：12
+
+**ArkTS-Sta起始版本**：23
+
 | 名称                               | 值    | 说明              |
 | -------------------------------- | ------ | --------------- |
 | DEVICE_TYPE_DEFAULT | 0 | 默认设备类型，与原类型一致。<br/>此接口为系统接口。 |
-| DEVICE_TYPE_CAR  | 1 | 汽车。<br/>此接口为系统接口。  |
-| DEVICE_TYPE_HEADSET  | 2 | 耳机。<br/>此接口为系统接口。  |
-| DEVICE_TYPE_HEARING   | 3 | 助听器<br/>此接口为系统接口。  |
-| DEVICE_TYPE_GLASSES    | 4 | 眼镜。<br/>此接口为系统接口。  |
-| DEVICE_TYPE_WATCH     | 5 | 手表。<br/>此接口为系统接口。  |
-| DEVICE_TYPE_SPEAKER     | 6 | 音响。<br/>此接口为系统接口。  |
-| DEVICE_TYPE_OTHERS     | 7 | 其他设备。<br/>此接口为系统接口。  |
+| DEVICE_TYPE_CAR | 1 | 汽车。<br/>此接口为系统接口。 |
+| DEVICE_TYPE_HEADSET | 2 | 耳机。<br/>此接口为系统接口。 |
+| DEVICE_TYPE_HEARING | 3 | 助听器<br/>此接口为系统接口。 |
+| DEVICE_TYPE_GLASSES | 4 | 眼镜。<br/>此接口为系统接口。 |
+| DEVICE_TYPE_WATCH | 5 | 手表。<br/>此接口为系统接口。 |
+| DEVICE_TYPE_SPEAKER | 6 | 音响。<br/>此接口为系统接口。 |
+| DEVICE_TYPE_OTHERS | 7 | 其他设备。<br/>此接口为系统接口。 |
 
 
 ## BatteryInfo<sup>12+</sup>
@@ -990,6 +1008,10 @@ try {
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**： 此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：12
+
+**ArkTS-Sta起始版本**：23
 
 | 名称       | 类型   | 只读   | 可选   | 说明          |
 | -------- | ------ | ---- | ---- | ----------- |
@@ -1005,6 +1027,10 @@ try {
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**： 此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：15
+
+**ArkTS-Sta起始版本**：23
 
 | 名称                               | 值    | 说明              |
 | -------------------------------- | ------ | --------------- |
@@ -1025,11 +1051,15 @@ try {
 
 **模型约束**： 此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：15
+
+**ArkTS-Sta起始版本**：23
+
 | 名称    | 值   | 说明       |
 | ------- | ---- | ---------- |
-| DISABLE | 0    | 表示禁用。 |
-| ENABLE  | 1    | 表示使能。 |
-| QUERY   | 2    | 表示查询。 |
+| DISABLE | 0 | 表示禁用。 |
+| ENABLE | 1 | 表示使能。 |
+| QUERY | 2 | 表示查询。 |
 
 
 ## ControlObject<sup>15+</sup>
@@ -1042,11 +1072,15 @@ try {
 
 **模型约束**： 此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：15
+
+**ArkTS-Sta起始版本**：23
+
 | 名称           | 值   | 说明                 |
 | -------------- | ---- | -------------------- |
-| LEFT_EAR       | 0    | 表示控制对象是左耳。 |
-| RIGHT_EAR      | 1    | 表示控制对象是右耳。 |
-| LEFT_RIGHT_EAR | 2    | 表示控制对象是双耳。 |
+| LEFT_EAR | 0 | 表示控制对象是左耳。 |
+| RIGHT_EAR | 1 | 表示控制对象是右耳。 |
+| LEFT_RIGHT_EAR | 2 | 表示控制对象是双耳。 |
 
 
 ## TrustedPairedDevices<sup>15+</sup>
@@ -1058,6 +1092,10 @@ try {
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**： 此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：15
+
+**ArkTS-Sta起始版本**：23
 
 | 名称       | 类型   | 只读   | 可选   | 说明          |
 | -------- | ------ | ---- | ---- | ----------- |
@@ -1073,6 +1111,10 @@ try {
 
 **模型约束**： 此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：15
+
+**ArkTS-Sta起始版本**：23
+
 | 名称       | 类型   | 只读   | 可选   | 说明          |
 | -------- | ------ | ---- | ---- | ----------- |
 | sn  | string | 否    | 否    | 表示设备的序列号。   |
@@ -1086,11 +1128,11 @@ try {
 | serviceId  | string | 否    | 否    | 表示设备ID。   |
 | deviceName  | string | 否    | 否    | 表示设备名字。   |
 | uuids  | string | 否    | 否    | 表示设备的UUID。   |
-| bluetoothClass  | number | 否    | 否    | 表示远端设备类型。   |
+| bluetoothClass | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否 | 否 | 表示远端设备类型。 |
 | token  | ArrayBuffer | 否    | 否    | 表示设备的token信息。   |
-| deviceNameTime  | number | 否    | 否    | 表示设备名字的修改时间。   |
+| deviceNameTime | ArkTS-Dyn: number<br>ArkTS-Sta: long | 否 | 否 | 表示设备名字的修改时间。 |
 | secureAdvertisingInfo  | ArrayBuffer | 否    | 否    | 表示设备广播信息。   |
-| pairState  | number | 否    | 否    | 表示设备配对状态。   |
+| pairState | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否 | 否 | 表示设备配对状态。 |
 
 ## OobData<sup>23+</sup>
 
@@ -1102,6 +1144,10 @@ try {
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：23
+
+**ArkTS-Sta起始版本**：26.1.0
+
 | 名称       | 类型   | 只读   | 可选   | 说明          |
 | -------- | ------ | ---- | ---- | ----------- |
 | deviceId  | [BluetoothAddress](js-apis-bluetooth-common.md#bluetoothaddress) | 否    | 否    | 蓝牙设备的地址信息。<br>- 在使用OobData时，[BluetoothAddress](js-apis-bluetooth-common.md#bluetoothaddress)中的address、addressType和rawAddressType均为必选参数，且addressType必须设置为REAL。|
@@ -1109,7 +1155,6 @@ try {
 | randomizerHash | Uint8Array | 否 | 是 | 随机哈希值，长度为16个Byte。若不设置该值，则默认值为全0。 |
 | deviceName | string | 否 | 是 | 蓝牙设备的名称。若不设置该值，则默认值为空字符串。|
 | deviceRole | [DeviceRole](#devicerole23) | 否 | 是 | 蓝牙设备在连接过程中的角色。若不设置该值，则默认值为DEVICE_ROLE_PERIPHERAL_ONLY。|
-
 
 ## DeviceRole<sup>23+</sup>
 
@@ -1121,18 +1166,20 @@ try {
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：23
+
+**ArkTS-Sta起始版本**：26.1.0
+
 | 名称           | 值   | 说明                 |
 | -------------- | ---- | -------------------- |
-| DEVICE_ROLE_PERIPHERAL_ONLY       | 0    | 表示该蓝牙设备仅支持作为外围设备。 |
-| DEVICE_ROLE_CENTRAL_ONLY      | 1    | 表示该蓝牙设备仅支持作为中心设备。 |
-| DEVICE_ROLE_BOTH_PREFER_PERIPHERAL | 2    | 表示该蓝牙设备既可以作为中心设备，也可以作为外围设备，但优先作为外围设备。 |
-| DEVICE_ROLE_BOTH_PREFER_CENTRAL | 3    |  表示该蓝牙设备既可以作为中心设备，也可以作为外围设备，但优先作为中心设备。  |
+| DEVICE_ROLE_PERIPHERAL_ONLY | 0 | 表示该蓝牙设备仅支持作为外围设备。 |
+| DEVICE_ROLE_CENTRAL_ONLY | 1 | 表示该蓝牙设备仅支持作为中心设备。 |
+| DEVICE_ROLE_BOTH_PREFER_PERIPHERAL | 2 | 表示该蓝牙设备既可以作为中心设备，也可以作为外围设备，但优先作为外围设备。 |
+| DEVICE_ROLE_BOTH_PREFER_CENTRAL | 3 | 表示该蓝牙设备既可以作为中心设备，也可以作为外围设备，但优先作为中心设备。 |
 
 ## CarKeyActionType
 
 枚举，车钥匙执行的操作。
-
-**起始版本**：26.0.0
 
 **系统接口**：此接口为系统接口。
 
@@ -1140,7 +1187,11 @@ try {
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：26.0.0
+
+**ArkTS-Sta起始版本**：26.1.0
+
 | 名称           | 值   | 说明                 |
 | -------------- | ---- | -------------------- |
-| CAR_KEY_ACTION_ADD       | 0    | 表示车钥匙执行开卡操作。 |
-| CAR_KEY_ACTION_DELETE      | 1    | 表示车钥匙执行删卡操作。 |
+| CAR_KEY_ACTION_ADD | 0 | 表示车钥匙执行开卡操作。 |
+| CAR_KEY_ACTION_DELETE | 1 | 表示车钥匙执行删卡操作。 |

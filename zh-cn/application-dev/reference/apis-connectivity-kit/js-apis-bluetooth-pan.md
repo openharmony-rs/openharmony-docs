@@ -29,6 +29,10 @@ type BaseProfile = baseProfile.BaseProfile
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：26.1.0
+
 | 类型                            | 说明         |
 | ----------------------------- | ---------- |
 | [baseProfile.BaseProfile](js-apis-bluetooth-baseProfile.md#baseprofile) | 基础Profile接口定义。 |
@@ -42,6 +46,10 @@ createPanProfile(): PanProfile
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：26.1.0
 
 **返回值**：
 
@@ -81,11 +89,13 @@ isPanSupported(): boolean
 
 本端作为NAP角色时使用，查询本端设备是否支持PAN能力。
 
-**起始版本**：26.0.0
-
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：26.0.0
+
+**ArkTS-Sta起始版本**：26.1.0
 
 **返回值**：
 
@@ -118,13 +128,15 @@ isTetheringOn(): boolean
 
 本端作为NAP时使用，获取本端网络共享状态。
 
-**起始版本**：26.0.0
-
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：26.1.0
 
 **返回值**：
 
@@ -140,7 +152,6 @@ isTetheringOn(): boolean
 | -------- | ---------------------------- |
 |201 | Permission denied.                 |
 |801 | Capability not supported. Only can be called on phone, tablet, and 2in1 devices. Failed to call the API when the short-range chip is not inserted on 2in1 device.          |
-
 
 **示例**：
 

@@ -475,19 +475,19 @@ struct KeyboardAvoidExample3 {
         Button('OFFSET')
           .onClick(() => {
             this.getUIContext().setKeyboardAvoidMode(KeyboardAvoidMode.OFFSET);
-            hilog.info(0x0000, 'keyboardAvoidMode: %{public}s', JSON.stringify(this.getUIContext().getKeyboardAvoidMode()));
+            hilog.info(0x0000, 'testTag', 'keyboardAvoidMode: %{public}s', JSON.stringify(this.getUIContext().getKeyboardAvoidMode()));
           })
           .layoutWeight(1)
         Button('RESIZE')
           .onClick(() => {
             this.getUIContext().setKeyboardAvoidMode(KeyboardAvoidMode.RESIZE);
-            hilog.info(0x0000, 'keyboardAvoidMode: %{public}s', JSON.stringify(this.getUIContext().getKeyboardAvoidMode()));
+            hilog.info(0x0000, 'testTag', 'keyboardAvoidMode: %{public}s', JSON.stringify(this.getUIContext().getKeyboardAvoidMode()));
           })
           .layoutWeight(1)
         Button('NONE')
           .onClick(() => {
             this.getUIContext().setKeyboardAvoidMode(KeyboardAvoidMode.NONE);
-            hilog.info(0x0000, 'keyboardAvoidMode: %{public}s', JSON.stringify(this.getUIContext().getKeyboardAvoidMode()));
+            hilog.info(0x0000, 'testTag', 'keyboardAvoidMode: %{public}s', JSON.stringify(this.getUIContext().getKeyboardAvoidMode()));
           })
           .layoutWeight(1)
       }

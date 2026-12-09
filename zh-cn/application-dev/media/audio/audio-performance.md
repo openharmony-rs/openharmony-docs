@@ -151,3 +151,8 @@ HiSmartPerf工具完整的介绍可参考指南：[HiSmartPerf](https://develope
 ### 视频音画不同步
 
 音画同步有两类常见原因，一类是时间戳未正确使用，一类是输出时延过大。需要结合发生不同步的实际情况，尤其是音视频快慢情况进行分析。
+
+## 相关资源
+
+- [音频工作组管理](audio-workgroup.md)
+- [播放卡顿、杂音定位指导](audio-playback-performance-troubleshooting.md)

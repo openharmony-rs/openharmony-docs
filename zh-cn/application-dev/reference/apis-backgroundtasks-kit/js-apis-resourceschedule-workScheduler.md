@@ -129,7 +129,7 @@ stopWork(work: WorkInfo, needCancel?: boolean): void
 | 参数名        | 类型                    | 必填   | 说明         |
 | ---------- | --------------------- | ---- | ---------- |
 | work       | [WorkInfo](#workinfo) | 是    | 要停止或移除的延迟任务。 |
-| needCancel | boolean               | 否    | 是否需要移除任务。<br>true表示停止并移除，false表示只停止不移除。默认为false。|
+| needCancel | boolean               | 否    | 是否移除任务，默认为false。设为true时将停止并移除任务，彻底释放系统资源，适用于后续不再使用的任务；设为false时仅停止任务而不移除，适用于未来可能需要重新触发的场景。|
 
 **错误码：**
 
@@ -537,7 +537,7 @@ isLastWorkTimeOut(workId: number, callback : AsyncCallback\<void>): boolean
 | 参数名      | 类型                   | 必填   | 说明                                       |
 | -------- | -------------------- | ---- | ---------------------------------------- |
 | workId   | number               | 是    | 延迟任务ID。指定延迟任务的唯一标识符，用于检查延迟任务的最后一次执行是否超时。|
-| callback | AsyncCallback\<void> | 是    | 回调函数。 |
+| callback | AsyncCallback\<void> | 是    | 检查延迟任务最后一次执行是否超时的回调函数。检查成功时error为undefined，失败时返回对应的错误对象。 |
 
 **返回值：**
 

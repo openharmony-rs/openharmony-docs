@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / 图片处理服务"]
+description: "介绍基于依赖JS对象的Image C API完成图片编码的方法，将PixelMap编码为JPEG、WebP等格式。该接口不再增加新功能，推荐使用Image_NativeModule替代。"
+keywords: [图片编码, Image C API, ImagePacker, JPEG, WebP, PNG, HEIF, 依赖JS对象, image_packer_mdk]
+doctype: guide
+status: not_recommended
+---
+
 # 图片编码
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->

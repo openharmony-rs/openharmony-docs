@@ -37,7 +37,7 @@ ArkTS-Sta提供了[If](../../reference/apis-arkui/arkui-ts/ts-rendering-control-
 
 3. 执行新分支的构建函数，将生成的子组件添加到if父容器中。如果缺少适用的else分支，则不创建任何内容。
 
-条件可以包含Typescript表达式。构建函数中的表达式不得更改应用程序状态。
+条件可以包含TypeScript表达式。构建函数中的表达式不得更改应用程序状态。
 
 ## 使用场景
 

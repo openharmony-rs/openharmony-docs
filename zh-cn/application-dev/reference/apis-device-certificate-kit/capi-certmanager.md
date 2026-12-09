@@ -9,7 +9,7 @@
 
 ## 概述
 
-CertManager向应用提供证书管理能力，支持证书凭据的管理和操作，应用可以获取特定类型证书详情。
+CertManager向应用提供证书管理能力，支持证书和凭据的查询与导入。
 
 **起始版本：** 22
 
@@ -17,4 +17,4 @@ CertManager向应用提供证书管理能力，支持证书凭据的管理和操
 
 | 名称 | 描述 |
 | -- | -- |
-| [cm_native_api.h](capi-cm-native-api-h.md) | 声明用于获取特定类型证书详情的接口。 |
+| [cm_native_api.h](capi-cm-native-api-h.md) | 声明用于查询不同类型证书和凭据的列表与详情以及导入USB Key证书的接口。 |

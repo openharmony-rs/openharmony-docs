@@ -870,6 +870,7 @@ ArkTS-Dyn示例：
             if (event) {
               console.error('getErrorInfo:' + event.error.getErrorInfo());
               console.error('getErrorCode:' + event.error.getErrorCode());
+              console.error('getCustomErrorCode:' + event.error.getCustomErrorCode());
               console.info('url:' + event.request.getRequestUrl());
               console.info('isMainFrame:' + event.request.isMainFrame());
               console.info('isRedirect:' + event.request.isRedirect());
@@ -905,6 +906,7 @@ ArkTS-Sta示例：
             if (event) {
               console.error('getErrorInfo:' + event.error.getErrorInfo());
               console.error('getErrorCode:' + event.error.getErrorCode());
+              console.error('getCustomErrorCode:' + event.error.getCustomErrorCode());
               console.info('url:' + event.request.getRequestUrl());
               console.info('isMainFrame:' + event.request.isMainFrame());
               console.info('isRedirect:' + event.request.isRedirect());
@@ -3201,7 +3203,7 @@ ArkTS-Sta: onVerifyPin(callback: OnVerifyPinCallback | undefined)
 | ------ | ------ | ---- | --------------------- |
 | callback  | ArkTS-Dyn: [OnVerifyPinCallback](./arkts-basic-components-web-t.md#onverifypincallback22)<br/>ArkTS-Sta: [OnVerifyPinCallback](./arkts-basic-components-web-t.md#onverifypincallback22) \| undefined | 是 | 当需要用户进行PIN码认证时触发的回调。  |
 
-  **示例：**
+**示例：**
 
 ArkTS-Dyn示例：
 
@@ -6786,8 +6788,9 @@ ArkTS-Dyn示例：
     build() {
       Column() {
         Web({ src: 'www.example.com', controller: this.controller })
-          .onSafeBrowsingCheckResult((threatType: ThreatType) => {
-            console.info("onSafeBrowsingCheckResult: [threatType]= " + threatType);
+          .onSafeBrowsingCheckResult((callback) => {
+            let json: ThreatType = JSON.parse(JSON.stringify(callback)).threatType;
+            console.info("onSafeBrowsingCheckFinish: [threatType]= " + json);
           })
       }
     }

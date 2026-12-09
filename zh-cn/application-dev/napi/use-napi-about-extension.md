@@ -69,7 +69,7 @@ cpp部分代码
 // 模块加载
 static napi_value Add(napi_env env, napi_callback_info info)
 {
-    // 接受传入两个参数
+    // 接收传入两个参数
     size_t requireArgc = 2;
     size_t argc = 2;
     napi_value args[2] = {nullptr};
@@ -1433,6 +1433,7 @@ target_link_libraries(entry PUBLIC libace_napi.z.so libhilog_ndk.z.so)
 cpp部分代码
 
 ```cpp
+#include <cstring>
 #include "napi/native_api.h"
 
 static napi_value TestNapiWrapEnhance(napi_env env, napi_callback_info info)
@@ -1562,6 +1563,23 @@ testNapi.testNapiWrapEnhance();
 **napi_throw_business_error**
 
 [使用扩展的Node-API接口抛出ArkTS异常](use-napi-about-error.md)
+
+## napi支持基于调用点内联缓存的快速属性访问
+
+### 接口描述
+
+| 接口                      | 描述                                                         |
+| ------------------------- | ------------------------------------------------------------ |
+| napi_create_callsite_info | 创建调用点信息句柄，用于缓存属性访问的内联缓存信息。        |
+| napi_delete_callsite_info | 删除调用点信息句柄，释放关联的缓存资源。                    |
+| napi_get_property_with_callsite_info | 使用调用点信息快速获取对象属性值，在缓存命中时跳过常规属性查找流程。 |
+| napi_set_property_with_callsite_info | 使用调用点信息快速设置对象属性值，在缓存命中时跳过常规属性设置流程。 |
+
+### 使用示例
+
+**napi_create_callsite_info、napi_delete_callsite_info、napi_get_property_with_callsite_info、napi_set_property_with_callsite_info**
+
+[使用扩展的Node-API接口加速属性访问](use-napi-about-fast-property-access.md)
 
 ## napi支持获取global handle数量
 

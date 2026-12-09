@@ -7,7 +7,7 @@
 <!--Tester: @liangchengguang-->
 <!--Adviser: @HelloCrease-->
 
-本模块提供三方应用与系统命令行工具（CLI）的交互能力，可以查询CLI工具信息、执行Shell命令，以及管理会话。会话在调用execCmd接口时创建，用于跟踪命令的执行状态和结果。
+本模块提供三方应用与系统命令行工具（CLI）的交互能力，可以查询CLI工具信息、执行CLI命令字符串或Shell命令，以及管理会话。会话在调用execCmd接口时创建，用于跟踪命令的执行状态和结果。
 
 **起始版本：** 26.0.1
 
@@ -19,7 +19,7 @@ import { cliManager } from '@kit.AbilityKit';
 
 ## ExecCmdOptions
 
-执行Shell命令的可选参数。可用于指定工作目录、环境变量、是否后台运行、前台执行时长、超时时长、安全策略及事件回调。
+执行CLI命令字符串或Shell命令的可选参数。可用于指定工作目录、环境变量、是否后台运行、前台执行时长、超时时长、安全策略及事件回调。
 
 **起始版本：** 26.0.1
 
@@ -35,7 +35,6 @@ import { cliManager } from '@kit.AbilityKit';
 | yieldMs    | number | 否 | 是 | 命令前台执行时长，单位为毫秒。取值范围：0 ~ 1000 * timeout，默认值：0。超出取值范围时抛出错误码401。 |
 | timeout    | number | 否 | 是 | 命令执行超时时长，单位为秒。取值范围：0 ~ 1800。默认值：1800，传0表示不会超时。超出取值范围时抛出错误码401。 |
 | policy     | string | 否 | 是 | 安全策略，参数格式为JSON字符串。 |
-| subjectId  | string | 否 | 是 | Agent所代表实体的唯一标识符。默认值：空字符串。字符串长度不能超过8192字节，超出时抛出错误码401。<br>**起始版本：** 26.1.0 |
 | callback   | [ToolEventCallback](js-apis-inner-application-toolEventCallback.md) | 否 | 是 | 事件回调函数，用于接收工具事件。若提供该参数，将自动订阅会话事件。 |
 
 ## ExecResult
@@ -59,7 +58,7 @@ CLI工具执行的结果。包含CLI工具的退出码、标准输出、标准�
 
 ## SessionStatus
 
-执行CLI工具时，系统会为调用方和CLI工具建立一个会话，此字段描述会话状态。
+执行CLI工具时，系统会为调用方和CLI工具建立一个会话，此枚举描述会话状态。
 
 **起始版本：** 26.0.1
 
@@ -75,7 +74,7 @@ CLI工具执行的结果。包含CLI工具的退出码、标准输出、标准�
 
 ## CliSessionInfo
 
-执行CLI工具时，系统会为调用方和CLI工具建立一个会话，此字段描述会话信息的格式。
+执行CLI工具时，系统会为调用方和CLI工具建立一个会话，此接口描述会话信息的格式。
 
 **起始版本：** 26.0.1
 
@@ -85,7 +84,7 @@ CLI工具执行的结果。包含CLI工具的退出码、标准输出、标准�
 
 | 名称      | 类型 | 只读 | 可选 | 说明 |
 | --------- | ---- | ---- | --- | ------------------ |
-| sessionId  | string | 否 | 否 | 会话id。 |
+| sessionId  | string | 否 | 否 | 会话ID。 |
 | toolName  | string | 否 | 否 | 工具名称。 |
 | status  | [SessionStatus](#sessionstatus) | 否 | 否 | 会话状态。 |
 | result  | [ExecResult](#execresult) | 否 | 是 | 工具执行结果。默认值：undefined。 |
@@ -98,11 +97,9 @@ queryToolSummaries(): Promise\<Array\<ToolSummary>>
 
 **ArkTS-Dyn起始版本：** 26.1.0
 
-**ArkTS-Sta起始版本：** 26.1.0
-
 **模型约束**：此接口仅可在Stage模型下使用。
 
-**需要权限**：ohos.permission.QUERY_CLI_TOOL 或 ohos.permission.QUERY_PUBLIC_CLI_TOOL
+**需要权限**：ohos.permission.QUERY_CLI_TOOL（仅系统应用可配置）或 ohos.permission.QUERY_PUBLIC_CLI_TOOL
 
 **系统能力**：SystemCapability.Ability.AgentRuntime.Core
 
@@ -119,7 +116,7 @@ queryToolSummaries(): Promise\<Array\<ToolSummary>>
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
 | 201      | Permission verification failed. The application does not have the permission required to call the API. |
-| 35600050 | System Error. 1. Failed to connect to the system service; 2. The system service failed to communicate with the dependent module. |
+| 35600050 | System Error. 1. Connect to system service failed; 2.System service failed to communicate with dependency module. |
 
 **示例：**
 
@@ -152,11 +149,9 @@ queryTools(): Promise\<Array\<ToolInfo\>\>
 
 **ArkTS-Dyn起始版本：** 26.1.0
 
-**ArkTS-Sta起始版本：** 26.1.0
-
 **模型约束**：此接口仅可在Stage模型下使用。
 
-**需要权限**：ohos.permission.QUERY_CLI_TOOL 或 ohos.permission.QUERY_PUBLIC_CLI_TOOL
+**需要权限**：ohos.permission.QUERY_CLI_TOOL（仅系统应用可配置）或 ohos.permission.QUERY_PUBLIC_CLI_TOOL
 
 **系统能力**：SystemCapability.Ability.AgentRuntime.Core
 
@@ -173,7 +168,7 @@ queryTools(): Promise\<Array\<ToolInfo\>\>
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
 | 201      | Permission verification failed. The application does not have the permission required to call the API. |
-| 35600050 | System Error. 1. Failed to connect to the system service; 2. The system service failed to communicate with the dependent module. |
+| 35600050 | System Error. 1. Connect to system service failed; 2.System service failed to communicate with dependency module. |
 
 **示例：**
 
@@ -206,11 +201,9 @@ getToolInfoByName(toolName: string): Promise\<ToolInfo\>
 
 **ArkTS-Dyn起始版本：** 26.1.0
 
-**ArkTS-Sta起始版本：** 26.1.0
-
 **模型约束**：此接口仅可在Stage模型下使用。
 
-**需要权限**：ohos.permission.QUERY_CLI_TOOL 或 ohos.permission.QUERY_PUBLIC_CLI_TOOL
+**需要权限**：ohos.permission.QUERY_CLI_TOOL（仅系统应用可配置）或 ohos.permission.QUERY_PUBLIC_CLI_TOOL
 
 **系统能力**：SystemCapability.Ability.AgentRuntime.Core
 
@@ -234,7 +227,7 @@ getToolInfoByName(toolName: string): Promise\<ToolInfo\>
 | -------- | ------------------------------------------------------------ |
 | 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 35600030 | No tool with the specified name exists.                      |
-| 35600050 | System Error. 1. Failed to connect to the system service; 2. The system service failed to communicate with the dependent module. |
+| 35600050 | System Error. 1. Connect to system service failed; 2.System service failed to communicate with dependency module. |
 
 **示例：**
 
@@ -261,7 +254,7 @@ try {
 
 execCmd(cmd: string, execCmdOptions?: ExecCmdOptions): Promise\<CliSessionInfo\>
 
-执行Shell命令，返回会话信息。使用Promise异步回调。
+执行CLI命令字符串或Shell命令，返回会话信息。使用Promise异步回调。
 
 **起始版本：** 26.0.1
 
@@ -277,7 +270,7 @@ execCmd(cmd: string, execCmdOptions?: ExecCmdOptions): Promise\<CliSessionInfo\>
 
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| cmd | string | 是 | 要执行的Shell命令。 |
+| cmd | string | 是 | 要执行的命令，可为Shell命令或CLI命令字符串。 |
 | execCmdOptions | [ExecCmdOptions](#execcmdoptions) | 否 | 执行命令的可选参数。默认值：详见[ExecCmdOptions](#execcmdoptions)的具体属性默认值。 |
 
 **返回值：**
@@ -331,7 +324,7 @@ try {
 
 subscribeSession(sessionId: string, callback: ToolEventCallback): Promise\<void\>
 
-订阅指定CLI工具会话的事件。会话运行期间，CLI工具产生的标准输出、标准错误、退出或错误事件通过回调返回。
+订阅指定CLI工具会话的事件。会话运行期间，CLI工具产生的标准输出、标准错误输出、退出或错误事件通过回调返回。
 
 > **说明：**
 >
@@ -342,7 +335,7 @@ subscribeSession(sessionId: string, callback: ToolEventCallback): Promise\<void\
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
-**需要权限**：ohos.permission.EXEC_CLI_TOOL（系统应用可配置）或 ohos.permission.EXEC_PUBLIC_CLI_TOOL
+**需要权限**：ohos.permission.EXEC_CLI_TOOL（仅系统应用可配置）或 ohos.permission.EXEC_PUBLIC_CLI_TOOL
 
 **系统能力**：SystemCapability.Ability.AgentRuntime.Core
 
@@ -412,7 +405,7 @@ clearSession(sessionId: string): Promise\<void\>
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
-**需要权限**：ohos.permission.EXEC_CLI_TOOL（系统应用可配置）或 ohos.permission.EXEC_PUBLIC_CLI_TOOL
+**需要权限**：ohos.permission.EXEC_CLI_TOOL（仅系统应用可配置）或 ohos.permission.EXEC_PUBLIC_CLI_TOOL
 
 **系统能力**：SystemCapability.Ability.AgentRuntime.Core
 
@@ -534,7 +527,7 @@ sendMessage(sessionId: string, message: string): Promise\<void\>
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
-**需要权限**：ohos.permission.EXEC_CLI_TOOL（系统应用可配置）或 ohos.permission.EXEC_PUBLIC_CLI_TOOL
+**需要权限**：ohos.permission.EXEC_CLI_TOOL（仅系统应用可配置）或 ohos.permission.EXEC_PUBLIC_CLI_TOOL
 
 **系统能力**：SystemCapability.Ability.AgentRuntime.Core
 

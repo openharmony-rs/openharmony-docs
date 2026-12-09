@@ -35,6 +35,10 @@ cancelPairedDevice(deviceId: string): boolean
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：8
+
 **参数：**
 
 | 参数名      | 类型     | 必填   | 说明                                    |

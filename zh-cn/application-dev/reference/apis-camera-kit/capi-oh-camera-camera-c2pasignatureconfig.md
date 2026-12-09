@@ -14,7 +14,7 @@ typedef struct OH_Camera_C2PASignatureConfig OH_Camera_C2PASignatureConfig
 
 C2PA（Coalition for Content Provenance and Authenticity）签名配置。
 
-**起始版本：** 26.0.1
+**起始版本：** 26.1.0
 
 **相关模块：** [OH_Camera](capi-oh-camera.md)
 

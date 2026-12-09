@@ -25,13 +25,15 @@ isBasSupported(): boolean
 
 判断本机设备是否可以获取远端设备的电量。
 
-**起始版本**：26.0.0
-
 **系统接口**：此接口为系统接口。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：26.0.0
+
+**ArkTS-Sta起始版本**：26.1.0
 
 **返回值**：
 
@@ -70,8 +72,6 @@ getRemoteDeviceBatteryInfo(deviceId: BluetoothAddress): Promise&lt;BatteryInfo&g
 - 对端蓝牙设备的电量信息变更通过[onBatteryChange](#basonbatterychange)的回调结果获取。
 - 此接口支持使用对端设备的实际MAC地址和随机MAC地址获取电量信息。
 
-**起始版本**：26.0.0
-
 **系统接口**：此接口为系统接口。
 
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
@@ -79,6 +79,10 @@ getRemoteDeviceBatteryInfo(deviceId: BluetoothAddress): Promise&lt;BatteryInfo&g
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：26.0.0
+
+**ArkTS-Sta起始版本**：26.1.0
 
 **参数**：
 
@@ -136,8 +140,6 @@ onBatteryChange(callback: Callback&lt;BatteryInfo&gt;): void
 - 只有支持蓝牙标准协议定义的电量服务（UUID：0000180F-0000-1000-8000-00805F9B34FB）的BLE远端设备才支持上报电量信息，不可与[connection.on('batteryChange')](js-apis-bluetooth-connection.md#connectiononbatterychange12)混用。
 - 调用此接口会立即上报已连接电量服务设备的最新有效电量信息，后续仅当远端设备电量信息发生变化时上报电量信息。
 
-**起始版本**：26.0.0
-
 **系统接口**：此接口为系统接口。
 
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
@@ -145,6 +147,10 @@ onBatteryChange(callback: Callback&lt;BatteryInfo&gt;): void
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：26.0.0
+
+**ArkTS-Sta起始版本**：26.1.0
 
 **参数**：
 
@@ -185,8 +191,6 @@ offBatteryChange(callback?: Callback&lt;BatteryInfo&gt;): void
 
 不可与[connection.off('batteryChange')](js-apis-bluetooth-connection.md#connectionoffbatterychange12)混用。
 
-**起始版本**：26.0.0
-
 **系统接口**：此接口为系统接口。
 
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
@@ -194,6 +198,10 @@ offBatteryChange(callback?: Callback&lt;BatteryInfo&gt;): void
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：26.0.0
+
+**ArkTS-Sta起始版本**：26.1.0
 
 **参数**：
 
@@ -231,13 +239,15 @@ try {
 
 描述设备的电量信息。
 
-**起始版本**：26.0.0
-
 **系统接口**：此接口为系统接口。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：26.0.0
+
+**ArkTS-Sta起始版本**：26.1.0
 
 | 名称       | 类型   | 只读   | 可选   | 说明          |
 | -------- | ------ | ---- | ---- | ----------- |

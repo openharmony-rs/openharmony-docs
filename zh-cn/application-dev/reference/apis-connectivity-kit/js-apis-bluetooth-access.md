@@ -11,6 +11,7 @@
 
 > **说明：**
 >
+> 本模块同时支持ArkTS-Dyn、ArkTS-Sta。
 > 本模块首批接口从API version 10开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
 
 ## 导入模块
@@ -34,6 +35,10 @@ enableBluetooth(): void
 **原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
 
 **错误码**：
 
@@ -73,6 +78,10 @@ enableBluetoothAsync(): Promise&lt;void&gt;
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
+**ArkTS-Dyn起始版本**：20
+
+**ArkTS-Sta起始版本**：23
+
 **返回值**：
 
 | 类型                | 说明                                   |
@@ -88,8 +97,8 @@ enableBluetoothAsync(): Promise&lt;void&gt;
 | 201      | Permission denied.         |
 | 801      | Capability not supported.  |
 | 2900001  | Service stopped.           |
-| 2900013  | The user does not respond. |
-| 2900014  | User refuse the action.    |
+| 2900013  | The user did not respond. |
+| 2900014  | The user refused the action.    |
 | 2900099  | Operation failed.          |
 
 **示例**：
@@ -122,6 +131,10 @@ disableBluetooth(): void
 **原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
 
 **错误码**：
 
@@ -161,6 +174,10 @@ disableBluetoothAsync(): Promise&lt;void&gt;
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
+**ArkTS-Dyn起始版本**：20
+
+**ArkTS-Sta起始版本**：23
+
 **返回值**：
 
 | 类型                | 说明                                   |
@@ -176,8 +193,8 @@ disableBluetoothAsync(): Promise&lt;void&gt;
 | 201      | Permission denied.         |
 | 801      | Capability not supported.  |
 | 2900001  | Service stopped.           |
-| 2900013  | The user does not respond. |
-| 2900014  | User refuse the action.    |
+| 2900013  | The user did not respond. |
+| 2900014  | The user refused the action.    |
 | 2900099  | Operation failed.          |
 
 **示例**：
@@ -208,6 +225,10 @@ getState(): BluetoothState
 **原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
 
 **返回值**：
 
@@ -251,6 +272,12 @@ on(type: 'stateChange', callback: Callback&lt;BluetoothState&gt;): void
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**相关接口**：该接口对应的ArkTS-Sta接口是[access.onStateChange](#accessonstatechange-1)。
+
+**ArkTS-Dyn起始版本**：10
+
 **参数**：
 
 | 参数名   | 类型                                               | 必填  | 说明                                                       |
@@ -284,6 +311,50 @@ try {
 }
 ```
 
+## access.onStateChange
+
+onStateChange(callback: Callback&lt;BluetoothState&gt;): void
+
+订阅本端蓝牙开关状态变化事件。使用callback异步回调。从API18开始不再校验ohos.permission.ACCESS_BLUETOOTH权限。
+
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS模式**：该接口仅适用于ArkTS-Sta。
+
+**相关接口**：该接口对应的ArkTS-Dyn接口是[access.on('stateChange')](#accessonstatechange)。
+
+**ArkTS-Sta起始版本**：23
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| callback | Callback&lt;BluetoothState&gt; | 是 | 回调函数，返回蓝牙开关状态。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 801 | Capability not supported. |
+| 2900099 | Operation failed. |
+
+**示例**：
+
+```js
+import { BusinessError } from '@kit.BasicServicesKit';
+
+function onReceiveEvent(data: access.BluetoothState) {
+    console.info('bluetooth state = '+ JSON.stringify(data));
+}
+try {
+    access.onStateChange(onReceiveEvent);
+} catch (err) {
+    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+}
+```
+
 ## access.off('stateChange')
 
 off(type: 'stateChange', callback?: Callback&lt;BluetoothState&gt;): void
@@ -296,6 +367,12 @@ off(type: 'stateChange', callback?: Callback&lt;BluetoothState&gt;): void
 **原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**相关接口**：该接口对应的ArkTS-Sta接口是[access.offStateChange](#accessoffstatechange-1)。
+
+**ArkTS-Dyn起始版本**：10
 
 **参数**：
 
@@ -331,6 +408,51 @@ try {
 }
 ```
 
+## access.offStateChange
+
+offStateChange(callback?: Callback&lt;BluetoothState&gt;): void
+
+取消订阅本端蓝牙开关状态变化事件。使用callback异步回调。从API18开始不再校验ohos.permission.ACCESS_BLUETOOTH权限。
+
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS模式**：该接口仅适用于ArkTS-Sta。
+
+**相关接口**：该接口对应的ArkTS-Dyn接口是[access.off('stateChange')](#accessoffstatechange)。
+
+**ArkTS-Sta起始版本**：23
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| callback | Callback&lt;BluetoothState&gt; | 否 | 回调函数，与[access.onStateChange](#accessonstatechange-1)中注册的回调函数一致。<br>该参数为可选参数，若不填写，则取消订阅该事件的所有回调函数。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 801 | Capability not supported. |
+| 2900099 | Operation failed. |
+
+**示例**：
+
+```js
+import { BusinessError } from '@kit.BasicServicesKit';
+
+function onReceiveEvent(data: access.BluetoothState) {
+    console.info('bluetooth state = '+ JSON.stringify(data));
+}
+try {
+    access.onStateChange(onReceiveEvent);
+    access.offStateChange(onReceiveEvent);
+} catch (err) {
+    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+}
+```
+
 ## access.addPersistentDeviceId<sup>16+</sup>
 
 addPersistentDeviceId(deviceId: string): Promise&lt;void&gt;
@@ -346,6 +468,10 @@ addPersistentDeviceId(deviceId: string): Promise&lt;void&gt;
 **原子化服务API**：从API version 16开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS-Dyn起始版本**：16
+
+**ArkTS-Sta起始版本**：23
 
 **参数**：
 
@@ -398,6 +524,10 @@ deletePersistentDeviceId(deviceId: string): Promise&lt;void&gt;
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
+**ArkTS-Dyn起始版本**：16
+
+**ArkTS-Sta起始版本**：23
+
 **参数**：
 
 | 参数名      | 类型                                       | 必填   | 说明                                       |
@@ -447,6 +577,10 @@ getPersistentDeviceIds(): string[];
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
+**ArkTS-Dyn起始版本**：16
+
+**ArkTS-Sta起始版本**：23
+
 **返回值**：
 
 | 类型                              | 说明              |
@@ -488,6 +622,10 @@ isValidRandomDeviceId(deviceId: string): boolean;
 **原子化服务API**：从API version 16开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS-Dyn起始版本**：16
+
+**ArkTS-Sta起始版本**：23
 
 **参数**：
 
@@ -542,6 +680,10 @@ convertUuid(uuid: string): string
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
+**ArkTS-Dyn起始版本**：22
+
+**ArkTS-Sta起始版本**：26.0.0
+
 **参数**：
 
 | 参数名      | 类型                                       | 必填   | 说明                                       |
@@ -574,11 +716,13 @@ isBluetoothSupported(): boolean
 
 查询本机是否支持蓝牙能力。
 
-**起始版本**：26.0.0
-
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：26.0.0
+
+**ArkTS-Sta起始版本**：26.1.0
 
 **返回值**：
 
@@ -613,12 +757,16 @@ try {
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
+
 | 名称                    | 值  | 说明                 |
 | --------------------- | ---- | ------------------ |
-| STATE_OFF             | 0    | 表示蓝牙已关闭。          |
-| STATE_TURNING_ON      | 1    | 表示蓝牙正在打开。          |
-| STATE_ON              | 2    | 表示蓝牙已打开。           |
-| STATE_TURNING_OFF     | 3    | 表示蓝牙正在关闭。          |
-| STATE_BLE_TURNING_ON  | 4    | 表示蓝牙正在打开LE-only模式。 |
-| STATE_BLE_ON          | 5    | 表示蓝牙正处于LE-only模式。  |
-| STATE_BLE_TURNING_OFF | 6    | 表示蓝牙正在关闭LE-only模式。 |
+| STATE_OFF | 0 | 表示蓝牙已关闭。 |
+| STATE_TURNING_ON | 1 | 表示蓝牙正在打开。 |
+| STATE_ON | 2 | 表示蓝牙已打开。 |
+| STATE_TURNING_OFF | 3 | 表示蓝牙正在关闭。 |
+| STATE_BLE_TURNING_ON | 4 | 表示蓝牙正在打开LE-only模式。 |
+| STATE_BLE_ON | 5 | 表示蓝牙正处于LE-only模式。 |
+| STATE_BLE_TURNING_OFF | 6 | 表示蓝牙正在关闭LE-only模式。 |

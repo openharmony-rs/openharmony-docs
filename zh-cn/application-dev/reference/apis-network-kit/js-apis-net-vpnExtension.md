@@ -500,6 +500,130 @@ export default class MyVpnExtAbility extends VpnExtensionAbility {
 }
 ```
 
+### updateVpnConfig
+
+ArkTS-Dyn: updateVpnConfig(config: VpnConfig): Promise\<number\>
+
+ArkTS-Sta: updateVpnConfig(config: VpnConfig): Promise\<int\>
+
+在线更新已连接的VPN网络配置。使用Promise异步回调。
+
+> **说明：**
+>
+> - 本接口仅支持更新已连接且由当前调用方进程创建的VPN。VPN断开或销毁后不能继续更新；创建VPN的进程重启后，需要重新调用[create()](#create)创建VPN。
+> - 可在线更新的参数包括addresses、routes、dnsAddresses、searchDomains、mtu、isIPv4Accepted、isIPv6Accepted、trustedApplications和blockedApplications，其余参数不支持在线更新。其中addresses参数至少包含一个有效地址，每次调用都会全量替换当前VPN地址。已传入的参数替换原值，未传入的参数保持原值，数组参数传入空数组表示清空对应配置。
+> - 使用系统多VPN能力时，需指定vpnId参数，且需与创建目标VPN时使用的vpnId一致，用于定位需要更新的VPN；单VPN场景无需传入vpnId参数。
+> - 如果接口调用失败，部分场景下可能造成VPN仅有部分配置更新，会导致VPN功能异常，此时请断开并重新连接VPN。
+
+**ArkTS-Dyn起始版本：** 26.1.0
+
+**ArkTS-Sta起始版本：** 26.1.0
+ 
+**系统能力**：SystemCapability.Communication.NetManager.Vpn
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+ 
+**参数：**
+ 
+| 参数名 | 类型                    | 必填 | 说明                         |
+| ------ | ----------------------- | ---- | ---------------------------- |
+| config | [VpnConfig](#vpnconfig) | 是   | 指定需要在线更新的VPN配置。 |
+ 
+**返回值：**
+ 
+| 类型              | 说明                                      |
+| ----------------- | ----------------------------------------- |
+| ArkTS-Dyn: Promise\<number\> <br /> ArkTS-Sta: Promise\<int\> | Promise对象，返回0表示配置更新成功。配置更新失败时则返回对应的错误码。      |
+ 
+**错误码：**
+ 
+以下错误码的详细介绍请参见[VPN错误码](errorcode-net-vpn.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                                                 |
+| --------- | ---------------------------------------------------------------------------------------- |
+| 2200001   | Invalid parameter value.                                                                 |
+| 2200002   | Operation failed. Cannot connect to service.                                             |
+| 2200003   | System internal error.                                                                   |
+ 
+**示例：**
+ 
+ArkTS-Dyn示例：
+
+```ts
+import { vpnExtension, VpnExtensionAbility } from '@kit.NetworkKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+ 
+export default class MyVpnExtAbility extends VpnExtensionAbility {
+  private vpnConnection: vpnExtension.VpnConnection =
+    vpnExtension.createVpnConnection(this.context);
+ 
+  async updateConfig(): Promise<void> {
+    let config: vpnExtension.VpnConfig = {
+      addresses: [{
+        address: {
+          address: '10.x.x.x',
+          family: 1
+        },
+        prefixLength: 24
+      }],
+      dnsAddresses: ['10.x.x.x'],
+      searchDomains: ['example.com'],
+      mtu: 1280,
+      isIPv4Accepted: true,
+      isIPv6Accepted: false
+    };
+ 
+    try {
+      let result: number = await this.vpnConnection.updateVpnConfig(config);
+      console.info(`updateVpnConfig success, result: ${result}`);
+    } catch (err) {
+      let error = err as BusinessError;
+      console.error(`updateVpnConfig failed, code: ${error.code}, message: ${error.message}`);
+    }
+  }
+}
+```
+
+ArkTS-Sta示例：
+
+```ts
+'use static';
+
+import { BusinessError } from '@ohos.base';
+import VpnExtensionAbility from '@ohos.app.ability.VpnExtensionAbility';
+import vpnExtension from '@ohos.net.vpnExtension';
+
+export default class VpnUpdateConfigStaticExample extends VpnExtensionAbility {
+  private vpnConnection: vpnExtension.VpnConnection =
+    vpnExtension.createVpnConnection(this.context);
+
+  async updateConfig(): Promise<void> {
+    let config: vpnExtension.VpnConfig = {
+      addresses: [{
+        address: {
+          address: '10.x.x.x',
+          family: 1
+        },
+        prefixLength: 24
+      }],
+      dnsAddresses: ['10.x.x.x'],
+      searchDomains: ['example.com'],
+      mtu: 1280,
+      isIPv4Accepted: true,
+      isIPv6Accepted: false
+    };
+
+    try {
+      let result: int = await this.vpnConnection.updateVpnConfig(config);
+      console.info(`updateVpnConfig success, result: ${result}`);
+    } catch (err) {
+      let error: BusinessError = err as BusinessError;
+      console.error(`updateVpnConfig failed, code: ${error.code}, message: ${error.message}`);
+    }
+  }
+}
+```
+
 ### protect
 
 protect(socketFd: number): Promise\<void\>

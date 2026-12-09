@@ -528,15 +528,15 @@
 
 ## AudioPrivacyType<sup>10+</sup>
 
-表示对应播放音频流是否支持被其他应用录制的枚举。
+播放音频流的隐私类型枚举，用于表示音频流是否允许被其他应用录制、是否允许通过屏幕投射。
 
 **系统能力：** SystemCapability.Multimedia.Audio.PlaybackCapture
 
 | 名称                 | 值   | 说明                             |
 | -------------------- | ---- | -------------------------------- |
-| PRIVACY_TYPE_PUBLIC  | 0    | 表示音频流可以被其他应用录制或屏幕投射，不包含隐私类型的流。<br>**ArkTS-Dyn起始版本：** 10<br>**ArkTS-Sta起始版本：** 23|
-| PRIVACY_TYPE_PRIVATE | 1    | 表示音频流不可以被其他应用录制或屏幕投射。<br>**ArkTS-Dyn起始版本：** 10<br>**ArkTS-Sta起始版本：** 23 |
-| PRIVACY_TYPE_SHARED<sup>21+</sup>  | 2    | 表示音频流可以被屏幕投射，包含隐私类型的流。 <br> 例如，在PRIVACY_TYPE_PUBLIC策略下，[STREAM_USAGE_VOICE_COMMUNICATION](#streamusage)类型音频流不会被屏幕投射。 <br> 然而，在PRIVACY_TYPE_SHARED策略下，这些音频流将会允许被屏幕投射。<br>**ArkTS-Dyn起始版本：** 21<br>**ArkTS-Sta起始版本：** 24|
+| PRIVACY_TYPE_PUBLIC | 0 | 表示音频流可以被其他应用录制或屏幕投射，不包含隐私类型的流，为默认值。媒体类音频（如[STREAM_USAGE_MUSIC](#streamusage)、[STREAM_USAGE_MOVIE](#streamusage)、[STREAM_USAGE_GAME](#streamusage)、[STREAM_USAGE_AUDIOBOOK](#streamusage)）可以被其他应用录制，也可以被屏幕投射；出于隐私安全考虑，当前不允许应用录制其他应用的VoIP类音频流（如[STREAM_USAGE_VOICE_COMMUNICATION](#streamusage)、[STREAM_USAGE_VIDEO_COMMUNICATION](#streamusage)），这些VoIP类音频流也不会被屏幕投射。<br>**ArkTS-Dyn起始版本：** 10<br>**ArkTS-Sta起始版本：** 23 |
+| PRIVACY_TYPE_PRIVATE | 1 | 表示音频流不可以被其他应用录制或屏幕投射。<br>**ArkTS-Dyn起始版本：** 10<br>**ArkTS-Sta起始版本：** 23 |
+| PRIVACY_TYPE_SHARED<sup>21+</sup> | 2 | 表示音频流可以被屏幕投射，包含隐私类型的流。仅在屏幕投射的游戏直播场景中生效。媒体类音频可以被其他应用录制，也可以被屏幕投射；VoIP类音频（如[STREAM_USAGE_VOICE_COMMUNICATION](#streamusage)、[STREAM_USAGE_VIDEO_COMMUNICATION](#streamusage)）可以被屏幕投射，但不可以被其他应用录制。<br>**ArkTS-Dyn起始版本：** 21<br>**ArkTS-Sta起始版本：** 24 |
 
 ## ChannelBlendMode<sup>11+</sup>
 
@@ -635,38 +635,6 @@
 
 ## AudioPlaybackCaptureMode
 
-表示内录（录制设备内部应用的声音）模式的枚举。不同模式决定可录制的目标播放流类型。
-
-**起始版本：** 26.0.0
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**系统能力：** SystemCapability.Multimedia.Audio.PlaybackCapture
-
-| 名称 | 值 | 说明 |
-| :--- | :--- | :--- |
-| MODE_DEFAULT | 0x0 | 默认模式。录制大部分音频流，但不包括提示音流和隐私流。 |
-| MODE_MEDIA | 0x1 | 媒体模式。录制媒体、语音消息和未知类型的音频流。 |
-| MODE_EXCLUDING_SELF | 0x8000 | 排除自身模式。录制除应用自身播放的音频以外的音频流。 |
-
-## PlaybackCaptureStartState
-
-表示调用[requestPlaybackCaptureStart](arkts-apis-audio-AudioCapturer.md#requestplaybackcapturestart)后异步返回的内录启动状态的枚举。
-
-**起始版本：** 26.0.0
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**系统能力：** SystemCapability.Multimedia.Audio.PlaybackCapture
-
-| 名称 | 值 | 说明 |
-| :--- | :--- | :--- |
-| STATE_SUCCESS | 0 | 启动内录成功。 |
-| STATE_FAILED | 1 | 启动内录失败。原因是音频打断请求被拒绝或发生系统内部错误。 |
-| STATE_NOT_AUTHORIZED | 2 | 用户未授权，启动内录失败。 |
-
-## AudioPlaybackCaptureMode
-
 表示内录（录制设备内部应用的声音）模式的枚举。不同模式决定可录制的目标播放流类型。支持通过按位或组合枚举值，当前仅支持MODE_DEFAULT（0x0）、MODE_MEDIA（0x1）、MODE_EXCLUDING_SELF（0x8000），以及MODE_MEDIA和MODE_EXCLUDING_SELF的按位或组合（0x8001）。
 
 **起始版本：** 26.0.0
@@ -679,7 +647,7 @@
 | :--- | :--- | :--- |
 | MODE_DEFAULT | 0x0 | 默认模式。录制大部分音频流，但不包括提示音流和隐私流。 |
 | MODE_MEDIA | 0x1 | 媒体模式。录制媒体、语音消息和未知类型的音频流。 |
-| MODE_EXCLUDING_SELF | 0x8000 | 排除自身模式。录制除应用自身播放的音频以外的音频流。 |
+| MODE_EXCLUDING_SELF | 0x8000 | 排除自身模式。不录制发起内录的进程播放的音频。 |
 
 ## PlaybackCaptureStartState
 

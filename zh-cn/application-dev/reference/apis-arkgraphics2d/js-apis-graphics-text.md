@@ -1,9 +1,9 @@
 # @ohos.graphics.text (文本模块)
 <!--Kit: ArkGraphics 2D-->
 <!--Subsystem: Graphics-->
-<!--Owner: @gmiao522-->
-<!--Designer: @liumingxiang-->
-<!--Tester: @yhl0101-->
+<!--Owner: @oh_wangxk-->
+<!--Designer: @KejiePeng-->
+<!--Tester: @LiTongguan2026-->
 <!--Adviser: @ge-yafang-->
 本模块提供一系列用于文本布局和字体管理的编程接口。文本布局相关的接口旨在提供高质量的排版，包括字符到字形的转换、字距调整、换行、对齐、文本测量等。字体管理接口提供字体注册、字体描述符、字体集管理等功能。
 
@@ -1205,7 +1205,7 @@ EllipsisMode.START和EllipsisMode.MIDDLE仅在单行超长文本生效。
 | ------------- | ---------------------------------------------------- | --  | ---  | --------------------------------- |
 | color         | [common2D.Color](js-apis-graphics-common2D.md#color) | 否  |  是   | 文本阴影的颜色，默认为黑色Color(255, 0, 0, 0)。        |
 | point         | [common2D.Point](js-apis-graphics-common2D.md#point12) | 否  |  是   | 文本阴影基于当前文本的偏移位置，横、纵坐标要大于等于零，单位为物理像素px，默认为common2D.Point(0, 0)。    |
-| blurRadius    | ArkTS-Dyn: number<br>ArkTS-Sta: double                                               | 否  |  是   | 模糊半径，浮点数，默认为0.0px。       |
+| blurRadius    | ArkTS-Dyn: number<br>ArkTS-Sta: double                                               | 否  |  是   | 模糊半径，浮点数，单位为物理像素px，默认为0.0。       |
 
 ## RectStyle
 
@@ -1222,10 +1222,10 @@ EllipsisMode.START和EllipsisMode.MIDDLE仅在单行超长文本生效。
 | 名称               | 类型                                                 | 只读 | 可选 | 说明                                      |
 | -----------------  | ---------------------------------------------------- | --  | ---  | ---------------------------------------- |
 | color              | [common2D.Color](js-apis-graphics-common2D.md#color) | 否  |  否   | 矩形框的颜色。                 |
-| leftTopRadius      | ArkTS-Dyn: number<br>ArkTS-Sta: double                                               | 否  |  否   | 矩形框的左上半径。       |
-| rightTopRadius     | ArkTS-Dyn: number<br>ArkTS-Sta: double                                               | 否  |  否   | 矩形框的右上半径。       |
-| rightBottomRadius  | ArkTS-Dyn: number<br>ArkTS-Sta: double                                               | 否  |  否   | 矩形框的右下半径。       |
-| leftBottomRadius   | ArkTS-Dyn: number<br>ArkTS-Sta: double                                               | 否  |  否   | 矩形框的左下半径。       |
+| leftTopRadius      | ArkTS-Dyn: number<br>ArkTS-Sta: double                                               | 否  |  否   | 矩形框的左上半径，单位为物理像素px。       |
+| rightTopRadius     | ArkTS-Dyn: number<br>ArkTS-Sta: double                                               | 否  |  否   | 矩形框的右上半径，单位为物理像素px。       |
+| rightBottomRadius  | ArkTS-Dyn: number<br>ArkTS-Sta: double                                               | 否  |  否   | 矩形框的右下半径，单位为物理像素px。       |
+| leftBottomRadius   | ArkTS-Dyn: number<br>ArkTS-Sta: double                                               | 否  |  否   | 矩形框的左下半径，单位为物理像素px。       |
 | borderColor        | [common2D.Color](js-apis-graphics-common2D.md#color) | 否  |  是   | 矩形边框的颜色，默认值为白色。<br>**ArkTS-Dyn起始版本：** 26.1.0<br>**ArkTS-Sta起始版本：** 26.1.0<br>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。<br>**模型约束：** 此接口仅可在Stage模型下使用。               |
 | borderWidth        | ArkTS-Dyn: number<br>ArkTS-Sta: double                                               | 否  |  是   | 矩形边框的宽度，单位为物理像素px，默认值为0。<br>**ArkTS-Dyn起始版本：** 26.1.0<br>**ArkTS-Sta起始版本：** 26.1.0<br>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
 
@@ -1452,7 +1452,7 @@ static getGlobalInstance(): FontCollection
 
 | 类型   | 说明                |
 | ------ | ------------------ |
-| [FontCollection](#fontcollection) | 应用全局FontCollection实例对象，可用于管理字体加载、卸载和排版等操作。|
+| [FontCollection](#fontcollection) | 应用全局FontCollection实例对象，可用于管理字体加载、卸载和排版等操作。 |
 
 **示例：**
 
@@ -1471,7 +1471,7 @@ struct Index {
   fun: Function = textFunc;
   build() {
     Column() {
-      Button("Click").onClick(() => {
+      Button().onClick(() => {
         this.fun();
       })
     }
@@ -1523,7 +1523,7 @@ static getLocalInstance(): FontCollection
 
 | 类型   | 说明                |
 | ------ | ------------------ |
-| [FontCollection](#fontcollection) | 本地FontCollection实例对象，推荐卡片场景使用，可用于管理字体加载、卸载和排版等操作。|
+| [FontCollection](#fontcollection) | 本地FontCollection实例对象，推荐卡片场景使用，可用于管理字体加载、卸载和排版等操作。 |
 
 **示例：**
 
@@ -1665,7 +1665,7 @@ loadFont(name: string, path: string | Resource): Promise\<void>
 
 | 错误码ID | 错误信息 |
 | ------- | --------------------------------------------|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.|
+| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 
 **示例：**
 
@@ -2274,7 +2274,10 @@ import { text } from '@kit.ArkGraphics2D'
 struct Index {
   build() {
     Column() {
-      Button('Click').onClick(() => {
+      Button('启用段落缓存').onClick(() => {
+        text.FontCollection.getGlobalInstance().setParagraphCachesEnabled(true);
+      })
+      Button('禁用段落缓存').onClick(() => {
         text.FontCollection.getGlobalInstance().setParagraphCachesEnabled(false);
       })
     }
@@ -2293,7 +2296,10 @@ import { text } from "@kit.ArkGraphics2D"
 struct Index {
   build() {
     Column() {
-      Button("Click").onClick((e: ClickEvent) => {
+      Button("启用段落缓存").onClick((e: ClickEvent) => {
+        text.FontCollection.getGlobalInstance().setParagraphCachesEnabled(true);
+      })
+      Button("禁用段落缓存").onClick((e: ClickEvent) => {
         text.FontCollection.getGlobalInstance().setParagraphCachesEnabled(false);
       })
     }
@@ -2369,7 +2375,7 @@ struct Index {
 
 > **说明：**
 >
-> 示意图展示了后三种对齐方式，前三种对齐方式类似，比较位置是文本基线，即绿色线条部分。
+> 示意图展示了后三种对齐方式，前三种对齐方式在文本基线对齐方式上类似，比较位置是文本基线，即绿色线条部分。
 >
 >![Baseline.png](figures/Baseline.png)
 
@@ -2412,7 +2418,7 @@ struct Index {
 
 ## TextRectSize<sup>24+</sup>
 
-文本布局后的矩形尺寸。值为浮点数，单位为px。
+文本矩形尺寸，用于描述文本的矩形宽高属性。值为浮点数，单位为物理像素px。
 
 **系统能力**：SystemCapability.Graphics.Drawing
 
@@ -2426,8 +2432,8 @@ struct Index {
 
 | 名称    | 类型   | 只读 | 可选 | 说明                       |
 | ----- | ------ | ---- | --- | -------------------------- |
-| width  | ArkTS-Dyn: number<br>ArkTS-Sta: double | 否   | 否   | 文本矩形的宽度，浮点数，单位为px。|
-| height | ArkTS-Dyn: number<br>ArkTS-Sta: double | 否   | 否   | 文本矩形的高度，浮点数，单位为px。|
+| width  | ArkTS-Dyn: number<br>ArkTS-Sta: double | 否   | 否   | 文本矩形的宽度，浮点数，单位为物理像素px。|
+| height | ArkTS-Dyn: number<br>ArkTS-Sta: double | 否   | 否   | 文本矩形的高度，浮点数，单位为物理像素px。|
 
 ## TextLayoutResult<sup>24+</sup>
 
@@ -2445,7 +2451,7 @@ struct Index {
 
 | 名称        | 类型                      | 只读 | 可选 | 说明                                    |
 | ----------- | ------------------------- | ---- | --- | --------------------------------------- |
-| fitStrRange | Array\<[Range](#range)\>  | 否   | 否   | 布局后可以容纳的字符范围数组。       |
+| fitStrRange | Array\<[Range](#range)\>  | 否   | 否   | 文本布局计算完成后能够完整显示的字符范围数组。       |
 | correctRect  | [TextRectSize](#textrectsize24) | 否   | 否   | 布局后段落的矩形尺寸。 |
 
 ## Paragraph
@@ -2697,7 +2703,7 @@ layoutWithConstraints(size: TextRectSize): TextLayoutResult
 
 | 参数名 | 类型                                      | 必填 | 说明                       |
 | ----- | ----------------------------------------- | ---- | -------------------------- |
-| size  | [TextRectSize](#textrectsize24) | 是   | 约束的高度和宽度，单位为px。|
+| size  | [TextRectSize](#textrectsize24) | 是   | 约束的高度和宽度，单位为物理像素px。|
 
 **返回值：**
 
@@ -2737,8 +2743,8 @@ ArkTS-Sta: paint(canvas: drawing.Canvas, x: double, y: double): void
 | 参数名 | 类型                                                  | 必填 | 说明                    |
 | ------ | ---------------------------------------------------- | ---- | ---------------------- |
 | canvas | [drawing.Canvas](arkts-apis-graphics-drawing-Canvas.md) | 是   | 绘制的目标画布。         |
-|    x   | ArkTS-Dyn: number<br>ArkTS-Sta: double                                               | 是   | 绘制的左上角位置的横坐标，浮点数。|
-|    y   | ArkTS-Dyn: number<br>ArkTS-Sta: double                                               | 是   | 绘制的左上角位置的纵坐标，浮点数。|
+|    x   | ArkTS-Dyn: number<br>ArkTS-Sta: double                                               | 是   | 绘制的左上角位置的横坐标，浮点数，单位为物理像素px。|
+|    y   | ArkTS-Dyn: number<br>ArkTS-Sta: double                                               | 是   | 绘制的左上角位置的纵坐标，浮点数，单位为物理像素px。|
 
 **示例：**
 
@@ -2772,8 +2778,8 @@ ArkTS-Sta: paintOnPath(canvas: drawing.Canvas, path: drawing.Path, hOffset: doub
 | ------ | ---------------------------------------------------- | ---- | ---------------------- |
 | canvas | [drawing.Canvas](arkts-apis-graphics-drawing-Canvas.md) | 是   | 绘制的目标画布。         |
 | path | [drawing.Path](arkts-apis-graphics-drawing-Path.md) | 是   | 确认文字位置的路径。         |
-|    hOffset   | ArkTS-Dyn: number<br>ArkTS-Sta: double                                               | 是   | 沿路径方向偏置，从路径起点向前为正，向后为负。|
-|    vOffset   | ArkTS-Dyn: number<br>ArkTS-Sta: double                                               | 是   | 沿路径垂直方向偏置，沿路径方向左侧为负，右侧为正。|
+|    hOffset   | ArkTS-Dyn: number<br>ArkTS-Sta: double                                               | 是   | 沿路径方向偏置，从路径起点向前为正，向后为负，单位为物理像素px。|
+|    vOffset   | ArkTS-Dyn: number<br>ArkTS-Sta: double                                               | 是   | 沿路径垂直方向偏置，沿路径方向左侧为负，右侧为正，单位为物理像素px。|
 
 **示例：**
 
@@ -3092,8 +3098,8 @@ ArkTS-Sta: getGlyphPositionAtCoordinate(x: double, y: double): PositionWithAffin
 
 | 参数名 | 类型   | 必填 | 说明   |
 | ----- | ------ | ---- | ------ |
-| x     | ArkTS-Dyn: number<br>ArkTS-Sta: double | 是   | 横坐标，浮点数。|
-| y     | ArkTS-Dyn: number<br>ArkTS-Sta: double | 是   | 纵坐标，浮点数。|
+| x     | ArkTS-Dyn: number<br>ArkTS-Sta: double | 是   | 横坐标，浮点数，单位为物理像素px。|
+| y     | ArkTS-Dyn: number<br>ArkTS-Sta: double | 是   | 纵坐标，浮点数，单位为物理像素px。|
 
 **返回值：**
 
@@ -3195,7 +3201,7 @@ ArkTS-Sta: getLineHeight(line: int): double
 
 | 类型   | 说明  |
 | ------ | ---- |
-| ArkTS-Dyn: number<br>ArkTS-Sta: double | 行高。|
+| ArkTS-Dyn: number<br>ArkTS-Sta: double | 行高，单位为物理像素px。|
 
 **示例：**
 
@@ -3229,7 +3235,7 @@ ArkTS-Sta: getLineWidth(line: int): double
 
 | 类型   | 说明  |
 | ------ | ---- |
-| ArkTS-Dyn: number<br>ArkTS-Sta: double | 行宽。|
+| ArkTS-Dyn: number<br>ArkTS-Sta: double | 行宽，单位为物理像素px。|
 
 **示例：**
 
@@ -3445,7 +3451,7 @@ paragraph.updateDecoration({
 
 getVisibleTextRanges(): Array\<Range\>
 
-获取段落中可见文本的范围。
+获取段落中在屏幕上可见的文本范围。不包含因最大行数（[ParagraphStyle](#paragraphstyle)的maxLines属性）截断或省略号模式（[EllipsisMode](#ellipsismode)）替换而未显示的文本。
 
 **系统能力**：SystemCapability.Graphics.Drawing
 
@@ -3461,7 +3467,19 @@ getVisibleTextRanges(): Array\<Range\>
 
 | 类型 | 说明 |
 | - | - |
-| Array\<[Range](#range)\> | 可见文本范围数组。 |
+| Array\<[Range](#range)\> | 段落可见文本范围数组，范围为UTF-16编码单元索引。|
+
+返回的范围取决于段落的具体截断情况（如是否设置最大行数或省略号等）：
+
+| 场景 | 说明 |
+| - | - |
+| 文本未被截断 | 范围包含全部已排版文本 |
+| 仅设置maxLines截断（未设置省略号） | 范围为实际显示的文本，即第一行至第maxLines行末尾的文本。 |
+| 尾部省略（[EllipsisMode.END](#ellipsismode)） | 范围为省略号之前的文本。 |
+| 头部省略（[EllipsisMode.START](#ellipsismode)） | 范围为省略号之后的文本。 |
+| 中部省略（[EllipsisMode.MIDDLE](#ellipsismode)） | 第一个范围为省略号之前的文本，第二个范围为省略号之后的文本。 |
+| 多行头部省略（[EllipsisMode.MULTILINE_START](#ellipsismode)） | 同中部省略，返回省略号前后的文本范围。 |
+| 多行中部省略（[EllipsisMode.MULTILINE_MIDDLE](#ellipsismode)） | 同中部省略，返回省略号前后的文本范围。 |
 
 **示例：**
 
@@ -4172,7 +4190,7 @@ struct Index {
 
 forceReuseRasterResult(isForce: boolean): void
 
-设置是否强制复用光栅化结果。不调用此接口时，系统默认允许更新光栅化结果。true表示强制复用光栅化结果，false表示允许更新光栅化结果，默认值为false。
+设置是否强制复用光栅化结果。不调用此接口时，系统默认允许更新光栅化结果。
 
 适用于文本内容未发生变化但需要多次调用[paint](#paint)绘制的场景，通过复用光栅化结果可避免重复光栅化计算以提升绘制性能。设置后，在下次调用[paint](#paint)绘制时生效。
 
@@ -4437,7 +4455,7 @@ let line : text.TextLine = lineTypeset.createLine(startIndex, count);
 
 ## TextBox
 
-文本矩形区域。
+文本矩形区域，表示文本在布局时所占用的矩形空间。
 
 **系统能力：** SystemCapability.Graphics.Drawing
 
@@ -4449,7 +4467,7 @@ let line : text.TextLine = lineTypeset.createLine(startIndex, count);
 
 | 名称      | 类型                                                | 只读 | 可选 | 说明        |
 | --------- | -------------------------------------------------- | ---- | ---- | ----------- |
-| rect      | [common2D.Rect](js-apis-graphics-common2D.md#rect) | 否   | 否   | 矩形区域信息。|
+| rect      | [common2D.Rect](js-apis-graphics-common2D.md#rect) | 否   | 否   | 矩形区域信息，单位为物理像素px。|
 | direction | [TextDirection](#textdirection)                    | 否   | 否   | 文本方向。    |
 
 ## PositionWithAffinity
@@ -5266,7 +5284,7 @@ struct Index {
 
 >**说明：**
 >
->示意图展示了ascent、descent、leading、top、baseline、bottom、next line top的含义。width为文本行排版包括左右空格的宽度。ascent为文本行上升高度最高点，descent为文本行下降高度最低点，leading为文本行间距，top为文本行的最高点，baseline为字符基线，bottom为文本行的最低点，next line top为下一个文本行的最高点。
+>示意图展示文本行排版参数：width（包含左右空格的文本行宽度）、ascent（上升高度最高点）、descent（下降高度最低点）、leading（行间距）、top（当前行最高点）、baseline（字符基线）、bottom（当前行最低点）、next line top（下一行最高点）。
 >
 >![Typographic.png](figures/Typographic.png)
 >
@@ -5413,8 +5431,8 @@ ArkTS-Sta: paint(canvas: drawing.Canvas, x: double, y: double): void
 | 参数名 | 类型                                                  | 必填 | 说明                    |
 | ------ | ---------------------------------------------------- | ---- | ---------------------- |
 | canvas | [drawing.Canvas](arkts-apis-graphics-drawing-Canvas.md) | 是   | 绘制的目标canvas。      |
-|    x   | ArkTS-Dyn: number<br>ArkTS-Sta: double                                               | 是   | 绘制的左上角位置的横坐标，浮点数。|
-|    y   | ArkTS-Dyn: number<br>ArkTS-Sta: double                                               | 是   | 绘制的左上角位置的纵坐标，浮点数。|
+|    x   | ArkTS-Dyn: number<br>ArkTS-Sta: double                                               | 是   | 绘制的左上角位置的横坐标，浮点数，单位为物理像素px。|
+|    y   | ArkTS-Dyn: number<br>ArkTS-Sta: double                                               | 是   | 绘制的左上角位置的纵坐标，浮点数，单位为物理像素px。|
 
 **示例：**
 
@@ -5522,7 +5540,7 @@ ArkTS-Sta: createTruncatedLine(width: double, ellipsisMode: EllipsisMode, ellips
 
 | 参数名 | 类型 | 必填 | 说明                            |
 | -| - | - |-------------------------------|
-| width | ArkTS-Dyn: number<br>ArkTS-Sta: double | 是 | 截断后的行宽度，浮点数。                  |
+| width | ArkTS-Dyn: number<br>ArkTS-Sta: double | 是 | 截断后的行宽度，浮点数，单位为物理像素px。                  |
 | ellipsisMode | [EllipsisMode](#ellipsismode) | 是 | 截断的类型，当前仅支持头部截断START和尾部截断END。 |
 | ellipsis | string | 是 | 截断的标记字符串。                     |
 
@@ -5687,7 +5705,7 @@ getImageBounds(): common2D.Rect
 
 | 类型         | 说明                         |
 | ------------ | --------------------------- |
-| [common2D.Rect](js-apis-graphics-common2D.md#rect)  | 文本行的图像边界。|
+| [common2D.Rect](js-apis-graphics-common2D.md#rect)  | 文本行的图像边界，单位为物理像素px。|
 
 **示例：**
 
@@ -5715,7 +5733,7 @@ ArkTS-Sta: getTrailingSpaceWidth(): double
 
 | 类型         | 说明                         |
 | ------------ | --------------------------- |
-| ArkTS-Dyn: number<br>ArkTS-Sta: double | 文本行尾部空白字符的宽度，浮点数。|
+| ArkTS-Dyn: number<br>ArkTS-Sta: double | 文本行尾部空白字符的宽度，浮点数，单位为物理像素px。|
 
 **示例：**
 
@@ -5743,7 +5761,7 @@ ArkTS-Sta: getStringIndexForPosition(point: common2D.Point): int
 
 | 参数名 | 类型 | 必填 | 说明 |
 | -| - | - | - |
-| point | [common2D.Point](js-apis-graphics-common2D.md#point12) | 是 | 要查找字符索引的坐标位置，坐标相对于文本行的左上角原点，单位为物理像素px。其中x为水平坐标，y为垂直坐标。|
+| point | [common2D.Point](js-apis-graphics-common2D.md#point12) | 是 | 要查找字符索引的坐标位置，坐标相对于文本行的左上角原点，单位为物理像素px。其中x为水平坐标，y为垂直坐标。 |
 
 **返回值：**
 
@@ -5785,7 +5803,7 @@ ArkTS-Sta: getOffsetForStringIndex(index: int): double
 
 | 类型         | 说明                         |
 | ------------ | --------------------------- |
-| ArkTS-Dyn: number<br>ArkTS-Sta: double | 给定字符串索引处的偏移量，浮点数。|
+| ArkTS-Dyn: number<br>ArkTS-Sta: double | 给定字符串索引处的偏移量，浮点数，单位为物理像素px。|
 
 **示例：**
 
@@ -5854,7 +5872,7 @@ ArkTS-Sta: getAlignmentOffset(alignmentFactor: double, alignmentWidth: double): 
 | 参数名 | 类型 | 必填 | 说明 |
 | -| - | - | - |
 | alignmentFactor | ArkTS-Dyn: number<br>ArkTS-Sta: double | 是 | 对齐因子，即对齐的程度，浮点数。小于等于0.0表示左对齐，大于0.0小于0.5表示偏左对齐，0.5表示居中对齐，大于0.5小于1.0表示偏右对齐，大于等于1.0表示右对齐。|
-| alignmentWidth | ArkTS-Dyn: number<br>ArkTS-Sta: double | 是 | 对齐宽度，即文本行的宽度，浮点数。小于文本行的实际宽度时，返回0。|
+| alignmentWidth | ArkTS-Dyn: number<br>ArkTS-Sta: double | 是 | 对齐宽度，即文本行的宽度，浮点数，单位为物理像素px。小于文本行的实际宽度时，返回0。|
 
 **返回值：**
 
@@ -6232,8 +6250,8 @@ ArkTS-Sta: paint(canvas: drawing.Canvas, x: double, y: double): void
 | 参数名 | 类型                                                  | 必填 | 说明                    |
 | ------ | ---------------------------------------------------- | ---- | ---------------------- |
 | canvas | [drawing.Canvas](arkts-apis-graphics-drawing-Canvas.md) | 是   | 绘制的目标 canvas。      |
-|    x   | ArkTS-Dyn: number<br>ArkTS-Sta: double                                               | 是   | 绘制的左上角位置的横坐标，浮点数。|
-|    y   | ArkTS-Dyn: number<br>ArkTS-Sta: double                                               | 是   | 绘制的左上角位置的纵坐标。浮点数。|
+|    x   | ArkTS-Dyn: number<br>ArkTS-Sta: double                                               | 是   | 绘制的左上角位置的横坐标，浮点数，单位为物理像素px。|
+|    y   | ArkTS-Dyn: number<br>ArkTS-Sta: double                                               | 是   | 绘制的左上角位置的纵坐标，浮点数，单位为物理像素px。|
 
 **示例：**
 
@@ -6243,7 +6261,6 @@ ArkTS-Dyn示例：
 ```ts
 import { drawing } from '@kit.ArkGraphics2D'
 import { text } from '@kit.ArkGraphics2D'
-import { common2D } from '@kit.ArkGraphics2D'
 import { image } from '@kit.ImageKit'
 
 function textFunc(pixelmap: PixelMap) {
@@ -6486,7 +6503,7 @@ getImageBounds(): common2D.Rect
 
 | 类型                   | 说明           |
 | ---------------------- | -------------- |
-|   [common2D.Rect](js-apis-graphics-common2D.md#rect)  | 该排版单元的图像边界。|
+|   [common2D.Rect](js-apis-graphics-common2D.md#rect)  | 该排版单元的图像边界，单位为物理像素px。|
 
 **示例：**
 

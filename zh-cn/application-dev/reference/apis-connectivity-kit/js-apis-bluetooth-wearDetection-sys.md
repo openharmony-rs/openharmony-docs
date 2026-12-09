@@ -35,6 +35,10 @@ enableWearDetection(deviceId: string, callback: AsyncCallback&lt;void&gt;): void
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
+**ArkTS-Dyn起始版本**：11
+
+**ArkTS-Sta起始版本**：26.1.0
+
 **参数：**
 
 | 参数名    | 类型     | 必填   | 说明      |
@@ -81,6 +85,10 @@ enableWearDetection(deviceId: string): Promise&lt;void&gt;
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH和ohos.permission.MANAGE_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS-Dyn起始版本**：11
+
+**ArkTS-Sta起始版本**：26.1.0
 
 **参数：**
 
@@ -132,6 +140,10 @@ disableWearDetection(deviceId: string, callback: AsyncCallback&lt;void&gt;): voi
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
+**ArkTS-Dyn起始版本**：11
+
+**ArkTS-Sta起始版本**：26.1.0
+
 **参数：**
 
 | 参数名    | 类型     | 必填   | 说明      |
@@ -178,6 +190,10 @@ disableWearDetection(deviceId: string): Promise&lt;void&gt;
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH和ohos.permission.MANAGE_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS-Dyn起始版本**：11
+
+**ArkTS-Sta起始版本**：26.1.0
 
 **参数：**
 
@@ -229,6 +245,10 @@ isWearDetectionSupported(deviceId: string, callback: AsyncCallback&lt;boolean&gt
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
+**ArkTS-Dyn起始版本**：11
+
+**ArkTS-Sta起始版本**：26.1.0
+
 **参数：**
 
 | 参数名    | 类型     | 必填   | 说明      |
@@ -273,6 +293,10 @@ isWearDetectionSupported(deviceId: string): Promise&lt;boolean&gt;
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS-Dyn起始版本**：11
+
+**ArkTS-Sta起始版本**：26.1.0
 
 **参数：**
 
@@ -324,6 +348,10 @@ isWearDetectionEnabled(deviceId: string, callback: AsyncCallback&lt;boolean&gt;)
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
+**ArkTS-Dyn起始版本**：11
+
+**ArkTS-Sta起始版本**：26.1.0
+
 **参数：**
 
 | 参数名    | 类型     | 必填   | 说明      |
@@ -368,6 +396,10 @@ isWearDetectionEnabled(deviceId: string): Promise&lt;boolean&gt;
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS-Dyn起始版本**：11
+
+**ArkTS-Sta起始版本**：26.1.0
 
 **参数：**
 

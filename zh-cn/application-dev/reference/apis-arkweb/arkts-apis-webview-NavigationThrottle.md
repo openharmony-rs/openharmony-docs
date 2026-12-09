@@ -17,6 +17,8 @@
 | [willProcessResponse](#willprocessresponse) | 导航收到服务端响应头 | url、isMainFrame、statusCode、mimeType、contentDisposition |
 | [willFailRequest](#willfailrequest) | 导航失败（如网络断开、证书错误） | url、isMainFrame、errorCode、errorDescription |
 
+hasUserGesture、pageTransition、requestMethod、isRendererInitiated在willStartRequest阶段赋值，willRedirectRequest及之后阶段保持不变。
+
 每个回调返回一个[NavigationThrottleAction](./arkts-apis-webview-e.md#navigationthrottleaction)动作：
 
 - 返回PROCEED：允许导航继续，行为与未注册拦截器时一致。

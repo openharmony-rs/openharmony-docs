@@ -94,6 +94,7 @@
     - [OH_AudioAccessoryInputStream](capi-ohaudio-oh-audioaccessoryinputstream.md)
     - [OH_AudioAccessoryInfo](capi-ohaudio-oh-audioaccessoryinfo.md)
     - [OH_AudioAccessoryNoiseReductionCapability](capi-ohaudio-oh-audioaccessorynoisereductioncapability.md)
+    - [OH_Audio_NoiseReductionModeChangeInfo](capi-ohaudio-oh-audio-noisereductionmodechangeinfo.md)
     - [OH_AudioAccessoryCapabilities](capi-ohaudio-oh-audioaccessorycapabilities.md)
     - [OH_AudioStreamInfo](capi-ohaudio-oh-audiostreaminfo.md)
     - [OH_AudioRenderer_Callbacks_Struct](capi-ohaudio-oh-audiorenderer-callbacks-struct.md)

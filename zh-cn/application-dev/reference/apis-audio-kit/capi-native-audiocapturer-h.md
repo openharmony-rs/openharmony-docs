@@ -72,7 +72,7 @@ OH_AudioStream_Result OH_AudioCapturer_Release(OH_AudioCapturer* capturer)
 
 **需要权限：** 
 
-- API版本26.0.1+：N/A
+- API版本26.1.0+：N/A
 - API版本10-26.0.1：ohos.permission.MICROPHONE
 
 **起始版本：** 10
@@ -129,7 +129,7 @@ OH_AudioStream_Result OH_AudioCapturer_Pause(OH_AudioCapturer* capturer)
 
 **需要权限：**
 
-- API版本26.0.1+：N/A
+- API版本26.1.0+：N/A
 - API版本10-26.0.1：ohos.permission.MICROPHONE
 
 **起始版本：** 10
@@ -159,7 +159,7 @@ OH_AudioStream_Result OH_AudioCapturer_Stop(OH_AudioCapturer* capturer)
 
 **需要权限：**
 
-- API版本26.0.1+：N/A
+- API版本26.1.0+：N/A
 - API版本10-26.0.1：ohos.permission.MICROPHONE
 
 **起始版本：** 10
@@ -828,6 +828,94 @@ OH_AudioStream_Result OH_AudioCapturer_GetSupportedNoiseReductionModes(OH_AudioC
 | 类型 | 说明 |
 | -- | -- |
 | [OH_AudioStream_Result](capi-native-audiostream-base-h.md#oh_audiostream_result) | AUDIOSTREAM_SUCCESS：函数执行成功。<br>         AUDIOSTREAM_ERROR_INVALID_PARAM：参数capturer为nullptr，或参数noiseReductionModeArray为nullptr，或参数outModeArraySize为nullptr。<br>         AUDIOSTREAM_ERROR_SERVICE_DIED：音频服务进程死亡。 |
+
+### OH_AudioCapturer_OnNoiseReductionModeChangeCallback()
+
+```c
+typedef void (*OH_AudioCapturer_OnNoiseReductionModeChangeCallback)(OH_AudioCapturer* capturer, void* userData, OH_Audio_NoiseReductionModeChangeInfo* changeInfo)
+```
+
+**描述**
+
+录音流降噪模式变化事件回调函数。
+
+降噪模式变更可能由用户通过系统录音控制面板手动切换、应用调用[OH_AudioCapturer_SetNoiseReductionMode](#oh_audiocapturer_setnoisereductionmode)接口设置，或系统因输入设备变更、并发录音流冲突调整降噪模式触发，详细原因参见[OH_Audio_NoiseReductionModeChangeReason](capi-native-audio-common-h.md#oh_audio_noisereductionmodechangereason)。
+
+该回调在录音流降噪模式发生变化时触发，适用于需要实时跟踪降噪模式状态的应用场景。应用可在回调中根据变更原因决定是否关闭自身叠加的降噪算法，以获得最佳的端到端降噪体验。
+
+**约束：** 回调在音频服务线程上运行，请勿在回调中调用AudioCapturer接口，避免死锁。
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+| 参数项 | 描述 |
+| -- | -- |
+| [OH_AudioCapturer](capi-ohaudio-oh-audiocapturerstruct.md)* capturer | 指向触发回调的音频流实例。 |
+| void* userData | 指向回调注册时传入的应用自定义数据。 |
+| [OH_Audio_NoiseReductionModeChangeInfo](capi-ohaudio-oh-audio-noisereductionmodechangeinfo.md)* changeInfo | 降噪模式变更信息。该内存由系统管理，仅在回调期间有效。 |
+
+
+### OH_AudioCapturer_RegisterNoiseReductionModeChangeCallback()
+
+```c
+OH_AudioStream_Result OH_AudioCapturer_RegisterNoiseReductionModeChangeCallback(OH_AudioCapturer* capturer, OH_AudioCapturer_OnNoiseReductionModeChangeCallback callback, void* userData)
+```
+
+**描述**
+
+注册录音流降噪模式变化回调。注册成功后，降噪模式变化时将触发回调。
+
+该接口适用于直播、麦克风录音、录像、VoIP、语音消息等需要实时感知降噪模式变化的场景。注册成功后，应用可通过回调及时获知降噪模式的变化，便于动态调整降噪策略。
+
+**约束：** 使用不同回调对象多次订阅时，所有订阅均会保留，回调按订阅顺序依次调用。
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+| 参数项 | 描述 |
+| -- | -- |
+| [OH_AudioCapturer](capi-ohaudio-oh-audiocapturerstruct.md)* capturer | 指向[OH_AudioStreamBuilder_GenerateCapturer](capi-native-audiostreambuilder-h.md#oh_audiostreambuilder_generatecapturer)创建的音频流实例。 |
+| [OH_AudioCapturer_OnNoiseReductionModeChangeCallback](#oh_audiocapturer_onnoisereductionmodechangecallback) callback | 用于接收降噪模式变化事件的回调。 |
+| void* userData | 指向应用自定义数据，将在回调时传递给应用。 |
+
+**返回：**
+
+| 类型 | 说明 |
+| -- | -- |
+| [OH_AudioStream_Result](capi-native-audiostream-base-h.md#oh_audiostream_result) | AUDIOSTREAM_SUCCESS：函数执行成功。<br>         AUDIOSTREAM_ERROR_INVALID_PARAM：参数capturer或参数callback为nullptr。 |
+
+
+### OH_AudioCapturer_UnregisterNoiseReductionModeChangeCallback()
+
+```c
+OH_AudioStream_Result OH_AudioCapturer_UnregisterNoiseReductionModeChangeCallback(OH_AudioCapturer* capturer, OH_AudioCapturer_OnNoiseReductionModeChangeCallback callback)
+```
+
+**描述**
+
+注销录音流降噪模式变化回调。注销后，不再接收降噪模式变化事件。
+
+应用不再需要感知降噪模式变化时，可调用本接口注销回调。
+
+**约束：** 传入非空callback时，仅取消与该回调匹配的注册；传入空指针时，取消所有已注册的降噪模式变化回调。
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+| 参数项 | 描述 |
+| -- | -- |
+| [OH_AudioCapturer](capi-ohaudio-oh-audiocapturerstruct.md)* capturer | 指向[OH_AudioStreamBuilder_GenerateCapturer](capi-native-audiostreambuilder-h.md#oh_audiostreambuilder_generatecapturer)创建的音频流实例。 |
+| [OH_AudioCapturer_OnNoiseReductionModeChangeCallback](#oh_audiocapturer_onnoisereductionmodechangecallback) callback | 之前注册的回调函数。传入空指针时取消所有已注册的降噪模式变化回调。 |
+
+**返回：**
+
+| 类型 | 说明 |
+| -- | -- |
+| [OH_AudioStream_Result](capi-native-audiostream-base-h.md#oh_audiostream_result) | AUDIOSTREAM_SUCCESS：函数执行成功。<br>         AUDIOSTREAM_ERROR_INVALID_PARAM：参数capturer为nullptr。 |
+
 
 ### OH_AudioCapturer_SensitiveRecordPermitCallback()
 

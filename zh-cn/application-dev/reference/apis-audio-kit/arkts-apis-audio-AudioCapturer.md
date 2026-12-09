@@ -2572,3 +2572,149 @@ try {
   console.error(`getSupportedNoiseReductionModes failed. Code: ${error.code}, message: ${error.message}`);
 }
 ```
+
+## NoiseReductionModeChangeReason
+
+降噪模式变更原因枚举。
+
+**ArkTS-Dyn起始版本：** 26.1.0
+
+**ArkTS-Sta起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Multimedia.Audio.Capturer
+
+| 名称 | 值 | 说明 |
+| :--- | :--- | :--- |
+| USER_SETTING_BY_SYSTEM_RECORD_CONTROLLER | 0 | 用户通过系统录音控制面板手动切换降噪模式，导致降噪模式变化。 |
+| APP_SETTING | 1 | 应用调用[setNoiseReductionMode](#setnoisereductionmode)接口设置降噪模式，导致降噪模式变化。 |
+| DEVICE_CHANGE | 2 | 音频输入设备变更导致降噪模式变化。 |
+| STREAM_CONCURRENCY | 3 | 并发录音流冲突导致降噪模式变化。 |
+
+## NoiseReductionModeChangeInfo
+
+降噪模式变更信息。该接口作为[onNoiseReductionModeChanged](#onnoisereductionmodechanged)的回调参数。
+
+**ArkTS-Dyn起始版本：** 26.1.0
+
+**ArkTS-Sta起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Multimedia.Audio.Capturer
+
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| :--- | :--- | :--- | :--- | :--- |
+| reason | [NoiseReductionModeChangeReason](#noisereductionmodechangereason) | 否 | 否 | 降噪模式变更原因。 |
+| noiseReductionMode | [NoiseReductionMode](arkts-apis-audio-e.md#noisereductionmode) | 否 | 否 | 当前降噪模式，默认值为[NoiseReductionMode.FIDELITY](arkts-apis-audio-e.md#noisereductionmode)。 |
+
+## onNoiseReductionModeChanged
+
+ArkTS-Dyn: onNoiseReductionModeChanged(callback: Callback&lt;NoiseReductionModeChangeInfo&gt;): void
+
+ArkTS-Sta: onNoiseReductionModeChanged(callback: Callback&lt;NoiseReductionModeChangeInfo&gt;): void
+
+订阅降噪模式变更事件，当音频采集器的降噪模式发生变更时触发。变更可能由用户通过系统录音控制面板切换、应用调用[setNoiseReductionMode](#setnoisereductionmode)接口设置，或系统因设备变更、录音流并发冲突而调整降噪模式触发。详见[NoiseReductionModeChangeReason](#noisereductionmodechangereason)。
+
+**ArkTS-Dyn起始版本：** 26.1.0
+
+**ArkTS-Sta起始版本：** 26.1.0
+
+**使用场景：** 适用于应用需要实时感知降噪模式变更的场景，如[SOURCE_TYPE_LIVE](arkts-apis-audio-e.md#sourcetype8)直播、[SOURCE_TYPE_MIC](arkts-apis-audio-e.md#sourcetype8)录音、[SOURCE_TYPE_CAMCORDER](arkts-apis-audio-e.md#sourcetype8)录像、[SOURCE_TYPE_VOICE_COMMUNICATION](arkts-apis-audio-e.md#sourcetype8) VoIP、[SOURCE_TYPE_VOICE_MESSAGE](arkts-apis-audio-e.md#sourcetype8)语音消息等。应用感知到降噪模式变更后，可根据实际情况决策是否关闭应用自身叠加的降噪算法，从而达到端到端的整体降噪体验最佳。
+
+**使用约束：** 多次订阅时，如果订阅的callback函数对象不同，会记录所有callback函数，按照订阅顺序依次回调。请勿在回调中调用AudioCapturer相关接口。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Multimedia.Audio.Capturer
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| :--- | :--- | :--- | :--- |
+| callback | Callback&lt;[NoiseReductionModeChangeInfo](#noisereductionmodechangeinfo)&gt; | 是 | 降噪模式变更事件回调，返回变更信息和变更原因。 |
+
+**示例：**
+
+```ts
+import { audio } from '@kit.AudioKit';
+import { BusinessError, Callback } from '@kit.BasicServicesKit';
+
+let audioCapturer: audio.AudioCapturer | undefined = undefined;
+// 注意：audioCapturer需通过createAudioCapturer初始化后使用。
+
+// 保存回调引用，用于后续取消订阅。
+let noiseReductionCallback: Callback<audio.NoiseReductionModeChangeInfo> = (info: audio.NoiseReductionModeChangeInfo) => {
+  console.info(`Noise reduction mode changed: mode=${info.noiseReductionMode}, reason=${info.reason}`);
+  switch (info.reason) {
+    case audio.NoiseReductionModeChangeReason.USER_SETTING_BY_SYSTEM_RECORD_CONTROLLER:
+      console.info('User changed mode via system record controller panel');
+      break;
+    case audio.NoiseReductionModeChangeReason.DEVICE_CHANGE:
+      console.info('Device changed, consider disabling app-side noise reduction');
+      break;
+    case audio.NoiseReductionModeChangeReason.STREAM_CONCURRENCY:
+      console.info('Stream concurrency detected, mode may be degraded');
+      break;
+    default:
+      break;
+  }
+};
+
+try {
+  audioCapturer.onNoiseReductionModeChanged(noiseReductionCallback);
+} catch (err) {
+  let error = err as BusinessError;
+  console.error(`Failed to register noise reduction mode change callback. Code: ${error.code}, message: ${error.message}`);
+}
+```
+
+## offNoiseReductionModeChanged
+
+ArkTS-Dyn: offNoiseReductionModeChanged(callback?: Callback&lt;NoiseReductionModeChangeInfo&gt;): void
+
+ArkTS-Sta: offNoiseReductionModeChanged(callback?: Callback&lt;NoiseReductionModeChangeInfo&gt;): void
+
+取消订阅降噪模式变更事件。
+
+**ArkTS-Dyn起始版本：** 26.1.0
+
+**ArkTS-Sta起始版本：** 26.1.0
+
+**使用场景：** 当应用不再需要感知降噪模式变更时调用。
+
+**使用约束：** 如果传入callback参数，则仅取消与该callback实例匹配的已注册回调；如果不传callback参数，则取消所有已注册的降噪模式变更回调。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Multimedia.Audio.Capturer
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| :--- | :--- | :--- | :--- |
+| callback | Callback&lt;[NoiseReductionModeChangeInfo](#noisereductionmodechangeinfo)&gt; | 否 | 待取消订阅的回调。若不设置，则取消所有已注册的回调。 |
+
+**示例：**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+
+// 注意：audioCapturer需通过createAudioCapturer初始化后使用。
+// 取消指定回调（需使用on注册时保存的callback引用）
+try {
+  audioCapturer.offNoiseReductionModeChanged(noiseReductionCallback);
+} catch (err) {
+  let error = err as BusinessError;
+  console.error(`Failed to unregister noise reduction mode change callback. Code: ${error.code}, message: ${error.message}`);
+}
+
+// 取消所有已注册的回调
+try {
+  audioCapturer.offNoiseReductionModeChanged();
+} catch (err) {
+  let error = err as BusinessError;
+  console.error(`Failed to unregister all noise reduction mode change callbacks. Code: ${error.code}, message: ${error.message}`);
+}
+```

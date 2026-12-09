@@ -126,6 +126,10 @@
 | [Image_ErrorCode OH_PixelmapNative_GetAllocationByteCount(OH_PixelmapNative *pixelmap, uint32_t *allocationByteCount)](#oh_pixelmapnative_getallocationbytecount) | 获取Pixelmap实际分配的用于存储像素数据的内存字节数，包含内存对齐填充字节。与[OH_PixelmapNative_GetByteCount()](#oh_pixelmapnative_getbytecount)（不包含内存填充）不同，本接口返回的是系统为Pixelmap分配的真实内存大小。 |
 | [Image_ErrorCode OH_PixelmapNative_AccessPixels(OH_PixelmapNative *pixelmap, void **addr)](#oh_pixelmapnative_accesspixels) | 获取Pixelmap像素数据的内存地址，并锁定这块内存。<br> 当该内存被锁定时，任何修改或释放该Pixelmap的像素数据的操作均会失败或无效。<br> 使用完毕后，必须调用[OH_PixelmapNative_UnaccessPixels](capi-pixelmap-native-h.md#oh_pixelmapnative_unaccesspixels)释放内存锁，两者需配对使用。 |
 | [Image_ErrorCode OH_PixelmapNative_UnaccessPixels(OH_PixelmapNative *pixelmap)](#oh_pixelmapnative_unaccesspixels) | 释放Pixelmap像素数据的内存锁。<br> 该函数需要与[OH_PixelmapNative_AccessPixels](capi-pixelmap-native-h.md#oh_pixelmapnative_accesspixels)匹配使用。 |
+| [Image_ErrorCode OH_PixelmapNative_PinPurgeableMemory(OH_PixelmapNative *pixelmap)](#oh_pixelmapnative_pinpurgeablememory) | 对PixelMap关联的可回收内存（purgeable memory）执行Pin操作，使PixelMap内容在Pin计数降为0之前不会被系统回收。 |
+| [Image_ErrorCode OH_PixelmapNative_UnpinPurgeableMemory(OH_PixelmapNative *pixelmap)](#oh_pixelmapnative_unpinpurgeablememory) | 对PixelMap的可回收内存（purgeable memory）执行Unpin操作，使Pin计数减1。 |
+| [Image_ErrorCode OH_PixelmapNative_IsPurgeable(OH_PixelmapNative *pixelmap, bool *isPurgeable)](#oh_pixelmapnative_ispurgeable) | 查询PixelMap是否关联可回收内存（purgeable memory），结果通过isPurgeable输出。 |
+| [Image_ErrorCode OH_PixelmapNative_DisablePurgeable(OH_PixelmapNative *pixelmap)](#oh_pixelmapnative_disablepurgeable) | 取消PixelMap与可回收内存（purgeable memory）的关联，将PixelMap内存转换为非可回收内存，并释放用于重建的资源。 |
 | [Image_ErrorCode OH_PixelmapNative_GetUniqueId(OH_PixelmapNative *pixelmap, uint32_t *uniqueId)](#oh_pixelmapnative_getuniqueid) | 获取Pixelmap的唯一ID。 |
 | [Image_ErrorCode OH_PixelmapNative_IsReleased(OH_PixelmapNative *pixelmap, bool *released)](#oh_pixelmapnative_isreleased) | 检测Pixelmap是否已被释放。如果已被释放，则任何访问该对象内部数据的方法调用将会失效。 |
 
@@ -2245,6 +2249,133 @@ Image_ErrorCode OH_PixelmapNative_UnaccessPixels(OH_PixelmapNative *pixelmap)
 | 类型 | 说明 |
 | -- | -- |
 | [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | IMAGE_SUCCESS：执行成功。<br>         IMAGE_BAD_PARAMETER：pixelmap参数无效。<br>         IMAGE_LOCK_UNLOCK_FAILED：内存解锁失败。 |
+
+### OH_PixelmapNative_PinPurgeableMemory()
+
+```c
+Image_ErrorCode OH_PixelmapNative_PinPurgeableMemory(OH_PixelmapNative *pixelmap)
+```
+
+**描述**
+
+对PixelMap关联的可回收内存（purgeable memory）执行Pin操作，使PixelMap内容在Pin计数降为0之前不会被系统回收。
+
+> **说明：**
+>
+> - 如果PixelMap内容已被系统回收，则先同步重建；调用成功后，PixelMap内容可正常访问。解码时的关联条件见[OH_DecodingOptions_SetPurgeableMode](capi-image-source-native-h.md#oh_decodingoptions_setpurgeablemode)。
+> - 每次成功调用使Pin计数加1，使用结束后应调用一次[OH_PixelmapNative_UnpinPurgeableMemory](#oh_pixelmapnative_unpinpurgeablememory)释放本次增加的Pin引用。Pin/Unpin不提供PixelMap访问互斥锁，也不能替代[OH_PixelmapNative_Release](#oh_pixelmapnative_release)。
+> - 此接口同步执行，重建可能阻塞UI线程。
+> - PixelMap未关联可回收内存、可回收内存功能未启用，或在重建回调中同一线程对正在重建的PixelMap调用本接口时，返回IMAGE_UNSUPPORTED_OPERATION。
+> - 内容保护或重建失败时，返回IMAGE_PURGEABLE_PIN_FAILED；此时不得访问未受保护的PixelMap内容。
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+| 参数项 | 描述 |
+| -- | -- |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | [in] 输入参数，指向有效且未释放的PixelMap，不能为NULL。本接口不接管或释放该对象。 |
+
+**返回：**
+
+| 类型 | 说明 |
+| -- | -- |
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | IMAGE_SUCCESS：操作成功。<br>         IMAGE_INVALID_PARAMETER：参数无效。<br>         IMAGE_UNSUPPORTED_OPERATION：不支持此操作。PixelMap未关联可回收内存、可回收内存功能未启用，或在重建回调中同一线程再次操作正在重建的PixelMap。<br>         IMAGE_PURGEABLE_PIN_FAILED：对PixelMap的可回收内存执行Pin操作失败。 |
+
+
+### OH_PixelmapNative_UnpinPurgeableMemory()
+
+```c
+Image_ErrorCode OH_PixelmapNative_UnpinPurgeableMemory(OH_PixelmapNative *pixelmap)
+```
+
+**描述**
+
+对PixelMap的可回收内存（purgeable memory）执行Unpin操作，使Pin计数减1。
+
+> **说明：**
+>
+> - 计数降为0后，系统可以在内存压力下回收PixelMap内存，但不表示会立即回收。
+> - 应在停止读写PixelMap内容后调用。解码后的首次Unpin可以直接释放初始引用，无需先额外调用Pin。此操作不释放PixelMap对象；计数降为0后不得读写未受保护的PixelMap内容。
+> - 此接口同步执行。
+> - Pin计数已经为0时，返回IMAGE_PURGEABLE_UNPIN_FAILED（7600308），计数不变。PixelMap未关联可回收内存、可回收内存功能未启用，或在重建回调中同一线程对正在重建的PixelMap调用本接口时，返回IMAGE_UNSUPPORTED_OPERATION。
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+| 参数项 | 描述 |
+| -- | -- |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | [in] 输入参数，指向有效且未释放的PixelMap，不能为NULL。本接口不接管或释放该对象。 |
+
+**返回：**
+
+| 类型 | 说明 |
+| -- | -- |
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | IMAGE_SUCCESS：操作成功。<br>         IMAGE_INVALID_PARAMETER：参数无效。<br>         IMAGE_UNSUPPORTED_OPERATION：不支持此操作。PixelMap未关联可回收内存、可回收内存功能未启用，或在重建回调中同一线程再次操作正在重建的PixelMap。<br>         IMAGE_PURGEABLE_UNPIN_FAILED：对PixelMap的可回收内存执行Unpin操作失败。 |
+
+
+### OH_PixelmapNative_IsPurgeable()
+
+```c
+Image_ErrorCode OH_PixelmapNative_IsPurgeable(OH_PixelmapNative *pixelmap, bool *isPurgeable)
+```
+
+**描述**
+
+查询PixelMap是否关联可回收内存（purgeable memory），结果通过isPurgeable输出。
+
+> **说明：**
+>
+> - 已关联可回收内存或正在重建时输出true，与Pin计数以及PixelMap内容是否被回收无关；未关联可回收内存时输出false。此接口不执行Pin或重建，也不判断PixelMap内容是否被回收。查询结果仅表示查询时刻的关联状态，不能替代Pin操作。
+> - 查询关联状态失败时，返回IMAGE_PURGEABLE_QUERY_FAILED。
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+| 参数项 | 描述 |
+| -- | -- |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | [in] 输入参数，指向有效且未释放的PixelMap，不能为NULL。本接口不接管或释放该对象。 |
+| bool *isPurgeable | [out] 输出参数，指向调用方提供的可写bool变量，不能为NULL。仅在返回IMAGE_SUCCESS时读取输出值：已关联可回收内存时为true；PixelMap未关联可回收内存或功能未启用时为false。 |
+
+**返回：**
+
+| 类型 | 说明 |
+| -- | -- |
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | IMAGE_SUCCESS：操作成功。<br>         IMAGE_INVALID_PARAMETER：参数无效。<br>         IMAGE_PURGEABLE_QUERY_FAILED：查询PixelMap的可回收内存关联状态失败。 |
+
+
+### OH_PixelmapNative_DisablePurgeable()
+
+```c
+Image_ErrorCode OH_PixelmapNative_DisablePurgeable(OH_PixelmapNative *pixelmap)
+```
+
+**描述**
+
+取消PixelMap与可回收内存（purgeable memory）的关联，将PixelMap内存转换为非可回收内存，并释放用于重建的资源。
+
+> **说明：**
+>
+> - 取消关联时会按需恢复PixelMap内容。成功后，[OH_PixelmapNative_IsPurgeable](#oh_pixelmapnative_ispurgeable)查询输出false，该PixelMap不能再次关联可回收内存，Pin/Unpin返回IMAGE_UNSUPPORTED_OPERATION。
+> - 调用方无需先调用Pin，也无需先将Pin计数减至0；成功后无需再调用Unpin。此操作保留PixelMap对象及其内存，不替代[OH_PixelmapNative_Release](#oh_pixelmapnative_release)。对未关联可回收内存的PixelMap调用本接口，返回IMAGE_SUCCESS。
+> - 此接口同步执行，恢复内容可能阻塞UI线程。
+> - 在重建回调中，同一线程对正在重建的PixelMap调用本接口时，返回IMAGE_UNSUPPORTED_OPERATION。取消关联过程中，系统Pin或PixelMap内容恢复失败时，返回IMAGE_PURGEABLE_PIN_FAILED（7600307）；此时保留可回收内存的关联及重建资源，调用方可以重试。
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+| 参数项 | 描述 |
+| -- | -- |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | [in] 输入参数，指向有效且未释放的PixelMap，不能为NULL。本接口不接管或释放该对象。 |
+
+**返回：**
+
+| 类型 | 说明 |
+| -- | -- |
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | IMAGE_SUCCESS：操作成功。<br>         IMAGE_INVALID_PARAMETER：参数无效。<br>         IMAGE_UNSUPPORTED_OPERATION：不支持此操作。在重建回调中，同一线程对正在重建的PixelMap调用本接口。<br>         IMAGE_PURGEABLE_PIN_FAILED：对PixelMap的可回收内存执行Pin操作失败。 |
 
 ### OH_PixelmapNative_GetUniqueId()
 

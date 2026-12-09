@@ -224,11 +224,11 @@ AudioRenderer是音频渲染器，用于播放PCM（Pulse Code Modulation）音�
 
      ArkTS-Dyn示例：
 
-     <!-- @[init_callback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioRendererSampleJS/entry/src/main/ets/pages/renderer.ets) --> 
+     <!-- @[init_callback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioRendererSampleJS/entry/src/main/ets/pages/renderer.ets) -->  
      
      ``` TypeScript
      import { BusinessError } from '@kit.BasicServicesKit';
-     import { fileIo as fs } from '@kit.CoreFileKit';
+     import { fileIo } from '@kit.CoreFileKit';
      import { common } from '@kit.AbilityKit';
      // ...
      class Options {
@@ -249,7 +249,7 @@ AudioRenderer是音频渲染器，用于播放PCM（Pulse Code Modulation）音�
 
      ArkTS-Sta示例：
 
-     <!-- @[init_callback](https://gitcode.com/openharmony/applications_app_samples/blob/OpenHarmony_feature_sta_20260331/code/DocsSample/Media/Audio/AudioRendererAndHapticSampleJS-Sta/entry/src/main/ets/pages/renderer.ets) --> 
+     <!-- @[init_callback](https://gitcode.com/openharmony/applications_app_samples/blob/OpenHarmony_feature_sta_20260331/code/DocsSample/Media/Audio/AudioRendererAndHapticSampleJS-Sta/entry/src/main/ets/pages/renderer.ets) -->  
      
      ``` TypeScript
      import { BusinessError } from '@kit.BasicServicesKit';
@@ -444,18 +444,32 @@ AudioRenderer支持枚举类型[AudioSamplingRate](../../reference/apis-audio-ki
 
 若为减少重采样功耗，可使用采样率与输出设备采样率一致的输入音频。推荐使用48k采样率。
 
+### 配置音频隐私类型
+
+音频隐私类型[AudioPrivacyType](../../reference/apis-audio-kit/arkts-apis-audio-e.md#audioprivacytype10)用于控制其他应用直接录制本应用播放的音频（内录），以及音频随屏幕投射输出到远端设备。音频流[StreamUsage](../../reference/apis-audio-kit/arkts-apis-audio-e.md#streamusage)的用途也会影响上述行为。下文以使用AudioRenderer播放音频为例说明。
+
+使用AudioRenderer时，可以通过[AudioRendererOptions](../../reference/apis-audio-kit/arkts-apis-audio-i.md#audiorendereroptions8)中的`privacyType`字段设置隐私类型。该字段为可选字段，默认值为`PRIVACY_TYPE_PUBLIC`，需要在调用[audio.createAudioRenderer](../../reference/apis-audio-kit/arkts-apis-audio-f.md#audiocreateaudiorenderer8)创建实例时通过`options`参数进行配置。媒体类音频无需关注`privacyType`字段，使用默认值即可。在屏幕投射的游戏直播场景中，如需投射VoIP类音频，将该音频流的隐私类型设置为`PRIVACY_TYPE_SHARED`。投射VoIP（Voice over IP，网络语音通话）类音频可能涉及通话内容等个人信息，开发者需要结合业务场景做好用户授权与隐私保护。`PRIVACY_TYPE_PRIVATE`适用于需要禁止音频被其他应用录制或屏幕投射的场景。
+
+各隐私类型的录制与投射行为如下。
+
+| 隐私类型 | 是否可被其他应用录制 | 是否允许屏幕投射 | 说明 |
+| --- | --- | --- | --- |
+| PRIVACY_TYPE_PUBLIC | 是 | 是 | 默认隐私类型。媒体类音频可以被其他应用录制，也可以被屏幕投射；出于隐私安全考虑，当前不允许应用录制其他应用的VoIP类音频流（如`STREAM_USAGE_VOICE_COMMUNICATION`、`STREAM_USAGE_VIDEO_COMMUNICATION`），这些VoIP类音频流也不会被屏幕投射。 |
+| PRIVACY_TYPE_PRIVATE | 否 | 否 | 音频流不可以被其他应用录制或屏幕投射。 |
+| PRIVACY_TYPE_SHARED | 媒体类音频：是<br>VoIP类音频：否 | 是 | 仅在屏幕投射的游戏直播场景中生效。媒体类音频可以被其他应用录制，也可以被屏幕投射；VoIP类音频可以被屏幕投射，但不可以被其他应用录制。<br>从API版本21开始支持。 |
+
 ### 完整示例
 
 下面展示了使用AudioRenderer渲染音频文件的示例代码。
 
 ArkTS-Dyn示例：
 
-<!-- @[render_process](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioRendererSampleJS/entry/src/main/ets/pages/renderer.ets) -->  
+<!-- @[render_process](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioRendererSampleJS/entry/src/main/ets/pages/renderer.ets) -->   
 
 ``` TypeScript
 import { audio } from '@kit.AudioKit';
 import { BusinessError } from '@kit.BasicServicesKit';
-import { fileIo as fs } from '@kit.CoreFileKit';
+import { fileIo } from '@kit.CoreFileKit';
 import { common } from '@kit.AbilityKit';
 // ...
 class Options {
@@ -495,7 +509,7 @@ async function initArguments(context: common.UIAbilityContext) {
       return audio.AudioDataCallbackResult.INVALID;
     }
     try {
-      let bufferLength = fs.readSync(file.fd, buffer, options);
+      let bufferLength = fileIo.readSync(file.fd, buffer, options);
       bufferSize += buffer.byteLength;
       // 系统会判定buffer有效，正常播放。
       if (bufferSize > file.length) {
@@ -632,7 +646,7 @@ async function release(context: common.UIAbilityContext) {
 
 ArkTS-Sta示例：
 
-<!-- @[render_process](https://gitcode.com/openharmony/applications_app_samples/blob/OpenHarmony_feature_sta_20260331/code/DocsSample/Media/Audio/AudioRendererAndHapticSampleJS-Sta/entry/src/main/ets/pages/renderer.ets) -->
+<!-- @[render_process](https://gitcode.com/openharmony/applications_app_samples/blob/OpenHarmony_feature_sta_20260331/code/DocsSample/Media/Audio/AudioRendererAndHapticSampleJS-Sta/entry/src/main/ets/pages/renderer.ets) --> 
 
 ``` TypeScript
 import { audio } from '@kit.AudioKit';
@@ -677,7 +691,7 @@ async function initArguments(context: common.UIAbilityContext) {
       if (bufferSize > file.length) {
         let view = new DataView(buffer);
         for (let i: int = (bufferSize - file.length).toInt(); i < buffer.byteLength.toInt(); i++) {
-          // 空白区域填充静音数据。当使用音频采样格式为SAMPLE_FORMAT_U8时0x7F为静音数据，使用其他采样格式时0为静音数据。
+          // 空白区域填充静音数据。当使用音频采样格式为SAMPLE_FORMAT_U8时0x80为静音数据，使用其他采样格式时0为静音数据。本示例采样格式为SAMPLE_FORMAT_S16LE，因此静音数据填充0。
           view.setUint8(i, 0);
         }
       }
@@ -798,3 +812,8 @@ async function release() {
 ```
 
 当同优先级或高优先级音频流要使用输出设备时，当前音频流会被中断，应用可以自行响应中断事件并做出处理。具体的音频并发处理方式可参考[处理音频焦点事件](audio-playback-concurrency.md)。
+
+## 相关资源
+
+- [推荐使用OHAudio开发音频播放功能(C/C++)](using-ohaudio-for-playback.md)
+- [选择合适的播放流类型](using-right-streamusage-for-playback.md)

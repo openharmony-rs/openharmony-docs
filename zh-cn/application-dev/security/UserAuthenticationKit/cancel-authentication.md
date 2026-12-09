@@ -30,7 +30,7 @@
 示例代码为发起认证可信等级≥ATL3的人脸+锁屏密码认证后，取消认证请求：
 
 ArkTS-Dyn示例：
-<!-- @[cancel_authentication](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/UserAuthentication/entry/src/main/ets/pages/Index.ets) -->
+<!-- @[cancel_authentication](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/UserAuthentication/entry/src/main/ets/pages/Index.ets) --> 
 
 ``` TypeScript
 handleAuthResultAndCanceling(userAuthInstance: userAuth.UserAuthInstance, exampleNumber: number) {
@@ -58,7 +58,7 @@ cancelingUserAuthentication() {
     // 设置认证参数
     const authParam: userAuth.AuthParam = {
       challenge: randData,
-      authType: [userAuth.UserAuthType.PIN, userAuth.UserAuthType.FACE, userAuth.UserAuthType.FINGERPRINT],
+      authType: [userAuth.UserAuthType.PIN, userAuth.UserAuthType.FACE],
       authTrustLevel: userAuth.AuthTrustLevel.ATL3,
     };
     // 配置认证界面
@@ -77,7 +77,7 @@ cancelingUserAuthentication() {
 ```
 
 ArkTS-Sta示例：
-<!-- @[cancel_authentication](https://gitcode.com/openharmony/applications_app_samples/blob/OpenHarmony_feature_sta_20260331/code/DocsSample/UserAuthentication_Sta/entry/src/main/ets/pages/Index.ets) --> 
+<!-- @[cancel_authentication](https://gitcode.com/openharmony/applications_app_samples/blob/OpenHarmony_feature_sta_20260331/code/DocsSample/UserAuthentication_Sta/entry/src/main/ets/pages/Index.ets) -->
 
 ``` TypeScript
 handleAuthResultAndCanceling(userAuthInstance: userAuth.UserAuthInstance, exampleNumber: int) {
@@ -105,7 +105,7 @@ cancelingUserAuthentication() {
     // 设置认证参数
     const authParam: userAuth.AuthParam = {
       challenge: randData,
-      authType: [userAuth.UserAuthType.PIN, userAuth.UserAuthType.FACE, userAuth.UserAuthType.FINGERPRINT],
+      authType: [userAuth.UserAuthType.PIN, userAuth.UserAuthType.FACE],
       authTrustLevel: userAuth.AuthTrustLevel.ATL3,
     };
     // 配置认证界面
@@ -117,7 +117,7 @@ cancelingUserAuthentication() {
     Logger.info('get userAuth instance successfully.');
     this.handleAuthResultAndCanceling(userAuthInstance, ResultIndex.CANCEL);
   } catch (error) {
-      Logger.error(`auth failed, code is ${error.code}, message is ${error.message}`);
+    Logger.error(`auth failed, code is ${error.code}, message is ${error.message}`);
   }
 }
 ```

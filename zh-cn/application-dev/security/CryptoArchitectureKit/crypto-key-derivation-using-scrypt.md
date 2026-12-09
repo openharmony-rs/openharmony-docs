@@ -7,6 +7,8 @@
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
 
+从API版本18开始，支持使用SCRYPT进行密钥派生。
+
 对应的算法规格请查看[密钥派生算法规格：SCRYPT](crypto-key-derivation-overview.md#scrypt算法)。
 
 ## 开发步骤
@@ -27,9 +29,9 @@
    - maxMemory：最大内存限制参数，需要为正整数。
    - keySize：目标密钥的字节长度，需要为正整数。
 
-2. 调用[cryptoFramework.createKdf](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatekdf11)，指定字符串参数'SCRYPT'，创建密钥派生算法为SCRYPT的密钥派生函数对象（Kdf）。
+2. 调用[cryptoFramework.createKdf()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatekdf11)，指定字符串参数'SCRYPT'，创建密钥派生算法为SCRYPT的密钥派生函数对象（Kdf）。
 
-3. 输入SCRYPT对象，调用[Kdf.generateSecret](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#generatesecret11)进行密钥派生。
+3. 输入SCRYPT对象，调用[Kdf.generateSecret()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#generatesecret11)进行密钥派生。
 
    Kdf.generateSecret的多种调用形式如表所示。
 
@@ -47,7 +49,6 @@
   
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { BusinessError } from '@kit.BasicServicesKit';
-  import { buffer } from '@kit.ArkTS';
   
   async function scryptAwait() {
     try {
@@ -55,10 +56,10 @@
         algName: 'SCRYPT',
         salt: new Uint8Array(16),
         passphrase: 'password',
-        n:1024,
-        p:16,
-        r:8,
-        maxMemory:1024 * 16 * 8 * 10, //n * p * r * 10
+        n: 1024,
+        p: 16,
+        r: 8,
+        maxMemory: 1024 * 16 * 8 * 10, //n * p * r * 10
         keySize: 64
       };
       let kdf = cryptoFramework.createKdf('SCRYPT');
@@ -80,7 +81,6 @@
   
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { BusinessError } from '@kit.BasicServicesKit';
-  import { buffer } from '@kit.ArkTS';
   
   async function scryptPromise() {
     try {
@@ -88,10 +88,10 @@
         algName: 'SCRYPT',
         passphrase: '123456',
         salt: new Uint8Array(16),
-        n:1024,
-        p:16,
-        r:8,
-        maxMemory:1024 * 16 * 8 * 10, //n * p * r * 10
+        n: 1024,
+        p: 16,
+        r: 8,
+        maxMemory: 1024 * 16 * 8 * 10, //n * p * r * 10
         keySize: 64
       };
       let kdf = cryptoFramework.createKdf('SCRYPT');
@@ -112,7 +112,6 @@
   ``` TypeScript
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { BusinessError } from '@kit.BasicServicesKit';
-  import { buffer } from '@kit.ArkTS';
   
   function kdfSync() {
     try {
@@ -120,10 +119,10 @@
         algName: 'SCRYPT',
         passphrase: '123456',
         salt: new Uint8Array(16),
-        n:1024,
-        p:16,
-        r:8,
-        maxMemory:1024 * 16 * 8 * 10, //n * p * r * 10
+        n: 1024,
+        p: 16,
+        r: 8,
+        maxMemory: 1024 * 16 * 8 * 10, //n * p * r * 10
         keySize: 64
       };
       let kdf = cryptoFramework.createKdf('SCRYPT');

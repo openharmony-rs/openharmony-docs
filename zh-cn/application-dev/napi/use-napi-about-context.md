@@ -34,7 +34,7 @@ status: active
 
 当然部分的Node-API标准接口和扩展接口也进行上下文的适配，这意味着调用这些Node-API的接口，上下文环境会根据接口入参的napi_env来主动进行上下文的切换动作，开发者不需要主动调用napi_switch_ark_context来进行上下文环境的切换。
 
-需要注意的是从C++/C侧回到ArkTS侧时，要主动调用napi_switch_ark_context接口将上下文环境切回到对应的上下文环境，否则会造成ArkTS侧的代码执行在另外一个上下文环境导致不可预知的稳定性问题。
+需要注意的是从C/C++侧回到ArkTS侧时，要主动调用napi_switch_ark_context接口将上下文环境切回到对应的上下文环境，否则会造成ArkTS侧的代码执行在另外一个上下文环境导致不可预知的稳定性问题。
 
 ## 支持多运行时上下文环境调用的NAPI接口
 下列表格中的NAPI接口都支持在多上下文的环境中执行，其中部分NAPI接口会主动进行上下文的切换。
@@ -413,6 +413,7 @@ status: active
     ```ts
     // index.ets
     import testNapi from "libentry.so"
+
     // 该接口用于执行模块plugin1或plugin2中的GetLocation方法
     function getLocation(func: () => number) {
         return func();

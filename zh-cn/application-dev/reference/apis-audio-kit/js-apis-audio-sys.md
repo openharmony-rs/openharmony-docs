@@ -2695,6 +2695,52 @@ audioVolumeManager.onVolumeLimitExceeded((event: audio.VolumeLimitExceededEvent)
 });
 ```
 
+### factoryResetVolumeParameters
+
+factoryResetVolumeParameters(): Promise&lt;void&gt;
+
+将所有音量设置恢复为出厂默认值。使用Promise异步回调。
+
+**需要权限：** ohos.permission.MANAGE_AUDIO_CONFIG
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Multimedia.Audio.Volume
+
+**ArkTS-Dyn起始版本：** 26.1.0
+
+**ArkTS-Sta起始版本：** 26.1.0
+
+**返回值：**
+
+| 类型                | 说明                          |
+| ------------------- | ----------------------------- |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[Audio错误码](errorcode-audio.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API.|
+| 6800301 | Crash or blocking occurs in system process. |
+
+**示例：**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+
+audioVolumeManager.factoryResetVolumeParameters().then(() => {
+  console.info('Succeeded in resetting volume parameters.');
+}).catch((err: BusinessError) => {
+  console.error(`Failed to reset volume parameters Code: ${err.code}, message: ${err.message}`);
+});
+```
+
 ## AudioVolumeGroupManager<sup>9+</sup>
 
 管理音频组音量。在调用AudioVolumeGroupManager的接口前，需要先通过 [getVolumeGroupManager](arkts-apis-audio-AudioVolumeManager.md#getvolumegroupmanager9) 创建实例。

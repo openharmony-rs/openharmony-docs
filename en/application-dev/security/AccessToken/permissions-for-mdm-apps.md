@@ -1075,3 +1075,20 @@ Allows a device management application to receive SMS broadcasts.
 **Supported devices**: phones | PCs/2-in-1 devices | tablets
  
 **Valid since**: 26.1.0
+
+## ohos.permission.SUPPORT_APP_SERVICE_EXTENSION_ADVANCED
+
+Allows an MDM application to integrate with AppServiceExtension.
+
+<!--RP1--><!--RP1End-->
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+<!--Del-->
+**Certificate-based authorization**: true<!--DelEnd-->
+
+**Supported devices**: phones | PCs/2-in-1 devices | tablets
+
+**Since**: 26.1.0

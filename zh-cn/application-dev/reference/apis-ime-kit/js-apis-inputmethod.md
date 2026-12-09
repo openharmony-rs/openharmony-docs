@@ -294,10 +294,6 @@ switchInputMethod(target: InputMethodProperty, callback: AsyncCallback&lt;boolea
 - API版本9-10：ohos.permission.CONNECT_IME_ABILITY
 - API版本11+：N/A
 
-**需要权限：**
-- API版本9-10：ohos.permission.CONNECT_IME_ABILITY
-- API版本11+：N/A
-
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
 **参数：**
@@ -351,10 +347,6 @@ switchInputMethod(target: InputMethodProperty): Promise&lt;boolean&gt;
 使用场景：当前输入法应用需要切换到另一个输入法时使用。
 
 使用后效果：成功时系统将当前输入法切换为目标输入法；失败时当前输入法不变。
-
-**需要权限：**
-- API版本9-10：ohos.permission.CONNECT_IME_ABILITY
-- API版本11+：N/A
 
 **需要权限：**
 - API版本9-10：ohos.permission.CONNECT_IME_ABILITY
@@ -442,10 +434,6 @@ switchCurrentInputMethodSubtype(target: InputMethodSubtype, callback: AsyncCallb
 - API版本9-10：ohos.permission.CONNECT_IME_ABILITY
 - API版本11+：N/A
 
-**需要权限：**
-- API版本9-10：ohos.permission.CONNECT_IME_ABILITY
-- API版本11+：N/A
-
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
 **参数：**
@@ -505,10 +493,6 @@ inputMethod.switchCurrentInputMethodSubtype({
 switchCurrentInputMethodSubtype(target: InputMethodSubtype): Promise&lt;boolean&gt;
 
 切换当前输入法的子类型。使用Promise异步回调。
-
-**需要权限：**
-- API版本9-10：ohos.permission.CONNECT_IME_ABILITY
-- API版本11+：N/A
 
 **需要权限：**
 - API版本9-10：ohos.permission.CONNECT_IME_ABILITY
@@ -603,10 +587,6 @@ switchCurrentInputMethodAndSubtype(inputMethodProperty: InputMethodProperty, inp
 - API版本9-10：ohos.permission.CONNECT_IME_ABILITY
 - API版本11+：N/A
 
-**需要权限：**
-- API版本9-10：ohos.permission.CONNECT_IME_ABILITY
-- API版本11+：N/A
-
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
 **参数：**
@@ -658,10 +638,6 @@ inputMethod.switchCurrentInputMethodAndSubtype(currentIme, imSubType, (err: Busi
 switchCurrentInputMethodAndSubtype(inputMethodProperty: InputMethodProperty, inputMethodSubtype: InputMethodSubtype): Promise&lt;boolean&gt;
 
 切换至指定输入法的指定子类型，适用于跨输入法切换子类型。使用Promise异步回调。
-
-**需要权限：**
-- API版本9-10：ohos.permission.CONNECT_IME_ABILITY
-- API版本11+：N/A
 
 **需要权限：**
 - API版本9-10：ohos.permission.CONNECT_IME_ABILITY

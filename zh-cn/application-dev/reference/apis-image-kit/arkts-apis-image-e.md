@@ -83,6 +83,7 @@ Image Kit提供的枚举类型集合，涵盖图片像素格式、图片格式�
 | LHDR_GAINMAP  | 10    | 特殊增益图（LHDR Gain Map）。<br>**起始版本：** 26.0.0<br>**模型约束：** 此接口仅可在Stage模型下使用。|
 | OXY_MAP       | 11    | 血氧图（Oxygen Map）。<br>记录人脸区域像素的血氧饱和度。<br>可用于肤质分析，当前仅作为相机拍照流程的中间结果，不支持用于编解码。<br>**起始版本：** 26.0.1<br>**模型约束：** 此接口仅可在Stage模型下使用。|
 | MEL_MAP       | 12    | 色斑图（Melanin Map）。<br>记录人脸区域的色斑分布。<br>可用于肤质分析，当前仅作为相机拍照流程的中间结果，不支持用于编解码。<br>**起始版本：** 26.0.1<br>**模型约束：** 此接口仅可在Stage模型下使用。|
+| DISPARITY_MAP | 13    | 视差图（Disparity Map）。<br>用于存储每个像素在双目/多视图图像间的水平位置偏移量（视差），其值与像素到摄像头的距离成反比，视差越大表示物体越近，视差越小表示越远，结合相机基线与焦距可转换为深度图。<br>可用于立体匹配、深度估计、3D重建、背景分离和场景理解等任务。<br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。|
 
 ## MetadataType<sup>13+</sup>
 
@@ -850,3 +851,21 @@ Image Kit提供的枚举类型集合，涵盖图片像素格式、图片格式�
 | ALTERNATE_ARRAY | 4    | 备选数组类型。序列化时，此类型在XMP元数据中的格式为\<rdf:Alt>。          |
 | ALTERNATE_TEXT  | 5    | 多语言文本类型。序列化时，此类型为XMP格式的xml:lang限定符组成的备选数组。 |
 | STRUCTURE       | 6    | 结构体类型。不同于数组元素，结构体字段可以属于不同的命名空间。            |
+
+## PurgeableMode
+
+解码创建PixelMap时请求的可回收内存（purgeable memory）模式。
+
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Multimedia.Image.ImageSource
+
+**ArkTS-Dyn起始版本：** 26.1.0
+ 
+**ArkTS-Sta起始版本：** 26.1.0
+
+| 名称    | 值   | 说明 |
+| ------- | ---- | ---- |
+| NONE    | 0    | 不请求关联可回收内存（purgeable memory）。 |
+| REBUILD | 1    | 请求关联可回收内存。PixelMap内容被系统回收后，可通过重新解码恢复。关联失败不影响解码成功，仍返回未关联可回收内存的PixelMap。关联成功后，可回收内存的Pin计数初始值为1。首次使用结束后，应调用一次[unpinPurgeableMemory](arkts-apis-image-PixelMap.md#unpinpurgeablememory)释放该计数。关联条件和回退行为见[purgeableMode](arkts-apis-image-i.md#decodingoptions7)。 |

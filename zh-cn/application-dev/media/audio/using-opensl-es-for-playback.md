@@ -188,3 +188,8 @@ target_link_libraries(sample PUBLIC libOpenSLES.so)
    (*pcmPlayerObject)->Destroy(pcmPlayerObject);
    (*engineObject)->Destroy(engineObject);
    ```
+
+## 相关资源
+
+- [从OpenSL ES切换到OHAudio(C/C++)](replace-opensles-by-ohaudio.md)
+- [推荐使用OHAudio开发音频播放功能(C/C++)](using-ohaudio-for-playback.md)
