@@ -234,35 +234,36 @@ Surface模式下，相机将视频帧输出到OH_NativeImage的Surface上，开�
    <!-- @[roi_buffer_roi_assembly](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/ROISample/entry/src/main/cpp/capbilities/render/render_thread.cpp) -->
    
    ``` C++
-   if (currentRoiStr.empty()) {
-       return "";
-   }
-   uint32_t roiCount = 0;
-   OH_AVErrCode roiRet = OH_VideoMetadata_GetRoiCount(currentRoiStr.c_str(), &roiCount);
-   if (roiRet != AV_ERR_OK || roiCount == 0) {
-       return "";
-   }
-   std::vector<OH_AVFormat*> parsedFormats(roiCount, nullptr);
-   uint32_t actualCount = 0;
-   roiRet = OH_VideoMetadata_ParseRoiString(currentRoiStr.c_str(), parsedFormats.data(),
-                                            roiCount, &actualCount);
-   if (roiRet != AV_ERR_OK || actualCount == 0) {
-       return "";
-   }
-   char *assembledStr = nullptr;
-   for (uint32_t i = 0; i < actualCount; i++) {
-       if (parsedFormats[i] != nullptr) {
-           OH_AVFormat_SetIntValue(parsedFormats[i], OH_MD_KEY_VIDEO_METADATA_ROI_DELTA_QP,
-               ROI_DELTA_QP);
-           OH_VideoMetadata_AppendRoiString(&assembledStr, parsedFormats[i]);
-           OH_AVFormat_Destroy(parsedFormats[i]);
-           parsedFormats[i] = nullptr;
+   std::string RenderThread::AssembleRoiString(const std::string &currentRoiStr)
+   {
+       if (currentRoiStr.empty()) {
+           return ";";
        }
-   }
-   std::string result;
-   if (assembledStr != nullptr) {
-       result = std::string(assembledStr);
+       uint32_t roiCount = 0;
+       OH_AVErrCode roiRet = OH_VideoMetadata_GetRoiCount(currentRoiStr.c_str(), &roiCount);
+       if (roiRet != AV_ERR_OK || roiCount == 0) {
+           return ";";
+       }
+       std::vector<OH_AVFormat*> parsedFormats(roiCount, nullptr);
+       uint32_t actualCount = 0;
+       roiRet = OH_VideoMetadata_ParseRoiString(currentRoiStr.c_str(), parsedFormats.data(),
+                                                roiCount, &actualCount);
+       if (roiRet != AV_ERR_OK || actualCount == 0) {
+           return ";";
+       }
+       char *assembledStr = nullptr;
+       for (uint32_t i = 0; i < actualCount; i++) {
+           if (parsedFormats[i] != nullptr) {
+               OH_AVFormat_SetIntValue(parsedFormats[i], OH_MD_KEY_VIDEO_METADATA_ROI_DELTA_QP,
+                   ROI_DELTA_QP);
+               OH_VideoMetadata_AppendRoiString(&assembledStr, parsedFormats[i]);
+               OH_AVFormat_Destroy(parsedFormats[i]);
+               parsedFormats[i] = nullptr;
+           }
+       }
+       std::string result = assembledStr != nullptr ? assembledStr : ";";
        free(assembledStr);
+       return result;
    }
    ```
 
