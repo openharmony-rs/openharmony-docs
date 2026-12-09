@@ -18,25 +18,13 @@
 
 开发者自定义的文本输入控件，通过集成[InputMethodController](../reference/apis-ime-kit/js-apis-inputmethod.md#inputmethodcontroller)实现与输入法的绑定。
 
-## E
-
-### EditorAttribute；编辑框属性
-
-描述编辑框的特征属性，包含inputPattern、enterKeyType、immersiveMode等字段。
+## F
 
 ### Full Access Mode；完整访问模式
 
 输入法应用的完整访问模式，提供完整的输入法功能。
 
 ## I
-
-### IME command tool；IME命令工具
-
-使用IME命令管理输入法，包括查询输入法、启用/禁用输入法、切换输入法访问模式、切换当前输入法。
-
-### IME Kit；输入法开发服务
-
-建立编辑框所在应用与输入法应用之间的通信通道，确保文本输入功能协作，也为系统应用提供管理输入法应用的能力。
 
 ### ImmersiveEffect；沉浸效果
 
@@ -46,25 +34,17 @@
 
 输入法面板的沉浸显示模式，包括浅色沉浸、深色沉浸，由输入法应用设置。
 
-### InputMethodExtensionContext；输入法扩展能力上下文
-
-输入法Extension能力的上下文环境，提供销毁自身（destroy）、和拉起目标应用（startAbility）的能力。
-
-### InputMethodExtensionAbility；输入法扩展能力
-
-输入法Extension ability组件，支持开发者自行开发输入法应用。
-
-### InputMethodSubtype；输入法子类型
+### InputMethod Subtype；输入法子类型
 
 输入法的不同输入模式或语言，如中文键盘、英文键盘。
 
 ## K
 
-### KeyboardAppearance；键盘显示外观
+### Keyboard Appearance；键盘显示外观
 
 编辑框期望的键盘外观，包括沉浸模式和非沉浸模式。
 
-### KeyboardController；键盘控制器
+### Keyboard Controller；键盘控制器
 
 输入法中控制软键盘隐藏和退出当前输入类型能力的控制器类。
 
