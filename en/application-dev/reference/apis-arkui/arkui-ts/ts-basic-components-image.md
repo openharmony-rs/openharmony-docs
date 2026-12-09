@@ -480,7 +480,7 @@ This attribute does not take effect when the parameter type of the component is 
 
 The [alt](#alt) placeholder image is always loaded asynchronously, and **syncLoad** does not take effect on it.
 
-If image flickering occurs during loading, set **syncLoad** to **true**. For details, see [Optimizing Concurrent Tasks](https://developer.huawei.com/consumer/en/doc/best-practices/bpta-click-to-click-response-optimization#section715115119192).
+If image flickering occurs during loading, set **syncLoad** to **true**. For details, see the description of optimizing concurrent tasks.
 
 **Widget capability**: This API can be used in ArkTS widgets since API version 9.
 
