@@ -24,8 +24,8 @@
       - [external_log日志清理（ArkTS）](external-log-arkts.md)
       - [external_log日志清理（C/C++）](external-log-ndk.md)<!--RP2--><!--RP2End-->
 - 日志打印<!--hilog-dev-->
-  - [使用HiLog打印日志（ArkTS）](hilog-guidelines-arkts.md)
-  - [使用HiLog打印日志（C/C++）](hilog-guidelines-ndk.md)
+  - [使用hilog打印日志（ArkTS）](hilog-guidelines-arkts.md)
+  - [使用hilog打印日志（C/C++）](hilog-guidelines-ndk.md)
 - 事件订阅<!--hiappevent-->
   - [HiAppEvent介绍](hiappevent-intro.md)
   - 使用HiAppEvent订阅事件<!--event-subscription-->
