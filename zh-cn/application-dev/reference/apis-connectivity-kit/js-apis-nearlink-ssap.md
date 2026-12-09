@@ -175,6 +175,8 @@ connect(): Promise&lt;void&gt;
 
 **需要权限：** ohos.permission.ACCESS_NEARLINK
 
+**原子化服务API**：从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
 **系统能力：** SystemCapability.Communication.NearLink.Base
 
 **返回值：** 
@@ -224,6 +226,8 @@ disconnect(): Promise&lt;void&gt;
 **模型约束：** 此接口仅可在Stage模型下使用。
 
 **需要权限：** ohos.permission.ACCESS_NEARLINK
+
+**原子化服务API**：从API版本26.1.0开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Communication.NearLink.Base
 
@@ -280,6 +284,8 @@ close(): void
 
 **需要权限：** ohos.permission.ACCESS_NEARLINK
 
+**原子化服务API**：从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
 **系统能力：** SystemCapability.Communication.NearLink.Base
 
 **错误码：**
@@ -319,6 +325,8 @@ getServices(): Promise&lt;Service[]&gt;
 **模型约束：** 此接口仅可在Stage模型下使用。
 
 **需要权限：** ohos.permission.ACCESS_NEARLINK
+
+**原子化服务API**：从API版本26.1.0开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Communication.NearLink.Base
 
@@ -377,6 +385,8 @@ readProperty(property: Property): Promise&lt;Property&gt;
 **模型约束：** 此接口仅可在Stage模型下使用。
 
 **需要权限：** ohos.permission.ACCESS_NEARLINK
+
+**原子化服务API**：从API版本26.1.0开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Communication.NearLink.Base
 
@@ -452,6 +462,8 @@ writeProperty(property: Property, writeType: PropertyWriteType): Promise&lt;void
 **模型约束：** 此接口仅可在Stage模型下使用。
 
 **需要权限：** ohos.permission.ACCESS_NEARLINK
+
+**原子化服务API**：从API版本26.1.0开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Communication.NearLink.Base
 
@@ -530,6 +542,8 @@ setPropertyNotification(property: Property, enable: boolean): Promise&lt;void&gt
 
 **需要权限：** ohos.permission.ACCESS_NEARLINK
 
+**原子化服务API**：从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
 **系统能力：** SystemCapability.Communication.NearLink.Base
 
 **参数：** 
@@ -606,6 +620,8 @@ requestMtuSize(mtu: number): Promise&lt;void&gt;
 
 **需要权限：** ohos.permission.ACCESS_NEARLINK
 
+**原子化服务API**：从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
 **系统能力：** SystemCapability.Communication.NearLink.Base
 
 **参数：** 
@@ -668,6 +684,8 @@ onPropertyChange(callback: Callback&lt;Property&gt;): void
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
+**原子化服务API**：从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
 **系统能力：** SystemCapability.Communication.NearLink.Base
 
 **参数：** 
@@ -704,6 +722,8 @@ offPropertyChange(callback?: Callback&lt;Property&gt;): void
 **起始版本：** 26.0.0
 
 **模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API**：从API版本26.1.0开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Communication.NearLink.Base
 
@@ -744,6 +764,8 @@ onConnectionStateChange(callback: Callback&lt;ConnectionChangeState&gt;): void
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
+**原子化服务API**：从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
 **系统能力：** SystemCapability.Communication.NearLink.Base
 
 **参数：** 
@@ -780,6 +802,8 @@ offConnectionStateChange(callback?: Callback&lt;ConnectionChangeState&gt;): void
 **起始版本：** 26.0.0
 
 **模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API**：从API版本26.1.0开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Communication.NearLink.Base
 
@@ -819,6 +843,8 @@ onMtuChange(callback: Callback&lt;number&gt;): void
 **起始版本：** 26.0.0
 
 **模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API**：从API版本26.1.0开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Communication.NearLink.Base
 
@@ -914,6 +940,8 @@ addService(service: Service): void
 
 **需要权限：** ohos.permission.ACCESS_NEARLINK
 
+**原子化服务API**：从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
 **系统能力：** SystemCapability.Communication.NearLink.Base
 
 **参数：** 
@@ -1007,6 +1035,8 @@ removeService(serviceUuid: string): void
 
 **需要权限：** ohos.permission.ACCESS_NEARLINK
 
+**原子化服务API**：从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
 **系统能力：** SystemCapability.Communication.NearLink.Base
 
 **参数：** 
@@ -1056,6 +1086,8 @@ close(): void
 
 **需要权限：** ohos.permission.ACCESS_NEARLINK
 
+**原子化服务API**：从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
 **系统能力：** SystemCapability.Communication.NearLink.Base
 
 **错误码：**
@@ -1094,6 +1126,8 @@ notifyPropertyChanged(address: string, property: Property): Promise&lt;void&gt;
 **模型约束：** 此接口仅可在Stage模型下使用。
 
 **需要权限：** ohos.permission.ACCESS_NEARLINK
+
+**原子化服务API**：从API版本26.1.0开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Communication.NearLink.Base
 
@@ -1175,6 +1209,8 @@ sendResponse(response: ServerResponse): void
 
 **需要权限：** ohos.permission.ACCESS_NEARLINK
 
+**原子化服务API**：从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
 **系统能力：** SystemCapability.Communication.NearLink.Base
 
 **参数：** 
@@ -1232,6 +1268,8 @@ onConnectionStateChange(callback: Callback&lt;ConnectionChangeState&gt;): void
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
+**原子化服务API**：从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
 **系统能力：** SystemCapability.Communication.NearLink.Base
 
 **参数：** 
@@ -1267,6 +1305,8 @@ offConnectionStateChange(callback?: Callback&lt;ConnectionChangeState&gt;): void
 **起始版本：** 26.0.0
 
 **模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API**：从API版本26.1.0开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Communication.NearLink.Base
 
@@ -1306,6 +1346,8 @@ onPropertyRead(callback: Callback&lt;PropertyReadRequest&gt;): void
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
+**原子化服务API**：从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
 **系统能力：** SystemCapability.Communication.NearLink.Base
 
 **参数：** 
@@ -1341,6 +1383,8 @@ offPropertyRead(callback?: Callback&lt;PropertyReadRequest&gt;): void
 **起始版本：** 26.0.0
 
 **模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API**：从API版本26.1.0开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Communication.NearLink.Base
 
@@ -1380,6 +1424,8 @@ onPropertyWrite(callback: Callback&lt;PropertyWriteRequest&gt;): void
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
+**原子化服务API**：从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
 **系统能力：** SystemCapability.Communication.NearLink.Base
 
 **参数：** 
@@ -1415,6 +1461,8 @@ offPropertyWrite(callback?: Callback&lt;PropertyWriteRequest&gt;): void
 **起始版本：** 26.0.0
 
 **模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API**：从API版本26.1.0开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Communication.NearLink.Base
 
@@ -1453,6 +1501,8 @@ onMtuChange(callback: Callback&lt;number&gt;): void
 **起始版本：** 26.0.0
 
 **模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API**：从API版本26.1.0开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Communication.NearLink.Base
 
