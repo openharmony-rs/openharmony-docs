@@ -7,7 +7,7 @@
 <!--Tester: @gcw_KuLfPSbe-->
 <!--Adviser: @jinqiuheng-->
 
-`tshandle`是mem-analyzer工具的子命令（别名`th`），用于分析OpenHarmony设备侧采集的跨语言内存日志文件（即三合一维测日志，ZIP格式），帮助开发者分析定位ArkTS句柄内存泄漏问题。跨语言内存日志同时记录native侧调用栈与ArkTS堆对象信息，其中ArkTS句柄指native侧通过NAPI（Node-API）机制持有ArkTS对象的引用，分为两类：
+`tshandle`是[mem-analyzer工具](mem-analyzer-overview.md)的子命令（别名`th`），用于分析OpenHarmony设备侧采集的跨语言内存日志文件（即三合一维测日志，ZIP格式），帮助开发者分析定位ArkTS句柄内存泄漏问题。跨语言内存日志同时记录native侧调用栈与ArkTS堆对象信息，其中ArkTS句柄指native侧通过NAPI（Node-API）机制持有ArkTS对象的引用，分为两类：
 
 - **GlobalHandle**：全局引用，对应通过NAPI接口（如`napi_create_reference`）创建的[napi_ref](../napi/use-napi-life-cycle.md#napi_ref)，需手动释放。
 - **LocalHandle**：局部引用，对应通过NAPI接口（如`napi_create_object`）创建的[napi_value](../napi/napi-data-types-interfaces.md#napi_value)。
@@ -31,7 +31,7 @@
 mem-analyzer tshandle [参数] <文件路径>
 ```
 
-`<文件路径>`指定待分析的跨语言内存日志文件，即[hiprofiler](hiprofiler.md#抓取指定进程三合一维测日志)采集的跨语言内存日志压缩包（ZIP格式）。tshandle子命令忽略文件扩展名，默认将输入内容按ZIP格式处理，且一次仅分析一个文件。若文件不是有效的ZIP格式或缺少必需的`.htrace`文件，分析流程将异常终止，错误信息和解决方案见[报错说明](#报错说明)。
+`<文件路径>`指定待分析的跨语言内存日志文件，即跨语言内存日志压缩包（ZIP格式），可通过[hiprofiler](hiprofiler.md#抓取指定进程三合一维测日志)抓取，或使用mem-analyzer的[profiler子命令](mem-analyzer-profiler.md)一键采集。tshandle子命令忽略文件扩展名，默认将输入内容按ZIP格式处理，且一次仅分析一个文件。若文件不是有效的ZIP格式或缺少必需的`.htrace`文件，分析流程将异常终止，错误信息和解决方案见[报错说明](#报错说明)。
 
 ZIP包内文件说明如下：
 
@@ -57,11 +57,11 @@ tshandle子命令支持的参数及其功能如下：
 
 **反混淆说明**
 
-指定`--sourcemap`或`--namecache`时，在rawheap转换为heapsnapshot后，先对快照做反混淆处理（还原混淆的函数名、属性名与编译产物路径），再进行ArkTS类关联分析。临时产物随命令结束自动清理。反混淆仅作用于ArkTS堆快照，调用链中的栈帧符号不参与反混淆；ZIP包内缺少`.rawheap`时不执行反混淆，反混淆失败时使用原始快照继续分析。
+指定`--sourcemap`或`--namecache`时，在rawheap转换为heapsnapshot后，先对快照做反混淆处理（还原混淆的函数名、属性名与编译产物路径），再进行ArkTS类关联分析。临时产物默认随命令结束自动清理；若使用`--keep-temp`或`--debug`全局参数，还原后的中间产物会保留在临时目录（见[mem-analyzer工具](mem-analyzer-overview.md)）。反混淆仅作用于ArkTS堆快照，调用链中的栈帧符号不参与反混淆；ZIP包内缺少`.rawheap`时不执行反混淆，反混淆失败时使用原始快照继续分析。
 
 ## 使用示例
 
-当应用发生ArkTS句柄内存泄漏（如GlobalHandle未释放导致对象无法回收）时，可通过[hiprofiler](hiprofiler.md#抓取指定进程三合一维测日志)抓取记录句柄分配调用栈的跨语言内存日志文件，然后使用`tshandle`子命令分析，得到包含Top对象的HTML分析报告来分析定位可疑泄漏点。
+当应用发生ArkTS句柄内存泄漏（如GlobalHandle未释放导致对象无法回收）时，可使用`tshandle`子命令分析跨语言内存日志文件，得到包含Top对象的HTML分析报告来分析定位可疑泄漏点。跨语言内存日志文件的获取方式见[参数列表](#参数列表)中`<文件路径>`的说明。
 
 ### 分析句柄内存
 

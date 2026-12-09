@@ -7,7 +7,7 @@
 <!--Tester: @gcw_KuLfPSbe-->
 <!--Adviser: @jinqiuheng-->
 
-`trace`是mem-analyzer工具的子命令（别名`tr`），用于分析OpenHarmony设备侧采集的htrace内存日志文件，帮助开发者分析定位内存泄漏问题。
+`trace`是[mem-analyzer工具](mem-analyzer-overview.md)的子命令（别名`tr`），用于分析OpenHarmony设备侧采集的htrace内存日志文件，帮助开发者分析定位内存泄漏问题。
 
 `trace`子命令的主要功能是解析htrace内存日志文件，提取调用栈信息，得到每个函数的内存占用情况，然后按函数进行聚合，识别出热点函数，生成上游调用者和下游被调用者等可视化分析报告。支持分析的资源类别见[参数列表](#参数列表)中`-c`参数。
 
@@ -28,7 +28,7 @@
 mem-analyzer trace [参数] <文件路径>
 ```
 
-`<文件路径>`指定待分析的htrace日志文件，即[hiprofiler](hiprofiler.md)采集的原生内存日志文件，包含调用栈数据。trace子命令忽略文件扩展名，默认将输入内容按htrace格式处理，且一次仅分析一个文件。若文件不是有效的htrace格式，分析流程将异常终止，错误信息和解决方案见[报错说明](#报错说明)。
+`<文件路径>`指定待分析的htrace日志文件，即包含调用栈数据的原生内存日志文件，可通过[hiprofiler](hiprofiler.md)抓取，或使用mem-analyzer的[profiler子命令](mem-analyzer-profiler.md)一键采集。trace子命令忽略文件扩展名，默认将输入内容按htrace格式处理，且一次仅分析一个文件。若文件不是有效的htrace格式，分析流程将异常终止，错误信息和解决方案见[报错说明](#报错说明)。
 
 trace子命令支持的参数及其功能如下：
 
@@ -58,7 +58,7 @@ trace子命令支持的参数及其功能如下：
 
 ## 使用示例
 
-当应用发生资源泄漏时，可通过[hiprofiler](hiprofiler.md#抓取指定进程native堆内存调用栈数据)抓取记录分配调用栈的htrace文件，然后使用`trace`子命令分析，得到包含Top函数的HTML分析报告来分析定位可疑泄漏点。
+当应用发生资源泄漏时，可使用`trace`子命令分析htrace日志文件，得到包含Top函数的HTML分析报告来分析定位可疑泄漏点。htrace日志文件的获取方式见[参数列表](#参数列表)中`<文件路径>`的说明。
 
 ### 分析nativeheap内存
 
@@ -106,7 +106,7 @@ mem-analyzer trace -p profile.htrace
 
 ### 按NativeLeaks不可达内存快照文件过滤
 
-如果已经通过[hiprofiler](hiprofiler.md)抓取了[不可达内存快照文件](hiprofiler.md#开启nativeleaks特性)，通过`-l`参数指定快照文件，分析生成的[HTML报告](#分析模式html格式)中仅统计与不可达内存快照文件中地址关联的调用链。示例命令如下：
+如果已经获取了不可达内存快照文件（获取方式见[参数列表](#参数列表)中`-l`参数），通过`-l`参数指定快照文件，分析生成的[HTML报告](#分析模式html格式)中仅统计与不可达内存快照文件中地址关联的调用链。示例命令如下：
 
 ```bash
 mem-analyzer trace -l memleak-native-orphansnapshot-<pid>.txt profile.htrace
