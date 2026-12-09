@@ -4,7 +4,7 @@
 <!--Owner: @dilligencer-->
 <!--Designer: @butterls-->
 <!--Tester: @zhaofangyuan-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 
 ```c
 typedef struct Sensor_SubscriptionId Sensor_SubscriptionId
