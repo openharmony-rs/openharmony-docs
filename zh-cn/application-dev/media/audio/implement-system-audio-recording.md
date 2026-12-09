@@ -22,7 +22,7 @@ Phone、Tablet和TV设备支持`SystemCapability.Multimedia.Audio.PlaybackCaptur
 
 配置内录模式后，需分别通过`requestPlaybackCaptureStart()`或`OH_AudioCapturer_RequestPlaybackCaptureStart()`启动，不支持通过`start()`或`OH_AudioCapturer_Start()`接口启动。
 
-如果需要同时录制屏幕画面和系统音频，请参考[AVScreenCapture录屏基础流程](../media/avscreencapture-c-basic-process.md)。
+如果需要同时录制屏幕画面和系统音频，请参考[AVScreenCapture录屏基础流程(C/C++)](../media/avscreencapture-c-basic-process.md)。
 
 ## 开发指导
 
