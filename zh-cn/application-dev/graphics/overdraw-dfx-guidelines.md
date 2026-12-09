@@ -42,7 +42,7 @@ status: active
 
 - 查看是否开启了过度绘制调试功能：
 
-  true表示开启了过度绘制功能，false则表示未开启。
+  true表示开启了过度绘制调试功能，false则表示未开启。
 
   ``` bash
   param get debug.graphic.overdraw
