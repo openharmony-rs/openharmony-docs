@@ -103,7 +103,7 @@ type BuilderMethodDecorator = (value: BuilderDecoratorConfig) => MethodDecorator
 
 | 名称          | 类型    | 只读 | 可选 | 说明                                                         |
 | ------------- | ------- | ---- | ---- | ------------------------------------------------------------ |
-| isPlaceholder | boolean | 否   | 否   | 是否将\@Builder函数声明为占位构建函数。true：启用占位能力。此时该函数必须为全局且无参数的函数，内部仅执行不依赖状态变量的静态渲染，且不能注册手势或业务回调。通过[placeholderRegister](../../../ui/state-management/arkts-builder.md#占位构建函数)的register方法注册后，供可滚动组件的[scrollPlaceholder](../../../ui/state-management/arkts-builder.md#占位构建函数)属性使用。false：不启用占位能力，等价于未传入配置项的\@Builder。默认值为false。 |
+| isPlaceholder | boolean | 否   | 否   | 是否将\@Builder函数声明为占位构建函数。true：启用占位能力。此时该函数必须为全局且无参数的函数，内部仅执行不依赖状态变量的静态渲染，且不能注册手势或业务回调。通过[placeholderRegister](../../../ui/state-management/arkts-builder.md#占位构建函数)的register方法注册后，供可滚动组件的[scrollPlaceholder](../../../ui/state-management/arkts-builder.md#占位构建函数)属性使用。false：不启用占位能力，等价于未传入配置项的\@Builder。 |
 
 **示例：**
 

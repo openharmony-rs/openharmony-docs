@@ -65,7 +65,7 @@ struct FancyUse {
 从API版本26.1.0开始，支持传入版本条件参数，声明样式的生效系统版本区间：
 
 ```ts
-// 仅在系统版本大于等于Api Version 12且小于Api Version 18时生效
+// 仅在系统版本大于等于API version 12且小于API version 18时生效
 @Styles({ minApiVersion: 12, maxApiVersion: 18 })
 function globalFancy() {
   .width(150)
@@ -105,7 +105,7 @@ type StylesVersionDecorator = (versionCondition: VersionCondition) => MethodDeco
 
 | 参数名 | 类型     | 必填 | 说明                                                         |
 | ------ | -------- | ---- | ------------------------------------------------------------ |
-| version | [VersionCondition](#versioncondition) | 是 | 版本条件参数，声明样式的生效系统版本区间。以调用形式`@Styles({...})`使用时必须传入，且仅能传入一个。|
+| versionCondition | [VersionCondition](#versioncondition) | 是 | 版本条件参数，声明样式的生效系统版本区间。以调用形式`@Styles({...})`使用时必须传入，且仅能传入一个。|
 
 **返回值：**
 
@@ -126,7 +126,7 @@ minApiVersion与maxApiVersion支持以下两种取值形态：
 
 **取值范围：**
 
-合法取值范围从API Version 12开始，对应系统版本号'5.0.0'；从 API版本26.0.0开始仅支持字符串形式，如`'26.0.0'`。
+合法取值范围从API version 12开始，对应系统版本号'5.0.0'；从 API版本26.0.0开始仅支持字符串形式，如`'26.0.0'`。
 
 取值没有实际对应存在的API版本号及系统版本号(如`25`、`'26'`、`'6.0.3'`)会产生编译错误。
 
