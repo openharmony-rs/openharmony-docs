@@ -56960,36 +56960,48 @@
 			},
 			{
 				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayout/entry/src/main/ets/entryability/EntryAbility.ets",
-				"functions":[
-					{
-						"end_line":90,
-						"name":"ImmersiveLayout_start",
-						"start_line":15
-					}
-				]
+				"functions":[]
 			},
 			{
 				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayoutEnv/entry/src/main/ets/pages/Index.ets",
+				"functions":[]
+			},
+			{
+				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayout/entry/src/main/ets/pages/Index.ets",
+				"functions":[]
+			},
+			{
+				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayoutInsets/entry/src/main/ets/entryability/EntryAbility.ets",
 				"functions":[
 					{
-						"end_line":174,
-						"name":"ImmersiveLayoutEnv_start",
+						"end_line":86,
+						"name":"ImmersiveLayoutInsets_start",
 						"start_line":15
 					},
 					{
-						"end_line":175,
-						"name":"ImmersiveLayoutEnv3_start",
-						"start_line":76
+						"end_line":129,
+						"name":"RotationAdaptation_start",
+						"start_line":88
 					}
 				]
 			},
 			{
-				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayout/entry/src/main/ets/pages/Index.ets",
+				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayoutInsets/entry/src/main/ets/pages/Index.ets",
 				"functions":[
 					{
-						"end_line":184,
-						"name":"ImmersiveLayout_start",
+						"end_line":158,
+						"name":"ImmersiveLayoutInsets_start",
 						"start_line":15
+					}
+				]
+			},
+			{
+				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayoutEnv/entry/src/main/ets/entryability/EntryAbility.ets",
+				"functions":[
+					{
+						"end_line":74,
+						"name":"ImmersiveLayoutEnv_start",
+						"start_line":16
 					}
 				]
 			}
