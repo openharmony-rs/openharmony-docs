@@ -311,13 +311,13 @@ audioRenderer {
 
 ## 录音快照
 
-录音快照记录录音流参数、通路信息、录音时间戳、溢出计数、错误记录等，适用于排查录音无数据、录音卡顿等问题。
+录音快照记录录音流参数、通路信息、录音时间戳、设备信息、溢出计数、故障编码等，适用于排查录音无数据、录音卡顿等问题。
 
 录音快照包含如下信息：
 
 | 信息分类 | 包含字段 | 说明 |
 | :--- | :--- | :--- |
-| 流信息 | streamId、samplingRate、channels、format、encoding、sourceType、capturerFlag | 音频流基本参数 |
+| 流信息 | streamId、samplingRate、channels、format、encoding、channelLayout、sourceType、capturerFlag | 音频流基本参数。 |
 | 录音信息 | timestamp、bufferSize、overflowCount、muteWhenInterrupted、inputDeviceType | 录音运行状态 |
 | 通路信息 | pipeRole、samplingRate、channels、format、encoding、channelLayout | 底层通路状态 |
 | 焦点信息 | focusState、focusHistory | 当前焦点状态及焦点变化历史 |
