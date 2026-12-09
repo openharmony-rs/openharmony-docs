@@ -10153,3 +10153,19 @@ Allows a system application to control the access of WI-FI P2P group clients.
 **Supported devices**: cars
 
 **Valid since**: 26.1.0
+
+## ohos.permission.ACCESS_DATA_PROXY_SERVICE
+
+Allows an application to access and manage data update proxy service components.
+
+With this permission, the authorized application can obtain the corresponding data through the data update proxy service application.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones | PCs/2-in-1 devices | tablets
+
+**Valid since**: 26.1.0
