@@ -11494,7 +11494,7 @@
 				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/ArkUISample/ButtonAttribute/entry/src/main/ets/Common/ButtonModifier01.ets",
 				"functions":[
 					{
-						"end_line":29,
+						"end_line":31,
 						"name":"Common_AttributeModifier",
 						"start_line":15
 					},
