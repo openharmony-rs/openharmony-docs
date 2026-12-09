@@ -6,7 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=d9c942709c1f5c5b011a8fd7ad25e3f994486782 translatedAt=2026-12-03T11:47:48.483Z pushedAt=2026-12-08T10:53:18.441Z nl=1 -->
+<!-- md-trans-meta sourceCommit=d9c942709c1f5c5b011a8fd7ad25e3f994486782 translatedAt=2026-12-03T11:47:48.483Z pushedAt=2026-12-09T11:13:20.615Z nl=1 -->
 
 The **cryptoFramework** module provides APIs for cryptographic operations, shielding the underlying hardware and algorithm library.
 
@@ -6159,7 +6159,7 @@ setSignSpec(itemType: SignSpecItem, itemValue: number): void
 
 Sets signing specifications. You can use this API to set signing parameters that cannot be set by [createSign](#cryptoframeworkcreatesign).
 
-Currently, only RSA and SM2 are supported. Since API version 11, SM2 signing parameters can be be used to set the signing parameters.
+Currently, only RSA and SM2 are supported. Since API version 11, SM2 signing parameters can be used to set the signing parameters.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
