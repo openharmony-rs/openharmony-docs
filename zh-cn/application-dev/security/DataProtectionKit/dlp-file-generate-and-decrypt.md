@@ -88,7 +88,7 @@ Data Protection Kit为应用提供了将明文文件生成DLP文件的能力和�
     
     ``` TypeScript
     async decryptDlpFileExample() {
-      let fileName = 'test.pptx.dlp';
+      let fileName = 'test.txt.dlp';
     
       try {
         if (canIUse('SystemCapability.Security.DataLossPrevention')) {
