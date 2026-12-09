@@ -414,7 +414,7 @@ enableAutoConnect(): Promise&lt;void&gt;
 
 使能后，当远端设备可连接时，系统自动发起连接；连接断开后，系统自动发起重连。应用可主动调用[disableAutoConnect](#disableautoconnect)取消自动连接使能。
 
-调用本接口前，需先通过[remoteDevice.createRemoteDevice](js-apis-nearlink-remote-device.md#remotedevicecreateremotedevice)创建[RemoteDevice](#remotedevice)实例，且远端设备必须已与本端设备配对，否则本接口无法调用成功。与[connect](#connect)发起的一次性连接请求不同，本接口对同一远端设备只需调用一次，重复调用不产生额外效果。连接状态变化通过[remoteDevice.onConnectionStateChange](js-apis-nearlink-remote-device.md#remotedeviceonconnectionstatechange)上报。
+调用本接口前，远端设备必须已与本端设备配对，否则本接口无法调用成功。与[connect](#connect)发起的一次性连接请求不同，本接口对同一远端设备只需调用一次，重复调用不产生额外效果。连接状态变化通过[remoteDevice.onConnectionStateChange](js-apis-nearlink-remote-device.md#remotedeviceonconnectionstatechange)上报。
 
 > **说明：**
 >
