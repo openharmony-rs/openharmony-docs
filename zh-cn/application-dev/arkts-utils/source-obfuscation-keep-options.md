@@ -103,8 +103,8 @@ lastName
       
       // 直接导出MyClass08
       export class MyClass08 {
-        exampleName: 'jack'
-        exampleAge: 100
+        exampleName = 'jack';
+        exampleAge = 100;
       }
       ```
 
@@ -144,7 +144,7 @@ lastName
     
     class JsonTest {
       prop1: string = '';
-      prop2: number = 0
+      prop2: number = 0;
     }
     
     let obj = new JsonTest();
@@ -331,7 +331,7 @@ file
 
 3. 对于API version 19及之前版本，使用[Navigation跨包路由](../ui/arkts-navigation-cross-package.md)进行路由跳转时，传递给动态路由的路径应被保留。动态路由提供系统路由表和自定义路由表两种方式：
 
-    若采用自定义路由表进行跳转，配置白名单的方式与第二种动态引用场景一致。
+    若采用自定义路由表进行跳转，配置白名单的方式与第二种动态导入场景一致。
 
     若采用系统路由表进行跳转，则需将模块下`resources/base/profile/route_map.json`文件中`pageSourceFile`字段对应的路径添加到白名单中。
 
@@ -466,7 +466,7 @@ Human
 
 1. 使用`-keep filepath`保留的文件，其依赖链路上的文件中导出的名称及其属性也会被保留。
 2. 该功能不影响文件名混淆`-enable-filename-obfuscation`的功能。
-3. 使用-keep规则保留某个文件时，该文件中的代码不会被混淆，但是在其他文件中引用该文件中的属性名称时，仍然可能被混淆，此时可参考[-keep规则常见案例](./source-obfuscation-questions.md#跨文件调用某属性该属性在一个文件中保留在另一个文件中被混淆)来解决。
+3. 使用-keep选项保留某个文件时，该文件中的代码不会被混淆，但是在其他文件中引用该文件中的属性名称时，仍然可能被混淆，此时可参考[-keep选项常见案例](./source-obfuscation-questions.md#跨文件调用某属性该属性在一个文件中保留在另一个文件中被混淆)来解决。
 
 ## -keep-uncompact
 
