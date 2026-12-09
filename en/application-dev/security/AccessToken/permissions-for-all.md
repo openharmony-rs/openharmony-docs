@@ -963,3 +963,19 @@ With this permission, the application can start and connect to daemon services.
 **Supported devices**: PCs/2-in-1 devices | tablets
  
 **Valid since**: 26.1.0
+
+## ohos.permission.DCAS_OTA_PERMISSION
+
+Allows an application to access device-side model deployment management.
+
+With this permission, the application can access device-side model deployment management capabilities to complete fast model downloading and updating.
+
+**Permission level**: normal
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: false
+
+**Supported devices**: general devices
+
+**Valid since**: 26.0.0
