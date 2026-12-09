@@ -46,6 +46,8 @@
   
     applySelectedAttribute?(instance: T): void;
   
+    applyHoveredAttribute?(instance: T): void;
+  
   }
   ```
 
