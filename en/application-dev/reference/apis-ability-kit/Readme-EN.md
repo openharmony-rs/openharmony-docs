@@ -143,7 +143,7 @@
     - [@ohos.bundle.overlay (overlay Feature Module)](js-apis-overlay.md)
     - [@ohos.bundle.pluginBundleManager (pluginBundleManager module)](js-apis-pluginBundleManager.md)
     - [@ohos.bundle.shortcutManager (shortcutManager Module)](js-apis-shortcutManager.md)
-    - [@ohos.bundle.skillManager (skillManager module)](js-apis-skillManager.md)
+    - [@ohos.bundle.skillManager (skillManager Module)](js-apis-skillManager.md)
     <!--Del-->
     - [@ohos.bundle.appControl (appControl Module) (System API)](js-apis-appControl-sys.md)
     - [@ohos.bundle.appDomainVerify (Application Domain Name Verification) (System API)](js-apis-appDomainVerify-sys.md)

@@ -1,4 +1,4 @@
-# @ohos.app.agent.AgentUIExtensionAbility (UI-based Agent Extension Component)
+# @ohos.app.agent.AgentUIExtensionAbility (Agent Extension Component with UI)
 
 <!--Kit: Ability Kit-->
 <!--Subsystem: Ability-->
@@ -6,7 +6,7 @@
 <!--Designer: @li-weifeng2024-->
 <!--Tester: @liangchengguang-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=74f3464c7ef1e27ca2f01f452c50ecb77790f261 translatedAt=2026-12-07T02:53:18.386Z pushedAt=2026-12-08T09:13:41.421Z nl=1 -->
+<!-- md-trans-meta sourceCommit=74f3464c7ef1e27ca2f01f452c50ecb77790f261 translatedAt=2026-12-07T02:53:18.386Z pushedAt=2026-12-09T01:30:11.716Z nl=1 -->
 
 AgentUIExtensionAbility inherits from [ohos.app.ability.UIExtensionAbility (UI-based ExtensionAbility Component)](js-apis-app-ability-uiExtensionAbility.md) and provides developers with access to the device side Agent UI display capability.
 
