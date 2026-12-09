@@ -11,7 +11,7 @@ TSC (TypeScript Compiler) error codes start with `105` and are error prompts in 
 
 ## 10505001 TSC Native Errors
 
-TSC Native errors: ending with `001`, these are the existing native error rules in TSC checking. In the TSC compilation process, common causes of TSC native errors include: missing keywords or symbols, multiple default exports, assignment type and receiving type mismatch, and missing interface declarations in js files. These issues are usually caused by code that does not follow the [ArkTS Language Specification](https://developer.huawei.com/consumer/en/doc/harmonyos-guides/introduction-to-arkts). Developers can modify the code based on the error description.
+TSC Native errors: ending with `001`, these are the existing native error rules in TSC checking. In the TSC compilation process, common causes of TSC native errors include: missing keywords or symbols, multiple default exports, assignment type and receiving type mismatch, and missing interface declarations in js files. These issues are usually caused by code that does not follow the ArkTS Language Specification. Developers can modify the code based on the error description.
 
 ### Missing Keywords or Symbols
 
