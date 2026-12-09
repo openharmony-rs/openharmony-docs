@@ -37083,6 +37083,46 @@
 						"start_line":173
 					}
 				]
+			},
+			{
+				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/ArkData/KvStore/KvStoreSamples/entry/src/main/ets/pages/KvStoreInterface.ets",
+				"functions":[
+					{
+						"end_line":54,
+						"name":"kv_store1",
+						"start_line":35
+					},
+					{
+						"end_line":111,
+						"name":"kv_store3",
+						"start_line":57
+					},
+					{
+						"end_line":136,
+						"name":"kv_store4",
+						"start_line":113
+					},
+					{
+						"end_line":205,
+						"name":"kv_store7",
+						"start_line":184
+					},
+					{
+						"end_line":182,
+						"name":"kv_store6",
+						"start_line":161
+					},
+					{
+						"end_line":228,
+						"name":"kv_store8",
+						"start_line":207
+					},
+					{
+						"end_line":252,
+						"name":"kv_store9",
+						"start_line":230
+					}
+				]
 			}
 		]
 	},
@@ -49029,6 +49069,36 @@
 						"end_line":30,
 						"name":"get_context",
 						"start_line":17
+					},
+					{
+						"end_line":54,
+						"name":"kv_store1",
+						"start_line":35
+					},
+					{
+						"end_line":111,
+						"name":"kv_store3",
+						"start_line":57
+					},
+					{
+						"end_line":318,
+						"name":"kv_store12",
+						"start_line":302
+					},
+					{
+						"end_line":136,
+						"name":"kv_store4",
+						"start_line":113
+					},
+					{
+						"end_line":159,
+						"name":"kv_store5",
+						"start_line":138
+					},
+					{
+						"end_line":355,
+						"name":"kv_store13",
+						"start_line":320
 					}
 				]
 			}
@@ -49069,6 +49139,41 @@
 						"end_line":55,
 						"name":"CreateKvManager",
 						"start_line":16
+					},
+					{
+						"end_line":111,
+						"name":"kv_store3",
+						"start_line":57
+					},
+					{
+						"end_line":318,
+						"name":"kv_store12",
+						"start_line":302
+					},
+					{
+						"end_line":136,
+						"name":"kv_store4",
+						"start_line":113
+					},
+					{
+						"end_line":159,
+						"name":"kv_store5",
+						"start_line":138
+					},
+					{
+						"end_line":182,
+						"name":"kv_store6",
+						"start_line":161
+					},
+					{
+						"end_line":276,
+						"name":"kv_store10",
+						"start_line":254
+					},
+					{
+						"end_line":300,
+						"name":"kv_store11",
+						"start_line":278
 					}
 				]
 			}
@@ -56728,6 +56833,46 @@
 						"end_line":520,
 						"name":"screenCapture_virtualExtendedScreen",
 						"start_line":509
+					}
+				]
+			}
+		]
+	},
+	{
+		"file_path":"zh-cn/application-dev/database/access-control-by-device-and-data-level.md",
+		"sample_files":[
+			{
+				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/ArkData/KvStore/KvStoreSamples/entry/src/main/ets/pages/KvStoreInterface.ets",
+				"functions":[
+					{
+						"end_line":54,
+						"name":"kv_store1",
+						"start_line":35
+					},
+					{
+						"end_line":111,
+						"name":"kv_store3",
+						"start_line":57
+					}
+				]
+			}
+		]
+	},
+	{
+		"file_path":"zh-cn/application-dev/database/data-encryption.md",
+		"sample_files":[
+			{
+				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/ArkData/KvStore/KvStoreSamples/entry/src/main/ets/pages/KvStoreInterface.ets",
+				"functions":[
+					{
+						"end_line":54,
+						"name":"kv_store1",
+						"start_line":35
+					},
+					{
+						"end_line":111,
+						"name":"kv_store3",
+						"start_line":57
 					}
 				]
 			}
