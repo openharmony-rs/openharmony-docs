@@ -29,7 +29,7 @@ status: active
 ArkTS针对不同任务特征提供两种并发处理策略：
 
 - **异步并发**：异步代码在执行到需要等待的位置时暂停，并在未来某个时间点继续执行，同一时间只有一段代码在执行。适用于网络请求、文件读写等单次I/O任务，ArkTS通过`Promise`和`async`/`await`提供该能力。
-- **多线程并发**：允许多段代码同时执行，UI主线程继续响应用户操作，后台线程执行耗时操作。适用于图片编解码、数据处理等计算密集型或长时间运行的任务，ArkTS通过`TaskPool`和`Worker`提供该能力。
+- **多线程并发**：允许多段代码同时执行，UI主线程继续响应用户操作，后台线程执行耗时操作。适用于图片编解码、数据处理等CPU密集型或长时间运行的任务，ArkTS通过`TaskPool`和`Worker`提供该能力。
 
 ## 异步并发
 
@@ -67,7 +67,7 @@ loadMessage(); // 顶层不能使用await，直接调用返回Promise，不等�
 
 ### Promise及其常用操作
 
-`Promise`是表示异步操作最终结果的对象。创建后处于`pending`（进行中）状态，异步操作完成后转换为`fulfilled`（已完成）或`rejected`（已拒绝）状态，且状态转换不可逆。通过`then`、`catch`方法可注册成功、失败回调，并支持链式调用串联多个异步步骤。
+`Promise`是表示异步操作最终结果的对象。创建后处于`pending`（进行中）状态，异步操作完成后转换为`fulfilled`（已完成）或`rejected`（已拒绝）状态，且状态转换不可逆。通过`then()`、`catch()`方法可注册成功、失败回调，并支持链式调用串联多个异步步骤。
 
 <!-- @[promise_basic_usage](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Concurrency.ets) -->
 
@@ -89,7 +89,7 @@ basicPromise
   .catch((error: Error): void => console.error(`${error.message}`));
 ```
 
-处理多个异步任务时，可以组合使用`Promise`的常用静态方法：`Promise.all`等待全部完成、任一失败则整体失败；`Promise.race`采用最先完成的结果；`Promise.allSettled`无论成败都收集全部结果；`Promise.any`采用第一个成功的结果。
+处理多个异步任务时，可以组合使用`Promise`的常用静态方法：`Promise.all()`等待全部完成、任一失败则整体失败；`Promise.race()`采用最先完成的结果；`Promise.allSettled()`无论成败都收集全部结果；`Promise.any()`采用第一个成功的结果。
 
 <!-- @[promise_combinators](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Concurrency.ets) -->
 
@@ -124,7 +124,7 @@ Promise.any([Promise.reject(new Error('A失败')), Promise.resolve('B成功')])
   .then((value: string): void => console.info(`${value}`)); // 'B成功'
 ```
 
-`Promise`回调的执行时机由事件循环决定：同步代码先执行，微任务（`Promise.then`）在当前任务后执行，宏任务（`setTimeout`）在下一轮执行。
+`Promise`回调的执行时机由事件循环决定：同步代码先执行，微任务（`Promise.then()`）在当前任务后执行，宏任务（`setTimeout()`）在下一轮执行。
 
 <!-- @[event_loop_mechanism](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Async.ets) -->
 
@@ -151,7 +151,7 @@ console.info('4. 同步代码结束');
 // '2. setTimeout（宏任务）'
 ```
 
-关于`Promise`状态、`then`/`catch`/`finally`回调与链式调用的详细介绍，可参见[异步并发 (Promise和async/await)](../arkts-utils/async-concurrency-overview.md#promise)。
+关于`Promise`状态、`then()`/`catch()`/`finally()`回调与链式调用的详细介绍，可参见[异步并发 (Promise和async/await)](../arkts-utils/async-concurrency-overview.md#promise)。
 
 ## 多线程并发
 
@@ -163,7 +163,7 @@ console.info('4. 同步代码结束');
 
 `Worker`为应用程序提供多线程运行环境，实现应用程序执行过程与宿主线程分离，适合与宿主线程长期交互、任务逻辑复杂、需要自行管理线程生命周期的场景。
 
-使用`Worker`的基本流程：宿主线程创建`Worker`实例后，通过`postMessage`向Worker线程发送消息，通过`onmessage`接收Worker线程返回的处理结果；任务完成后调用`terminate`销毁Worker线程，避免资源泄漏。
+使用`Worker`的基本流程：宿主线程创建`Worker`实例后，通过`postMessage()`向Worker线程发送消息，通过`onmessage`接收Worker线程返回的处理结果；任务完成后调用`terminate()`销毁Worker线程，避免资源泄漏。
 
 <!-- @[worker_basic_usage](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/tsPages/WorkerUsage.ts) -->
 
@@ -218,7 +218,7 @@ workerPort.onerror = (err: ErrorEvent): void => {
 
 Worker线程使用时需注意以下约束：
 
-- **不能操作UI**：UI操作必须在主线程中执行，在Worker线程中操作UI可能导致界面异常或崩溃；需要更新界面时，应通过`postMessage`将结果发回宿主线程处理。
+- **不能操作UI**：UI操作必须在UI主线程中执行，在Worker线程中操作UI可能导致界面异常或崩溃。需要更新界面时，应通过`postMessage()`将结果发回宿主线程，由宿主线程处理。若宿主线程不是UI主线程（如多级Worker场景），需逐级传递到UI主线程后再更新界面。
 - **线程间内存隔离**：Worker线程与宿主线程拥有独立的运行环境和内存，不能直接访问宿主线程的对象；跨线程传递的数据需可序列化（基本类型、普通对象等）或为可共享的Sendable对象，不可传递函数、循环引用，以及`Promise`、`Error`等特殊对象。
 - **Promise传递规则**：`Promise`对象本身不支持跨线程传递，仅已处于`fulfilled`状态的`Promise`会被解析为结果值返回（即`resolve`的值），且结果值仍需满足可序列化要求；`pending`或`rejected`状态的`Promise`会导致任务失败，`reject`的值不会作为结果传回，详情可参见[TaskPool简介](../arkts-utils/taskpool-introduction.md)。
 - **启动开销与数量限制**：每个`Worker`的启动存在一定内存开销，应避免频繁创建和销毁、优先复用；在内存允许的情况下，同一进程下最多支持同时开启64个Worker线程，且与`napi_create_ark_runtime`创建的runtime总数不超过80，实际可运行数量会根据内存使用情况动态调整。
@@ -265,7 +265,7 @@ ArkTS的线程间通信基于Actor并发模型，线程间内存隔离，需要�
 
 对于需要跨线程传递的大对象，可以使用Sendable对象：通过`@Sendable`装饰器标注的类可在线程间以引用方式传递，跨线程前后指向同一个对象，无需拷贝，能显著降低通信开销。使用`@Sendable`类需满足以下主要约束：
 
-- 类的父类和实现的接口必须也是Sendable的，成员属性的类型必须是Sendable支持的数据类型（基础类型、其他Sendable对象等）；
+- 类的父类和实现的接口必须也是Sendable的，成员属性的类型必须是Sendable支持的数据类型（基本类型、其他Sendable对象等）；
 - 不能使用对象字面量或数组字面量初始化Sendable对象，须通过`new`创建；
 - 类内部不能访问当前模块上下文环境中定义的变量；
 - 成员不支持类型别名、计算属性名和`!`断言。
