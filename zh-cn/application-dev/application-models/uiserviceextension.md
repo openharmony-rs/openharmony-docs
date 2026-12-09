@@ -114,13 +114,13 @@ struct Connect {
           .enabled(true)
           .onClick(() => {
             let context = this.getUIContext().getHostContext() as common.UIAbilityContext;
-            let startWant: Want = {
+            let connectWant: Want = {
               bundleName: 'com.acts.uiserviceextensionability', // 仅作为示例代码，需要替换为实际的UIServiceExtensionAbility组件的包名。
               abilityName: 'UiServiceExtAbility', // 仅作为示例代码，需要替换为实际的UIServiceExtensionAbility组件名称。
             };
             try {
               // 连接UIServiceExtensionAbility组件
-              context.connectUIServiceExtensionAbility(startWant, this.connectCallback)
+              context.connectUIServiceExtensionAbility(connectWant, this.connectCallback)
                 .then((proxy: common.UIServiceProxy) => {
                   this.comProxy = proxy;
                   let formData: Record<string, string> = {
