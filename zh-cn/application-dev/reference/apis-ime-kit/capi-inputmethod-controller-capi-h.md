@@ -276,7 +276,7 @@ InputMethod_ErrorCode OH_InputMethodController_InjectTextWithWindowId(int32_t wi
 
 **描述：**
 
-向指定窗口关联的编辑对象插入文本。与OH_InputMethodController_InjectText的区别在于，此函数通过windowId指定目标窗口，无需目标编辑框处于获焦状态，适用于目标编辑框未持有焦点的跨窗口注入场景。调用成功仅表示请求已成功发送给目标，不代表已完成编辑。
+向指定窗口关联的编辑对象插入文本。与[OH_InputMethodController_InjectText](#oh_inputmethodcontroller_injecttext)的区别在于，此函数通过windowId指定目标窗口，无需目标编辑框处于获焦状态，适用于目标编辑框未持有焦点的跨窗口注入场景。调用成功仅表示请求已成功发送给目标，不代表已完成编辑。
 
 使用场景：应用需要向指定窗口（非当前获焦窗口）的文本编辑框插入文本时调用此函数，如跨窗口文本填充、辅助输入等场景。
 
@@ -284,8 +284,9 @@ InputMethod_ErrorCode OH_InputMethodController_InjectTextWithWindowId(int32_t wi
 1. 必须先调用OH_InputMethodController_Attach或OH_InputMethodController_AttachWithUIContext成功绑定输入法，且目标窗口中的编辑框已与输入法应用绑定并处于编辑状态。
 2. windowId对应的窗口必须存在且支持此操作，否则分别返回IME_ERR_WINDOW_NOT_EXIST、IME_ERR_WINDOW_NOT_SUPPORT_OPERATION。
 
-约束限制：
-- 仅支持PC上的Stage模型应用。在其他设备上调用返回OH_INPUTMETHOD_ERR_DEVICE_NOT_SUPPORTED。
+约束限制：仅支持PC上的Stage模型应用。在其他设备上调用返回OH_INPUTMETHOD_ERR_DEVICE_NOT_SUPPORTED。
+
+调用方式：本接口为同步接口，会阻塞调用线程，在主线程调用时需谨慎。
 
 调用顺序：
 1. OH_TextEditorProxy_Create → 创建TextEditorProxy并注册回调
@@ -295,22 +296,22 @@ InputMethod_ErrorCode OH_InputMethodController_InjectTextWithWindowId(int32_t wi
 
 错误处理：
 - text为空指针或textLen超过512时返回IME_ERR_PARAMCHECK；所需的两个权限均未授予时返回OH_INPUTMETHOD_ERR_PERMISSION_DENIED；设备不支持时返回OH_INPUTMETHOD_ERR_DEVICE_NOT_SUPPORTED。
-- 无合法获焦且绑定的目标、或目标已失效时返回IME_ERR_IMCLIENT；目标不可编辑时返回OH_INPUTMETHOD_ERR_EDITABLE；服务不可用或请求发送失败时返回IME_ERR_IMMS。
+- 无合法绑定的目标、或目标已失效时返回IME_ERR_IMCLIENT；目标不可编辑时返回OH_INPUTMETHOD_ERR_EDITABLE；服务端异常时返回IME_ERR_IMMS。
 
 **起始版本：** 26.1.0
 
-**需要权限：** ohos.permission.CONTROL_DEVICE，或ohos.permission.OPERATE_TEXT_ACROSS_APPLICATION，两者满足其一即可。
+**需要权限：** ohos.permission.CONTROL_DEVICE 或 ohos.permission.OPERATE_TEXT_ACROSS_APPLICATION
 
 **参数：**
 
 | 参数项 | 描述 |
 | -- | -- |
 | int32_t windowId | 入参，表示目标编辑对象所在窗口的ID，取值必须大于等于0。窗口不存在时返回IME_ERR_WINDOW_NOT_EXIST；窗口不支持此操作时返回IME_ERR_WINDOW_NOT_SUPPORT_OPERATION。 |
-| const char *text | 入参，指向UTF-8编码文本的指针，指针不可为NULL，且至少有textLen字节可读。缓冲区由调用方管理，须保持有效至函数返回，返回后可释放。 |
+| const char *text | 入参，指向以NULL结尾的UTF-8编码文本字符串。指针不可为NULL，且至少有textLen字节可读。缓冲区由调用方管理，须保持有效至函数返回，返回后可释放。 |
 | uint32_t textLen | 入参，表示待插入文本的字节数，取值范围为0到512，不含末尾终止符。超过512时返回IME_ERR_PARAMCHECK。 |
 
 **返回：**
 
 | 类型 | 说明 |
 | -- | -- |
-| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | 返回一个特定的错误码。<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - 表示成功。请求发送成功，不确认编辑完成。<br>[OH_INPUTMETHOD_ERR_PERMISSION_DENIED](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - 权限验证失败。所需的两个权限均未授予。<br>[IME_ERR_PARAMCHECK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - 参数错误，text为空指针或textLen超过512。<br>[OH_INPUTMETHOD_ERR_DEVICE_NOT_SUPPORTED](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - 表示设备不支持。<br>[IME_ERR_IMCLIENT](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - 表示输入法客户端错误。可能是无合法获焦且绑定的目标，或目标失效。<br>[IME_ERR_IMMS](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - 表示输入法服务错误。可能是服务不可用或请求发送失败。<br>[OH_INPUTMETHOD_ERR_EDITABLE](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - 表示输入法客户端不可编辑。可能是目标不可编辑。<br>[IME_ERR_WINDOW_NOT_EXIST](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - 指定的窗口不存在。<br>[IME_ERR_WINDOW_NOT_SUPPORT_OPERATION](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - 指定的窗口不支持此操作。可能是同一应用进程存在多个窗口。<br>具体错误码可以参考[InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode)。 |
+| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | 返回一个特定的错误码。<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - 表示成功。请求发送成功，不确认编辑完成。<br>[OH_INPUTMETHOD_ERR_PERMISSION_DENIED](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - 权限验证失败。所需的两个权限均未授予。<br>[IME_ERR_PARAMCHECK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - 参数错误，text为空指针或textLen超过512。<br>[OH_INPUTMETHOD_ERR_DEVICE_NOT_SUPPORTED](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - 表示设备不支持。<br>[IME_ERR_IMCLIENT](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - 表示输入法客户端错误。可能是无合法绑定的目标，或目标失效。<br>[IME_ERR_IMMS](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - 表示输入法服务错误。可能是服务端异常。<br>[OH_INPUTMETHOD_ERR_EDITABLE](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - 表示输入法客户端不可编辑。可能是目标不可编辑。<br>[IME_ERR_WINDOW_NOT_EXIST](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - 指定的窗口不存在。<br>[IME_ERR_WINDOW_NOT_SUPPORT_OPERATION](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - 指定的窗口不支持此操作。可能是同一应用进程存在多个窗口。<br>具体错误码可以参考[InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode)。 |
