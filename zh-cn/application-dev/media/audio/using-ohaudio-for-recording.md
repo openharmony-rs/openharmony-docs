@@ -41,6 +41,7 @@ target_link_libraries(sample PUBLIC libohaudio.so)
 
 ``` C++
 #include <ohaudio/native_audiocapturer.h>
+#include <ohaudio/native_audio_stream_manager.h>
 #include <ohaudio/native_audiostreambuilder.h>
 ```
 
@@ -218,9 +219,7 @@ OH_AudioStreamBuilder_SetLatencyMode(builder, latencyMode);
 <!-- @[SetCapturerLoopbackEffectEnabled](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioCapturerSampleC/entry/src/main/cpp/AudioCapture.cpp) -->
 
 ``` C++
-OH_AudioStream_Result result = OH_AudioStreamBuilder_SetCapturerLoopbackEffectEnabled != nullptr ?
-    OH_AudioStreamBuilder_SetCapturerLoopbackEffectEnabled(builder, true) :
-    AUDIOSTREAM_ERROR_ILLEGAL_STATE;
+OH_AudioStream_Result result = OH_AudioStreamBuilder_SetCapturerLoopbackEffectEnabled(builder, true);
 ```
 
 ### 设置静音打断模式
@@ -250,6 +249,195 @@ OH_AudioStream_Result unsetResult = OH_AudioCapturer_SetMuteHint(audioCapturer, 
 回声消除功能可在支持的设备上有效消除录音过程中的回声干扰，提升音频采集质量。开发者可通过指定特定的音频输入源类型[OH_AudioStream_SourceType](../../reference/apis-audio-kit/capi-native-audiostream-base-h.md#oh_audiostream_sourcetype)（AUDIOSTREAM_SOURCE_TYPE_VOICE_COMMUNICATION、AUDIOSTREAM_SOURCE_TYPE_LIVE）来启用该功能，系统将会自动对采集的音频信号进行回声消除处理。
 
 在启用前，建议先调用[OH_AudioStreamManager_IsAcousticEchoCancelerSupported](../../reference/apis-audio-kit/capi-native-audio-stream-manager-h.md#oh_audiostreammanager_isacousticechocancelersupported)接口（从API version 20开始支持）查询当前设备对音频输入源类型[OH_AudioStream_SourceType](../../reference/apis-audio-kit/capi-native-audiostream-base-h.md#oh_audiostream_sourcetype)是否支持回声消除功能，以确保功能的可用性。若支持，则可在创建音频录制构造器时通过[OH_AudioStreamBuilder_SetCapturerInfo](../../reference/apis-audio-kit/capi-native-audiostreambuilder-h.md#oh_audiostreambuilder_setcapturerinfo) 设置相应的音频输入源类型，从而激活回声消除处理流程。
+
+### 降噪模式设置与感知
+
+从API版本26.0.0开始，OHAudio支持降噪模式设置；从API版本26.1.0开始，支持降噪模式变更回调。录音降噪能力由系统内音频服务下发到HAL执行，应用无需额外设计降噪算法。
+
+**降噪模式介绍**
+
+降噪模式共有三种：
+
+| 降噪模式 | 值 | 说明 |
+| -------- | -- | ---- |
+| AUDIO_NOISE_REDUCTION_MODE_FIDELITY | 0 | 保真模式，不做降噪，默认值。 |
+| AUDIO_NOISE_REDUCTION_MODE_PURE_VOCALS | 1 | 纯人声模式，强降噪。 |
+| AUDIO_NOISE_REDUCTION_MODE_STANDARD | 2 | 标准模式，弱降噪。 |
+
+不同音源类型支持的降噪能力不同：
+
+| 音源类型 | 降噪能力 |
+| -------- | -------- |
+| AUDIOSTREAM_SOURCE_TYPE_VOICE_MESSAGE | 应用可主动设置降噪模式，查询完整能力集。 |
+| AUDIOSTREAM_SOURCE_TYPE_LIVE、AUDIOSTREAM_SOURCE_TYPE_VOICE_COMMUNICATION | 由系统录音面板控制，应用通过回调感知。 |
+| AUDIOSTREAM_SOURCE_TYPE_MIC、AUDIOSTREAM_SOURCE_TYPE_CAMCORDER | 当前不支持降噪，查询到的能力集仅包含FIDELITY。 |
+
+**降噪模式感知**
+
+降噪模式感知有两种方式：主动查询获取当前状态，回调监听实时感知变更。
+
+**主动查询**
+
+1. 调用[OH_AudioCapturer_GetSupportedNoiseReductionModes()](../../reference/apis-audio-kit/capi-native-audiocapturer-h.md#oh_audiocapturer_getsupportednoisereductionmodes)查询当前支持的降噪模式。返回结果与当前输入设备有关，不同设备具备的降噪能力不同。
+
+    > **说明：**
+    >
+    > 收到reason为DEVICE_CHANGE的降噪模式变更回调后，应重新查询能力集，避免继续使用已失效的能力集。
+
+    <!-- @[OH_AudioCapturer_GetSupportedNoiseReductionModes](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AudioNoiseReduction/entry/src/main/cpp/NoiseReductionSimpleExample.cpp) -->
+    
+    ``` C++
+    OH_AudioNoiseReductionMode modes[MODE_ARRAY_SIZE] = {0};
+    uint32_t outSize = 0;
+    (void)OH_AudioCapturer_GetSupportedNoiseReductionModes(audioCapturer, modes, MODE_ARRAY_SIZE, &outSize);
+    ```
+
+2. 调用[OH_AudioCapturer_GetNoiseReductionMode()](../../reference/apis-audio-kit/capi-native-audiocapturer-h.md#oh_audiocapturer_getnoisereductionmode)获取当前实际生效的降噪效果。该返回值反映当前实际生效的降噪效果，会因输入设备变更或流并发等情况发生改变，不应缓存长期使用。
+
+    <!-- @[OH_AudioCapturer_GetNoiseReductionMode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AudioNoiseReduction/entry/src/main/cpp/NoiseReductionSimpleExample.cpp) -->
+    
+    ``` C++
+    OH_AudioNoiseReductionMode actual = AUDIO_NOISE_REDUCTION_MODE_FIDELITY;
+    (void)OH_AudioCapturer_GetNoiseReductionMode(audioCapturer, &actual);
+    ```
+
+**回调监听**
+
+录音过程中实际生效的降噪效果可能被系统改变，开发者可通过注册回调感知变化并调整业务处理。使用场景包括：
+
+- 用户在系统录音面板上切换降噪效果时，应用需要同步更新界面显示或提示文案。
+- 音频输入设备变更（如插入或拔出耳机）后，设备具备的降噪能力可能不同，实际生效的降噪模式可能随之改变。
+- 多个录音流并发时，系统会仲裁降噪效果，当前录音流的降噪模式可能被改变或回退为AUDIO_NOISE_REDUCTION_MODE_FIDELITY。
+- 应用调用[OH_AudioCapturer_SetNoiseReductionMode()](../../reference/apis-audio-kit/capi-native-audiocapturer-h.md#oh_audiocapturer_setnoisereductionmode)设置降噪模式后（仅支持AUDIOSTREAM_SOURCE_TYPE_VOICE_MESSAGE音源类型），可通过回调确认设置是否已实际生效。
+
+1. 实现降噪模式变更回调函数。回调参数[OH_Audio_NoiseReductionModeChangeInfo](../../reference/apis-audio-kit/capi-ohaudio-oh-audio-noisereductionmodechangeinfo.md)包含变更原因reason与变更后的降噪模式noiseReductionMode。
+
+    > **注意：**
+    >
+    > 调用方必须先将structSize初始化为sizeof(OH_Audio_NoiseReductionModeChangeInfo)，框架据此判断结构体版本。
+
+    <!-- @[OnNoiseReductionModeChange](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AudioNoiseReduction/entry/src/main/cpp/NoiseReductionSimpleExample.cpp) -->
+    
+    ``` C++
+    static void OnNoiseReductionModeChange(OH_AudioCapturer *capturer, void *userData,
+        OH_Audio_NoiseReductionModeChangeInfo *changeInfo)
+    {
+        if (changeInfo == nullptr) {
+            return;
+        }
+        printf("noise reduction changed: mode=%d, reason=%d\n",
+            changeInfo->noiseReductionMode, changeInfo->reason);
+        if (changeInfo->reason == OH_AUDIO_NOISE_REDUCTION_MODE_CHANGE_REASON_DEVICE_CHANGE) {
+            // 输入设备变更后能力集可能变化，重新查询。
+            OH_AudioNoiseReductionMode modes[MODE_ARRAY_SIZE] = {0};
+            uint32_t outSize = 0;
+            (void)OH_AudioCapturer_GetSupportedNoiseReductionModes(capturer, modes, MODE_ARRAY_SIZE, &outSize);
+        }
+    }
+    ```
+
+2. 调用[OH_AudioCapturer_RegisterNoiseReductionModeChangeCallback()](../../reference/apis-audio-kit/capi-native-audiocapturer-h.md#oh_audiocapturer_registernoisereductionmodechangecallback)注册回调。建议在生成AudioCapturer实例后立即注册，避免遗漏录音开始前的模式变更。
+
+    <!-- @[OH_AudioCapturer_RegisterNoiseReductionModeChangeCallback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AudioNoiseReduction/entry/src/main/cpp/NoiseReductionSimpleExample.cpp) -->
+    
+    ``` C++
+    (void)OH_AudioCapturer_RegisterNoiseReductionModeChangeCallback(
+        audioCapturer, OnNoiseReductionModeChange, nullptr);
+    ```
+
+3. 在回调中根据reason区分变更来源，并做对应业务处理。各变更原因取值如下。
+
+    | 变更原因 | 值 | 说明 |
+    | -------- | -- | ---- |
+    | OH_AUDIO_NOISE_REDUCTION_MODE_CHANGE_REASON_USER_SETTING_BY_SYSTEM_RECORD_CONTROLLER | 0 | 用户通过系统录音控制面板手动切换降噪模式，导致降噪模式变化。 |
+    | OH_AUDIO_NOISE_REDUCTION_MODE_CHANGE_REASON_APP_SETTING | 1 | 应用调用[OH_AudioCapturer_SetNoiseReductionMode()](../../reference/apis-audio-kit/capi-native-audiocapturer-h.md#oh_audiocapturer_setnoisereductionmode)接口设置降噪模式，导致降噪模式变化。 |
+    | OH_AUDIO_NOISE_REDUCTION_MODE_CHANGE_REASON_DEVICE_CHANGE | 2 | 音频输入设备变更导致降噪模式变化。 |
+    | OH_AUDIO_NOISE_REDUCTION_MODE_CHANGE_REASON_STREAM_CONCURRENCY | 3 | 并发录音流冲突导致降噪模式变化。 |
+
+4. 录音结束、释放实例前，调用[OH_AudioCapturer_UnregisterNoiseReductionModeChangeCallback()](../../reference/apis-audio-kit/capi-native-audiocapturer-h.md#oh_audiocapturer_unregisternoisereductionmodechangecallback)注销回调。
+
+    <!-- @[OH_AudioCapturer_UnregisterNoiseReductionModeChangeCallback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AudioNoiseReduction/entry/src/main/cpp/NoiseReductionSimpleExample.cpp) -->
+    
+    ``` C++
+    (void)OH_AudioCapturer_UnregisterNoiseReductionModeChangeCallback(
+        audioCapturer, OnNoiseReductionModeChange);
+    ```
+
+**降噪模式设置**
+
+仅AUDIOSTREAM_SOURCE_TYPE_VOICE_MESSAGE音源类型支持应用主动设置降噪模式。只能在AUDIOSTREAM_STATE_PREPARED或AUDIOSTREAM_STATE_STOPPED状态设置，设置的降噪模式必须在getSupportedNoiseReductionModes()的返回列表中。
+
+<!-- @[OH_AudioCapturer_SetNoiseReductionMode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AudioNoiseReduction/entry/src/main/cpp/NoiseReductionSimpleExample.cpp) -->
+
+``` C++
+OH_AudioNoiseReductionMode target = AUDIO_NOISE_REDUCTION_MODE_PURE_VOCALS;
+(void)OH_AudioCapturer_SetNoiseReductionMode(audioCapturer, target);
+```
+
+**完整示例**
+
+下面展示了使用OHAudio进行降噪模式设置与感知的完整示例代码：
+
+<!-- @[all_noiseReductionRecordingC](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AudioNoiseReduction/entry/src/main/cpp/NoiseReductionSimpleExample.cpp) -->
+
+``` C++
+
+OH_AudioCapturer *capturer = nullptr;
+
+// 创建构造器并配置采集参数。
+OH_AudioStreamBuilder *builder = nullptr;
+OH_AudioStreamBuilder_Create(&builder, AUDIOSTREAM_TYPE_CAPTURER);
+OH_AudioStreamBuilder_SetSamplingRate(builder, 48000);
+OH_AudioStreamBuilder_SetChannelCount(builder, 2);
+OH_AudioStreamBuilder_SetSampleFormat(builder, AUDIOSTREAM_SAMPLE_S16LE);
+OH_AudioStreamBuilder_SetEncodingType(builder, AUDIOSTREAM_ENCODING_TYPE_RAW);
+OH_AudioStreamBuilder_SetCapturerInfo(builder, AUDIOSTREAM_SOURCE_TYPE_VOICE_MESSAGE);
+OH_AudioStreamBuilder_GenerateCapturer(builder, &capturer);
+
+// 降噪模式变更回调。
+static void OnNoiseReductionModeChange(OH_AudioCapturer *capturer, void *userData,
+    OH_Audio_NoiseReductionModeChangeInfo *changeInfo)
+{
+    if (changeInfo == nullptr) {
+        return;
+    }
+    printf("noise reduction changed: mode=%d, reason=%d\n",
+        changeInfo->noiseReductionMode, changeInfo->reason);
+    if (changeInfo->reason == OH_AUDIO_NOISE_REDUCTION_MODE_CHANGE_REASON_DEVICE_CHANGE) {
+        // 输入设备变更后能力集可能变化，重新查询。
+        OH_AudioNoiseReductionMode modes[MODE_ARRAY_SIZE] = {0};
+        uint32_t outSize = 0;
+        (void)OH_AudioCapturer_GetSupportedNoiseReductionModes(capturer, modes, MODE_ARRAY_SIZE, &outSize);
+    }
+}
+
+// 查询支持的降噪模式。
+OH_AudioNoiseReductionMode modes[MODE_ARRAY_SIZE] = {0};
+uint32_t outSize = 0;
+(void)OH_AudioCapturer_GetSupportedNoiseReductionModes(capturer, modes, MODE_ARRAY_SIZE, &outSize);
+
+// 查询当前实际生效的降噪模式。
+OH_AudioNoiseReductionMode actual = AUDIO_NOISE_REDUCTION_MODE_FIDELITY;
+(void)OH_AudioCapturer_GetNoiseReductionMode(capturer, &actual);
+
+// 注册降噪模式变更回调。
+(void)OH_AudioCapturer_RegisterNoiseReductionModeChangeCallback(
+    capturer, OnNoiseReductionModeChange, nullptr);
+
+// 设置降噪模式（仅在PREPARED或STOPPED状态可设置）。
+(void)OH_AudioCapturer_SetNoiseReductionMode(capturer, AUDIO_NOISE_REDUCTION_MODE_PURE_VOCALS);
+
+// 启动采集。
+(void)OH_AudioCapturer_Start(capturer);
+// ... 录音 ...
+(void)OH_AudioCapturer_Stop(capturer);
+
+// 注销回调并释放资源。
+(void)OH_AudioCapturer_UnregisterNoiseReductionModeChangeCallback(
+    capturer, OnNoiseReductionModeChange);
+(void)OH_AudioCapturer_Release(capturer);
+(void)OH_AudioStreamBuilder_Destroy(builder);
+```
 
 ### 相关实例
 针对OHAudio开发音频录制相关实例请参考：[OHAudio录制和播放](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/Media/Audio/OHAudio)。

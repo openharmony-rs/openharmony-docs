@@ -9,7 +9,7 @@
 
 ## 开发模式选择
 
-当前针对双向SSL认证场景，通常有以下两种开发模式。
+从API版本22开始，支持浏览器双向SSL登录场景。当前针对双向SSL认证场景，通常有以下两种开发模式。
 
 ### 浏览器使用系统ArkWeb能力并自定义客户端
 
@@ -28,7 +28,7 @@
 3. 根据认证结果，进行处理：
 
    - 如果未认证，需要让端侧应用拉起PIN认证，此时端侧应用收到认证请求并处理事件，调用证书管理能力拉起PIN认证弹窗，获得认证结果后返回给Web组件，接着执行已认证的流程。
-   - 如果已认证，Web组件可以直接调用HUKS的三段式接口[initSession](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksinitsession9)/[updateSession](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksupdatesession9)/[finishSession](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksfinishsession9)进行签名。
+   - 如果已认证，Web组件可以直接调用HUKS的三段式接口[initSession()](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksinitsession9)/[updateSession()](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksupdatesession9)/[finishSession()](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksfinishsession9)进行签名。
 
 > **注意**
 >
@@ -38,7 +38,7 @@
 
 以下是浏览器使用系统能力进行双向SSL认证开发举例。
 
-1. 端侧应用调用证书管理的能力，拉起证书选择弹框[certificateManagerDialog.openAuthorizeDialog](../../reference/apis-device-certificate-kit/js-apis-certManagerDialog.md#certificatemanagerdialogopenauthorizedialog22)，等待用户选择证书。
+1. 端侧应用调用证书管理的能力，拉起证书选择弹框[certificateManagerDialog.openAuthorizeDialog()](../../reference/apis-device-certificate-kit/js-apis-certManagerDialog.md#certificatemanagerdialogopenauthorizedialog22)，等待用户选择证书。
 
    <!-- @[open_authorize_dialog_ets](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/UniversalKeystoreKit/UkeyExtension/entry/src/main/ets/pages/OpenAuthorizeDialog.ets) -->
 
@@ -91,13 +91,13 @@
    }
    ```
 
-2. Web组件解析证书，调用HUKS打开资源，并查询PIN认证状态。
+2. ArkWeb组件解析证书，调用HUKS打开资源，并查询PIN认证状态。
 
-   首先调用证书管理的NDK接口解析用户选择的证书[OH_CertManager_GetUkeyCertificate](../../reference/apis-device-certificate-kit/capi-cm-native-api-h.md#oh_certmanager_getukeycertificate)，获取对应的证书数据。
+   首先调用证书管理的NDK接口解析用户选择的证书[OH_CertManager_GetUkeyCertificate()](../../reference/apis-device-certificate-kit/capi-cm-native-api-h.md#oh_certmanager_getukeycertificate)，获取对应的证书数据。
 
-   其次，根据用户选中的keyUri作为resourceId调用HUKS的NDK接口打开资源[OH_Huks_OpenResource](../../reference/apis-universal-keystore-kit/capi-native-huks-external-crypto-api-h.md#oh_huks_openresource)。
+   其次，根据用户选中的keyUri作为resourceId调用HUKS的NDK接口打开资源[OH_Huks_OpenResource()](../../reference/apis-universal-keystore-kit/capi-native-huks-external-crypto-api-h.md#oh_huks_openresource)。
 
-   最后，调用HUKS的NDK接口查询PIN认证状态[OH_Huks_GetUkeyPinAuthState](../../reference/apis-universal-keystore-kit/capi-native-huks-external-crypto-api-h.md#oh_huks_getukeypinauthstate)。
+   最后，调用HUKS的NDK接口查询PIN认证状态[OH_Huks_GetUkeyPinAuthState()](../../reference/apis-universal-keystore-kit/capi-native-huks-external-crypto-api-h.md#oh_huks_getukeypinauthstate)。
 
    <!-- @[ukey_best_practice_cpp](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/UniversalKeystoreKit/UkeyExtension/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -312,7 +312,7 @@
 
 3. 根据认证结果进行处理。
 
-   如果未认证，需让端侧应用拉起PIN认证，此时端侧应用收到认证请求，处理事件，调用证书管理能力拉起PIN认证弹窗[certificateManagerDialog.openUkeyAuthDialog](../../reference/apis-device-certificate-kit/js-apis-certManagerDialog.md#certificatemanagerdialogopenukeyauthdialog22)，获得认证结果之后返回给Web组件，接着执行已认证的流程。
+   如果未认证，需让端侧应用拉起PIN认证，此时端侧应用收到认证请求，处理事件，调用证书管理能力拉起PIN认证弹窗[certificateManagerDialog.openUkeyAuthDialog()](../../reference/apis-device-certificate-kit/js-apis-certManagerDialog.md#certificatemanagerdialogopenukeyauthdialog22)，获得认证结果之后返回给ArkWeb组件，接着执行已认证的流程。
 
    <!-- @[open_ukey_auth_dialog_ets](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/UniversalKeystoreKit/UkeyExtension/entry/src/main/ets/pages/UkeyAuthDialog.ets) -->
 
@@ -356,10 +356,10 @@
    }
    ```
 
-   如果已认证，Web组件可以直接调用HUKS的三段式接口进行签名。
+   如果已认证，ArkWeb组件可以直接调用HUKS的三段式接口进行签名。
 
    <!-- @[ukey_sign_cpp](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/UniversalKeystoreKit/UkeyExtension/entry/src/main/cpp/napi_init.cpp) -->
-
+   
    ``` C++
    /* 调用huks三段式接口获取签名后的数据 */
    static struct OH_Huks_Param g_signParamsTest[] = {
@@ -377,17 +377,17 @@
            .uint32Param = OH_HUKS_PADDING_PSS
        }, {
            .tag = OH_HUKS_TAG_DIGEST,
-           .uint32Param = OH_HUKS_DIGEST_SHA384
+           .uint32Param = OH_HUKS_DIGEST_SHA256
        }, {
            .tag = OH_HUKS_TAG_KEY_CLASS,
            .uint32Param = OH_HUKS_KEY_CLASS_EXTENSION
        }
    };
-
+   
    static const uint32_t RSA_COMMON_SIZE = 1024;
    static const char *DATA_TO_SIGN = "testData";
    static const char *KEY_ALIAS = "testKeyAlias";
-
+   
    static napi_value Sign(napi_env env, napi_callback_info info)
    {
        struct OH_Huks_Blob keyAlias = {
@@ -420,7 +420,7 @@
            }
        } while (0);
        OH_Huks_FreeParamSet(&signParamSet);
-
+   
        napi_value ret;
        napi_create_int32(env, ohResult.errorCode, &ret);
        return ret;

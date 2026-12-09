@@ -5,7 +5,7 @@
 <!--Designer: @zhaolinglan-->
 <!--Tester: @murphy84-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=bd0f7f0d2b5cbb7da282700783b226eef5361df4 translatedAt=2026-11-03T04:20:29.185Z pushedAt=2026-11-03T12:08:25.474Z nl=1 -->
+<!-- md-trans-meta sourceCommit=152e807b2ede551dd1901633845ffc7037f8b0a3 translatedAt=2026-12-07T05:08:13.643Z pushedAt=2026-12-08T06:37:13.393Z nl=1 -->
 
 > **NOTE**
 >
@@ -57,7 +57,7 @@ Check whether the input method application process is running normally. Tap the 
 Input method client error. Possible causes: 
 1. the edit box is not focused.
 2. no edit box is bound to current input method application.
-3. ipc failed due to data transferred exceeding 1MB or invalid data format.
+3. ipc failed due to the large amount of data transferred or other reasons.
 
 **Description**
 
@@ -74,6 +74,9 @@ This error code is reported when edit controls such as dialog boxes within appli
 1. Attach the input method application to the application again: terminate the background process of the application, restart the application, and trigger the display of the input method keyboard. The issue is resolved if the keyboard is shown normally. To hide the keyboard, call the **hideTextInput** API which shall be used in pairs with **showTextInput**.
 2. Switch the application to the foreground, ensure that it is not covered by other applications or windows, and trigger the keyboard to pop up.
 3. According to the IPC constraints, adjust the volume of data to be transmitted to a smaller size before initiating the request. The total volume of data transmitted at the IPC layer in a single API call equals the volume of data sent by the application side plus the necessary data required for system-layer processing. Therefore, the maximum volume of data that an application can actually send when calling an API (about 1 MB) is smaller than the maximum volume of data limited by IPC itself (about 1.2 MB). Note: **showTextInput** and **hideTextInput** must be called in pairs to avoid resource leaks.
+
+> **NOTE**
+> In the in-application proxy input method scenario, data is transmitted through the Binder mechanism. An excessively large data volume or an incorrect format may also cause this error.
 
 ## 12800004 Not an Input Method
 
@@ -498,7 +501,7 @@ Ensure that only applications for user 0 call the APIs for such cross‑user o
 
 Input method system panel error. Possible causes: 
 1. system panel not connected.
-2. ipc failed due to data transferred exceeding 1MB or invalid data format.
+2. ipc failed due to the large amount of data transferred or other reasons.
 3. the caller is not system panel.
 
 **Description**
@@ -517,3 +520,57 @@ An input method system panel operation failed. For example, an application may e
 2. Refer to [IPC constraints](../../ipc/ipc-rpc-overview.md#constraints). Reduce the amount of data to be transferred before initiating the request. Note that the total amount of data transferred at the IPC layer in a single API call consists of data sent by the application plus data required for system-layer processing. Therefore, the maximum amount of data that an application can actually send when calling an API is smaller than the IPC‑enforced maximum data limit.
 3. Ensure that the caller is the system panel.
 <!--DelEnd-->
+
+## 12800027 The Caller Is Not a Focused Application
+
+**Error Message**
+
+The caller is not a focused application.
+
+**Description**
+
+When an application that has not gained focus calls an API that requires the application to gain focus, the system reports this error code.
+
+**Possible Causes**
+
+The application called an API that requires the application to gain focus while it was in the background or had not yet gained focus.
+
+**Solution**
+
+After detecting that the application window has gained focus, then call the related API.
+
+## 12800028 Input Method Extension Call Not Allowed
+
+**Error Message**
+
+The input method extension is not allowed.
+
+**Description**
+
+When the input method extension calls an interface that is only for common applications, the system reports this error code.
+
+**Possible Causes**
+
+The input method extension calls an in-application proxy related API that is only for common applications.
+
+**Solution**
+
+Call this type of interface in a normal application.
+
+## 12800029 Input Type Not Supported
+
+**Error Message**
+
+The input type is not supported.
+
+**Description**
+
+The current input method does not have the corresponding input type set.
+
+**Possible Causes**
+
+When [requestSystemInputCapability](js-apis-inputmethod.md#requestsysteminputcapability) is called to request the translation input capability, the current input method does not have the translation input type set.
+
+**Solution**
+
+The developer must confirm that the current input method has configured the subtype of the corresponding capability before initiating the request.

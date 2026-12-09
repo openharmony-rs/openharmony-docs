@@ -7,26 +7,26 @@
 <!--Tester: @wxy1234564846-->
 <!--Adviser: @zengyawen-->
 
-在密钥管理扩展场景下，完成密钥管理扩展PIN认证后，应用可通过resourceId操作对应密钥执行签名/验签操作。该能力通过HUKS提供的三段式接口实现，应用指定相应的算法参数即可（包括算法类型，目的，填充，摘要等）。
+从API版本22开始，在密钥管理扩展场景下，完成密钥管理扩展PIN码认证后，应用可通过resourceId操作对应密钥执行签名/验签操作。该能力通过HUKS提供的三段式接口实现，应用指定相应的算法参数即可（包括算法类型，目的，填充，摘要等）。
 
 ## 三段式接口说明
 
-签名/验签操作通过HUKS的三段式接口实现，通过指定[HUKS_TAG_KEY_CLASS](../../reference/apis-universal-keystore-kit/js-apis-huks.md#hukstag)为[HUKS_KEY_CLASS_EXTENSION](../../reference/apis-universal-keystore-kit/js-apis-huks.md#hukskeyclasstype22)，表示指定密钥由密钥管理扩展服务中的密钥。
+签名/验签操作通过HUKS的三段式接口实现，通过指定[HUKS_TAG_KEY_CLASS](../../reference/apis-universal-keystore-kit/js-apis-huks.md#hukstag)为[HUKS_KEY_CLASS_EXTENSION](../../reference/apis-universal-keystore-kit/js-apis-huks.md#hukskeyclasstype22)，表示指定密钥由密钥管理扩展管理。
 
 具体使用可参考[签名验签示例](#签名验签示例)。
 
 | 步骤 | 接口 | 说明 |
 |------|------|------|
-| 1 | [initSession](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksinitsession9) | 初始化密钥会话，返回会话handle。 |
-| 2 | [updateSession](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksupdatesession9) | （可选）传入分段数据，执行中间密码运算。 |
-| 3 | [finishSession](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksfinishsession9) | 结束会话，返回最终结果（签名/验签结果）。 |
+| 1 | [initSession()](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksinitsession9) | 初始化密钥会话，返回会话handle。 |
+| 2 | [updateSession()](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksupdatesession9) | （可选）传入分段数据，执行中间密码运算。 |
+| 3 | [finishSession()](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksfinishsession9) | 结束会话，返回最终结果（签名/验签结果）。 |
 
 > **说明：**
 >
 > 1. 通过[HUKS_TAG_KEY_CLASS](../../reference/apis-universal-keystore-kit/js-apis-huks.md#hukstag)指定密钥类别为[HUKS_KEY_CLASS_EXTENSION](../../reference/apis-universal-keystore-kit/js-apis-huks.md#hukskeyclasstype22)，表示该密钥由外部密钥管理扩展管理。
 > 2. 三段式操作过程中，keyAlias参数需指定为resourceId。
 > 3. finishSession完成后会释放会话句柄。
-> 4. 签名/验签是否需要PIN认证取决于密钥用途：私钥签名需要PIN认证，公钥验签无需。
+> 4. 签名/验签是否需要PIN码认证取决于密钥用途：私钥签名需要PIN码认证，公钥验签无需。
 
 ## 规格
 
@@ -55,15 +55,15 @@
 
 1. 通过[获取资源ID](huks-extension-ability-general-operation.md#获取资源id)操作，得到resourceId，并传入该resourceId进行打开资源，可参考[打开关闭资源](huks-extension-ability-general-operation.md#打开关闭资源)。
 
-2. 参考[PIN码访问控制](huks-extension-ability-pin-authentication-management.md)完成PIN认证。
+2. 参考[PIN码访问控制](huks-extension-ability-pin-authentication-management.md)完成PIN码认证。
 
 3. 设置属性参数[HuksOptions](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksoptions)，properties传入算法参数配置。
 
-4. 调用[initSession](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksinitsession9)初始化密钥会话，不传入inData，获取sessionHandle。
+4. 调用[initSession()](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksinitsession9)初始化密钥会话，不传入inData，获取sessionHandle。
 
-5. （可选）调用[updateSession](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksupdatesession9)更新密钥会话，inData传入明文数据。
+5. （可选）调用[updateSession()](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksupdatesession9)更新密钥会话，inData传入明文数据。
 
-6. 调用[finishSession](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksfinishsession9)结束会话，inData传入明文数据，从返回值的outData中获取signature。
+6. 调用[finishSession()](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksfinishsession9)结束会话，inData传入明文数据，从返回值的outData中获取signature。
 
 7. 操作执行完后，关闭资源，可参考[打开关闭资源](huks-extension-ability-general-operation.md#打开关闭资源)。
 
@@ -73,11 +73,11 @@
 
 2. 设置属性参数[HuksOptions](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksoptions)，properties传入算法参数配置。
 
-3. 调用[initSession](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksinitsession9)初始化密钥会话，不传入inData，获取sessionHandle。
+3. 调用[initSession()](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksinitsession9)初始化密钥会话，不传入inData，获取sessionHandle。
 
-4. （可选）调用[updateSession](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksupdatesession9)更新会话，inData传入明文数据。
+4. （可选）调用[updateSession()](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksupdatesession9)更新会话，inData传入明文数据。
 
-5. 调用[finishSession](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksfinishsession9)结束会话，inData传入签名。
+5. 调用[finishSession()](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksfinishsession9)结束会话，inData传入签名。
 
 6. 操作执行完后，关闭资源，可参考[打开关闭资源](huks-extension-ability-general-operation.md#打开关闭资源)。
 
@@ -85,29 +85,29 @@
 
 **签名：**
 
-1. 通过证书管理系统能力提供的[openAuthorizeDialog](../../reference/apis-device-certificate-kit/js-apis-certManagerDialog.md#certificatemanagerdialogopenauthorizedialog22)获取[keyUri](../../reference/apis-device-certificate-kit/js-apis-certManagerDialog.md#certreference22)作为resourceId，并作为密钥别名，打开资源后完成PIN码认证，可参考[打开关闭资源](huks-extension-ability-general-operation.md#打开关闭资源)。
+1. 通过证书管理能力提供的[openAuthorizeDialog()](../../reference/apis-device-certificate-kit/js-apis-certManagerDialog.md#certificatemanagerdialogopenauthorizedialog22)获取[keyUri](../../reference/apis-device-certificate-kit/js-apis-certManagerDialog.md#certreference22)作为resourceId，并作为密钥别名，打开资源后完成PIN码认证，可参考[打开关闭资源](huks-extension-ability-general-operation.md#打开关闭资源)。
 
 2. 指定待签名的明文数据。
 
-3. 调用[OH_Huks_InitParamSet](../../reference/apis-universal-keystore-kit/capi-native-huks-param-h.md#oh_huks_initparamset)指定算法参数配置，并指定KeyClass参数，tag为[OH_HUKS_TAG_KEY_CLASS](../../reference/apis-universal-keystore-kit/capi-native-huks-type-h.md#oh_huks_tag)，值为[OH_HUKS_KEY_CLASS_EXTENSION](../../reference/apis-universal-keystore-kit/capi-native-huks-type-h.md#oh_huks_keyclasstype)。
+3. 调用[OH_Huks_InitParamSet()](../../reference/apis-universal-keystore-kit/capi-native-huks-param-h.md#oh_huks_initparamset)指定算法参数配置，并指定KeyClass参数，tag为[OH_HUKS_TAG_KEY_CLASS](../../reference/apis-universal-keystore-kit/capi-native-huks-type-h.md#oh_huks_tag)，值为[OH_HUKS_KEY_CLASS_EXTENSION](../../reference/apis-universal-keystore-kit/capi-native-huks-type-h.md#oh_huks_keyclasstype)。
 
-4. 调用[OH_Huks_InitSession](../../reference/apis-universal-keystore-kit/capi-native-huks-api-h.md#oh_huks_initsession)初始化密钥会话，并获取会话的句柄handle。
+4. 调用[OH_Huks_InitSession()](../../reference/apis-universal-keystore-kit/capi-native-huks-api-h.md#oh_huks_initsession)初始化密钥会话，并获取会话的句柄handle。
 
-5. 调用[OH_Huks_FinishSession](../../reference/apis-universal-keystore-kit/capi-native-huks-api-h.md#oh_huks_finishsession)结束密钥会话，获取签名signature。
+5. 调用[OH_Huks_FinishSession()](../../reference/apis-universal-keystore-kit/capi-native-huks-api-h.md#oh_huks_finishsession)结束密钥会话，获取签名signature。
 
 **验签：**
 
-1. 通过证书管理系统能力提供的[openAuthorizeDialog](../../reference/apis-device-certificate-kit/js-apis-certManagerDialog.md#certificatemanagerdialogopenauthorizedialog22)获取[keyUri](../../reference/apis-device-certificate-kit/js-apis-certManagerDialog.md#certreference22)作为resourceId，并作为密钥别名，然后打开资源，可参考[打开关闭资源](huks-extension-ability-general-operation.md#打开关闭资源)。
+1. 通过证书管理能力提供的[openAuthorizeDialog()](../../reference/apis-device-certificate-kit/js-apis-certManagerDialog.md#certificatemanagerdialogopenauthorizedialog22)获取[keyUri](../../reference/apis-device-certificate-kit/js-apis-certManagerDialog.md#certreference22)作为resourceId，并作为密钥别名，然后打开资源，可参考[打开关闭资源](huks-extension-ability-general-operation.md#打开关闭资源)。
 
 2. 获取待验证的签名。
 
-3. 调用[OH_Huks_InitParamSet](../../reference/apis-universal-keystore-kit/capi-native-huks-param-h.md#oh_huks_initparamset)指定算法参数配置，并指定KeyClass参数，tag为[OH_HUKS_TAG_KEY_CLASS](../../reference/apis-universal-keystore-kit/capi-native-huks-type-h.md#oh_huks_tag)，值为[OH_HUKS_KEY_CLASS_EXTENSION](../../reference/apis-universal-keystore-kit/capi-native-huks-type-h.md#oh_huks_keyclasstype)。
+3. 调用[OH_Huks_InitParamSet()](../../reference/apis-universal-keystore-kit/capi-native-huks-param-h.md#oh_huks_initparamset)指定算法参数配置，并指定KeyClass参数，tag为[OH_HUKS_TAG_KEY_CLASS](../../reference/apis-universal-keystore-kit/capi-native-huks-type-h.md#oh_huks_tag)，值为[OH_HUKS_KEY_CLASS_EXTENSION](../../reference/apis-universal-keystore-kit/capi-native-huks-type-h.md#oh_huks_keyclasstype)。
 
-4. 调用[OH_Huks_InitSession](../../reference/apis-universal-keystore-kit/capi-native-huks-api-h.md#oh_huks_initsession)初始化密钥会话，并获取会话的句柄handle。
+4. 调用[OH_Huks_InitSession()](../../reference/apis-universal-keystore-kit/capi-native-huks-api-h.md#oh_huks_initsession)初始化密钥会话，并获取会话的句柄handle。
 
-5. 调用[OH_Huks_UpdateSession](../../reference/apis-universal-keystore-kit/capi-native-huks-api-h.md#oh_huks_updatesession)更新密钥会话。
+5. 调用[OH_Huks_UpdateSession()](../../reference/apis-universal-keystore-kit/capi-native-huks-api-h.md#oh_huks_updatesession)更新密钥会话。
 
-6. 调用[OH_Huks_FinishSession](../../reference/apis-universal-keystore-kit/capi-native-huks-api-h.md#oh_huks_finishsession)结束密钥会话，验证签名。
+6. 调用[OH_Huks_FinishSession()](../../reference/apis-universal-keystore-kit/capi-native-huks-api-h.md#oh_huks_finishsession)结束密钥会话，验证签名。
 
 ### 开发示例
 
@@ -199,11 +199,11 @@ async function signAndVerify() {
   try {
     // 签名流程
     await huksExternalCrypto.openResource(keyAlias);
-    // 进行PIN认证
+    // 进行PIN码认证
     await sign(keyAlias);
     await huksExternalCrypto.closeResource(keyAlias);
 
-    // 验签流程（不需要PIN认证）
+    // 验签流程（不需要PIN码认证）
     await huksExternalCrypto.openResource(keyAlias);
     await verify(keyAlias);
     await huksExternalCrypto.closeResource(keyAlias);
@@ -217,7 +217,7 @@ async function signAndVerify() {
 
 <!-- @[ukey_sign_cpp](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/UniversalKeystoreKit/UkeyExtension/entry/src/main/cpp/napi_init.cpp) -->
 
-```c++
+``` C++
 /* 调用huks三段式接口获取签名后的数据 */
 static struct OH_Huks_Param g_signParamsTest[] = {
     {
@@ -234,7 +234,7 @@ static struct OH_Huks_Param g_signParamsTest[] = {
         .uint32Param = OH_HUKS_PADDING_PSS
     }, {
         .tag = OH_HUKS_TAG_DIGEST,
-        .uint32Param = OH_HUKS_DIGEST_SHA384
+        .uint32Param = OH_HUKS_DIGEST_SHA256
     }, {
         .tag = OH_HUKS_TAG_KEY_CLASS,
         .uint32Param = OH_HUKS_KEY_CLASS_EXTENSION

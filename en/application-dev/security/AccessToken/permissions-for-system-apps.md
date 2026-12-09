@@ -9288,6 +9288,20 @@ Allows a system application to modify the delayed task parameters of specified a
 
 **Valid since**: 26.1.0
 
+## ohos.permission.ACCESS_CLOUD_DISK_INFO
+
+Allows a system file management application to obtain the sync root directory registered by the application via the cloud disk management service.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: general devices
+
+**Since**: 21
+
 ## ohos.permission.vehicle.FACTORYRESET_WRITE_CONFIG
 
 Allows an application to restore the vehicle system to factory settings.
@@ -10124,4 +10138,18 @@ Allows a system application to report performance-sensitive scenario information
  
 **Supported devices**: PCs/2-in-1 devices | cars | phones | tablets | TVs | wearables
  
+**Valid since**: 26.1.0
+
+## ohos.permission.vehicle.FCM_P2P_ADMISSION
+
+Allows a system application to control the access of WI-FI P2P group clients.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: cars
+
 **Valid since**: 26.1.0

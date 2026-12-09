@@ -231,7 +231,7 @@ status: active
     }
   ```
 
-## 相关主题推荐
+## 相关资源
 
 - [查询和监听音频输出设备](audio-output-device-management.md)
 - [实现音频输出设备路由切换](audio-output-device-switcher.md)

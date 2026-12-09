@@ -518,7 +518,7 @@ C/C++示例：
 
 应用可通过[AudioSessionManager.getDefaultOutputDevice](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#getdefaultoutputdevice20)查询通过`setDefaultOutputDevice`设置的默认输出设备类型；也可监听[CurrentOutputDeviceChangedEvent](../../reference/apis-audio-kit/arkts-apis-audio-i.md#currentoutputdevicechangedevent20)事件获取当前实际输出设备，以确认设备切换是否生效。
 
-## 相关主题推荐
+## 相关资源
 
 - [查询和监听音频输出设备](audio-output-device-management.md)
 - [实现音频输入设备路由切换](audio-input-device-switcher.md)

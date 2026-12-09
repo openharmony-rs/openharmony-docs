@@ -5,7 +5,7 @@
 <!--Designer: @zhaolinglan-->
 <!--Tester: @murphy84-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=c066f5124ef720a50174e3224b1ec8b8036dfa24 translatedAt=2026-09-11T09:32:03.754Z pushedAt=2026-09-14T01:52:44.837Z -->
+<!-- md-trans-meta sourceCommit=9135bccd214b4403f559b570823f4d9466d04fc2 translatedAt=2026-12-07T04:49:13.211Z pushedAt=2026-12-08T06:37:13.375Z nl=1 -->
 
 ## Overview
 
@@ -160,7 +160,7 @@ Preconditions: **options** must be a valid instance created via the **OH_AttachO
 
 | Type | Description |
 | -- | -- |
-| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Returns a specific error code.<br>- [IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success. *showKeyboard has been assigned the correct Boolean value.<br>- [IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer. **options** or **showKeyboard** is a null pointer. Ensure that both parameters are properly initialized and not **NULL** before you call them.<br>Error handling suggestion: If **IME_ERR_NULL_POINTER** is returned, verify whether **options** and **showKeyboard** are valid pointers. If **IME_ERR_OK** is returned, *showKeyboard holds the correct configuration value. Refer to [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) for detailed error code definitions. |
+| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Result code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - Operation successful. *showKeyboard has been assigned the correct Boolean value.<br>[IME_ERR_PARAMCHECK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - The object handle is not registered or has become invalid.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - Unexpected null pointer. It indicates that **options** or **showKeyboard** is a null pointer. Before calling, ensure that these two parameters are correctly initialized and are not NULL.<br>Error handling recommendations: if it returns **IME_ERR_NULL_POINTER**, check whether **options** and **showKeyboard** are valid pointers; if it returns **IME_ERR_OK**, *showKeyboard is the correct configuration value. For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
 
 ### OH_AttachOptions_GetRequestKeyboardReason()
 
@@ -187,4 +187,4 @@ Preconditions: **options** must be a valid instance created via **OH_AttachOptio
 
 | Type | Description |
 | -- | -- |
-| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Returns a specific error code.<br>- [IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success. *requestKeyboardReason has been assigned the correct enum value.<br>- [IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer. **options** or **requestKeyboardReason** is a null pointer. Ensure that both parameters are properly initialized and not **NULL** before you call them.<br>Error handling suggestion: If **IME_ERR_NULL_POINTER** is returned, verify whether **options** and **requestKeyboardReason** are valid pointers. If **IME_ERR_OK** is returned, *requestKeyboardReason holds the correct configuration value. Refer to [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) for detailed error code definitions. |
+| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Result code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - Operation successful. *requestKeyboardReason has been assigned the correct enum value.<br>[IME_ERR_PARAMCHECK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - The object handle is not registered or has become invalid.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - Unexpected null pointer. It indicates that **options** or **requestKeyboardReason** is a null pointer; before calling, ensure that these two parameters are correctly initialized and are not NULL.<br>Error handling recommendations: if it returns **IME_ERR_NULL_POINTER**, check whether **options** and **requestKeyboardReason** are valid pointers; if it returns **IME_ERR_OK**, *requestKeyboardReason is the correct configuration value. For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |

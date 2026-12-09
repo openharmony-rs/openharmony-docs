@@ -61,7 +61,7 @@ status: active
 
 2. 确认回调引用是否真正保存。
 
-   如果`on`调用没有报错但回调始终不触发，建议按"注册日志→`off`日志→回调列表状态"的顺序检查。
+   如果`on`调用没有报错但回调始终不触发，建议按"注册日志→`on`调用日志→回调列表状态"的顺序检查。
 
    检查项如下：
 
@@ -77,8 +77,8 @@ status: active
 
    - 是否有`off`操作：搜索日志"Off callbackName: streamVolumeChange"确认是否有业务调用了`off`。
    - `off`调用时间线：结合"Off callbackName: streamVolumeChange"日志的时间戳，确认哪个业务在当前业务回调失效之前调用了`off`。
-   - 全量注销标识：搜索日志"remove all js callback success"。此日志说明某个业务调用了不传`callback`的`off`，清除了所有回调引用。
-   - 两种注销方式对比：如果`off`传入`callback`参数，日志应为"remove js callback success, list size=X"，X为剩余回调数量且递减。如果日志是"remove all js callback success"，说明未传`callback`参数。
+   - 全量回调取消标识：搜索日志"remove all js callback success"。此日志说明某个业务调用了不传`callback`的`off`，清除了所有回调引用。
+   - 两种取消回调方式对比：如果`off`传入`callback`参数，日志应为"remove js callback success, list size=X"，X为剩余回调数量且递减。如果日志是"remove all js callback success"，说明未传`callback`参数。
 
    误删场景的典型时序如下：
 
@@ -111,7 +111,7 @@ status: active
    - `on`/`off`的实例一致性：若`on`在实例A注册、`off`在实例B调用，取消不会生效，回调仍会触发。排查时需确认业务保存的实例引用是否一致。
    - 多实例场景：同一应用内若创建多个`AudioVolumeManager`实例，需确保每个实例独立管理其回调，避免`on`与`off`跨实例混用。
 
-## 相关主题推荐
+## 相关资源
 
 - [音频播放开发概述](audio-playback-overview.md)
 - [使用AudioRenderer开发音频播放功能(ArkTS)](using-audiorenderer-for-playback.md)
