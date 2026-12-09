@@ -60016,6 +60016,16 @@
 						"start_line":32
 					}
 				]
+			},
+			{
+				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/Media/Audio/AudioCaptureSampleJS/entry/src/main/ets/pages/AudioLoopbackDebugInfo.ets",
+				"functions":[
+					{
+						"end_line":119,
+						"name":"print_loopback_info",
+						"start_line":103
+					}
+				]
 			}
 		]
 	},
