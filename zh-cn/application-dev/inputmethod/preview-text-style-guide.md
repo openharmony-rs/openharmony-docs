@@ -35,7 +35,7 @@
    hdc shell ime -g
    ```
 
-   `-f`用于完整体验模式，运行设备需支持该模式。确认当前输入法为com.samples.previewstylejs后，继续以下步骤。
+   `-f`用于完整访问模式，运行设备需支持该模式。确认当前输入法为com.samples.previewstylejs后，继续以下步骤。
 
 2. 返回默认的编辑框页面，点击“绑定编辑器”。输入法通过[on('inputStart')](../reference/apis-ime-kit/js-apis-inputmethodengine.md#oninputstart9)监听绑定成功事件，并取得当前[InputClient](../reference/apis-ime-kit/js-apis-inputmethodengine.md#inputclient9)。输入法扩展从`app.string.preview_text`读取示例文本，交由`PreviewSender`保存。previewSender为同工程PreviewSender模块导出的实例。
 
@@ -75,7 +75,7 @@
        underlineStyle: inputMethodEngine.UnderlineStyle.WAVY,
        underlineColor: 0x00FF0000
      };
-     // 省略underlineColor使用编辑框主题色；显式传入0表示黑色。
+     // 省略underlineColor由编辑框处理，默认跟随光标颜色；显式传入0表示黑色。
      try {
        await client.setPreviewTextWithStyle(this.previewText, range, style);
        this.status($r('app.string.preview_displayed'));
