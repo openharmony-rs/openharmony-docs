@@ -26634,6 +26634,36 @@
 						"end_line":99,
 						"name":"content_node",
 						"start_line":96
+					},
+					{
+						"end_line":80,
+						"name":"open_menu",
+						"start_line":69
+					},
+					{
+						"end_line":49,
+						"name":"build_text",
+						"start_line":36
+					},
+					{
+						"end_line":128,
+						"name":"frame_node",
+						"start_line":125
+					},
+					{
+						"end_line":64,
+						"name":"menu_options",
+						"start_line":61
+					},
+					{
+						"end_line":101,
+						"name":"update_menu",
+						"start_line":90
+					},
+					{
+						"end_line":114,
+						"name":"close_menu",
+						"start_line":105
 					}
 				]
 			}
