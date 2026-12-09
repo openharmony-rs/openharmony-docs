@@ -205,7 +205,7 @@ DLP文件所涉及的重要模块及其交互，如下图所示。文件所有�
 
     3.1.1 首先要有一个DLP权限应用有读写权限的（比如文件管理的文档目录下）。
 
-    3.1.2 以无边框形式打开DLP权限管理应用。此方法只能在UIAbility上下文中调用。调用[startDLPManagerForResult](../../reference/apis-data-protection-kit/js-apis-dlppermission.md#dlppermissionstartdlpmanagerforresult11)，拉起DLP权限管理应用的设置权限页面，输入相关的授权账号信息，点击保存，在拉起的文件P icker中选择DLP文件的保存路径，保存DLP文件。
+    3.1.2 以无边框形式打开DLP权限管理应用。此方法只能在UIAbility上下文中调用。调用[startDLPManagerForResult](../../reference/apis-data-protection-kit/js-apis-dlppermission.md#dlppermissionstartdlpmanagerforresult11)，拉起DLP权限管理应用的设置权限页面，输入相关的授权账号信息，点击保存，在拉起的文件Picker中选择DLP文件的保存路径，保存DLP文件。
 
     <!-- @[dlp_generateDlpFiles](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/DataProtectionKit/DLP/entry/src/main/ets/pages/Index.ets) -->
     
