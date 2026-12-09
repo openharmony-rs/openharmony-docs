@@ -3,9 +3,10 @@
 <!--Subsystem: Ability-->
 <!--Owner: @SKY2001-->
 <!--Designer: @yzkp-->
-<!--Tester: @lixueqing513-->
-<!--Adviser: @huipeizi-->
+<!--Tester: @liangchengguang-->
+<!--Adviser: @HelloCrease-->
 <!--deprecated_code_no_check-->
+<!-- md-trans-meta sourceCommit=b33c416f2dabc1fc4149b71a7ef553e301b3c3cc translatedAt=2026-12-07T03:46:10.000Z pushedAt=2026-12-08T12:07:04.423Z nl=1 -->
 
 The appManager module provides APIs for application management. For example, you can query whether the system is undergoing a stability test, determine whether the device is RAM-constrained, obtain the maximum memory available to the current application, and retrieve information about running processes.
 
@@ -66,9 +67,9 @@ Checks whether the system is undergoing a stability test. This API uses a promis
 
 **Return value**
 
-  | Type| Description| 
+  | Type| Description|
   | -------- | -------- |
-  | Promise&lt;boolean&gt; | Promise used to return the API call result and the result indicating whether the system is undergoing a stability test. You can perform error handling or custom processing in this callback. **true** if the system is undergoing a stability test, **false** otherwise.|
+  | Promise&lt;boolean&gt; | Promise object. true if the system is in a stability test scenario; false otherwise. |
 
 **Example**
     
@@ -94,9 +95,9 @@ Checks whether the current device is a RAM-constrained device (a device with sev
 
 **Return value**
 
-  | Type| Description| 
+  | Type| Description|
   | -------- | -------- |
-  | Promise&lt;boolean&gt; | Promise used to return the API call result and the result indicating whether the device is RAM-constrained. You can perform error handling or custom processing in this callback. **true** if the device is RAM-constrained, **false** otherwise.|
+  | Promise&lt;boolean&gt; | Promise object. Returns true if the current device is a RAM-restricted device; returns false otherwise. |
 
 **Example**
     
@@ -121,9 +122,9 @@ Checks whether the current device is a RAM-constrained device (a device with sev
 
 **Parameters**
 
-  | Name| Type| Mandatory| Description| 
+  | Name| Type| Mandatory| Description|
   | -------- | -------- | -------- | -------- |
-  | callback | AsyncCallback&lt;boolean&gt; | Yes| Callback used to return the API call result and the result indicating whether the device is RAM-constrained. You can perform error handling or custom processing in this callback. **true** if the device is RAM-constrained, **false** otherwise.|
+  | callback | AsyncCallback&lt;boolean&gt; | Yes | Callback used to return the operation result and whether the current device is a RAM restricted device. This callback can be used for error handling or other custom handling. The value true indicates the current device is a RAM restricted device, and the value false indicates the current device is not a RAM restricted device. |
 
 **Example**
     
@@ -149,9 +150,9 @@ Obtains the maximum memory (RAM allocation) available to the current application
 
 **Return value**
 
-  | Type| Description| 
+  | Type| Description|
   | -------- | -------- |
-  | Promise&lt;number&gt; | Promise used to return the maximum memory (RAM allocation) size, in MB. You can perform error processing or other custom processing based on the size.  |
+  | Promise&lt;number&gt; | Promise object that returns the maximum memory (RAM) value that the current application can use. This value can be used for error handling or other custom handling. The unit is MB.|
 
 **Example**
     
@@ -176,9 +177,9 @@ Obtains the maximum memory (RAM allocation) available to the current application
 
 **Parameters**
 
-  | Name| Type| Mandatory| Description| 
+  | Name| Type| Mandatory| Description|
   | -------- | -------- | -------- | -------- |
-  | callback | AsyncCallback&lt;number&gt; | Yes| Callback used to return the maximum memory (RAM allocation) size, in MB. You can perform error processing or other custom processing based on the size.  |
+  | callback | AsyncCallback&lt;number&gt; | Yes | Callback invoked to return the maximum memory (RAM) value that the current application can use, in MB. This value can be used for error handling or other custom handling. |
 
 **Example**
     
@@ -199,7 +200,7 @@ getProcessRunningInfos(): Promise\<Array\<ProcessRunningInfo>>
 
 Obtains information about the running processes. This API uses a promise to return the result.
 
-> This API is deprecated since API version 9. You are advised to use [appManager.getRunningProcessInformation](js-apis-app-ability-appManager.md#appmanagergetrunningprocessinformation) instead.
+> This API starts deprecating since API version 9. You are advised to use [appManager.getRunningProcessInformation](js-apis-app-ability-appManager.md#appmanagergetrunningprocessinformation) instead.
 
 **Required permissions**: ohos.permission.GET_RUNNING_INFO (available only for system applications)
 
@@ -230,7 +231,7 @@ getProcessRunningInfos(callback: AsyncCallback\<Array\<ProcessRunningInfo>>): vo
 
 Obtains information about the running processes. This API uses an asynchronous callback to return the result.
 
-> This API is deprecated since API version 9. You are advised to use [appManager.getRunningProcessInformation](js-apis-app-ability-appManager.md#appmanagergetrunningprocessinformation) instead.
+> This API starts deprecating since API version 9. You are advised to use [appManager.getRunningProcessInformation](js-apis-app-ability-appManager.md#appmanagergetrunningprocessinformation-1) instead.
 
 **Required permissions**: ohos.permission.GET_RUNNING_INFO (available only for system applications)
 

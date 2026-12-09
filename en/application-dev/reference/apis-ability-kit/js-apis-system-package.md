@@ -3,8 +3,9 @@
 <!--Subsystem: BundleManager-->
 <!--Owner: @wanghang904-->
 <!--Designer: @hanfeng6-->
-<!--Tester: @kongjing2-->
-<!--Adviser: @Brilliantry_Rui-->
+<!--Tester: @memghaiyang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=9840113cf802d7731c7388bba6c22dc95619e9fb translatedAt=2026-12-07T05:10:12.420Z pushedAt=2026-12-08T03:31:49.830Z nl=1 -->
 
 
 > **NOTE**
@@ -24,13 +25,13 @@ import Package from '@system.package';
 
 ## package.hasInstalled<sup>(deprecated)</sup>
 
+hasInstalled(options: CheckPackageHasInstalledOptions): void
+
+Checks whether a specified application exists, or whether an application has been installed.
+
 > **NOTE**
 >
 > This API has been supported since API version 3 and deprecated since API version 9. You are advised to use [getBundleInfo](js-apis-bundleManager.md#bundlemanagergetbundleinfo14) instead.
-
-hasInstalled(options: CheckPackageHasInstalledOptions): void
-
-Checks whether an application exists, or whether a native application has been installed.
 
 **System capability**: SystemCapability.BundleManager.BundleFramework
 
@@ -52,10 +53,10 @@ struct MainPage {
     Package.hasInstalled({
       bundleName: 'com.example.bundlename',
       success: (data) => {
-        console.log('package has installed: ' + data);
+        console.info('package has installed: ' + data);
       },
       fail: (msg:string, code) => {
-        console.log('query package fail, code: ' + code + ', data: ' + msg);
+        console.error('query package fail, code: ' + code + ', data: ' + msg);
       },
     });
   }

@@ -3,8 +3,9 @@
 <!--Subsystem: BundleManager-->
 <!--Owner: @wanghang904-->
 <!--Designer: @hanfeng6-->
-<!--Tester: @kongjing2-->
-<!--Adviser: @Brilliantry_Rui-->
+<!--Tester: @memghaiyang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=74dbad5c7db60e1e7acbdd97ecfcb9536c7d7b13 translatedAt=2026-12-07T04:11:22.755Z pushedAt=2026-12-08T12:12:27.773Z nl=1 -->
 
 The module provides APIs for listening for bundle installation, uninstall, and updates.
 
@@ -28,9 +29,9 @@ import { bundleMonitor } from '@kit.AbilityKit';
 
 | Name      | Type  | Read-Only| Optional| Description                      |
 | ---------- | ------ | ---- | ---- | -------------------------- |
-| bundleName | string | Yes  | No  | Name of the bundle whose status changes.|
-| userId     | number | Yes  | No  | ID of the user for whom the bundle status changes. You can obtain the ID by calling [getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9).  |
-| appIndex<sup>12+</sup>   | number | Yes  | No  |  Index of the application clone whose status changes. |
+| bundleName | string | Yes  | No  | Bundle name of the application whose change occurs. |
+| userId     | number | Yes  | No  | User ID of the application whose change occurs, which can be obtained by [getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9).   |
+| appIndex<sup>12+</sup>   | number | Yes  | No  |  App clone index of the application whose change occurs.  |
 
 ## BundleChangedEvent
 
@@ -54,10 +55,10 @@ The value type is one of the types listed in the table below.
 
 on(type: BundleChangedEvent, callback: Callback\<BundleChangedInfo>): void
 
-Subscribes to bundle installation, uninstall, and update events. This API uses an asynchronous callback to return the result.
->**NOTE**
+Registers a listener for application install, uninstall, and update events. This API uses an asynchronous callback.
+> **NOTE**
 >
->This API must be used together with [bundleMonitor.off](#bundlemonitoroff). When the lifecycle of a component, page, or application ends, use [bundleMonitor.off](#bundlemonitoroff) to unsubscribe from the bundle installation, uninstall, and update events.
+> This method is required to be used together with [bundleMonitor.off](#bundlemonitoroff). When the lifecycle of a component, page, or application ends, use [bundleMonitor.off](#bundlemonitoroff) to unregister the listener for application install, uninstall, and update events.
 
 **Required permissions**: ohos.permission.LISTEN_BUNDLE_CHANGE
 
@@ -70,7 +71,7 @@ Subscribes to bundle installation, uninstall, and update events. This API uses a
 | Name                      | Type    | Mandatory| Description              |
 | ---------------------------- | -------- | ---- | ------------------ |
 | type| [BundleChangedEvent](js-apis-bundleMonitor-sys.md#bundlechangedevent)| Yes  | Type of the event to subscribe to.|
-| callback | callback\<BundleChangedInfo>| Yes  | [Callback](../apis-basic-services-kit/js-apis-base.md#callback) used to return the result. If the operation is successful, **err** is **null** and **data** is the bundle change information obtained. Otherwise, **err** is an error object.|
+| callback | Callback\<BundleChangedInfo>| Yes   | [Callback](../apis-basic-services-kit/js-apis-base.md#callback) invoked to return the application change information. If the operation is successful, **err** is **undefined** and **data** is the application change information. Otherwise, **err** is an error object. |
 
 **Error codes**
 
@@ -117,7 +118,7 @@ Unsubscribes from bundle installation, uninstall, and update events. This API us
 | Name                      | Type    | Mandatory| Description                                                      |
 | ---------------------------- | -------- | ---- | ---------------------------------------------------------- |
 | type| [BundleChangedEvent](js-apis-bundleMonitor-sys.md#bundlechangedevent)| Yes  | Type of the event to unsubscribe from.                                        |
-| callback | callback\<BundleChangedInfo>| No  | [Callback](../apis-basic-services-kit/js-apis-base.md#callback) used to return the result. If the operation is successful, **err** is **null** and **data** is the bundle change information obtained. Otherwise, **err** is an error object.|
+| callback | Callback\<BundleChangedInfo>| No   | [Callback](../apis-basic-services-kit/js-apis-base.md#callback) used to return the result. If the operation is successful, **err** is **undefined** and **data** is the application change information. Otherwise, **err** is an error object. |
 
 **Error codes**
 

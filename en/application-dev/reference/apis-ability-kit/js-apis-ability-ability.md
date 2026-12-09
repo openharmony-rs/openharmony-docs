@@ -4,8 +4,9 @@
 <!--Subsystem: Ability-->
 <!--Owner: @lidongrui-->
 <!--Designer: @ccllee1-->
-<!--Tester: @lixueqing513-->
-<!--Adviser: @huipeizi-->
+<!--Tester: @liangchengguang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=1fcc3d32c60ee5360e6d6c35dd058257192ad1e5 translatedAt=2026-12-07T02:47:39.895Z pushedAt=2026-12-08T09:07:22.544Z nl=1 -->
 
 The module provides all level-2 module APIs for developers to export.
 
@@ -41,6 +42,9 @@ type PacMap = _PacMap
 Defines the level-2 module PacMap.
 
 **System capability**: SystemCapability.Ability.AbilityRuntime.FAModel
+
+**Model restriction**:
+API version 9-10: This API can be used only in the FA model.
 
 | Type| Description|
 | --- | --- |

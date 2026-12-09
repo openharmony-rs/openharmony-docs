@@ -4,8 +4,9 @@
 <!--Subsystem: Ability-->
 <!--Owner: @hanchen45-->
 <!--Designer: @ccllee1-->
-<!--Tester: @lixueqing513-->
-<!--Adviser: @huipeizi-->
+<!--Tester: @liangchengguang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=a25f23f63f302873dc43f20e41915285e52f064b translatedAt=2026-12-07T04:29:27.953Z pushedAt=2026-12-08T12:22:49.039Z nl=1 -->
 
 The module describes the size and position information of an auto-fill pop-up.
 
@@ -42,8 +43,8 @@ Describes the width and height of the auto-fill pop-up.
 
 | Name| Type  | Read-Only| Optional| Description           |
 | ------ | ------ | ---- | ---- | --------------- |
-| width  | number | No  | No  | Width of the auto-fill pop-up.|
-| height | number | No  | No  | Height of the auto-fill pop-up.|
+| width  | number | No   | No   | Width of the popup, in px. |
+| height | number | No   | No   | Height of the popup, in px. |
 
 ## PopupPlacement
 

@@ -4,8 +4,9 @@
 <!--Subsystem: Ability-->
 <!--Owner: @littlejerry1-->
 <!--Designer: @ccllee1-->
-<!--Tester: @lixueqing513-->
-<!--Adviser: @huipeizi-->
+<!--Tester: @liangchengguang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=249c9154cca3bfd8d247bc281ba57ee999bfbe43 translatedAt=2026-12-07T04:34:25.939Z pushedAt=2026-12-08T12:28:27.484Z nl=1 -->
 
 The module defines the listeners used to observe the mission status. The listeners can be registered by using [on](js-apis-app-ability-missionManager-sys.md#missionmanageronmission).
 
@@ -66,7 +67,7 @@ For details, see [onMissionClosed](#onmissionclosed9).
 
 onMissionSnapshotChanged(mission: number): void
 
-Called when the system updates the snapshot of a mission.
+Called when the system changes the mission snapshot.
 
 **System API**: This is a system API.
 

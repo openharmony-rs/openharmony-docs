@@ -4,21 +4,22 @@
 <!--Subsystem: Ability-->
 <!--Owner: @zexin_c-->
 <!--Designer: @li-weifeng2024-->
-<!--Tester: @lixueqing513-->
-<!--Adviser: @huipeizi-->
+<!--Tester: @liangchengguang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=09c244913b8a703d4379a9835e6185777fa315ca translatedAt=2026-12-07T04:32:31.215Z pushedAt=2026-12-08T12:28:12.861Z nl=1 -->
 
 EventHub is an event communication mechanism based on the publish-subscribe pattern. It decouples senders and subscribers through event names, supporting efficient data transfer and state synchronization between different service modules.
 
 It is primarily used for [data communication between UIAbility components and UI pages](../../application-models/uiability-data-sync-with-ui.md).
 
-Different Context objects have different EventHub objects, and different EventHub objects cannot communicate directly with each other. Event subscription, unsubscription, and triggering all take place on a specific EventHub object.
+Different Context objects have different EventHub objects, and different EventHub objects cannot communicate directly with each other. Event subscription, unsubscription, and triggering all take effect on a specific EventHub object. When a Context object changes, its associated EventHub becomes invalid. For example, when an application creates a clone, the ApplicationContext is refreshed, and the EventHub previously created on that ApplicationContext becomes invalid.
 
 Since Worker and TaskPool implement [multithreaded concurrency](../../arkts-utils/multi-thread-concurrency-overview.md#multithreaded-concurrency-models) through the actor model, where different virtual machine instances have exclusive memory, EventHub objects cannot be used for inter-thread data communication.
 
 
 > **NOTE**
 >
->  - The initial APIs of this module are supported since API version 9. Newly added APIs will be marked with a superscript to indicate their earliest API version. 
+>  - The initial APIs of this module are supported since API version 9. Newly added APIs will be marked with a superscript to indicate their earliest API version.  
 >  - The APIs of this module can be used only in the stage model.
 
 ## Constraints
@@ -123,8 +124,8 @@ export default class EntryAbility extends UIAbility {
 }
 ```
 
-**Example 2**
-When the callback uses an arrow function, the invoker is the EntryAbility object. The EntryAbility object has the **value** property. Therefore, the result **12** is returned.
+**Example 2:**
+When callback uses an arrow function, this points to the EntryAbility object. The EntryAbility object has the value attribute, so the result is 12.
 
 ```ts
 import { UIAbility } from '@kit.AbilityKit';

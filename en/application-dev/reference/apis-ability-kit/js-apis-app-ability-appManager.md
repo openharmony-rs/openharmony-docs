@@ -5,7 +5,7 @@
 <!--Designer: @yzkp-->
 <!--Tester: @liangchengguang-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=7c260ed1e337528ead524efc76d059d8cb473c72 translatedAt=2026-10-09T10:47:03.610Z pushedAt=2026-10-12T03:02:26.703Z -->
+<!-- md-trans-meta sourceCommit=b74eb6b891c9b298da4bdca87fb157ef295039b8 translatedAt=2026-12-07T03:01:44.355Z pushedAt=2026-12-08T09:26:22.284Z nl=1 -->
 
 The appManager module provides APIs for application management. For example, you can query whether the system is undergoing a stability test, determine whether the device is RAM-constrained, obtain the maximum memory available to the current application, and retrieve information about running processes.
 
@@ -277,7 +277,14 @@ appManager.getAppMemorySize((err, data) => {
 
 getRunningProcessInformation(): Promise\<Array\<ProcessInformation>>
 
-Starting from API version 11, only the process information of the caller is returned by default. If the caller has the ohos.permission.GET_RUNNING_INFO permission (available only for system applications), the process information of all applications can be queried. This API uses a promise to return the result.
+Obtains information about application running processes. This API uses a promise to return the result.
+
+> **NOTE**
+>
+> - For versions earlier than API version 11, this API requires the ohos.permission.GET_RUNNING_INFO permission and can query the running process information of all applications.
+>
+> - Since API version 11, by default, only the caller's own running process information is returned. If the caller has the ohos.permission.GET_RUNNING_INFO permission,
+>   the running process information of all applications can be queried.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -318,7 +325,14 @@ appManager.getRunningProcessInformation().then((data) => {
 
 getRunningProcessInformation(callback: AsyncCallback\<Array\<ProcessInformation>>): void
 
-Starting from API version 11, only the process information of the caller is returned by default. If the caller has the ohos.permission.GET_RUNNING_INFO permission (available only for system applications), the process information of all applications can be queried. This API uses an asynchronous callback to return the result.
+Obtains information about application running processes. This API uses an asynchronous callback to return the result.
+
+> **NOTE**
+>
+> - For versions earlier than API version 11, this API requires the ohos.permission.GET_RUNNING_INFO permission and can query the running process information of all applications.
+>
+> - Since API version 11, by default, only the caller's own running process information is returned. If the caller has the ohos.permission.GET_RUNNING_INFO permission,
+>   the running process information of all applications can be queried.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 

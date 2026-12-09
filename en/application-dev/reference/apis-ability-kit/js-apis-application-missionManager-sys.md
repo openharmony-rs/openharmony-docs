@@ -4,8 +4,9 @@
 <!--Subsystem: Ability-->
 <!--Owner: @littlejerry1-->
 <!--Designer: @ccllee1-->
-<!--Tester: @lixueqing513-->
-<!--Adviser: @huipeizi-->
+<!--Tester: @liangchengguang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=249c9154cca3bfd8d247bc281ba57ee999bfbe43 translatedAt=2026-12-07T03:51:17.588Z pushedAt=2026-12-08T12:07:52.265Z nl=1 -->
 
 The missionManager module provides APIs to lock, unlock, and clear missions, and switch a mission to the foreground.
 
@@ -47,7 +48,7 @@ Registers a listener to observe the mission status.
 
   | Type| Description|
   | -------- | -------- |
-  | number | Index of the mission status listener, which is created by the system and allocated when the listener is registered.|
+  | number | Index of the listener, which is created by the system and assigned when the system mission status listener is registered. It has a one-to-one correspondence with the listener. |
 
 **Example**
 
@@ -104,6 +105,7 @@ Unregisters a mission status listener. This API uses an asynchronous callback to
 
 ```ts
 import missionManager from '@ohos.application.missionManager';
+import { BusinessError } from '@ohos.base';
 
 console.info('registerMissionListener');
 let listenerId = missionManager.registerMissionListener({
@@ -391,6 +393,7 @@ Obtains the snapshot of a given mission. This API uses an asynchronous callback 
 
   ```ts
   import missionManager from '@ohos.application.missionManager';
+  import { BusinessError } from '@ohos.base';
 
   let testMissionId = 2;
   try {
@@ -473,6 +476,7 @@ Locks a given mission. This API uses an asynchronous callback to return the resu
 
   ```ts
   import missionManager from '@ohos.application.missionManager';
+  import { BusinessError } from '@ohos.base';
 
   let testMissionId = 2;
   try {
@@ -555,6 +559,7 @@ Unlocks a given mission. This API uses an asynchronous callback to return the re
 
   ```ts
   import missionManager from '@ohos.application.missionManager';
+  import { BusinessError } from '@ohos.base';
 
   let testMissionId = 2;
   try {
@@ -637,6 +642,7 @@ Clears a given mission, regardless of whether it is locked. This API uses an asy
 
   ```ts
   import missionManager from '@ohos.application.missionManager';
+  import { BusinessError } from '@ohos.base';
 
   let testMissionId = 2;
   try {
@@ -792,6 +798,7 @@ Switches a given mission to the foreground. This API uses an asynchronous callba
 
   ```ts
   import missionManager from '@ohos.application.missionManager';
+  import { BusinessError } from '@ohos.base';
 
   let testMissionId = 2;
   try {
@@ -832,6 +839,7 @@ Switches a given mission to the foreground, with the startup parameters for the 
 
   ```ts
   import missionManager from '@ohos.application.missionManager';
+  import { BusinessError } from '@ohos.base';
 
   let testMissionId = 2;
   try {
