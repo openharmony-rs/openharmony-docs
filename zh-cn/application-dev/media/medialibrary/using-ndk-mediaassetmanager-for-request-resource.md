@@ -24,8 +24,8 @@ status: active
 
 <!-- @[CMakeList.txt](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/MediaLibraryKit/RequestMediaAssetsCppSample/entry/src/main/cpp/CMakeLists.txt) --> 
 
-```cmake
-target_link_libraries(sample PUBLIC libmedia_asset_manager.so)
+``` Text
+target_link_libraries(entry PUBLIC libmedia_asset_manager.so)
 ```
 
 开发者通过引入[media_asset_manager_capi.h](../../reference/apis-media-library-kit/capi-media-asset-manager-capi-h.md)和[media_asset_base_capi.h](../../reference/apis-media-library-kit/capi-media-asset-base-capi-h.md)头文件，使用MediaAssetManager相关API。
