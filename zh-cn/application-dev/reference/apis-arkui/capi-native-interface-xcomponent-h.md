@@ -142,7 +142,7 @@
 | [void OH_ArkUI_XComponentSurfaceConfig_SetIsOpaque(ArkUI_XComponentSurfaceConfig* config, bool isOpaque)](#oh_arkui_xcomponentsurfaceconfig_setisopaque) | 设置XComponent组件持有的Surface在渲染时是否被视为不透明，无论该Surface是否存在半透明像素。 |
 | [int32_t OH_ArkUI_SurfaceHolder_SetSurfaceConfig(OH_ArkUI_SurfaceHolder* surfaceHolder, ArkUI_XComponentSurfaceConfig *config)](#oh_arkui_surfaceholder_setsurfaceconfig) | 为[OH_ArkUI_SurfaceHolder](capi-oh-nativexcomponent-native-xcomponent-oh-arkui-surfaceholder.md)实例设置Surface选项。 |
 | [int32_t OH_ArkUI_XComponent_EnableSurfaceVisibilityLifecycle(OH_NativeXComponent* component, bool isVisibilityLifecycle)](#oh_arkui_xcomponent_enablesurfacevisibilitylifecycle) | 为XComponent启用Surface可见性生命周期。<br>默认情况下，XComponent持有的Surface生命周期回调跟随组件的挂载与卸载触发。启用后，Surface生命周期回调跟随组件的可见性变化触发：组件不可见时触发onSurfaceDestroyed回调，组件重新可见时触发onSurfaceCreated回调。开发者可在组件不显示时释放Surface资源，降低内存占用。仅支持UI线程调用。 |
-| [int32_t OH_ArkUI_XComponent_ReportNodePath(OH_NativeXComponent* component, const char* path)](#oh_arkui_xcomponent_reportnodepath) | 上报嵌入在 XComponent 中的三方框架的内部节点路径信息。 |
+| [int32_t OH_ArkUI_XComponent_ReportNodePath(OH_NativeXComponent* component, const char* path)](#oh_arkui_xcomponent_reportnodepath) | 上报嵌入在XComponent中的三方框架的内部节点路径信息。 |
 
 ### 变量
 
@@ -2325,7 +2325,7 @@ int32_t OH_ArkUI_XComponent_ReportNodePath(OH_NativeXComponent* component, const
 **描述：**
 
 
-上报嵌入在 XComponent 中的三方框架的内部节点路径信息。
+上报嵌入在XComponent中的三方框架的内部节点路径信息。
 
 **起始版本：** 26.1.0
 
@@ -2337,7 +2337,7 @@ int32_t OH_ArkUI_XComponent_ReportNodePath(OH_NativeXComponent* component, const
 | [OH_NativeXComponent](capi-oh-nativexcomponent-native-xcomponent-oh-nativexcomponent.md)* component | [in] 表示指向[OH_NativeXComponent](capi-oh-nativexcomponent-native-xcomponent-oh-nativexcomponent.md)实例的指针，不能为NULL。 |
 | const char* path | [in] 表示组件节点路径字符串，不能为NULL或空字符串。 |
 
-**返回值：**
+**返回：**
 
 | 类型 | 说明 |
 | -- | -- |

@@ -45,4 +45,4 @@ The requested operation is not supported by the current XComponent.
 
 **处理步骤**
 
-1. 所请求的操作为非必须操作，当前系统不支持，无需上报。
+所请求的操作为非必须操作，当前系统不支持。
