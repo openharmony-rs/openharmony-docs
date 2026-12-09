@@ -220,7 +220,7 @@ grid->SetLayoutOptions(layoutOptions->GetLayoutOptions());
 
 | 事件枚举 | 事件说明 | API起始版本 |
 |---------|------|---------|
-| NODE_SCROLL_EVENT_ON_SCROLL_FRAME_BEGIN  | 网格组件每帧滑动开始时回调当前帧将要滑动的偏移量、当前滑动状态。 | 12 |
+| NODE_SCROLL_EVENT_ON_SCROLL_FRAME_BEGIN  | 网格组件每帧滑动开始时回调当前帧将要滑动的偏移量、当前滑动状态。 | 22 |
 | NODE_SCROLL_EVENT_ON_SCROLL_START | 网格组件滑动开始回调。 | 22 |
 | NODE_SCROLL_EVENT_ON_SCROLL_STOP | 网格组件滑动停止回调。 | 22 |
 | NODE_SCROLL_EVENT_ON_REACH_START | 网格组件到达起始位置回调。 | 12 |
