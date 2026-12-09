@@ -22,7 +22,7 @@ status: active
 
 在CMake脚本中链接动态库
 
-<!-- @[CMakeLists.txt](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/MediaLibraryKit/RequestMediaAssetsCppSample/entry/src/main/cpp/CMakeLists.txt) --> 
+<!-- @[CMakeList.txt](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/MediaLibraryKit/RequestMediaAssetsCppSample/entry/src/main/cpp/CMakeLists.txt) --> 
 
 ``` Text
 target_link_libraries(entry PUBLIC libmedia_asset_manager.so)

@@ -83,7 +83,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
 2. 调用MediaAssetChangeRequest.setFavorite接口将图片设置为收藏。
 3. 调用PhotoAccessHelper.applyChanges接口提交收藏图片的变更请求。
 
-<!-- @[set_favorite_object](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/MediaLibraryKit/SystemAlbumUsageSample/entry/src/main/ets/setfavoriteobjectability/SetFavoriteObjectAbility.ets) -->
+<!-- @[set_favorite_object](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/MediaLibraryKit/SystemAlbumUsageSample/entry/src/main/ets/setfavoriteobjectability/SetFavoriteObjectAbility.ets) --> 
 
 ``` TypeScript
 import { dataSharePredicates } from '@kit.ArkData';
@@ -193,7 +193,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
 2. 调用MediaAssetChangeRequest.setFavorite接口将图片设置为取消收藏。
 3. 调用PhotoAccessHelper.applyChanges接口提交取消收藏图片的变更请求。
 
-<!-- @[cancel_favorite_object_ability](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/MediaLibraryKit/SystemAlbumUsageSample/entry/src/main/ets/cancelfavoriteobjectability/CancelFavoriteObjectAbility.ets) -->
+<!-- @[cancel_favorite_object_ability](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/MediaLibraryKit/SystemAlbumUsageSample/entry/src/main/ets/cancelfavoriteobjectability/CancelFavoriteObjectAbility.ets) --> 
 
 ``` TypeScript
 import { dataSharePredicates } from '@kit.ArkData';
@@ -350,7 +350,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
 1. 设置获取截屏和录屏相册的参数为photoAccessHelper.AlbumType.SYSTEM和photoAccessHelper.AlbumSubtype.SCREENSHOT。
 2. 调用PhotoAccessHelper.getAlbums接口获取截屏和录屏相册。
 
-<!-- @[get_screenshot_album_objects](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/MediaLibraryKit/SystemAlbumUsageSample/entry/src/main/ets/getscreenshotalbumobjects/GetScreenShotAlbumObjects.ets) -->
+<!-- @[get_screenshot_album_objects](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/MediaLibraryKit/SystemAlbumUsageSample/entry/src/main/ets/getscreenshotalbumobjects/GetScreenShotAlbumObjects.ets) --> 
 
 ``` TypeScript
 import { dataSharePredicates } from '@kit.ArkData';
@@ -391,7 +391,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
 3. 调用Album.getAssets接口获取媒体资源。
 4. 调用[FetchResult.getFirstObject](../../reference/apis-media-library-kit/arkts-apis-photoAccessHelper-FetchResult.md#getfirstobject-1)接口获取第一个媒体资源。
 
-<!-- @[get_screenshot_media_assets](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/MediaLibraryKit/SystemAlbumUsageSample/entry/src/main/ets/getscreenshotmediaassets/GetScreenShotMediaAssets.ets) -->
+<!-- @[get_screenshot_media_assets](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/MediaLibraryKit/SystemAlbumUsageSample/entry/src/main/ets/getscreenshotmediaassets/GetScreenShotMediaAssets.ets) --> 
 
 ``` TypeScript
 import { dataSharePredicates } from '@kit.ArkData';

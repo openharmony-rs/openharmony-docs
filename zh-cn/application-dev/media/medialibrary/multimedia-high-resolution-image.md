@@ -182,7 +182,7 @@ function getImageMimeType(filePath: string): string {
 
 在`target_link_libraries`依赖中添加`libimage_source.so`和`libimage_common.so`。
 
-<!-- @[CMakeLists.txt](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/MediaLibraryKit/HighResolutionImageCppSample/entry/src/main/cpp/CMakeLists.txt) --> 
+<!-- @[CMakeList.txt](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/MediaLibraryKit/HighResolutionImageCppSample/entry/src/main/cpp/CMakeLists.txt) --> 
 
 ```cmake
 target_link_libraries(entry PUBLIC libimage_source.so libimage_common.so)
@@ -245,7 +245,7 @@ static char* GetImageMimeType(int32_t fd)
         return nullptr;
     }
 
-    memcpy(result, mime.data, mime.size);
+    memcpy_s(result, mime.size + 1, mime.data, mime.size);
     result[mime.size] = '\0';
 
     OH_ImageSourceInfo_Release(info);
@@ -291,7 +291,7 @@ function isHighPixelImage(fd: number): boolean {
 
 在`target_link_libraries`依赖中添加`libimage_source.so`。
 
-<!-- @[CMakeLists.txt](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/MediaLibraryKit/HighResolutionImageCppSample/entry/src/main/cpp/CMakeLists.txt) --> 
+<!-- @[CMakeList.txt](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/MediaLibraryKit/HighResolutionImageCppSample/entry/src/main/cpp/CMakeLists.txt) --> 
 
 ``` Text
 target_link_libraries(entry PUBLIC libimage_source.so libimage_common.so)
