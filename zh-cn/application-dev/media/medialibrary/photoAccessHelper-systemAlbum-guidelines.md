@@ -359,7 +359,7 @@ import { photoAccessHelper } from '@kit.MediaLibraryKit';
 // ...
 
 async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
-   try {
+  try {
     let fetchResult: photoAccessHelper.FetchResult<photoAccessHelper.Album> = await phAccessHelper.getAlbums(
       photoAccessHelper.AlbumType.SYSTEM,
       photoAccessHelper.AlbumSubtype.SCREENSHOT
