@@ -52,13 +52,16 @@ photoAccessHelper提供用户相册相关的接口，支持查询和重命名相
 
 <!-- @[create_user_album](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/MediaLibraryKit/UserAlbumUsageSample/entry/src/main/ets/createuseralbumability/CreateUserAlbumAbility.ets) --> 
 
-```ts
+``` TypeScript
 import { photoAccessHelper } from '@kit.MediaLibraryKit';
+
+// ...
 
 async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper, context: Context) {
   try {
     let albumName = 'albumName';
-    let albumChangeRequest: photoAccessHelper.MediaAlbumChangeRequest = photoAccessHelper.MediaAlbumChangeRequest.createAlbumRequest(context, albumName);
+    let albumChangeRequest: photoAccessHelper.MediaAlbumChangeRequest = 
+      photoAccessHelper.MediaAlbumChangeRequest.createAlbumRequest(context, albumName);
     await phAccessHelper.applyChanges(albumChangeRequest);
     let album: photoAccessHelper.Album = albumChangeRequest.getAlbum();
     console.info('create album successfully, album name: ' + album.albumName + ' uri: ' + album.albumUri);
@@ -419,9 +422,11 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
 
 <!-- @[delete_user_album](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/MediaLibraryKit/UserAlbumUsageSample/entry/src/main/ets/deleteuseralbumability/DeleteUserAlbumAbility.ets) --> 
 
-```ts
+``` TypeScript
 import { dataSharePredicates } from '@kit.ArkData';
 import { photoAccessHelper } from '@kit.MediaLibraryKit';
+
+// ...
 
 async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper, context: Context) {
   let predicates: dataSharePredicates.DataSharePredicates = new dataSharePredicates.DataSharePredicates();
@@ -433,7 +438,12 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper, cont
   };
 
   try {
-    let fetchResult: photoAccessHelper.FetchResult<photoAccessHelper.Album> = await phAccessHelper.getAlbums(photoAccessHelper.AlbumType.USER, photoAccessHelper.AlbumSubtype.USER_GENERIC, fetchOptions);
+    let fetchResult: photoAccessHelper.FetchResult<photoAccessHelper.Album> = 
+      await phAccessHelper.getAlbums(
+        photoAccessHelper.AlbumType.USER, 
+        photoAccessHelper.AlbumSubtype.USER_GENERIC, 
+        fetchOptions
+      );
     let album: photoAccessHelper.Album = await fetchResult.getFirstObject();
     console.info('getAlbums successfully, albumName: ' + album.albumName);
     await photoAccessHelper.MediaAlbumChangeRequest.deleteAlbums(context, [album]);

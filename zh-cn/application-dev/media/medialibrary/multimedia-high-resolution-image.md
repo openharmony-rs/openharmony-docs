@@ -299,7 +299,7 @@ target_link_libraries(entry PUBLIC libimage_source.so libimage_common.so)
 
 <!-- @[check_high_resolution_image.cpp](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/MediaLibraryKit/HighResolutionImageCppSample/entry/src/main/cpp/check_high_resolution_image.cpp) --> 
 
-```cpp
+``` C++
 #include <cstdint>
 #include <multimedia/image_framework/image/image_common.h>
 #include <multimedia/image_framework/image/image_source_native.h>
