@@ -166,7 +166,7 @@ When creating a Native C++ app in DevEco Studio, the generated project includes 
      // Create a PixelMap object based on image decoding parameters.
      napi_value CreatePixelMap(napi_env env, napi_callback_info info)
      {
-         // nullptr cannot be passed in to ops. If ops does not need to be set, you do not need to create a PixelMap object.
+         // You can pass nullptr for ops if you do not need to set any decoding options, in which case you do not need to create a decoding options object.
          OH_DecodingOptions *ops = nullptr;
          OH_DecodingOptions_Create(&ops);
          // If **IMAGE_DYNAMIC_RANGE_AUTO** is passed in, the system decodes the image based on the image format and the device capabilities. If the image is HDR and the device supports HDR decoding, the image is decoded into an HDR PixelMap.
