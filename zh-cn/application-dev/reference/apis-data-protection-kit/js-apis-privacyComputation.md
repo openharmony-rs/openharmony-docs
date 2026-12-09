@@ -9,7 +9,7 @@
 
 本模块提供隐私保护的计算能力，包括隐私目标生成、隐私搜索、搜索结果检索等，可用于在不向对方透露原始数据与数据集内容的前提下完成数据比对与检索。
 
-一次完整的隐私计算包含三个步骤：发起端调用[genPrivacyTarget()](#privacycomputationgenprivacytarget)生成隐私目标，响应端调用[privacySearch()](#privacycomputationprivacysearch)执行隐私搜索并返回结果密文，发起端调用[getSearchResult()](#privacycomputationgetsearchresult)解密结果密文得到匹配结果及响应端的原始附加值。
+一次完整的隐私计算包含三个步骤：发起端调用[genPrivacyTarget()](#privacycomputationgenprivacytarget)生成隐私目标，响应端调用[privacySearch()](#privacycomputationprivacysearch)执行隐私搜索并返回结果密文，发起端调用[getSearchResult()](#privacycomputationgetsearchresult)解密结果密文得到匹配结果及响应端的原始附加值。本功能建议用于即时场景，不建议生成隐私目标和解密结果密文之间存在过长的时间间隔。
 
 **起始版本**：26.0.1
 
