@@ -963,7 +963,6 @@
 
 **起始版本**：26.1.0
 
-
 ## ohos.permission.DCAS_OTA_PERMISSION
 
 允许应用接入端侧模型部署态管理。
