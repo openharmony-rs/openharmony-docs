@@ -70,7 +70,7 @@ bindSheet(isShow: boolean, builder: CustomBuilder, options?: SheetOptions): T
 | --------------- | --------------------------- | ------------- | ---- | --------------- |
 | height          | [SheetSize](#sheetsize枚举说明)&nbsp;\|&nbsp;[Length](ts-types.md#length) | 否 | 是   | 半模态高度，默认是LARGE。<br>**说明：**<br>1. API version 14开始，底部弹窗横屏时，无状态栏则最大高度为距离屏幕顶部8vp，有状态栏则最大高度为距离状态栏8vp。<br>2. 底部弹窗时，当设置detents时，该属性设置无效。<br>3. 底部弹窗竖屏时，最大高度为距离状态栏8vp。<br>4. 居中弹窗和跟手弹窗设置类型为SheetSize.LARGE和SheetSize.MEDIUM无效，显示默认高度560vp。<br>5. 居中弹窗和跟手弹窗最小高度为320vp，最大高度为窗口短边的90%。<br>6. 居中弹窗和跟手弹窗当使用Length设置的高度时，高度大于最大高度，则显示最大高度，小于最小高度，则显示最小高度。<br>7. 如果半模态使用SheetSize.FIT_CONTENT自适应模式，且类型设置为居中弹窗或跟手弹窗，API version 22及之前版本，高度大于最大高度时显示最大高度，高度小于最小高度时显示最小高度。从API version 23开始，高度大于最大高度时显示最大高度，高度小于最小高度时按照实际自适应高度生效。<br>8. 侧边弹窗样式下，高度只支持全屏高度。<br>9. 全屏模态样式下，高度只支持全屏高度。<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 |
 | detents<sup>11+</sup> | [([SheetSize](#sheetsize枚举说明) \| [Length](ts-types.md#length)), ( [SheetSize](#sheetsize枚举说明) \| [Length](ts-types.md#length))?, ([SheetSize](#sheetsize枚举说明) \| [Length](ts-types.md#length))?] | 否 | 是 | 半模态页面的切换高度挡位。不设置时默认使用height属性确定半模态高度。<br>**说明：**<br>底部弹窗时，当设置detents时，height属性设置无效。<br>从API version 12开始，底部弹窗横屏时该属性设置生效。<br>底部弹窗竖屏生效，元组中第一个高度为初始高度。<br>面板可跟手滑动切换挡位，松手后是否滑动至目标挡位有两个判断条件：速度和距离。速度超过阈值，则执行滑动至与手速方向一致的目标挡位；速度小于阈值，则引入距离判断条件，当位移距离&gt;当前位置与目标位置的1/2，滑动至与手速方向一致的目标挡位；位移距离<当前位置与目标位置的1/2，返回至当前挡位。速度阈值：1000px/s，距离阈值：50%。<br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。 |
-| preferType<sup>11+</sup> | [SheetType](#sheettype11枚举说明) | 否 | 是 | 半模态页面的样式。<br>**说明：**<br>半模态在不同窗口所支持的显示类型：<br>1. 宽度 &lt; 600vp：底部、全屏。默认底部样式。<br>2. 600vp &lt;= 宽度 &lt; 840vp：底部、居中、跟手、侧边、全屏。默认居中样式。<br>3. 宽度 >= 840vp：底部、居中、跟手、侧边、全屏。默认跟手样式。<br>4. API version 20开始，窗口宽度大于600vp时，preferType支持设置为SheetType.SIDE。<br>5. API version 20开始，preferType支持设置为SheetType.CONTENT_COVER，支持设置为全屏模态样式。<br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。 |
+| preferType<sup>11+</sup> | [SheetType](#sheettype11枚举说明) | 否 | 是 | 半模态页面的样式。<br>**说明：**<br>半模态在不同窗口所支持的显示类型：<br>1. 宽度 &lt; 600vp：底部、全屏。默认底部样式。<br>2. 600vp &lt;= 宽度 &lt; 840vp：底部、居中、跟手、侧边、全屏、居中的大尺寸。默认居中样式。<br>3. 宽度 >= 840vp：底部、居中、跟手、侧边、全屏、居中的大尺寸。默认跟手样式。<br>4. API version 20开始，窗口宽度大于600vp时，preferType支持设置为SheetType.SIDE。<br>5. API version 20开始，preferType支持设置为SheetType.CONTENT_COVER，支持设置为全屏模态样式。<br>6. 从API版本26.1.0开始，窗口宽度大于600vp时，preferType支持设置为SheetType.CENTER_LARGE。<br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。 |
 | showClose<sup>11+</sup> | boolean \| [Resource](ts-types.md#resource) | 否 | 是 | 是否显示关闭图标。<br> 2in1设备默认无按钮底板。<br> 默认值：true。<br> true：显示关闭图标。<br> false：不显示关闭图标。<br>**说明：**<br>1. Resource需要为boolean类型。<br>2. 全屏模态样式（CONTENT_COVER）下不支持显示关闭按钮，该属性设置无效。<br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。 |
 | dragBar         | boolean                                  | 否 | 是    | 是否显示控制条。<br> 默认值：true <br>true：显示控制条。<br>false：不显示控制条。<br>**说明：**<br>半模态面板的detents属性设置多个不同高度并且设置生效时，默认显示控制条；detents未设置多挡位时，默认不显示控制条。<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 |
 | blurStyle<sup>11+</sup> | [BlurStyle](ts-universal-attributes-background.md#blurstyle9) | 否 | 是 | 半模态面板的模糊背景，不同BlurStyle枚举值对应不同强度的模糊效果（如Thin为轻微模糊、Regular为常规模糊、Thick为厚重模糊等）。默认无模糊背景。<br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。 |
@@ -167,6 +167,8 @@ bindSheet(isShow: boolean, builder: CustomBuilder, options?: SheetOptions): T
 
 半模态弹窗的样式。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 | 名称   | 值   | 说明                                               |
@@ -176,6 +178,7 @@ bindSheet(isShow: boolean, builder: CustomBuilder, options?: SheetOptions): T
 | POPUP  | 2    | 跟手弹窗。跟手弹窗面板不支持跟手滑动，下滑面板不关闭。<br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。 |
 | SIDE<sup>20+</sup>   | 3    | 侧边弹窗。<br>**原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。|
 | CONTENT_COVER<sup>20+</sup>   | 4    | 全屏弹窗。<br>**原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。|
+| CENTER_LARGE   | 5    | 居中的大尺寸弹窗。此时弹窗的默认尺寸为窗口宽高的85%。如果当前窗口的宽度小于600vp，则切换为底部样式，即和BOTTOM保持一致。<br>**起始版本：** 26.1.0<br>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。|
 
 **半模态侧边弹窗样式：**
 
@@ -264,6 +267,56 @@ bindSheet(isShow: boolean, builder: CustomBuilder, options?: SheetOptions): T
 | onWillSpringBackWhenDismiss | 无回弹效果。  |
 | titleBarHoverMode | 不支持标题栏悬浮模式。 |
 | scrollBarState | 不支持内置滚动条显示状态。 |
+
+**示例：**
+
+该示例通过设置半模态类型为CENTER_LARGE实现了半模态的居中大尺寸样式效果。
+
+```ts
+// xxx.ets
+@Entry
+@Component
+struct CenterLargeExample {
+  @State isShow: boolean = false;
+
+  @Builder
+  myBuilder() {
+    Column() {
+      Text('The default width and height are 85% of the window')
+        .fontSize(30)
+      Button('Close Center-large Sheet')
+        .margin(10)
+        .fontSize(32)
+        .onClick(() => {
+          this.isShow = false;
+        })
+    }
+    .width('100%')
+    .height('100%')
+    .justifyContent(FlexAlign.Center)
+  }
+
+  build() {
+    Column() {
+      Button('Show Center-large Sheet')
+        .onClick(() => {
+          this.isShow = true
+        })
+        .fontSize(32)
+        .margin(10)
+        .bindSheet($$this.isShow, this.myBuilder(), {
+          preferType: SheetType.CENTER_LARGE,
+          backgroundColor: Color.Grey,
+        })
+    }
+    .justifyContent(FlexAlign.Center)
+    .width('100%')
+    .height('100%')
+  }
+}
+```
+
+![zh-cn_sheet](figures/center-large.gif)
 
 ## SheetDismiss<sup>11+</sup>
 
