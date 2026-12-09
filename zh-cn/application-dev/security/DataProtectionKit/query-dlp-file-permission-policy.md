@@ -26,7 +26,7 @@ Data Protection Kit为应用提供了获取DLP文件权限策略信息的能力�
 
     2.1 申请权限：ohos.permission.ENTERPRISE_ACCESS_DLP_FILE。
 
-    2.2 设置待查询策略的DLP文件的文件标识符ciphertextFd。
+    2.2 设置待查询策略的DLP文件的文件标识符dlpFd。
 
     2.3 调用[dlpPermission.queryDlpPolicy](../../reference/apis-data-protection-kit/js-apis-dlppermission.md#dlppermissionquerydlppolicy21)获取DLP明文策略。
 
@@ -39,8 +39,8 @@ Data Protection Kit为应用提供了获取DLP文件权限策略信息的能力�
         try {
           let context = this.context as common.UIAbilityContext;
           let fileDir = context.getApplicationContext().filesDir;
-          let ciphertextFd = fileIo.openSync(fileDir + '/' + fileName, fileIo.OpenMode.READ_ONLY).fd;
-          this.result = await dlpPermission.queryDlpPolicy(ciphertextFd);
+          let dlpFd = fileIo.openSync(fileDir + '/' + fileName, fileIo.OpenMode.READ_ONLY).fd;
+          this.result = await dlpPermission.queryDlpPolicy(dlpFd);
           console.info('res', this.result);
           hilog.info(HILOG_DLP_DOMAIN, HILOG_TAG, 'queryDlpPolicy result: ' + this.result);
         } catch (err) {
