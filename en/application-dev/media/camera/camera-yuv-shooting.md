@@ -204,7 +204,7 @@ For detailed camera API descriptions, see [Camera Module Description](../../refe
 
      - Before the session [commitConfig](../../reference/apis-camera-kit/arkts-apis-camera-Session.md#commitconfig11-1), register the deferred photo capture callback.
      - In the deferred photo capture callback function, obtain image information, parse the pixelMap data, and perform custom business processing.
-     - Pass the processed pixelMap back for image display or save the image to a file through a security control.
+     - Pass the processed pixelMap back for image display or save the image to a file through a security component.
      - After calling [capture](../../reference/apis-camera-kit/arkts-apis-camera-PhotoOutput.md#capture-2) to take a photo, promptly call [saveCameraPhoto](../../reference/apis-media-library-kit/arkts-apis-photoAccessHelper-MediaAssetChangeRequest.md#savecameraphoto12) to save the image or [discardCameraPhoto](../../reference/apis-media-library-kit/arkts-apis-photoAccessHelper-MediaAssetChangeRequest.md#discardcameraphoto12) to cancel saving. Otherwise, subsequent photo capture will be affected.
      - Unregister the deferred photo capture callback function after use.
 
