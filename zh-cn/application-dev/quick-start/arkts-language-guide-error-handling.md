@@ -120,7 +120,6 @@ ArkTS提供了多种原生错误类型，每种类型对应特定的错误场景
 ``` TypeScript
 // TypeError: 类型错误
 function typeErrorExample(): void {
-  let num: number = 10;
   throw new TypeError('期望字符串，但得到数字');
 }
 
@@ -744,7 +743,7 @@ serialErrorHandling();
 
 ### 监听当前线程中未处理的 Promise rejection
 
-通过[errorManager](../reference/apis-ability-kit/js-apis-app-ability-errorManager.md)的`unhandledRejection`事件监听当前线程中未处理的`Promise` rejection（从API version 12开始支持）。该监听仅对当前线程生效，无法捕获`Worker`、`TaskPool`等其他运行实例中的错误。建议将监听回调保存为`observer`变量，在不再需要监听时（如页面销毁）调用`off`方法注销，避免重复注册或无法精确移除监听器。
+通过[errorManager](../reference/apis-ability-kit/js-apis-app-ability-errorManager.md)的`unhandledRejection`事件监听当前线程中未处理的`Promise` rejection（从API version 12开始支持）。该监听仅对当前线程生效，无法捕获`Worker`、`TaskPool`等其他运行实例中的错误。建议将监听回调保存为`observer`变量，在不再需要监听时（如页面销毁）调用`off()`方法注销，避免重复注册或无法精确移除监听器。
 
 <!-- @[unhandled_rejection_handler](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/tsPages/UnhandledRejectionHandler.ts) -->
 
@@ -756,7 +755,7 @@ let observer: errorManager.UnhandledRejectionObserver = (reason: Error, promise:
   console.error(`未处理的 Promise 拒绝: ${reason.message}`);
 };
 
-// 注册监听（只能在主线程注册）
+// 注册监听（该监听仅对当前线程生效）
 errorManager.on('unhandledRejection', observer);
 
 // 示例：触发未处理的Promise rejection
@@ -963,7 +962,7 @@ console.info(`${safeArrayAccess(fbNumbers, 5, 0)}`); // 0（索引超出范围�
 
 ### 错误重试机制的实现
 
-对可能间歇失败的异步操作封装重试逻辑：在循环中执行操作，失败时按固定间隔或指数退避等待后重试，达到最大次数仍失败则抛出累计错误，以提升调用的鲁棒性。
+对可能间歇失败的异步操作封装重试逻辑：在循环中执行操作，失败时按固定间隔或指数退避等待后重试。达到最大次数仍失败时抛出最后一次的错误，以提升调用的健壮性。
 
 <!-- @[retry_with_backoff](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/ErrorHandling.ets) -->
 
@@ -1122,7 +1121,7 @@ class ApiClient {
 
     for (let attempt = 0; attempt <= this.maxRetries; attempt++) {
       try {
-        let result: string = await this.mockRequest(url);
+        let result: string = await this.requestWithTimeout(url);
         return result;
       } catch (error) {
         lastError = error as Error;
@@ -1135,6 +1134,20 @@ class ApiClient {
     }
 
     throw new Error(`请求失败: ${lastError?.message}`);
+  }
+
+  // 超时控制：请求在timeout毫秒内未完成则抛出超时错误，超时按请求失败处理并参与重试
+  private requestWithTimeout(url: string): Promise<string> {
+    return new Promise<string>((resolve: (value: string) => void, reject: (reason: Error) => void): void => {
+      let timerId: number = setTimeout(() => reject(new Error(`请求超时（${this.timeout}ms）`)), this.timeout);
+      this.mockRequest(url).then((result: string): void => {
+        clearTimeout(timerId);
+        resolve(result);
+      }, (error: Error): void => {
+        clearTimeout(timerId);
+        reject(error);
+      });
+    });
   }
 
   private delay(ms: number): Promise<void> {

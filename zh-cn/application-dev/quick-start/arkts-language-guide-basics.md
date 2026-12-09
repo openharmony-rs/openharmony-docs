@@ -87,9 +87,9 @@ let class: number = 3;       // 保留关键字
 
 ### 打印
 
-`console`提供多种输出方式：`console.info`输出一般信息，`console.warn`输出警告，`console.error`输出错误，`console.log`输出日志。`console.info`是`console.log`的别名，两者行为一致。
+`console`提供多种输出方式：`console.info()`输出一般信息，`console.warn()`输出警告，`console.error()`输出错误，`console.log()`输出日志。`console.info()`是`console.log()`的别名，两者行为一致。
 
-推荐使用`console.info`属于编码风格建议而非语言限制，目的是与`console.warn`、`console.error`等按级别命名的方法保持一致，让日志意图更清晰。开发调试时可用模板字面量拼接变量值，或用`JSON.stringify`输出对象。
+推荐使用`console.info()`属于编码风格建议而非语言限制，目的是与`console.warn()`、`console.error()`等按级别命名的方法保持一致，让日志意图更清晰。开发调试时可用模板字符串拼接变量值，或用`JSON.stringify()`输出对象。
 
 <!-- @[variable_output](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Basics.ets) -->
 
@@ -105,11 +105,11 @@ console.warn(`Version: ${version}, Name: ${outputName}`);  // 'Version: 1, Name:
 console.error('Invalid input');        // 'Invalid input'
 ```
 
-调试时建议根据信息级别选择对应方法，并用模板字符串或`JSON.stringify`格式化复杂对象输出。
+调试时建议根据信息级别选择对应方法，并用模板字符串或`JSON.stringify()`格式化复杂对象输出。
 
 ## 注释
 
-ArkTS支持单行注释（//）和多行注释（/* */），用于解释代码意图。
+ArkTS支持单行注释（`//`）和多行注释（`/* */`），用于解释代码意图。
 
 ### 单行注释
 
