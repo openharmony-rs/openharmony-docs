@@ -5,7 +5,7 @@
 <!--Designer: @lingminghw-->
 <!--Tester: @RayShih-->
 <!--Adviser: @fang-jinxu-->
-<!-- md-trans-meta sourceCommit=41b6b8e803e9f09a5a16e9520d365eb09c2dbbf8 translatedAt=2026-12-03T12:10:21.111Z pushedAt=2026-12-09T07:24:48.681Z nl=1 -->
+<!-- md-trans-meta sourceCommit=41b6b8e803e9f09a5a16e9520d365eb09c2dbbf8 translatedAt=2026-12-03T12:10:21.111Z pushedAt=2026-12-09T10:59:10.522Z nl=1 -->
 
 - ArkTS API<!--basic-services-arkts-->
   - Account Management<!--account-management-arkts-->
@@ -58,7 +58,7 @@
     - [@ohos.selectionInput.selectionManager (Word Selection Management)](js-apis-selectionInput-selectionManager.md)
     - [@ohos.selectionInput.SelectionPanel (Word Selection Panel)](js-apis-selectionInput-selectionPanel.md)
     <!--Del-->
-    - [@ohos.app.ability.PrintExtensionAbility (Print Extension Capability) (System API)](js-apis-app-ability-PrintExtensionAbility-sys.md)
+    - [@ohos.app.ability.PrintExtensionAbility (Print Extension Ability) (System API)](js-apis-app-ability-PrintExtensionAbility-sys.md)
     - [@ohos.print (Print) (System API)](js-apis-print-sys.md)
     - [@ohos.scan (Scan) (System API)](js-apis-scan-sys.md)
     - [@ohos.request (Upload and Download) (System API)](js-apis-request-sys.md)
@@ -104,7 +104,7 @@
     <!--DelEnd-->
   - Deprecated APIs<!--basic-services-arkts-dep-->
     - [System Common Events](common_event/commonEvent-definitions.md)
-    - [@ohos.commonEvent (Common Event Module)](js-apis-commonEvent.md)
+    - [@ohos.commonEvent (Common Event)](js-apis-commonEvent.md)
     - [@ohos.usb (USB Management)](js-apis-usb-deprecated.md)
     - [@system.brightness (Screen Brightness)](js-apis-system-brightness.md)
     - [@system.battery (Battery Information)](js-apis-system-battery.md)
@@ -173,37 +173,37 @@
     - [OH_UsbManager_UsbInterface](capi-usbmanager-oh-usbmanager-usbinterface.md)
     - [OH_UsbManager_UsbPipe](capi-usbmanager-oh-usbmanager-usbpipe.md)
 - Error Code<!--basic-services-arkts-errcode-->
-  - [USB Service Error Code](errorcode-usb.md)
-  - [Serial Port Management Error Code](errorcode-busmanager-serial.md)
-  - [RunningLock Error Code](errorcode-runninglock.md)
-  - [zlib Subsystem Error Code](errorcode-zlib.md)
+  - [USB Error Codes](errorcode-usb.md)
+  - [Serial Port Management Error Codes](errorcode-busmanager-serial.md)
+  - [RunningLock Error Codes](errorcode-runninglock.md)
+  - [zlib Error Codes](errorcode-zlib.md)
   <!--Del-->
-  - [Battery Information Error Code](errorcode-battery-info.md)
-  - [Power Consumption Statistics Error Code](errorcode-batteryStatistics.md)
+  - [Battery Information Error Codes](errorcode-battery-info.md)
+  - [Power Consumption Statistics Error Codes](errorcode-batteryStatistics.md)
   <!--DelEnd-->
-  - [Clipboard Error Code](errorcode-pasteboard.md)
+  - [Pasteboard Error Codes](errorcode-pasteboard.md)
   <!--Del-->
-  - [Screen Brightness Error Code](errorcode-brightness.md)
+  - [Screen Brightness Error Codes](errorcode-brightness.md)
   <!--DelEnd-->
-  - [Thermal Management Error Code](errorcode-thermal.md)
-  - [Upload and Download Error Code](errorcode-request.md)
+  - [Thermal Management Error Codes](errorcode-thermal.md)
+  - [Upload and Download Error Codes](errorcode-request.md)
   - [Time and Time Zone Service Error Codes](errorcode-time.md)
-  - [Common Event Error Code](errorcode-CommonEventService.md)
+  - [Common Event Error Codes](errorcode-CommonEventService.md)
   <!--Del-->
   - [System Parameter Error Codes](errorcode-system-parameterV9.md)
   <!--DelEnd-->
-  - [System Power Management Error Code](errorcode-power.md)
-  - [Account Management Error Code](errorcode-account.md)
+  - [System Power Management Error Codes](errorcode-power.md)
+  - [Account Management Error Codes](errorcode-account.md)
   <!--Del-->
-  - [Upgrade Error Code](errorcode-update.md)
+  - [Update Error Codes](errorcode-update.md)
   <!--DelEnd-->
-  - [Print Service Error Code](errorcode-print.md)
-  - [Settings activation Item Error Code](errorcode-settings.md)
+  - [Print Service Error Codes](errorcode-print.md)
+  - [Settings activation Item Error Codes](errorcode-settings.md)
   - [Word Selection Error Codes](errorcode-selection.md)
-  - [Scenario Mode Error Code](errorcode-intelligentScene.md)
+  - [Scenario Mode Error Codes](errorcode-intelligentScene.md)
   <!--Del-->
   - [Screen Lock Management Error Codes](errorcode-screenlock.md)
-  - [Device Attestation Error Code](errorcode-deviceAttest.md)
-  - [Intelligent Voice Error Code](errorcode-intelligentVoice.md)
+  - [Device Attestation Error Codes](errorcode-deviceAttest.md)
+  - [Intelligent Voice Error Codes](errorcode-intelligentVoice.md)
   <!--DelEnd-->
-  - [deviceInfo Error Code](errorcode-device-info.md)
+  - [deviceInfo Error Codes](errorcode-device-info.md)
