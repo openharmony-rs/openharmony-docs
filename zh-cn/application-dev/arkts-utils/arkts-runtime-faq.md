@@ -394,7 +394,7 @@ let res = arr3.flatMap(x => x);
 let res = arr3.map(x => x).flat();
 ```
 
-### Proxy的handler对象中key类型与ECMAScript规范定义不一致
+## Proxy的handler对象中key类型与ECMAScript规范定义不一致
 
 在Proxy对象的handler函数中，对于数字类型的key，ArkTS当前实现是采用保持数字类型不变，但是按照ECMAScript规范，应当转为string类型。
 
@@ -487,7 +487,7 @@ let res = arr3.map(x => x).flat();
 >
 > 上述demo中部分语法，如 "3 in px", "delete px[2]", "Reflect.deleteProperty"，在ets文件中不可用。
 
-### JSON.stringify()接口的replacer函数中数组索引的key类型与ECMAScript规范定义不一致
+## JSON.stringify()接口的replacer函数中数组索引的key类型与ECMAScript规范定义不一致
 
 JSON.stringify()接口的replacer函数中，对于数组索引key的类型，ArkTS当前实现是采用保持数字类型不变，但是按照ECMAScript规范，应当转为string类型。
 
