@@ -18,12 +18,11 @@ CLI命令的基本格式如下：
 ```
 
 - **cli-name**：CLI工具的可执行程序名称或完整路径。预置CLI工具的安装路径为`/system/bin/cli_tool/executable/`，例如ohos-aa的完整路径为`/system/bin/cli_tool/executable/ohos-aa`。
-- **subcommand**：子命令名称，表示要执行的具体操作，例如`start`（启动应用）、`force-stop`（强制停止应用）。
+- **subcommand**：子命令名称，表示要执行的具体操作，例如`start`（启动应用）、`set-data`（设置剪贴板数据）。
 - **options**：命令参数，采用长选项格式（如`--bundlename`、`--abilityname`），多个参数以空格分隔。参数分为必选参数和可选参数。
 
 ## 命名规范
 
-- **子命令**：使用小写字母和连字符（`-`）组合，例如`force-stop`、`start`。
 - **参数选项**：使用双连字符（`--`）加小写字母或驼峰命名，例如`--bundlename`、`--sandboxCloneIndex`。
 - **参数值**：字符串值不能以连字符（`-`）开头，否则会被误识别为参数选项。
 

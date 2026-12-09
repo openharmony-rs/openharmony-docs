@@ -21,7 +21,6 @@ CLI（Command-Line Interface，命令行界面）是一套自API版本26.0.0起�
 ## 典型场景
 
 - **Agent拉起应用**：Agent在应用内通过Native（C/C++）代码fork+execvp方式调用CLI的start命令，启动指定的应用组件（比如[UIAbility](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md)），支持[显式启动](../application-models/explicit-implicit-want-mappings.md#显式want匹配原理)和[隐式启动](../application-models/explicit-implicit-want-mappings.md#隐式want匹配原理)。
-- **Agent停止应用**：Agent在应用内通过Native（C/C++）代码fork+execvp方式调用CLI的force-stop命令，强制停止指定应用及其进程，用于资源清理或异常恢复。
 
 > **说明：**
 >
@@ -30,5 +29,5 @@ CLI（Command-Line Interface，命令行界面）是一套自API版本26.0.0起�
 ## 约束与限制
 
 - **设备要求**：CLI当前仅支持PC/2in1设备。
-- **权限要求**：应用内调用CLI需申请`ohos.permission.CUSTOM_SANDBOX`权限，详见[申请CLI访问权限](cli-permission-guide.md)。
+- **权限要求**：不同CLI命令所需的权限不同，具体以各命令的权限要求为准。权限申请与配置详见[申请CLI访问权限](cli-permission-guide.md)。
 - **调用方式**：在PC/2in1设备上，Agent需通过应用内Native（C/C++）代码以fork+execvp方式执行并调用CLI，详情请参见[实现CLI调用](cli-invocation-guide.md)。
