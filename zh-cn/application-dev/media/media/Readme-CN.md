@@ -37,13 +37,12 @@
   - 录制<!--media-recording-c-->
     - [使用AVRecorder录制音频(C/C++)](using-ndk-avrecorder-for-audio-recording.md)
     - [使用AVRecorder录制视频(C/C++)](using-ndk-avrecorder-for-video-recording.md)
-    - 使用AVScreenCapture录屏取码流(C/C++)<!--using-avscreencapture-for-buffer-->
-      - [AVScreenCapture录屏基础流程](avscreencapture-c-basic-process.md)
-      - [AVScreenCapture录屏自定义场景](avscreencapture-c-custom-scenarios.md)
-      - [录屏常见问题](avscreencapture-faqs.md)
-    - [使用AVScreenCapture录屏写文件(C/C++)](using-avscreencapture-for-file.md)
-    - [使用AVScreenCapture实现窗口级录屏(C/C++)](using-avscreencapture-for-file-with-window.md)<!--RP3--><!--RP3End-->
-    - [屏幕录制支持矩形区域录制](video-supports-rectangular-area-recording.md)
+  - 录屏<!--media-avscreencapture-c-->
+    - [AVScreenCapture录屏开发概述(C/C++)](avscreencapture-overview.md)
+    - [AVScreenCapture录屏基础流程(C/C++)](avscreencapture-c-basic-process.md)
+    - [AVScreenCapture录屏自定义场景(C/C++)](avscreencapture-c-custom-scenarios.md)
+    - [AVScreenCapture录屏模式及弹窗模式(C/C++)](avscreencapture-c-recording-mode-and-popup.md)
+    - [AVScreenCapture录屏常见问题(C/C++)](avscreencapture-faqs.md)
   - 媒体信息查询<!--media-info-c-->
     - [使用AVMetadataExtractor获取元数据(C/C++)](using-ndk-avmetadataextractor-for-media.md)
     - [使用AVImageGenerator获取视频帧(C/C++)](using-ndk-avimagegenerator-for-video.md)
