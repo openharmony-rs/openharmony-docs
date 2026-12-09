@@ -1,4 +1,4 @@
-# @ohos.hilog (HiLog日志打印)
+# @ohos.hilog (hilog日志打印)
 
 <!--Kit: Performance Analysis Kit-->
 <!--Subsystem: HiviewDFX-->
