@@ -10166,6 +10166,6 @@ With this permission, the authorized application can obtain the corresponding da
 
 **Certificate-based authorization**: true
 
-**Supported devices**: Phone | PC/2in1 | Tablet
+**Supported devices**: phones | PCs/2-in-1 devices | tablets
 
 **Valid since**: 26.1.0
