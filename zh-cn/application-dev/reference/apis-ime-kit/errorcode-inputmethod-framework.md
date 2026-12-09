@@ -574,11 +574,11 @@ The input type is not supported.
 
 开发者需确认当前输入法已配置对应能力的子类型后再发起请求。
 
-## 12800030 指定窗口不存在
+## 12800030 指定的窗口不存在
 
 **错误信息**
 
-The specified window does not exist.
+the specified window does not exist.
 
 **错误描述**
 
@@ -592,11 +592,11 @@ The specified window does not exist.
 
 开发者可通过窗口管理相关接口确认目标窗口是否存在，并使用有效的窗口ID重新发起调用。
 
-## 12800031 指定窗口不支持此操作
+## 12800031 指定的窗口不支持此操作
 
 **错误信息**
 
-The specified window does not support this operation. Possible cause: multiple windows exist in the same application process.
+the specified window does not support this operation. Possible cause: multiple windows exist in the same application process.
 
 **错误描述**
 
