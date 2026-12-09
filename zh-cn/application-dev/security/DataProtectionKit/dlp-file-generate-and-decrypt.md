@@ -60,8 +60,8 @@ Data Protection Kit为应用提供了将明文文件生成DLP文件的能力和�
           };
           let context = this.context as common.UIAbilityContext;
           let fileDir = context.getApplicationContext().filesDir;
-          let ciphertextFd = fileIo.openSync(fileDir + '/' + fileName, fileIo.OpenMode.READ_ONLY).fd;
-          let dlpFd =
+          let plaintextFd = fileIo.openSync(fileDir + '/' + fileName, fileIo.OpenMode.READ_ONLY).fd;
+          let ciphertextFd =
             fileIo.openSync(fileDir + '/' + fileName + '.dlp', fileIo.OpenMode.READ_WRITE | fileIo.OpenMode.CREATE).fd;
           await dlpPermission.generateDlpFileForEnterprise(plaintextFd, ciphertextFd, property, customProperty);
           this.result = 'generate DLP file for enterprise successful'
