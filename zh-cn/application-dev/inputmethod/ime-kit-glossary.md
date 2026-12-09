@@ -14,7 +14,7 @@
 
 ## C
 
-### CustomInput；自定义输入框
+### Custom Input；自定义输入框
 
 开发者自定义的文本输入控件，通过集成[InputMethodController](../reference/apis-ime-kit/js-apis-inputmethod.md#inputmethodcontroller)实现与输入法的绑定。
 
