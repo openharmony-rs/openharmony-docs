@@ -359,7 +359,7 @@ TestA.prop1;
 class TestA { static prop1: number = 0; } TestA.prop1;
 ```
 
-> **注意**：
+> **注意：**
 >
 > release模式构建的应用栈信息仅包含代码行号，不包含列号，因此-compact功能开启后无法依据报错栈中的行号定位到源码具体位置。
 
@@ -436,7 +436,7 @@ if (flag) {
 ./customCache/nameCache.json
 ```
 
-> **注意**：
+> **注意：**
 >
 > 每次全量构建工程时都会生成新的namecache.json文件，因此开发者每次发布新版本时都要注意保存一个该文件的副本。
 
@@ -658,7 +658,7 @@ export namespace Ns {
 }
 ```
 
-> **注意**
+> **注意：**
 >
 > `-keep-global-name`指定的白名单作用于全局。即代码中出现多个顶层作用域名称或者导出名称，只要与`-keep-global-name`配置的白名单名称相同，均不会被混淆。
 
@@ -740,7 +740,7 @@ entry
     const module2 = import(moduleName);
     ```
 
-3. 在使用[跨包路由](../ui/arkts-navigation-cross-package.md)进行路由跳转时，传递给动态路由的路径应该被保留。动态路由提供系统路由表和自定义路由表两种方式。若采用自定义路由表进行跳转，配置白名单的方式与上述第二种动态引用场景一致。而若采用系统路由表进行跳转，则需要将模块下`resources/base/profile/route_map.json5`文件中`pageSourceFile`字段对应的路径添加到白名单中。
+3. 在使用[跨包路由](../ui/arkts-navigation-cross-package.md)进行路由跳转时，传递给动态路由的路径应该被保留。动态路由提供系统路由表和自定义路由表两种方式。若采用自定义路由表进行跳转，配置白名单的方式与上述第二种动态导入场景一致。而若采用系统路由表进行跳转，则需要将模块下`resources/base/profile/route_map.json5`文件中`pageSourceFile`字段对应的路径添加到白名单中。
 
     ```json5
     {

@@ -41,7 +41,7 @@
 
 ## -enable-property-obfuscation
 
-> **说明**：
+> **说明：**
 >
 > 开启该选项后，在需要[手动配置白名单的场景中](./source-obfuscation-keep-options.md#-keep-property-name)，请将对应的属性名配置到白名单中。
 
@@ -176,7 +176,7 @@
 
 ## -enable-toplevel-obfuscation
 
-> **说明**：
+> **说明：**
 >
 > 开启该选项后，在需要[手动配置白名单的场景中](./source-obfuscation-keep-options.md#-keep-global-name)，请将对应的顶层作用域名称配置到白名单中。
 
@@ -229,7 +229,7 @@
 
 ## -enable-filename-obfuscation
 
-> **说明**：
+> **说明：**
 >
 > 开启该选项后，在需要[手动配置白名单的场景中](./source-obfuscation-keep-options.md#-keep-file-name)，请将对应的文件夹/文件名称配置到白名单中。
 
@@ -279,7 +279,7 @@
 * 非ECMAScript模块引用方式（例如：`const module = require('./module')`）。
 * 非路径引用方式，例如`import module from 'json5'`中的`json5`不会被混淆。
 
->**说明**：
+> **说明：**
 >
 >由于系统会在应用运行时加载某些指定的文件，针对这类文件，开发者需要手动在[-keep-file-name](./source-obfuscation-keep-options.md#-keep-file-name)选项中配置相应的白名单，防止指定文件被混淆，导致运行失败。
 >
@@ -306,7 +306,7 @@
   class TestA { static prop1: number = 0; } TestA.prop1;
   ```
 
->**说明**：
+> **说明：**
 >
 >release模式构建的应用堆栈信息仅包含代码行号，不包含列号，因此-compact功能开启后无法依据报错堆栈中的行号精确定位到源码中的具体语句位置。
 >
@@ -333,7 +333,7 @@
 
 使用[`-keep-comments`](./source-obfuscation-keep-options.md#-keep-comments)配置保留声明文件中的JSDoc注释。
 
->**说明**：
+> **说明：**
 >
 >编译生成的源码文件中的注释默认全部删除，不支持保留配置。
 
@@ -415,7 +415,7 @@
 ./customCache/nameCache.json
 ```
 
->**说明**：
+> **说明：**
 >
 >每次全量构建工程都会生成新的nameCache.json文件，因此发布新版本时需保存该文件的副本。
 
@@ -600,7 +600,7 @@
 
 `// @KeepAsConsumer`：用来标记需要保留的名称，通常写在代码上一行，表示该名称在编译时不会被混淆。在HAR/HSP模块中，被@KeepAsConsumer标记的名称还会生成在obfuscation.txt中；在HAP模块中，@KeepAsConsumer和@KeepSymbol的效果相同。
 
-> **说明**：
+> **说明：**
 >
 > 以上两种标记均为注释，不可去除"//"。
 
@@ -814,7 +814,7 @@ enum MyEnum {
 
 - 同时开启属性混淆（-enable-property-obfuscation）和字符串属性混淆（-enable-string-property-obfuscation）时，配置保留对象字面量（-keep-object-props）选项后，对象字面量中的属性名称和字符串属性名称会被收集到白名单中，不会被混淆。  
 
->**说明**：
+> **说明：**
 >
 > 在开启属性混淆或者同时开启属性混淆和字符串属性混淆的情况下，-keep-object-props选项才会生效，否则该选项无效。
 
@@ -875,7 +875,7 @@ interface TypeLiteralDemo {
   'typeLiteral5': string
 }
 
-// -keep-object-props不生效场景：Symbol.iterator及"dynamic"+"Property"均为复杂的计算属性，在开启属性混淆或者开启属性混淆和字符串属性混淆的前提下，开启-keep-object-props选项前后均不会被混淆。
+// -keep-object-props不生效场景：Symbol.iterator 及 "dynamic" + "Property" 均为复杂的计算属性，在开启属性混淆或者开启属性混淆和字符串属性混淆的前提下，开启-keep-object-props选项前后均不会被混淆。
 const complexComputedPropertyObj = {
   [Symbol.iterator]: 'value',
   ["dynamic" + "Property"]: 'value'
