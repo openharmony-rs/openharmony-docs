@@ -21,7 +21,7 @@
 2. 响应端调用[privacySearch()](../../reference/apis-data-protection-kit/js-apis-privacyComputation.md#privacycomputationprivacysearch)，根据隐私目标在数据集上执行隐私搜索，返回结果密文。
 3. 发起端调用[getSearchResult()](../../reference/apis-data-protection-kit/js-apis-privacyComputation.md#privacycomputationgetsearchresult)解密结果密文，得到是否命中及匹配项的附加值。
 
-具体的协议开发步骤，参见[使用PSI协议进行隐私集合求交](privacy-computation-psi.md)和[使用PIR协议进行隐私信息检索](privacy-computation-pir.md)。
+本功能建议用于即时场景，不建议生成隐私目标和解密结果密文之间存在过长的时间间隔。具体的协议开发步骤，参见[使用PSI协议进行隐私集合求交](privacy-computation-psi.md)和[使用PIR协议进行隐私信息检索](privacy-computation-pir.md)。
 
 ## 基本概念
 
