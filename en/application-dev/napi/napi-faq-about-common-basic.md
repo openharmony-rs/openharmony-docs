@@ -76,13 +76,7 @@ References
 
 <!--Del-->[Communication Between Native Subthread and UI Main Thread](https://developer.huawei.com/consumer/en/doc/harmonyos-guides/native_subthread-to-uimain)<!--DelEnd-->
 
-[Asynchronous Task Development Using Node-API](use-napi-asynchronous-task.md)  
-
-## How do I call back the ArkTS method in C++ code?
-
-- References 
-
-[How do I invoke a function transferred from ArkTS in a C++ subthread?](https://developer.huawei.com/consumer/en/doc/doccenter-dev-faq/ndk-development-faq-0006)   
+[Asynchronous Task Development Using Node-API](use-napi-asynchronous-task.md)    
 
 ## How to ensure the correct mapping of data types and the security of memory management
 
