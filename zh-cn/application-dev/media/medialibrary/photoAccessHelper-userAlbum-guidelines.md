@@ -50,7 +50,7 @@ photoAccessHelper提供用户相册相关的接口，支持查询和重命名相
 2. 调用MediaAlbumChangeRequest.createAlbumRequest接口创建相册变更请求。
 3. 调用PhotoAccessHelper.applyChanges接口提交相册变更请求。
 
-<!-- @[create_user_album](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/MediaLibraryKit/UserAlbumUsageSample/entry/src/main/ets/createuseralbumability/CreateUserAlbumAbility.ets) -->
+<!-- @[create_user_album](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/MediaLibraryKit/UserAlbumUsageSample/entry/src/main/ets/createuseralbumability/CreateUserAlbumAbility.ets) --> 
 
 ```ts
 import { photoAccessHelper } from '@kit.MediaLibraryKit';
@@ -417,7 +417,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
 3. 调用FetchResult.getFirstObject接口获取第一个用户相册。
 4. 调用MediaAlbumChangeRequest.deleteAlbums接口删除第一个用户相册。
 
-<!-- @[delete_user_album](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/MediaLibraryKit/UserAlbumUsageSample/entry/src/main/ets/deleteuseralbumability/DeleteUserAlbumAbility.ets) -->
+<!-- @[delete_user_album](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/MediaLibraryKit/UserAlbumUsageSample/entry/src/main/ets/deleteuseralbumability/DeleteUserAlbumAbility.ets) --> 
 
 ```ts
 import { dataSharePredicates } from '@kit.ArkData';
