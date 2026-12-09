@@ -5,7 +5,7 @@
 <!--Designer: @zhaolinglan-->
 <!--Tester: @murphy84-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=c066f5124ef720a50174e3224b1ec8b8036dfa24 translatedAt=2026-09-14T06:53:02.650Z pushedAt=2026-09-14T07:55:50.194Z -->
+<!-- md-trans-meta sourceCommit=54bf17a59b2bf3004ebc899a75065ce236362053 translatedAt=2026-12-07T05:09:24.947Z pushedAt=2026-12-08T06:37:13.397Z nl=1 -->
 
 The **@ohos.inputMethod.Panel** module provides data definitions for input method panel attributes, supporting configuration of the panel type and display state. It is applicable to scenarios that require fine-grained control over the display behavior of the input method panel.
 
@@ -52,6 +52,12 @@ let candidatePanel = {
   type: PanelType.SOFT_KEYBOARD,
   flag: PanelFlag.FLAG_CANDIDATE
 };
+
+// 4. Configure the separated panel attribute.
+let detachedPanel = {
+  type: PanelType.SOFT_KEYBOARD,
+  flag: PanelFlag.FLAG_DETACHED
+};
 ```
 
 > **NOTE**
@@ -77,7 +83,7 @@ Attribute information of the input method panel. It is used to describe the type
 | Name | Type | Read-only | Optional | Description |
 | -------- | -------- | -------- | -------- | -------- |
 | type | [PanelType](#paneltype) | No | No | Type of the input method panel. Determines whether the panel is a soft keyboard or a status bar. When the parameter is not specified, the default value is `SOFT_KEYBOARD`(0). |
-| flag | [PanelFlag](#panelflag) | No | Yes | State type of the input method panel.<br/>- The default value is `FLAG_FIXED`(0), indicating a fixed state panel type.<br/>- Currently used only to describe the state of a soft keyboard type panel. Setting it for a `STATUS_BAR` type panel has no actual effect.<br/>- The show/hide behavior of the panel differs under different state types: `FLAG_FIXED` and `FLAG_FLOATING` are controlled by the system, while `FLAG_CANDIDATE` is controlled by you. |
+| flag | [PanelFlag](#panelflag) | No | Yes | Input method panel state type.<br/>- The default value is `FLAG_FIXED` (0), which indicates the fixed panel type.<br/>- It is currently used only to describe the state of a soft keyboard type panel, and setting it for a `STATUS_BAR` type panel has no actual effect.<br/>- The panel visibility behavior differs under different state types: The visibility of `FLAG_FIXED`, `FLAG_FLOATING`, and `FLAG_DETACHED` is controlled by the system, while the visibility of `FLAG_CANDIDATE` is controlled by the developer. |
 
 Suggestions for the **PanelInfo** parameter:
 
@@ -93,10 +99,12 @@ Suggestions for the **PanelInfo** parameter:
     - **FLAG_FIXED** (**0**): Applies to most default input scenarios. The panel is anchored at the bottom of the screen, and its visibility is managed by the system.
     - **FLAG_FLOATING** (**1**): Applies to scenarios where the panel position needs to be adjusted freely (for example, landscape‑mode input or multi‑window environments). The panel is draggable, and its visibility is managed by the system.
     - **FLAG_CANDIDATE** (**2**): Applies to scenarios that require candidate words to be displayed independently. The panel serves as a candidate word window, and the timing for showing and hiding it shall be managed by you.
+    - `FLAG_DETACHED`(3): Applies to scenarios where the soft keyboard needs to be separated into left and right parts. The panel width equals the screen width, and the panel is vertically movable.
   - Use effect:
     - When **FLAG_FIXED** is set: The panel is anchored at the bottom of the screen, and the system manages its visibility behaviors.
     - When **FLAG_FLOATING** is set: The panel acts as a floating window that can be dragged freely, and the system manages its visibility behaviors.
     - When **FLAG_CANDIDATE** is set: The panel acts as a candidate word window. The system does not actively manage its visibility. You must control the timing for showing and hiding the panel by calling **Panel.show()** and **Panel.hide()**.
+    - When `FLAG_DETACHED` is set: The panel width equals the screen width, and the panel is vertically movable.
   - Specification limits: This parameter applies only to **SOFT_KEYBOARD** panels. Setting **flag** for a **STATUS_BAR** panel takes no effect.
   - Precautions: When **FLAG_CANDIDATE** is selected, you must manage the visibility of the candidate word panel. This includes calling **Panel.show()** to display the panel when the user starts input, and calling **Panel.hide()** to hide the panel after input ends or the user selects a candidate word.
 
@@ -132,6 +140,7 @@ Enumerates the input method panel state types. Defines the display form of a pan
 | FLAG_FIXED     | 0    | Fixed-state panel type.                                             | Applies to most default input scenarios, where the panel is anchored at the bottom of the screen. | The panel is displayed anchored at the bottom of the screen, and its visibility is managed by the system. |
 | FLAG_FLOATING  | 1    | Floating-state panel type.                                             | Applies to scenarios requiring free adjustment of the panel position (for example, landscape‑mode input, multi‑window environments, or tablet devices). | The panel acts as a floating window that can be dragged freely, and its visibility is managed by the system. |
 | FLAG_CANDIDATE  | 2    | Candidate-word state panel type.<br/>‑ When the input panel is in candidate-word state, it serves as a window for displaying user input candidates.<br/>‑ The system does not actively control showing and hiding of the candidate‑word state panel. You need to control its visibility based on app scenarios. | Applies to scenarios that require independent display of candidate words, such as search association words and input suggestion lists. | The panel is an independent candidate‑word window. You must control its visibility via **Panel.show()** and **Panel.hide()**. The system does not actively manage its visibility. |
+| FLAG_DETACHED  | 3    | Separated panel type.<br/>- The panel width equals the screen width, and the panel is vertically movable only.<br/>**Since:** 26.1.0<br/>**Model restriction:** This parameter can be used only in the stage model. | Applicable to the handheld typing scenario on large-screen devices (foldable devices in the unfolded state and tablets). | The panel width fills the screen, and the system controls the panel visibility. |
 
 Suggestions for the **PanelFlag** parameter:
 

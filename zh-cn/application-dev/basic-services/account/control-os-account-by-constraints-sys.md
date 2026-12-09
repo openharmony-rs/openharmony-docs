@@ -11,7 +11,7 @@
 
 ## 约束列表
 
-预定义的账号约束条件，可以参考：[系统账号约束列表](../../reference/apis-basic-services-kit/js-apis-osAccount.md#系统账号约束列表)。
+预定义的账号约束条件，可以参考：[系统账号约束列表](../../reference/apis-basic-services-kit/appendix-osAccount-constraints.md)。
 
 ## 开发准备
 
@@ -76,7 +76,7 @@
    ``` ts
     accountManager.isOsAccountConstraintEnabled(localId, constraint).then((isEnabled: boolean) => {
       if (isEnabled) {
-        // your business logic
+        // 业务代码内容
         // ···
       }
     });

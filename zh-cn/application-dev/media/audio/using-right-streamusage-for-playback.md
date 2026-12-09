@@ -17,7 +17,7 @@ status: active
 
 ## 常用的播放流类型及其适用场景
 
-| 音频流使用类型（StreamUsage） | 适用场景 |
+| 播放流类型（StreamUsage） | 适用场景 |
 | ---------- | ---------- |
 | STREAM_USAGE_MUSIC<sup>10+</sup> | 适用于大部分媒体场景，主要用于播放音乐，与其他流类型都不适用的场景，如[使用SoundPool播放短音频(ArkTS)](../media/using-soundpool-for-playback.md)等。 |
 | STREAM_USAGE_MOVIE<sup>10+</sup> | 适用于播放短视频、电影、电视剧等各类视频内容。 |
@@ -38,7 +38,7 @@ status: active
 
 常见的播放流类型与音量类型的对应关系为：
 
-| 音频流使用类型（StreamUsage） | 音量类型（AudioVolumeType） |
+| 播放流类型（StreamUsage） | 音量类型（AudioVolumeType） |
 | ---------- | ---------- |
 | MUSIC、MOVIE、AUDIOBOOK、GAME | 媒体音量（MEDIA） |
 | RINGTONE、NOTIFICATION | 铃声音量（RINGTONE） |
@@ -99,3 +99,8 @@ status: active
 >
 > - 音频通路的支持情况取决于设备的硬件能力和系统配置，不同设备有所不同。
 > - 查询接口返回的结果仅表示在指定参数下系统是否支持对应的音频通路，实际使用的通路还需结合系统当前的运行状态和资源配置情况确定。
+
+## 相关资源
+
+- [使用AudioRenderer开发音频播放功能(ArkTS)](using-audiorenderer-for-playback.md)
+- [推荐使用OHAudio开发音频播放功能(C/C++)](using-ohaudio-for-playback.md)

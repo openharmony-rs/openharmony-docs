@@ -1,3 +1,11 @@
+---
+kits: ["AVSession Kit"]
+description: "Describes the capabilities and interactions of distributed AVSession, covering system and application casting and the relationship between distributed AVSession and distributed audio playback for cross-device media casting."
+keywords: [distributed AVSession, audio and video casting, application casting, remote distributed devices, cross-device media playback, distributed audio playback, AVSession synchronization]
+doctype: guide
+status: active
+---
+
 # Distributed AVSession Overview (for System Applications Only)
 <!--Kit: AVSession Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chenmingxi1_huawei-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=6db95933f92c36be892f64316b822565946ecf49 translatedAt=2026-09-03T09:01:43.972Z pushedAt=2026-09-03T09:04:52.943Z -->
+<!-- md-trans-meta sourceCommit=6e6b959053fe7ee2a502205af442adf896ada57b translatedAt=2026-12-07T08:21:25.090Z nl=1 -->
 
 With distributed AVSession, OpenHarmony allows users to project locally played media to a distributed device for a better playback effect. For example, users can project audio played on a tablet to a smart speaker.
 

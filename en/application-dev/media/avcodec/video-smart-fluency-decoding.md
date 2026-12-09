@@ -14,7 +14,7 @@ status: active
 <!--Designer: @dpy2650--->
 <!--Tester: @cyakee-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=75a2c3e9f72396952a89950f3f36a78407fa2619 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=526070e7cead159c355ebd15a58966ab2a11a4cc translatedAt=2026-12-07T06:25:45.251Z nl=1 -->
 
 ## Overview
 
@@ -78,7 +78,7 @@ The following example starts playback at normal speed and configures the Full Pa
 
 If your service starts playback directly at a high speed, you can also configure the Perceptual Adaptive mode during initialization. In this case, it is recommended to explicitly set `OH_MD_KEY_VIDEO_DECODER_SPEED` to the actual startup speed.
 
-<!-- @[configure_full_baseline](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AVCodec/entry/src/main/cpp/capabilities/video_decoder.cpp) -->
+<!-- @[configure_full_baseline](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/video_decoder.cpp) -->
 
 ``` C++
 bool ConfigureSmartFluency(OH_AVFormat *format)
@@ -94,7 +94,7 @@ bool ConfigureSmartFluency(OH_AVFormat *format)
 
 The system supports dynamic switching of the frame retention mode at runtime. You can call `OH_VideoDecoder_SetParameter()` to apply the configuration in real time. The timing at which the parameter takes effect follows the standard behavior of this API.
 
-<!-- @[onUserSpeedChanged](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AVCodec/entry/src/main/cpp/capabilities/video_decoder.cpp) -->
+<!-- @[onUserSpeedChanged](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/video_decoder.cpp) -->
 
 ``` C++
 int32_t VideoDecoder::OnUserSpeedChanged(double targetSpeed)
@@ -142,7 +142,7 @@ In addition to high-speed playback, this capability can also improve performance
 
 **Example (responding to a thermal warning):**
 
-<!-- @[onThermalWarningReceived](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AVCodec/entry/src/main/cpp/capabilities/video_decoder.cpp) -->
+<!-- @[onThermalWarningReceived](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/video_decoder.cpp) -->
 
 ``` C++
 int32_t VideoDecoder::OnThermalWarningReceived(double ratio)

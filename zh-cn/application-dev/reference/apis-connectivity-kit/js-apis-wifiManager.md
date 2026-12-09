@@ -715,8 +715,8 @@ WAPI认证方式的枚举。
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | -------- | -------- | -------- | -------- | -------- |
 | networkId | number | 否 | 否 | 候选网络配置的ID。 |
-| withUserAction | boolean | 否 | 是 | 连接时是否提示用户进行信任确认，true表示与connectToCandidateConfigWithUserAction接口功能一致，false表示不提示用户进行信任确认，默认false 。|
-| userActionTimeout | number | 否 | 是 | 提示用户进行信任确认弹框显示时间（单位秒）有效值范围1-30秒，默认10秒 。|
+| withUserAction | boolean | 否 | 是 | 连接时是否根据用户在信任确认弹框中的操作执行连接：true表示与[connectToCandidateConfigWithUserAction](#wifimanagerconnecttocandidateconfigwithuseraction20)接口功能一致，需用户在弹框中操作（点击"连接"后正常连接，点击"取消"后接口报错2501006，超时未操作或上滑关闭弹框后接口报错2501005）；false表示弹框仅作提示，显示10秒后自动消失，用户在弹框中的操作不影响连接过程，默认false。 |
+| userActionTimeout | number | 否 | 是 | 提示用户进行信任确认弹框显示时间（单位：秒），有效值范围1-30，默认10。当withUserAction为true时，弹框显示时长达到该值后仍无用户操作，弹框自动消失，接口报错2501005。 |
 | addNetworkToSystem | boolean | 否 | 是 | 是否添加网络到系统，true表示将候选网络添加到系统网络中，false表示保持候选网络，默认false 。|
 
 
@@ -1050,6 +1050,9 @@ connectToCandidateConfig(networkId: number): void
 
 应用使用该接口连接到自己添加的候选网络。
 
+- 调用此接口后，系统会弹框提示用户进行信任确认，弹框显示10秒后自动消失；用户在弹框中的操作（无论点击"连接"还是"取消"）均不影响连接过程，接口也不会返回用户响应结果。若需要根据用户在弹框中的操作决定是否连接，请使用[connectToCandidateConfigWithUserAction](#wifimanagerconnecttocandidateconfigwithuseraction20)接口，或调用[connectToCandidateConfig](#wifimanagerconnecttocandidateconfig-1)（settings入参）并设置[ConnectSettings](#connectsettings)中withUserAction为true。
+- 仅允许连接本应用添加的候选网络配置，一次仅能连接一个候选网络配置。
+
 调用此接口前，您可以调用[wifiManager.isWlanSupported](#wifimanageriswlansupported)查询设备是否支持Wi-Fi。
 
 **需要权限：** ohos.permission.SET_WIFI_INFO
@@ -1093,7 +1096,13 @@ connectToCandidateConfig(networkId: number): void
 
 connectToCandidateConfig(settings: ConnectSettings): Promise&lt;void&gt;
 
-应用使用该接口连接到自己添加的候选网络，支持设置自定义参数。
+应用使用该接口连接到自己添加的候选网络，并通过[ConnectSettings](#connectsettings)自定义连接行为。使用Promise异步回调。
+
+- 当[ConnectSettings](#connectsettings)中withUserAction为false（默认值）时，系统弹框提示用户进行信任确认，弹框显示10秒后自动消失；用户在弹框中的操作（无论点击"连接"还是"取消"）均不影响连接过程，接口不会返回用户响应结果。
+- 当[ConnectSettings](#connectsettings)中withUserAction为true时，系统弹框提示用户进行信任确认，弹框显示时长由userActionTimeout指定（单位：秒，有效值范围1-30，默认10秒），需用户在弹框中进行操作：
+  - 用户点击"连接"：系统正常发起连接；
+  - 用户点击"取消"：接口报错2501006（用户拒绝连接请求）；
+  - 弹框显示时长达到userActionTimeout仍无操作、或用户上滑关闭弹框：弹框自动消失，接口报错2501005（用户未响应连接请求）。
 
 调用此接口前，您可以调用[wifiManager.isWlanSupported](#wifimanageriswlansupported)查询设备是否支持Wi-Fi。
 
@@ -1111,7 +1120,7 @@ connectToCandidateConfig(settings: ConnectSettings): Promise&lt;void&gt;
 
   | 参数名 | 类型 | 必填 | 说明 |
   | -------- | -------- | -------- | -------- |
-  | settings | [ConnectSettings](#connectsettings) | 是 | 连接Wi-Fi设置信息。 |
+  | settings | [ConnectSettings](#connectsettings) | 是 | 连接Wi-Fi设置信息，其中withUserAction控制是否根据用户在信任确认弹框中的操作执行连接，userActionTimeout控制弹框显示时长。 |
 
  **返回值：**
 
@@ -1159,12 +1168,14 @@ connectToCandidateConfigWithUserAction(networkId: number): Promise&lt;void&gt;
 
 - 调用此接口时，系统将提示用户确认是否信任并连接到指定的候选网络。
 - 用户确认是连接过程中的必要步骤，未获得用户信任确认前，连接操作不会执行。
+- 系统弹框提示用户进行信任确认，弹框默认显示10秒，该接口不支持修改弹框显示时长；如需自定义弹框显示时长（1-30秒），请使用[connectToCandidateConfig](#wifimanagerconnecttocandidateconfig-1)（settings入参）并设置[ConnectSettings](#connectsettings)中userActionTimeout。
+- 用户在弹框中点击"连接"后，系统发起连接；用户点击"取消"后，接口报错2501006（用户拒绝连接请求）；弹框显示10秒内用户未操作、或用户上滑关闭弹框时，弹框自动消失，接口报错2501005（用户未响应连接请求）。
 - 建议在发起连接前先通过startScan接口触发一次Wi-Fi扫描，通过[wifiManager.on('wifiScanStateChange')](#wifimanageronwifiscanstatechange)方法监听到扫描结果刷新后再连接，以提高连接成功率。
 
 调用此接口前，您可以调用[wifiManager.isWlanSupported](#wifimanageriswlansupported)查询设备是否支持Wi-Fi。
 
 > **说明：**
-> 调用[wifiManager.connectToCandidateConfig](#wifimanagerconnecttocandidateconfig)连接候选网络时，不会返回用户响应结果。
+> 调用[wifiManager.connectToCandidateConfig](#wifimanagerconnecttocandidateconfig)连接候选网络时，系统也会弹框提示用户进行信任确认，但用户在弹框中的操作不影响连接过程，接口不会返回用户响应结果。
 
 **需要权限：** ohos.permission.SET_WIFI_INFO
 
@@ -2180,7 +2191,7 @@ getP2pLinkedInfo(): Promise&lt;WifiP2pLinkedInfo&gt;
 
 **需要权限：** ohos.permission.GET_WIFI_INFO
 
-获取 groupOwnerAddr 还需申请ohos.permission.GET_WIFI_LOCAL_MAC权限（API8-15仅面向系统应用开放。从API 16开始，在PC/2in1设备上面向普通应用开放，在其余设备上仍仅面向系统应用开放），无该权限时，groupOwnerAddr 返回全零地址。
+获取groupOwnerAddr还需申请ohos.permission.GET_WIFI_LOCAL_MAC权限（API8-15仅面向系统应用开放。从API 16开始，在PC/2in1设备上面向普通应用开放，在其余设备上仍仅面向系统应用开放），无该权限时，groupOwnerAddr返回全零地址。
 
 **系统能力：** SystemCapability.Communication.WiFi.P2P
 
@@ -2211,7 +2222,7 @@ getP2pLinkedInfo(callback: AsyncCallback&lt;WifiP2pLinkedInfo&gt;): void
 
 **需要权限：** ohos.permission.GET_WIFI_INFO
 
-获取 groupOwnerAddr 还需申请ohos.permission.GET_WIFI_LOCAL_MAC权限（API8-15仅面向系统应用开放。从API 16开始，在PC/2in1设备上面向普通应用开放，在其余设备上仍仅面向系统应用开放），无该权限时，groupOwnerAddr 返回全零地址。
+获取groupOwnerAddr还需申请ohos.permission.GET_WIFI_LOCAL_MAC权限（API8-15仅面向系统应用开放。从API 16开始，在PC/2in1设备上面向普通应用开放，在其余设备上仍仅面向系统应用开放），无该权限时，groupOwnerAddr返回全零地址。
 
 **系统能力：** SystemCapability.Communication.WiFi.P2P
 

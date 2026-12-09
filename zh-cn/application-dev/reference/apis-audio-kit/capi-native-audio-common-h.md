@@ -118,4 +118,24 @@ enum OH_AudioNoiseReductionMode
 | AUDIO_NOISE_REDUCTION_MODE_PURE_VOCALS = 1 | 纯人声模式，强降噪。 |
 | AUDIO_NOISE_REDUCTION_MODE_STANDARD = 2 | 标准模式，弱降噪。 |
 
+### OH_Audio_NoiseReductionModeChangeReason
+
+```c
+enum OH_Audio_NoiseReductionModeChangeReason
+```
+
+**描述**
+
+定义录音流降噪模式的变更原因。
+
+**起始版本：** 26.1.0
+
+| 枚举项 | 描述 |
+| -- | -- |
+| OH_AUDIO_NOISE_REDUCTION_MODE_CHANGE_REASON_USER_SETTING_BY_SYSTEM_RECORD_CONTROLLER = 0 | 用户通过系统录音控制面板手动切换降噪模式，导致降噪模式变化。 |
+| OH_AUDIO_NOISE_REDUCTION_MODE_CHANGE_REASON_APP_SETTING = 1 | 应用调用OH_AudioCapturer_SetNoiseReductionMode接口设置降噪模式，导致降噪模式变化。 |
+| OH_AUDIO_NOISE_REDUCTION_MODE_CHANGE_REASON_DEVICE_CHANGE = 2 | 音频输入设备变更导致降噪模式变化。 |
+| OH_AUDIO_NOISE_REDUCTION_MODE_CHANGE_REASON_STREAM_CONCURRENCY = 3 | 并发录音流冲突导致降噪模式变化。 |
+
+
 

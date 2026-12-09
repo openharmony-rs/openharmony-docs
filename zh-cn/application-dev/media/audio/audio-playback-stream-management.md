@@ -125,3 +125,7 @@ status: active
        });
    }
    ```
+
+## 相关资源
+
+- [使用AudioRenderer开发音频播放功能(ArkTS)](using-audiorenderer-for-playback.md)
