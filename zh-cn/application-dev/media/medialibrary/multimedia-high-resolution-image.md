@@ -190,7 +190,7 @@ target_link_libraries(entry PUBLIC libimage_source.so libimage_common.so)
 
 <!-- @[napi_init.cpp](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/MediaLibraryKit/HighResolutionImageCppSample/entry/src/main/cpp/napi_init.cpp) --> 
 
-```cpp
+``` C++
 #include <cstdlib>
 #include <cstring>
 #include <multimedia/image_framework/image/image_source_native.h>
