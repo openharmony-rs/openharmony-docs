@@ -1484,7 +1484,7 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 
 **支持设备**：Car
 
-**起始版本**：26.0.0
+**起始版本**：26.0.1
 
 ## ohos.permission.kernel.SUPPORT_LOCAL_PLUGIN
 
