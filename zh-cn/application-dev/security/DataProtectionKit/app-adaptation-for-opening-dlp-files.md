@@ -48,7 +48,7 @@ DLP文件所涉及的重要模块及其交互，如下图所示。文件所有�
 
 为了支撑用户顺利完成上述流程，应用应满足以下要求：
 
-- 配置DocumentSelectOptions参数，在文件picker底部显示“加密分享”按钮。
+- 配置DocumentSelectOptions参数，在文件Picker底部显示“加密分享”按钮。
 
 - 通过DocumentViewPicker获取文件URI。
 
@@ -197,7 +197,7 @@ DLP文件所涉及的重要模块及其交互，如下图所示。文件所有�
 
     使用该接口的前置条件：连接DLP凭据服务器。
    
-    应用内可以集成权限设置按钮，当已打开一个普通文件后，点击权限设置按钮，拉起DLP管理应用的模态设置权限页面，生成DLP文件。也可以在DLP沙箱分身中查看当前正在打开的DLP文件的操作权限。
+    应用内可以集成权限设置按钮，当已打开一个普通文件后，点击权限设置按钮，拉起DLP权限管理应用的模态设置权限页面，生成DLP文件。也可以在DLP沙箱分身中查看当前正在打开的DLP文件的操作权限。
 
     该功能云端对接模块当前需要开发者自行搭建，并且该功能需要配置域账号环境。
 
@@ -205,7 +205,7 @@ DLP文件所涉及的重要模块及其交互，如下图所示。文件所有�
 
     3.1.1 首先要有一个DLP权限应用有读写权限的（比如文件管理的文档目录下）。
 
-    3.1.2 以无边框形式打开DLP权限管理应用。此方法只能在UIAbility上下文中调用。调用[startDLPManagerForResult](../../reference/apis-data-protection-kit/js-apis-dlppermission.md#dlppermissionstartdlpmanagerforresult11)，拉起DLP管理应用的设置权限页面，输入相关的授权账号信息，点击保存，在拉起的filepicker中选择DLP文件的保存路径，保存DLP文件。
+    3.1.2 以无边框形式打开DLP权限管理应用。此方法只能在UIAbility上下文中调用。调用[startDLPManagerForResult](../../reference/apis-data-protection-kit/js-apis-dlppermission.md#dlppermissionstartdlpmanagerforresult11)，拉起DLP权限管理应用的设置权限页面，输入相关的授权账号信息，点击保存，在拉起的文件Picker中选择DLP文件的保存路径，保存DLP文件。
 
     <!-- @[dlp_generateDlpFiles](https://gitcode.com/openharmony/applications_app_samples/blob/OpenHarmony_feature_sta_20260331/code/DocsSample/Security/DataProtectionKit/DLP/entry/src/main/ets/pages/Index.ets) -->
     
@@ -241,9 +241,9 @@ DLP文件所涉及的重要模块及其交互，如下图所示。文件所有�
     
     3.2. DLP沙箱分身内权限修改，查看和解除。
     
-    使用该接口的前置条件：链接DLP凭据服务器。
+    使用该接口的前置条件：连接DLP凭据服务器。
 
-    3.2.1 如果当前的账号是DLP文档的创建者，则该用户拥有修改这个DLP文件权限或者解除这个DLP文档权限还原为普通文件的能力，调用[startDLPManagerForResult](../../reference/apis-data-protection-kit/js-apis-dlppermission.md#dlppermissionstartdlpmanagerforresult11)，拉起DLP管理应用的设置权限页面，在该页面中选择更改加密进行权限修改或者解除加密；如果当前账号拥有DLP文档只读或者编辑权限，调用以下代码则可以查看当前用户权限内容。
+    3.2.1 如果当前的账号是DLP文档的创建者，则该用户拥有修改这个DLP文件权限或者解除这个DLP文档权限还原为普通文件的能力，调用[startDLPManagerForResult](../../reference/apis-data-protection-kit/js-apis-dlppermission.md#dlppermissionstartdlpmanagerforresult11)，拉起DLP权限管理应用的设置权限页面，在该页面中选择更改加密进行权限修改或者解除加密；如果当前账号拥有DLP文档只读或者编辑权限，调用以下代码则可以查看当前用户权限内容。
 
     <!-- @[dlp_startDLPManagerForResult](https://gitcode.com/openharmony/applications_app_samples/blob/OpenHarmony_feature_sta_20260331/code/DocsSample/Security/DataProtectionKit/DLP/entry/src/main/ets/pages/Index.ets) -->
     
@@ -534,7 +534,7 @@ DLP文件所涉及的重要模块及其交互，如下图所示。文件所有�
 
     DLP沙箱分身是普通应用的分身，所有数据都是全新的，如果二者之间有些数据需要实现共享，可以通过DLP框架提供的应用与DLP沙箱分身数据共享机制实现。一种典型的使用场景是原应用与DLP沙箱分身之间共用是否已经弹出过隐私声明弹框的配置信息。
 
-    一般包括下面四种读写配置信息前后顺序组合：
+    一般包括下面两种读写配置信息前后顺序组合：
 
     - 原应用写配置，原应用读配置。
 
@@ -624,7 +624,7 @@ DLP文件所涉及的重要模块及其交互，如下图所示。文件所有�
 
 11. 查询当前系统是否提供DLP特性。
 
-    使用该接口的前置条件：链接DLP凭据服务器。
+    使用该接口的前置条件：连接DLP凭据服务器。
 
     [isDLPFeatureProvided](../../reference/apis-data-protection-kit/js-apis-dlppermission.md#dlppermissionisdlpfeatureprovided12)用于查询当前系统是否提供DLP特性。
     
