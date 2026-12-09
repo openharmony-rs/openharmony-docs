@@ -9,7 +9,7 @@
 
 ## 场景介绍
 
-在PC/2in1设备上，Agent应用需要通过Native（C/C++）代码以fork+execvp方式调用CLI，实现对其他应用的启动和停止操作。应用内调用CLI的整体流程如下图所示：
+在PC/2in1设备上，Agent应用需要通过Native（C/C++）代码以fork+execvp方式调用CLI，实现对其他应用的启动等操作。应用内调用CLI的整体流程如下图所示：
 
 ![cli-invocation-flow](figures/cli-invocation-flow.png)
 
@@ -44,7 +44,7 @@ CLI调用过程中可能出现的异常及处理建议：
 
 > **说明：**
 >
-> 本节仅展示关键代码片段，完整示例代码请参见[启动应用命令（start）-应用内调用](cli-command-start.md#应用内调用)。
+> 本节仅展示关键代码片段，完整示例代码请参见[Ability管理工具（ohos-aa）-应用内调用](cli-command-aa.md#应用内调用)。
 
 1. **配置module.json5**：在[module.json5配置文件](../quick-start/module-configuration-file.md#配置文件示例)中声明`ohos.permission.CUSTOM_SANDBOX`权限和`PC/2in1`设备类型，详见[申请CLI访问权限](cli-permission-guide.md)。
 
