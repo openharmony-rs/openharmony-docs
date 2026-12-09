@@ -944,19 +944,17 @@ injectTextWithWindowId(windowId: number, text: string): Promise&lt;void&gt;
 
 **起始版本：** 26.1.0
 
-**需要权限：** ohos.permission.CONTROL_DEVICE，或ohos.permission.OPERATE_TEXT_ACROSS_APPLICATION，两者满足其一即可。
+**需要权限：** ohos.permission.OPERATE_TEXT_ACROSS_APPLICATION 或 ohos.permission.CONTROL_DEVICE
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
-**系统接口：** 此接口为系统接口。
-
 **参数：**
 
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| windowId | number | 是 | 目标编辑对象所在窗口的ID，无默认值。取值必须大于等于0。 |
+| windowId | number | 是 | 目标编辑对象所在窗口的ID，无默认值。取值必须大于等于0。<br>推荐使用[getWindowProperties](../apis-arkui/arkts-apis-window-Window.md#getwindowproperties9)方法获取窗口id属性。 |
 | text | string | 是 | 待插入的文本，无默认值。UTF-8编码后的长度为0到512字节。 |
 
 **返回值：**
@@ -1007,19 +1005,17 @@ injectTextWithWindowIdSync(windowId: number, text: string): void
 
 **起始版本：** 26.1.0
 
-**需要权限：** ohos.permission.CONTROL_DEVICE，或ohos.permission.OPERATE_TEXT_ACROSS_APPLICATION，两者满足其一即可。
+**需要权限：** ohos.permission.OPERATE_TEXT_ACROSS_APPLICATION 或 ohos.permission.CONTROL_DEVICE
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
-**系统接口：** 此接口为系统接口。
-
 **参数：**
 
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| windowId | number | 是 | 目标编辑对象所在窗口的ID，无默认值。取值必须大于等于0。 |
+| windowId | number | 是 | 目标编辑对象所在窗口的ID，无默认值。取值必须大于等于0。<br>推荐使用[getWindowProperties](../apis-arkui/arkts-apis-window-Window.md#getwindowproperties9)方法获取窗口id属性。 |
 | text | string | 是 | 待插入的文本，无默认值。UTF-8编码后的长度为0到512字节。 |
 
 **错误码：**
