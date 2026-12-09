@@ -32,7 +32,7 @@ Data Protection Kit为应用提供了将明文文件生成DLP文件的能力和�
     <!-- @[dlp_generateDlpFileForEnterprise](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/DataProtectionKit/DLP/entry/src/main/ets/pages/Index.ets) -->
     
     ``` TypeScript
-    async generateDlpFileForEnterprise() {
+    async generateDlpFileForEnterpriseExample() {
       let fileName: string = 'test.txt';
       try {
         if (canIUse('SystemCapability.Security.DataLossPrevention')) {
@@ -87,7 +87,7 @@ Data Protection Kit为应用提供了将明文文件生成DLP文件的能力和�
     <!-- @[dlp_decryptDlpFile](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/DataProtectionKit/DLP/entry/src/main/ets/pages/Index.ets) -->
     
     ``` TypeScript
-    async decryptDlpFile() {
+    async decryptDlpFileExample() {
       let fileName = 'test.pptx.dlp';
     
       try {
