@@ -4,8 +4,9 @@
 <!--Subsystem: Ability-->
 <!--Owner: @hanchen45; @Luobniz21-->
 <!--Designer: @ccllee1-->
-<!--Tester: @lixueqing513-->
-<!--Adviser: @huipeizi-->
+<!--Tester: @liangchengguang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=7c88d9d1877d3d00f4308e645b358b6b8076f40c translatedAt=2026-12-01T03:46:46.100Z pushedAt=2026-12-03T02:33:48.215Z nl=1 -->
 
 ## Use Cases
 
@@ -158,7 +159,7 @@ You need to obtain the [hdc](../dfx/hdc.md).
     >
     > - Application installation check: Before starting the target application, you are advised to check whether the application has been installed.
 
-    <!-- @[Deep Linking](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Ability/ObtainingTargetAppUrlInfo/entry/src/main/ets/pages/Index.ets) --> 
+   <!-- @[Deep_Linking](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Ability/ObtainingTargetAppUrlInfo/entry/src/main/ets/pages/Index.ets) --> 
     
     ``` TypeScript
     import { common } from '@kit.AbilityKit'
@@ -200,3 +201,4 @@ You need to obtain the [hdc](../dfx/hdc.md).
     **Figure 1** Starting the target application
 
     ![obtaining-target-app-url-info](figures/obtaining-target-app-url-info.gif) 
+

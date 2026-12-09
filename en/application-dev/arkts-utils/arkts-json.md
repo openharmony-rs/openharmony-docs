@@ -5,7 +5,7 @@
 <!--Designer: @Malzahar-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=442df6c2a7374a8476bc1b665a50a6b0989f162e translatedAt=2026-11-04T09:04:08.086Z pushedAt=2026-11-04T09:27:43.209Z nl=1 -->
+<!-- md-trans-meta sourceCommit=5b7e463b9f6350bcd1306475805d40f7e4e07b6f translatedAt=2026-12-01T04:07:18.422Z pushedAt=2026-12-03T03:39:40.122Z nl=1 -->
 
 ## When to Use
 
@@ -128,10 +128,16 @@ interface TestStr {
    * to `{"info": {"name": "zhangsan", "age": 18}}`.
    * */
   let jsonStr = `{"info": {"name": "zhangsan", "age": 18}}`;
-  let obj1  = JSON.parse(jsonStr) as TestObj;
-  console.info(JSON.stringify(obj1));    // {"info":{"name":"zhangsan","age":18}}
-  // Obtain the name property in the JSON string.
-  console.info(obj1.info.name); // zhangsan
+  try {
+    let obj1  = JSON.parse(jsonStr) as TestObj;
+    console.info(JSON.stringify(obj1));    // {"info":{"name":"zhangsan","age":18}}
+    // Obtain the name information in the JSON string.
+    console.info(obj1.info.name); // zhangsan
+    // ...
+  } catch(err) {
+    console.error('Parsing1 error:', err);
+    // ...
+  }
 ```
 
 Method 2: Escape the nested quotation marks in the JSON string to restore the proper JSON structure.
@@ -159,11 +165,17 @@ interface TestStr {
    * Modify it to `{"info": "{\\"name\\": \\"zhangsan\\", \\"age\\": 18}"}`
    * */
   let jsonStr = `{"info": "{\\"name\\": \\"zhangsan\\", \\"age\\": 18}"}`;
-  let obj2 = JSON.parse(jsonStr) as TestStr;
-  console.info(JSON.stringify(obj2));    // {"info":"{\"name\": \"zhangsan\", \"age\": 18}"}
-  // Obtain the name property in the JSON string.
-  let obj3 = JSON.parse(obj2.info) as Info;
-  console.info(obj3.name); // zhangsan
+  try {
+    let obj2 = JSON.parse(jsonStr) as TestStr;
+    console.info(JSON.stringify(obj2));    // {"info":"{\"name\": \"zhangsan\", \"age\": 18}"}
+    // Obtain the name information in the JSON string.
+    let obj3 = JSON.parse(obj2.info) as Info;
+    console.info(obj3.name); // zhangsan
+    // ...
+  } catch(err) {
+    console.error('Parsing2 error:', err);
+    // ...
+  }
 ```
 
 ### Parsing JSON Strings Containing BigInts
@@ -176,22 +188,27 @@ If the JSON string contains an integer less than -(2^53-1) or greater than (2^53
 import { JSON } from '@kit.ArkTS';
   // ...
   let numberText = '{"number": 10, "largeNumber": 112233445566778899}';
+  try {
+    let numberObj1 = JSON.parse(numberText) as Object;
+    console.info((numberObj1 as object)?.['largeNumber']);    // 112233445566778900
 
-  let numberObj1 = JSON.parse(numberText) as Object;
-  console.info((numberObj1 as object)?.['largeNumber']);    // 112233445566778900
+    // Use the BigInt mode of PARSE_AS_BIGINT for parsing to avoid large integer parsing errors.
+    let options: JSON.ParseOptions = {
+      bigIntMode: JSON.BigIntMode.PARSE_AS_BIGINT,
+    }
 
-  // Use the BigInt mode of PARSE_AS_BIGINT for parsing to avoid large integer parsing errors.
-  let options: JSON.ParseOptions = {
-    bigIntMode: JSON.BigIntMode.PARSE_AS_BIGINT,
+    let numberObj2 = JSON.parse(numberText, null, options) as Object;
+
+    console.info(typeof (numberObj2 as object)?.['number']);   // number
+    console.info((numberObj2 as object)?.['number']);    // 10
+
+    console.info(typeof (numberObj2 as object)?.['largeNumber']);    // bigint
+    console.info((numberObj2 as object)?.['largeNumber']);    // 112233445566778899
+    // ...
+  } catch(err) {
+    console.error('ParsingContainingBigInts error:', err);
+    // ...
   }
-
-  let numberObj2 = JSON.parse(numberText, null, options) as Object;
-
-  console.info(typeof (numberObj2 as object)?.['number']);   // number
-  console.info((numberObj2 as object)?.['number']);    // 10
-
-  console.info(typeof (numberObj2 as object)?.['largeNumber']);    // bigint
-  console.info((numberObj2 as object)?.['largeNumber']);    // 112233445566778899
 ```
 
 ### Serializing BigInt Objects

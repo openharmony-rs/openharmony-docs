@@ -216,11 +216,11 @@ napi_call_threadsafe_function执行顺序不符合预期
 
 原本期望的执行顺序是 a -> b -> c  
 
-posttask(a);  
-
-posttask(b);  
-
-posttask(c);  
+```cpp
+posttask(a);
+posttask(b);
+posttask(c);
+```
 
 但是实际的执行顺序是 b -> a -> c  
 

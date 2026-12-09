@@ -115,6 +115,8 @@ The account already exists.
 
 请取消创建，或使用其他账号名重试。
 
+<!--Del-->
+
 ## 12300005 不支持多用户
 
 **错误信息**
@@ -145,6 +147,7 @@ The account type is not supported.
 
 请创建其他类型的账号。
 
+<!--DelEnd-->
 ## 12300007 账号数量已达上限
 
 **错误信息**
@@ -176,6 +179,8 @@ The specified account is restricted.
 
 指定id为系统保留用户，无法操作。
 
+<!--Del-->
+
 ## 12300009 账号已激活
 
 **错误信息**
@@ -192,6 +197,7 @@ The account has been activated.
 
 当前账号已激活，请勿重复操作。
 
+<!--DelEnd-->
 ## 12300010 账号服务忙碌
 
 **错误信息**
@@ -208,37 +214,7 @@ The account service is busy.
 
 请等待一段时间后重试，并降低调用频率。
 
-## 12300011 事件监听器已注册
-
-**错误信息**
-
-The event listener has been registered.
-
-**可能原因**
-
-该错误码表示监听器已注册，可能原因如下：
-
-当前应用向系统注册一个已经注册过的监听器，无法重复注册。
-
-**处理步骤**
-
-请取消注册，或使用未注册过的监听器重新注册。
-
-## 12300012 事件监听器未注册
-
-**错误信息**
-
-The event listener has not been registered.
-
-**可能原因**
-
-该错误码表示监听器未注册，可能原因如下：
-
-解注册一个未注册过的监听器。
-
-**处理步骤**
-
-请使用已注册的监听器执行解注册操作。
+<!--Del-->
 
 ## 12300013 网络异常
 
@@ -302,8 +278,6 @@ The number of logged in accounts reaches the upper limit.
 **处理步骤**
 
 将已经登录的账号退出，再登录新的账号。
-
-<!--Del-->
 
 ## 12300017 前台系统账号未找到
 
@@ -422,8 +396,6 @@ The number of accounts of the specified type has reached the upper limit.
 
 请删除多余的账号后再重试。
 
-<!--DelEnd-->
-
 ## 12300101 凭据不正确
 
 **错误信息**
@@ -441,7 +413,6 @@ The credential is incorrect.
 
 请输入正确有效的凭据重试。
 
-<!--Del-->
 ## 12300090 不支持跨设备认证能力
 
 **错误信息**
@@ -478,7 +449,6 @@ Cross-device communication failed.
 
 请检查设备间是否存在可信链接。
 <!--DelEnd-->
-
 ## 12300102 凭据不存在
 
 **错误信息**
@@ -496,6 +466,8 @@ The credential does not exist.
 
 请确认凭据类型是否存在。
 
+<!--Del-->
+
 ## 12300103 凭据输入器已注册
 
 **错误信息**
@@ -511,22 +483,6 @@ PIN码输入器已注册，解注册之前无法重复注册。
 **处理步骤**
 
 凭据输入器已存在，请勿重复操作。
-
-## 12300104 凭据输入器不存在
-
-**错误信息**
-
-The credential inputer is not found.
-
-**可能原因**
-
-该错误码表示凭据输入器不存在，可能原因如下：
-
-认证、添加、修改凭据时，未注册凭据输入器。
-
-**处理步骤**
-
-注册凭据输入器。
 
 ## 12300105 可信等级不支持
 
@@ -560,6 +516,7 @@ The authentication type is not supported.
 
 请提供系统支持的认证类型。
 
+<!--DelEnd-->
 ## 12300107 认证类型不存在
 
 **错误信息**
@@ -591,6 +548,8 @@ The authentication session does not exist.
 **处理步骤**
 
 请使用已成功打开的会话标识查询会话回调。
+
+<!--Del-->
 
 ## 12300109 认证、凭据录入、更新等操作被取消
 
@@ -660,6 +619,7 @@ The authentication service is busy.
 
 当前认证服务忙，请稍后重试。
 
+<!--DelEnd-->
 ## 12300113 认证服务不存在
 
 **错误信息**
@@ -697,6 +657,8 @@ The account authentication service works abnormally.
 
 1. 请重试或重启系统。
 2. 请按照规范开发应用认证器。
+
+<!--Del-->
 
 ## 12300115 用户认证密码个数达到上限
 
@@ -742,7 +704,6 @@ PIN is expired.
 
 重新设置PIN码。
 
-<!--Del-->
 ## 12300119 多因子认证失败
 
 **错误信息**
@@ -793,7 +754,6 @@ The domain plugin has been registered.
 
 请注销域插件后，再重新注册。
 <!--DelEnd-->
-
 ## 12300211 服务器不可达
 
 **错误信息**
@@ -917,6 +877,8 @@ Authorization service is busy.
 
 请等待一段时间后重试，并降低调用频率。
 
+<!--Del-->
+
 ## 12300401 系统账号子身份资料不存在
 
 **错误信息**
@@ -988,6 +950,7 @@ The foreground sub-profile with a logged-in distributed account cannot be direct
 
 将前台子身份资料关联的分布式账号登出后，再触发切换操作。
 
+<!--DelEnd-->
 ## 12300406 该分布式账号信息已经与目标系统账号的其他子身份资料绑定
 
 **错误信息**

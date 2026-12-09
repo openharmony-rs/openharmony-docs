@@ -2,10 +2,10 @@
 <!--Kit: ArkData-->
 <!--Subsystem: DistributedDataManager-->
 <!--Owner: @jcwen-->
-<!--Designer: @junathuawei1; @zph000-->
+<!--Designer: @xuexuexuehc-->
 <!--Tester: @lj_liujing; @yippo; @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=3ebabd84e8026ac3f14cc696973485dbda29e0f7 translatedAt=2026-09-15T11:15:24.913Z pushedAt=2026-09-16T07:50:15.698Z -->
+<!-- md-trans-meta sourceCommit=c65a66fa7e5667b9cc8381253870ab5bd891c96f translatedAt=2026-12-01T01:17:28.874Z pushedAt=2026-12-04T08:49:48.809Z nl=1 -->
 
 ## Overview
 
@@ -36,6 +36,7 @@ Defines the APIs, data structs, and enums for accessing the UDMF. If the paramet
 | [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md) | OH_UdmfOptions | Defines the optional parameters for data operations.|
 | [OH_UdmfDataLoadParams](capi-udmf-oh-udmfdataloadparams.md) | OH_UdmfDataLoadParams | Defines a struct for data loading parameters.|
 | [OH_UdmfDataLoadInfo](capi-udmf-oh-udmfdataloadinfo.md) | OH_UdmfDataLoadInfo | Defines a struct for the data loading information.|
+| [OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md) | OH_UDMF_Summary | Defines a struct for the data summary of a unified data object, including the data type and size. |
 
 ### Enums
 
@@ -47,7 +48,7 @@ Defines the APIs, data structs, and enums for accessing the UDMF. If the paramet
 | [Udmf_ProgressIndicator](#udmf_progressindicator) | Udmf_ProgressIndicator | Enumerates the progress indicator options. You can use the default progress indicator as required.|
 | [Udmf_Visibility](#udmf_visibility) | Udmf_Visibility | Enumerates data visibility level.|
 
-## Macros
+### Macros
 
 | Name | Description |
 | -- | -- |
@@ -57,7 +58,7 @@ Defines the APIs, data structs, and enums for accessing the UDMF. If the paramet
 
 | Name| typedef Keyword| Description|
 | -- | -- | -- |
-| [typedef void (\*OH_Udmf_DataProgressListener)(OH_Udmf_ProgressInfo* progressInfo, OH_UdmfData* data)](#oh_udmf_dataprogresslistener) | OH_Udmf_DataProgressListener | Defines the callback used to return the data retrieval progress information and data obtained.<br>A null pointer is returned if the progress is less than 100%. The data obtained is returned only when the progress reaches 100%.|
+| [typedef void (\*OH_Udmf_DataProgressListener)(OH_Udmf_ProgressInfo* progressInfo, OH_UdmfData* data)](#oh_udmf_dataprogresslistener) | OH_Udmf_DataProgressListener | Triggered to obtain the progress information and data.<br>When using this callback, check whether the returned data is a null pointer. Data is returned only when the progress reaches 100%.|
 | [OH_UdmfData* OH_UdmfData_Create()](#oh_udmfdata_create) | - | Creates an [OH_UdmfData](capi-udmf-oh-udmfdata.md) instance and a pointer to it. If this pointer is no longer required, use [OH_UdmfData_Destroy](capi-udmf-h.md#oh_udmfdata_destroy) to destroy it. Otherwise, memory leaks may occur.|
 | [void OH_UdmfData_Destroy(OH_UdmfData* pThis)](#oh_udmfdata_destroy) | - | Destroys an [OH_UdmfData](capi-udmf-oh-udmfdata.md) instance.|
 | [int OH_UdmfData_AddRecord(OH_UdmfData* pThis, OH_UdmfRecord* record)](#oh_udmfdata_addrecord) | - | Adds an [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md) to an [OH_UdmfData](capi-udmf-oh-udmfdata.md) instance.|
@@ -132,11 +133,12 @@ Defines the APIs, data structs, and enums for accessing the UDMF. If the paramet
 | [Udmf_Visibility OH_UdmfOptions_GetVisibility(OH_UdmfOptions* pThis)](#oh_udmfoptions_getvisibility) | - | Obtains the data visibility level from an [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md) instance.|
 | [int OH_UdmfOptions_SetVisibility(OH_UdmfOptions* pThis, Udmf_Visibility visibility)](#oh_udmfoptions_setvisibility) | - | Sets the data visibility level in an [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md) instance.|
 | [typedef OH_UdmfData* (\*OH_Udmf_DataLoadHandler)(OH_UdmfDataLoadInfo* acceptableInfo)](#oh_udmf_dataloadhandler) | OH_Udmf_DataLoadHandler | Defines the callback used to load data.|
-| [OH_UdmfDataLoadParams* OH_UdmfDataLoadParams_Create()](#oh_udmfdataloadparams_create) | - | Creates a pointer to a data load parameter [OH_UdmfDataLoadParams](capi-udmf-oh-udmfdataloadparams.md) instance. When the pointer is no longer needed, use [OH_UdmfDataLoadParams_Destroy](#oh_udmfdataloadparams_destroy) to destroy the instance; otherwise, memory leaks may occur. |
+| [OH_UdmfDataLoadParams* OH_UdmfDataLoadParams_Create()](#oh_udmfdataloadparams_create) | - | Creates a pointer to a data load parameter [OH_UdmfDataLoadParams](capi-udmf-oh-udmfdataloadparams.md) instance. When the pointer is no longer needed, use [OH_UdmfDataLoadParams_Destroy()](#oh_udmfdataloadparams_destroy) to destroy the instance; otherwise, memory leaks may occur. |
 | [void OH_UdmfDataLoadParams_Destroy(OH_UdmfDataLoadParams* pThis)](#oh_udmfdataloadparams_destroy) | - | Destroys an [OH_UdmfDataLoadParams](capi-udmf-oh-udmfdataloadparams.md) instance.|
 | [void OH_UdmfDataLoadParams_SetLoadHandler(OH_UdmfDataLoadParams* params, const OH_Udmf_DataLoadHandler dataLoadHandler)](#oh_udmfdataloadparams_setloadhandler) | - | Sets the processing function for data loading in an [OH_UdmfDataLoadParams](capi-udmf-oh-udmfdataloadparams.md) instance.|
 | [void OH_UdmfDataLoadParams_SetDataLoadInfo(OH_UdmfDataLoadParams* params, OH_UdmfDataLoadInfo* dataLoadInfo)](#oh_udmfdataloadparams_setdataloadinfo) | - | Sets data loading information in an [OH_UdmfDataLoadParams](capi-udmf-oh-udmfdataloadparams.md) instance.|
-| [OH_UdmfDataLoadInfo* OH_UdmfDataLoadInfo_Create()](#oh_udmfdataloadinfo_create) | - | Creates a pointer to a data load information [OH_UdmfDataLoadInfo](capi-udmf-oh-udmfdataloadinfo.md) instance. When the pointer is no longer needed, use [OH_UdmfDataLoadInfo_Destroy](#oh_udmfdataloadinfo_destroy) to destroy the instance; otherwise, memory leaks may occur. |
+| [void OH_UdmfGetDataParams_SetAcceptableInfo(OH_UdmfGetDataParams* params, OH_UdmfDataLoadInfo* acceptableInfo)](#oh_udmfgetdataparams_setacceptableinfo) | - | Sets the acceptable data description in an [OH_UdmfGetDataParams](capi-udmf-oh-udmfgetdataparams.md) instance. |
+| [OH_UdmfDataLoadInfo* OH_UdmfDataLoadInfo_Create()](#oh_udmfdataloadinfo_create) | - | Creates a pointer to a data load information [OH_UdmfDataLoadInfo](capi-udmf-oh-udmfdataloadinfo.md) instance. When the pointer is no longer needed, use [OH_UdmfDataLoadInfo_Destroy()](#oh_udmfdataloadinfo_destroy) to destroy the instance; otherwise, memory leaks may occur. |
 | [void OH_UdmfDataLoadInfo_Destroy(OH_UdmfDataLoadInfo* dataLoadInfo)](#oh_udmfdataloadinfo_destroy) | - | Destroys an [OH_UdmfDataLoadInfo](capi-udmf-oh-udmfdataloadinfo.md) instance.|
 | [char** OH_UdmfDataLoadInfo_GetTypes(OH_UdmfDataLoadInfo* dataLoadInfo, unsigned int* count)](#oh_udmfdataloadinfo_gettypes) | - | Obtains the data types from an [OH_UdmfDataLoadInfo](capi-udmf-oh-udmfdataloadinfo.md) instance.|
 | [void OH_UdmfDataLoadInfo_SetType(OH_UdmfDataLoadInfo* dataLoadInfo, const char* type)](#oh_udmfdataloadinfo_settype) | - | Sets the data type in an [OH_UdmfDataLoadInfo](capi-udmf-oh-udmfdataloadinfo.md) instance.|
@@ -144,6 +146,11 @@ Defines the APIs, data structs, and enums for accessing the UDMF. If the paramet
 | [void OH_UdmfDataLoadInfo_SetRecordCount(OH_UdmfDataLoadInfo* dataLoadInfo, unsigned int recordCount)](#oh_udmfdataloadinfo_setrecordcount) | - | Sets the number of records in an [OH_UdmfDataLoadInfo](capi-udmf-oh-udmfdataloadinfo.md) instance.|
 | [OH_UdmfData* OH_UDMF_GetDataElementAt(OH_UdmfData** dataArray, unsigned int index)](#oh_udmf_getdataelementat) | - | Obtains the unified data object with the specified index from an [OH_UdmfData](capi-udmf-oh-udmfdata.md) array.|
 | [int OH_UdmfProperty_SetAuthPermission(OH_UdmfProperty* pThis, uint32_t authPolicy)](#oh_udmfproperty_setauthpermission) | - | Sets permissions in [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md), which take effect on [OH_UdmfData](capi-udmf-oh-udmfdata.md). |
+| [OH_UDMF_Summary *OH_UDMF_CreateSummary(void)](#oh_udmf_createsummary) | - | Creates a pointer to the data summary instance [OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md) of the unified data object.<br>When no longer needed, call [OH_UDMF_DestroySummary()](#oh_udmf_destroysummary) to release the pointer. |
+| [void OH_UDMF_DestroySummary(OH_UDMF_Summary *summary)](#oh_udmf_destroysummary) | - | Destroys the instance object pointed to by the pointer of the data summary [OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md). Note that this function cannot be called repeatedly for the same pointer. |
+| [int OH_UDMF_GetSummaryOverviewTypes(const OH_UDMF_Summary *summary, const char *const **types, int64_t *count)](#oh_udmf_getsummaryoverviewtypes) | - | Obtains all data types in the data summary [OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md). |
+| [int OH_UDMF_GetSummaryOverviewSize(const OH_UDMF_Summary *summary, const char *type, int64_t *dataSize)](#oh_udmf_getsummaryoverviewsize) | - | Obtains the data size associated with the data type in the data summary [OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md). |
+| [int OH_UDMF_GetSummaryFilenameExtensions(const OH_UDMF_Summary *summary, const char *const **filenameExtensions, int64_t *count)](#oh_udmf_getsummaryfilenameextensions) | - | Obtains all file name extensions in the data summary [OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md) instance. |
 
 ## Enum Description
 
@@ -251,13 +258,18 @@ Sets the acceptable data description in an [OH_UdmfGetDataParams](capi-udmf-oh-u
 
 **Since**: 20
 
-
 **Parameters**
 
 | Name| Description|
 | -- | -- |
 | [OH_UdmfGetDataParams](capi-udmf-oh-udmfgetdataparams.md)* params | Pointer to the [OH_UdmfGetDataParams](capi-udmf-oh-udmfgetdataparams.md) instance.|
 | [OH_UdmfDataLoadInfo](capi-udmf-oh-udmfdataloadinfo.md)* acceptableInfo | Pointer to the [OH_UdmfDataLoadInfo](capi-udmf-oh-udmfdataloadinfo.md) instance.|
+
+**Reference**
+
+[OH_UdmfGetDataParams](capi-udmf-oh-udmfgetdataparams.md)
+
+[OH_UdmfDataLoadInfo](capi-udmf-oh-udmfdataloadinfo.md)
 
 ### OH_UdmfDataLoadParams_Create()
 
@@ -2345,6 +2357,150 @@ Sets permissions in [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md), which take 
 | -- | -- |
 | [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md)* pThis | Pointer to the [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md) instance.<br>Note: This authorization policy takes effect only in drag scenarios. |
 | uint32_t authPolicy | URI authorization policy in drag scenarios. The default value is **READ+WRITE+PERSIST**, which takes effect only for a single piece of data and has a low priority. For details about the policy, see [Udmf_AuthPermission](capi-uds-h.md#udmf_authpermission). |
+
+**Return**
+
+| Type | Description |
+| -- | -- |
+| int | Result code.<br>Returns **UDMF_E_OK** if the operation is successful.<br>Returns **UDMF_E_INVALID_PARAM** if an invalid parameter is passed in. For details, see [Udmf_ErrCode](capi-udmf-err-code-h.md#udmf_errcode). |
+
+### OH_UDMF_CreateSummary()
+
+```c
+OH_UDMF_Summary *OH_UDMF_CreateSummary(void)
+```
+
+**Description**
+
+Creates a pointer to the data summary instance [OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md) of the unified data object.<br>When no longer needed, call [OH_UDMF_DestroySummary()](#oh_udmf_destroysummary) to release the pointer.
+
+**Since:** 26.0.1
+
+**Resource release** [OH_UDMF_DestroySummary()](#oh_udmf_destroysummary)
+
+**Return**
+
+| Type | Description |
+| -- | -- |
+| [OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md) | Returns a pointer to the [OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md) instance if the operation is successful. Otherwise, **nullptr** is returned. The caller owns the instance. |
+
+**Reference**
+
+[OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md)
+
+[OH_UDMF_DestroySummary](capi-udmf-h.md#oh_udmf_destroysummary)
+
+### OH_UDMF_DestroySummary()
+
+```c
+void OH_UDMF_DestroySummary(OH_UDMF_Summary *summary)
+```
+
+**Description**
+
+Destroys the instance object pointed to by the pointer of the data summary [OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md). Note that this function cannot be called repeatedly for the same pointer.
+
+**Since:** 26.0.1
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| [OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md) *summary | [in] Pointer to the [OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md) instance. |
+
+**Reference**
+
+[OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md)
+
+[OH_UDMF_CreateSummary](capi-udmf-h.md#oh_udmf_createsummary)
+
+### OH_UDMF_GetSummaryOverviewTypes()
+
+```c
+int OH_UDMF_GetSummaryOverviewTypes(const OH_UDMF_Summary *summary, const char *const **types, int64_t *count)
+```
+
+**Description**
+
+Obtains all data types in the data summary [OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md).
+
+**Since:** 26.0.1
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| const [OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md) *summary | [in] Pointer to the data summary [OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md) instance. This pointer cannot be NULL. |
+| const char *const **types | [out] Double pointer to the output array of the data type. Each element is a non-empty UTF-8 string ending with '\0'. |
+| int64_t *count | [out] Pointer to the number of data types in the output array. If summary is empty, count is 0. |
+
+**Return**
+
+| Type | Description |
+| -- | -- |
+| int | Result code.<br>Returns **UDMF_E_OK** if the operation is successful.<br>Returns **UDMF_E_INVALID_PARAM** if an invalid parameter is passed in. For details, see [Udmf_ErrCode](capi-udmf-err-code-h.md#udmf_errcode). |
+
+**Reference**
+
+[OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md)
+
+[OH_UDMF_GetSummaryOverviewSize](capi-udmf-h.md#oh_udmf_getsummaryoverviewsize)
+
+[Udmf_ErrCode](capi-udmf-err-code-h.md#udmf_errcode)
+
+### OH_UDMF_GetSummaryOverviewSize()
+
+```c
+int OH_UDMF_GetSummaryOverviewSize(const OH_UDMF_Summary *summary, const char *type, int64_t *dataSize)
+```
+
+**Description**
+
+Obtains the data size associated with the data type in the data summary [OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md).
+
+**Since:** 26.0.1
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| const [OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md) *summary | [in] Pointer to the data summary [OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md) instance. This pointer cannot be NULL. |
+| const char *type | [in] Pointer to the data type to query. This parameter is a UTF-8 string ending with '\0' and cannot be empty. |
+| int64_t *dataSize | [output] Pointer to the data size, in bytes. If the corresponding data type is not found, *dataSize is -1.|
+
+**Return**
+
+| Type | Description |
+| -- | -- |
+| int | Result code.<br>Returns **UDMF_E_OK** if the operation is successful.<br>Returns **UDMF_E_INVALID_PARAM** if an invalid parameter is passed in.<br>Returns **UDMF_ERR** if an internal data error occurs. The possible cause may be the service error or insufficient memory. For details, see [Udmf_ErrCode](capi-udmf-err-code-h.md#udmf_errcode). |
+
+**Reference**
+
+[OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md)
+
+[OH_UDMF_GetSummaryOverviewTypes](capi-udmf-h.md#oh_udmf_getsummaryoverviewtypes)
+
+[Udmf_ErrCode](capi-udmf-err-code-h.md#udmf_errcode)
+
+### OH_UDMF_GetSummaryFilenameExtensions()
+
+```c
+int OH_UDMF_GetSummaryFilenameExtensions(const OH_UDMF_Summary *summary, const char *const **filenameExtensions, int64_t *count)
+```
+
+**Description**
+
+Obtains all file name extensions in the data summary [OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md) instance.
+
+**Since:** 26.0.1
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| const [OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md) *summary | [in] Pointer to the data summary [OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md) instance. This pointer cannot be NULL. |
+| const char *const **filenameExtensions | [out] Pointer to the array of file name extensions. Each extension contains a leading period and uses lowercase ASCII letters. Each array element is a non-empty string ending with '\0'. This parameter becomes invalid after the [OH_UDMF_DestroySummary()](#oh_udmf_destroysummary) API is called. |
+| int64_t *count | [out] Pointer to the number of file name extensions. This value is a non-negative integer. If no valid extension is obtained, the value is 0.|
 
 **Return**
 

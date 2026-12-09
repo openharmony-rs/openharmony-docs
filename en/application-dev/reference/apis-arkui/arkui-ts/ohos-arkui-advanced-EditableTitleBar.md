@@ -1,10 +1,11 @@
 # EditableTitleBar
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @fengluochenai-->
+<!--Owner: @wangrunsen-->
 <!--Designer: @YanSanzo-->
 <!--Tester: @ybhou1993-->
 <!--Adviser: @Brilliantry_Rui-->
+<!-- md-trans-meta sourceCommit=ac059d059d4dc992da73965e54ea15a7a802bfe6 translatedAt=2026-12-01T01:54:25.838Z pushedAt=2026-12-04T08:49:48.895Z nl=1 -->
 
 
 The editable title bar is a title bar that comes with button icons, typically **Cancel** on the left and **Confirm** on the right, on a multi-select or editing page.
@@ -16,7 +17,7 @@ The editable title bar is a title bar that comes with button icons, typically **
 >
 > - This component can be used only in the stage model.
 >
-> - If the **EditableTitleBar** component has [universal attributes](ts-component-general-attributes.md) and [universal events](ts-component-general-events.md) configured, the compiler toolchain automatically generates an additional \_\_Common\_\_ node and mounts the universal attributes and universal events on this node rather than the **EditableTitleBar** component itself. As a result, the configured universal attributes and universal events may fail to take effect or behave as intended. For this reason, avoid using universal attributes and events with the **EditableTitleBar** component.
+> - If the **EditableTitleBar** component has [universal attributes](ts-component-general-attributes.md) and [universal events](ts-component-general-events.md) configured, the compiler toolchain automatically generates an additional **__Common__** node and mounts the universal attributes and universal events on this node rather than the **EditableTitleBar** component itself. As a result, the configured universal attributes and universal events may fail to take effect or behave as intended. For this reason, avoid using universal attributes and events with the **EditableTitleBar** component.
 
 ## Modules to Import
 
@@ -78,6 +79,7 @@ EditableTitleBar({leftIconStyle: EditableLeftIconType, imageItem?: EditableTitle
 
 **Device behavior differences**: On wearables, calling this API results in a runtime exception indicating that the API is undefined. On other devices, the API works correctly.
 
+<!--Table: 20%; 20%; 8%; 8%; 44%-->
 | Name| Type| Read-Only| Optional| Description                                                                                                                                                                                                                                                         |
 | -------- | -------- |---|---|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | value | [ResourceStr](ts-types.md#resourcestr) | No| No| Icon resource.<br>**Atomic service API**: This API can be used in atomic services since API version 11.                                                                                                                                                                                                  |
@@ -174,7 +176,7 @@ struct Index {
 }
 ```
 
-![image-editabletitlebar-example01](figures/image-editabletitlebar-example01.png)
+![image-editabletitlebar-example-01](figures/image-editabletitlebar-example-01.png)
 
 ### Example 2: Implementing an Editable Title Bar with Background Blur and a Profile Picture
 This example shows how to implement an editable title bar with background blur, a profile picture, and custom margins.
@@ -278,7 +280,7 @@ struct Index {
 }
 ```
 
-![image-editabletitlebar-example02](figures/image-editabletitlebar-example02.png)
+![image-editabletitlebar-example-02](figures/image-editabletitlebar-example-02.png)
 
 ### Example 3: Implementing Screen Reader Announcement for the Custom Button on the Right Side
 This example customizes the screen reader announcement text by setting the **accessibilityText**, **accessibilityDescription**, and **accessibilityLevel** properties of the custom button on the right side of the title bar. This functionality is supported since API version 18.
@@ -339,7 +341,7 @@ struct Index1 {
   }
 }
 ```
-![image-editabletitlebar-example03](figures/image-editabletitlebar-example03.png)
+![image-editabletitlebar-example-03](figures/image-editabletitlebar-example-03.png)
 
 ### Example 4: Setting the Left Icon as the Default Focus
 This example demonstrates how to set the **leftIconDefaultFocus** attribute in **EditableTitleBar** to ensure the left icon obtains focus by default in the focused state.
@@ -485,4 +487,4 @@ struct Index {
 }
 ```
 
-![Setting the Symbol Icon](figures/image-editabletitlebar-demo-06.png)
+![Example 6 - EditableTitleBar Example 6: Setting Symbol Type Icons](figures/image-editabletitlebar-demo06.png)

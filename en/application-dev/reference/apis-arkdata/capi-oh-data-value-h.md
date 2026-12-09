@@ -5,7 +5,7 @@
 <!--Designer: @htt1997-->
 <!--Tester: @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=670330ce7b7f0060b3f6555082d7236b79eeba8f translatedAt=2026-09-15T10:09:23.601Z pushedAt=2026-09-16T07:50:15.629Z -->
+<!-- md-trans-meta sourceCommit=21261d87e182386999b1e4ebaacd86224a2d2034 translatedAt=2026-12-01T01:12:06.806Z pushedAt=2026-12-04T08:49:48.781Z nl=1 -->
 
 ## Overview
 
@@ -496,7 +496,7 @@ Obtains the string from an **OH_Data_Value** instance.
 | Name                                       | Description                                                        |
 | --------------------------------------------- | ------------------------------------------------------------ |
 | [OH_Data_Value](capi-rdb-oh-data-value.md) *value | Pointer to the [OH_Data_Value](capi-rdb-oh-data-value.md) instance.  |
-| const char **val                              | Double pointer to the string obtained.<br>You do not need to apply for or release memory for it.<br>The lifecycle of **val** complies with the value of **index** in **value**.|
+| const char **val                              | Double pointer to the string type data.<br>No memory allocation or release is required.<br>The lifecycle of **val** complies with the lifecycle of **value**. |
 
 **Returns**
 

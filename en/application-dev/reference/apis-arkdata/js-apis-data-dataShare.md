@@ -5,11 +5,11 @@
 <!--Designer: @lvcong_oh-->
 <!--Tester: @chenwan188; @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=d05740bbf86a3147f9ceb31afcfe5ead7b55b98a translatedAt=2026-09-15T12:42:24.646Z pushedAt=2026-09-16T07:50:15.730Z -->
+<!-- md-trans-meta sourceCommit=c0e0718f663e3867481da897473a1ba06dcee7c1 translatedAt=2026-12-01T01:36:05.615Z pushedAt=2026-12-04T08:49:48.851Z nl=1 -->
 
 The **DataShare** module allows an app to manage its own data and share data with other apps on the same device.
 
-> **NOTE**
+> **NOTE** 
 >
 > - The initial APIs of this module are supported since <!--RP1-->API version 9<!--RP1End-->. Newly added APIs will be marked with a superscript to indicate their earliest API version.
 >
@@ -52,7 +52,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 export default class EntryAbility extends UIAbility {
   onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
-    dataShare.createDataProxyHandle().then((dataProxyHandle) => {
+    dataShare.createDataProxyHandle().then(async (dataProxyHandle) => {
       console.info("createDataProxyHandle succeed");
     }).catch((err: BusinessError) => {
       console.error(`Failed to create DataProxyHandle. Code: ${err.code}, message: ${err.message}`);
@@ -156,7 +156,7 @@ Defines a struct for the data proxy configuration.
 
 | Name      | Type                                                         | Read-Only| Optional| Description          |
 | ---------- | ----------------------------------------------------------- | ---- | ---- | -------------- |
-| type      | [DataProxyType](#dataproxytype20)                            | No| No  | Type of the data proxy.|
+| type      | [DataProxyType](#dataproxytype20)                            | No  | No   | Type of the data proxy operation. The value of this field does not take effect. |
 | maxValueLength  | [DataProxyMaxValueLength](#dataproxymaxvaluelength)  | No | Yes   | Maximum allowed length of the value of the shared configuration. If not filled, the default value is **MAX_LENGTH_4K**, that is, the maximum allowed length of the value of the shared configuration is 4096 bytes.<br>**Since:** 26.0.0 |
 
 ## DataProxyMaxValueLength
@@ -545,6 +545,8 @@ For details about the error codes, see [DataShare Error Codes](errorcode-datasha
 **Example**
 
 ```ts
+import { ValueType } from '@kit.ArkData';
+
 const config: dataShare.DataProxyConfig = {
   type: dataShare.DataProxyType.SHARED_CONFIG,
 };
@@ -611,6 +613,8 @@ For details about the error codes, see [DataShare Error Codes](errorcode-datasha
 **Example**
 
 ```ts
+import { ValueType } from '@kit.ArkData';
+
 const config: dataShare.DataProxyConfig = {
   type: dataShare.DataProxyType.SHARED_CONFIG,
 };
@@ -676,6 +680,8 @@ For details about the error codes, see [DataShare Error Codes](errorcode-datasha
 **Example**
 
 ```ts
+import { ValueType } from '@kit.ArkData';
+
 const config: dataShare.DataProxyConfig = {
   type: dataShare.DataProxyType.SHARED_CONFIG,
 };

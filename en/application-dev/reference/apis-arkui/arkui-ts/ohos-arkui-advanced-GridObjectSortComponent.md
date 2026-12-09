@@ -5,6 +5,7 @@
 <!--Designer: @YanSanzo-->
 <!--Tester: @ybhou1993-->
 <!--Adviser: @Brilliantry_Rui-->
+<!-- md-trans-meta sourceCommit=4b52388bf747454fb1dc55c80ea9550af172c1b4 translatedAt=2026-12-01T01:57:56.457Z pushedAt=2026-12-04T08:49:48.904Z nl=1 -->
 
 
 **GridObjectSortComponent** is a grid object organizer that you can use to edit, drag to sort, add, and delete grid objects.
@@ -167,11 +168,11 @@ struct Index {
           select: Array<GridObjectSortComponentItem>,
           unselect: Array<GridObjectSortComponentItem>
         ) => {
-          // save ToDo
+          // Implement the logic for saving data.
         },
         // Callback invoked when changes are canceled.
         onCancel: () =>{
-          // cancel ToDo
+          // Implement the logic for canceling the edit.
         }
       })
     }

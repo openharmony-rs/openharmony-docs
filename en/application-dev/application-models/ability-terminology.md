@@ -6,7 +6,7 @@
 <!--Designer: @ccllee1-->
 <!--Tester: @liangchengguang-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=d58ce0749bd78990b688a4afdb28e2899c292224 translatedAt=2026-08-19T02:51:21.139Z pushedAt=2026-08-19T02:56:10.361Z -->
+<!-- md-trans-meta sourceCommit=1b1a2102b49263bc89afda200e4331f74bae7b31 translatedAt=2026-12-01T03:24:43.087Z pushedAt=2026-12-02T06:50:03.742Z nl=1 -->
 
 ## A
 
@@ -22,6 +22,7 @@ An ArkTS child process is where the system automatically sets up an ArkTS runtim
 
 App Linking is a technology that enables redirection between applications. It uses a URI (an HTTPS link) provided by the system to direct users to specific content within a target application. Users can access the content associated with the link regardless of whether the target application is installed. Compared to Deep Linking, this redirection method incorporates a domain verification mechanism, which helps prevent app spoofing and enhances security.
 
+
 ## C
 
 ### Candidate Master Process
@@ -34,6 +35,7 @@ When an application has multiple processes, the system automatically designates 
 
 Within the Stage model, **Context** serves as the base class that defines the common capabilities shared by all contexts. Its subclasses, such as **ApplicationContext**, **AbilityStageContext**, **UIAbilityContext**, and **ExtensionContext**, extend this foundation with specialized functionality tailored to specific component levels or runtime scenarios. For example, **ApplicationContext** operates as the application-level context, offering application-wide control such as lifecycle monitoring, process management, and environment configuration. In contrast, **AbilityStageContext** serves as the contextual environment for **AbilityStage**, providing access to the corresponding **ModuleInfo** object and environment change objects.
 
+
 ## D
 
 ### Deep Linking
@@ -43,6 +45,7 @@ Deep Linking is a technology that launches a specific application via a link. It
 ### Multiton Mode
 
 Multiton mode is a launch mode that allows multiple independent, concurrently running instances of the same application component (such as a UIAbility) to exist.
+
 
 ## F
 
@@ -56,11 +59,13 @@ The FA model is an early application model that provides essential components an
 
 [Intent provider management](../reference/apis-ability-kit/js-apis-app-ability-insightIntentProvider.md) enables an application to integrate its service functions into the InsightIntent framework by declaring standard or custom intents.
 
+
 ## K
 
 ### Cross-Device Migration
 
 Cross-device migration refers to migrating a UIAbility running on device A to device B. After the migration is complete, the UIAbility on device B continues the task, while the UIAbility on device A can decide whether to exit as needed.
+
 
 ## M
 
@@ -68,7 +73,8 @@ Cross-device migration refers to migrating a UIAbility running on device A to de
 
 When an application has multiple processes and you need to dynamically assign different ability instances to specific processes, the system automatically designates a process to handle overall coordination and allocation at application startup. This designated process is the master process. By default, the system designates the first process launched by the application as the master process.
 
-You can set the return value of [onNewProcessRequest](../reference/apis-ability-kit/js-apis-app-ability-abilityStage.md#onnewprocessrequest11) to allow the master process to determine which process will run the new ability instance based on the callback information received through this API.
+You can set the return value of [onNewProcessRequest()](../reference/apis-ability-kit/js-apis-app-ability-abilityStage.md#onnewprocessrequest11) to allow the master process to determine which process will run the new ability instance based on the callback information received through this API.
+
 
 ## N
 
@@ -76,11 +82,13 @@ You can set the return value of [onNewProcessRequest](../reference/apis-ability-
 
 A native child process runs only C/C++ code. By default, the system does not create an ArkTS runtime environment for this type of child process.
 
+
 ## P
 
 ### PageAbility Component
 
 A PageAbility is a UI-capable application component in the FA model that contains a user interface and is primarily used for user interaction.
+
 
 ## S
 
@@ -89,6 +97,7 @@ A PageAbility is a UI-capable application component in the FA model that contain
 The stage model is the currently recommended application model, providing essential components and runtime mechanisms for applications. This model introduces the AbilityStage component manager and the WindowStage window manager, which act as the stages for application components and windows, respectively, hence the name "stage model."
 
 The stage model allows multiple application components to share a single ArkTS engine instance and supports state sharing and object invocation between components. This reduces memory overhead and enhances development efficiency, making it well-suited for complex application development.
+
 
 ## T
 
@@ -99,6 +108,7 @@ A cross-language API programming model. Developers define business interfaces by
 ### taihec
 
 The compiler tool of Taihe, used to parse `ohidl` files and generate target code.
+
 
 ## U
 
@@ -112,11 +122,12 @@ The UIAbility lifecycle refers to the complete process from creation to destruct
 
 ### UIAbility Cold Start
 
-A cold start occurs when a UIAbility instance is launched from a completely closed state. This means the system needs to fully load and initialize all the code and resources for that UIAbility. Subsequently, its lifecycle callbacks are triggered in the following order: **onCreate**, **onWindowStageCreate**, and **onForeground**.
+A cold start occurs when a UIAbility instance is launched from a completely closed state. This means the system needs to fully load and initialize all the code and resources for that UIAbility. Subsequently, its lifecycle callbacks are triggered in the following order: onCreate(), onWindowStageCreate(), and onForeground().
 
 ### UIAbility Hot Start
 
 A hot start happens when a previously launched UIAbility instance, having been switched to the background, is started again. Since the instance does not need to be completely reconstructed, the system can quickly restore its previous state. The lifecycle skips the initial creation phases and directly triggers the **onNewWant** callback, after which the UIAbility moves to the foreground and triggers the **onForeground** callback.
+
 
 ## X
 
@@ -129,6 +140,7 @@ Explicit Want launch is a straightforward and effective way to start a target ap
 ### System-Level so
 
 An so provided by the system, which is part of the operating system and released with the system image.
+
 
 ## Y
 

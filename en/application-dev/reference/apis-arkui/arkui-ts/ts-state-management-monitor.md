@@ -6,7 +6,7 @@
 <!--Designer: @zhangboren-->
 <!--Tester: @TerryTsao-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=0988540cce75203f9bab8bf4ce7ce0a00963fbfc translatedAt=2026-08-13T07:01:05.750Z pushedAt=2026-08-14T02:20:22.388Z -->
+<!-- md-trans-meta sourceCommit=9c2901abc93efc370a5cc38916acd25fe3587a40 translatedAt=2026-12-01T09:48:17.931Z pushedAt=2026-12-04T08:58:41.205Z nl=1 -->
 
 **\@Monitor** is used in [state management V2](../../../ui/state-management/arkts-state-management-overview.md#state-management-v2) to listen for changes to state variables, so that the state variables support deep listening. It is applicable to scenarios where custom logic (such as data synchronization, UI refresh, and log recording) needs to be executed when state variables or their nested properties change. Compared with [@Watch](./ts-state-management-watch.md) in [state management V1](../../../ui/state-management/arkts-state-management-overview.md#state-management-v1), **\@Monitor** supports deep listening to changes in nested object properties. Since API version 26.0.0, **\@Monitor** also supports wildcard characters, allowing for more flexible matching of variable paths.
 
@@ -104,8 +104,6 @@ struct Index {
 
 Represents the configuration options of the **@Monitor** decorator.
 
-### Attributes
-
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
@@ -119,6 +117,7 @@ Represents the configuration options of the **@Monitor** decorator.
 | Name           | Type    | Read-Only | Optional | Description                                                  |
 | -------------- | ------- | --------- | -------- | ------------------------------------------------------------ |
 | enableWildcard | boolean | No        | Yes      | Whether to support the wildcard capability. The value **true** indicates to enable the wildcard capability, allowing the use of wildcards (**'*'**) in the path for fuzzy monitoring, and **false** indicates to disable the wildcard capability. The default value is **true**. |
+
 
 ## IMonitor
 
@@ -136,7 +135,7 @@ When the monitored state variable changes, the state management framework will c
 
 | Name                | Type            | Read-Only | Optional | Description             |
 | ------------------- | --------------- | ---- | ---- | ---------------- |
-| dirty | Array\<string\> | No   | No   | Array of paths where properties have changed in the monitored variable. The path format is the same as that of the variable name path specified by **\@Monitor**. Nested property paths separated by periods (.) are supported, for example, **'a.b.c'**. Since API version 26.0.0, when the wildcard capability is enabled, this array may contain wildcard paths, and querying wildcard paths through **[value](#value)()** will return **undefined**. |
+| dirty | Array\<string\> | No   | No   | Array of paths where properties have changed in the monitored variable. The path format is the same as that of the variable name path specified by **\@Monitor**. Nested property paths separated by periods (.) are supported, for example, **'a.b.c'**. Since API version 26.0.0, when the wildcard capability is enabled, this array may contain wildcard paths, and querying wildcard paths through [value](#value)() will return **undefined**. |
 
 ### value
 
@@ -214,8 +213,6 @@ struct Index {
 ## IMonitorValue\<T\>
 
 Provides the specific information about the state variable changes monitored by **\@Monitor**, obtained through the **value** API of **IMonitor**. **T** is the state variable type.
-
-### Properties
 
 **Widget capability:** This API can be used in ArkTS widgets since API version 23.
 

@@ -6,7 +6,7 @@
 <!--Designer: @mgce1-->
 <!--Tester: @gcw_KuLfPSbe-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=961242542935e30a09f51de31f7b66fd0e69a985 translatedAt=2026-09-21T02:27:36.489Z pushedAt=2026-09-22T01:29:30.375Z -->
+<!-- md-trans-meta sourceCommit=1ad480ca44c98db1c7ae67dfd91cd4f535cec001 translatedAt=2026-12-01T02:22:16.797Z pushedAt=2026-12-07T03:28:58.834Z nl=1 -->
 
 ## Overview
 
@@ -23,6 +23,12 @@ Defines the debugging functions of the HiDebug module, providing capabilities su
 **Related module**: [HiDebug](capi-hidebug.md)
 
 ## Summary
+
+### Structs
+
+| Name | typedef Keyword | Description |
+| -- | -- | -- |
+| [OH_HiDebug_ProfilerOptions](capi-hidebug-oh-hidebug-profileroptions.md) | OH_HiDebug_ProfilerOptions | Defines the forward declaration of the resource collection configuration struct. |
 
 ### Functions
 
@@ -42,7 +48,7 @@ Defines the debugging functions of the HiDebug module, providing capabilities su
 | [HiDebug_ErrorCode OH_HiDebug_GetGraphicsMemory(uint32_t *value)](#oh_hidebug_getgraphicsmemory) | - | Obtains the size of the GPU memory. Note that this API involves multiple cross-process communications and may take more than 1 second. Therefore, you are advised not to call this API in the main thread.|
 | [int OH_HiDebug_BacktraceFromFp(HiDebug_Backtrace_Object object, void* startFp, void** pcArray, int size)](#oh_hidebug_backtracefromfp) | - | Performs stack backtracing based on the given fp address. This function is async-signal-safe.|
 | [typedef void (\*OH_HiDebug_SymbolicAddressCallback)(void* pc, void* arg, const HiDebug_StackFrame* frame)](#oh_hidebug_symbolicaddresscallback) | OH_HiDebug_SymbolicAddressCallback | If the [OH_HiDebug_SymbolicAddress](capi-hidebug-h.md#oh_hidebug_symbolicaddress) API is successfully called, the parsed stack information is returned to the caller through this function.<br>Note: This API involves multiple I/O operations and takes a long time. Therefore, you are advised not to call this API in the main thread.|
-| [HiDebug_ErrorCode OH_HiDebug_SymbolicAddress(HiDebug_Backtrace_Object object, void* pc, void* arg, OH_HiDebug_SymbolicAddressCallback callback)](#oh_hidebug_symbolicaddress) | - | Obtains detailed symbol information based on the given pc address. This function is not async-signal-safe and cannot be used in an asynchronous signal handler.<br>**Note:** Because this API involves multiple I/O operations and takes a long time, it is recommended not to call it directly in the main thread. |
+| [HiDebug_ErrorCode OH_HiDebug_SymbolicAddress(HiDebug_Backtrace_Object object, void* pc, void* arg, OH_HiDebug_SymbolicAddressCallback callback)](#oh_hidebug_symbolicaddress) | - | Obtains detailed symbol information based on the given PC address. This function is not async-signal-safe and cannot be used in an asynchronous signal handler.<br>**Note:** Because this API involves multiple I/O operations and takes a long time, it is recommended not to call it directly in the main thread. |
 | [HiDebug_Backtrace_Object OH_HiDebug_CreateBacktraceObject(void)](#oh_hidebug_createbacktraceobject) | - | Creates an object for stack backtracing and parsing. This function is not async-signal-safe.<br>Note: This API involves multiple I/O operations and takes a long time. Therefore, you are advised not to call this API in the main thread.|
 | [void OH_HiDebug_DestroyBacktraceObject(HiDebug_Backtrace_Object object)](#oh_hidebug_destroybacktraceobject) | - | Destroys the object created by [OH_HiDebug_CreateBacktraceObject](capi-hidebug-h.md#oh_hidebug_createbacktraceobject) to release the resources requested during stack backtracing and stack parsing. This function is not async-signal-safe. Because this API involves multiple I/O operations and takes a long time, it is recommended not to call it directly in the main thread.|
 | [HiDebug_ErrorCode OH_HiDebug_SetMallocDispatchTable(struct HiDebug_MallocDispatch *dispatchTable)](#oh_hidebug_setmallocdispatchtable) | - | Sets the **MallocDispatch** table in the basic C library to temporarily replace the original memory operation functions (such as **malloc**, **free**, **calloc**, **realloc**, **mmap**, and **munmap**) with the custom memory operation functions. The **MallocDispatch** table is a struct that encapsulates memory operation functions such as **malloc**, **calloc**, **realloc**, and **free** in the basic C library. **HiDebug_MallocDispatch** is only a part of the **MallocDispatch** struct.<br>Note: Do not directly call memory operation functions such as **malloc**, **free**, **calloc**, **realloc**, **mmap**, and **munmap** in the **libc** standard library in the custom memory operation functions. Otherwise, a deadlock occurs. Do not use hilog to print logs in the custom **malloc** method. Otherwise, a deadlock occurs.|
@@ -62,6 +68,17 @@ Defines the debugging functions of the HiDebug module, providing capabilities su
 | [void OH_HiDebug_PushAsyncContext(uint64_t ctx)](#oh_hidebug_pushasynccontext) | - | Pushes an **AsyncContext** into the running context stack. This API is an auxiliary API of the profiler.|
 | [void OH_HiDebug_PopAsyncContext(uint64_t ctx)](#oh_hidebug_popasynccontext) | - | Pops an **AsyncContext** from the running context stack. This API is an auxiliary API of the profiler.|
 | [void OH_HiDebug_ReleaseAsyncContext(uint64_t ctx)](#oh_hidebug_releaseasynccontext) | - | Releases an **AsyncContext** to the system. This API is an auxiliary API of the profiler.|
+| [OH_HiDebug_ProfilerOptions* OH_HiDebug_CreateProfilerOptions(void)](#oh_hidebug_createprofileroptions) | - | Creates a resource profiler configuration object. |
+| [HiDebug_ErrorCode OH_HiDebug_DestroyProfilerOptions(OH_HiDebug_ProfilerOptions* opts)](#oh_hidebug_destroyprofileroptions) | - | Releases the configuration object created through [OH_HiDebug_CreateProfilerOptions](capi-hidebug-h.md#oh_hidebug_createprofileroptions). |
+| [HiDebug_ErrorCode OH_HiDebug_SetMaxAsyncNestingDepth(OH_HiDebug_ProfilerOptions* opts, uint32_t depth)](#oh_hidebug_setmaxasyncnestingdepth) | - | Sets the maximum nesting depth of asynchronous calls (also referred to as the maximum nesting level). |
+| [HiDebug_ErrorCode OH_HiDebug_SetMaxAsyncTaskStackDepth(OH_HiDebug_ProfilerOptions* opts, uint32_t depth)](#oh_hidebug_setmaxasynctaskstackdepth) | - | Sets the maximum backtrace depth of the asynchronous task function. |
+| [HiDebug_ErrorCode OH_HiDebug_SetSampleIntervalBytes(OH_HiDebug_ProfilerOptions* opts, uint32_t bytes)](#oh_hidebug_setsampleintervalbytes) | - | Sets the sampling interval, in bytes. |
+| [HiDebug_ErrorCode OH_HiDebug_SetStatisticsIntervalSec(OH_HiDebug_ProfilerOptions* opts, uint32_t seconds)](#oh_hidebug_setstatisticsintervalsec) | - | Sets the statistical interval, in seconds. |
+| [HiDebug_ErrorCode OH_HiDebug_SetMaxStackDepth(OH_HiDebug_ProfilerOptions* opts, uint32_t depth)](#oh_hidebug_setmaxstackdepth) | - | Sets the maximum backtrace depth. |
+| [HiDebug_ErrorCode OH_HiDebug_SetFilterSize(OH_HiDebug_ProfilerOptions* opts, uint32_t size)](#oh_hidebug_setfiltersize) | - | Sets the memory allocation filter size. |
+| [HiDebug_ErrorCode OH_HiDebug_SetMaxDurationSec(OH_HiDebug_ProfilerOptions* opts, uint32_t seconds)](#oh_hidebug_setmaxdurationsec) | - | Sets the maximum collection duration, in seconds. |
+| [HiDebug_ErrorCode OH_HiDebug_SetStackTraceMode(OH_HiDebug_ProfilerOptions *opts, OH_HiDebug_ProfilerStackTraceMode mode)](#oh_hidebug_setstacktracemode) | - | Sets the call stack tracing mode. |
+| [HiDebug_ErrorCode OH_HiDebug_StartProfilerWithOptions(OH_HiDebug_ResourceType type, OH_HiDebug_ProfilerOptions* opts, OH_HiDebug_ProfilingCallback callback)](#oh_hidebug_startprofilerwithoptions) | - | Starts the resource allocation stack information collection function of the current process based on the specified resource type and configuration. |
 
 ## Function Description
 
@@ -604,15 +621,25 @@ HiDebug_ErrorCode OH_HiDebug_StartProfiler(OH_HiDebug_ResourceType type, OH_HiDe
 
 Asynchronously starts the resource profiler for the current process.<br>The callback function is called only when the collection is stopped (including when the system automatically stops the collection). It carries the resource type and file path to be collected.<br>If the collection is abnormal, the file path is **NULL**.
 
-> **NOTE**
->
-> 1. The current interface can be called 10 times every 24 hours.
-> 2. The target process for resource collection supports only the process that calls the interface.
-> 3. When the system CPU usage rate exceeds 70%, or the available memory is less than 15%, or the available storage is less than 15%, the interface call fails and returns the corresponding error code.
-> 4. When the interface conflicts with a command-line tool or a system collection task, the call fails and returns the corresponding error code.
-> 5. If an application has multiple processes, this interface can start at most 4 of them simultaneously.
-> 6. The collection result is saved in the application sandbox directory /data/storage/el2/base/files/, with the file name "resource collection type-process name-process ID-timestamp.htrace".
-> 7. Since API version 26.0.0, this interface discards the call stack data of released memory as much as possible to reduce the collection file size and further lower the performance overhead during collection.
+**Specifications and constraints**
+
+1. Collection quota limits:<br>
+   - Application (exclusive to a single application): a maximum of 2 collections per day; at the same time, up to 2 in-app processes collect in parallel.<br>
+   - Process (exclusive to a single process): at the same time, only supports starting 1 collection task.<br>
+   The quota limits above apply only to non-debug applications. Debug applications are not subject to these constraints.<br>
+2. System load circuit breaker mechanism:<br>
+   When the system triggers any of the following load protection conditions, the API collection request is rejected and the corresponding error code is returned:<br>
+   - CPU limit: The CPU usage of the whole system exceeds 70%.<br>
+   - Memory limit: The available memory of the entire system is lower than 2 GB.<br>
+   - Storage limit: The available storage space of the entire system is lower than the storage threshold, which is the larger value of 3% of the total system storage capacity and 15 GB.<br>
+3. Concurrency conflict constraints:<br>
+   - When an API collection conflicts with command line tools or system collection tasks, the API collection request is rejected and a corresponding error code is returned.<br>
+4. Saving collection results:<br>
+   - Storage path: The collected call stack log files are automatically stored in the application sandbox directory /data/storage/el2/base/files/.<br>
+   - File naming rule: "Resource collection type-Process name-Process ID-Timestamp.htrace".<br>
+5. Permission constraints:<br>
+   - The target process for resource collection only supports the process that calls the interface, and cross-process collection is not supported.<br>
+
 
 **Since**: 24
 
@@ -628,7 +655,7 @@ Asynchronously starts the resource profiler for the current process.<br>The call
 
 | Type| Description|
 | -- | -- |
-| [HiDebug_ErrorCode](capi-hidebug-type-h.md#hidebug_errorcode) | Result code.<br>        **HIDEBUG_RES_PROF_SUCCESS**: Resource profiler started successfully.<br>        **HIDEBUG_RES_PROF_INVALID_ARG**: Invalid resource profiler argument.<br>        **HIDEBUG_RES_PROF_INVALID_MAX_DURATION**: Invalid maximum duration.<br>        **HIDEBUG_RES_PROF_INVALID_FILTER_SIZE**: Invalid filter size.<br>        **HIDEBUG_RES_PROF_INVALID_MAX_STACK_DEPTH**: Invalid maximum stack depth.<br>        **HIDEBUG_RES_PROF_INVALID_STATISTICS_INTERVAL**: Invalid statistics interval.<br>        **HIDEBUG_RES_PROF_INVALID_SAMPLE_INTERVAL**: Invalid sampling interval.<br>        **HIDEBUG_RES_PROF_INVALID_RESOURCE_TYPE**: Invalid resource type.<br>        **HIDEBUG_RES_PROF_PERMISSION_DENIED**: Insufficient resource profiling permission. The target process for resource profiling can only be the process that calls this API.<br>        **HIDEBUG_RES_PROF_ALREADY_STARTED**: Resource profiler already started.<br>        **HIDEBUG_RES_PROF_PROCESS_OVERLIMIT**: The number of resource profiling processes exceeds 4.<br>        **HIDEBUG_RES_PROF_CONFLICT**: Resource profiling conflicts with CLI tools or system profiling tasks.<br>        **HIDEBUG_RES_PROF_DAILY_QUOTA_EXCEEDED**: The daily quota for resource profiling exceeds 10 times.<br>        **HIDEBUG_RES_PROF_CPU_OVERLOADED**: The system CPU is overloaded, with the CPU usage exceeding 70%.<br>        **HIDEBUG_RES_PROF_MEM_PRESSURE_CRITICAL**: The available memory space is less than 15%.<br>        **HIDEBUG_RES_PROF_STORAGE_PRESSURE_CRITICAL**: The available storage space is less than 15%.<br>        **HIDEBUG_RES_PROF_FAILURE**: Failed to start resource profiler.|
+| [HiDebug_ErrorCode](capi-hidebug-type-h.md#hidebug_errorcode) | Result codes:<br>         **HIDEBUG_RES_PROF_SUCCESS**: Resource profiler started successfully.<br>         **HIDEBUG_RES_PROF_INVALID_ARG**: Invalid resource profiler argument.<br>         **HIDEBUG_RES_PROF_INVALID_MAX_DURATION**: Invalid maximum duration.<br>         **HIDEBUG_RES_PROF_INVALID_FILTER_SIZE**: Invalid filter size.<br>         **HIDEBUG_RES_PROF_INVALID_MAX_STACK_DEPTH**: Invalid maximum stack depth.<br>         **HIDEBUG_RES_PROF_INVALID_STATISTICS_INTERVAL**: Invalid statistics interval.<br>         **HIDEBUG_RES_PROF_INVALID_SAMPLE_INTERVAL**: Invalid sampling interval.<br>         **HIDEBUG_RES_PROF_INVALID_RESOURCE_TYPE**: Invalid resource type.<br>         **HIDEBUG_RES_PROF_PERMISSION_DENIED**: Insufficient resource profiling permission. The target process for resource profiling can only be the process that calls this API.<br>         **HIDEBUG_RES_PROF_ALREADY_STARTED**: Resource profiler already started.<br>         **HIDEBUG_RES_PROF_PROCESS_OVERLIMIT**: The number of parallel processes for resource profiling exceeds the limit. A maximum of 4 different applications can collect in parallel on the whole system, and a maximum of 2 processes can collect in parallel within an application.<br>         **HIDEBUG_RES_PROF_CONFLICT**: Resource profiling conflicts with CLI tools or system profiling tasks. <br>         **HIDEBUG_RES_PROF_DAILY_QUOTA_EXCEEDED**: The daily quota for resource profiling exceeds the limit. A maximum of 4 times per day on the whole system and 2 times per day per application are allowed.<br>         **HIDEBUG_RES_PROF_CPU_OVERLOADED**: The CPU usage of the whole system exceeds 70%.<br>         **HIDEBUG_RES_PROF_MEM_PRESSURE_CRITICAL**: The available memory of the whole system is lower than 2GB.<br>         **HIDEBUG_RES_PROF_STORAGE_PRESSURE_CRITICAL**: The available storage space of the whole system is lower than the storage threshold. The threshold is the larger value of 3% of the total storage capacity and 15 GB.<br>         **HIDEBUG_RES_PROF_FAILURE**: Failed to start resource collection. |
 
 ### OH_HiDebug_StopProfiler()
 
@@ -799,3 +826,273 @@ Releases an **AsyncContext** to the system. This API is an auxiliary API of the 
 | Name| Description|
 | -- | -- |
 | uint64_t ctx | Asynchronous thread context obtained by [OH_HiDebug_AcquireAsyncContext()](#oh_hidebug_acquireasynccontext).|
+
+### OH_HiDebug_CreateProfilerOptions()
+
+```c
+OH_HiDebug_ProfilerOptions* OH_HiDebug_CreateProfilerOptions(void)
+```
+
+**Description**
+
+Creates a resource profiler configuration object.
+
+**Since:** 26.0.1
+
+**Return**
+
+| Type | Description |
+| -- | -- |
+| [OH_HiDebug_ProfilerOptions*](capi-hidebug-oh-hidebug-profileroptions.md) | Pointer to the **OH_HiDebug_ProfilerOptions** struct. **NULL** is returned if the creation fails. |
+
+### OH_HiDebug_DestroyProfilerOptions()
+
+```c
+HiDebug_ErrorCode OH_HiDebug_DestroyProfilerOptions(OH_HiDebug_ProfilerOptions* opts)
+```
+
+**Description**
+
+Releases the configuration object created by [OH_HiDebug_CreateProfilerOptions](capi-hidebug-h.md#oh_hidebug_createprofileroptions).
+
+**Since:** 26.0.1
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| [OH_HiDebug_ProfilerOptions](capi-hidebug-oh-hidebug-profileroptions.md)* opts | Pointer to the **OH_HiDebug_ProfilerOptions** struct. It cannot be **NULL**. |
+
+**Return**
+
+| Type | Description |
+| -- | -- |
+| [HiDebug_ErrorCode](capi-hidebug-type-h.md#hidebug_errorcode) | Result codes:<br>         **HIDEBUG_SUCCESS**: Operation successful.<br>         **HIDEBUG_RES_PROF_INVALID_ARG**: opts is a null pointer. |
+
+### OH_HiDebug_SetMaxAsyncNestingDepth()
+
+```c
+HiDebug_ErrorCode OH_HiDebug_SetMaxAsyncNestingDepth(OH_HiDebug_ProfilerOptions* opts, uint32_t depth)
+```
+
+**Description**
+
+Sets the maximum nesting depth of asynchronous calls (also called the maximum nesting level).
+
+**Since:** 26.0.1
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| [OH_HiDebug_ProfilerOptions](capi-hidebug-oh-hidebug-profileroptions.md)* opts | Pointer to the **OH_HiDebug_ProfilerOptions** struct. It cannot be **NULL**. |
+| uint32_t depth | Maximum asynchronous nesting depth allowed. The value range is [1, 16]. |
+
+**Return**
+
+| Type | Description |
+| -- | -- |
+| [HiDebug_ErrorCode](capi-hidebug-type-h.md#hidebug_errorcode) | Result codes:<br>         **HIDEBUG_SUCCESS**: Operation successful.<br>         **HIDEBUG_RES_PROF_INVALID_ARG**: opts is a null pointer.<br>         **HIDEBUG_RES_PROF_INVALID_MAX_ASYNC_NESTING_DEPTH**: The resource collection asynchronous nesting depth parameter is invalid. |
+
+### OH_HiDebug_SetMaxAsyncTaskStackDepth()
+
+```c
+HiDebug_ErrorCode OH_HiDebug_SetMaxAsyncTaskStackDepth(OH_HiDebug_ProfilerOptions* opts, uint32_t depth)
+```
+
+**Description**
+
+Sets the maximum stack backtrace depth of the asynchronous task function.
+
+**Since:** 26.0.1
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| [OH_HiDebug_ProfilerOptions](capi-hidebug-oh-hidebug-profileroptions.md)* opts | Pointer to the **OH_HiDebug_ProfilerOptions** struct. It cannot be **NULL**. |
+| uint32_t depth | Maximum asynchronous task stack backtrace depth. The value range is [1, 256]. |
+
+**Return**
+
+| Type | Description |
+| -- | -- |
+| [HiDebug_ErrorCode](capi-hidebug-type-h.md#hidebug_errorcode) | Result codes:<br>         **HIDEBUG_SUCCESS**: Operation successful.<br>         **HIDEBUG_RES_PROF_INVALID_ARG**: opts is a null pointer.<br>         **HIDEBUG_RES_PROF_INVALID_MAX_ASYNC_TASK_STACK_DEPTH**: The resource collection asynchronous task stack backtrace depth parameter is invalid.|
+
+### OH_HiDebug_SetSampleIntervalBytes()
+
+```c
+HiDebug_ErrorCode OH_HiDebug_SetSampleIntervalBytes(OH_HiDebug_ProfilerOptions* opts, uint32_t bytes)
+```
+
+**Description**
+
+Sets the sampling interval in bytes.
+
+**Since:** 26.0.1
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| [OH_HiDebug_ProfilerOptions](capi-hidebug-oh-hidebug-profileroptions.md)* opts | Pointer to the **OH_HiDebug_ProfilerOptions** struct. It cannot be NULL. |
+| uint32_t bytes | Sampling interval. The value range is [384, 4294967295], and the unit is byte. |
+
+**Return**
+
+| Type | Description |
+| -- | -- |
+| [HiDebug_ErrorCode](capi-hidebug-type-h.md#hidebug_errorcode) | Result codes:<br>         **HIDEBUG_SUCCESS**: Operation successful.<br>         **HIDEBUG_RES_PROF_INVALID_ARG**: opts is a null pointer.<br>         **HIDEBUG_RES_PROF_INVALID_SAMPLE_INTERVAL**: Invalid sampling interval parameter. |
+
+### OH_HiDebug_SetStatisticsIntervalSec()
+
+```c
+HiDebug_ErrorCode OH_HiDebug_SetStatisticsIntervalSec(OH_HiDebug_ProfilerOptions* opts, uint32_t seconds)
+```
+
+**Description**
+
+Sets the statistical interval, in s.
+
+**Since:** 26.0.1
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| [OH_HiDebug_ProfilerOptions](capi-hidebug-oh-hidebug-profileroptions.md)* opts | Pointer to the **OH_HiDebug_ProfilerOptions** struct, which cannot be NULL. |
+| uint32_t seconds | Statistical interval. The value range is [1, 3600], in s. |
+
+**Return**
+
+| Type | Description |
+| -- | -- |
+| [HiDebug_ErrorCode](capi-hidebug-type-h.md#hidebug_errorcode) | Result codes:<br>         **HIDEBUG_SUCCESS**: Operation successful.<br>         **HIDEBUG_RES_PROF_INVALID_ARG**: opts is a null pointer.<br>         **HIDEBUG_RES_PROF_INVALID_STATISTICS_INTERVAL**: The statistics interval parameter is invalid. |
+
+### OH_HiDebug_SetMaxStackDepth()
+
+```c
+HiDebug_ErrorCode OH_HiDebug_SetMaxStackDepth(OH_HiDebug_ProfilerOptions* opts, uint32_t depth)
+```
+
+**Description**
+
+Sets the maximum backtrace depth.
+
+**Since:** 26.0.1
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| [OH_HiDebug_ProfilerOptions](capi-hidebug-oh-hidebug-profileroptions.md)* opts | Pointer to the **OH_HiDebug_ProfilerOptions** struct, which cannot be NULL. |
+| uint32_t depth | Maximum backtrace depth. The value range is [1, 30]. |
+
+**Return**
+
+| Type | Description |
+| -- | -- |
+| [HiDebug_ErrorCode](capi-hidebug-type-h.md#hidebug_errorcode) | Result codes:<br>         **HIDEBUG_SUCCESS**: Operation successful.<br>         **HIDEBUG_RES_PROF_INVALID_ARG**: opts is a null pointer.<br>         **HIDEBUG_RES_PROF_INVALID_MAX_STACK_DEPTH**: invalid maximum backtrace depth parameter. |
+
+### OH_HiDebug_SetFilterSize()
+
+```c
+HiDebug_ErrorCode OH_HiDebug_SetFilterSize(OH_HiDebug_ProfilerOptions* opts, uint32_t size)
+```
+
+**Description**
+
+Sets the memory allocation filter size.
+
+**Since:** 26.0.1
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| [OH_HiDebug_ProfilerOptions](capi-hidebug-oh-hidebug-profileroptions.md)* opts | Pointer to the **OH_HiDebug_ProfilerOptions** struct, which cannot be NULL. |
+| uint32_t size | Filter size threshold. The value range is [1, 4294967295], in bytes. |
+
+**Return**
+
+| Type | Description |
+| -- | -- |
+| [HiDebug_ErrorCode](capi-hidebug-type-h.md#hidebug_errorcode) | Result codes:<br>         **HIDEBUG_SUCCESS**: Operation successful.<br>         **HIDEBUG_RES_PROF_INVALID_ARG**: opts is a null pointer.<br>         **HIDEBUG_RES_PROF_INVALID_FILTER_SIZE**: The filter size parameter is invalid. |
+
+### OH_HiDebug_SetMaxDurationSec()
+
+```c
+HiDebug_ErrorCode OH_HiDebug_SetMaxDurationSec(OH_HiDebug_ProfilerOptions* opts, uint32_t seconds)
+```
+
+**Description**
+
+Sets the maximum collection duration, in seconds.
+
+**Since:** 26.0.1
+
+**Parameters:**
+
+| Name | Description |
+| -- | -- |
+| [OH_HiDebug_ProfilerOptions](capi-hidebug-oh-hidebug-profileroptions.md)* opts | Pointer to the **OH_HiDebug_ProfilerOptions** struct. It cannot be NULL. |
+| uint32_t seconds | Maximum collection duration. The value range is [1, 3600], in seconds. |
+
+**Returns:**
+
+| Type | Description |
+| -- | -- |
+| [HiDebug_ErrorCode](capi-hidebug-type-h.md#hidebug_errorcode) | Result codes:<br>         **HIDEBUG_SUCCESS**: Operation successful.<br>         **HIDEBUG_RES_PROF_INVALID_ARG**: opts is a null pointer.<br>         **HIDEBUG_RES_PROF_INVALID_MAX_DURATION**: The maximum continuous collection time parameter is invalid. |
+
+### OH_HiDebug_SetStackTraceMode()
+
+```c
+HiDebug_ErrorCode OH_HiDebug_SetStackTraceMode(OH_HiDebug_ProfilerOptions *opts, OH_HiDebug_ProfilerStackTraceMode mode)
+```
+
+**Description**
+
+Sets the call stack tracing mode.
+
+**Since:** 26.0.1
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| [OH_HiDebug_ProfilerOptions](capi-hidebug-oh-hidebug-profileroptions.md) *opts | Pointer to the **OH_HiDebug_ProfilerOptions** struct, which cannot be NULL. |
+| [OH_HiDebug_ProfilerStackTraceMode](capi-hidebug-type-h.md#oh_hidebug_profilerstacktracemode) mode | Call stack tracing mode. |
+
+**Return**
+
+| Type | Description |
+| -- | -- |
+| [HiDebug_ErrorCode](capi-hidebug-type-h.md#hidebug_errorcode) | Result codes:<br>         **HIDEBUG_SUCCESS**: Operation successful.<br>         **HIDEBUG_RES_PROF_INVALID_ARG**: opts is a null pointer.<br>         **HIDEBUG_RES_PROF_INVALID_STACK_TRACE_MODE**: Invalid call stack tracing mode. |
+
+### OH_HiDebug_StartProfilerWithOptions()
+
+```c
+HiDebug_ErrorCode OH_HiDebug_StartProfilerWithOptions(OH_HiDebug_ResourceType type, OH_HiDebug_ProfilerOptions* opts, OH_HiDebug_ProfilingCallback callback)
+```
+
+**Description**
+
+Starts the resource allocation stack information collection function of the current process based on the specified resource type and configuration.
+
+**Since:** 26.0.1
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| [OH_HiDebug_ResourceType](capi-hidebug-type-h.md#oh_hidebug_resourcetype) type | Resource collection type (**OH_HiDebug_ResourceType**). |
+| [OH_HiDebug_ProfilerOptions](capi-hidebug-oh-hidebug-profileroptions.md)* opts | Pointer to the configured **OH_HiDebug_ProfilerOptions** struct. It cannot be NULL. |
+| [OH_HiDebug_ProfilingCallback](capi-hidebug-type-h.md#oh_hidebug_profilingcallback) callback | Callback invoked to return the collection result. |
+
+**Return**
+
+| Type | Description |
+| -- | -- |
+| [HiDebug_ErrorCode](capi-hidebug-type-h.md#hidebug_errorcode) | Result codes:<br>         **HIDEBUG_RES_PROF_SUCCESS**: Resource collection started successfully.<br>         **HIDEBUG_RES_PROF_INVALID_ARG**: opts or callback is a null pointer.<br>         **HIDEBUG_RES_PROF_INVALID_MAX_DURATION**: The maximum continuous collection time parameter is invalid.<br>         **HIDEBUG_RES_PROF_INVALID_FILTER_SIZE**: The filter size parameter is invalid.<br>         **HIDEBUG_RES_PROF_INVALID_MAX_STACK_DEPTH**: The maximum backtrace depth parameter is invalid.<br>         **HIDEBUG_RES_PROF_INVALID_STATISTICS_INTERVAL**: The statistics interval parameter is invalid.<br>         **HIDEBUG_RES_PROF_INVALID_SAMPLE_INTERVAL**: The sampling interval parameter is invalid.<br>         **HIDEBUG_RES_PROF_INVALID_MAX_ASYNC_NESTING_DEPTH**: The resource collection asynchronous nesting depth parameter is invalid.<br>         **HIDEBUG_RES_PROF_INVALID_MAX_ASYNC_TASK_STACK_DEPTH**: The resource collection asynchronous task stack backtrace depth parameter is invalid.<br>         **HIDEBUG_RES_PROF_INVALID_STACK_TRACE_MODE**: Invalid call stack tracing mode.<br>         **HIDEBUG_RES_PROF_INVALID_RESOURCE_TYPE**: The resource collection type parameter is invalid.<br>         **HIDEBUG_RES_PROF_PERMISSION_DENIED**: Insufficient permission for resource collection.<br>         **HIDEBUG_RES_PROF_ALREADY_STARTED**: Resource collection started repeatedly.<br>         **HIDEBUG_RES_PROF_PROCESS_OVERLIMIT**: The number of parallel processes for resource collection exceeds the limit. A maximum of 4 different applications can collect in parallel on the whole system, and a maximum of 2 processes can collect in parallel in an application.<br>         **HIDEBUG_RES_PROF_CONFLICT**: Resource collection conflicts with command line tools or system collection tasks.<br>         **HIDEBUG_RES_PROF_DAILY_QUOTA_EXCEEDED**: The daily quota for resource collection exceeds the limit. A maximum of 4 collections are allowed per day on the whole system, and a maximum of 2 collections are allowed per day per application.<br>         **HIDEBUG_RES_PROF_CPU_OVERLOADED**: The CPU usage of the whole system exceeds 70%.<br>         **HIDEBUG_RES_PROF_MEM_PRESSURE_CRITICAL**: The available memory of the entire system is lower than 2 GB.<br>         **HIDEBUG_RES_PROF_STORAGE_PRESSURE_CRITICAL**: The available storage space of the entire system is lower than the storage threshold. The threshold is the larger value of 3% of the total storage capacity and 15 GB.<br>         **HIDEBUG_RES_PROF_FAILURE**: Failed to start resource collection. |
+
+

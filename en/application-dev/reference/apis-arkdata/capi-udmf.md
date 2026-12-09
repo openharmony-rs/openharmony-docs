@@ -2,10 +2,10 @@
 <!--Kit: ArkData-->
 <!--Subsystem: DistributedDataManager-->
 <!--Owner: @jcwen-->
-<!--Designer: @junathuawei1; @zph000-->
+<!--Designer: @xuexuexuehc-->
 <!--Tester: @lj_liujing; @yippo; @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=0fca7c152f15931be356eaaefd37fcbd0f832eea translatedAt=2026-09-15T11:28:50.295Z pushedAt=2026-09-16T07:50:15.704Z -->
+<!-- md-trans-meta sourceCommit=d92e24eb4c0dc856d7d28c1028e05b77d433889d translatedAt=2026-12-01T01:32:12.306Z pushedAt=2026-12-04T08:49:48.836Z nl=1 -->
 
 ## Overview
 

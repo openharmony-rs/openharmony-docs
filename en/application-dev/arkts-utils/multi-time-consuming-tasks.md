@@ -5,7 +5,7 @@
 <!--Designer: @weng-changcheng-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=5f2bc820d02c0fb06b1bd1ea2345bc0bf048c408 translatedAt=2026-11-04T09:25:17.889Z pushedAt=2026-11-04T12:47:44.684Z nl=1 -->
+<!-- md-trans-meta sourceCommit=ff07368b74497900a3c38b7eae5b6166df306c26 translatedAt=2026-12-01T04:20:46.881Z pushedAt=2026-12-02T07:40:54.796Z nl=1 -->
 
 When multiple tasks are executed simultaneously, the execution time and the time to return data may vary due to differences in task complexity. If the host thread requires data from all tasks once they are completed, this can be achieved using [TaskGroup](../reference/apis-arkts/js-apis-taskpool.md#taskgroup10).
 
@@ -78,7 +78,9 @@ This example uses image loading of multiple tasks to illustrate the process.
          }
        }
      }
-     // The length of iconItemSourceList is 360
+     // Expected log: The length of iconItemSourceList is 360
      console.info('The length of iconItemSourceList is ' + (iconItemSourceList?.length ?? 0));
-   })
+   }).catch((e: BusinessError) => {
+     console.error(`taskpool execute error, code: ${e.code}, message is: ${e.message}`);
+   });
    ```

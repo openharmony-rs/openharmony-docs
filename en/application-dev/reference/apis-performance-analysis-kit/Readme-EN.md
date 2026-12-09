@@ -20,7 +20,7 @@
   - [@ohos.hiviewdfx.hiRetrieval (Application Grayscale)](js-apis-hiretrieval.md)
   - [@ohos.hiviewdfx.jsLeakWatcher (ArkTS Leak Watcher)](js-apis-jsleakwatcher.md)
   <!--Del-->
-  - [@ohos.hiSysEvent (HiSysEvent)(System API)](js-apis-hisysevent-sys.md)
+  - [@ohos.hiSysEvent (System Event Logging) (System API)](js-apis-hisysevent-sys.md)
   - [@ohos.logLibrary (Log Library) (System API)](js-apis-loglibrary-sys.md)
   <!--DelEnd-->
   - APIs No Longer Maintained<!--performance-analysis-arkts-dep-->

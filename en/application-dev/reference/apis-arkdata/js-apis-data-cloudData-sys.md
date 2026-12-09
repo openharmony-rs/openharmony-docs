@@ -5,7 +5,7 @@
 <!--Designer: @lvcong_oh-->
 <!--Tester: @ltttjs; @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=55b1556353cdc8a2e309705642d169ae2df47adf translatedAt=2026-09-15T11:58:57.700Z pushedAt=2026-09-16T07:50:15.720Z -->
+<!-- md-trans-meta sourceCommit=5d302aee0a10d65eb99032e758e93311ed002f89 translatedAt=2026-12-01T01:34:24.300Z pushedAt=2026-12-04T08:49:48.849Z nl=1 -->
 
 The **cloudData** module provides APIs for implementing device-cloud sync and device-cloud sharing.
 
@@ -22,7 +22,7 @@ The **cloudData** module provides the following functionalities:
 - [Config](#config): provides APIs for setting device-cloud sync, including enabling and disabling device-cloud sync, clearing data, and notifying data changes.
 - [sharing](#sharing11): provides APIs for device-cloud sharing, including sharing or unsharing data, exiting a share, changing the privilege on the shared data, querying participants, confirming an invitation, changing a confirmed invitation, and querying shared resources.
 
-> **NOTE**
+> **NOTE** 
 >
 > - The initial APIs of this module are supported since API version 10. Newly added APIs will be marked with a superscript to indicate their earliest API version.
 >
@@ -570,7 +570,7 @@ Notifies the data changes in the cloud. This API uses an asynchronous callback t
 
 **Required permissions**: ohos.permission.CLOUDDATA_CONFIG
 
-Represents the data sharing result.
+**System capability**: SystemCapability.DistributedDataManager.CloudSync.Server
 
 **Parameters**
 
@@ -622,7 +622,7 @@ Notifies the data changes in the cloud. This API uses a promise to return the re
 
 **Required permissions**: ohos.permission.CLOUDDATA_CONFIG
 
-Represents the data sharing result.
+**System capability**: SystemCapability.DistributedDataManager.CloudSync.Server
 
 **Parameters**
 
@@ -1467,7 +1467,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | 201      | Permission verification failed, usually the result returned by VerifyAccessToken. |
 | 202      | Permission verification failed, application is not a system application. |
 | 801      | Capability not supported because the device does not support the device-cloud capability. |
-| 14800001 | Invalid arguments. Possible causes: Empty conditions. |
+| 14800001 | Invalid arguments. Possible causes: 1. Empty conditions. |
 
 **Example**
 

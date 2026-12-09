@@ -518,7 +518,7 @@ abilityToolAccessCtrl.updateRemoteGrantStatus(abilityToolAccessCtrl.RemoteGrantS
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | -------- | -------- | -------- | -------- | -------- |
-| challenge | string | 否 | 是 | 防重放挑战值，用于防止重放攻击。合法的challenge由[generateControlledDevicePackage](#abilitytoolaccessctrlgeneratecontrolleddevicepackage)接口获取。<br>默认值：空字符串。 |
+| challenge | string | 否 | 是 | 防重放挑战值，用于防止重放攻击。合法的challenge由[generateControlledDevicePackage()](#abilitytoolaccessctrlgeneratecontrolleddevicepackage)接口获取。<br>默认值：空字符串。 |
 | remoteControlTicket | string | 否 | 是 | 可信设备的远程控制凭证，用于远程控制场景同账号下可信设备的身份验证。<br>默认值：空字符串。 |
 | controlledDeviceName | string | 否 | 是 | 被控设备的设备名称。<br>默认值：空字符串。 |
 | controllerDeviceName | string | 否 | 是 | 主控设备的设备名称。<br>默认值：空字符串。 |

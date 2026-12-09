@@ -4,7 +4,8 @@
 <!--Owner: @wang_zhaoyong-->
 <!--Designer: @weng-changcheng-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
-<!--Adviser: @ge-yafang-->
+<!--Adviser: @k1ngqaquuu-->
+<!-- md-trans-meta sourceCommit=a0246a0b8b20295fc1c764cfb5bb621a2107660b translatedAt=2026-12-01T04:25:22.937Z pushedAt=2026-12-02T07:41:02.013Z nl=1 -->
 
 In multithreaded concurrency scenarios, such as creating background threads via TaskPool or Worker, data interaction between different threads is necessary. Due to memory isolation between threads, inter-thread communication objects must implement value copying or memory sharing through serialization.
 
@@ -20,4 +21,4 @@ Currently, ArkTS supports the following types of objects for inter-thread commun
 - [ArrayBuffer objects](arraybuffer-object.md): used for efficient transmission of binary data, suitable for large segments of contiguous memory data (such as image or audio raw data).
 - [SharedArrayBuffer objects](shared-arraybuffer-object.md): ArkTS supports shared memory across multiple threads, allowing direct access to the same memory area between threads, enhancing data transfer efficiency.
 - [Transferable objects (NativeBinding objects)](transferabled-object.md): ArkTS supports transferring object ownership across threads (such as file descriptors and graphics resources), after which the original thread no longer has access rights.
-- [Sendable objects](arkts-sendable.md): Objects that comply with the ArkTS language specification and can be shared, must be marked with the [@Sendable decorator](arkts-sendable.md#sendable-decorator) and meet Sendable constraints. For details, see [Usage Rules and Constraints for Sendable](sendable-constraints.md).
+- [Sendable objects](arkts-sendable.md): Shareable objects that conform to the ArkTS language specification. For supported data types, see [Sendable supported data types](arkts-sendable.md#sendable-data-types). They must satisfy the Sendable constraints. For details, see [Sendable usage rules and constraints](sendable-constraints.md).

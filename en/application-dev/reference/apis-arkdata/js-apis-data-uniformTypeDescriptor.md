@@ -2,10 +2,10 @@
 <!--Kit: ArkData-->
 <!--Subsystem: DistributedDataManager-->
 <!--Owner: @jcwen-->
-<!--Designer: @junathuawei1; @zph000-->
+<!--Designer: @xuexuexuehc-->
 <!--Tester: @lj_liujing; @yippo; @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=fadd7d812e259ee0411353f410f7f8f5e48ebdff translatedAt=2026-09-15T13:56:53.373Z pushedAt=2026-09-16T07:50:15.757Z -->
+<!-- md-trans-meta sourceCommit=d92e24eb4c0dc856d7d28c1028e05b77d433889d translatedAt=2026-12-01T01:39:12.256Z pushedAt=2026-12-04T08:49:48.860Z nl=1 -->
 
 This module abstracts and defines uniform data types to uniformly represent and manage the hierarchy and belonging relationships of various data types (for example, JPEG belongs to IMAGE, and IMAGE belongs to MEDIA), facilitating consistent data interaction across modules and applications. For details about the design principles, see [Prebuilt UTDs](../../database/uniform-data-type-list.md).
 

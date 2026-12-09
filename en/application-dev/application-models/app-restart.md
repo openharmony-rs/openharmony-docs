@@ -1,4 +1,4 @@
-# App Restart
+# Application Restart
 
 <!--Kit: Ability Kit-->
 <!--Subsystem: Ability-->
@@ -6,14 +6,13 @@
 <!--Designer: @wendel-->
 <!--Tester: @liangchengguang-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=4e0381b7e020c41db397612c40b40dfd307459e8 translatedAt=2026-08-18T01:28:31.531Z pushedAt=2026-08-18T03:50:13.252Z -->
+<!-- md-trans-meta sourceCommit=4bad8126d6f63924da12d96cf1b3dfae2cb11cb2 translatedAt=2026-12-01T03:25:40.230Z pushedAt=2026-12-03T08:38:07.907Z nl=1 -->
 
 App restart is used to reinitialize an app or restore its normal state in different scenarios. The system provides proactive app restart, proactive atomic service restart, and passive app restart for fault recovery. Developers can select an appropriate solution based on actual requirements.
 
 ## App Proactive Restart for Reinitialization
 
 The system provides two ways to proactively restart an app: restart without retaining the application window and restart with the application window retained. The following table compares the capabilities of the two proactive restart methods. You can select a method based on your service requirements.
-
 | Comparison Dimension | Restart Without Retaining the Application Window | Restart with the Application Window Retained |
 | --------- | ------------------- | ----------------- |
 | Applicable Scenario | The app encounters an internal state issue and needs complete reinitialization; the app completes a dynamic update and needs to start from the initial state. | The app encounters an internal state issue and needs complete reinitialization without exposing the home screen; the app completes a dynamic update and needs to start from the initial state without exposing the home screen. |
@@ -22,18 +21,14 @@ The system provides two ways to proactively restart an app: restart without reta
 
 ### Restart Without Retaining the Application Window
 
-Since API version 12, ApplicationContext provides the [restartApp](../reference/apis-ability-kit/js-apis-inner-application-applicationContext.md#applicationcontextrestartapp12) API to proactively restart the app and start the specified UIAbility. The current application window is not retained during the restart, which is equivalent to completely restarting the app. The onDestroy lifecycle callback of the Ability in the app is not triggered during the restart.
+Since API version 12, ApplicationContext provides the [restartApp()](../reference/apis-ability-kit/js-apis-inner-application-applicationContext.md#applicationcontextrestartapp12) API to proactively restart the app and start the specified UIAbility. The current application window is not retained during the restart, which is equivalent to completely restarting the app. The onDestroy lifecycle callback of the Ability in the app is not triggered during the restart.
 
 The following constraints and limitations apply:
-
 - This API can be called only from the main thread.
-
 - The app to be restarted must be in the focused state.
-
 - Repeatedly calling the restart API within 3 seconds is not supported.
 
 Sample code:
-
 <!-- @[restartapp_withoutWindow](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Ability/restartapp/entry/src/main/ets/pages/Index.ets) --> 
 
 ``` TypeScript
@@ -80,22 +75,18 @@ struct Index {
 
 ### Restarting with the Application Window Retained
 
-Since API version 22, UIAbilityContext provides the [restartApp](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#restartapp22) API, which restarts the process where the current UIAbility resides and starts a specified UIAbility in the app. Unlike the restartApp API of ApplicationContext, this API allows you to retain the current window or switch to a new window. During the restart, the onDestroy lifecycle callback of the Ability in the process is not triggered.
+Since API version 22, UIAbilityContext provides the [restartApp()](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#restartapp22) API, which restarts the process where the current UIAbility resides and starts a specified UIAbility in the app. Unlike the restartApp API of ApplicationContext, this API allows you to retain the current window or switch to a new window. During the restart, the onDestroy lifecycle callback of the Ability in the process is not triggered.
 
 The following constraints and limitations apply:
-
 - This API can be called only from the main thread.
-
 - The app to be restarted must be in the focused state.
-
 - Repeatedly calling the restart API within 3 seconds is not supported.
 
 Sample code:
 
 1. Specify the current UIAbility to refresh the current window to its initial state after the restart.
-
    <!-- @[restartapp_withOldWindow](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Ability/restartapp/entry/src/main/ets/pages/Index2.ets) --> 
-
+   
    ``` TypeScript
    import { hilog } from '@kit.PerformanceAnalysisKit';
    import { common, Want } from '@kit.AbilityKit';
@@ -137,9 +128,8 @@ Sample code:
    ```
 
 2. Specify another UIAbility in the app to jump to and open a new Ability window after the restart.
-
    <!-- @[restartapp_withNewWindow](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Ability/restartapp/entry/src/main/ets/pages/Index3.ets) --> 
-
+   
    ``` TypeScript
    import { hilog } from '@kit.PerformanceAnalysisKit';
    import { common, Want } from '@kit.AbilityKit';
@@ -182,12 +172,10 @@ Sample code:
 
 ## Active Restart of an Atomic Service
 
-Since API version 20, the system provides a dedicated restart API [restartSelfAtomicService](../reference/apis-ability-kit/js-apis-app-ability-abilityManager.md#abilitymanagerrestartselfatomicservice20) for atomic services, which is used to trigger an atomic service update and restart the current atomic service. During the restart, the current atomic service window is not retained, and the onDestroy lifecycle callback of the old Ability is not triggered.
+Since API version 20, the system provides a dedicated restart API [restartSelfAtomicService()](../reference/apis-ability-kit/js-apis-app-ability-abilityManager.md#abilitymanagerrestartselfatomicservice20) for atomic services, which is used to trigger an atomic service update and restart the current atomic service. During the restart, the current atomic service window is not retained, and the onDestroy lifecycle callback of the old Ability is not triggered.
 
 The following constraints and limitations apply:
-
 - Only atomic services launched in standalone window mode are supported.
-
 - Repeatedly calling the restart API within 3 seconds is not supported.
 
 An atomic service is a special form of an app and can also be restarted by following [App Proactive Restart for Reinitialization](#app-proactive-restart-for-reinitialization).

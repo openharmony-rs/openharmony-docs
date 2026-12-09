@@ -485,6 +485,20 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar
 
 **Valid since**: 26.0.1
 
+## ohos.permission.vehicle.FAULT_MANAGER_PLATFORM
+
+Allows an application to access APIs for fault management in the vehicle system.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: cars
+
+**Valid since**: 26.0.1
+
 ## ohos.permission.vehicle.CONTROL_HVAC
 
 Allows an application to set the status of the mating part (air conditioner).
@@ -2260,6 +2274,34 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar
 **Supported devices**: cars
 
 **Valid since**: 26.0.1
+
+## ohos.permission.vehicle.ACCESS_DFT_LOG
+ 
+Allows a system application to read directory logs of the vehicle log service, Bluetooth, system stability, and system upgrades.
+ 
+**Permission level**: system_basic
+ 
+**Authorization mode**: system_grant
+ 
+**Certificate-based authorization**: true
+ 
+**Supported devices**: cars
+ 
+**Since**: 26.0.1
+
+## ohos.permission.vehicle.CAR_LOG_SERVICE
+ 
+Allows a system application to send commands to collect logs.
+ 
+**Permission level**: system_basic
+ 
+**Authorization mode**: system_grant
+ 
+**Certificate-based authorization**: true
+ 
+**Supported devices**: cars
+ 
+**Since**: 26.0.1
 
 ## ohos.permission.ASSIST_DEVICE_UPDATE
 
@@ -8884,6 +8926,34 @@ Allows an application to call the genuine device authentication API to perform d
  
 **Valid since**: 26.0.1
 
+## ohos.permission.vehicle.MMA_OCCUPANT
+ 
+Allows an in-vehicle application to obtain occupant status, including seat occupancy and occupant types.
+ 
+**Permission level**: system_basic
+ 
+**Authorization mode**: system_grant
+ 
+**Certificate-based authorization**: true
+ 
+**Supported devices**: cars
+ 
+**Valid since**: 26.0.1
+ 
+## ohos.permission.vehicle.MMA_CARSTATUS
+ 
+Allows an in-vehicle application to obtain the real-time status of vehicle components.
+ 
+**Permission level**: system_basic
+ 
+**Authorization mode**: system_grant
+ 
+**Certificate-based authorization**: true
+ 
+**Supported devices**: cars
+ 
+**Valid since**: 26.0.1
+
 ## ohos.permission.vehicle.SHUTDOWN
 
 Allows a system application to turn off the vehicle cabin power.
@@ -9219,3 +9289,75 @@ Allows an application to subscribe to SteerWheelButton (SWB) key events.
 **Supported devices**: cars
 
 **Since**: 26.0.1
+
+## ohos.permission.vehicle.AALE_LIGHTRES_SERVICE
+
+Allows an application to bind to the Light Resource Management Service (LightResManagerService).
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: cars
+
+**Since**: 26.0.1
+
+## ohos.permission.vehicle.AALE_AMBIENT_SERVICE
+
+Allows an application to bind to the automotive ambient light engine service (AaleService).
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: cars
+
+**Since**: 26.0.1
+
+## ohos.permission.vehicle.ACCESS_HUD_SERVICE
+
+Allows a system application to access the head-up display (HUD) management service.
+
+With this permission, the application can turn the HUD on/off, adjust its height and brightness, and retrieve HUD calibration parameters.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: cars
+
+**Valid since**: 26.0.1
+
+## ohos.permission.vehicle.DISTRACTION_STRATEGY
+
+Allows a system application to integrate with driver safety distraction mitigation capabilities.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: cars
+
+**Valid since**: 26.0.1
+
+## ohos.permission.vehicle.VEHICLE_CONTROL_STRATEGY
+
+Allows a system application to integrate with driver safety and vehicle control safety capabilities.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: cars
+
+**Valid since**: 26.0.1

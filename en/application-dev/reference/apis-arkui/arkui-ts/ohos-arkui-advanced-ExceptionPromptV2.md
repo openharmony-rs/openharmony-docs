@@ -1,12 +1,11 @@
 # ExceptionPromptV2
-
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
 <!--Owner: @wangrunsen-->
 <!--Designer: @YanSanzo-->
 <!--Tester: @ybhou1993-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=3d1075d2494a6247e95c6fc8e72638db15a80c54 translatedAt=2026-08-10T02:21:51.382Z pushedAt=2026-08-10T03:33:11.041Z -->
+<!-- md-trans-meta sourceCommit=c35adf1d4526f35066923c263946b802d6810fd9 translatedAt=2026-12-01T01:55:55.702Z pushedAt=2026-12-04T08:49:48.897Z nl=1 -->
 
 The **ExceptionPromptV2** component is used when an exception occurs and the exception content needs to be prompted.
 
@@ -47,6 +46,7 @@ Defines an exception prompt component, which is used when there is an exception 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Device behavior differences:** The actual device types supported by this API (phone, PC/2-in-1 device, tablet, and TV) are fewer than those supported by its system capability (phone, PC/2-in-1 device, tablet, TV, and wearable). Due to hardware capability restrictions, calling this API on wearables results in a runtime exception indicating that the API is undefined.
+
 
 | Name | Type | Mandatory | Decorator | Description |
 | -------- | -------- | -------- | -------- | -------- |
@@ -225,7 +225,6 @@ struct Index {
 Since API version 26.0.0, this example uses a custom dialog box to set an exception prompt of the dialog box type.
 
 ```ts
-import { promptAction } from '@kit.ArkUI';
 import { ExceptionPromptV2, MarginTypeV2, PromptOptionsV2 } from '@kit.ArkUI';
 
 @Entry
@@ -273,7 +272,7 @@ struct Index1 {
         .margin({ top: 420 })
         .zIndex(999)
         .onClick(() => {
-          promptAction.openCustomDialog({
+          this.getUIContext().getPromptAction().openCustomDialog({
             builder: () => {
               this.customDialogComponent()
             },

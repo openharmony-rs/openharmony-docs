@@ -3,8 +3,9 @@
 <!--Subsystem: BundleManager-->
 <!--Owner: @wanghang904-->
 <!--Designer: @hanfeng6-->
-<!--Tester: @kongjing2-->
-<!--Adviser: @Brilliantry_Rui-->
+<!--Tester: @memghaiyang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=eb20b7ff435396b55331bb9ebecd46664f4d40d4 translatedAt=2026-12-01T03:28:09.618Z pushedAt=2026-12-02T08:07:19.477Z nl=1 -->
 
 
 During application development, you must configure tags to identify an application, such as the bundle name and application icon. This topic describes some key tags.
@@ -33,78 +34,74 @@ The [FA model](ability-terminology.md#fa-model) does not support direct configur
 
 ### Configuring the Entry Icon and Entry Label
 
-#### Configuration Methods
+1. Configuring the Entry Icon and Entry Label
 
-In the FA model, the entry icon and entry label are the values of **icon** and **label** configured for a PageAbility.
+   The entry icon and entry label of the FA model are the icon and label configured for a Page-type Ability.
 
-For details about the configuration rules, see [PageAbility Component](pageability-configuration.md). Configure the following fields under **abilities** in the **config.json** file:
-* **icon**: index of the resource file. The icon must be configured in the resource file on DevEco Studio, and the path of the icon must be **/resource/base/media**. An example value is **$media:ability_icon**.
-* **label**: index of the resource file. It identifies the name of the ability presented to users. The label value can be an ability name or a resource index to the ability name in multiple languages.
+   For the icon and label configuration of PageAbility, refer to [PageAbility Component Configuration](pageability-configuration.md). Configure the following under the abilities tag in the config.json file:
+     * Configure the icon field, whose value is the index of the resource file. The icon must be placed in the resource file configured in DevEco Studio, with the path /resources/base/media. Example value: $media:ability_icon.
+     * Configure the label field, whose value is the index of the resource file and identifies the name displayed to the user for the Ability. The value can be the Ability name or the resource index of the name to support multiple languages.
 
-In the **skills** attribute of the PageAbility, if the **actions** value contains **action.system.home** and the **entities** value contains **entity.system.home**, the icon and label of this PageAbility is used as the application icon and label. If multiple PageAbilities address this condition, the icon and label of the first candidate PageAbility is used as the application icon and label. For details about the configuration, see [abilities](../quick-start/module-structure.md).
+   If, in the skills attribute of this PageAbility, the value of actions contains "action.system.home" and the value of entities contains "entity.system.home", the icon and label of this Ability are also used as the icon and label of the application. If multiple Abilities comply with the condition, the icon and label of the Ability that appears first are used as the icon and label of the application. For the icon and label configuration, refer to [abilities label description](../quick-start/module-structure.md).
 
-```json
-{
-  // ...
-  "module": {
-    // ...
-    "abilities": [
-      {
-        "skills": [
-          {
-            "entities": [
-              "entity.system.home"
-            ],
-            "actions": [
-              "action.system.home"
-            ]
-          }
-        ],
-        "orientation": "unspecified",
-        "formsEnabled": false,
-        "name": ".MainAbility",
-        "srcLanguage": "ets",
-        "srcPath": "MainAbility",
-        "icon": "$media:icon",
-        "description": "$string:MainAbility_desc",
-        "label": "$string:MainAbility_label",
-        "type": "page",
-        "visible": true,
-        "launchType": "singleton"
-      },
-      // ...
-    ]
-    // ...
-  }
-}
-```
+   ```json
+   {
+     "module": {
+       "abilities": [
+         {
+           "skills": [
+             {
+               "entities": [
+                 "entity.system.home"
+               ],
+               "actions": [
+                 "action.system.home"
+               ]
+             }
+           ],
+           "orientation": "unspecified",
+           "formsEnabled": false,
+           "name": ".MainAbility",
+           "srcLanguage": "ets",
+           "srcPath": "MainAbility",
+           "icon": "$media:icon",
+           "description": "$string:MainAbility_desc",
+           "label": "$string:MainAbility_label",
+           "type": "page",
+           "visible": true,
+           "launchType": "singleton"
+         }
+       ]
+     }
+   }
+   ```
 
-#### Control Rules
+2. Entry Icon and Label Control Rules
 
-The system strictly controls applications without icons to prevent malicious applications from deliberately configuring no icon to block uninstall attempts.
+   The system strictly controls applications without icons to prevent malicious applications from deliberately configuring no entry icon, which would make it impossible for users to find the location of the software and uninstall the application, thereby ensuring the security of user terminal devices to a certain extent.
 
-To hide an entry icon on the home screen, you must configure the **AllowAppDesktopIconHide** privilege.<!--Del--> For details, see [Application Privilege Configuration Guide](../../device-dev/subsystems/subsys-app-privilege-config-guide.md).<!--DelEnd--> The rules for displaying the entry icon and entry label are as follows:
+   If an application does need to hide its entry icon, configure the AllowAppDesktopIconHide application privilege<!--Del-->. For the specific configuration method, refer to [Application Privilege Configuration Guide](../../device-dev/subsystems/subsys-app-privilege-config-guide.md)<!--DelEnd-->. The detailed display rules for the entry icon and entry label are as follows.
 
-* The HAP file contains PageAbility configuration.
-  * An entry icon is set in the **abilities** field of the **config.json** file.
-    * The application does not have the privilege to hide its icon on the home screen.
-      * The system uses the icon configured for the PageAbility as the entry icon and displays it on the home screen. Touching this icon will direct the user to the home page of the PageAbility.
-      * The system uses the label configured for the PageAbility as the entry label and displays it on the home screen. If no label is configured, the system uses the bundle name of the application as the entry label and displays it on the home screen.
-    * The application has the privilege to hide its icon on the home screen.
-      * The application information is not returned when the home screen queries the information, and the entry icon and entry label of the application are not displayed on the home screen.
-  * No entry icon is set in the **abilities** field of the **config.json** file.
-    * The application does not have the privilege to hide its icon on the home screen.
-      * The system uses the icon specified in the system resource as the entry icon and displays it on the home screen. Touching this icon will direct the user to the application details page.
-      * The system uses the label configured for the PageAbility as the entry label and displays it on the home screen. If no label is configured, the system uses the bundle name of the application as the entry label and displays it on the home screen.
-    * The application has the privilege to hide its icon on the home screen.
+   * The HAP contains a PageAbility.
+    * The entry icon is set in the abilities tag of the config.json configuration file.
+      * The application does not have the privilege to hide icon.
+        * The system uses the icon configured for the PageAbility as the entry icon and displays it on the home screen. When the user clicks the icon, the page navigates to the home page of the PageAbility.
+        * The system uses the label configured for the PageAbility as the entry label and displays it on the home screen. If no label is configured, the system uses the bundleName of the application as the entry label and displays it on the home screen.
+      * The application has the privilege to hide icon.
+        * The application information is not returned during the home screen application query, and the corresponding entry icon and label are not displayed on the home screen.
+    * The entry icon is not set in the abilities tag of the config.json configuration file.
+      * The application does not have the privilege to hide icon.
+        * The system uses the icon in the system resource as the entry icon and displays it on the home screen. When the user clicks the icon, the page navigates to the corresponding application details page in application management.
+        * The system uses the label configured for the PageAbility as the entry label and displays it on the home screen. If no label is configured, the system uses the bundleName of the application as the entry label and displays it on the home screen.
+      * The application has the privilege to hide icon.
         * The application information is not returned when the home screen queries the information, and the entry icon and entry label of the application are not displayed on the home screen.
 
-* The HAP file does not contain PageAbility configuration.
-  * The application does not have the privilege to hide its icon on the home screen.
-    * The system uses the icon specified in the system resource as the entry icon and displays it on the home screen. Touching this icon will direct the user to the application details page.
-    * The system uses the bundle name of the application as the entry label and displays it on the home screen.
-  * The application has the privilege to hide its icon on the home screen.
-    * The application information is not returned when the home screen queries the information, and the entry icon and entry label of the application are not displayed on the home screen.
+   * The HAP does not contain PageAbility.
+    * The application does not have the privilege to hide the icon.
+      * The system uses the icon in the system resource as the entry icon and displays it on the home screen. When the user clicks the icon, the page jumps to the corresponding application details page in application management.
+      * The system uses the application's bundleName as the entry label and displays it on the home screen.
+    * The application has the privilege to hide its icon.
+      * The home screen application query does not return the application information, and the corresponding entry icon and label are not displayed on the home screen.
 
 ## Configuring Application Version Declaration
 

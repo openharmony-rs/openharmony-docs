@@ -5,10 +5,10 @@
 <!--Designer: @htt1997-->
 <!--Tester: @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=c07a5760b83f1fa45400fa3445af4d64e37a0206 translatedAt=2026-09-15T10:41:21.321Z pushedAt=2026-09-16T07:50:15.664Z -->
+<!-- md-trans-meta sourceCommit=681425e0f7793aea3550e6c6aa7bfb23a1b8e8ff translatedAt=2026-12-01T01:15:10.667Z pushedAt=2026-12-04T08:49:48.791Z nl=1 -->
 
 ```c
-typedef struct {...} OH_Predicates
+typedef struct OH_Predicates {...} OH_Predicates
 ```
 
 ## Overview

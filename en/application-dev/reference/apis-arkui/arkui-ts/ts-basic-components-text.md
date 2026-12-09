@@ -5,29 +5,30 @@
 <!--Designer: @xiangyuan6-->
 <!--Tester: @jiaoaozihao-->
 <!--Adviser: @Brilliantry_Rui-->
+<!-- md-trans-meta sourceCommit=11c5dbca4b335ee0b69fcc8c9d313001921345f6 translatedAt=2026-12-01T09:28:45.237Z pushedAt=2026-12-03T02:18:10.469Z nl=1 -->
 
 The **Text** component is used to display text content. It supports the configuration of font styles, text alignment, line height, and decorative lines. It also supports mixed arrangement of images and text, text selection, and text recognition. This component is applicable to various application scenarios where text information needs to be displayed.
 
->  **NOTE**
+> **NOTE**
 >
 > - This component is supported since API version 7. Newly added APIs will be marked with a superscript to indicate their earliest API version.
 >
 > - To set whether to clear the text selection and handle when the user touches outside the text component, use the [setTextSelectionClearPolicy](../arkts-apis-uicontext-uicontext.md#settextselectionclearpolicy) API.
 >
->  <!--RP3--><!--RP3End-->
+> <!--RP3--><!--RP3End-->
 
 
 ## Child Components
 
 This component can contain the [Span](ts-basic-components-span.md), [ImageSpan](ts-basic-components-imagespan.md), [SymbolSpan](ts-basic-components-symbolSpan.md), and [ContainerSpan](ts-basic-components-containerspan.md) child components.
 
->  **NOTE**
+> **NOTE**
 >
->  Use [child components](#child-components) to implement [text and image layout](../../../ui/arkts-text-image-layout.md) scenarios.
+> Use [child components](#child-components) to implement [text and image layout](../../../ui/arkts-text-image-layout.md) scenarios.
 
 ## APIs
 
-Text(content?: string \| Resource , value?: TextOptions)
+Text(content?: string \| Resource, value?: TextOptions)
 
 **Widget capability**: This API can be used in ArkTS widgets since API version 9.
 
@@ -39,8 +40,8 @@ Text(content?: string \| Resource , value?: TextOptions)
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
-| content | string \| [Resource](ts-types.md#resource) | No| Plain text. This parameter is required when the text content needs to be directly displayed. This parameter does not take effect when the subcomponent [Span](ts-basic-components-span.md) is contained or the [styled string](ts-universal-styled-string.md) is set.<br>Default value: **' '**<br>**NOTE**<br>Priority of displayed content: Styled string > Content of the **Span** component > Text content of the **Text** component.|
-| value<sup>11+</sup> | [TextOptions](#textoptions11) | No| Text component initialization option, which is used to configure the text controller. This parameter is required when the **TextController** feature needs to be used to control the text content and selection.<br>Default value: If this parameter is not set, the text controller is not used.<br>**Model restriction**: This API can be used only in the stage model.|
+| content | string \| [Resource](ts-types.md#resource) | No | Plain text. This parameter is required when the text content needs to be directly displayed. This parameter does not take effect when the subcomponent [Span](ts-basic-components-span.md) is contained or the [styled string](ts-universal-styled-string.md) is set.<br/>Default value: **' '**<br/>**NOTE**<br/>Priority of displayed content: Styled string > Content of the **Span** component > Text content of the **Text** component. |
+| value<sup>11+</sup> | [TextOptions](#textoptions11) | No | Text component initialization options, which are used to configure the text controller. This parameter is required when the **TextController** feature needs to be used to control the text content and selection.<br/>Default value: If this parameter is not set, the text controller is not used.<br/>**Model restriction**: This API can be used only in the stage model.|
 
 ## Attributes
 
@@ -85,7 +86,7 @@ In addition to the [universal attributes](ts-component-general-attributes.md), t
 | marqueeOptions<sup>18+</sup> | Sets the marquee effect for text.|
 | textOverflow | Sets the display mode for overflowing text.|
 | wordBreak<sup>11+</sup> | Sets the word break rule.|
-| punctuationOverflow | Sets whether to enable hanging punctuation at line ends.<br>**Since**: 26.0.0|
+| punctuationOverflow | Sets whether to enable hanging punctuation at line ends.<br/>**Since:** 26.0.0 |
 
 **Line and Paragraph**
 
@@ -102,7 +103,7 @@ In addition to the [universal attributes](ts-component-general-attributes.md), t
 | minLines<sup>22+</sup> | Sets the minimum number of lines in the text.|
 | optimizeTrailingSpace<sup>20+</sup> | Sets whether to optimize trailing spaces at line endings.|
 | textIndent<sup>10+</sup> | Sets the indent of the first line text.|
-| tailIndents | Sets the indent of the text tail.<br>**Since**: 26.0.0|
+| tailIndents | Sets the indent of the text tail.<br/>**Since:** 26.0.0 |
 
 **Font Adaptation**
 
@@ -121,7 +122,7 @@ In addition to the [universal attributes](ts-component-general-attributes.md), t
 | caretColor<sup>14+</sup> | Sets the color of the handle for the selected area in the text component.|
 | copyOption<sup>9+</sup> | Sets whether copy and paste operations are allowed.|
 | draggable<sup>9+</sup> | Sets the drag effect of the selected text.|
-| selectedBackgroundColor<sup>14+</sup> | Sets the background color of the selected text.|
+| selectedBackgroundColor<sup>14+</sup> | Sets the highlight color of the selected text. |
 | selection<sup>11+</sup> | Sets text selection.|
 | textSelectable<sup>12+</sup> | Sets whether the text is selectable and focusable.|
 
@@ -146,7 +147,7 @@ In addition to the [universal attributes](ts-component-general-attributes.md), t
 |------|------|
 | contentTransition<sup>20+</sup> | Text animation effect.|
 | enableHapticFeedback<sup>13+</sup> | Sets whether to enable haptic feedback.|
-| incrementalUpdatePolicy | Sets the incremental update policy for text rendering.<br>**Since**: 26.0.0|
+| incrementalUpdatePolicy | Sets the incremental update policy for text rendering.<br/>**Since**: 26.0.0 |
 | privacySensitive<sup>12+</sup> | Sets whether to enable privacy mode on widgets.|
 
 The following describes the details of each API.
@@ -165,11 +166,11 @@ A positive value moves the content upwards, while a negative value moves it down
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                      | Mandatory| Description                            |
 | ------ | -------------------------- | ---- | -------------------------------- |
-| value  | number&nbsp;\|&nbsp;[ResourceStr](ts-types.md#resourcestr) | Yes  | Offset of the text baseline. If the value is set to a percentage, the value is displayed as 0.<br>Unit: fp.<br>The [Resource](ts-types.md#resource) type is supported since API version 20.|
+| value  | number&nbsp;\|&nbsp;[ResourceStr](ts-types.md#resourcestr) | Yes   | Offset of the text baseline. If the value is set to a percentage, the value is displayed as 0.<br/>Unit: fp.<br/>The [Resource](ts-types.md#resource) type is supported since API version 20.|
 
 ### bindSelectionMenu<sup>11+</sup>
 
@@ -191,9 +192,9 @@ When [copyOption](#copyoption9) is set to **CopyOptions.None**, the setting of t
 >
 > This API cannot be called within [attributeModifier](ts-universal-attributes-attribute-modifier.md#attributemodifier).
 >
->  When [editMenuOptions](#editmenuoptions12) is used for configuring the text selection menu, the system's default style and trigger conditions are preserved.
+> When [editMenuOptions](#editmenuoptions12) is used for configuring the text selection menu, the system's default style and trigger conditions are preserved.
 >
->  In contrast, when [bindSelectionMenu](#bindselectionmenu11) is used, both the menu style and the trigger conditions are fully customizable.
+> In contrast, when [bindSelectionMenu](#bindselectionmenu11) is used, both the menu style and the trigger conditions are fully customizable.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -201,14 +202,14 @@ When [copyOption](#copyoption9) is set to **CopyOptions.None**, the setting of t
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name      | Type                                                        | Mandatory| Description                                                        |
 | ------------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
 | spanType     | [TextSpanType](#textspantype11)          | Yes  | Span type of the menu.              |
 | content      | [CustomBuilder](ts-types.md#custombuilder8)                  | Yes  | Content of the menu.                                            |
 | responseType | [TextResponseType](#textresponsetype11)  | Yes  | Response type of the menu.|
-| options      | [SelectionMenuOptions](ts-basic-components-richeditor.md#selectionmenuoptions) | No  | Options of the selection menu, which are used to customize the menu behavior. The options include callback configuration items such as menu appearance, disappearance, display, and hiding.<br>Default value: If this parameter is not set, the default selection menu configuration is used.                                            |
+| options      | [SelectionMenuOptions](ts-basic-components-richeditor.md#selectionmenuoptions) | No   | Options of the selection menu, which are used to customize the menu behavior. The options include callback configuration items such as menu appearance, disappearance, display, and hiding.<br/>Default value: If this parameter is not set, the default selection menu configuration is used.                                             |
 
 ### caretColor<sup>14+</sup>
 
@@ -240,11 +241,11 @@ Applies a transition animation to text content. The numeric flip animation is su
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                            | Mandatory| Description                                                      |
 | ------ | ------------------------------------------------ | ---- | ---------------------------------------------------------- |
-| transition  | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[ContentTransition](ts-text-common.md#contenttransition20)> | Yes  | Text animation, which is used to set the transition animation effect when the text content changes. You can set this parameter to [NumericTextTransition](ts-text-common.md#numerictexttransition20) to implement the flip animation effect when the number changes.<br>If the value is **undefined**, there is no flipping effect.|
+| transition  | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[ContentTransition](ts-text-common.md#contenttransition20)> | Yes   | Text animation, which is used to set the transition animation effect when the text content changes. You can set this parameter to [NumericTextTransition](ts-text-common.md#numerictexttransition20) to implement the flip animation effect when the number changes.<br/>If the value is **undefined**, there is no flipping effect. |
 
 ### copyOption<sup>9+</sup>
 
@@ -278,7 +279,7 @@ Because widgets do not have the long press event, the menu will not be displayed
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                            | Mandatory| Description                                                      |
 | ------ | ------------------------------------------------ | ---- | ---------------------------------------------------------- |
@@ -298,7 +299,7 @@ This API must be used together with [enableDataDetector](#enabledatadetector11).
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                       | Mandatory| Description                                                        |
 | ------ | ----------------------------------------------------------- | ---- | ------------------------------------------------------------ |
@@ -308,13 +309,13 @@ This API must be used together with [enableDataDetector](#enabledatadetector11).
 
 decoration(value: DecorationStyleInterface)
 
-Style and color of the text decorative line. If this API is not used, the default text decorative line style is as follows:<br>{<br>&nbsp;type:&nbsp;TextDecorationType.None,<br>&nbsp;color:&nbsp;Color.Black,<br>&nbsp;style:&nbsp;TextDecorationStyle.SOLID&nbsp;<br>}
+Sets the style and color of the text decorative line. If this API is not used, the default text decorative line style is as follows:<br/>{<br/>&nbsp;type:&nbsp;TextDecorationType.None,<br/>&nbsp;color:&nbsp;Color.Black,<br/>&nbsp;style:&nbsp;TextDecorationStyle.SOLID&nbsp;<br/>}
 
->  **NOTE**
+> **NOTE**
 >
->  When the bottom contour of a character intersects with the decoration, underline avoidance is triggered, commonly affecting characters like "g", "j", "y", "q", and "p."
+> When the bottom contour of a character intersects with the decoration, underline avoidance is triggered, commonly affecting characters like "g", "j", "y", "q", and "p."
 >
->  When the decorative line color is set to **Color.Transparent**, the decorative line is displayed as the text color of the first character in each line. When the color is set to the transparent hexadecimal value **"#00FFFFFF"**, the decorative line is displayed in transparent color.
+> When the decorative line color is set to **Color.Transparent**, the decorative line is displayed as the text color of the first character in each line. When the color is set to the transparent hexadecimal value **"#00FFFFFF"**, the decorative line is displayed in transparent color.
 
 **Widget capability**: This API can be used in ArkTS widgets since API version 9.
 
@@ -322,11 +323,11 @@ Style and color of the text decorative line. If this API is not used, the defaul
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description                                                        |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
-| value  | [DecorationStyleInterface<sup>12+</sup>](ts-universal-styled-string.md#decorationstyleinterface) | Yes  | Style of the text decorative line.<br>**NOTE**<br>The **style** parameter cannot be used in widgets.|
+| value  | [DecorationStyleInterface<sup>12+</sup>](ts-universal-styled-string.md#decorationstyleinterface) | Yes   | Style of the text decorative line.<br/>**NOTE**<br/>The **style** parameter cannot be used in widgets. |
 
 ### draggable<sup>9+</sup>
 
@@ -336,31 +337,31 @@ Sets the drag effect of the selected text. If this API is not used, the selected
 
 This attribute cannot be used together with the [onDragStart](ts-universal-events-drag-drop.md#ondragstart) event.
 
-If set to **true**, **draggable** must be used in conjunction with [CopyOptions](ts-appendix-enums.md#copyoptions9). When **copyOptions** is set to **CopyOptions.InApp** or **CopyOptions.LocalDevice**, the selected text becomes draggable and can be copied into a text box.
+If set to **true**, **draggable** must be used in conjunction with [CopyOptions](ts-appendix-enums.md#copyoptions9). When **copyOption** is set to **CopyOptions.InApp** or **CopyOptions.LocalDevice**, the selected text becomes draggable and can be copied into a text box.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type   | Mandatory| Description                                |
 | ------ | ------- | ---- | ------------------------------------ |
-| value  | boolean | Yes  | Drag effect of the selected text.<br>**true**: The selected text is draggable. **false**: The selected text is not draggable.|
+| value  | boolean | Yes   | Drag effect of the selected text.<br/>**true**: The selected text is draggable. **false**: The selected text is not draggable. |
 
 ### editMenuOptions<sup>12+</sup>
 
 editMenuOptions(editMenu: EditMenuOptions)
 
-Sets the extended options for the custom menu, including the text content, icon, and callback.
+Sets the extended options of the custom menu, including the text content, icon, and callback.
 
 When [disableMenuItems](../arkts-apis-uicontext-textmenucontroller.md#disablemenuitems20) or [disableSystemServiceMenuItems](../arkts-apis-uicontext-textmenucontroller.md#disablesystemservicemenuitems20) is used to disable system service menu items in the text selection menu, the disabled menu options will be excluded from the parameter list in the [onCreateMenu](./ts-text-common.md#oncreatemenu12) callback of **editMenuOptions**.
 
->  **NOTE**
+> **NOTE**
 >
->  When [editMenuOptions](#editmenuoptions12) is used for configuring the text selection menu, the system's default style and trigger conditions are preserved.
+> When [editMenuOptions](#editmenuoptions12) is used for configuring the text selection menu, the system's default style and trigger conditions are preserved.
 >
->  In contrast, when [bindSelectionMenu](#bindselectionmenu11) is used, both the menu style and the trigger conditions are fully customizable.
+> In contrast, when [bindSelectionMenu](#bindselectionmenu11) is used, both the menu style and the trigger conditions are fully customizable.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -368,7 +369,7 @@ When [disableMenuItems](../arkts-apis-uicontext-textmenucontroller.md#disablemen
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                         | Mandatory| Description                                         |
 | ------ | --------------------------------------------- | ---- | --------------------------------------------- |
@@ -390,7 +391,7 @@ The **EllipsisMode.START** and **EllipsisMode.CENTER** attributes take effect on
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                               | Mandatory| Description                                     |
 | ------ | --------------------------------------------------- | ---- | ----------------------------------------- |
@@ -412,13 +413,13 @@ Sets whether to enable automatic spacing between Chinese and Western characters.
 
 | Name| Type   | Mandatory| Description                              |
 | ------ | ------- | ---- | ---------------------------------- |
-| enabled | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<boolean> | Yes  | Whether to enable automatic spacing between Chinese and Western characters.<br>**true** to enable, **false** otherwise.<br>If the value is **undefined**, automatic spacing between Chinese and Western characters is disabled.|
+| enabled | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<boolean> | Yes | Whether to enable automatic spacing between Chinese and Western characters.<br/>**true** to enable, **false** otherwise.<br/>If the value is **undefined**, automatic spacing between Chinese and Western characters is disabled. |
 
 ### enableDataDetector<sup>11+</sup>
 
 enableDataDetector(enable: boolean)
 
-Sets whether to recognize special text entities, such as phone numbers, websites, email addresses, addresses, and dates. This API is applicable to scenarios that require intelligent recognition and interaction, such as chat messages, comments, and articles. If this API is not called, special text entities are not recognized by default. Special entities are detected when **enableDataDetector** is set to **true**.
+Sets whether to recognize text entities, such as phone numbers, websites, email addresses, addresses, and dates. This API is applicable to scenarios that require intelligent recognition and interaction, such as chat messages, comments, and articles. If this API is not called, text entities are not recognized by default. Special entities are detected when **enableDataDetector** is set to **true**.
 
 The style of detected entities is as follows: the font color is changed to blue, and a blue underline is added.
 
@@ -444,11 +445,11 @@ decoration:{
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type   | Mandatory| Description                             |
 | ------ | ------- | ---- | --------------------------------- |
-| enable  | boolean | Yes  | Whether special text entities can be recognized.<br>The value **true** indicates yes, and **false** indicates no.|
+| enable  | boolean | Yes   | Whether to recognize text entities.<br/>The value **true** indicates to enable, and **false** indicates the opposite. |
 
 ### enableHapticFeedback<sup>13+</sup>
 
@@ -476,11 +477,11 @@ To enable haptic feedback, you must declare the **ohos.permission.VIBRATE** perm
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type   | Mandatory| Description                              |
 | ------ | ------- | ---- | ---------------------------------- |
-| isEnabled | boolean | Yes  | Whether to enable haptic feedback.<br>**true** to enable, **false** otherwise.|
+| isEnabled | boolean | Yes | Whether to enable haptic feedback.<br/>**true** to enable, **false** otherwise. |
 
 ### enableSelectedDataDetector<sup>22+</sup>
 
@@ -494,7 +495,7 @@ When the AI menu feature is enabled, selecting text in the component allows the 
 
 When the AI menu is active, the corresponding menu item is displayed only if the selected range contains exactly one complete AI entity. This menu item does not appear at the same time as the **askAI** menu item in [TextMenuItemId](ts-text-common.md#textmenuitemid12).
 
-This feature is only effective when [CopyOptions](ts-appendix-enums.md#copyoptions9) is set to **CopyOptions.LocalDevice** or **CopyOptions.CrossDevice**.
+This feature is only effective when [CopyOptions](ts-appendix-enums.md#copyoptions9) is set to **CopyOptions.LocalDevice** or **CopyOptions.CROSS_DEVICE**.
 
 This attribute is invalid in the cross-node selection scenario of [SelectionContainer](ts-basic-components-selectioncontainer.md). The corresponding AI menu item is not displayed in the text selection menu.
 
@@ -508,7 +509,7 @@ This attribute is invalid in the cross-node selection scenario of [SelectionCont
 
 | Name| Type   | Mandatory| Description                             |
 | ------ | ------- | ---- | --------------------------------- |
-| enable  | boolean \| undefined | Yes  | Whether to enable entity recognition for selected text.<br>**true**: Entity recognition is enabled. **false**: Entity recognition is disabled. Default value: **true**<br>A value of **undefined** is treated as the default value.|
+| enable  | boolean \| undefined | Yes   | Whether to enable entity recognition for selected text.<br/>**true**: enable entity recognition. **false**: disable entity recognition. Default value: **true**.<br/>A value of **undefined** is treated as the default value. |
 
 ### font<sup>10+</sup>
 
@@ -516,7 +517,7 @@ font(value: Font)
 
 Sets the text style, If this API is not called, the default font style is used.
 
-covering the font size, font width, font family, and font style.
+It covers the font size, font weight, font family, and font style.
 
 It is only effective for the **Text** component, not for its child components.
 
@@ -526,7 +527,7 @@ It is only effective for the **Text** component, not for its child components.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type   | Mandatory| Description      |
 | ------ | ------- | ---- | ---------- |
@@ -548,12 +549,12 @@ It is only effective for the **Text** component, not for its child components.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                         | Mandatory| Description                                         |
 | ------ | --------------------------------------------- | ---- | --------------------------------------------- |
 | fontValue | [Font](ts-types.md#font) | Yes | Sets the text style.|
-| options | [FontSettingOptions](ts-text-common.md#fontsettingoptions12) | No | Font settings.<br>Default value: If this parameter is not set, the default font configuration is used. For details, see **FontSettingOptions**.|
+| options | [FontSettingOptions](ts-text-common.md#fontsettingoptions12) | No  | Font settings.<br/>Default value: If this parameter is not set, the default font configuration is used. For details, see **FontSettingOptions**. |
 
 ### fontColor
 
@@ -567,7 +568,7 @@ Sets the font color. If this API is not called, the default text color is **'#e6
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                      | Mandatory| Description      |
 | ------ | ------------------------------------------ | ---- | ---------- |
@@ -589,7 +590,7 @@ Sets the font family. If this API is not called, the default font is **'HarmonyO
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                | Mandatory| Description                                                        |
 | ------ | ---------------------------------------------------- | ---- | ------------------------------------------------------------ |
@@ -609,17 +610,17 @@ There can be multiple **\<feature-tag-value\>** values, which are separated by c
 
 For example, the input format for monospaced clock fonts is "ss01" on.
 
->  **NOTE**
+> **NOTE**
 >
->  The **Text** component cannot contain both text and the child component **Span** or **ImageSpan**. If both of them exist, only the content in **Span** or **ImageSpan** is displayed.
+> The **Text** component cannot contain both text and the child component **Span** or **ImageSpan**. If both of them exist, only the content in **Span** or **ImageSpan** is displayed.
 >
->  The typesetting engine rounds down the value of [width](ts-universal-attributes-size.md#width) to ensure that the value is an integer. If the typesetting engine rounds up the value instead, the right side of the text may be clipped.
+> The typesetting engine rounds down the value of [width](ts-universal-attributes-size.md#width) to ensure that the value is an integer. If the typesetting engine rounds up the value instead, the right side of the text may be clipped.
 >
->  When multiple **Text** components are placed in the [Row](ts-container-row.md) container with no specific layout or space allocation settings configured, the components are laid out based on the maximum size of the container. To make sure the sum of the components' main axis sizes does not exceed the main axis size of the container, you can set [layoutWeight](ts-universal-attributes-size.md#layoutweight) or use the [flex layout](ts-universal-attributes-flex-layout.md).
+> When multiple **Text** components are placed in the [Row](ts-container-row.md) container with no specific layout or space allocation settings configured, the components are laid out based on the maximum size of the container. To make sure the sum of the child components' main axis sizes does not exceed the main axis size of the **Row** container, you can set [layoutWeight](ts-universal-attributes-size.md#layoutweight) or use the [flex layout](ts-universal-attributes-flex-layout.md).
 >
->  The system's default font supports the following ligatures: Th, fb, ff, fb, ffb, ffh, ffi, ffk, ffl, fh, fi, fk, fl, rf, rt, rv, rx, ry. These ligatures may cause unexpected effects of spans and styled strings. Disabling the ligature feature can avoid this issue.
+> The system's default font supports the following ligatures: Th, fb, ff, fb, ffb, ffh, ffi, ffk, ffl, fh, fi, fk, fl, rf, rt, rv, rx, ry. These ligatures may cause unexpected effects of spans and styled strings. Disabling the ligature feature can avoid this issue.
 >
->  Text rendering behavior is closely tied to the font file in use. For example, the 8-punctuation compression feature requires that the characters in the font file support the ss08 feature. Otherwise, the characters cannot be compressed. In the current default system font, the punctuation marks on the right, exclamation marks, commas, and question marks do not take effect.
+> Text rendering behavior is closely tied to the font file in use. For example, the 8-punctuation compression feature requires that the characters in the font file support the ss08 feature. Otherwise, the characters cannot be compressed. In the current default system font, the punctuation marks on the right, exclamation marks, commas, and question marks do not take effect.
 
 **Widget capability**: This API can be used in ArkTS widgets since API version 12.
 
@@ -629,7 +630,7 @@ For example, the input format for monospaced clock fonts is "ss01" on.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type  | Mandatory| Description          |
 | ------ | ------ | ---- | -------------- |
@@ -659,7 +660,7 @@ Sets the text size. If this API is not called, the default font size is 16 fp. T
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description                                                        |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -677,7 +678,7 @@ Sets the font style. If this API is not called, the default font style is **Font
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                       | Mandatory| Description                                   |
 | ------ | ------------------------------------------- | ---- | --------------------------------------- |
@@ -697,12 +698,12 @@ It is only effective for the **Text** component, not for its child components.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 <!--Table: 10%; 25%; 10%; 55%-->
 | Name| Type                                                        | Mandatory| Description                                                        |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
-| value  | number&nbsp;\|&nbsp;[FontWeight](ts-appendix-enums.md#fontweight)&nbsp;\|&nbsp;[ResourceStr](ts-types.md#resourcestr) | Yes  | Font weight of the text.<br>For the number type, the value ranges from 100 to 900, at an interval of 100. A larger value indicates a heavier font weight. The default value is **400**. For the string type, only strings of the number type are supported, for example, **"400"**, **"bold"**, **"bolder"**, **"lighter"**, **"regular"**, and **"medium"**, which correspond to the enumerated values in **FontWeight**. If the value is too large, truncation may occur in different fonts. If the input value exceeds the value range or does not meet the interval requirements, the default value is used.<br>The [Resource](ts-types.md#resource) type is supported since API version 20.|
+| value  | number&nbsp;\|&nbsp;[FontWeight](ts-appendix-enums.md#fontweight)&nbsp;\|&nbsp;[ResourceStr](ts-types.md#resourcestr) | Yes   | Font weight of the text.<br/>For the number type, the value ranges from [100,&nbsp;900] at an interval of 100. The default value is **400**. A larger value indicates a heavier font weight. For the string type, only the string form of the number type value is supported, for example, **"400"**, as well as **"bold"**, **"bolder"**, **"lighter"**, **"regular"**, and **"medium"**, which correspond to the enumerated values in **FontWeight**. If the value is too large, truncation may occur in different fonts. If the input value exceeds the value range or does not meet the interval requirements, the default value is used.<br/>The [Resource](ts-types.md#resource) type is supported since API version 20.|
 
 ### fontWeight<sup>12+</sup>
 
@@ -720,12 +721,12 @@ It is only effective for the **Text** component, not for its child components.<!
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                         | Mandatory| Description                                         |
 | ------ | --------------------------------------------- | ---- | --------------------------------------------- |
-| weight | number&nbsp;\|&nbsp;[FontWeight](ts-appendix-enums.md#fontweight)&nbsp;\|&nbsp;[ResourceStr](ts-types.md#resourcestr) | Yes | Font weight.<br>For the number type, the value ranges from 100 to 900, at an interval of 100. A larger value indicates a heavier font weight. The default value is **400**. For the string type, only strings of the number type are supported, for example, **"400"**, **"bold"**, **"bolder"**, **"lighter"**, **"regular"**, and **"medium"**, which correspond to the enumerated values in **FontWeight**. If the value is too large, truncation may occur in different fonts.<br>If the input value exceeds the value range, the default value is used. If the input value does not meet the interval requirements, and **enableVariableFontWeight** of **fontWeightConfigs** is set to **true**, the input value is used. If **enableVariableFontWeight** is set to **false**, the default value is used.<br>The [Resource](ts-types.md#resource) type is supported since API version 20.|
-| options | [FontSettingOptions](ts-text-common.md#fontsettingoptions12) | No | Font configuration options, which are used to enable the variable font weight adjustment feature. This parameter is required (set **enableVariableFontWeight** to **true**) when the font weight attribute of a variable font needs to be fine-tuned. If this parameter is not passed, the default font configuration is used (variable font weight adjustment is disabled, and only font weights that are multiples of 100 are supported).<br>If **enableVariableFontWeight** is set to **false**, variable font weight adjustment is disabled: If the value of **weight** is a multiple of 100, the font weight is the value of **weight**. If the value of **weight** is not a multiple of 100, the font weight is 400. If **enableVariableFontWeight** is set to **true**, variable font weight adjustment is enabled: The font weight is the value of **weight** when **weight** is set to any integer.|
+| weight | number&nbsp;\|&nbsp;[FontWeight](ts-appendix-enums.md#fontweight)&nbsp;\|&nbsp;[ResourceStr](ts-types.md#resourcestr) | Yes | Font weight.<br/>For the number type, the value ranges from 100 to 900, at an interval of 100. A larger value indicates a heavier font weight. The default value is **400**. For the string type, only strings of the number type are supported, for example, **"400"**, and **"bold"**, **"bolder"**, **"lighter"**, **"regular"**, and **"medium"**, which correspond to the enumerated values in **FontWeight**. If the value is too large, truncation may occur in different fonts.<br>If the input value exceeds the value range, the default value is used. If the input value does not meet the interval requirements, and **enableVariableFontWeight** of **fontWeightConfigs** is set to **true**, the input value is used. If **enableVariableFontWeight** is set to **false**, the default value is used.<br>The [Resource](ts-types.md#resource) type is supported since API version 20.|
+| options | [FontSettingOptions](ts-text-common.md#fontsettingoptions12) | No | Font configuration options, which are used to enable the variable font weight adjustment feature. This parameter is required (set **enableVariableFontWeight** to **true**) when the font weight attribute of a variable font needs to be fine-tuned. If this parameter is not passed, the default font configuration is used (variable font weight adjustment is disabled, and only font weights that are multiples of 100 are supported).<br>If **enableVariableFontWeight** is set to **false**, variable font weight adjustment is disabled: If the value of **weight** is a multiple of 100, the font weight is the value of **weight**. If the value of **weight** is not a multiple of 100, the font weight is 400. If **enableVariableFontWeight** is set to **true**, variable font weight adjustment is enabled: The font weight is the value of **weight** when **weight** is set to any integer. |
 
 ### fontVariations
 
@@ -735,13 +736,15 @@ Sets font variations.
 
 **Since**: 26.0.0
 
+**Widget capability**: Since API version 26.0.1, this API can be used in ArkTS widgets.
+
 **Atomic service API**: This API can be used in atomic services since API version 26.0.0.
 
 **Model restriction**: This API can be used only in the stage model.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                         | Mandatory| Description                                         |
 | ------ | --------------------------------------------- | ---- | --------------------------------------------- |
@@ -751,7 +754,7 @@ Sets font variations.
 
 halfLeading(halfLeading: boolean)
 
-Sets whether half leading is enabled. Half leading refers to splitting the leading in half and applying it equally to the top and bottom of the line. If this API is not called, half leading is disabled by default.
+Sets whether half leading is enabled. If this API is not called, half leading is disabled by default.
 
 > **NOTE**
 >
@@ -763,11 +766,11 @@ Sets whether half leading is enabled. Half leading refers to splitting the leadi
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                         | Mandatory| Description                                         |
 | ------ | --------------------------------------------- | ---- | --------------------------------------------- |
-| halfLeading | boolean | Yes | Whether half leading is enabled. Half leading refers to splitting the leading in half and applying it equally to the top and bottom of the line. If this parameter and [textVerticalAlign](#textverticalalign20) are set at the same time, **halfLeading** does not take effect.<br>**true**: Half leading is enabled. **false**: Half leading is not enabled.|
+| halfLeading | boolean | Yes  | Whether half leading is enabled. If this parameter and [textVerticalAlign](#textverticalalign20) are set at the same time, **halfLeading** does not take effect.<br/>**true**: Half leading is enabled. **false**: Half leading is not enabled. |
 
 ### heightAdaptivePolicy<sup>10+</sup>
 
@@ -777,25 +780,7 @@ Sets the font size adjustment strategy for adaptive text layout. If this API is 
 
 The available modes are as follows:
 
-```mermaid
-graph TD
-  A[Adaptive text layout] --> B{Select a mode}
-  B -->|MAX_LINES_FIRST| C[Use maxLines to adjust the height first]
-  C --> D{Does the layout exceed the constraints?}
-  D -->|Yes| E[Reduce the font size within the range of minFontSize to maxFontSize to display more text]
-  D -->|No| F[Retain the current layout]
-  B -->|MIN_FONT_SIZE_FIRST| G[Use minFontSize to adjust the height first]
-  G --> H{Can the text be displayed in one line?}
-  H -->|Yes| I[Increase the font size to the maximum within the range of minFontSize to maxFontSize]
-  H -->|No| J[Display the text based on minFontSize]
-  B -->|LAYOUT_CONSTRAINT_FIRST| K[Use layout constraints to adjust the height first]
-  K --> L{Does the layout exceed the constraints?}
-  L -->|Yes| M[Reduce the font size to meet the constraints]
-  M --> N{Does the text still exceed the constraints after being reduced to minFontSize?}
-  N -->|Yes| O[Delete lines that exceed the layout constraints]
-  N -->|No| F
-  L -->|No| F
-```
+![](figures/heightAdaptivePolicy-flowchart.png)
 
 - **MAX_LINES_FIRST**: prioritizes using the [maxLines](#maxlines) attribute to control text height. If the **maxLines** setting results in a layout beyond the layout constraints, the text will shrink to a font size between [minFontSize](#minfontsize) and [maxFontSize](#maxfontsize) to allow for more content to be shown.
 
@@ -809,7 +794,7 @@ graph TD
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description                                                        |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -835,7 +820,7 @@ This API takes effect only when the text content contains a styled string (**Sty
 
 | Name| Type                                                       | Mandatory| Description                                                        |
 | ------ | ----------------------------------------------------------- | ---- | ------------------------------------------------------------ |
-| policy | [IncrementalUpdatePolicy](ts-text-common.md#incrementalupdatepolicy) \| undefined | Yes  | Incremental update policy for text rendering.<br>If this parameter is set to **undefined**, the value **IncrementalUpdatePolicy.NONE** is used.|
+| policy | [IncrementalUpdatePolicy](ts-text-common.md#incrementalupdatepolicy) \| undefined | Yes | Incremental update policy for text rendering.<br/>If this parameter is set to **undefined**, the value **IncrementalUpdatePolicy.NONE** is used. |
 
 ### letterSpacing
 
@@ -855,11 +840,11 @@ This setting applies to every character, including those at line endings.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                      | Mandatory| Description          |
 | ------ | -------------------------- | ---- | -------------- |
-| value  | number&nbsp;\|&nbsp;[ResourceStr](ts-types.md#resourcestr) | Yes  | Letter spacing.<br>Unit: [fp](ts-pixel-units.md#basic-pixel-units)<br>The [Resource](ts-types.md#resource) type is supported since API version 20.|
+| value  | number&nbsp;\|&nbsp;[ResourceStr](ts-types.md#resourcestr) | Yes   | Letter spacing.<br/>Unit: [fp](ts-pixel-units.md#basic-pixel-units)<br/>The [Resource](ts-types.md#resource) type is supported since API version 20.|
 
 ### lineBreakStrategy<sup>12+</sup>
 
@@ -873,7 +858,7 @@ Sets the line break rule. This attribute takes effect only when [wordBreak](#wor
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name  | Type                                                        | Mandatory| Description                                                   |
 | -------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------- |
@@ -889,9 +874,9 @@ If this parameter and [lineHeightMultiple](#lineheightmultiple22) are set at the
 
 If the value is less than or equal to **0**, the line height is unrestricted and adapts to the font size. When the value is a number, the unit is fp. For the string type, numeric string values with optional units, for example, **"10"** or **"10fp"**, are supported.
 
->  **NOTE**
->  
->  If certain characters have significantly taller glyphs than others in the same line, layout anomalies such as clipping, overlapping, or misalignment may occur. In this case, adjust component attributes such as height and line height to ensure proper layout rendering.
+> **NOTE**
+>
+> If certain characters have significantly taller glyphs than others on the same line, layout anomalies such as clipping, overlap, or misalignment may occur. In this case, adjust component attributes such as height and line height to ensure proper layout rendering.
 
 **Widget capability**: This API can be used in ArkTS widgets since API version 9.
 
@@ -899,7 +884,7 @@ If the value is less than or equal to **0**, the line height is unrestricted and
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description            |
 | ------ | ------------------------------------------------------------ | ---- | ---------------- |
@@ -913,9 +898,9 @@ Sets the line height of text in multiple mode.
 
 The line height equals the input parameter **value** multiplied by **fontHeight**.
 
->  **NOTE**
->  
->  When **lineHeightMultiple** is set to a valid value and [lineHeight](#lineheight) or [lineSpacing](#linespacing12) is set at the same time, only **lineHeightMultiple** takes effect. If the value of **lineHeightMultiple** is less than 0, it does not take effect. In this case, use [lineHeight](#lineheight) and [lineSpacing](#linespacing12) to set the line height and line spacing.
+> **NOTE**
+>
+> When **lineHeightMultiple** is set to a valid value and [lineHeight](#lineheight) or [lineSpacing](#linespacing12) is set at the same time, only **lineHeightMultiple** takes effect. If the value of **lineHeightMultiple** is less than 0, it does not take effect. In this case, use [lineHeight](#lineheight) and [lineSpacing](#linespacing12) to set the line height and line spacing.
 
 **Widget capability**: This API can be used in ArkTS widgets since API version 22.
 
@@ -925,11 +910,11 @@ The line height equals the input parameter **value** multiplied by **fontHeight*
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description            |
 | ------ | ------------------------------------------------------------ | ---- | ---------------- |
-| value  | number&nbsp;\|&nbsp;undefined | Yes  | Line height multiple.<br>Value range: [0, +∞)<br>**NOTE**<br>- Values less than 0 does not take effect.<br>- Value **0** functions the same as **1**, leaving line height unchanged.<br>- Decimal values are supported.<br>- If the value is **undefined**, the default line height is used.|
+| value  | number&nbsp;\|&nbsp;undefined | Yes   | Line height multiple.<br/>Value range: [0, +∞)<br/>**NOTE**<br/>- Values less than 0 do not take effect.<br/>- Value **0** functions the same as **1**, leaving line height unchanged.<br/>- Decimal values are supported.<br/>- If the value is **undefined**, the default line height is used. |
 
 ### lineSpacing<sup>12+</sup>
 
@@ -945,11 +930,11 @@ If this parameter and [lineHeightMultiple](#lineheightmultiple22) are set at the
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description            |
 | ------ | ------------------------------------------------------------ | ---- | ---------------- |
-| value  | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | Yes  | Line spacing.<br>The value range is [0, +∞). If the value is less than 0, the default value **0** is used.|
+| value  | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | Yes   | Line spacing.<br/>The value range is [0, +∞). If the value is less than 0, the default value **0** is used. |
 
 ### lineSpacing<sup>20+</sup>
 
@@ -965,12 +950,12 @@ If this parameter and [lineHeightMultiple](#lineheightmultiple22) are set at the
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description            |
 | ------ | ------------------------------------------------------------ | ---- | ---------------- |
 | value  | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | Yes  | Line spacing. Values less than or equal to 0 are treated as the default value **0**.|
-| options  | [LineSpacingOptions](ts-text-common.md#linespacingoptions20) | No  | Line spacing configuration options.<br>Default value: **{ onlyBetweenLines: false }**|
+| options  | [LineSpacingOptions](ts-text-common.md#linespacingoptions20) | No   | Line spacing configuration options.<br/>Default value: {&nbsp;onlyBetweenLines:&nbsp;false&nbsp;} |
 
 ### marqueeOptions<sup>18+</sup>
 
@@ -990,7 +975,7 @@ The **marqueeOptions** settings take effect only when **textOverflow** is set to
 
 | Name| Type                                      | Mandatory| Description                                      |
 | ------ | ------------------------------------------ | ---- | ------------------------------------------ |
-| options | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[TextMarqueeOptions](#textmarqueeoptions18)> | Yes| Marquee animation properties such as enable/disable, step size, loop count, and direction.<br>If the value is **undefined**, the default value in [TextMarqueeOptions](#textmarqueeoptions18) is used.|
+| options | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[TextMarqueeOptions](#textmarqueeoptions18)> | Yes | Marquee animation properties such as enable/disable, step size, loop count, and direction, which are used when the **textOverflow** attribute of the **Text** component is set to **MARQUEE**.<br/>If the value is **undefined**, the default value in [TextMarqueeOptions](#textmarqueeoptions18) is used. |
 
 ### maxFontScale<sup>12+</sup>
 
@@ -1004,11 +989,11 @@ Sets the maximum font scale factor for text.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                         | Mandatory| Description                                         |
 | ------ | --------------------------------------------- | ---- | --------------------------------------------- |
-| scale  | number \| [Resource](ts-types.md#resource) | Yes  | Maximum font scale factor for text.<br>Value range: [1, +∞)<br>**NOTE**<br>Values less than 1 are treated as **1**. Other invalid values are ineffective by default.|
+| scale  | number \| [Resource](ts-types.md#resource) | Yes   | Maximum font scale factor for text.<br/>Value range: [1, +∞)<br/>Default value: When not set, the maximum scale factor is not limited.<br/>**NOTE**<br/>Values less than 1 are treated as **1**. Other invalid values are ineffective by default. |
 
 ### maxFontSize
 
@@ -1032,11 +1017,11 @@ Since API version 18, adaptive font sizing is supported on child components and 
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description              |
 | ------ | ------------------------------------------------------------ | ---- | ------------------ |
-| value  | number&nbsp;\|&nbsp;string&nbsp;\|&nbsp;[Resource](ts-types.md#resource) | Yes  | Maximum font size.<br>The value must be greater than 0 and greater than or equal to the value of **minFontSize**.<br>Unit: [fp](ts-pixel-units.md#basic-pixel-units)<br>**NOTE**<br>If the value is less than or equal to 0 or less than the value of **minFontSize**, the adaptive font size does not take effect. In this case, the value of **fontSize** takes effect.|
+| value  | number&nbsp;\|&nbsp;string&nbsp;\|&nbsp;[Resource](ts-types.md#resource) | Yes   | Maximum font size.<br/>The value must be greater than 0 and greater than or equal to the value of **minFontSize**.<br/>Unit: [fp](ts-pixel-units.md#basic-pixel-units)<br/>**NOTE**<br/>If the value is less than or equal to 0 or less than the value of **minFontSize**, the adaptive font size does not take effect. In this case, the value of **fontSize** takes effect. |
 
 ### maxLineHeight<sup>22+</sup>
 
@@ -1054,11 +1039,11 @@ If **maxLineHeight** is less than **minLineHeight**, **maxLineHeight** takes eff
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description            |
 | ------ | ------------------------------------------------------------ | ---- | ---------------- |
-| value  | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12)&nbsp;\|&nbsp;undefined | Yes  | Maximum line height of text. Percentage values are not supported.<br>Values less than or equal to 0 are treated as **0**. When the value is set to **0**, the maximum line height is unrestricted.<br>If the value is **undefined**, this parameter does not take effect.|
+| value  | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12)&nbsp;\|&nbsp;undefined | Yes   | Maximum line height of text. Percentage values are not supported.<br/>When the value is set to a value less than or equal to 0, the maximum line height is unrestricted.<br/>If the value is **undefined**, this parameter does not take effect. |
 
 ### selectedDragPreviewStyle<sup>23+</sup>
 
@@ -1072,11 +1057,11 @@ Sets the drag preview style for selected text.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                            | Mandatory| Description                                                      |
 | ------ | ------------------------------------------------ | ---- | ---------------------------------------------------------- |
-| value  | [SelectedDragPreviewStyle](ts-text-common.md#selecteddragpreviewstyle23) \| undefined| Yes  | Drag preview style for selected text.<br>If this parameter is set to **undefined**, the drag preview follows the theme: white in light mode and black in dark mode.|
+| value  | [SelectedDragPreviewStyle](ts-text-common.md#selecteddragpreviewstyle23) \| undefined | Yes   | Drag preview style for text being dragged.<br>If this parameter is set to **undefined**, the drag preview follows the theme: white in light mode and black in dark mode.|
 
 ### maxLines
 
@@ -1092,11 +1077,11 @@ By default, text is automatically folded. If this attribute is specified, the te
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type  | Mandatory| Description            |
 | ------ | ------ | ---- | ---------------- |
-| value  | number | Yes  | Maximum number of lines of the text.<br>**NOTE**<br>Value range: [0, *INT32_MAX*]<br>If this parameter is set to **0**, no text content is displayed.|
+| value  | number | Yes   | Maximum number of lines of the text.<br/>**NOTE**<br/>Value range: [0, INT32_MAX]<br/>If this parameter is set to **0**, no text content is displayed. |
 
 ### minFontScale<sup>12+</sup>
 
@@ -1110,11 +1095,11 @@ Sets the minimum font scale factor for text.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                         | Mandatory| Description                                         |
 | ------ | --------------------------------------------- | ---- | --------------------------------------------- |
-| scale  | number \| [Resource](ts-types.md#resource) | Yes  | Minimum font scale factor for text.<br>Value range: [0, 1]<br>**NOTE**<br>Values less than 0 are treated as 0, and values greater than 1 are treated as 1. Other invalid values do not take effect by default.|
+| scale  | number \| [Resource](ts-types.md#resource) | Yes   | Minimum font scale factor for text.<br/>Value range: [0, 1]<br/>**NOTE**<br/>Values less than 0 are treated as **0**, and values greater than 1 are treated as **1**. Other invalid values do not take effect by default. |
 
 ### minFontSize
 
@@ -1138,11 +1123,11 @@ Since API version 18, adaptive font sizing is supported on child components and 
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description              |
 | ------ | ------------------------------------------------------------ | ---- | ------------------ |
-| value  | number&nbsp;\|&nbsp;string&nbsp;\|&nbsp;[Resource](ts-types.md#resource) | Yes  | Minimum font size.<br>The value must be greater than **0**.<br>Unit: [fp](ts-pixel-units.md#basic-pixel-units)<br>**NOTE**<br>If the value is less than or equal to 0, the adaptive font size does not take effect. In this case, the value of **fontSize** takes effect.|
+| value  | number&nbsp;\|&nbsp;string&nbsp;\|&nbsp;[Resource](ts-types.md#resource) | Yes   | Minimum font size.<br/>The value must be greater than **0**.<br/>Unit: [fp](ts-pixel-units.md#basic-pixel-units)<br/>**NOTE**<br/>If the value is less than or equal to 0, the adaptive font size does not take effect. In this case, the value of **fontSize** takes effect. |
 
 ### minLineHeight<sup>22+</sup>
 
@@ -1158,11 +1143,11 @@ Sets the minimum line height of text. If the value is less than or equal to 0, t
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description            |
 | ------ | ------------------------------------------------------------ | ---- | ---------------- |
-| value  | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12)&nbsp;\|&nbsp;undefined | Yes  | Minimum line height of text. Percentage values are not supported.<br>Values less than or equal to 0 are treated as **0**.<br>If the value is **undefined**, this parameter does not take effect.|
+| value  | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12)&nbsp;\|&nbsp;undefined | Yes   | Minimum line height of text. Percentage values are not supported.<br/>Values less than or equal to 0 are treated as **0**.<br/>If the value is **undefined**, this parameter does not take effect. |
 
 ### minLines<sup>22+</sup>
 
@@ -1184,11 +1169,11 @@ If [constraintSize](ts-universal-attributes-size.md#constraintsize) is set for t
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                     | Mandatory| Description                                                        |
 | ------ | ----------------------------------------- | ---- | ------------------------------------------------------------ |
-| minLines  | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<number> | Yes  | Minimum number of lines of the text.<br>Value range: [0, *INT32_MAX*]<br>Values less than 0 are clamped to **0**.<br>If the value is **undefined**, the minimum number of lines is not limited.<br>**NOTE**<br>If this parameter and [maxLines](#maxlines) are set at the same time, the display height corresponding to the minimum number of lines does not exceed the height limit corresponding to the maximum number of lines.|
+| minLines  | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<number> | Yes   | Minimum number of lines of the text.<br/>Value range: [0, INT32_MAX]<br/>Values less than 0 are clamped to **0**.<br/>If the value is **undefined**, the minimum number of lines is not limited.<br/>**NOTE**<br/>If this parameter and [maxLines](#maxlines) are set at the same time, the display height corresponding to the minimum number of lines does not exceed the height limit corresponding to the maximum number of lines. |
 
 ### includeFontPadding<sup>23+</sup>
 
@@ -1206,7 +1191,7 @@ Sets whether to add spacing to the first and last lines to avoid text truncation
 
 | Name | Type                                                        | Mandatory| Description                                                        |
 | ------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
-| include | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<boolean> | Yes  | Whether to add spacing to the first and last lines to avoid text truncation.<br>**true**: Spacing is added to the first and last lines. **false**: Spacing is not added to the first and last lines.<br>**undefined**: Spacing is not added to the first and last lines.|
+| include | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<boolean> | Yes | Whether to add spacing to the first and last lines to avoid text truncation.<br/>**true**: Spacing is added to the first and last lines. **false**: Spacing is not added to the first and last lines.<br/>**undefined**: Spacing is not added to the first and last lines. |
 
 ### fallbackLineSpacing<sup>23+</sup>
 
@@ -1224,7 +1209,7 @@ Adapts the line height to the actual text height for overlapped multi-line text.
 
 | Name | Type                                                        | Mandatory| Description                                                        |
 | ------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
-| enabled | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<boolean> | Yes  | Whether the line height adapts to the actual text height.<br>**true**: Line height adapts to the actual text height. **false**: Line height does not adapt to the actual text height.<br>**undefined**: Line height does not adapt to the actual text height.|
+| enabled | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<boolean> | Yes | Whether the line height adapts to the actual text height.<br/>**true** indicates that the line height adapts to the actual text height; **false** indicates that the line height does not adapt to the actual text height.<br/>**undefined** indicates that the line height does not adapt to the actual text height. |
 
 ### optimizeTrailingSpace<sup>20+</sup>
 
@@ -1238,7 +1223,7 @@ When **Text.optimizeTrailingSpace** is set to **true**:
 
 * For text containing only spaces, decoration lines, shadows, and background colors follow the space text display.
 
-* Leading spaces are not optimized. When text with trailing spaces wraps, trailing spaces on each line are optimized based on component width.
+* Leading spaces are not optimized. When text is forcibly wrapped, trailing spaces on each line are optimized based on component width.
 
 When optimizing pure space text by setting [optimizeTrailingSpace](#optimizetrailingspace20) to **true**, you cannot simultaneously set [backgroundColor](ts-universal-attributes-background.md#backgroundcolor), [decoration](#decoration), and [textAlign](#textalign) attributes.
 
@@ -1252,7 +1237,7 @@ When optimizing pure space text by setting [optimizeTrailingSpace](#optimizetrai
 
 | Name          | Type            | Mandatory| Description                                           |
 | ---------------- | ------- | ---- | ----------------------------------------------- |
-| optimize         | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<boolean> | Yes  | Whether to optimize trailing spaces.<br>**true** to optimize, **false** otherwise.<br>If the value is **undefined**, trailing spaces are not optimized.|
+| optimize         | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<boolean> | Yes   | Whether to optimize trailing spaces.<br/>**true** to optimize, **false** otherwise.<br/>If the value is **undefined**, trailing spaces are not optimized. |
 
 ### compressLeadingPunctuation<sup>23+</sup>
 
@@ -1276,21 +1261,19 @@ Sets whether to enable leading punctuation compression.
 
 | Name| Type   | Mandatory| Description                              |
 | ------ | ------- | ---- | ---------------------------------- |
-| enabled | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<boolean> | Yes  | Whether to enable leading punctuation compression.<br>The value **true** indicates to enable leading punctuation compression, and **false** indicates the opposite. The value **undefined** indicates that leading punctuation compression is disabled.|
+| enabled | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<boolean> | Yes | Whether to enable leading punctuation compression.<br/>The value **true** indicates to enable leading punctuation compression, and **false** indicates the opposite. The value **undefined** indicates that leading punctuation compression is disabled. |
 
 ### orphanCharOptimization
 
 orphanCharOptimization(enabled: Optional\<boolean>)
 
-Sets whether to enable orphan character optimization during text typesetting. If this attribute is not set, orphan character optimization is disabled by default.
+Sets whether to enable orphan character optimization during text typesetting. If this API is not called, orphan character optimization is disabled by default.
 
-Orphan character optimization improves the text layout by handling the orphan character (the first Chinese character of the last line of a paragraph) more efficiently. When enabled, it adjusts line breaks to avoid orphan characters as much as possible. This feature takes effect only when [wordBreak](#wordbreak11) is not **BREAK_ALL** and [locale](../../apis-arkgraphics2d/js-apis-graphics-text.md#textstyle) of the first [TextStyle](../../apis-arkgraphics2d/js-apis-graphics-text.md#textstyle) of the text to be typeset is either **"zh-Hans"** or **"zh-Hant"**.
+Orphan character optimization improves the text layout by handling the orphan character (the first character of the last line of a paragraph) more efficiently. When enabled, it adjusts line breaks to avoid orphan characters as much as possible. This feature takes effect only when [wordBreak](#wordbreak11) is not **BREAK_ALL** and [locale](../../apis-arkgraphics2d/js-apis-graphics-text.md#textstyle) of the first [TextStyle](../../apis-arkgraphics2d/js-apis-graphics-text.md#textstyle) of the text to be typeset is either **"zh-Hans"** or **"zh-Hant"**.
 
 **Since**: 26.0.0
 
 **Atomic service API**: This API can be used in atomic services since API version 26.0.0.
-
-**Model restriction**: This API can be used only in the stage model.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
@@ -1298,7 +1281,7 @@ Orphan character optimization improves the text layout by handling the orphan ch
 
 | Name          | Type            | Mandatory| Description                                           |
 | ---------------- | ------- | ---- | ----------------------------------------------- |
-| enabled         | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<boolean> | Yes| Whether to enable orphan character optimization for the last line of the paragraph.<br>**true**: Orphan character optimization is enabled. **false**: Orphan character optimization is disabled.<br>When the value is **undefined** or **null**, orphan character optimization is disabled.|
+| enabled         | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<boolean> | Yes | Whether to enable orphan character optimization for the last line of the paragraph.<br/>**true**: enable orphan character optimization; **false**: disable orphan character optimization.<br/>When the value is **undefined** or **null**, orphan character optimization is disabled. |
 
 ### privacySensitive<sup>12+</sup>
 
@@ -1318,7 +1301,7 @@ Sets whether to enable privacy mode on widgets. If this API is not called, priva
 
 | Name   | Type   | Mandatory| Description                                                        |
 | --------- | ------- | ---- | ------------------------------------------------------------ |
-| supported | boolean | Yes  | Whether to enable privacy mode on widgets.<br>The value **true** indicates to enable privacy mode on widgets. In privacy mode, the text will be masked with hyphens (-). The value **false** indicates to disable privacy mode on widgets. In privacy mode, the text is displayed properly.<br>**NOTE**<br>The value **null** means not to enable privacy mode on widgets.<br>Enabling privacy mode requires support from the widget framework. You can use [obscured](./ts-universal-attributes-obscured.md#obscured) to set how the component content is obscured.|
+| supported | boolean | Yes | Whether to enable privacy mode on widgets.<br/>The value **true** indicates to enable privacy mode on widgets. In privacy mode, the text will be masked with hyphens (-). The value **false** indicates to disable privacy mode on widgets. In privacy mode, the text is displayed properly.<br/>**NOTE** <br/>The value **null** means not to enable privacy mode on widgets, and the behavior is the same as that of **false**.<br/>Enabling privacy mode requires support from the widget framework. You can use [obscured](./ts-universal-attributes-obscured.md#obscured) to set how the component content is obscured. |
 
 ### punctuationOverflow
 
@@ -1338,13 +1321,13 @@ Sets whether to enable hanging punctuation at line ends. Hanging punctuation is 
 
 | Name| Type| Mandatory| Description|
 | ------ | ----- | ---- | ---- |
-| enabled | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<boolean> | Yes| Whether to enable punctuation hanging at the end of a line.<br>**true**: enable punctuation hanging. **false**: disable punctuation hanging. When the value is **undefined** or **null**, hanging punctuation is disabled.|
+| enabled | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<boolean> | Yes | Whether to enable punctuation hanging at the end of a line.<br/>**true**: enable punctuation hanging; **false**: disable punctuation hanging. When the value is **undefined** or **null**, punctuation hanging is disabled. |
 
 ### selectedBackgroundColor<sup>14+</sup>
 
 selectedBackgroundColor(color: ResourceColor)
 
-Sets the background color of the selected text. If opacity is not set, the default opacity is 20%. If this API is not called, the default background color of the selected text is **'#007DFF'** (blue).
+Sets the highlight color of the selected text. If the color is not set with opacity or is set to fully opaque, 20% opacity is used by default. If this API is not used, the default highlight color of the selected text is **'#007DFF'** (blue).
 
 **Atomic service API**: This API can be used in atomic services since API version 14.
 
@@ -1356,7 +1339,7 @@ Sets the background color of the selected text. If opacity is not set, the defau
 
 | Name| Type                                      | Mandatory| Description                                      |
 | ------ | ------------------------------------------ | ---- | ------------------------------------------ |
-| color  | [ResourceColor](ts-types.md#resourcecolor) | Yes  | Background color of the selected text.|
+| color  | [ResourceColor](ts-types.md#resourcecolor) | Yes   | Highlight color for the selected text. |
 
 ### selection<sup>11+</sup>
 
@@ -1382,12 +1365,12 @@ You can obtain the selection range change result through the [onTextSelectionCha
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name        | Type  | Mandatory| Description                                |
 | -------------- | ------ | ---- | ------------------------------------ |
-| selectionStart | number | Yes  | Start position of the selected text.<br>Value range: [0, textSize], where **textSize** indicates the maximum number of characters in the text content. If the value of the input parameter is less than 0, the value **0** is used. If the value of the input parameter is greater than that of **textSize**, the value of **textSize** is used.|
-| selectionEnd   | number | Yes  | End position of the selected text.<br>Value range: [0, textSize], where **textSize** indicates the maximum number of characters in the text content. If the value of the input parameter is less than 0, the value **0** is used. If the value of the input parameter is greater than that of **textSize**, the value of **textSize** is used.|
+| selectionStart | number | Yes | Start position of the selected text.<br/>Value range: [0, textSize], where **textSize** indicates the maximum number of characters in the text content. If the value of the input parameter is less than 0, the value **0** is used. If the value of the input parameter is greater than that of **textSize**, the value of **textSize** is used. |
+| selectionEnd   | number | Yes | End position of the selected text.<br/>Value range: [0, textSize], where **textSize** indicates the maximum number of characters in the text content. If the value of the input parameter is less than 0, the value **0** is used. If the value of the input parameter is greater than that of **textSize**, the value of **textSize** is used. |
 
 ### shaderStyle<sup>20+</sup>
 
@@ -1406,7 +1389,7 @@ The text can be displayed in the [RadialGradientStyle](ts-text-common.md#radialg
 <!--Table: 10%; auto; 10%; auto-->
 | Name    | Type                                        | Mandatory                            | Description                              |
 | -------------- | -------------------------------------------- | ----------------------------------- | ----------------------------------- |
-| shader | [ShaderStyle](ts-text-common.md#shaderstyle20) | Yes| Shader effect.<br>[RadialGradientStyle](ts-text-common.md#radialgradientstyle20), [LinearGradientStyle](ts-text-common.md#lineargradientstyle20), or [ColorShaderStyle](ts-text-common.md#colorshaderstyle20) is processed based on the input parameters, and the gradient color effect is displayed on the text.<br>**NOTE**<br>If [RadialGradientStyle](ts-text-common.md#radialgradientstyle20) is used and the **center** parameter (from [RadialGradientOptions](./ts-universal-attributes-gradient-color.md#radialgradientoptions18)) is outside the component bounds, setting **repeating** to **true** enhances the gradient effect.|
+| shader | [ShaderStyle](ts-text-common.md#shaderstyle20) | Yes | Shader effect.<br/>[RadialGradientStyle](ts-text-common.md#radialgradientstyle20), [LinearGradientStyle](ts-text-common.md#lineargradientstyle20), or [ColorShaderStyle](ts-text-common.md#colorshaderstyle20) is processed based on the input parameters, and the gradient color effect is displayed on the text.<br/>**NOTE**<br/>If [RadialGradientStyle](ts-text-common.md#radialgradientstyle20) is used and the **center** parameter (from [RadialGradientOptions](./ts-universal-attributes-gradient-color.md#radialgradientoptions18)) is outside the component bounds, setting **repeating** to **true** enhances the gradient effect. |
 
 ### textAlign
 
@@ -1428,9 +1411,9 @@ The vertical position of the text paragraph can be controlled by the [align](ts-
 
 When **textAlign** is set to **TextAlign.JUSTIFY**, the [wordBreak](#wordbreak11) property must be configured according to the text content. The last line of text aligns to the start horizontally and does not participate in justification.
 
->  **NOTE** 
+> **NOTE**  
 >
->  **textAlign** only adjusts the overall text layout and does not affect character display order. For character display order adjustment, see [Bidirectional Text Layout and Alignment](../../../ui/arkts-internationalization.md#bidirectional-text-layout-and-alignment).
+> **textAlign** only adjusts the overall text layout and does not affect character display order. For character display order adjustment, see [Bidirectional Text Layout and Alignment](../../../ui/arkts-internationalization.md#bidirectional-text-layout-and-alignment).
 
 **Widget capability**: This API can be used in ArkTS widgets since API version 9.
 
@@ -1438,11 +1421,11 @@ When **textAlign** is set to **TextAlign.JUSTIFY**, the [wordBreak](#wordbreak11
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                       | Mandatory| Description                                                      |
 | ------ | ------------------------------------------- | ---- | ---------------------------------------------------------- |
-| value  | [TextAlign](ts-appendix-enums.md#textalign) | Yes  | Horizontal alignment of the text.<br>**NOTE**<br>When **TextAlign** is set to **TextAlign.JUSTIFY**, the [wordBreak](#wordbreak11) attribute must be configured according to the text content. The last line of text aligns to the start horizontally and does not participate in justification.|
+| value  | [TextAlign](ts-appendix-enums.md#textalign) | Yes   | Horizontal alignment of the text.<br/>**NOTE** <br/>When **TextAlign** is set to **TextAlign.JUSTIFY**, the [wordBreak](#wordbreak11) attribute must be configured according to the text content. The last line of text aligns to the start horizontally and does not participate in justification. |
 
 ### textCase
 
@@ -1456,7 +1439,7 @@ Sets the text case. If this API is not called, the default text case is **TextCa
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                     | Mandatory| Description                                     |
 | ------ | ----------------------------------------- | ---- | ----------------------------------------- |
@@ -1476,11 +1459,11 @@ This API takes effect only when the height of the text content exceeds the compo
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                       | Mandatory| Description                                                      |
 | ------ | ------------------------------------------- | ---- | ---------------------------------------------------------- |
-| textContentAlign  | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[TextContentAlign](ts-text-common.md#textcontentalign21)> | Yes  | Vertical alignment of the text content area within the component.<br>If the value is **undefined** or invalid, alignment defaults to **Center**.|
+| textContentAlign  | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[TextContentAlign](ts-text-common.md#textcontentalign21)> | Yes   | Vertical alignment of the text content area within the component.<br/>By default (in the case of **undefined** and abnormal values), the effect is the same as setting the align attribute to **Center**.|
 
 ### textDirection<sup>23+</sup>
 
@@ -1498,7 +1481,7 @@ Specifies the text layout direction. If this attribute is not set, the default t
 
 | Name| Type                                       | Mandatory| Description                                                      |
 | ------ | ------------------------------------------- | ---- | ---------------------------------------------------------- |
-| direction  | [TextDirection](ts-text-common.md#textdirection22) \| undefined | Yes  | Text layout direction.<br>If this parameter is set to **undefined**, the text layout direction follows the component layout direction as defined by **TextDirection.DEFAULT**.|
+| direction  | [TextDirection](ts-text-common.md#textdirection22) \| undefined | Yes   | Text layout direction.<br/>If this parameter is set to **undefined**, the text layout direction follows the component layout direction as defined by **TextDirection.DEFAULT**. |
 
 ### textIndent<sup>10+</sup>
 
@@ -1512,11 +1495,11 @@ Sets the indent of the first line text. If this API is not called, the default i
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                        | Mandatory| Description                        |
 | ------ | ---------------------------- | ---- | ---------------------------- |
-| value  | [Length](ts-types.md#length) | Yes  | Indent of the first line text.<br>Unit: [fp](ts-pixel-units.md#basic-pixel-units)<br>The value must be greater than or equal to 0. If the value is a negative number, the default value is used.|
+| value  | [Length](ts-types.md#length) | Yes   | Indent of the first line text.<br/>Unit: [fp](ts-pixel-units.md#basic-pixel-units)<br/>The value must be greater than or equal to 0. If the value is a negative number, the default value is used.|
 
 ### tailIndents
 
@@ -1532,11 +1515,11 @@ Sets the indent of the text tail. If this API is not called, the default indent 
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                        | Mandatory| Description                        |
 | ------ | ---------------------------- | ---- | ---------------------------- |
-| value  | [Optional](ts-universal-attributes-custom-property.md#optionalt)&lt;[LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) \| Array&lt;[LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12)&gt;&gt; | Yes  | Tail indentation of each line of text. If a single **LengthMetrics** value is provided, all lines share the same tail indentation. If an array is provided, the *i*th element specifies the tail indentation for the *i*th line. If the number of text lines exceeds the array length, the last element in the array is used for the remaining lines. The value cannot be in percentage.<br>The value must be greater than or equal to 0. If the value is a negative number, the default value is used.|
+| value  | [Optional](ts-universal-attributes-custom-property.md#optionalt)&lt;[LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) \| Array&lt;[LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12)&gt;&gt; | Yes   | Tail indentation of each line of text. If a single **LengthMetrics** value is provided, all lines share the same tail indentation. If an array is provided, the *i*th element specifies the tail indentation for the *i*th line. If the number of text lines exceeds the array length, the last element in the array is used for the remaining lines. The value cannot be in percentage.<br/>The value must be greater than or equal to 0. If the value is a negative number, the default value is used. |
 
 ### textOverflow
 
@@ -1578,7 +1561,7 @@ When **TextOverflowOptions** is set to **TextOverflow.MARQUEE**:
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description                                                        |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -1598,7 +1581,7 @@ This attribute must be used in conjunction with [copyOption](#copyoption9). If *
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                         | Mandatory| Description                                         |
 | ------ | --------------------------------------------- | ---- | --------------------------------------------- |
@@ -1622,7 +1605,7 @@ Since API version 11, this API supports input parameters in an array to implemen
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description          |
 | ------ | ------------------------------------------------------------ | ---- | -------------- |
@@ -1636,7 +1619,7 @@ Sets the vertical alignment of the text. If this API is not called, the default 
 
 > **NOTE**
 >
-> - When this API and [halfLeading](#halfleading12) are both set, **halfLeading** does not take effect.
+> - When this API and [halfLeading](#halfleading12), **halfLeading** does not take effect.
 > - The effect of this attribute is noticeable only when the same font size is used in a paragraph and [lineHeight](#lineheight) is set, or when different font sizes are mixed in a paragraph. Otherwise, the effect is the same regardless of whether this attribute is set or which enum value is used. The **SuperscriptStyle** in [TextStyle](ts-universal-styled-string.md#textstyle) takes effect only when the value of [TextVerticalAlign](ts-text-common.md#textverticalalign20) is set to **TextVerticalAlign.BASELINE**. In other vertical alignment modes, the superscript and subscript texts are displayed in the same way as the normal text.
 
 **Atomic service API**: This API can be used in atomic services since API version 20.
@@ -1667,7 +1650,7 @@ To break text by character, with the excess part displayed as an ellipsis (...),
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                         | Mandatory| Description                                         |
 | ------ | --------------------------------------------- | ---- | --------------------------------------------- |
@@ -1683,18 +1666,18 @@ Provides the [span](ts-basic-components-span.md) type information.
 
 | Name| Value| Description|
 | -------- | ---- | -------- |
-| TEXT | 0 | Text span.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
-| IMAGE | 1 | Image span.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
-| MIXED | 2 | Mixed span, which contains both text and imagery.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
-| DEFAULT<sup>15+</sup> | 3 | When this type is registered but **TEXT**, **IMAGE**, or **MIXED** types are not registered, this type will be triggered and displayed for those registered types.<br>**Atomic service API**: This API can be used in atomic services since API version 15.|
+| TEXT | 0 | Text span.<br>**Atomic service API**: This API can be used in atomic services since API version 12. |
+| IMAGE | 1 | Image span.<br>**Atomic service API**: This API can be used in atomic services since API version 12. |
+| MIXED | 2 | Mixed text and image span.<br>**Atomic service API**: This API can be used in atomic services since API version 12. |
+| DEFAULT<sup>15+</sup> | 3 | When a menu of this type is registered while the **TEXT**, **IMAGE**, or **MIXED** type is not registered, this menu will be triggered and displayed for those unregistered types.<br>**Atomic service API**: This API can be used in atomic services since API version 15. |
 
->  **NOTE**
+> **NOTE**
 >
->  The system follows the priority order below when determining the menu type to display during text interactions:
->  1. Check whether a menu is registered for **TextSpanType.TEXT** and **TextResponseType.LONG_PRESS**.
->  2. Check whether a menu is registered for **TextSpanType.TEXT** and **TextResponseType.DEFAULT**.
->  3. Check whether a menu is registered for **TextSpanType.DEFAULT** and **TextResponseType.LONG_PRESS**.
->  4. Check whether a menu is registered for **TextSpanType.DEFAULT** and **TextResponseType.DEFAULT**.
+> The matching order of menu types is as follows. For example, when a user long-presses text, the search is performed according to the following rules:
+> 1. Check whether a menu is registered for **TextSpanType.TEXT** and **TextResponseType.LONG_PRESS**.
+> 2. Check whether a menu is registered for **TextSpanType.TEXT** and **TextResponseType.DEFAULT**.
+> 3. Check whether a menu is registered for **TextSpanType.DEFAULT** and **TextResponseType.LONG_PRESS**.
+> 4. Check whether a menu is registered for **TextSpanType.DEFAULT** and **TextResponseType.DEFAULT**.
 
 ## TextResponseType<sup>11+</sup>
 
@@ -1706,18 +1689,18 @@ Response type of the menu.
 
 | Name        | Value|  Description         |
 | ---------- | --- | ------------- |
-| RIGHT_CLICK | 0 | The menu is displayed when the component is right-clicked.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
-| LONG_PRESS  | 1 | The menu is displayed when the component is long-pressed.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
-| SELECT | 2 | The menu is displayed when the component is selected.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
-| DEFAULT<sup>15+</sup> | 3 | When this type is registered but **RIGHT_CLICK**, **LONG_PRESS**, or **SELECT** types are not registered, this type will be triggered and displayed for right-click, long press, mouse selection, and [selection](#selection11) API calls.<br>**Atomic service API**: This API can be used in atomic services since API version 15.|
+| RIGHT_CLICK | 0 | The menu is displayed when the component is right-clicked.<br/>**Atomic service API**: This API can be used in atomic services since API version 12. |
+| LONG_PRESS  | 1 | The menu is displayed when the component is long-pressed.<br/>**Atomic service API**: This API can be used in atomic services since API version 12. |
+| SELECT | 2 | The menu is displayed when the component is selected.<br/>**Atomic service API**: This API can be used in atomic services since API version 12. |
+| DEFAULT<sup>15+</sup> | 3 | When this type is registered but **RIGHT_CLICK**, **LONG_PRESS**, or **SELECT** types are not registered, this type will be triggered and displayed for right-click, long press, mouse selection, and [selection](#selection11) API calls.<br/>**Atomic service API**: This API can be used in atomic services since API version 15. |
 
->  **NOTE**
+> **NOTE**
 >
->  The system follows the priority order below when determining the menu type to display during text interactions:
->  1. Check whether a menu is registered for **TextSpanType.TEXT** and **TextResponseType.LONG_PRESS**.
->  2. Check whether a menu is registered for **TextSpanType.TEXT** and **TextResponseType.DEFAULT**.
->  3. Check whether a menu is registered for **TextSpanType.DEFAULT** and **TextResponseType.LONG_PRESS**.
->  4. Check whether a menu is registered for **TextSpanType.DEFAULT** and **TextResponseType.DEFAULT**.
+> The matching order of menu types is as follows. For example, when a user long-presses text, the search is performed according to the following rules:
+> 1. Check whether a menu is registered for **TextSpanType.TEXT** and **TextResponseType.LONG_PRESS**.
+> 2. Check whether a menu is registered for **TextSpanType.TEXT** and **TextResponseType.DEFAULT**.
+> 3. Check whether a menu is registered for **TextSpanType.DEFAULT** and **TextResponseType.LONG_PRESS**.
+> 4. Check whether a menu is registered for **TextSpanType.DEFAULT** and **TextResponseType.DEFAULT**.
 
 ## TextOverflowOptions<sup>18+</sup>
 
@@ -1737,7 +1720,7 @@ Defines the configuration object for text overflow behavior.
 
 | Name| Type                                                        | Read-Only| Optional| Description                                                        |
 | ------ | ------------------------------------------------------------ | ---- |---- | ------------------------------------------------------------ |
-| overflow<sup>7+</sup>  | [TextOverflow](ts-appendix-enums.md#textoverflow) | No| No | Display mode of overflowing text.<br>Default value: **TextOverflow.Clip**<br>**Widget capability**: This API can be used in ArkTS widgets since API version 9.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
+| overflow<sup>7+</sup> | [TextOverflow](ts-appendix-enums.md#textoverflow) | No | No | Display mode of overflowing text.<br>Default value: **TextOverflow.Clip**<br>**Widget capability**: This API can be used in ArkTS widgets since API version 9.<br>**Atomic service API**: This API can be used in atomic services since API version 11. |
 
 ## Events
 
@@ -1755,7 +1738,7 @@ Called when data is copied to the pasteboard, which is displayed when the text b
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type  | Mandatory| Description            |
 | ------ | ------ | ---- | ---------------- |
@@ -1782,7 +1765,7 @@ Called before the copy operation is performed.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type  | Mandatory| Description            |
 | ------ | ------ | ---- | ---------------- |
@@ -1800,7 +1783,7 @@ Called when the text selection position changes.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name        | Type  | Mandatory| Description                |
 | -------------- | ------ | ---- | -------------------- |
@@ -1883,18 +1866,18 @@ Binds to or updates the specified styled string.
 
 | Name  | Type  | Mandatory  | Description               |
 | ----- | ------ | ---- | ------------------- |
-| value | [StyledString](ts-universal-styled-string.md#styledstring) | Yes   | Styled string.<br>**NOTE**<br>The child class [MutableStyledString](ts-universal-styled-string.md#mutablestyledstring) of **StyledString** can also serve as the argument.|
+| value | [StyledString](ts-universal-styled-string.md#styledstring) | Yes | Styled string.<br>**NOTE**<br>The child class [MutableStyledString](ts-universal-styled-string.md#mutablestyledstring) of **StyledString** can also serve as the argument. |
 
->  **NOTE**   
->  Each call to **setStyledString** replaces the previously bound styled string. It does not append or merge content.
+> **NOTE**    
+> Each call to **setStyledString** replaces the previously bound styled string. It does not append or merge content.
 > 
->  When bound using a controller, the styled string takes effect only after layout completion. When using **setStyledString** alongside [measure](../js-apis-arkui-frameNode.md#measure12), you must wait for layout completion using the [layout callback](../js-apis-arkui-inspector.md) before applying the styled string.
+> When bound using a controller, the styled string takes effect only after layout completion. When using setStyledString alongside [measure](../js-apis-arkui-frameNode.md#measure12), you must wait for layout completion using the [@ohos.arkui.inspector (Layout Callback)](../js-apis-arkui-inspector.md) before applying the styled string.
 >
->  In API version 14 and earlier, calling **setStyledString** on a **TextController** object before it is bound to a **Text** component has no effect.
+> In API version 14 and earlier, calling **setStyledString** on a **TextController** object before it is bound to a **Text** component has no effect.
 >
->  Since API version 15, the **TextController** object retains the styled string. Once it is bound to a **Text** component, the stored content is automatically applied and rendered.
->  
->  This behavior difference is especially relevant when you set styled strings in the [aboutToAppear](./ts-custom-component-lifecycle.md#abouttoappear) lifecycle callback. It is ineffective in API version 14 and earlier, but works as expected since API version 15. For best practices, see [Creating and Applying a StyledString or MutableStyledString Object](../../../ui/arkts-styled-string.md#creating-and-applying-a-styledstring-or-mutablestyledstring-object).
+> Since API version 15, the **TextController** object retains the styled string. Once it is bound to a **Text** component, the stored content is automatically applied and rendered.
+>
+> This behavior difference is especially relevant when you set styled strings in the [aboutToAppear](./ts-custom-component-lifecycle.md#abouttoappear) lifecycle callback. It is ineffective in API version 14 and earlier, but works as expected since API version 15. For best practices, see [Creating and Applying a StyledString or MutableStyledString Object](../../../ui/arkts-styled-string.md#creating-and-applying-a-styledstring-or-mutablestyledstring-object).
 
 ### getLayoutManager<sup>12+</sup>
 
@@ -1912,7 +1895,7 @@ Obtains the **LayoutManager** object.
 
 | Type                                      | Description     |
 | ---------------------------------------- | ------- |
-| [LayoutManager](ts-text-common.md#layoutmanager12) | Layout manager object, which is used to obtain text layout information, including the number of lines, glyph position, line information, and character viewport rectangle.<br>**NOTE**<br>If the **TextController** component has not been bound to the **Text** component or the bound **Text** component has been destroyed or uninstalled, **undefined** will be returned.|
+| [LayoutManager](ts-text-common.md#layoutmanager12) | Layout manager object, which is used to obtain text layout information, including the number of lines, glyph position, line information, and character viewport rectangle.<br/>**NOTE**<br/>If the **TextController** component has not been bound to the **Text** component or the bound **Text** component has been destroyed or uninstalled, **undefined** will be returned. |
 
 ### setTextSelection<sup>23+</sup>
 
@@ -1920,7 +1903,7 @@ setTextSelection(selectionStart:&nbsp;number \| undefined, selectionEnd:&nbsp;nu
 
 Sets the text selection area, which will be highlighted.
 
->  **NOTE**
+> **NOTE**
 > 
 > If [copyOption](#copyoption9) is set to **CopyOptions.None**, the setting of **setTextSelection** does not take effect.
 > 
@@ -1944,9 +1927,9 @@ Sets the text selection area, which will be highlighted.
 
 | Name | Type  | Mandatory  | Description |
 | ------- | ------ | ---- | ----- |
-| selectionStart | number \| undefined | Yes   | Start position of the text selection range.<br>Value range: [0, +∞). Negative values and **undefined** are treated as **0**.|
-| selectionEnd   | number \| undefined | Yes   | End position of the text selection range.<br>Value range: [0, +∞). Negative values and **undefined** are treated as **0**.|
-| options | [SelectionOptions](ts-universal-attributes-text-style.md#selectionoptions12) | No   | Configuration options for text selection.<br>Default value: **MenuPolicy.DEFAULT** in **SelectionOptions**|
+| selectionStart | number \| undefined | Yes    | Start position of the text selection range.<br/>Value range: [0, +∞). Negative values and **undefined** are treated as **0**. |
+| selectionEnd   | number \| undefined | Yes    | End position of the text selection range.<br/>Value range: [0, +∞). Negative values and **undefined** are treated as **0**. |
+| options | [SelectionOptions](ts-universal-attributes-text-style.md#selectionoptions12) | No    | Configuration options for text selection.<br/>Default value: **MenuPolicy.DEFAULT** in **SelectionOptions** |
 
 ## TextMarqueeOptions<sup>18+</sup>
 
@@ -1958,15 +1941,15 @@ Describes the initialization options of the **Marquee** component.
 
 | Name               | Type                                             | Read-Only| Optional| Description                                                                                 |
 |--------------------|-------------------------------------------------|----|----|-------------------------------------------------------------------------------------|
-| start              | boolean                                         | No | No| Whether to start the marquee.<br>**true**: Start the marquee. **false**: Do not start the marquee.<br>**Atomic service API**: This API can be used in atomic services since API version 18.|
-| step               | number                                          | No | Yes| Step length of the scrolling animation text.<br>Unit: vp<br>Value range: (0, Text width]. If this parameter is set to a value less than or equal to 0, the default value is used.<br>Default value: **4.0** (in vp)<br>**Atomic service API**: This API can be used in atomic services since API version 18.                                                        |
-| spacing<sup>23+</sup> | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | No | Yes| Spacing between two marquee rounds. The unit is vp. If the unit of **LengthMetrics** is **PERCENT**, the current setting does not take effect and the default value is used.<br>Default value: **48.0vp**<br>**Atomic service API**: This API can be used in atomic services since API version 23.|
-| loop               | number                                          | No | Yes| Number of times the marquee will scroll. If the value is less than or equal to **0**, the marquee will scroll continuously.<br>Default value: **-1**<br>**Atomic service API**: This API can be used in atomic services since API version 18.                                         |
-| fromStart          | boolean                                         | No | Yes| Whether the text scrolls from the start.<br>**true** to scroll from the start, **false** to scroll in reverse.<br>Default value: **true**<br>**Atomic service API**: This API can be used in atomic services since API version 18.|
-| delay              | number                                          | No | Yes| Time interval between scroll movements.<br>The value range is [0, +∞). If the value is a negative number, the default value is used.<br>Default value: **0**<br>Unit: millisecond<br>**Atomic service API**: This API can be used in atomic services since API version 18.  |
-| fadeout            | boolean                                         | No | Yes| Whether to apply a fade-out effect when the text is too long.<br>**true** to apply a fade-out effect when the text is too long, **false** otherwise.<br>When this parameter is set to **true**: if the text content exceeds the display range, a fade-out effect is applied to the edges of the partially visible text; if text is partially visible at both ends, the fade-out effect is applied to both ends. The **clip** attribute is automatically locked to **true** and cannot be set to **false**.<br>Default value: **false**<br>**Atomic service API**: This API can be used in atomic services since API version 18.|
-| marqueeStartPolicy | [MarqueeStartPolicy](#marqueestartpolicy18) | No | Yes| Policy for starting the marquee. This attribute takes effect only when **start** is set to **true**.<br>Default value: **MarqueeStartPolicy.ON_FOCUS** for TVs and **MarqueeStartPolicy.DEFAULT** for other devices<br>**Atomic service API**: This API can be used in atomic services since API version 18. |
-| marqueeUpdatePolicy<sup>23+</sup> | [MarqueeUpdatePolicy](#marqueeupdatepolicy23) | No | Yes| Scrolling policy of the marquee after its attributes are updated.<br>This attribute takes effect when the marquee is in the playing state and the text width exceeds the width of the marquee component.<br>Default value: **MarqueeUpdatePolicy.DEFAULT**<br>**Atomic service API**: This API can be used in atomic services since API version 23.|
+| start              | boolean                                         | No  | No | Whether to start the marquee.<br/>**true**: Start the marquee. **false**: Do not start the marquee.<br/>**Atomic service API**: This API can be used in atomic services since API version 18. |
+| step               | number                                          | No  | Yes | Marquee text scroll step.<br/>Unit: vp<br/>Value range: (0, Text width]. If this parameter is set to a value less than or equal to 0, the default value is used.<br/>Default value: **4.0vp** <br/>**Atomic service API**: This API can be used in atomic services since API version 18.                                                         |
+| spacing<sup>23+</sup> | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | No  | Yes | Spacing between two rounds of the marquee. Unit: vp. When the **unit** attribute of the **LengthMetrics** object is **LengthUnit.PERCENT**, the current setting does not take effect and the default value is used.<br/>Default value: **48.0vp** <br/>**Atomic service API**: This API can be used in atomic services since API version 23. |
+| loop               | number                                          | No  | Yes | Number of times the marquee will scroll. If the value is less than or equal to 0, the marquee will scroll continuously.<br/>Default value: **-1**  <br/>**Atomic service API**: This API can be used in atomic services since API version 18.                                          |
+| fromStart          | boolean                                         | No  | Yes | Whether the text scrolls from the start.<br/>**true** to scroll from the start, and **false** to scroll in reverse.<br/>Default value: **true** <br/>**Atomic service API**: This API can be used in atomic services since API version 18. |
+| delay              | number                                          | No  | Yes | Time interval between scroll movements.<br/>Value range: [0, +∞). If the value is a negative number, the default value is used.<br/>Default value: **0** <br/>Unit: ms  <br/>**Atomic service API**: This API can be used in atomic services since API version 18.   |
+| fadeout            | boolean                                         | No  | Yes | Whether to apply a fade-out effect when the text is too long.<br/>**true** to apply a fade-out effect when the text is too long, **false** otherwise.<br/>When this parameter is set to **true**: if the text content exceeds the display range, a fade-out effect is applied to the edges of the partially visible text; if text is partially visible at both ends, the fade-out effect is applied to both ends. The **clip** attribute is automatically locked to **true** and cannot be set to **false**.<br/>Default value: **false**<br/>**Atomic service API**: This API can be used in atomic services since API version 18. |
+| marqueeStartPolicy | [MarqueeStartPolicy](#marqueestartpolicy18) | No  | Yes | Policy for starting the marquee. This attribute takes effect only when **start** is set to **true**.<br/>Default value: **MarqueeStartPolicy.ON_FOCUS** for TVs and **MarqueeStartPolicy.DEFAULT** for other devices <br/>**Atomic service API**: This API can be used in atomic services since API version 18.  |
+| marqueeUpdatePolicy<sup>23+</sup> | [MarqueeUpdatePolicy](#marqueeupdatepolicy23) | No  | Yes | Scrolling policy of the marquee after its attributes are updated.<br/>This attribute takes effect when the marquee is in the playing state and the text width exceeds the width of the marquee component.<br/>Default value: **MarqueeUpdatePolicy.DEFAULT** <br/>**Atomic service API**: This API can be used in atomic services since API version 23. |
 
 ## MarqueeStartPolicy<sup>18+</sup>
 
@@ -2018,6 +2001,7 @@ Enumerates the return values of the marquee state callback.
 
 ### Example 1: Setting the Text Layout
 This example showcases various text layouts using the following attributes: [textAlign](#textalign), [lineHeight](#lineheight), [baselineOffset](#baselineoffset), and [halfLeading](#halfleading12) (available since API version 12).
+
 ```ts
 // xxx.ets
 @Extend(Text)
@@ -2287,11 +2271,11 @@ struct TextExample3 {
         })
         .onMarqueeStateChange((state: MarqueeState) => {
           if (state == MarqueeState.START) {
-            // "Received state: START";
+            console.info('Received status: START');
           } else if (state == MarqueeState.BOUNCE) {
-            // "Received state: BOUNCE";
+            console.info('Received status: BOUNCE');
           } else if (state == MarqueeState.FINISH) {
-            // "Received state: FINISH";
+            console.info('Received status: FINISH');
           }
         })
 
@@ -3124,7 +3108,7 @@ struct TextExample14 {
         // Replace $r('app.media.startIcon') with the image resource file you use.
         ImageSpan($r('app.media.startIcon'))
           .width(30).height(30)
-          .verticalAlign(ImageSpanAlignment.FOLLOW_PARAGRAPH)// Available since API version 20.
+          .verticalAlign(ImageSpanAlignment.FOLLOW_PARAGRAPH) // Available since API version 20.
         Span('World')
       }
       .textVerticalAlign(TextVerticalAlign.CENTER)
@@ -3142,7 +3126,7 @@ struct TextExample14 {
 
 This example demonstrates how to implement a flip animation for numeric text using the [contentTransition](#contenttransition20) attribute, available since API version 20.
 
-``` ts
+```ts
 // xxx.ets
 @Entry
 @Component
@@ -3456,7 +3440,7 @@ This example demonstrates how to set the text layout direction using the [textDi
 
 The **textDirection** API is supported since API version 23.
 
-``` ts
+```ts
 // xxx.ets
 @Entry
 @Component
@@ -3573,7 +3557,7 @@ struct TextExample10 {
 
 ### Example 28: Enabling/Disabling Orphan Character Optimization During Text Typesetting
 
-This example demonstrates how to use the [orphanCharOptimization](#orphancharoptimization) API to enable/disable orphan word optimization, ensuring no orphan character appears in the last line of a paragraph.
+This example demonstrates how to use the [orphanCharOptimization](#orphancharoptimization) API to enable/disable orphan character optimization, ensuring no orphan character appears in the last line of a paragraph.
 
 The **orphanCharOptimization** API is supported since API version 26.0.0.
 
@@ -3666,7 +3650,7 @@ struct TextExample {
           // Replace $r('app.media.startIcon') with the image resource file you use.
           ImageSpan($r('app.media.startIcon'))
             .width(30).height(30)
-            .verticalAlign(ImageSpanAlignment.FOLLOW_PARAGRAPH)// Available since API version 20.
+            .verticalAlign(ImageSpanAlignment.FOLLOW_PARAGRAPH) // Available since API version 20.
           Span('World')
         }
         .textVerticalAlign(TextVerticalAlign.CENTER)
@@ -3686,7 +3670,7 @@ struct TextExample {
 
 ![bindSelectionMenu](figures/bindSelectionMenu.gif)
 
-### Example 31: Setting the Paragraph Cache Policy for a Style String
+### Example 31: Setting the Paragraph Cache Policy for a Styled String
 
 This example shows how to use the [incrementalUpdatePolicy](#incrementalupdatepolicy) API to set the incremental update policy for text rendering and uses paragraph-level cache to optimize rendering performance.
 
@@ -3711,7 +3695,7 @@ struct StyledStringAppend {
     new ParagraphStyle({ textAlign: TextAlign.Start, textIndent: LengthMetrics.vp(20) });
   // Line height style.
   lineHeightStyle: LineHeightStyle = new LineHeightStyle(new LengthMetrics(30));
-  str: string = 'Example of paragraph cache for a style string'
+  str: string = 'Example of paragraph cache for a styled string'
   styledString1: MutableStyledString = new MutableStyledString(this.str, [{
     start: 0,
     length: this.str.length,
@@ -3782,14 +3766,14 @@ struct StyledStringAppend {
       }
       .width('100%')
 
-      Button ("Append Text")
+      Button("Append Text")
         .width('80%')
         .margin({ top: 10, bottom: 15 })
         .onClick(() => {
           this.index++;
           // Append a new paragraph. Each paragraph has a paragraph indentation style, triggering the backend paragraph cache.
           let str1: string = '\nParagraph ' + this.index + ': '
-          let str2: string ='This is the appended text content, which is used to verify the paragraph cache mechanism.'
+          let str2: string = 'This is the appended text content, which is used to verify the paragraph cache mechanism.'
           let newParagraph: StyledString = new StyledString(
             str1 + str2,
             [{

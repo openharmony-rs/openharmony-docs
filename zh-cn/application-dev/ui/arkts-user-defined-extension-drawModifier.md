@@ -21,7 +21,7 @@ declare class DrawModifier {
 
   drawFront?(drawContext: DrawContext): void;
 
-  drawForeground?(drawContext: DrawContext): void;
+  drawForeground(drawContext: DrawContext): void;
 
   drawOverlay(drawContext: DrawContext): void;
 
@@ -181,7 +181,7 @@ struct DrawModifierExample {
       end: 2
     });
     this.drawAnimator.onFrame = (value: number) => {
-      hilog.info(LOG_PRINT_DOMAIN, PREFIX, 'frame value = %{public}', value);
+      hilog.info(LOG_PRINT_DOMAIN, PREFIX, 'frame value = %{public}d', value);
       const tempModifier = self.modifier as MyFullDrawModifier | MyFrontDrawModifier;
       tempModifier.scaleX = Math.abs(value - 1);
       tempModifier.scaleY = Math.abs(value - 1);
@@ -423,7 +423,7 @@ class MyDrawModifier extends DrawModifier {
 @Component
 struct Index {
   myDrawModifier: MyDrawModifier = new MyDrawModifier();
-  myDrawModifier1: MyDrawModifier = new MyDrawModifier1();
+  myDrawModifier1: MyDrawModifier1 = new MyDrawModifier1();
 
   build() {
     Row() {

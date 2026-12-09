@@ -5,7 +5,7 @@
 <!--Designer: @cuile44-->
 <!--Tester: @yippo; @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=f06a169dc1400433102b72453f209e2bc8cae977 translatedAt=2026-09-15T10:20:38.150Z pushedAt=2026-09-16T07:50:15.639Z -->
+<!-- md-trans-meta sourceCommit=e3373af5da8026e079b439b7f5bdca789047420d translatedAt=2026-12-01T01:12:05.128Z pushedAt=2026-12-04T08:49:48.780Z nl=1 -->
 
 ## Overview
 
@@ -113,7 +113,7 @@ Sets the file name for an [OH_PreferencesOption](capi-preferences-oh-preferences
 
 **See**
 
-OH_Preferences_ErrCode
+[OH_Preferences_ErrCode](capi-oh-preferences-err-code-h.md#oh_preferences_errcode)
 
 ### OH_PreferencesOption_SetBundleName()
 

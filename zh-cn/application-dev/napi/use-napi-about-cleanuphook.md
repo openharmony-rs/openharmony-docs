@@ -74,7 +74,7 @@ void ExternalFinalize(napi_env env, void *finalizeData, void *finalizeHint)
 static void Cleanup(void *arg)
 {
     // 执行清理操作
-    OH_LOG_INFO(LOG_APP, "Node-API napi_add_env_cleanup_hook cleanuped: %{public}d", *(int *)(arg));
+    OH_LOG_INFO(LOG_APP, "Node-API napi_add_env_cleanup_hook cleaned up: %{public}d", *(int *)(arg));
 }
 
 // 创建外部缓冲区并注册环境清理钩子函数

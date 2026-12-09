@@ -5,11 +5,11 @@
 <!--Designer: @Maplestory91-->
 <!--Tester: @gcw_KuLfPSbe-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=387418431118b0206a5f06ecae6bfd10ec6dc0f0 translatedAt=2026-09-21T02:44:35.197Z pushedAt=2026-09-22T01:29:30.409Z -->
+<!-- md-trans-meta sourceCommit=913d132dd16e0c7dc0382257809b5e7ed1b971b5 translatedAt=2026-12-01T02:32:04.117Z pushedAt=2026-12-07T03:29:07.871Z nl=1 -->
 
 The **faultLogger** APIs can be used to query fault logs of an application cached on the system. The APIs use the application bundle name and the UID allocated by the system as the unique key value.
 
-The number of application fault logs stored in the system is limited by the system log pressure. You are advised to use [@ohos.hiviewdfx.hiAppEvent](js-apis-hiviewdfx-hiappevent.md) to subscribe to fault events such as **APP_CRASH** and **APP_FREEZE**.
+The fault information and application fault logs stored on the system are subject to system pressure limits and will be deleted due to aging. After the fault information is aged out, no result can be queried. If the fault information still exists but the fault log file has been aged out, `fullLog` in the queried fault information data structure prints the error message `Fail to get log, fd is -1`. It is recommended that you use [@ohos.hiviewdfx.hiAppEvent](js-apis-hiviewdfx-hiappevent.md) to subscribe to fault events such as **APP_CRASH** and **APP_FREEZE**.
 
 > **NOTE**
 >
@@ -36,9 +36,9 @@ Enumerates the fault types.
 | Name| Value| Description|
 | -------- | -------- | -------- |
 | NO_SPECIFIC | 0 | No specific fault type.|
-| CPP_CRASH | 2 | C++ program crash.|
+| CPP_CRASH | 2 | Native runtime exception. |
 | JS_CRASH | 3 | JS program crash.|
-| APP_FREEZE | 4 | Application freezing.|
+| APP_FREEZE | 4 | Application freeze. |
 
 ## FaultLogInfo
 
@@ -70,7 +70,7 @@ Obtains the fault information about the current application. This API uses an as
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
 | faultType | [FaultType](#faulttype) | Yes| Fault type.|
-| callback | AsyncCallback&lt;Array&lt;[FaultLogInfo](#faultloginfo)&gt;&gt; | Yes| Callback used to return the fault information array.<br>**value** is the fault information array obtained. If **value** is **undefined**, an exception occurs during the information retrieval. In this case, an error string will be returned.|
+| callback | AsyncCallback&lt;Array&lt;[FaultLogInfo](#faultloginfo)&gt;&gt; | Yes | Callback used to return the fault information array.<br/>**value** is the fault information array obtained. If **value** is **undefined**, an exception occurs during the information retrieval. In this case, an error string will be returned. |
 
 **Error codes**
 
@@ -132,7 +132,7 @@ Obtains the fault information about the current application. This API uses a pro
 
 | Type| Description|
 | -------- | -------- |
-| Promise&lt;Array&lt;[FaultLogInfo](#faultloginfo)&gt;&gt; | Promise used to return the fault information array. You can obtain the fault information instance in its **then()** method or use **await**.<br>**value** is the fault information array obtained. If **value** is **undefined**, an exception occurs during the information retrieval.|
+| Promise&lt;Array&lt;[FaultLogInfo](#faultloginfo)&gt;&gt; | Promise used to return the fault information array. You can obtain the fault information instance in its **then()** method or use **await**.<br/>**value** is the fault information array obtained. If **value** is **undefined**, an exception occurs during the information retrieval. |
 
 **Error codes**
 
@@ -191,7 +191,7 @@ Obtains the fault information about the current application. This API uses an as
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
 | faultType | [FaultType](#faulttype) | Yes| Fault type.|
-| callback | AsyncCallback&lt;Array&lt;[FaultLogInfo](#faultloginfo)&gt;&gt; | Yes| Callback used to return the fault information array.<br>**value** is the fault information array obtained. If **value** is **undefined**, an exception occurs during the information retrieval. In this case, an error string will be returned.|
+| callback | AsyncCallback&lt;Array&lt;[FaultLogInfo](#faultloginfo)&gt;&gt; | Yes | Callback used to return the fault information array.<br/>**value** is the fault information array obtained. If **value** is **undefined**, an exception occurs during the information retrieval. In this case, an error string will be returned. |
 
 **Example**
 
@@ -243,7 +243,7 @@ Obtains the fault information about the current application. This API uses a pro
 
 | Type| Description|
 | -------- | -------- |
-| Promise&lt;Array&lt;[FaultLogInfo](#faultloginfo)&gt;&gt; | Promise used to return the fault information array. You can obtain the fault information instance in its **then()** method or use **await**.<br>**value** is the fault information array obtained. If **value** is **undefined**, an exception occurs during the information retrieval.|
+| Promise&lt;Array&lt;[FaultLogInfo](#faultloginfo)&gt;&gt; | Promise used to return the fault information array. You can obtain the fault information instance in its **then()** method or use **await**.<br/>**value** is the fault information array obtained. If **value** is **undefined**, an exception occurs during the information retrieval. |
 
 **Example**
 

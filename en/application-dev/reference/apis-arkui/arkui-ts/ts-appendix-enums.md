@@ -6,6 +6,9 @@
 <!--Designer: @piggyguy; @s10021109; @hehongyang3-->
 <!--Tester: @fredyuan912-->
 <!--Adviser: @Brilliantry_Rui-->
+<!-- md-trans-meta sourceCommit=4d09e6a48971f8b6306be94fa33ceed855e36cb2 translatedAt=2026-12-01T02:19:00.146Z pushedAt=2026-12-04T08:49:48.941Z nl=1 -->
+
+This topic summarizes the public enums in ArkUI development, for developers to look up the meanings and applicable scenarios of enum values.
 
 >**NOTE**
 >
@@ -253,11 +256,11 @@ Sets the click effect level and animation parameters.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-| Name  | Description              | Animation Settings                         | Default Zoom Ratio                    |
-| ------ | --------------------------------- | --------------------------------- | --------------------------------- |
-| LIGHT  | Small area (light)| Spring effect, with stiffness of 410, damping of 38, and initial velocity of 1.| 90% |
-| MIDDLE | Medium area (stable)| Spring effect, with stiffness of 350, damping of 35, and initial velocity of 0.5.| 95% |
-| HEAVY  | Large area (heavy)| Spring effect, with stiffness of 240, damping of 28, and initial velocity of 0.| 95% |
+| Name   | Value | Description                            |
+| ------ | --- | ----------------------------- |
+| LIGHT  | 0 | Small area (light), spring animation, stiffness: 410, damping: 38, initial velocity: 1, default scale 90%. |
+| MIDDLE | 1 | Medium area (stable), spring animation, stiffness: 350, damping: 35, initial velocity: 0.5, default scale 95%. |
+| HEAVY  | 2 | Large area (heavy), spring animation, stiffness: 240, damping: 28, initial velocity: 0, default scale 95%. |
 
 ## Color
 
@@ -355,7 +358,7 @@ Enumerates the crown actions.
 
 |Name               | Value| Description                                  |
 |-------------------| -- | ------------------------------------- |
-| BEGIN<sup>(deprecated) </sup>             | 0  | The crown starts to rotate.<br> Note: This API is supported since API version 18 and deprecated since API version 24.                         |
+| BEGIN<sup>(deprecated)</sup> | 0 | The crown starts rotating.<br>**Note:** Supported from API version 18 and deprecated from API version 24. |
 | UPDATE            | 1  | The crown is rotating.                           |
 | END                | 2  | The crown stops rotating.                         |
 
@@ -395,7 +398,7 @@ Enumerates the interpolation curves. For details about the animation, see <!--RP
 | FastOutSlowIn       | 5 | The animation uses the standard cubic-bezier curve (0.4, 0.0, 0.2, 1.0).  |
 | LinearOutSlowIn     | 6 | The animation uses the deceleration cubic-bezier curve (0.0, 0.0, 0.2, 1.0).  |
 | FastOutLinearIn     | 7 | The animation uses the acceleration cubic-bezier curve (0.4, 0.0, 1.0, 1.0).  |
-| ExtremeDeceleration | 8 | The animation uses the extreme deceleration cubic-bezier curve (0.0, 0.0, 0.0, 1.0).  |
+| ExtremeDeceleration | 8 | The animation uses the extreme deceleration cubic-bezier curve (0.0, 0.0, 0.0, 1.0).   |
 | Sharp               | 9 | The animation uses the sharp cubic-bezier curve (0.33, 0.0, 0.67, 1.0).|
 | Rhythm              | 10 | The animation uses the rhythm cubic-bezier curve (0.7, 0.0, 0.2, 1.0).  |
 | Smooth              | 11 | The animation uses the smooth cubic-bezier curve (0.4, 0.0, 0.4, 1.0).  |
@@ -413,7 +416,7 @@ Sets the button style for dialog boxes.
 
 | Name     | Value  | Description                             |
 | --------- | ---- | --------------------------------- |
-| DEFAULT   | 0    | Blue text on white background (black background under the dark theme).|
+| DEFAULT   | 0    | Blue text on white background (blue text on black background in dark theme). |
 | HIGHLIGHT | 1    | White text on blue background.                       |
 
 ## DialogDisplayMode
@@ -617,8 +620,8 @@ Sets the direction in which child components are arranged in the **Flex** compon
 | Name           | Value| Description              |
 | ------------- | ------ | ---------------- |
 | Row           | 0 | The child components are arranged in the same direction as the main axis runs along the rows. |
-| RowReverse    | 1 | The child components are arranged opposite to the **Row** direction. |
-| Column        | 2 | The child components are arranged in the same direction as the main axis runs down the columns. |
+| Column        | 1 | The child components are arranged opposite to the **Row** direction.  |
+| RowReverse    | 2 | The child components are arranged in the same direction as the main axis runs down the columns.  |
 | ColumnReverse | 3 | The child components are arranged opposite to the **Column** direction.|
 
 ## FlexWrap
@@ -741,21 +744,21 @@ Sets the direction of the linear gradient.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-| Name         | Description   |
-| ----------- | ----- |
-| Left        | From right to left.|
-| Top         | From bottom to top.|
-| Right       | From left to right.|
-| Bottom      | From top to bottom.|
-| LeftTop     | From upper left to lower right.  |
-| LeftBottom  | From lower left to upper right.  |
-| RightTop    | From upper right to lower left.  |
-| RightBottom | From lower right to upper left.  |
-| None        | None.   |
+| Name          | Value | Description    |
+| ----------- | - | ----- |
+| Left        | 0 | From right to left. |
+| Top         | 1 | From bottom to top. |
+| Right       | 2 | From left to right. |
+| Bottom      | 3 | From top to bottom. |
+| LeftTop     | 4 | From top left to bottom right.   |
+| LeftBottom  | 5 | From bottom left to top right.   |
+| RightTop    | 6 | From top right to bottom left.   |
+| RightBottom | 7 | From bottom right to top left.   |
+| None        | 8 | None.    |
 
 ## GestureCollectIntervention
 
-Defines the intervention types for gesture and event collection.
+Enumerates the intervention types for gesture and event collection, applicable to scenarios where gestures need to be retained or discarded by priority during gesture and event collection.
 
 **Since**: 26.0.0
 
@@ -876,7 +879,7 @@ Sets the response logic and node blocking rules for the hit test.
 | Transparent | 2 | Both the node itself and its child nodes respond to the hit test and do not block the hit test of sibling nodes and ancestor nodes.<br>**Widget capability**: This API can be used in ArkTS widgets since API version 26.0.0.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
 | None        | 3 | The node itself does not respond to the hit test and does not block the hit test of child nodes, sibling nodes, and ancestor nodes.<br>**Widget capability**: This API can be used in ArkTS widgets since API version 26.0.0.<br>**Atomic service API**: This API can be used in atomic services since API version 11.     |
 | BLOCK_HIERARCHY<sup>20+</sup>   | 4 | The node itself and its child nodes respond to the hit test, preventing all sibling nodes and parent nodes with lower priority from participating in the hit test.<br>**Widget capability**: This API can be used in ArkTS widgets since API version 26.0.0.<br>**Atomic service API**: This API can be used in atomic services since API version 20.<br>**Model restriction**: This API can be used only in the stage model.|
-| BLOCK_DESCENDANTS<sup>20+</sup> | 5 | The node itself does not respond to the hit test, and all its descendants (children, grandchildren, and more) also do not respond to the hit test. It does not affect the hit test of ancestor nodes.<br>**Widget capability**: This API can be used in ArkTS widgets since API version 26.0.0.<br>**Atomic service API**: This API can be used in atomic services since API version 20.<br>**Model restriction**: This API can be used only in the stage model. |
+| BLOCK_DESCENDANTS<sup>20+</sup> | 5 | The node itself does not respond to the hit test, and all descendants (children, grandchildren, etc.) also do not respond to the hit test. It does not affect the hit test of ancestor nodes.<br/>**Widget capability:** This API can be used in ArkTS widgets since API version 26.0.0.<br/>**Atomic service API:** This API can be used in atomic services since API version 20.<br/>**Model restriction:** This API can be used only in the stage model.  |
 
 ## HeightBreakpoint<sup>13+</sup>
 
@@ -1128,10 +1131,10 @@ Sets the action type of a mouse operation.
 | Press   |   1   | The mouse button is pressed.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
 | Release |   2   | The mouse button is released.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
 | Move    |   3   | The mouse cursor moves.<br>**Atomic service API**: This API can be used in atomic services since API version 11.  |
-| Hover   |   4   | The mouse pointer is hovered on an element.<br>Note: This value has no effect.<br>**Atomic service API**: This API can be used in atomic services since API version 11.  |
+| Hover   |   -   | Mouse hover.<br/>**Note:** This enum value is invalid.<br/>**Atomic service API:** Since API version 11, this API is supported in atomic services.   |
 | ENTER_WINDOW<sup>23+</sup>   |   4   | The mouse pointer moves into the window.<br>**Model restriction**: This API can be used only in the stage model.<br>**Atomic service API**: This API can be used in atomic services since API version 23.  |
 | LEAVE_WINDOW<sup>23+</sup>   |   5   | The mouse pointer moves out of the window.<br>**Model restriction**: This API can be used only in the stage model.<br>**Atomic service API**: This API can be used in atomic services since API version 23.  |
-| CANCEL<sup>18+</sup>  |  13  | The mouse button action is canceled. It is triggered in the following scenarios:<br>1. Component focus loss: This action is triggered when a currently focused component loses focus due to a system event (such as pop-up interruption or app switching).<br>2. Event interruption: During a mouse operation, if a higher-priority event occurs (such as a system-level gesture or forced event stream recycling), causing the current mouse operation to be forcibly terminated.<br>3. Abnormal state exit: In scenarios such as component destruction or abnormal rendering environment, unfinished mouse events are marked as canceled.<br>**Model restriction**: This API can be used only in the stage model.<br>**Atomic service API**: This API can be used in atomic services since API version 18.|
+| CANCEL<sup>18+</sup>  |  13  | The mouse button action is canceled. It is triggered in the following scenarios:<br>1. Component focus loss: This action is triggered when a currently focused component loses focus due to a system event (such as pop-up interruption or app switching).<br>2. Event interruption: During a mouse operation, if a higher-priority event occurs (such as a system-level gesture or forced event stream recycling), the current mouse operation is forcibly terminated.<br>3. Abnormal state exit: In scenarios such as component destruction or abnormal rendering environment, unfinished mouse events are marked as canceled.<br>**Model restriction**: This API can be used only in the stage model.<br>**Atomic service API**: This API can be used in atomic services since API version 18.|
 
 ## ModifierKey<sup>10+</sup>
 
@@ -1183,9 +1186,9 @@ Sets the nested mode of a nested scrollable component.
 
 ## Nullable\<T><sup>11+</sup>
 
-type Nullable\<T> = T | undefined
+type Nullable\<T> = T \| undefined
 
-This type allows for an object of a custom type or **undefined**.
+The value of this type can be the type specified by the generic parameter **T**, or **undefined**.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -1195,7 +1198,7 @@ This type allows for an object of a custom type or **undefined**.
 
 | Type| Description                      |
 | ---- | -------------------------- |
-|  T   | The object can be of any custom type.|
+|  T   | Type specified by the generic parameter T. |
 | undefined | The object can be **undefined**.|
 
 ## ObscuredReasons<sup>10+</sup>
@@ -1252,20 +1255,20 @@ Sets the position of the bubble.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-| Name                    | Description                                                        |
-| ------------------------ | ------------------------------------------------------------ |
-| Left                     | The popup is on the left of the component, vertically aligned with the component on the left.                  |
-| Right                    | The popup is on the right of the component, vertically aligned with the component on the right.                  |
-| Top                      | The popup is at the top of the component, horizontally aligned with the component at the top.                  |
-| Bottom                   | The popup is at the bottom of the component, horizontally aligned with the component at the bottom.                  |
-| TopLeft                  | The popup is at the top of the component and, since API version 9, aligned with the left of the component.|
-| TopRight                 | The popup is at the top of the component and, since API version 9, aligned with the right of the component.|
-| BottomLeft               | The popup is at the bottom of the component and, since API version 9, aligned with the left of the component.|
-| BottomRight              | The popup is at the bottom of the component and, since API version 9, aligned with the right of the component.|
-| LeftTop<sup>9+</sup>     | The popup is on the left of the component and aligned with the top of the component.                  |
-| LeftBottom<sup>9+</sup>  | The popup is on the left of the component and aligned with the bottom of the component.                  |
-| RightTop<sup>9+</sup>    | The popup is on the right of the component and aligned with the top of the component.                  |
-| RightBottom<sup>9+</sup> | The popup is on the right of the component and aligned with the bottom of the component.                  |
+| Name                    | Value | Description                                                         |
+| ------------------------ | ----- | ------------------------------------------------------------ |
+| Left                     | 0 | The bubble is on the left of the component, aligned with the left center of the component.                   |
+| Right                    | 1 | The bubble is on the right of the component, aligned with the right center of the component.                   |
+| Top                      | 2 | The bubble is on the top of the component, aligned with the top center of the component.                   |
+| Bottom                   | 3 | The bubble is on the bottom of the component, aligned with the bottom center of the component.                   |
+| TopLeft                  | 4 | The bubble is on the top of the component. Since API version 9, it is aligned with the left edge of the component. |
+| TopRight                 | 5 | The bubble is on the top of the component. Since API version 9, it is aligned with the right edge of the component. |
+| BottomLeft               | 6 | The bubble is on the bottom of the component. Since API version 9, it is aligned with the left edge of the component. |
+| BottomRight              | 7 | The bubble is on the bottom of the component. Since API version 9, it is aligned with the right edge of the component. |
+| LeftTop<sup>9+</sup>     | 8 | The bubble is on the left of the component, aligned with the top edge of the component.                   |
+| LeftBottom<sup>9+</sup>  | 9 | The bubble is on the left of the component, aligned with the bottom edge of the component.                   |
+| RightTop<sup>9+</sup>    | 10 | The bubble is on the right of the component, aligned with the top edge of the component.                   |
+| RightBottom<sup>9+</sup> | 11 | The bubble is on the right of the component, aligned with the bottom edge of the component.                   |
 
 ## PixelRoundCalcPolicy<sup>11+</sup>
 
@@ -1331,7 +1334,7 @@ Enumerates column count policies for different [breakpoints](../../../ui/arkts-l
 
 | Name           | Value  | Description                                                        |
 | --------------- | ---- | ------------------------------------------------------------ |
-| BREAKPOINT_DEFAULT         | 0    | **List** or **Swiper** component: 1 column (SM or smaller), 2 columns (MD), 3 columns (LG or larger).<br> **Grid** or **WaterFlow** component: 2 columns (SM or smaller), 3 columns (MD), 5 columns (LG or larger).                                      |
+| BREAKPOINT_DEFAULT         | 0    |  For the **List** and **Swiper** components: 1 column (SM or smaller), 2 columns (MD), 3 columns (LG or larger). For the **Grid**, **WaterFlow** and **LazyVWaterFlowLayout** components: 2 columns (SM or smaller), 3 columns (MD), 5 columns (LG or larger). The **LazyVWaterFlowLayout** component is supported starting from API version 26.0.0.                                      |
 | BREAKPOINT_SM1MD2LG3 | 1    | 1 column (SM or smaller), 2 columns (MD), 3 columns (LG or larger).|
 | BREAKPOINT_SM2MD3LG5 | 2    | 2 columns (SM or smaller), 3 columns (MD), 5 columns (LG or larger).|
 
@@ -1477,7 +1480,7 @@ Sets the trigger status type of a touch operation.
 | Down   | 0    | A finger is pressed.<br>**Atomic service API**: This API can be used in atomic services since API version 11.       |
 | Up     | 1    | A finger is lifted.<br>**Atomic service API**: This API can be used in atomic services since API version 11.       |
 | Move   | 2    | A finger moves on the screen in pressed state.<br>**Atomic service API**: This API can be used in atomic services since API version 11.       |
-| Cancel | 3    | A touch event is canceled. For example: 1. A cancel event is fired when the user holds a finger on the screen and taps the home button to return to the home screen. 2. <!--RP2--><!--RP2End-->A cancel event is fired when a stylus is used during an active finger touch.<br>**Atomic service API**: This API can be used in atomic services since API version 11.     |
+| Cancel | 3    | A touch event is canceled. For example: 1. When a finger is held on the screen and the Home key is tapped to return to the home screen, **Cancel** is triggered; 2. <!--RP2--><!--RP2End-->When a stylus operation occurs during a finger touch, the finger touch operation receives a Cancel event.<br/>**Atomic service API:** This API can be used in atomic services since API version 11.      |
 | HOVER_ENTER<sup>20+</sup> | 9    | A finger is pressed in accessibility mode.<br>**Atomic service API**: This API can be used in atomic services since API version 20.<br>**Model restriction**: This API can be used only in the stage model.       |
 | HOVER_MOVE<sup>20+</sup>   | 10    | The mouse pointer moves in accessibility mode.<br>**Atomic service API**: This API can be used in atomic services since API version 20.<br>**Model restriction**: This API can be used only in the stage model.       |
 | HOVER_EXIT<sup>20+</sup> | 11    | The mouse pointer exits the component in accessibility mode.<br>**Atomic service API**: This API can be used in atomic services since API version 20.<br>**Model restriction**: This API can be used only in the stage model.       |
@@ -1514,7 +1517,7 @@ Sets the transition type.
 
 ## CompetitionStrategy<sup>24+</sup>
 
-Defines whether the dispatched event is a competitive gesture. In the competitive scenario, only one of the original node and target node of the gesture responds. In the non‑competitive scenario, both nodes can respond simultaneously.
+Defines whether the dispatched event is a competitive gesture. In the competitive scenario, only one of the original node and target node of the gesture responds. In the non-competitive scenario, both the original node and target node of the gesture can respond.
 
 **Model restriction**: This API can be used only in the stage model.
 
@@ -1618,8 +1621,8 @@ Sets the polymorphic style of the text box.
 
 | Name   | Value| Description                                                        |
 | ------- | ----------- | ------------------------------------------------------------ |
-| DEFAULT | - | Default style. The caret width is fixed at 1.5 vp, and the caret height is subject to the background height and font size of the selected text.|
-| INLINE  | - | Inline input style. The background height of the selected text is the same as the height of the text box.<br>This style is used in scenarios where editing and non-editing states are obvious, for example, renaming in the file list view.<br>The **showError** attribute is not supported for this style.<br>This style does not allow for text dragging and dropping.|
+| DEFAULT | - | Default style. The cursor width is 1.5 vp, and the cursor height is related to the text selection highlight height and font size. |
+| INLINE  | - | Inline input style. The text selection highlight height is the same as the input box height.<br/>Inline input is used in scenarios where there is a clear distinction between editing and non-editing states, for example, renaming in a file list view.<br/>The showError attribute is not supported.<br/>In inline mode, dragging text is not supported. |
 
 ## TextSelectableMode<sup>12+</sup>
 
@@ -1704,19 +1707,21 @@ Defines the visibility and layout placeholder status of the component.
 
 ## Week
 
+Enumerates the days of the week.
+
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-| Name  | Description  |
-| ---- | ---- |
-| Mon  | Monday. |
-| Tue  | Tuesday. |
-| Wed  | Wednesday. |
-| Thur | Thursday. |
-| Fri  | Friday. |
-| Sat  | Saturday. |
-| Sun  | Sunday. |
+| Name   | Value | Description   |
+| ---- | - | ---- |
+| Mon  | 0 | Monday.  |
+| Tue  | 1 | Tuesday.  |
+| Wed  | 2 | Wednesday.  |
+| Thur | 3 | Thursday.  |
+| Fri  | 4 | Friday.  |
+| Sat  | 5 | Saturday.  |
+| Sun  | 6 | Sunday.  |
 
 ## WidthBreakpoint<sup>13+</sup>
 
@@ -1759,12 +1764,12 @@ Sets the word break rule.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-| Name                            | Description                                                        |
-| -------------------------------- | ------------------------------------------------------------ |
-| SURFACE                          | **XComponent** type for EGL/OpenGLES rendering and media data input, with custom content displayed individually on the screen. When the background color is set to black, the display subsystem (DSS) is used.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
-| COMPONENT<sup>(deprecated)</sup> | [XComponent](../../apis-arkui/arkui-ts/ts-basic-components-xcomponent.md) type serving as a container component for running non-UI logic to dynamically load and display content.<br>**NOTE**<br>This component is supported since API version 10 and deprecated since API version 12. You are advised to use other container components instead.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
-| TEXTURE                          | **XComponent** type for EGL/OpenGLES and media data rendering. Custom drawing content is composited with **XComponent**'s native content before display. Key features: 1. Maintains frame synchronization between GPU textures and ArkUI drawing commands. 2. Supports unified animation with built-in components. 3. Utilizes GPU composition, which may have higher power consumption than the SURFACE type using the display subsystem (DSS).<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
-| NODE<sup>(deprecated)</sup>      | **XComponent** type serving as a container for native UI nodes, enabling display of page components developed through native APIs.<br>**NOTE**<br>This component is supported since API version 12 and deprecated since API version 20. You are advised to use the [ContentSlot](../../../ui/rendering-control/arkts-rendering-control-contentslot.md) component.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
+| Name                             | Value | Description                                                         |
+| -------------------------------- | - | ------------------------------------------------------------ |
+| SURFACE                          | 0 | Used for EGL/OpenGLES and media data writing, displaying developer-customized rendering content on the screen independently. When the background color is set to black, the display subsystem (DSS) is used.<br/>**Atomic service API:** This API can be used in atomic services since API version 11. |
+| COMPONENT<sup>(deprecated)</sup> | 1 | Uses [XComponent](../../apis-arkui/arkui-ts/ts-basic-components-xcomponent.md) as a container component, supporting non-UI logic execution within it to dynamically load display content.<br/>**NOTE**<br/>This API is supported since API version 10 and deprecated since API version 12. You are advised to use other container components instead.<br/>**Atomic service API:** This API can be used in atomic services since API version 11. |
+| TEXTURE                          | 2 | Used for EGL/OpenGLES and media data writing. The developer-customized rendering content is composited with the XComponent component's content and then displayed on the screen. 1. Frame synchronization is maintained, and the GPU texture and other ArkUI drawing instructions are sent to the render service (RenderService) in the same frame. 2. Animations and system components are unified. 3. GPU compositing is used, which may consume more power compared to the display subsystem (DSS) path used by surface.<br/>**Atomic service API:** This API can be used in atomic services since API version 11. |
+| NODE<sup>(deprecated)</sup>      | 3 | Placeholder container for Native UI nodes. Page components developed by developers through native APIs can be displayed within this container area.<br/>**NOTE**<br/>This API is supported since API version 12 and deprecated since API version 20. You are advised to use the [ContentSlot](../../../ui/rendering-control/arkts-rendering-control-contentslot.md) component instead.<br/>**Atomic service API:** This API can be used in atomic services since API version 12. |
 
 ## InputEventSubTypeMask
 
@@ -1796,7 +1801,7 @@ Enumerates input event subtype masks, used to identify different input event sub
 
 ## InputEventInterceptAction
 
-Enumerates input event interception actions.
+Enumerates the input event interception actions, used to control whether input events continue to be delivered to the UI framework, applicable to scenarios where input events need to be allowed or blocked based on business rules.
 
 **Since**: 26.0.0
 
@@ -1810,5 +1815,3 @@ Enumerates input event interception actions.
 | -------- | -------- | ---- |
 | CONTINUE | 0 | The event is permitted to propagate to the UI framework.|
 | BLOCK | 1 | The event is blocked from propagating to the UI framework.|
-
-<!--no_check-->

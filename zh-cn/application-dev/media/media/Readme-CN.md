@@ -48,4 +48,5 @@
     - [使用AVImageGenerator获取视频帧(C/C++)](using-ndk-avimagegenerator-for-video.md)
   - 视频转码<!--media-transcoder-c-->
     - [使用AVTranscoder实现音视频转码(C/C++)](using-ndk-avtranscoder-for-transcoding.md)<!--RP1--><!--RP1End-->
+- [Media Kit常见问题](media-kit-frequently-asked-questions.md)
 - [Media Kit术语](media-glossary.md)

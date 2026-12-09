@@ -2,10 +2,10 @@
 <!--Kit: ArkData-->
 <!--Subsystem: DistributedDataManager-->
 <!--Owner: @jcwen-->
-<!--Designer: @junathuawei1; @zph000-->
+<!--Designer: @xuexuexuehc-->
 <!--Tester: @lj_liujing; @yippo; @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=40af72532e6f04b29e832323f4ac84d8abcc4223 translatedAt=2026-09-15T11:49:13.783Z pushedAt=2026-09-16T07:50:15.715Z -->
+<!-- md-trans-meta sourceCommit=d92e24eb4c0dc856d7d28c1028e05b77d433889d translatedAt=2026-12-01T01:33:23.368Z pushedAt=2026-12-04T08:49:48.842Z nl=1 -->
 
 > **NOTE**
 >
@@ -49,7 +49,7 @@ When [registerTypeDescriptors](js-apis-data-uniformTypeDescriptor-sys.md#uniform
 2. The format of any UTD is incorrect. Examples:
 
     - **typeId** is an empty string, contains more than 127 characters, or contains non-alphabetic characters, digits, hyphens (-), and periods (.).
-
+    
     - **belongingToTypes** is an empty list, the number of elements in the list exceeds 50, the list contains empty strings, or any element contains more than 127 characters.
 
     - **description**, **referenceURL**, or **iconFile** contains more than 255 characters.
@@ -91,7 +91,7 @@ Check the content of input UTDs and modify the invalid content by referring to t
 ## 20400004 Invalid UTD IDs
 
 **Error Message**
-
+ 
 One or more typeIds are invalid or do not exist.
 
 **Description**

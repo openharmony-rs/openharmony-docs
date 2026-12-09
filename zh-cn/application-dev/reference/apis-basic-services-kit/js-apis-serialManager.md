@@ -598,13 +598,6 @@ async function readExample() {
 }
 ```
 
-## read与readSync差异说明
-
-- read：异步读取，使用Promise异步回调，不会阻塞主线程，适合需要非阻塞操作或并行处理多个任务的场景。
-- readSync：同步读取，会阻塞当前线程直到读取完成或超时，适合简单场景或需要顺序执行的场景。
-
-根据应用架构和性能需求选择合适的读取方式。
-
 ## serialManager.readSync
 
 readSync(portId: number, buffer: Uint8Array, timeout?: number): number
@@ -814,13 +807,6 @@ async function writeExample() {
   }
 }
 ```
-
-## write与writeSync差异说明
-
-- write：异步写入，使用Promise异步回调，不会阻塞主线程，适合需要非阻塞操作或并行处理多个任务的场景。
-- writeSync：同步写入，会阻塞当前线程直到写入完成或超时，适合简单场景或需要顺序执行的场景。
-
-根据应用架构和性能需求选择合适的写入方式。
 
 ## serialManager.writeSync
 

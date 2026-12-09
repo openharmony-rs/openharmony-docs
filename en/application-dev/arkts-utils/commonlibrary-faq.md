@@ -5,7 +5,7 @@
 <!--Designer: @Malzahar-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=f6e02ee4492b9c2028bfe4857be2681942b3ff9e translatedAt=2026-11-04T09:11:26.760Z pushedAt=2026-11-04T12:41:24.823Z nl=1 -->
+<!-- md-trans-meta sourceCommit=96b616a0b92600d4b78ade48c41b56a0ba388bb0 translatedAt=2026-12-01T04:09:15.720Z pushedAt=2026-12-03T06:32:22.446Z nl=1 -->
 
 
 ## Out of Memory When Parsing Large XML Files
@@ -18,7 +18,7 @@ The specific implementation steps are as follows:
 3. **Write parsing code**: Use the APIs provided by libxml2 to implement the streaming parsing logic.
 4. **XML object processing**: When the XML file size exceeds 100 MB, it is recommended to process it on the Native side.
 
-For details about how to reference a compiled third-party .so library on the ArkTS side, see [How to Reference a Third-Party .so Library on the ArkTS Side](https://developer.huawei.com/consumer/en/doc/harmonyos-faqs/faqs-ndk-21).
+For details about how to reference a compiled third-party .so library on the ArkTS side, see the document: [How to Reference a Third-Party .so Library on the ArkTS Side](https://developer.huawei.com/consumer/en/doc/harmonyos-faqs/ndk-development-faq-0003).
 
 The main callback functions supported by the libxml2 library are as follows:
 | Callback Function Pointer | Trigger Timing | Purpose |

@@ -1,28 +1,30 @@
 # SplitLayout
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @fengluochenai-->
-<!--Designer: @YanSanzo-->
+<!--Owner: @song-song-song-->
+<!--Designer: @fenglinbailu-->
 <!--Tester: @ybhou1993-->
 <!--Adviser: @Brilliantry_Rui-->
+<!-- md-trans-meta sourceCommit=da592bfca4d7f6cca14fde552dddf38596520f69 translatedAt=2026-12-01T02:05:56.132Z pushedAt=2026-12-04T08:49:48.920Z nl=1 -->
 
 
-**SplitLayout** is a component that enables you to divide the available space vertically into separate sections, each of which can contain solely text or a combination of text and images.
+The **SplitLayout** component provides common page layout styles, mainly used to display combined layouts of images, titles, and content containers. It is suitable for split display scenarios that require adaptation to different screen sizes (such as detail pages, settings pages, etc.). It supports adaptation to different screen widths (three layouts: ≤ 600 vp, > 600 vp and ≤ 840 vp, > 840 vp), addressing the need to display different layout styles on devices of different sizes, improving page adaptability and user experience.
 
 
 > **NOTE**
 >
-> - This component is supported since API version 10. Updates will be marked with a superscript to indicate their earliest API version.
+> - This component is supported since API version 10. New APIs in later versions are marked with a superscript to indicate their initial version.
 >
-> - If the **SplitLayout** component has [universal attributes](ts-component-general-attributes.md) and [universal events](ts-component-general-events.md) configured, the compiler toolchain automatically generates an additional \_\_Common\_\_ node and mounts the universal attributes and universal events on this node rather than the **SplitLayout** component itself. As a result, the configured universal attributes and universal events may fail to take effect or behave as intended. For this reason, avoid using universal attributes and events with the **SplitLayout** component.
+> - The APIs of this module can be used only in the stage model.
+>
+> - If [universal attributes](ts-component-general-attributes.md) or [universal events](ts-component-general-events.md) are set for SplitLayout, the compilation toolchain generates an additional node named __Common__ and mounts the universal attributes or universal events on __Common__ instead of applying them directly to SplitLayout. As a result, the universal attributes or universal events set by the developer may not take effect or may not work as expected. Therefore, it is not recommended to set universal attributes and universal events for SplitLayout.
 
 
 ## Modules to Import
 
-```
+```ts
 import { SplitLayout } from '@kit.ArkUI';
 ```
-
 
 ## Child Components
 
@@ -30,7 +32,9 @@ Not supported
 
 ## SplitLayout
 
-SplitLayout({mainImage: Resource, primaryText: string, secondaryText?: string, tertiaryText?: string, container: () =&gt; void })
+SplitLayout({mainImage: ResourceStr, primaryText: ResourceStr, secondaryText?: ResourceStr, tertiaryText?: ResourceStr, container: ()&nbsp;=&gt;&nbsp;void })
+
+Defines a split layout component that supports adaptive layout capabilities, displaying different layout styles at different widths.
 
 **Decorator**: @Component
 
@@ -42,14 +46,11 @@ SplitLayout({mainImage: Resource, primaryText: string, secondaryText?: string, t
 
 | Name| Type| Mandatory| Decorator       | Description    |
 | -------- | -------- | -------- |---------------|--------|
-| mainImage | [ResourceStr](ts-types.md#resourcestr) | Yes| @State | Image. |
-| primaryText | [ResourceStr](ts-types.md#resourcestr) | Yes| @Prop         | Title. |
-| secondaryText | [ResourceStr](ts-types.md#resourcestr) | No| @Prop         | Subtitle.|
-| tertiaryText | [ResourceStr](ts-types.md#resourcestr) | No| @Prop         | Auxiliary text. |
-| container | () =&gt; void | Yes| @BuilderParam | Container in the component.|
-
-## Events
-The [universal events](ts-component-general-events.md) are not supported.
+| mainImage | [ResourceStr](ts-types.md#resourcestr) | Yes | @State | Main image resource displayed in the upper area of the layout. Supports common image formats such as PNG, JPG, and SVG. |
+| primaryText | [ResourceStr](ts-types.md#resourcestr) | Yes | @Prop         | Primary title content, with no length limit. Displayed in the title area of the layout.  |
+| secondaryText | [ResourceStr](ts-types.md#resourcestr) | No | @Prop         | Secondary title content, with no length limit. Pass this parameter when a subtitle needs to be displayed below the title. If not passed, no subtitle is displayed. |
+| tertiaryText | [ResourceStr](ts-types.md#resourcestr) | No | @Prop         | Auxiliary text, with no length limit. Displayed below the subtitle area. Pass this parameter when auxiliary text needs to be displayed. If not passed, no auxiliary text is displayed.  |
+| container | ()&nbsp;=&gt;&nbsp;void | Yes | @BuilderParam | Container component used to host custom component content in the lower area of the layout. No return value. |
 
 ## Example
 This example demonstrates how to use **SplitLayout** to achieve a page layout that is both adaptable and responsive.
@@ -59,7 +60,7 @@ import { SplitLayout } from '@kit.ArkUI';
 @Entry
 @Component
 struct Index {
-  @State demoImage: Resource = $r("app.media.background");
+  @State demoImage: Resource = $r('app.media.background');
 
   build() {
     Column() {
@@ -84,16 +85,16 @@ struct Index {
 Layout less than or equal to 600 vp
 
 
-![Discover-fresh-hits-02](figures/Discover-fresh-hits-02.png)
+<!--Del--> <!--DelEnd-->
 
 
 Layout greater than 600 vp and less than or equal to 840 vp
 
 
-![Discover-fresh-hits](figures/Discover-fresh-hits.png)
+<!--Del--> <!--DelEnd-->
 
 
 Layout greater than 840 vp
 
 
-![Discover-fresh-hits-01](figures/Discover-fresh-hits-01.png)
+<!--Del--> <!--DelEnd-->
