@@ -61,7 +61,7 @@ import { cliManager } from '@kit.AbilityKit';
 | subjectId | string | 否 | Agent所代表实体的唯一标识符。默认值：空字符串。字符串长度不能超过8192字节，超出时抛出错误码401。<br>**起始版本：** 26.1.0 |
 | isShellCommand | boolean | 否 | 指示命令是否作为shell命令执行。默认值：true。 |
 | challenge | string | 否 | 从访问令牌管理器获取的唯一标识符。默认值：""。 |
-| taskId | string | 否 | 表示任务ID，用于将命令执行归因至指定任务。取值为调用[startTask](js-apis-app-agent-taskManager-sys.md#taskmanagerstarttask)接口创建任务时传入的ID，长度为1~256个字符。当调用方为任务创建者（含任务内进程）、任务处于存活状态且通过归属校验时，CLI直接创建的命令进程将纳入该任务管控。若归属不匹配、任务不存在或已结束，则跳过任务归因，本次调用仍按原有流程执行。当CLI会话退出或命令进程终止后，该进程将自动从任务中清理。若未传入该参数，则不进行任务归因。<br>**说明**：从API版本26.1.0开始支持。 |
+| taskId | string | 否 | 表示任务ID，用于将命令执行归因至指定任务。取值为调用[startTask](js-apis-app-agent-taskManager-sys.md#taskmanagerstarttask)接口创建任务时传入的ID，长度为1~256个字符。当调用方为任务创建者（含任务内进程）、任务处于存活状态且通过归属校验时，CLI直接创建的命令进程将纳入该任务管控。若归属不匹配、任务不存在或已结束，则跳过任务归因，本次调用仍按原有流程执行。当CLI会话退出或命令进程终止后，该进程将自动从任务中清理。若未传入该参数，则不进行任务归因。<br>**起始版本：** 26.1.0 |
 
 ## CancellationSignal
 
