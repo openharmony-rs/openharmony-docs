@@ -254,7 +254,7 @@ CloudDisk_ErrorCode OH_CloudDisk_RegisterSyncFolderChanges(const CloudDisk_SyncF
 | 参数项 | 描述 |
 | -- | -- |
 | const CloudDisk_SyncFolderPath syncFolderPath | 表示同步根路径，参考：[CloudDisk_PathInfo](capi-clouddisk-clouddisk-pathinfo.md)。 |
-| void (*callback)(const CloudDisk_SyncFolderPath syncFolderPath, const CloudDisk_ChangeData changeDatas[], size_t bufferLength) | 注册的回调函数。当同步根路径下文件发生变更时触发。syncFolderPath表示同步根路径，changeDatas表示文件变更数据数组，bufferLength表示数组长度。 |
+| void (*callback)(const CloudDisk_SyncFolderPath syncFolderPath, const CloudDisk_ChangeData changeDatas[], size_t bufferLength) | 注册的回调函数。当同步根路径下文件发生变更时触发。syncFolderPath表示同步根路径，changeDatas表示文件变更数据数组，bufferLength表示数组长度。回调数据（syncFolderPath.value、changeDatas数组及其内部字符串）由系统内部分配且回调返回后不再回收，需在回调函数内使用完毕后自行释放（字符串与数组使用delete[]）。 |
 
 **返回：**
 
@@ -305,7 +305,7 @@ CloudDisk_ErrorCode OH_CloudDisk_GetSyncFolderChanges(const CloudDisk_SyncFolder
 | const CloudDisk_SyncFolderPath syncFolderPath | 查询的同步根路径，参考：[CloudDisk_PathInfo](capi-clouddisk-clouddisk-pathinfo.md)。 |
 | uint64_t startUsn | 查询起始的变更序列号，用于指定从哪个变更记录开始查询。首次查询可设为0，后续查询可使用上次返回结果中的下一个序列号。取值范围：[0, 2^64 - 1]。 |
 | size_t count | 查询文件变更的数量，取值范围：[1, 100]。 |
-| [CloudDisk_ChangesResult](capi-clouddisk-clouddisk-changesresult.md) **changesResult | 输出参数，表示查询文件变更的结果。详情请参阅[CloudDisk_ChangesResult](capi-clouddisk-clouddisk-changesresult.md)。 |
+| [CloudDisk_ChangesResult](capi-clouddisk-clouddisk-changesresult.md) **changesResult | 输出参数，表示查询文件变更的结果。详情请参阅[CloudDisk_ChangesResult](capi-clouddisk-clouddisk-changesresult.md)。该结构体由系统内部分配，使用完毕后需自行释放：先逐条delete[]释放changeDatas[i]中的fileId.value、parentFileId.value、relativePathInfo.value，再free()释放changesResult本体。 |
 
 **返回：**
 
@@ -390,7 +390,7 @@ CloudDisk_ErrorCode OH_CloudDisk_SetFileSyncStates(const CloudDisk_SyncFolderPat
 | const CloudDisk_SyncFolderPath syncFolderPath | 待设置的同步根路径，参考：[CloudDisk_PathInfo](capi-clouddisk-clouddisk-pathinfo.md)。 |
 | [const CloudDisk_FileSyncState](capi-clouddisk-clouddisk-filesyncstate.md) fileSyncStates[] | 指定文件路径及其目标同步状态的[CloudDisk_FileSyncState](capi-clouddisk-clouddisk-filesyncstate.md)数组。 |
 | size_t bufferLength | 待设置同步状态数组的长度，取值范围：[1, 100]。 |
-| [CloudDisk_FailedList](capi-clouddisk-clouddisk-failedlist.md) **failedLists | 输出参数。返回一个指向[CloudDisk_FailedList](capi-clouddisk-clouddisk-failedlist.md)数组的指针，该数组包含设置失败的文件。 |
+| [CloudDisk_FailedList](capi-clouddisk-clouddisk-failedlist.md) **failedLists | 输出参数。返回一个指向[CloudDisk_FailedList](capi-clouddisk-clouddisk-failedlist.md)数组的指针，该数组包含设置失败的文件。设置失败数量大于0时返回有效指针，由系统内部分配，使用完毕后需先逐元素delete[]释放pathInfo.value，再delete[]释放数组本身；失败数量为0时返回nullptr。 |
 | size_t *failedCount | 输出参数。返回设置同步状态失败的文件数量。 |
 
 **返回：**
@@ -418,7 +418,7 @@ CloudDisk_ErrorCode OH_CloudDisk_GetFileSyncStates(const CloudDisk_SyncFolderPat
 | const CloudDisk_SyncFolderPath syncFolderPath | 待查询的同步根路径，参考：[CloudDisk_PathInfo](capi-clouddisk-clouddisk-pathinfo.md)。 |
 | [const CloudDisk_PathInfo](capi-clouddisk-clouddisk-pathinfo.md) paths[] | 待查询同步状态[CloudDisk_PathInfo](capi-clouddisk-clouddisk-pathinfo.md)的数组。 |
 | size_t bufferLength | 待查询同步状态的数组的长度，取值范围：[1, 100]。 |
-| [CloudDisk_ResultList](capi-clouddisk-clouddisk-resultlist.md) **resultLists | 输出参数。返回一个查询到的文件同步操作结果，详情可参考：[CloudDisk_ResultList](capi-clouddisk-clouddisk-resultlist.md)。 |
+| [CloudDisk_ResultList](capi-clouddisk-clouddisk-resultlist.md) **resultLists | 输出参数。返回一个查询到的文件同步操作结果，详情可参考：[CloudDisk_ResultList](capi-clouddisk-clouddisk-resultlist.md)。查询结果数量大于0时返回有效指针，由系统内部分配，使用完毕后需先逐元素delete[]释放pathInfo.value，再delete[]释放数组本身；结果数量为0时返回nullptr。 |
 | size_t *resultCount | 输出参数。返回查询结果的数量。 |
 
 **返回：**
@@ -435,7 +435,7 @@ CloudDisk_ErrorCode OH_CloudDisk_RegisterSyncFolder(const CloudDisk_SyncFolder *
 
 **描述**
 
-应用注册同步根，适用于需要将本地目录设置为云盘同步目录的场景。
+应用注册同步根，适用于需要将本地目录设置为云盘同步目录的场景。入参syncFolder及其内部字符串由调用方构造与管理，本接口仅拷贝其内容，不接管其所有权。
 
 **起始版本：** 21
 
@@ -483,7 +483,7 @@ CloudDisk_ErrorCode OH_CloudDisk_UnregisterSyncFolder(const CloudDisk_SyncFolder
 
 **描述**
 
-应用取消注册同步根，适用于需要移除云盘同步目录的场景。通常在取消激活同步根后调用。
+应用取消注册同步根，适用于需要移除云盘同步目录的场景。通常在取消激活同步根后调用。若同步根路径来自[OH_CloudDisk_GetSyncFolders()](#oh_clouddisk_getsyncfolders)的输出，取消注册完成后仍需释放该查询结果。
 
 **起始版本：** 21
 
@@ -563,8 +563,8 @@ CloudDisk_ErrorCode OH_CloudDisk_GetSyncFolders(CloudDisk_SyncFolder **syncFolde
 
 | 参数项 | 描述 |
 | -- | -- |
-| [CloudDisk_SyncFolder](capi-clouddisk-clouddisk-syncfolder.md) **syncFolders | 输出参数。返回同步根路径数组[CloudDisk_SyncFolder](capi-clouddisk-clouddisk-syncfolder.md)。 |
-| size_t *count | 输出参数。当前应用注册的同步根数量。当没有同步根时为0。 |
+| [CloudDisk_SyncFolder](capi-clouddisk-clouddisk-syncfolder.md) **syncFolders | 输出参数。返回同步根路径数组[CloudDisk_SyncFolder](capi-clouddisk-clouddisk-syncfolder.md)。该数组及其内部字符串由系统内部分配，使用完毕后需自行释放：先逐元素delete[]释放path.value与displayNameInfo.customAlias，再delete[]释放数组本身。 |
+| size_t *count | 输出参数。当前应用注册的同步根数量。当没有同步根时为0，此时返回的数组指针仍需释放。 |
 
 **返回：**
 
@@ -588,8 +588,8 @@ CloudDisk_ErrorCode OH_CloudDisk_GetSyncFoldersEx(OH_CloudDisk_SyncFolderEx **sy
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_CloudDisk_SyncFolderEx](capi-clouddisk-oh-clouddisk-syncfolderex.md) **syncFolders | 输出参数。返回带占位符的同步根路径数组[OH_CloudDisk_SyncFolderEx](capi-clouddisk-oh-clouddisk-syncfolderex.md)。 |
-| size_t *count | 输出参数。当前应用注册的带占位符同步根数量。当没有带占位符同步根时为0。 |
+| [OH_CloudDisk_SyncFolderEx](capi-clouddisk-oh-clouddisk-syncfolderex.md) **syncFolders | 输出参数。返回带占位符的同步根路径数组[OH_CloudDisk_SyncFolderEx](capi-clouddisk-oh-clouddisk-syncfolderex.md)。该数组及其内部字符串由系统内部分配，使用完毕后需自行释放：先逐元素delete[]释放path.value与displayNameInfo.customAlias，再delete[]释放数组本身。 |
+| size_t *count | 输出参数。当前应用注册的带占位符同步根数量。当没有带占位符同步根时为0，此时返回的数组指针仍需释放。 |
 
 **返回：**
 
