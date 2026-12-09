@@ -39,8 +39,8 @@ Data Protection Kit为应用提供了获取DLP文件权限策略信息的能力�
         try {
           let context = this.context as common.UIAbilityContext;
           let fileDir = context.getApplicationContext().filesDir;
-          let ciphertextFd = fileIo.openSync(fileDir + '/' + fileName, fileIo.OpenMode.READ_ONLY).fd;
-          this.result = await dlpPermission.queryDlpPolicy(ciphertextFd);
+          let dlpFd = fileIo.openSync(fileDir + '/' + fileName, fileIo.OpenMode.READ_ONLY).fd;
+          this.result = await dlpPermission.queryDlpPolicy(dlpFd);
           console.info('res', this.result);
           hilog.info(HILOG_DLP_DOMAIN, HILOG_TAG, 'queryDlpPolicy result: ' + this.result);
         } catch (err) {
