@@ -79,7 +79,7 @@ DataPanel(options: DataPanelOptions)
 
 closeEffect(value: boolean)
 
-设置是否关闭数据占比图表旋转动效和投影效果。若未设置[trackShadow](#trackshadow10)属性，则由该属性控制投影效果，当closeEffect为false（投影开启）时，投影为默认效果。若已设置trackShadow属性，则由trackShadow属性值控制投影效果。
+设置是否关闭数据占比图表旋转动效和投影效果。若未设置[trackShadow](#trackshadow10)属性，则由该属性控制投影效果，当closeEffect为false（投影开启）时，投影为默认效果。若已设置trackShadow属性，则由trackShadow属性值控制投影效果。旋转动效仅在数据面板类型为[DataPanelType.Circle](#datapaneltype8枚举说明)时存在，数据面板类型为DataPanelType.Line时无旋转动效，此时该属性仅控制投影效果。
 
 **卡片能力：** 从API version 9开始，该接口支持在ArkTS卡片中使用。
 
@@ -91,7 +91,7 @@ closeEffect(value: boolean)
 
 | 参数名 | 类型    | 必填 | 说明                                                   |
 | ------ | ------- | ---- | ------------------------------------------------------ |
-| value  | boolean | 是   | 关闭数据占比图表旋转动效和投影效果。<br>默认值：false，表示开启动效和投影；true表示关闭动效和投影。 |
+| value  | boolean | 是   | 关闭数据占比图表旋转动效和投影效果。<br>默认值：false，表示开启动效和投影；true表示关闭动效和投影。<br>**说明：**<br>数据面板的类型为DataPanelType.Line时，无旋转动效，此时该属性仅控制投影效果。 |
 
 ### valueColors<sup>10+</sup>
 
