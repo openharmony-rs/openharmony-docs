@@ -5,6 +5,7 @@
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
+<!-- md-trans-meta sourceCommit=ab9c99cc2ed426f286dcb92f7bd1c0e8ec0cf71c translatedAt=2026-12-08T02:45:57.498Z nl=1 -->
 
 Starting from API version 20, the camera framework supports monitoring of system pressure levels.
 
@@ -19,6 +20,7 @@ When the system pressure level changes, the callback returns the **SystemPressur
 For details about this parameter, see [SystemPressureLevel](../../reference/apis-camera-kit/arkts-apis-camera-e.md#systempressurelevel20).
 
 ```ts
+import { camera } from '@kit.CameraKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
 function callback(err: BusinessError, systemPressureLevel: camera.SystemPressureLevel): void {

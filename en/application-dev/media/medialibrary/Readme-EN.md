@@ -6,13 +6,15 @@
 <!--Designer: @guxinggang; @liweilu1-->
 <!--Tester: @wangbeibei; @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=89d0da285b1cdca245984798f322dc6e0c3177a7 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=358f46a9ee56379a0defbeaab709d12a0da3122a translatedAt=2026-12-08T03:52:52.830Z nl=1 -->
 
 - [About This Kit](photoAccessHelper-overview.md)
+- [Samples for Media Library Kit Guides](media-library-kit-samples.md)
 - [Selecting Media Assets Using Picker](photoAccessHelper-photoviewpicker.md)
 - [Saving Media Assets](photoAccessHelper-savebutton.md)<!--RP1--><!--RP1End-->
 - Moving Photos<!--movingphoto-->
   - [Accessing and Managing Moving Photos](photoAccessHelper-movingphoto.md)
+  - [Using Single-File Moving Photos](photoAccessHelper-singlefile-movingphoto.md)
   - [Playing Moving Photos with MovingPhotoView](movingphotoview-guidelines.md)<!--RP2--><!--RP2End-->
 - Restricted Open Capabilities<!--restricted-open-capabilities-->
   - [Before You Start](photoAccessHelper-preparation.md)

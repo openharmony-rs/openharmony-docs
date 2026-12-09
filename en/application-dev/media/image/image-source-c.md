@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / Image Processing Services"]
+description: "Describes how to create an ImageSource and decode images using the Image_NativeModule C APIs. Obtain a PixelMap and the image dimensions from JPEG, PNG, HEIF, and professional camera formats for native image processing."
+keywords: [Image_NativeModule, image decoding with C APIs, ImageSourceNative, PixelMap, JPEG, PNG, HEIF, professional camera formats, CR2]
+doctype: guide
+status: active
+---
+
 # Using Image_NativeModule to Decode Images
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=246affe5dc9136ddb1e257b02bfd9807678d63d1 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=dbdb2f6bafda295ad00c61acc3a71c8eeba0839c translatedAt=2026-12-08T03:24:28.100Z nl=1 -->
 
 This topic describes how to create an ImageSource object, obtain the width and height of the PixelMap, and release the ImageSource object.
 

@@ -1,3 +1,11 @@
+---
+kits: ["Media Library Kit"]
+description: "Describes the capabilities, features, and architecture of Media Library Kit. Use it to manage albums and media files and implement image display and video playback."
+keywords: [Media Library Kit, media file management, album management, media asset management, image and video management, photoAccessHelper, framework architecture, capabilities]
+doctype: guide
+status: active
+---
+
 # About This Kit
 <!--Kit: Media Library Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @liweilu1-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=a74fb1a2fdaa8eeff41e0ec9337db4863689d591 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=6ce2d36b3098492133b63f4da789a5d2634f0737 translatedAt=2026-12-08T03:52:52.830Z nl=1 -->
 
 Media Library Kit provides the capabilities of managing albums and media files, including images and videos, to enable your application to quickly display images and play back videos.
 
@@ -76,6 +84,8 @@ The following capabilities are opened to system applications:
 ## Working Principles
 
 The media library receives requests for obtaining or changing media assets from users, verifies the request validity and permissions, interacts with the database if the verification is successful, and returns the result.
+
+<!--RP4--><!--RP4End-->
 
 <!--RP3--><!--RP3End-->
 

@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / Image Processing Services"]
+description: "Describes how to create an ImageReceiver, obtain its SurfaceId, and receive camera preview frames using the Image_NativeModule C APIs for real-time image consumption, such as native post-processing of camera previews."
+keywords: [Image_NativeModule, image receiving with C APIs, ImageReceiverNative, SurfaceId, camera preview stream, preview post-processing, image consumption]
+doctype: guide
+status: active
+---
+
 # Using Image_NativeModule to Receive Images
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=9a5d11ace507ae2a5f05e1e571b2d135f70c7b30 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=dbdb2f6bafda295ad00c61acc3a71c8eeba0839c translatedAt=2026-12-08T03:24:28.100Z nl=1 -->
 
 You can use the **ImageReceiver** class to obtain the surface ID of a component, read the latest image or the next image, and release ImageReceiver instances. For details about the sample code of camera preview implemented with the use of the camera API, see [Secondary Processing of Preview Streams (C/C++)](../camera/native-camera-preview-imageReceiver.md).
 

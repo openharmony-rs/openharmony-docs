@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / Image Processing Services"]
+description: "Describes how to encode a PixelMap into JPEG, WebP, and other image formats using the JS-dependent Image C APIs. These APIs no longer receive new features. Use Image_NativeModule instead."
+keywords: [image encoding, Image C API, ImagePacker, JPEG, WebP, PNG, HEIF, JS object dependency, image_packer_mdk]
+doctype: guide
+status: not_recommended
+---
+
 # Image Encoding
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=5b3ab60fe000eb4bad70440a3e7f30019a2671f9 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=dbdb2f6bafda295ad00c61acc3a71c8eeba0839c translatedAt=2026-12-08T03:24:28.100Z nl=1 -->
 
 > **NOTE**
 >

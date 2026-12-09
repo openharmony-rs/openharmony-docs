@@ -1,3 +1,11 @@
+---
+kits: ["Media Library Kit"]
+description: "Describes how to access and manage moving photos. Save a moving photo using a security component, obtain a MovingPhoto through Picker or from the application sandbox, and read its image and video content."
+keywords: [moving photos, MovingPhoto, saving moving photos, requestMovingPhoto, loadMovingPhoto, obtaining a MovingPhoto object, requestContent, reading moving photo assets, moving photo playback]
+doctype: guide
+status: active
+---
+
 # Accessing and Managing Moving Photos
 <!--Kit: Media Library Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @liweilu1-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=6d4ec718e22999dd8a5ad5acdd716bed7f226e83 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=6ce2d36b3098492133b63f4da789a5d2634f0737 translatedAt=2026-12-08T03:52:52.830Z nl=1 -->
 
 A moving photo is a photo form that combines an image and a video, empowering a static image with dynamic video effect. It helps users capture dynamic moments and improves the fault tolerance rate of photographing.
 
@@ -17,6 +25,8 @@ The media library provides the capabilities of accessing and managing moving pho
 - [Reading Moving Photo Assets](#reading-moving-photo-assets)
 
 The capability of taking moving photos is provided by Camera Kit. For details, see [Moving Photos (ArkTS)](../camera/camera-moving-photo.md).
+
+Moving photos can also store the image and video in a single file instead of two separate files. Single-file moving photos are easier to transfer, back up, and process. For details, see [Using Single-File Moving Photos](photoAccessHelper-singlefile-movingphoto.md).
 
 ## Saving Moving Photo Assets
 

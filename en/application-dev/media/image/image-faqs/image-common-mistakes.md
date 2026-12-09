@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / Image Processing Services"]
+description: "Shows examples of common Image Kit API misuse and explains crashes caused by releasing resources too early in asynchronous operations or incorrectly managing the PixelMap lifecycle."
+keywords: [crashes and errors, asynchronous operations, PixelMap release, resource lifecycle management, await, packToData, packToFile, createPixelMap, encoding crashes]
+doctype: faq
+status: active
+---
+
 # Common Crash and Error Issues
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=db23f819b446632ed6824be390a69c493ce7e993 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=dbdb2f6bafda295ad00c61acc3a71c8eeba0839c translatedAt=2026-12-08T03:24:28.100Z nl=1 -->
 
 This section demonstrates typical misuse cases of Image Kit APIs, helping you avoid common development issues and improve app stability and performance.
 

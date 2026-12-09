@@ -1,7 +1,7 @@
 ---
-kits: ["Media Kit / Media Services"]
-description: "Describes video recording using AVRecorder, including passing video data through a Surface in cooperation with the camera module, recording parameter configuration, and recording control, for video recording apps."
-keywords: [AVRecorder, video recording, recording state machine, camera recording]
+kits: ["Media Kit"]
+description: "Describes how to record video with AVRecorder, including passing video data from the camera module through a surface, configuring recording parameters, and controlling recording."
+keywords: [AVRecorder, AVRecorderConfig, video recording, recorder state machine, camera recording]
 doctype: guide
 status: active
 ---
@@ -13,7 +13,7 @@ status: active
 <!--Designer: @chris2981-->
 <!--Tester: @xdlinc-->
 <!--Adviser: @zzs911-->
-<!-- md-trans-meta sourceCommit=fad818ddde47c4c4b5803a21ea6fe025b8af7405 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=973a8429003e43b7d944f35a1c9926a543cfbd0b translatedAt=2026-12-08T03:52:52.830Z nl=1 -->
 
 You can use the [AVRecorder](media-kit-intro.md#avrecorder) to develop the video recording service. The AVRecorder supports audio capture, audio encoding, video encoding, audio encapsulation, and video encapsulation. It is applicable to simple video recording scenarios and can be used to generate local video files directly.
 

@@ -1,3 +1,11 @@
+---
+kits: ["Media Library Kit"]
+description: "Defines Media Library Kit concepts, including PhotoAccessHelper, PhotoAsset, FetchOptions, FetchResult, MovingPhoto, MovingPhotoView, and Picker."
+keywords: [terminology, PhotoAccessHelper, PhotoAsset, FetchOptions, FetchResult, MovingPhoto, MovingPhotoView, PhotoViewPicker, Thumbnail]
+doctype: glossary
+status: active
+---
+
 # Glossary
 <!--Kit: Media Library Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @guxinggang; @liweilu1-->
 <!--Tester: @wangbeibei; @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=66183155b71c33584dc3e9817f44323594fa1359 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=6ce2d36b3098492133b63f4da789a5d2634f0737 translatedAt=2026-12-08T03:52:52.830Z nl=1 -->
 
 ## D
 

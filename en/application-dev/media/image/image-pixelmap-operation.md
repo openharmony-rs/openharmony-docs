@@ -13,7 +13,7 @@ status: active
 <!--Designer: @yaozhupeng-->
 <!--Tester: @yhl0101-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=ba1b6704bf7552d9b6a8a06ca0cf38b43a773032 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=807e721339ed144081839184aa135b31dd8fcba5 translatedAt=2026-12-08T03:24:28.100Z nl=1 -->
 
 To process a certain area in an image, you can perform PixelMap operations, which are usually used to beautify the image.
 
@@ -76,7 +76,7 @@ For details about the APIs for PixelMap operations, see [Interface (PixelMap)](.
    
    ``` TypeScript
    // Scenario 2: Read and modify image data in a specified region.
-   // Read the pixel data in the specified region of the PixelMap and write it to the PositionArea.pixels buffer in RGBA_8888 pixel format. The region is specified by PositionArea.region.
+   // Read the pixel data in the specified region of the PixelMap and write it to the PositionArea.pixels buffer in BGRA_8888 pixel format. The region is specified by PositionArea.region.
    const regionWidth: number = 200;
    const regionHeight: number = 100;
    const area: image.PositionArea = {

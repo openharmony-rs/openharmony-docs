@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / Image Processing Services"]
+description: "Image Kit provides image decoding, encoding, editing, metadata processing, and receiving. It supports common formats such as HEIF, JPEG, and PNG, as well as HDR image encoding and decoding."
+keywords: [Image Kit, image processing, image decoding, image encoding, image editing, image metadata, HDR images, PixelMap, Picture]
+doctype: guide
+status: active
+---
+
 # About This Kit
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=7f7f4103e707aa40666cffb3fa3ea6770c38ff45 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=dbdb2f6bafda295ad00c61acc3a71c8eeba0839c translatedAt=2026-12-08T03:24:28.100Z nl=1 -->
 
 Image Kit provides APIs for you to decode, encode, edit, and receive images, and to process image metadata.
 

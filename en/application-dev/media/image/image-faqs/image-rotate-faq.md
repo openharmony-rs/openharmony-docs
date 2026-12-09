@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / Image Processing Services"]
+description: "Explains Exif Orientation and how to read it, answers common questions about missing rotation angles or Exif data, and describes how to retain Exif data when encoding images."
+keywords: [rotation angle, Exif Orientation, image orientation, missing Exif data, needsPackProperties, rotation information, image display orientation]
+doctype: faq
+status: active
+---
+
 # Obtaining the Rotation Angle of an Image
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=ccdf26d9d10c53eff04ea24e30d31cc6f6b71655 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=dbdb2f6bafda295ad00c61acc3a71c8eeba0839c translatedAt=2026-12-08T03:24:28.100Z nl=1 -->
 
 ## Introduction to Image Rotation Angles
 

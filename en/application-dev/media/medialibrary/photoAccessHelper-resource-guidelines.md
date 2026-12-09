@@ -1,3 +1,11 @@
+---
+kits: ["Media Library Kit"]
+description: "Describes how to use photoAccessHelper to query and obtain media assets, read thumbnails, rename assets, and move them to the trash. Covers retrieving assets that match specified criteria and changing their properties."
+keywords: [using media assets, obtaining media assets, getAssets, thumbnails, getThumbnail, renaming media assets, setTitle, trash, deleteAssets]
+doctype: guide
+status: active
+---
+
 # Managing Media Assets
 <!--Kit: Media Library Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @liweilu1-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=618d050d52a254fe9b2f2ffe3d571de5571f0730 translatedAt=2026-10-30T03:21:54.427Z pushedAt=2026-10-30T03:21:54.427Z nl=1 -->
+<!-- md-trans-meta sourceCommit=6ce2d36b3098492133b63f4da789a5d2634f0737 translatedAt=2026-12-08T03:52:52.830Z nl=1 -->
 
 Applications can call photoAccessHelper APIs to manage media assets (images and videos).
 

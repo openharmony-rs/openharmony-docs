@@ -5,7 +5,7 @@
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=1e84646d0ce16389ced3427b8686d563fa9a8308 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=05acbab4056672e8dbf5898ac6acbf16e46aa244 translatedAt=2026-12-08T02:45:57.498Z nl=1 -->
 
 Starting from API version 23, Camera Kit provides the capability to capture images in YUV format. Compared with regular photo capture, YUV photo capture obtains unencoded image data, fully preserving the raw luminance and chrominance information captured by the sensor, making it suitable for video encoding or professional processing. However, the capture process incurs higher power consumption, and saving the images requires more storage space.
 
@@ -403,11 +403,11 @@ During camera app development, the photo output stream status can be monitored a
 
 - You can listen for error results of the photo output stream by registering a fixed `onError` callback function. The callback returns the corresponding error code when the photo output API encounters an error. For details about the error codes, see [Camera_ErrorCode](../../reference/apis-camera-kit/capi-camera-h.md#camera_errorcode).
 
-  <!-- @[photo_output_error_callback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/NDKYUVPhotoSample/entry/src/main/cpp/camera_manager.cpp) -->
+  <!-- @[photo_output_error_callback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/NDKYUVPhotoSample/entry/src/main/cpp/camera_manager.cpp) -->    
   
   ``` C++
   void PhotoOutputOnError(Camera_PhotoOutput *photoOutput, Camera_ErrorCode errorCode)
   {
-      OH_LOG_INFO(LOG_APP, "PhotoOutput errorCode = %{public}d", errorCode);
+      OH_LOG_ERROR(LOG_APP, "PhotoOutput errorCode = %{public}d", errorCode);
   }
   ```

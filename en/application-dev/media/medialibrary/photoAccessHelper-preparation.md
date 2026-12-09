@@ -1,3 +1,11 @@
+---
+kits: ["Media Library Kit"]
+description: "Describes the preparations for using restricted Media Library Kit capabilities, including obtaining a photoAccessHelper instance and requesting READ_IMAGEVIDEO, WRITE_IMAGEVIDEO, MEDIA_LOCATION, and other permissions and ACL allowlisting."
+keywords: [preparations, photoAccessHelper instance, obtaining the album management module, requesting permissions, READ_IMAGEVIDEO, WRITE_IMAGEVIDEO, MEDIA_LOCATION, ACL allowlist, module.json5]
+doctype: guide
+status: active
+---
+
 # Before You Start
 <!--Kit: Media Library Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @liweilu1-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=e65727afe93fae8ad839cfb3c0caed35376efe50 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=6ce2d36b3098492133b63f4da789a5d2634f0737 translatedAt=2026-12-08T03:52:52.830Z nl=1 -->
 
 An application needs to obtain a PhotoAccessHelper instance before accessing or modifying the media data in an album. User personal data is involved in the PhotoAccessHelper module. Therefore, the application must also apply for the read and write permissions from the user. Unless otherwise specified, the APIs of the PhotoAccessHelper module are used in **pages/index.ets** of the project or other customized .ets files.
 

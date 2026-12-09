@@ -5,7 +5,7 @@
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=9be13cad9c6aa2008b642cf6a7069f09d844fb40 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=ab9c99cc2ed426f286dcb92f7bd1c0e8ec0cf71c translatedAt=2026-12-08T02:45:57.498Z nl=1 -->
 
 Before developing a camera application, you must [request required permissions](camera-preparation.md).
 
@@ -60,7 +60,7 @@ After obtaining the output stream capabilities supported by the camera, create a
 
     void CaptureSessionOnError(Camera_CaptureSession* session, Camera_ErrorCode errorCode)
     {
-        OH_LOG_INFO(LOG_APP, "CaptureSessionOnError = %{public}d", errorCode);
+        OH_LOG_ERROR(LOG_APP, "CaptureSessionOnError = %{public}d", errorCode);
     }
 
     CaptureSession_Callbacks* GetCaptureSessionRegister(void)
@@ -84,7 +84,7 @@ After obtaining the output stream capabilities supported by the camera, create a
 
     void PreviewOutputOnError(Camera_PreviewOutput* previewOutput, Camera_ErrorCode errorCode)
     {
-        OH_LOG_INFO(LOG_APP, "PreviewOutputOnError = %{public}d", errorCode);
+        OH_LOG_ERROR(LOG_APP, "PreviewOutputOnError = %{public}d", errorCode);
     }
 
     PreviewOutput_Callbacks* GetPreviewOutputListener(void)

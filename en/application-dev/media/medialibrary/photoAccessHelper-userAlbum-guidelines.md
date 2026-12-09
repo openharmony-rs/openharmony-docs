@@ -1,3 +1,11 @@
+---
+kits: ["Media Library Kit"]
+description: "Describes how to use photoAccessHelper to manage user albums, including obtaining and renaming albums, adding or removing images and videos, and retrieving assets from an album."
+keywords: [user albums, obtaining user albums, getAlbums, renaming albums, setAlbumName, adding images and videos to albums, addAssets, removing album assets, removeAssets]
+doctype: guide
+status: active
+---
+
 # Managing User Albums
 <!--Kit: Media Library Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @liweilu1-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=b58dba3224bad72223acb52f1bfa49789af21175 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=6ce2d36b3098492133b63f4da789a5d2634f0737 translatedAt=2026-12-08T03:52:52.830Z nl=1 -->
 
 **photoAccessHelper** provides APIs for managing user albums, including querying and renaming albums, as well as adding and deleting images and videos within albums.
 

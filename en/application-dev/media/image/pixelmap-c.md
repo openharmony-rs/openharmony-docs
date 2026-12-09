@@ -13,7 +13,7 @@ status: active
 <!--Designer: @yaozhupeng-->
 <!--Tester: @yhl0101-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=ba1b6704bf7552d9b6a8a06ca0cf38b43a773032 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=807e721339ed144081839184aa135b31dd8fcba5 translatedAt=2026-12-08T03:24:28.100Z nl=1 -->
 
 You can use the **Pixelmap** class to create, operate, and release a PixelMap, and obtain its width, height, pixel format, alpha type, and row stride.
 
@@ -136,7 +136,7 @@ static Image_ErrorCode PixelmapTest()
         return errCode;
     }
 
-    // Set the opacity ratio to achieve the corresponding transparency effect on the PixelMap.
+    // Set the opacity of the PixelMap to achieve the desired transparency.
     errCode = OH_PixelmapNative_Opacity(pixelmap, OPACITY_VALUE);
     if (errCode != IMAGE_SUCCESS) {
         OH_LOG_ERROR(LOG_APP, "OH_PixelmapNative_Opacity failed, errCode: %{public}d.", errCode);
@@ -188,7 +188,7 @@ static Image_ErrorCode PixelmapTest()
     return IMAGE_SUCCESS;
 }
 
-// Example of PixelMap premultiplied/non-premultiplied format conversion.
+// Example of converting between premultiplied and unpremultiplied alpha modes.
 static Image_ErrorCode PixelmapConvertAlphaTypeTest()
 {
     uint8_t data[DATA_SIZE];
@@ -205,14 +205,14 @@ static Image_ErrorCode PixelmapConvertAlphaTypeTest()
     OH_PixelmapInitializationOptions_SetPixelFormat(createOpts, PIXEL_FORMAT_RGBA_8888);
     OH_PixelmapInitializationOptions_SetAlphaType(createOpts, PIXELMAP_ALPHA_TYPE_UNPREMULTIPLIED);
 
-    // Create a pixel map instance in non-premultiplied format.
+    // Create a pixel map instance with unpremultiplied alpha.
     OH_PixelmapNative *srcPixelmap = nullptr;
     Image_ErrorCode errCode = OH_PixelmapNative_CreatePixelmap(data, DATA_SIZE, createOpts, &srcPixelmap);
     if (errCode != IMAGE_SUCCESS) {
         OH_LOG_ERROR(LOG_APP, "Create srcPixelMap failed, errCode: %{public}d.", errCode);
     }
 
-    // Create a pixel map instance in premultiplied format. This dstPixelmap instance will be used to store the data after converting the AlphaType of srcPixelmap.
+    // Create a pixel map instance with premultiplied alpha. Store the converted data from srcPixelmap in dstPixelmap.
     OH_PixelmapNative *dstPixelmap = nullptr;
     OH_PixelmapInitializationOptions_SetAlphaType(createOpts, PIXELMAP_ALPHA_TYPE_PREMULTIPLIED);
     errCode = OH_PixelmapNative_CreatePixelmap(data, DATA_SIZE, createOpts, &dstPixelmap);
@@ -220,7 +220,7 @@ static Image_ErrorCode PixelmapConvertAlphaTypeTest()
         OH_LOG_ERROR(LOG_APP, "Create dstPixelMap failed, errCode: %{public}d.", errCode);
     }
 
-    // Convert the AlphaType. The data of srcPixelmap will be converted to premultiplied format and saved to dstPixelmap.
+    // Convert the alpha type of srcPixelmap to premultiplied alpha and store the result in dstPixelmap.
     errCode = OH_PixelmapNative_ConvertAlphaFormat(srcPixelmap, dstPixelmap, true);
     if (errCode != IMAGE_SUCCESS) {
         OH_LOG_ERROR(LOG_APP, "OH_PixelmapNative_ConvertAlphaFormat failed, errCode: %{public}d.", errCode);

@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / Image Processing Services"]
+description: "Describes how to use ImageSource to decode DNG images into ImageRawData, preserving sensor data for high-quality processing with custom algorithms."
+keywords: [ImageSource, RAW data, ImageRawData, DNG, raw image data, sensor data, image processing]
+doctype: guide
+status: active
+---
+
 # Obtaining RAW Data Using ImageSource
 
 <!--Kit: Image Kit-->
@@ -6,7 +14,7 @@
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=b2dddca6c2e0feea47bcdedb670bcbc1fc87a672 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=dbdb2f6bafda295ad00c61acc3a71c8eeba0839c translatedAt=2026-12-08T03:24:28.100Z nl=1 -->
 
 Image RAW data is the raw data directly obtained from the image sensor, which fully retains all sensor information without any compression loss. By using RAW data, you can obtain the highest quality image information and customize image processing algorithms based on specific requirements, enabling more flexible image processing and optimization.
 

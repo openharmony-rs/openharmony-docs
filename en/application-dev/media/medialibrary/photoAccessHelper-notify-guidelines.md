@@ -1,3 +1,11 @@
+---
+kits: ["Media Library Kit"]
+description: "Describes how to use photoAccessHelper to observe changes to media assets. Register listeners for specific PhotoAsset or Album objects or for all PhotoAsset objects, and unregister listeners for a specified URI."
+keywords: [media asset change notifications, registerChange, observing PhotoAsset, observing Album, observing all assets, forChildUris, unregistering listeners, unRegisterChange, DEFAULT_PHOTO_URI]
+doctype: guide
+status: active
+---
+
 # Observing Media Assets
 <!--Kit: Media Library Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @liweilu1-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=8f2471939506c82021fa1a09734fc0f071d67e4e translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=6ce2d36b3098492133b63f4da789a5d2634f0737 translatedAt=2026-12-08T03:52:52.830Z nl=1 -->
 
 The photoAccessHelper module provides APIs to listen for changes of specified media assets.
 

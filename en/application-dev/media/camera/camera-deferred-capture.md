@@ -5,7 +5,7 @@
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=e4e824961a3017faa015c89c0e30e1c7957a9cc4 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=97a53376e7997fa914982b39d3ea6b92f9108018 translatedAt=2026-12-08T02:45:57.498Z nl=1 -->
 
 As an important feature of the camera, deferred photo capture enables the system, after receiving a photo capture task from an application, to report images of different quality levels in multiple phases.
 
@@ -24,13 +24,25 @@ To develop deferred photo capture, perform the following steps:
 > - Deferred photo capture varies according to the device and type. Therefore, if the device or type is changed, the deferred photo capture capability may change.
 > - Applications do not need to proactively enable deferred photo capture. Instead, the camera framework checks whether the device and type support deferred photo capture during stream configuration and if so, automatically enables deferred photo capture.
 
+Before developing a camera application, [request the required permissions](camera-preparation.md).
+
+Before using deferred photo capture, familiarize yourself with [device input](camera-device-input.md), [session management](camera-session-management.md), and [photo capture](camera-shooting.md).
+
+## Development Process
+
+After obtaining the camera's supported output stream capabilities, create a photo output stream as shown below.
+
+![deferred-capture-development-process](figures/deferred-capture-development-process.png)
+
 ## How to Develop
 
 For detailed API descriptions, see [@ohos.multimedia.camera (Camera Management)](../../reference/apis-camera-kit/arkts-apis-camera.md).
 
 1. Import dependencies. Specifically, import the camera, image, and media library modules.
 
-   ```ts
+   <!-- @[camera_deferredCaptureImport](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/sample/deferredCapture.ets) -->
+
+   ``` TypeScript
    import { camera } from '@kit.CameraKit';
    import { BusinessError } from '@kit.BasicServicesKit';
    import { photoAccessHelper } from '@kit.MediaLibraryKit';
@@ -40,16 +52,21 @@ For detailed API descriptions, see [@ohos.multimedia.camera (Camera Management)]
 
    Call [getSupportedSceneModes](../../reference/apis-camera-kit/arkts-apis-camera-CameraManager.md#getsupportedscenemodes11) to obtain the modes supported by the camera and check for photo mode.
 
-   ```ts
-   function isCaptureModeSupported(cameraManager: camera.CameraManager, cameraDevice: camera.CameraDevice): boolean
-   {
-     try {
-       let modeArray = cameraManager.getSupportedSceneModes(cameraDevice);
-       return modeArray.includes(camera.SceneMode.NORMAL_PHOTO);
-     } catch (error) {
-       let err = error as BusinessError;
-       console.error(`failed to getSupportedSceneModes, err code: ${err.code}`);
-       return false;
+   <!-- @[camera_getSupportedSceneMode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/mode/CameraService.ets) -->
+   
+   ``` TypeScript
+   getSupportedSceneMode(cameraDevice: camera.CameraDevice,
+     cameraManager: camera.CameraManager): camera.SceneMode[] {
+     // Obtain the list of scene modes supported by the camera device.
+     let sceneModeArray: camera.SceneMode[] = cameraManager.getSupportedSceneModes(cameraDevice);
+     if (sceneModeArray != undefined && sceneModeArray.length > 0) {
+       for (let index = 0; index < sceneModeArray.length; index++) {
+         console.info(`Camera SceneMode : ${sceneModeArray[index]}`);
+       }
+       return sceneModeArray;
+     } else {
+       console.error(`getSupportedSceneModes error`);
+       return [];
      }
    }
    ```
@@ -58,22 +75,24 @@ For detailed API descriptions, see [@ohos.multimedia.camera (Camera Management)]
 
    You can use the **photoProfiles** property of [CameraOutputCapability](../../reference/apis-camera-kit/arkts-apis-camera-i.md#cameraoutputcapability) to obtain the photo output streams supported by the device and use [createPhotoOutput](../../reference/apis-camera-kit/arkts-apis-camera-CameraManager.md#createphotooutput11) to create a photo output stream.
 
-   ```ts
-   function getPhotoOutput(cameraManager: camera.CameraManager, 
+   <!-- @[camera_getPhotoOutput](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/sample/deferredCapture.ets) -->
+
+   ``` TypeScript
+   getPhotoOutput(cameraManager: camera.CameraManager,
      cameraOutputCapability: camera.CameraOutputCapability): camera.PhotoOutput | undefined {
-     let photoProfilesArray: Array<camera.Profile> = cameraOutputCapability.photoProfiles;
-     if (photoProfilesArray===null || photoProfilesArray===undefined) {
-       console.error("createOutput photoProfilesArray is null!");
+     let photoProfilesArray: camera.Profile[] = cameraOutputCapability.photoProfiles;
+     if (!photoProfilesArray || photoProfilesArray.length === 0) {
+       console.error(`photoProfilesArray is null or []`);
        return undefined;
      }
      let photoOutput: camera.PhotoOutput | undefined = undefined;
      try {
-      if (photoProfilesArray.length > 0) {
-          photoOutput = cameraManager.createPhotoOutput(photoProfilesArray[0]);
-      } else {
-          console.error("the length of photoProfilesArray<=0!");
-          return undefined;
-      }
+       if (photoProfilesArray.length > 0) {
+         photoOutput = cameraManager.createPhotoOutput(photoProfilesArray[0]);
+       } else {
+         console.error(`the length of photoProfiles=0!`);
+         return undefined;
+       }
      } catch (error) {
        let err = error as BusinessError;
        console.error(`Failed to createPhotoOutput. error: ${err}`);
@@ -90,51 +109,43 @@ For detailed API descriptions, see [@ohos.multimedia.camera (Camera Management)]
    >
    > You are not advised to register both [photoAvailable](../../reference/apis-camera-kit/arkts-apis-camera-PhotoOutput.md#onphotoavailable11) and [photoAssetAvailable](../../reference/apis-camera-kit/arkts-apis-camera-PhotoOutput.md#onphotoassetavailable12).
 
-   ```ts
-   function getPhotoAccessHelper(context: Context): photoAccessHelper.PhotoAccessHelper {
+   <!-- @[camera_getPhotoAccessHelper](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/sample/deferredCapture.ets) -->
+
+   ``` TypeScript
+   getPhotoAccessHelper(context: Context): photoAccessHelper.PhotoAccessHelper {
      let phAccessHelper = photoAccessHelper.getPhotoAccessHelper(context);
      return phAccessHelper;
    }
 
-   function onPhotoOutputPhotoAssetAvailable(photoOutput: camera.PhotoOutput, context: Context): void {
+   onPhotoOutputPhotoAssetAvailable(photoOutput: camera.PhotoOutput, context: Context): void {
      photoOutput.on('photoAssetAvailable', (err: BusinessError, photoAsset: photoAccessHelper.PhotoAsset) => {
        if (err) {
          console.error(`photoAssetAvailable error: ${err}.`);
          return;
        }
-       console.info('photoOutPutCallBack photoAssetAvailable');
+       console.info(`photoOutputCallBack photoAssetAvailable`);
        // You can call media library APIs through photoAsset to customize image processing.
        // Processing method 1: Call the media library API to save the image in the first phase. After the image in the second phase is ready, the media library proactively replaces the image flushed.
-       mediaLibSavePhoto(photoAsset, getPhotoAccessHelper(context));
+       this.mediaLibSavePhoto(photoAsset, this.getPhotoAccessHelper(context));
        // Processing method 2: Call the media library API to request an image and register the buffer callback to receive the first-phase or second-phase image.
-       mediaLibRequestBuffer(photoAsset, context);
+       this.mediaLibRequestBuffer(photoAsset, context);
      });
    }
 
-   async function mediaLibSavePhoto(photoAsset: photoAccessHelper.PhotoAsset,
+   async mediaLibSavePhoto(photoAsset: photoAccessHelper.PhotoAsset,
      phAccessHelper: photoAccessHelper.PhotoAccessHelper): Promise<void> {
      try {
-       let assetChangeRequest: photoAccessHelper.MediaAssetChangeRequest = new photoAccessHelper.MediaAssetChangeRequest(photoAsset);
+       let assetChangeRequest: photoAccessHelper.MediaAssetChangeRequest =
+         new photoAccessHelper.MediaAssetChangeRequest(photoAsset);
        assetChangeRequest.saveCameraPhoto();
        await phAccessHelper.applyChanges(assetChangeRequest);
-       console.info('apply saveCameraPhoto successfully');
+       console.info(`apply saveCameraPhoto successfully`);
      } catch (err) {
        console.error(`apply saveCameraPhoto failed with error: ${err.code}, ${err.message}`);
      }
    }
 
-   class MediaDataHandler implements photoAccessHelper.MediaAssetDataHandler<ArrayBuffer> {
-     onDataPrepared(data: ArrayBuffer) {
-       if (data === undefined) {
-         console.error('Error occurred when preparing data');
-         return;
-       }
-       // The application can customize the processing after obtaining the image buffer.
-       console.info('on image data prepared');
-     }
-   }
-
-   async function mediaLibRequestBuffer(photoAsset: photoAccessHelper.PhotoAsset, context: Context) {
+   async mediaLibRequestBuffer(photoAsset: photoAccessHelper.PhotoAsset, context: Context) {
      let requestOptions: photoAccessHelper.RequestOptions = {
        // Configure the image return mode based on service requirements.
        // FAST_MODE: callback for receiving the first-phase image
@@ -144,7 +155,7 @@ For detailed API descriptions, see [@ohos.multimedia.camera (Camera Management)]
      }
      const handler = new MediaDataHandler();
      await photoAccessHelper.MediaAssetManager.requestImageData(context, photoAsset, requestOptions, handler);
-     console.info('requestImageData successfully');
+     console.info(`requestImageData successfully`);
    }
    ```
 
@@ -160,8 +171,10 @@ During camera application development, you can listen for the status of the phot
 
 - Register the **captureStartWithInfo** event to listen for photo capture start events. This event can be registered when a PhotoOutput instance is created and is triggered when the camera device starts photo capture. The capture ID is returned.
 
-  ```ts
-  function onPhotoOutputCaptureStart(photoOutput: camera.PhotoOutput): void {
+  <!-- @[camera_onPhotoOutputCaptureStart](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/sample/deferredCapture.ets) -->
+
+  ``` TypeScript
+  onPhotoOutputCaptureStart(photoOutput: camera.PhotoOutput): void {
     photoOutput.on('captureStartWithInfo', (err: BusinessError, captureStartInfo: camera.CaptureStartInfo) => {
       if (err !== undefined && err.code !== 0) {
         return;
@@ -173,8 +186,10 @@ During camera application development, you can listen for the status of the phot
 
 - Register the **'captureEnd'** event to listen for photo capture end events. This event can be registered when a PhotoOutput instance is created and is triggered when the photo capture is complete. [CaptureEndInfo](../../reference/apis-camera-kit/arkts-apis-camera-i.md#captureendinfo) is returned.
 
-  ```ts
-  function onPhotoOutputCaptureEnd(photoOutput: camera.PhotoOutput): void {
+  <!-- @[camera_onPhotoOutputCaptureEnd](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/sample/deferredCapture.ets) -->
+
+  ``` TypeScript
+  onPhotoOutputCaptureEnd(photoOutput: camera.PhotoOutput): void {
     photoOutput.on('captureEnd', (err: BusinessError, captureEndInfo: camera.CaptureEndInfo) => {
       if (err !== undefined && err.code !== 0) {
         return;
@@ -187,8 +202,10 @@ During camera application development, you can listen for the status of the phot
 
 - Register the **'captureReady'** event to obtain the result of the next photo capture. This event can be registered when a PhotoOutput instance is created and is triggered when the camera device is ready for taking a photo. The information about the next photo capture is returned.
 
-  ```ts
-  function onPhotoOutputCaptureReady(photoOutput: camera.PhotoOutput): void {
+  <!-- @[camera_onPhotoOutputCaptureReady](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/sample/deferredCapture.ets) -->
+
+  ``` TypeScript
+  onPhotoOutputCaptureReady(photoOutput: camera.PhotoOutput): void {
     photoOutput.on('captureReady', (err: BusinessError) => {
       if (err !== undefined && err.code !== 0) {
         return;
@@ -200,8 +217,10 @@ During camera application development, you can listen for the status of the phot
 
 - Register a fixed error callback to monitor error results of the photo output stream. The callback returns the corresponding error code when the photo output API is used incorrectly. For details about the error codes, see [CameraErrorCode](../../reference/apis-camera-kit/arkts-apis-camera-e.md#cameraerrorcode).
 
-  ```ts
-  function onPhotoOutputError(photoOutput: camera.PhotoOutput): void {
+  <!-- @[camera_onPhotoOutputError](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/sample/deferredCapture.ets) -->
+
+  ``` TypeScript
+  onPhotoOutputError(photoOutput: camera.PhotoOutput): void {
     photoOutput.on('error', (error: BusinessError) => {
       console.error(`Photo output error code: ${error.code}`);
     });

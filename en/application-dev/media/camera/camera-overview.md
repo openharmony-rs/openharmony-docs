@@ -5,7 +5,7 @@
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=612b882ee4bd16025d43bbddfd67628eab795c95 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=2a2a4b670f91e2ee4e2cfbc1c1a9a7c65b5e6f1f translatedAt=2026-12-08T02:45:57.498Z nl=1 -->
 
 By calling the APIs provided by Camera Kit (camera service), you can develop a camera app. The app accesses and operates camera hardware to implement basic operations such as preview, photo capture, and video recording. Through API combinations, you can also perform additional operations such as controlling the flash and exposure time, focusing, or adjusting focus.
 
@@ -44,5 +44,7 @@ Take video recording as an example: The camera service controls the camera devic
 The following sample is available for camera development:
 
 - [Camera and Media Library (ArkTS) (Full SDK) (API10)](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/SystemFeature/Media/Camera)
+
+<!--RP2--><!--RP2End-->
 
 <!--RP1--><!--RP1End-->

@@ -5,7 +5,7 @@
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=0298f96181e406bc7d135cb617c3f1b1f0c5ebfc translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=97a53376e7997fa914982b39d3ea6b92f9108018 translatedAt=2026-12-08T02:45:57.498Z nl=1 -->
 
 ## Overview
 
@@ -15,6 +15,16 @@ Currently, there are two photo capture solutions: [deferred photo capture](./nat
 
 - Deferred photo capture allows the camera to output a low-quality image as a thumbnail to improve the perceived capture speed, while also using a high-quality image to ensure that the final image quality reaches the level of the system camera. This meets the requirements of image processing algorithms without blocking the foreground capture speed, building camera performance competitiveness and improving user experience. 
 - One-shot photo capture returns a high-quality image after multi-frame fusion and multiple underlying algorithm processing during the capture process, so the Shot2See latency (the process from when the user taps the capture control to when the thumbnail appears in the thumbnail display area) is relatively long. In addition, one-shot photo capture supports adjusting the [photo quality prioritization strategy](#photo-quality-prioritization-strategy) through the [high-performance photo capture](#high-performance-photo-capture) feature to speed up image output or improve image quality. 
+
+Before developing a camera application, [request the required permissions](camera-preparation.md).
+
+This topic describes the photo capture workflow and API call sequence. For individual procedures such as device input and session management, see the relevant guides in [Camera Device Management (C/C++)](native-camera-device-management.md).
+
+## Development Process
+
+After obtaining the camera's supported output stream capabilities, create a photo output stream as shown below.
+
+![Photographing Development Process](figures/photographing-ndk-development-process.png)
 
 ## How to Develop
 
@@ -47,6 +57,7 @@ For detailed API descriptions, see [OH_Camera](../../reference/apis-camera-kit/c
    #include "ohcamera/video_output.h"
    #include "napi/native_api.h"
    #include "ohcamera/camera_manager.h"
+   #include "ohcamera/camera_device.h"
    #include <window_manager/oh_display_info.h>
    #include <window_manager/oh_display_manager.h>
    
@@ -88,7 +99,7 @@ For detailed API descriptions, see [OH_Camera](../../reference/apis-camera-kit/c
    Call [OH_CameraManager_CreatePhotoOutputWithoutSurface()](../../reference/apis-camera-kit/capi-camera-manager-h.md#oh_cameramanager_createphotooutputwithoutsurface) to create a photo output stream.
 
    <!-- @[create_photo_output](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/NDKPhotoVideoSample/entry/src/main/cpp/camera_manager.cpp) -->     
-   
+
    ``` C++
    Camera_ErrorCode NDKCamera::CreatePhotoOutputWithoutSurfaceId()
    {
@@ -127,7 +138,7 @@ For detailed API descriptions, see [OH_Camera](../../reference/apis-camera-kit/c
    - Pass the processed buffer to the ArkTS side through the callback for image display or storage (using a security component).
    - Unregister the callback when it is no longer required.
 
-     <!-- @[photo_available](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/NDKPhotoVideoSample/entry/src/main/cpp/camera_manager.cpp) -->
+     <!-- @[photo_available](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/NDKPhotoVideoSample/entry/src/main/cpp/camera_manager.cpp) -->    
      
      ``` C++
      // Save the buffer processing callback registered on the NAPI side.
@@ -135,7 +146,7 @@ For detailed API descriptions, see [OH_Camera](../../reference/apis-camera-kit/c
      {
          OH_LOG_INFO(LOG_APP, " RegisterBufferCb start");
          if (cb == nullptr) {
-             OH_LOG_INFO(LOG_APP, " RegisterBufferCb invalid error");
+             OH_LOG_ERROR(LOG_APP, " RegisterBufferCb invalid error");
              return CAMERA_INVALID_ARGUMENT;
          }
          g_bufferCb = cb;
@@ -226,6 +237,7 @@ For detailed API descriptions, see [OH_Camera](../../reference/apis-camera-kit/c
          }
      }
      
+     
      void OnPhotoAvailable(Camera_PhotoOutput *photoOutput, OH_PhotoNative *photo)
      {
          OH_LOG_INFO(LOG_APP, "OnPhotoAvailable start!");
@@ -272,7 +284,7 @@ For detailed API descriptions, see [OH_Camera](../../reference/apis-camera-kit/c
          OH_LOG_INFO(LOG_APP, "NDKCamera::PhotoOutputRegisterPhotoAvailableCallback start!");
          Camera_ErrorCode ret = OH_PhotoOutput_RegisterPhotoAvailableCallback(photoOutput_, OnPhotoAvailable);
          if (ret != CAMERA_OK) {
-             OH_LOG_INFO(LOG_APP, "NDKCamera::PhotoOutputRegisterPhotoAvailableCallback failed.");
+             OH_LOG_ERROR(LOG_APP, "NDKCamera::PhotoOutputRegisterPhotoAvailableCallback failed.");
          }
          OH_LOG_INFO(LOG_APP, "NDKCamera::PhotoOutputRegisterPhotoAvailableCallback return with ret code: %{public}d!",
              ret_);
@@ -305,7 +317,7 @@ For detailed API descriptions, see [OH_Camera](../../reference/apis-camera-kit/c
          napi_value asyncResource = nullptr;
          napi_value asyncResourceName = nullptr;
          napi_async_work work;
-     
+
          if (size == 0 || size > SIZE_MAX) {
              OH_LOG_ERROR(LOG_APP, "BufferCb size is invalid");
              return;
@@ -315,7 +327,7 @@ For detailed API descriptions, see [OH_Camera](../../reference/apis-camera-kit/c
              return;
          }
          OH_LOG_INFO(LOG_APP, "BufferCb copyBuffer:%{public}p", copyBuffer);
-         // Use std::memcpy to copy the content in the buffer to the copyBuffer.
+         // Use std::memcpy to copy the contents of buffer to copyBuffer.
          std::memcpy(copyBuffer, buffer, size);
          napi_create_string_utf8(env_, "BufferCb", NAPI_AUTO_LENGTH, &asyncResourceName);
          napi_status status = napi_create_async_work(
@@ -372,7 +384,7 @@ For detailed API descriptions, see [OH_Camera](../../reference/apis-camera-kit/c
        } else {
            OH_LOG_ERROR(LOG_APP, "hasFlash fail-----");
        }
-   
+
        // Query whether the flash mode is supported.
        bool isSupported = false;
        ret = OH_CaptureSession_IsFlashModeSupported(captureSession_, flashMode, &isSupported);
@@ -384,25 +396,25 @@ For detailed API descriptions, see [OH_Camera](../../reference/apis-camera-kit/c
        } else {
            OH_LOG_ERROR(LOG_APP, "isFlashModeSupported fail-----");
        }
-   
+
        // Set the flash mode.
        ret = OH_CaptureSession_SetFlashMode(captureSession_, flashMode);
        if (ret == CAMERA_OK) {
            OH_LOG_INFO(LOG_APP, "OH_CaptureSession_SetFlashMode success.");
        } else {
-           OH_LOG_ERROR(LOG_APP, "OH_CaptureSession_SetFlashMode failed. %{public}d ", ret);
+           OH_LOG_ERROR(LOG_APP, "OH_CaptureSession_SetFlashMode failed. %{public}d.", ret);
        }
    
        // Obtain the flash mode of the current device.
        ret = OH_CaptureSession_GetFlashMode(captureSession_, &flashMode);
        if (ret == CAMERA_OK) {
-           OH_LOG_INFO(LOG_APP, "OH_CaptureSession_GetFlashMode success. flashMode:%{public}d ", flashMode);
+           OH_LOG_INFO(LOG_APP, "OH_CaptureSession_GetFlashMode success. flashMode: %{public}d.", flashMode);
        } else {
-           OH_LOG_ERROR(LOG_APP, "OH_CaptureSession_GetFlashMode failed. %d ", ret);
+           OH_LOG_ERROR(LOG_APP, "OH_CaptureSession_GetFlashMode failed. %{public}d.", ret);
        }
        return ret;
    }
-   
+
    // Focus mode.
    Camera_ErrorCode NDKCamera::IsFocusModeSupported(uint32_t mode)
    {
@@ -414,7 +426,7 @@ For detailed API descriptions, see [OH_Camera](../../reference/apis-camera-kit/c
        }
        return ret_;
    }
-   
+
    Camera_ErrorCode NDKCamera::IsFocusMode(uint32_t mode)
    {
        OH_LOG_INFO(LOG_APP, "IsFocusMode start.");
@@ -437,7 +449,7 @@ For detailed API descriptions, see [OH_Camera](../../reference/apis-camera-kit/c
        OH_LOG_INFO(LOG_APP, "IsFocusMode end.");
        return ret_;
    }
-   
+
    Camera_ErrorCode NDKCamera::setZoomRatioFn(uint32_t zoomRatio)
    {
        float zoom = float(zoomRatio);
@@ -448,24 +460,24 @@ For detailed API descriptions, see [OH_Camera](../../reference/apis-camera-kit/c
        if (captureSession_ == nullptr || ret != CAMERA_OK) {
            OH_LOG_ERROR(LOG_APP, "OH_CaptureSession_GetZoomRatioRange failed.");
        } else {
-           OH_LOG_INFO(LOG_APP, "OH_CaptureSession_GetZoomRatioRange success. minZoom: %{public}f, maxZoom:%{public}f",
+           OH_LOG_INFO(LOG_APP, "OH_CaptureSession_GetZoomRatioRange success. minZoom: %{public}f, maxZoom: %{public}f.",
                minZoom, maxZoom);
        }
-   
+
        // Set the zoom ratio.
        ret = OH_CaptureSession_SetZoomRatio(captureSession_, zoom);
        if (ret == CAMERA_OK) {
            OH_LOG_INFO(LOG_APP, "OH_CaptureSession_SetZoomRatio success.");
        } else {
-           OH_LOG_ERROR(LOG_APP, "OH_CaptureSession_SetZoomRatio failed. %{public}d ", ret);
+           OH_LOG_ERROR(LOG_APP, "OH_CaptureSession_SetZoomRatio failed. %{public}d.", ret);
        }
-   
+
        // Obtain the zoom ratio of the current device.
        ret = OH_CaptureSession_GetZoomRatio(captureSession_, &zoom);
        if (ret == CAMERA_OK) {
-           OH_LOG_INFO(LOG_APP, "OH_CaptureSession_GetZoomRatio success. zoom:%{public}f ", zoom);
+           OH_LOG_INFO(LOG_APP, "OH_CaptureSession_GetZoomRatio success. zoom: %{public}f.", zoom);
        } else {
-           OH_LOG_ERROR(LOG_APP, "OH_CaptureSession_GetZoomRatio failed. %{public}d ", ret);
+           OH_LOG_ERROR(LOG_APP, "OH_CaptureSession_GetZoomRatio failed. %{public}d.", ret);
        }
        return ret;
    }

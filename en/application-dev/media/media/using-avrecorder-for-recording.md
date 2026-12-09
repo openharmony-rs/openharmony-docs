@@ -1,7 +1,7 @@
 ---
 kits: ["Media Kit"]
-description: "Describes audio recording with AVRecorder, including creating an instance, configuring recording parameters, and starting, pausing, resuming, and stopping recording."
-keywords: [AVRecorder, audio recording, recording state machine]
+description: "Describes how to use AVRecorder to record audio, from creating an instance and configuring recording parameters to starting, pausing, resuming, and stopping recording. It is intended for developers building audio recording apps."
+keywords: [AVRecorder, AVRecorderConfig, audio recording, recorder state machine]
 doctype: guide
 status: active
 ---
@@ -13,7 +13,7 @@ status: active
 <!--Designer: @chris2981-->
 <!--Tester: @xdlinc-->
 <!--Adviser: @zzs911-->
-<!-- md-trans-meta sourceCommit=fad818ddde47c4c4b5803a21ea6fe025b8af7405 translatedAt=2026-10-30T03:21:54.417Z pushedAt=2026-10-30T03:21:54.417Z nl=1 -->
+<!-- md-trans-meta sourceCommit=973a8429003e43b7d944f35a1c9926a543cfbd0b translatedAt=2026-12-08T03:52:52.830Z nl=1 -->
 
 In this topic, you will learn how to use [AVRecorder](media-kit-intro.md#avrecorder) to develop audio recording functionalities including starting, pausing, resuming, and stopping recording.
 

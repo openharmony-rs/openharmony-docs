@@ -5,7 +5,7 @@
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=c363c4134c11bcec868cc8b279dc8af0b7551cf3 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=c17ee2f9bbd2fa129832d75ae9062c1095bcd941 translatedAt=2026-12-08T02:45:57.498Z nl=1 -->
 
 ## Symptom
 
@@ -38,5 +38,3 @@ Step 4: After [commitConfig](../../reference/apis-camera-kit/arkts-apis-camera-S
 2. Call most `set` APIs after `commitConfig` is completed. For example, white balance related `set` APIs should be called after session configuration is complete.
 
 3. Call most listener registration APIs after `addInput` is called to ensure that the camera is opened and added to the session before receiving data through callbacks.
-
-For details, see [Photo Capture Practices (ArkTS)](camera-shooting-case.md).

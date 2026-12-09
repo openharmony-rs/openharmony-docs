@@ -12,7 +12,7 @@ status: active
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=3f3da2f3563e13293deb7b463b948b7cc5e89227 translatedAt=2026-12-03T08:47:25.495Z nl=2 -->
+<!-- md-trans-meta sourceCommit=5c2d6b59cf823fa5e295c4e60b19b444cab3c800 translatedAt=2026-12-08T03:52:52.830Z nl=1 -->
 
 OHAudio is a set of C APIs introduced in API version 10. These APIs are normalized in design and support both common and low-latency audio channels. They support the PCM format only and are suitable for applications that implement audio output at the native layer.
 
@@ -326,6 +326,20 @@ if (result == AUDIOSTREAM_SUCCESS) {
     // Data callbacks resume.
 }
 ```
+
+### Configuring the Audio Privacy Type
+
+The audio privacy type ([OH_AudioStream_PrivacyType](../../reference/apis-audio-kit/capi-native-audiostream-base-h.md#oh_audiostream_privacytype)) controls whether other apps can directly record an audio stream played by your app (internal audio recording) and whether that audio is sent to a remote device during screen casting. The audio stream's intended use ([OH_AudioStream_Usage](../../reference/apis-audio-kit/capi-native-audiostream-base-h.md#oh_audiostream_usage)) also affects this behavior. The following uses OHAudio playback as an example.
+
+Since API version 12, you can call [OH_AudioStreamBuilder_SetRendererPrivacy()](../../reference/apis-audio-kit/capi-native-audiostreambuilder-h.md#oh_audiostreambuilder_setrendererprivacy) to set the privacy type. Set it before calling [OH_AudioStreamBuilder_GenerateRenderer()](../../reference/apis-audio-kit/capi-native-audiostreambuilder-h.md#oh_audiostreambuilder_generaterenderer) to create an output audio stream instance, and check that the return value is `AUDIOSTREAM_SUCCESS`. For media audio, keep the default `AUDIO_STREAM_PRIVACY_TYPE_PUBLIC`. To cast VoIP audio when livestreaming a game via screen casting, set the stream's privacy type to `AUDIO_STREAM_PRIVACY_TYPE_SHARED`. Casting Voice over IP (VoIP) audio can expose personal information, such as call content. Obtain user authorization and protect user privacy as appropriate for your use case. Use `AUDIO_STREAM_PRIVACY_TYPE_PRIVATE` to prevent other apps from recording the audio or to prevent it from being cast.
+
+The following table describes recording and screen casting behavior for each privacy type.
+
+| Privacy Type | Recording by Other Apps | Screen Casting | Description |
+| --- | --- | --- | --- |
+| AUDIO_STREAM_PRIVACY_TYPE_PUBLIC | Yes | Yes | Default privacy type. Other apps can record media audio, and media audio can be cast. To protect privacy, apps cannot currently record VoIP streams from other apps (such as `AUDIOSTREAM_USAGE_VOICE_COMMUNICATION` and `AUDIOSTREAM_USAGE_VIDEO_COMMUNICATION`), and those VoIP streams are not cast. |
+| AUDIO_STREAM_PRIVACY_TYPE_PRIVATE | No | No | Other apps cannot record the audio stream, and the stream cannot be cast. |
+| AUDIO_STREAM_PRIVACY_TYPE_SHARED | Media audio: Yes<br>VoIP audio: No | Yes | Applies only when livestreaming a game via screen casting. Other apps can record media audio, and media audio can be cast. VoIP audio can be cast, but other apps cannot record it.<br>Supported since API version 21. |
 
 ### Samples
 

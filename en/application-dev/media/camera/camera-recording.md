@@ -5,13 +5,23 @@
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=7f4d210fc38f3d9e54eb91674f92d1017632961d translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
-
-Before developing a camera application, you must [request required permissions](camera-preparation.md).
+<!-- md-trans-meta sourceCommit=97a53376e7997fa914982b39d3ea6b92f9108018 translatedAt=2026-12-08T02:45:57.498Z nl=1 -->
 
 A camera application invokes and controls a camera device to perform basic operations such as preview, photo capture, and video recording.
 
-Video recording is another key function of camera apps and involves capturing frames continuously. To customize recording, refer to step 6 in [Photo Capture](camera-shooting.md) to configure resolution, flash, focal length, photo quality, rotation angle, and other parameters.
+Video recording is a key camera feature and involves capturing frames continuously. To customize recording, see step 6 in [Photo Capture (ArkTS)](camera-shooting.md) for details about setting the resolution, flash, focal length, photo quality, rotation angle, and other parameters.
+
+Before developing a camera application, you must [request required permissions](camera-preparation.md).
+
+For details about [device input](camera-device-input.md) and [session management](camera-session-management.md), see the relevant guides in [Camera Device Management (ArkTS)](camera-device-management.md).
+
+To save the video to the media library, see [Saving Media Assets](../medialibrary/photoAccessHelper-savebutton.md).
+
+## Development Process
+
+After obtaining the camera's supported output stream capabilities, create a video output stream as shown below.
+
+![Recording Development Process](figures/recording-development-process.png)
 
 ## How to Develop
 
@@ -166,7 +176,7 @@ During camera application development, you can listen for the status of the vide
     if (err !== undefined && err.code !== 0) {
       return;
     }
-    console.info('Video frame started');
+    console.info(`Video frame started`);
   });
   ```
 
@@ -179,7 +189,7 @@ During camera application development, you can listen for the status of the vide
     if (err !== undefined && err.code !== 0) {
       return;
     }
-    console.info('Video frame ended');
+    console.info(`Video frame ended`);
   });
   ```
 

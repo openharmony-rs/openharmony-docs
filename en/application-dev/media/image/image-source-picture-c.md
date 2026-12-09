@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / Image Processing Services"]
+description: "Describes how to use the Image_NativeModule C APIs to decode an image into a Picture, obtain the main picture and gain map, and compose an HDR image for native HDR processing and HEIF decoding."
+keywords: [Image_NativeModule, Picture decoding with C APIs, Picture, HDR images, GAINMAP, auxiliary pictures, HEIF, PictureNative]
+doctype: guide
+status: active
+---
+
 # Using Image_NativeModule to Decode Pictures
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=b837f04ec16fd55599b79fabccd55aa56d6b02bf translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=dbdb2f6bafda295ad00c61acc3a71c8eeba0839c translatedAt=2026-12-08T03:24:28.100Z nl=1 -->
 
 You can create an **ImageSource** instance and decode a supported image file into a Picture object for HDR image display, auxiliary image processing, and other operations in an app or the system. Currently supported image file formats include JPEG and HEIF.
 

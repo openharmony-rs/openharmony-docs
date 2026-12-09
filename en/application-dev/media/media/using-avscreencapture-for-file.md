@@ -1,7 +1,7 @@
 ---
-kits: ["Media Kit / Media Services"]
-description: "Describes recording the screen to a file using AVScreenCapture C APIs, including instance creation, audio/video capture parameters, capture control, and resource release, for sharing screen content as files."
-keywords: [AVScreenCapture, OH_AVScreenCaptureConfig, screen capture to file]
+kits: ["Media Kit"]
+description: "Describes how to capture the screen to a file for sharing with the AVScreenCapture C APIs, including creating an instance, configuring audio and video capture parameters, starting and stopping capture, and releasing resources."
+keywords: [AVScreenCapture, OH_AVScreenCaptureConfig, screen capture to a file, OH_RecorderInfo]
 doctype: guide
 status: active
 ---
@@ -13,7 +13,7 @@ status: active
 <!--Designer: @yxc2-->
 <!--Tester: @xdlinc-->
 <!--Adviser: @zzs911-->
-<!-- md-trans-meta sourceCommit=9adfa2932f3f09f5268c5542d58f41fdd37ac27c translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=f0a2a22708257c700db2e78a4b127c255d96695e translatedAt=2026-12-08T03:52:52.830Z nl=1 -->
 
 Screen capture is mainly used to record the main screen.
 

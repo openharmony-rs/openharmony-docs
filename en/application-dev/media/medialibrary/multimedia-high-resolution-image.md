@@ -1,3 +1,11 @@
+---
+kits: ["Media Library Kit"]
+description: "Explains how to handle high-resolution images, such as 200-megapixel images. Covers downsampling, region decoding, pixel format selection, memory management, and declaring support for processing original high-resolution images when uploading, sharing, or backing them up."
+keywords: [high-resolution images, downsampling decoding, region decoding, pixel format, RGBA_8888, RGB_565, memory management, AssetCompatibleCapability, original high-resolution images]
+doctype: guide
+status: active
+---
+
 # How to Properly Handle High-Resolution Images
 <!--Kit: Media Library Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @liweilu1-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=1a9b7a7b51326c81878e2c15d90e29e4606a16e1 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=6ce2d36b3098492133b63f4da789a5d2634f0737 translatedAt=2026-12-08T03:52:52.830Z nl=1 -->
 
 ## Overview
 

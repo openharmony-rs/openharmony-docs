@@ -12,7 +12,7 @@ status: active
 <!--Designer: @yangde_dy-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=c54ee3c703f5cc7ef1444d6932d400b405f9ea74 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=b0755e70f5fe6cf03940c8056152b19a1f4ce998 translatedAt=2026-12-08T03:52:52.830Z nl=1 -->
 
 During development, applications often create asynchronous threads to perform video transcoding tasks to meet various requirements, including:
 
@@ -37,57 +37,71 @@ This example uses a Worker thread to perform asynchronous transcoding. For detai
 
 1. Import header files, create a Worker thread, and register callback functions.
 
-   ```ts
+   <!-- @[includeHeaderFile](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVTranscoder/AsyncTranscoder/entry/src/main/ets/pages/Index.ets) -->
+   
+   ``` TypeScript
    import { ErrorEvent, MessageEvents, worker } from '@kit.ArkTS'
    import { SendableObject } from '../util/SendableObject';
    import { common, sendableContextManager } from '@kit.AbilityKit';
    ```
 
-   ```ts
-   // Create a Worker object.
-   private workerInstance?: worker.ThreadWorker;
-   @State currentProgress: number = 0;
+   <!-- @[workerCallback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVTranscoder/AsyncTranscoder/entry/src/main/ets/pages/Index.ets) -->
    
-   this.workerInstance = new worker.ThreadWorker('entry/ets/workers/task.ets');
-
-   // Register the onmessage callback. When the host thread receives a message from the Worker thread through the workerPort.postMessage interface, this callback is invoked and executed in the host thread.
-   this.workerInstance.onmessage = (e: MessageEvents) => {
-      let data: string | number = e.data;
-      if (typeof data === 'string') { // Complete event.
-        console.info('workerInstance onmessage is: ', data);
-        if (data === 'complete') {
-          console.info('complete: ', data);
-          this.workerInstance?.terminate();
-        }
-      } else if (typeof data === 'number') {
-        this.currentProgress = data; // Current progress.
-      }
-    }
-
-   // Register the onErrors callback to capture global exceptions generated during the onmessage callback, timer callback, and file execution of the Worker thread. This callback is executed in the host thread.
-   this.workerInstance.onerror = (err: ErrorEvent) => {
-       console.error("workerInstance onerror message is: " + err.message);
-   }
-
-   // Register the onmessageerror callback. When the Worker object receives a message that cannot be serialized, this callback is invoked and executed in the host thread.
-   this.workerInstance.onmessageerror = () => {
-       console.error('workerInstance onmessageerror');
-   }
-
-   // Register the onexit callback. When the Worker object is destroyed, this callback is invoked and executed in the host thread.
-   this.workerInstance.onexit = (e: number) => {
-       // When the Worker object exits normally, the code is 0. When the Worker object exits abnormally, the code is 1.
-       console.info("workerInstance onexit code is: ", e);
-   }
+   ``` TypeScript
+   // ...
+     private workerInstance?: worker.ThreadWorker;
+     // ...
+     @State currentProgress: number = 0;
+     // ...
+       this.workerInstance = new worker.ThreadWorker('entry/ets/workers/task.ets');
+   
+   
+       // Register the onmessage callback. It runs when the host thread receives a message sent from its worker using workerPort.postMessage.
+       // Run on the host thread.
+       this.workerInstance.onmessage = (e: MessageEvents) => {
+         let data: string | number = e.data;
+         if (typeof data === 'string') {
+           console.info('workerInstance onmessage is: ', data);
+           if (data === 'complete') {
+             console.info('complete: ', data);
+             this.workerInstance?.terminate();
+           }
+         } else if (typeof data === 'number') {
+           this.currentProgress = data;
+         }
+       }
+   
+   
+       // Register the onErrors callback to catch global exceptions from the worker thread's onmessage callback, timer callbacks, and file execution.
+       // Run on the host thread.
+       this.workerInstance.onerror = (err: ErrorEvent) => {
+         console.error('workerInstance onerror message is: ' + err.message);
+       }
+   
+   
+       // Register the onmessageerror callback. When the Worker object receives a message that cannot be serialized, this callback is invoked and executed in the host thread.
+       this.workerInstance.onmessageerror = () => {
+         console.error('workerInstance onmessageerror');
+       }
+   
+   
+       // Register the onexit callback. When the Worker object is destroyed, this callback is invoked and executed in the host thread.
+       this.workerInstance.onexit = (e: number) => {
+         // When the Worker object exits normally, the code is 0. When the Worker object exits abnormally, the code is 1.
+         console.info('workerInstance onexit code is: ', e);
+       }
    ```
 
 2. Create a parameter object and send it to the Worker thread.
 
    The parameter object model is as follows:
 
-   ```ts
+   <!-- @[CreateParameterObject](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVTranscoder/AsyncTranscoder/entry/src/main/ets/util/SendableObject.ets) -->
+   
+   ``` TypeScript
    import { sendableContextManager } from '@kit.AbilityKit';
-
+   
+   
    // Decorate the parameters with @Sendable.
    @Sendable
    export class SendableObject {
@@ -95,15 +109,17 @@ This example uses a Worker thread to perform asynchronous transcoding. For detai
        this.sendableContext = sendableContext;
        this.data = data;
      }
-
+   
+   
      private sendableContext: sendableContextManager.SendableContext;
      private data: string;
-
-
+   
+   
      public getSendableContext() {
        return this.sendableContext;
      }
-
+   
+   
      public getData() {
        return this.data;
      }
@@ -112,23 +128,28 @@ This example uses a Worker thread to perform asynchronous transcoding. For detai
 
    The logic for sending parameters is as follows:
 
-   ```ts
+   <!-- @[logicSendingParameters](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVTranscoder/AsyncTranscoder/entry/src/main/ets/pages/Index.ets) -->
+   
+   ``` TypeScript
    private context: Context | undefined;
-   // Send a message to the Worker thread.
-   this.context = this.getUIContext().getHostContext(); // Obtain the context of the ability to which the current component belongs.
-   if (this.context != undefined) {
-     const sendableContext: sendableContextManager.SendableContext = sendableContextManager.convertFromContext(
-       this.context);
-     const sendableObject: SendableObject = new SendableObject(sendableContext, 'some information');
-     this.workerInstance.postMessageWithSharedSendable(sendableObject);
-   }
+   // ...
+     // Send a message to the Worker thread.
+     this.context = this.getUIContext().getHostContext();
+     if (this.context != undefined) {
+       const sendableContext: sendableContextManager.SendableContext =sendableContextManager.convertFromContext(
+         this.context);
+       const sendableObject: SendableObject = new SendableObject(sendableContext, 'some information');
+       this.workerInstance.postMessageWithSharedSendable(sendableObject);
+     }
    ```
 
 3. The Worker thread receives the parameters and executes the transcoding logic.
 
    Receiving parameters:
 
-   ```ts
+   <!-- @[ExecuteTranscodingLogic](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVTranscoder/AsyncTranscoder/entry/src/main/ets/workers/task.ets) -->
+   
+   ``` TypeScript
    // Receive the parameters.
    const sendableObject: SendableObject = event.data;
    const sendableContext: sendableContextManager.SendableContext =
@@ -143,11 +164,14 @@ This example uses a Worker thread to perform asynchronous transcoding. For detai
 
    Executing transcoding logic:
 
-   ```ts
+   <!-- @[performingTranscoding](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVTranscoder/AsyncTranscoder/entry/src/main/ets/workers/task.ets) -->
+   
+   ``` TypeScript
    async function doSome(context: common.Context) {
      console.info(`doSome in`);
      try {
        let transcoder = await media.createAVTranscoder();
+       
        // Callback function for the completion of transcoding.
        transcoder.on('complete', async () => {
          console.info(`transcode complete`);
@@ -158,8 +182,10 @@ This example uses a Worker thread to perform asynchronous transcoding. For detai
          if (transcoder.fdSrc != undefined) {
            fs.closeSync(transcoder.fdSrc.fd);
          }
+         // Send a message to the main thread when transcoding completes.
          workerPort.postMessage('complete');
        })
+   
        // Callback function for transcoding errors.
        transcoder.on('error', async (err: BusinessError) => {
          await transcoder?.release();
@@ -175,7 +201,7 @@ This example uses a Worker thread to perform asynchronous transcoding. For detai
          console.info(`AVTranscoder progressUpdate = ${progress}`);
          workerPort.postMessage(progress);
        })
-
+   
        try {
          // Obtain the file descriptor of the input file. H264_AAC.mp4 is a preset resource in the rawfile directory. Replace it with the actual one.
          let fileDescriptor = await context.resourceManager.getRawFd('H264_AAC.mp4');
@@ -183,20 +209,19 @@ This example uses a Worker thread to perform asynchronous transcoding. For detai
        } catch (error) {
          console.error('Failed to get the file descriptor, please check the resource and path.');
        }
-       // Set the output file path. context.filesDir is the sandbox path of the application.
-       let fdPath = context.filesDir + "/" + "VID_" + Date.parse(new Date().toString()) + ".mp4";
-       let file = fileIo.openSync(fdPath, fileIo.OpenMode.READ_WRITE | fileIo.OpenMode.CREATE);
+       let fdPath = context.filesDir + '/' + 'VID_' + Date.parse(new Date().toString()) + '.mp4';
+       let file = fs.openSync(fdPath, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
        let fd = file.fd;
        console.info(`file fd ${fd}`);
        transcoder.fdDst = file.fd;
-
+   
        let config: media.AVTranscoderConfig = {
          fileFormat: media.ContainerFormatType.CFT_MPEG_4, // Container format.
          audioCodec: media.CodecMimeType.AUDIO_AAC, // Audio encoding format.
          videoCodec: media.CodecMimeType.VIDEO_AVC, // Video encoding format.
          videoBitrate: 200000, // Video bit rate.
        }
-       await transcoder?.prepare(config); 
+       await transcoder?.prepare(config);
        await transcoder?.start();
      } catch (e) {
        console.error(`transcode error: code = ` + e.code.toString() + `, message = ${JSON.stringify(e.message)}`);
@@ -206,20 +231,31 @@ This example uses a Worker thread to perform asynchronous transcoding. For detai
 
 4. Listen for the complete callback and send a message to the main thread when transcoding finishes.
 
-   ```ts
+   <!-- @[transcoderCompleteCallback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVTranscoder/AsyncTranscoder/entry/src/main/ets/workers/task.ets) -->
+   
+   ``` TypeScript
    // Callback function for the completion of transcoding.
    transcoder.on('complete', async () => {
      console.info(`transcode complete`);
-     fileIo.closeSync(transcoder.fdDst); // Close fdDst.
      await transcoder?.release()
+     if (transcoder.fdDst != undefined) {
+       fs.closeSync(transcoder.fdDst);
+     }
+     if (transcoder.fdSrc != undefined) {
+       fs.closeSync(transcoder.fdSrc.fd);
+     }
+     // Send a message to the main thread when transcoding completes.
      workerPort.postMessage('complete');
    })
    ```
 
 5. The main thread receives the message from the Worker thread indicating transcoding completion and destroys the Worker thread.
 
-   ```ts
-   // Register the onmessage callback. When the host thread receives a message from the Worker thread through the workerPort.postMessage interface, this callback is invoked and executed in the host thread.
+   <!-- @[DestroyWorkerThread](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVTranscoder/AsyncTranscoder/entry/src/main/ets/pages/Index.ets) -->
+   
+   ``` TypeScript
+   // Register the onmessage callback. It runs when the host thread receives a message sent from its worker using workerPort.postMessage.
+   // Run on the host thread.
    this.workerInstance.onmessage = (e: MessageEvents) => {
      let data: string | number = e.data;
      if (typeof data === 'string') {

@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / Image Processing Services"]
+description: "Describes how to use the Image_NativeModule C APIs to create an ImagePacker and encode a PixelMap into JPEG, WebP, PNG, or HEIF for native image saving and transmission."
+keywords: [Image_NativeModule, image encoding with C APIs, ImagePackerNative, JPEG, WebP, PNG, HEIF, PackingOptions]
+doctype: guide
+status: active
+---
+
 # Using Image_NativeModule to Encode Images
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=da70d5dfb552fbe7029d23aa605cefc850a27d1f translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=dbdb2f6bafda295ad00c61acc3a71c8eeba0839c translatedAt=2026-12-08T03:24:28.100Z nl=1 -->
 
 You can use the **ImagePacker** class to create and release ImagePacker instances.
 

@@ -5,9 +5,10 @@
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=2e8346d7d81ec4d3e0c3f3b74659b82257d07b17 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=dbdb2f6bafda295ad00c61acc3a71c8eeba0839c translatedAt=2026-12-08T03:24:28.100Z nl=1 -->
 
 - [About This Kit](image-overview.md)
+- [Samples for Image Kit Guides](image-kit-samples.md)
 - Image Development (ArkTS)<!--image-arkts-dev-->
   - Image Decoding<!--image-decoding-arts-->
     - [Using ImageSource to Decode Images](image-decoding.md)
