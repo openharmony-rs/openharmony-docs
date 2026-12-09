@@ -7932,20 +7932,6 @@ Allows an application to deliver, control, and query tasks through the asset cac
 
 **Valid since**: 24
 
-## ohos.permission.DCAS_OTA_PERMISSION
-
-Allows an application and a service to access the device-side model deployment management.
-
-**Permission level**: system_basic
-
-**Authorization mode**: system_grant
-
-**Certificate-based authorization**: true
-
-**Supported devices**: general devices
-
-**Valid since**: 24
-
 ## ohos.permission.ACCESS_SUPPORT_FEEDBACK
 
 Allows a system application to open the Feedback screen.
