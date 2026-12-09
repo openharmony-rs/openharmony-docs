@@ -440,8 +440,7 @@ let debugManager = audio.getAudioManager().getDebuggingManager();
 debugManager.printLoopbackInfo(audioLoopback, -1);
 
 // 输出到文件。
-let context = this.getUIContext().getHostContext() as common.UIAbilityContext;
-let filePath = context.filesDir + '/audio_loopback_debug.txt';
+let filePath = getContext().filesDir + '/audio_loopback_debug.txt';
 let file = fileio.openSync(filePath, fileio.OpenMode.READ_WRITE | fileio.OpenMode.CREATE);
 try{
  debugManager.printLoopbackInfo(audioLoopback, file.fd);
