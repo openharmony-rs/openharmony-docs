@@ -1,3 +1,10 @@
+---
+kits: ["Ability Kit / 程序框架服务"]
+description: "介绍Stage模型应用程序包在开发态、编译态、发布态三种形态的结构变化，涵盖工程目录、Module编译产物以及App Pack发布形态与pack.info描述文件。"
+keywords: [包结构, 三态结构, App Pack, pack.info, AppScope, module.json, HAP, HSP]
+doctype: guide
+status: active
+---
 # 应用程序包结构
 <!--Kit: Ability Kit-->
 <!--Subsystem: BundleManager-->
@@ -54,6 +61,7 @@
 >
 > - App Pack是发布上架到应用市场的基本单元。
 > - 在[应用签名](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-signing)时，是以HAP/HSP/APP为单位进行签名的；在云端分发、端侧安装时，是以HAP/HSP为单位进行分发和安装的。
+<!--RP1--><!--RP1End-->
 
 **图3** 编译发布与上架部署流程图
 

@@ -1,5 +1,5 @@
 ---
-kits: ["ArkTS / 方舟编程语言"]
+kits: ["ArkTS Kit / 方舟编程语言"]
 description: "介绍使用Node-API接口进行class相关开发，包括定义类、构造实例、设置原型等操作，支持在Node-API模块中创建和操作ArkTS类对象。"
 keywords: [Node-API, class, 类开发, 构造函数, 原型, 实例化, napi_define_class, 继承]
 doctype: guide
@@ -126,6 +126,8 @@ hilog.info(0x0000, 'Node-API', 'napi_new_instance %{public}s', JSON.stringify(ob
 >
 > 参数js_object不为object类型或function类型时返回napi_object_expected。
 
+napi_wrap的使用示例与napi_unwrap、napi_remove_wrap合并在下方napi_remove_wrap小节中：三个接口作用于同一ArkTS对象，需先通过napi_wrap完成绑定，再调用napi_unwrap或napi_remove_wrap。
+
 ### napi_unwrap
 
 从一个被包装的对象中获取与之关联的数据指针。
@@ -133,6 +135,8 @@ hilog.info(0x0000, 'Node-API', 'napi_new_instance %{public}s', JSON.stringify(ob
 > **说明：**
 >
 > 参数js_object不为object类型或function类型时返回napi_object_expected。
+
+napi_unwrap的使用示例见下方napi_remove_wrap小节。
 
 ### napi_remove_wrap
 
@@ -142,6 +146,8 @@ hilog.info(0x0000, 'Node-API', 'napi_new_instance %{public}s', JSON.stringify(ob
 >
 > 参数js_object不为object类型或function类型时返回napi_object_expected。
 > 如果封装中关联有finalize回调，本接口将在移除封装前调用它。
+
+以下示例将napi_wrap、napi_unwrap、napi_remove_wrap组合使用：先通过napi_wrap将native对象绑定到ArkTS对象上，再通过napi_unwrap获取绑定的native对象，最后通过napi_remove_wrap获取并解除绑定。
 
 cpp部分代码
 

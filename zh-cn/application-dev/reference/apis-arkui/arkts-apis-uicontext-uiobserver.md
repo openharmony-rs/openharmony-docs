@@ -2603,7 +2603,7 @@ on(type: 'windowSizeLayoutBreakpointChange', callback: Callback\<observer.Window
 | 参数名       | 类型                                                         | 必填 | 说明                                                         |
 | ------------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
 | type         | string                                                       | 是   | 监听事件，固定为'windowSizeLayoutBreakpointChange'，用于监听窗口尺寸布局断点发生改变。 |
-| callback     | Callback\<observer.[WindowSizeLayoutBreakpointInfo](js-apis-arkui-observer.md#windowsizelayoutbreakpointinfo22)> | 是   | 回调函数。携带WindowSizeLayoutBreakpointInfo，包含窗口宽度和高度所在的布局断点枚举。 |
+| callback     | Callback\<observer.[WindowSizeLayoutBreakpointInfo](js-apis-arkui-observer.md#windowsizelayoutbreakpointinfo22)\> | 是   | 回调函数。携带WindowSizeLayoutBreakpointInfo，包含窗口宽度和高度所在的布局断点枚举。 |
 
 **示例：**
 
@@ -2673,7 +2673,7 @@ off(type: 'windowSizeLayoutBreakpointChange', callback?: Callback\<observer.Wind
 | 参数名       | 类型                                           | 必填 | 说明                                                         |
 | ------------ | ---------------------------------------------- | ---- | ------------------------------------------------------------ |
 | type         | string                                         | 是   | 监听事件，固定为'windowSizeLayoutBreakpointChange'，用于监听窗口尺寸布局断点发生改变。 |
-| callback     | Callback\<observer.[WindowSizeLayoutBreakpointInfo](js-apis-arkui-observer.md#windowsizelayoutbreakpointinfo22)>    | 否   | 需要被注销的回调函数。若不指定具体的回调函数，则注销该[UIContext](arkts-apis-uicontext-uicontext.md)下所有窗口尺寸布局断点变化事件监听。 |
+| callback     | Callback\<observer.[WindowSizeLayoutBreakpointInfo](js-apis-arkui-observer.md#windowsizelayoutbreakpointinfo22)\>    | 否   | 需要被注销的回调函数。若不指定具体的回调函数，则注销该[UIContext](arkts-apis-uicontext-uicontext.md)下所有窗口尺寸布局断点变化事件监听。 |
 
 **示例：**
 
@@ -2761,7 +2761,7 @@ offSwiperContentUpdate(callback?: Callback\<SwiperContentInfo\>): void
 
 | 参数名   | 类型                         | 必填 | 说明                                                         |
 | -------- | ---------------------------- | ---- | ------------------------------------------------------------ |
-| callback | Callback\<[SwiperContentInfo](./arkts-apis-uicontext-i.md#swipercontentinfo22)> | 否   | 需要被注销的回调函数。不传参数时，取消所有Swiper组件上内容切换事件的监听回调。 |
+| callback | Callback\<[SwiperContentInfo](./arkts-apis-uicontext-i.md#swipercontentinfo22)\> | 否   | 需要被注销的回调函数。不传参数时，取消所有Swiper组件上内容切换事件的监听回调。 |
 
 **示例：**
 
@@ -3144,3 +3144,45 @@ offNavDestinationSizeChangeByUniqueId(navigationUniqueId: number, callback?: Cal
 **示例：**
 
 参考[onNavDestinationSizeChangeByUniqueId](#onnavdestinationsizechangebyuniqueid23)接口示例。
+
+## onNodeSensitiveInput
+
+onNodeSensitiveInput(nodeIdentity: NodeIdentity, callback: NodeSensitiveInputCallback): void
+
+监听指定节点自身的触摸、鼠标或按键输入，在事件分发前触发回调。用户输入、Agent输入及被[agentControlMode](arkui-ts/ts-universal-attributes-agent-control-mode.md#agentcontrolmode)阻止的Agent输入均可触发监听；命中测试目标为子节点的事件不上报。
+
+**起始版本：** 26.1.0
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| -------- | -------- | -------- | -------- |
+| nodeIdentity | [NodeIdentity](arkts-apis-uicontext-t.md#nodeidentity20) | 是 | 需要监听的节点标识。节点不存在时，注册不生效。 |
+| callback | [NodeSensitiveInputCallback](arkts-apis-uicontext-t.md#nodesensitiveinputcallback) | 是 | 事件分发前执行的回调。同一节点可注册多个回调。 |
+
+## offNodeSensitiveInput
+
+offNodeSensitiveInput(nodeIdentity: NodeIdentity, callback?: NodeSensitiveInputCallback): void
+
+注销指定节点的敏感输入事件监听。
+
+**起始版本：** 26.1.0
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| -------- | -------- | -------- | -------- |
+| nodeIdentity | [NodeIdentity](arkts-apis-uicontext-t.md#nodeidentity20) | 是 | 节点标识。 |
+| callback | [NodeSensitiveInputCallback](arkts-apis-uicontext-t.md#nodesensitiveinputcallback) | 否 | 待注销的目标回调。不传时，注销该节点的全部敏感输入事件监听器。 |

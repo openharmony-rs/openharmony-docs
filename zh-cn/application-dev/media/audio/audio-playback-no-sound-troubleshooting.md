@@ -1,3 +1,10 @@
+---
+kits: ["Audio Kit / 音频服务"]
+description: "针对音频播放无声问题，介绍实例创建失败、不在运行态、数据传递异常、音量设置等常见原因及分步定位流程。"
+keywords: [音频播放无声, 音频数据异常, 音频音量异常, 音频创建异常, 音频并发管控]
+doctype: faq
+status: active
+---
 # 播放无声定位指导
 
  <!--Kit: Audio Kit-->
@@ -37,7 +44,7 @@
 
 **5. 未接入长时任务或并发管控限制。**
 
-   系统中存在长时任务权限、并发管控等多种限制以避免应用对系统资源的滥用、优化系统音频体验。若未正确接入长时任务或处理并发任务，会导致退后台、熄屏、被其他音频流打断后无声等现象。
+   系统中存在长时任务权限、并发管控等多种限制以避免应用对系统资源的滥用、优化系统音频体验。若未正确接入长时任务或处理并发任务，会导致退后台、灭屏、被其他音频流打断后无声等现象。
 
 ## 问题定位流程
 
@@ -49,7 +56,7 @@
 
    - 参数配置：确认采样率、声道数、采样格式、编码格式和`StreamUsage`符合业务场景。可参考当前系统[支持的音频格式](audio-kit-intro.md#支持的音频格式)进行参数设置。
    - 创建结果：确认`OH_AudioStreamBuilder_GenerateRenderer`已成功返回播放实例。如果创建失败，先根据错误码和日志排查权限、参数配置和并发场景。
-   - 异常频繁创建：系统内部的资源是有限的，应用无限制地创建音频流会将整个系统的资源占满；因此当应用创建的音频流超过一定的限度时，系统会阻止应用持续创建音频流。开发者在确认当前音频流不再使用后，请及时调用`OH_AudioStreamBuilder_Destroy`接口进行音频资源的释放。
+   - 异常频繁创建：系统内部的资源是有限的，应用无限制地创建音频流会将整个系统的资源占满；因此当应用创建的音频流超过一定的限度时，系统会阻止应用持续创建音频流。开发者在确认当前音频流不再使用后，请及时调用`OH_AudioRenderer_Release`接口释放音频流资源，并调用`OH_AudioStreamBuilder_Destroy`销毁对应的Builder。
 
    可参考以下示例进行音频参数的设置。
    
@@ -71,13 +78,13 @@
    OH_AudioStreamBuilder_SetRendererInfo(builder, AUDIOSTREAM_USAGE_MUSIC);
    ```
    
-2. 确认播放实例是否为运行状态。
+2. 确认播放实例是否为运行态。
 
    检查项如下：
 
    - `start`结果：确认`OH_AudioRenderer_Start`接口调用成功。
    - 当前状态：开发者可调用`OH_AudioRenderer_GetCurrentState`获取当前音频流状态。
-   - 状态变化：如果状态没有进入`STATE_RUNNING`，打印当前状态，并检查调用`OH_AudioRenderer_Start`启动实例前，状态是否为`STATE_PREPARED`、`STATE_PAUSED`或`STATE_STOPPED`。如果在非上述状态下启动实例，也会导致启动失败。
+   - 状态变化：如果状态没有进入`STATE_RUNNING`，打印当前状态，并检查调用`OH_AudioRenderer_Start`启动实例前，状态是否为`AUDIOSTREAM_STATE_PREPARED`、`AUDIOSTREAM_STATE_PAUSED`或`AUDIOSTREAM_STATE_STOPPED`。如果在非上述状态下启动实例，也会导致启动失败。
    - 提前释放：确认在启动实例后，没有调用`OH_AudioRenderer_Pause`、`OH_AudioRenderer_Stop`或`OH_AudioRenderer_Release`将实例转换为非运行状态。
    
 3. 如果没有收到`OH_AudioRenderer_OnWriteDataCallback`播放数据回调，请检查回调注册和对象生命周期。
@@ -85,7 +92,7 @@
    检查项如下：
 
    - 注册时机：确认在播放实例创建成功后调用`OH_AudioStreamBuilder_SetRendererWriteDataCallback`注册回调。
-   - 运行状态：确认播放实例已进入`STATE_RUNNING`。
+   - 运行态：确认播放实例已进入`AUDIOSTREAM_STATE_RUNNING`。
    - 对象生命周期：如果已经为运行态但是没有收到回调，确认播放实例没有被页面生命周期、路由切换或业务清理逻辑提前释放。
    - 回调耗时：确认没有在`OH_AudioRenderer_OnWriteDataCallback`回调中执行复杂音效处理、大文件写入合并等耗时任务或长时间不返回，避免阻塞下一次数据回调。
    
@@ -133,7 +140,7 @@
 
    - 音量设置：开发者可通过`OH_AudioRenderer_GetVolume`接口查询当前音频流的音量，也可通过`OH_AudioVolumeManager_OnStreamVolumeChangeCallback`监听当前音频流的音量变化，以确认当前是否存在音量值过小或异常的静音操作。
    - 进入免打扰模式：在免打扰模式下，若开发者设置的音频流类型为铃音、通知类型，系统会将其静音播放。开发者可参考[@ohos.intelligentScene (情景模式)](../../reference/apis-basic-services-kit/js-apis-intelligentScene.md)查询系统的免打扰功能是否开启、应用自身是否允许打扰等。
-   - 前后台（亮屏息屏）播放差异：系统内部存在功耗策略，当应用未申请长时任务即切换到后台时，会导致无声。如果发现应用在前台/亮屏时播放正常，后台/灭屏时出现持续无声的情况，请检查应用是否接入AVSession或申请[长时任务(ArkTS)](../../task-management/continuous-task.md)。详细的适配指南可参考[应用接入AVSession场景介绍](../avsession/avsession-access-scene.md)和[后台播放](../avsession/avsession-background-scene.md)。
+   - 前后台（亮屏灭屏）播放差异：系统内部存在功耗策略，当应用未申请长时任务即切换到后台时，会导致无声。如果发现应用在前台/亮屏时播放正常，后台/灭屏时出现持续无声的情况，请检查应用是否接入AVSession或申请[长时任务(ArkTS)](../../task-management/continuous-task.md)。详细的适配指南可参考[应用接入AVSession场景介绍](../avsession/avsession-access-scene.md)和[后台播放](../avsession/avsession-background-scene.md)。
 
 
 6. 如果问题与外设操作或并发场景相关，请检查输出设备和并发播放策略。

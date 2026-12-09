@@ -9,7 +9,7 @@
 
 ## 场景介绍
 
-全局悬浮窗具有在应用主窗口退后台时，继续在前台显示的能力，适用于如多人视频通话、屏幕共享等场景。
+全局悬浮窗具有在应用主窗口退后台时，继续在前台显示的能力，适用于多人视频通话、屏幕共享场景。
 
 全局悬浮窗的层级比所有应用主窗口、子窗口的层级高。
 
@@ -66,17 +66,14 @@
        return;
      }
      console.info('Succeeded in moving the window.');
-     if (!floatWindowClass) {
-       console.error('float_windowClass is null');
+   });
+
+   floatWindowClass.resize(600, 900, (err) => {
+     if (err?.code) {
+       console.error(`Failed to change the window size. Cause code: ${err.code}, message: ${err.message}`);
        return;
      }
-     floatWindowClass.resize(600, 900, (err) => {
-       if (err?.code) {
-         console.error(`Failed to change the window size. Cause code: ${err.code}, message: ${err.message}`);
-         return;
-       }
-       console.info('Succeeded in changing the window size.');
-     });
+     console.info('Succeeded in changing the window size.');
    });
    ```
 
@@ -112,7 +109,7 @@
    <!-- @[destroy_floating_window](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/AuxiliaryWindowSample/entry/src/main/ets/pages/Index.ets) -->  
    
    ``` TypeScript
-   // 4.销毁全局悬浮窗。当不再需要全局悬浮窗时，可根据具体实现逻辑，使用destroy对其进行销毁。
+   // 4.销毁全局悬浮窗。当不再需要全局悬浮窗时，可根据具体实现逻辑，使用destroyWindow()对其进行销毁。
    floatWindowClass.destroyWindow((err) => {
      if (err?.code) {
        console.error(`Failed to destroy the window. Cause code: ${err.code}, message: ${err.message}`);

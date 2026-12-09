@@ -2,9 +2,10 @@
 <!--Kit: Sensor Service Kit-->
 <!--Subsystem: Sensors-->
 <!--Owner: @dilligencer-->
-<!--Designer: @LiuChao-->
+<!--Designer: @butterls-->
 <!--Tester: @zhaofangyuan-->
 <!--Adviser: @hu-zhiqiong-->
+<!-- md-trans-meta sourceCommit=cc1ac1a8be74b658ceeb5fd670db6be81ba34f15 translatedAt=2026-12-04T10:22:01.630Z pushedAt=2026-12-07T01:01:01.063Z nl=1 -->
 
 ## Overview
 
@@ -764,3 +765,5 @@ Obtains the callback function used to report sensor data.
 | Type| Description|
 | -- | -- |
 | int32_t | Operation result. If the operation is successful, <b>SENSOR_SUCCESS</b> is returned, indicating that the callback function has been successfully obtained. Otherwise, the error code defined in [Sensor_Result](capi-oh-sensor-type-h.md#sensor_result) is returned.|
+
+

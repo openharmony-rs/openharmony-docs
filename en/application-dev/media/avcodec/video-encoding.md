@@ -1,7 +1,7 @@
 ---
 kits: ["AVCodec Kit / Audio and Video Codec Services"]
 description: "Describes the core process and state machine interactions for asynchronous video encoding, with Surface and Buffer input modes to compress raw video into H.264 and H.265 bitstreams from sources such as cameras and screen capture."
-keywords: [video encoding, asynchronous mode, Surface mode, Buffer mode, OH_VideoEncoder, state machine, H.264, H.265, NativeWindow]
+keywords: [video encoding, asynchronous mode, Surface mode, Buffer mode, state machine, H.264, NativeWindow]
 doctype: guide
 status: active
 ---
@@ -14,7 +14,7 @@ status: active
 <!--Designer: @dpy2650--->
 <!--Tester: @cyakee-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=2ad293edae36fdd9e0da20f8f6b6d2798fbf3d07 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=708cc01c75fd26ae88f27fb1ee3bcf490cbc86b6 translatedAt=2026-12-07T07:46:13.150Z nl=1 -->
 
 Video encoding is an important process in multimedia processing. It compresses uncompressed video data into video bitstreams to reduce the size of raw video data for storage or transmission. Video encoding supports synchronous mode and asynchronous mode. The main difference between the two modes lies in whether buffers are obtained synchronously or asynchronously. You can choose the API calling mode that best suits your service requirements.
 
@@ -35,8 +35,6 @@ This topic describes the video encoding process in asynchronous mode. For synchr
 | End of input| You must call **OH_VideoEncoder_NotifyEndOfStream** to notify the encoder that input is complete.| When encoding the last frame, set the **flags** field of the input buffer to **AVCODEC_BUFFER_FLAGS_EOS** to notify the encoder that input is complete.|
 
 For details about the video encoding formats supported by AVCodec, see [Video Encoding](avcodec-support-formats.md#video-encoding).
-
-For details about the implementation, see [Samples](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/BasicFeature/Media/AVCodec).
 
 ## State Machine Interaction
 
@@ -87,7 +85,6 @@ target_link_libraries(sample PUBLIC libnative_media_venc.so)
 > **NOTE**
 >
 > The word **sample** in the preceding code snippet is only an example. Use the actual project directory name.
->
 
 ### Defining the Basic Structure
 
@@ -96,49 +93,66 @@ The sample code provided in this section adheres to the C++17 standard and is fo
 1. Add the header files.
 
    ```c++
+   #include <chrono>
    #include <condition_variable>
+   #include <cstdint>
    #include <memory>
    #include <mutex>
    #include <queue>
-   #include <shared_mutex>
+   #include <multimedia/player_framework/native_avbuffer.h>
+   #include <native_window/external_window.h>
    ```
 
 2. Define the information about the encoder callback buffer.
 
+   <!-- @[codec_buffer_info](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/common/codec_buffer.h) -->
+
    ```c++
+   // Buffer information.
    struct CodecBufferInfo {
-       CodecBufferInfo(uint32_t index, OH_AVBuffer *buffer): index(index), buffer(buffer), isValid(true) {}
-       CodecBufferInfo(uint32_t index, OH_AVFormat *parameter): index(index), parameter(parameter), isValid(true) {}
-       // Callback buffer.
+       // Buffer.
        OH_AVBuffer *buffer = nullptr;
-       // In surface mode, pass the frame-specific parameter of the callback, which can be used only after the frame-specific parameter callback function is registered.
-       OH_AVFormat *parameter = nullptr;
-       // Index of the callback buffer.
-       uint32_t index = 0;
-       // Check whether the current buffer information is valid.
-       bool isValid = true;
+       // Index corresponding to the buffer.
+       uint32_t bufferIndex = 0;
+       // Buffer attributes: input size, offset, timestamp (pts), and flags.
+       OH_AVCodecBufferAttr attr = {0, 0, 0, AVCODEC_BUFFER_FLAGS_NONE};
+
+       CodecBufferInfo() = default;
+
+       CodecBufferInfo(uint32_t index, OH_AVBuffer *avBuffer)
+           : buffer(avBuffer), bufferIndex(index)
+       {
+           // Obtain the buffer attributes.
+           if (buffer != nullptr) {
+               (void)OH_AVBuffer_GetBufferAttr(buffer, &attr);
+           }
+       }
    };
    ```
 
 3. Define the input and output queue for encoding.
 
    ```c++
+   // Callback input and output buffer queues.
    class CodecBufferQueue {
    public:
-       // Pass the callback buffer information to the queue.
+       // Queue the callback buffer information.
        void Enqueue(const std::shared_ptr<CodecBufferInfo> bufferInfo)
        {
            std::unique_lock<std::mutex> lock(mutex_);
+           // The queue shares buffer descriptors without taking ownership of OH_AVBuffer. Consumers must return bufferIndex to the codec that owns it.
            bufferQueue_.push(bufferInfo);
            cond_.notify_all();
        }
 
-       // Obtain the information about the callback buffer.
+       // Obtain the callback buffer information.
        std::shared_ptr<CodecBufferInfo> Dequeue(int32_t timeoutMs = 1000)
        {
            std::unique_lock<std::mutex> lock(mutex_);
-           (void)cond_.wait_for(lock, std::chrono::milliseconds(timeoutMs), [this]() { return !bufferQueue_.empty(); });
-           if (bufferQueue_.empty()) {
+           (void)cond_.wait_for(lock, std::chrono::milliseconds(timeoutMs),
+               [this]() { return cancelled_ || !bufferQueue_.empty(); });
+           // A null result can indicate a timeout or that the encoder is not in the Running state. Check the pipeline state to decide what to do next.
+           if (cancelled_ || bufferQueue_.empty()) {
                return nullptr;
            }
            std::shared_ptr<CodecBufferInfo> bufferInfo = bufferQueue_.front();
@@ -146,14 +160,12 @@ The sample code provided in this section adheres to the C++17 standard and is fo
            return bufferInfo;
        }
 
-       // Clear the queue. The previous callback buffer becomes unavailable.
        void Flush()
        {
            std::unique_lock<std::mutex> lock(mutex_);
+           // Clear the callback buffer queues.
+           // Synchronize with the codec's Flush or Stop operation and worker threads before clearing the queues so no other thread is still accessing the buffers.
            while (!bufferQueue_.empty()) {
-               std::shared_ptr<CodecBufferInfo> bufferInfo = bufferQueue_.front();
-               // After the flush, stop, reset, and destroy operations are performed, the previous callback buffer information is invalid.
-               bufferInfo->isValid = false;
                bufferQueue_.pop();
            }
        }
@@ -162,6 +174,7 @@ The sample code provided in this section adheres to the C++17 standard and is fo
        std::mutex mutex_;
        std::condition_variable cond_;
        std::queue<std::shared_ptr<CodecBufferInfo>> bufferQueue_;
+       bool cancelled_ = false;
    };
    ```
 
@@ -170,24 +183,57 @@ The sample code provided in this section adheres to the C++17 standard and is fo
    These global variables are for reference only. They can be encapsulated into an object based on service requirements.
 
    ```c++
-   // Video frame width.
-   int32_t width = 320;
-   // Video frame height.
-   int32_t height = 240;
-   // Video pixel format.
-    OH_AVPixelFormat pixelFormat = AV_PIXEL_FORMAT_NV12;
-   // Video width stride.
-   int32_t widthStride = 0;
-   // Video height stride.
-   int32_t heightStride = 0;
+   struct CodecUserData {
+       SampleInfo *sampleInfo = nullptr;
+       bool isEncFirstFrame = false;
+
+       int32_t width = 0;
+       int32_t height = 0;
+       int32_t widthStride = 0;
+       int32_t heightStride = 0;
+       // Encoder synchronization lock.
+       std::shared_mutex codecMutex;
+       // Encoder input queue.
+       CodecBufferQueue inputBufferQueue;
+       // Encoder output queue.
+       CodecBufferQueue outputBufferQueue;
+
+       void ClearQueue()
+       {
+           inputBufferQueue.Flush();
+           outputBufferQueue.Flush();
+       }
+   };
+
+   struct VideoSampleInfo {
+       // Video frame width.
+       int32_t videoWidth = 0;
+       // Video frame height.
+       int32_t videoHeight = 0;
+       // Video pixel format.
+       OH_AVPixelFormat pixelFormat = AV_PIXEL_FORMAT_NV12;
+       // Video frame rate.
+       double frameRate = 0.0;
+       // Bitrate mode.
+       uint32_t bitrateMode = CBR;
+       // Bitrate.
+       int64_t bitrate = BITRATE_10M;
+       // HEVC profile.
+       int32_t hevcProfile = HEVC_PROFILE_MAIN;
+       // Keyframe interval, in milliseconds (ms).
+       int32_t iFrameInterval = 100;
+       // Graphics interface.
+       OHNativeWindow *window = nullptr;
+   };
+
+   struct SampleInfo {
+       VideoSampleInfo video;
+   };
+
    // Pointer to the encoder instance.
-   OH_AVCodec *videoEnc = nullptr;
-   // Encoder synchronization lock.
-   std::shared_mutex codecMutex;
-   // Encoder input queue.
-   CodecBufferQueue inQueue;
-   // Encoder output queue.
-   CodecBufferQueue outQueue;
+   OH_AVCodec *encoder_ = nullptr;
+   std::unique_ptr<VideoEncoder> videoEncoder_ = nullptr;
+   CodecUserData *encContext_ = nullptr;
    ```
 
 ### Surface Mode
@@ -200,110 +246,122 @@ The following walks you through how to implement the entire video encoding proce
    #include <multimedia/player_framework/native_avcodec_videoencoder.h>
    #include <multimedia/player_framework/native_avcapability.h>
    #include <multimedia/player_framework/native_avcodec_base.h>
-   #include <multimedia/player_framework/native_avformat.h>
    #include <multimedia/player_framework/native_avbuffer.h>
    #include <fstream>
    ```
 
 2. Create an encoder instance.
 
-   You can create an encoder by name or MIME type. In the code snippet below, the following variables are used:
+   Create an encoder by name or by MIME type.
 
-   - **videoEnc**: pointer to the video encoder instance.
-   - **capability**: pointer to the encoder's capability.
-   - **OH_AVCODEC_MIMETYPE_VIDEO_AVC**: AVC video codec.
+   - `mime`: Video format, such as `OH_AVCODEC_MIMETYPE_VIDEO_AVC` (H.264) or `OH_AVCODEC_MIMETYPE_VIDEO_HEVC` (H.265).
+   - `isEncoder`: `true` for an encoder or `false` for a decoder.
+   - `category`: Codec category. `HARDWARE` selects a hardware codec, and `SOFTWARE` selects a software codec.
+   - `capability`: Pointer to the encoder capability instance.
 
-   The following is an example:
+   Option 1: Create an encoder by name.
+
+   <!-- @[encoder_create_byname](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/video_encoder.cpp) -->
 
    ```c++
-   // Create an encoder by name. If your application has special requirements, for example, expecting an encoder that supports a certain resolution, you can call OH_AVCodec_GetCapability to query the capability first.
-   OH_AVCapability *capability = OH_AVCodec_GetCapability(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true);
-   // Create a hardware encoder instance.
-   OH_AVCapability *capability= OH_AVCodec_GetCapabilityByCategory(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true, HARDWARE);
-   const char *codecName = OH_AVCapability_GetName(capability);
-   OH_AVCodec *videoEnc = OH_VideoEncoder_CreateByName(codecName);
+   // Create an encoder by codec name. If the application needs specific capabilities, such as a particular resolution, query the capabilities first and then use the codec name.
+   OH_AVCodec *VideoEncoder::GetCodecByCategory(const char *mime, bool isEncoder, OH_AVCodecCategory category)
+   {
+       CHECK_AND_RETURN_RET_LOG(mime != nullptr, nullptr, "Codec mime is nullptr");
+       CHECK_AND_RETURN_RET_LOG(isEncoder, nullptr, "Encoder capability requires isEncoder=true");
+       OH_AVCapability *capability = OH_AVCodec_GetCapabilityByCategory(mime, isEncoder, category);
+       CHECK_AND_RETURN_RET_LOG(capability != nullptr, nullptr, "Encoder capability is nullptr");
+       const char *codecName = OH_AVCapability_GetName(capability);
+       CHECK_AND_RETURN_RET_LOG(codecName != nullptr, nullptr, "Encoder codec name is nullptr");
+       return OH_VideoEncoder_CreateByName(codecName);
+   }
    ```
 
+   Option 2: Create an encoder by MIME type.
+
+   <!-- @[encoder_create_bymime](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/video_encoder.cpp) -->
+
    ```c++
-   // Create an encoder based on the MIME type.
-   OH_AVCodec *videoEnc = OH_VideoEncoder_CreateByMime(OH_AVCODEC_MIMETYPE_VIDEO_AVC);
+   // Create an encoder by MIME type. The system selects the corresponding implementation.
+   OH_AVCodec *VideoEncoder::GetCodecByMime(const char *mime)
+   {
+       CHECK_AND_RETURN_RET_LOG(mime != nullptr, nullptr, "Codec mime is nullptr");
+       return OH_VideoEncoder_CreateByMime(mime);
+   }
    ```
 
 3. Call **OH_VideoEncoder_RegisterCallback()** to register the callback functions.
 
    Register the **OH_AVCodecCallback** struct that defines the following callback function pointers:
 
-   - **OH_AVCodecOnError**, a callback used to report a codec operation error. For details about the error codes, see [OH_AVCodecOnError](../../reference/apis-avcodec-kit/capi-native-avcodec-base-h.md#oh_avcodeconerror).
-   - **OH_AVCodecOnStreamChanged**, a callback used to report a codec stream change, for example, format change.
-   - **OH_AVCodecOnNeedInputBuffer**, a callback used to report input data required. This callback does not take effect, since you input data through the obtained surface.
-   - **OH_AVCodecOnNewOutputBuffer**, a callback used to report output data generated, which means that encoding is complete.
-
-   <!--RP2--><!--RP2End-->
+   - `OH_AVCodecOnError`: Reports encoder errors. For error code details, see [OH_AVCodecOnError](../../reference/apis-avcodec-kit/capi-native-avcodec-base-h.md#oh_avcodeconerror).
+   - `OH_AVCodecOnStreamChanged`: Triggered when the resolution of the encoder input stream changes.
+   - `OH_AVCodecOnNeedInputBuffer`: This callback is not used. Submit input data through the surface you obtained.
+   - `OH_AVCodecOnNewOutputBuffer`: Indicates that new encoded output is available.
 
    The following is an example:
 
    ```c++
-   // Set the OH_AVCodecOnError callback function, which is used to report a codec operation error.
-   static void OnError(OH_AVCodec *codec, int32_t errorCode, void *userData)
+   // Implement the encoder error callback OH_AVCodecOnError.
+   void SampleCallback::OnCodecError(OH_AVCodec *codec, int32_t errorCode, void *userData)
    {
-       // Process the error code in the callback.
-       (void)codec;
-       (void)errorCode;
-       (void)userData;
-   }
-   ```
-   
-   <!--RP12-->
-   ```c++
-   // Set the OH_AVCodecOnStreamChanged callback function, which is used to report an encoding stream change.
-   static void OnStreamChanged(OH_AVCodec *codec, OH_AVFormat *format, void *userData)
-   {
-       // In surface mode, this callback function is triggered when the surface resolution changes.
        (void)codec;
        (void)userData;
-       bool ret = OH_AVFormat_GetIntValue(format, OH_MD_KEY_VIDEO_WIDTH, &width) &&
-                  OH_AVFormat_GetIntValue(format, OH_MD_KEY_VIDEO_HEIGHT, &height);
-       if (!ret) {
-           // Handle exceptions.
-       }
+       AVCODEC_SAMPLE_LOGE("On codec error, error code: %{public}d", errorCode);
    }
-   ```
-   <!--RP12End-->
 
-   ```c++
-   // Set the OH_AVCodecOnNeedInputBuffer callback function, which is used to send an input frame to the data queue.
-   static void OnNeedInputBuffer(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void *userData)
+   // Implement the encoder stream change callback OH_AVCodecOnStreamChanged.
+   void SampleCallback::OnCodecFormatChange(OH_AVCodec *codec, OH_AVFormat *format, void *userData)
    {
-       // In surface mode, this callback function does not take effect. Data is input through the obtained surface.
+       (void)codec;
+       AVCODEC_SAMPLE_LOGI("On codec format change");
+       auto *codecUserData = static_cast<CodecUserData *>(userData);
+
+       // Use format to obtain updated values such as video width and height.
+       OH_AVFormat_GetIntValue(format, OH_MD_KEY_VIDEO_PIC_WIDTH, &codecUserData->width);
+       OH_AVFormat_GetIntValue(format, OH_MD_KEY_VIDEO_PIC_HEIGHT, &codecUserData->height);
+   }
+
+   // Implement the encoder input callback OH_AVCodecOnNeedInputBuffer.
+   void SampleCallback::OnNeedInputBuffer(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void *userData)
+   {
+       // This callback is not used in Surface mode. Submit input data through the surface you obtained.
        (void)userData;
        (void)index;
        (void)buffer;
    }
-   ```
 
-   ```c++
-   // Set the OH_AVCodecOnNewOutputBuffer callback function, which is used to send an encoded frame to the output queue.
-   static void OnNewOutputBuffer(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void *userData)
+   // Implement the encoder output callback OH_AVCodecOnNewOutputBuffer.
+   void SampleCallback::OnNewOutputBuffer(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void *userData)
    {
-       // The data buffer of the finished frame and its index are sent to outQueue.
-       (void)codec;
-       (void)userData;
-       outQueue.Enqueue(std::make_shared<CodecBufferInfo>(index, buffer));
+       auto *codecUserData = static_cast<CodecUserData *>(userData);
+
+       // Queue the output frame buffer and its index in outputBufferQueue.
+       codecUserData->outputBufferQueue.Enqueue(std::make_shared<CodecBufferInfo>(index, buffer));
    }
    ```
 
+   <!-- @[encoder_set_callback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/video_encoder.cpp) -->
+
    ```c++
-   // Call OH_VideoEncoder_RegisterCallback() to register the callback functions.
-   OH_AVCodecCallback cb = {&OnError, &OnStreamChanged, &OnNeedInputBuffer, &OnNewOutputBuffer};
-   OH_AVErrCode ret = OH_VideoEncoder_RegisterCallback(videoEnc, cb, nullptr); // nullptr: userData on which the callback depends is empty.
-   if (ret != AV_ERR_OK) {
-       // Handle exceptions.
+   // Call OH_VideoEncoder_RegisterCallback() to register asynchronous callbacks.
+   // Register the encoder error callback OH_AVCodecOnError, the stream change callback OH_AVCodecOnStreamChanged,
+   // the input callback OH_AVCodecOnNeedInputBuffer, and the output callback OH_AVCodecOnNewOutputBuffer.
+   int32_t VideoEncoder::SetCallback(CodecUserData *codecUserData)
+   {
+       int32_t ret = OH_VideoEncoder_RegisterCallback(encoder_,
+       {SampleCallback::OnCodecError, SampleCallback::OnCodecFormatChange,
+           SampleCallback::OnNeedInputBuffer, SampleCallback::OnNewOutputBuffer},
+           codecUserData);
+       CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK, AVCODEC_SAMPLE_ERR_ERROR, "Set callback failed, ret: %{public}d", ret);
+
+       return AVCODEC_SAMPLE_ERR_OK;
    }
    ```
 
    > **NOTE**
-   > In the callback functions, pay attention to multi-thread synchronization for operations on the data queue.
    >
+   > In the callback functions, pay attention to multi-thread synchronization for operations on the data queue.
 
 4. (Optional) Call **OH_VideoEncoder_RegisterParameterCallback()** to register the frame-specific parameter callback function.
 
@@ -311,16 +369,16 @@ The following walks you through how to implement the entire video encoding proce
 
    <!--RP7-->
    ```c++
-   // 4.1 Implement the OH_VideoEncoder_OnNeedInputParameter callback function.
+   // 4.1 Implement the encoder input parameter callback OH_VideoEncoder_OnNeedInputParameter.
    static void OnNeedInputParameter(OH_AVCodec *codec, uint32_t index, OH_AVFormat *parameter, void *userData)
    {
-       // The data parameter of the input frame and its index are sent to inQueue.
+       // Queue the input frame parameter and its index in inQueue.
        inQueue.Enqueue(std::make_shared<CodecBufferInfo>(index, parameter));
    }
 
-   // 4.2 Register the frame-specific parameter callback function.
+   // 4.2 Register the per-frame parameter callback.
    OH_VideoEncoder_OnNeedInputParameter inParaCb = OnNeedInputParameter;
-   OH_VideoEncoder_RegisterParameterCallback(videoEnc, inParaCb, nullptr); // nullptr: userData on which the callback depends is empty.
+   OH_VideoEncoder_RegisterParameterCallback(encoder_, inParaCb, nullptr); // nullptr: No userData is provided to the callback.
    ```
    <!--RP7End-->
 
@@ -334,140 +392,109 @@ The following walks you through how to implement the entire video encoding proce
 
    Currently, the following options must be configured for all supported formats: video frame width, video frame height, and video pixel format.
 
+   <!-- @[encoder_configure](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/video_encoder.cpp) -->
+
    ```c++
-   // Configure the video frame rate.
-   double frameRate = 30.0;
-   // Configure the video YUV range flag.
-   int32_t rangeFlag = 0;
-   // Configure the video primary color.
-   int32_t primary = static_cast<int32_t>(OH_ColorPrimary::COLOR_PRIMARY_BT709);
-   // Configure the transfer characteristics.
-   int32_t transfer = static_cast<int32_t>(OH_TransferCharacteristic::TRANSFER_CHARACTERISTIC_BT709);
-   // Configure the maximum matrix coefficient.
-   int32_t matrix = static_cast<int32_t>(OH_MatrixCoefficient::MATRIX_COEFFICIENT_IDENTITY);
-   // Configure the encoding profile.
-   int32_t profile = static_cast<int32_t>(OH_AVCProfile::AVC_PROFILE_HIGH);
-   // Configure the encoding bit rate mode.
-   int32_t rateMode = static_cast<int32_t>(OH_BitrateMode::BITRATE_MODE_VBR);
-   // Configure the key frame interval, in milliseconds.
-   int32_t iFrameInterval = 1000;
-   // Configure the SQR factor.
-   int32_t sqrFactor = 30;
-   // Configure the maximum bit rate, in bit/s.
-   int64_t maxBitRate = 20000000;
-   // Configure the bit rate, in bit/s.
-   int64_t bitRate = 5000000;
-   // Set the encoding quality.
-   int64_t quality = 90;
+   int32_t VideoEncoder::Configure(const SampleInfo &sampleInfo)
+   {
+       // Before configuring the encoder, query its capabilities to ensure the device supports the requested parameters.
+       // ...
+       OH_AVFormat *format = OH_AVFormat_Create();
+       CHECK_AND_RETURN_RET_LOG(format != nullptr, AVCODEC_SAMPLE_ERR_ERROR, "AVFormat create failed");
 
-   auto format = std::shared_ptr<OH_AVFormat>(OH_AVFormat_Create(), OH_AVFormat_Destroy);
-   if (format == nullptr) {
-       // Handle exceptions.
-   }
-   OH_AVFormat_SetIntValue(format.get(), OH_MD_KEY_WIDTH, width); // Mandatory.
-   OH_AVFormat_SetIntValue(format.get(), OH_MD_KEY_HEIGHT, height); // Mandatory.
-   OH_AVFormat_SetIntValue(format.get(), OH_MD_KEY_PIXEL_FORMAT, pixelFormat); // Mandatory.
+       OH_AVFormat_SetIntValue(format, OH_MD_KEY_WIDTH, sampleInfo.video.videoWidth);
+       OH_AVFormat_SetIntValue(format, OH_MD_KEY_HEIGHT, sampleInfo.video.videoHeight);
+       OH_AVFormat_SetDoubleValue(format, OH_MD_KEY_FRAME_RATE, sampleInfo.video.frameRate);
+       OH_AVFormat_SetIntValue(format, OH_MD_KEY_PIXEL_FORMAT, sampleInfo.video.pixelFormat);
+       OH_AVFormat_SetIntValue(format, OH_MD_KEY_VIDEO_ENCODE_BITRATE_MODE, sampleInfo.video.bitrateMode);
+       OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, sampleInfo.video.bitrate);
+       OH_AVFormat_SetIntValue(format, OH_MD_KEY_PROFILE, sampleInfo.video.hevcProfile);
+       OH_AVFormat_SetIntValue(format, OH_MD_KEY_I_FRAME_INTERVAL, sampleInfo.video.iFrameInterval);
+       // ...
 
-   OH_AVFormat_SetDoubleValue(format.get(), OH_MD_KEY_FRAME_RATE, frameRate);
-   OH_AVFormat_SetIntValue(format.get(), OH_MD_KEY_RANGE_FLAG, rangeFlag);
-   OH_AVFormat_SetIntValue(format.get(), OH_MD_KEY_COLOR_PRIMARIES, primary);
-   OH_AVFormat_SetIntValue(format.get(), OH_MD_KEY_TRANSFER_CHARACTERISTICS, transfer);
-   OH_AVFormat_SetIntValue(format.get(), OH_MD_KEY_MATRIX_COEFFICIENTS, matrix);
-   OH_AVFormat_SetIntValue(format.get(), OH_MD_KEY_I_FRAME_INTERVAL, iFrameInterval);
-   OH_AVFormat_SetIntValue(format.get(), OH_MD_KEY_PROFILE, profile);
-   // Configure OH_MD_KEY_QUALITY only when OH_BitrateMode is set to BITRATE_MODE_CQ.
-   if (rateMode == static_cast<int32_t>(OH_BitrateMode::BITRATE_MODE_CQ)) {
-       OH_AVFormat_SetIntValue(format.get(), OH_MD_KEY_QUALITY, quality);
-   } else if (rateMode == static_cast<int32_t>(OH_BitrateMode::BITRATE_MODE_SQR)) {
-       // Configure OH_MD_KEY_MAX_BITRATE and OH_MD_KEY_SQR_FACTOR only when OH_BitrateMode is set to BITRATE_MODE_SQR.
-       OH_AVFormat_SetLongValue(format.get(), OH_MD_KEY_MAX_BITRATE, maxBitRate);
-       OH_AVFormat_SetIntValue(format.get(), OH_MD_KEY_SQR_FACTOR, sqrFactor);
-   } else if (rateMode == static_cast<int32_t>(OH_BitrateMode::BITRATE_MODE_CBR) ||
-              rateMode == static_cast<int32_t>(OH_BitrateMode::BITRATE_MODE_VBR) ||
-              rateMode == static_cast<int32_t>(OH_BitrateMode::BITRATE_MODE_CBR_HIGH_QUALITY)){
-       OH_AVFormat_SetLongValue(format.get(), OH_MD_KEY_BITRATE, bitRate);
-   }
-   OH_AVFormat_SetIntValue(format.get(), OH_MD_KEY_VIDEO_ENCODE_BITRATE_MODE, rateMode);
-   OH_AVErrCode ret = OH_VideoEncoder_Configure(videoEnc, format.get());
-   if (ret != AV_ERR_OK) {
-       // Handle exceptions.
+       int ret = OH_VideoEncoder_Configure(encoder_, format);
+       OH_AVFormat_Destroy(format);
+       format = nullptr;
+       CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK, AVCODEC_SAMPLE_ERR_ERROR, "Config failed, ret: %{public}d", ret);
+       return AVCODEC_SAMPLE_ERR_OK;
    }
    ```
 
    > **NOTE**
    > If an optional parameter is incorrectly configured, the error code **AV_ERR_INVALID_VAL** is returned. However, **OH_VideoEncoder_Configure()** does not fail. Instead, its execution continues with the default value.
-   >
 
 6. Obtain a surface.
 
-   Obtain the OHNativeWindow in surface mode. The surface must be obtained before **OH_VideoEncoder_Prepare** is called.
+   Call `OH_VideoEncoder_GetSurface()` to obtain an `OHNativeWindow` before calling `OH_VideoEncoder_Prepare()`.
+
+   <!-- @[encoder_get_surface](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/video_encoder.cpp) -->
 
    ```c++
-   // Obtain the surface used for data input.
-   OHNativeWindow *nativeWindow;
-   OH_AVErrCode ret = OH_VideoEncoder_GetSurface(videoEnc, &nativeWindow);
-   if (ret != AV_ERR_OK) {
-       // Handle exceptions.
+   // Use OHNativeWindow* to obtain the address where the producer writes data.
+   int32_t VideoEncoder::GetSurface(SampleInfo &sampleInfo)
+   {
+       int32_t ret = OH_VideoEncoder_GetSurface(encoder_, &sampleInfo.video.window);
+       CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK && sampleInfo.video.window, AVCODEC_SAMPLE_ERR_ERROR,
+           "Get surface failed, ret: %{public}d", ret);
+       return AVCODEC_SAMPLE_ERR_OK;
    }
-   // Use the OHNativeWindow* variable to obtain the address of the data to be filled through the producer interface.
    ```
 
-   For details about how to use the OHNativeWindow* variable-type, see [OHNativeWindow](../../reference/apis-arkgraphics2d/capi-nativewindow.md).
+   Use the `OHNativeWindow*` to obtain the address where the producer writes data. For details, see [OHNativeWindow](../../reference/apis-arkgraphics2d/capi-nativewindow.md).
 
 7. Call **OH_VideoEncoder_Prepare()**.
 
    This API prepares internal resources for the encoder.
 
+   <!-- @[encoder_prepare](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/video_encoder.cpp) -->
+
    ```c++
-   OH_AVErrCode ret = OH_VideoEncoder_Prepare(videoEnc);
-   if (ret != AV_ERR_OK) {
-       // Handle exceptions.
+   // Allocate resources for the encoder. Call Start only after Prepare succeeds.
+   int32_t VideoEncoder::Prepare()
+   {
+       CHECK_AND_RETURN_RET_LOG(encoder_ != nullptr, AVCODEC_SAMPLE_ERR_ERROR, "Encoder is null");
+       const int32_t ret = OH_VideoEncoder_Prepare(encoder_);
+       CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK, AVCODEC_SAMPLE_ERR_ERROR,
+           "Prepare failed, ret: %{public}d", ret);
+       return AVCODEC_SAMPLE_ERR_OK;
    }
    ```
 
 8. Call **OH_VideoEncoder_Start()** to start the encoder.
 
+   <!-- @[encoder_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/video_encoder.cpp) -->
+
    ```c++
-   // Configure the paths of the input and output files.
-   std::string_view outputFilePath = "/*yourpath*.h264";
-   std::unique_ptr<std::ofstream> outputFile = std::make_unique<std::ofstream>();
-   if (outputFile != nullptr) {
-       outputFile->open(outputFilePath.data(), std::ios::out | std::ios::binary | std::ios::ate);
-   }
-   // Start the encoder.
-   OH_AVErrCode ret = OH_VideoEncoder_Start(videoEnc);
-   if (ret != AV_ERR_OK) {
-       // Handle exceptions.
+   int32_t VideoEncoder::Start()
+   {
+       CHECK_AND_RETURN_RET_LOG(encoder_ != nullptr, AVCODEC_SAMPLE_ERR_ERROR, "Encoder is null");
+
+       const int32_t ret = OH_VideoEncoder_Start(encoder_);
+       CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK, AVCODEC_SAMPLE_ERR_ERROR, "Start failed, ret: %{public}d", ret);
+       return AVCODEC_SAMPLE_ERR_OK;
    }
    ```
 
 9. (Optional) Call **OH_VideoEncoder_SetParameter()** to dynamically configure encoder parameters during running.
 
-   <!--RP8-->
+   <!-- @[encoder_setparameter](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/video_encoder.cpp) -->
+
    ```c++
-   auto format = std::shared_ptr<OH_AVFormat>(OH_AVFormat_Create(), OH_AVFormat_Destroy);
-   if (format == nullptr) {
-       // Handle exceptions.
-   }
-   // Dynamically request IDR frames.
-   OH_AVFormat_SetIntValue(format.get(), OH_MD_KEY_REQUEST_I_FRAME, true);
-   // SQR supports dynamic configuration of the maximum bit rate and SQR factor.
-   if (rateMode == static_cast<int32_t>(OH_BitrateMode::BITRATE_MODE_SQR)) {
-       int32_t sqrFactor = 25; // SQR factor.
-       int64_t maxBitRate = 10000000; // Maximum bit rate (bit/s).
-       OH_AVFormat_SetLongValue(format.get(), OH_MD_KEY_MAX_BITRATE, maxBitRate);
-       OH_AVFormat_SetIntValue(format.get(), OH_MD_KEY_SQR_FACTOR, sqrFactor);
-   }
-   OH_AVErrCode ret = OH_VideoEncoder_SetParameter(videoEnc, format.get());
-   if (ret != AV_ERR_OK) {
-       // Handle exceptions.
+   int32_t VideoEncoder::SetParameter(OH_AVFormat *format)
+   {
+       // The caller creates and destroys the parameter object. This method forwards the parameters only while the encoder is running and does not retain the format pointer.
+       CHECK_AND_RETURN_RET_LOG(format != nullptr, AVCODEC_SAMPLE_ERR_ERROR, "Parameter format is null");
+       CHECK_AND_RETURN_RET_LOG(encoder_ != nullptr, AVCODEC_SAMPLE_ERR_ERROR, "Encoder is null");
+       const int32_t ret = OH_VideoEncoder_SetParameter(encoder_, format);
+       CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK, AVCODEC_SAMPLE_ERR_ERROR,
+           "Set parameter failed, ret: %{public}d", ret);
+       return AVCODEC_SAMPLE_ERR_OK;
    }
    ```
-   <!--RP8End-->
 
 10. Write the image to encode.
 
-    In step 6, you have configured the **OHNativeWindow*** variable type returned by **OH_VideoEncoder_GetSurface**. The data required for encoding is continuously input by the surface. Therefore, you do not need to process the **OnNeedInputBuffer** callback function or use **OH_VideoEncoder_PushInputBuffer** to input data.
+    In step 6, you configured the `OHNativeWindow*` returned by `OH_VideoEncoder_GetSurface`. The configured surface supplies input continuously, so you do not need to handle `OnNeedInputBuffer` or call `OH_VideoEncoder_PushInputBuffer` to submit data.
     <!--RP13--><!--RP13End-->
 
 11. (Optional) Call **OH_VideoEncoder_PushInputParameter()** to notify the encoder that the frame-specific parameter configuration is complete.
@@ -482,25 +509,32 @@ The following walks you through how to implement the entire video encoding proce
     std::shared_ptr<CodecBufferInfo> bufferInfo = inQueue.Dequeue();
     std::shared_lock<std::shared_mutex> lock(codecMutex);
     if (bufferInfo == nullptr || !bufferInfo->isValid) {
-        // Handle exceptions.
+        // Handle errors.
     }
-    // You can determine the value.
+    // Choose a value appropriate for the application.
     int32_t isIFrame;
     OH_AVFormat_SetIntValue(bufferInfo->parameter, OH_MD_KEY_REQUEST_I_FRAME, isIFrame);
-    OH_AVErrCode ret = OH_VideoEncoder_PushInputParameter(videoEnc, bufferInfo->index);
+    OH_AVErrCode ret = OH_VideoEncoder_PushInputParameter(encoder_, bufferInfo->index);
     if (ret != AV_ERR_OK) {
-        // Handle exceptions.
+        // Handle errors.
     }
     ```
 
 12. Call **OH_VideoEncoder_NotifyEndOfStream()** to notify the encoder of EOS.
 
+    <!-- @[encoder_notify_end_of_stream](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/video_encoder.cpp) -->
+
     ```c++
-    // In surface mode, you only need to call this API to notify the encoder of EOS.
-    // In buffer mode, you need to set the AVCODEC_BUFFER_FLAGS_EOS flag and then call OH_VideoEncoder_PushInputBuffer to notify the encoder of EOS.
-    OH_AVErrCode ret = OH_VideoEncoder_NotifyEndOfStream(videoEnc);
-    if (ret != AV_ERR_OK) {
-        // Handle exceptions.
+    // In Surface mode, use only this API to signal the end of the input stream to the video encoder.
+    // Unlike in Buffer mode, do not set the flag to AVCODEC_BUFFER_FLAGS_EOS and call OH_VideoEncoder_PushInputBuffer to signal the end of input.
+    int32_t VideoEncoder::NotifyEndOfStream()
+    {
+        CHECK_AND_RETURN_RET_LOG(encoder_ != nullptr, AVCODEC_SAMPLE_ERR_ERROR, "Encoder is null");
+
+        int32_t ret = OH_VideoEncoder_NotifyEndOfStream(encoder_);
+        CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK, AVCODEC_SAMPLE_ERR_ERROR,
+            "Notify end of stream failed, ret: %{public}d", ret);
+        return AVCODEC_SAMPLE_ERR_OK;
     }
     ```
 
@@ -508,38 +542,40 @@ The following walks you through how to implement the entire video encoding proce
 
     In the following example, the member variables of **bufferInfo** are as follows:
 
-    - **index**: parameter passed by the callback function **OnNewOutputBuffer**, which uniquely corresponds to the buffer.
-    - **buffer**: parameter passed by the callback function **OnNewOutputBuffer**. You can obtain the pointer to the shared memory address by calling [OH_AVBuffer_GetAddr](../../reference/apis-avcodec-kit/capi-native-avbuffer-h.md#oh_avbuffer_getaddr).
-    - **isValid**: whether the buffer instance stored in **bufferInfo** is valid.
+    - `bufferIndex`: Parameter passed to `OnNewOutputBuffer` that uniquely identifies the buffer.
+    - `buffer`: Parameter passed to `OnNewOutputBuffer`. Call [OH_AVBuffer_GetAddr](../../reference/apis-avcodec-kit/capi-native-avbuffer-h.md#oh_avbuffer_getaddr) to obtain a pointer to shared memory.
+    - `attr`: Buffer attributes: input size (`size`), offset (`offset`), timestamp (`pts`), and buffer flags (`flags`).
 
-    <!--RP6-->
+    Encoder output frame loop:
+
+    <!-- @[encoder_output_buffer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/sample/recorder/output/video/RecorderVideoOutput.cpp) -->
+
     ```c++
-    std::shared_ptr<CodecBufferInfo> bufferInfo = outQueue.Dequeue();
-    std::shared_lock<std::shared_mutex> lock(codecMutex);
-    if (bufferInfo == nullptr || !bufferInfo->isValid) {
-        // Handle exceptions.
-    }
-    // Obtain the encoded information.
-    OH_AVCodecBufferAttr info;
-    OH_AVErrCode getBufferRet = OH_AVBuffer_GetBufferAttr(bufferInfo->buffer, &info);
-    if (getBufferRet != AV_ERR_OK) {
-        // Handle exceptions.
-    }
-    // Write the encoded frame data (specified by buffer) to the output file.
-    uint8_t *addr = OH_AVBuffer_GetAddr(bufferInfo->buffer);
-    if (addr == nullptr) {
-       // Handle exceptions.
-    }
-    if (outputFile != nullptr && outputFile->is_open()) {
-        outputFile->write(reinterpret_cast<char *>(addr), info.size);
-    }
-    // Free the output buffer. index is the index of the buffer.
-    OH_AVErrCode freeOutputRet = OH_VideoEncoder_FreeOutputBuffer(videoEnc, bufferInfo->index);
-    if (freeOutputRet != AV_ERR_OK) {
-        // Handle exceptions.
+    // Obtain the output buffer.
+    std::shared_ptr<CodecBufferInfo> bufferInfo = encContext_->outputBufferQueue.Dequeue();
+    // Save or release the output as needed.
+    // Example: Write the encoded frame buffer to the corresponding output file.
+    // outputFile->write(reinterpret_cast<char *>(OH_AVBuffer_GetAddr(bufferInfo->buffer)), bufferInfo->attr.size);
+    ```
+
+    Release the buffer:
+    <!-- @[encoder_free_output](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/video_encoder.cpp) -->
+
+    ```c++
+    int32_t VideoEncoder::FreeOutputBuffer(const CodecBufferInfo &info)
+    {
+        CHECK_AND_RETURN_RET_LOG(encoder_ != nullptr, AVCODEC_SAMPLE_ERR_ERROR, "Encoder is null");
+
+        int32_t ret = OH_VideoEncoder_FreeOutputBuffer(encoder_, info.bufferIndex);
+        CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK, AVCODEC_SAMPLE_ERR_ERROR,
+            "Free output data failed, ret: %{public}d", ret);
+        return AVCODEC_SAMPLE_ERR_OK;
     }
     ```
-    <!--RP6End-->
+
+    > **NOTE**
+    >
+    > This example passes the encoded frame buffer to the muxer. To write encoded frames directly to an output file, call [OH_AVBuffer_GetAddr](../../reference/apis-avcodec-kit/capi-native-avbuffer-h.md#oh_avbuffer_getaddr) to obtain a pointer to the shared memory.
 
 14. (Optional) Call **OH_VideoEncoder_Flush()** to refresh the encoder.
 
@@ -547,94 +583,153 @@ The following walks you through how to implement the entire video encoding proce
 
     To continue encoding, you must call **OH_VideoEncoder_Start** again.
 
+    <!-- @[encoder_flush](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/video_encoder.cpp) -->
+
     ```c++
-    std::unique_lock<std::shared_mutex> lock(codecMutex);
-    // Refresh the encoder.
-    OH_AVErrCode flushRet = OH_VideoEncoder_Flush(videoEnc);
-    if (flushRet != AV_ERR_OK) {
-        // Handle exceptions.
-    }
-    inQueue.Flush();
-    outQueue.Flush();
-    // Start encoding again.
-    OH_AVErrCode startRet = OH_VideoEncoder_Start(videoEnc);
-    if (startRet != AV_ERR_OK) {
-        // Handle exceptions.
+    int32_t VideoEncoder::Flush()
+    {
+        // Flush invalidates buffer indices obtained through callbacks or synchronous queries. Stop accessing these buffers before flushing.
+        CHECK_AND_RETURN_RET_LOG(encoder_ != nullptr, AVCODEC_SAMPLE_ERR_ERROR, "Encoder is null");
+        const int32_t ret = OH_VideoEncoder_Flush(encoder_);
+        CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK, AVCODEC_SAMPLE_ERR_ERROR,
+            "Flush failed, ret: %{public}d", ret);
+        return AVCODEC_SAMPLE_ERR_OK;
     }
     ```
+
+    Clear the input and output buffers:
+
+    <!-- @[buffer_clean](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/common/codec_user_data.h) -->
+
+    ```c++
+    void ClearQueue()
+    {
+        inputBufferQueue.Flush();
+        outputBufferQueue.Flush();
+    }
+    ```
+
+    To resume encoding, start the encoder as described in step 8 of [Surface Mode](#surface-mode).
 
 15. (Optional) Call **OH_VideoEncoder_Reset()** to reset the encoder.
 
     After **OH_VideoEncoder_Reset** is called, the encoder returns to the initialized state. To continue encoding, you must call **OH_VideoEncoder_Configure** and then **OH_VideoEncoder_Prepare**.
 
+    <!-- @[encoder_reset](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/video_encoder.cpp) -->
+
     ```c++
-    std::unique_lock<std::shared_mutex> lock(codecMutex);
-    // Reset the encoder.
-    OH_AVErrCode resetRet = OH_VideoEncoder_Reset(videoEnc);
-    if (resetRet != AV_ERR_OK) {
-        // Handle exceptions.
-    }
-    inQueue.Flush();
-    outQueue.Flush();
-    // Reconfigure the encoder.
-    auto format = std::shared_ptr<OH_AVFormat>(OH_AVFormat_Create(), OH_AVFormat_Destroy);
-    if (format == nullptr) {
-        // Handle exceptions.
-    }
-    OH_AVErrCode configRet = OH_VideoEncoder_Configure(videoEnc, format.get());
-    if (configRet != AV_ERR_OK) {
-        // Handle exceptions.
-    }
-    // The encoder is ready again.
-    OH_AVErrCode prepareRet = OH_VideoEncoder_Prepare(videoEnc);
-    if (prepareRet != AV_ERR_OK) {
-        // Handle exceptions.
+    int32_t VideoEncoder::Reset()
+    {
+        // Reset discards the current configuration and cached data and returns the encoder to the initial state. Unlike Flush, Reset does not let you resume encoding directly.
+        CHECK_AND_RETURN_RET_LOG(encoder_ != nullptr, AVCODEC_SAMPLE_ERR_ERROR, "Encoder is null");
+        const int32_t ret = OH_VideoEncoder_Reset(encoder_);
+        CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK, AVCODEC_SAMPLE_ERR_ERROR,
+            "Reset failed, ret: %{public}d", ret);
+        return AVCODEC_SAMPLE_ERR_OK;
     }
     ```
+
+    Clear the input and output buffers:
+
+    <!-- @[buffer_clean](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/common/codec_user_data.h) -->
+
+    ```c++
+    void ClearQueue()
+    {
+        inputBufferQueue.Flush();
+        outputBufferQueue.Flush();
+    }
+    ```
+
+    To resume encoding, configure and start the encoder as described in steps 5 through 8 of [Surface Mode](#surface-mode).
 
 16. (Optional) Call **OH_VideoEncoder_Stop()** to stop the encoder.
 
-    After **OH_VideoEncoder_Stop** is called, the encoder retains the encoding instance and releases the input and output buffers. You can call **OH_VideoEncoder_Start** to continue encoding.
+    After `OH_VideoEncoder_Stop` is called, the encoder retains its instance and releases its input and output buffers. Call `OH_VideoEncoder_Start` directly to resume encoding.
+
+    <!-- @[encoder_stop](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/video_encoder.cpp) -->
 
     ```c++
-    std::unique_lock<std::shared_mutex> lock(codecMutex);
-    // Stop the encoder.
-    OH_AVErrCode ret = OH_VideoEncoder_Stop(videoEnc);
-    if (ret != AV_ERR_OK) {
-        // Handle exceptions.
+    int32_t VideoEncoder::Stop()
+    {
+        CHECK_AND_RETURN_RET_LOG(encoder_ != nullptr, AVCODEC_SAMPLE_ERR_ERROR, "Encoder is null");
+        const int32_t ret = OH_VideoEncoder_Stop(encoder_);
+        CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK, AVCODEC_SAMPLE_ERR_ERROR, "Stop failed, ret: %{public}d", ret);
+        return AVCODEC_SAMPLE_ERR_OK;
     }
-    inQueue.Flush();
-    outQueue.Flush();
     ```
 
+    Clear the input and output buffers:
+
+    <!-- @[buffer_clean](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/common/codec_user_data.h) -->
+
+    ```c++
+    void ClearQueue()
+    {
+        inputBufferQueue.Flush();
+        outputBufferQueue.Flush();
+    }
+    ```
+
+    To resume encoding, start the encoder as described in step 8 of [Surface Mode](#surface-mode).
+
 17. Call **OH_VideoEncoder_Destroy()** to destroy the encoder instance and release resources.
+
+    <!-- @[recorder_release](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/sample/recorder/core/RecorderRelease.cpp) -->
+
+    ```c++
+    void Recorder::ReleaseVideoEncoder()
+    {
+        // Release the Receiver only after the camera stops supplying frames and the video input thread exits.
+        frameReceiver_.reset();
+        // ...
+        if (videoEncoder_ != nullptr) {
+            if (encContext_ != nullptr) {
+                // Callbacks only borrow the context. Reject late callbacks before destroying the codec and context.
+                encContext_->isDestroyed.store(true);
+                // Clear the callback queue and acquire the write lock before releasing codec buffers.
+                std::unique_lock<std::shared_mutex> codecLock(encContext_->codecMutex);
+                encContext_->ClearQueue();
+            }
+            // The codec can still access its output surface until it is destroyed. Release the codec before releasing the application's window reference.
+            const int32_t ret = videoEncoder_->Release();
+            if (ret != AVCODEC_SAMPLE_ERR_OK) {
+                releaseResult_ = ret;
+                failure_.Record("recorder.video.destroy", ret, "Destroy video encoder failed");
+            }
+            videoEncoder_.reset();
+            if (sampleInfo_.video.window != nullptr) {
+                OH_NativeWindow_DestroyNativeWindow(sampleInfo_.video.window);
+                sampleInfo_.video.window = nullptr;
+            }
+        }
+    }
+    ```
+
+    <!-- @[encoder_destroy](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/video_encoder.cpp) -->
+
+    ```c++
+    // Call OH_VideoEncoder_Destroy to destroy the encoder and release resources.
+    int32_t VideoEncoder::Release()
+    {
+        if (encoder_ != nullptr) {
+            // Destroy is the final release of the encoder handle. Set it to null immediately so later calls do not use the invalid handle.
+            const int32_t ret = OH_VideoEncoder_Destroy(encoder_);
+            encoder_ = nullptr;
+            CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK, AVCODEC_SAMPLE_ERR_ERROR, "Destroy failed, ret: %{public}d", ret);
+        }
+        return AVCODEC_SAMPLE_ERR_OK;
+    }
+    ```
 
     > **NOTE**
     >
     > 1. This API cannot be called in the callback function.
-    > 2. After the call, you must set a null pointer to the encoder to prevent program errors caused by wild pointers.
-    >
-
-    ```c++
-    std::unique_lock<std::shared_mutex> lock(codecMutex);
-    // Release the nativeWindow instance.
-    if(nativeWindow != nullptr){
-        OH_NativeWindow_DestroyNativeWindow(nativeWindow);
-        nativeWindow = nullptr;
-    }
-    // Call OH_VideoEncoder_Destroy to destroy the encoder.
-    OH_AVErrCode ret = AV_ERR_OK;
-    if (videoEnc != nullptr) {
-        OH_VideoEncoder_Destroy(videoEnc);
-        videoEnc = nullptr;
-    }
-    inQueue.Flush();
-    outQueue.Flush();
-    ```
+    > 2. After this step, set `encoder_` to `nullptr` to avoid errors caused by a dangling pointer.
 
 ### Buffer Mode
 
-The following walks you through how to implement the entire video encoding process in buffer mode and implement data rotation in asynchronous mode. It uses the YUV file input and H.264 encoding format as an example.
+The following example shows the complete video encoding workflow and asynchronous buffer handling in Buffer mode. It encodes YUV video data as H.264.
 
 1. Add the header files.
 
@@ -642,7 +737,6 @@ The following walks you through how to implement the entire video encoding proce
    #include <multimedia/player_framework/native_avcodec_videoencoder.h>
    #include <multimedia/player_framework/native_avcapability.h>
    #include <multimedia/player_framework/native_avcodec_base.h>
-   #include <multimedia/player_framework/native_avformat.h>
    #include <multimedia/player_framework/native_avbuffer.h>
    #include <fstream>
    ```
@@ -651,159 +745,183 @@ The following walks you through how to implement the entire video encoding proce
 
    The procedure is the same as that in surface mode and is not described here.
 
-   ```c++
-   // Create an encoder by name. If your application has special requirements, for example, expecting an encoder that supports a certain resolution, you can call OH_AVCodec_GetCapability to query the capability first.
-   OH_AVCapability *capability = OH_AVCodec_GetCapability(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true);
-   const char *codecName = OH_AVCapability_GetName(capability);
-   OH_AVCodec *videoEnc = OH_VideoEncoder_CreateByName(codecName);
-   ```
+   Option 1: Create an encoder by name.
+
+   <!-- @[encoder_create_byname](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/video_encoder.cpp) -->
 
    ```c++
-   // Create an encoder based on the MIME type.
-   OH_AVCodec *videoEnc = OH_VideoEncoder_CreateByMime(OH_AVCODEC_MIMETYPE_VIDEO_AVC);
+   // Create an encoder by codec name. If the application needs specific capabilities, such as a particular resolution, query the capabilities first and then use the codec name.
+   OH_AVCodec *VideoEncoder::GetCodecByCategory(const char *mime, bool isEncoder, OH_AVCodecCategory category)
+   {
+       CHECK_AND_RETURN_RET_LOG(mime != nullptr, nullptr, "Codec mime is nullptr");
+       CHECK_AND_RETURN_RET_LOG(isEncoder, nullptr, "Encoder capability requires isEncoder=true");
+       OH_AVCapability *capability = OH_AVCodec_GetCapabilityByCategory(mime, isEncoder, category);
+       CHECK_AND_RETURN_RET_LOG(capability != nullptr, nullptr, "Encoder capability is nullptr");
+       const char *codecName = OH_AVCapability_GetName(capability);
+       CHECK_AND_RETURN_RET_LOG(codecName != nullptr, nullptr, "Encoder codec name is nullptr");
+       return OH_VideoEncoder_CreateByName(codecName);
+   }
+   ```
+
+   Option 2: Create an encoder by MIME type.
+
+   <!-- @[encoder_create_bymime](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/video_encoder.cpp) -->
+
+   ```c++
+   // Create an encoder by MIME type. The system selects the corresponding implementation.
+   OH_AVCodec *VideoEncoder::GetCodecByMime(const char *mime)
+   {
+       CHECK_AND_RETURN_RET_LOG(mime != nullptr, nullptr, "Codec mime is nullptr");
+       return OH_VideoEncoder_CreateByMime(mime);
+   }
    ```
 
 3. Call **OH_VideoEncoder_RegisterCallback()** to register the callback functions.
 
    Register the **OH_AVCodecCallback** struct that defines the following callback function pointers:
-   - **OH_AVCodecOnError**, a callback used to report a codec operation error. For details about the error codes, see [OH_AVCodecOnError](../../reference/apis-avcodec-kit/capi-native-avcodec-base-h.md#oh_avcodeconerror).
-   - **OH_AVCodecOnStreamChanged**, a callback used to report a codec stream change, for example, format change.
-   - **OH_AVCodecOnNeedInputBuffer**, a callback used to report input data required, which means that the encoder is ready for receiving YUV/RGB data.
-   - **OH_AVCodecOnNewOutputBuffer**, a callback used to report output data generated, which means that encoding is complete.
+   - `OH_AVCodecOnError`: Reports encoder errors. For error code details, see [OH_AVCodecOnError](../../reference/apis-avcodec-kit/capi-native-avcodec-base-h.md#oh_avcodeconerror).
+   - `OH_AVCodecOnStreamChanged`: Triggered when the resolution of the encoder input stream changes.
+   - `OH_AVCodecOnNeedInputBuffer`: Indicates that the encoder is ready to receive YUV or RGB data.
+   - `OH_AVCodecOnNewOutputBuffer`: Indicates that new encoded output is available.
 
    You need to process the callback functions to ensure that the encoder runs properly.
 
-   <!--RP2--><!--RP2End-->
-
-   <!--RP9-->
    ```c++
-   bool isFirstFrame = true;
-   ```
-   <!--RP9End-->
-
-   ```c++
-   // Implement the OH_AVCodecOnError callback function.
-   static void OnError(OH_AVCodec *codec, int32_t errorCode, void *userData)
+   // Implement the encoder error callback OH_AVCodecOnError.
+   void SampleCallback::OnCodecError(OH_AVCodec *codec, int32_t errorCode, void *userData)
    {
-       // Process the error code in the callback.
        (void)codec;
-       (void)errorCode;
        (void)userData;
+       AVCODEC_SAMPLE_LOGE("On codec error, error code: %{public}d", errorCode);
    }
-   ```
 
-   ```c++
-   // Implement the OH_AVCodecOnStreamChanged callback function.
-   static void OnStreamChanged(OH_AVCodec *codec, OH_AVFormat *format, void *userData)
+   // Implement the encoder stream change callback OH_AVCodecOnStreamChanged.
+   void SampleCallback::OnCodecFormatChange(OH_AVCodec *codec, OH_AVFormat *format, void *userData)
    {
-       // In buffer mode, this callback function does not take effect.
+       // This callback is not used in Buffer mode.
        (void)codec;
        (void)format;
        (void)userData;
    }
-   ```
 
-   ```c++
-   // Implement the OH_AVCodecOnNeedInputBuffer callback function.
-   static void OnNeedInputBuffer(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void *userData)
+   // Implement the encoder input callback OH_AVCodecOnNeedInputBuffer.
+   void SampleCallback::OnNeedInputBuffer(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void *userData)
    {
-       // Obtain the video width stride and height stride.
-       if (isFirstFrame) {
-           auto format = std::shared_ptr<OH_AVFormat>(OH_VideoEncoder_GetInputDescription(codec), OH_AVFormat_Destroy);
-           if (format == nullptr) {
-               // Handle exceptions.
+       auto *codecUserData = static_cast<CodecUserData *>(userData);
+
+       // For the first frame, read the width, height, and strides from the encoder input description.
+       if (codecUserData->isEncFirstFrame) {
+           OH_AVFormat *format = OH_VideoEncoder_GetInputDescription(codec);
+           if (format != nullptr) {
+               OH_AVFormat_GetIntValue(format, OH_MD_KEY_VIDEO_PIC_WIDTH, &codecUserData->width);
+               OH_AVFormat_GetIntValue(format, OH_MD_KEY_VIDEO_PIC_HEIGHT, &codecUserData->height);
+               OH_AVFormat_GetIntValue(format, OH_MD_KEY_VIDEO_STRIDE, &codecUserData->widthStride);
+               OH_AVFormat_GetIntValue(format, OH_MD_KEY_VIDEO_SLICE_HEIGHT, &codecUserData->heightStride);
+               OH_AVFormat_Destroy(format);
            }
-           bool ret = OH_AVFormat_GetIntValue(format.get(), OH_MD_KEY_VIDEO_STRIDE, &widthStride) &&
-                      OH_AVFormat_GetIntValue(format.get(), OH_MD_KEY_VIDEO_SLICE_HEIGHT, &heightStride);
-           if (!ret) {
-               // Handle exceptions.
-           }
-           isFirstFrame = false;
+           codecUserData->isEncFirstFrame = false;
        }
-       // The data buffer of the input frame and its index are sent to inQueue.
-       (void)codec;
-       (void)userData;
-       inQueue.Enqueue(std::make_shared<CodecBufferInfo>(index, buffer));
-   }
-   ```
 
-   <!--RP10-->
-   ```c++
-   // Implement the OH_AVCodecOnNewOutputBuffer callback function.
-   static void OnNewOutputBuffer(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void *userData)
+       // Queue the input frame buffer and its index in inputBufferQueue.
+       codecUserData->inputBufferQueue.Enqueue(std::make_shared<CodecBufferInfo>(index, buffer));
+   }
+
+   // Implement the encoder output callback OH_AVCodecOnNewOutputBuffer.
+   void SampleCallback::OnNewOutputBuffer(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void *userData)
    {
-       // The data buffer of the finished frame and its index are sent to outQueue.
-       (void)userData;
-       outQueue.Enqueue(std::make_shared<CodecBufferInfo>(index, buffer));
+       auto *codecUserData = static_cast<CodecUserData *>(userData);
+
+       // Queue the output frame buffer and its index in outputBufferQueue.
+       codecUserData->outputBufferQueue.Enqueue(std::make_shared<CodecBufferInfo>(index, buffer));
    }
    ```
-   <!--RP10End-->
+
+   <!-- @[encoder_set_callback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/video_encoder.cpp) -->
 
    ```c++
-   // Call OH_VideoEncoder_RegisterCallback() to register the callback functions.
-   OH_AVCodecCallback cb = {&OnError, &OnStreamChanged, &OnNeedInputBuffer, &OnNewOutputBuffer};
-   OH_AVErrCode ret = OH_VideoEncoder_RegisterCallback(videoEnc, cb, nullptr);
-   if (ret != AV_ERR_OK) {
-       // Handle exceptions.
+   // Call OH_VideoEncoder_RegisterCallback() to register asynchronous callbacks.
+   // Register the encoder error callback OH_AVCodecOnError, the stream change callback OH_AVCodecOnStreamChanged,
+   // the input callback OH_AVCodecOnNeedInputBuffer, and the output callback OH_AVCodecOnNewOutputBuffer.
+   int32_t VideoEncoder::SetCallback(CodecUserData *codecUserData)
+   {
+       int32_t ret = OH_VideoEncoder_RegisterCallback(encoder_,
+       {SampleCallback::OnCodecError, SampleCallback::OnCodecFormatChange,
+           SampleCallback::OnNeedInputBuffer, SampleCallback::OnNewOutputBuffer},
+           codecUserData);
+       CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK, AVCODEC_SAMPLE_ERR_ERROR, "Set callback failed, ret: %{public}d", ret);
+
+       return AVCODEC_SAMPLE_ERR_OK;
    }
    ```
 
    > **NOTE**
    >
    > In the callback functions, pay attention to multi-thread synchronization for operations on the data queue.
-   >
 
 4. Call **OH_VideoEncoder_Configure()** to configure the encoder.
 
    The procedure is the same as that in surface mode and is not described here.
 
+   <!-- @[encoder_configure](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/video_encoder.cpp) -->
+
    ```c++
-   auto format = std::shared_ptr<OH_AVFormat>(OH_AVFormat_Create(), OH_AVFormat_Destroy);
-   if (format == nullptr) {
-       // Handle exceptions.
-   }
-   // Set the format.
-   OH_AVFormat_SetIntValue(format.get(), OH_MD_KEY_WIDTH, width); // Mandatory.
-   OH_AVFormat_SetIntValue(format.get(), OH_MD_KEY_HEIGHT, height); // Mandatory.
-   OH_AVFormat_SetIntValue(format.get(), OH_MD_KEY_PIXEL_FORMAT, pixelFormat); // Mandatory.
-   // Configure the encoder.
-   OH_AVErrCode ret = OH_VideoEncoder_Configure(videoEnc, format.get());
-   if (ret != AV_ERR_OK) {
-       // Handle exceptions.
+   int32_t VideoEncoder::Configure(const SampleInfo &sampleInfo)
+   {
+       // Before configuring the encoder, query its capabilities to ensure the device supports the requested parameters.
+       // ...
+       OH_AVFormat *format = OH_AVFormat_Create();
+       CHECK_AND_RETURN_RET_LOG(format != nullptr, AVCODEC_SAMPLE_ERR_ERROR, "AVFormat create failed");
+
+       OH_AVFormat_SetIntValue(format, OH_MD_KEY_WIDTH, sampleInfo.video.videoWidth);
+       OH_AVFormat_SetIntValue(format, OH_MD_KEY_HEIGHT, sampleInfo.video.videoHeight);
+       OH_AVFormat_SetDoubleValue(format, OH_MD_KEY_FRAME_RATE, sampleInfo.video.frameRate);
+       OH_AVFormat_SetIntValue(format, OH_MD_KEY_PIXEL_FORMAT, sampleInfo.video.pixelFormat);
+       OH_AVFormat_SetIntValue(format, OH_MD_KEY_VIDEO_ENCODE_BITRATE_MODE, sampleInfo.video.bitrateMode);
+       OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, sampleInfo.video.bitrate);
+       OH_AVFormat_SetIntValue(format, OH_MD_KEY_PROFILE, sampleInfo.video.hevcProfile);
+       OH_AVFormat_SetIntValue(format, OH_MD_KEY_I_FRAME_INTERVAL, sampleInfo.video.iFrameInterval);
+       // ...
+
+       int ret = OH_VideoEncoder_Configure(encoder_, format);
+       OH_AVFormat_Destroy(format);
+       format = nullptr;
+       CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK, AVCODEC_SAMPLE_ERR_ERROR, "Config failed, ret: %{public}d", ret);
+       return AVCODEC_SAMPLE_ERR_OK;
    }
    ```
 
 5. Call **OH_VideoEncoder_Prepare()**.
 
-   This API prepares internal resources for the encoder.
+   The procedure is the same as that in surface mode and is not described here.
+
+   <!-- @[encoder_prepare](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/video_encoder.cpp) -->
 
    ```c++
-   OH_AVErrCode ret = OH_VideoEncoder_Prepare(videoEnc);
-   if (ret != AV_ERR_OK) {
-       // Handle exceptions.
+   // Allocate resources for the encoder. Call Start only after Prepare succeeds.
+   int32_t VideoEncoder::Prepare()
+   {
+       CHECK_AND_RETURN_RET_LOG(encoder_ != nullptr, AVCODEC_SAMPLE_ERR_ERROR, "Encoder is null");
+       const int32_t ret = OH_VideoEncoder_Prepare(encoder_);
+       CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK, AVCODEC_SAMPLE_ERR_ERROR,
+           "Prepare failed, ret: %{public}d", ret);
+       return AVCODEC_SAMPLE_ERR_OK;
    }
    ```
 
 6. Call **OH_VideoEncoder_Start()** to start the encoder.
 
-   As soon as the encoder starts, the callback functions will be triggered to respond to events. Therefore, you must configure the input file and output file first.
+   Callbacks start responding to events after the encoder starts.
+
+   <!-- @[encoder_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/video_encoder.cpp) -->
 
    ```c++
-   // Configure the paths of the input and output files.
-   std::string_view inputFilePath = "/*yourpath*.yuv";
-   std::string_view outputFilePath = "/*yourpath*.h264";
-   std::unique_ptr<std::ifstream> inputFile = std::make_unique<std::ifstream>();
-   std::unique_ptr<std::ofstream> outputFile = std::make_unique<std::ofstream>();
-   if (inputFile != nullptr) {
-       inputFile->open(inputFilePath.data(), std::ios::in | std::ios::binary);
-   }
-   if (outputFile != nullptr) {
-       outputFile->open(outputFilePath.data(), std::ios::out | std::ios::binary | std::ios::ate);
-   }
-   // Start the encoder.
-   OH_AVErrCode ret = OH_VideoEncoder_Start(videoEnc);
-   if (ret != AV_ERR_OK) {
-       // Handle exceptions.
+   int32_t VideoEncoder::Start()
+   {
+       CHECK_AND_RETURN_RET_LOG(encoder_ != nullptr, AVCODEC_SAMPLE_ERR_ERROR, "Encoder is null");
+
+       const int32_t ret = OH_VideoEncoder_Start(encoder_);
+       CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK, AVCODEC_SAMPLE_ERR_ERROR, "Start failed, ret: %{public}d", ret);
+       return AVCODEC_SAMPLE_ERR_OK;
    }
    ```
 
@@ -813,86 +931,111 @@ The following walks you through how to implement the entire video encoding proce
    ```c++
    auto format = std::shared_ptr<OH_AVFormat>(OH_AVFormat_Create(), OH_AVFormat_Destroy);
    if (format == nullptr) {
-       // Handle exceptions.
+       // Handle errors.
    }
-   // Dynamically request IDR frames.
+   // Support dynamic requests for IDR frames.
    OH_AVFormat_SetIntValue(format.get(), OH_MD_KEY_REQUEST_I_FRAME, true);
-   OH_AVErrCode ret = OH_VideoEncoder_SetParameter(videoEnc, format.get());
+   OH_AVErrCode ret = OH_VideoEncoder_SetParameter(encoder_, format.get());
    if (ret != AV_ERR_OK) {
-       // Handle exceptions.
+       // Handle errors.
    }
    ```
    <!--RP11End-->
 
 8. Call **OH_VideoEncoder_PushInputBuffer()** to push the image to the input queue for encoding.
 
-   In the code snippet below, the following variables are used:
-   - **widthStride**: width stride of the obtained buffer data.
-   - **heightStride**: height stride of the obtained buffer data.
-   
+   Submit the buffer to the encoder input queue. The following example uses these variables:
+
+   - `info`: Buffer information, including input size (`size`), offset (`offset`), timestamp (`pts`), and buffer flags (`flags`).
+
    The member variables of **bufferInfo** are as follows:
-   - **buffer**: parameter passed by the callback function **OnNeedInputBuffer**. You can obtain the pointer to the shared memory address by calling [OH_AVBuffer_GetAddr](../../reference/apis-avcodec-kit/capi-native-avbuffer-h.md#oh_avbuffer_getaddr).
-   - **index**: parameter passed by the callback function **OnNeedInputBuffer**, which uniquely corresponds to the buffer.
-   - **isValid**: whether the buffer instance stored in **bufferInfo** is valid.
-   
+
+   - `buffer`: Parameter passed to `OnNeedInputBuffer`. Call [OH_AVBuffer_GetAddr](../../reference/apis-avcodec-kit/capi-native-avbuffer-h.md#oh_avbuffer_getaddr) to obtain a pointer to shared memory.
+   - `bufferIndex`: Parameter passed to `OnNeedInputBuffer` that uniquely identifies the buffer.
+
+   <!-- @[recorder_video_buffer_input_async](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/sample/recorder/input/video/RecorderVideoInput.cpp) -->
 
    ```c++
-   std::shared_ptr<CodecBufferInfo> bufferInfo = inQueue.Dequeue();
-   std::shared_lock<std::shared_mutex> lock(codecMutex);
-   if (bufferInfo == nullptr || !bufferInfo->isValid) {
-       // Handle exceptions.
+   // In asynchronous mode, consume only the buffer and index queued by OnNeedInputBuffer. Do not call the Query or Get APIs.
+   const auto bufferInfo = encContext_->inputBufferQueue.Dequeue(INPUT_WAIT_MS);
+   if (bufferInfo == nullptr || bufferInfo->buffer == nullptr) {
+       continue;
    }
-   // Write image data.
-   int32_t frameSize = 0;
-   if (widthStride == width && heightStride == height) {
-       frameSize = width * height * 3 / 2; // Formula for calculating the data size of each frame in NV12 pixel format.
-       int32_t capacity = OH_AVBuffer_GetCapacity(bufferInfo->buffer);
-       if (frameSize > capacity) {
-           // Handle exceptions.
-       }
-       // Process the file stream and obtain the frame length, and then write the data to encode to the buffer of the specified index.
-       uint8_t *addr = OH_AVBuffer_GetAddr(bufferInfo->buffer);
-       if (addr == nullptr) {
-          // Handle exceptions.
-       }
-       if (inputFile != nullptr && inputFile->is_open()) {
-           inputFile->read(reinterpret_cast<char *>(addr), frameSize);
-       }
-   } else {
-       // If the stride is not equal to the width, perform offset based on the stride. For details, see the following example.
-   }
-   // Configure the buffer information.
-   OH_AVCodecBufferAttr info;
-   info.size = frameSize;
-   info.offset = 0;
-   // Unlike the surface mode, in buffer mode, the application must explicitly set pts. Compute it based on the intended display time, for example, frameIndex * 1000000 / frameRate.
-   info.pts = 0;
-   // To prevent the flags from being randomly initialized to AVCODEC_BUFFER_FLAGS_EOS and causing abnormal usage, the flags must be assigned a value such as 0 (identifier for normal frames).
-   info.flags = 0;
-   OH_AVErrCode setBufferRet = OH_AVBuffer_SetBufferAttr(bufferInfo->buffer, &info);
-   if (setBufferRet != AV_ERR_OK) {
-       // Handle exceptions.
-   }
-   // Configure the buffer frame-specific information.
-   // You can determine the value.
-   int32_t isIFrame;
-   auto parameter = std::shared_ptr<OH_AVFormat>(OH_AVBuffer_GetParameter(bufferInfo->buffer), OH_AVFormat_Destroy);
-   if (parameter == nullptr) {
-       // Handle exceptions.
-   }
-   OH_AVFormat_SetIntValue(parameter.get(), OH_MD_KEY_REQUEST_I_FRAME, isIFrame);
-   OH_AVErrCode parameterRet = OH_AVBuffer_SetParameter(bufferInfo->buffer, parameter.get());
-   if (parameterRet != AV_ERR_OK) {
-       // Handle exceptions.
-   }
-   // Send the data to the input buffer for encoding. index is the index of the buffer.
-   OH_AVErrCode pushInputRet = OH_VideoEncoder_PushInputBuffer(videoEnc, bufferInfo->index);
-   if (pushInputRet != AV_ERR_OK) {
-       // Handle exceptions.
+   /**
+    * // Example: Read input file data into the buffer, set its attributes, and submit it to the encoder.
+    * // Configure the input file.
+    * std::string_view inputFilePath = "/*yourpath*.yuv";
+    * std::unique_ptr<std::ifstream> inputFile = std::make_unique<std::ifstream>();
+    * if (inputFile != nullptr) {
+    *     inputFile->open(inputFilePath.data(), std::ios::in | std::ios::binary);
+    * }
+    *
+    * // Write data into the buffer, set its attributes, and submit it to the encoder.
+    * int32_t frameSize = 0;
+    * if (widthStride == width && heightStride == height) {
+    *     frameSize = width * height * 3 / 2; // Calculate the frame size for the NV12 pixel format.
+    *     int32_t capacity = OH_AVBuffer_GetCapacity(bufferInfo->buffer);
+    *     if (frameSize > capacity) {
+    *         // Handle errors.
+    *     }
+    *     // Read the frame length from the file stream, then write the data to encode into the buffer at the corresponding index.
+    *     uint8_t *addr = OH_AVBuffer_GetAddr(bufferInfo->buffer);
+    *     if (addr == nullptr) {
+    *        // Handle errors.
+    *     }
+    *     if (inputFile != nullptr && inputFile->is_open()) {
+    *        inputFile->read(reinterpret_cast<char *>(addr), frameSize);
+    *     }
+    * } else {
+    *     // Align the data to the stride if it differs from the width.
+    * }
+    * // Set the buffer information.
+    * OH_AVCodecBufferAttr info;
+    * info.size = frameSize;
+    * info.offset = 0;
+    * // Unlike in Surface mode, the application must set pts based on the expected display time, for example, frame count * 1000000 / frameRate.
+    * info.pts = 0;
+    * // Initialize flags explicitly, for example to 0 for a regular frame, to avoid accidentally setting AVCODEC_BUFFER_FLAGS_EOS.
+    * info.flags = 0;
+    * OH_AVErrCode setBufferRet = OH_AVBuffer_SetBufferAttr(bufferInfo->buffer, &info);
+    * if (setBufferRet != AV_ERR_OK) {
+    *     // Handle errors.
+    * }
+    * // Set the per-frame buffer information.
+    * // Choose a value appropriate for the application.
+    * int32_t isIFrame;
+    * auto parameter =
+    *     std::shared_ptr<OH_AVFormat>(OH_AVBuffer_GetParameter(bufferInfo->buffer), OH_AVFormat_Destroy);
+    * if (parameter == nullptr) {
+    *     // Handle errors.
+    * }
+    * OH_AVFormat_SetIntValue(parameter.get(), OH_MD_KEY_REQUEST_I_FRAME, isIFrame);
+    * OH_AVErrCode parameterRet = OH_AVBuffer_SetParameter(bufferInfo->buffer, parameter.get());
+    * if (parameterRet != AV_ERR_OK) {
+    *     // Handle errors.
+    * }
+    */
+   ```
+
+   <!-- @[encoder_push_input_buffer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/video_encoder.cpp) -->
+
+   ```c++
+   // Submit the buffer containing image data to the encoder input queue.
+   int32_t VideoEncoder::PushInputBuffer(CodecBufferInfo &info)
+   {
+       // The buffer returned by GetInputBuffer is valid only until it is returned to the codec. Do not pass a null pointer to OH_AVBuffer_SetBufferAttr.
+       CHECK_AND_RETURN_RET_LOG(info.buffer != nullptr, AVCODEC_SAMPLE_ERR_ERROR, "Input buffer is null");
+       CHECK_AND_RETURN_RET_LOG(encoder_ != nullptr, AVCODEC_SAMPLE_ERR_ERROR, "Encoder is null");
+
+       int32_t ret = OH_AVBuffer_SetBufferAttr(info.buffer, &info.attr);
+       CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK, AVCODEC_SAMPLE_ERR_ERROR, "Set avbuffer attr failed");
+       ret = OH_VideoEncoder_PushInputBuffer(encoder_, info.bufferIndex);
+       CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK, AVCODEC_SAMPLE_ERR_ERROR, "Push input data failed");
+       return AVCODEC_SAMPLE_ERR_OK;
    }
    ```
 
-   Offset the stride. The following uses an NV12 image as an example,
+   Stride alignment is used to skip padding in image memory. Memory layout varies by pixel format, so adapt the handling to the image format.
 
    presenting the image layout of **width**, **height**, **wStride**, and **hStride**.
 
@@ -914,19 +1057,19 @@ The following walks you through how to implement the entire video encoding proce
    The sample code is as follows:
 
    ```c++
-   struct Rect   // Width and height of the source buffer. You can set them as required.
+   struct Rect   // Set the width and height of the source memory region.
    {
        int32_t width;
        int32_t height;
    };
 
-   struct DstRect // Width stride and height stride of the destination buffer. They are obtained by calling OH_VideoEncoder_GetInputDescription.
+   struct DstRect // Obtain the width and height strides of the destination memory region using OH_VideoEncoder_GetInputDescription.
    {
        int32_t wStride;
        int32_t hStride;
    };
 
-   struct SrcRect // Width stride and height stride of the source buffer. You can set them as required.
+   struct SrcRect // Set the width and height strides of the source memory region.
    {
        int32_t wStride;
        int32_t hStride;
@@ -935,27 +1078,27 @@ The following walks you through how to implement the entire video encoding proce
    Rect rect = {320, 240};
    DstRect dstRect = {320, 256};
    SrcRect srcRect = {320, 250};
-   uint8_t* dst = new uint8_t[dstRect.hStride * dstRect.wStride * 3 / 2]; // Pointer to the target memory area.
-   uint8_t* src = new uint8_t[srcRect.hStride * srcRect.wStride * 3 / 2]; // Pointer to the source memory area.
+   uint8_t* dst = new uint8_t[dstRect.hStride * dstRect.wStride * 3 / 2]; // Pointer to the destination memory region.
+   uint8_t* src = new uint8_t[srcRect.hStride * srcRect.wStride * 3 / 2]; // Pointer to the source memory region.
    uint8_t* dstTemp = dst;
    uint8_t* srcTemp = src;
-   rect.height = ((rect.height + 1) / 2)  * 2; // This ensures the height is always even.
-   rect.width = ((rect.width + 1) / 2)  * 2; // This ensures the width is always even.
+   rect.height = ((rect.height + 1) / 2) * 2; // Ensure height is even.
+   rect.width = ((rect.width + 1) / 2) * 2; // Ensure width is even.
 
-   // Y: Copy the source data in the Y region to the target data in another region.
+   // Y: Copy the Y plane from the source to the destination.
    for (int32_t i = 0; i < rect.height; ++i) {
-       // Copy a row of data from the source to a row of the target.
+       // Copy one row from the source to the destination.
        memcpy(dstTemp, srcTemp, rect.width);
-       // Update the pointers to the source data and target data to copy the next row. The pointers to the source data and target data are moved downwards by one wStride each time the source data and target data are updated.
+       // Advance both pointers by one wStride to copy the next row.
        dstTemp += dstRect.wStride;
        srcTemp += srcRect.wStride;
    }
-   // padding.
-   // Update the pointers to the source data and target data. The pointers move downwards by one padding.
+   // Padding.
+   // Advance both pointers by one padding length.
    dstTemp += (dstRect.hStride - rect.height) * dstRect.wStride;
    srcTemp += (srcRect.hStride - rect.height) * srcRect.wStride;
    rect.height >>= 1;
-   // UV: Copy the source data in the UV region to the target data in another region.
+   // UV: Copy the UV plane from the source to the destination.
    for (int32_t i = 0; i < rect.height; ++i) {
        memcpy(dstTemp, srcTemp, rect.width);
        dstTemp += dstRect.wStride;
@@ -968,9 +1111,9 @@ The following walks you through how to implement the entire video encoding proce
    src = nullptr;
    ```
 
-   When processing buffer data (before pushing data) during hardware encoding, you must copy the image data after width and height alignment to the input callback AVBuffer.
+   For hardware encoding, copy the width- and height-aligned image data into the `AVBuffer` from the input callback before submitting it.
 
-   Generally, copy the image width, height, stride, and pixel format to ensure correct processing of the data to encode.
+   Obtain the width, height, strides, and pixel format to ensure the encoder processes the input correctly.
 
    For details, see step 3 in [Buffer Mode](#buffer-mode).
 
@@ -984,37 +1127,31 @@ The following walks you through how to implement the entire video encoding proce
 
    ![copy by line](figures/copy-rgb-encoder.png)
 
-
 9. Notify the encoder of EOS.
 
-   During encoding, once the last frame of data is sent to the input buffer for encoding, set the flag of bufferInfo to AVCODEC_BUFFER_FLAGS_EOS to notify the encoder that the input is complete.
+   When submitting the last frame to the encoder input queue, set the flag in `info` to `AVCODEC_BUFFER_FLAGS_EOS` to signal the end of input.
 
-   In the following example, the member variables of **bufferInfo** are as follows:
-   - **index**: parameter passed by the callback function **OnNeedInputBuffer**, which uniquely corresponds to the buffer.
-   - **buffer**: parameter passed by the callback function **OnNeedInputBuffer**. You can obtain the pointer to the shared memory address by calling [OH_AVBuffer_GetAddr](../../reference/apis-avcodec-kit/capi-native-avbuffer-h.md#oh_avbuffer_getaddr).
-   - **isValid**: whether the buffer instance stored in **bufferInfo** is valid.
+   The following example uses this member of `info`:
+
+   `attr`: Buffer attributes: input size (`size`), offset (`offset`), timestamp (`pts`), and buffer flags (`flags`).
+
+   <!-- @[recorder_video_buffer_eos_async](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/sample/recorder/input/video/RecorderVideoInput.cpp) -->
 
    ```c++
-   std::shared_ptr<CodecBufferInfo> bufferInfo = inQueue.Dequeue();
-   std::shared_lock<std::shared_mutex> lock(codecMutex);
-   if (bufferInfo == nullptr || !bufferInfo->isValid) {
-       // Handle exceptions.
-   }
-   // Write the last frame of image data. For details, see step 8.
-   // Configure the buffer information and set the AVCODEC_BUFFER_FLAGS_EOS flag.
-   OH_AVCodecBufferAttr info;
-   info.size = frameSize;
-   info.offset = 0;
-   // Unlike the surface mode, in buffer mode, the application must explicitly set pts. Compute it based on the intended display time, for example, frameIndex * 1000000 / frameRate.
-   info.pts = 0;
-   info.flags = AVCODEC_BUFFER_FLAGS_EOS;
-   OH_AVErrCode setBufferRet = OH_AVBuffer_SetBufferAttr(bufferInfo->buffer, &info);
-   if (setBufferRet != AV_ERR_OK) {
-       // Handle exceptions.
-   }
-   OH_AVErrCode pushInputRet = OH_VideoEncoder_PushInputBuffer(videoEnc, bufferInfo->index);
-   if (pushInputRet != AV_ERR_OK) {
-       // Handle exceptions.
+   int32_t Recorder::SendBufferVideoEndOfStreamAsync()
+   {
+       const auto input = encContext_->inputBufferQueue.Dequeue(DRAIN_WAIT_MS);
+       if (input == nullptr || input->buffer == nullptr) {
+           return AVCODEC_SAMPLE_ERR_ERROR;
+       }
+       // Set the buffer information and the AVCODEC_BUFFER_FLAGS_EOS flag.
+       CodecBufferInfo info = *input;
+       info.attr.size = 0;
+       info.attr.offset = 0;
+       // Unlike in Surface mode, the application must set pts based on the expected display time, for example, frame count * 1000000 / frameRate.
+       info.attr.pts = lastVideoInputPtsUs_;
+       info.attr.flags = AVCODEC_BUFFER_FLAGS_EOS;
+       return videoEncoder_->PushInputBuffer(info);
    }
    ```
 
@@ -1022,30 +1159,28 @@ The following walks you through how to implement the entire video encoding proce
 
     The procedure is the same as that in surface mode and is not described here.
 
+    <!-- @[encoder_output_buffer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/sample/recorder/output/video/RecorderVideoOutput.cpp) -->
+
     ```c++
-    std::shared_ptr<CodecBufferInfo> bufferInfo = outQueue.Dequeue();
-    std::shared_lock<std::shared_mutex> lock(codecMutex);
-    if (bufferInfo == nullptr || !bufferInfo->isValid) {
-        // Handle exceptions.
-    }
-    // Obtain the encoded information.
-    OH_AVCodecBufferAttr info;
-    OH_AVErrCode getBufferRet = OH_AVBuffer_GetBufferAttr(bufferInfo->buffer, &info);
-    if (getBufferRet != AV_ERR_OK) {
-        // Handle exceptions.
-    }
-    // Write the encoded frame data (specified by buffer) to the output file.
-    uint8_t *addr = OH_AVBuffer_GetAddr(bufferInfo->buffer);
-    if (addr == nullptr) {
-       // Handle exceptions.
-    }
-    if (outputFile != nullptr && outputFile->is_open()) {
-        outputFile->write(reinterpret_cast<char *>(addr), info.size);
-    }
-    // Free the output buffer. index is the index of the buffer.
-    OH_AVErrCode freeOutputRet = OH_VideoEncoder_FreeOutputBuffer(videoEnc, bufferInfo->index);
-    if (freeOutputRet != AV_ERR_OK) {
-        // Handle exceptions.
+    // Obtain the output buffer.
+    std::shared_ptr<CodecBufferInfo> bufferInfo = encContext_->outputBufferQueue.Dequeue();
+    // Save or release the output as needed.
+    // Example: Write the encoded frame buffer to the corresponding output file.
+    // outputFile->write(reinterpret_cast<char *>(OH_AVBuffer_GetAddr(bufferInfo->buffer)), bufferInfo->attr.size);
+    ```
+
+    Release the buffer:
+    <!-- @[encoder_free_output](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/video_encoder.cpp) -->
+
+    ```c++
+    int32_t VideoEncoder::FreeOutputBuffer(const CodecBufferInfo &info)
+    {
+        CHECK_AND_RETURN_RET_LOG(encoder_ != nullptr, AVCODEC_SAMPLE_ERR_ERROR, "Encoder is null");
+
+        int32_t ret = OH_VideoEncoder_FreeOutputBuffer(encoder_, info.bufferIndex);
+        CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK, AVCODEC_SAMPLE_ERR_ERROR,
+            "Free output data failed, ret: %{public}d", ret);
+        return AVCODEC_SAMPLE_ERR_OK;
     }
     ```
 
@@ -1066,5 +1201,5 @@ The subsequent processes (including refreshing, resetting, stopping, and destroy
 | Capability| Description|
 | --------------------------------------- | ---------------------------------------------------------------------------------- |
 | Layered encoding, LTR frame setting, and reference frame setting| For details, see [Temporally Scalable Video Coding](video-encoding-temporal-scalability.md).|
-| Repeat encoding of historical frames| For details, see **OH_MD_KEY_VIDEO_ENCODER_REPEAT_PREVIOUS_FRAME_AFTER** and **OH_MD_KEY_VIDEO_ENCODER_REPEAT_PREVIOUS_MAX_COUNT** in [Variables](../../reference/apis-avcodec-kit/capi-native-avcodec-base-h.md#variables) of native_avcodec_base.h.|
+| Repeated encoding of previous frames | See `OH_MD_KEY_VIDEO_ENCODER_REPEAT_PREVIOUS_FRAME_AFTER` and `OH_MD_KEY_VIDEO_ENCODER_REPEAT_PREVIOUS_MAX_COUNT` in [Variables](../../reference/apis-avcodec-kit/capi-native-avcodec-base-h.md#variables) in native_avcodec_base.h. |
 <!--RP4End-->

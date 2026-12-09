@@ -1,3 +1,11 @@
+---
+kits: ["Connectivity Kit"]
+description: "Explains why explicitly setting an optional property to undefined causes error code 401 and shows how to omit the property instead."
+keywords: ["error code 401", "Invalid parameter", "optional parameters", "explicit undefined", "startScan call failure", "manufactureId", "parameter validation"]
+doctype: faq
+status: active
+---
+
 # 401 Invalid Parameter Reported When an Optional Property Is Explicitly Set to undefined
 
 <!--Kit: Connectivity Kit-->
@@ -6,7 +14,7 @@
 <!--Designer: @tangjia15-->
 <!--Tester: @wangfeng517-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=674fe8a078823221fb068034e83a94d221da8013 translatedAt=2026-08-19T07:05:12.418Z pushedAt=2026-08-19T07:16:32.576Z -->
+<!-- md-trans-meta sourceCommit=4716bb1ddb72aeb64dedb9a56aadd8dbe3851e39 translatedAt=2026-11-30T08:56:54.610Z nl=2 -->
 
 ## Symptom
 

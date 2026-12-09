@@ -24,6 +24,8 @@ import { dialog } from '@kit.ArkUI';
 
 在Dialog中定义文本样式属性，可作为消息内容的文字样式。
 
+**起始版本：** 26.0.1
+
 **原子化服务API：** 从API版本26.0.1开始，该接口支持在原子化服务中使用。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
@@ -37,6 +39,8 @@ import { dialog } from '@kit.ArkUI';
 ## DialogButton
 
 固定样式弹出框的按钮配置。
+
+**起始版本：** 26.0.1
 
 **原子化服务API：** 从API版本26.0.1开始，该接口支持在原子化服务中使用。
 
@@ -58,6 +62,8 @@ import { dialog } from '@kit.ArkUI';
 
 弹出框列表配置项，用于ActionSheet样式的弹出框。
 
+**起始版本：** 26.0.1
+
 **原子化服务API：** 从API版本26.0.1开始，该接口支持在原子化服务中使用。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
@@ -73,6 +79,8 @@ import { dialog } from '@kit.ArkUI';
 ## DialogBaseOptions
 
 所有弹出框共享的基本选项，定义弹出框的背景、边框、对齐、蒙层、避让等通用属性。[DialogStyleOptions](#dialogstyleoptions)与[DialogCustomOptions](#dialogcustomoptions)均继承自本接口。
+
+**起始版本：** 26.0.1
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
@@ -118,6 +126,7 @@ import { dialog } from '@kit.ArkUI';
 | levelOrder              | [LevelOrder](js-apis-promptAction.md#levelorder18)           | 否   | 是   | 弹出框的显示顺序。<br/>默认值：`LevelOrder.clamp(0)`返回的值。<br/>**原子化服务API：** 从API版本26.0.1开始，该接口支持在原子化服务中使用。 |
 | systemMaterial          | [SystemUiMaterial](arkui-ts/ts-universal-attributes-image-effect.md#systemuimaterial) | 否   | 是   | 为弹出框设置系统材质，不同的材质有不同的效果，会影响背景色、边框、阴影和弹出框的其他视觉属性。<br/>**说明：**<br/>- 默认值：[ImmersiveOptions](arkts-apis-uimaterial.md#immersiveoptions)的style为ImmersiveStyle.ULTRA_THICK的[ImmersiveMaterial](arkts-apis-uimaterial.md#immersivematerial)对象。设置undefined时与默认值保持一致。<br/>- 该参数影响背景色[backgroundColor](arkui-ts/ts-universal-attributes-background.md#backgroundcolor)、背景模糊[backgroundBlurStyle](arkui-ts/ts-universal-attributes-background.md#backgroundblurstyle9)、背景效果[backgroundEffect](arkui-ts/ts-universal-attributes-background.md#backgroundeffect11)、边框颜色[borderColor](arkui-ts/ts-universal-attributes-border.md#bordercolor)、边框宽度[borderWidth](arkui-ts/ts-universal-attributes-border.md#borderwidth)、阴影[shadow](arkui-ts/ts-universal-attributes-image-effect.md#shadow)，当设置系统材质时，上述属性不生效。<br/>**原子化服务API：** 从API版本26.0.1开始，该接口支持在原子化服务中使用。 |
 | adaptToHandedness | [HandednessFollowMode](#handednessfollowmode) | 否 | 是 | 弹出框是否以及如何适配握持习惯。<br>默认值：HandednessFollowMode.NONE<br>**说明：**<br>当[customStyle](#dialogcustomoptions)为true，或者alignment不为DialogBaseAlignment.DEFAULT，或者offset值不为0时，该接口不生效。<br>**起始版本：** 26.1.0<br>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。 |
+| colorFilterEffect | [ColorFilter](arkui-ts/ts-types.md#colorfilter9) | 否 | 是 | 为弹出框添加颜色滤镜效果。颜色滤镜通过4x5颜色矩阵对组件像素进行颜色变换，可用于实现护眼模式、色温调节等视觉效果。<br>**说明：**<br>未设置或设置为undefined时，不生效。<br>**起始版本：** 26.1.0<br>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
 
 **示例：**
 
@@ -177,6 +186,8 @@ struct Index {
 
 弹出框的消息内容与文字样式，继承自[DialogTextStyleOptions](#dialogtextstyleoptions)。
 
+**起始版本：** 26.0.1
+
 **原子化服务API：** 从API版本26.0.1开始，该接口支持在原子化服务中使用。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
@@ -190,6 +201,8 @@ struct Index {
 ## DialogStyleOptions
 
 固定样式弹出框的选项，继承自[DialogBaseOptions](#dialogbaseoptions)。具体用法可参考DialogPresenter的[present](arkts-apis-uicontext-dialogpresenter.md#present)接口示例。
+
+**起始版本：** 26.0.1
 
 **原子化服务API：** 从API版本26.0.1开始，该接口支持在原子化服务中使用。
 
@@ -213,6 +226,8 @@ struct Index {
 
 弹出框的内容由[DialogPresenter.present](arkts-apis-uicontext-dialogpresenter.md#present)方法的第一个参数提供，不在此选项对象中。具体用法可参考DialogPresenter的[present](arkts-apis-uicontext-dialogpresenter.md#present)接口示例。
 
+**起始版本：** 26.0.1
+
 **原子化服务API：** 从API版本26.0.1开始，该接口支持在原子化服务中使用。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
@@ -233,6 +248,8 @@ constructor()
 
 控制器的构造函数。
 
+**起始版本：** 26.0.1
+
 **原子化服务API：** 从API版本26.0.1开始，该接口支持在原子化服务中使用。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
@@ -245,6 +262,8 @@ close(): void
 
 关闭相应的弹出框。
 
+**起始版本：** 26.0.1
+
 **原子化服务API：** 从API版本26.0.1开始，该接口支持在原子化服务中使用。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
@@ -256,6 +275,8 @@ close(): void
 getState(): DialogState
 
 获取弹出框的状态。
+
+**起始版本：** 26.0.1
 
 **原子化服务API：** 从API版本26.0.1开始，该接口支持在原子化服务中使用。
 
@@ -337,6 +358,8 @@ struct Index {
 
 对话的响应结果。
 
+**起始版本：** 26.0.1
+
 **原子化服务API：** 从API版本26.0.1开始，该接口支持在原子化服务中使用。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
@@ -350,6 +373,8 @@ struct Index {
 ## DialogDismissal
 
 提供关闭弹出框操作的信息与关闭接口。
+
+**起始版本：** 26.0.1
 
 **原子化服务API：** 从API版本26.0.1开始，该接口支持在原子化服务中使用。
 
@@ -365,6 +390,8 @@ struct Index {
 ## DialogBaseAlignment
 
 弹出框的对齐方式。
+
+**起始版本：** 26.0.1
 
 **原子化服务API：** 从API版本26.0.1开始，该接口支持在原子化服务中使用。
 
@@ -389,6 +416,8 @@ struct Index {
 
 弹出框中按钮的排列方式。
 
+**起始版本：** 26.0.1
+
 **原子化服务API：** 从API版本26.0.1开始，该接口支持在原子化服务中使用。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
@@ -404,6 +433,8 @@ struct Index {
 ## DialogState
 
 Dialog状态的枚举。
+
+**起始版本：** 26.0.1
 
 **原子化服务API：** 从API版本26.0.1开始，该接口支持在原子化服务中使用。
 

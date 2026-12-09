@@ -1,5 +1,5 @@
 ---
-kits: ["ArkTS / 方舟编程语言"]
+kits: ["ArkTS Kit / 方舟编程语言"]
 description: "介绍Node-API支持的数据类型和接口，包括napi_status枚举、napi_value值类型、扩展能力接口等，为开发者提供完整的Node-API数据类型和接口参考。"
 keywords: [Node-API, 数据类型, napi_value, napi_status, 接口参考, 扩展能力, napi_env, 回调函数]
 doctype: guide
@@ -46,8 +46,9 @@ typedef enum {
     napi_arraybuffer_expected,
     napi_detachable_arraybuffer_expected,
     napi_would_deadlock, /* unused */
-    napi_no_external_buffers_allowed,
-    napi_cannot_run_js
+    napi_create_ark_runtime_too_many_envs = 22,
+    napi_create_ark_runtime_only_one_env_per_thread = 23,
+    napi_destroy_ark_runtime_env_not_exist = 24
 } napi_status;
 ```
 
@@ -227,10 +228,6 @@ napi_async_complete_callback用于异步操作完成后的回调。当需要进�
 **napi_threadsafe_function_call_js**
 
 函数指针，在事件循环线程中执行，可与ArkTS/JS交互，从而实现更加复杂的功能，用于napi_create_threadsafe_function(napi_env env,…,napi_threadsafe_function_call_js call_js_cb,...)接口。
-
-**napi_cleanup_hook**
-
-函数指针，用于napi_add_env_cleanup_hook接口，当环境销毁时会被执行。
 
 **napi_async_cleanup_hook**
 
@@ -600,6 +597,7 @@ Node-API接口在Node.js提供的原生模块基础上扩展，目前支持部�
 | napi_get_global_handle_count | 遍历并获取global handle数量。 |
 | napi_open_microtask_scope | 打开微任务作用域，限制微任务的执行。 |
 | napi_close_microtask_scope | 关闭微任务作用域，并同步执行作用域打开期间累积的微任务。 |
+| napi_shared_module_register | 注册Sendable共享NAPI模块，init在进程内只执行一次，导出对象跨Worker共享。 |
  
 **napi_queue_async_work_with_qos**
 
@@ -609,7 +607,7 @@ napi_status napi_queue_async_work_with_qos(napi_env env,
                                            napi_qos_t qos);
 ```
 
-用法同napi_queue_async_work，但可以指定QoS等级。napi_queue_async_work_with_qos使用方法可参考指定异步任务调度优先级。QoS详细介绍可参考[QoS 开发指导](../kernel-enhance/qos-guidelines.md)。
+用法同napi_queue_async_work，但可以指定QoS等级。接口定义及参数说明见[napi_queue_async_work_with_qos](../reference/native-lib/napi.md#napi_queue_async_work_with_qos)。QoS详细介绍可参考[QoS 开发指导](../kernel-enhance/qos-guidelines.md)。
 
 **napi_run_script_path**
 
@@ -866,13 +864,13 @@ napi_status napi_create_strong_reference(napi_env env, napi_value value, napi_st
 **napi_delete_strong_reference**
 
 ```c
-napi_status napi_delete_strong_reference(napi_env env, napi_strong_ref ref)
+napi_status napi_delete_strong_reference(napi_env env, napi_strong_ref ref);
 ```
 
 **napi_get_strong_reference_value**
 
 ```c
-napi_status napi_get_strong_reference_value(napi_env env, napi_strong_ref ref, napi_value* result)
+napi_status napi_get_strong_reference_value(napi_env env, napi_strong_ref ref, napi_value* result);
 ```
 
 **napi_create_external_string_utf16**
@@ -977,6 +975,12 @@ napi_status napi_open_microtask_scope(napi_env env, napi_microtask_scope* scope)
 
 ```c
 napi_status napi_close_microtask_scope(napi_env env, napi_microtask_scope scope);
+```
+
+**napi_shared_module_register**
+
+```c
+void napi_shared_module_register(napi_module* mod);
 ```
 
 ### 其他实用工具

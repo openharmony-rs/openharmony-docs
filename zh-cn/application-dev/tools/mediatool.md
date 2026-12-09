@@ -15,6 +15,61 @@ mediatool（媒体库资源访问工具）是一个轻量级的命令行工具�
 - 系统设置中开启开发者模式。
 - 使用hdc shell进入命令行执行模式。
 
+## 导入命令（mediatool send）
+
+```shell
+mediatool send <file-or-dir-path> [-ts] [-tas] [-rf] [-urf] [-im]
+```
+
+该命令能够将`<file-or-dir-path>`指定的设备本地文件导入到媒体库。`<file-or-dir-path>`为设备上的文件路径或文件夹路径，需指定有权限访问的路径。
+
+- 若`<file-or-dir-path>`为文件路径，导入媒体库支持的文件类型，仅支持图片、视频、音频，指定不支持的文件类型会报错。
+
+- 若`<file-or-dir-path>`为文件夹路径，会导入该文件夹下所有支持的媒体文件，文件夹下存在不支持的文件类型时，命令会报错并终止。
+
+| 选项               | 说明             |
+| ---- | --------------- |
+| -ts | 导入时同步生成缩略图。 |
+| -tas | 导入时异步生成缩略图。 |
+| -rf | 导入成功后删除源文件。 |
+| -urf | 导入成功后保留源文件。 |
+| -im | 识别文件夹中的动态照片并导入。只能搭配文件夹路径使用，且只识别文件夹第一层下的文件，不识别子文件夹中文件，指定文件路径会报错。 |
+
+> **说明：**
+>
+> 若命令未指定可选参数，则默认使用 [-tas] 和 [-rf]。
+
+**-im命令使用约束：**
+
+文件夹内文件名相同（不含扩展名，区分大小写）的一张图片和一个视频会被作为动态照片素材，满足以下条件时配对导入为一条动态照片资产：
+
+* 图片格式为jpeg、heif或heic，且文件内容可被正常解码。
+* 视频格式为mp4，时长大于0且不超过10秒。
+
+同一文件名存在多张候选图片或多个候选视频时，按文件名顺序选择首个满足条件的组合配对，每个文件名最多导入一条动态照片，未选中的文件按普通资产导入。
+
+配对成功后，图片会作为动态照片资产导入，命令打印该动态照片的URI，配对的视频作为动态照片的一部分保存，不再作为普通视频资产单独导入。参与配对但内容无法解码的图片导入失败，命令打印失败信息，且不会回退为普通图片导入，其源文件也不会被删除。
+
+**打印结果：**
+
+单个文件导入成功时，仅打印导入资产的URI。
+
+```shell
+# 导入单个文件
+> mediatool send /data/local/tmp/MyImage.jpg
+file://media/Photo/2/IMG_0000000000_001/MyImage.jpg
+```
+
+多个文件导入成功时，逐行打印每个导入资产的URI，结尾打印`[SUCCESS] send N and M is successful.`，其中N为待导入的文件总数，M为导入成功的文件数。
+
+```shell
+# 导入文件夹下所有支持的媒体文件
+> mediatool send /data/local/tmp/media
+file://media/Photo/2/IMG_0000000000_001/MyImage.jpg
+file://media/Photo/3/VID_0000000000_001/MyVideo.mp4
+[SUCCESS] send 2 and 2 is successful.
+```
+
 ## 导出命令（mediatool recv）
 
 ```shell
@@ -101,7 +156,7 @@ mediatool query <display-name> [-p] [-u]
 
 | 选项               | 说明             |
 | ---- |--------------- |
-| -p | 返回媒体资源源文件在设备中的真实路径。（默认） |
+| -p | 返回媒体资源源文件在设备中的真实路径（默认）。 |
 | -u | 返回媒体资源uri。不能与-p选项同时使用。 |
 
 **使用示例：**
@@ -132,7 +187,7 @@ path
 > mediatool query MyImage.jpg -u
 find 1 result:
 uri
-"file://media/Photo/2/IMG_1721381297_001/MyImage.jpg"
+"file://media/Photo/2/IMG_0000000000_001/MyImage.jpg"
 ```
 
 ## 列举命令（mediatool ls -l）
@@ -213,6 +268,31 @@ Table Name: Photos
 FileTransfer finish, Size:10015455, File count = 1, time:679ms rate:14750.30kB/s
 ```
 
+## 导入媒体库资产
+
+示例：将图片导入设备媒体库。
+
+```shell
+> hdc file send MyImage.jpg /data/local/tmp/
+FileTransfer finish, Size:10015455, File count = 1, time:679ms rate:14750.30kB/s
+
+> hdc shell mediatool send /data/local/tmp/MyImage.jpg
+file://media/Photo/2/IMG_0000000000_001/MyImage.jpg
+```
+
+示例：将一组动态照片素材（文件名不含扩展名相同的图片和视频）导入设备媒体库。
+
+```shell
+> hdc file send MyImage.jpg /data/local/tmp/movingphoto/
+FileTransfer finish, Size:10015455, File count = 1, time:679ms rate:14750.30kB/s
+
+> hdc file send MyImage.mp4 /data/local/tmp/movingphoto/
+FileTransfer finish, Size:2629068, File count = 1, time:96ms rate:27313.63kB/s
+
+> hdc shell mediatool send /data/local/tmp/movingphoto -im
+file://media/Photo/2/IMG_0000000000_001/MyImage.jpg
+```
+
 ## 导出所有媒体库资产
 
 ```shell
@@ -233,7 +313,7 @@ FileTransfer finish, Size:10017280, File count = 1, time:664ms rate:15086.27kB/s
 
 ## 删除特定媒体库资产
 
-示例删除图库中名字叫MyImage的jpg图片：
+示例：删除图库中名字叫MyImage的jpg图片。
 
 ```shell
 > hdc shell mediatool query -u MyImage.jpg
@@ -257,7 +337,7 @@ uri是媒体库资产的唯一标识符。mediatool使用uri来判断需要操�
 
 可使用以下方式获取uri：
 
-* mediatool query 加上 -u 的选项可以返回对应媒体资产的uri。需要输入对应资产的显示名（在图库中展示的名字带后缀名）。
+* mediatool query加上-u的选项可以返回对应媒体资产的URI。需要输入对应资产的显示名，即在图库中展示的名字带后缀名。
 
 媒体库uri可以用于mediatool recv命令导出特定媒体库资产，也可以用于mediatool delete删除特定媒体库资产。
 

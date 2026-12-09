@@ -9,11 +9,7 @@
 
 容器断点组件[ContainerReader](../reference/apis-arkui/arkui-ts/ts-container-containerreader.md)是ArkUI提供的一种响应式布局解决方案，从API版本26.0.0开始，允许开发者基于容器尺寸而非窗口尺寸实现自适应布局。与传统的窗口断点相比，容器断点提供了更细粒度的布局控制能力，使得组件能够在不同的容器尺寸下呈现不同的布局效果。
 
-ContainerReader在实际开发中常用于[Flex](../reference/apis-arkui/arkui-ts/ts-container-flex.md)、[Row](../reference/apis-arkui/arkui-ts/ts-container-row.md)或[Column](../reference/apis-arkui/arkui-ts/ts-container-column.md)容器内部、[Navigation](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md)以及[自定义组件](state-management/arkts-create-custom-components.md)内部场景，提供实时尺寸获取、断点值获取和自定义断点阈值核心功能。
-
-## 能力范围
-
-ContainerReader提供以下关键能力。
+ContainerReader在实际开发中常用于[Flex](../reference/apis-arkui/arkui-ts/ts-container-flex.md)、[Row](../reference/apis-arkui/arkui-ts/ts-container-row.md)或[Column](../reference/apis-arkui/arkui-ts/ts-container-column.md)容器内部、[Navigation](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md)以及[自定义组件](state-management/arkts-create-custom-components.md)内部场景，提供以下关键能力：
 
 - **容器级尺寸感知**：基于组件自身实际尺寸确定断点值，而非窗口尺寸。适用于组件级响应式布局、嵌套布局场景和可复用组件开发。
 - **双向绑定实时获取**：通过状态变量实时获取容器尺寸和断点信息。
@@ -26,14 +22,14 @@ ContainerReader提供以下关键能力。
 从API版本26.0.0开始，[ContainerReader](../reference/apis-arkui/arkui-ts/ts-container-containerreader.md)组件在不同父容器类型下的布局规格如下。
 
 > **说明：**
-> - 当父容器为Flex组件、Row组件或Column组件时，ContainerReader会占满父容器剩余空间，Flex的弹性特性生效优先级不变。
+> - 当父容器为Flex组件、Row组件或Column组件时，ContainerReader会撑满父容器剩余空间，Flex的弹性特性生效优先级不变。
 > - 当父容器为其他容器类型时，ContainerReader会撑满父容器。
 > - ContainerReader的尺寸由父容器和自身布局确定，不受子组件影响。
 
 | 父容器类型 | 无兄弟节点 | 有兄弟节点 |
 | ---------- | ---------- | ---------- |
 | Flex、Row、Column | 撑满父容器。 | 撑满父容器剩余空间。 |
-| 其他类型组件 | 撑满父组件。 | 撑满父组件。 |
+| 其他类型组件 | 撑满父容器。 | 撑满父容器。 |
 
 
 [ContainerReader](../reference/apis-arkui/arkui-ts/ts-container-containerreader.md)作为子组件时，其尺寸由父容器决定。当父容器为Flex、Row或Column时，ContainerReader会根据父容器的布局方向自动撑满父容器剩余空间。
@@ -115,7 +111,7 @@ struct Example {
 
 ![](figures/containerReader-development-remainSize.png)
 
-当Flex、Row或Column容器中有多个[ContainerReader](../reference/apis-arkui/arkui-ts/ts-container-containerreader.md)子组件时，按开发者书写顺序第一个ContainerReader会占满剩余空间，此时其余ContainerReader组件的主轴大小为0。但开发者可以通过layoutWeight属性使多个ContainerReader平分剩余空间。
+当Flex、Row或Column容器中有多个[ContainerReader](../reference/apis-arkui/arkui-ts/ts-container-containerreader.md)子组件时，按开发者书写顺序第一个ContainerReader会撑满剩余空间，此时其余ContainerReader组件的主轴大小为0。但开发者可以通过layoutWeight属性使多个ContainerReader平分剩余空间。
 
 <!-- @[DivideRemainingSpaceEqually](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ContainerReader/entry/src/main/ets/pages/layoutSpecifications/DivideRemainingSpaceEqually.ets) -->  
 
@@ -215,14 +211,14 @@ ContainerReader({
 
 **尺寸计算时机**
 
-[ContainerReader](../reference/apis-arkui/arkui-ts/ts-container-containerreader.md)的尺寸由父容器和自身布局确定，不受子组件影响。在ContainerReader组件尺寸测算时，先根据父组件和自身设置确认自身尺寸，然后再做子组件的展开尺寸测算。为防止在节点未尺寸测算前的生命周期中使用ContainerReader组件双向绑定的size状态变量，需要给双向绑定状态变量一个初始值。
+[ContainerReader](../reference/apis-arkui/arkui-ts/ts-container-containerreader.md)的尺寸由父容器和自身布局确定，不受子组件影响。在ContainerReader组件尺寸测算时，先根据父容器和自身设置确认自身尺寸，然后再做子组件的展开尺寸测算。为防止在节点未尺寸测算前的生命周期中使用ContainerReader组件双向绑定的size状态变量，需要给双向绑定状态变量一个初始值。
 
 因此请确保，父容器有明确尺寸，含有ContainerReader组件的父容器不应依赖子节点确认自身大小，ContainerReader组件不依赖自身子节点大小确认尺寸。
 
 
 ## 获取ContainerReader容器尺寸
 
-ContainerReader的主要接口包括ContainerReader和breakpointConfig。
+ContainerReader的主要接口和属性包括ContainerReader和breakpointConfig。
 
 - ContainerReader接口
 
@@ -245,7 +241,7 @@ ContainerReader的主要接口包括ContainerReader和breakpointConfig。
 
    ``` TypeScript
    // 示例1：数组超过最大长度[320, 600, 840, 1440, 2000, 3000]
-   // 超过部分被忽略，使用系统默认：[320, 600, 840, 1440]
+   // 数组超过最大长度，使用系统默认断点：[320, 600, 840, 1440]
    .breakpointConfig({ width: [320, 600, 840, 1440, 2000, 3000] })
 
    // 示例2：数组非递增[100, 50, 300, 400]
@@ -294,10 +290,10 @@ ContainerReader的主要接口包括ContainerReader和breakpointConfig。
 
    情况一：ContainerReader不显式设置尺寸，它通过以下方式自动获取尺寸。
    - **撑满父容器**：当ContainerReader是父容器的唯一子组件时，自动撑满父容器。
-   - **撑满剩余空间**：当父容器Flex、Row或Column有非ContainerReader类型的子组件时，ContainerReader占满剩余空间。
+   - **撑满剩余空间**：当父容器Flex、Row或Column有非ContainerReader类型的子组件时，ContainerReader撑满剩余空间。
    - **按比例分配剩余空间**：当父容器Flex、Row或Column有多个ContainerReader子组件时，ContainerReader通过layoutWeight分配剩余空间。
 
-   情况二：可以为ContainerReader设置布局约束等尺寸属性来约束其尺寸。当Flex、Row或Column容器中有多个ContainerReader子组件时，一般情况下按开发者书写顺序第一个ContainerReader会占满剩余空间，此时其余ContainerReader组件的主轴大小为0。当开发者给书写顺序靠前的ContainerReader设置了尺寸约束时，会按尺寸约束分配给ContainerReader空间，再将剩余空间分配给开发者写的下一个ContainerReader。
+   情况二：可以为ContainerReader设置布局约束等尺寸属性来约束其尺寸。当Flex、Row或Column容器中有多个ContainerReader子组件时，一般情况下按开发者书写顺序第一个ContainerReader会撑满剩余空间，此时其余ContainerReader组件的主轴大小为0。当开发者给书写顺序靠前的ContainerReader设置了尺寸约束时，会按尺寸约束分配给ContainerReader空间，再将剩余空间分配给开发者写的下一个ContainerReader。
 
    以情况一的撑满父容器为例，Flex给子组件ContainerReader分配与Flex等大的空间。
 
@@ -404,7 +400,7 @@ struct MultiContainerExample {
 
 ## 网格组件根据自身容器断点设置列数
 
-在多设备开发中，网格组件（如[Grid](../reference/apis-arkui/arkui-ts/ts-container-grid.md)）可以根据自身容器尺寸设置不同的列数，实现自适应的列表布局。
+在多设备开发中，网格组件（如[Grid](../reference/apis-arkui/arkui-ts/ts-container-grid.md)）可以根据自身容器尺寸设置不同的列数，实现自适应的网格布局。
 
 <!-- @[GridComponentAdaptiveColumnSettings](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ContainerReader/entry/src/main/ets/pages/developmentDemo/GridComponentAdaptiveColumnSettings.ets) -->  
 

@@ -2029,6 +2029,67 @@ avSession.on('deviceAvailable', (device: avSession.OutputDeviceInfo) => {
 });
 ```
 
+## avSession.startCasting
+
+startCasting(session: SessionToken, device: OutputDeviceInfo, extraInfo?: ExtraInfo): Promise\<void>
+
+启动投播，支持携带投播服务需要的部分扩展信息。使用Promise异步回调。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.MANAGE_MEDIA_RESOURCES
+
+**系统能力：** SystemCapability.Multimedia.AVSession.AVCast
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 该接口为系统接口。
+
+**参数：**
+
+| 参数名   | 类型                                  | 必填 | 说明                                  |
+| -------- | ------------------------------------- | ---- | ------------------------------------- |
+| session      | [SessionToken](#sessiontoken) | 是   | 会话令牌。SessionToken表示单个token。 |
+| device | [OutputDeviceInfo](arkts-apis-avsession-i.md#outputdeviceinfo10)                        | 是   | 设备相关信息。 |
+| extraInfo | [ExtraInfo](arkts-apis-avsession-t.md#extrainfo18) | 否   | 投播的扩展信息，传入空值时，不对本次投播事件做额外处理，仅进行基础投播。 |
+
+**返回值：**
+
+| 类型           | 说明                          |
+| -------------- | ----------------------------- |
+| Promise\<void> | Promise对象，无返回结果。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[媒体会话管理错误码](errorcode-avsession.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | ---------------------------------------- |
+| 201 | permission denied. |
+| 202 | Not System App. |
+| 6600101  | Session service exception. |
+| 6600108 | Device connecting failed.       |
+
+**示例：**
+
+```ts
+
+let sessionId = 'xxx'; // sessionId需要通过avSession.createAVSession创建会话后获取。
+let myToken: avSession.SessionToken = {
+  sessionId: sessionId,
+}
+let myExtraInfo: avSession.ExtraInfo = {
+  key: 'xxx'
+}
+avSession.on('deviceAvailable', (device: avSession.OutputDeviceInfo) => {
+  let castDevice: avSession.OutputDeviceInfo = device;
+  console.info(`on deviceAvailable: ${device} `);
+  avSession.startCasting(myToken, castDevice, myExtraInfo).then(() => {
+    console.info('Succeeded in starting casting.');
+  });
+});
+```
+
 ## avSession.stopCasting<sup>10+</sup>
 
 stopCasting(session: SessionToken, callback: AsyncCallback\<void>): void
@@ -2633,6 +2694,139 @@ struct Index {
 }
 ```
 
+## avSession.sendSystemCommonCommand<sup>24+</sup>
+
+sendSystemCommonCommand(command: string, args: ExtraInfo): Promise\<string>
+
+发送通用事件命令。使用Promise异步回调。
+
+**需要权限：** ohos.permission.MANAGE_MEDIA_RESOURCES
+
+**系统能力：** SystemCapability.Multimedia.AVSession.Manager
+
+**系统接口：** 此接口为系统接口。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名  | 类型                                  | 必填 | 说明                                |
+| ------- | ------------------------------------- | ---- | ----------------------------------- |
+| command | string | 是   | 要发送的命令名称。 |
+| args | [ExtraInfo](arkts-apis-avsession-t.md#extrainfo18) | 是   | 命令的参数信息。 |
+
+**返回值：**
+
+| 类型           | 说明                          |
+| -------------- | ----------------------------- |
+| Promise\<string> | Promise对象，返回同步命令的回调信息。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[媒体会话管理错误码](errorcode-avsession.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | ---------------------------------------- |
+| 201 | permission denied. |
+| 202 | Not System App. |
+| 6600101  | Session service exception. |
+| 6600105  | Invalid session command. |
+| 6600107  | Too many commands or events. |
+
+**示例：**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+import { avSession } from '@kit.AVSessionKit';
+
+avSession.sendSystemCommonCommand('BYPASS_COMMAND', {
+  'command_type': 'BY_PASS_TO_CAST',
+  'command_body': {
+    'EVENT_TYPE': 'GET_BAND_TYPE_REQUEST',
+    'EVENT_BODY': ''
+  }
+}).then((info: string) => {
+  console.info(`SendSystemCommonCommand successfully, info: ${info}`);
+}).catch((err: BusinessError) => {
+  console.error(`SendSystemCommonCommand BusinessError: code: ${err.code}, message: ${err.message}`);
+});
+```
+
+## avSession.onSystemCommonEvent<sup>24+</sup>
+ 
+onSystemCommonEvent(callback: EventProcess): void
+
+监听系统通用事件命令回调。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Multimedia.AVSession.Core
+
+**系统接口：** 此接口为系统接口。
+
+**参数：**
+
+| 参数名   | 类型                 | 必填 | 说明                                                         |
+| -------- | --------------------| ---- | ------------------------------------------------------------ |
+| callback | [EventProcess](arkts-apis-avsession-t.md#eventprocess) | 是   | 监听通用事件命令回调。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[媒体会话管理错误码](errorcode-avsession.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | ---------------------------------------- |
+| 202 |  Not System App. |
+| 6600101  | Session service exception. |
+
+**示例：**
+
+```ts
+import { avSession } from '@kit.AVSessionKit';
+
+avSession.onSystemCommonEvent((event: string, args: Record<string, Object>) => {
+  console.info(`Received event: ${event}`);
+});
+```
+
+## avSession.offSystemCommonEvent<sup>24+</sup>
+
+offSystemCommonEvent(callback?: EventProcess): void
+
+取消注册通用事件回调监听。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Multimedia.AVSession.Core
+
+**系统接口：** 此接口为系统接口。
+
+**参数：**
+
+| 参数名   | 类型                 | 必填 | 说明                                                         |
+| -------- | --------------------| ---- | ------------------------------------------------------------ |
+| callback | [EventProcess](arkts-apis-avsession-t.md#eventprocess) | 否   | 回调函数，用于处理接收到通用命令时的事件回调。<br>该参数为可选参数，若不填写该参数，则认为取消所有已注册的回调。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[媒体会话管理错误码](errorcode-avsession.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | ---------------------------------------- |
+| 202 |  Not System App. |
+| 6600101  | Session service exception. |
+
+**示例：**
+
+```ts
+import { avSession } from '@kit.AVSessionKit';
+
+avSession.onSystemCommonEvent((event: string, args: Record<string, Object>) => {
+  console.info(`Received event: ${event}`);
+});
+avSession.offSystemCommonEvent();
+```
+
 ## AVQueueInfo<sup>11+</sup>
 
 歌单（歌曲列表）的相关属性。
@@ -2655,12 +2849,14 @@ struct Index {
 
 | 名称       | 类型           | 只读 | 可选 | 说明                   |
 | ---------- | -------------- | ---- | ----|------------------ |
-| ipAddress | string | 否 | 是  | 播放设备的IP地址。<br/>**系统接口：** 该接口为系统接口。<br> **系统能力：** SystemCapability.Multimedia.AVSession.AVCast     |
-| providerId | number | 否    | 是 | 播放设备提供商。<br/>**系统接口：** 该接口为系统接口。<br> **系统能力：** SystemCapability.Multimedia.AVSession.AVCast    |
-| authenticationStatus<sup>11+</sup> | number | 否  | 是 | 播放设备是否可信。默认为0。0代表设备不可信，1代表设备可信。<br/>**系统接口：** 该接口为系统接口。<br> **系统能力：** SystemCapability.Multimedia.AVSession.AVCast    |
-| networkId<sup>13+</sup> | string | 否  |是 | 播放设备的网络ID。<br/>**系统接口：** 该接口为系统接口。<br> **系统能力：** SystemCapability.Multimedia.AVSession.AVCast|
-|isLegacy<sup>13+</sup> | boolean | 否 | 是 | 表示当前设备是否为旧版设备。 true表示是，false表示不是。 <br/>**系统接口：** 该接口为系统接口。<br> **系统能力：** SystemCapability.Multimedia.AVSession.AVCast     |
-|mediumTypes<sup>13+</sup>| number | 否  | 是  |用于发现设备的介质类型。<br>1：蓝牙低功耗（BLE），用于蓝牙设备的发现和链接。 <br> 2：受限应用协议（COAP），用于局域网内的设备发现。<br/>**系统接口：** 该接口为系统接口。<br> **系统能力：**  SystemCapability.Multimedia.AVSession.AVCast        |
+| ipAddress | string | 否 | 是  | 播放设备的IP地址。<br/>**系统接口：** 此接口为系统接口。<br> **系统能力：** SystemCapability.Multimedia.AVSession.AVCast     |
+| providerId | number | 否    | 是 | 播放设备提供商。<br/>**系统接口：** 此接口为系统接口。<br> **系统能力：** SystemCapability.Multimedia.AVSession.AVCast    |
+| authenticationStatus<sup>11+</sup> | number | 否  | 是 | 播放设备是否可信。默认为0。0代表设备不可信，1代表设备可信。<br/>**系统接口：** 此接口为系统接口。<br> **系统能力：** SystemCapability.Multimedia.AVSession.AVCast    |
+| networkId<sup>13+</sup> | string | 否  |是 | 播放设备的网络ID。<br/>**系统接口：** 此接口为系统接口。<br> **系统能力：** SystemCapability.Multimedia.AVSession.AVCast|
+|isLegacy<sup>13+</sup> | boolean | 否 | 是 | 表示当前设备是否为旧版设备。 true表示是，false表示不是。 <br/>**系统接口：** 此接口为系统接口。<br> **系统能力：** SystemCapability.Multimedia.AVSession.AVCast     |
+|mediumTypes<sup>13+</sup>| number | 否  | 是  |用于发现设备的介质类型。<br>1：蓝牙低功耗（BLE），用于蓝牙设备的发现和连接。 <br> 2：受限应用协议（COAP），用于局域网内的设备发现。<br/>**系统接口：** 此接口为系统接口。<br> **系统能力：**  SystemCapability.Multimedia.AVSession.AVCast        |
+| hiPlayDeviceInfo | [HiPlayDeviceInfo](#hiplaydeviceinfo24) | 否 | 是  | HiPlay设备类型定义。 <br/>**系统接口：** 此接口为系统接口。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统能力：** SystemCapability.Multimedia.AVSession.AVCast<br>**起始版本：** 24  |
+| brMacAddress | string | 否 | 是  | 分布式设备的蓝牙静态MAC地址。仅在分布式设备上报蓝牙MAC时可用。<br/>默认值为空。<br/>**需要权限：** `ohos.permission.USE_BLUETOOTH`<br>**系统接口：** 此接口为系统接口。<br> **系统能力：**  SystemCapability.Multimedia.AVSession.AVCast<br>**起始版本：** 26.1.0    |
 
 ## AVSessionDescriptor
 
@@ -2698,6 +2894,25 @@ struct Index {
 | CATEGORY_ACTIVE     |  1   | 允许在系统控制入口显示的会话类别。 |
 | CATEGORY_NOT_ACTIVE |  2   | 禁止在系统控制入口显示的会话类别。 |
 | CATEGORY_ALL        |  3   | 所有会话类别。 |
+| CATEGORY_HIPLAY<sup>24+</sup> |  4   | 表示HiPlay投播的会话类别。<br/>**系统接口：** 该接口为系统接口。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br> **系统能力：** SystemCapability.Multimedia.AVSession.Manager |
+
+## HiPlayDeviceInfo<sup>24+</sup>
+
+HiPlay设备类型定义。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**原子化服务API：** 从API版本24开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.Multimedia.AVSession.AVCast
+
+| 名称      | 类型   | 只读 | 可选 | 说明         |
+| :-------- | :----- | :--- |:--- | :----------- |
+| supportCastMode  | number | 否 | 是   | 支持的Cast Mode，包含设备级和应用级投播。<br>1代表设备级投播，2代表应用级投播。  |
+| castMode  | number | 否 | 是   | HiPlay投播模式，设备级和应用级。<br>1代表设备级投播，2代表应用级投播。  |
+| castUid  | number | 否 | 是   | HiPlay当前投播uid。<br>取值限定为整数。  |
 
 ## ConnectionState
 

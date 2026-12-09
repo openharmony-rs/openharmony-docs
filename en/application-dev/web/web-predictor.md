@@ -1,3 +1,11 @@
+---
+kits: ["ArkWeb Kit"]
+description: "Describes methods for accelerating web page access, including domain-level preparsing and preconnection, page preloading, POST request prefetching, JavaScript precompilation to generate caches, and offline resource injection."
+keywords: [page loading acceleration, preconnect, prepareForPageLoad, prefetchPage, prefetchResource, clearPrefetchedResource, precompileJavaScript, injectOfflineResources, compilation cache]
+doctype: guide
+status: active
+---
+
 # Accelerating Web Page Access
 <!--Kit: ArkWeb-->
 <!--Subsystem: Web-->
@@ -5,7 +13,7 @@
 <!--Designer: @xuefuzhang-->
 <!--Tester: @ghiker-->
 <!--Adviser: @HelloShuo-->
-<!-- md-trans-meta sourceCommit=f18d113dd90e7361c74b830ab39cc318edd40714 translatedAt=2026-09-21T02:26:16.630Z pushedAt=2026-09-21T13:55:51.605Z -->
+<!-- md-trans-meta sourceCommit=fbf2b56d21e7fb83d43a3f70e53f52367eff8464 translatedAt=2026-11-27T08:25:59.678Z pushedAt=2026-11-27T09:10:43.258Z nl=1 -->
 
 When a web page loads slowly, you can use the preconnect, prefetch, and POST request prefetching capabilities to accelerate web page access.
 
@@ -44,20 +52,25 @@ You can also call [initializeWebEngine()](../reference/apis-arkweb/arkts-apis-we
 
   In the following example, the web kernel is initialized in advance and the home page is preconnected in **onCreate** of the UIAbility.
 
-```ts
-// xxx.ets
-import { webview } from '@kit.ArkWeb';
+<!-- @[initialize_kernel_in_onCreate_and_pre_connect_to_homepage](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ManageWebPageLoadBrowse/AcceleratePageAccess/entry1/src/main/ets/entryability/EntryAbility.ets) -->
+
+``` TypeScript
+// EntryAbility.ets
 import { AbilityConstant, UIAbility, Want } from '@kit.AbilityKit';
+// ...
+import { webview } from '@kit.ArkWeb';
 
 export default class EntryAbility extends UIAbility {
   onCreate(want: Want, launchParam: AbilityConstant.LaunchParam) {
-    console.info("EntryAbility onCreate");
+    console.info('EntryAbility onCreate');
     webview.WebviewController.initializeWebEngine();
     // Replace 'https://www.example.com' with the actual URL to be accessed.
-    webview.WebviewController.prepareForPageLoad("https://www.example.com/", true, 2);
-    AppStorage.setOrCreate("abilityWant", want);
-    console.info("EntryAbility onCreate done");
+    webview.WebviewController.prepareForPageLoad('https://www.example.com/', true, 2);
+    AppStorage.setOrCreate('abilityWant', want);
+    console.info('EntryAbility onCreate done');
   }
+
+  // ...
 }
 ```
 
@@ -68,7 +81,7 @@ This method is used for resource-level optimization. If you can predict the page
 Prefetching downloads the resources required by the page in advance, including main resources and subresources, to avoid blocking page rendering. However, the JavaScript code of the web page is not executed. Before calling **prefetchPage()**, you must create a **WebviewController** instance bound to the **Web** component.
 
 In the following example, prefetching of a page is triggered in **onPageEnd**.
-
+  
 <!-- @[on_page_end_triggers_preload_of_next_page](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ManageWebPageLoadBrowse/AcceleratePageAccess/entry2/src/main/ets/pages/Prefetching.ets) -->    
 
 ``` TypeScript
@@ -125,7 +138,7 @@ struct WebComponent {
             'KeyX', 500);
         })
         .onPageEnd(() => {
-          // Clear the cache of prefetched resources that are no longer used.
+          // Clear the prefetched resource cache that will no longer be used.
           webview.WebviewController.clearPrefetchedResource(['KeyX',]);
         })
     }
@@ -137,7 +150,7 @@ If you can predict a POST request for a page that the Web component is about to 
 
   In the following example, in the **onPageEnd** event, prefetching of a POST request for a page to visit is triggered.
 
-<!-- @[on_page_end_trigger_prefetch_post_request_access_page](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ManageWebPageLoadBrowse/AcceleratePageAccess/entry2/src/main/ets/pages/PrefetchingAPOSTRequest_three.ets) -->    
+<!-- @[on_page_end_trigger_prefetch_post_request_access_page](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ManageWebPageLoadBrowse/AcceleratePageAccess/entry2/src/main/ets/pages/PrefetchingAPOSTRequest_two.ets) -->
 
 ``` TypeScript
 import { webview } from '@kit.ArkWeb';
@@ -173,30 +186,35 @@ You can also use [initializeWebEngine()](../reference/apis-arkweb/arkts-apis-web
 
   In the following example, in **onCreate()** of the ability, the web kernel is initialized in advance and the POST request of the home page is prefetched.
 
-```ts
-// xxx.ets
+<!-- @[initialize_kernel_in_onCreate_and_pre_fetch_post_request](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ManageWebPageLoadBrowse/AcceleratePageAccess/entry2/src/main/ets/entryability/EntryAbility.ets) -->
+
+``` TypeScript
+// EntryAbility.ets
 import { webview } from '@kit.ArkWeb';
 import { AbilityConstant, UIAbility, Want } from '@kit.AbilityKit';
+// ...
 
 export default class EntryAbility extends UIAbility {
   onCreate(want: Want, launchParam: AbilityConstant.LaunchParam) {
-    console.info("EntryAbility onCreate");
+    console.info('EntryAbility onCreate');
     webview.WebviewController.initializeWebEngine();
-    // Replace "https://www.example1.com/post?e=f&g=h" with the actual website address to visit.
+    // When prefetching, replace 'https://www.example1.com/post?e=f&g=h' with the actual website address to be accessed.
     webview.WebviewController.prefetchResource(
       {
-        url: "https://www.example1.com/post?e=f&g=h",
-        method: "POST",
-        formData: "a=x&b=y",
+        url: 'https://www.example1.com/post?e=f&g=h',
+        method: 'POST',
+        formData: 'a=x&b=y',
       },
       [{
-        headerKey: "c",
-        headerValue: "z",
+        headerKey: 'c',
+        headerValue: 'z',
       },],
-      "KeyX", 500);
-    AppStorage.setOrCreate("abilityWant", want);
-    console.info("EntryAbility onCreate done");
+      'KeyX', 500);
+    AppStorage.setOrCreate('abilityWant', want);
+    console.info('EntryAbility onCreate done');
   }
+
+  // ...
 }
 ```
 
@@ -208,32 +226,37 @@ You are advised to use this function together with dynamic components, use offli
 
 1. First, in EntryAbility, store [UIContext](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md) in [localStorage](../ui/state-management/arkts-localstorage.md).
 
-   ```ts
+   <!-- @[save_the_uiContext_to_localstorage_in_entry_ability](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ManageWebPageLoadBrowse/AcceleratePageAccess/entry3/src/main/ets/entryability/EntryAbility.ets) -->    
+   
+   ``` TypeScript
    // EntryAbility.ets
    import { UIAbility } from '@kit.AbilityKit';
    import { window } from '@kit.ArkUI';
-
+   // ...
+   
    const localStorage: LocalStorage = new LocalStorage('uiContext');
-
+   
    export default class EntryAbility extends UIAbility {
      storage: LocalStorage = localStorage;
-
+     // ...
      onWindowStageCreate(windowStage: window.WindowStage) {
        windowStage.loadContent('pages/Index', this.storage, (err, data) => {
          if (err.code) {
            return;
          }
-
-         this.storage.setOrCreate<UIContext>("uiContext", windowStage.getMainWindowSync().getUIContext());
+   
+         this.storage.setOrCreate<UIContext>('uiContext', windowStage.getMainWindowSync().getUIContext());
        });
      }
+   
+     // ...
    }
    ```
 
 2. Compile the basic code of the dynamic component.
 
    <!-- @[underlying_code_required_for_dynamic_components](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ManageWebPageLoadBrowse/AcceleratePageAccess/entry3/src/main/ets/pages/DynamicComponent.ets) -->    
-
+   
    ``` TypeScript
    // main/ets/pages/DynamicComponent.ets
    import { NodeController, BuilderNode, FrameNode, UIContext } from '@kit.ArkUI';
@@ -287,7 +310,7 @@ You are advised to use this function together with dynamic components, use offli
 3. Write a component for generating bytecode caches. In this example, the local JavaScript resource content is read from a local file in the rawfile directory through the file read API.
 
    <!-- @[read_local_js_resource_from_rawfile_dir_via_file_api](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ManageWebPageLoadBrowse/AcceleratePageAccess/entry3/src/main/ets/pages/PrecompileWebview.ets) -->    
-
+   
    ``` TypeScript
    // main/ets/pages/PrecompileWebview.ets 
    import { BuilderData } from './DynamicComponent';
@@ -335,7 +358,7 @@ You are advised to use this function together with dynamic components, use offli
 4. Compile the code of the service component.
 
    <!-- @[write_code_for_business_components](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ManageWebPageLoadBrowse/AcceleratePageAccess/entry3/src/main/ets/pages/BusinessWebview.ets) -->    
-
+   
    ``` TypeScript
    // main/ets/pages/BusinessWebview.ets
    import { BuilderData } from './DynamicComponent';
@@ -353,7 +376,7 @@ You are advised to use this function together with dynamic components, use offli
 5. Edit the resource configuration information.
 
    <!-- @[compile_resource_allocation_information](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ManageWebPageLoadBrowse/AcceleratePageAccess/entry3/src/main/ets/pages/PrecompileConfig.ets) -->    
-
+   
    ``` TypeScript
    // main/ets/pages/PrecompileConfig.ets 
    import { webview } from '@kit.ArkWeb'
@@ -381,7 +404,7 @@ You are advised to use this function together with dynamic components, use offli
 6. Use the components on the page.
 
    <!-- @[dynamic_webview_component_loading](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ManageWebPageLoadBrowse/AcceleratePageAccess/entry3/src/main/ets/pages/Index.ets) -->    
-
+   
    ``` TypeScript
    // main/ets/pages/Index.ets
    import { webview } from '@kit.ArkWeb';
@@ -432,32 +455,36 @@ You are advised to use this function together with dynamic components, use offli
 
 1. First, in EntryAbility, store [UIContext](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md) in [localStorage](../ui/state-management/arkts-localstorage.md).
 
-   ```ts
+   <!-- @[save_uiContext_to_localstorage_in_entry_ability](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ManageWebPageLoadBrowse/AcceleratePageAccess/entry4/src/main/ets/entryability/EntryAbility.ets) -->    
+   
+   ``` TypeScript
    // EntryAbility.ets
    import { UIAbility } from '@kit.AbilityKit';
    import { window } from '@kit.ArkUI';
-
+   // ...
+   
    const localStorage: LocalStorage = new LocalStorage('uiContext');
-
+   
    export default class EntryAbility extends UIAbility {
      storage: LocalStorage = localStorage;
-
+     // ...
      onWindowStageCreate(windowStage: window.WindowStage) {
        windowStage.loadContent('pages/Index', this.storage, (err, data) => {
          if (err.code) {
            return;
          }
-
-         this.storage.setOrCreate<UIContext>("uiContext", windowStage.getMainWindowSync().getUIContext());
+   
+         this.storage.setOrCreate<UIContext>('uiContext', windowStage.getMainWindowSync().getUIContext());
        });
      }
+     // ...
    }
    ```
 
 2. Compile the basic code of the dynamic component.
 
    <!-- @[underlying_code_required_for_dynamic_components](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ManageWebPageLoadBrowse/AcceleratePageAccess/entry4/src/main/ets/pages/DynamicComponent.ets) -->    
-
+   
    ``` TypeScript
    // main/ets/pages/DynamicComponent.ets 
    import { NodeController, BuilderNode, FrameNode, UIContext } from '@kit.ArkUI';
@@ -511,7 +538,7 @@ You are advised to use this function together with dynamic components, use offli
 3. Compile the component code for injecting resources. In this example, the local resource reads the local file in the **rawfile** directory through **readRawFile()**.
 
    <!-- @[local_resources_content_read_from_rawfile_directory_by_file_operation](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ManageWebPageLoadBrowse/AcceleratePageAccess/entry4/src/main/ets/pages/InjectWebview.ets) -->    
-
+   
    ``` TypeScript
    // main/ets/pages/InjectWebview.ets 
    import { webview } from '@kit.ArkWeb';
@@ -566,7 +593,7 @@ You are advised to use this function together with dynamic components, use offli
 4. Compile the code of the service component.
 
    <!-- @[write_code_for_business_components](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ManageWebPageLoadBrowse/AcceleratePageAccess/entry4/src/main/ets/pages/BusinessWebview.ets) -->    
-
+   
    ``` TypeScript
    // main/ets/pages/BusinessWebview.ets 
    import { BuilderData } from './DynamicComponent';
@@ -584,7 +611,7 @@ You are advised to use this function together with dynamic components, use offli
 5. Edit the resource configuration information.
 
    <!-- @[compile_resource_allocation_information](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ManageWebPageLoadBrowse/AcceleratePageAccess/entry4/src/main/ets/pages/Resource.ets) -->    
-
+   
    ``` TypeScript
    // main/ets/pages/Resource.ets 
    import { webview } from '@kit.ArkWeb';
@@ -626,7 +653,7 @@ You are advised to use this function together with dynamic components, use offli
 
 6. Use the components on the page.
    <!-- @[dynamic_webview_component_loading](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ManageWebPageLoadBrowse/AcceleratePageAccess/entry4/src/main/ets/pages/Index.ets) -->    
-
+   
    ``` TypeScript
    // main/ets/pages/Index.ets
    import { webview } from '@kit.ArkWeb';

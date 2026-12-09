@@ -1,5 +1,5 @@
 ---
-kits: ["ArkTS / 方舟编程语言"]
+kits: ["ArkTS Kit / 方舟编程语言"]
 description: "介绍使用Node-API接口进行错误处理开发，包括抛出异常、创建Error对象、类型错误和范围错误等，帮助开发者在Node-API模块中管理和响应ArkTS异常。"
 keywords: [Node-API, 错误处理, 异常, napi_throw, Error, TypeError, RangeError, napi_throw_error, 错误管理]
 doctype: guide
@@ -122,9 +122,9 @@ static napi_value CreateTypeError(napi_env env, napi_callback_info info)
 {
     // 构造errorCode和errorMessage
     napi_value errorCode = nullptr;
-    napi_create_string_utf8(env, "napi_create_error errorCode", NAPI_AUTO_LENGTH, &errorCode);
+    napi_create_string_utf8(env, "napi_create_type_error errorCode", NAPI_AUTO_LENGTH, &errorCode);
     napi_value errorMessage = nullptr;
-    napi_create_string_utf8(env, "napi_create_error errorMessage", NAPI_AUTO_LENGTH, &errorMessage);
+    napi_create_string_utf8(env, "napi_create_type_error errorMessage", NAPI_AUTO_LENGTH, &errorMessage);
     napi_value error = nullptr;
     napi_create_type_error(env, errorCode, errorMessage, &error);
     return error;
@@ -144,10 +144,11 @@ ArkTS侧示例代码
 <!-- @[ark_napi_create_type_error](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/NodeAPI/NodeAPIUse/NodeAPIError/entry/src/main/ets/pages/Index.ets) -->
 
 ``` TypeScript
+// napi_create_type_error
 try {
   // ...
   throw testNapi.createTypeError();
-} catch (error) { // napi_create_type_error
+} catch (error) {
   hilog.error(0x0000, 'testTag',
     'Test Node-API napi_create_type_error errorCode: %{public}s, errorMessage %{public}s', error.code,
     error.message);
@@ -169,9 +170,9 @@ static napi_value CreateRangeError(napi_env env, napi_callback_info info)
 {
     // 构造errorCode和errorMessage
     napi_value errorCode = nullptr;
-    napi_create_string_utf8(env, "napi_create_error errorCode", NAPI_AUTO_LENGTH, &errorCode);
+    napi_create_string_utf8(env, "napi_create_range_error errorCode", NAPI_AUTO_LENGTH, &errorCode);
     napi_value errorMessage = nullptr;
-    napi_create_string_utf8(env, "napi_create_error errorMessage", NAPI_AUTO_LENGTH, &errorMessage);
+    napi_create_string_utf8(env, "napi_create_range_error errorMessage", NAPI_AUTO_LENGTH, &errorMessage);
     napi_value error = nullptr;
     napi_create_range_error(env, errorCode, errorMessage, &error);
     return error;
@@ -607,7 +608,7 @@ cpp部分代码
 static napi_value GetAndClearLastException(napi_env env, napi_callback_info info)
 {
     // 抛出异常，创造异常情况
-    napi_throw_error(env, "napi_create_error errorCode", "napi_create_error errorMessage");
+    napi_throw_error(env, "napi_throw_error errorCode", "napi_throw_error errorMessage");
     // 调用napi_get_and_clear_last_exception接口获取并清除最后一个未处理的异常。即使存在挂起的ArkTS异常，也可以调用此API
     napi_value result = nullptr;
     napi_status status = napi_get_and_clear_last_exception(env, &result);
@@ -654,7 +655,7 @@ static napi_value IsExceptionPending(napi_env env, napi_callback_info info)
     napi_status status;
     bool isExceptionPending = false;
     // 在执行一些可能引发异常的操作后
-    napi_throw_error(env, "napi_create_error errorCode", "napi_create_error errorMessage");
+    napi_throw_error(env, "napi_throw_error errorCode", "napi_throw_error errorMessage");
     // 检查当前环境中是否有异常挂起
     status = napi_is_exception_pending(env, &isExceptionPending);
     if (status != napi_ok) {
@@ -722,7 +723,7 @@ static napi_value FatalError(napi_env env, napi_callback_info info)
     bool errorCondition = true;
     if (errorCondition) {
         // 创建一个致命错误信息
-        napi_fatal_error("napi_fatal_error test", NAPI_AUTO_LENGTH, "napi_create_error errorMessage", NAPI_AUTO_LENGTH);
+        napi_fatal_error("napi_fatal_error test", NAPI_AUTO_LENGTH, "napi_fatal_error errorMessage", NAPI_AUTO_LENGTH);
     }
     return nullptr;
 }

@@ -1,3 +1,11 @@
+---
+kits: ["Audio Kit / 音频服务"]
+description: "介绍低功耗音频播放的软硬件协同机制：音频渲染器通过增大内部缓冲区、批量写入音频数据，让主处理器长时间休眠，从而降低播放功耗，并说明适用设备、流类型、缓冲区规格与降级规则。"
+keywords: [低功耗音频播放, 低功耗音频渲染器, 音频渲染器缓冲区, 音频数据周期, 熄屏播放, 音频播放进度判断, 音乐和听书场景, 怎么降低音频播放功耗, 熄屏播放耗电快怎么办, 怎么判断音频播完]
+doctype: guide
+status: active
+---
+
 # 低功耗音频播放
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -32,7 +40,7 @@
 
 ### 注意事项
 
-1. 流类型使用[STREAM_USAGE_MUSIC](../../reference/apis-audio-kit/arkts-apis-audio-e.md#streamusage)、[STREAM_USAGE_AUDIOBOOK](../../reference/apis-audio-kit/arkts-apis-audio-e.md#streamusage)、[AUDIOSTREAM_USAGE_MUSIC](../../reference/apis-audio-kit/capi-native-audiostream-base-h.md#oh_audiostream_usage)或[AUDIOSTREAM_USAGE_AUDIOBOOK](../../reference/apis-audio-kit/capi-native-audiostream-base-h.md#oh_audiostream_usage)，系统默认为低功耗渲染器。
+1. 流类型使用[STREAM_USAGE_MUSIC](../../reference/apis-audio-kit/arkts-apis-audio-e.md#streamusage)、[STREAM_USAGE_AUDIOBOOK](../../reference/apis-audio-kit/arkts-apis-audio-e.md#streamusage)、[AUDIOSTREAM_USAGE_MUSIC](../../reference/apis-audio-kit/capi-native-audiostream-base-h.md#oh_audiostream_usage)或[AUDIOSTREAM_USAGE_AUDIOBOOK](../../reference/apis-audio-kit/capi-native-audiostream-base-h.md#oh_audiostream_usage)，系统默认为低功耗渲染器。但低功耗模式下，音频系统内缓存数据量大，对于实时生成音频数据的场景可选择设置不使用此模式，避免适配特殊缓存相关的问题。开发者可通过[OH_AudioStreamBuilder_SetOffloadAllowed](../../reference/apis-audio-kit/capi-native-audiostreambuilder-h.md#oh_audiostreambuilder_setoffloadallowed)设置不使用此模式。
 
 2. 低功耗渲染器缓冲区：亮屏场景下，最大1000ms；熄屏场景下，最大10000ms。缓冲区数据消费完时会唤醒主处理器，触发应用传送数据，传送数据的周期与缓冲区大小保持一致。
 

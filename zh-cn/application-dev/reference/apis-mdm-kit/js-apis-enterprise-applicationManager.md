@@ -6,7 +6,7 @@
 <!--Tester: @lpw_work-->
 <!--Adviser: @zhang_yixin13-->
 
-本模块提供应用管理能力，包括管理应用运行禁止名单、应用运行允许名单、开机自启动应用名单、保活应用名单、不可关停应用名单、后台防冻结应用名单、允许发送通知应用名单、允许跨设备应用名单等。适用于企业设备管理场景，可实现应用运行权限管控、开机自启动管理、保活应用管理等，提升企业设备安全性和合规性。
+本模块提供应用管理能力，包括管理应用运行禁止名单、应用运行允许名单、开机自启动应用名单、保活应用名单、不可关停应用名单、后台防冻结应用名单、允许发送通知应用名单、通知默认授权名单、允许跨设备应用名单、电池优化排除列表等。适用于企业设备管理场景，可实现应用运行权限管控、开机自启动管理、保活应用管理、电池优化排除管理等，提升企业设备安全性和合规性。
 
 > **说明：**
 >
@@ -1118,7 +1118,7 @@ addKeepAliveApps(admin: Want, bundleNames: Array\<string>, accountId: number): v
 | 参数名    | 类型                                                    | 必填 | 说明                                                         |
 | --------- | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
 | admin     | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | 是   | 企业设备管理扩展组件。Want中必须包含企业设备管理扩展能力的abilityName和所在应用的bundleName。                                               |
-| bundleNames    | Array&lt;string&gt;                                     | 是   | 应用包名数组，指定需要添加至保活名单的应用，最大支持5个。从API版本26.0.1开始，最大支持10个。<!--RP5--><!--RP5End-->                                    |
+| bundleNames    | Array&lt;string&gt;                                     | 是   | 应用包名数组，指定需要添加至保活名单的应用，最大支持5个。从API版本26.1.0开始，最大支持10个。<!--RP5--><!--RP5End-->                                    |
 | accountId | number                                                  | 是   | 用户ID，取值范围：大于等于0。<br> accountId可以通过@ohos.account.osAccount中的[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。|
 
 **错误码**：
@@ -1161,7 +1161,7 @@ try {
 
 addKeepAliveApps(admin: Want, bundleNames: Array\<string>, accountId: number, disallowModify: boolean): void
 
-添加保活应用名单，并设置是否禁止用户手动取消保活，添加后将自动保活应用进程。在开机和应用被杀死后，由系统主动拉起应用进程。<br>通过本接口、[addKeepAliveApps](#applicationmanageraddkeepaliveapps14)接口均可添加保活应用名单，两个接口的设置可同时生效。同一用户下，保活应用名单最多支持包含5个应用。例如：若当前名单中已有3个应用，则最多还能通过本接口为当前用户添加2个应用。从API版本26.0.1开始，同一用户下，保活应用名单修改为最多支持包含10个应用。例如：若当前名单中已有8个应用，则最多还能通过本接口为当前用户添加2个应用。<br>如果通过[addDisallowedRunningBundlesSync](#applicationmanageradddisallowedrunningbundlessync)接口将应用添加至应用禁止运行名单，就不能将应用添加至保活应用名单，否则会报9200010冲突错误码。<br>如果需要在Phone/Tablet设备使用类似功能，可以调用[addUserNonStopApps](#applicationmanageraddusernonstopapps22)或者[addFreezeExemptedApps](#applicationmanageraddfreezeexemptedapps22)接口，具体功能请参考相关文档。
+添加保活应用名单，并设置是否禁止用户手动取消保活，添加后将自动保活应用进程。在开机和应用被杀死后，由系统主动拉起应用进程。<br>通过本接口、[addKeepAliveApps](#applicationmanageraddkeepaliveapps14)接口均可添加保活应用名单，两个接口的设置可同时生效。同一用户下，保活应用名单最多支持包含5个应用。例如：若当前名单中已有3个应用，则最多还能通过本接口为当前用户添加2个应用。从API版本26.1.0开始，同一用户下，保活应用名单修改为最多支持包含10个应用。例如：若当前名单中已有8个应用，则最多还能通过本接口为当前用户添加2个应用。<br>如果通过[addDisallowedRunningBundlesSync](#applicationmanageradddisallowedrunningbundlessync)接口将应用添加至应用禁止运行名单，就不能将应用添加至保活应用名单，否则会报9200010冲突错误码。<br>如果需要在Phone/Tablet设备使用类似功能，可以调用[addUserNonStopApps](#applicationmanageraddusernonstopapps22)或者[addFreezeExemptedApps](#applicationmanageraddfreezeexemptedapps22)接口，具体功能请参考相关文档。
 
 > **说明：**
 >
@@ -1185,7 +1185,7 @@ addKeepAliveApps(admin: Want, bundleNames: Array\<string>, accountId: number, di
 | 参数名    | 类型                                                    | 必填 | 说明                                                         |
 | --------- | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
 | admin     | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | 是   | 企业设备管理扩展组件。Want中必须包含企业设备管理扩展能力的abilityName和所在应用的bundleName。                                               |
-| bundleNames    | Array&lt;string&gt;                                     | 是   | 应用包名数组，指定需要添加至保活名单的应用，最大支持5个。从API版本26.0.1开始，最大支持10个。<br>应用需要满足条件：安装在系统账号ID为1的用户（详情请参考[系统账号ID体系](../../basic-services/account/os-account-introduction.md#系统账号id体系)）下，且应用接入[后台服务](../../application-models/app-service-extension-ability.md#实现一个后台服务)<!--RP3--><!--RP3End-->。否则，会报错误码9201005。  |
+| bundleNames    | Array&lt;string&gt;                                     | 是   | 应用包名数组，指定需要添加至保活名单的应用，最大支持5个。从API版本26.1.0开始，最大支持10个。<br>应用需要满足条件：安装在系统账号ID为1的用户（详情请参考[系统账号ID体系](../../basic-services/account/os-account-introduction.md#系统账号id体系)）下，且应用接入[后台服务](../../application-models/app-service-extension-ability.md#实现一个后台服务)<!--RP3--><!--RP3End-->。否则，会报错误码9201005。  |
 | accountId | number                                                  | 是   | 用户ID，取值范围：大于等于0。<br> accountId可以通过@ohos.account.osAccount中的[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。|
 | disallowModify | boolean | 是   | 是否禁止用户手动取消应用保活，true表示禁止，false表示允许。在系统账号ID为1的用户（详情请参考[系统账号ID体系](../../basic-services/account/os-account-introduction.md#系统账号id体系)）下支持设置禁止或允许；在系统账号ID不为1的用户下只支持设置禁止，设置允许时会返回801错误码。<!--RP2--><!--RP2End--> |
 
@@ -1248,7 +1248,7 @@ removeKeepAliveApps(admin: Want, bundleNames: Array\<string>, accountId: number)
 | 参数名    | 类型                                                    | 必填 | 说明                                                         |
 | --------- | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
 | admin     | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | 是   | 企业设备管理扩展组件。Want中必须包含企业设备管理扩展能力的abilityName和所在应用的bundleName。                                               |
-| bundleNames    | Array&lt;string&gt;                                     | 是   | 应用包名数组，指定需要移除保活的应用，最大支持5个。从API版本26.0.1开始，最大支持10个。                                 |
+| bundleNames    | Array&lt;string&gt;                                     | 是   | 应用包名数组，指定需要移除保活的应用，最大支持5个。从API版本26.1.0开始，最大支持10个。                                 |
 | accountId | number                                                  | 是   | 用户ID，取值范围：大于等于0。<br> accountId可以通过@ohos.account.osAccount中的[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
 
 **错误码**：
@@ -1719,7 +1719,7 @@ setKioskFeatures(admin: Want, features: Array\<KioskFeature>): void
 
 设置Kiosk模式的特征。通过本接口可以控制在Kiosk模式下能否进入通知中心、控制中心。
 
-从API version 24开始，新增支持设置是否允许底部上滑进入最近任务栏，左滑或右滑悬停展示侧边DOCK栏。
+从API version 24开始，新增支持设置是否允许底部上滑打开最近任务，侧边内滑停留打开智慧多窗应用栏。
 
 在非Kiosk模式下，本接口可以正常调用，但是不会生效，进入Kiosk模式后才会生效。
 
@@ -1740,7 +1740,7 @@ setKioskFeatures(admin: Want, features: Array\<KioskFeature>): void
 | 参数名       | 类型                                                    | 必填 | 说明                   |
 | ------------ | ------------------------------------------------------- | ---- | ---------------------- |
 | admin        | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | 是   | 企业设备管理扩展组件。Want中必须包含企业设备管理扩展能力的abilityName和所在应用的bundleName。         |
-| features | Array&lt;[KioskFeature](#kioskfeature20)&gt;           | 是   | Kiosk模式的特征集合（从API version 24开始，新增允许底部上滑进入最近任务栏、左滑悬停或右滑悬停展示侧边DOCK栏）。 <br> 当传入空数组时，系统会清空之前下发过的特征，恢复到Kiosk模式的默认状态。即：禁用通知中心、控制中心、最近任务栏、侧边Dock栏等能力。|
+| features | Array&lt;[KioskFeature](#kioskfeature20)&gt;           | 是   | Kiosk模式的特征集合（从API version 24开始，新增允许底部上滑打开最近任务、侧边内滑停留打开智慧多窗应用栏）。 <br> 当传入空数组时，系统会清空之前下发过的特征，恢复到Kiosk模式的默认状态。即：禁用通知中心、控制中心、最近任务、智慧多窗应用栏等能力。|
 
 **错误码**：
 
@@ -3212,8 +3212,8 @@ Kiosk模式的特征。
 | ----------------------------| ----| ------------------------------- |
 | ALLOW_NOTIFICATION_CENTER   | 1   | 允许进入通知中心（通过单指左上方下滑进入）。 |
 | ALLOW_CONTROL_CENTER        | 2   | 允许进入控制中心（通过单指右上方下滑进入）。 |
-| ALLOW_GESTURE_CONTROL<sup>24+</sup>    | 3   | 允许进入最近任务栏（通过单指底部上滑停留进入）。 |
-| ALLOW_SIDE_DOCK<sup>24+</sup>    | 4   | 允许进入侧边DOCK栏（通过单指边缘内滑停留进入）。 |
+| ALLOW_GESTURE_CONTROL<sup>24+</sup>    | 3   | 允许打开最近任务（通过单指底部上滑停留触发）。 |
+| ALLOW_SIDE_DOCK<sup>24+</sup>    | 4   | 允许打开智慧多窗应用栏（通过单指侧边内滑停留触发）。 |
 
 
 ## DockInfo<sup>24+</sup>
@@ -3394,7 +3394,7 @@ try {
 
 addHideLauncherIcon(admin: Want, bundleNames: Array\<string\>): void
 
-添加隐藏桌面应用图标名单。
+添加隐藏桌面应用图标名单。<!--RP9--><!--RP9End-->
 
 > **说明：**
 >
@@ -3666,6 +3666,53 @@ async function publishFormToDesktop() {
 }
 ```
 
+## applicationManager.removeAllNotifications
+
+removeAllNotifications(accountId: number): void
+
+清除指定用户的所有通知。系统实况窗类型通知、企业设备管理服务发布的通知不会被清除。支持跨用户调用。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_NOTIFICATION
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名    | 类型   | 必填 | 说明                                                         |
+| --------- | ------ | ---- | ------------------------------------------------------------ |
+| accountId | number | 是   | 用户ID，取值范围：大于等于0的整数。<br> accountId可以通过@ohos.account.osAccount中的[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200006  | The specified account ID is invalid. |
+| 9200012  | Parameter verification failed. |
+| 9200016  | Service timeout. |
+
+**示例：**
+
+```ts
+import { applicationManager } from '@kit.MDMKit';
+
+try {
+  // 需根据实际情况进行替换
+  applicationManager.removeAllNotifications(100);
+  console.info('Succeeded in removing all notifications.');
+} catch (err) {
+  console.error(`Failed to remove all notifications. Code is ${err.code}, message is ${err.message}`);
+}
+```
+
 ## FormInfo
 
 卡片信息。
@@ -3851,3 +3898,540 @@ systemManager.stopExactTimer(timerId).then(() => {
 | 名称     | 值 | 说明           |
 | -------- | -- | -------------- |
 | NETWORK  | 1  | 网络访问资源。申请后，指定应用在设备待机期间可以继续访问网络。适用于企业通信工具、推送通知服务、实时数据同步等需要持续网络连接的应用场景。 |
+
+## applicationManager.addOptimizationBatteryExclusionApps
+
+addOptimizationBatteryExclusionApps(appIdentifiers: Array\<string>, accountId: number): void
+
+添加应用至电池优化排除列表。添加后，指定应用将获得以下豁免能力，避免因系统省电策略导致应用进程被终止。
+- 应用资源异常管控豁免：应用进程不受系统资源管控机制的异常管控。
+- 省电模式豁免：省电模式会关闭息屏显示、自动同步等功能并降低系统运行性能，排除列表中的应用不受影响。
+- 应急模式豁免：应急模式会禁用游戏软件、视频软件等应用，并精简下拉菜单，排除列表中的应用不受影响。
+- 户外管控策略豁免：户外管控策略会限制部分系统功能以提升续航时间，排除列表中的应用不受影响。
+
+适用于企业通信工具、推送通知服务、实时数据同步等需要持续后台运行的应用场景。可通过[getOptimizationBatteryExclusionApps](#applicationmanagergetoptimizationbatteryexclusionapps)查询当前电池优化排除列表，通过[removeOptimizationBatteryExclusionApps](#applicationmanagerremoveoptimizationbatteryexclusionapps)将应用从排除列表中移除。
+
+> **说明：**
+>
+>- 单个用户下，电池优化排除列表最多支持包含10个应用。
+>- 在多个MDM应用场景下，遵循[合并](../../mdm/mdm-kit-multi-mdm.md#规则4合并)规则。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_APPLICATION
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名         | 类型                | 必填 | 说明                                                         |
+| -------------- | ------------------- | ---- | ------------------------------------------------------------ |
+| appIdentifiers | Array&lt;string&gt; | 是   | 应用[唯一标识符](../apis-ability-kit/js-apis-bundleManager-bundleInfo.md#signatureinfo)的数组，可以通过接口[bundleManager.getBundleInfo](../apis-ability-kit/js-apis-bundleManager.md#bundlemanagergetbundleinfo14-2)获取bundleInfo.signatureInfo.appIdentifier。应用必须为已安装应用，否则会返回9201015错误码。|
+| accountId      | number              | 是   | 用户账号ID。<br>取值范围：大于等于0。<br>accountId可以通过@ohos.account.osAccount中的[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。|
+
+**错误码**：
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200006  | The specified account ID is invalid. |
+| 9200016  | Service timeout. |
+| 9200019  | The policy list has exceeded the limit. |
+| 9201015  | The application is not installed. |
+
+**示例：**
+
+```ts
+import { applicationManager } from '@kit.MDMKit';
+
+// 需根据实际情况进行替换
+let appIdentifiers: Array<string> = ['6917****3569'];
+let accountId: number = 100;
+
+try {
+  applicationManager.addOptimizationBatteryExclusionApps(appIdentifiers, accountId);
+  console.info('Succeeded in adding optimization battery exclusion apps.');
+} catch (err) {
+  console.error(`Failed to add optimization battery exclusion apps. Code is ${err.code}, message is ${err.message}`);
+}
+```
+
+## applicationManager.removeOptimizationBatteryExclusionApps
+
+removeOptimizationBatteryExclusionApps(appIdentifiers: Array\<string>, accountId: number): void
+
+将应用从电池优化排除列表中移除。移除后，应用将失去应用资源异常管控豁免、省电模式豁免、应急模式豁免和户外管控策略豁免能力，在设备进入省电模式、应急模式或户外管控策略时，应用进程可能被系统终止。可通过[getOptimizationBatteryExclusionApps](#applicationmanagergetoptimizationbatteryexclusionapps)查询当前电池优化排除列表。
+
+> **说明：**
+>
+>- 若移除的应用不在排除列表中，调用仍可成功执行，不产生错误。
+>- 在多个MDM应用场景下，遵循[合并](../../mdm/mdm-kit-multi-mdm.md#规则4合并)规则。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_APPLICATION
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名         | 类型                | 必填 | 说明                                                         |
+| -------------- | ------------------- | ---- | ------------------------------------------------------------ |
+| appIdentifiers | Array&lt;string&gt; | 是   | 应用[唯一标识符](../apis-ability-kit/js-apis-bundleManager-bundleInfo.md#signatureinfo)的数组，可以通过接口[bundleManager.getBundleInfo](../apis-ability-kit/js-apis-bundleManager.md#bundlemanagergetbundleinfo14-2)获取bundleInfo.signatureInfo.appIdentifier。|
+| accountId      | number              | 是   | 用户账号ID。<br>取值范围：大于等于0。<br>accountId可以通过@ohos.account.osAccount中的[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。|
+
+**错误码**：
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200006  | The specified account ID is invalid. |
+| 9200016  | Service timeout. |
+| 9200019  | The policy list has exceeded the limit. |
+
+**示例：**
+
+```ts
+import { applicationManager } from '@kit.MDMKit';
+
+// 需根据实际情况进行替换
+let appIdentifiers: Array<string> = ['6917****3569'];
+let accountId: number = 100;
+
+try {
+  applicationManager.removeOptimizationBatteryExclusionApps(appIdentifiers, accountId);
+  console.info('Succeeded in removing optimization battery exclusion apps.');
+} catch (err) {
+  console.error(`Failed to remove optimization battery exclusion apps. Code is ${err.code}, message is ${err.message}`);
+}
+```
+
+## applicationManager.getOptimizationBatteryExclusionApps
+
+getOptimizationBatteryExclusionApps(accountId: number, queryPolicy?: common.QueryPolicy): Array\<string&gt;
+
+获取电池优化排除列表。通过[addOptimizationBatteryExclusionApps](#applicationmanageraddoptimizationbatteryexclusionapps)可将应用添加至排除列表，通过[removeOptimizationBatteryExclusionApps](#applicationmanagerremoveoptimizationbatteryexclusionapps)可将应用从排除列表中移除。若未添加过应用，则返回空数组。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_APPLICATION
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名      | 类型                                                          | 必填 | 说明                                                         |
+| ----------- | ------------------------------------------------------------- | ---- | ------------------------------------------------------------ |
+| accountId   | number                                                        | 是   | 用户账号ID。<br>取值范围：大于等于0。<br>accountId可以通过@ohos.account.osAccount中的[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。|
+| queryPolicy | [common.QueryPolicy](./js-apis-enterprise-common.md#querypolicy) | 否   | 查询策略。如果不指定该参数，则默认使用[common.QueryPolicy.SELF](./js-apis-enterprise-common.md#querypolicy)，即查询当前设备管理应用设置的策略；传入[common.QueryPolicy.ALL](./js-apis-enterprise-common.md#querypolicy)时，可查询当前设备上所有设备管理应用设置的电池优化排除列表。|
+
+**返回值：**
+
+| 类型                | 说明                                     |
+| ------------------- | ---------------------------------------- |
+| Array&lt;string&gt; | 返回电池优化排除列表中的应用唯一标识符。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200006  | The specified account ID is invalid. |
+| 9200016  | Service timeout. |
+
+**示例：**
+
+```ts
+import { applicationManager, common } from '@kit.MDMKit';
+
+let accountId: number = 100;
+
+try {
+  let result: Array<string> = applicationManager.getOptimizationBatteryExclusionApps(accountId, common.QueryPolicy.SELF);
+  console.info(`Succeeded in getting optimization battery exclusion apps, result: ${JSON.stringify(result)}`);
+} catch (err) {
+  console.error(`Failed to get optimization battery exclusion apps. Code is ${err.code}, message is ${err.message}`);
+}
+```
+
+## applicationManager.getAllMainWindowStates
+
+getAllMainWindowStates(): Array\<MainWindowStates\>
+
+获取当前设备上所有[主窗口](../../windowmanager/window-type-overview.md#主窗口)的状态信息列表。
+
+> **说明：**
+>
+> 1. 本接口返回当前用户下所有主窗口的状态。多用户场景下，各用户的主窗口相互隔离，本接口不返回其他用户的主窗口。
+>
+> 2. 当前用户无主窗口时，返回空数组。
+>
+> 3. 同一应用（进程）可以拥有多个主窗口，此时返回结果中包含多条pid（应用进程ID）相同的记录，每条记录的state（主窗口状态）对应其中一个主窗口的当前状态。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_APPLICATION
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**返回值：**
+
+| 类型                                                         | 说明                 |
+| ------------------------------------------------------------ | -------------------- |
+| Array&lt;[MainWindowStates](#mainwindowstates)&gt; | 返回主窗口状态信息的数组。|
+
+**错误码**：
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200016  | Service timeout. |
+
+**示例：**
+
+```ts
+import { applicationManager } from '@kit.MDMKit';
+
+try {
+  let result: Array<applicationManager.MainWindowStates> = applicationManager.getAllMainWindowStates();
+  console.info(`Succeeded in getting all main window states, result: ${JSON.stringify(result)}`);
+  // state字段可用于过滤前台应用
+  let foregroundWindows: Array<applicationManager.MainWindowStates> = result.filter((window) => {
+    return window.state === applicationManager.WindowState.ACTIVE;
+  });
+  console.info(`Foreground windows: ${JSON.stringify(foregroundWindows)}`);
+} catch (err) {
+  console.error(`Failed to get all main window states. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## applicationManager.getApplicationIconData
+ 
+getApplicationIconData(bundleName: string): string
+ 
+获取指定应用的图标数据。当企业需要自定义应用管理界面（如自建应用列表、应用管控报表）并展示应用图标时，可使用本接口获取。
+ 
+**起始版本：** 26.1.0
+ 
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_APPLICATION
+ 
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+ 
+**模型约束：** 此接口仅可在Stage模型下使用。
+ 
+**参数：**
+ 
+| 参数名    | 类型                                                    | 必填 | 说明                                                         |
+| --------- | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
+| bundleName | string                                                 | 是   | 应用的包名，用于指定需要获取图标数据的应用。 |
+ 
+**返回值：**
+ 
+| 类型                | 说明                             |
+| ------------------- | -------------------------------- |
+| string | 返回应用的图标数据，为Base64编码的字符串，解码后可用于图片展示。 |
+ 
+**错误码：**
+ 
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+ 
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200016  | Service timeout. |
+| 9201015  | The application is not installed. |
+ 
+**示例：**
+ 
+```ts
+import { applicationManager } from '@kit.MDMKit';
+ 
+@Entry
+@Component
+struct Index {
+  @State iconData: string = '';
+ 
+  build() {
+    Column() {
+      Image(this.iconData)
+        .width(100)
+        .height(100)
+ 
+      Button('获取指定应用的图标数据')
+        .onClick(() => {
+          try {
+            // 需根据实际情况进行替换
+            let bundleName: string = 'com.example.exampleapplication';
+            this.iconData = applicationManager.getApplicationIconData(bundleName);
+            console.info(`Succeeded in getting application icon data, iconData length: ${iconData.length}`);
+          } catch (err) {
+            console.error(`Failed to get application icon data. Code is ${err.code}, message is ${err.message}`);
+          }
+        })
+    }
+    .width('100%')
+    .height('100%')
+  }
+}
+```
+
+## MainWindowStates
+
+主窗口状态信息。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+| 名称         | 类型     | 只读 | 可选 | 说明                            |
+| ----------- | --------| ----- | ---- | ------------------------------- |
+| pid | number | 否 | 否 | 应用进程ID。 |
+| bundleName | string | 否 | 否 | 应用包名。 |
+| state | [WindowState](#windowstate) | 否 | 否 | 应用窗口状态。在本结构体中只代表主窗口状态（主窗口属于应用窗口的一种）。|
+
+## applicationManager.addEnabledNotificationBundles
+
+addEnabledNotificationBundles(bundleNames: Array\<string>, accountId: number): void
+
+将应用加入通知默认授权名单。名单内的应用有两个作用：一是在设置中该应用的通知开关被强制置为开启状态，用户无法关闭；二是应用首次打开时不会再出现通知授权弹框，即默认获得通知授权。适用于企业通信工具、告警推送等需要保障消息必达的应用场景。可通过[getEnabledNotificationBundles](#applicationmanagergetenablednotificationbundles)查询当前名单，通过[removeEnabledNotificationBundles](#applicationmanagerremoveenablednotificationbundles)将应用从名单中移除。
+
+> **说明：**
+>
+>- 若已通过[setDisallowedPolicy](./js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicy24)设置了禁用设备通知能力，则全局禁用优先生效，名单内的应用同样无法发布通知；此时调用本接口不生效，已设置的名单也不会被清除，解除全局禁用后名单恢复生效。
+>- 名单中允许包含设备上尚未安装的应用，下发时不报错；应用安装后自动纳入管控。
+>- 在多个MDM应用场景下，遵循[合并](../../mdm/mdm-kit-multi-mdm.md#规则4合并)规则。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_NOTIFICATION
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名         | 类型                | 必填 | 说明                                                         |
+| -------------- | ------------------- | ---- | ------------------------------------------------------------ |
+| bundleNames    | Array&lt;string&gt; | 是   | 待加入的应用包名数组。在多个MDM应用场景下，单个用户下所有设备管理应用下发的名单合并后最多支持包含200个应用。<br>传入空数组时接口调用成功，但名单不发生变更。|
+| accountId      | number              | 是   | 用户账号ID。<br>取值范围：大于0。传入0或设备上不存在的账号ID时，返回错误码9200006。<br>accountId可以通过@ohos.account.osAccount中的[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。|
+
+**错误码**：
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200006  | The specified account ID is invalid. |
+| 9200012  | Parameter verification failed. |
+| 9200016  | Service timeout. |
+| 9200019  | The policy list has exceeded the limit. |
+
+**示例：**
+
+```ts
+import { applicationManager } from '@kit.MDMKit';
+
+// 需根据实际情况进行替换
+let bundleNames: Array<string> = ['com.example.myapplication'];
+let accountId: number = 100;
+
+try {
+  applicationManager.addEnabledNotificationBundles(bundleNames, accountId);
+  console.info('Succeeded in adding enabled notification bundles.');
+} catch (err) {
+  console.error(`Failed to add enabled notification bundles. Code is ${err.code}, message is ${err.message}`);
+}
+```
+
+## applicationManager.removeEnabledNotificationBundles
+
+removeEnabledNotificationBundles(bundleNames: Array\<string>, accountId: number): void
+
+将应用从通知默认授权名单中移除。移除后，应用的通知开关恢复为由用户自行控制。可通过[getEnabledNotificationBundles](#applicationmanagergetenablednotificationbundles)查询当前名单。
+
+> **说明：**
+>
+>- 若移除的应用不在名单中，调用仍可成功执行，不产生错误。
+>- 本接口只能移除当前设备管理应用自己下发的应用。在多个MDM应用场景下，若某应用同时被其他设备管理应用下发，移除后该应用仍处于名单中，遵循[合并](../../mdm/mdm-kit-multi-mdm.md#规则4合并)规则。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_NOTIFICATION
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名         | 类型                | 必填 | 说明                                                         |
+| -------------- | ------------------- | ---- | ------------------------------------------------------------ |
+| bundleNames    | Array&lt;string&gt; | 是   | 待移除的应用包名数组。最多支持200个应用。<br>传入空数组时接口调用成功，但名单不发生变更。|
+| accountId      | number              | 是   | 用户账号ID。<br>取值范围：大于0。传入0或设备上不存在的账号ID时，返回错误码9200006。<br>accountId可以通过@ohos.account.osAccount中的[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。|
+
+**错误码**：
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200006  | The specified account ID is invalid. |
+| 9200012  | Parameter verification failed. |
+| 9200016  | Service timeout. |
+| 9200019  | The policy list has exceeded the limit. |
+
+**示例：**
+
+```ts
+import { applicationManager } from '@kit.MDMKit';
+
+// 需根据实际情况进行替换
+let bundleNames: Array<string> = ['com.example.myapplication'];
+let accountId: number = 100;
+
+try {
+  applicationManager.removeEnabledNotificationBundles(bundleNames, accountId);
+  console.info('Succeeded in removing enabled notification bundles.');
+} catch (err) {
+  console.error(`Failed to remove enabled notification bundles. Code is ${err.code}, message is ${err.message}`);
+}
+```
+
+## applicationManager.getEnabledNotificationBundles
+
+getEnabledNotificationBundles(accountId: number, queryPolicy?: common.QueryPolicy): Array\<string&gt;
+
+获取通知默认授权名单。通过[addEnabledNotificationBundles](#applicationmanageraddenablednotificationbundles)可将应用加入名单，通过[removeEnabledNotificationBundles](#applicationmanagerremoveenablednotificationbundles)可将应用从名单中移除。若未加入过应用，则返回空数组。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_NOTIFICATION
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名      | 类型                                                          | 必填 | 说明                                                         |
+| ----------- | ------------------------------------------------------------- | ---- | ------------------------------------------------------------ |
+| accountId   | number                                                        | 是   | 用户账号ID。<br>取值范围：大于0。传入0或设备上不存在的账号ID时，返回错误码9200006。<br>accountId可以通过@ohos.account.osAccount中的[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。|
+| queryPolicy | [common.QueryPolicy](./js-apis-enterprise-common.md#querypolicy) | 否   | 查询策略。如果不指定该参数，则默认使用[common.QueryPolicy.SELF](./js-apis-enterprise-common.md#querypolicy)，即查询当前设备管理应用设置的策略；传入[common.QueryPolicy.ALL](./js-apis-enterprise-common.md#querypolicy)时，可查询当前设备上所有设备管理应用设置的通知默认授权名单，即该账号在设备上实际生效的名单。<br>查询ALL视图时依赖通知服务，通知服务不可用时返回错误码9200016。|
+
+**返回值：**
+
+| 类型                | 说明                                     |
+| ------------------- | ---------------------------------------- |
+| Array&lt;string&gt; | 返回通知默认授权名单中的应用包名。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200006  | The specified account ID is invalid. |
+| 9200012  | Parameter verification failed. |
+| 9200016  | Service timeout. |
+
+**示例：**
+
+```ts
+import { applicationManager, common } from '@kit.MDMKit';
+
+let accountId: number = 100;
+
+try {
+  let result: Array<string> = applicationManager.getEnabledNotificationBundles(accountId, common.QueryPolicy.SELF);
+  console.info(`Succeeded in getting enabled notification bundles, result: ${JSON.stringify(result)}`);
+} catch (err) {
+  console.error(`Failed to get enabled notification bundles. Code is ${err.code}, message is ${err.message}`);
+}
+```
+
+## applicationManager.removeNotification
+
+removeNotification(hashcode: string): void
+
+清除单条通知。[SlotType.LIVE_VIEW](./js-apis-enterprise-common.md#slottype)（系统实况窗）类型的通知、企业设备管理服务发布的通知不会被清除。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_NOTIFICATION
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名   | 类型   | 必填 | 说明                                                         |
+| -------- | ------ | ---- | ------------------------------------------------------------ |
+| hashcode | string | 是   | 要删除的通知的唯一标识符，取自[EnterpriseAdminExtensionAbility.onNotificationReceived](./js-apis-EnterpriseAdminExtensionAbility.md#onnotificationreceived)回调中的hashCode。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200012  | Parameter verification failed.                               |
+| 9200016  | Service timeout.                                             |
+| 9201066  | The system Live View cannot be deleted.                      |
+| 9201067  | Only the user can delete this notification.                  |
+| 9201068  | The notification does not exist.                             |
+
+**示例：**
+
+```ts
+import { applicationManager } from '@kit.MDMKit';
+
+try {
+  // 需根据实际情况进行替换
+  applicationManager.removeNotification('100_0_com.example.application_1_label_1700000000000');
+  console.info('Succeeded in removing notification.');
+} catch (err) {
+  console.error(`Failed to remove notification. Code is ${err.code}, message is ${err.message}`);
+}
+```

@@ -2804,7 +2804,7 @@ editMenuOptions(editMenu: EditMenuOptions)
 
 | 参数名              | 类型                              | 必填   | 说明          |
 | ------------------- | ------------------------------   | ------ | ------------- |
-| editMenu | [EditMenuOptions](../apis-arkui/arkui-ts/ts-text-common.md#editmenuoptions) | 是     | Web自定义文本菜单选项。<br>菜单项数量，及菜单的content大小、icon图标尺寸，与ArkUI [Menu](../apis-arkui/arkui-ts/ts-basic-components-menu.md)组件保持一致。<br>菜单中系统自带的id枚举值（[TextMenuItemId](../apis-arkui/arkui-ts/ts-text-common.md#textmenuitemid12)）在Web中仅支持CUT、COPY、PASTE、SELECT_ALL、TRANSLATE、SEARCH、AI_WRITER七项。<br>onMenuItemClick函数中textRange参数在Web中无意义，传入值为-1。|
+| editMenu | [EditMenuOptions](../apis-arkui/arkui-ts/ts-text-common.md#editmenuoptions12) | 是     | Web自定义文本菜单选项。<br>菜单项数量，及菜单的content大小、icon图标尺寸，与ArkUI [Menu](../apis-arkui/arkui-ts/ts-basic-components-menu.md)组件保持一致。<br>菜单中系统自带的id枚举值（[TextMenuItemId](../apis-arkui/arkui-ts/ts-text-common.md#textmenuitemid12)）在Web中仅支持CUT、COPY、PASTE、SELECT_ALL、TRANSLATE、SEARCH、AI_WRITER七项。<br>onMenuItemClick函数中textRange参数在Web中无意义，传入值为-1。|
 
 **示例**
 
@@ -3048,7 +3048,6 @@ struct SelectionMenuLongPress {
           .style({ strokeWidth: 3, enableSmoothEffect: true })
           .backgroundColor(Color.White)
           .opacity(this.progressVisible?1:0)
-          .backgroundColor(Color.White)
       }.alignContent(Alignment.Bottom)
       Web({src:$$.url,controller: new webview.WebviewController()})
         .javaScriptAccess(true)
@@ -4870,7 +4869,7 @@ flingSpeedLimit(speedLimit: number)
 >
 > - 通过本接口设置的值优先于通过前端viewport max-fling-speed-x/y接口设置的值。
 
-**起始版本：** 26.2.0
+**起始版本：** 26.1.0
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
@@ -4900,3 +4899,152 @@ flingSpeedLimit(speedLimit: number)
     }
   }
   ```
+
+## visitedLinkPersistEnabled
+
+visitedLinkPersistEnabled(enabled: boolean): WebAttribute
+
+设置是否开启Web组件已访问链接的持久化保留。当属性没有显式调用时，默认不开启。
+
+开启后，已访问链接记录存储在数据库文件中，应用重启后记录仍保留，已访问链接着色在应用重启后保持一致。关闭后，新产生的已访问链接记录仅存储在共享内存中，应用退出后不保留。
+
+> **说明：**
+>
+> - 未设置本属性时，默认为`false`。已访问链接记录仅存储在共享内存中。
+>
+> - 开启持久化后，记录按应用隔离，存储上限为20000条访问记录，保存期限为30天。访问同一个链接产生的多条访问记录分别计数。
+>
+> - 超过保存期限或数量上限的记录由后台线程自动清理。清理异步执行，数量可能短暂超过上限。
+>
+> - Web组件处于隐私模式（设置`incognitoMode: true`）时，本属性不生效，已访问链接记录仅存储在共享内存中，不会写入磁盘。
+>
+> - 如需主动删除指定日期之后发生变化的已访问链接记录，可调用[removeVisitedLinksSince](./arkts-apis-webview-WebviewController.md#removevisitedlinkssince)。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Web.Webview.Core
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| enabled | boolean | 是 | 是否开启已访问链接持久化。`true`表示开启，`false`表示关闭。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| ---- | ---- |
+| WebAttribute | 当前Web组件的属性对象。 |
+
+**示例：**
+
+```ts
+// xxx.ets
+import { webview } from '@kit.ArkWeb';
+
+@Entry
+@Component
+struct WebComponent {
+  controller: webview.WebviewController = new webview.WebviewController();
+
+  build() {
+    Column() {
+      Web({ src: 'https://www.example.com', controller: this.controller })
+        .visitedLinkPersistEnabled(true)
+    }
+  }
+}
+```
+
+## adaptToHandedness
+
+adaptToHandedness(mode: WebHandednessFollowMode)
+
+设置Web组件内网页弹框（时间选择器/文件选择器等）握持指向性适配模式。各模式的含义见[WebHandednessFollowMode](./arkts-basic-components-web-e.md#webhandednessfollowmode)枚举定义。
+
+> **说明：**
+>
+> - `FOLLOW_ANCHOR`仅对网页内date/time/datetime-local/file类型的input元素触发的弹框生效，且仅在宽屏设备（应用窗口宽度大于600vp且高度大于480vp，或宽度大于840vp）上生效；非宽屏设备上不生效，弹框保持未设置该属性时的布局。
+>
+> - 网页内input元素也可通过`data-arkweb-adaptToHandedness`属性单点控制该元素的弹框握持指向性行为：取值为`none`时，该元素弹框不做握持指向性适配；取值为`FOLLOW_ANCHOR`、未设置该属性或取值为非法值时，该元素均遵循Web组件的`adaptToHandedness`设置。该属性取值不区分大小写，`-`与`_`视为等价。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Web.Webview.Core
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| mode | [WebHandednessFollowMode](./arkts-basic-components-web-e.md#webhandednessfollowmode) | 是 | 握持指向性适配模式。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| ---- | ---- |
+| WebAttribute | 当前Web组件的属性对象。 |
+
+**示例：**
+
+```ts
+// xxx.ets
+import { webview } from '@kit.ArkWeb';
+
+@Entry
+@Component
+struct Index {
+  controller: webview.WebviewController = new webview.WebviewController();
+  build() {
+    Column() {
+      Web({ src: 'resource://rawfile/test.html', controller: this.controller })
+        .adaptToHandedness(WebHandednessFollowMode.FOLLOW_ANCHOR)
+    }
+  }
+}
+```
+
+加载的html文件。
+
+```html
+<!--test.html-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>adaptToHandedness 简易对照测试</title>
+    <style>
+        body { font-family: sans-serif; padding: 8px; margin: 0; }
+        h2 { font-size: 13px; margin: 8px 4px 4px; }
+        .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+        .item { padding: 5px; border: 1px solid #999; border-radius: 6px; box-sizing: border-box; }
+        .desc { font-size: 10px; color: #333; margin-bottom: 3px; font-weight: bold; }
+        input { width: 100%; padding: 5px; font-size: 11px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }
+    </style>
+</head>
+<body>
+
+<!-- data-arkweb-adaptToHandedness="none" 可单点屏蔽弹框跟随 input 的行为 -->
+<h2>组一：input[type=time]</h2>
+<div class="grid">
+    <div class="item"><div class="desc">时间1：不设置</div>
+        <input type="time" id="time1" value="10:30" /></div>
+    <div class="item"><div class="desc">时间2：none</div>
+        <input type="time" id="time2" value="10:30" data-arkweb-adaptToHandedness="none" /></div>
+</div>
+
+<h2>组二：input[type=file]</h2>
+<div class="grid">
+    <div class="item"><div class="desc">文件1：FOLLOW_ANCHOR</div>
+        <input type="file" id="file1" data-arkweb-adaptToHandedness="FOLLOW_ANCHOR" /></div>
+    <div class="item"><div class="desc">文件2：none</div>
+        <input type="file" id="file2" data-arkweb-adaptToHandedness="none" /></div>
+</div>
+
+</body>
+</html>
+```

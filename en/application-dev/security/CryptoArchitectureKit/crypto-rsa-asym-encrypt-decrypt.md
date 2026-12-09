@@ -6,7 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=ee3aff3c192b61804c6eafd655527edff9eb980a translatedAt=2026-10-30T03:50:48.518Z pushedAt=2026-10-30T08:06:31.368Z nl=1 -->
+<!-- md-trans-meta sourceCommit=231a496090a72dd35dfe91945f0007ed07d9eb1e translatedAt=2026-11-28T00:58:06.005Z pushedAt=2026-11-28T01:24:58.685Z nl=1 -->
 
 For the corresponding algorithm specifications, see [Asymmetric Key Encryption and Decryption Algorithm Specifications: RSA](crypto-encryption-decryption.md#rsa).
 
@@ -40,11 +40,12 @@ For the corresponding algorithm specifications, see [Asymmetric Key Encryption a
 - Asynchronous method example:
 
   <!-- @[rsa_pkcs1_encrypt_decrypt_async](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/CryptoArchitectureKit/EncryptionDecryption/EncryptionDecryptionGuidanceRSA/entry/src/main/ets/pages/rsa_pkcs1/RSAPKCS1Async.ets) -->
-  
+
   ``` TypeScript
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
+  import { BusinessError } from '@kit.BasicServicesKit';
   import { buffer } from '@kit.ArkTS';
-  
+
   // Encrypt the message.
   async function encryptMessagePromise(publicKey: cryptoFramework.PubKey, plainText: cryptoFramework.DataBlob) {
     let cipher = cryptoFramework.createCipher('RSA1024|PKCS1');
@@ -52,7 +53,7 @@ For the corresponding algorithm specifications, see [Asymmetric Key Encryption a
     let encryptData = await cipher.doFinal(plainText);
     return encryptData;
   }
-  
+
   // Decrypt the message.
   async function decryptMessagePromise(privateKey: cryptoFramework.PriKey, cipherText: cryptoFramework.DataBlob) {
     let decoder = cryptoFramework.createCipher('RSA1024|PKCS1');
@@ -60,7 +61,7 @@ For the corresponding algorithm specifications, see [Asymmetric Key Encryption a
     let decryptData = await decoder.doFinal(cipherText);
     return decryptData;
   }
-  
+
   // Generate an RSA key pair.
   async function genKeyPairByData(pubKeyData: Uint8Array, priKeyData: Uint8Array) {
     let pubKeyBlob: cryptoFramework.DataBlob = { data: pubKeyData };
@@ -70,58 +71,92 @@ For the corresponding algorithm specifications, see [Asymmetric Key Encryption a
     console.info('convertKey result: success.');
     return keyPair;
   }
-  
+
   async function main() {
-    let pkData =
-      new Uint8Array([48, 129, 159, 48, 13, 6, 9, 42, 134, 72, 134, 247, 13, 1, 1, 1, 5, 0, 3, 129, 141, 0, 48, 129, 137,
-        2, 129, 129, 0, 197, 64, 10, 198, 14, 110, 65, 92, 206, 35, 28, 123, 153, 24, 134, 255, 145, 74, 42, 173, 40, 215,
-        146, 58, 143, 46, 10, 195, 154, 160, 69, 196, 220, 152, 179, 44, 111, 200, 84, 78, 215, 73, 210, 181, 12, 29, 70,
-        68, 36, 135, 153, 89, 230, 202, 130, 212, 111, 243, 234, 92, 131, 62, 145, 50, 73, 48, 104, 245, 46, 70, 45, 157,
-        147, 143, 140, 162, 156, 216, 220, 49, 121, 142, 194, 33, 223, 201, 0, 16, 163, 210, 240, 118, 92, 147, 121, 220,
-        17, 114, 24, 52, 125, 135, 176, 88, 21, 83, 86, 17, 156, 88, 250, 48, 79, 86, 128, 248, 105, 208, 133, 140, 13,
-        153, 164, 191, 136, 164, 44, 53, 2, 3, 1, 0, 1]);
-    let skData =
-      new Uint8Array([48, 130, 2, 119, 2, 1, 0, 48, 13, 6, 9, 42, 134, 72, 134, 247, 13, 1, 1, 1, 5, 0, 4, 130, 2, 97, 48,
-        130, 2, 93, 2, 1, 0, 2, 129, 129, 0, 197, 64, 10, 198, 14, 110, 65, 92, 206, 35, 28, 123, 153, 24, 134, 255, 145,
-        74, 42, 173, 40, 215, 146, 58, 143, 46, 10, 195, 154, 160, 69, 196, 220, 152, 179, 44, 111, 200, 84, 78, 215, 73,
-        210, 181, 12, 29, 70, 68, 36, 135, 153, 89, 230, 202, 130, 212, 111, 243, 234, 92, 131, 62, 145, 50, 73, 48, 104,
-        245, 46, 70, 45, 157, 147, 143, 140, 162, 156, 216, 220, 49, 121, 142, 194, 33, 223, 201, 0, 16, 163, 210, 240,
-        118, 92, 147, 121, 220, 17, 114, 24, 52, 125, 135, 176, 88, 21, 83, 86, 17, 156, 88, 250, 48, 79, 86, 128, 248,
-        105, 208, 133, 140, 13, 153, 164, 191, 136, 164, 44, 53, 2, 3, 1, 0, 1, 2, 129, 128, 70, 75, 184, 139, 53, 1, 94,
-        17, 240, 244, 218, 101, 193, 253, 215, 190, 164, 204, 197, 192, 200, 89, 107, 39, 171, 119, 65, 38, 204, 168, 105,
-        180, 234, 217, 16, 161, 185, 132, 175, 103, 25, 154, 153, 153, 36, 36, 26, 178, 150, 66, 45, 8, 185, 19, 90, 228,
-        210, 177, 30, 200, 177, 141, 78, 184, 248, 59, 113, 154, 145, 73, 160, 24, 73, 157, 86, 207, 186, 32, 95, 200,
-        106, 252, 107, 69, 170, 193, 216, 196, 181, 142, 74, 203, 15, 18, 89, 228, 152, 19, 239, 21, 233, 98, 121, 214,
-        57, 187, 111, 239, 223, 248, 199, 70, 223, 108, 108, 113, 234, 144, 155, 95, 246, 144, 244, 122, 39, 55, 127, 81,
-        2, 65, 0, 246, 96, 188, 0, 0, 104, 221, 105, 139, 144, 63, 175, 209, 87, 179, 162, 88, 192, 99, 82, 125, 53, 54,
-        48, 70, 245, 239, 37, 15, 242, 247, 84, 115, 187, 196, 95, 156, 40, 165, 60, 64, 102, 13, 229, 243, 2, 149, 0,
-        232, 226, 221, 192, 95, 11, 12, 208, 5, 181, 98, 62, 210, 190, 141, 235, 2, 65, 0, 204, 244, 34, 10, 105, 80, 76,
-        116, 163, 35, 231, 168, 187, 206, 189, 101, 215, 103, 80, 115, 86, 11, 34, 127, 203, 114, 84, 188, 121, 174, 169,
-        31, 142, 2, 182, 27, 140, 225, 157, 227, 71, 98, 15, 203, 187, 213, 5, 190, 20, 121, 8, 30, 193, 100, 232, 101,
-        141, 8, 124, 20, 29, 78, 6, 95, 2, 65, 0, 204, 43, 225, 224, 6, 118, 224, 117, 100, 200, 199, 94, 70, 23, 109,
-        175, 173, 232, 208, 230, 61, 8, 105, 189, 156, 48, 150, 91, 154, 89, 248, 136, 173, 215, 254, 166, 84, 220, 130,
-        1, 234, 68, 40, 100, 84, 251, 224, 202, 254, 51, 115, 28, 198, 38, 124, 25, 175, 129, 94, 199, 61, 17, 216, 189,
-        2, 64, 72, 230, 129, 129, 48, 138, 134, 87, 106, 123, 231, 247, 165, 173, 216, 194, 115, 198, 228, 223, 209, 120,
-        46, 114, 68, 92, 75, 117, 170, 214, 140, 131, 147, 208, 181, 19, 193, 157, 178, 186, 87, 246, 178, 101, 166, 79,
-        20, 54, 211, 51, 101, 199, 2, 197, 48, 192, 134, 84, 193, 69, 170, 82, 201, 131, 2, 65, 0, 213, 165, 55, 166, 131,
-        210, 195, 56, 250, 147, 195, 61, 205, 208, 189, 185, 40, 52, 50, 119, 137, 23, 246, 46, 220, 108, 52, 23, 152,
-        154, 94, 32, 144, 195, 184, 249, 21, 168, 12, 57, 222, 18, 60, 117, 81, 157, 72, 30, 155, 190, 165, 242, 228, 139,
-        240, 184, 145, 170, 103, 210, 160, 161, 135, 13]);
-    let keyPair = await genKeyPairByData(pkData, skData);
-    let pubKey = keyPair.pubKey;
-    let priKey = keyPair.priKey;
-    let message = 'This is a test';
-    // Decode the string into a Uint8Array using UTF-8.
-    let plainText: cryptoFramework.DataBlob = { data: new Uint8Array(buffer.from(message, 'utf-8').buffer) };
-    let encryptText = await encryptMessagePromise(pubKey, plainText);
-    let decryptText = await decryptMessagePromise(priKey, encryptText);
-    if (plainText.data.toString() === decryptText.data.toString()) {
-      console.info('decrypt ok.');
-      // Encode the Uint8Array into a string using UTF-8.
-      let messageDecrypted = buffer.from(decryptText.data).toString('utf-8');
-      console.info('decrypted result string: ' + messageDecrypted);
-    } else {
-      console.error('decrypt failed.');
+    try {
+      let pkData =
+        new Uint8Array(
+          [48, 129, 159, 48, 13, 6, 9, 42, 134, 72, 134, 247, 13, 1, 1, 1, 5, 0, 3, 129, 141, 0, 48, 129, 137,
+            2, 129, 129, 0, 197, 64, 10, 198, 14, 110, 65, 92, 206, 35, 28, 123, 153, 24, 134, 255, 145, 74, 42, 173, 40,
+            215,
+            146, 58, 143, 46, 10, 195, 154, 160, 69, 196, 220, 152, 179, 44, 111, 200, 84, 78, 215, 73, 210, 181, 12, 29,
+            70,
+            68, 36, 135, 153, 89, 230, 202, 130, 212, 111, 243, 234, 92, 131, 62, 145, 50, 73, 48, 104, 245, 46, 70, 45,
+            157,
+            147, 143, 140, 162, 156, 216, 220, 49, 121, 142, 194, 33, 223, 201, 0, 16, 163, 210, 240, 118, 92, 147, 121,
+            220,
+            17, 114, 24, 52, 125, 135, 176, 88, 21, 83, 86, 17, 156, 88, 250, 48, 79, 86, 128, 248, 105, 208, 133, 140,
+            13,
+            153, 164, 191, 136, 164, 44, 53, 2, 3, 1, 0, 1]);
+      let skData =
+        new Uint8Array(
+          [48, 130, 2, 119, 2, 1, 0, 48, 13, 6, 9, 42, 134, 72, 134, 247, 13, 1, 1, 1, 5, 0, 4, 130, 2, 97, 48,
+            130, 2, 93, 2, 1, 0, 2, 129, 129, 0, 197, 64, 10, 198, 14, 110, 65, 92, 206, 35, 28, 123, 153, 24, 134, 255,
+            145,
+            74, 42, 173, 40, 215, 146, 58, 143, 46, 10, 195, 154, 160, 69, 196, 220, 152, 179, 44, 111, 200, 84, 78, 215,
+            73,
+            210, 181, 12, 29, 70, 68, 36, 135, 153, 89, 230, 202, 130, 212, 111, 243, 234, 92, 131, 62, 145, 50, 73, 48,
+            104,
+            245, 46, 70, 45, 157, 147, 143, 140, 162, 156, 216, 220, 49, 121, 142, 194, 33, 223, 201, 0, 16, 163, 210,
+            240,
+            118, 92, 147, 121, 220, 17, 114, 24, 52, 125, 135, 176, 88, 21, 83, 86, 17, 156, 88, 250, 48, 79, 86, 128,
+            248,
+            105, 208, 133, 140, 13, 153, 164, 191, 136, 164, 44, 53, 2, 3, 1, 0, 1, 2, 129, 128, 70, 75, 184, 139, 53, 1,
+            94,
+            17, 240, 244, 218, 101, 193, 253, 215, 190, 164, 204, 197, 192, 200, 89, 107, 39, 171, 119, 65, 38, 204, 168,
+            105,
+            180, 234, 217, 16, 161, 185, 132, 175, 103, 25, 154, 153, 153, 36, 36, 26, 178, 150, 66, 45, 8, 185, 19, 90,
+            228,
+            210, 177, 30, 200, 177, 141, 78, 184, 248, 59, 113, 154, 145, 73, 160, 24, 73, 157, 86, 207, 186, 32, 95, 200,
+            106, 252, 107, 69, 170, 193, 216, 196, 181, 142, 74, 203, 15, 18, 89, 228, 152, 19, 239, 21, 233, 98, 121,
+            214,
+            57, 187, 111, 239, 223, 248, 199, 70, 223, 108, 108, 113, 234, 144, 155, 95, 246, 144, 244, 122, 39, 55, 127,
+            81,
+            2, 65, 0, 246, 96, 188, 0, 0, 104, 221, 105, 139, 144, 63, 175, 209, 87, 179, 162, 88, 192, 99, 82, 125, 53,
+            54,
+            48, 70, 245, 239, 37, 15, 242, 247, 84, 115, 187, 196, 95, 156, 40, 165, 60, 64, 102, 13, 229, 243, 2, 149, 0,
+            232, 226, 221, 192, 95, 11, 12, 208, 5, 181, 98, 62, 210, 190, 141, 235, 2, 65, 0, 204, 244, 34, 10, 105, 80,
+            76,
+            116, 163, 35, 231, 168, 187, 206, 189, 101, 215, 103, 80, 115, 86, 11, 34, 127, 203, 114, 84, 188, 121, 174,
+            169,
+            31, 142, 2, 182, 27, 140, 225, 157, 227, 71, 98, 15, 203, 187, 213, 5, 190, 20, 121, 8, 30, 193, 100, 232,
+            101,
+            141, 8, 124, 20, 29, 78, 6, 95, 2, 65, 0, 204, 43, 225, 224, 6, 118, 224, 117, 100, 200, 199, 94, 70, 23, 109,
+            175, 173, 232, 208, 230, 61, 8, 105, 189, 156, 48, 150, 91, 154, 89, 248, 136, 173, 215, 254, 166, 84, 220,
+            130,
+            1, 234, 68, 40, 100, 84, 251, 224, 202, 254, 51, 115, 28, 198, 38, 124, 25, 175, 129, 94, 199, 61, 17, 216,
+            189,
+            2, 64, 72, 230, 129, 129, 48, 138, 134, 87, 106, 123, 231, 247, 165, 173, 216, 194, 115, 198, 228, 223, 209,
+            120,
+            46, 114, 68, 92, 75, 117, 170, 214, 140, 131, 147, 208, 181, 19, 193, 157, 178, 186, 87, 246, 178, 101, 166,
+            79,
+            20, 54, 211, 51, 101, 199, 2, 197, 48, 192, 134, 84, 193, 69, 170, 82, 201, 131, 2, 65, 0, 213, 165, 55, 166,
+            131,
+            210, 195, 56, 250, 147, 195, 61, 205, 208, 189, 185, 40, 52, 50, 119, 137, 23, 246, 46, 220, 108, 52, 23, 152,
+            154, 94, 32, 144, 195, 184, 249, 21, 168, 12, 57, 222, 18, 60, 117, 81, 157, 72, 30, 155, 190, 165, 242, 228,
+            139,
+            240, 184, 145, 170, 103, 210, 160, 161, 135, 13]);
+      let keyPair = await genKeyPairByData(pkData, skData);
+      let pubKey = keyPair.pubKey;
+      let priKey = keyPair.priKey;
+      let message = 'This is a test';
+      // Encode the string as Uint8Array using utf-8.
+      let plainText: cryptoFramework.DataBlob = { data: new Uint8Array(buffer.from(message, 'utf-8').buffer) };
+      let encryptText = await encryptMessagePromise(pubKey, plainText);
+      let decryptText = await decryptMessagePromise(priKey, encryptText);
+      if (plainText.data.toString() === decryptText.data.toString()) {
+        console.info('decrypt ok.');
+        // Decode the Uint8Array to string using utf-8.
+        let messageDecrypted = buffer.from(decryptText.data).toString('utf-8');
+        console.info('decrypted result string: ' + messageDecrypted);
+      } else {
+        console.error('decrypt failed.');
+        // ...
+      }
+    } catch (err) {
+      let e: BusinessError = err as BusinessError;
+      console.error(`call failed: errCode: ${e.code}, errMsg: ${e.message}`);
+      // ...
     }
   }
   ```
@@ -130,11 +165,12 @@ For the corresponding algorithm specifications, see [Asymmetric Key Encryption a
 - Synchronous method example:
 
   <!-- @[rsa_pkcs1_encrypt_decrypt_sync](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/CryptoArchitectureKit/EncryptionDecryption/EncryptionDecryptionGuidanceRSA/entry/src/main/ets/pages/rsa_pkcs1/RSAPKCS1Sync.ets) -->
-  
+
   ``` TypeScript
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { buffer } from '@kit.ArkTS';
-  
+  import { BusinessError } from '@kit.BasicServicesKit';
+
   // Encrypt the message.
   function encryptMessage(publicKey: cryptoFramework.PubKey, plainText: cryptoFramework.DataBlob) {
     let cipher = cryptoFramework.createCipher('RSA1024|PKCS1');
@@ -142,7 +178,7 @@ For the corresponding algorithm specifications, see [Asymmetric Key Encryption a
     let encryptData = cipher.doFinalSync(plainText);
     return encryptData;
   }
-  
+
   // Decrypt the message.
   function decryptMessage(privateKey: cryptoFramework.PriKey, cipherText: cryptoFramework.DataBlob) {
     let decoder = cryptoFramework.createCipher('RSA1024|PKCS1');
@@ -150,7 +186,7 @@ For the corresponding algorithm specifications, see [Asymmetric Key Encryption a
     let decryptData = decoder.doFinalSync(cipherText);
     return decryptData;
   }
-  
+
   // Generate an RSA key pair.
   function genKeyPairByData(pubKeyData: Uint8Array, priKeyData: Uint8Array) {
     let pubKeyBlob: cryptoFramework.DataBlob = { data: pubKeyData };
@@ -160,7 +196,7 @@ For the corresponding algorithm specifications, see [Asymmetric Key Encryption a
     console.info('convertKeySync result: success.');
     return keyPair;
   }
-  
+
   function main() {
     let pkData =
       new Uint8Array([48, 129, 159, 48, 13, 6, 9, 42, 134, 72, 134, 247, 13, 1, 1, 1, 5, 0, 3, 129, 141, 0, 48, 129, 137,
@@ -197,22 +233,30 @@ For the corresponding algorithm specifications, see [Asymmetric Key Encryption a
         210, 195, 56, 250, 147, 195, 61, 205, 208, 189, 185, 40, 52, 50, 119, 137, 23, 246, 46, 220, 108, 52, 23, 152,
         154, 94, 32, 144, 195, 184, 249, 21, 168, 12, 57, 222, 18, 60, 117, 81, 157, 72, 30, 155, 190, 165, 242, 228, 139,
         240, 184, 145, 170, 103, 210, 160, 161, 135, 13]);
-    let keyPair = genKeyPairByData(pkData, skData);
-    let pubKey = keyPair.pubKey;
-    let priKey = keyPair.priKey;
-    let message = 'This is a test';
-    // Decode the string into a Uint8Array using UTF-8.
-    let plainText: cryptoFramework.DataBlob = { data: new Uint8Array(buffer.from(message, 'utf-8').buffer) };
-    let encryptText = encryptMessage(pubKey, plainText);
-    let decryptText = decryptMessage(priKey, encryptText);
-    if (plainText.data.toString() === decryptText.data.toString()) {
-      console.info('decrypt ok.');
-      // Encode the Uint8Array into a string using UTF-8.
-      let messageDecrypted = buffer.from(decryptText.data).toString('utf-8');
-      console.info('decrypted result string: ' + messageDecrypted);
-    } else {
-      console.error('decrypt failed.');
+    try {
+      let keyPair = genKeyPairByData(pkData, skData);
+      let pubKey = keyPair.pubKey;
+      let priKey = keyPair.priKey;
+      let message = 'This is a test';
+      // Encode the string as a Uint8Array using UTF-8.
+      let plainText: cryptoFramework.DataBlob = { data: new Uint8Array(buffer.from(message, 'utf-8').buffer) };
+      let encryptText = encryptMessage(pubKey, plainText);
+      let decryptText = decryptMessage(priKey, encryptText);
+      if (plainText.data.toString() === decryptText.data.toString()) {
+        console.info('decrypt ok.');
+        // Decode the Uint8Array to a string using UTF-8.
+        let messageDecrypted = buffer.from(decryptText.data).toString('utf-8');
+        console.info('decrypted result string: ' + messageDecrypted);
+      } else {
+        console.error('decrypt failed.');
+        // ...
+      }
+    } catch (err) {
+      let e: BusinessError = err as BusinessError;
+      console.error(`call failed: errCode: ${e.code}, errMsg: ${e.message}`);
+      // ...
     }
+
   }
   ```
 
@@ -252,6 +296,7 @@ For the corresponding algorithm specifications, see [Asymmetric Key Encryption a
   
   ``` TypeScript
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
+  import { BusinessError } from '@kit.BasicServicesKit';
   import { buffer } from '@kit.ArkTS';
   
   // Encrypt the message in segments.
@@ -295,24 +340,31 @@ For the corresponding algorithm specifications, see [Asymmetric Key Encryption a
   }
   
   async function rsaEncryptLongMessage() {
-    let message = 'This is a long plainText! This is a long plainText! This is a long plainText!' +
-      'This is a long plainText! This is a long plainText! This is a long plainText! This is a long plainText!' +
-      'This is a long plainText! This is a long plainText! This is a long plainText! This is a long plainText!' +
-      'This is a long plainText! This is a long plainText! This is a long plainText! This is a long plainText!' +
-      'This is a long plainText! This is a long plainText! This is a long plainText! This is a long plainText!' +
-      'This is a long plainText! This is a long plainText! This is a long plainText! This is a long plainText!' +
-      'This is a long plainText! This is a long plainText! This is a long plainText! This is a long plainText!' +
-      'This is a long plainText! This is a long plainText! This is a long plainText! This is a long plainText!';
-    let asyKeyGenerator = cryptoFramework.createAsyKeyGenerator('RSA1024'); // Create an asymmetric key generator object.
-    let keyPair = await asyKeyGenerator.generateKeyPair(); // Randomly generate an RSA key pair.
-    let plainText: cryptoFramework.DataBlob = { data: new Uint8Array(buffer.from(message, 'utf-8').buffer) };
-    let encryptText = await rsaEncryptBySegment(keyPair.pubKey, plainText);
-    let decryptText = await rsaDecryptBySegment(keyPair.priKey, encryptText);
-    if (plainText.data.toString() === decryptText.data.toString()) {
-      console.info('decrypt ok.');
-      console.info('decrypt plainText: ' + buffer.from(decryptText.data).toString('utf-8'));
-    } else {
-      console.error('decrypt failed.');
+    try {
+      let message = 'This is a long plainText! This is a long plainText! This is a long plainText!' +
+        'This is a long plainText! This is a long plainText! This is a long plainText! This is a long plainText!' +
+        'This is a long plainText! This is a long plainText! This is a long plainText! This is a long plainText!' +
+        'This is a long plainText! This is a long plainText! This is a long plainText! This is a long plainText!' +
+        'This is a long plainText! This is a long plainText! This is a long plainText! This is a long plainText!' +
+        'This is a long plainText! This is a long plainText! This is a long plainText! This is a long plainText!' +
+        'This is a long plainText! This is a long plainText! This is a long plainText! This is a long plainText!' +
+        'This is a long plainText! This is a long plainText! This is a long plainText! This is a long plainText!';
+      let asyKeyGenerator = cryptoFramework.createAsyKeyGenerator('RSA1024'); // Create an asymmetric key generator object.
+      let keyPair = await asyKeyGenerator.generateKeyPair(); // Randomly generate an RSA key pair.
+      let plainText: cryptoFramework.DataBlob = { data: new Uint8Array(buffer.from(message, 'utf-8').buffer) };
+      let encryptText = await rsaEncryptBySegment(keyPair.pubKey, plainText);
+      let decryptText = await rsaDecryptBySegment(keyPair.priKey, encryptText);
+      if (plainText.data.toString() === decryptText.data.toString()) {
+        console.info('decrypt ok.');
+        console.info('decrypt plainText: ' + buffer.from(decryptText.data).toString('utf-8'));
+      } else {
+        console.error('decrypt failed.');
+        // ...
+      }
+    } catch (err) {
+      let e: BusinessError = err as BusinessError;
+      console.error(`call failed: errCode: ${e.code}, errMsg: ${e.message}`);
+      // ...
     }
   }
   ```
@@ -324,6 +376,7 @@ For the corresponding algorithm specifications, see [Asymmetric Key Encryption a
   
   ``` TypeScript
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
+  import { BusinessError } from '@kit.BasicServicesKit';
   import { buffer } from '@kit.ArkTS';
   
   // Encrypt the message in segments.
@@ -367,24 +420,31 @@ For the corresponding algorithm specifications, see [Asymmetric Key Encryption a
   }
   
   function main() {
-    let message = 'This is a long plainText! This is a long plainText! This is a long plainText!' +
-      'This is a long plainText! This is a long plainText! This is a long plainText! This is a long plainText!' +
-      'This is a long plainText! This is a long plainText! This is a long plainText! This is a long plainText!' +
-      'This is a long plainText! This is a long plainText! This is a long plainText! This is a long plainText!' +
-      'This is a long plainText! This is a long plainText! This is a long plainText! This is a long plainText!' +
-      'This is a long plainText! This is a long plainText! This is a long plainText! This is a long plainText!' +
-      'This is a long plainText! This is a long plainText! This is a long plainText! This is a long plainText!' +
-      'This is a long plainText! This is a long plainText! This is a long plainText! This is a long plainText!';
-    let asyKeyGenerator = cryptoFramework.createAsyKeyGenerator('RSA1024'); // Create an asymmetric key generator object.
-    let keyPair = asyKeyGenerator.generateKeyPairSync(); // Randomly generate an RSA key pair.
-    let plainText: cryptoFramework.DataBlob = { data: new Uint8Array(buffer.from(message, 'utf-8').buffer) };
-    let encryptText = rsaEncryptBySegment(keyPair.pubKey, plainText);
-    let decryptText = rsaDecryptBySegment(keyPair.priKey, encryptText);
-    if (plainText.data.toString() === decryptText.data.toString()) {
-      console.info('decrypt ok.');
-      console.info('decrypt plainText: ' + buffer.from(decryptText.data).toString('utf-8'));
-    } else {
-      console.error('decrypt failed.');
+    try {
+      let message = 'This is a long plainText! This is a long plainText! This is a long plainText!' +
+        'This is a long plainText! This is a long plainText! This is a long plainText! This is a long plainText!' +
+        'This is a long plainText! This is a long plainText! This is a long plainText! This is a long plainText!' +
+        'This is a long plainText! This is a long plainText! This is a long plainText! This is a long plainText!' +
+        'This is a long plainText! This is a long plainText! This is a long plainText! This is a long plainText!' +
+        'This is a long plainText! This is a long plainText! This is a long plainText! This is a long plainText!' +
+        'This is a long plainText! This is a long plainText! This is a long plainText! This is a long plainText!' +
+        'This is a long plainText! This is a long plainText! This is a long plainText! This is a long plainText!';
+      let asyKeyGenerator = cryptoFramework.createAsyKeyGenerator('RSA1024'); // Create an asymmetric key generator object.
+      let keyPair = asyKeyGenerator.generateKeyPairSync(); // Randomly generate an RSA key.
+      let plainText: cryptoFramework.DataBlob = { data: new Uint8Array(buffer.from(message, 'utf-8').buffer) };
+      let encryptText = rsaEncryptBySegment(keyPair.pubKey, plainText);
+      let decryptText = rsaDecryptBySegment(keyPair.priKey, encryptText);
+      if (plainText.data.toString() === decryptText.data.toString()) {
+        console.info('decrypt ok.');
+        console.info('decrypt plainText: ' + buffer.from(decryptText.data).toString('utf-8'));
+      } else {
+        console.error('decrypt failed.');
+        // ...
+      }
+    } catch (err) {
+      let e: BusinessError = err as BusinessError;
+      console.error(`call failed: errCode: ${e.code}, errMsg: ${e.message}`);
+      // ...
     }
   }
   ```
@@ -423,6 +483,7 @@ For the corresponding algorithm specifications, see [Asymmetric Key Encryption a
   
   ``` TypeScript
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
+  import { BusinessError } from '@kit.BasicServicesKit';
   import { buffer } from '@kit.ArkTS';
   
   // Construct RSA asymmetric key pair parameters based on the key parameter attributes.
@@ -453,61 +514,68 @@ For the corresponding algorithm specifications, see [Asymmetric Key Encryption a
   }
   
   async function rsaUseSpecDecryptOAEPPromise() {
-    let plan = 'This is a test';
-    // Obtain the RSA key pair parameter object.
-    let rsaKeyPairSpec = genRsa2048KeyPairSpec();
-    // Generate an RSA key pair based on the RSA key pair parameters.
-    let rsaGeneratorSpec = cryptoFramework.createAsyKeyGeneratorBySpec(rsaKeyPairSpec);
-    let cipher = cryptoFramework.createCipher('RSA2048|PKCS1_OAEP|SHA256|MGF1_SHA1');
-    let decoder = cryptoFramework.createCipher('RSA2048|PKCS1_OAEP|SHA256|MGF1_SHA1');
-    // RSA encryption and decryption PKCS1-OAEP mode padding byte stream P.
-    let pSource = new Uint8Array([1, 2, 3, 4]);
-    let input: cryptoFramework.DataBlob = { data: new Uint8Array(buffer.from(plan, 'utf-8').buffer) };
-    // Generate a key pair.
-    let keyPair = await rsaGeneratorSpec.generateKeyPair();
-    // Initialize the encryption operation.
-    await cipher.init(cryptoFramework.CryptoMode.ENCRYPT_MODE, keyPair.pubKey, null);
-    // The get and set operations can be placed after the Cipher object init. Perform set and get operations on the cipher here.
-    cipher.setCipherSpec(cryptoFramework.CipherSpecItem.OAEP_MGF1_PSRC_UINT8ARR, pSource);
-    let retP = cipher.getCipherSpec(cryptoFramework.CipherSpecItem.OAEP_MGF1_PSRC_UINT8ARR);
-    // Compare whether the P byte stream obtained by get is consistent with the P byte stream set.
-    if (retP.toString() != pSource.toString()) {
-      console.error('error init pSource ' + retP);
-    } else {
-      console.info('pSource changed == ' + retP);
-    }
-    // Perform the get operation for other OAEP parameters.
-    let md = cipher.getCipherSpec(cryptoFramework.CipherSpecItem.OAEP_MD_NAME_STR);
-    console.info('md == ' + md);
-    let mgf = cipher.getCipherSpec(cryptoFramework.CipherSpecItem.OAEP_MGF_NAME_STR);
-    console.info('mgf == ' + mgf);
-    let mgf1Md = cipher.getCipherSpec(cryptoFramework.CipherSpecItem.OAEP_MGF1_MD_STR);
-    console.info('mgf1Md == ' + mgf1Md);
-    let cipherDataBlob = await cipher.doFinal(input);
-    // The get and set operations can be placed before the init of the Cipher object and are equivalent to those after init. Here, set and get operations are performed on the decoder.
-    decoder.setCipherSpec(cryptoFramework.CipherSpecItem.OAEP_MGF1_PSRC_UINT8ARR, pSource);
-    retP = decoder.getCipherSpec(cryptoFramework.CipherSpecItem.OAEP_MGF1_PSRC_UINT8ARR);
-    // Compare whether the P byte stream obtained by get is consistent with the P byte stream set.
-    if (retP.toString() != pSource.toString()) {
-      console.error('error init pSource ' + retP);
-    } else {
-      console.info('pSource changed == ' + retP);
-    }
-    // Perform the get operation for other OAEP parameters.
-    md = decoder.getCipherSpec(cryptoFramework.CipherSpecItem.OAEP_MD_NAME_STR);
-    console.info('md == ' + md);
-    mgf = decoder.getCipherSpec(cryptoFramework.CipherSpecItem.OAEP_MGF_NAME_STR);
-    console.info('mgf == ' + mgf);
-    mgf1Md = decoder.getCipherSpec(cryptoFramework.CipherSpecItem.OAEP_MGF1_MD_STR);
-    console.info('mgf1Md == ' + mgf1Md);
-    // Initialize the decryption operation.
-    await decoder.init(cryptoFramework.CryptoMode.DECRYPT_MODE, keyPair.priKey, null);
-    let decodeData = await decoder.doFinal(cipherDataBlob);
-    // Decryption succeeded.
-    if (decodeData.data.toString() === input.data.toString()) {
-      console.info('oaep decrypt result: success.');
-    } else {
-      console.error('oaep decrypt result: fail.');
+    try {
+      let plan = 'This is a test';
+      // Obtain the RSA key pair key parameter object.
+      let rsaKeyPairSpec = genRsa2048KeyPairSpec();
+      // Generate an RSA key pair based on the RSA key pair parameters.
+      let rsaGeneratorSpec = cryptoFramework.createAsyKeyGeneratorBySpec(rsaKeyPairSpec);
+      let cipher = cryptoFramework.createCipher('RSA2048|PKCS1_OAEP|SHA256|MGF1_SHA1');
+      let decoder = cryptoFramework.createCipher('RSA2048|PKCS1_OAEP|SHA256|MGF1_SHA1');
+      // RSA encryption/decryption in PKCS1-OAEP mode pads byte stream P.
+      let pSource = new Uint8Array([1, 2, 3, 4]);
+      let input: cryptoFramework.DataBlob = { data: new Uint8Array(buffer.from(plan, 'utf-8').buffer) };
+      // Generate a key pair.
+      let keyPair = await rsaGeneratorSpec.generateKeyPair();
+      // Initialize the encryption operation.
+      await cipher.init(cryptoFramework.CryptoMode.ENCRYPT_MODE, keyPair.pubKey, null);
+      // The get and set operations can be placed after the Cipher object init. Here, set and get operations are performed on cipher.
+      cipher.setCipherSpec(cryptoFramework.CipherSpecItem.OAEP_MGF1_PSRC_UINT8ARR, pSource);
+      let retP = cipher.getCipherSpec(cryptoFramework.CipherSpecItem.OAEP_MGF1_PSRC_UINT8ARR);
+      // Compare whether the P byte stream obtained by get is consistent with the P byte stream set.
+      if (retP.toString() != pSource.toString()) {
+        console.error('error init pSource ' + retP);
+      } else {
+        console.info('pSource changed == ' + retP);
+      }
+      // Perform the get operation for other OAEP parameters.
+      let md = cipher.getCipherSpec(cryptoFramework.CipherSpecItem.OAEP_MD_NAME_STR);
+      console.info('md == ' + md);
+      let mgf = cipher.getCipherSpec(cryptoFramework.CipherSpecItem.OAEP_MGF_NAME_STR);
+      console.info('mgf == ' + mgf);
+      let mgf1Md = cipher.getCipherSpec(cryptoFramework.CipherSpecItem.OAEP_MGF1_MD_STR);
+      console.info('mgf1Md == ' + mgf1Md);
+      let cipherDataBlob = await cipher.doFinal(input);
+      // The get and set operations can be placed before the Cipher object init and are equivalent to those after init. Here, set and get operations are performed on decoder.
+      decoder.setCipherSpec(cryptoFramework.CipherSpecItem.OAEP_MGF1_PSRC_UINT8ARR, pSource);
+      retP = decoder.getCipherSpec(cryptoFramework.CipherSpecItem.OAEP_MGF1_PSRC_UINT8ARR);
+      // Compare whether the P byte stream obtained by get is consistent with the P byte stream set.
+      if (retP.toString() != pSource.toString()) {
+        console.error('error init pSource ' + retP);
+      } else {
+        console.info('pSource changed == ' + retP);
+      }
+      // Perform the get operation for other OAEP parameters.
+      md = decoder.getCipherSpec(cryptoFramework.CipherSpecItem.OAEP_MD_NAME_STR);
+      console.info('md == ' + md);
+      mgf = decoder.getCipherSpec(cryptoFramework.CipherSpecItem.OAEP_MGF_NAME_STR);
+      console.info('mgf == ' + mgf);
+      mgf1Md = decoder.getCipherSpec(cryptoFramework.CipherSpecItem.OAEP_MGF1_MD_STR);
+      console.info('mgf1Md == ' + mgf1Md);
+      // Initialize the decryption operation.
+      await decoder.init(cryptoFramework.CryptoMode.DECRYPT_MODE, keyPair.priKey, null);
+      let decodeData = await decoder.doFinal(cipherDataBlob);
+      // Decryption successful.
+      if (decodeData.data.toString() === input.data.toString()) {
+        console.info('oaep decrypt result: success.');
+      } else {
+        console.error('oaep decrypt result: fail.');
+        // ...
+      }
+    } catch (err) {
+      let e: BusinessError = err as BusinessError;
+      console.error(`call failed: errCode: ${e.code}, errMsg: ${e.message}`);
+      // ...
     }
   }
   ```
@@ -518,6 +586,7 @@ For the corresponding algorithm specifications, see [Asymmetric Key Encryption a
   
   ``` TypeScript
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
+  import { BusinessError } from '@kit.BasicServicesKit';
   import { buffer } from '@kit.ArkTS';
   // Construct RSA asymmetric key pair parameters based on the key parameter attributes.
   function genRsaKeyPairSpec(nIn: bigint, eIn: bigint, dIn: bigint) {
@@ -543,61 +612,68 @@ For the corresponding algorithm specifications, see [Asymmetric Key Encryption a
     return genRsaKeyPairSpec(nIn, eIn, dIn);
   }
   function main() {
-    let plan = 'This is a test';
-    // Obtain the RSA key pair parameter object.
-    let rsaKeyPairSpec = genRsa2048KeyPairSpec();
-    // Generate an RSA key pair based on the RSA key pair parameters.
-    let rsaGeneratorSpec = cryptoFramework.createAsyKeyGeneratorBySpec(rsaKeyPairSpec);
-    let cipher = cryptoFramework.createCipher('RSA2048|PKCS1_OAEP|SHA256|MGF1_SHA1');
-    let decoder = cryptoFramework.createCipher('RSA2048|PKCS1_OAEP|SHA256|MGF1_SHA1');
-    // P byte stream for RSA encryption and decryption in PKCS1-OAEP padding mode.
-    let pSource = new Uint8Array([1, 2, 3, 4]);
-    let input: cryptoFramework.DataBlob = { data: new Uint8Array(buffer.from(plan, 'utf-8').buffer) };
-    // Generate a key pair.
-    let keyPair = rsaGeneratorSpec.generateKeyPairSync();
-    // Initialize the encryption operation.
-    cipher.initSync(cryptoFramework.CryptoMode.ENCRYPT_MODE, keyPair.pubKey, null);
-    // The get and set operations can be placed after the Cipher object init. Here, perform set and get operations on cipher.
-    cipher.setCipherSpec(cryptoFramework.CipherSpecItem.OAEP_MGF1_PSRC_UINT8ARR, pSource);
-    let retP = cipher.getCipherSpec(cryptoFramework.CipherSpecItem.OAEP_MGF1_PSRC_UINT8ARR);
-    // Compare whether the P byte stream obtained by get is consistent with the P byte stream set.
-    if (retP.toString() != pSource.toString()) {
-      console.error('error init pSource ' + retP);
-    } else {
-      console.info('pSource changed == ' + retP);
-    }
-    // Perform get operations on other OAEP parameters.
-    let md = cipher.getCipherSpec(cryptoFramework.CipherSpecItem.OAEP_MD_NAME_STR);
-    console.info('md == ' + md);
-    let mgf = cipher.getCipherSpec(cryptoFramework.CipherSpecItem.OAEP_MGF_NAME_STR);
-    console.info('mgf == ' + mgf);
-    let mgf1Md = cipher.getCipherSpec(cryptoFramework.CipherSpecItem.OAEP_MGF1_MD_STR);
-    console.info('mgf1Md == ' + mgf1Md);
-    let cipherDataBlob = cipher.doFinalSync(input);
-    // The get and set operations can be placed before the Cipher object init and are equivalent to those after init. Here, perform set and get operations on decoder.
-    decoder.setCipherSpec(cryptoFramework.CipherSpecItem.OAEP_MGF1_PSRC_UINT8ARR, pSource);
-    retP = decoder.getCipherSpec(cryptoFramework.CipherSpecItem.OAEP_MGF1_PSRC_UINT8ARR);
-    // Compare whether the P byte stream obtained by get is consistent with the P byte stream set.
-    if (retP.toString() != pSource.toString()) {
-      console.error('error init pSource ' + retP);
-    } else {
-      console.info('pSource changed == ' + retP);
-    }
-    // Perform get operations on other OAEP parameters.
-    md = decoder.getCipherSpec(cryptoFramework.CipherSpecItem.OAEP_MD_NAME_STR);
-    console.info('md == ' + md);
-    mgf = decoder.getCipherSpec(cryptoFramework.CipherSpecItem.OAEP_MGF_NAME_STR);
-    console.info('mgf == ' + mgf);
-    mgf1Md = decoder.getCipherSpec(cryptoFramework.CipherSpecItem.OAEP_MGF1_MD_STR);
-    console.info('mgf1Md == ' + mgf1Md);
-    // Initialize the decryption operation.
-    decoder.initSync(cryptoFramework.CryptoMode.DECRYPT_MODE, keyPair.priKey, null);
-    let decodeData = decoder.doFinalSync(cipherDataBlob);
-    // Decryption succeeded.
-    if (decodeData.data.toString() === input.data.toString()) {
-      console.info('oaep decrypt result: success.');
-    } else {
-      console.error('oaep decrypt result: fail.');
+    try {
+      let plan = 'This is a test';
+      // Obtain the RSA key pair key parameter object.
+      let rsaKeyPairSpec = genRsa2048KeyPairSpec();
+      // Generate an RSA key pair based on the RSA key pair parameters.
+      let rsaGeneratorSpec = cryptoFramework.createAsyKeyGeneratorBySpec(rsaKeyPairSpec);
+      let cipher = cryptoFramework.createCipher('RSA2048|PKCS1_OAEP|SHA256|MGF1_SHA1');
+      let decoder = cryptoFramework.createCipher('RSA2048|PKCS1_OAEP|SHA256|MGF1_SHA1');
+      // RSA encryption and decryption PKCS1-OAEP mode padding byte stream P.
+      let pSource = new Uint8Array([1, 2, 3, 4]);
+      let input: cryptoFramework.DataBlob = { data: new Uint8Array(buffer.from(plan, 'utf-8').buffer) };
+      // Generate a key pair.
+      let keyPair = rsaGeneratorSpec.generateKeyPairSync();
+      // Initialize the encryption operation.
+      cipher.initSync(cryptoFramework.CryptoMode.ENCRYPT_MODE, keyPair.pubKey, null);
+      // The get and set operations can be placed after the Cipher object init. Here, set and get operations are performed on cipher.
+      cipher.setCipherSpec(cryptoFramework.CipherSpecItem.OAEP_MGF1_PSRC_UINT8ARR, pSource);
+      let retP = cipher.getCipherSpec(cryptoFramework.CipherSpecItem.OAEP_MGF1_PSRC_UINT8ARR);
+      // Compare whether the P byte stream obtained by get is consistent with the P byte stream set.
+      if (retP.toString() != pSource.toString()) {
+        console.error('error init pSource ' + retP);
+      } else {
+        console.info('pSource changed == ' + retP);
+      }
+      // Perform the get operation for other OAEP parameters.
+      let md = cipher.getCipherSpec(cryptoFramework.CipherSpecItem.OAEP_MD_NAME_STR);
+      console.info('md == ' + md);
+      let mgf = cipher.getCipherSpec(cryptoFramework.CipherSpecItem.OAEP_MGF_NAME_STR);
+      console.info('mgf == ' + mgf);
+      let mgf1Md = cipher.getCipherSpec(cryptoFramework.CipherSpecItem.OAEP_MGF1_MD_STR);
+      console.info('mgf1Md == ' + mgf1Md);
+      let cipherDataBlob = cipher.doFinalSync(input);
+      // The get and set operations can be placed before the Cipher object init, and are equivalent to those after init. Here, set and get operations are performed on decoder.
+      decoder.setCipherSpec(cryptoFramework.CipherSpecItem.OAEP_MGF1_PSRC_UINT8ARR, pSource);
+      retP = decoder.getCipherSpec(cryptoFramework.CipherSpecItem.OAEP_MGF1_PSRC_UINT8ARR);
+      // Compare whether the P byte stream obtained by get is consistent with the P byte stream set.
+      if (retP.toString() != pSource.toString()) {
+        console.error('error init pSource ' + retP);
+      } else {
+        console.info('pSource changed == ' + retP);
+      }
+      // Perform the get operation for other OAEP parameters.
+      md = decoder.getCipherSpec(cryptoFramework.CipherSpecItem.OAEP_MD_NAME_STR);
+      console.info('md == ' + md);
+      mgf = decoder.getCipherSpec(cryptoFramework.CipherSpecItem.OAEP_MGF_NAME_STR);
+      console.info('mgf == ' + mgf);
+      mgf1Md = decoder.getCipherSpec(cryptoFramework.CipherSpecItem.OAEP_MGF1_MD_STR);
+      console.info('mgf1Md == ' + mgf1Md);
+      // Initialize the decryption operation.
+      decoder.initSync(cryptoFramework.CryptoMode.DECRYPT_MODE, keyPair.priKey, null);
+      let decodeData = decoder.doFinalSync(cipherDataBlob);
+      // Decryption successful.
+      if (decodeData.data.toString() === input.data.toString()) {
+        console.info('oaep decrypt result: success.');
+      } else {
+        console.error('oaep decrypt result: fail.');
+        // ...
+      }
+    } catch (err) {
+      let e: BusinessError = err as BusinessError;
+      console.error(`call failed: errCode: ${e.code}, errMsg: ${e.message}`);
+      // ...
     }
   }
   ```

@@ -6,6 +6,7 @@
 <!--Designer: @zhouben25-->
 <!--Tester: @leetestnady-->
 <!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=3ed06ec8de1d13336bc5f76eb0558064c6262937 translatedAt=2026-11-28T00:49:41.264Z pushedAt=2026-11-28T02:39:34.658Z nl=1 -->
 
 ## Overview
 
@@ -15,7 +16,7 @@ If an application needs to execute a non-real-time task after switching to the b
 
 ### Working Principle
 
-**Figure 1** Working principle of deferred task scheduling 
+**Figure 1** Working principle of deferred task scheduling  
 ![WorkScheduler](figures/WorkScheduler.png)
 
 An application calls the deferred task API to add, delete, and query deferred tasks. The deferred task management module determines the scheduling time based on the task conditions (set by the [WorkInfo](../reference/apis-backgroundtasks-kit/js-apis-resourceschedule-workScheduler.md#workinfo) parameter, including the network type, charging type, and storage status) and system status (including the memory, power consumption, device temperature, and user habits).
@@ -25,11 +26,11 @@ When the scheduling conditions are met or the task scheduling ends, the system c
 
 ### Constraints
 
-- **Quantity limit**: An application can request a maximum of 10 deferred tasks during a time segment.
+- **Quantity limit**: An application can request a maximum of 10 deferred tasks at the same time.
 
-- **Execution frequency limit**: The system controls the execution frequency of deferred tasks <!--RP1-->based on the application activity group in the [device usage statistics](../reference/apis-backgroundtasks-kit/js-apis-resourceschedule-deviceUsageStatistics-sys.md)<!--RP1End-->. <!--Del-->Applications that request the WORK_SCHEDULER resource are placed in the efficiency resource exemption group.<!--DelEnd-->
+- **Execution frequency limit**: The system performs hierarchical control over deferred tasks based on <!--RP1-->the active application group in the [device usage statistics](../reference/apis-backgroundtasks-kit/js-apis-resourceschedule-deviceUsageStatistics-sys.md)<!--RP1End-->, limiting the execution frequency of deferred task scheduling. <!--Del-->Applications that request the WORK_SCHEDULER resource through the energy efficiency resource API are placed in the energy efficiency resource exemption group.<!--DelEnd-->
 
-  **Table 1** Application activity groups  
+  **Table 1** Application activity groups   
   | Group| Deferred Task Execution Frequency|
   | -------- | -------- |
   | Group of active applications| At a minimum interval of 2 hours|
@@ -40,9 +41,9 @@ When the scheduling conditions are met or the task scheduling ends, the system c
   | Group of applications never used| Forbidden|
   | <!--DelRow-->Exemption group for efficiency resources| No restriction|
   
-- **Timeout**: The WorkSchedulerExtensionAbility can run for a maximum of 2 minutes for a single callback. If the application does not cancel the deferred task upon a timeout, the system forcibly terminates the process for the WorkSchedulerExtensionAbility. <!--Del-->Privileged system applications can request the WORK_SCHEDULER resource to extend the duration to 20 minutes in the charging state and 10 minutes in the non-charging state.<!--DelEnd-->
+- **Timeout**: The WorkSchedulerExtensionAbility can run for a maximum of 2 minutes for a single callback. If the application does not cancel the deferred task upon a timeout, the system forcibly terminates the corresponding Extension process. <!--Del-->Privileged system applications can request the WORK_SCHEDULER resource through the energy efficiency resource API to extend the duration of a single callback to 20 minutes in the charging state and 10 minutes in the non-charging state.<!--DelEnd-->
 
-- **Scheduling delay**: The system schedules deferred tasks in a unified manner based on the memory, power consumption, device temperature, and user habits. For example, when the system memory resources are insufficient or the temperature reaches a certain level, the system delays task scheduling.
+- **Scheduling delay**: The system schedules deferred tasks in a unified manner based on the memory, power consumption, device temperature, and user usage habits. For example, when the system memory resources are insufficient or the temperature reaches a certain level, the system defers task scheduling.
 
 - For details about the restrictions on calling [WorkSchedulerExtensionAbility](../reference/apis-backgroundtasks-kit/js-apis-WorkSchedulerExtensionAbility.md) APIs, see [Constraints](../reference/apis-backgroundtasks-kit/js-apis-WorkSchedulerExtensionAbility.md#constraints).
 
@@ -56,7 +57,7 @@ The table below lists the APIs used for developing deferred tasks. For details a
 | -------- | -------- |
 | [startWork(work: WorkInfo): void](../reference/apis-backgroundtasks-kit/js-apis-resourceschedule-workScheduler.md#workschedulerstartwork) | Start a deferred task.|
 | [stopWork(work: WorkInfo, needCancel?: boolean): void](../reference/apis-backgroundtasks-kit/js-apis-resourceschedule-workScheduler.md#workschedulerstopwork) | Cancel the deferred task.|
-| [getWorkStatus(workId: number, callback: AsyncCallback&lt;WorkInfo&gt;): void](../reference/apis-backgroundtasks-kit/js-apis-resourceschedule-workScheduler.md#workschedulergetworkstatus) | Obtains the information about a deferred task. This API uses an asynchronous callback to return the result.|
+| [getWorkStatus(workId: number, callback : AsyncCallback\<WorkInfo>): void](../reference/apis-backgroundtasks-kit/js-apis-resourceschedule-workScheduler.md#workschedulergetworkstatus) | Obtains the information about a deferred task. This API uses an asynchronous callback to return the result. |
 | [getWorkStatus(workId: number): Promise&lt;WorkInfo&gt;](../reference/apis-backgroundtasks-kit/js-apis-resourceschedule-workScheduler.md#workschedulergetworkstatus-1) | Obtains the information about a deferred task. This API uses a promise to return the result.|
 | [obtainAllWorks(callback: AsyncCallback&lt;Array&lt;WorkInfo&gt;&gt;): void](../reference/apis-backgroundtasks-kit/js-apis-resourceschedule-workScheduler.md#workschedulerobtainallworks10) | Obtains all the deferred tasks. This API uses an asynchronous callback to return the result.|
 | [obtainAllWorks(): Promise&lt;Array&lt;WorkInfo&gt;&gt;](../reference/apis-backgroundtasks-kit/js-apis-resourceschedule-workScheduler.md#workschedulerobtainallworks)  | Obtains all the deferred tasks. This API uses a promise to return the result.|
@@ -77,9 +78,9 @@ The table below lists the APIs used for developing deferred task scheduling call
 
 The development of deferred task scheduling consists of two steps: implementing the deferred task scheduling capability and implementing deferred task scheduling.
 
-1. **Implementing the deferred task scheduling capability**: Implement the callbacks for starting and stopping the WorkSchedulerExtensionAbility.
+1. **Implementing the deferred task scheduling capability**: Implement the callback APIs for starting and stopping the WorkSchedulerExtensionAbility.
 
-2. **Implementing deferred task scheduling**: Call the **WorkScheduler** APIs to start and stop delayed tasks.
+2. **Implementing deferred task scheduling**: Call the deferred task APIs to request and cancel deferred tasks.
 
 ### Implementing Callbacks for Work Scheduler
 
@@ -96,7 +97,7 @@ The development of deferred task scheduling consists of two steps: implementing 
    ```
 
 3. Implement the lifecycle callbacks for the WorkSchedulerExtensionAbility.
-   <!-- @[workSchedulerExtension](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/BackGroundTasksKit/WorkScheduler/entry/src/main/ets/WorkSchedulerAbility/WorkSchedulerAbility.ets) --> 
+   <!-- @[workSchedulerExtension](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/BackGroundTasksKit/WorkScheduler/entry/src/main/ets/WorkSchedulerAbility/WorkSchedulerAbility.ets) -->
    
    ``` TypeScript
    export default class WorkSchedulerAbility extends WorkSchedulerExtensionAbility {
@@ -104,8 +105,6 @@ The development of deferred task scheduling consists of two steps: implementing 
      onWorkStart(workInfo: workScheduler.WorkInfo) {
        // ...
        console.info(`onWorkStart, workInfo = ${JSON.stringify(workInfo)}`);
-       // Print the parameter, for example, key1, in parameters.
-       console.info(`work info parameters: ${JSON.parse(workInfo.parameters?.toString()).key1}`);
      }
    
      // Callback invoked when the deferred task ends. This callback is triggered when the deferred task times out for 2 minutes or the stopWork API is called to cancel the task.
@@ -193,15 +192,15 @@ The development of deferred task scheduling consists of two steps: implementing 
    ```
 
 ### Verifying Deferred Task Scheduling
-Check whether the **onWorkStart** and **onWorkStop** methods of WorkSchedulerExtensionAbility are correctly implemented and can be successfully called.
+Verify that the deferred task `WorkSchedulerExtensionAbility` callback methods `onWorkStart` and `onWorkStop` are implemented correctly and can be successfully called back.
 
    After the deferred task is requested, its callback can be triggered only when the required conditions are met. To quickly perform the verification, trigger the callback manually using the following [hidumper](../dfx/hidumper.md) command.
    
    > **NOTE**
    > 
-   > - `-s 1904`: sends a command to the WorkScheduler system service (1904 is the service ID).
-   > - `-a`: carries additional parameters, which must be enclosed in quotation marks.
-   > - `-t`: specifies the target application package name and **ExtensionAbility** name. The example values `com.example.application` and `MyWorkSchedulerExtensionAbility` need to be replaced with actual ones.
+   > - `-s 1904`: Sends a command to the WorkScheduler system service (1904 is the service ID).
+   > - `-a`: Carries additional parameters, which must be enclosed in quotation marks.
+   > - `-t`: Specifies the target application bundle name and ExtensionAbility name. Replace `com.example.application` and `MyWorkSchedulerExtensionAbility` in the example with actual values.
    
    ```ts
    $ hidumper -s 1904 -a '-t com.example.application MyWorkSchedulerExtensionAbility'
@@ -216,7 +215,4 @@ Check whether the **onWorkStart** and **onWorkStop** methods of WorkSchedulerExt
 
 The following sample is provided to help you better understand how to develop deferred task scheduling:
 
-- [Delayed Task Scheduling (ArkTS, API version 9)](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/BackGroundTasksKit/WorkScheduler)
-
-
-<!--no_check-->
+- [Delayed Task Scheduling (ArkTS, API Version 9)](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/BackGroundTasksKit/WorkScheduler)

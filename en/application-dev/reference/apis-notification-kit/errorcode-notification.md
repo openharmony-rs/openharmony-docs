@@ -5,7 +5,7 @@
 <!--Designer: @wangsen1994-->
 <!--Tester: @wanghong1997-->
 <!--Adviser: @fang-jinxu-->
-<!-- md-trans-meta sourceCommit=1ded46b3f2c6157598c112b16f192beb1f37cf1d translatedAt=2026-10-08T02:17:01.946Z pushedAt=2026-10-08T09:16:37.144Z -->
+<!-- md-trans-meta sourceCommit=7d7be7746c79d99fc9a1c736eb28101a77efb468 translatedAt=2026-11-26T12:01:27.733Z pushedAt=2026-11-27T09:24:32.925Z nl=1 -->
 
 > **NOTE**
 >
@@ -412,7 +412,6 @@ Device connection error.
 Make sure that devices (for example, the mobile phone and the watch) are properly connected.
 <!--DelEnd-->
 
-<!--Del-->
 ## 1600022 Invalid Bundle Information
 
 **Error Message**
@@ -430,7 +429,6 @@ The specified bundle name does not exist.
 **Solution**
 
 Check whether the bundle information is correct.
-<!--DelEnd-->
 
 ## 1600023 NotificationSubscriberExtensionAbility Not Implemented
 
@@ -543,11 +541,11 @@ The current notification does not support this API.
 
 **Possible Causes**
 
-When setting [notification snooze](../../notification/notification-glossary.md#notification-snooze), the notification type is a third-party live view, a system live view, or another type that cannot be deleted.
+The notification is a third-party live view notification, a system live view notification, or another type that cannot be deleted when the user snoozes the notification.
 
 **Solution**
 
-Check whether the notification is third-party live view notification, system live view notification, or other types that cannot be deleted when you set the notification snooze.
+Check whether the notification is a third-party live view notification, a system live view notification, or another type that cannot be deleted when you set the notification snooze.
 <!--DelEnd-->
 
 ## 1600029 Failed to Find the ExtensionAbility for the Custom Extension Area of the Live View Widget

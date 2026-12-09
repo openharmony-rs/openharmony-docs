@@ -6,7 +6,6 @@
 <!--Designer: @linshuqing; @hehehe-li-->
 <!--Tester: @leiyuqian-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=85e783728a95eed12292a72918842dfb2bf0bbc4 translatedAt=2026-10-30T08:56:46.445Z pushedAt=2026-10-31T00:40:12.188Z nl=1 -->
 
 All the permissions in this topic are available to all applications and granted by the user.
 
@@ -264,6 +263,22 @@ Allows an application to read media files from and write media files into the us
 **Substitute**:
 
 See the [alternative solution of the **Files** permission group](app-permission-group-list.md#filesdeprecated).
+
+## ohos.permission.WINDOW_CAPTURE
+
+Allows an application to obtain the content of a specified window and capture screenshots of it.
+
+With this permission, the application can query the ID of a specified window and the package name of the application that owns it, and take screenshots of that window.
+
+This permission applies to window content awareness scenarios for agent applications, such as passing the window content to a large language model (LLM) for analysis.
+
+**Permission level**: normal
+
+**Authorization mode**: user_grant
+
+**Supported devices**: PCs/2-in-1 devices | tablets
+
+**Valid since**: 26.1.0
 
 ## ohos.permission.DISABLE_SCREEN_PRIVACY_PROTECTION
 

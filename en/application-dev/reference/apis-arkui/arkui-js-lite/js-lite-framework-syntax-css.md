@@ -1,12 +1,13 @@
 # CSS
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @yihao-lin-->
+<!--Owner: @zhou-chaobo-->
 <!--Designer: @piggyguy-->
 <!--Tester: @songyanhong-->
 <!--Adviser: @Brilliantry_Rui-->
+<!-- md-trans-meta sourceCommit=3b17ae247298f1cf952b1cbdcb60f1ff0e80beac translatedAt=2026-11-30T12:29:33.691Z pushedAt=2026-12-02T10:14:02.364Z nl=1 -->
 
-Cascading Style Sheets (CSS) is a language used to describe the HML page structure. All HML components have default styles. You can customize styles for these components using CSS to design various pages.
+Cascading Style Sheets (CSS) is a language used to describe the HML page style. All components have default styles. Different styles can also be customized for components and pages in the page CSS style file.
 
 
 ## Style Import
@@ -105,9 +106,9 @@ A CSS pseudo-class is a keyword added to a selector that specifies a special sta
 | Name      | Available Components                               | Description                                      |
 | -------- | ----------------------------------- | ---------------------------------------- |
 | :active  | input[type="button"]           | Selects the element activated by a user, for example, a pressed button. Only the **background-color** and **background-image** attributes can be set for the pseudo-class selector on lite wearables.|
-| :checked | input[type="checkbox", type="radio"]| Selects the element whose **checked** attribute is **true**. Only the **background-color** and **background-image** attributes can be set for the pseudo-class selector on lite wearables.|
+| :checked | input[type="checkbox"], input[type="radio"] | Selects the element whose **checked** attribute is **true**. Only the **background-color** and **background-image** attributes can be set for the pseudo-class selector on lite wearables. |
 
-The following is an example for you to use the **:active** pseudo-class to control the style when a user presses the button. 
+The following is an example for you to use the **:active** pseudo-class to control the style when a user presses the button.
 
 
 ```html
@@ -128,7 +129,7 @@ The following is an example for you to use the **:active** pseudo-class to contr
 
 ## Precompiled Styles
 
-Precompilation is a program that uses specific syntax to generate CSS files. It provides variables and calculation, helping you define component styles more conveniently. Currently, Less, Sass, and Scss are supported. To use precompiled styles, change the suffix of the original **.css** file. For example, change **index.css** to **index.less**, **index.sass**, or **index.scss**.
+Style precompilation supports using specific syntax to generate CSS, and provides variables and calculation, making it convenient to define component styles. Currently, Less, Sass, and SCSS are supported. To use style precompilation, change the suffix of the original CSS file to less, sass, or scss. For example, change index.css to index.less, index.sass, or index.scss.
 
 - The following **index.less** file is changed from **index.css**.
 

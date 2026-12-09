@@ -1,3 +1,11 @@
+---
+kits: ["ArkGraphics 2D"]
+description: "Describes how NativeWindow requests, fills, and submits buffers as a graphics queue producer, including buffer attribute configuration and memory mapping for C/C++ graphics applications."
+keywords: [NativeWindow, producer, graphics queue, buffer request, mmap, memory mapping, XComponent, graphics rendering, camera preview]
+doctype: guide
+status: active
+---
+
 # NativeWindow Development (C/C++)
 <!--Kit: ArkGraphics 2D-->
 <!--Subsystem: Graphics-->
@@ -5,7 +13,8 @@
 <!--Designer: @conan13234-->
 <!--Tester: @nobuggers-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=e5b7b841c52892ad8a5c0485c944bdcf557ee966 translatedAt=2026-10-19T01:28:58.810Z pushedAt=2026-10-19T10:18:46.131Z -->
+<!-- md-trans-meta sourceCommit=b94041a65a2d2e9a7b35063d112c6d2f23b90de2 translatedAt=2026-12-03T02:18:13.579Z nl=1 -->
+
 
 ## Overview
 
@@ -55,7 +64,7 @@ libnative_window.so
         <!-- @[create_native_window](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/NdkNativeWindow/entry/src/main/ets/pages/Index.ets) -->
         
         ``` TypeScript
-        XComponent({ id: 'xcomponentId', type: 'texture', libraryname: 'nativerender' })
+        XComponent({ id: 'xcomponentId', type: XComponentType.TEXTURE, libraryname: 'nativerender' })
           .margin({ bottom: 26 })
           .onLoad((nativeWindowContext) => {
             this.nativeWindowContext = nativeWindowContext as NativeWindowContext;
@@ -220,10 +229,3 @@ libnative_window.so
         return;
     }
     ```
-
-
-## Samples
-
-The following samples are provided to help you better understand how to use the NativeWindow module for development:
-
-- [NativeWindow (API12)](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkGraphics2D/NdkNativeWindow)

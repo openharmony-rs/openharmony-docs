@@ -1,3 +1,11 @@
+---
+kits: ["ArkWeb Kit"]
+description: "Describes how to use `layoutMode` to make the Web component height adapt to the web page content, which is suitable for scenarios where Web and ArkUI components scroll together, such as long articles, and explains the specification constraints and FAQs."
+keywords: [ArkWeb, layoutMode, WebLayoutMode.FIT_CONTENT, adaptive layout, synchronous rendering, overScrollMode, metaviewport, Web component height, scrollbar]
+doctype: guide
+status: active
+---
+
 # Fitting In the Page Content Layout
 <!--Kit: ArkWeb-->
 <!--Subsystem: Web-->
@@ -5,7 +13,7 @@
 <!--Designer: @dzichou-->
 <!--Tester: @ghiker-->
 <!--Adviser: @HelloShuo-->
-<!-- md-trans-meta sourceCommit=e2fe1cbbd7c46a501650bcdaabcac02edf6b0694 translatedAt=2026-09-21T02:11:12.772Z pushedAt=2026-09-21T12:32:49.295Z -->
+<!-- md-trans-meta sourceCommit=eda7769deb8135ebed5b2aeb5427b057f09d74d2 translatedAt=2026-11-27T08:16:35.424Z pushedAt=2026-11-27T08:37:24.709Z nl=1 -->
 
 When using the adaptive page content layout mode of the **Web** component size, [layoutMode](../reference/apis-arkweb/arkts-basic-components-web-attributes.md#layoutmode11)([WebLayoutMode](../reference/apis-arkweb/arkts-basic-components-web-e.md#weblayoutmode11).FIT_CONTENT), the size of the **Web** component can adapt to the page content.
 
@@ -37,7 +45,7 @@ As shown in Figure 3, the height of the **Web** component automatically adapts t
 ## Specifications and Constraints
 
 1. You are advised to set the [rendering mode](web-render-mode.md) to [synchronous](web-render-mode.md#synchronous-rendering-mode) to avoid exceptions (white screen and layout errors) caused by the excessive component size.
-2. You are advised to disable [overScrollMode](../reference/apis-arkweb/arkts-basic-components-web-attributes.md#overscrollmode11). When the overscroll mode is enabled and a user scrolls to the edge of a web page, the **Web** component bounces back with an elastic animation, which conflicts with the rebound of the **Scroll** component and affects the experience.
+2. You are advised to set [overScrollMode](../reference/apis-arkweb/arkts-basic-components-web-attributes.md#overscrollmode11) (over-scroll mode) to disabled. When over-scroll mode is enabled and you slide to the edge of the Web page, the Web component bounces back with an elastic animation, which conflicts with the bounce-back of the Scroll component and affects the user experience.
 3. When [keyboardAvoidMode](../reference/apis-arkweb/arkts-basic-components-web-attributes.md#keyboardavoidmode12) is set to `RESIZE_CONTENT`, this avoidance mode does not take effect.
 4. Page gesture zooming is not supported.
 5. Using the **height** attribute of the **Web** component to change the component height is not supported.
@@ -124,7 +132,7 @@ The code for the **fit_content.html** page is as follows:
             <li><p>Maintenance and debugging capability: DevTools debugging and Crashpad (used to collect Web component crash information).
             </p></li>
             <li><p>
-                Other advanced capabilities: same-layer rendering with system components, network and media playback takeover, and custom input method for Web component text boxes. </p>
+                Other advanced capabilities: same-layer rendering with system components, network hosting for the Web component, media playback hosting for the Web component, and invoking a custom input method from the Web component input box.</p>
             </li>
         </ul>
     </div>

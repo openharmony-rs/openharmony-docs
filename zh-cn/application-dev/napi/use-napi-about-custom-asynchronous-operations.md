@@ -1,5 +1,5 @@
 ---
-kits: ["ArkTS / 方舟编程语言"]
+kits: ["ArkTS Kit / 方舟编程语言"]
 description: "介绍使用Node-API进行自定义异步操作开发，支持Promise和Callback两种异步模型，适用于IO密集型或计算密集型任务的非阻塞处理场景。"
 keywords: [Node-API, 自定义异步操作, Promise, Callback, 异步模型, IO密集型, 计算密集型, 非阻塞]
 doctype: guide
@@ -43,13 +43,19 @@ Node-API接口开发流程参考[使用Node-API实现跨语言交互开发流程
 
 在需要管理异步资源上下文环境的创建和销毁时，可以使用napi_async_init和napi_async_destroy来管理这些环境。需要注意的是，这些函数不支持与async_hook相关的能力，所以在使用时需要注意可能存在的一些限制。
 
+napi_async_init与napi_async_destroy的使用示例合并在下方napi_open_callback_scope、napi_close_callback_scope小节中：先通过napi_async_init创建异步资源上下文环境，在异步操作结束后再通过napi_async_destroy销毁。
+
 ### napi_make_callback
 
 在编写Node-API模块时，异步操作完成后需调用ArkTS回调函数。可使用napi_async_init创建异步资源上下文，再使用napi_make_callback执行ArkTS回调函数。
 
+napi_make_callback的使用示例见下方napi_open_callback_scope、napi_close_callback_scope小节。
+
 ### napi_open_callback_scope、napi_close_callback_scope
 
 在需要创建一个回调作用域来确保异步操作期间ArkTS环境仍然可用时，可以使用napi_open_callback_scope创建回调作用域，然后在异步操作完成后使用napi_close_callback_scope关闭该作用域。
+
+以下示例将上述接口组合使用，演示一次完整的自定义异步操作流程：通过napi_async_init初始化异步上下文，通过napi_open_callback_scope打开回调作用域，通过napi_make_callback执行ArkTS回调函数，再通过napi_close_callback_scope关闭回调作用域，最后通过napi_async_destroy销毁异步上下文。
 
 cpp部分代码
 
@@ -63,7 +69,7 @@ static constexpr int INT_ARG_3 = 3; // 入参索引
 
 static napi_value AsynchronousWork(napi_env env, napi_callback_info info)
 {
-    // 接受四个参数
+    // 接收四个参数
     size_t argc = 4;
     napi_value args[4] = {nullptr};
     // 从回调信息中获取参数

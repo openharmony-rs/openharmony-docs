@@ -5,7 +5,7 @@
 <!--Designer: @zhaolinglan-->
 <!--Tester: @murphy84-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=c066f5124ef720a50174e3224b1ec8b8036dfa24 translatedAt=2026-09-14T06:53:06.332Z pushedAt=2026-09-14T07:44:48.227Z -->
+<!-- md-trans-meta sourceCommit=9135bccd214b4403f559b570823f4d9466d04fc2 translatedAt=2026-12-07T05:08:37.343Z pushedAt=2026-12-08T06:37:13.394Z nl=1 -->
 
 The **@ohos.InputMethodExtensionContext** module is the context of **InputMethodExtensionAbility**, inherited from **ExtensionContext**, and provides context-level operation APIs for input method extension capabilities.
 
@@ -13,7 +13,7 @@ This module is the context class of the input method **ExtensionAbility**, inher
 
 This module provides two core capabilities: (1) destroying the input method ExtensionAbility through **destroy()** to terminate the lifecycle of the input method app; (2) starting the target app through **startAbility()** so that the input method app can launch other abilities for interaction, expanding the flexibility and extensibility of input method features.
 
-Use this module when you develop an input method ExtensionAbility and need to perform context-level operations during its lifecycle. Typical scenarios include: the input method app actively destroys itself in the **onDestroy** callback, and the input method app needs to start the settings page or other auxiliary apps.
+Use this module when you develop an input method ExtensionAbility and need to perform context-level operations during its lifecycle. Typical scenarios include: The input method app actively destroys itself in the **onDestroy** callback, and the input method app needs to start the settings page or other auxiliary apps.
 
 > **NOTE**
 >
@@ -109,6 +109,15 @@ Destroys this input method. This API uses an asynchronous callback to return the
 | -------- | -------------------- | ---- | ------------------------------------------------------------ |
 | callback | [AsyncCallback](../apis-basic-services-kit/js-apis-base.md#asynccallback)&lt;void&gt;  | Yes   | Callback function. If the input method app is destroyed successfully, err is undefined; otherwise, it is an error object. |
 
+**Error codes**
+
+For details about the following error codes, see [Ability Error Codes](../apis-ability-kit/errorcode-ability.md).
+
+| ID | Error Message |
+| -------- | -------- |
+| 16000011 | The context does not exist. |
+| 16000050 | Ability management request failed. Possible causes include failure to connect to the system service or failure of the system service to communicate with a dependent module. |
+
 **Example**
 
 ```ts
@@ -152,6 +161,15 @@ Destroys this input method. This API uses a promise to return the result.
 | Type | Description |
 | -------- | -------- |
 | Promise&lt;void&gt;  | Promise that returns no value. |
+
+**Error codes**
+
+For details about the following error codes, see [Ability Error Codes](../apis-ability-kit/errorcode-ability.md).
+
+| ID | Error Message |
+| -------- | -------- |
+| 16000011 | The context does not exist. |
+| 16000050 | Ability management request failed. Possible causes include failure to connect to the system service or failure of the system service to communicate with a dependent module. |
 
 **Example**
 

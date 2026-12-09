@@ -1,11 +1,11 @@
 # @ohos.multimedia.avCastPicker (AVCastPicker)
 <!--Kit: AVSession Kit-->
 <!--Subsystem: Multimedia-->
-<!--Owner: @ccfriend; @devil_red-->
-<!--Designer: @ccfriend-->
+<!--Owner: @gcw_7KSyM10J; @devil_red-->
+<!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chenmingxi1_huawei-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=46feed4577bffdfe046a46315f0b167380ccfaa2 translatedAt=2026-09-01T13:13:31.845Z pushedAt=2026-09-07T11:50:25.143Z -->
+<!-- md-trans-meta sourceCommit=bfa7b06f51711f609e34fec6399c10b909c2ba85 translatedAt=2026-12-03T10:48:31.673Z pushedAt=2026-12-04T02:11:19.059Z nl=1 -->
 
 The module provides the **AVCastPicker** component, which offers a unified entry for device discovery and connection.
 
@@ -37,6 +37,7 @@ AVCastPicker({
   sessionType?: string;
   customPicker?: CustomBuilder;
   onStateChange?: (state: AVCastPickerState) => void;
+  isIndependent?: boolean;
 })
 ```
 
@@ -46,19 +47,18 @@ This component is a custom component. Some basic knowledge of [@Component](../..
 
 **Decorator**: [@Component](../../ui/state-management/arkts-create-custom-components.md)
 
-**Atomic service API**: This API can be used in atomic services since API version 12.
-
 **System capability**: SystemCapability.Multimedia.AVSession.AVCast
 
 | Name| Type| Mandatory| Decorator| Description|
 | -------- | -------- | -------- | -------- | -------- |
-| normalColor<sup>11+</sup> | Color \| number \| string | No | @Prop | Color of the component in normal state.<br>If this parameter is left unspecified, the color setting in **colorMode** is used. |
-| activeColor<sup>11+</sup> | Color \| number \| string | No | @Prop | Color of the component when the device is successfully connected.<br>If **activeColor** is not set but **normalColor** is set, the value of **normalColor** is used. If **normalColor** is not set either, the value of **colorMode** is used. |
-| pickerStyle<sup>12+</sup> | [AVCastPickerStyle](js-apis-avCastPickerParam.md#avcastpickerstyle12) | No | @Prop | Cast picker style.<br>- **STYLE_PANEL**: displays the component in panel style.<br>- **STYLE_MENU**: displays the component in menu style.<br>- When **sessionType** is set to **audio** or **video**, the default value is **STYLE_PANEL**.<br>- When **sessionType** is set to **voice_call** or **video_call**, the default value is **STYLE_MENU** and the value cannot be changed to **STYLE_PANEL**.|
-| colorMode<sup>12+</sup> | [AVCastPickerColorMode](js-apis-avCastPickerParam.md#avcastpickercolormode12) | No|  @Prop | Display mode. The default value is **AUTO**.<br>- When **colorMode** is set to **AUTO**, the default system color in dark/light color mode is used.<br>- When **colorMode** is set to **DARK** or **LIGHT**, the preset system color of the corresponding mode is used.|
-| sessionType<sup>12+</sup> | string | No| @Prop | Session type. For details, see [AVSessionType](arkts-apis-avsession-t.md#avsessiontype10). The default value is **AVSessionType** created by the application. |
-| customPicker<sup>12+</sup> | [CustomBuilder](../apis-arkui/arkui-ts/ts-types.md#custombuilder8) | No | @Prop | Custom style. You are advised to customize a component style so that the component can be displayed quickly. |
-| onStateChange<sup>11+</sup> | (state: [AVCastPickerState](js-apis-avCastPickerParam.md#avcastpickerstate)) => void | No | - | Callback invoked when the casting state changes. This callback is triggered when the casting state changes. The value **STATE_APPEARING** indicates that the component starts to be displayed, and **STATE_DISAPPEARING** indicates that the component stops being displayed. |
+| normalColor<sup>11+</sup> | Color \| number \| string | No | @Prop | Color of the cast component in the normal state.<br>If this parameter is not set, the color configured for **colorMode** is used. <br>**Atomic service API:** Since API version 12, this API is supported in atomic services. |
+| activeColor<sup>11+</sup> | Color \| number \| string | No | @Prop | Color of the cast component when the device is successfully connected.<br>If **activeColor** is not set and **normalColor** is set, the color of **normalColor** is used; if neither of them is set, the color configured for **colorMode** is used. <br>**Atomic service API:** Since API version 12, this API is supported in atomic services. |
+| pickerStyle<sup>12+</sup> | [AVCastPickerStyle](js-apis-avCastPickerParam.md#avcastpickerstyle12) | No | @Prop | Cast style.<br>- **STYLE_PANEL**: displays the cast component in panel style.<br>- **STYLE_MENU**: displays the cast component in menu style.<br>- When **sessionType** is **audio** or **video**, the default value is **STYLE_PANEL**.<br>- When **sessionType** is **voice_call** or **video_call**, the default value is **STYLE_MENU**, and it cannot be changed to **STYLE_PANEL**.<br>**Atomic service API:** Since API version 12, this API is supported in atomic services. |
+| colorMode<sup>12+</sup> | [AVCastPickerColorMode](js-apis-avCastPickerParam.md#avcastpickercolormode12) | No |  @Prop | Display mode. The default value is **AUTO**.<br>- When **colorMode** is set to **AUTO**, the default color value of the system dark/light mode is used.<br>- When **colorMode** is set to **DARK** or **LIGHT**, the system preset color value of the corresponding mode is used.<br>**Atomic service API:** Since API version 12, this API is supported in atomic services. |
+| sessionType<sup>12+</sup> | string | No| @Prop | Session type. For valid values, see [AVSessionType](arkts-apis-avsession-t.md#avsessiontype10). The default value is the **AVSessionType** created by the current application.<br>**Atomic service API:** Since API version 12, this API is supported in atomic services. |
+| customPicker<sup>12+</sup> | [CustomBuilder](../apis-arkui/arkui-ts/ts-types.md#custombuilder8) | No | @Prop | Custom style. You are advised to use a custom component style, which can effectively improve the component display speed.<br>**Atomic service API:** Since API version 12, this API is supported in atomic services. |
+| onStateChange<sup>11+</sup> | (state: [AVCastPickerState](js-apis-avCastPickerParam.md#avcastpickerstate)) => void | No | - | Callback for the cast state change. It is triggered when the state of the cast component changes. When **state** is **STATE_APPEARING**, the component starts to display; when **state** is **STATE_DISAPPEARING**, the component finishes display.<br>**Atomic service API:** Since API version 12, this API is supported in atomic services. |
+| isIndependent | boolean | No | @Prop | Whether the cast component runs in an independent process. The default value is **true**, which means that if this attribute is not set, each **AVCastPicker** component on the page runs in its own independent process; when this parameter is set to **false**, multiple components share a process. <br>**Since:** 26.1.0 <br>**Atomic service API:** Since API version 26.1.0, this API is supported in atomic services.<br>**Model restriction:** This API can be used only in the stage model. |
 ## Events
 
 The [universal events](../apis-arkui/arkui-ts/ts-component-general-events.md) are supported.

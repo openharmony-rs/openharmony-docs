@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / 图片处理服务"]
+description: "介绍基于依赖JS对象的Image C API完成图片接收的方法，获取SurfaceId并接收相机图片数据。该接口不再增加新功能，推荐使用Image_NativeModule替代。"
+keywords: [图片接收, Image C API, ImageReceiver, SurfaceId, 相机图片, 依赖JS对象, image_receiver_ndk]
+doctype: guide
+status: not_recommended
+---
+
 # 图片接收
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->
@@ -109,6 +117,10 @@ EXTERN_C_END
                img.release();
             })
 
+         })
+         .catch((error: BusinessError) => {
+         // 申请处理权限被拒绝。
+         console.error('Failed to request permission: code=${error.code}, msg=${error.msg}');
          });
       }
 

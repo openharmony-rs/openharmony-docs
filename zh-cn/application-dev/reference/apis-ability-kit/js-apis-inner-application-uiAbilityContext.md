@@ -2110,6 +2110,87 @@ export default class EntryAbility extends UIAbility {
   }
 }
 ```
+### showAbility
+
+showAbility(params: ShowParams): Promise\<void>
+
+显示当前UIAbility。使用Promise异步回调。
+
+> **说明：**
+>
+> - 仅支持在主线程中调用。
+>
+> - 调用此接口前，请确保当前应用已添加至系统状态栏。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.Ability.AbilityRuntime.Core
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| -------- | -------- | -------- | -------- |
+| params | [ShowParams](js-apis-app-ability-showParams.md) | 是 | 窗口显示配置项，控制窗口是否获焦及置顶显示。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| -------- | -------- |
+| Promise&lt;void&gt; | Promise对象。成功时不返回业务数据，仅表示操作完成；失败时返回错误对象。 |
+
+**错误码：**
+
+以下错误码详细介绍请参考[通用错误码](../errorcode-universal.md)和[元能力子系统错误码](errorcode-ability.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | -------------------------------- |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
+| 16000050 | Internal error. |
+| 16000067 | The StartOptions check failed. |
+
+**示例：**
+
+EntryAbility.ts示例请参考[showAbility<sup>12+</sup>](#showability12)
+
+```ts
+// Index.ets
+import { common, ShowParams } from '@kit.AbilityKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+@Entry
+@Component
+struct Index {
+  @State showAbility: string = 'showAbility'
+
+  build() {
+    Row() {
+      Column() {
+        Text(this.showAbility)
+          .fontSize(30)
+          .fontWeight(FontWeight.Bold)
+          .onClick(() => {
+            let context = this.getUIContext().getHostContext() as common.UIAbilityContext;
+            let params: ShowParams = {
+              windowShowParams: {
+                windowFocused: false,
+                raiseTop: true
+              }
+            };
+
+            // 显示当前UIAbility
+            context.showAbility(params).then(() => {
+              console.info(`showAbility success`);
+            }).catch((err: BusinessError) => {
+              console.error(`showAbility fail, err: ${JSON.stringify(err)}`);
+            });
+          });
+      }
+      .width('100%')
+    }
+    .height('100%')
+  }
+}
+```
 
 ### hideAbility<sup>12+</sup>
 
@@ -2216,7 +2297,7 @@ export default class EntryAbility extends UIAbility {
 
 moveAbilityToBackground(): Promise\<void>
 
-将处于前台的UIAbility移动到后台。使用Promise异步回调。仅支持在主线程调用。<br/><!--RP1--><!--RP1End-->
+将处于前台的UIAbility移动到后台。使用Promise异步回调。仅支持在主线程调用。
 
 **原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -2369,7 +2450,7 @@ export default class EntryAbility extends UIAbility {
 
 openLink(link: string, options?: OpenLinkOptions, callback?: AsyncCallback&lt;AbilityResult&gt;): Promise&lt;void&gt;
 
-通过<!--RP2-->[App Linking](../../application-models/app-linking-startup.md)<!--RP2End-->或[Deep Linking](../../application-models/deep-linking-startup.md)方式启动UIAbility，并通过回调函数接收被拉起的UIAbility退出时的返回结果。使用Promise异步回调。仅支持在主线程调用。
+通过<!--RP1-->[App Linking](../../application-models/app-linking-startup.md)<!--RP1End-->或[Deep Linking](../../application-models/deep-linking-startup.md)方式启动UIAbility，并通过回调函数接收被拉起的UIAbility退出时的返回结果。使用Promise异步回调。仅支持在主线程调用。
 
 通过在link字段中传入标准格式的URL，基于隐式want匹配规则拉起目标UIAbility。目标方必须同时具备以下过滤器特征，才能处理App Linking链接：
 - "actions"列表中包含"ohos.want.action.viewData"。
@@ -2483,11 +2564,13 @@ struct Index {
 
 backToCallerAbilityWithResult(abilityResult: AbilityResult, requestCode: string): Promise&lt;void&gt;
 
-> **说明：**
->
-> 从API version 12开始支持，从API版本26.1.0开始废弃，建议使用[backToCallerAppWithResult](#backtocallerappwithresult)替代。
-
 当通过[startAbilityForResult](#startabilityforresult)或[openLink](#openlink12)拉起目标方UIAbility，且需要目标方返回结果时，目标方可以通过该接口将结果返回并拉起调用方。与[terminateSelfWithResult](#terminateselfwithresult)不同的是，本接口在返回时不会销毁当前UIAbility。使用Promise异步回调。仅支持在主线程调用。
+
+**起始版本：** 12
+
+**废弃版本：** 26.1.0
+
+**替代接口：** [backToCallerAppWithResult](#backtocallerappwithresult)
 
 **原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -3017,52 +3100,65 @@ setAbilityInstanceInfo(label: string, icon: image.PixelMap): Promise&lt;void&gt;
 | 16000011 | The context does not exist.                                                         |
 | 16000050 | Internal error.                                                                     |
 
-**示例**：
+**示例：**
 
-```ts
-import { UIAbility } from '@kit.AbilityKit';
-import { image } from '@kit.ImageKit';
-import { BusinessError } from '@kit.BasicServicesKit';
-import { window } from '@kit.ArkUI';
+1. 为获得更佳的Dock栏图标显示效果，建议在[module.json5配置文件](../../quick-start/module-configuration-file.md)中目标UIAbility的abilities标签下配置`skipIconTransition` metadata。
 
-export default class EntryAbility extends UIAbility {
-  onWindowStageCreate(windowStage: window.WindowStage): void {
-    windowStage.loadContent('pages/Index', async (err, data) => {
-      if (err.code) {
-        console.error(`loadContent failed, code is ${err.code}`);
-        return;
+    ```json
+    "metadata": [
+      {
+        "name": "skipIconTransition",
+        "value": "true"
       }
+    ]
+    ```
 
-      let newLabel: string = 'instance label';
-      let color = new ArrayBuffer(512 * 512 * 4); // 创建一个ArrayBuffer对象，用于存储图像像素。该对象的大小为（height * width * 4）字节。
-      let bufferArr = new Uint8Array(color);
-      for (let i = 0; i < bufferArr.length; i += 4) {
-        bufferArr[i] = 255;
-        bufferArr[i+1] = 0;
-        bufferArr[i+2] = 122;
-        bufferArr[i+3] = 255;
+2. 设置当前UIAbility实例的图标和标签信息。
+
+    ```ts
+    import { UIAbility } from '@kit.AbilityKit';
+    import { image } from '@kit.ImageKit';
+    import { BusinessError } from '@kit.BasicServicesKit';
+    import { window } from '@kit.ArkUI';
+
+    export default class EntryAbility extends UIAbility {
+      onWindowStageCreate(windowStage: window.WindowStage): void {
+        windowStage.loadContent('pages/Index', async (err, data) => {
+          if (err.code) {
+            console.error(`loadContent failed, code is ${err.code}`);
+            return;
+          }
+
+          let newLabel: string = 'instance label';
+          let color = new ArrayBuffer(512 * 512 * 4); // 创建一个ArrayBuffer对象，用于存储图像像素。该对象的大小为（height * width * 4）字节。
+          let bufferArr = new Uint8Array(color);
+          for (let i = 0; i < bufferArr.length; i += 4) {
+            bufferArr[i] = 255;
+            bufferArr[i+1] = 0;
+            bufferArr[i+2] = 122;
+            bufferArr[i+3] = 255;
+          }
+          let opts: image.InitializationOptions = {
+            editable: true, pixelFormat: image.PixelMapFormat.RGBA_8888, size: { height: 512, width: 512 }
+          };
+          let imagePixelMap: image.PixelMap = await image.createPixelMap(color, opts);
+          // 设置UIAbility实例的图标和标签信息
+          try {
+            this.context.setAbilityInstanceInfo(newLabel, imagePixelMap)
+              .then(() => {
+                console.info('setAbilityInstanceInfo success');
+              }).catch((err: BusinessError) => {
+                console.error(`setAbilityInstanceInfo failed, code is ${err.code}, message is ${err.message}`);
+              });
+          } catch (paramError) {
+            let code = (paramError as BusinessError).code;
+            let message = (paramError as BusinessError).message;
+            console.error(`setAbilityInstanceInfo failed, code is ${code}, message is ${message}`);
+          }
+        });
       }
-      let opts: image.InitializationOptions = {
-        editable: true, pixelFormat: image.PixelMapFormat.RGBA_8888, size: { height: 512, width: 512 }
-      };
-      let imagePixelMap: image.PixelMap = await image.createPixelMap(color, opts);
-      // 设置UIAbility实例的图标和标签信息
-      try {
-        this.context.setAbilityInstanceInfo(newLabel, imagePixelMap)
-          .then(() => {
-            console.info('setAbilityInstanceInfo success');
-          }).catch((err: BusinessError) => {
-            console.error(`setAbilityInstanceInfo failed, code is ${err.code}, message is ${err.message}`);
-          });
-      } catch (paramError) {
-        let code = (paramError as BusinessError).code;
-        let message = (paramError as BusinessError).message;
-        console.error(`setAbilityInstanceInfo failed, code is ${code}, message is ${message}`);
-      }
-    });
-  }
-}
-```
+    }
+    ```
 
 ### setAbilityInstanceInfo
 
@@ -3103,51 +3199,64 @@ setAbilityInstanceInfo(label: string, icon: image.PixelMap, groupId: string): Pr
 
 **示例：**
 
-```ts
-import { UIAbility } from '@kit.AbilityKit';
-import { image } from '@kit.ImageKit';
-import { BusinessError } from '@kit.BasicServicesKit';
-import { window } from '@kit.ArkUI';
+1. 为获得更佳的Dock栏图标显示效果，建议在[module.json5配置文件](../../quick-start/module-configuration-file.md)中目标UIAbility的abilities标签下配置`skipIconTransition` metadata。
 
-export default class EntryAbility extends UIAbility {
-  onWindowStageCreate(windowStage: window.WindowStage): void {
-    windowStage.loadContent('pages/Index', async (err, data) => {
-      if (err.code) {
-        console.error(`loadContent failed, code is ${err.code}`);
-        return;
+    ```json
+    "metadata": [
+      {
+        "name": "skipIconTransition",
+        "value": "true"
       }
+    ]
+    ```
 
-      let newLabel: string = 'instance label';
-      let groupId: string = 'group label';
-      let color = new ArrayBuffer(512 * 512 * 4); // 创建一个ArrayBuffer对象，用于存储图像像素。该对象的大小为（height * width * 4）字节。
-      let bufferArr = new Uint8Array(color);
-      for (let i = 0; i < bufferArr.length; i += 4) {
-        bufferArr[i] = 255;
-        bufferArr[i+1] = 0;
-        bufferArr[i+2] = 122;
-        bufferArr[i+3] = 255;
+2. 设置当前UIAbility实例的图标、标签和图标聚合标签信息。
+
+    ```ts
+    import { UIAbility } from '@kit.AbilityKit';
+    import { image } from '@kit.ImageKit';
+    import { BusinessError } from '@kit.BasicServicesKit';
+    import { window } from '@kit.ArkUI';
+
+    export default class EntryAbility extends UIAbility {
+      onWindowStageCreate(windowStage: window.WindowStage): void {
+        windowStage.loadContent('pages/Index', async (err, data) => {
+          if (err.code) {
+            console.error(`loadContent failed, code is ${err.code}`);
+            return;
+          }
+
+          let newLabel: string = 'instance label';
+          let groupId: string = 'group label';
+          let color = new ArrayBuffer(512 * 512 * 4); // 创建一个ArrayBuffer对象，用于存储图像像素。该对象的大小为（height * width * 4）字节。
+          let bufferArr = new Uint8Array(color);
+          for (let i = 0; i < bufferArr.length; i += 4) {
+            bufferArr[i] = 255;
+            bufferArr[i+1] = 0;
+            bufferArr[i+2] = 122;
+            bufferArr[i+3] = 255;
+          }
+          let opts: image.InitializationOptions = {
+            editable: true, pixelFormat: image.PixelMapFormat.RGBA_8888, size: { height: 512, width: 512 }
+          };
+          let imagePixelMap: image.PixelMap = await image.createPixelMap(color, opts);
+          // 设置UIAbility实例的图标、标签和图标聚合标签信息
+          try {
+            this.context.setAbilityInstanceInfo(newLabel, imagePixelMap, groupId)
+              .then(() => {
+                console.info('setAbilityInstanceInfo success');
+              }).catch((err: BusinessError) => {
+                console.error(`setAbilityInstanceInfo failed, code is ${err.code}, message is ${err.message}`);
+              });
+          } catch (paramError) {
+            let code = (paramError as BusinessError).code;
+            let message = (paramError as BusinessError).message;
+            console.error(`setAbilityInstanceInfo failed, code is ${code}, message is ${message}`);
+          }
+        });
       }
-      let opts: image.InitializationOptions = {
-        editable: true, pixelFormat: image.PixelMapFormat.RGBA_8888, size: { height: 512, width: 512 }
-      };
-      let imagePixelMap: image.PixelMap = await image.createPixelMap(color, opts);
-      // 设置UIAbility实例的图标、标签和图标聚合标签信息
-      try {
-        this.context.setAbilityInstanceInfo(newLabel, imagePixelMap, groupId)
-          .then(() => {
-            console.info('setAbilityInstanceInfo success');
-          }).catch((err: BusinessError) => {
-            console.error(`setAbilityInstanceInfo failed, code is ${err.code}, message is ${err.message}`);
-          });
-      } catch (paramError) {
-        let code = (paramError as BusinessError).code;
-        let message = (paramError as BusinessError).message;
-        console.error(`setAbilityInstanceInfo failed, code is ${code}, message is ${message}`);
-      }
-    });
-  }
-}
-```
+    }
+    ```
 
 ### revokeDelegator<sup>17+</sup>
 
@@ -4052,8 +4161,6 @@ backToCallerAppWithResult(abilityResult: AbilityResult, requestCode: string): Pr
 > **说明：**
 >
 > 本接口返回结果时不会额外触发调用方的[onNewWant](js-apis-app-ability-uiAbility.md#onnewwant)生命周期回调，无需通过[setOnNewWantSkipScenarios](#setonnewwantskipscenarios20)配置跳过场景。
->
-> 如果应用需要在后台调用该接口，需要具备ohos.permission.START_ABILITIES_FROM_BACKGROUND权限（该权限仅系统应用可申请）。
 
 **起始版本：** 26.1.0
 
@@ -4062,6 +4169,8 @@ backToCallerAppWithResult(abilityResult: AbilityResult, requestCode: string): Pr
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 
 **原子化服务API**：从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**需要权限**：ohos.permission.START_ABILITIES_FROM_BACKGROUND（在后台调用本接口时需要，该权限仅系统应用可申请）。
 
 **参数：**
 

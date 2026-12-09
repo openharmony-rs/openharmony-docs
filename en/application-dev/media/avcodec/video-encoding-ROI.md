@@ -1,7 +1,7 @@
 ---
 kits: ["AVCodec Kit / Audio and Video Codec Services"]
 description: "Describes ROI video encoding, which allocates more bitstream resources to important regions such as faces and license plates to preserve their quality within limited bandwidth. Supports configuration through NativeBuffer metadata and encoder input callbacks."
-keywords: [ROI encoding, region of interest, DeltaQp, NativeBuffer metadata, per-frame delivery, live streaming, video calls, security surveillance, face region]
+keywords: [ROI encoding, ROI region, DeltaQp, NativeBuffer metadata, per-frame delivery, live streaming, video calls, security surveillance, face region]
 doctype: guide
 status: active
 ---
@@ -14,7 +14,7 @@ status: active
 <!--Designer: @dpy2650--->
 <!--Tester: @cyakee-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=75a2c3e9f72396952a89950f3f36a78407fa2619 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=7766e346dfdc604a7af1c20656c828be70201d13 translatedAt=2026-12-07T06:25:45.251Z nl=1 -->
 
 ## Basic Concepts
 

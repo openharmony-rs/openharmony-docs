@@ -1,5 +1,5 @@
 ---
-kits: ["ArkTS / 方舟编程语言"]
+kits: ["ArkTS Kit / 方舟编程语言"]
 description: "介绍使用Node-API接口操作BigInt类型值，支持创建、获取和转换任意精度整数，适用于处理超出Number类型范围的大整数场景。"
 keywords: [Node-API, BigInt, 任意精度整数, napi_create_bigint_int64, int64, uint64, 大整数, 数值转换]
 doctype: guide
@@ -187,7 +187,7 @@ try {
     testNapi.createBigintWords());
   // ...
 } catch (error) {
-  hilog.error(0x0000, 'testTag', 'Test Node-API NapiCreateValueBigint: %{public}s', error.message);
+  hilog.error(0x0000, 'testTag', 'Test Node-API napi_create_bigint_words error: %{public}s', error.message);
   // ...
 }
 ```
@@ -252,7 +252,7 @@ try {
     JSON.stringify(testNapi.getValueBigintInt64t(bigInt)));
   // ...
 } catch (error) {
-  hilog.error(0x0000, 'testTag', 'Test Node-API NapiGetValueBigint: %{public}s', error.message);
+  hilog.error(0x0000, 'testTag', 'Test Node-API napi_get_value_bigint_int64 error: %{public}s', error.message);
   // ...
 }
 ```
@@ -312,7 +312,7 @@ try {
     JSON.stringify(testNapi.getValueBigintUint64t(bigUint)));
   // ...
 } catch (error) {
-  hilog.error(0x0000, 'testTag', 'Test Node-API NapiGetValueBigint: %{public}s', error.message);
+  hilog.error(0x0000, 'testTag', 'Test Node-API napi_get_value_bigint_uint64 error: %{public}s', error.message);
   // ...
 }
 ```
@@ -403,7 +403,7 @@ try {
     testNapi.getValueBigintWords(bigUint));
   // ...
 } catch (error) {
-  hilog.error(0x0000, 'testTag', 'Test Node-API NapiGetValueBigint: %{public}s', error.message);
+  hilog.error(0x0000, 'testTag', 'Test Node-API napi_get_value_bigint_words error: %{public}s', error.message);
   // ...
 }
 ```

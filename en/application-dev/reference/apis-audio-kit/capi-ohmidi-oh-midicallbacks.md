@@ -1,12 +1,11 @@
 # OH_MIDICallbacks
-
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
-<!--Owner: @owen_creeper-->
-<!--Designer: @trytocalm-->
+<!--Owner: @tom_guo-->
+<!--Designer: @owen_creeper-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=1961de06e85063963f633ec54a8a4baaf5cb7dc8 translatedAt=2026-07-21T04:01:40.664Z pushedAt=2026-07-21T09:00:09.134Z -->
+<!-- md-trans-meta sourceCommit=06480aef798dfc436dfd11c0d7c9298fec86aca4 translatedAt=2026-11-30T12:48:08.467Z pushedAt=2026-12-03T08:17:52.936Z nl=1 -->
 
 ```c
 typedef struct {...} OH_MIDICallbacks
@@ -14,7 +13,7 @@ typedef struct {...} OH_MIDICallbacks
 
 ## Overview
 
-Client callback struct, containing pointers to callback functions for device change events and error handling.
+Client callback struct used to listen for hot-plug events of MIDI devices and critical service errors. It contains callback function pointers for device hot-plug and error handling, and is suitable for scenarios where an application needs to perceive MIDI device state changes in real time and handle exceptions.
 
 **Since:** 24
 
@@ -29,4 +28,6 @@ Client callback struct, containing pointers to callback functions for device cha
 | Name| Description|
 | -- | -- |
 | [OH_MIDICallback_OnDeviceChange](capi-native-midi-base-h.md#oh_midicallback_ondevicechange) onDeviceChange | Pointer to the callback invoked to handle device hot-swap events.<br>**Since:** 24 |
-| [OH_MIDICallback_OnError](capi-native-midi-base-h.md#oh_midicallback_onerror) onError | Pointer to the callback invoked to handle critical service errors.<br>**Since:** 24 |
+| [OH_MIDICallback_OnError](capi-native-midi-base-h.md#oh_midicallback_onerror) onError | Callback function pointer for handling critical errors that occur during service running.<br>**Since:** 24 |
+
+

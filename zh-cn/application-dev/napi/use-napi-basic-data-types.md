@@ -1,5 +1,5 @@
 ---
-kits: ["ArkTS / 方舟编程语言"]
+kits: ["ArkTS Kit / 方舟编程语言"]
 description: "介绍使用Node-API接口创建和获取基本数值类型，包括双精度浮点数、int32、uint32、int64等数值类型的转换和交互，适用于Node-API模块与ArkTS数值交互场景。"
 keywords: [Node-API, 基本数据类型, 数值类型, double, int32, uint32, int64, 数值转换, napi_create_double]
 doctype: guide
@@ -161,7 +161,7 @@ hilog.info(0x0000, 'Node-API', 'get_value_int32_number %{public}d', testNapi.get
 // 传入68719476735，此数字的二进制为111111111111111111111111111111111111，在int32类型中此二进制代表数字-1
 hilog.info(0x0000, 'Node-API', 'get_value_int32_oversize %{public}d',
   testNapi.getValueInt32(68719476735));
-// 大于2的31次-1的数字且不是二进制为111111111111111111111111111111111111这样的在int32中有特殊含义的数字也会溢出，导致数值发生改变，返回值按后32位二进制编码解码
+// 大于2的31次方-1的数字且不是二进制为111111111111111111111111111111111111这样的在int32中有特殊含义的数字也会溢出，导致数值发生改变，返回值按后32位二进制编码解码
 hilog.info(0x0000, 'Node-API', 'get_value_int32_oversize %{public}d',
   testNapi.getValueInt32(687194767355));
 // 传入NaN（not a number）、+Infinity（正无穷）或-Infinity（负无穷），会返回数字0

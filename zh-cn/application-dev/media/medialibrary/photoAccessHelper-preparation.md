@@ -1,3 +1,11 @@
+---
+kits: ["Media Library Kit / 媒体文件管理服务"]
+description: "介绍使用Media Library Kit受限开放能力前的开发准备工作，包括获取相册管理模块photoAccessHelper实例及申请READ_IMAGEVIDEO、WRITE_IMAGEVIDEO、MEDIA_LOCATION等权限和ACL白名单的方法。"
+keywords: [开发准备, photoAccessHelper实例, 获取相册管理模块, 申请权限, READ_IMAGEVIDEO, WRITE_IMAGEVIDEO, MEDIA_LOCATION, ACL白名单, module.json5]
+doctype: guide
+status: active
+---
+
 # 开发准备
 <!--Kit: Media Library Kit-->
 <!--Subsystem: Multimedia-->

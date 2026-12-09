@@ -5,9 +5,11 @@
 <!--Designer: @zhengdu_628-->
 <!--Tester: @nacyli-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=fa9a5b4bc706eda10bd0db554641928d2af18ac4 translatedAt=2026-11-02T00:56:21.215Z pushedAt=2026-11-02T09:53:47.580Z nl=1 -->
+<!-- md-trans-meta sourceCommit=5f1a7feb50fd3026ea051af48897cc5b4ef740f8 translatedAt=2026-12-03T11:42:30.428Z pushedAt=2026-12-04T04:59:00.724Z nl=1 -->
 
 This module identifies sensitive information in a specified file based on the input [Policy](#policy). The system matches the file content against the provided [Policy](#policy) (including sensitive labels, keyword sets, and regular expressions) and returns the matched sensitive content.
+
+<!--RP1--><!--RP1End-->
 
 > **NOTE**
 >

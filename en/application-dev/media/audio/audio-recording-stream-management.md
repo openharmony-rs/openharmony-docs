@@ -1,3 +1,11 @@
+---
+kits: ["Audio Kit"]
+description: "Query recording stream and device information, monitor capture state changes, and use audio level and recording availability APIs to determine whether the microphone is occupied."
+keywords: [recording state query, recording state monitoring, microphone occupancy detection, recording availability check, recording input device level, recording device information, Bluetooth recording device information]
+doctype: guide
+status: active
+---
+
 # Querying and Listening for the Recording Status of Other Applications
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @weixin_41398971-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=5b3ab60fe000eb4bad70440a3e7f30019a2671f9 translatedAt=2026-09-18T02:44:10.690Z pushedAt=2026-09-18T08:52:42.820Z -->
+<!-- md-trans-meta sourceCommit=d480eee3223e1f9d7e25ebd69962c15303a2b92b translatedAt=2026-12-03T08:47:25.495Z nl=2 -->
 
 An audio recording application must notice audio stream state changes and perform corresponding operations. For example, when detecting that the user stops recording, the application must notify the user that the recording finishes.
 
@@ -171,3 +179,8 @@ For details about the APIs, see [AudioStreamManager](../../reference/apis-audio-
      // ...
    }
    ```
+
+## Related Resources
+
+- [Recording Concurrency Strategy Description](audio-recording-concurrency.md)
+- [Querying and Listening for Audio Input Devices](audio-input-device-management.md)

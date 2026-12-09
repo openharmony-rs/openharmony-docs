@@ -1,3 +1,11 @@
+---
+kits: ["ArkWeb Kit / 方舟Web"]
+description: "介绍Web组件加载本地资源时file与resource协议跨域被拦截的解决方法，包括改用http/https协议配合请求拦截，及设置允许跨域的路径列表。"
+keywords: [Web组件, 跨域, CORS, 本地资源, file协议, resource协议, onInterceptRequest, setPathAllowingUniversalAccess, fileAccess]
+doctype: guide
+status: active
+---
+
 # 解决Web组件本地资源跨域问题
 <!--Kit: ArkWeb-->
 <!--Subsystem: Web-->
@@ -111,30 +119,30 @@ Access to script at 'xxx' from origin 'xxx' has been blocked by CORS policy: Cro
 
 - 方法二
 
-  通过[setPathAllowingUniversalAccess](../reference/apis-arkweb/arkts-apis-webview-WebviewController.md#setpathallowinguniversalaccess12)设置一个路径列表。当使用file协议访问该列表中的资源时，允许进行跨域访问本地文件。此外，一旦设置了路径列表，file协议将仅限于访问列表内的资源（此时，[fileAccess](../reference/apis-arkweb/arkts-basic-components-web-attributes.md#fileaccess)的行为将会被此接口行为覆盖）。
+  通过[setPathAllowingUniversalAccess()](../reference/apis-arkweb/arkts-apis-webview-WebviewController.md#setpathallowinguniversalaccess12)设置一个路径列表。当使用file协议访问该列表中的资源时，允许进行跨域访问本地文件。此外，一旦设置了路径列表，file协议将仅限于访问列表内的资源（此时，[fileAccess](../reference/apis-arkweb/arkts-basic-components-web-attributes.md#fileaccess)的行为将会被此接口行为覆盖）。
   
-  setPathAllowingUniversalAccess放开目录的跨域访问限制是一个高风险操作。基于最小权限原则，当前el1，el2放开的路径是固定的，路径列表中的路径应符合以下任一路径格式：
+  setPathAllowingUniversalAccess()放开目录的跨域访问限制是一个高风险操作。基于最小权限原则，当前el1，el2放开的路径是固定的，路径列表中的路径应符合以下任一路径格式：
 
   1. 应用文件目录通过[Context.filesDir](../reference/apis-ability-kit/js-apis-inner-application-context.md#属性)获取，其子目录示例如下：
 
-     * /data/storage/el2/base/files/example
-     * /data/storage/el2/base/haps/entry/files/example
+     - /data/storage/el2/base/files/example
+     - /data/storage/el2/base/haps/entry/files/example
 
   2. 应用资源目录通过[Context.resourceDir](../reference/apis-ability-kit/js-apis-inner-application-context.md#属性)获取，其子目录示例如下：
 
-     * /data/storage/el1/bundle/entry/resources/resfile
-     * /data/storage/el1/bundle/entry/resources/resfile/example
+     - /data/storage/el1/bundle/entry/resources/resfile
+     - /data/storage/el1/bundle/entry/resources/resfile/example
 
   3. 从API version 21开始，还包括了应用缓存目录通过[Context.cacheDir](../reference/apis-ability-kit/js-apis-inner-application-context.md#属性)获取，其子目录示例如下：
 
-     * /data/storage/el2/base/cache
-     * /data/storage/el2/base/haps/entry/cache/example
-     * 设置的目录路径中，不允许包含cache/web，否则会抛出异常码401。如果设置目录路径是cache，cache/web也不允许访问。
+     - /data/storage/el2/base/cache
+     - /data/storage/el2/base/haps/entry/cache/example
+     - 设置的目录路径中，不允许包含cache/web，否则会抛出异常码401。如果设置目录路径是cache，cache/web也不允许访问。
 
   4. 从API version 21开始，还包括了应用临时目录通过[Context.tempDir](../reference/apis-ability-kit/js-apis-inner-application-context.md#属性)获取，其子目录示例如下：
 
-     * /data/storage/el2/base/temp
-     * /data/storage/el2/base/haps/entry/temp/example
+     - /data/storage/el2/base/temp
+     - /data/storage/el2/base/haps/entry/temp/example
 
      当路径列表中的任一路径不满足上述条件时，系统将抛出异常码401，并判定路径列表设置失败。如果路径列表设置为空，file协议的可访问范围将遵循[fileAccess](../reference/apis-arkweb/arkts-basic-components-web-attributes.md#fileaccess)规则，具体示例如下。
 

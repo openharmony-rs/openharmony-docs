@@ -1,3 +1,11 @@
+---
+kits: ["ArkGraphics 2D"]
+description: "Describes how to draw points, arcs, circles, rectangles, and rounded rectangles, and combine paths and regions to draw complex shapes."
+keywords: [point, arc, circle, path, region, rectangle, rounded rectangle, Canvas]
+doctype: guide
+status: active
+---
+
 # Drawing Geometric Shapes (ArkTS)
 <!--Kit: ArkGraphics 2D-->
 <!--Subsystem: Graphic-->
@@ -5,7 +13,7 @@
 <!--Designer: @wanyanglan-->
 <!--Tester: @nobuggers-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=b97bbcb0e110a51170b961b11d1f4dbe26e0e8c1 translatedAt=2026-10-19T01:25:48.451Z pushedAt=2026-10-19T07:39:36.190Z -->
+<!-- md-trans-meta sourceCommit=fc7d2f026ff86f1509c5a5c41099f1cf892e6818 translatedAt=2026-12-03T02:18:13.579Z nl=2 -->
 
 ## Overview
 

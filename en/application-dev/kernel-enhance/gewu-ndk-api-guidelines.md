@@ -6,7 +6,7 @@
 <!--Designer: @tanyihua-->
 <!--Tester: @panny060-->
 <!--Adviser: @fang-jinxu-->
-<!-- md-trans-meta sourceCommit=906890335bf480362f63f05961ebc2618e5bb601 translatedAt=2026-07-02T12:58:18.985Z pushedAt=2026-07-03T11:04:15.495Z -->
+<!-- md-trans-meta sourceCommit=0f275f82043041fa101efd4aef4891b3e8a4fc3c translatedAt=2026-12-02T08:05:55.852Z nl=2 -->
 
 ## When to Use
 
@@ -66,7 +66,7 @@ OH_QoS_GewuCreateSessionResult OH_QoS_GewuCreateSession(const char* attributes);
 
 **Parameters**
 
-`const char* attributes`: JSON string of session attributes. This JSON string supports the following field:
+`const char* attributes`: JSON string of session attributes. This JSON string supports the following fields:
 
     * **"model"**: string, indicating the path of the model used by the session.
 
@@ -74,7 +74,7 @@ Example of the `attributes` JSON string:
 
 ```json
 {
-    "model": "/data/storage/el2/base/files/qwen2/"
+    "model": "/data/storage/el2/base/files/Qwen2_5_0_5B_CPU_Q4/"
 }
 ```
 
@@ -210,13 +210,18 @@ If the request fails to be aborted, the return value indicates the cause of the 
 
 The example is as follows:
 
-```CPP
+<!-- @[GewuServiceCodeExample](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/KernelEnhanceKit/GewuService/entry/src/main/cpp/napi_init.cpp) -->
+
+``` C++
+#include <string>
 #include <future>
+#include <chrono>
+#include <atomic>
+#include <memory>
 #define LOG_TAG "DEMO"
 #include <hilog/log.h>
 #include <nlohmann/json.hpp>
 #include <qos/qos.h>
-#include <string>
 
 #define DEMO_LOGD(fmt, ...) OH_LOG_DEBUG(LOG_APP, fmt, ##__VA_ARGS__)
 #define DEMO_LOGI(fmt, ...) OH_LOG_INFO(LOG_APP, fmt, ##__VA_ARGS__)
@@ -235,15 +240,25 @@ public:
 
     void Join()
     {
-        assert(future.valid());
         std::string stopReasonStr = future.get();
         DEMO_LOGI("stopReasonStr=%s", stopReasonStr.c_str());
+    }
+
+    /* Set the value only if not complete, to avoid a crash from repeated set_value calls. */
+    void Complete(const std::string &finishReason)
+    {
+        if (done) {
+            return;
+        }
+        done = true;
+        promise.set_value(finishReason);
     }
 
     std::promise<std::string> promise;
     std::future<std::string> future;
     std::string responseContent;
-    bool earlyAbort = false;
+    std::atomic<bool> earlyAbort { false };
+    std::atomic<bool> done { false };
 };
 
 /* Callback function when an inference result is received */
@@ -266,10 +281,10 @@ void OnChatResponse(void *context, const char *response)
         if (!finishReasonJson.is_null()) {
             /* finish */
             std::string finishReasonStr = finishReasonJson.get<std::string>();
-            chatContext->promise.set_value(finishReasonStr);
+            chatContext->Complete(finishReasonStr);
         } else if (chatContext->responseContent.find("\n") != std::string::npos) {
             /* customized stop */
-            chatContext->promise.set_value("customized");
+            chatContext->Complete("customized");
             chatContext->earlyAbort = true;
         } else {
             /* continue */
@@ -280,25 +295,25 @@ void OnChatResponse(void *context, const char *response)
     }
 }
 
-int Demo(void)
+static int CreateDemoSession(OH_QoS_GewuSession &session)
 {
-    DEMO_LOGI("Demo starts");
     json attrJson = {
         /* Modify model file location according to the actual situation */
-        {"model", "/data/storage/el2/base/files/qwen2-awq"},
+        {"model", "/data/storage/el2/base/files/Qwen2_5_0_5B_CPU_Q4"}
     };
     std::string attrStr = attrJson.dump(4);
 
-    /* Create a session */
     OH_QoS_GewuCreateSessionResult createResult = OH_QoS_GewuCreateSession(attrStr.c_str());
     if (createResult.error != OH_QOS_GEWU_OK) {
         DEMO_LOGE("failed to create session, error=%d", (int)createResult.error);
         return -1;
     }
-    OH_QoS_GewuSession session = createResult.session;
+    session = createResult.session;
+    return 0;
+}
 
-    /* Create and submit a request */
-    ChatContext context;
+static int SubmitDemoRequest(OH_QoS_GewuSession session, ChatContext &context, OH_QoS_GewuRequest &request)
+{
     json requestJson = {
         {"messages", json::array({
             {{"role", "developer"}, {"content", "You are a helpful assistant"}},
@@ -311,20 +326,49 @@ int Demo(void)
                                                                            OnChatResponse, &context);
     if (submitResult.error != OH_QOS_GEWU_OK) {
         DEMO_LOGE("failed to submit request, error=%d", (int)submitResult.error);
+        return -1;
+    }
+    request = submitResult.request;
+    return 0;
+}
+
+/* Abort the request after a custom stop. */
+static int AbortDemoRequest(OH_QoS_GewuSession session, OH_QoS_GewuRequest request, ChatContext &context)
+{
+    if (!context.earlyAbort) {
+        return 0;
+    }
+    OH_QoS_GewuErrorCode error = OH_QoS_GewuAbortRequest(session, request);
+    if (error != OH_QOS_GEWU_OK) {
+        DEMO_LOGE("failed to abort request, error=%d", (int)error);
+        return -1;
+    }
+    return 0;
+}
+
+int Demo(void)
+{
+    DEMO_LOGI("Demo starts");
+
+    /* Create session */
+    OH_QoS_GewuSession session = OH_QOS_GEWU_INVALID_SESSION_ID;
+    if (CreateDemoSession(session) != 0) {
+        return -1;
+    }
+
+    /* Create and submit request */
+    ChatContext context;
+    OH_QoS_GewuRequest request = OH_QOS_GEWU_INVALID_REQUEST_ID;
+    if (SubmitDemoRequest(session, context, request) != 0) {
         OH_QoS_GewuDestroySession(session);
         return -1;
     }
-    OH_QoS_GewuRequest request = submitResult.request;
     context.Join();
 
     /* Abort the request early */
-    if (context.earlyAbort) {
-        OH_QoS_GewuErrorCode error = OH_QoS_GewuAbortRequest(session, request);
-        if (error != OH_QOS_GEWU_OK) {
-            DEMO_LOGE("failed to abort request, error=%d", (int)error);
-            OH_QoS_GewuDestroySession(session);
-            return -1;
-        }
+    if (AbortDemoRequest(session, request, context) != 0) {
+        OH_QoS_GewuDestroySession(session);
+        return -1;
     }
 
     /* Print the result */

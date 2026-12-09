@@ -6,7 +6,7 @@
 <!--Designer: @Hun_Dun-->
 <!--Tester: @zsyztt; @yue-ye2; @juxiaopang-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=99e141b81829cba41486c7ce7b2aa2cb918eb96e translatedAt=2026-10-29T10:30:53.839Z pushedAt=2026-10-29T10:30:53.839Z nl=1 -->
+<!-- md-trans-meta sourceCommit=4793ec168a0b9a4092fc07786e4227a0d38b8f2a translatedAt=2026-12-02T08:48:50.384Z nl=1 -->
 
 - [About This Kit](core-file-kit-intro.md)
 - Application Files<!--app-file-->
@@ -20,7 +20,7 @@
   - [Pushing Files to an Application Sandbox Directory (for System Applications Only)](send-file-to-app-sandbox-sys.md)
   <!--DelEnd-->
   - [Sharing an Application File](share-app-file.md)
-  - [Configuring the Application Shared Directory](share-app-file-configuration.md)
+  - [Configuring Application Sandbox Directory Scopes for Access Grants](share-app-file-configuration.md)
   - Application Data Backup and Restore<!--app-file-backup-restore-->
     - [Application Data Backup and Restore Overview](app-file-backup-overview.md)
     - [Accessing Backup and Restore](app-file-backup-extension.md)<!--RP2--><!--RP2End-->

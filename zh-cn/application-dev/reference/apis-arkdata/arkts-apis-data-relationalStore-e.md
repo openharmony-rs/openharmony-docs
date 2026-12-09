@@ -344,6 +344,8 @@ export default class EntryAbility extends UIAbility {
 | NO_SPACE_FOR_ASSET    | 6    | 表示云空间剩余空间小于待同步的资产大小。                                          |
 | BLOCKED_BY_NETWORK_STRATEGY<sup>12+</sup>    | 7    | 表示端云同步被网络策略限制。                                                |
 | STOP_CLOUD_SYNC    | 8    | 表示端云同步被停止。<br/>**起始版本：** 26.0.0<br/>**模型约束：** 此接口仅可在Stage模型下使用。                                                    |
+| NO_LOCAL_SPACE_FOR_ASSET    | 9    | 表示本地存储空间不足，无法完成所请求的资产操作。<br>当尝试下载或写入资产且可用本地存储空间不足时，返回此错误码。请检查本地存储空间并清理后重试。<br/>**起始版本：** 26.1.0<br/>**模型约束：** 此接口仅可在Stage模型下使用。                                                    |
+| DEVICE_TEMPERATURE_TOO_HIGH    | 10    | 表示设备温度超出资产操作的安全阈值。<br>当设备处于可能损害数据完整性或设备安全的高温状态时尝试资产操作，返回此错误码。请在设备温度恢复至正常范围后重试。<br/>**起始版本：** 26.1.0<br/>**模型约束：** 此接口仅可在Stage模型下使用。                                                    |
 
 ## TransactionType<sup>14+</sup>
 

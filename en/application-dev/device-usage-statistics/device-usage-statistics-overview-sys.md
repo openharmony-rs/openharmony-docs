@@ -1,4 +1,4 @@
-# Device Usage Statistics Overview (for System Applications Only)
+# Device Usage Statistics Overview (ArkTS) (for System Applications Only)
 
 <!--Kit: Background Tasks Kit-->
 <!--Subsystem: ResourceSchedule-->
@@ -6,6 +6,7 @@
 <!--Designer: @zhouben25-->
 <!--Tester: @leetestnady-->
 <!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=c88c45dd06fce0a5c1484ed830bac3b07d58bbc0 translatedAt=2026-11-30T10:20:57.639Z nl=1 -->
 
 Device usage statistics include the usage of applications, notifications, and the system. In application usage statistics, you can query the application usage, event logs, and bundle groups. The application records (usage history statistics) cached by components are flushed to the database for persistent storage within 30 minutes after an event is reported.
 

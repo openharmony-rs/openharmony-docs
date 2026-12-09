@@ -6,6 +6,7 @@
 <!--Designer: @zhanglu161-->
 <!--Tester: @lotsof-->
 <!--Adviser: @jinqiuheng-->
+<!-- md-trans-meta sourceCommit=5cbc824f897b108c690855285ed06d8b85da7cc7 translatedAt=2026-12-03T12:07:36.558Z pushedAt=2026-12-07T02:06:31.283Z nl=1 -->
 
 ## Overview
 
@@ -60,7 +61,7 @@ This file declares the C APIs for queues.
 | [FFRT_C_API void ffrt_queue_wait(ffrt_task_handle_t handle)](#ffrt_queue_wait) | Waits for the tasks in the queue to complete execution.|
 | [FFRT_C_API int ffrt_queue_cancel(ffrt_task_handle_t handle)](#ffrt_queue_cancel) | Cancels a task in the queue. A task that has started cannot be canceled.|
 | [FFRT_C_API ffrt_queue_t ffrt_get_main_queue(void)](#ffrt_get_main_queue) | Obtains the main thread queue of an application.|
-| [FFRT_C_API ffrt_queue_t ffrt_get_current_queue(void)](#ffrt_get_current_queue) | Obtains the worker (ArkTS) thread queue of an application. (It is deprecated since API version 18.)|
+| [FFRT_C_API ffrt_queue_t ffrt_get_current_queue(void)](#ffrt_get_current_queue) | Obtains the application Worker (ArkTS) thread queue. |
 
 ## Enum Description
 
@@ -579,3 +580,5 @@ Obtains the worker (ArkTS) thread queue of an application.
 | Type| Description|
 | -- | -- |
 | FFRT_C_API [ffrt_queue_t](capi-ffrt-ffrt-queue-t.md) | Worker (ArkTS) thread queue of an application.|
+
+

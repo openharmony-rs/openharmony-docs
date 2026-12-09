@@ -1,3 +1,11 @@
+---
+kits: ["Audio Kit / 音频服务"]
+description: "通过ArkTS配置PCM采集、权限与数据回调，管理录制状态，并处理过载、静音和回声消除。"
+keywords: [AudioCapturer, 麦克风权限, readData, 录音状态变化, 录音缓冲区过载, 静音打断模式, 录音流静音提示, 回声消除]
+doctype: guide
+status: active
+---
+
 # 使用AudioCapturer开发音频录制功能(ArkTS)
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -83,11 +91,11 @@ AudioCapturer是音频采集器，用于录制PCM（Pulse Code Modulation）音�
    >   1. 静音期间仍需保持录音流运行：应用在`readData`回调中复制采集数据，并将副本中的全部采样数据设置为静音值后保存或发送。有符号PCM格式的静音值为`0`；`SAMPLE_FORMAT_U8`格式的静音值为`0x80`。
    >   2. 业务允许静音期间不再采集数据：由应用主动停止录音流，后续需要录音时再重新启动，以停止采集替代静音处理。
 
-   <!-- @[listen_AudioCapturer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioCaptureSampleJS/entry/src/main/ets/pages/AudioCapture.ets) -->
+   <!-- @[listen_AudioCapturer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioCaptureSampleJS/entry/src/main/ets/pages/AudioCapture.ets) --> 
    
    ``` TypeScript
    import { BusinessError } from '@kit.BasicServicesKit';
-   import { fileIo as fs } from '@kit.CoreFileKit';
+   import { fileIo } from '@kit.CoreFileKit';
    import { common, abilityAccessCtrl, PermissionRequestResult } from '@kit.AbilityKit';
    
    // ...
@@ -101,7 +109,7 @@ AudioCapturer是音频采集器，用于录制PCM（Pulse Code Modulation）音�
      pendingRecordingWrite = Promise.resolve();
      let path = context.cacheDir;
      let filePath = path + '/S16LE_2_48000.pcm';
-     recordingFile = fs.openSync(filePath, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
+     recordingFile = fileIo.openSync(filePath, fileIo.OpenMode.READ_WRITE | fileIo.OpenMode.CREATE);
      onReadData = (buffer: ArrayBuffer) => {
        let recordingBuffer = buffer.slice(0);
        let writeOffset = writtenBytes;
@@ -111,7 +119,7 @@ AudioCapturer是音频采集器，用于录制PCM（Pulse Code Modulation）音�
          length: recordingBuffer.byteLength
        }
        pendingRecordingWrite = pendingRecordingWrite.then(async () => {
-         await fs.write(recordingFile.fd, recordingBuffer, options);
+         await fileIo.write(recordingFile.fd, recordingBuffer, options);
        }).catch((error: BusinessError) => {
          console.error(`${TAG}: Write recording data failed, code: ${error.code}, message: ${error.message}`);
        });
@@ -154,7 +162,7 @@ AudioCapturer是音频采集器，用于录制PCM（Pulse Code Modulation）音�
        }
    ```
 5. 调用[release](../../reference/apis-audio-kit/arkts-apis-audio-AudioCapturer.md#release8)方法销毁实例，释放资源。
-<!-- @[release_AudioCapturer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioCaptureSampleJS/entry/src/main/ets/pages/AudioCapture.ets) -->
+<!-- @[release_AudioCapturer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioCaptureSampleJS/entry/src/main/ets/pages/AudioCapture.ets) --> 
 
 ``` TypeScript
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -170,7 +178,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
       console.error(`${TAG}: Capturer release failed, code: ${error.code}, message: ${error.message}`);
     } finally {
       await pendingRecordingWrite;
-      fs.closeSync(recordingFile.fd);
+      fileIo.closeSync(recordingFile.fd);
     }
 ```
 
@@ -178,12 +186,12 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 下面展示了使用AudioCapturer录制音频的完整示例代码。
 
-<!-- @[all_audioCapturer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioCaptureSampleJS/entry/src/main/ets/pages/AudioCapture.ets) -->
+<!-- @[all_audioCapturer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioCaptureSampleJS/entry/src/main/ets/pages/AudioCapture.ets) --> 
 
 ``` TypeScript
 import { audio } from '@kit.AudioKit';
 import { BusinessError } from '@kit.BasicServicesKit';
-import { fileIo as fs } from '@kit.CoreFileKit';
+import { fileIo } from '@kit.CoreFileKit';
 import { common, abilityAccessCtrl, PermissionRequestResult } from '@kit.AbilityKit';
 
 const TAG = 'AudioCapturerDemo';
@@ -219,8 +227,8 @@ let audioRendererOptions: audio.AudioRendererOptions = {
   rendererInfo: audioRendererInfo
 };
 
-let file: fs.File;
-let recordingFile: fs.File;
+let file: fileIo.File;
+let recordingFile: fileIo.File;
 let onReadData: Callback<ArrayBuffer>;
 let writeDataCallback: audio.AudioRendererWriteDataCallback;
 let pendingRecordingWrite: Promise<void> = Promise.resolve();
@@ -232,7 +240,7 @@ async function initRecordingResources(context: common.UIAbilityContext): Promise
   pendingRecordingWrite = Promise.resolve();
   let path = context.cacheDir;
   let filePath = path + '/S16LE_2_48000.pcm';
-  recordingFile = fs.openSync(filePath, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
+  recordingFile = fileIo.openSync(filePath, fileIo.OpenMode.READ_WRITE | fileIo.OpenMode.CREATE);
   onReadData = (buffer: ArrayBuffer) => {
     let recordingBuffer = buffer.slice(0);
     let writeOffset = writtenBytes;
@@ -242,7 +250,7 @@ async function initRecordingResources(context: common.UIAbilityContext): Promise
       length: recordingBuffer.byteLength
     }
     pendingRecordingWrite = pendingRecordingWrite.then(async () => {
-      await fs.write(recordingFile.fd, recordingBuffer, options);
+      await fileIo.write(recordingFile.fd, recordingBuffer, options);
     }).catch((error: BusinessError) => {
       console.error(`${TAG}: Write recording data failed, code: ${error.code}, message: ${error.message}`);
     });
@@ -254,7 +262,7 @@ async function initRender(context: common.UIAbilityContext) {
   let path = context.cacheDir;
   // 此处仅作示例，实际使用时需要将文件替换为应用要播放的PCM文件。
   let filePath = path + '/S16LE_2_48000.pcm';
-  file = fs.openSync(filePath, fs.OpenMode.READ_ONLY);
+  file = fileIo.openSync(filePath, fileIo.OpenMode.READ_ONLY);
   writeDataCallback = (buffer: ArrayBuffer) => {
     let options: Options = {
       offset: bufferSize,
@@ -262,7 +270,7 @@ async function initRender(context: common.UIAbilityContext) {
     };
 
     try {
-      let bufferLength = fs.readSync(file.fd, buffer, options);
+      let bufferLength = fileIo.readSync(file.fd, buffer, options);
       bufferSize += buffer.byteLength;
       // 如果当前回调传入的数据不足一帧，空白区域需要使用静音数据填充，否则会导致播放出现杂音。
       if (bufferLength < buffer.byteLength) {
@@ -346,7 +354,7 @@ async function releaseRender(updateCallback?: (msg: string, isError: boolean) =>
       if (err) {
         console.error('Renderer release failed.');
       } else {
-        fs.closeSync(file.fd);
+        fileIo.closeSync(file.fd);
         console.info('Renderer release success.');
       }
     });
@@ -483,12 +491,10 @@ async function release(updateCallback?: (msg: string, isError: boolean) => void)
       console.error(`${TAG}: Capturer release failed, code: ${error.code}, message: ${error.message}`);
     } finally {
       await pendingRecordingWrite;
-      fs.closeSync(recordingFile.fd);
+      fileIo.closeSync(recordingFile.fd);
     }
   }
 }
-
-// ...
 
 // ...
 ```
@@ -523,3 +529,242 @@ try {
 回声消除功能可在支持的设备上有效消除录音过程中的回声干扰，提升音频采集质量。开发者可通过指定特定的Mic音频源[SourceType](../../reference/apis-audio-kit/arkts-apis-audio-e.md#sourcetype8)（SOURCE_TYPE_VOICE_COMMUNICATION、SOURCE_TYPE_LIVE）来启用该功能，系统将会自动对采集的音频信号进行回声消除处理。
 
 在启用前，建议先调用[isAcousticEchoCancelerSupported](../../reference/apis-audio-kit/arkts-apis-audio-AudioStreamManager.md#isacousticechocancelersupported20)接口（从API version 20开始支持）查询当前设备对音频输入源类型[SourceType](../../reference/apis-audio-kit/arkts-apis-audio-e.md#sourcetype8)是否支持回声消除功能，以确保功能的可用性。若支持，则可在创建音频录制构造器时设置相应的Mic音频源，从而激活回声消除处理流程。
+
+### 降噪模式设置与感知
+
+从API版本26.0.0开始，AudioCapturer支持降噪模式设置；从API版本26.1.0开始，支持降噪模式变更回调。录音降噪能力由系统内音频服务下发到HAL执行，应用无需额外设计降噪算法。
+
+**降噪模式介绍**
+
+降噪模式共有三种：
+
+| 降噪模式 | 值 | 说明 |
+| -------- | -- | ---- |
+| FIDELITY | 0 | 保真模式，不做降噪，默认值。 |
+| PURE_VOCALS | 1 | 纯人声模式，强降噪。 |
+| STANDARD | 2 | 标准模式，弱降噪。 |
+
+不同音源类型支持的降噪能力不同：
+
+| 音源类型 | 降噪能力 |
+| -------- | -------- |
+| SOURCE_TYPE_VOICE_MESSAGE | 应用可主动设置降噪模式，查询完整能力集。 |
+| SOURCE_TYPE_LIVE、SOURCE_TYPE_VOICE_COMMUNICATION | 由系统录音面板控制，应用通过回调感知。 |
+| SOURCE_TYPE_MIC、SOURCE_TYPE_CAMCORDER | 当前不支持降噪，查询到的能力集仅包含FIDELITY。 |
+
+**降噪模式感知**
+
+降噪模式感知有两种方式：主动查询获取当前状态，回调监听实时感知变更。
+
+**主动查询**
+
+1. 调用[getSupportedNoiseReductionModes()](../../reference/apis-audio-kit/arkts-apis-audio-AudioCapturer.md#getsupportednoisereductionmodes)查询当前支持的降噪模式。返回结果与设备平台有关，不同设备平台具备的降噪能力不同。
+
+   > **说明：**
+   >
+   > 收到reason为DEVICE_CHANGE的降噪模式变更回调后，应重新查询能力集，避免继续使用已失效的能力集。
+
+   <!-- @[getSupportedNoiseReductionModes](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AudioNoiseReduction/entry/src/main/ets/pages/NoiseReductionSimpleExample.ets) -->
+   
+   ``` TypeScript
+   import { audio } from '@kit.AudioKit';
+   import { BusinessError } from '@kit.BasicServicesKit';
+   
+   // ...
+   let supportedModes: audio.NoiseReductionMode[] = [];
+   
+   // ...
+   function refreshSupportedModes(capturer: audio.AudioCapturer): void {
+     try {
+       supportedModes = capturer.getSupportedNoiseReductionModes();
+       console.info(`Supported noise reduction modes: ${supportedModes}`);
+     } catch (err) {
+       let error = err as BusinessError;
+       console.error(`Failed to getSupportedNoiseReductionModes. Code: ${error.code}, message: ${error.message}`);
+       supportedModes = [audio.NoiseReductionMode.FIDELITY];
+     }
+   }
+   ```
+
+2. 调用[getNoiseReductionMode()](../../reference/apis-audio-kit/arkts-apis-audio-AudioCapturer.md#getnoisereductionmode)获取当前实际生效的降噪效果。该返回值反映当前实际生效的降噪效果，会因输入设备变更或流并发等情况发生改变，不应缓存长期使用。
+
+   <!-- @[getNoiseReductionMode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AudioNoiseReduction/entry/src/main/ets/pages/NoiseReductionSimpleExample.ets) -->
+   
+   ``` TypeScript
+   import { audio } from '@kit.AudioKit';
+   // ...
+   
+   // ...
+   let currentMode: audio.NoiseReductionMode = audioCapturer.getNoiseReductionMode();
+   console.info(`Current noise reduction mode: ${currentMode}`);
+   ```
+
+**回调监听**
+
+录音过程中实际生效的降噪效果可能被系统改变，开发者可通过注册回调感知变化并调整业务处理。使用场景包括：
+
+- 用户在系统录音面板上切换降噪效果时，应用需要同步更新界面显示或提示文案。
+- 音频输入设备变更（如插入或拔出耳机）后，设备具备的降噪能力可能不同，实际生效的降噪模式可能随之改变。
+- 多个录音流并发时，系统会仲裁降噪效果，当前录音流的降噪模式可能被改变或回退为FIDELITY。
+- 应用调用[setNoiseReductionMode()](../../reference/apis-audio-kit/arkts-apis-audio-AudioCapturer.md#setnoisereductionmode)设置降噪模式后，可通过回调确认设置是否已实际生效。
+
+1. 调用[onNoiseReductionModeChanged()](../../reference/apis-audio-kit/arkts-apis-audio-AudioCapturer.md#onnoisereductionmodechanged)方法，订阅降噪模式变更回调。回调参数为[NoiseReductionModeChangeInfo](../../reference/apis-audio-kit/arkts-apis-audio-AudioCapturer.md#noisereductionmodechangeinfo)，包含变更原因reason与变更后的降噪模式noiseReductionMode。
+
+   > **说明：**
+   >
+   > 建议在创建AudioCapturer实例后立即订阅，避免遗漏录音开始前的模式变更。需保存回调引用，用于后续取消订阅。
+
+   <!-- @[onNoiseReductionModeChanged](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AudioNoiseReduction/entry/src/main/ets/pages/NoiseReductionSimpleExample.ets) -->
+   
+   ``` TypeScript
+   import { audio } from '@kit.AudioKit';
+   // ...
+   
+   // ...
+   let noiseReductionCallback = (changeInfo: audio.NoiseReductionModeChangeInfo) => {
+     console.info(`Noise reduction changed, mode: ${changeInfo.noiseReductionMode}, reason: ${changeInfo.reason}`);
+     if (changeInfo.reason === audio.NoiseReductionModeChangeReason.USER_SETTING_BY_SYSTEM_RECORD_CONTROLLER) {
+       // 用户在系统录音面板切换了降噪效果，更新界面显示。
+     } else if (changeInfo.reason === audio.NoiseReductionModeChangeReason.DEVICE_CHANGE) {
+       // 输入设备变更，能力集可能变化，需重新查询。
+     } else if (changeInfo.reason === audio.NoiseReductionModeChangeReason.STREAM_CONCURRENCY) {
+       // 并发录音流冲突导致模式被仲裁改变。
+     }
+   };
+   
+   if (audioCapturer !== undefined) {
+     audioCapturer.onNoiseReductionModeChanged(noiseReductionCallback);
+   } else {
+     console.error('audioCapturer is not initialized.');
+   }
+   ```
+
+2. 在回调中根据reason区分变更来源，并做对应业务处理。各变更原因取值如下。
+
+   | 变更原因 | 值 | 说明 |
+   | -------- | -- | ---- |
+   | USER_SETTING_BY_SYSTEM_RECORD_CONTROLLER | 0 | 用户通过系统录音控制面板手动切换降噪模式，导致降噪模式变化。 |
+   | APP_SETTING | 1 | 应用调用[setNoiseReductionMode()](../../reference/apis-audio-kit/arkts-apis-audio-AudioCapturer.md#setnoisereductionmode)接口设置降噪模式，导致降噪模式变化。 |
+   | DEVICE_CHANGE | 2 | 音频输入设备变更导致降噪模式变化。 |
+   | STREAM_CONCURRENCY | 3 | 并发录音流冲突导致降噪模式变化。 |
+
+3. 录音结束、销毁实例前，调用[offNoiseReductionModeChanged()](../../reference/apis-audio-kit/arkts-apis-audio-AudioCapturer.md#offnoisereductionmodechanged)方法取消订阅。
+
+   <!-- @[offNoiseReductionModeChanged](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AudioNoiseReduction/entry/src/main/ets/pages/NoiseReductionSimpleExample.ets) -->
+   
+   ``` TypeScript
+   // audioCapturer与noiseReductionCallback需使用onNoiseReductionModeChanged示例中创建并保存的实例和回调引用，
+   // 且audioCapturer需已通过createAudioCapturer初始化。
+   if (audioCapturer !== undefined) {
+     audioCapturer.offNoiseReductionModeChanged(noiseReductionCallback);
+   }
+   ```
+
+**降噪模式设置**
+
+仅SOURCE_TYPE_VOICE_MESSAGE音源类型支持应用主动设置降噪模式。只能在STATE_PREPARED或STATE_STOPPED状态设置，设置的降噪模式必须在[getSupportedNoiseReductionModes()](../../reference/apis-audio-kit/arkts-apis-audio-AudioCapturer.md#getsupportednoisereductionmodes)的返回列表中。
+
+<!-- @[setNoiseReductionMode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AudioNoiseReduction/entry/src/main/ets/pages/NoiseReductionSimpleExample.ets) -->
+
+``` TypeScript
+import { audio } from '@kit.AudioKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+try {
+  audioCapturer.setNoiseReductionMode(audio.NoiseReductionMode.PURE_VOCALS);
+} catch (err) {
+  let error = err as BusinessError;
+  console.error(`Failed to setNoiseReductionMode. Code: ${error.code}, message: ${error.message}`);
+}
+```
+
+**完整示例**
+
+下面展示了使用AudioCapturer进行降噪模式设置与感知的完整示例代码：
+
+<!-- @[all_noiseReductionRecording](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/BasicFeature/Media/AudioNoiseReduction/entry/src/main/ets/pages/NoiseReductionSimpleExample.ets) -->
+
+``` TypeScript
+import { audio } from '@kit.AudioKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+// ...
+let audioCapturer: audio.AudioCapturer | undefined = undefined;
+let supportedModes: audio.NoiseReductionMode[] = [];
+
+// 创建AudioCapturer实例。
+let audioCapturerOptions: audio.AudioCapturerOptions = {
+  streamInfo: {
+    samplingRate: audio.AudioSamplingRate.SAMPLE_RATE_48000,
+    channels: audio.AudioChannel.CHANNEL_2,
+    sampleFormat: audio.AudioSampleFormat.SAMPLE_FORMAT_S16LE,
+    encodingType: audio.AudioEncodingType.ENCODING_TYPE_RAW
+  },
+  capturerInfo: {
+    source: audio.SourceType.SOURCE_TYPE_VOICE_MESSAGE,
+    capturerFlags: 0
+  }
+};
+
+audio.createAudioCapturer(audioCapturerOptions, (err, capturer) => {
+  if (err) {
+    console.error(`Failed to createAudioCapturer. Code: ${err.code}, message: ${err.message}`);
+    return;
+  }
+  audioCapturer = capturer;
+  // 查询支持的降噪模式。
+  refreshSupportedModes(audioCapturer as audio.AudioCapturer);
+  // 查询当前实际生效的降噪模式。
+  let currentMode: audio.NoiseReductionMode = (audioCapturer as audio.AudioCapturer).getNoiseReductionMode();
+  console.info(`Current noise reduction mode: ${currentMode}`);
+  // 订阅降噪模式变更回调。
+  (audioCapturer as audio.AudioCapturer).onNoiseReductionModeChanged(noiseReductionCallback);
+  // 设置降噪模式。
+  try {
+    (audioCapturer as audio.AudioCapturer).setNoiseReductionMode(audio.NoiseReductionMode.PURE_VOCALS);
+  } catch (err) {
+    let error = err as BusinessError;
+    console.error(`Failed to setNoiseReductionMode. Code: ${error.code}, message: ${error.message}`);
+  }
+});
+
+// 查询支持的降噪模式。
+function refreshSupportedModes(capturer: audio.AudioCapturer): void {
+  try {
+    supportedModes = capturer.getSupportedNoiseReductionModes();
+    console.info(`Supported noise reduction modes: ${supportedModes}`);
+  } catch (err) {
+    let error = err as BusinessError;
+    console.error(`Failed to getSupportedNoiseReductionModes. Code: ${error.code}, message: ${error.message}`);
+    supportedModes = [audio.NoiseReductionMode.FIDELITY];
+  }
+}
+
+// 降噪模式变更回调。
+let noiseReductionCallback = (changeInfo: audio.NoiseReductionModeChangeInfo) => {
+  console.info(`Noise reduction changed, mode: ${changeInfo.noiseReductionMode}, reason: ${changeInfo.reason}`);
+  if (changeInfo.reason === audio.NoiseReductionModeChangeReason.DEVICE_CHANGE) {
+    if (audioCapturer !== undefined) {
+      refreshSupportedModes(audioCapturer as audio.AudioCapturer);
+    }
+  }
+};
+
+// ...
+// 销毁实例时取消订阅。
+function release(): void {
+  if (audioCapturer !== undefined) {
+    (audioCapturer as audio.AudioCapturer).offNoiseReductionModeChanged(noiseReductionCallback);
+    (audioCapturer as audio.AudioCapturer).release((err: BusinessError) => {
+      if (err) {
+        console.error(`Failed to release. Code: ${err.code}, message: ${err.message}`);
+      }
+    });
+  }
+}
+```
+
+## 相关资源
+
+- [选择合适的录制流类型](using-right-sourcetype-for-recording.md)
+- [判断麦克风是否被占用](audio-recording-stream-management.md#判断麦克风是否被占用)

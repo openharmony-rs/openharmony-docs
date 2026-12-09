@@ -6,7 +6,7 @@
 <!--Designer: @wangxiayang; @lizongfeng; @zzzuo-->
 <!--Tester: @lianxuanself; @laonie666-->
 <!--Adviser: @fang-jinxu-->
-<!-- md-trans-meta sourceCommit=906890335bf480362f63f05961ebc2618e5bb601 translatedAt=2026-07-02T12:58:17.917Z pushedAt=2026-07-03T10:42:31.357Z -->
+<!-- md-trans-meta sourceCommit=369cfd87d8055df3ba6337ec7d0b273602badcbb translatedAt=2026-12-02T08:05:55.852Z nl=2 -->
 
 ## When to Use
 

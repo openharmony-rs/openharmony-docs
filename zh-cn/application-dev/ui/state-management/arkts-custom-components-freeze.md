@@ -597,7 +597,7 @@ struct NavigationContentMsgStack {
 
 **组件复用、if和组件冻结混用场景**
 
-下面是组件复用、if组件和组件冻结混合使用场景的例子，if组件绑定的状态变量变化成false时，触发子组件`ChildComponent`的下树，由于`ChildComponent`被标记了组件复用，所以不会被销毁，而是进入复用池，这个时候如果同时开启了组件冻结，则可以使在复用池里不再刷新。
+下面是组件复用、if组件和组件冻结混合使用场景的例子，if组件绑定的状态变量变化成false时，触发子组件`ChildComponent`的下树。由于`ChildComponent`被标记了组件复用，所以不会被销毁，而是进入复用池，这个时候如果同时开启了组件冻结，则可以使`ChildComponent`在复用池里不再刷新。
 <!-- @[arkts_custom_components_freeze6](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/CustomComponentsFreeze/entry/src/main/ets/View/ComponentReuse.ets) --> 
 
 ``` TypeScript
@@ -1239,19 +1239,19 @@ struct PageTwoStack {
 
 在API version 17及以下：
 
-点击`Next page`进入下一个页面并返回，标签默认在DelayUpdate，再次点击`Incr state`，日志中查询Appmonitor，存在4个打印，页面路由返回时，会解冻TabContent所有的标签。
+点击`Next Page`进入下一个页面并返回，标签默认在DelayUpdate。再次点击`Incr state`，日志中查询Appmonitor，存在4个打印，页面路由返回时，会解冻TabContent所有的标签。
 
 ![freeze](figures/freeze_tabcontent_before_api18.png)
 
 在API version 18及以上：
 
-点击`Next page`进入下一个页面并返回，标签默认在DelayUpdate，再次点击`Incr state`，日志中查询Appmonitor，存在2个打印，页面路由返回时，只会解冻对应标签的节点。
+点击`Next Page`进入下一个页面并返回，标签默认在DelayUpdate。再次点击`Incr state`，日志中查询Appmonitor，存在2个打印，页面路由返回时，只会解冻对应标签的节点。
 
 ![freeze](figures/freeze_tabcontent_after_api18.png)
 
 **页面和LazyForEach**
 
-Navigation和TabContent混用时，之所以会解冻TabContent标签的子节点，是因为回到前一个页面时会从父组件开始递归解冻子组件，与此行为类似的还有页面生命周期：OnPageShow。OnPageShow会将当前Page中的根节点设置为active状态，TabContent作为页面的子节点，也会被设置为active状态。在屏幕灭屏和屏幕亮屏时会分别触发页面的生命周期：OnPageHide和OnPageShow，因此页面中使用LazyForEach时，手动灭屏和亮屏也能实现页面路由一样的效果，如以下示例代码：
+Navigation和TabContent混用时，之所以会解冻TabContent标签的子节点，是因为回到前一个页面时会从父组件开始递归解冻子组件，与此行为类似的还有页面生命周期：onPageShow。onPageShow会将当前Page中的根节点设置为active状态，TabContent作为页面的子节点，也会被设置为active状态。在屏幕灭屏和屏幕亮屏时会分别触发页面的生命周期：onPageHide和onPageShow，因此页面中使用LazyForEach时，手动灭屏和亮屏也能实现与页面路由一样的效果，如以下示例代码：
 <!-- @[arkts_custom_components_freeze10](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/CustomComponentsFreeze/entry/src/main/ets/View/ComponentMixing1.ets) --> 
 
 ``` TypeScript
@@ -1425,13 +1425,13 @@ struct Page {
 
 在API version 17及以下：
 
-灭屏之后亮屏，触发OnPageShow，点击`add sum`，打印数量为屏上节点与cachedCount数量的总和。
+灭屏之后亮屏，触发onPageShow，点击`add sum`，打印数量为屏上节点与cachedCount数量的总和。
 
 ![freeze](figures/freeze_lazyforeach_api15.png)
 
 从API version 18开始：
 
-灭屏之后亮屏，触发OnPageShow，点击`add sum`，只会打印屏上节点数量，不会再解冻cachedCount中的节点。
+灭屏之后亮屏，触发onPageShow，点击`add sum`，只会打印屏上节点数量，不会再解冻cachedCount中的节点。
 
 ![freeze](figures/freeze_lazyforeach_api16.png)
 
@@ -1561,7 +1561,7 @@ struct FreezeBuildNode {
 
 在以下示例中，子组件`ChildComponent`开启了组件冻结且被标记了组件复用，当`if`组件绑定的状态变量`flag`修改为`false`时，子组件`ChildComponent`下树并进入复用池。由于子组件开启了组件冻结，所以进入复用池时，该组件也会被冻结。在复用池内，若修改状态变量`count`，该组件因处于`inactive`状态，既不会刷新也不会触发`Watch`回调。
 
-当`if`组件绑定的状态变量`flag`修改为`true`时，子组件`ChildComponent`出复用池并被标记为`active`状态，但不会触发状态变量`count`绑定的`Watch`回调。这是因为组件复用的执行逻辑早于组件解冻的执行逻辑。子组件被复用时会将[脏节点刷新](./arkts-state-management-introduce.md#触发更新)（包括在冻结期间需要延迟刷新的[变量绑定的系统组件](./arkts-state-management-introduce.md#收集依赖)），并清空脏节点列表。在子组件被复用后，重新被标记为`active`状态，此时子组件执行解冻逻辑，由于复用时清空了脏节点列表，所以此时判断冻结期间无变量改变，不会触发`Watch`回调。
+当`if`组件绑定的状态变量`flag`修改为`true`时，子组件`ChildComponent`出复用池并被标记为`active`状态，但不会触发状态变量`count`绑定的`Watch`回调。这是因为组件复用的执行逻辑早于组件解冻的执行逻辑。子组件的脏节点会在复用时[触发更新](./arkts-state-management-introduce.md#触发更新)（包括在冻结期间需要延迟刷新的[变量绑定的系统组件](./arkts-state-management-introduce.md#收集依赖)），并清空脏节点列表。在子组件被复用后，重新被标记为`active`状态，此时子组件执行解冻逻辑，由于复用时清空了脏节点列表，所以此时判断冻结期间无变量改变，不会触发`Watch`回调。
 
 <!-- @[Freeze_and_Reuse](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/CustomComponentsFreeze/entry/src/main/ets/View/FreezeReuse.ets) --> 
 

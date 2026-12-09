@@ -3,10 +3,10 @@
 <!--Kit: AVSession Kit-->
 <!--Subsystem: Multimedia-->
 <!--Owner: @gcw_gyH0B0hP-->
-<!--Designer: @ccfriend-->
+<!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chen-gong1-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=26cd53432c3138bbfd0544959135ffafd85d0cf2 translatedAt=2026-09-01T12:37:05.230Z pushedAt=2026-09-07T03:24:33.524Z -->
+<!-- md-trans-meta sourceCommit=6db95933f92c36be892f64316b822565946ecf49 translatedAt=2026-11-30T12:54:46.353Z pushedAt=2026-12-03T08:28:58.861Z nl=1 -->
 
 > **NOTE**
 >

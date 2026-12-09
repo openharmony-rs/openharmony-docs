@@ -318,7 +318,7 @@ PIN码认证成功后，可以录入人脸/指纹，操作流程与录入PIN码�
     }
    ```
 
-2. [认证PIN码](#认证pin码)，获取授权令牌。
+2. [认证PIN码](#认证pin码)，获取授权令牌（authResult.token）。
 
 3. 调用[delCred](../../reference/apis-basic-services-kit/js-apis-osAccount-sys.md#delcred8)接口，删除指定凭据。
 

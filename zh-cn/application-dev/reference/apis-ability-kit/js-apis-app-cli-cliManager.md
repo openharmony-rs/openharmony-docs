@@ -7,7 +7,7 @@
 <!--Tester: @liangchengguang-->
 <!--Adviser: @HelloCrease-->
 
-本模块提供三方应用与系统命令行工具（CLI）的交互能力，可以执行Shell命令，以及管理会话。会话在调用execCmd接口时创建，用于跟踪命令的执行状态和结果。
+本模块提供三方应用与系统命令行工具（CLI）的交互能力，可以查询CLI工具信息、执行CLI命令字符串或Shell命令，以及管理会话。会话在调用execCmd接口时创建，用于跟踪命令的执行状态和结果。
 
 **起始版本：** 26.0.1
 
@@ -19,7 +19,7 @@ import { cliManager } from '@kit.AbilityKit';
 
 ## ExecCmdOptions
 
-执行Shell命令的可选参数。可用于指定工作目录、环境变量、是否后台运行、前台执行时长、超时时长、安全策略及事件回调。
+执行CLI命令字符串或Shell命令的可选参数。可用于指定工作目录、环境变量、是否后台运行、前台执行时长、超时时长、安全策略及事件回调。
 
 **起始版本：** 26.0.1
 
@@ -36,8 +36,6 @@ import { cliManager } from '@kit.AbilityKit';
 | timeout    | number | 否 | 是 | 命令执行超时时长，单位为秒。取值范围：0 ~ 1800。默认值：1800，传0表示不会超时。超出取值范围时抛出错误码401。 |
 | policy     | string | 否 | 是 | 安全策略，参数格式为JSON字符串。 |
 | callback   | [ToolEventCallback](js-apis-inner-application-toolEventCallback.md) | 否 | 是 | 事件回调函数，用于接收工具事件。若提供该参数，将自动订阅会话事件。 |
-| toolCallId | string | 否 | 是 | 表示工具调用的唯一标识符，由Agent分配。取值由字母、数字、'_'和'-'组成，最大长度为256。<br>**说明**：从API版本26.0.1开始支持。 |
-| dmSessionId | string | 否 | 是 | 表示对话管理器（DM）的会话ID，用于唯一标识Agent会话。取值由字母、数字、'_'和'-'组成，最大长度为256。<br>**说明**：从API版本26.0.1开始支持。 |
 
 ## ExecResult
 
@@ -60,7 +58,7 @@ CLI工具执行的结果。包含CLI工具的退出码、标准输出、标准�
 
 ## SessionStatus
 
-执行CLI工具时，系统会为调用方和CLI工具建立一个会话，此字段描述会话状态。
+执行CLI工具时，系统会为调用方和CLI工具建立一个会话，此枚举描述会话状态。
 
 **起始版本：** 26.0.1
 
@@ -76,7 +74,7 @@ CLI工具执行的结果。包含CLI工具的退出码、标准输出、标准�
 
 ## CliSessionInfo
 
-执行CLI工具时，系统会为调用方和CLI工具建立一个会话，此字段描述会话信息的格式。
+执行CLI工具时，系统会为调用方和CLI工具建立一个会话，此接口描述会话信息的格式。
 
 **起始版本：** 26.0.1
 
@@ -86,16 +84,177 @@ CLI工具执行的结果。包含CLI工具的退出码、标准输出、标准�
 
 | 名称      | 类型 | 只读 | 可选 | 说明 |
 | --------- | ---- | ---- | --- | ------------------ |
-| sessionId  | string | 否 | 否 | 会话id。 |
+| sessionId  | string | 否 | 否 | 会话ID。 |
 | toolName  | string | 否 | 否 | 工具名称。 |
 | status  | [SessionStatus](#sessionstatus) | 否 | 否 | 会话状态。 |
 | result  | [ExecResult](#execresult) | 否 | 是 | 工具执行结果。默认值：undefined。 |
+
+## cliManager.queryToolSummaries
+
+queryToolSummaries(): Promise\<Array\<ToolSummary>>
+
+查询CLI工具的摘要信息。摘要信息仅包含名称、版本和描述字段，使用Promise异步回调。持有ohos.permission.QUERY_CLI_TOOL的调用方可查询全量工具，仅持有ohos.permission.QUERY_PUBLIC_CLI_TOOL的调用方只能查询public工具；无public工具时返回空数组。
+
+**起始版本：** 26.1.0
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**需要权限**：ohos.permission.QUERY_CLI_TOOL（仅系统应用可配置）或 ohos.permission.QUERY_PUBLIC_CLI_TOOL
+
+**系统能力**：SystemCapability.Ability.AgentRuntime.Core
+
+**返回值：**
+
+| 类型                               | 说明                       |
+| ---------------------------------- | -------------------------- |
+| Promise\<Array\<[ToolSummary](js-apis-inner-application-ToolInfo.md#toolsummary)>> | Promise对象，返回工具摘要信息列表。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[元能力子系统错误码](errorcode-ability.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 35600050 | System Error. 1. Connect to system service failed; 2.System service failed to communicate with dependency module. |
+
+**示例：**
+
+```ts
+import { cliManager } from '@kit.AbilityKit';
+import { hilog } from '@kit.PerformanceAnalysisKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+try {
+  // 查询CLI工具的摘要信息
+  cliManager.queryToolSummaries().then((toolSummaries) => {
+    hilog.info(0x0000, 'CliManager', 'queryToolSummaries success, count: %{public}d', toolSummaries.length);
+    for (const summary of toolSummaries) {
+      hilog.info(0x0000, 'CliManager', 'Tool name: %{public}s, version: %{public}s', summary.name, summary.version);
+    }
+  }).catch((error: BusinessError) => {
+    hilog.error(0x0000, 'CliManager', 'queryToolSummaries failed, code: %{public}d, message: %{public}s',
+      error.code, error.message);
+  });
+} catch (error) {
+  hilog.error(0x0000, 'CliManager', 'queryToolSummaries failed, error: %{public}s', JSON.stringify(error));
+}
+```
+
+## cliManager.queryTools
+
+queryTools(): Promise\<Array\<ToolInfo\>\>
+
+查询CLI工具的详细信息，使用Promise异步回调。持有ohos.permission.QUERY_CLI_TOOL的调用方可查询全量工具，仅持有ohos.permission.QUERY_PUBLIC_CLI_TOOL的调用方只能查询public工具；无public工具时返回空数组。
+
+**起始版本：** 26.1.0
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**需要权限**：ohos.permission.QUERY_CLI_TOOL（仅系统应用可配置）或 ohos.permission.QUERY_PUBLIC_CLI_TOOL
+
+**系统能力**：SystemCapability.Ability.AgentRuntime.Core
+
+**返回值：**
+
+| 类型                               | 说明                       |
+| ---------------------------------- | -------------------------- |
+| Promise\<Array\<[ToolInfo](js-apis-inner-application-ToolInfo.md#toolinfo)\>\> | Promise对象，返回工具详细信息列表。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[元能力子系统错误码](errorcode-ability.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 35600050 | System Error. 1. Connect to system service failed; 2.System service failed to communicate with dependency module. |
+
+**示例：**
+
+```ts
+import { cliManager } from '@kit.AbilityKit';
+import { hilog } from '@kit.PerformanceAnalysisKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+try {
+  // 查询CLI工具的详细信息
+  cliManager.queryTools().then((toolInfos) => {
+    hilog.info(0x0000, 'CliManager', 'queryTools success, count: %{public}d', toolInfos.length);
+    for (const toolInfo of toolInfos) {
+      hilog.info(0x0000, 'CliManager', 'Tool name: %{public}s, version: %{public}s', toolInfo.name, toolInfo.version);
+    }
+  }).catch((error: BusinessError) => {
+    hilog.error(0x0000, 'CliManager', 'queryTools failed, code: %{public}d, message: %{public}s',
+      error.code, error.message);
+  });
+} catch (error) {
+  hilog.error(0x0000, 'CliManager', 'queryTools failed, error: %{public}s', JSON.stringify(error));
+}
+```
+
+## cliManager.getToolInfoByName
+
+getToolInfoByName(toolName: string): Promise\<ToolInfo\>
+
+根据工具名称获取单个工具的详细信息，使用Promise异步回调。持有ohos.permission.QUERY_CLI_TOOL的调用方可查询全量工具，仅持有ohos.permission.QUERY_PUBLIC_CLI_TOOL的调用方只能查询public工具，查询private工具时返回错误码35600030。
+
+**起始版本：** 26.1.0
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**需要权限**：ohos.permission.QUERY_CLI_TOOL（仅系统应用可配置）或 ohos.permission.QUERY_PUBLIC_CLI_TOOL
+
+**系统能力**：SystemCapability.Ability.AgentRuntime.Core
+
+**参数：**
+
+| 参数名   | 类型   | 必填 | 说明               |
+| -------- | ------ | ---- | ------------------ |
+| toolName | string | 是   | 目标工具的名称。 |
+
+**返回值：**
+
+| 类型                                         | 说明                               |
+| -------------------------------------------- | ---------------------------------- |
+| Promise\<[ToolInfo](js-apis-inner-application-ToolInfo.md#toolinfo)> | Promise对象，返回工具的详细信息。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[元能力子系统错误码](errorcode-ability.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 35600030 | No tool with the specified name exists.                      |
+| 35600050 | System Error. 1. Connect to system service failed; 2.System service failed to communicate with dependency module. |
+
+**示例：**
+
+```ts
+import { cliManager } from '@kit.AbilityKit';
+import { hilog } from '@kit.PerformanceAnalysisKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let toolName = 'example_tool';
+try {
+  // 根据工具名称获取工具的详细信息
+  cliManager.getToolInfoByName(toolName).then((toolInfo) => {
+    hilog.info(0x0000, 'CliManager', 'getToolInfoByName success, name: %{public}s', toolInfo.name);
+  }).catch((error: BusinessError) => {
+    hilog.error(0x0000, 'CliManager', 'getToolInfoByName failed, code: %{public}d, message: %{public}s',
+      error.code, error.message);
+  });
+} catch (error) {
+  hilog.error(0x0000, 'CliManager', 'getToolInfoByName failed, error: %{public}s', JSON.stringify(error));
+}
+```
 
 ## cliManager.execCmd
 
 execCmd(cmd: string, execCmdOptions?: ExecCmdOptions): Promise\<CliSessionInfo\>
 
-执行Shell命令，返回会话信息。使用Promise异步回调。
+执行CLI命令字符串或Shell命令，返回会话信息。使用Promise异步回调。
 
 **起始版本：** 26.0.1
 
@@ -111,7 +270,7 @@ execCmd(cmd: string, execCmdOptions?: ExecCmdOptions): Promise\<CliSessionInfo\>
 
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| cmd | string | 是 | 要执行的Shell命令。 |
+| cmd | string | 是 | 要执行的命令，可为Shell命令或CLI命令字符串。 |
 | execCmdOptions | [ExecCmdOptions](#execcmdoptions) | 否 | 执行命令的可选参数。默认值：详见[ExecCmdOptions](#execcmdoptions)的具体属性默认值。 |
 
 **返回值：**
@@ -165,7 +324,7 @@ try {
 
 subscribeSession(sessionId: string, callback: ToolEventCallback): Promise\<void\>
 
-订阅指定CLI工具会话的事件。会话运行期间，CLI工具产生的标准输出、标准错误、退出或错误事件通过回调返回。
+订阅指定CLI工具会话的事件。会话运行期间，CLI工具产生的标准输出、标准错误输出、退出或错误事件通过回调返回。
 
 > **说明：**
 >
@@ -176,7 +335,7 @@ subscribeSession(sessionId: string, callback: ToolEventCallback): Promise\<void\
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
-**需要权限**：ohos.permission.EXEC_CLI_TOOL（系统应用可配置）或 ohos.permission.EXEC_PUBLIC_CLI_TOOL
+**需要权限**：ohos.permission.EXEC_CLI_TOOL（仅系统应用可配置）或 ohos.permission.EXEC_PUBLIC_CLI_TOOL
 
 **系统能力**：SystemCapability.Ability.AgentRuntime.Core
 
@@ -246,7 +405,7 @@ clearSession(sessionId: string): Promise\<void\>
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
-**需要权限**：ohos.permission.EXEC_CLI_TOOL（系统应用可配置）或 ohos.permission.EXEC_PUBLIC_CLI_TOOL
+**需要权限**：ohos.permission.EXEC_CLI_TOOL（仅系统应用可配置）或 ohos.permission.EXEC_PUBLIC_CLI_TOOL
 
 **系统能力**：SystemCapability.Ability.AgentRuntime.Core
 
@@ -368,7 +527,7 @@ sendMessage(sessionId: string, message: string): Promise\<void\>
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
-**需要权限**：ohos.permission.EXEC_CLI_TOOL（系统应用可配置）或 ohos.permission.EXEC_PUBLIC_CLI_TOOL
+**需要权限**：ohos.permission.EXEC_CLI_TOOL（仅系统应用可配置）或 ohos.permission.EXEC_PUBLIC_CLI_TOOL
 
 **系统能力**：SystemCapability.Ability.AgentRuntime.Core
 

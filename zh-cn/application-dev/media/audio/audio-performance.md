@@ -1,3 +1,10 @@
+---
+kits: ["Audio Kit / 音频服务"]
+description: "介绍低时延、低功耗、音频工作组、音频时间戳等系统性能能力，以及使用DevEco Profiler、HiSmartPerf定位音频性能问题的方法。"
+keywords: [音频性能, 低时延, 低功耗, 音频工作组, 音频时间戳, 性能优化, DevEco Profiler, HiSmartPerf, 性能日志]
+doctype: guide
+status: active
+---
 # 提升音频性能体验
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -144,3 +151,8 @@ HiSmartPerf工具完整的介绍可参考指南：[HiSmartPerf](https://develope
 ### 视频音画不同步
 
 音画同步有两类常见原因，一类是时间戳未正确使用，一类是输出时延过大。需要结合发生不同步的实际情况，尤其是音视频快慢情况进行分析。
+
+## 相关资源
+
+- [音频工作组管理](audio-workgroup.md)
+- [播放卡顿、杂音定位指导](audio-playback-performance-troubleshooting.md)

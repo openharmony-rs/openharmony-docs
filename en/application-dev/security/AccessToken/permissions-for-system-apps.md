@@ -457,11 +457,39 @@ Allows a system application to forcibly restore a device to its factory settings
 
 **Since**: 23
 
+## ohos.permission.vehicle.CAR_CONTROL
+
+Allows an application to query, set, and subscribe to the mating part status information via the head unit.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: cars
+
+**Valid since**: 26.0.1
+
 ## ohos.permission.vehicle.HVAC_INFO
 
 Allows an application to subscribe to and obtain the status of the mating part (air conditioner).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: cars
+
+**Valid since**: 26.0.1
+
+## ohos.permission.vehicle.FAULT_MANAGER_PLATFORM
+
+Allows an application to access APIs for fault management in the vehicle system.
 
 **Permission level**: system_basic
 
@@ -477,7 +505,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to set the status of the mating part (air conditioner).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -493,7 +521,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to subscribe to and obtain the status of the mating part (refrigerator).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -509,7 +537,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to set the status of the mating part (refrigerator).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -525,7 +553,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to subscribe to and obtain the status of the mating part (seat).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -541,7 +569,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to set the status of the mating part (seat).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -557,7 +585,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to subscribe to and obtain the status of the mating part (door).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -573,7 +601,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to set the status of the mating part (door).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -589,7 +617,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to subscribe to and obtain the status of the mating part (car lock).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -605,7 +633,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to set the status of the mating part (car lock).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -621,7 +649,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to subscribe to and obtain the status of the mating part (car window).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -637,7 +665,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to set the status of the mating part (car window).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -653,7 +681,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to subscribe to and obtain the status of the mating part (sunroof).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -669,7 +697,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to set the status of the mating part (sunroof).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -685,7 +713,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to set the status of the mating part (steering wheel).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -701,7 +729,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to subscribe to and obtain the status of the mating part (energy port cover).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -717,7 +745,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to set the status of the mating part (energy port cover).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -733,7 +761,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to subscribe to and obtain the status of the mating part (exterior light).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -749,7 +777,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to set the status of the mating part (exterior light).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -765,7 +793,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to subscribe to and obtain the status of the mating part (interior camera).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -781,7 +809,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to set the status of the mating part (interior camera).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -797,7 +825,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to subscribe to and obtain the status of the mating part (exterior camera).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -813,7 +841,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to set the status of the mating part (exterior camera).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -829,7 +857,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to subscribe to and obtain the status of the mating part (interior speaker).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -845,7 +873,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to set the status of the mating part (interior speaker).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -861,7 +889,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to subscribe to and obtain the status of the mating part (exterior speaker).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -877,7 +905,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to set the status of the mating part (exterior speaker).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -893,7 +921,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to subscribe to and obtain the status of the mating part (wiper).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -909,7 +937,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to set the status of the mating part (wiper).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -925,7 +953,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to subscribe to and obtain the status of the mating part (mirror).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -941,7 +969,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to set the status of the mating part (mirror).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -957,7 +985,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to subscribe to and obtain the status of the mating part (horn).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -973,7 +1001,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to set the status of the mating part (horn).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -989,7 +1017,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to subscribe to and obtain the status of the mating part (cooling and heating box).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1005,7 +1033,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to set the status of the mating part (cooling and heating box).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1021,7 +1049,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to subscribe to and obtain the status of the mating part (code box).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1037,7 +1065,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to set the status of the mating part (code box).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1053,7 +1081,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to subscribe to and obtain the status of the mating part (standing emblem).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1069,7 +1097,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to set the status of the mating part (standing emblem).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1085,7 +1113,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to subscribe to and obtain the status of the mating part (grille).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1101,7 +1129,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to set the status of the mating part (grille).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1117,7 +1145,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to subscribe to and obtain the status of the mating part (wireless charger).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1133,7 +1161,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to set the status of the mating part (wireless charger).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1149,7 +1177,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to subscribe to and obtain the status of the mating part (projector screen).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1165,7 +1193,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to set the status of the mating part (projector screen).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1181,7 +1209,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to set the status of the mating part (drive information module).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1197,7 +1225,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to subscribe to and obtain the status of the mating part (body sensor).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1213,7 +1241,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to set the status of the mating part (body sensor).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1229,7 +1257,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to subscribe to and obtain the status of the mating part (vehicle stability control system).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1245,7 +1273,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to set the status of the mating part (vehicle stability control system).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1261,7 +1289,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to subscribe to and obtain the status of the mating part (charge and discharge control system).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1277,7 +1305,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to set the status of the mating part (charge and discharge control system).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1293,7 +1321,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to subscribe to and obtain the status of the mating part (electronic parking brake).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1309,7 +1337,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to set the status of the mating part (electronic parking brake).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1325,7 +1353,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to subscribe to and obtain the status of the mating part (power battery system).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1341,7 +1369,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to set the status of the mating part (power battery system).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1357,7 +1385,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to subscribe to and obtain the status of the mating part (tire system).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1373,7 +1401,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to set the status of the mating part (tire system).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1389,7 +1417,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to subscribe to and obtain the status of the mating part (tow system).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1405,7 +1433,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to set the status of the mating part (tow system).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1421,7 +1449,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to subscribe to and obtain the status of the mating part (suspension system).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1437,7 +1465,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to set the status of the mating part (suspension system).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1453,7 +1481,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to set the status of the mating part (accelerator pedal).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1469,7 +1497,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to set the status of the mating part (brake pedal).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1485,7 +1513,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to subscribe to and obtain the status of the mating part (vehicle mode).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1501,7 +1529,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to set the status of the mating part (vehicle mode).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1517,7 +1545,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to subscribe to and obtain the status of the mating part (driving mode).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1533,7 +1561,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to set the status of the mating part (driving mode).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1549,7 +1577,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to subscribe to and obtain the status of the mating part (interior heating module).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1565,7 +1593,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to set the status of the mating part (interior heating module).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1581,7 +1609,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to subscribe to and obtain the status of the mating part (special mobility mode).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1597,7 +1625,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to set the status of the mating part (special mobility mode).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1613,7 +1641,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to subscribe to and obtain the status of the mating part (button and lever).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1629,7 +1657,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to set the status of the mating part (button and lever).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1645,7 +1673,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to subscribe to and obtain the status of the mating part (water dispenser).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1661,7 +1689,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to set the status of the mating part (water dispenser).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1677,7 +1705,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to subscribe to and obtain the status of the mating part (privacy curtain).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1693,7 +1721,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to set the status of the mating part (privacy curtain).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1709,7 +1737,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to subscribe to and obtain the status of the mating part (vehicle power management).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1725,7 +1753,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to set the status of the mating part (vehicle power management).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1741,7 +1769,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to subscribe to and obtain the status of the mating part (smart key).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1757,7 +1785,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to set the status of the mating part (smart key).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1773,7 +1801,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to subscribe to and obtain the status of the mating part (ETC).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1789,7 +1817,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to set the status of the mating part (ETC).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1805,7 +1833,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to subscribe to and obtain the status of the mating part (HUD).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1821,7 +1849,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to set the status of the mating part (HUD).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1837,7 +1865,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to subscribe to and obtain the status of the mating part (navigation).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1853,7 +1881,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to set the status of the mating part (navigation).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1869,7 +1897,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to subscribe to and obtain the status of the mating part (oxygen concentrator).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1885,7 +1913,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to set the status of the mating part (oxygen concentrator).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1901,7 +1929,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to subscribe to and obtain the status of the mating part (electric seat belt).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1917,7 +1945,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to set the status of the mating part (electric seat belt).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1933,7 +1961,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to subscribe to and obtain the status of the mating part (front and rear trunk).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1949,7 +1977,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to set the status of the mating part (front and rear trunk).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1965,7 +1993,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to subscribe to and obtain the status of the mating part (range extender).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1981,7 +2009,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to set the status of the mating part (range extender).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -1997,7 +2025,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to subscribe to and obtain the status of the mating part (differential lock).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -2013,7 +2041,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to set the status of the mating part (differential lock).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -2029,7 +2057,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to subscribe to and obtain the status of the mating part (armrest screen).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -2045,7 +2073,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to set the status of the mating part (armrest screen).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -2061,7 +2089,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to subscribe to and obtain the status of the mating part (armrest box).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -2077,7 +2105,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to set the status of the mating part (armrest box).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -2093,7 +2121,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to subscribe to and obtain the status of the mating part (electric rear spoiler).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -2109,7 +2137,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to set the status of the mating part (electric rear spoiler).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -2125,7 +2153,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to subscribe to and obtain the status of the mating part (electric pedal).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -2141,7 +2169,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to set the status of the mating part (electric pedal).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -2157,7 +2185,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to subscribe to and obtain the status of the mating part (electric drive system).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -2173,7 +2201,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to set the status of the mating part (electric drive system).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -2189,7 +2217,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to subscribe to and obtain the status of the mating part (space partitioning).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -2205,7 +2233,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to set the status of the mating part (space partitioning).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -2221,7 +2249,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to subscribe to and obtain the status of the mating part (USB).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -2237,7 +2265,7 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 Allows an application to set the status of the mating part (USB).
 
-You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control) before requesting this permission.
+You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control) before requesting this permission.
 
 **Permission level**: system_basic
 
@@ -3374,7 +3402,7 @@ Allows an application to obtain information about local accounts.
 
 ## ohos.permission.GET_TELEPHONY_STATE
 
-Allows an application to read telephony information. 
+Allows an application to read telephony information.
 
 **Permission level**: system_basic
 
@@ -3953,6 +3981,20 @@ Allows a system service or system application to use the **instantshare** privat
 **Certificate-based authorization**: true
 
 **Valid since**: 11
+
+## ohos.permission.ACCESS_INSTANTSHARE_RECOMMEND_DATA
+
+Allows an application to connect to a ServiceExtensionAbility that provides smart recommendation sharing data and obtain the shared data.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: PCs/2-in-1 devices | phones | TVs | tablets
+
+**Valid since**: 26.1.0
 
 ## ohos.permission.ACCESS_MCP_AUTHORIZATION
 
@@ -6664,6 +6706,50 @@ Allows an application to read recording files from the file manager directory.
 
 **Valid since**: 20
 
+## ohos.permission.vehicle.ACCESS_HUD_SERVICE
+
+Allows a system application to access the head-up display(HUD) management service.
+
+With this permission, the application can turn the HUD on/off, adjust its height and brightness, and retrieve HUD calibration parameters.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: cars
+
+**Valid since**: 26.0.0
+
+## ohos.permission.vehicle.DISTRACTION_STRATEGY
+
+Allows a system application to integrate with driver safety distraction mitigation capabilities.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: cars
+
+**Valid since**: 26.0.0
+
+## ohos.permission.vehicle.VEHICLE_CONTROL_STRATEGY
+
+Allows a system application to integrate with driver safety and vehicle control safety capabilities.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: cars
+
+**Valid since**: 26.0.0
+
 ## ohos.permission.WRITE_SOUND_RECORD_IN_FILE_MANAGER
 
 Allows an application to write recording files to the file manager directory.
@@ -6762,7 +6848,7 @@ Allows a system application to inject playback audio into the capture stream.
 
 ## ohos.permission.kernel.ALLOW_APP_CODE_DECRYPT
 
-Allows a system application or system service to call kernel APIs for code decryption. 
+Allows a system application or system service to call kernel APIs for code decryption.
 
 With this permission, the application can access kernel APIs across processes to request decryption of encrypted code. This helps prevent unauthorized access and further safeguards application code assets.
 
@@ -7463,17 +7549,17 @@ With this permission, the application can call the API to obtain the local accou
 **Valid since**: 24
 
  ## ohos.permission.ENABLE_AGENT_PERMISSION_MGR
- 
+
  Allows a system application to enable agent-related permission management features.
- 
+
  **Permission level**: system_basic
- 
+
  **Authorization mode**: system_grant
- 
+
  **Certificate-based authorization**: true
- 
+
  **Supported devices**: phones | PCs/2-in-1 devices | tablets
- 
+
  **Valid since**: 26.0.0
 
 ## ohos.permission.GET_AGENT_CARD
@@ -7677,20 +7763,6 @@ Allows a system application to send commands to collect logs.
 ## ohos.permission.vehicle.READ_HARDWARE_CONFIG
 
 Allows an application to read vehicle hardware information.
-
-**Permission level**: system_basic
-
-**Authorization mode**: system_grant
-
-**Certificate-based authorization**: true
-
-**Supported devices**: cars
-
-**Since**: 26.0.1
-
-## ohos.permission.vehicle.WRITE_HARDWARE_CONFIG
-
-Allows an application to write vehicle hardware information.
 
 **Permission level**: system_basic
 
@@ -8085,7 +8157,7 @@ Allows an application to trigger the Always On Display (AOD) mode or exit it, an
 **Valid since**: 26.0.0
 
 ## ohos.permission.MANAGE_SKILL_PRIVILEGE
-     
+
 Allows an application to use skills.
 
 With this permission, the application can:
@@ -8120,7 +8192,7 @@ Allows a system application to query the status of visual-related accessibility 
 
 ## ohos.permission.cli.READ_ACCESSIBILITY_CONFIG_HEARING
 
-Allows a system application to query the status of hearing-related accessibility functions via CLI commands. 
+Allows a system application to query the status of hearing-related accessibility functions via CLI commands.
 
 **Permission level**: system_basic
 
@@ -8184,9 +8256,11 @@ Allows a system application to query CLI tools.
 
 **Certificate-based authorization**: true
 
-**Supported devices**: phones | PCs/2-in-1 devices | tablets
+**Supported devices**: phones | PCs/2-in-1 devices | tablets| cars
 
 **Valid since**: 26.0.0
+
+**Changelog**: Since API version 26.1.0, this permission is also available on cars.
 
 ## ohos.permission.EXEC_CLI_TOOL
 
@@ -8198,9 +8272,11 @@ Allows a system application to run CLI tools.
 
 **Certificate-based authorization**: true
 
-**Supported devices**: phones | PCs/2-in-1 devices | tablets
+**Supported devices**: phones | PCs/2-in-1 devices | tablets | cars
 
 **Valid since**: 26.0.0
+
+**Changelog**: Since API version 26.1.0, this permission is also available on cars.
 
 ## ohos.permission.cli.GET_STORAGE_MANAGER
 
@@ -8443,7 +8519,23 @@ With this permission, the system application can obtain and delete all credentia
 **Supported devices**: phones | PCs/2-in-1 devices | tablets
 
 **Valid since**: 20
+ 
+## ohos.permission.CROSS_OS_INTERCONNECT
+ 
+Allows an application to call APIs related to cross-OS interconnection.
+ 
+**Permission level**: system_basic
+ 
+**Authorization mode**: system_grant
+ 
+**Certificate-based authorization**: true
+ 
+**Supported devices**: phones | tablets
+ 
+**Since**: 26.0.0
 
+**Changelog**: Since API version 26.0.1, this permission is also available on tablets.
+ 
 ## ohos.permission.QUERY_SPACE_OPTIMIZATION
 
 Allows an application to query the space optimization effect.
@@ -8669,17 +8761,17 @@ Allows a system application to send HUAP messages.
 **Valid since**: 26.0.0
 
 ## ohos.permission.ENTERPRISE_SPACE_FILE_TRANSFER_DATA_ACCESS
- 	 
+
 Allows a system application to access the file cache path of the file transfer service.
- 	 
+
 **Permission level**: system_basic
- 	 
+
 **Authorization mode**: system_grant
- 	 
+
 **Certificate-based authorization**: true
- 	 
+
 **Supported devices**: PCs/2-in-1 devices
- 	 
+
 **Valid since**: 26.0.0
 
 ## ohos.permission.CONTROL_IMAGEVIDEO_ANALYSIS
@@ -8697,7 +8789,7 @@ Allows an application to trigger smart analysis for assets.
 **Valid since**: 26.0.1
 
 ## ohos.permission.CREATE_SIGN_CONTENT_TRUST
- 	 
+
 Allows an application to create a content trust signature.
 
 **Permission level**: system_basic
@@ -8726,7 +8818,7 @@ Allows an application to append a content trust signature.
 
 ## ohos.permission.vehicle.MANAGE_TBOX_CELLULAR
 
-Allows an application to set cellular network information.
+Allows an application to configure cellular network-related information.
 
 **Permission level**: system_basic
 
@@ -8740,7 +8832,7 @@ Allows an application to set cellular network information.
 
 ## ohos.permission.vehicle.TBOX_CELLULAR_INFO
 
-Allows an application to read cellular network information.
+Allows an application to read cellular network-related information.
 
 **Permission level**: system_basic
 
@@ -8754,7 +8846,7 @@ Allows an application to read cellular network information.
 
 ## ohos.permission.vehicle.MANAGE_TBOX_WIFI
 
-Allows an application to set TBox WiFi related information.
+Allows an application to configure T-Box Wi-Fi-related information.
 
 **Permission level**: system_basic
 
@@ -8796,9 +8888,10 @@ Allows an application to trigger network packet capture.
 
 ## ohos.permission.vehicle.CCN_SELF_HEALING
 
-Allows the triggering of network self-check and self-healing.
+Allows an application to trigger network self-inspection and self-healing.
 
 **Permission level**: system_basic
+
 **Authorization mode**: system_grant
 
 **Certificate-based authorization**: true
@@ -8833,20 +8926,20 @@ Allows an application to access the vehicle camera.
 
 **Supported devices**: cars
 
-**Valid since**: 26.0.0
+**Valid since**: 26.0.1
 
 ## ohos.permission.MANAGE_CLONE_BUNDLE_PREFERENCES
- 	 
+
 Allows an application to manage clone preferences.
- 	 
+
 **Permission level**: system_basic
- 	 
+
 **Authorization mode**: system_grant
- 	 
+
 **Certificate-based authorization**: true
- 	 
+
 **Supported devices**: phones | PCs/2-in-1 devices | tablets | TVs | wearables | cars
- 	 
+
 **Valid since**: 26.0.0
 
 ## ohos.permission.GET_ENTERPRISE_UNLOCK_CONFIGS
@@ -8876,6 +8969,20 @@ Allows an application to configure the capability of unlocking devices via enter
 **Supported devices**: PCs/2-in-1 devices
 
 **Valid since**: 26.0.1
+
+## ohos.permission.MOUNT_BUNDLE_INFO
+
+Allows an application to mount the specified file directory to the sandbox directory of the SceneBoard application.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones | TVs | wearables | PCs/2-in-1 devices | tablets | cars| lite wearables
+
+**Since**: 26.0.1
 
 ## ohos.permission.ACCESS_ASSOCIATE_ASSISTANT
 
@@ -9093,7 +9200,7 @@ Allows an application to access data on the external storage card of the dashcam
 
 **Supported devices**: cars
 
-**Since**: 26.1.0
+**Since**: 26.0.1
 
 ## ohos.permission.AUTH_MODEL_DOWNLOAD
 
@@ -9170,7 +9277,7 @@ Allows a system application to connect to near-field devices and send/receive da
 ## ohos.permission.SET_WORK_SCHEDULER_PROPERTY
 
 Allows a system application to modify the delayed task parameters of specified applications.
-    
+
 **Permission level**: system_basic
 
 **Authorization mode**: system_grant
@@ -9179,7 +9286,21 @@ Allows a system application to modify the delayed task parameters of specified a
 
 **Supported devices**: PCs/2-in-1 devices | cars | phones | tablets | TVs | wearables
 
-**Valid since**: 26.0.1
+**Valid since**: 26.1.0
+
+## ohos.permission.ACCESS_CLOUD_DISK_INFO
+
+Allows a system file management application to obtain the sync root directory registered by the application via the cloud disk management service.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: general devices
+
+**Since**: 21
 
 ## ohos.permission.vehicle.FACTORYRESET_WRITE_CONFIG
 
@@ -9238,7 +9359,7 @@ Allows a system application to access shared albums and files within the albums.
 **Valid since**: 26.0.1
 
 ## ohos.permission.MANAGE_LOH
- 	 
+
 Allows an application to invoke virtualization capabilities of the Linux subsystem.
 
 **Permission level**: system_basic
@@ -9280,7 +9401,7 @@ Allows an application to pass Linux commands with root privileges to a container
 **Valid since**: 26.0.1
 
 ## ohos.permission.MANAGE_VM
- 	 
+
 Allows an application to call basic virtual machine capabilities.
 
 With this permission, the application can call basic virtual machine capabilities, such as installing, deleting, starting, and pausing virtual machines.
@@ -9296,7 +9417,7 @@ With this permission, the application can call basic virtual machine capabilitie
 **Valid since**: 26.0.1
 
 ## ohos.permission.MANAGE_VM_EXTENDED
- 	 
+
 Allows an application to call enhanced virtual machine capabilities.
 
 With this permission, the application can call enhanced virtual machine capabilities, such as importing and exporting virtual machine disk images and obtaining the host serial number (SN).
@@ -9341,7 +9462,7 @@ Allows a system application to manage SoftBus resources.
 
 ## ohos.permission.INSTALL_DEVELOPER_ID_BUNDLE
 
-Allows an application to install freely distributable applications.
+Allows an application to install Distributing OpenHarmony PC Software Outside the AppGallery.
 
 **Permission level**: system_core
 
@@ -9354,31 +9475,31 @@ Allows an application to install freely distributable applications.
 **Valid since**: 26.0.1
 
 ## ohos.permission.SKIP_ENTERPRISE_RESIGN_VERIFY
- 
+
 Allows an application to skip enterprise re-signing certificate verification.
- 
+
 **Permission level**: system_basic
- 
+
 **Authorization mode**: system_grant
- 
+
 **Certificate-based authorization**: true
- 
+
 **Supported devices**: phones | PCs/2-in-1 devices | tablets
- 
+
 **Since**: 26.0.1
 
 ## ohos.permission.REGISTER_AGENT_HOOK
- 
+
 Allows a system application to register an agent hook.
- 
+
 **Permission level**: system_basic
- 
+
 **Authorization mode**: system_grant
- 
+
 **Certificate-based authorization**: true
- 
+
 **Supported devices**: phones | PCs/2-in-1 devices | tablets
- 
+
 **Since**: 26.0.1
 
 ## ohos.permission.vehicle.DEVICE_INFO_WRITE
@@ -9819,6 +9940,34 @@ Allows an application to bind to the automotive ambient light engine service (Aa
 
 **Since**: 26.0.1
 
+## ohos.permission.vehicle.HIMA_COOPERATE
+
+Allows an application to call the device-cloud synergy API to query and download resources and configuration files.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: cars
+
+**Valid since**: 26.0.1
+
+## ohos.permission.vehicle.HIMA_DEVICE_AUTH
+
+Allows an application to call the genuine device authentication API to perform device authenticity verification.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: cars
+
+**Valid since**: 26.0.1
+
 ## ohos.permission.PROMPT_INJECT_DETECTION
 
 Allows an application to detect indirect prompt injection attacks.
@@ -9832,3 +9981,175 @@ Allows an application to detect indirect prompt injection attacks.
 **Supported devices**: PCs/2-in-1 devices | tablets
 
 **Valid since**: 26.0.1
+
+## ohos.permission.MOUNT_SANDBOX_SETTINGSDATA
+
+Allows an application to mount the specified file directory to the sandbox directory of the SettingsData application.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones | wearables | TVs | PCs/2-in-1 devices | tablets | cars
+
+**Since**: 26.0.1
+
+## ohos.permission.vehicle.MMA_OCCUPANT
+ 
+Allows an in-vehicle application to obtain occupant status, including seat occupancy and occupant types.
+ 
+**Permission level**: system_basic
+ 
+**Authorization mode**: system_grant
+ 
+**Certificate-based authorization**: true
+ 
+**Supported devices**: cars
+ 
+**Valid since**: 26.0.1
+ 
+## ohos.permission.vehicle.MMA_CARSTATUS
+ 
+Allows an in-vehicle application to obtain the real-time status of vehicle components.
+ 
+**Permission level**: system_basic
+ 
+**Authorization mode**: system_grant
+ 
+**Certificate-based authorization**: true
+ 
+**Supported devices**: cars
+ 
+**Valid since**: 26.0.1
+
+## ohos.permission.MANAGE_CURSOR_STYLE
+
+Allows an application to manage mouse cursor styles.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones | PCs/2-in-1 devices | tablets | TVs
+
+**Since**: 26.1.0
+
+## ohos.permission.PROMOTE_BACKGROUND_PROCESS_PRIORITY
+
+Allows a system application to promote the priority of a background process.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones | PCs/2-in-1 devices | tablets | TVs | wearables | cars
+
+**Since**: 26.1.0
+
+## ohos.permission.SUPPORT_HIGH_PRIORITY_STARTUP
+
+Allows a system application to start with high priority.
+
+With this permission, the application (callee) can be started with high priority by another application (caller) that holds the [ohos.permission.PROMOTE_BACKGROUND_PROCESS_PRIORITY](#ohospermissionpromote_background_process_priority) permission.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones | PCs/2-in-1 devices | tablets | TVs | wearables | cars
+
+**Since**: 26.1.0
+
+## ohos.permission.MANAGE_DAEMON_SERVICE
+ 
+Allows a system application to manage daemon services.
+
+With this permission, the system application can query daemon service information and set their enablement status.
+ 
+**Permission level**: system_basic
+ 
+**Authorization mode**: system_grant
+ 
+**Certificate-based authorization**: true
+ 
+**Supported devices**: PCs/2-in-1 devices | tablets
+ 
+**Valid since**: 26.1.0
+
+## ohos.permission.ALLOW_PROFESSION_UPGRADE
+ 
+Allows an application to upgrade to the professional version.
+ 
+**Permission level**: system_basic
+ 
+**Authorization mode**: system_grant
+ 
+**Certificate-based authorization**: true
+ 
+**Supported devices**: PCs/2-in-1 devices | tablets
+ 
+**Valid since**: 26.1.0
+
+## ohos.permission.ACCESS_SECURE_AIGATEWAY
+
+Allows an application to access the AI gateway.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: PCs/2-in-1 devices | tablets
+
+**Valid since**: 26.1.0
+
+## ohos.permission.SCAN_SIDELOAD_ABILITY
+ 
+Allows an application to initiate virus scanning for freely distributable applications.
+ 
+**Permission level**: system_basic
+ 
+**Authorization mode**: system_grant
+ 
+**Certificate-based authorization**: true
+ 
+**Supported devices**: PCs/2-in-1 devices
+ 
+**Valid since**: 26.1.0
+
+## ohos.permission.RESOURCE_SCHEDULE_PERF_HINT
+ 
+Allows a system application to report performance-sensitive scenario information.
+ 
+**Permission level**: system_basic
+ 
+**Authorization mode**: system_grant
+ 
+**Certificate-based authorization**: true
+ 
+**Supported devices**: PCs/2-in-1 devices | cars | phones | tablets | TVs | wearables
+ 
+**Valid since**: 26.1.0
+
+## ohos.permission.vehicle.FCM_P2P_ADMISSION
+
+Allows a system application to control the access of WI-FI P2P group clients.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: cars
+
+**Valid since**: 26.1.0

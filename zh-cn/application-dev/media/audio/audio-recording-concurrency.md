@@ -1,3 +1,11 @@
+---
+kits: ["Audio Kit / 音频服务"]
+description: "说明录音并存与并行的区别，以及音频焦点和优先级对多路采集及音效的影响，帮助应用适配并发限制并管理录音资源。"
+keywords: [录音并存, 录音并行, 内录与外录并发, 录音焦点策略, 录音流优先级, 录制流类型, 并发录音音效]
+doctype: guide
+status: active
+---
+
 # 录音并发策略说明
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -66,3 +74,8 @@
 - 不同的录音流类型对应着不同的系统优化处理策略，建议开发者根据需求选择合适的[SourceType](../../reference/apis-audio-kit/arkts-apis-audio-e.md#sourcetype8)，具体可参考指南[选择合适的录制流类型](using-right-sourcetype-for-recording.md)。
 - 在没有录音需求时，应及时停止并释放录音资源，避免对其他录音流产生影响，并减少不必要的系统开销。
 - 应用实现不应过度依赖固定的录音并发规则，而应根据系统接口返回的状态进行自适应处理。
+
+## 相关资源
+
+- [查询和监听其他应用录制状态](audio-recording-stream-management.md)
+- [录音无声定位指导](audio-recording-no-audio-troubleshooting.md)

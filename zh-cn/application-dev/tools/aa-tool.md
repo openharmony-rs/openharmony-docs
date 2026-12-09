@@ -52,7 +52,7 @@ aa help
 启动一个应用组件，目标组件可以是FA模型的PageAbility和ServiceAbility组件，也可以是Stage模型的UIAbility和ServiceExtensionAbility组件，且目标组件相应配置文件中的exported标签不能配置为false。
 
 ```bash
-# 显示启动Ability。
+# 显式启动Ability。
 # 如果需要启动分身应用，可以使用[--pi ohos.extra.param.key.appCloneIndex <unsigned integer-value>]来指定分身应用的索引。
 aa start [-d <deviceId>] [-a <abilityName> -b <bundleName>] [-m <moduleName>] [-u <userId>] [-c] [-E] [-D] [-R] [-S] [-W] [--pi <key> <unsigned integer-value>] [--pb <key> <bool-value: true/false/t/f大小写不敏感] [--ps <key> <value>] [--psn <key>] [--wl <windowLeft>] [--wt <windowTop>] [--wh <windowHeight>] [--ww <windowWidth>] [-p <perf-cmd>]
 
@@ -955,17 +955,15 @@ The target application is under control.
 
 - 目标应用疑似存在恶意行为，受到应用市场管控不允许启动。
 - 目标应用是系统预装应用，并且使用本地编译的版本进行覆盖安装。
-- 目标应用开发证书过期，拉起时被系统管控拦截，此时会有系统弹框提示“应用已过期”。
 - 目标应用刚完成应用克隆，处于数据恢复中，此时会有系统弹框提示“数据恢复中，请稍后再试”。
-- [创建试用调试Profile](https://developer.huawei.com/consumer/cn/doc/app/agc-help-apply-acl-0000002394212138#section1443958124819)的5天有效期已过期，导致应用拉起时被系统管控拦截。
+<!--RP3--><!--RP3End-->
 
 **处理步骤**
 
 - 针对可能原因1，建议卸载该应用。
 - 针对可能原因2，需要先卸载该应用，再使用本地编译的版本进行安装。
-- 针对可能原因3，需要[更换证书](https://developer.huawei.com/consumer/cn/doc/app/agc-help-cert-faq-0000002329508280#section11365113515519)。
-- 针对可能原因4，需要等待数据恢复完成后再尝试启动。
-- 针对可能原因5，需要重新[创建试用调试Profile](https://developer.huawei.com/consumer/cn/doc/app/agc-help-apply-acl-0000002394212138#section1443958124819)。
+- 针对可能原因3，需要等待数据恢复完成后再尝试启动。
+<!--RP4--><!--RP4End-->
 
 ### 10106106 目标应用被EDM管控
 
@@ -1103,7 +1101,7 @@ Failed to terminate the process.
     ```
 2. 尝试重启设备。
 
-### 10106402 常驻进程无法被杀死
+### 10106402 常驻进程无法被关闭
 
 **错误信息**
 
@@ -1111,7 +1109,7 @@ Persistent processes cannot be terminated.
 
 **错误描述**
 
-常驻进程无法被杀死。
+常驻进程无法被关闭。
 
 **可能原因**
 
@@ -1119,11 +1117,8 @@ aa force-stop命令指定的bundleName是常驻进程。
 
 **处理步骤**
 
-检查目标应用是否为常驻进程，常驻进程无法通过命令杀死。
-
-**处理步骤**
-
-关闭目标应用的多实例之后重新尝试。
+1. 检查目标应用是否为常驻进程，常驻进程无法通过命令关闭。
+2. 关闭目标应用的多实例之后重新尝试。
 
 ### 10108501 aa test命令内部错误
 

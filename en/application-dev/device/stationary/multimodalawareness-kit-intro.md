@@ -3,10 +3,10 @@
 <!--Kit: Multimodal Awareness Kit-->
 <!--Subsystem: MultimodalAwareness-->
 <!--Owner: @dilligencer-->
-<!--Designer: @saga2025-->
+<!--Designer: @osmanthusblossom-->
 <!--Tester: @judan-->
 <!--Adviser: @hu-zhiqiong-->
-<!-- md-trans-meta sourceCommit=8648ab4787de7d114dfc1264faf7a465bc0d55ba translatedAt=2026-08-20T06:26:07.473Z pushedAt=2026-08-20T13:29:25.538Z -->
+<!-- md-trans-meta sourceCommit=cd4f22afda41e76d7f2806890127a4ef4413b8d0 translatedAt=2026-11-30T10:46:51.814Z nl=2 -->
 
 Multimodal Awareness Kit allows an application to identify user activities (walking, running, driving, etc.) or postures based on the data collected by sensors including gyroscopes and acceleration sensors built in a HarmonyOS device.
 
@@ -18,10 +18,6 @@ Multimodal Awareness Kit is offered by the system as a basic service for applica
 
 Using multimodal awareness capabilities requires your application to request the relevant permissions from the user. The device must support the sensors required for the intended capabilities.
 
-<!--RP1-->
+<!--RP2--><!--RP2End-->
 
-### Emulator Support
-
-This Kit does not support the Emulator.
-
-<!--RP1End-->
+<!--RP1--><!--RP1End-->

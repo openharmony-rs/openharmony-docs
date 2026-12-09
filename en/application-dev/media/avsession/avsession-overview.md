@@ -1,3 +1,11 @@
+---
+kits: ["AVSession Kit"]
+description: "<!--RP3--><!--RP3End-->"
+keywords: [<!--RP4--><!--RP4End-->]
+doctype: guide
+status: active
+---
+
 # About This Kit
 <!--Kit: AVSession Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chenmingxi1_huawei-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=6db95933f92c36be892f64316b822565946ecf49 translatedAt=2026-09-03T09:01:44.440Z pushedAt=2026-09-03T09:04:52.944Z -->
+<!-- md-trans-meta sourceCommit=3d10137c19a53e577884faede78d97347735e776 translatedAt=2026-12-07T08:21:25.090Z nl=1 -->
 
 Audio and Video Session (AVSession) Kit provides the audio and video management service, which manages the playback behavior of all audio and video applications in the system in a unified manner. You can use the kit to quickly build unified audio and video display and control capabilities.
 
@@ -71,8 +79,16 @@ AVSessions are classified into local AVSessions and distributed AVSessions.
 
 All audio and video applications that need to play in the background must be connected to AVSession and background task management. Otherwise, the system forcibly pauses audio playback when such an application switches to the background.
 
+<!--RP2--><!--RP2End-->
+
 ## Relationship with Related Kits
 
 To implement background playback, applications need to use the capabilities of [Background Tasks Kit](../../task-management/background-task-overview.md) to apply for the corresponding continuous task, preventing the application from entering the Suspend state.
 
 <!--RP1--><!--RP1End-->
+
+## Related Topics
+
+- [Local AVSession Overview](local-avsession-overview.md)
+- [Samples for AVSession Kit Guides](avsession-kit-samples.md)
+- [Glossary](avsession-glossary.md)

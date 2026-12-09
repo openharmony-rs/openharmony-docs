@@ -1,12 +1,11 @@
 # native_audio_device_base.h
-
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
 <!--Owner: @songshenke-->
 <!--Designer: @zhanganxiang1-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=1961de06e85063963f633ec54a8a4baaf5cb7dc8 translatedAt=2026-07-21T03:53:11.442Z pushedAt=2026-07-21T08:21:20.516Z -->
+<!-- md-trans-meta sourceCommit=b1169603ac044e15a4619fa7e365b0b1eab5f487 translatedAt=2026-11-30T12:38:46.948Z pushedAt=2026-12-03T07:38:19.118Z nl=1 -->
 
 ## Overview
 
@@ -55,6 +54,7 @@ The file declares the types of audio device parameters and the functions for obt
 | [OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceChannelCounts(OH_AudioDeviceDescriptor *audioDeviceDescriptor, uint32_t **channelCounts, uint32_t *size)](#oh_audiodevicedescriptor_getdevicechannelcounts) | Obtains an array that holds the number of device channels based on an audio device descriptor.|
 | [OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceDisplayName(OH_AudioDeviceDescriptor *audioDeviceDescriptor, char **displayName)](#oh_audiodevicedescriptor_getdevicedisplayname) | Obtains the device display name based on an audio device descriptor.|
 | [OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceEncodingTypes(OH_AudioDeviceDescriptor *audioDeviceDescriptor, OH_AudioStream_EncodingType **encodingTypes, uint32_t *size)](#oh_audiodevicedescriptor_getdeviceencodingtypes) | Obtains the device encoding types based on an audio device descriptor.|
+| [OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetUsbHeadsetType(OH_AudioDeviceDescriptor *audioDeviceDescriptor, OH_AudioDevice_UsbHeadsetType *usbHeadsetType)](#oh_audiodevicedescriptor_getusbheadsettype) | Queries the USB headset subtype of the USB headset device descriptor. |
 
 ## Enum Description
 
@@ -125,6 +125,24 @@ Enumerates the types of audio devices.
 | AUDIO_DEVICE_TYPE_NEARLINK = 31 | NearLink device.<br>**Since**: 20|
 | AUDIO_DEVICE_TYPE_DEFAULT = 1000 | Default device type.|
 
+### OH_AudioDevice_UsbHeadsetType
+
+```c
+enum OH_AudioDevice_UsbHeadsetType
+```
+
+**Description**
+
+Enumerates the USB headset subtypes.
+
+**Since:** 26.1.0
+
+| Enum Item | Description |
+| -- | -- |
+| OH_AUDIO_DEVICE_USB_HEADSET_TYPE_INVALID = 0 | Invalid USB headset subtype.<br>**Since:** 26.1.0 |
+| OH_AUDIO_DEVICE_USB_HEADSET_TYPE_HIFI = 1 | HIFI USB headset.<br>**Since:** 26.1.0 |
+| OH_AUDIO_DEVICE_USB_HEADSET_TYPE_ARM = 2 | ARM USB headset.<br>**Since:** 26.1.0 |
+
 ### OH_AudioDevice_Flag
 
 ```c
@@ -182,6 +200,7 @@ Enumerates the blocking statuses of an audio device. By default, the audio devic
 | AUDIO_DEVICE_UNBLOCKED = 0 | The audio device is not blocked.|
 | AUDIO_DEVICE_BLOCKED = 1 | The audio device is blocked.|
 
+
 ## Function Description
 
 ### OH_AudioDeviceDescriptor_GetDeviceRole()
@@ -195,6 +214,7 @@ OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceRole(OH_AudioDeviceDescr
 Obtains the device role based on an audio device descriptor.
 
 **Since**: 12
+
 
 **Parameters**
 
@@ -221,6 +241,7 @@ Obtains the device type based on an audio device descriptor.
 
 **Since**: 12
 
+
 **Parameters**
 
 | Name| Description|
@@ -245,6 +266,7 @@ OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceId(OH_AudioDeviceDescrip
 Queries the device ID of the target audio device descriptor.
 
 **Since**: 12
+
 
 **Parameters**
 
@@ -271,6 +293,7 @@ Obtains the device name based on an audio device descriptor.
 
 **Since**: 12
 
+
 **Parameters**
 
 | Name| Description|
@@ -296,6 +319,7 @@ Obtains the device address based on an audio device descriptor.
 
 **Since**: 12
 
+
 **Parameters**
 
 | Name| Description|
@@ -320,6 +344,7 @@ OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceSampleRates(OH_AudioDevi
 Obtains the sample rates based on an audio device descriptor.
 
 **Since**: 12
+
 
 **Parameters**
 
@@ -347,6 +372,7 @@ Obtains an array that holds the number of device channels based on an audio devi
 
 **Since**: 12
 
+
 **Parameters**
 
 | Name| Description|
@@ -373,6 +399,7 @@ Obtains the device display name based on an audio device descriptor.
 
 **Since**: 12
 
+
 **Parameters**
 
 | Name| Description|
@@ -398,6 +425,7 @@ Obtains the device encoding types based on an audio device descriptor.
 
 **Since**: 12
 
+
 **Parameters**
 
 | Name| Description|
@@ -411,3 +439,31 @@ Obtains the device encoding types based on an audio device descriptor.
 | Type| Description|
 | -- | -- |
 | [OH_AudioCommon_Result](capi-native-audio-common-h.md#oh_audiocommon_result) | Operation result. **AUDIOCOMMON_RESULT_SUCCESS** is returned if the operation is successful; **AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM** is returned otherwise.|
+
+### OH_AudioDeviceDescriptor_GetUsbHeadsetType()
+
+```c
+OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetUsbHeadsetType(OH_AudioDeviceDescriptor *audioDeviceDescriptor, OH_AudioDevice_UsbHeadsetType *usbHeadsetType)
+```
+
+**Description**
+
+Obtains the USB headset subtype of a USB headset device descriptor.
+
+**Since:** 26.1.0
+
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| [OH_AudioDeviceDescriptor](capi-ohaudio-oh-audiodevicedescriptor.md) *audioDeviceDescriptor | USB headset device descriptor, which is obtained by calling [OH_AudioRoutingManager_GetDevices](capi-native-audio-routing-manager-h.md#oh_audioroutingmanager_getdevices) or [OH_AudioRoutingManager_OnDeviceChangedCallback](capi-native-audio-routing-manager-h.md#oh_audioroutingmanager_ondevicechangedcallback). |
+| [OH_AudioDevice_UsbHeadsetType](capi-native-audio-device-base-h.md#oh_audiodevice_usbheadsettype) *usbHeadsetType | Pointer to the variable used to receive the USB headset subtype. |
+
+**Return value**
+
+| Type | Description |
+| -- | -- |
+| [OH_AudioCommon_Result](capi-native-audio-common-h.md#oh_audiocommon_result) | Operation result. **AUDIOCOMMON_RESULT_SUCCESS** is returned if the operation is successful; **AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM** is returned otherwise. |
+
+

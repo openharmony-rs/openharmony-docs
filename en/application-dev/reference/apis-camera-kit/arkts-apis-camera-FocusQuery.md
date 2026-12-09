@@ -1,12 +1,11 @@
 # Interface (FocusQuery)
-
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=6ec8319cc657f6366613ba0150c569115f7f79d1 translatedAt=2026-08-20T09:34:19.581Z pushedAt=2026-08-21T02:05:03.588Z -->
+<!-- md-trans-meta sourceCommit=33d94c458573d697c28b12610103d776c9ec7d5b translatedAt=2026-12-03T11:06:06.844Z pushedAt=2026-12-04T04:46:59.753Z nl=1 -->
 
 FocusQuery provides APIs to check whether a focus mode is supported.
 
@@ -35,7 +34,7 @@ Checks whether a focus mode is supported.
 
 | Name     | Type                    | Mandatory| Description                             |
 | -------- | ----------------------- | ---- | -------------------------------- |
-| afMode   | [FocusMode](arkts-apis-camera-e.md#focusmode) | Yes  | Focus mode. If the input parameter is null or undefined, it is treated as 0 and manual focus is used.                   |
+| afMode   | [FocusMode](arkts-apis-camera-e.md#focusmode) | Yes   | Specified focus mode. If the input parameter is **null** or **undefined**, it is treated as **0** and manual focus is used.                    |
 
 **Return value**
 

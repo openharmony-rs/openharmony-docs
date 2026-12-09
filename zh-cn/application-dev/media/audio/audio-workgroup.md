@@ -1,3 +1,10 @@
+---
+kits: ["Audio Kit / 音频服务"]
+description: "指导C/C++开发者通过OH_AudioWorkgroup创建音频工作组并将关键线程加入，周期性上报运行信息以提升音频线程运行稳定性。"
+keywords: [音频工作组, OH_AudioWorkgroup, 音频线程, 音频性能, OH_AudioResourceManager]
+doctype: guide
+status: active
+---
 # 音频工作组管理
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -76,3 +83,8 @@ OH_AudioWorkgroup_RemoveThread(grp, g_tokenId);
 OH_AudioResourceManager_ReleaseWorkgroup(resMgr, grp);
 grp = nullptr;
 ```
+
+## 相关资源
+
+- [提升音频性能体验](audio-performance.md)
+- [推荐使用OHAudio开发音频播放功能(C/C++)](using-ohaudio-for-playback.md)

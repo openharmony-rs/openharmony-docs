@@ -5,7 +5,7 @@
 <!--Designer: @liu-binjun-->
 <!--Tester: @gcw_MslijYkf-->
 <!--Adviser: @RayShih-->
-<!-- md-trans-meta sourceCommit=45bd746ae860f1fef969073ffaa0af763a0251fa translatedAt=2026-06-29T06:19:03.506Z pushedAt=2026-06-30T02:09:19.837Z -->
+<!-- md-trans-meta sourceCommit=8a2f137994ef4fd7824b83853bdf58eda450b02a translatedAt=2026-11-30T10:46:51.814Z nl=2 -->
 
 ## Scenario
 
@@ -30,44 +30,61 @@ The following table lists the APIs used in geofencing. For details, see [@ohos.g
 
 2. Import the **geoLocationManager**, **wantAgent**, and **BusinessError** modules.
 
-   ```ts
+   <!-- @[geofence_import_module](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/LocationKit/entry/src/main/ets/location/pages/GeofencePage.ets) -->
+
+   ``` TypeScript
    import { geoLocationManager } from '@kit.LocationKit';
    import { BusinessError } from '@kit.BasicServicesKit';
    import { notificationManager } from '@kit.NotificationKit';
    ```
 
-3. Create a geofence.
+3. Check whether geofencing is supported.
 
-   ```ts
-   // Set the action type through operationType of WantAgentInfo.
-   let geofence: geoLocationManager.Geofence = {
-       "latitude": 34.12, "longitude": 124.11, "radius": 10000.0, "expiration": 10000.0
+   <!-- @[is_gnss_geofence_support](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/LocationKit/entry/src/main/ets/location/pages/GeofencePage.ets) -->
+
+   ``` TypeScript
+   let isGnssGeoFeceSupported = geoLocationManager.isGnssFenceServiceSupported();
+   if (!isGnssGeoFeceSupported) {
+     console.error('Current Device Do not Support GnssGeofence');
    }
    ```
 
-4. Specify the types of geofence transition events to listen for. Geofence entry and exit events are used as an example.
+4. Define the geofence parameters.
 
-   ```ts
-   let transitionStatusList: Array<geoLocationManager.GeofenceTransitionEvent> = [
-       geoLocationManager.GeofenceTransitionEvent.GEOFENCE_TRANSITION_EVENT_ENTER,
-       geoLocationManager.GeofenceTransitionEvent.GEOFENCE_TRANSITION_EVENT_EXIT,
+   ``` TypeScript
+   let fenceId: number = 1;
+   let geofence: geoLocationManager.Geofence = {
+     "latitude": 34.12, "longitude": 124.11, "radius": 10000.0, "expiration": 10000.0
+   }
+   ```
+
+5. Specify the types of geofence transition events to listen for. Geofence entry and exit events are used as an example.
+
+   <!-- @[geofence_transition_events](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/LocationKit/entry/src/main/ets/location/pages/GeofencePage.ets) -->
+
+   ``` TypeScript
+   let transitionStatusList: geoLocationManager.GeofenceTransitionEvent[] = [
+     geoLocationManager.GeofenceTransitionEvent.GEOFENCE_TRANSITION_EVENT_ENTER,
+     geoLocationManager.GeofenceTransitionEvent.GEOFENCE_TRANSITION_EVENT_EXIT,
    ];
    ```
 
-4. Create a notification object for **GEOFENCE_TRANSITION_EVENT_ENTER** and **GEOFENCE_TRANSITION_EVENT_EXIT**.
+6. Create a notification object for **GEOFENCE_TRANSITION_EVENT_ENTER** and **GEOFENCE_TRANSITION_EVENT_EXIT**.
 
-   ```ts
+   <!-- @[geofence_notifications](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/LocationKit/entry/src/main/ets/location/pages/GeofencePage.ets) -->
+
+   ``` TypeScript
    // GEOFENCE_TRANSITION_EVENT_ENTER event
    let notificationRequest1: notificationManager.NotificationRequest = {
-       id: 1,
-       content: {
-         notificationContentType: notificationManager.ContentType.NOTIFICATION_CONTENT_BASIC_TEXT,
-         normal: {
-         title: "Geofence Notification",
-           text: "Geofence Entry",
-           additionalText: ""
-         }
-        }
+     id: 1,
+     content: {
+       notificationContentType: notificationManager.ContentType.NOTIFICATION_CONTENT_BASIC_TEXT,
+       normal: {
+         title: 'Geofence Notification',
+         text: 'Geofence Entry',
+         additionalText: ''
+       }
+     }
    };
    // Create a notification object for GEOFENCE_TRANSITION_EVENT_EXIT.
    let notificationRequest2: notificationManager.NotificationRequest = {
@@ -75,19 +92,21 @@ The following table lists the APIs used in geofencing. For details, see [@ohos.g
      content: {
        notificationContentType: notificationManager.ContentType.NOTIFICATION_CONTENT_BASIC_TEXT,
        normal: {
-         title: "Geofence Notification",
+         title: 'Geofence Notification',
          text: 'Geofence Exit',
-         additionalText: ""
+         additionalText: ''
        }
      }
    };
    ```
 
-5. Add a geofence.
+7. Add a geofence.
 
-   ```ts
+   <!-- @[geofence_add_fence](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/LocationKit/entry/src/main/ets/location/pages/GeofencePage.ets) -->
+
+   ``` TypeScript
    // Save the created notification objects to Array in the same sequence as in transitionStatusList.
-   let notificationRequestList: Array<notificationManager.NotificationRequest> =
+   let notificationRequestList: notificationManager.NotificationRequest[] =
      [notificationRequest1, notificationRequest2];
    // Construct a gnssGeofenceRequest object.
    let gnssGeofenceRequest: geoLocationManager.GnssGeofenceRequest = {
@@ -103,37 +122,49 @@ The following table lists the APIs used in geofencing. For details, see [@ohos.g
          console.error('geofenceTransitionCallback: err=' + JSON.stringify(err));
        }
        if (transition) {
-         console.info("GeofenceTransition: %{public}s", JSON.stringify(transition));
+         console.info('GeofenceTransition: ' + JSON.stringify(transition));
+       }
      }
-     }
+     // ...
    }
    try {
      // Add a geofence.
-     geoLocationManager.addGnssGeofence(gnssGeofenceRequest).then((id) => {
-       // Obtain the geofence ID after the geofence is successfully added.
-       console.info("addGnssGeofence success, fence id: " + id);
-       let fenceId = id;
-     }).catch((err: BusinessError) => {
-       console.error("addGnssGeofence failed, promise errCode:" + (err as BusinessError).code + 
-         ",errMessage:" + (err as BusinessError).message);
-     });
+     if (geoLocationManager.isGnssFenceServiceSupported()) {
+       geoLocationManager.addGnssGeofence(gnssGeofenceRequest).then((id) => {
+         // Obtain the geofence ID after the geofence is successfully added.
+         console.info('addGnssGeofence success, fence id: ' + id);
+         // ... 
+         fenceId = id;
+       }).catch((err: BusinessError) => {
+         console.error('addGnssGeofence failed, promise errCode:' + (err as BusinessError).code +
+           ',errMessage:' + (err as BusinessError).message);
+         // ... 
+       });
+     }
    } catch(error) {
-       console.error("addGnssGeofence failed, err:" + JSON.stringify(error));
+     console.error('addGnssGeofence failed, err:' + JSON.stringify(error));
+     // ...
    }
    ```
 
-6. Delete a geofence.
+8. Delete a geofence.
 
-   ```ts
+   <!-- @[geofence_remove_fence](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/LocationKit/entry/src/main/ets/location/pages/GeofencePage.ets) -->
+
+   ``` TypeScript
    // fenceId is obtained after geoLocationManager.addGnssGeofence is successfully executed.
-   let fenceId = 1;
    try {
-     geoLocationManager.removeGnssGeofence(fenceId).then(() => {
-       console.info("removeGnssGeofence success fenceId:" + fenceId);
-     }).catch((error : BusinessError) => {
-       console.error("removeGnssGeofence: error=" + JSON.stringify(error));
-     });
+     if (geoLocationManager.isGnssFenceServiceSupported()) {
+       geoLocationManager.removeGnssGeofence(fenceId).then(() => {
+         console.info('removeGnssGeofence success fenceId:' + fenceId);
+         // ...
+       }).catch((error : BusinessError) => {
+         console.error('removeGnssGeofence: error=' + JSON.stringify(error));
+         // ...
+       });
+     }
    } catch(error) {
-     console.error("removeGnssGeofence: error=" + JSON.stringify(error));
+     console.error('removeGnssGeofence: error=' + JSON.stringify(error));
+     // ...
    }
    ```

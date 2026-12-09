@@ -1,3 +1,11 @@
+---
+kits: ["ArkWeb Kit"]
+description: "Describes how the Web component loads network pages, local pages, and HTML rich text data, covering rawfile and sandbox path loading, local resource access through the resource protocol, and network permission configuration."
+keywords: [Web component, page loading, loadUrl, loadData, rawfile, resource protocol, sandbox path, fileAccess, ohos.permission.INTERNET]
+doctype: guide
+status: active
+---
+
 # Loading Web Pages
 <!--Kit: ArkWeb-->
 <!--Subsystem: Web-->
@@ -5,7 +13,7 @@
 <!--Designer: @xuefuzhang-->
 <!--Tester: @ghiker-->
 <!--Adviser: @HelloShuo-->
-<!-- md-trans-meta sourceCommit=f18d113dd90e7361c74b830ab39cc318edd40714 translatedAt=2026-09-21T02:23:18.638Z pushedAt=2026-09-21T13:42:01.269Z -->
+<!-- md-trans-meta sourceCommit=48976b558261885c1693ff9741c0c523e3f3f8c1 translatedAt=2026-11-27T08:24:18.947Z pushedAt=2026-11-27T09:05:47.236Z nl=1 -->
 
 
 Page loading is a basic capability of the **Web** component. Depending on the data source, page loading falls into three types: loading of network pages, loading of local pages, and loading of HTML rich text data.
@@ -26,9 +34,9 @@ To obtain network resources during page loading, configure the network access pe
 You can specify the default network page to load when creating a Web component. After the default page is loaded, to change the network page displayed by the Web component, call the [loadUrl()](../reference/apis-arkweb/arkts-apis-webview-WebviewController.md#loadurl) API to load the specified web page. The first parameter variable `src` of the [Web component](../reference/apis-arkweb/arkts-basic-components-web.md) cannot be dynamically changed through a state variable (for example, [@State](../ui/state-management/arkts-state.md)). To change the address, call [loadUrl()](../reference/apis-arkweb/arkts-apis-webview-WebviewController.md#loadurl) to reload the page.
 
 
-In the following example, after the **www.\example.com** page is loaded by the **Web** component, **loadUrl** is called to change the displayed page to **www\.example1.com**.
+In the following example, after the **www\.example.com** page is loaded by the **Web** component, you can call `loadUrl()` to change the displayed page to **www\.example1.com**.
 
-<!-- @[use_load_interface_to_show_web_changes](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ManageWebPageLoadBrowse/LoadPages/entry/src/main/ets/pages/LoadingWebPages.ets) -->
+<!-- @[use_load_interface_to_show_web_changes](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ManageWebPageLoadBrowse/LoadPages/entry/src/main/ets/pages/LoadingWebPages.ets) -->  
 
 ``` TypeScript
 import { webview } from '@kit.ArkWeb';
@@ -47,7 +55,7 @@ struct WebComponent {
             // Upon button clicking, call loadUrl to redirect to www.example1.com.
             this.controller.loadUrl('www.example1.com');
           } catch (error) {
-            console.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+            console.error(`ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
           }
         })
       // When creating a Web component, set the default network page to be loaded to www.example.com.
@@ -81,8 +89,8 @@ To reference a local CSS file when loading a local HTML file, perform the follow
 
 
 - Application code:
-  <!-- @[after_load_complete_call_to_change_page](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ManageWebPageLoadBrowse/LoadPages/entry/src/main/ets/pages/LoadingLocalPages.ets) -->
-
+  <!-- @[after_load_complete_call_to_change_page](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ManageWebPageLoadBrowse/LoadPages/entry/src/main/ets/pages/LoadingLocalPages.ets) -->  
+  
   ``` TypeScript
   import { webview } from '@kit.ArkWeb';
   import { BusinessError } from '@kit.BasicServicesKit';
@@ -100,7 +108,7 @@ To reference a local CSS file when loading a local HTML file, perform the follow
               // Upon button clicking, call loadUrl to redirect to local1.html.
               this.controller.loadUrl($rawfile('local1.html'));
             } catch (error) {
-              console.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+              console.error(`ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
             }
           })
         // When creating a Web component, load the local.html file through $rawfile.
@@ -139,7 +147,7 @@ Example of loading local page files in the sandbox:
 
 1. Obtain the sandbox path through the constructed singleton object **GlobalContext**. You need to enable the [fileAccess](../reference/apis-arkweb/arkts-basic-components-web-attributes.md#fileaccess) permission of the file system in the application.
    <!-- @[after_load_complete_call_to_change_page](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ManageWebPageLoadBrowse/LoadPages/entry/src/main/ets/pages/GlobalContext.ets) -->
-
+   
    ``` TypeScript
    export class GlobalContext {
      private constructor() {}
@@ -163,9 +171,9 @@ Example of loading local page files in the sandbox:
    }
    ```
    <!-- -->
-
+   
    <!-- @[load_local_page_file_in_sandbox_path](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ManageWebPageLoadBrowse/LoadPages/entry/src/main/ets/pages/LoadLocalPageFileInSandboxPath_one.ets) -->
-
+   
    ``` TypeScript
    import { webview } from '@kit.ArkWeb';
    import { GlobalContext } from './GlobalContext';
@@ -191,21 +199,23 @@ Example of loading local page files in the sandbox:
 2. Modify the **EntryAbility.ets** file.
 
    The following uses **filesDir** as an example to describe how to obtain the path of the sandbox. For details about how to obtain other paths, see [Obtaining Application File Paths](../application-models/application-context-stage.md#obtaining-application-file-paths).
-
-   ```ts
-   // xxx.ets
-   import { AbilityConstant, UIAbility, Want } from '@kit.AbilityKit';
-   import { webview } from '@kit.ArkWeb';
-   import { GlobalContext } from '../GlobalContext';
-
-   export default class EntryAbility extends UIAbility {
-     onCreate(want: Want, launchParam: AbilityConstant.LaunchParam) {
-       // Data synchronization between the UIAbility component and UI can be implemented by binding filesDir to the GlobalContext object.
-       GlobalContext.getContext().setObject("filesDir", this.context.filesDir);
-       console.info("Sandbox path is " + GlobalContext.getContext().getObject("filesDir"));
-     }
-   }
-   ```
+  <!-- @[EntryAbility](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ManageWebPageLoadBrowse/LoadPages/entry/src/main/ets/entryability/EntryAbility.ets) -->
+  
+  ``` TypeScript
+  import { AbilityConstant, UIAbility, Want } from '@kit.AbilityKit';
+  import { hilog } from '@kit.PerformanceAnalysisKit';
+  import { window } from '@kit.ArkUI';
+  import { GlobalContext } from '../pages/GlobalContext';
+  
+  export default class EntryAbility extends UIAbility {
+    onCreate(want: Want, launchParam: AbilityConstant.LaunchParam) {    
+         // Bind filesDir to the GlobalContext object to synchronize data between the UIAbility component and the UI.    
+         GlobalContext.getContext().setObject('filesDir', this.context.filesDir);    
+         console.info('Sandbox path is ' + GlobalContext.getContext().getObject('filesDir'));    
+       }
+    // ...
+  }
+  ```
 
    HTML file to be loaded:
 
@@ -223,7 +233,7 @@ Example of loading local page files in the sandbox:
 ## Loading HTML Rich Text Data
 
 The **Web** component provides the [loadData()](../reference/apis-arkweb/arkts-apis-webview-WebviewController.md#loaddata) API for you to load HTML rich text data. If you need to display only some page fragments, you can use this feature to quickly load the page. To load a large number of HTML files, set **baseUrl** to **"data"**.
-<!-- @[devs_load_page_fragments_for_quick_loading](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ManageWebPageLoadBrowse/LoadPages/entry/src/main/ets/pages/LoadingHTMLRichTextData.ets) -->
+<!-- @[devs_load_page_fragments_for_quick_loading](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ManageWebPageLoadBrowse/LoadPages/entry/src/main/ets/pages/LoadingHTMLRichTextData.ets) -->  
 
 ``` TypeScript
 import { webview } from '@kit.ArkWeb';
@@ -246,7 +256,7 @@ struct WebComponent {
               'UTF-8'
             );
           } catch (error) {
-            console.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+            console.error(`ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
           }
         })
       // When creating a Web component, set the default network page to be loaded to www.example.com.

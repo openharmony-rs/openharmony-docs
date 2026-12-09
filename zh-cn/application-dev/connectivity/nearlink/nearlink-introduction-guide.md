@@ -1,3 +1,11 @@
+---
+kits: ["Connectivity Kit / 短距通信服务"]
+description: "介绍星闪NearLink低功耗、高速率的短距离通信能力，说明中心设备与外围设备的角色分工及角色可切换特性，并给出鼠标、手写笔等外设接入的典型使用场景。"
+keywords: [星闪, NearLink, 中心设备, 外围设备, 星闪配对连接]
+doctype: guide
+status: active
+---
+
 # 星闪简介
 <!--Kit: Connectivity Kit-->
 <!--Subsystem: Communication-->
@@ -14,10 +22,6 @@
 
 - 中心设备和外围设备（鼠标）通过星闪配对连接后，使用鼠标作为输入控制中心设备。
 - 中心设备和外围设备（手写笔）通过星闪配对连接后，使用手写笔作为输入控制中心设备。
-
-## 约束与限制
-
-星闪服务适用于Phone、PC/2in1、TV、Tablet和Wearable设备。
 
 <!--RP1-->
 

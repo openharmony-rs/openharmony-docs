@@ -5,7 +5,7 @@
 <!--Designer: @zhangboren-->
 <!--Tester: @TerryTsao-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=f746332fcab053c44b4c12884f67fd410a77128c translatedAt=2026-10-28T04:03:04.551Z pushedAt=2026-10-28T07:57:32.769Z nl=1 -->
+<!-- md-trans-meta sourceCommit=a38a73b5f1763cefaf367bae01bf31f6619032ae translatedAt=2026-11-28T07:05:40.128Z pushedAt=2026-11-30T09:04:09.745Z nl=1 -->
 
 To enhance the state management framework's capability of monitoring State Variable changes, you can use the [\@Monitor](../../reference/apis-arkui/arkui-ts/ts-state-management-monitor.md#monitor) decorator to listen for State Variable changes.
 
@@ -43,7 +43,7 @@ Since API version 26.0.0, you can configure [MonitorDecoratorOptions](../../refe
 
 ## Limitations of the \@Watch decorator in State Management V1
 
-This V1 version cannot listen for the changes of an object, a single property in an array, or array items. It also cannot obtain the value before change.
+V1 cannot listen for the changes of an object, a single property in an array, or array items. It also cannot obtain the value before change.
 <!-- @[monitor_watch_decorator_limitations_v1](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ParadigmStateManagement/entry/src/main/ets/pages/monitor/WatchDecoratorLimitationsV1.ets) -->  
 
 ``` TypeScript
@@ -1821,7 +1821,7 @@ In the preceding example, you can create and destroy a **Child** component to ob
 - After the **Index** component is created and the page is loaded, click **change message in Index** button. \@Monitor now can listen for the change and the log outputs the message "Index message change from initialized to Index click to change Message".
 - Click the **show/hide Child** button to create a **Child** component. After this component initializes the \@Param decorated variables and \@Monitor, call the **aboutToAppear** callback of the **Child** component to change the message. In this case, the \@Monitor of the **Index** and **Child** components can listen for the change, and the logs outputs the messages "Index message change from Index click to change Message to Child aboutToAppear" and "Child message change from Index click to change Message to Child aboutToAppear."
 - Click **change message in Child** button to change the message. In this case, the \@Monitor of the **Index** and **Child** components can listen for the change, and the log outputs the messages "Index message change from Child aboutToAppear to Child click to change Message" and "Child message change from Child aboutToAppear to Child click to change Message."
-- Click the **show/hide Child** button to destroy the **Child** component and call the **aboutToDisappear** callback to change the message. In this case, the \@Monitor of the **Index** and **Child** components can listen for the change, and the log outputs the messages "Child aboutToDisappear, Index message change from Child click to change Message to Child aboutToDisappear", and "Child message change from Child click to change Message to Child aboutToDisappear."
+- Click the **show/hide Child** button to destroy the **Child** component and call the **aboutToDisappear** callback to change the message. In this case, the \@Monitor of the **Index** and **Child** components can listen for the change, and the log outputs the messages `Child aboutToDisappear`, `Index message change from Child click to change Message to Child aboutToDisappear`, and `Child message change from Child click to change Message to Child aboutToDisappear`.
 - Click **change message in Index** button to change the message. In this case, the **Child** component is destroyed, and the \@Monitor is deregistered. Only the \@Monitor of the **Index** component can listen for the changes and the log outputs the message "Index message change from Child aboutToDisappear to Index click to change Message."
 
 The preceding steps indicate that the \@Monitor defined in the **Child** component takes effect when the **Child** component is created and initialized, and becomes invalid when the **Child** component is destroyed.
@@ -2281,7 +2281,7 @@ struct Index {
 
 ![monitor-sync-25](./figures/monitor-sync-25.png)
 
-[Negative example 2]
+[Incorrect Usage 2]
 
 <!-- @[monitor_problem_param_counter_example_2](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ParadigmStateManagement/entry/src/main/ets/pages/monitor/MonitorProblemParamCounterExample2.ets) --> 
 

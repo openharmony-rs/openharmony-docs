@@ -24,6 +24,7 @@
 ## 约束与限制
 
 API版本26.0.0之前，一个应用最多可以发布32个配置项；从API版本26.0.0开始，一个应用最多可以发布64个配置项。这个数量是静态配置与动态配置的总和。
+<!--Del-->本能力不建议系统应用使用；如确需使用，应仅使用动态配置方式，不应使用静态配置。<!--DelEnd-->
 
 ## 接口说明
 以下接口为应用间配置共享的相关接口。详细接口和说明，请参考[DataProxyHandle](../reference/apis-arkdata/js-apis-data-dataShare.md#dataproxyhandle20)相关接口。
@@ -52,7 +53,7 @@ API版本26.0.0之前，一个应用最多可以发布32个配置项；从API版
 
 
 ## 配置发布方
-### module.json5 配置
+### module.json5配置
 配置发布方需要配置module.json5文件中的crossAppSharedConfig字段，通过crossAppSharedConfig字段引用shared_config.json文件，shared_config.json为共享配置文件，定义了应用希望与其他应用共享的配置项。共享配置文件需放置在工程resources/base/profile目录下，并通过`$`资源访问方式引用。  
 
 
@@ -86,7 +87,7 @@ crossAppSharedConfig字段配置说明：
         {
             "uri": "datashareproxy://com.example.example/key2",
             "value": "SHARED_CONFIG_DEMO2",
-            "allowList": ["6917573298752100864", "6917573298752100864"]
+            "allowList": ["6917573298752100864"]
         },
         {
             "uri": "datashareproxy://com.example.example/key3",

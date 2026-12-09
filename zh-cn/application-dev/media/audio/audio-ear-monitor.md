@@ -1,8 +1,15 @@
+---
+kits: ["Audio Kit / 音频服务"]
+description: "指导开发者组合OHAudio播放与录制能力实现自定义耳返，可在应用内处理录制数据并加入自定义音效后实时播放到耳机。"
+keywords: [耳返, 自定义耳返, 音频播放, 音频录制, 低时延, K歌]
+doctype: guide
+status: active
+---
 # 实现自定义耳返
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
 <!--Owner: @tom_guo-->
-<!--Designer: @trytocalm-->
+<!--Designer: @owen_creeper-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
 
@@ -273,3 +280,9 @@ OH_AudioStreamBuilder_GenerateRenderer(builder, &audioRenderer);
 ``` C++
 OH_AudioStreamBuilder_Destroy(builder);
 ```
+
+## 相关资源
+
+- [实现低时延耳返](audio-ear-monitor-loopback.md)
+- [推荐使用OHAudio开发音频录制功能(C/C++)](using-ohaudio-for-recording.md)
+- [推荐使用OHAudio开发音频播放功能(C/C++)](using-ohaudio-for-playback.md)

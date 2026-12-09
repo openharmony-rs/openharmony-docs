@@ -2,10 +2,10 @@
 <!--Kit: Sensor Service Kit-->
 <!--Subsystem: Sensors-->
 <!--Owner: @dilligencer-->
-<!--Designer: @andeszhang-->
+<!--Designer: @butterls-->
 <!--Tester: @zhaofangyuan-->
 <!--Adviser: @hu-zhiqiong-->
-<!-- md-trans-meta sourceCommit=2974411111293c1b9305b6df370742288c188888 translatedAt=2026-09-02T07:34:00.811Z pushedAt=2026-09-06T06:10:06.869Z -->
+<!-- md-trans-meta sourceCommit=cc1ac1a8be74b658ceeb5fd670db6be81ba34f15 translatedAt=2026-12-04T10:22:02.802Z pushedAt=2026-12-07T01:13:03.536Z nl=1 -->
 
 ```c
 typedef struct Vibrator_FileDescription { ... } Vibrator_FileDescription

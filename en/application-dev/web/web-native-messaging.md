@@ -1,3 +1,11 @@
+---
+kits: ["ArkWeb Kit"]
+description: "Describes how to implement communication between browser extensions and applications through WebNativeMessagingExtensionAbility, covering the connection mechanism, lifecycle callbacks, and development steps for both ends."
+keywords: [WebNativeMessagingExtensionAbility, browser extension, connectNative, onConnectNative, WebNativeMessagingExtensionManager]
+doctype: guide
+status: active
+---
+
 # Using WebNativeMessagingExtensionAbility to Implement Communication Between Browser Extensions and Applications
 <!--Kit: ArkWeb-->
 <!--Subsystem: Web-->
@@ -5,16 +13,15 @@
 <!--Designer: @spruceovo-->
 <!--Tester: @ghiker-->
 <!--Adviser: @HelloShuo-->
-<!-- md-trans-meta sourceCommit=a40d54eb841d3251f24cd251233d70758a16c2e7 translatedAt=2026-09-21T02:20:09.577Z pushedAt=2026-09-21T13:26:59.879Z -->
+<!-- md-trans-meta sourceCommit=c00e7c8bf7dccf920ef079207c2161447d99bbc7 translatedAt=2026-11-27T08:22:18.987Z pushedAt=2026-11-27T09:03:09.700Z nl=1 -->
 
 ## Overview
 
-Browser extensions can communicate with applications to access services for implementing the application's capabilities. For example, in a password manager, the application stores and encrypts passwords, allowing the browser extension to automatically fill in form fields on web pages.
+Browser extensions support exchanging messages with applications installed on the system. Applications provide services to extensions, helping extensions implement capabilities that only applications possess. A common example is a password manager: the application is responsible for storing and encrypting the developer's password information so that the browser extension can automatically fill in form fields on web pages.
 
 Since API version 21, you can use the [WebNativeMessagingExtensionAbility](../reference/apis-arkweb/arkts-apis-web-webNativeMessagingExtensionAbility.md) component in applications to provide backend services for browser extensions.
 
-The browser extension connects to WebNativeMessagingExtensionAbility through the [WebExtensions runtime API](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/runtime). The two parties communicate with each other by calling the I/O API after sharing the pipe file descriptor.
-
+A browser extension connects to WebNativeMessagingExtensionAbility through the [WebExtensions runtime API](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/runtime). After the connection is established, the extension sends and receives messages through runtime.Port, while the application sends and receives messages by calling the file I/O APIs based on the file descriptor passed by the browser.
 
 ![](figures/connect-native-overview.png)
 
@@ -89,7 +96,7 @@ Extension configuration format:
   ]
 }
 ```
-The extension configuration is exposed to browser applications through the [dataShare configuration in module.json5](../database/share-config.md#configuration-in-modulejson5). For the specific configuration method, refer to step 6 in [Implementing the WebNativeMessagingExtensionAbility (for Application Developers)](#implementing-the-webnativemessagingextensionability-for-application-developers). The URI uses a fixed format: `datashareproxy://[bundleName]/browserNativeMessagingHosts`. The **value** field contains the JSON string of the extension configuration described above, and the **allowList** field specifies the **appIdentifier** of the browser applications that are allowed to access this configuration.
+The extension configuration is exposed to browser applications through the [dataShare configuration in module.json5](../database/share-config.md#configuration-in-modulejson5). For the specific configuration method, refer to step 6 in [Implementing the WebNativeMessagingExtensionAbility (for Application Developers)](#implementing-the-webnativemessagingextensionability-for-application-developers). The URI uses a fixed format: `datashareproxy://[bundle name]/browserNativeMessagingHosts`. The **value** field contains the JSON string of the extension configuration described above, and the **allowList** field specifies the **appIdentifier** of the browser applications that are allowed to access this configuration.
 
 ### Lifecycle Management of WebNativeMessagingExtensionAbility
 - [onConnectNative](../reference/apis-arkweb/arkts-apis-web-webNativeMessagingExtensionAbility.md#onconnectnative): Triggered when the browser extension calls **runtime.connectNative**. If **WebNativeMessagingExtensionAbility** is not running, calling **runtime.connectNative** will start **WebNativeMessagingExtensionAbility** and trigger this callback.
@@ -139,9 +146,9 @@ Implement the **main.js** file.
 ```js
 // Trigger the calling from HTML.
 function sendMessageToNative() {
-  var message = "ping"; // Send a ping packet.
+  let message = 'ping'; // Send ping.
   chrome.runtime.sendMessage({
-    type: "sendMessage",
+    type: 'sendMessage',
     message: message
   }, function (response) {});
 }
@@ -150,11 +157,11 @@ Implement the **background.js** file.
 
 1. Use **chrome.runtime.connectNative** for connection.
    ``` ts
-   var port = null;
+   let port = null;
    // Listen for messages from main.js.
    chrome.runtime.onMessage.addListener(
      function (request, sender, sendResponse) {
-       if (request.type == "sendMessage") {
+       if (request.type === 'sendMessage') {
          if (port == null) {
            connectToNativeHost();
          }
@@ -163,7 +170,7 @@ Implement the **background.js** file.
        return true; // Keep the message channel open.
    });
    function connectToNativeHost() {
-     var bundleName = "com.example.app"; // bundleName of the app corresponding to the extension.
+     let bundleName = 'com.example.app'; // bundleName of the application corresponding to the extension
      port = chrome.runtime.connectNative(bundleName); // Obtain the communication port based on the bundleName.
      port.onMessage.addListener(onNativeMessage); // Listen for messages from the native application.
      port.onDisconnect.addListener(onDisconnected); // Listen for disconnection.
@@ -177,20 +184,20 @@ Implement the **background.js** file.
      port = null;
    }
    ```
-
+ 
 2. Use **chrome.runtime.sendNativeMessage** for connection.
    ``` ts
    function sendNativeMessage() {
-     var bundleName = "com.example.app"; // bundleName of the app corresponding to the extension.
-     var nativeMessage = "ping"; // Content that the extension sends to the app.
+     let bundleName = 'com.example.app'; // bundleName of the application corresponding to the extension
+     let nativeMessage = 'ping'; // Content to be sent from the extension to the application
      chrome.runtime.sendNativeMessage(
        bundleName,
        {message: nativeMessage},
        function(response) {
        // Disconnect the connection after receiving a response from the application.
-       console.info("sendNativeMessage received application response:", JSON.stringify(response));
+       console.info('sendNativeMessage received application response:', JSON.stringify(response));
        }
-     )
+     );
    }
    ```
 
@@ -209,15 +216,17 @@ To manually create a WebNativeMessagingExtensionAbility in the DevEco Studio pro
     └
    ```
 3. In the **MyWebNativeMessageExtAbility.ets** file, import the [WebNativeMessagingExtensionAbility](../reference/apis-arkweb/arkts-apis-web-webNativeMessagingExtensionAbility.md) module. Customize a class that inherits from WebNativeMessagingExtensionAbility and implement the lifecycle callbacks.
-   ```ts
+   <!-- @[MyWebNativeMessageExtAbility](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/WebNativeMessaging/entry/src/main/ets/MyWebNativeMessageExtAbility/MyWebNativeMessageExtAbility.ets) -->
+   
+   ``` TypeScript
    import { WebNativeMessagingExtensionAbility, ConnectionInfo } from '@kit.ArkWeb';
    import { hilog } from '@kit.PerformanceAnalysisKit';
    import {buffer, util} from '@kit.ArkTS';
    import { fileIo } from '@kit.CoreFileKit';
-
+   
    const TAG: string = '[MyWebNativeMessageExtAbility]';
    const DOMAIN_NUMBER: number = 0xFF00;
-
+   
    export default class MyWebNativeMessageExtAbility extends WebNativeMessagingExtensionAbility {
      // Read the message sent by the extension and reply.
      async ReadAsync(fdRead:number, fdWrite:number) : Promise<void> {
@@ -230,10 +239,10 @@ To manually create a WebNativeMessagingExtensionAbility in the DevEco Studio pro
            return;
          }
          hilog.info(DOMAIN_NUMBER, TAG, 'read pipe %{public}s', buffer.from(arrayBuffer, 4, readLen - 4).toString());
-
+   
          // write
-         let strResponse : string = "pong";
-         const encoder = new util.TextEncoder("utf-8");
+         let strResponse : string = 'pong';
+         const encoder = new util.TextEncoder('utf-8');
          const strBytes = encoder.encodeInto(strResponse);
          let bufferLen = strBytes.length;
          const lenBytes = new Uint8Array(4);
@@ -247,20 +256,20 @@ To manually create a WebNativeMessagingExtensionAbility in the DevEco Studio pro
          let writeLen = await fileIo.write(fdWrite, writeBuffer.buffer);
          hilog.info(DOMAIN_NUMBER, TAG, 'write pipe length %{public}d', writeLen);
        } catch (err) {
-         hilog.error(DOMAIN_NUMBER, TAG, 'fileIo failed, error code: ' + err.code + " message: " + err.message);
+         hilog.error(DOMAIN_NUMBER, TAG, 'fileIo failed, error code: ' + err.code + ' message: ' + err.message);
        }
      }
-
+   
      onConnectNative(info: ConnectionInfo): void {
        hilog.info(DOMAIN_NUMBER, TAG,
          `onConnectNative, connectionId ${info.connectionId} caller bundle: ${info.bundleName}, extension origin: ${info.extensionOrigin}, pipe Read: ${info.fdRead}, pipe write ${info.fdWrite}  `);
        this.ReadAsync(info.fdRead, info.fdWrite)
      }
-
+   
      onDisconnectNative(info: ConnectionInfo): void {
        hilog.info(DOMAIN_NUMBER, TAG, `onDisconnectNative, connectionId: ${info.connectionId}`);
      }
-
+   
      onDestroy(): void {
        hilog.info(DOMAIN_NUMBER, TAG, 'onDestroy');
      }
@@ -293,7 +302,7 @@ To manually create a WebNativeMessagingExtensionAbility in the DevEco Studio pro
    }
    ```
 
-6. Add the [extension configuration](#storing-the-extension-configuration-of-applications-in-datashare) to **shared_config.json**.
+6. Add the [extension configuration](#storing-the-extension-configuration-of-applications-in-datashare) in shared_config.json.
 
    ```json5
    {
@@ -315,15 +324,17 @@ To manually create a WebNativeMessagingExtensionAbility in the DevEco Studio pro
 ### Implementing the WebNativeMessagingExtensionAbility (for Browser Developers)
 The browser is responsible for implementing the extension runtime API, starting the WebNativeMessagingExtensionAbility, and establishing and managing NativeMessaging connections. The following permission is required: **ohos.permission.WEB_NATIVE_MESSAGING**.
 
-1. When receiving a NativeMessaging connection creation request, the browser obtains the extension configuration of the target application through the [get20](../reference/apis-arkdata/js-apis-data-dataShare.md#get20) API, reads the name of WebNativeMessagingExtensionAbility and the list of extensions that can be accessed, and checks whether the access is allowed.
-   ```ts
+1. When receiving a NativeMessaging connection creation request, the browser obtains the extension configuration of the target application through the [get](../reference/apis-arkdata/js-apis-data-dataShare.md#get20) API, reads the name of WebNativeMessagingExtensionAbility and the list of extensions allowed to access, and finally checks whether the access is allowed.
+   <!-- @[GetManifestData](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/WebNativeMessaging/entry2/src/main/ets/pages/GetManifestData.ets) -->
+   
+   ``` TypeScript
    import { dataShare } from '@kit.ArkData';
-
+   
    interface ExtensionConfig {
      abilityName:string;
      allowed_origins:string[];
    }
- 
+   
    async function getManifestData(bundleName:string, connectExtensionOrigin:string) {
      try {
       // Call the dataShare API to obtain the extension configuration.
@@ -338,7 +349,7 @@ The browser is responsible for implementing the extension runtime API, starting 
          try {
            const result = results[i];
            const json = result.value;
-           if (typeof json !== "string") {
+           if (typeof json !== 'string') {
              continue;
            }
            let jsonStr:string = json as string;
@@ -370,14 +381,16 @@ The browser is responsible for implementing the extension runtime API, starting 
    }
    ```
 2. Call [webNativeMessagingExtensionManager.connectNative](../reference/apis-arkweb/arkts-apis-web-webNativeMessagingExtensionManager.md#webnativemessagingextensionmanagerconnectnative) to create a NativeMessaging connection. If the WebNativeMessagingExtensionAbility is not yet running, this API starts the ExtensionAbility and triggers it.
-   ```ts
+   <!-- @[ConnectNative](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/WebNativeMessaging/entry2/src/main/ets/pages/ConnectNative.ets) -->
+   
+   ``` TypeScript
    import { UIAbility, Want, common } from '@kit.AbilityKit';
    import { webNativeMessagingExtensionManager } from '@kit.ArkWeb'
-
+   
    class ConnectionCallback implements webNativeMessagingExtensionManager.WebExtensionConnectionCallback {
      onConnect(connection:webNativeMessagingExtensionManager.ConnectionNativeInfo) {
        // connected
-       console.error(`onConnect id ${connection.connectionId} is connected`);
+       console.info(`onConnect id ${connection.connectionId} is connected`);
      }
      onDisconnect(connection:webNativeMessagingExtensionManager.ConnectionNativeInfo) {
        // disconnect
@@ -387,7 +400,7 @@ The browser is responsible for implementing the extension runtime API, starting 
        console.error(`onFailed error code is ${code}, errMsg is ${errMsg}`);
      }
    }
-
+   
    function connectNative(abilityContext: common.UIAbilityContext, bundleName: string, abilityName: string,
      connectExtensionOrigin: string, readPipe: number, writePipe: number) : void {
      try {
@@ -400,20 +413,22 @@ The browser is responsible for implementing the extension runtime API, starting 
            'ohos.arkweb.extensionOrigin': connectExtensionOrigin
          },
        };
-
+   
        let options : ConnectionCallback = new ConnectionCallback;
        let connectId = webNativeMessagingExtensionManager.connectNative(abilityContext, wantInfo, options);
        console.info(`innerWebNativeMessageManager  connectionId : ${connectId}` );
      } catch (error) {
-       console.info(`inner callback error Message: ${JSON.stringify(error)}`);
+       console.error(`inner callback error Message: ${JSON.stringify(error)}`);
      }
    }
    ```
 
 3. Call [webNativeMessagingExtensionManager.disconnectNative](../reference/apis-arkweb/arkts-apis-web-webNativeMessagingExtensionManager.md#webnativemessagingextensionmanagerdisconnectnative) to destroy the NativeMessaging connection.
-   ```ts
+   <!-- @[DisconnectNative](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/WebNativeMessaging/entry2/src/main/ets/pages/DisconnectNative.ets) -->
+   
+   ``` TypeScript
    import { webNativeMessagingExtensionManager } from '@kit.ArkWeb'
-
+   
    function disconnectNative(connectId: number) : void {
      console.info(`NativeMessageDisconnect start connectionId is ${connectId}`);
      webNativeMessagingExtensionManager.disconnectNative(connectId);

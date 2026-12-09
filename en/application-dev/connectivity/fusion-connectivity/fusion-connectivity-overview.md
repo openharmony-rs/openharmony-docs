@@ -1,12 +1,20 @@
+---
+kits: ["Connectivity Kit"]
+description: "Describes the purpose and layered architecture of the converged short-range communication service and the responsibilities of PartnerAgent modules at the application, framework, and system service layers, including partner device registration management, Extension startup, and service lifecycle control."
+keywords: ["converged short-range communication", "PartnerAgent", "partnerAgent-sys", "PartnerAgentExtensionAbility", "partner device registration management", "media control", "call control", "health monitoring", "proxy notifications"]
+doctype: guide
+status: active
+---
+
 # Converged Short-Range Service Development
 
 <!--Kit: Connectivity Kit-->
 <!--Subsystem: Communication-->
-<!--Owner: @guoxiadi-->
+<!--Owner: @enjoy_sunshine-->
 <!--Designer: @tangjia15-->
 <!--Tester: @wangfeng517-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=1cdd305776bcaacdd45f57f863b06eb9c8b2cb12 translatedAt=2026-08-19T07:05:46.736Z pushedAt=2026-08-19T07:44:51.523Z -->
+<!-- md-trans-meta sourceCommit=4716bb1ddb72aeb64dedb9a56aadd8dbe3851e39 translatedAt=2026-11-30T08:56:54.610Z nl=2 -->
 
 ## Overview
 
@@ -65,3 +73,7 @@ The overall architecture is divided into the application layer, framework layer 
   * **Proxy notification**: Manages notifications displayed on the minus 1 screen. These notifications inform users that the partner device extension process is running in the background, which may increase power consumption and allow the partner device to control the media playback and calling capabilities of the OpenHarmony device.
 
   * **Bluetooth service/AbilityManager service/SAMgr management/notification service**: Basic OpenHarmony system services. The Bluetooth service is responsible for Bluetooth scanning, Bluetooth connection, and Bluetooth data transmission. The **AbilityManager** service provides the capability of starting and destroying partner device Extensions. SAMgr management is responsible for starting and destroying the **PartnerAgent** service. The notification service is responsible for displaying notifications on the minus 1 screen.
+
+  <!--RP1-->
+
+  <!--RP1End-->

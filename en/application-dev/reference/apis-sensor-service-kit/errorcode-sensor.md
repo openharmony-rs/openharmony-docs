@@ -2,10 +2,10 @@
 <!--Kit: Sensor Service Kit-->
 <!--Subsystem: Sensors-->
 <!--Owner: @dilligencer-->
-<!--Designer: @andeszhang-->
+<!--Designer: @butterls-->
 <!--Tester: @zhaofangyuan-->
 <!--Adviser: @hu-zhiqiong-->
-<!-- md-trans-meta sourceCommit=78f85b66cc5fc42d50e25c207f47a6006c136e0a translatedAt=2026-09-02T07:34:45.345Z pushedAt=2026-09-06T06:30:09.446Z -->
+<!-- md-trans-meta sourceCommit=cc1ac1a8be74b658ceeb5fd670db6be81ba34f15 translatedAt=2026-12-04T10:22:49.996Z pushedAt=2026-12-07T01:13:14.159Z nl=1 -->
 
 > **NOTE**
 >

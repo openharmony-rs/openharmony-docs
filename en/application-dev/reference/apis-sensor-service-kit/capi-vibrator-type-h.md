@@ -2,10 +2,10 @@
 <!--Kit: Sensor Service Kit-->
 <!--Subsystem: Sensors-->
 <!--Owner: @dilligencer-->
-<!--Designer: @andeszhang-->
+<!--Designer: @butterls-->
 <!--Tester: @zhaofangyuan-->
 <!--Adviser: @hu-zhiqiong-->
-<!-- md-trans-meta sourceCommit=2cc3d788470dfc527ff67f0d956b9e3149129ee5 translatedAt=2026-09-02T07:33:07.211Z pushedAt=2026-09-05T12:05:06.002Z -->
+<!-- md-trans-meta sourceCommit=a3412ee71002806caa4c5db146285ecb2623652e translatedAt=2026-12-04T10:21:59.262Z pushedAt=2026-12-07T01:52:51.393Z nl=1 -->
 
 ## Overview
 
@@ -70,7 +70,7 @@ Enumerates the vibration priorities in different scenarios. A vibration with a h
 
 **Since**: 11
 
-| Enum Item| Description|
+| Enum Item | Description |
 | -- | -- |
 | VIBRATOR_USAGE_UNKNOWN = 0 | Unknown scenario, with the lowest priority. Choose this option when the specific application scenario cannot be determined. In this case, the system complies with the default policy. |
 | VIBRATOR_USAGE_ALARM = 1 | Alarm. Choose this option in scenarios such as alarm clock and countdown reminders. The vibration is strong and lasts for a long time. |
@@ -81,5 +81,6 @@ Enumerates the vibration priorities in different scenarios. A vibration with a h
 | VIBRATOR_USAGE_MEDIA = 6 | Media. Choose this option in media app scenarios such as music and videos. The vibration is synchronized with the media content to enhance the immersive experience. |
 | VIBRATOR_USAGE_PHYSICAL_FEEDBACK = 7 | Physical feedback. Choose this option in scenarios that require physical feedback, such as games and simulations. It provides physical interaction experiences such as physical key feedback and tactile force feedback. The vibration mode can be customized to simulate real touch sensations. |
 | VIBRATOR_USAGE_SIMULATED_REALITY = 8 | Simulated reality. Choose this option for tactile feedback in immersive scenarios such as VR/AR. The vibration intensity and mode are precisely controllable to provide realistic environmental feedback. |
+| VIBRATOR_USAGE_MAX | Maximum value, with no actual meaning. |
 
 

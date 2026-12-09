@@ -1,3 +1,10 @@
+---
+kits: ["Audio Kit / 音频服务"]
+description: "对比OpenSL ES与OHAudio的功能差异和开发模式差异，指导开发者从OpenSL ES平滑迁移到OHAudio开发音频业务。"
+keywords: [OpenSL ES, 接口迁移, OHAudio]
+doctype: guide
+status: active
+---
 # 从OpenSL ES切换到OHAudio(C/C++)
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -190,3 +197,8 @@ OH_AudioStreamBuilder_Destroy(builder);
 // 释放播放对象资源。
 OH_AudioRenderer_Release(audioRenderer);
 ```
+
+## 相关资源
+
+- [推荐使用OHAudio开发音频播放功能(C/C++)](using-ohaudio-for-playback.md)
+- [推荐使用OHAudio开发音频录制功能(C/C++)](using-ohaudio-for-recording.md)

@@ -1,3 +1,10 @@
+---
+kits: ["Audio Kit / 音频服务"]
+description: "指导ArkTS开发者使用AudioRenderer播放PCM音频，包括创建渲染器、写入数据、状态监听等播放全流程。"
+keywords: [AudioRenderer, 音频播放, 音频渲染, 音频数据写入, StreamUsage, 音频采样率]
+doctype: guide
+status: active
+---
 # 使用AudioRenderer开发音频播放功能(ArkTS)
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -84,12 +91,12 @@ AudioRenderer是音频渲染器，用于播放PCM（Pulse Code Modulation）音�
      > - 在无法填满回调所需长度数据的情况下，建议开发者返回audio.AudioDataCallbackResult.INVALID，系统不会处理该段音频数据，然后会再次向应用请求数据，确认数据填满后返回audio.AudioDataCallbackResult.VALID。
      > - 回调函数结束后，音频服务会把缓冲中数据放入队列里等待播放，因此请勿在回调外再次更改缓冲中的数据。对于最后一帧，如果数据不够填满缓冲长度，开发者需要使用剩余数据拼接空数据的方式，将缓冲填满，避免缓冲内的历史脏数据对播放效果产生不良的影响。
 
-     <!-- @[init_oncallback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioRendererSampleJS/entry/src/main/ets/pages/renderer.ets) -->
+     <!-- @[init_oncallback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioRendererSampleJS/entry/src/main/ets/pages/renderer.ets) -->  
      
      ``` TypeScript
      import { audio } from '@kit.AudioKit';
      import { BusinessError } from '@kit.BasicServicesKit';
-     import { fileIo as fs } from '@kit.CoreFileKit';
+     import { fileIo } from '@kit.CoreFileKit';
      import { common } from '@kit.AbilityKit';
      // ...
      class Options {
@@ -108,7 +115,7 @@ AudioRenderer是音频渲染器，用于播放PCM（Pulse Code Modulation）音�
            return audio.AudioDataCallbackResult.INVALID;
          }
          try {
-           let bufferLength = fs.readSync(file.fd, buffer, options);
+           let bufferLength = fileIo.readSync(file.fd, buffer, options);
            bufferSize += buffer.byteLength;
            // 系统会判定buffer有效，正常播放。
            // ...
@@ -135,11 +142,11 @@ AudioRenderer是音频渲染器，用于播放PCM（Pulse Code Modulation）音�
      > - 回调函数结束后，音频服务会把缓冲中数据放入队列里等待播放，因此请勿在回调外再次更改缓冲中的数据。对于最后一帧，如果数据不够填满缓冲长度，开发者需要使用剩余数据拼接空数据的方式，将缓冲填满，避免缓冲内的历史脏数据对播放效果产生不良的影响。
      > - 在写数据回调中，避免与耗时业务耦合或等待其他业务操作，例如写数据时不要等待UI绘制。否则，可能会导致数据传输不及时，从而产生卡顿现象。
 
-     <!-- @[init_callback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioRendererSampleJS/entry/src/main/ets/pages/renderer.ets) --> 
+     <!-- @[init_callback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioRendererSampleJS/entry/src/main/ets/pages/renderer.ets) -->    
      
      ``` TypeScript
      import { BusinessError } from '@kit.BasicServicesKit';
-     import { fileIo as fs } from '@kit.CoreFileKit';
+     import { fileIo } from '@kit.CoreFileKit';
      import { common } from '@kit.AbilityKit';
      // ...
      class Options {
@@ -216,6 +223,46 @@ AudioRenderer是音频渲染器，用于播放PCM（Pulse Code Modulation）音�
        await context.resourceManager.closeRawFd('S16LE_2_48000.pcm');
    ```
 
+### 等待音频数据场景的处理建议
+
+在音频播放过程中，应用可能因网络下载等待等原因暂时无法提供音频数据。从API版本26.1.0开始，应用可以调用[standby](../../reference/apis-audio-kit/arkts-apis-audio-AudioRenderer.md#standby)接口让音频流进入standby状态，暂停数据回调，避免空转。已写入系统的缓存数据会继续播放完毕。退出standby后，数据回调恢复。仅STREAM_USAGE_MUSIC、STREAM_USAGE_MOVIE、STREAM_USAGE_GAME、STREAM_USAGE_AUDIOBOOK类型的播放流支持standby。
+
+**进入standby状态：**
+
+<!-- @[render_standby_enter](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioRendererSampleJS/entry/src/main/ets/pages/renderer.ets) --> 
+
+``` TypeScript
+async function enterStandby() {
+  if (audioRenderer !== undefined) {
+    // 进入standby状态。仅在STATE_RUNNING状态下可调用。
+    audioRenderer.standby(true).then(() => {
+      console.info('Succeeded in entering standby.');
+      // 数据回调已暂停，已写入的缓存继续播放。
+    }).catch((err: BusinessError) => {
+      console.error(`Failed to enter standby. Code: ${err.code}, message: ${err.message}`);
+    });
+  }
+}
+```
+
+**退出standby状态：**
+
+<!-- @[render_standby_exit](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioRendererSampleJS/entry/src/main/ets/pages/renderer.ets) --> 
+
+``` TypeScript
+async function exitStandby() {
+  if (audioRenderer !== undefined) {
+    // 退出standby状态。仅在standby状态下可调用。
+    audioRenderer.standby(false).then(() => {
+      console.info('Succeeded in exiting standby.');
+      // 数据回调恢复。
+    }).catch((err: BusinessError) => {
+      console.error(`Failed to exit standby. Code: ${err.code}, message: ${err.message}`);
+    });
+  }
+}
+```
+
 ### 选择正确的StreamUsage
 
 创建AudioRenderer实例时，开发者需要根据应用场景指定播放器的`StreamUsage`，选择正确的`StreamUsage`可以避免用户遇到不符合预期的行为。
@@ -239,16 +286,30 @@ AudioRenderer支持枚举类型[AudioSamplingRate](../../reference/apis-audio-ki
 
 若为减少重采样功耗，可使用采样率与输出设备采样率一致的输入音频。推荐使用48k采样率。
 
+### 配置音频隐私类型
+
+音频隐私类型[AudioPrivacyType](../../reference/apis-audio-kit/arkts-apis-audio-e.md#audioprivacytype10)用于控制其他应用直接录制本应用播放的音频（内录），以及音频随屏幕投射输出到远端设备。音频流[StreamUsage](../../reference/apis-audio-kit/arkts-apis-audio-e.md#streamusage)的用途也会影响上述行为。下文以使用AudioRenderer播放音频为例说明。
+
+使用AudioRenderer时，可以通过[AudioRendererOptions](../../reference/apis-audio-kit/arkts-apis-audio-i.md#audiorendereroptions8)中的`privacyType`字段设置隐私类型。该字段为可选字段，默认值为`PRIVACY_TYPE_PUBLIC`，需要在调用[audio.createAudioRenderer](../../reference/apis-audio-kit/arkts-apis-audio-f.md#audiocreateaudiorenderer8)创建实例时通过`options`参数进行配置。媒体类音频无需关注`privacyType`字段，使用默认值即可。在屏幕投射的游戏直播场景中，如需投射VoIP类音频，将该音频流的隐私类型设置为`PRIVACY_TYPE_SHARED`。投射VoIP（Voice over IP，网络语音通话）类音频可能涉及通话内容等个人信息，开发者需要结合业务场景做好用户授权与隐私保护。`PRIVACY_TYPE_PRIVATE`适用于需要禁止音频被其他应用录制或屏幕投射的场景。
+
+各隐私类型的录制与投射行为如下。
+
+| 隐私类型 | 是否可被其他应用录制 | 是否允许屏幕投射 | 说明 |
+| --- | --- | --- | --- |
+| PRIVACY_TYPE_PUBLIC | 是 | 是 | 默认隐私类型。媒体类音频可以被其他应用录制，也可以被屏幕投射；出于隐私安全考虑，当前不允许应用录制其他应用的VoIP类音频流（如`STREAM_USAGE_VOICE_COMMUNICATION`、`STREAM_USAGE_VIDEO_COMMUNICATION`），这些VoIP类音频流也不会被屏幕投射。 |
+| PRIVACY_TYPE_PRIVATE | 否 | 否 | 音频流不可以被其他应用录制或屏幕投射。 |
+| PRIVACY_TYPE_SHARED | 媒体类音频：是<br>VoIP类音频：否 | 是 | 仅在屏幕投射的游戏直播场景中生效。媒体类音频可以被其他应用录制，也可以被屏幕投射；VoIP类音频可以被屏幕投射，但不可以被其他应用录制。<br>从API版本21开始支持。 |
+
 ### 完整示例
 
 下面展示了使用AudioRenderer渲染音频文件的示例代码。
 
-<!-- @[render_process](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioRendererSampleJS/entry/src/main/ets/pages/renderer.ets) -->  
+<!-- @[render_process](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioRendererSampleJS/entry/src/main/ets/pages/renderer.ets) -->        
 
 ``` TypeScript
 import { audio } from '@kit.AudioKit';
 import { BusinessError } from '@kit.BasicServicesKit';
-import { fileIo as fs } from '@kit.CoreFileKit';
+import { fileIo } from '@kit.CoreFileKit';
 import { common } from '@kit.AbilityKit';
 // ...
 class Options {
@@ -288,7 +349,7 @@ async function initArguments(context: common.UIAbilityContext) {
       return audio.AudioDataCallbackResult.INVALID;
     }
     try {
-      let bufferLength = fs.readSync(file.fd, buffer, options);
+      let bufferLength = fileIo.readSync(file.fd, buffer, options);
       bufferSize += buffer.byteLength;
       // 系统会判定buffer有效，正常播放。
       if (bufferSize > file.length) {
@@ -424,3 +485,8 @@ async function release(context: common.UIAbilityContext) {
 ```
 
 当同优先级或高优先级音频流要使用输出设备时，当前音频流会被中断，应用可以自行响应中断事件并做出处理。具体的音频并发处理方式可参考[处理音频焦点事件](audio-playback-concurrency.md)。
+
+## 相关资源
+
+- [推荐使用OHAudio开发音频播放功能(C/C++)](using-ohaudio-for-playback.md)
+- [选择合适的播放流类型](using-right-streamusage-for-playback.md)

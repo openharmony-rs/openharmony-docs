@@ -140,12 +140,12 @@ Image支持加载存档图、多媒体像素图和可绘制描述符三种类型
             }).catch((err:Error) => {
               let message = (err as BusinessError).message;
               let code = (err as BusinessError).code;
-              hilog.info(DOMAIN, TAG,`PhotoViewPicker.select failed with. Code: ${code}, message: ${message}`);
+              hilog.error(DOMAIN, TAG,`PhotoViewPicker.select failed with. Code: ${code}, message: ${message}`);
             });
           } catch (err) {
             let message = (err as BusinessError).message;
             let code = (err as BusinessError).code;
-            hilog.info(DOMAIN, TAG,`PhotoViewPicker failed with. Code: ${code}, message: ${message}`);
+            hilog.error(DOMAIN, TAG,`PhotoViewPicker failed with. Code: ${code}, message: ${message}`);
           };
         };
     
@@ -226,6 +226,8 @@ struct HttpExample {
           imageSource.createPixelMap(options).then((pixelMap: PixelMap) => {
             this.image = pixelMap;
             imageSource.release();
+          }).catch((error: BusinessError) => {
+            hilog.error(DOMAIN, TAG, `Failed to create pixelMap: ${error.code}, ${error.message}`);
           });
         };
       });
@@ -792,6 +794,58 @@ SVG图源通过`<image>`标签的`xlink:href`属性指定本地位图路径，�
   ```
 
 <!--RP2--><!--RP2End-->
+### 开启图像AI分析
+
+该示例使用[enableAnalyzer](../reference/apis-arkui/arkui-ts/ts-basic-components-image.md#enableanalyzer11)接口开启图像AI分析。
+<!--RP4-->
+
+<!-- @[enable_analyzer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ImageComponent/entry/src/main/ets/pages/EnableAnalyzer.ets) -->
+
+``` TypeScript
+import { image } from '@kit.ImageKit';
+
+@Entry
+@Component
+struct ImageExample4 {
+  @State imagePixelMap: image.PixelMap | undefined = undefined;
+  private aiController: ImageAnalyzerController = new ImageAnalyzerController();
+  private options: ImageAIOptions = {
+    types: [ImageAnalyzerType.SUBJECT, ImageAnalyzerType.TEXT],
+    aiController: this.aiController
+  };
+
+  async aboutToAppear() {
+    // $r('app.media.app_icon')需要替换为开发者所需的图像资源文件。
+    this.imagePixelMap = await this.getPixmapFromMedia($r('app.media.startIcon'));
+  }
+
+  build() {
+    Column() {
+      Image(this.imagePixelMap, this.options)
+        .enableAnalyzer(true)
+        .width(200)
+        .height(200)
+        .margin({bottom:10})
+      Button('getTypes', { type: ButtonType.Circle, stateEffect: false })
+        .width(100)
+        .height(100)
+        .onClick(() => {
+          this.aiController.getImageAnalyzerSupportTypes();
+        })
+    }
+  }
+  private async getPixmapFromMedia(resource: Resource) {
+    let unit8Array = await this.getUIContext().getHostContext()?.resourceManager?.getMediaContent(resource.id);
+    let imageSource = image.createImageSource(unit8Array?.buffer.slice(0, unit8Array.buffer.byteLength));
+    let pixelMap: image.PixelMap = await imageSource.createPixelMap({
+      desiredPixelFormat: image.PixelMapFormat.RGBA_8888
+    });
+    await imageSource.release();
+    return pixelMap;
+  }
+}
+```
+<!--RP4End-->
 
 ## 事件调用
 
@@ -833,7 +887,7 @@ SVG图源通过`<image>`标签的`xlink:href`属性指定本地位图路径，�
             })
             // 如果加载失败，使用onError触发回调函数获取结果
             .onError(() => {
-              hilog.info(DOMAIN, TAG, 'load image fail');
+              hilog.error(DOMAIN, TAG, 'load image fail');
             })
             // overlay接口暂不支持深色模式
             .overlay('\nwidth: ' + String(this.widthValue) + ', height: ' + String(this.heightValue) + '\ncomponentWidth: ' + String(this.componentWidth) + '\ncomponentHeight: ' + String(this.componentHeight), {

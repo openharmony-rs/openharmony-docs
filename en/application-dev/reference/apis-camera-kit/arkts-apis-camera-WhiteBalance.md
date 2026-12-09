@@ -1,12 +1,11 @@
 # Interface (WhiteBalance)
-
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=df2388ac9ece670e2be6918a776640e250f776ef translatedAt=2026-06-25T02:36:20.375Z pushedAt=2026-06-25T06:57:19.544Z -->
+<!-- md-trans-meta sourceCommit=e4c9e80c217af10a171415a8ab7e6913b7cf1df0 translatedAt=2026-12-03T11:14:30.079Z pushedAt=2026-12-04T04:51:54.625Z nl=1 -->
 
 **WhiteBalance** inherits from [WhiteBalanceQuery](arkts-apis-camera-WhiteBalanceQuery.md).
 
@@ -55,7 +54,9 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 function setWhiteBalanceMode(session: camera.PhotoSession | camera.VideoSession): void {
   try {
-    session.setWhiteBalanceMode(camera.WhiteBalanceMode.DAYLIGHT);
+    if (session.isWhiteBalanceModeSupported(camera.WhiteBalanceMode.DAYLIGHT)) {
+      session.setWhiteBalanceMode(camera.WhiteBalanceMode.DAYLIGHT);
+    }
   } catch (error) {
     let err = error as BusinessError;
     console.error(`The setWhiteBalanceMode call failed. error code: ${err.code}`);
@@ -136,10 +137,14 @@ For details about the error codes, see [Camera Error Codes](errorcode-camera.md)
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
 
-function setWhiteBalance(session: camera.PhotoSession | camera.VideoSession): void {
+function setWhiteBalance(session: camera.PhotoSession | camera.VideoSession, whiteBalance: number): void {
   try {
-    let whiteBalance: number = 1000;
-    session.setWhiteBalance(whiteBalance);
+    let whiteBalances: Array<number> = session.getWhiteBalanceRange();
+    if (whiteBalance >= whiteBalances[0] && whiteBalance <= whiteBalances[1]) {
+      session.setWhiteBalance(whiteBalance);
+    } else {
+      console.error(`invalid whiteBalance.`);
+    }
   } catch (error) {
     let err = error as BusinessError;
     console.error(`The setWhiteBalance call failed. error code: ${err.code}`);
@@ -223,10 +228,14 @@ For details about the error codes, see [Camera Error Codes](errorcode-camera.md)
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
 
-function setColorTint(session: camera.PhotoSession | camera.VideoSession): void {
-  let colorTint: number = 0;
+function setColorTint(session: camera.PhotoSession | camera.VideoSession, colorTint: number): void {
   try {
-    session.setColorTint(colorTint);
+    let tints: Array<number> = session.getColorTintRange();
+    if (colorTint >= tints[0] && colorTint <= tints[1]) {
+      session.setColorTint(colorTint);
+    } else {
+      console.error(`invalid colorTint.`);
+    }
   } catch (error) {
     let err = error as BusinessError;
     console.error(`The setColorTint call failed. error code: ${err.code}`);

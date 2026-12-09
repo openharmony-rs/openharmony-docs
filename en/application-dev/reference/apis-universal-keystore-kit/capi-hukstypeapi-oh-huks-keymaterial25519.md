@@ -6,9 +6,10 @@
 <!--Designer: @HighLowWorld-->
 <!--Tester: @wxy1234564846-->
 <!--Adviser: @zengyawen-->
+<!-- md-trans-meta sourceCommit=468ab5f7accdccdf343564eec4f81dc91e1f23aa translatedAt=2026-11-23T08:20:37.690Z pushedAt=2026-11-27T02:49:40.774Z nl=1 -->
 
 ```c
-struct OH_Huks_KeyMaterial25519 {...}
+typedef struct OH_Huks_KeyMaterial25519 {...} OH_Huks_KeyMaterial25519
 ```
 
 ## Overview
@@ -28,7 +29,7 @@ Defines a struct of a 25519 key.
 | Name| Description|
 | -- | -- |
 | enum [OH_Huks_KeyAlg](capi-native-huks-type-h.md#oh_huks_keyalg) keyAlg | Algorithm of the key.|
-| uint32_t keySize | Length of the 25519 key.|
-| uint32_t pubKeySize | Length of the public key.|
-| uint32_t priKeySize | Length of the private key.|
+| uint32_t keySize | Length of the 25519 key, in bits. |
+| uint32_t pubKeySize | Length of the public key, in bytes. |
+| uint32_t priKeySize | Length of the private key, in bytes. |
 | uint32_t reserved | The reserved field. You are advised to set the value to **0**.|

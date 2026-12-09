@@ -51,7 +51,7 @@
 | 通配符支持 | 否  | 默认不支持，从API版本26.0.0开始可以通过配置项支持 | 是（从API version 23开始） |
 | 回调调用时机 | 立即（同步） | 状态变更函数结束后（异步），多次变更，只触发一次。 |  立即（同步） |
 
-[addMonitor和clearMonitor](./arkts-new-addMonitor-clearMonitor.md)API允许在应用程序执行期间动态添加和清除监听器。当isSynchronous设置为true，addMonitor类似于\@SyncMonitor，当设置为false，addMonitor类似于\@Monitor功能。
+[addMonitor和clearMonitor](./arkts-new-addMonitor-clearMonitor.md)API允许在应用程序执行期间动态添加和清除监听器。当isSynchronous设置为true，addMonitor类似于\@SyncMonitor，当设置为false，addMonitor类似于\@Monitor的功能。
 
 \@Monitor和\@SyncMonitor分别是\@ComponentV2和\@ObservedV2类的成员函数装饰器，属于V2状态管理的一部分。\@Watch是[@Component](./arkts-create-custom-components.md#component)中使用的变量装饰器，属于V1状态管理的一部分。
 

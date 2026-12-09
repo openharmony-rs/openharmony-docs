@@ -5,7 +5,7 @@
 <!--Designer: @zhangboren-->
 <!--Tester: @TerryTsao-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=f40d976a55afa9474832553b7faba446f7655708 translatedAt=2026-10-28T03:59:38.078Z pushedAt=2026-10-28T07:51:07.593Z nl=1 -->
+<!-- md-trans-meta sourceCommit=483168b94fb3168415e100d3f4b27be616e09f1d translatedAt=2026-11-28T07:04:42.143Z pushedAt=2026-11-30T08:45:34.665Z nl=1 -->
 
 
 LocalStorage provides storage for the page-level UI state. The parameters of the LocalStorage type accepted through the \@Entry decorator share the same LocalStorage instance on the page. LocalStorage supports status sharing among multiple pages in a [UIAbility](../../application-models/uiability-overview.md) instance.
@@ -16,7 +16,7 @@ This topic describes only the usage scenarios of LocalStorage and the related de
 
 Before reading this topic, you are advised to read [State Management Overview](./arkts-state-management-overview.md) to have a basic understanding of the state management framework.
 
-LocalStorage also provides APIs for manual create, retrieve, update, delete (CRUD) operations outside custom components. For details, see [LocalStorage API Reference](../../reference/apis-arkui/arkui-ts/ts-state-management.md#localstorage9). For best practices, see [State Management](https://developer.huawei.com/consumer/en/doc/best-practices/bpta-status-management).
+LocalStorage also provides APIs that allow developers to manually trigger the add, delete, modify, and query operations on the value corresponding to a Storage key from outside a custom component. It is recommended to read this topic together with the [LocalStorage API documentation](../../reference/apis-arkui/arkui-ts/ts-state-management.md#localstorage9).
 
 > **NOTE**
 >
@@ -390,7 +390,7 @@ let linkToPropA: SubscribedAbstractProperty<number> = storageOne.link('PropA');
 @Entry(storageOne)
 @Component
 struct ParentTwo {
-  // @LocalStorageLink('PropA') creates two-way synchronized data for 'PropA' in the ParentTwo custom component, with an initial value of 47, because "PropA" was already set to 47 when LocalStorage was constructed.
+  // @LocalStorageLink('PropA') creates two-way synchronized data for 'PropA' in the ParentTwo custom component, with an initial value of 47, because 47 was already set for "PropA" when constructing LocalStorage.
   @LocalStorageLink('PropA') storageLink: number = 1;
 
   build() {
@@ -646,7 +646,7 @@ struct PageFiveShareChange {
 }
 ```
 
-When using **Navigation**, create a **route_map.json** file as shown below in the **src/main/resources/base/profile** directory, replacing the value of **pageSourceFile** with the actual path to **PageFiveShareChange**. Then, add **"routerMap": "$profile: route_map"** to the **module.json5** file.
+When using **Navigation**, create a **router_map.json** file as shown below in the **src/main/resources/base/profile** directory, replacing the value of **pageSourceFile** with the actual path to **PageFiveShareChange**. Then, add **"routerMap": "$profile: router_map"** to the **module.json5** file.
 ```json
 {
   "routerMap": [

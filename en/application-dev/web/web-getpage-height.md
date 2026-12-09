@@ -1,3 +1,11 @@
+---
+kits: ["ArkWeb Kit"]
+description: "Describes when to use getPageHeight to obtain the web page content height: for static pages, it can be obtained in lifecycle callbacks; for dynamic web pages, it is recommended to obtain it through JSBridge notification; if that is unavailable, obtain it after a delay."
+keywords: [ArkWeb, getPageHeight, web page height, onPageEnd, JSBridge, javaScriptProxy, dynamic web page, setTimeout, image loading callback]
+doctype: guide
+status: active
+---
+
 # Obtaining the Web Page Content Height
 <!--Kit: ArkWeb-->
 <!--Subsystem: Web-->
@@ -5,7 +13,7 @@
 <!--Designer: @dzichou-->
 <!--Tester: @ghiker-->
 <!--Adviser: @HelloShuo-->
-<!-- md-trans-meta sourceCommit=1a96632fba2a4580ec09c0d977471feef6b32786 translatedAt=2026-09-21T02:16:20.342Z pushedAt=2026-09-21T12:48:04.756Z -->
+<!-- md-trans-meta sourceCommit=0e25b28c87c9b8c7dcccc058748b237b4087e9a0 translatedAt=2026-11-27T08:18:55.301Z pushedAt=2026-11-27T09:00:58.804Z nl=1 -->
 
 The [getPageHeight](../reference/apis-arkweb/arkts-apis-webview-WebviewController.md#getpageheight) API can obtain the actual height of the current web page content. You can select a proper method as required.
 
@@ -20,26 +28,40 @@ For a non-static web page, avoid obtaining the web page content height in the [o
 For a common static web page, you can obtain the page content height through **getPageHeight()** in the **Web** component lifecycle callback (such as **onPageEnd**) and web performance metric callback.
 
 Code on the application side:
-```ts
-// xxx.ets
-import { webview } from '@kit.ArkWeb';
+<!-- @[ordinary_static_display_page](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ArkWebPageHeight/entry/src/main/ets/pages/Index.ets) -->
 
-@Entry
+``` TypeScript
 @Component
-struct Index {
+struct Scene1Static {
   controller: webview.WebviewController = new webview.WebviewController();
+  @State heightText: ResourceStr = $r('app.string.waiting_for_height');
 
   build() {
-    Row() {
-      Column() {
-        Web({ src: $rawfile('index.html'), controller: this.controller })
-          .onPageEnd(() => {
-            console.info("page height: onPageEnd: " + this.controller.getPageHeight());
-          })
-      }
-      .width('100%')
-      .height('100%')
+    Column() {
+      Text('getPageHeight: ' + this.heightText)
+        .width('100%')
+        .padding(12)
+        .fontSize(16)
+        .backgroundColor('#f5f5f5')
+        .textAlign(TextAlign.Center)
+
+      Web({ src: $rawfile('scene1_index.html'), controller: this.controller })
+        .layoutWeight(1)
+        .onPageEnd(() => {
+          this.heightText = $r('app.string.scene1_on_page_end');
+          setTimeout(() => {
+            try {
+              const h: number = this.controller.getPageHeight();
+              console.info(`page height: onPageEnd: ${h}`);
+              this.heightText = String(h) + ' px';
+            } catch (err) {
+              console.error(`page height: onPageEnd error: ${JSON.stringify(err)}`);
+              this.heightText = $r('app.string.get_height_failed');
+            }
+          }, 300)
+        })
     }
+    .width('100%')
     .height('100%')
   }
 }
@@ -50,43 +72,41 @@ struct Index {
 The dynamic web page can pass a specific callback through JSBridge to notify the application side to call it.
 
 Code on the application side:
-```ts
-// xxx.ets
-import { webview } from '@kit.ArkWeb';
+<!-- @[complex_dynamic_web_pages](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ArkWebPageHeight/entry/src/main/ets/pages/Index.ets) -->
 
-class TestClass {
-  testController: webview.WebviewController;
-
-  constructor(controller: webview.WebviewController) {
-    this.testController = controller;
-  }
-
-  notifyToGet(): void {
-    console.info("page height: " + this.testController.getPageHeight());
-  }
-}
-
-@Entry
+``` TypeScript
 @Component
-struct Index {
+struct Scene2JsBridge {
   controller: webview.WebviewController = new webview.WebviewController();
+  @State heightText: ResourceStr = $r('app.string.waiting_for_height');
   @State jsbObj: TestClass = new TestClass(this.controller);
 
+  aboutToAppear(): void {
+    this.jsbObj.onGetHeight = (h: string) => {
+      this.heightText = h + ' px';
+    };
+  }
+
   build() {
-    Row() {
-      Column() {
-        Web({ src: $rawfile('index.html'), controller: this.controller })
-          .javaScriptAccess(true)
-          .javaScriptProxy({
-            object: this.jsbObj,
-            name: "jsbObj",
-            methodList: ["notifyToGet"],
-            controller: this.controller
-          })
-      }
-      .width('100%')
-      .height('100%')
+    Column() {
+      Text('getPageHeight: ' + this.heightText)
+        .width('100%')
+        .padding(12)
+        .fontSize(16)
+        .backgroundColor('#f5f5f5')
+        .textAlign(TextAlign.Center)
+
+      Web({ src: $rawfile('scene2_index.html'), controller: this.controller })
+        .layoutWeight(1)
+        .javaScriptAccess(true)
+        .javaScriptProxy({
+          object: this.jsbObj,
+          name: "jsbObj",
+          methodList: ["notifyToGet"],
+          controller: this.controller
+        })
     }
+    .width('100%')
     .height('100%')
   }
 }
@@ -111,7 +131,7 @@ Frontend code:
         if (typeof jsbObj !== 'undefined') {
             jsbObj.notifyToGet();
         } else {
-            console.info("jsbObj is undefined");
+            console.error("jsbObj is undefined");
         }
     })
 </script>
@@ -141,7 +161,7 @@ In the frontend code, replace the sample image path with the actual image resour
         if (typeof jsbObj !== 'undefined') {
             jsbObj.notifyToGet();
         } else {
-            console.info("jsbObj is error");
+            console.error("jsbObj is undefined");
         }
     });
 </script>
@@ -179,7 +199,7 @@ Replace the image in the frontend code with a real image.
             if (typeof jsbObj !== 'undefined') {
                 jsbObj.notifyToGet();
             } else {
-                console.info("jsbObj is error");
+                console.error("jsbObj is undefined");
             }
         })
     }
@@ -194,28 +214,40 @@ Replace the image in the frontend code with a real image.
 If JSBridge is unavailable, you can add functions such as **setTimeout** to delay the height measurement of the current page. You can determine the specific delay time based on the complexity of the web page.
 
 Code on the application side:
-```ts
-// xxx.ets
-import { webview } from '@kit.ArkWeb';
+<!-- @[jsb_cannot_be_used](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ArkWebPageHeight/entry/src/main/ets/pages/Index.ets) -->
 
-@Entry
+``` TypeScript
 @Component
-struct Index {
+struct Scene3SetTimeout {
   controller: webview.WebviewController = new webview.WebviewController();
+  @State heightText: ResourceStr = $r('app.string.waiting_for_height');
 
   build() {
-    Row() {
-      Column() {
-        Web({ src: $rawfile('index.html'), controller: this.controller })
-          .onPageEnd(() => {
-            setTimeout(()=>{
-                console.info("page height: onPageEnd: setTimeout: " + this.controller.getPageHeight());
-            },2000)
-          })
-      }
-      .width('100%')
-      .height('100%')
+    Column() {
+      Text('getPageHeight: ' + this.heightText)
+        .width('100%')
+        .padding(12)
+        .fontSize(16)
+        .backgroundColor('#f5f5f5')
+        .textAlign(TextAlign.Center)
+
+      Web({ src: $rawfile('scene3_index.html'), controller: this.controller })
+        .layoutWeight(1)
+        .onPageEnd(() => {
+          this.heightText = $r('app.string.scene3_on_page_end');
+          setTimeout(() => {
+            try {
+              const h: number = this.controller.getPageHeight();
+              console.info(`page height: onPageEnd: setTimeout: ${h}`);
+              this.heightText = String(h) + ' px';
+            } catch (err) {
+              console.error(`page height: onPageEnd setTimeout error: ${JSON.stringify(err)}`);
+              this.heightText = $r('app.string.get_height_failed');
+            }
+          }, 2000)
+        })
     }
+    .width('100%')
     .height('100%')
   }
 }

@@ -1,11 +1,11 @@
 # @ohos.app.ability.MediaControlExtensionAbility (ExtensionAbility for Media Playback Control) (System API)
 <!--Kit: AVSession Kit-->
 <!--Subsystem: Multimedia-->
-<!--Owner: @ccfriend; @devil_red-->
-<!--Designer: @ccfriend-->
+<!--Owner: @gcw_7KSyM10J; @devil_red-->
+<!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chenmingxi1_huawei-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=9d0f59dbcae46303a4fbbc3dcb2ffb4bcae1691a translatedAt=2026-09-01T13:11:51.963Z pushedAt=2026-09-07T11:28:09.101Z -->
+<!-- md-trans-meta sourceCommit=6db95933f92c36be892f64316b822565946ecf49 translatedAt=2026-11-30T13:06:06.246Z pushedAt=2026-12-03T09:06:29.351Z nl=1 -->
 
 The **MediaControlExtensionAbility** module provides extended capabilities for media playback control. It inherits from [UIExtensionAbility](../apis-ability-kit/js-apis-app-ability-uiExtensionAbility.md) and does not introduce any additional interfaces. During actual development, you need to implement the APIs in the parent class to use the lifecycle and capabilities of UIExtensionAbilities. You cannot directly instantiate the base class.
 

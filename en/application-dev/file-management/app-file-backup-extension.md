@@ -5,7 +5,7 @@
 <!--Designer: @rainlost-->
 <!--Tester: @zsyztt; @yue-ye2; @fuwei-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=d31c9213471a8086875037f4099af35877fe3f49 translatedAt=2026-10-29T10:30:53.699Z pushedAt=2026-10-29T10:30:53.699Z nl=1 -->
+<!-- md-trans-meta sourceCommit=99495a2617a73cdb31aff2d5f650d3c59578a99b translatedAt=2026-12-02T08:46:03.603Z nl=1 -->
 
 You can use **BackupExtensionAbility** to enable an application to access the backup and restore framework.
 
@@ -82,7 +82,7 @@ The following table lists the key APIs of the backup and restore extension capab
    }
    ```
 
-3. In `BackupExtension.ets`, define a class that inherits from `BackupExtensionAbility` and override `onBackup/onBackupEx` and `onRestore/onRestoreEx` to preprocess application data before backup or process files during restoration.
+3. In `BackupExtension.ets`, define a class that inherits from `BackupExtensionAbility` and override `onBackup/onBackupEx` and `onRestore/onRestoreEx` to preprocess application data during backup or process files during restoration.
 
    Empty implementation can be used if there is no special requirement. In this case, the backup and restore service backs up or restores data based on the unified backup and restore rules.
 
@@ -165,13 +165,13 @@ The following table lists the key APIs of the backup and restore extension capab
    
    const SCENARIO_BACKUP: number = 1;
    const SCENARIO_RESTORE: number = 2;
-   // Temporary directory to be removed.
-   let filePath: string = '/data/storage/el2/base/.temp/';
    
    class BackupExt extends BackupExtensionAbility {
      // ...
      // onRelease
      async onRelease(scenario: number): Promise<void> {
+       // Clean up temporary backup or restore files created by the application in this directory.
+       let filePath: string = this.context.filesDir + '/.temp/';
        try {
          if (scenario == SCENARIO_BACKUP) {
            // In the backup scenario, the application implements the processing. The following describes how to delete temporary files generated during backup.

@@ -1,3 +1,11 @@
+---
+kits: ["Audio Kit / 音频服务"]
+description: "按语音识别、通话、直播等用途选择SourceType，匹配音频焦点、输入设备和处理策略。"
+keywords: [SourceType, 语音识别, VoIP, 直播录音, 录音焦点策略, 录音输入设备选择, 回声消除, 低时延录制]
+doctype: guide
+status: active
+---
+
 # 选择合适的录制流类型
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -58,3 +66,7 @@
 >
 > - 音频通路的支持情况取决于设备的硬件能力和系统配置，不同设备有所不同。
 > - 查询接口返回的结果仅表示在指定参数下系统是否支持对应的音频通路，实际使用的通路还需结合系统当前的运行状态和资源配置情况确定。
+
+## 相关资源
+
+- [录音并发策略说明](audio-recording-concurrency.md)

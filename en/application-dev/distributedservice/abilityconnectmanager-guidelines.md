@@ -4,9 +4,9 @@
 <!--Subsystem: DistributedSched-->
 <!--Owner: @hobbycao-->
 <!--Designer: @gsxiaowen-->
-<!--Tester: @hanjiawei-->
-<!--Adviser: @hu-zhiqiong-->
-<!-- md-trans-meta sourceCommit=b05dcf4516f8cf4d9f7a7e45d9561a73d2ebee04 translatedAt=2026-07-22T01:43:06.274Z pushedAt=2026-07-22T03:32:57.558Z -->
+<!--Tester: @zhaodengqi-->
+<!--Adviser: @hu-zhiqiang1-->
+<!-- md-trans-meta sourceCommit=593af47f1660d9f1cac418089bc0ef16ec4c6beb translatedAt=2026-12-02T08:35:05.163Z nl=2 -->
 
 ## Introduction
 
@@ -144,7 +144,7 @@ function initDmClass(): void {
   try {
     dmClass = distributedDeviceManager.createDeviceManager('com.example.remotephotodemo');
   } catch (err) {
-    hilog.info(0x0000, 'testTag', 'createDeviceManager err');
+    hilog.error(0x0000, 'testTag', 'createDeviceManager err');
   }
 }
 
@@ -155,17 +155,17 @@ function getRemoteDeviceId(): string | undefined {
     hilog.info(0x0000, 'testTag', 'getRemoteDeviceId begin');
     let list = dmClass.getAvailableDeviceListSync();
     if (typeof (list) === 'undefined' || typeof (list.length) === 'undefined') {
-      hilog.info(0x0000, 'testTag', 'getRemoteDeviceId err: list is null');
+      hilog.error(0x0000, 'testTag', 'getRemoteDeviceId err: list is null');
       return;
     }
     if (list.length === 0) {
-      hilog.info(0x0000, 'testTag', 'getRemoteDeviceId err: list is empty');
+      hilog.error(0x0000, 'testTag', 'getRemoteDeviceId err: list is empty');
       return;
     }
     // Select the target device in the dialog box.
     return list[0].networkId;
   } else {
-    hilog.info(0x0000, 'testTag', 'getRemoteDeviceId err: dmClass is null');
+    hilog.error(0x0000, 'testTag', 'getRemoteDeviceId err: dmClass is null');
     return;
   }
 }
@@ -174,42 +174,42 @@ function getRemoteDeviceId(): string | undefined {
 <!-- @[source_2](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DistributedCollab/entry/src/main/ets/pages/Index.ets) -->
 
 ``` TypeScript
-  createSession(): void {
-    // Define peer device information.
-    const peerInfo: abilityConnectionManager.PeerInfo = {
-      deviceId: getRemoteDeviceId()!,
-      bundleName: 'com.example.myapplication',
-      moduleName: 'entry',
-      abilityName: 'EntryAbility',
-    };
-    const myRecord: Record<string, string> = {
-      'newKey1': 'value1',
-    };
+createSession(): void {
+  // Define peer device information.
+  const peerInfo: abilityConnectionManager.PeerInfo = {
+    deviceId: getRemoteDeviceId()!,
+    bundleName: 'com.example.myapplication',
+    moduleName: 'entry',
+    abilityName: 'EntryAbility',
+  };
+  const myRecord: Record<string, string> = {
+    'newKey1': 'value1',
+  };
 
-    // Define connection options.
-    const connectOption: abilityConnectionManager.ConnectOptions = {
-      needSendData: true,
-      startOptions: abilityConnectionManager.StartOptionParams.START_IN_FOREGROUND,
-      parameters: myRecord
-    };
-    console.info(TAG + JSON.stringify(peerInfo))
-    console.info(TAG + JSON.stringify(connectOption))
-    let context = this.getUIContext().getHostContext();
-    try {
-      this.sessionId = abilityConnectionManager.createAbilityConnectionSession('collabTest', context, peerInfo, connectOption);
-      hilog.info(0x0000, 'testTag', 'createSession sessionId is', this.sessionId);
-      abilityConnectionManager.connect(this.sessionId).then((connectResult) => {
-        if (!connectResult.isConnected) {
-          hilog.info(0x0000, 'testTag', 'connect failed');
-          return;
-        }
-      }).catch(() => {
+  // Define connection options.
+  const connectOption: abilityConnectionManager.ConnectOptions = {
+    needSendData: true,
+    startOptions: abilityConnectionManager.StartOptionParams.START_IN_FOREGROUND,
+    parameters: myRecord
+  };
+  console.info(TAG + JSON.stringify(peerInfo))
+  console.info(TAG + JSON.stringify(connectOption))
+  let context = this.getUIContext().getHostContext();
+  try {
+    this.sessionId = abilityConnectionManager.createAbilityConnectionSession('collabTest', context, peerInfo, connectOption);
+    hilog.info(0x0000, 'testTag', 'createSession sessionId is', this.sessionId);
+    abilityConnectionManager.connect(this.sessionId).then((connectResult) => {
+      if (!connectResult.isConnected) {
         hilog.error(0x0000, 'testTag', 'connect failed');
-      })
-    } catch (error) {
-      hilog.error(0x0000, 'testTag', error);
-    }
+        return;
+      }
+    }).catch(() => {
+      hilog.error(0x0000, 'testTag', 'connect failed');
+    })
+  } catch (error) {
+    hilog.error(0x0000, 'testTag', error);
   }
+}
 ```
 
 **2. Device B**
@@ -302,16 +302,13 @@ After a successful connection, you can call **sendMessage()** on device A or dev
 
 <!-- @[sendmessage](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DistributedCollab/entry/src/main/ets/pages/Index.ets) -->
 
-  ```ts
-  import { abilityConnectionManager } from '@kit.DistributedServiceKit';
-  import { hilog } from '@kit.PerformanceAnalysisKit';
-
-  abilityConnectionManager.sendMessage(this.sessionId, "message send success").then(() => {
-    hilog.info(0x0000, 'testTag', "sendMessage success");
-  }).catch(() => {
-    hilog.error(0x0000, 'testTag', "connect failed");
-  })
-  ```
+``` TypeScript
+abilityConnectionManager.sendMessage(this.sessionId, 'message send success').then(() => {
+  hilog.info(0x0000, 'testTag', 'sendMessage success');
+}).catch((error: BusinessError) => {
+  hilog.error(0x0000, 'testTag', 'sendMessage failed');
+});
+```
 
 **2. Send byte streams.**
 
@@ -319,20 +316,13 @@ After the applications are successfully connected, you can call **sendData()** o
 
 <!-- @[senddata](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DistributedCollab/entry/src/main/ets/pages/Index.ets) -->
 
-  ```ts
-  import { abilityConnectionManager } from '@kit.DistributedServiceKit';
-  import { hilog } from '@kit.PerformanceAnalysisKit';
-  import { util } from '@kit.ArkTS';
-  
-  let textEncoder = util.TextEncoder.create("utf-8");
-  const arrayBuffer  = textEncoder.encodeInto("data send success");
-
-  abilityConnectionManager.sendData(this.sessionId, arrayBuffer.buffer).then(() => {
-    hilog.info(0x0000, 'testTag', "sendMessage success");
-  }).catch(() => {
-    hilog.info(0x0000, 'testTag', "sendMessage failed");
-  })
-  ```
+``` TypeScript
+abilityConnectionManager.sendData(this.sessionId, arrayBuffer.buffer).then(() => {
+  hilog.info(0x0000, 'testTag', 'sendData success');
+}).catch(() => {
+  hilog.error(0x0000, 'testTag', 'sendData failed');
+});
+```
 
 **Ending Collaboration**
 
@@ -340,20 +330,19 @@ After the service collaboration is complete, the collaboration status must be en
 
 <!-- @[disconnect](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DistributedCollab/entry/src/main/ets/pages/Index.ets) -->
 
-  ```ts
-  import { abilityConnectionManager } from '@kit.DistributedServiceKit';
-  import { hilog } from '@kit.PerformanceAnalysisKit';
-
+``` TypeScript
+disconnectRemoteAbility(): void {
   hilog.info(0x0000, 'testTag', 'disconnectRemoteAbility begin');
   if (this.sessionId == -1) {
-    hilog.info(0x0000, 'testTag', 'Invalid session ID.');
-  return;
+    hilog.error(0x0000, 'testTag', 'Invalid session ID.');
+    return;
   }
   abilityConnectionManager.disconnect(this.sessionId);
 
   hilog.info(0x0000, 'testTag', 'destroyAbilityConnectionSession called');
   abilityConnectionManager.destroyAbilityConnectionSession(this.sessionId);
-  ```
+}
+```
 
 ### Debugging and Verification
 
@@ -365,7 +354,7 @@ After application development is complete, you can install the application on de
 
 3. Tap the **sendData** button of the application on device A. The application on device B triggers the callback of the **on()** API to receive the byte streams.
 
-4. Tap the **Disconnect** button of the application on device A or device B. The connection between the two devices is disconnected. The callback of the **connect()** API is triggered to report the disconnection event to the applications on both devices.
+4. Tap the **Disconnect** button of the application on device A or device B. The connection between the two devices is disconnected. The **disconnect()** call triggers a callback that reports the disconnection event to the applications on both devices.
 
 ## FAQs
 

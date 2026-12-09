@@ -1,3 +1,11 @@
+---
+kits: ["ArkGraphics 2D"]
+description: "Configure fill, stroke, and anti-aliasing styles with brushes and pens, then detach and destroy the objects after drawing to manage drawing resources."
+keywords: [brush, pen, fill color, stroke color, anti-aliasing, line width, cap style, join style]
+doctype: guide
+status: active
+---
+
 # Basic Drawing Effects (C/C++)
 
 <!--Kit: ArkGraphics 2D-->
@@ -6,7 +14,7 @@
 <!--Designer: @wanyanglan-->
 <!--Tester: @nobuggers-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=7439d3babf47266895594fc2897be69b794cd762 translatedAt=2026-10-19T01:15:17.087Z pushedAt=2026-10-19T03:09:57.290Z -->
+<!-- md-trans-meta sourceCommit=fc7d2f026ff86f1509c5a5c41099f1cf892e6818 translatedAt=2026-12-03T02:18:13.579Z nl=2 -->
 
 ## Overview
 

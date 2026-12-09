@@ -1,3 +1,11 @@
+---
+kits: ["Connectivity Kit"]
+description: "Lists common Bluetooth development terms, their English names, and definitions, covering profiles such as A2DP, HFP, HID, MAP, and PBAP and concepts such as BR/EDR, BLE, GATT, RFCOMM, RSSI, and MTU."
+keywords: ["Bluetooth terminology", "Profile", "A2DP", "HFP", "HID", "GATT", "RFCOMM", "RSSI", "MTU"]
+doctype: glossary
+status: active
+---
+
 # Bluetooth Glossary
 
 <!--Kit: Connectivity Kit-->
@@ -6,6 +14,7 @@
 <!--Designer: @tangjia15-->
 <!--Tester: @wangfeng517-->
 <!--Adviser: @zhang_yixin13-->
+<!-- md-trans-meta sourceCommit=4716bb1ddb72aeb64dedb9a56aadd8dbe3851e39 translatedAt=2026-11-30T08:56:54.610Z nl=1 -->
 
 ## A
 ### A2DP
@@ -96,6 +105,7 @@ Protocol/Service Multiplexer. As a parameter on an [L2CAP](#l2cap) link, it is u
 Radio Frequency Communication. This protocol is used to simulate traditional RS232 serial communication, a common wired data transmission standard. It provides upper-layer applications with a simple and reliable data transmission method and supports multiple simultaneously connected channels.
 ### RSSI
 Received Signal Strength Indicator. It quantifies the signal strength at the receiving end in wireless communication by using a relative value, in dBm. It can be used to evaluate the distance between devices and signal quality.
+## S
 ### SCO
 Synchronous Connection-Oriented. This is a connection-oriented synchronous data link in the Bluetooth protocol stack. It is mainly used to transmit time-sensitive audio data, such as voice calls.
 ### SDP

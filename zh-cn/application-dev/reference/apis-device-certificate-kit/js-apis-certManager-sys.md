@@ -2,7 +2,7 @@
 
 <!--Kit: Device Certificate Kit-->
 <!--Subsystem: Security-->
-<!--Owner: @chaceli-->
+<!--Owner: @liutianqi-->
 <!--Designer: @chande-->
 <!--Tester: @zhangzhi1995-->
 <!--Adviser: @zengyawen-->
@@ -305,6 +305,73 @@ try {
 } catch (error) {
   console.error(`Failed to get system trusted certificates. Code: ${error.code}, message: ${error.message}`);
 }
+```
+
+## certificateManager.getSystemTrustedCertificateList
+
+getSystemTrustedCertificateList(certAlg: CertAlgorithm): Promise\<CMResult>
+
+获取系统信任的CA证书列表。此接口仅供证书管理应用调用。使用Promise异步回调。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ACCESS_CERT_MANAGER 和 ohos.permission.ACCESS_CERT_MANAGER_INTERNAL
+
+**系统能力：** SystemCapability.Security.CertificateManager
+
+**系统接口：** 此接口为系统接口。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数**：
+
+| 参数名   | 类型                                              | 必填 | 说明                       |
+| -------- | ------------------------------------------------- | ---- | -------------------------- |
+| certAlg | [CertAlgorithm](js-apis-certManager.md#certalgorithm20) | 是   | 该参数表示系统根证书库的证书算法类型。海外设备不支持SM算法。 |
+
+**返回值**：
+
+| 类型                            | 说明                                                         |
+| ------------------------------- | ------------------------------------------------------------ |
+| Promise\<[CMResult](js-apis-certManager.md#cmresult)> | Promise对象，返回获取系统信任CA证书列表的结果，返回值为[CMResult](js-apis-certManager.md#cmresult)对象中的certList和certStoreInfo属性。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书管理错误码](errorcode-certManager.md)。
+
+| 错误码ID | 错误信息      |
+| -------- | ------------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 17500001 | Internal error. Possible causes: 1. IPC communication failed; 2. Memory operation error; 3. File operation error. Please try again. |
+| 17500011 | The input parameters validation failed. For example, the parameter format is incorrect or the value range is invalid. |
+
+**示例**：
+```ts
+import { certificateManager } from '@kit.DeviceCertificateKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+const certAlg: certificateManager.CertAlgorithm = certificateManager.CertAlgorithm.INTERNATIONAL;
+certificateManager.getSystemTrustedCertificateList(certAlg)
+  .then((cmResult: certificateManager.CMResult) => {
+    if (cmResult === undefined) {
+      console.info('The count of system trusted certificates is 0.');
+      return;
+    }
+    if (cmResult.certList === undefined) {
+      console.info('certList is undefined.');
+      return;
+    }
+    const list: Array<certificateManager.CertAbstract> = cmResult.certList;
+    console.info(`Succeeded, count: ${list.length}`);
+    if (cmResult.certStoreInfo !== undefined) {
+      console.info(`certStoreVersion: ${cmResult.certStoreInfo.certStoreVersion}`);
+      console.info(`smCertStoreVersion: ${cmResult.certStoreInfo.smCertStoreVersion}`);
+    }
+  })
+  .catch((error: BusinessError) => {
+    console.error(`Failed to get system trusted certificates. Code: ${error.code}, message: ${error.message}`);
+  });
 ```
 
 ## certificateManager.setCertificateStatus
@@ -1089,5 +1156,114 @@ try {
   })
 } catch (error) {
   console.error(`Failed to uninstall all app certificates. Code: ${error.code}, message: ${error.message}`);
+}
+```
+
+## CMResult
+
+表示接口的返回结果，CMResult其余公开字段参见[CMResult](js-apis-certManager.md#cmresult)。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Security.CertificateManager
+
+**系统接口：** 此接口为系统接口。
+
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| -------- | -------- | -------- | -------- | -------- |
+| certStoreInfo | [CertStoreInfo](#certstoreinfo) | 否 | 是 | 证书库信息。 |
+
+## CertStoreInfo
+
+表示证书库信息。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.Security.CertificateManager
+
+**系统接口：** 此接口为系统接口。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| -------- | -------- | -------- | -------- | -------- |
+| certStoreVersion | string | 否 | 否 | 国际算法系统证书库的版本号。 |
+| smCertStoreVersion | string | 否 | 是 | 国密算法系统证书库的版本号。 |
+
+## ConfigItem
+
+表示证书管理配置项。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.Security.CertificateManager
+
+**系统接口：** 此接口为系统接口。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| -------- | -------- | -------- | -------- | -------- |
+| name | string | 否 | 否 | 配置项名称。 |
+| value | string | 否 | 否 | 配置项值。 |
+
+## certificateManager.getCertManagerConfig
+
+getCertManagerConfig(configNames: Array\<string>) : Promise\<Array\<ConfigItem>>
+
+查询证书管理系统配置信息。使用Promise异步回调。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ACCESS_CERT_MANAGER
+
+**系统能力：** SystemCapability.Security.CertificateManager
+
+**系统接口：** 此接口为系统接口。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| -------- | -------- | -------- | -------- |
+| configNames | Array\<string> | 是 | 证书管理配置项名称。<br>最大长度为16且不能为空。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| -------- | -------- |
+| Promise\<Array\<[ConfigItem](#configitem)>> | 返回配置数据的Promise。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书管理错误码](errorcode-certManager.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 17500001 | Internal error. Possible causes: 1. IPC communication failed; 2. Memory operation error; 3. File operation error. Please try again. |
+| 17500011 | The input parameters validation failed. Possible causes: The length of configNames exceeds the limit, or the array is empty, or the array element value is invalid. |
+
+**示例：**
+
+```ts
+import { certificateManager } from '@kit.DeviceCertificateKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let configNames: Array<string> = ['installGlobalUserCA_defaultConfig'];
+try {
+  certificateManager.getCertManagerConfig(configNames).then((configList) => {
+    console.info('Succeeded in getting cert manager config.');
+    console.info('Config name: ' + configList[0].name + ', value: ' + configList[0].value);
+  }).catch((error: Error) => {
+    let err = error as BusinessError;
+    console.error(`Failed to get cert manager config. Code: ${err.code}, message: ${err.message}`);
+  });
+} catch (error) {
+  console.error(`Failed to get cert manager config. Code: ${error.code}, message: ${error.message}`);
 }
 ```

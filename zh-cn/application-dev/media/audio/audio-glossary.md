@@ -1,3 +1,10 @@
+---
+kits: ["Audio Kit / 音频服务"]
+description: "汇总Audio Kit开发中涉及的音频专业术语及其释义，包括音频焦点、音频会话、音振协同、耳返、3A算法、设备路由等，帮助开发者快速理解音频开发概念。"
+keywords: [术语表, 音频焦点, 音频会话, 音振协同, 耳返, 3A算法, 音频设备, 音频流]
+doctype: glossary
+status: active
+---
 # Audio Kit术语
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -120,7 +127,7 @@ HAL向上层提供的标准化接口。音频服务通过调用音频HDI与不�
 
 ### OpenSL ES (Open Sound Library for Embedded Systems)；嵌入式开放音频库
 
-嵌入式、跨平台、免费的音频处理库，提供标准化、高性能、低延迟的API。系统基于此标准化API实现了一部分播放和录制基础功能接口，当前推荐使用OHAudio替代。
+嵌入式、跨平台、免费的音频处理库，提供标准化、高性能、低时延的API。系统基于此标准化API实现了一部分播放和录制基础功能接口，当前推荐使用OHAudio替代。
 
 ## P
 

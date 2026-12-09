@@ -5,7 +5,7 @@
 <!--Designer: @zhaolinglan-->
 <!--Tester: @murphy84-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=b2e9aeee704d81eac07eef7b82d275784784007d translatedAt=2026-09-11T09:38:10.024Z pushedAt=2026-09-14T01:52:44.839Z -->
+<!-- md-trans-meta sourceCommit=7e7226389f916a0b22ad1d85f38fc3430686aa8f translatedAt=2026-12-07T05:02:42.625Z pushedAt=2026-12-08T06:37:13.388Z nl=1 -->
 
 ## Overview
 
@@ -33,6 +33,9 @@ Provides a set of methods that enable self‑drawn input boxes implemented by an
 
 | Name | typedef Keyword | Description |
 | -- | -- | -- |
+| [OH_InputMethod_TextEditorProxy_SetPreviewTextWithStyleFunc](#oh_inputmethod_texteditorproxy_setpreviewtextwithstylefunc) | OH_InputMethod_TextEditorProxy_SetPreviewTextWithStyleFunc | Function triggered when the input method sets styled preview text. |
+| [OH_InputMethod_TextEditorProxy_SetSetPreviewTextWithStyleFunc()](#oh_inputmethod_texteditorproxy_setsetpreviewtextwithstylefunc) | - | Function triggered when the styled preview is registered. |
+| [OH_InputMethod_TextEditorProxy_GetSetPreviewTextWithStyleFunc()](#oh_inputmethod_texteditorproxy_getsetpreviewtextwithstylefunc) | - | Function triggered when the registered styled preview is obtained. |
 | [typedef void (*OH_TextEditorProxy_GetTextConfigFunc)(InputMethod_TextEditorProxy *textEditorProxy, InputMethod_TextConfig *config)](#oh_texteditorproxy_gettextconfigfunc) | OH_TextEditorProxy_GetTextConfigFunc | Function triggered when the input method obtains the input box configuration. |
 | [typedef void (*OH_TextEditorProxy_InsertTextFunc)(InputMethod_TextEditorProxy *textEditorProxy, const char16_t *text, size_t length)](#oh_texteditorproxy_inserttextfunc) | OH_TextEditorProxy_InsertTextFunc | Function triggered when the input method app inserts text. |
 | [typedef void (*OH_TextEditorProxy_DeleteForwardFunc)(InputMethod_TextEditorProxy *textEditorProxy, int32_t length)](#oh_texteditorproxy_deleteforwardfunc) | OH_TextEditorProxy_DeleteForwardFunc | Function triggered when the input method deletes text to the right of the cursor. |
@@ -98,7 +101,7 @@ Usage scenarios: When the input method app needs to obtain the configuration inf
 
 Use effect: After the callback returns, the input method framework reads the configuration information in **config** and adjusts the keyboard behavior accordingly. The memory of the **config** parameter is released after the callback returns and cannot be accessed again.
 
-Preconditions: This callback must be set to **TextEditorProxy** through [OH_TextEditorProxy_SetGetTextConfigFunc](#oh_texteditorproxy_setgettextconfigfunc), and registration must be completed through [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach). The execution thread of this callback is determined by the thread that calls **Attach**, and is not affected by [OH_TextEditorProxy_SetCallbackInMainThread](#oh_texteditorproxy_setcallbackinmainthread).
+Prerequisites: This callback must be set to **TextEditorProxy** through [OH_TextEditorProxy_SetGetTextConfigFunc()](#oh_texteditorproxy_setgettextconfigfunc), and registration must be completed through [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach). The execution thread of this callback is determined by the thread that calls [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach), and is not affected by [OH_TextEditorProxy_SetCallbackInMainThread()](#oh_texteditorproxy_setcallbackinmainthread).
 
 **Since**: 12
 
@@ -123,7 +126,7 @@ Usage scenarios: When the input method app inserts text into the edit box (for e
 
 Use effect: After the callback is executed, the edit box should insert the specified text at the cursor position and update the text content and cursor position.
 
-Preconditions: This callback must be set to **TextEditorProxy** through [OH_TextEditorProxy_SetInsertTextFunc](#oh_texteditorproxy_setinserttextfunc), and registration must be completed through **Attach**.
+Prerequisites: This callback must be set to **TextEditorProxy** through [OH_TextEditorProxy_SetInsertTextFunc()](#oh_texteditorproxy_setinserttextfunc), and registration must be completed through [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach).
 
 **Since**: 12
 
@@ -149,7 +152,7 @@ Usage scenarios: This callback is automatically invoked when the input method ap
 
 Use effect: After the callback execution, the edit box should delete the specified number of characters to the right from the cursor position and update the text content and cursor position.
 
-Preconditions: This callback must be set for **TextEditorProxy** through [OH_TextEditorProxy_SetDeleteForwardFunc](#oh_texteditorproxy_setdeleteforwardfunc) and registered through **Attach**.
+Prerequisites: This callback must be set to **TextEditorProxy** through [OH_TextEditorProxy_SetDeleteForwardFunc()](#oh_texteditorproxy_setdeleteforwardfunc), and registration must be completed through [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach).
 
 **Since**: 12
 
@@ -174,7 +177,7 @@ Usage scenarios: When the input method app requests to delete text to the left o
 
 Use effect: After the callback is executed, the edit box should delete the specified number of characters to the left of the cursor position and update the text content and cursor position.
 
-Preconditions: This callback must be set to **TextEditorProxy** via [OH_TextEditorProxy_SetDeleteBackwardFunc](#oh_texteditorproxy_setdeletebackwardfunc) and registered through **Attach**.
+Prerequisites: This callback must be set to **TextEditorProxy** through [OH_TextEditorProxy_SetDeleteBackwardFunc()](#oh_texteditorproxy_setdeletebackwardfunc), and registration must be completed through [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach).
 
 **Since**: 12
 
@@ -199,7 +202,7 @@ Usage scenarios: When the keyboard status of the input method app changes (shown
 
 Use effect: After the callback is executed, the edit box should update its awareness of keyboard visibility accordingly, for example, adjusting the avoidance strategy or UI layout.
 
-Preconditions: This callback must be set to **TextEditorProxy** via [OH_TextEditorProxy_SetSendKeyboardStatusFunc](#oh_texteditorproxy_setsendkeyboardstatusfunc) and registered through **Attach**.
+Prerequisites: This callback must be set to **TextEditorProxy** through [OH_TextEditorProxy_SetSendKeyboardStatusFunc()](#oh_texteditorproxy_setsendkeyboardstatusfunc), and registration must be completed through [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach).
 
 **Since**: 12
 
@@ -224,7 +227,7 @@ Usage scenarios: When the input method app notifies the edit box of an Enter key
 
 Use effect: After the callback is executed, the edit box should perform the corresponding Enter key behavior (such as Search, Send, Done, etc.).
 
-Preconditions: This callback must be set to the **TextEditorProxy** through [OH_TextEditorProxy_SetSendEnterKeyFunc](#oh_texteditorproxy_setsendenterkeyfunc) and registered through **Attach**.
+Prerequisites: This callback must be set to **TextEditorProxy** through [OH_TextEditorProxy_SetSendEnterKeyFunc()](#oh_texteditorproxy_setsendenterkeyfunc), and registration must be completed through [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach).
 
 **Since**: 12
 
@@ -249,7 +252,7 @@ Usage scenarios: When the input method app requests to move the cursor, the syst
 
 Use effect: After the callback is executed, the edit box should move the cursor position accordingly and update the cursor display.
 
-Preconditions: This callback must be set to the **TextEditorProxy** through [OH_TextEditorProxy_SetMoveCursorFunc](#oh_texteditorproxy_setmovecursorfunc) and registered through **Attach**.
+Prerequisites: This callback must be set to **TextEditorProxy** through [OH_TextEditorProxy_SetMoveCursorFunc()](#oh_texteditorproxy_setmovecursorfunc), and registration must be completed through [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach).
 
 **Since**: 12
 
@@ -274,7 +277,7 @@ Usage scenarios: When the input method app requests to select a range of text in
 
 Use effect: After the callback is executed, the edit box should select the text from **start** to **end** and update the selection state and UI display.
 
-Preconditions: This callback must be set to **TextEditorProxy** through [OH_TextEditorProxy_SetHandleSetSelectionFunc](#oh_texteditorproxy_sethandlesetselectionfunc) and registered through **Attach**.
+Prerequisites: This callback must be set to **TextEditorProxy** through [OH_TextEditorProxy_SetHandleSetSelectionFunc()](#oh_texteditorproxy_sethandlesetselectionfunc), and registration must be completed through [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach).
 
 **Since**: 12
 
@@ -300,7 +303,7 @@ Usage scenarios: When the input method app requests an extended editing operatio
 
 Use effect: After the callback is executed, the edit box should perform the corresponding extended editing operation accordingly.
 
-Preconditions: This callback must be set to the **TextEditorProxy** through [OH_TextEditorProxy_SetHandleExtendActionFunc](#oh_texteditorproxy_sethandleextendactionfunc) and registered through **Attach**.
+Prerequisites: This callback must be set to **TextEditorProxy** through [OH_TextEditorProxy_SetHandleExtendActionFunc()](#oh_texteditorproxy_sethandleextendactionfunc), and registration must be completed through [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach).
 
 **Since**: 12
 
@@ -325,7 +328,7 @@ Usage scenarios: When the input method app needs to obtain the text to the left 
 
 Use effect: After the callback returns, the input method app reads the data in **text** and **length** for context analysis.
 
-Preconditions: This callback must be set to **TextEditorProxy** through [OH_TextEditorProxy_SetGetLeftTextOfCursorFunc](#oh_texteditorproxy_setgetlefttextofcursorfunc) and registered through **Attach**.
+Prerequisites: This callback must be set to **TextEditorProxy** through [OH_TextEditorProxy_SetGetLeftTextOfCursorFunc()](#oh_texteditorproxy_setgetlefttextofcursorfunc), and registration must be completed through [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach).
 
 **Since**: 12
 
@@ -352,7 +355,7 @@ Usage scenarios: When the input method app needs to obtain the text to the right
 
 Use effect: After the callback returns, the input method app reads the data in **text** and **length** for context analysis.
 
-Preconditions: This callback must be set to **TextEditorProxy** via [OH_TextEditorProxy_SetGetRightTextOfCursorFunc](#oh_texteditorproxy_setgetrighttextofcursorfunc) and registered through **Attach**.
+Prerequisites: This callback must be set to **TextEditorProxy** through [OH_TextEditorProxy_SetGetRightTextOfCursorFunc()](#oh_texteditorproxy_setgetrighttextofcursorfunc), and registration must be completed through [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach).
 
 **Since**: 12
 
@@ -379,7 +382,7 @@ Usage scenarios: When the input method app needs to obtain the precise position 
 
 Use effect: After the callback returns, the input method app reads the returned index value to locate the context.
 
-Preconditions: This callback must be set to **TextEditorProxy** via [OH_TextEditorProxy_SetGetTextIndexAtCursorFunc](#oh_texteditorproxy_setgettextindexatcursorfunc) and registered through **Attach**.
+Prerequisites: This callback must be set to **TextEditorProxy** through [OH_TextEditorProxy_SetGetTextIndexAtCursorFunc()](#oh_texteditorproxy_setgettextindexatcursorfunc), and registration must be completed through [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach).
 
 **Since**: 12
 
@@ -409,7 +412,7 @@ Usage scenarios: When the input method app sends a private command to the edit b
 
 Use effect: After the callback returns, the input method app determines whether the command was processed successfully based on the return value.
 
-Preconditions: This callback must be set to **TextEditorProxy** through [OH_TextEditorProxy_SetReceivePrivateCommandFunc](#oh_texteditorproxy_setreceiveprivatecommandfunc) and registered through **Attach**.
+Prerequisites: This callback must be set to **TextEditorProxy** through [OH_TextEditorProxy_SetReceivePrivateCommandFunc()](#oh_texteditorproxy_setreceiveprivatecommandfunc), and registration must be completed through [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach).
 
 **Since**: 12
 
@@ -441,7 +444,7 @@ Usage scenarios: When the input method app needs to display candidate text (such
 
 Use effect: After the callback is executed, the edit box should display the text content in preview text style within the range from **start** to **end**, and return the result to the input method.
 
-Preconditions: This callback must be set to **TextEditorProxy** through [OH_TextEditorProxy_SetSetPreviewTextFunc](#oh_texteditorproxy_setsetpreviewtextfunc) and registered through **Attach**. The edit box must enable preview text support in **TextConfig** (**supported**=**true**).
+Prerequisites: This callback must be set to **TextEditorProxy** through [OH_TextEditorProxy_SetSetPreviewTextFunc()](#oh_texteditorproxy_setsetpreviewtextfunc), and registration must be completed through [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach). The edit box must set preview support in **TextConfig** (supported=true).
 
 **Since**: 12
 
@@ -475,7 +478,7 @@ Usage scenarios: When the input method app needs to end the preview text state, 
 
 Use effect: After callback execution, the edit box should clear the preview text display state and restore normal text display.
 
-Preconditions: This callback must be set to **TextEditorProxy** through [OH_TextEditorProxy_SetFinishTextPreviewFunc](#oh_texteditorproxy_setfinishtextpreviewfunc) and registered through **Attach**.
+Prerequisites: This callback must be set to **TextEditorProxy** through [OH_TextEditorProxy_SetFinishTextPreviewFunc()](#oh_texteditorproxy_setfinishtextpreviewfunc), and registration must be completed through [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach).
 
 **Since**: 12
 
@@ -541,11 +544,11 @@ InputMethod_ErrorCode OH_TextEditorProxy_SetGetTextConfigFunc(InputMethod_TextEd
 
 **Description**
 
-Sets the [OH_TextEditorProxy_GetTextConfigFunc](#oh_texteditorproxy_gettextconfigfunc) function to [InputMethod_TextEditorProxy](capi-inputmethod-inputmethod-texteditorproxy.md). This setting must be completed before **Attach** is called. Callbacks set after **Attach** will not be invoked by the input method.
+Sets the function [OH_TextEditorProxy_GetTextConfigFunc](#oh_texteditorproxy_gettextconfigfunc) to [InputMethod_TextEditorProxy](capi-inputmethod-inputmethod-texteditorproxy.md). This setting must be completed before [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach), and callbacks set after [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach) will not be called by the input method.
 
 Usage scenarios: Call this function when the app needs to register the **GetTextConfigFunc** callback to respond to the input method's request for configuration.
 
-Use effect: After the setting succeeds, the **GetTextConfigFunc** callback is registered to **TextEditorProxy**. After **Attach** is called, this callback is automatically triggered when the input method requests configuration.
+Effect after use: After the setting is successful, the **GetTextConfigFunc** callback will be registered to **TextEditorProxy**, and this callback will be automatically triggered when the input method requests to obtain the configuration after [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach).
 
 Preconditions: **proxy** must be created through [OH_TextEditorProxy_Create](#oh_texteditorproxy_create) first.
 
@@ -562,7 +565,7 @@ Preconditions: **proxy** must be created through [OH_TextEditorProxy_Create](#oh
 
 | Type | Description |
 | -- | -- |
-| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Returns a specific error code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
+| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Result code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
 
 ### OH_TextEditorProxy_SetInsertTextFunc()
 
@@ -572,11 +575,11 @@ InputMethod_ErrorCode OH_TextEditorProxy_SetInsertTextFunc(InputMethod_TextEdito
 
 **Description**
 
-Sets the [OH_TextEditorProxy_InsertTextFunc](#oh_texteditorproxy_inserttextfunc) function to [InputMethod_TextEditorProxy](capi-inputmethod-inputmethod-texteditorproxy.md). This setting must be completed before **Attach**.
+Sets the function [OH_TextEditorProxy_InsertTextFunc()](#oh_texteditorproxy_inserttextfunc) to [InputMethod_TextEditorProxy](capi-inputmethod-inputmethod-texteditorproxy.md). This setting must be completed before [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach).
 
 Usage scenarios: Call this function when the app needs to register the **InsertTextFunc** callback to respond to the input method's request to insert text.
 
-Use effect: After the setting succeeds, the **InsertTextFunc** callback is registered to **TextEditorProxy**. After **Attach** is called, this callback is automatically triggered when the input method requests to insert text.
+Effect after use: After the setting is successful, the InsertTextFunc callback will be registered to TextEditorProxy, and this callback will be automatically triggered when the input method requests to insert text after [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach).
 
 **Since**: 12
 
@@ -591,7 +594,7 @@ Use effect: After the setting succeeds, the **InsertTextFunc** callback is regis
 
 | Type | Description |
 | -- | -- |
-| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Returns a specific error code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
+| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Result code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
 
 ### OH_TextEditorProxy_SetDeleteForwardFunc()
 
@@ -601,11 +604,11 @@ InputMethod_ErrorCode OH_TextEditorProxy_SetDeleteForwardFunc(InputMethod_TextEd
 
 **Description**
 
-Sets the [OH_TextEditorProxy_DeleteForwardFunc](#oh_texteditorproxy_deleteforwardfunc) function to [InputMethod_TextEditorProxy](capi-inputmethod-inputmethod-texteditorproxy.md). This setting must be completed before **Attach**.
+Sets the function [OH_TextEditorProxy_DeleteForwardFunc()](#oh_texteditorproxy_deleteforwardfunc) to [InputMethod_TextEditorProxy](capi-inputmethod-inputmethod-texteditorproxy.md). This setting must be performed before [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach).
 
 Usage scenarios: Call this function when the app needs to register the **DeleteForwardFunc** callback to respond to the input method's request to delete text to the right of the cursor.
 
-Use effect: After the setting succeeds, the **DeleteForwardFunc** callback is registered to **TextEditorProxy**. After **Attach** is called, this callback is automatically triggered when the input method requests to delete text to the right of the cursor.
+Effect after use: After the setting is successful, the **DeleteForwardFunc** callback will be registered to **TextEditorProxy**. After [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach), this callback will be automatically triggered when the input method requests to delete text to the right of the cursor.
 
 **Since**: 12
 
@@ -620,7 +623,7 @@ Use effect: After the setting succeeds, the **DeleteForwardFunc** callback is re
 
 | Type | Description |
 | -- | -- |
-| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Returns a specific error code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
+| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Result code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
 
 ### OH_TextEditorProxy_SetDeleteBackwardFunc()
 
@@ -630,11 +633,11 @@ InputMethod_ErrorCode OH_TextEditorProxy_SetDeleteBackwardFunc(InputMethod_TextE
 
 **Description**
 
-Sets the [OH_TextEditorProxy_DeleteBackwardFunc](#oh_texteditorproxy_deletebackwardfunc) function for [InputMethod_TextEditorProxy](capi-inputmethod-inputmethod-texteditorproxy.md). This setting must be completed before **Attach**.
+Sets the function [OH_TextEditorProxy_DeleteBackwardFunc](#oh_texteditorproxy_deletebackwardfunc) to [InputMethod_TextEditorProxy](capi-inputmethod-inputmethod-texteditorproxy.md). This setting must be completed before [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach).
 
 Usage scenarios: Call this function when the app needs to register the **DeleteBackwardFunc** callback to respond to the input method's request to delete text to the left of the cursor.
 
-Use effect: After the setting succeeds, the **DeleteBackwardFunc** callback is registered with **TextEditorProxy**. After **Attach** is called, this callback is automatically triggered when the input method requests deletion of text to the left of the cursor.
+Effect after use: After the setting is successful, the **DeleteBackwardFunc** callback will be registered to **TextEditorProxy**. After [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach), this callback will be automatically triggered when the input method requests to delete text to the left of the cursor.
 
 **Since**: 12
 
@@ -649,7 +652,7 @@ Use effect: After the setting succeeds, the **DeleteBackwardFunc** callback is r
 
 | Type | Description |
 | -- | -- |
-| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Returns a specific error code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
+| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Result code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
 
 ### OH_TextEditorProxy_SetSendKeyboardStatusFunc()
 
@@ -659,7 +662,7 @@ InputMethod_ErrorCode OH_TextEditorProxy_SetSendKeyboardStatusFunc(InputMethod_T
 
 **Description**
 
-Sets the [OH_TextEditorProxy_SendKeyboardStatusFunc](#oh_texteditorproxy_sendkeyboardstatusfunc) function for [InputMethod_TextEditorProxy](capi-inputmethod-inputmethod-texteditorproxy.md). This setting must be completed before **Attach**.
+Sets the function [OH_TextEditorProxy_SendKeyboardStatusFunc](#oh_texteditorproxy_sendkeyboardstatusfunc) to [InputMethod_TextEditorProxy](capi-inputmethod-inputmethod-texteditorproxy.md). This setting must be completed before [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach).
 
 **Since**: 12
 
@@ -674,7 +677,7 @@ Sets the [OH_TextEditorProxy_SendKeyboardStatusFunc](#oh_texteditorproxy_sendkey
 
 | Type | Description |
 | -- | -- |
-| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Returns a specific error code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
+| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Result code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
 
 ### OH_TextEditorProxy_SetSendEnterKeyFunc()
 
@@ -684,7 +687,7 @@ InputMethod_ErrorCode OH_TextEditorProxy_SetSendEnterKeyFunc(InputMethod_TextEdi
 
 **Description**
 
-Sets the [OH_TextEditorProxy_SendEnterKeyFunc](#oh_texteditorproxy_sendenterkeyfunc) function for [InputMethod_TextEditorProxy](capi-inputmethod-inputmethod-texteditorproxy.md). This setting must be completed before **Attach**.
+Sets the function [OH_TextEditorProxy_SendEnterKeyFunc()](#oh_texteditorproxy_sendenterkeyfunc) to [InputMethod_TextEditorProxy](capi-inputmethod-inputmethod-texteditorproxy.md). This setting must be completed before [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach).
 
 **Since**: 12
 
@@ -699,7 +702,7 @@ Sets the [OH_TextEditorProxy_SendEnterKeyFunc](#oh_texteditorproxy_sendenterkeyf
 
 | Type | Description |
 | -- | -- |
-| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Returns a specific error code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
+| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Result code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
 
 ### OH_TextEditorProxy_SetMoveCursorFunc()
 
@@ -709,7 +712,7 @@ InputMethod_ErrorCode OH_TextEditorProxy_SetMoveCursorFunc(InputMethod_TextEdito
 
 **Description**
 
-Sets the function [OH_TextEditorProxy_MoveCursorFunc](#oh_texteditorproxy_movecursorfunc) for [InputMethod_TextEditorProxy](capi-inputmethod-inputmethod-texteditorproxy.md). This setting must be completed before **Attach**.
+Sets the function [OH_TextEditorProxy_MoveCursorFunc](#oh_texteditorproxy_movecursorfunc) to [InputMethod_TextEditorProxy](capi-inputmethod-inputmethod-texteditorproxy.md). This setting must be completed before [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach).
 
 **Since**: 12
 
@@ -724,7 +727,7 @@ Sets the function [OH_TextEditorProxy_MoveCursorFunc](#oh_texteditorproxy_movecu
 
 | Type | Description |
 | -- | -- |
-| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Returns a specific error code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
+| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Result code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
 
 ### OH_TextEditorProxy_SetHandleSetSelectionFunc()
 
@@ -734,7 +737,7 @@ InputMethod_ErrorCode OH_TextEditorProxy_SetHandleSetSelectionFunc(InputMethod_T
 
 **Description**
 
-Sets the function [OH_TextEditorProxy_HandleSetSelectionFunc](#oh_texteditorproxy_handlesetselectionfunc) into [InputMethod_TextEditorProxy](capi-inputmethod-inputmethod-texteditorproxy.md). This setting must be completed before **Attach**.
+Sets the function [OH_TextEditorProxy_HandleSetSelectionFunc()](#oh_texteditorproxy_handlesetselectionfunc) to [InputMethod_TextEditorProxy](capi-inputmethod-inputmethod-texteditorproxy.md). This setting must be completed before [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach).
 
 **Since**: 12
 
@@ -749,7 +752,7 @@ Sets the function [OH_TextEditorProxy_HandleSetSelectionFunc](#oh_texteditorprox
 
 | Type | Description |
 | -- | -- |
-| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Returns a specific error code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
+| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Result code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
 
 ### OH_TextEditorProxy_SetHandleExtendActionFunc()
 
@@ -759,7 +762,7 @@ InputMethod_ErrorCode OH_TextEditorProxy_SetHandleExtendActionFunc(InputMethod_T
 
 **Description**
 
-Sets the function [OH_TextEditorProxy_HandleExtendActionFunc](#oh_texteditorproxy_handleextendactionfunc) into [InputMethod_TextEditorProxy](capi-inputmethod-inputmethod-texteditorproxy.md). This setting must be completed before **Attach**.
+Sets the function [OH_TextEditorProxy_HandleExtendActionFunc](#oh_texteditorproxy_handleextendactionfunc) to [InputMethod_TextEditorProxy](capi-inputmethod-inputmethod-texteditorproxy.md). This setting must be completed before [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach).
 
 **Since**: 12
 
@@ -774,7 +777,7 @@ Sets the function [OH_TextEditorProxy_HandleExtendActionFunc](#oh_texteditorprox
 
 | Type | Description |
 | -- | -- |
-| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Returns a specific error code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
+| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Result code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
 
 ### OH_TextEditorProxy_SetGetLeftTextOfCursorFunc()
 
@@ -784,7 +787,7 @@ InputMethod_ErrorCode OH_TextEditorProxy_SetGetLeftTextOfCursorFunc(InputMethod_
 
 **Description**
 
-Sets the function [OH_TextEditorProxy_GetLeftTextOfCursorFunc](#oh_texteditorproxy_getlefttextofcursorfunc) into [InputMethod_TextEditorProxy](capi-inputmethod-inputmethod-texteditorproxy.md). This setting must be completed before **Attach**.
+Sets the function [OH_TextEditorProxy_GetLeftTextOfCursorFunc()](#oh_texteditorproxy_getlefttextofcursorfunc) to [InputMethod_TextEditorProxy](capi-inputmethod-inputmethod-texteditorproxy.md). This setting must be completed before [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach).
 
 **Since**: 12
 
@@ -799,7 +802,7 @@ Sets the function [OH_TextEditorProxy_GetLeftTextOfCursorFunc](#oh_texteditorpro
 
 | Type | Description |
 | -- | -- |
-| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Returns a specific error code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
+| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Result code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
 
 ### OH_TextEditorProxy_SetGetRightTextOfCursorFunc()
 
@@ -809,7 +812,7 @@ InputMethod_ErrorCode OH_TextEditorProxy_SetGetRightTextOfCursorFunc(InputMethod
 
 **Description**
 
-Sets the function [OH_TextEditorProxy_GetRightTextOfCursorFunc](#oh_texteditorproxy_getrighttextofcursorfunc) into [InputMethod_TextEditorProxy](capi-inputmethod-inputmethod-texteditorproxy.md). This setting must be completed before **Attach**.
+Sets the function [OH_TextEditorProxy_GetRightTextOfCursorFunc()](#oh_texteditorproxy_getrighttextofcursorfunc) to [InputMethod_TextEditorProxy](capi-inputmethod-inputmethod-texteditorproxy.md). This setting must be completed before [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach).
 
 **Since**: 12
 
@@ -824,7 +827,7 @@ Sets the function [OH_TextEditorProxy_GetRightTextOfCursorFunc](#oh_texteditorpr
 
 | Type | Description |
 | -- | -- |
-| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Returns a specific error code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
+| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Result code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
 
 ### OH_TextEditorProxy_SetGetTextIndexAtCursorFunc()
 
@@ -834,7 +837,7 @@ InputMethod_ErrorCode OH_TextEditorProxy_SetGetTextIndexAtCursorFunc(InputMethod
 
 **Description**
 
-Sets the [OH_TextEditorProxy_GetTextIndexAtCursorFunc](#oh_texteditorproxy_gettextindexatcursorfunc) function for [InputMethod_TextEditorProxy](capi-inputmethod-inputmethod-texteditorproxy.md). This setting must be completed before **Attach**.
+Sets the function [OH_TextEditorProxy_GetTextIndexAtCursorFunc()](#oh_texteditorproxy_gettextindexatcursorfunc) to [InputMethod_TextEditorProxy](capi-inputmethod-inputmethod-texteditorproxy.md). This setting must be completed before [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach).
 
 **Since**: 12
 
@@ -849,7 +852,7 @@ Sets the [OH_TextEditorProxy_GetTextIndexAtCursorFunc](#oh_texteditorproxy_gette
 
 | Type | Description |
 | -- | -- |
-| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Returns a specific error code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
+| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Result code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
 
 ### OH_TextEditorProxy_SetReceivePrivateCommandFunc()
 
@@ -859,7 +862,7 @@ InputMethod_ErrorCode OH_TextEditorProxy_SetReceivePrivateCommandFunc(InputMetho
 
 **Description**
 
-Sets the [OH_TextEditorProxy_ReceivePrivateCommandFunc](#oh_texteditorproxy_receiveprivatecommandfunc) function for [InputMethod_TextEditorProxy](capi-inputmethod-inputmethod-texteditorproxy.md). This setting must be completed before **Attach**.
+Sets the function [OH_TextEditorProxy_ReceivePrivateCommandFunc()](#oh_texteditorproxy_receiveprivatecommandfunc) to [InputMethod_TextEditorProxy](capi-inputmethod-inputmethod-texteditorproxy.md). This setting must be completed before [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach).
 
 **Since**: 12
 
@@ -874,7 +877,7 @@ Sets the [OH_TextEditorProxy_ReceivePrivateCommandFunc](#oh_texteditorproxy_rece
 
 | Type | Description |
 | -- | -- |
-| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Returns a specific error code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
+| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Result code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
 
 ### OH_TextEditorProxy_SetSetPreviewTextFunc()
 
@@ -884,7 +887,7 @@ InputMethod_ErrorCode OH_TextEditorProxy_SetSetPreviewTextFunc(InputMethod_TextE
 
 **Description**
 
-Sets the [OH_TextEditorProxy_SetPreviewTextFunc](#oh_texteditorproxy_setpreviewtextfunc) function for [InputMethod_TextEditorProxy](capi-inputmethod-inputmethod-texteditorproxy.md). This setting must be completed before **Attach**.
+Sets the function [OH_TextEditorProxy_SetPreviewTextFunc()](#oh_texteditorproxy_setpreviewtextfunc) to [InputMethod_TextEditorProxy](capi-inputmethod-inputmethod-texteditorproxy.md). This setting must be completed before [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach).
 
 **Since**: 12
 
@@ -899,7 +902,7 @@ Sets the [OH_TextEditorProxy_SetPreviewTextFunc](#oh_texteditorproxy_setpreviewt
 
 | Type | Description |
 | -- | -- |
-| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Returns a specific error code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
+| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Result code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
 
 ### OH_TextEditorProxy_SetFinishTextPreviewFunc()
 
@@ -909,7 +912,7 @@ InputMethod_ErrorCode OH_TextEditorProxy_SetFinishTextPreviewFunc(InputMethod_Te
 
 **Description**
 
-Sets the [OH_TextEditorProxy_FinishTextPreviewFunc](#oh_texteditorproxy_finishtextpreviewfunc) function for [InputMethod_TextEditorProxy](capi-inputmethod-inputmethod-texteditorproxy.md). This setting must be completed before **Attach**.
+Sets the function [OH_TextEditorProxy_FinishTextPreviewFunc()](#oh_texteditorproxy_finishtextpreviewfunc) to [InputMethod_TextEditorProxy](capi-inputmethod-inputmethod-texteditorproxy.md). This setting must be completed before [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach).
 
 **Since**: 12
 
@@ -924,7 +927,7 @@ Sets the [OH_TextEditorProxy_FinishTextPreviewFunc](#oh_texteditorproxy_finishte
 
 | Type | Description |
 | -- | -- |
-| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Returns a specific error code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
+| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Result code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
 
 ### OH_TextEditorProxy_GetGetTextConfigFunc()
 
@@ -949,7 +952,7 @@ Obtains the [OH_TextEditorProxy_GetTextConfigFunc](#oh_texteditorproxy_gettextco
 
 | Type | Description |
 | -- | -- |
-| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Returns a specific error code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
+| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Result code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
 
 ### OH_TextEditorProxy_GetInsertTextFunc()
 
@@ -974,7 +977,7 @@ Obtains the [OH_TextEditorProxy_InsertTextFunc](#oh_texteditorproxy_inserttextfu
 
 | Type | Description |
 | -- | -- |
-| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Returns a specific error code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
+| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Result code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
 
 ### OH_TextEditorProxy_GetDeleteForwardFunc()
 
@@ -999,7 +1002,7 @@ Obtains the [OH_TextEditorProxy_DeleteForwardFunc](#oh_texteditorproxy_deletefor
 
 | Type | Description |
 | -- | -- |
-| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Returns a specific error code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
+| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Result code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
 
 ### OH_TextEditorProxy_GetDeleteBackwardFunc()
 
@@ -1024,7 +1027,7 @@ Obtains the [OH_TextEditorProxy_DeleteBackwardFunc](#oh_texteditorproxy_deleteba
 
 | Type | Description |
 | -- | -- |
-| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Returns a specific error code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
+| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Result code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
 
 ### OH_TextEditorProxy_GetSendKeyboardStatusFunc()
 
@@ -1049,7 +1052,7 @@ Obtains the [OH_TextEditorProxy_SendKeyboardStatusFunc](#oh_texteditorproxy_send
 
 | Type | Description |
 | -- | -- |
-| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Returns a specific error code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
+| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Result code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
 
 ### OH_TextEditorProxy_GetSendEnterKeyFunc()
 
@@ -1074,7 +1077,7 @@ Obtains the [OH_TextEditorProxy_SendEnterKeyFunc](#oh_texteditorproxy_sendenterk
 
 | Type | Description |
 | -- | -- |
-| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Returns a specific error code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
+| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Result code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
 
 ### OH_TextEditorProxy_GetMoveCursorFunc()
 
@@ -1099,7 +1102,7 @@ Obtains the [OH_TextEditorProxy_MoveCursorFunc](#oh_texteditorproxy_movecursorfu
 
 | Type | Description |
 | -- | -- |
-| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Returns a specific error code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
+| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Result code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
 
 ### OH_TextEditorProxy_GetHandleSetSelectionFunc()
 
@@ -1124,7 +1127,7 @@ Obtains the [OH_TextEditorProxy_HandleSetSelectionFunc](#oh_texteditorproxy_hand
 
 | Type | Description |
 | -- | -- |
-| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Returns a specific error code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
+| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Result code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
 
 ### OH_TextEditorProxy_GetHandleExtendActionFunc()
 
@@ -1149,7 +1152,7 @@ Obtains the [OH_TextEditorProxy_HandleExtendActionFunc](#oh_texteditorproxy_hand
 
 | Type | Description |
 | -- | -- |
-| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Returns a specific error code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
+| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Result code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
 
 ### OH_TextEditorProxy_GetGetLeftTextOfCursorFunc()
 
@@ -1174,7 +1177,7 @@ Obtains the [OH_TextEditorProxy_GetLeftTextOfCursorFunc](#oh_texteditorproxy_get
 
 | Type | Description |
 | -- | -- |
-| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Returns a specific error code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
+| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Result code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
 
 ### OH_TextEditorProxy_GetGetRightTextOfCursorFunc()
 
@@ -1199,7 +1202,7 @@ Obtains the [OH_TextEditorProxy_GetRightTextOfCursorFunc](#oh_texteditorproxy_ge
 
 | Type | Description |
 | -- | -- |
-| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Returns a specific error code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
+| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Result code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
 
 ### OH_TextEditorProxy_GetGetTextIndexAtCursorFunc()
 
@@ -1224,7 +1227,7 @@ Obtains the [OH_TextEditorProxy_GetTextIndexAtCursorFunc](#oh_texteditorproxy_ge
 
 | Type | Description |
 | -- | -- |
-| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Returns a specific error code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
+| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Result code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
 
 ### OH_TextEditorProxy_GetReceivePrivateCommandFunc()
 
@@ -1249,7 +1252,7 @@ Obtains the [OH_TextEditorProxy_ReceivePrivateCommandFunc](#oh_texteditorproxy_r
 
 | Type | Description |
 | -- | -- |
-| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Returns a specific error code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
+| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Result code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
 
 ### OH_TextEditorProxy_GetSetPreviewTextFunc()
 
@@ -1274,7 +1277,7 @@ Obtains the [OH_TextEditorProxy_SetPreviewTextFunc](#oh_texteditorproxy_setprevi
 
 | Type | Description |
 | -- | -- |
-| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Returns a specific error code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
+| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Result code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
 
 ### OH_TextEditorProxy_GetFinishTextPreviewFunc()
 
@@ -1299,7 +1302,7 @@ Obtains the [OH_TextEditorProxy_FinishTextPreviewFunc](#oh_texteditorproxy_finis
 
 | Type | Description |
 | -- | -- |
-| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Returns a specific error code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
+| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Result code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Unexpected null pointer.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
 
 ### OH_TextEditorProxy_SetCallbackInMainThread()
 
@@ -1309,13 +1312,13 @@ InputMethod_ErrorCode OH_TextEditorProxy_SetCallbackInMainThread(InputMethod_Tex
 
 **Description**
 
-Configures the execution thread (main thread/IPC thread) for the callbacks of **InputMethod_TextEditorProxy**. This API only controls all callbacks in **InputMethod_TextEditorProxy** except [OH_TextEditorProxy_GetTextConfigFunc](#oh_texteditorproxy_gettextconfigfunc). The execution thread of [OH_TextEditorProxy_GetTextConfigFunc](#oh_texteditorproxy_gettextconfigfunc) is determined by the thread that calls [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach), and is not affected by this API. To ensure that **GetTextConfigFunc** also executes on the main thread, make sure that **Attach** is called on the main thread.
+Configures the execution thread (main thread/IPC thread) for the callback functions of **InputMethod_TextEditorProxy**. This API controls only the callback functions in **InputMethod_TextEditorProxy** except [OH_TextEditorProxy_GetTextConfigFunc()](#oh_texteditorproxy_gettextconfigfunc). The execution thread of [OH_TextEditorProxy_GetTextConfigFunc()](#oh_texteditorproxy_gettextconfigfunc) is determined by the thread that calls [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach), and is not affected by this API. If **GetTextConfigFunc** also needs to be executed on the main thread, ensure that [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach) is called on the main thread.
 
 Usage scenarios: When an app needs to avoid multi-thread concurrency issues, it can switch callbacks to the main thread for execution. When an app requires faster callback response, it can keep callbacks executing on the IPC thread.
 
 Use effect: When this API is set to **true**, all callbacks except **GetTextConfigFunc** will be executed on the main thread, avoiding multi-thread concurrency, but time-consuming operations should be avoided inside callbacks. When this API is set to **false**, callbacks are executed on the IPC thread, providing faster response but potentially introducing concurrency issues.
 
-Preconditions: The **proxy** must be created through [OH_TextEditorProxy_Create](#oh_texteditorproxy_create) first. It is recommended that you call this API to configure the thread policy before **Attach** is called.
+Prerequisites: The proxy must be created through [OH_TextEditorProxy_Create()](#oh_texteditorproxy_create) first. It is recommended to call this API to configure the thread policy before [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach).
 
 **Since**: 22
 
@@ -1330,4 +1333,94 @@ Preconditions: The **proxy** must be created through [OH_TextEditorProxy_Create]
 
 | Type | Description |
 | -- | -- |
-| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Returns a specific error code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Returned when **proxy** is **NULL**.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
+| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Result code.<br>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Success.<br>[IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode): Returned when **proxy** is **NULL**.<br>For details about the error codes, see [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode). |
+
+### OH_InputMethod_TextEditorProxy_SetPreviewTextWithStyleFunc
+
+```c
+typedef int32_t (*OH_InputMethod_TextEditorProxy_SetPreviewTextWithStyleFunc)(
+    InputMethod_TextEditorProxy *textEditorProxy, const char16_t text[], uint32_t length, int32_t start, int32_t end,
+    const OH_InputMethod_PreviewTextStyle *style)
+```
+
+**Description**
+
+Receives the request from the input method to set styled preview text. It is registered through [OH_InputMethod_TextEditorProxy_SetSetPreviewTextWithStyleFunc()](#oh_inputmethod_texteditorproxy_setsetpreviewtextwithstylefunc), and [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach) is called after the remaining necessary callback settings are complete.
+
+After the self-drawn edit box receives the callback, it should complete the parameter check before returning and schedule the UI update to the corresponding UI thread. When updating, the text is applied, the preview range is maintained, and the style is drawn.
+
+> **NOTE**
+>
+> - When the input method application sets preview text with a style, [OH_TextEditorProxy_SetPreviewTextFunc()](#oh_texteditorproxy_setpreviewtextfunc) is also called back at the same time. The developer should avoid handling the preview text content repeatedly.
+> - The style callback is an optional callback, while [OH_TextEditorProxy_SetPreviewTextFunc()](#oh_texteditorproxy_setpreviewtextfunc) is a mandatory callback.
+
+**Since:** 26.1.0
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| textEditorProxy | Editor proxy that receives the request. |
+| text | UTF-16 encoded preview text, accessible only within the callback. When asynchronous use is needed, it should be copied according to length. |
+| length | Length of the text. The type is uint32_t. |
+| start | Start position of the range to be replaced by the preview text. |
+| end | End position of the range to be replaced by the preview text. |
+| style | Style of the preview text, a read-only pointer to [OH_InputMethod_PreviewTextStyle](capi-inputmethod-oh-inputmethod-previewtextstyle.md). The attributes are read within the callback. The object passed in by the framework must not be destroyed or modified. |
+
+**Return**
+
+| Type | Description |
+| -- | -- |
+| int32_t | Result of setting the preview text and style. 0 indicates success, and other values indicate failure. |
+
+### OH_InputMethod_TextEditorProxy_SetSetPreviewTextWithStyleFunc()
+
+```c
+InputMethod_ErrorCode OH_InputMethod_TextEditorProxy_SetSetPreviewTextWithStyleFunc(InputMethod_TextEditorProxy *proxy,
+    OH_InputMethod_TextEditorProxy_SetPreviewTextWithStyleFunc setPreviewTextWithStyleFunc)
+```
+
+**Description**
+
+Registers the styled preview callback. This must be completed before [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach). The existing registration of [OH_TextEditorProxy_SetSetPreviewTextFunc](#oh_texteditorproxy_setsetpreviewtextfunc) remains a necessary condition for binding, and the styled callback cannot be registered alone. For requirements on other edit callbacks, see [Using the Input Method in a Custom Edit Box (C/C++)](../../inputmethod/use-inputmethod-in-custom-edit-box-ndk.md).
+
+**Since:** 26.1.0
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| proxy | Editor proxy. It must not be NULL. |
+| setPreviewTextWithStyleFunc | The [OH_InputMethod_TextEditorProxy_SetPreviewTextWithStyleFunc](#oh_inputmethod_texteditorproxy_setpreviewtextwithstylefunc) callback. It must not be NULL. |
+
+**Return**
+
+| Type | Description |
+| -- | -- |
+| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Result code. IME_ERR_OK: Operation successful. IME_ERR_NULL_POINTER: Unexpected null pointer. |
+
+### OH_InputMethod_TextEditorProxy_GetSetPreviewTextWithStyleFunc()
+
+```c
+InputMethod_ErrorCode OH_InputMethod_TextEditorProxy_GetSetPreviewTextWithStyleFunc(InputMethod_TextEditorProxy *proxy,
+    OH_InputMethod_TextEditorProxy_SetPreviewTextWithStyleFunc *setPreviewTextWithStyleFunc)
+```
+
+**Description**
+
+Obtains the registered styled preview callback. On success, the function pointer is returned through the output parameter; if not registered, NULL is returned. This API only queries and does not trigger a preview request.
+
+**Since:** 26.1.0
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| proxy | Editor proxy, which must not be NULL. |
+| setPreviewTextWithStyleFunc | [out] Pointer to the registered callback function pointer. The address of the output parameter must not be NULL. |
+
+**Returns:**
+
+| Type | Description |
+| -- | -- |
+| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | Result code. IME_ERR_OK: Operation successful. IME_ERR_NULL_POINTER: Unexpected null pointer. |

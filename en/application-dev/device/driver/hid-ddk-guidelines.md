@@ -5,11 +5,11 @@
 <!--Designer: @w00373942-->
 <!--Tester: @dong-dongzhen-->
 <!--Adviser: @hu-zhiqiong-->
-<!-- md-trans-meta sourceCommit=deff468b8adbfa4199da5cbe7b6cbc33f2bddb1e translatedAt=2026-06-24T07:40:10.501Z pushedAt=2026-06-25T06:57:09.523Z -->
+<!-- md-trans-meta sourceCommit=a6d408810bff36c93c0f8322dfb125060e0b8f99 translatedAt=2026-11-30T10:46:51.814Z nl=2 -->
 
 ## Overview
 
-The Human Interface Device (HID) Driver Development Kit (HidDdk) is a toolset that helps you develop HID drivers at the application layer based on the user mode. It provides APIs for accessing HID devices on a host, including creating a HID device, sending events to a device, destroying a device, opening or closing a device, reading and writing a report, and obtaining device information.
+The Human Interface Device (HID) Driver Development Kit (HidDdk) is a toolkit that helps you develop HID drivers at the application layer based on the user mode. It provides APIs for accessing HID devices on a host, including creating a HID device, sending events to a device, destroying a device, opening or closing a device, reading and writing a report, and obtaining device information.
 
 The HidDdk can be used to develop drivers for devices that use HID protocol to transfer data over a USB bus, or for devices that use peripheral drivers to create virtual devices to exchange information with non-standard devices.
 
@@ -45,24 +45,24 @@ A non-standard peripheral application obtains the HID device ID by using the per
 
 | Name| Description|
 | -------- | -------- |
-| OH_Hid_CreateDevice(Hid_Device *hidDevice, Hid_EventProperties *hidEventProperties) | Creates a HID device. When the device is no longer required, call **OH_Hid_DestroyDevice** to destroy it.|
-| OH_Hid_EmitEvent(int32_t deviceId, const Hid_EmitItem items[], uint16_t length) | Sends an event to a HID device.|
-| OH_Hid_DestroyDevice(int32_t deviceId) | Destroys a HID device.|
+| int32_t OH_Hid_CreateDevice(Hid_Device *hidDevice, Hid_EventProperties *hidEventProperties) | Creates a HID device. When the device is no longer required, call **OH_Hid_DestroyDevice** to destroy it.|
+| int32_t OH_Hid_EmitEvent(int32_t deviceId, const Hid_EmitItem items[], uint16_t length) | Sends an event to a HID device.|
+| int32_t OH_Hid_DestroyDevice(int32_t deviceId) | Destroys a HID device.|
 | int32_t OH_Hid_Init(void) | Initializes the HidDdk.|
 | int32_t OH_Hid_Release(void) | Releases the HidDdk.|
 | int32_t OH_Hid_Open(uint64_t deviceId, uint8_t interfaceIndex, Hid_DeviceHandle **dev) | Opens the device specified by **deviceId** and **interfaceIndex**.|
 | int32_t OH_Hid_Close(Hid_DeviceHandle **dev) | Closes a HID device.|
 | int32_t OH_Hid_Write(Hid_DeviceHandle *dev, uint8_t *data, uint32_t length, uint32_t *bytesWritten) | Writes a report to a HID device.|
-| int32_t OH_Hid_ReadTimeout(Hid_DeviceHandle *dev, uint8_t *data, uint32_t buffSize, int timeout, uint32_t *bytesRead) | Reads a report from a HID device within the specified time.|
-| int32_t OH_Hid_Read(Hid_DeviceHandle *dev, uint8_t *data, uint32_t buffSize, uint32_t *bytesRead) | Reads a report from a HID device in the specified mode. The blocking mode (that is, blocking remains active until data can be read) is used by default. You can call **OH_Hid_SetNonBlocking** to change the mode.|
-| int32_t OH_Hid_SetNonBlocking(Hid_DeviceHandle *dev, int nonblock) | Sets the device read mode to non-blocking mode.|
+| int32_t OH_Hid_ReadTimeout(Hid_DeviceHandle *dev, uint8_t *data, uint32_t bufSize, int timeout, uint32_t *bytesRead) | Reads a report from a HID device within the specified time.|
+| int32_t OH_Hid_Read(Hid_DeviceHandle *dev, uint8_t *data, uint32_t bufSize, uint32_t *bytesRead) | Reads a report from a HID device in the specified mode. The blocking mode (that is, blocking remains active until data can be read) is used by default. You can call **OH_Hid_SetNonBlocking** to change the mode.|
+| int32_t OH_Hid_SetNonBlocking(Hid_DeviceHandle *dev, int nonBlock) | Sets the device read mode to non-blocking mode.|
 | int32_t OH_Hid_GetRawInfo(Hid_DeviceHandle *dev, Hid_RawDevInfo *rawDevInfo) | Obtains the raw information of a HID device.|
-| int32_t OH_Hid_GetRawName(Hid_DeviceHandle *dev, char *data, uint32_t buffSize) | Obtains the raw name of a HID device.|
-| int32_t OH_Hid_GetPhysicalAddress(Hid_DeviceHandle *dev, char *data, uint32_t buffSize) | Obtains the physical address of a HID device.|
-| int32_t OH_Hid_GetRawUniqueId(Hid_DeviceHandle *dev, uint8_t *data, uint32_t buffSize) | Obtains the raw unique identifier of a HID device.|
+| int32_t OH_Hid_GetRawName(Hid_DeviceHandle *dev, char *data, uint32_t bufSize) | Obtains the raw name of a HID device.|
+| int32_t OH_Hid_GetPhysicalAddress(Hid_DeviceHandle *dev, char *data, uint32_t bufSize) | Obtains the physical address of a HID device.|
+| int32_t OH_Hid_GetRawUniqueId(Hid_DeviceHandle *dev, uint8_t *data, uint32_t bufSize) | Obtains the raw unique identifier of a HID device.|
 | int32_t OH_Hid_SendReport(Hid_DeviceHandle *dev, Hid_ReportType reportType, const uint8_t *data, uint32_t length) | Sends a report to a HID device.|
-| int32_t OH_Hid_GetReport(Hid_DeviceHandle *dev, Hid_ReportType reportType, uint8_t *data, uint32_t buffSize) | Obtains a report from a HID device.|
-| int32_t OH_Hid_GetReportDescriptor(Hid_DeviceHandle *dev, uint8_t *buf, uint32_t buffSize, uint32_t *bytesRead) | Obtains the report descriptor of a HID device.|
+| int32_t OH_Hid_GetReport(Hid_DeviceHandle *dev, Hid_ReportType reportType, uint8_t *data, uint32_t bufSize) | Obtains a report from a HID device.|
+| int32_t OH_Hid_GetReportDescriptor(Hid_DeviceHandle *dev, uint8_t *buf, uint32_t bufSize, uint32_t *bytesRead) | Obtains the report descriptor of a HID device.|
 
 For details about the APIs, see [HidDdk](../../reference/apis-driverdevelopment-kit/capi-hidddk.md).
 
@@ -156,6 +156,8 @@ libhid.z.so
 ```c++
 #include <hid/hid_ddk_api.h>
 #include <hid/hid_ddk_types.h>
+#include <usb/usb_ddk_api.h>
+#include <usb/usb_ddk_types.h>
 ```
 
 1. Initialize the HidDdk.
@@ -175,23 +177,55 @@ libhid.z.so
 
 2. Open the device.
 
-   Call **OH_Hid_Open** in **hid_ddk_api.h** to open the HID device.
+   Call **OH_Hid_Open** in **hid_ddk_api.h** to open a HID device, passing **deviceId** and the interface number **interfaceIndex**. Obtain **deviceId** using the USB DDK API **OH_Usb_GetDevices**, after initializing the USB DDK with **OH_Usb_Init**. To obtain **interfaceIndex**, call **OH_Usb_GetConfigDescriptor** to obtain the configuration descriptor, and read `bInterfaceNumber` for each interface.
 
-   <!-- @[driver_hid_report_step2](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DriverDevelopmentKit/HidDriverDemo/entry/src/main/cpp/data_parser.cpp) --> 
-
+   <!-- @[driver_hid_report_step2_1](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DriverDevelopmentKit/HidDriverDemo/entry/src/main/cpp/data_parser.cpp) --> 
+   
    ``` C++
-   uint32_t bInterfaceNum1 = 0x00;
-   // Open the HID device specified by deviceId and interfaceIndex1. Generally, it is a /dev/hidraw0 file.
+   // Initialize the USB DDK and obtain deviceId.
+   ret = OH_Usb_Init();
+   if (ret != USB_DDK_SUCCESS) {
+       OH_LOG_ERROR(LOG_APP, "OH_Usb_Init failed, ret: %{public}d", ret);
+       return ret;
+   }
+   constexpr size_t maxUsbDeviceNum = 255;
+   struct Usb_DeviceArray deviceArray;
+   deviceArray.deviceIds = new uint64_t[maxUsbDeviceNum];
+   ret = OH_Usb_GetDevices(&deviceArray);
+   if (ret != USB_DDK_SUCCESS) {
+       OH_LOG_ERROR(LOG_APP, "OH_Usb_GetDevices failed, ret: %{public}d", ret);
+       delete[] deviceArray.deviceIds;
+       return ret;
+   }
+   deviceID_ = deviceArray.deviceIds[0];
+   delete[] deviceArray.deviceIds;
+   
+   // Obtain the configuration descriptor (configIndex defaults to 1) and read bInterfaceNumber for the HID interfaces (the first two HID interfaces in this example).
+   struct UsbDdkConfigDescriptor *config = nullptr;
+   ret = OH_Usb_GetConfigDescriptor(deviceID_, 1, &config);
+   if (ret != USB_DDK_SUCCESS) {
+       OH_LOG_ERROR(LOG_APP, "OH_Usb_GetConfigDescriptor failed, ret: %{public}d", ret);
+       return ret;
+   }
+   uint8_t bInterfaceNum1 = config->interface[0].altsetting[0].interfaceDescriptor.bInterfaceNumber;
+   uint8_t bInterfaceNum2 = config->interface[1].altsetting[0].interfaceDescriptor.bInterfaceNumber;
+   OH_Usb_FreeConfigDescriptor(config);
+   ```
+
+   After obtaining **deviceId** and **bInterfaceNumber**, call **OH_Hid_Open** to open the corresponding HID device. The sample device has two HID interfaces, so the API is called twice. The number of calls depends on the number of interfaces on the actual device. For a device with only one HID interface, call it once.
+
+   <!-- @[driver_hid_report_step2_2](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DriverDevelopmentKit/HidDriverDemo/entry/src/main/cpp/data_parser.cpp) --> 
+   
+   ``` C++
+   // Use bInterfaceNum read from the configuration descriptor to open the HID devices (usually /dev/hidraw* files).
    ret = OH_Hid_Open(deviceID_, bInterfaceNum1, &hid_);
-   if (ret != 0) {
+   if (ret != HID_DDK_SUCCESS) {
        OH_LOG_ERROR(LOG_APP, "Failed to open hid device, interface number:%{public}u ret:%{public}d",
            bInterfaceNum1, ret);
        return ret;
    }
-   uint32_t bInterfaceNum2 = 0x01;
-   // Open the HID device specified by deviceId and interfaceIndex2. Generally, it is a /dev/hidraw1 file.
    ret = OH_Hid_Open(deviceID_, bInterfaceNum2, &hid2_);
-   if (ret != 0) {
+   if (ret != HID_DDK_SUCCESS) {
        OH_LOG_ERROR(LOG_APP, "Failed to open hid device, interface number:%{public}u ret:%{public}d",
            bInterfaceNum2, ret);
        return ret;

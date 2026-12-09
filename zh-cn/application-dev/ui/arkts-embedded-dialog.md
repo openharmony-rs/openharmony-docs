@@ -27,7 +27,7 @@ ArkUI的弹出框默认设置为全局级别，弹窗节点作为页面根节点
 
 当弹出框弹出时，会自动获取当前显示的Page页面并将弹出框节点挂载在此页面下。此时弹出框的显示层级高于此Page页面下的所有Navigation页面。
 
-<!-- [open_custom_dialog](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/DialogProject/entry/src/main/ets/pages/customdialog/pageleveldialogbox/PageLevelDialogBox.ets) -->
+<!-- @[open_custom_dialog](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/DialogProject/entry/src/main/ets/pages/customdialog/pageleveldialogbox/PageLevelDialogBox.ets) -->
 
 ``` TypeScript
 this.getUIContext().getPromptAction().openCustomDialog({
@@ -35,7 +35,7 @@ this.getUIContext().getPromptAction().openCustomDialog({
     this.customDialogComponent();
   },
   levelMode: LevelMode.EMBEDDED, // 启用页面级弹出框
-  // ···
+  // ...
 })
 ```
 
@@ -48,19 +48,21 @@ this.getUIContext().getPromptAction().openCustomDialog({
 
 如下代码示例所示，Text节点为指定页面的节点，设置自定义id后，通过[getFrameNodeById](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#getframenodebyid12)方法获取该节点，再通过[getUniqueId](../reference/apis-arkui/js-apis-arkui-frameNode.md#getuniqueid12)获取节点的内部id，并将其作为levelUniqueId的值传入。
 
-<!-- [test_text](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/DialogProject/entry/src/main/ets/pages/customdialog/pageleveldialogbox/PageLevelDialogBox.ets) -->
+<!-- @[test_text](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/DialogProject/entry/src/main/ets/pages/customdialog/pageleveldialogbox/PageLevelDialogBox.ets) --> 
 
 ``` TypeScript
 Text(this.message).id('test_text')
+  .fontSize(50)
+  .fontWeight(FontWeight.Bold)
   .onClick(() => {
     const node: FrameNode | null = this.getUIContext().getFrameNodeById('test_text') || null;
     this.getUIContext().getPromptAction().openCustomDialog({
       builder: () => {
         this.customDialogComponent();
       },
-      // ···
       levelMode: LevelMode.EMBEDDED, // 启用页面级弹出框
       levelUniqueId: node?.getUniqueId(), // 设置页面级弹出框所在页面的任意节点ID
+      // ...
     })
       .then((dialogId: number) => {
         customDialogId = dialogId;
@@ -103,7 +105,7 @@ Text(this.message).id('test_text')
 ## 完整示例
 
 下述示例为基于Router路由模式下的页面级弹出框。
-<!-- [page_level_dialog](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/DialogProject/entry/src/main/ets/pages/customdialog/pageleveldialogbox/PageLevelDialogBox.ets) -->
+<!-- @[page_level_dialog](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/DialogProject/entry/src/main/ets/pages/customdialog/pageleveldialogbox/PageLevelDialogBox.ets) --> 
 
 ``` TypeScript
 import { LevelMode, ImmersiveMode } from '@kit.ArkUI';
@@ -131,11 +133,10 @@ function customDialogBuilder(uiContext: UIContext) {
 @Component
 export struct PageLevelDialogBox {
   @State message: string = 'Hello World';
-  private uiContext: UIContext = this.getUIContext();
 
   @Builder
   customDialogComponent() {
-    customDialogBuilder(this.uiContext);
+    customDialogBuilder(this.getUIContext());
   }
 
   build() {
@@ -166,7 +167,6 @@ export struct PageLevelDialogBox {
     }
   }
 }
-
 ```
 
 <!-- @[next](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/DialogProject/entry/src/main/ets/pages/customdialog/pageleveldialogbox/Next.ets) -->
@@ -198,7 +198,7 @@ struct Next {
 
 下述示例为基于Navigation导航模式下的页面级弹出框。使用本示例前需要参考[Navigation使用NavDestination作为导航页](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md#示例16navigation使用navdestination作为导航页)文档完成Index首页和router_map.json的创建与配置。并使用下述示例代码中的PageLevelDialogInNavigation和PageLevelDialogInNavigationTestTwo组件替换Navigation参考文档中的PageHome和PageOne组件。
 
-<!-- [page_level_dialog](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/DialogProject/entry/src/main/ets/pages/customdialog/pageleveldialogbox/PageLevelDialogInNavigation.ets) -->
+<!-- @[page_level_dialog](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/DialogProject/entry/src/main/ets/pages/customdialog/pageleveldialogbox/PageLevelDialogInNavigation.ets) --> 
 
 ``` TypeScript
 import { LevelMode, ImmersiveMode } from '@kit.ArkUI';
@@ -226,7 +226,6 @@ function customDialogBuilder(uiContext: UIContext, stack: NavPathStack | undefin
 
 @Component
 export struct PageLevelDialogInNavigation {
-  @State info: string = '';
   private stack: NavPathStack | undefined = undefined;
   private uiContext: UIContext = this.getUIContext();
   @State message: string = 'Hello World';

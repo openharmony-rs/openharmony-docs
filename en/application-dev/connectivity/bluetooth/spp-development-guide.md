@@ -1,3 +1,11 @@
+---
+kits: ["Connectivity Kit"]
+description: "Describes how to establish SPP client-server connections and send and receive serial data, including service UUID and secure connection configuration."
+keywords: ["SPP", "Serial Port Profile", "sppListen", "sppConnect", "SPP_RFCOMM", "secure connections", "socket data transfer"]
+doctype: guide
+status: active
+---
+
 # SPP-based Connection and Data Transmission
 
 <!--Kit: Connectivity Kit-->
@@ -6,7 +14,7 @@
 <!--Designer: @tangjia15-->
 <!--Tester: @wangfeng517-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=1cdd305776bcaacdd45f57f863b06eb9c8b2cb12 translatedAt=2026-08-19T07:05:33.329Z pushedAt=2026-08-19T07:44:31.504Z -->
+<!-- md-trans-meta sourceCommit=6616739028cbc217e16c0fbc363d391709917973 translatedAt=2026-11-30T08:56:54.610Z nl=2 -->
 
 ## Introduction
 
@@ -25,6 +33,10 @@ Both the client and the server can actively disconnect. The application needs to
 ### Applying for Required Permissions
 
 Apply for the **ohos.permission.ACCESS_BLUETOOTH** permission. For details about how to configure and apply for permissions, see [Declaring Permissions](../../security/AccessToken/declare-permissions.md) and [Requesting User Authorization](../../security/AccessToken/request-user-authorization.md).
+
+### Checking Whether Bluetooth Is Supported
+
+Call [isBluetoothSupported](../../reference/apis-connectivity-kit/js-apis-bluetooth-access.md#accessisbluetoothsupported) to check whether the device supports Bluetooth. Proceed with the following steps only if Bluetooth is supported; otherwise, do not use the related APIs.
 
 ### Importing Required Modules
 
@@ -277,7 +289,7 @@ try {
 ### Client
 
 ```ts
-import { socket } from '@kit.ConnectivityKit'
+import { socket } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
 class SppClientManager {
@@ -371,7 +383,7 @@ export default sppClientManager as SppClientManager;
 ### Server
 
 ```ts
-import { socket } from '@kit.ConnectivityKit'
+import { socket } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
 class SppServerManager {

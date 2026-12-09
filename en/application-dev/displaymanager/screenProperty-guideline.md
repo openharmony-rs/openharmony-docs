@@ -1,12 +1,20 @@
-# Using Display to Obtain Display Properties and Listen for Status Changes (ArkTS)
+---
+kits: ["ArkUI"]
+description: "Describes how to use @ohos.display to obtain Display objects and query display properties, and listen for display connection and disconnection, screen capture, casting and recording status, available area changes, and folding state changes to adapt the UI to different screen forms."
+keywords: [Display, display property query, display connection and disconnection monitoring, display status monitoring, available area, folding state monitoring]
+doctype: guide
+status: active
+---
+
+# Obtaining Display Properties and Listening for Status Changes (ArkTS)
 
 <!--Kit: ArkUI-->
 <!--Subsystem: Window-->
 <!--Owner: @oh_wangxk-->
-<!--Designer: @logn; @wulong158-->
-<!--Tester: @qinliwen0417-->
+<!--Designer: @wulong158-->
+<!--Tester: @LiTongguan2026-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=b21bd82a68f5cb2fefefde92a7afef87223beafc translatedAt=2026-07-09T08:21:06.257Z pushedAt=2026-07-09T10:42:12.509Z -->
+<!-- md-trans-meta sourceCommit=e1ac26d1420ce2d836d6c6ce2a81a9da0b2c8fa7 translatedAt=2026-12-02T07:56:07.055Z nl=1 -->
 
 ## When to Use
 
@@ -248,10 +256,10 @@ try {
     
       // Unregister a single callback.
       display.off('foldStatusChange', callback);
-      hilog.info(DOMAIN, 'DisplayTest', `unregister all foldStatusChange success`);
+      hilog.info(DOMAIN, 'DisplayTest', `unregister foldStatusChange success`);
       // Unregister all the callbacks.
       display.off('foldStatusChange');
-      hilog.info(DOMAIN, 'DisplayTest', `unregister foldStatusChange success`);
+      hilog.info(DOMAIN, 'DisplayTest', `unregister all foldStatusChange success`);
     } catch (exception) {
       hilog.error(DOMAIN, 'DisplayTest',
         `Failed to register/unregister callback. Code: ${exception.code}, message: ${exception.message}`);

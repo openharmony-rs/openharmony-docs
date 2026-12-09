@@ -5,6 +5,7 @@
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
+<!-- md-trans-meta sourceCommit=2103551a0c3734bfe2905e9f94bd06debe4e43f4 translatedAt=2026-12-07T02:28:07.778Z pushedAt=2026-12-07T03:42:45.316Z nl=1 -->
 
 ## Overview
 
@@ -58,9 +59,11 @@ The file declares the functions related to an audio stream builder.<br>You can u
 | [OH_AudioStream_Result OH_AudioStreamBuilder_SetRendererFastStatusChangeCallback(OH_AudioStreamBuilder* builder, OH_AudioRenderer_OnFastStatusChange callback, void* userData)](#oh_audiostreambuilder_setrendererfaststatuschangecallback) | Sets a callback for low-latency status changes during audio playback.|
 | [OH_AudioStream_Result OH_AudioStreamBuilder_SetCapturerFastStatusChangeCallback(OH_AudioStreamBuilder* builder, OH_AudioCapturer_OnFastStatusChange callback, void* userData)](#oh_audiostreambuilder_setcapturerfaststatuschangecallback) | Sets a callback for low-latency status changes during audio recording.|
 | [OH_AudioStream_Result OH_AudioStreamBuilder_SetCapturerLoopbackEffectEnabled(OH_AudioStreamBuilder* builder, bool enabled)](#oh_audiostreambuilder_setcapturerloopbackeffectenabled) | Sets whether the audio recording stream captures audio data with reverb effects. When audio loopback is set to hardware mode and reverb is enabled, the low-latency capturer can acquire recorded data with reverb effects.|
-| [OH_AudioStream_Result OH_AudioStreamBuilder_SetPlaybackCaptureMode(OH_AudioStreamBuilder* builder, uint32_t mode)](#oh_audiostreambuilder_setplaybackcapturemode) | Sets the audio modes for internal audio recording (capturing sound from the applications on the device). The modes determine the types of audio streams to be recorded. This function applies only to [AudioStream_Type_Capturer](./capi-native-audiostream-base-h.md#oh_audiostream_type). This API is initially available only to specific system applications. Since API version 26.0.0, it is available to all applications.|
+| [OH_AudioStream_Result OH_AudioStreamBuilder_SetOffloadAllowed(OH_AudioStreamBuilder* builder, bool allowed)](#oh_audiostreambuilder_setoffloadallowed) | Sets whether the audio playback stream is allowed to use low power mode. This API can only be used by the audio playback stream builder. When the audio playback is used for music or audiobook, the system uses the low-power mode to play audio by default, which can reduce power consumption when playing in the background. However, in the low-power mode, the amount of cached data in the audio system is large. For scenarios where audio data is generated in real time, you can choose not to use this mode to avoid issues related to adapting to special caches. |
+| [OH_AudioStream_Result OH_AudioStreamBuilder_SetPlaybackCaptureMode(OH_AudioStreamBuilder* builder, uint32_t mode)](#oh_audiostreambuilder_setplaybackcapturemode) | Sets the audio mode that can be captured when using internal capture (recording the sound of applications inside the device). This mode determines the type of audio stream to be captured. This function is available only for the [AUDIOSTREAM_TYPE_CAPTURER](./capi-native-audiostream-base-h.md#oh_audiostream_type) type. This API was initially available only to specific system applications. Starting from API version 26.0.0, it supports use by any application. |
 | [OH_AudioStream_Result OH_AudioStreamBuilder_SetSensitiveRecordPermitCallback(OH_AudioStreamBuilder* builder, OH_AudioCapturer_SensitiveRecordPermitCallback callback, void* userData)](#oh_audiostreambuilder_setsensitiverecordpermitcallback) | Sets the callback function for when the risk warning prompt finishes playing in the cellular call downlink recording scenario. This function needs to be set only when [OH_AudioStream_SourceType](capi-native-audiostream-base-h.md#oh_audiostream_sourcetype).AUDIOSTREAM_SOURCE_TYPE_VOICE_DOWNLINK is used for recording. This callback must be set successfully. Otherwise, the audio capturer cannot be created. After the audio capturer is created, the risk warning prompt will be automatically added to the voice data sent to the call recipient. Your app should start the audio capturer after receiving the callback result. Otherwise, [OH_AudioCapturer_Start](capi-native-audiocapturer-h.md#oh_audiocapturer_start) will return an error. Ensure that the audio capturer is created after the cellular call starts. Otherwise, [OH_AudioStreamBuilder_GenerateCapturer](capi-native-audiostreambuilder-h.md#oh_audiostreambuilder_generatecapturer) will return an error.|
 | [OH_AudioStream_Result OH_AudioStreamBuilder_SetCellularRecordSecurityParams(OH_AudioStreamBuilder* builder, const char* cellularRecordPhoneNum, const char* cellularRecordToken)](#oh_audiostreambuilder_setcellularrecordsecurityparams) | Sets the phone number and security token for cellular call downlink recording. This function needs to be set only when [OH_AudioStream_SourceType](capi-native-audiostream-base-h.md#oh_audiostream_sourcetype).AUDIOSTREAM_SOURCE_TYPE_VOICE_DOWNLINK is used for recording. The phone number and security token are used to verify whether the cellular call downlink capturer matches the corresponding cellular call. They must be set successfully. Otherwise, the capturer cannot be created.|
+| [OH_AudioStream_Result OH_AudioStreamBuilder_SetKeepActiveOnSilence(OH_AudioStreamBuilder* builder, bool keepActive)](#oh_audiostreambuilder_setkeepactiveonsilence) | Sets whether to keep the audio path running during playback in mute mode. The default value is **false**. By default, when silent data is played, including data with a volume of 0 and input silent data, the system stops the audio path and device after detecting it to save power. When audio data resumes, the system will immediately resume. However, recovery takes a short time. If the application needs to keep the path running when playing silent data to ensure a fixed data output time, use this API to disable power-off. Power-off can only be disabled during the running of the audio playback stream. |
 
 ## Function Description
 
@@ -518,7 +521,7 @@ Creates an audio renderer instance.
 
 | Type| Description|
 | -- | -- |
-| [OH_AudioStream_Result](capi-native-audiostream-base-h.md#oh_audiostream_result) | **AUDIOSTREAM_SUCCESS**: The function is executed successfully.<br>        **AUDIOSTREAM_ERROR_INVALID_PARAM**:<br>                                                1. The **builder** parameter is nullptr.<br>                                                2. The **StreamType** parameter is invalid.<br>                                                3. The OHAudioRenderer instance fails to be created.|
+| [OH_AudioStream_Result](capi-native-audiostream-base-h.md#oh_audiostream_result) | **AUDIOSTREAM_SUCCESS**: The function is executed successfully.<br>        **AUDIOSTREAM_ERROR_INVALID_PARAM**:<br>                                                1. The **builder** parameter is nullptr;<br>                                                2. **StreamType** is invalid;<br>                                                3. Failed to create **OHAudioRenderer**.<br>**AUDIOSTREAM_RESULT_ERROR_PERMISSION_DENIED**: Missing permission.<br>Applicable versions: 26.1.0+<br>**AUDIOSTREAM_ERROR_UNSUPPORTED_ABILITY**: The device does not support ultra-low latency.<br>Applicable versions: 26.1.0+ |
 
 ### OH_AudioStreamBuilder_GenerateCapturer()
 
@@ -544,7 +547,7 @@ Creates an audio capturer instance.
 
 | Type| Description|
 | -- | -- |
-| [OH_AudioStream_Result](capi-native-audiostream-base-h.md#oh_audiostream_result) | **AUDIOSTREAM_SUCCESS**: The function is executed successfully.<br>        **AUDIOSTREAM_ERROR_INVALID_PARAM**:<br>                                                1. The **builder** parameter is nullptr.<br>                                                2. The **StreamType** parameter is invalid.<br>                                                3. The OHAudioCapturer instance fails to be created.|
+| [OH_AudioStream_Result](capi-native-audiostream-base-h.md#oh_audiostream_result) | **AUDIOSTREAM_SUCCESS**: The function is executed successfully.<br>        **AUDIOSTREAM_ERROR_INVALID_PARAM**:<br>                                                1. The **builder** parameter is nullptr;<br>                                                2. **StreamType** is invalid;<br>                                                3. Failed to create **OHAudioCapturer**.<br>**AUDIOSTREAM_RESULT_ERROR_PERMISSION_DENIED**: Missing permission.<br>Applicable versions: 26.1.0+<br>**AUDIOSTREAM_ERROR_UNSUPPORTED_ABILITY**: The device does not support ultra-low latency.<br>Applicable versions: 26.1.0+ |
 
 ### OH_AudioStreamBuilder_SetFrameSizeInCallback()
 
@@ -919,6 +922,31 @@ Sets whether the audio recording stream captures audio data with reverb effects.
 | -- | -- |
 | [OH_AudioStream_Result](capi-native-audiostream-base-h.md#oh_audiostream_result) | **AUDIOSTREAM_SUCCESS**: The function is executed successfully.<br>         **AUDIOSTREAM_ERROR_INVALID_PARAM**: Invalid parameters. For example, **builder** is nullptr.|
 
+### OH_AudioStreamBuilder_SetOffloadAllowed()
+
+```c
+OH_AudioStream_Result OH_AudioStreamBuilder_SetOffloadAllowed(OH_AudioStreamBuilder* builder, bool allowed)
+```
+
+**Description**
+
+Sets whether the audio playback stream is allowed to use low-power mode. This API can only be used by the audio playback stream builder. When the audio playback is used for music or audiobook, the system plays audio in  low-power mode by default, which can reduce power consumption when playing in the background. However, in low-power mode, the amount of cached data in the audio system is large. In scenarios where audio data is generated in real time, this mode can be disabled to avoid issues related to adapting to special caches.
+
+**Since:** 26.1.0
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| [OH_AudioStreamBuilder](capi-ohaudio-oh-audiostreambuilderstruct.md)* builder | Pointer to a builder instance created by [OH_AudioStreamBuilder_Create](capi-native-audiostreambuilder-h.md#oh_audiostreambuilder_create). |
+| bool allowed | Input parameter, whether to allow using low power mode. The value **true** indicates allowed, and **false** indicates not allowed. The default value is **true**. |
+
+**Return value**
+
+| Type | Description |
+| -- | -- |
+| [OH_AudioStream_Result](capi-native-audiostream-base-h.md#oh_audiostream_result) | **AUDIOSTREAM_SUCCESS**: The API is called successfully.<br>         **AUDIOSTREAM_ERROR_INVALID_PARAM**: Invalid parameters. For example, **builder** is a null pointer or **builder** is not a playback stream type. |
+
 ### OH_AudioStreamBuilder_SetPlaybackCaptureMode()
 
 ```c
@@ -927,7 +955,7 @@ OH_AudioStream_Result OH_AudioStreamBuilder_SetPlaybackCaptureMode(OH_AudioStrea
 
 **Description**
 
-Sets the audio modes for internal audio recording (capturing sound from the applications on the device). The modes determine the types of audio streams to be recorded. This function applies only to [AudioStream_Type_Capturer](./capi-native-audiostream-base-h.md#oh_audiostream_type). This API is initially available only to specific system applications. Since API version 26.0.0, it is available to all applications.
+When using internal capture (recording the sound of applications inside the device), set the audio mode that can be recorded. This mode determines the type of audio stream to be recorded. This feature applies only to the [AUDIOSTREAM_TYPE_CAPTURER](./capi-native-audiostream-base-h.md#oh_audiostream_type) type. This API is initially available only to specific system applications. Starting from API version 26.0.0, it supports use by any application.
 
 **Since**: 23
 
@@ -995,3 +1023,30 @@ Sets the phone number and security token for cellular call downlink recording. T
 | Type| Description|
 | -- | -- |
 | [OH_AudioStream_Result](capi-native-audiostream-base-h.md#oh_audiostream_result) | <ul><br>         <li>**AUDIOSTREAM_SUCCESS**: The function is executed successfully.</li><br>         <li>**AUDIOSTREAM_ERROR_INVALID_PARAM**: The **builder**, **cellularRecordPhoneNum**, or **cellularRecordToken** parameter is a null pointer.</li><br>         </ul> |
+
+### OH_AudioStreamBuilder_SetKeepActiveOnSilence()
+
+```c
+OH_AudioStream_Result OH_AudioStreamBuilder_SetKeepActiveOnSilence(OH_AudioStreamBuilder* builder, bool keepActive)
+```
+
+**Description**
+
+Sets whether to keep the audio path running during playback in mute mode. The default value is **false**. By default, when silent data is played, including data with a volume of 0 and input silent data, the system stops the audio path and device after detecting it to save power. When audio data resumes, the system will immediately resume. However, recovery takes a short time. If the application needs to keep the path running when playing silent data to ensure a fixed data output time, use this API to disable power-off. Power-off can only be disabled during the running of the audio playback stream.
+
+**Since:** 26.1.0
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| [OH_AudioStreamBuilder](capi-ohaudio-oh-audiostreambuilderstruct.md)* builder | [in] Pointer to a builder instance created by [OH_AudioStreamBuilder_Create](capi-native-audiostreambuilder-h.md#oh_audiostreambuilder_create). |
+| bool keepActive | [in] Whether to maintain the audio path running during playback in mute mode. The value **true** means to maintain the audio path running during playback in mute mode, and **false** indicates the opposite. The default value is **false**. |
+
+**Return value**
+
+| Type | Description |
+| -- | -- |
+| [OH_AudioStream_Result](capi-native-audiostream-base-h.md#oh_audiostream_result) | <br>         **AUDIOSTREAM_SUCCESS**: The API is called successfully.<br>         **AUDIOSTREAM_ERROR_INVALID_PARAM**: 1. The **builder** parameter is a null pointer. 2. The **builder** is not a playback stream type.<br> |
+
+

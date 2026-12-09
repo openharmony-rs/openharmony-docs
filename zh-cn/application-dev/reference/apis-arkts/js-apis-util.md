@@ -538,9 +538,25 @@ MultithreadingDetectionOptions是一个接口类，用于配置[ArkTSVM.setMulti
 | frequency  | number  | 否       | 是       | 多线程安全检测的粒度，表示每发生多少次函数调用进行一次多线程安全检测，该值越大采样频率越低，对应用性能影响越小，但可能漏检部分多线程安全使用问题场景，范围为[100, 2147483647]，默认100。|
 | interval  | number  | 否       | 是       | 多线程安全检测的上报故障时间间隔，仅不崩溃时生效，范围为[0,1440]，单位为分钟，默认5分钟。（不建议设为5分钟以下，有严重的性能影响。）|
 
+## UrgencyLevel
+
+提示触发GC（Garbage Collection，垃圾回收）紧急程度的枚举。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Utils.Lang
+
+| 名称 | 值 | 说明 |
+| -------- | -------- | -------- |
+| LOW | 0 | 紧急程度低，GC触发阈值较高，但仍低于正常情况下的GC触发阈值。适用于开发者期望主动触发GC回收已死亡的对象，且应用的ArkTS内存压力仍然可控的场景。|
+| MEDIUM | 1 | 紧急程度中等，GC触发阈值介于LOW和HIGH之间。适用于应用的ArkTS内存压力较高，开发者希望在性能开销可控的前提下加快回收内存的场景。|
+| HIGH | 2 | 紧急程度高，GC触发阈值低。适用于应用的ArkTS内存压力已经非常高，开发者期望系统尽可能快地触发GC去回收内存的场景。|
+
 ## ArkTSVM<sup>23+</sup>
 
-ArkTSVM是一个类，用于给开发者提供虚拟机的诊断与维护能力，包括多线程安全检测、堆内存信息获取、内存泄漏防护、全局引用追踪、全局句柄数量查询和堆内存预警等功能。
+ArkTSVM是一个类，用于给开发者提供虚拟机的诊断与维护能力，包括多线程安全检测、堆内存信息获取、内存泄漏防护、全局引用追踪、全局句柄数量查询、堆内存预警、GC触发提示以及句柄/原始类型存储收缩优化等功能。
 
 ### setMultithreadingDetectionEnabled<sup>23+</sup>
 
@@ -621,6 +637,43 @@ util.ArkTSVM.getAllVMHeapMemoryInfo().then(
     })
   }
 );
+```
+
+### hintGC
+
+static hintGC(level?: UrgencyLevel): void
+
+提示当前ArkTS虚拟机主动触发GC。虚拟机会根据当前内存状态和紧急程度决定是否触发GC，因此调用本接口不保证一定会触发GC。
+
+> **说明：**
+>
+> 不建议高频调用此接口，因为GC可能带来较高的性能开销。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Utils.Lang
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| -------- | -------- | -------- | -------- |
+| level | [UrgencyLevel](#urgencylevel) | 否 | 提示触发GC的紧急程度。不传入时默认值为LOW。|
+
+**示例：**
+
+```ts
+import { util } from '@kit.ArkTS';
+
+// 不传入参数，使用默认紧急程度LOW
+util.ArkTSVM.hintGC();
+// 指定紧急程度为LOW，适用于期望主动触发GC回收已死亡对象且内存压力可控的场景
+util.ArkTSVM.hintGC(util.UrgencyLevel.LOW);
+// 指定紧急程度为MEDIUM
+util.ArkTSVM.hintGC(util.UrgencyLevel.MEDIUM);
+// 指定紧急程度为HIGH，适用于应用内存压力极高的场景
+util.ArkTSVM.hintGC(util.UrgencyLevel.HIGH);
 ```
 
 ### enableLocalHandleDetection<sup>24+</sup>
@@ -866,6 +919,34 @@ import { util } from '@kit.ArkTS';
 
 let count: number = util.ArkTSVM.getGlobalHandleCount();
 console.info(`current global handle count: ${count}`);
+```
+
+### enableHandleMemoryOptimization
+
+static enableHandleMemoryOptimization(): void
+
+开启按比例的句柄/原始类型存储收缩优化。默认关闭；一旦开启将无法关闭。开启前使用传统的保守收缩策略。
+
+适用于开发者期望在虚拟机收缩句柄存储与原始类型存储时，按实际使用比例进行回收，从而获得更优内存占用收益的场景。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Utils.Lang
+
+> **说明：**
+>
+> - 该接口开启后不可关闭，在进程生命周期内持续生效。
+> - 该接口仅在动态执行模式下生效。
+
+**示例：**
+
+```ts
+import { util } from '@kit.ArkTS';
+
+// 在应用启动早期调用一次即可全局生效，无需重复调用
+util.ArkTSVM.enableHandleMemoryOptimization();
 ```
 
 ## HeapMemoryThreshold<sup>24+</sup>
@@ -3643,7 +3724,7 @@ encodeToStringSync(src: Uint8Array | collections.Uint8Array, options?: Type): st
 
 | 参数名 | 类型       | 必填 | 说明                |
 | ------ | ---------- | ---- | ------------------- |
-| src    | Uint8Array&nbsp;\|&nbsp;[collections.Uint8Array](arkts-apis-arkts-collections-Uint8Array.md)<sup>26.1.0+</sup> | 是   | 待编码的Uint8Array对象。<br/>**说明**：从API version 26.1.0开始，支持传入collections.Uint8Array（Sendable字节数组），可直接编码跨并发实例（TaskPool/Worker）传递的字节数据，无需先拷贝为普通Uint8Array。 |
+| src    | Uint8Array&nbsp;\|&nbsp;[collections.Uint8Array](arkts-apis-arkts-collections-Uint8Array.md) | 是   | 待编码的Uint8Array对象。<br/>**说明**：从API版本26.1.0开始，支持传入collections.Uint8Array（Sendable字节数组），可直接编码跨并发实例（TaskPool/Worker）传递的字节数据，无需先拷贝为普通Uint8Array。 |
 | options<sup>10+</sup>    | [Type](#type10) | 否   | 从API version 10开始支持该参数，表示对应的编码格式。<br/>此参数可选，可选值为：util.Type.BASIC，util.Type.MIME，util.Type.BASIC_URL_SAFE 和util.Type.MIME_URL_SAFE，默认值为：util.Type.BASIC。<br/>- 当参数取值为util.Type.BASIC，表示Base64编码，返回值没有回车符、换行符。<br/>- 当参数取值为util.Type.MIME，表示使用Base64编码。如果返回值超过76个字符，则会在每76个字符处进行换行，并以'\r\n'结束每行。如果返回值少于76个字符，则会抛出异常。<br/>- 当参数取值为util.Type.BASIC_URL_SAFE，表示Base64URL编码，返回值没有回车符、换行符。<br/>- 当参数取值为util.Type.MIME_URL_SAFE，表示Base64URL编码，返回值每一行不超过76个字符，而且每行以'\r\n'符结束。 |
 
 **返回值：**
@@ -3655,7 +3736,7 @@ encodeToStringSync(src: Uint8Array | collections.Uint8Array, options?: Type): st
 **示例：**
 
   ```ts
-  import { util, collections } from '@kit.ArkTS';
+  import { util } from '@kit.ArkTS';
   // MIME编码
   let base64Helper = new util.Base64Helper();
   let array =
@@ -3673,7 +3754,10 @@ encodeToStringSync(src: Uint8Array | collections.Uint8Array, options?: Type): st
   aW9uZnJvbW90aGVyYW5pbWFsc3doaWNoaXNhbHVzdG9mdGhlbWluZGV4Y2VlZHN0aGVzaG9ydHZl
   aGVtZW5jZW9mYW55Y2FybmFscGxlYXN1cmU=
    */
+  ```
 
+  ```ts
+  import { util } from '@kit.ArkTS';
   // BASIC编码
   let base64Helper = new util.Base64Helper();
   let array =
@@ -3689,7 +3773,10 @@ encodeToStringSync(src: Uint8Array | collections.Uint8Array, options?: Type): st
   /*
   输出结果：result = TWFuaXNkaXN0aW5ndWlzaGVkbm90b25seWJ5aGlzcmVhc29uYnV0Ynl0aGlzc2luZ3VsYXJwYXNzaW9uZnJvbW90aGVyYW5pbWFsc3doaWNoaXNhbHVzdG9mdGhlbWluZGV4Y2VlZHN0aGVzaG9ydHZlaGVtZW5jZW9mYW55Y2FybmFscGxlYXN1cmU=
    */
+  ```
 
+  ```ts
+  import { util } from '@kit.ArkTS';
   // BASIC_URL_SAFE编码
   let base64Helper = new util.Base64Helper();
   let array =
@@ -3705,6 +3792,10 @@ encodeToStringSync(src: Uint8Array | collections.Uint8Array, options?: Type): st
   /*
   输出结果：result = TWFuaXNkaXN0aW5ndWlzaGVkbm90b25seWJ5aGlzcmVhc29uYnV0Ynl0aGlzc2luZ3VsYXJwYXNzaW9uZnJvbW90aGVyYW5pbWFsc3doaWNoaXNhbHVzdG9mdGhlbWluZGV4Y2VlZHN0aGVzaG9ydHZlaGVtZW5jZW9mYW55Y2FybmFscGxlYXN1cmU
    */
+  ```
+
+  ```ts
+  import { util } from '@kit.ArkTS';
   // MIME_URL_SAFE编码
   let base64Helper = new util.Base64Helper();
   let array =
@@ -3722,8 +3813,11 @@ encodeToStringSync(src: Uint8Array | collections.Uint8Array, options?: Type): st
   aW9uZnJvbW90aGVyYW5pbWFsc3doaWNoaXNhbHVzdG9mdGhlbWluZGV4Y2VlZHN0aGVzaG9ydHZl
   aGVtZW5jZW9mYW55Y2FybmFscGxlYXN1cmU
    */
+  ```
 
-  // 从API version 26.1.0开始，支持传入collections.Uint8Array（Sendable字节数组）
+  ```ts
+  import { util, collections } from '@kit.ArkTS';
+  // 从API版本26.1.0开始，支持传入collections.Uint8Array（Sendable字节数组）
   let base64Helper = new util.Base64Helper();
   let sendableArray = new collections.Uint8Array([77, 97, 110]);
   let result = base64Helper.encodeToStringSync(sendableArray, util.Type.BASIC);
@@ -3818,7 +3912,7 @@ encodeToString(src: Uint8Array | collections.Uint8Array, options?: Type): Promis
 
 | 参数名 | 类型       | 必填 | 说明                    |
 | ------ | ---------- | ---- | ----------------------- |
-| src    | Uint8Array&nbsp;\|&nbsp;[collections.Uint8Array](arkts-apis-arkts-collections-Uint8Array.md)<sup>26.1.0+</sup> | 是   | 异步编码输入的Uint8Array对象。<br/>**说明**：从API version 26.1.0开始，支持传入collections.Uint8Array（Sendable字节数组），可直接编码跨并发实例（TaskPool/Worker）传递的字节数据，无需先拷贝为普通Uint8Array。 |
+| src    | Uint8Array&nbsp;\|&nbsp;[collections.Uint8Array](arkts-apis-arkts-collections-Uint8Array.md) | 是   | 异步编码输入的Uint8Array对象。<br/>**说明**：从API版本26.1.0开始，支持传入collections.Uint8Array（Sendable字节数组），可直接编码跨并发实例（TaskPool/Worker）传递的字节数据，无需先拷贝为普通Uint8Array。 |
 | options<sup>10+</sup>    | [Type](#type10) | 否   | 从API version 10开始支持该参数，表示对应的编码格式。<br/>此参数可选，可选值为：util.Type.BASIC，util.Type.MIME，util.Type.BASIC_URL_SAFE和util.Type.MIME_URL_SAFE，默认值为：util.Type.BASIC。<br/>- 当参数取值为util.Type.BASIC，表示Base64编码，返回值没有回车符、换行符。<br/>- 当参数取值为util.Type.MIME，表示Base64编码，返回值每一行不超过76个字符，而且每行以'\r\n'符结束。<br/>- 当参数取值为util.Type.BASIC_URL_SAFE，表示Base64URL编码，返回值没有回车符、换行符。<br/>- 当参数取值为util.Type.MIME_URL_SAFE，表示Base64URL编码，返回值每一行不超过76个字符，而且每行以'\r\n'符结束。 |
 
 **返回值：**
@@ -3843,7 +3937,7 @@ encodeToString(src: Uint8Array | collections.Uint8Array, options?: Type): Promis
 
   })
 
-  // 从API version 26.1.0开始，支持传入collections.Uint8Array（Sendable字节数组）
+  // 从API版本26.1.0开始，支持传入collections.Uint8Array（Sendable字节数组）
   let base64Helper = new util.Base64Helper();
   let sendableArray = new collections.Uint8Array([77, 97, 110]);
   base64Helper.encodeToString(sendableArray, util.Type.BASIC).then((val) => {

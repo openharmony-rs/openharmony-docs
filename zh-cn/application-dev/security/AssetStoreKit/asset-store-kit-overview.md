@@ -50,10 +50,6 @@ ASSET数据存储结构如下图所示：
 
 ## 约束与限制
 
-### 设备限制
-
-  轻量级智能穿戴设备暂不支持使用本Kit。
-
 ### 使用限制
 
   ASSET以安全存储为核心设计目标，提供用户短敏感数据的安全存储能力，并非通用存储服务。使用时需遵循以下限制：
@@ -84,19 +80,23 @@ ASSET数据存储结构如下图所示：
 
   - [IS_PERSISTENT](../../reference/apis-asset-store-kit/js-apis-asset.md#tag)属性设置为true的关键资产，不允许设置为群组共享。
 
+### 支持的设备
+
+  Phone、PC/2in1、Tablet、TV、Car、Wearable
+
 <!--RP2--><!--RP2End-->
+
+<!--RP1--><!--RP1End-->
 
 ## 数据生命周期
 
 关键资产有且仅有以下删除时机：
-- 业务主动调用remove删除关键资产时，删除符合条件的数据。详见[删除关键资产(ArkTS)](asset-js-remove.md)/[删除关键资产(C/C++)](asset-native-remove.md)开发指导。
+- 业务主动调用[remove()](../../reference/apis-asset-store-kit/js-apis-asset.md#assetremove)删除关键资产时，删除符合条件的数据。详见[删除关键资产(ArkTS)](asset-js-remove.md)/[删除关键资产(C/C++)](asset-native-remove.md)开发指导。
 - 应用卸载时，关键资产存储服务会清除对应的数据。[IS_PERSISTENT](../../reference/apis-asset-store-kit/js-apis-asset.md#tag)属性设置为true的数据将保留。
     - 对于API版本21及之后版本：清除存储在ASSET中的非群组数据。群组数据仅在群组内所有应用卸载时清除。
     - 对于API版本20及之前版本：清除存储在ASSET中的非群组和群组数据。
 - 系统子用户删除时，清除该用户下ASSET中所有数据。
 - 设备恢复出厂设置时，清除ASSET中所有数据。
-
-<!--RP1--><!--RP1End-->
 
 ## 与相关Kit的关系
 

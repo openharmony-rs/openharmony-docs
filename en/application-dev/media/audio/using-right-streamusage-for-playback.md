@@ -1,3 +1,10 @@
+---
+kits: ["Audio Kit"]
+description: "Learn how StreamUsage affects volume, audio focus, device selection, and playback paths, and select the appropriate playback stream type for each scenario."
+keywords: [StreamUsage, playback stream type, volume management, focus strategy, device selection, playback path, playback scenario]
+doctype: guide
+status: active
+---
 # Choosing the Right Playback Stream Type
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +12,7 @@
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=c36c28945696e4e51a7cd220b9ca90518d2530d1 translatedAt=2026-09-18T04:14:08.102Z pushedAt=2026-09-18T10:33:38.027Z -->
+<!-- md-trans-meta sourceCommit=30f20e767cae5693b91003940db900826c784daf translatedAt=2026-12-03T08:47:25.495Z nl=2 -->
 
 The playback stream type is defined by [StreamUsage](../../reference/apis-audio-kit/arkts-apis-audio-e.md#streamusage) and describes the purpose of audio playback. The system manages volume, audio focus, and output device based on the playback stream type, and selects an audio channel in combination with audio stream parameters. To ensure that audio behavior meets expectations, you should choose an appropriate `StreamUsage` based on the actual playback scenario.
 

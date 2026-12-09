@@ -1,3 +1,10 @@
+---
+kits: ["Ability Kit / 程序框架服务"]
+description: "介绍通过StartOptions控制UIAbility启动行为的方法，涵盖窗口模式、窗口位置、启动动效、启动页样式等配置，适配多设备形态场景。"
+keywords: [StartOptions, 窗口模式, 启动设置, 窗口位置, 启动动效, 启动页, UIAbility启动, windowMode]
+doctype: guide
+status: active
+---
 # 应用启动设置
 
 <!--Kit: Ability Kit-->
@@ -155,7 +162,7 @@ struct SetWindowDisplayModeAbility {
 
 1. 在启动UIAbility之前，需要先导入相关的模块。
 2. 创建Want对象，指定要启动的UIAbility信息。UIAbilityContext的获取方式参见[获取UIAbility的上下文信息](uiability-usage.md#获取uiability的上下文信息)。
-3. 从API版本26.0.0开始，支持通过StartOptions的splitRatio字段设置窗口分配比例。splitRatio的说明参见[StartOptions](../reference/apis-ability-kit/js-apis-app-ability-startOptions.md)和[SplitRatioPreference](../reference/apis-arkui/arkts-apis-window-e.md#splitratiopreference)。
+3. 从API版本26.0.0开始，支持通过StartOptions的splitRatio字段设置窗口分配比例，需配合windowMode（WINDOW_MODE_SPLIT_PRIMARY或WINDOW_MODE_SPLIT_SECONDARY）使用。splitRatio可设置为EQUAL（默认）、PRIMARY_DOMINANT或SECONDARY_DOMINANT。splitRatio的说明参见[StartOptions](../reference/apis-ability-kit/js-apis-app-ability-startOptions.md)和[SplitRatioPreference](../reference/apis-arkui/arkts-apis-window-e.md#splitratiopreference)。
 4. 调用startAbility()接口，启动目标UIAbility。
 
 <!-- @[startOptions_setSplitRatioAbility](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Ability/StartOptions/SetSplitRatioAbility/src/main/ets/pages/Index.ets) --> 
@@ -164,6 +171,7 @@ struct SetWindowDisplayModeAbility {
 import { common, Want, StartOptions, AbilityConstant } from '@kit.AbilityKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 import { BusinessError } from '@kit.BasicServicesKit';
+import { window } from '@kit.ArkUI';
 
 const TAG: string = '[StartAbility]';
 const DOMAIN_NUMBER: number = 0xFF00;
@@ -183,15 +191,16 @@ struct SetSplitRatioAbility {
             let want: Want = {
               deviceId: '', // deviceId为空表示本设备
               bundleName: 'com.example.startoptions',
-              abilityName: 'EntryAbility',
+              abilityName: 'SecondAbility',
               parameters: {
                 // 自定义信息
-                info: '从EntryAbility启动'
+                info: '从SetSplitRatioAbility启动SecondAbility'
               }
             };
 
             let options: StartOptions = {
               windowMode: AbilityConstant.WindowMode.WINDOW_MODE_SPLIT_SECONDARY, // 以分屏模式拉起
+              splitRatio: window.SplitRatioPreference.SECONDARY_DOMINANT // 次分屏分配较大比例，主分屏分配较小比例
             };
 
             context.startAbility(want, options).then(() => {
@@ -211,10 +220,10 @@ struct SetSplitRatioAbility {
 
 ## 指定显示屏幕启动应用
 
-在多屏设备（如平板连接外接显示器、2in1设备等）上，开发者可能需要指定UIAbility在特定的屏幕上启动。例如：
+在多屏设备（如平板连接外接显示器、PC/2in1设备等）上，开发者可能需要指定UIAbility在特定的屏幕上启动。例如：
 
 - 在平板设备上，将视频播放功能启动到外接显示器上。
-- 在2in1设备上，将辅助功能启动到副屏幕上。
+- 在PC/2in1设备上，将辅助功能启动到副屏幕上。
 
 **开发步骤如下：**
 
@@ -486,6 +495,7 @@ struct SetWindowSizeConstraintsAbility {
 > - 目标UIAbility的窗口不会显示在前台。
 > - Dock栏不会有图标。
 > - 目标UIAbility的onForeground生命周期不会被调用。
+> - processMode设置为NEW_PROCESS_ATTACH_TO_PARENT时，该功能仅在PC/2in1和Tablet设备上生效，在其他设备上调用会返回801错误码。
 
 <!-- @[startOptions_startupVisibility](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Ability/StartOptions/HideStartedUIAbility/src/main/ets/hidestarteduiabilityability/HideStartedUIAbilityAbility.ets) --> 
 

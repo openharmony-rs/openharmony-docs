@@ -5,7 +5,7 @@
 <!--Designer: @cx983299475-->
 <!--Tester: @mahailong123456-->
 <!--Adviser: @HelloShuo-->
-<!-- md-trans-meta sourceCommit=4c1f08fcf9b2e36ccd83092dd38f04e3fb630b79 translatedAt=2026-08-26T04:55:40.129Z pushedAt=2026-08-28T08:50:57.025Z -->
+<!-- md-trans-meta sourceCommit=c3ff61b25ecffea1ad6c2d54dfe91a50283c7ef9 translatedAt=2026-12-03T00:59:11.224Z nl=2 -->
 
 Multiple copies of the same widget can be added to the home screen to serve different purposes. For example, you can add two copies of a weather widget, with one displaying the weather for Hangzhou and the other for Beijing. A scheduled refresh is configured to trigger at 10:30 AM every day. The widget must detect whether its current configuration is for Hangzhou or Beijing, and then refresh the corresponding city's weather information on the widget. The following example demonstrates how to dynamically select the content to refresh based on the widget status.
 
@@ -27,7 +27,7 @@ Multiple copies of the same widget can be added to the home screen to serve diff
           "isDefault": true,
           "updateEnabled": true,
           "scheduledUpdateTime": "10:30",
-          "updateDuration": 1,
+          "updateDuration": 0,
           "defaultDimension": "2*2",
           "supportDimensions": [
             "2*2"
@@ -156,8 +156,8 @@ Multiple copies of the same widget can be added to the home screen to serve diff
 
 - `UpdateByStatusFormAbility`: Stores the widget status in a local database. When the refresh event callback is triggered, the current widget status is obtained through `formId`, and then different refresh content is selected based on the widget status.
 
-    <!-- @[update_by_status_form_ability](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ApplicationModels/StageServiceWidgetCards/entry/src/main/ets/updatebystatusformability/UpdateByStatusFormAbility.ts) -->
-
+    <!-- @[update_by_status_form_ability](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ApplicationModels/StageServiceWidgetCards/entry/src/main/ets/updatebystatusformability/UpdateByStatusFormAbility.ts) --> 
+    
     ``` TypeScript
     // entry/src/main/ets/updatebystatusformability/UpdateByStatusFormAbility.ts
     import { Want } from '@kit.AbilityKit';
@@ -238,16 +238,20 @@ Multiple copies of the same widget can be added to the home screen to serve diff
         let promise: Promise<preferences.Preferences> = preferences.getPreferences(this.context, 'myStore');
         promise.then(async (storeDB: preferences.Preferences) => {
           hilog.info(DOMAIN_NUMBER, TAG, 'Succeeded to get preferences.');
-          let msg: Record<string, string> = JSON.parse(message);
-          if (msg.selectA !== undefined) {
-            hilog.info(DOMAIN_NUMBER, TAG, 'onFormEvent selectA info:' + msg.selectA);
-            await storeDB.put('A' + formId, msg.selectA);
+          try {
+            let msg: Record<string, string> = JSON.parse(message);
+            if (msg.selectA !== undefined) {
+              hilog.info(DOMAIN_NUMBER, TAG, 'onFormEvent selectA info:' + msg.selectA);
+              await storeDB.put('A' + formId, msg.selectA);
+            }
+            if (msg.selectB !== undefined) {
+              hilog.info(DOMAIN_NUMBER, TAG, 'onFormEvent selectB info:' + msg.selectB);
+              await storeDB.put('B' + formId, msg.selectB);
+            }
+            await storeDB.flush();
+          } catch (error) {
+            hilog.error(DOMAIN_NUMBER, TAG, `onFormEvent catch error, code: ${error.code}, message: ${error.message}`);
           }
-          if (msg.selectB !== undefined) {
-            hilog.info(DOMAIN_NUMBER, TAG, 'onFormEvent selectB info:' + msg.selectB);
-            await storeDB.put('B' + formId, msg.selectB);
-          }
-          await storeDB.flush();
         }).catch((error: BusinessError) => {
           hilog.error(DOMAIN_NUMBER, TAG, `Failed to get preferences. error code: ${error.code}, error message: ${error.message}`);
         });
@@ -258,4 +262,4 @@ Multiple copies of the same widget can be added to the home screen to serve diff
 
 > **NOTE**
 >
-> When persisting widget information via a local database, it is recommended to first perform the persistence during the [onAddForm](../reference/apis-form-kit/js-apis-app-form-formExtensionAbility.md#formextensionabilityonaddform) lifecycle. Additionally, when a widget is destroyed (using [onRemoveForm](../reference/apis-form-kit/js-apis-app-form-formExtensionAbility.md#formextensionabilityonremoveform)), you should delete its persisted data to prevent the database file from growing continuously due to repeated addition and removal of widgets.
+> When persisting widget information via a local database, it is recommended to first perform the persistence during the [FormExtensionAbility.onAddForm](../reference/apis-form-kit/js-apis-app-form-formExtensionAbility.md#formextensionabilityonaddform) lifecycle. Additionally, when a widget is destroyed (using [FormExtensionAbility.onRemoveForm](../reference/apis-form-kit/js-apis-app-form-formExtensionAbility.md#formextensionabilityonremoveform)), you should delete its persisted data to prevent the database file from growing continuously due to repeated addition and removal of widgets.

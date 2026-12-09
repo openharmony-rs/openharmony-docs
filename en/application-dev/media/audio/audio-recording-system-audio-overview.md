@@ -1,3 +1,11 @@
+---
+kits: ["Audio Kit"]
+description: "Explains system audio recording versus microphone recording, user authorization, and playback stream privacy protection to help select APIs for PCM capture or screen recording."
+keywords: [internal recording, external recording, meeting audio sharing, internal recording authorization, playback stream capture prevention, AudioCapturer, AVScreenCapture, live stream audio pushing, internally recorded audio analysis]
+doctype: guide
+status: active
+---
+
 # System Audio Recording Overview and API Selection
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @weixin_41398971-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=762436ce0494342b43dadf61c7c7edc41a2e23d1 translatedAt=2026-09-18T02:46:09.930Z pushedAt=2026-09-18T08:57:41.984Z -->
+<!-- md-trans-meta sourceCommit=d0f8988eaa991b26529fe887094946aedd3b9743 translatedAt=2026-12-03T08:47:25.495Z nl=2 -->
 
 Starting from API version 26.0.0, Audio Kit supports recording system audio. System audio recording, commonly known as internal recording, uses audio played by the system as the capture source. Unlike external recording, which captures ambient sound through the microphone, internal recording directly captures audio played by apps on the device and is not affected by ambient noise.
 

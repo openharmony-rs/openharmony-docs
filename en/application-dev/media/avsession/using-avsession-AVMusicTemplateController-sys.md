@@ -1,3 +1,11 @@
+---
+kits: ["AVSession Kit"]
+description: "Describes how system applications can use an audio template controller to provide a unified UI and playback controls for media applications that integrate with the audio template, starting from API version 23. It covers creating the controller, querying media data, sending commands, and listening for data synchronization."
+keywords: [audio template controller, AVMusicTemplateController, media data queries, sending commands, createAVMusicTemplateController, in-vehicle media center, audio template creation listener]
+doctype: guide
+status: active
+---
+
 # Audio Template Overview (for System Applications Only)
 <!--Kit: AVSession Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chen-gong1-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=6db95933f92c36be892f64316b822565946ecf49 translatedAt=2026-09-03T09:02:56.587Z pushedAt=2026-09-03T09:04:52.951Z -->
+<!-- md-trans-meta sourceCommit=a0c5e2e8fc9718e9d7d2d85df31fb6385336f1aa translatedAt=2026-12-07T08:21:25.090Z nl=1 -->
 
 Starting from API version 23, the audio template capability is supported, which enables a system application to create an audio template controller for unified management of media applications that integrate with the audio template. The controller provides a unified user interface for features such as playlists, favorites, and media details, and supports media playback controls such as play, pause, search, and favorite. This section describes the system APIs for the audio template capability and the basic development workflow, including listening for media applications that integrate with the audio template, querying media data, and sending playback control commands to media applications. For details about media application integration, see [Using the Audio Template](using-avsession-AVMusicTemplate.md).
 

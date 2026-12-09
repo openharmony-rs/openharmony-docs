@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="700" viewBox="0 0 840 700">
+  <rect width="840" height="700" fill="#e7ede2"/>
+  <path d="M0 0H311C293 133 395 174 372 286S213 376 232 477 310 562 300 700H0Z" fill="#bfdbe2"/>
+  <path d="M311 0C293 133 395 174 372 286S213 376 232 477 310 562 300 700" fill="none" stroke="#faf7e9" stroke-width="10"/>
+  <g fill="none" stroke="#cbd9c7" stroke-width="2">
+    <path d="M471 0Q592 132 521 292T468 700"/>
+    <path d="M557 0Q657 139 598 309T578 700"/>
+    <path d="M625 0Q723 156 671 329T665 700"/>
+    <path d="M706 0Q801 153 748 335T750 700"/>
+    <path d="M412 142Q563 208 840 164M414 515Q639 475 840 530"/>
+  </g>
+  <path d="M449 570L391 489 417 420 475 366 504 289 476 232 501 146" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M449 570L391 489 417 420 475 366 504 289 476 232 501 146" fill="none" stroke="#297567" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#297567" stroke="#fff" stroke-width="4">
+    <circle cx="449" cy="570" r="10"/><circle cx="475" cy="366" r="8"/><circle cx="501" cy="146" r="11"/>
+  </g>
+  <g font-family="system-ui,sans-serif" font-size="19" font-weight="600" fill="#36535c">
+    <text x="516" y="151">North Lookout</text><text x="495" y="374">Boardwalk</text><text x="467" y="578">Visitor centre</text>
+  </g>
+</svg>

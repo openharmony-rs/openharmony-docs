@@ -1,3 +1,10 @@
+---
+kits: ["Ability Kit / 程序框架服务"]
+description: "介绍设备内UIAbility和ExtensionAbility组件的启动约束规则，涵盖后台状态弹窗限制、跨应用拉起exported校验等，帮助开发者规避业务功能异常。"
+keywords: [组件启动规则, exported, 后台启动限制]
+doctype: guide
+status: active
+---
 # 设备内组件启动规则
 
 <!--Kit: Ability Kit-->
@@ -24,7 +31,7 @@
 
    > **说明：**
    >
-   > - 对于2in1和Tablet设备：
+   > - 对于PC/2in1和Tablet设备：
    > - 从API version 18开始，如果应用已创建在前台显示的悬浮窗，可不受该条规则约束。
    > - 从API version 21开始，如果应用自身已经添加到状态栏，可不受该条规则约束。
 

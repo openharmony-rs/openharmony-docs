@@ -1,3 +1,10 @@
+---
+kits: ["Audio Kit"]
+description: "Use OH_AudioRenderer in OHAudio to play PCM audio in C/C++, including low-latency mode, channel layouts, Audio Vivid, and playback state management."
+keywords: [OHAudio, audio playback, OH_AudioRenderer, low-latency playback, Audio Vivid, channel layout]
+doctype: guide
+status: active
+---
 # (Recommended) Using OHAudio for Audio Playback (C/C++)
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +12,7 @@
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=42e560c3ac7053a20248b25bdd60aaa0a330135f translatedAt=2026-09-18T03:53:14.551Z pushedAt=2026-09-18T10:23:08.744Z -->
+<!-- md-trans-meta sourceCommit=3f3da2f3563e13293deb7b463b948b7cc5e89227 translatedAt=2026-12-03T08:47:25.495Z nl=2 -->
 
 OHAudio is a set of C APIs introduced in API version 10. These APIs are normalized in design and support both common and low-latency audio channels. They support the PCM format only and are suitable for applications that implement audio output at the native layer.
 
@@ -298,6 +305,26 @@ int32_t MyOnWriteDataWithMetadata_New(
     OH_AudioRenderer_WriteDataWithMetadataCallback metadataCallback = MyOnWriteDataWithMetadata_New;
     // Set the callback function for writing both PCM data and metadata.
     OH_AudioStreamBuilder_SetWriteDataWithMetadataCallback(builder, metadataCallback, nullptr);
+```
+
+### Handling Waits for Audio Data
+
+During audio playback, an application may temporarily be unable to provide audio data, for example, while waiting for a network download. Starting from API version 26.1.0, the application can call [OH_AudioRenderer_Standby](../../reference/apis-audio-kit/capi-native-audiorenderer-h.md#oh_audiorenderer_standby) to put the audio stream into the standby state and suspend data callbacks to avoid idle processing. Buffered data already written to the system continues playing until it is exhausted. Data callbacks resume after the stream exits standby. Only playback streams of types **AUDIOSTREAM_USAGE_MUSIC**, **AUDIOSTREAM_USAGE_MOVIE**, **AUDIOSTREAM_USAGE_GAME**, and **AUDIOSTREAM_USAGE_AUDIOBOOK** support standby.
+
+<!-- @[Render_Standby](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioRendererSampleC/entry/src/main/cpp/renderer.cpp) --> 
+
+``` C++
+// Enter standby. This API can be called only in STATE_RUNNING.
+OH_AudioStream_Result result = OH_AudioRenderer_Standby(audioRenderer, true);
+if (result == AUDIOSTREAM_SUCCESS) {
+    // Data callbacks are suspended, and buffered data already written continues playing.
+}
+
+// Exit standby. This API can be called only in the standby state.
+result = OH_AudioRenderer_Standby(audioRenderer, false);
+if (result == AUDIOSTREAM_SUCCESS) {
+    // Data callbacks resume.
+}
 ```
 
 ### Samples

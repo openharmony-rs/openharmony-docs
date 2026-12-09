@@ -1,10 +1,11 @@
 # Interface (AudioRenderer)
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
-<!--Owner: @songshenke-->
-<!--Designer: @caixuejiang; @hao-liangfei; @zhanganxiang-->
+<!--Owner: @boxwall-->
+<!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
+<!-- md-trans-meta sourceCommit=9b6150dc0ef194061b21da235b3df6f638d42f68 translatedAt=2026-11-30T12:35:33.016Z pushedAt=2026-12-02T11:13:01.128Z nl=1 -->
 
 This interface provides APIs for audio rendering.
 
@@ -807,11 +808,20 @@ getAudioTimestampInfo(): Promise\<AudioTimestampInfo>
 
 Obtains the timestamp and position information of an output audio stream. It adapts to the speed adjustment interface. This API uses a promise to return the result.
 
-This information is commonly used for audio and video synchronization.
+Obtains the timestamp and position information of an output audio stream. It is usually used for audio-video synchronization. The playback position is in samples, and the timestamp is in nanoseconds (ns).
 
-Note that when the actual playback position (**framePosition**) is 0, the timestamp remains fixed until the stream begins to play. The playback position is also reset when **Flush** is called.
+When a device is switched or playback resumes from pause, the playback path itself takes some time to recover. Therefore, the playback position and timestamp obtained by calling this API remain briefly in the state before the switch or pause.
 
-Additionally, changes in the audio stream route, such as switching devices or output types, will reset the playback position, whereas the timestamp keeps increasing. You are advised to call this API to obtain the corresponding value only when the actual playback position and timestamp are stable. This API adapts to the speed adjustment interface. For example, if the playback speed is set to 2x, the rate at which the playback position increases is also twice the normal speed.
+This API is usually used to implement audio-video synchronization. It is recommended to call it at an interval longer than 200 ms, with a recommended frequency of once per minute. As long as the audio-video synchronization effect can be ensured, there is no need to query the timestamp frequently, so as to avoid power consumption issues.
+
+> **NOTE**
+>
+> - When the actual playback position (framePosition) is 0, the timestamp is a fixed value and is updated only when the stream actually starts playing.
+> - The playback position (framePosition) is in samples. The number of samples is calculated as the sampling rate multiplied by the time. For example, when the sampling rate is 48000 Hz, the number of samples corresponding to 20 ms of audio data is 48000*0.02, that is, 960 sample points.
+> - When the Flush API is called, the actual playback position is also reset.
+> - Before calling this API, ensure that the audio stream is in the running state and at least one frame of data has been played successfully.
+> - When the audio stream route changes, for example, when the device or output type changes, the playback position may also be reset, but the timestamp continues to increase. It is recommended to use the values obtained by this API only after the changes of the actual playback position and timestamp become stable.
+> - This API adapts to the speed adjustment interface. For example, when the playback speed is set to 2x, the growth rate of the playback position is also returned as the normal 2x.
 
 **System capability**: SystemCapability.Multimedia.Audio.Renderer
 
@@ -1521,16 +1531,16 @@ audioRenderer.getCurrentOutputDevices((err: BusinessError, deviceInfo: audio.Aud
   if (err) {
     console.error(`getCurrentOutputDevices Fail: ${err}`);
   } else {
-    for (let i = 0; i < deviceInfo.length; i++) {
-      console.info(`DeviceInfo id: ${deviceInfo[i].id}`);
-      console.info(`DeviceInfo type: ${deviceInfo[i].deviceType}`);
-      console.info(`DeviceInfo role: ${deviceInfo[i].deviceRole}`);
-      console.info(`DeviceInfo name: ${deviceInfo[i].name}`);
-      console.info(`DeviceInfo address: ${deviceInfo[i].address}`);
-      console.info(`DeviceInfo samplerate: ${deviceInfo[i].sampleRates[0]}`);
-      console.info(`DeviceInfo channelcount: ${deviceInfo[i].channelCounts[0]}`);
-      console.info(`DeviceInfo channelmask: ${deviceInfo[i].channelMasks[0]}`);
-    }
+    deviceInfo.forEach((device) => {
+      console.info(`DeviceInfo id: ${device.id}`);
+      console.info(`DeviceInfo type: ${device.deviceType}`);
+      console.info(`DeviceInfo role: ${device.deviceRole}`);
+      console.info(`DeviceInfo name: ${device.name}`);
+      console.info(`DeviceInfo address: ${device.address}`);
+      console.info(`DeviceInfo samplerate: ${device.sampleRates[0]}`);
+      console.info(`DeviceInfo channelcount: ${device.channelCounts[0]}`);
+      console.info(`DeviceInfo channelmask: ${device.channelMasks[0]}`);
+    });
   }
 });
 ```
@@ -1554,16 +1564,16 @@ Obtains the output device information of the audio stream. This API uses a promi
 import { BusinessError } from '@kit.BasicServicesKit';
 
 audioRenderer.getCurrentOutputDevices().then((deviceInfo: audio.AudioDeviceDescriptors) => {
-  for (let i = 0; i < deviceInfo.length; i++) {
-    console.info(`DeviceInfo id: ${deviceInfo[i].id}`);
-    console.info(`DeviceInfo type: ${deviceInfo[i].deviceType}`);
-    console.info(`DeviceInfo role: ${deviceInfo[i].deviceRole}`);
-    console.info(`DeviceInfo name: ${deviceInfo[i].name}`);
-    console.info(`DeviceInfo address: ${deviceInfo[i].address}`);
-    console.info(`DeviceInfo samplerate: ${deviceInfo[i].sampleRates[0]}`);
-    console.info(`DeviceInfo channelcount: ${deviceInfo[i].channelCounts[0]}`);
-    console.info(`DeviceInfo channelmask: ${deviceInfo[i].channelMasks[0]}`);
-  }
+  deviceInfo.forEach((device) => {
+    console.info(`DeviceInfo id: ${device.id}`);
+    console.info(`DeviceInfo type: ${device.deviceType}`);
+    console.info(`DeviceInfo role: ${device.deviceRole}`);
+    console.info(`DeviceInfo name: ${device.name}`);
+    console.info(`DeviceInfo address: ${device.address}`);
+    console.info(`DeviceInfo samplerate: ${device.sampleRates[0]}`);
+    console.info(`DeviceInfo channelcount: ${device.channelCounts[0]}`);
+    console.info(`DeviceInfo channelmask: ${device.channelMasks[0]}`);
+  });
 }).catch((err: BusinessError) => {
   console.error(`Get current output devices Fail: ${err}`);
 });
@@ -1590,16 +1600,16 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 try {
   let deviceInfo: audio.AudioDeviceDescriptors = audioRenderer.getCurrentOutputDevicesSync();
-  for (let i = 0; i < deviceInfo.length; i++) {
-    console.info(`DeviceInfo id: ${deviceInfo[i].id}`);
-    console.info(`DeviceInfo type: ${deviceInfo[i].deviceType}`);
-    console.info(`DeviceInfo role: ${deviceInfo[i].deviceRole}`);
-    console.info(`DeviceInfo name: ${deviceInfo[i].name}`);
-    console.info(`DeviceInfo address: ${deviceInfo[i].address}`);
-    console.info(`DeviceInfo samplerate: ${deviceInfo[i].sampleRates[0]}`);
-    console.info(`DeviceInfo channelcount: ${deviceInfo[i].channelCounts[0]}`);
-    console.info(`DeviceInfo channelmask: ${deviceInfo[i].channelMasks[0]}`);
-  }
+  deviceInfo.forEach((device) => {
+    console.info(`DeviceInfo id: ${device.id}`);
+    console.info(`DeviceInfo type: ${device.deviceType}`);
+    console.info(`DeviceInfo role: ${device.deviceRole}`);
+    console.info(`DeviceInfo name: ${device.name}`);
+    console.info(`DeviceInfo address: ${device.address}`);
+    console.info(`DeviceInfo samplerate: ${device.sampleRates[0]}`);
+    console.info(`DeviceInfo channelcount: ${device.channelCounts[0]}`);
+    console.info(`DeviceInfo channelmask: ${device.channelMasks[0]}`);
+  });
 } catch (err) {
   let error = err as BusinessError;
   console.error(`Get current output devices Fail: ${error}`);
@@ -1721,8 +1731,9 @@ Sets the default audio output device. This API uses a promise to return the resu
 
 > **NOTE**
 >
-> - This API applies only to the scenarios where [StreamUsage](arkts-apis-audio-e.md#streamusage) is set to voice message, VoIP voice calls, or VoIP video calls. It supports only receivers, speakers, and system default devices.
-> - This API can be called at any time after an AudioRenderer instance is created. When this API is called, the system registers the specified device as the default built-in audio output device for the application. If an external audio device, such as a Bluetooth speaker or wired headset, is connected when the application starts, the system preferentially uses the external device for audio playback. In the absence of an external device, the system uses the device specified by this API for playback.
+> - This API applies only to the scenarios where [StreamUsage](arkts-apis-audio-e.md#streamusage) is voice message, VoIP voice call, or VoIP video call. It supports the earpiece, speaker, and system default device.
+> - This API can be called at any time after the AudioRenderer is created. The system records the default built-in output device set by the application. When the application starts playback, if an external device such as a Bluetooth headset or a wired headset is connected, the system gives priority to outputting sound from the external device. Otherwise, the system follows the default built-in output device set by the application. For details, see [Setting the Default Audio Output Device](../../media/audio/audio-output-device-switcher.md#setting-the-default-output-device).
+> - This API has a lower priority than [setDefaultOutputDevice](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#setdefaultoutputdevice20) of AudioSessionManager. If the default audio output device is set by using setDefaultOutputDevice of AudioSessionManager, the setting of this API does not take effect.
 
 **System capability**: SystemCapability.Multimedia.Audio.Renderer
 
@@ -2289,9 +2300,12 @@ audioRenderer.off('outputDeviceChangeWithInfo', outputDeviceChangeWithInfoCallba
 
 on(type: 'writeData', callback: AudioRendererWriteDataCallback): void
 
-Subscribes to the audio data write event, which is triggered when audio data needs to be written. This API uses an asynchronous callback to return the result.
+Subscribes to the audio data write callback event (triggered when audio data needs to be written). This API uses an asynchronous callback to return the result.
 
-The callback function is used only to write audio data. Do not call AudioRenderer APIs in it.
+> **NOTE**
+>
+> - The callback function is used only to write audio data. Do not call AudioRenderer-related APIs in the callback function.
+> - To avoid noise caused by discontinuous data when audio playback starts and stops, the system usually performs fade-in and fade-out processing on the audio data within 20 ms at the start and stop.
 
 **System capability**: SystemCapability.Multimedia.Audio.Renderer
 
@@ -2690,7 +2704,7 @@ Sets the playback loudness. This API uses a promise to return the result.
 > **NOTE**
 >
 > - This API applies only to audio streams of the [STREAM_USAGE_MUSIC](../../reference/apis-audio-kit/arkts-apis-audio-e.md#streamusage), [STREAM_USAGE_MOVIE](../../reference/apis-audio-kit/arkts-apis-audio-e.md#streamusage), or [STREAM_USAGE_AUDIOBOOK](../../reference/apis-audio-kit/arkts-apis-audio-e.md#streamusage) type.
-> - Loudness settings are not supported for high-definition channels.
+> - Starting from API version 26.0.0, this API supports loudness settings for high-definition channels. It is not supported in earlier versions.
 > - Due to the buffer between the audio framework and hardware, there may be a delay in the actual effect of loudness adjustment. The delay duration depends on the buffer length.
 > - You are advised to set the loudness before starting playback of different audio streams to achieve the optimal balance effect.
 
@@ -2781,4 +2795,72 @@ let strategy: audio.AudioSessionStrategy = {
 };
 let behavior: number = audio.AudioSessionBehaviorFlags.MUTE_WHEN_INTERRUPTED;
 audioRenderer.setIndependentAudioSessionStrategy(strategy, behavior);
+```
+
+## standby
+
+standby(on: boolean): Promise\<void>
+
+Enters or exits the audio standby state.
+
+The standby state is mainly used when there is no data for a short period during audio playback, for example, when streaming media playback is waiting for network download.
+
+After entering the standby state, the audio path remains unchanged. Only the loop thread that requests data from the application is paused, and actively written data is not received. The data already written to the system continues to be played.
+
+This API can be called to enter the standby state only when the playback stream state is [AudioState](arkts-apis-audio-e.md#audiostate8).STATE_RUNNING. The API can be called again to exit the standby state only in the standby state.
+
+In the standby state, [pause](#pause8), [stop](#stop8), and [release](#release8) can also be called directly to stop playback, but [start](#start8) cannot be called.
+
+This API uses a promise to return the result.
+
+> **NOTE**
+>
+> This API does not change the state obtained through **state**.
+
+**Since:** 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System capability**: SystemCapability.Multimedia.Audio.Renderer
+
+**Parameters**
+
+| Name | type    | Mandatory | Description                                                      |
+| ------ | ------- | ---- | --------------------------------------------------------- |
+| on     | boolean | Yes   | Enters or exits the standby state. The value true indicates entering, and false indicates exiting.         |
+
+**Return value**
+
+| type           | Description                      |
+| -------------- | ------------------------- |
+| Promise\<void> | Promise that returns no value. |
+
+**Error codes**
+
+For details about the error codes, see [Audio Error Codes](errorcode-audio.md).
+
+| ID | Error Message                                    |
+| -------- | ------------------------------------------ |
+| 6800103  | The operation is not allowed in the current state. |
+
+**Example**:
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+
+// Enter the standby state.
+audioRenderer.standby(true).then(() => {
+  console.info('Succeeded in entering standby.');
+  // The data callback is paused, and the written cache continues playback.
+}).catch((err: BusinessError) => {
+  console.error(`Failed to enter standby. Code: ${err.code}, message: ${err.message}`);
+});
+
+// Exit the standby state.
+audioRenderer.standby(false).then(() => {
+  console.info('Succeeded in exiting standby.');
+  // The data callback resumes.
+}).catch((err: BusinessError) => {
+  console.error(`Failed to exit standby. Code: ${err.code}, message: ${err.message}`);
+});
 ```

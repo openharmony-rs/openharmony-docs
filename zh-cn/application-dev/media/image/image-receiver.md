@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / 图片处理服务"]
+description: "介绍如何使用ImageReceiver获取SurfaceId并接收相机预览流图片数据，通过注册imageArrival监听处理每帧图像，适用于双路预览等实时图片消费场景。"
+keywords: [ImageReceiver, 图片接收, SurfaceId, 相机预览流, 双路预览, imageArrival监听, 图像消费]
+doctype: guide
+status: active
+---
+
 # 使用ImageReceiver完成图片接收
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->

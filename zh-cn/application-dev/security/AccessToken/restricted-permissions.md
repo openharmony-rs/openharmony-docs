@@ -341,6 +341,8 @@ HarmonyAppProvision配置文件示例如下所示，修改"bundle-info" &gt; "ap
 
 **授权方式**：系统授权（system_grant）
 
+**支持设备**：PC/2in1 | Tablet
+
 **起始版本**：14
 
 ## ohos.permission.kernel.ALLOW_WRITABLE_CODE_MEMORY
@@ -547,6 +549,7 @@ HarmonyAppProvision配置文件示例如下所示，修改"bundle-info" &gt; "ap
 
 **变更信息**：API 8-15该权限仅向系统应用开放；从API 16开始，在PC/2in1设备上面向普通应用开放，在其余设备上仍仅面向系统应用开放。
 
+<!--Del-->
 ## ohos.permission.kernel.ALLOW_USE_JITFORT_INTERFACE
 
 允许应用调用JITFort接口更新MAP_FORT内存的内容。
@@ -558,6 +561,7 @@ HarmonyAppProvision配置文件示例如下所示，修改"bundle-info" &gt; "ap
 **授权方式**：系统授权（system_grant）
 
 **起始版本**：16
+<!--DelEnd-->
 
 ## ohos.permission.GET_ETHERNET_LOCAL_MAC
 
@@ -770,9 +774,9 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 
 ## ohos.permission.AUTO_RESTORE_MAIN_WINDOW
 
-允许应用使用闪控球的自动恢复到应用主窗口的能力。
+允许创建闪控球的应用在后台时，不通过用户点击闪控球的方式，直接调用[restoreMainWindow](../../reference/apis-arkui/js-apis-floatingBall.md#restoremainwindow)接口将应用自身恢复到前台。
 
-**申请条件**：需要与闪控球权限[ohos.permission.USE_FLOAT_BALL](#ohospermissionuse_float_ball)一起，才可申请此权限。
+**申请条件**：需要与闪控球权限[ohos.permission.USE_FLOAT_BALL](#ohospermissionuse_float_ball)一起使用，才能实现相关功能。
 
 <!--RP69--><!--RP69End-->
 
@@ -890,27 +894,11 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 
 **变更信息**：在API 9-19，该权限面向系统应用开放；从API 20开始，面向普通应用开放。
 
-## ohos.permission.vehicle.CAR_CONTROL
-
-允许应用通过车机查询、设置、订阅对手件状态信息。
-
-<!--RP102--><!--RP102End-->
-
-**权限级别**：system_basic
-
-**授权方式**：系统授权（system_grant）
-
-**支持设备**：Car
-
-**起始版本**：26.0.1
-
 ## ohos.permission.vehicle.STEERINGWHEEL_INFO
 
 允许应用订阅、获取方向盘对手件状态信息。
 
-申请此权限前，需要先申请ohos.permission.vehicle.CAR_CONTROL。
-
-<!--RP102--><!--RP102End-->
+<!--RP126--><!--RP126End-->
 
 **权限级别**：system_basic
 
@@ -924,9 +912,7 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 
 允许应用订阅、获取车内灯光对手件状态信息。
 
-申请此权限前，需要先申请ohos.permission.vehicle.CAR_CONTROL。
-
-<!--RP102--><!--RP102End-->
+<!--RP127--><!--RP127End-->
 
 **权限级别**：system_basic
 
@@ -940,9 +926,7 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 
 允许应用设置车内灯光对手件状态。
 
-申请此权限前，需要先申请ohos.permission.vehicle.CAR_CONTROL。
-
-<!--RP102--><!--RP102End-->
+<!--RP128--><!--RP128End-->
 
 **权限级别**：system_basic
 
@@ -956,9 +940,7 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 
 允许应用订阅、获取行车信息模块对手件状态信息。
 
-申请此权限前，需要先申请ohos.permission.vehicle.CAR_CONTROL。
-
-<!--RP102--><!--RP102End-->
+<!--RP129--><!--RP129End-->
 
 **权限级别**：system_basic
 
@@ -972,9 +954,7 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 
 允许应用订阅、获取加速踏板对手件状态信息。
 
-申请此权限前，需要先申请ohos.permission.vehicle.CAR_CONTROL。
-
-<!--RP102--><!--RP102End-->
+<!--RP130--><!--RP130End-->
 
 **权限级别**：system_basic
 
@@ -988,9 +968,7 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 
 允许应用订阅、获取制动踏板对手件状态信息。
 
-申请此权限前，需要先申请ohos.permission.vehicle.CAR_CONTROL。
-
-<!--RP102--><!--RP102End-->
+<!--RP131--><!--RP131End-->
 
 **权限级别**：system_basic
 
@@ -1114,6 +1092,7 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 
 **起始版本**：22
 
+<!--Del-->
 ## ohos.permission.atomicService.MANAGE_AGING
 
 允许原子化服务申请差异化的老化策略。
@@ -1127,6 +1106,7 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 **支持设备**: Phone | PC/2in1 | Tablet
 
 **起始版本**: 23
+<!--DelEnd-->
 
 ## ohos.permission.ACCESS_USER_FULL_DISK
 
@@ -1338,7 +1318,7 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 
 **起始版本**：10
 
-**变更信息**：API 10-11，ACL使能为false；从API 12开始，变更为true。对于API版本10-24，权限的开放范围为系统应用；从API版本26.0.0开始，开放范围变更为普通应用。
+**变更信息**：API 10-11，是否支持证书授权为false；从API 12开始，变更为true。对于API版本10-24，权限的开放范围为系统应用；从API版本26.0.0开始，开放范围变更为普通应用。
 
 ## ohos.permission.ACCESS_DLP_SERVICE
 
@@ -1384,7 +1364,7 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 
 ## ohos.permission.FLOAT_VIEW
 
-允许应用使用闪控窗。
+允许应用使用闪控窗的能力。
 
 <!--RP78--><!--RP78End-->
 
@@ -1489,6 +1469,22 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 **支持设备**：PC/2in1 | Phone | Tablet
 
 **起始版本**：24
+
+## ohos.permission.vehicle.MDCS_SEAMLESS_SHOW
+
+允许应用访问多屏贯穿显示的能力。
+
+获取此权限后，在车辆支持贯穿显示的基础上，应用可实现在中控屏幕和副驾驶屏幕上贯穿显示。
+
+<!--RP132--><!--RP132End-->
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**支持设备**：Car
+
+**起始版本**：26.0.0
 
 ## ohos.permission.kernel.SUPPORT_LOCAL_PLUGIN
 
@@ -1648,7 +1644,7 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 
 ## ohos.permission.vehicle.MMA_SPATIALACTION
 
-允许车内后排屏上应用调用空间手势接口，完成乘客与屏幕隔空交互。
+允许车载应用调用空间手势接口，完成乘客与屏幕隔空交互。
 
 <!--RP106--><!--RP106End-->
 
@@ -1762,6 +1758,22 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 
 **起始版本**：26.0.1
 
+## ohos.permission.HIDDEN_CAMERA_DETECTION
+
+允许应用检测隐藏摄像头。
+
+获取该权限后，在酒店、民宿等地点，应用可辅助使用人员以检测当前空间是否存在隐藏摄像头，保护用户隐私。
+
+<!--RP120--><!--RP120End-->
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**支持设备**：Phone
+
+**起始版本**：26.0.1
+
 ## ohos.permission.INPUT_RECORDING
 
 允许应用监听输入事件。
@@ -1778,6 +1790,20 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 
 **起始版本**：26.1.0
 
+## ohos.permission.USE_ULTRA_FAST_AUDIO_STREAM
+ 
+允许应用在创建音频播放流或音频录制流时，创建指定超低时延音频模式，从而使得创建出来的音频流在播放或录制时，整体时延低于普通模式。
+
+<!--RP117--><!--RP117End-->
+ 
+**权限级别**：system_basic
+ 
+**授权方式**：系统授权（system_grant）
+ 
+**支持设备**：PC/2in1 | Phone | Tablet
+ 
+**起始版本**：26.1.0
+
 ## ohos.permission.ACCESS_BOARD_INFO
  
 允许应用获取设备硬件信息。
@@ -1791,3 +1817,77 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 **支持设备**：PC/2in1
  
 **起始版本**：26.0.1
+
+## ohos.permission.START_HISHELL_TERMINAL
+
+允许应用启动HiShell命令行终端。
+
+获取该权限后，应用可启动HiShell命令行终端，新建终端页签或新建终端窗口实例。
+
+<!--RP123--><!--RP123End-->
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**支持设备**：PC/2in1 | Tablet
+
+**起始版本**：26.1.0
+
+## ohos.permission.CONTROL_COMPONENT
+
+允许应用管理指定组件是否支持被模拟操控。
+
+获取该权限后，应用可将指定组件标记为禁止模拟操控，使其他应用（如智能体应用）无法通过模拟操控操作该组件。
+
+<!--RP119--><!--RP119End-->
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**支持设备**：Phone | PC/2in1 | Tablet
+
+**起始版本**：26.1.0
+
+## ohos.permission.HOOK_INPUT_EVENT
+
+允许应用拦截输入事件。
+
+<!--RP122--><!--RP122End-->
+
+**权限级别**：system_basic
+
+**授权方式**：手动设置授权（manual_settings）
+
+**支持设备**：PC/2in1
+
+**起始版本**：26.1.0
+
+## ohos.permission.OPERATE_TEXT_ACROSS_APPLICATION
+
+允许应用操作其他应用中已获焦输入框的文本。
+
+<!--RP124--><!--RP124End-->
+
+**权限级别**：system_basic
+
+**授权方式**：manual_settings
+
+**支持设备**：PC/2in1
+
+**起始版本**：26.1.0
+
+## ohos.permission.ACCESS_PUBLIC_FUNCTION
+
+允许应用访问公开函数（Function）。
+
+<!--RP125--><!--RP125End-->
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**支持设备**：PC/2in1
+
+**起始版本**：26.1.0

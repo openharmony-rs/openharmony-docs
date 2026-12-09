@@ -6,7 +6,7 @@
 <!--Designer: @w00373942-->
 <!--Tester: @dong-dongzhen-->
 <!--Adviser: @hu-zhiqiong-->
-<!-- md-trans-meta sourceCommit=d8985113333b8c3c0dd4e2a9924806e724527539 translatedAt=2026-08-20T06:24:26.179Z pushedAt=2026-08-20T12:54:55.353Z -->
+<!-- md-trans-meta sourceCommit=a6d408810bff36c93c0f8322dfb125060e0b8f99 translatedAt=2026-11-30T10:46:51.814Z nl=2 -->
 
 ## When to Use
 
@@ -55,13 +55,17 @@ To implement a driver, create a DriverExtensionAbility in the DevEco Studio proj
      // Receive a message from the application and return the processing result to the client.
      onRemoteMessageRequest(code: number, data: rpc.MessageSequence, reply: rpc.MessageSequence,
        option: rpc.MessageOption) {
-       if (code === REQUEST_CODE) {
-         // Receive the data sent from the application.
-         // When the application calls data.writeString() multiple times to write data, the driver can receive the corresponding data by calling data.readString() for multiple times.
-         let optFir: string = data.readString();
-         // The driver returns the data processing result to the application.
-         // In the example, "Hello" is received and "Hello World" is returned to the application.
-         reply.writeString(optFir + ` World`);
+       try {
+         if (code === REQUEST_CODE) {
+           // Receive the data sent from the application.
+           // When the application calls data.writeString() multiple times to write data, the driver can receive the corresponding data by calling data.readString() for multiple times.
+           let optFir: string = data.readString();
+           // The driver returns the data processing result to the application.
+           // In the example, "Hello" is received and "Hello World" is returned to the application.
+           reply.writeString(optFir + ` World`);
+         }
+       } catch (err) {
+          console.info('testTag', `onRemoteMessageRequest error code is: ${err.code} with info: ${err.message}`);
        }
        return true;
      }
@@ -115,6 +119,9 @@ To implement a driver, create a DriverExtensionAbility in the DevEco Studio proj
        "requestPermissions": [
          {
            "name": "ohos.permission.ACCESS_EXTENSIONAL_DEVICE_DRIVER" // Peripheral-specific permission, which is mandatory.
+         },
+         {
+          "name": "ohos.permission.ACCESS_DDK_DRIVERS"
          }
        ],
        "deliveryWithInstall": true,
@@ -164,19 +171,19 @@ To implement a driver, create a DriverExtensionAbility in the DevEco Studio proj
                "value": "string"
              },
              {
-               "name": "vid," // List of USB vendor IDs. Enter a hex value. Here, the value is the hex value of 4817.
+               "name": "vid", // List of USB vendor IDs. Enter a hex value. Here, the value is the hex value of 4817.
                "value": "0x12D1"
              },
              {
-               "name": "pid," // List of USB product IDs. Enter a hex value. Here, the value is the hex value of 4258.
+               "name": "pid", // List of USB product IDs. Enter a hex value. Here, the value is the hex value of 4258.
                "value": "0x10A2"
              },
              {
-               "name": "launchOnBind," // Whether to enable delayed driver startup. This parameter is optional. The value **true** indicates delayed startup, and the value **false** indicates immediate startup. The value is **false** by default if the specified value is incorrect or the value is left unspecified.
+               "name": "launchOnBind", // Whether to enable delayed driver startup. This parameter is optional. The value true indicates delayed startup, and false indicates immediate startup. The default is false if the value is incorrect or omitted.
                "value": "true"
              },
              {
-               "name": "ohos.permission.ACCESS_DDK_ALLOWED," // Whether to allow DDK access. This parameter is optional. The value **true** indicates that DDK access is allowed, and the value **false** indicates the opposite. The default value is **false** if the specified value is incorrect or the value is left unspecified.
+               "name": "ohos.permission.ACCESS_DDK_ALLOWED", // Whether to allow application access. This parameter is optional. The value true allows access, and false denies it. The default is false if the value is incorrect or omitted.
                "value": "true"
              }
            ]

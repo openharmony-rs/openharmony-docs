@@ -15,7 +15,7 @@ API接口的使用说明，包括参数使用限制和取值范围，请参考[h
 
 | 接口名 | 描述 |
 | -------- | -------- |
-| int OH_HiAppEvent_RegExternalLogCapacityReachedCallback(OH_HiAppEvent_ExternalLogCapacityReachedCallback callback) | 注册external_log日志文件管理者。 |
+| int OH_HiAppEvent_RegExternalLogCapacityReachedCallback(OH_HiAppEvent_ExternalLogCapacityReachedCallback callback) | 注册external_log日志管理者。 |
 
 ## 注册external_log日志管理者开发指导
 
@@ -52,7 +52,9 @@ API接口的使用说明，包括参数使用限制和取值范围，请参考[h
 
 2. 编辑“CMakeLists.txt”文件，添加所需的源文件和动态库。
 
-   ```cmake
+   <!-- @[eventsub_cmake_code](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/cpp/CMakeLists.txt) -->
+   
+   ``` Text
    set(GZ_FILE "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/jsoncpp/src/jsoncpp-1.9.6.tar.gz")
    set(DEST_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../build")
    # 检查是否存在entry/build目录
@@ -88,8 +90,8 @@ API接口的使用说明，包括参数使用限制和取值范围，请参考[h
 
 1. 编辑“napi_init.cpp”文件，定义注册external_log日志管理者相关方法：
 
-    <!-- @[RegisterExternalLogMgr](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/cpp/napi_init.cpp) -->
-
+    <!-- @[RegisterExternalLogMgr](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/cpp/napi_init.cpp) -->    
+    
     ``` C++
     // 定义回调函数
     void OnExternalLogCapacityReached(OH_HiAppEvent_ExternalLog* externalLogArr, uint32_t arrLen)
@@ -97,8 +99,8 @@ API接口的使用说明，包括参数使用限制和取值范围，请参考[h
         OH_LOG_INFO(LogType::LOG_APP, "[ExternalLogMgr_c] onCapacityReached triggered, log count: %{public}u", arrLen);
         for (uint32_t i = 0; i < arrLen; i++) {
             OH_HiAppEvent_ExternalLog* log = &externalLogArr[i];
-            OH_LOG_INFO(LogType::LOG_APP, "[ExternalLogMgr_c] filePath: %{public}s, %{public}lld, %{public}ld,
-                kb event: %{public}d", log->filePath, log->generationTs, log->fileSize, log->event);
+            OH_LOG_INFO(LogType::LOG_APP, "[ExternalLogMgr_c] filePath: %{public}s, %{public}lld, %{public}ld"
+                "kb, event: %{public}d", log->filePath, log->generationTs, log->fileSize, log->event);
             // 应用自行决定删除故障文件 删除返回的前5个文件
             if (i < 5) {
                 remove(log->filePath);
@@ -106,7 +108,7 @@ API接口的使用说明，包括参数使用限制和取值范围，请参考[h
             }
         }
     }
-
+    
     // 注册external_log日志管理者
     static napi_value RegisterExternalLogMgr(napi_env env, napi_callback_info info)
     {
@@ -116,12 +118,14 @@ API接口的使用说明，包括参数使用限制和取值范围，请参考[h
         } else {
             OH_LOG_INFO(LogType::LOG_APP, "[ExternalLogMgr_c] RegExternalLogMgr failed, ret %{public}d", ret);
         }
-
+    
         return {};
     }
     ```
 
 2. 编辑“napi_init.cpp”文件，通过RegisterExternalLogMgr()方法，将注册external_log日志管理者为ArkTS接口：
+
+    <!-- @[ExternalLog_C++_Init](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/cpp/napi_init.cpp) -->
 
     ``` C++
     static napi_value Init(napi_env env, napi_value exports)
@@ -138,15 +142,19 @@ API接口的使用说明，包括参数使用限制和取值范围，请参考[h
 
 3. 编辑“index.d.ts”文件，定义ArkTS接口：   
 
-    ``` ts
+    <!-- @[ExternalLog_Index.d.ts](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/cpp/types/libentry/Index.d.ts) -->
+    
+    ``` TypeScript
     export const registerExternalLogMgr: () => void;
     ```
 
 4. 编辑“EntryAbility.ets”文件，在onCreate()函数中添加接口调用：   
-   
-   ``` ts
-   import testNapi from 'libentry.so';
-   ``` 
+
+    <!-- @[EventSub_Capi_Header](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/ets/entryability/EntryAbility.ets) -->
+    
+    ``` TypeScript
+    import testNapi from 'libentry.so';
+    ```
 
    ``` ts
    // 在onCreate()函数中添加C API接口调用
@@ -172,11 +180,11 @@ API接口的使用说明，包括参数使用限制和取值范围，请参考[h
 
    ```text
    [ExternalLogMgr_c] onCapacityReached triggered, log count: 13
-   [ExternalLogMgr_c] filePath: /data/storage/el2/log/hiappevent/APP_CRASH_1788402790404_27596_0.log, 1788402790404, 183 kb event: 2
+   [ExternalLogMgr_c] filePath: /data/storage/el2/log/hiappevent/APP_CRASH_1788402790404_27596_0.log, 1788402790404, 183kb, event: 1
    [ExternalLogMgr_c] remove file /data/storage/el2/log/hiappevent/APP_CRASH_1788402790404_27596_0.log
    ...
-   [ExternalLogMgr_c] filePath: /data/storage/el2/log/hiappevent/APP_CRASH_1788399327280_26303_0.log, 1788399327280, 515 kb event: 1
+   [ExternalLogMgr_c] filePath: /data/storage/el2/log/hiappevent/APP_CRASH_1788399327280_26303_0.log, 1788399327280, 515kb, event: 1
    [ExternalLogMgr_c] remove file /data/storage/el2/log/hiappevent/APP_CRASH_1788399327280_26303_0.log
    ...
-   [ExternalLogMgr_c] filePath: /data/storage/el2/log/hiappevent/APP_CRASH_1788402913687_48668_0.log, 1788402913687, 518 kb event: 1
+   [ExternalLogMgr_c] filePath: /data/storage/el2/log/hiappevent/APP_CRASH_1788402913687_48668_0.log, 1788402913687, 518kb, event: 1
    ```

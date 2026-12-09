@@ -5,7 +5,7 @@
 <!--Designer: @KejiePeng-->
 <!--Tester: @LiTongguan2026-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=5284e30f06236fe06b1ce39618ec19c1d67b8d4a translatedAt=2026-10-19T01:31:59.391Z pushedAt=2026-10-19T10:19:55.780Z -->
+<!-- md-trans-meta sourceCommit=6e7b55e58dd0ee426a220be9644b6d48faa92192 translatedAt=2026-12-03T02:18:13.579Z nl=2 -->
 
 ## Overview
 

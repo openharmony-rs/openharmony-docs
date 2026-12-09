@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / 图片处理服务"]
+description: "介绍如何使用Image_NativeModule的C API创建ImageSource并完成图片解码，获取PixelMap及图像宽高信息，支持JPEG、PNG、HEIF及专业相机格式，适用于Native层图片处理开发。"
+keywords: [Image_NativeModule, C API图片解码, ImageSourceNative, PixelMap, JPEG, PNG, HEIF, 专业相机格式, CR2]
+doctype: guide
+status: active
+---
+
 # 使用Image_NativeModule完成图片解码
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->

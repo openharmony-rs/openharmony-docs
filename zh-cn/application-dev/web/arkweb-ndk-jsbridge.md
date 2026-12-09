@@ -1,3 +1,11 @@
+---
+kits: ["ArkWeb Kit / 方舟Web"]
+description: "介绍ArkTS与C++混合开发场景下使用ArkWeb Native接口实现JSBridge双向通信，避免ArkTS与C++环境的冗余切换。"
+keywords: [ArkWeb, NDK, JSBridge, registerJavaScriptProxyEx, 权限控制, runJavaScript]
+doctype: guide
+status: active
+---
+
 # 应用侧与前端页面的相互调用(C/C++)
 <!--Kit: ArkWeb-->
 <!--Subsystem: Web-->
@@ -27,7 +35,7 @@
 ## 使用Native接口实现JSBridge通信（推荐）
 原先，Native同步接口不支持返回值，其返回类型固定为void。然而，为满足业务扩展需求，自API version 18起，引入了替代接口，支持bool、string类型的返回值。
 
-另外针对同步接口[registerJavaScriptProxyEx](../reference/apis-arkweb/capi-web-arkweb-controllerapi.md#registerjavascriptproxyex)和异步接口[registerAsyncJavaScriptProxyEx](../reference/apis-arkweb/capi-web-arkweb-controllerapi.md#registerasyncjavascriptproxyex)，新增了参数[permission](#前端页面调用应用侧函数)字段，用于调用权限控制。
+另外针对同步接口[registerJavaScriptProxyEx()](../reference/apis-arkweb/capi-web-arkweb-controllerapi.md#registerjavascriptproxyex)和异步接口[registerAsyncJavaScriptProxyEx()](../reference/apis-arkweb/capi-web-arkweb-controllerapi.md#registerasyncjavascriptproxyex)，新增了参数[permission](#前端页面调用应用侧函数)字段，用于调用权限控制。
 
 ### 接口替代关系
 
@@ -41,9 +49,9 @@
 
 ### 使用Native接口绑定ArkWeb
 
-* ArkWeb组件声明在ArkTS侧，需要用户自定义一个标识webTag，并将webTag通过Node-API传至应用Native侧，后续ArkWeb Native接口使用，均需webTag作为对应组件的唯一标识。
+- ArkWeb组件声明在ArkTS侧，需要用户自定义一个标识webTag，并将webTag通过Node-API传至应用Native侧，后续ArkWeb Native接口使用，均需webTag作为对应组件的唯一标识。
 
-* ArkTS侧
+- ArkTS侧
 
   <!-- @[customize_a_webtag_and_send_it_to_the_native_side_of_the_application](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ArkWebJsInteraction/NdkJsBridge/entry/src/main/ets/pages/Index.ets) -->
   
@@ -60,7 +68,7 @@
   }
   ```
 
-* C++侧
+- C++侧
 
   <!-- @[parse_and_store_webtags](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ArkWebJsInteraction/NdkJsBridgeEX/entry/src/main/cpp/hello.cpp)-->
   
@@ -135,7 +143,7 @@
 
 ### 前端页面调用应用侧函数
 
-通过[registerJavaScriptProxyEx](../reference/apis-arkweb/capi-web-arkweb-controllerapi.md#registerjavascriptproxyex)将应用侧函数注册至前端页面，注册后在下次加载或者重新加载后生效。
+通过[registerJavaScriptProxyEx()](../reference/apis-arkweb/capi-web-arkweb-controllerapi.md#registerjavascriptproxyex)将应用侧函数注册至前端页面，注册后在下次加载或者重新加载后生效。
 
   <!-- @[the_front_end_page_calls_application_side_functions](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ArkWebJsInteraction/NdkJsBridgeEX/entry/src/main/cpp/hello.cpp) -->
   
@@ -215,7 +223,7 @@
 
 ### 应用侧调用前端页面函数
 
-使用[runJavaScript](../reference/apis-arkweb/capi-web-arkweb-controllerapi.md#runjavascript)调用前端页面函数。
+使用[runJavaScript()](../reference/apis-arkweb/capi-web-arkweb-controllerapi.md#runjavascript)调用前端页面函数。
 
   ```c++
   // 构造runJS执行的结构体
@@ -228,7 +236,7 @@
 
 ### 完整示例
 
-* 前端页面代码
+- 前端页面代码
   ```html
   <!-- entry/src/main/resources/rawfile/runJS.html -->
   <!-- runJS.html -->
@@ -298,7 +306,7 @@
   </html>
   ```
 
-* ArkTS侧代码
+- ArkTS侧代码
   <!-- @[interact_with_the_webview_via_the_native_api](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ArkWebJsInteraction/NdkJsBridgeEX/entry/src/main/ets/pages/Index.ets) -->
   
   ``` TypeScript
@@ -357,7 +365,7 @@
   }
   ```
 
-* Node-API侧暴露ArkTS接口
+- Node-API侧暴露ArkTS接口
 
   <!-- @[the_arkts_interface_is_exposed_on_the_node_api_side](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ArkWebJsInteraction/NdkJsBridgeEX/entry/src/main/cpp/types/libentry/Index.d.ts) -->    
   
@@ -367,7 +375,7 @@
   export const runJavaScript: (webName: string, jsCode: string) => void;
   ```
 
-* Node-API侧编译配置`entry/src/main/cpp/CMakeLists.txt`
+- Node-API侧编译配置`entry/src/main/cpp/CMakeLists.txt`
   <!-- @[cmake_lists](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ArkWebJsInteraction/NdkJsBridgeEX/entry/src/main/cpp/CMakeLists.txt) -->
   
   ``` Text
@@ -397,8 +405,8 @@
   target_link_libraries(entry PUBLIC libace_napi.z.so ${hilog-lib} libohweb.so)
   ```
 
-* Node-API层代码
-  <!-- @[node_api_layer_code](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ArkWebJsInteraction/NdkJsBridgeEX/entry/src/main/cpp/hello.cpp) -->  
+- Node-API层代码
+  <!-- @[node_api_layer_code](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ArkWebJsInteraction/NdkJsBridgeEX/entry/src/main/cpp/hello.cpp) -->
   
   ``` C++
   // entry/src/main/cpp/hello.cpp
@@ -437,7 +445,7 @@
       }
   }
   
-  // 示例代码 ，注册了1个对象，2个方法
+  // 示例代码，注册了1个对象，2个方法
   static ArkWeb_JavaScriptValuePtr ProxyMethod1(
       const char *webTag, const ArkWeb_JavaScriptBridgeData *dataArray, size_t arraySize, void *userData)
   {
@@ -739,7 +747,7 @@
   extern "C" __attribute__((constructor)) void RegisterEntryModule(void) { napi_module_register(&demoModule); }
   ```
 
-* Native侧业务代码
+- Native侧业务代码
   <!-- @[the_service_code_on_the_native_side](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ArkWebJsInteraction/NdkJsBridgeEX/entry/src/main/cpp/jsbridge_object.h) -->
   
   ``` C
@@ -849,9 +857,9 @@
 
 ### 使用Native接口绑定ArkWeb
 
-* ArkWeb组件声明在ArkTS侧，需要用户自定义一个标识webTag，并将webTag通过Node-API传至应用Native侧，后续ArkWeb Native接口使用，均需webTag作为对应组件的唯一标识。
+- ArkWeb组件声明在ArkTS侧，需要用户自定义一个标识webTag，并将webTag通过Node-API传至应用Native侧，后续ArkWeb Native接口使用，均需webTag作为对应组件的唯一标识。
 
-* ArkTS侧
+- ArkTS侧
   <!-- @[customize_a_webtag_and_send_it_to_the_native_side_of_the_application](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ArkWebJsInteraction/NdkJsBridge/entry/src/main/ets/pages/Index.ets) -->
   
   ``` TypeScript
@@ -867,7 +875,7 @@
   }
   ```
 
-* C++侧
+- C++侧
   <!-- @[parse_and_store_webtags](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ArkWebJsInteraction/NdkJsBridge/entry/src/main/cpp/hello.cpp)-->
   
   ``` C++
@@ -941,7 +949,7 @@ ArkWeb Native侧需要先获取API结构体，才能调用结构体里的Native 
 
 ### 前端页面调用应用侧函数
 
-通过[registerJavaScriptProxy](../reference/apis-arkweb/capi-web-arkweb-controllerapi.md#registerjavascriptproxy)将应用侧函数注册至前端页面，注册后在下次加载或者重新加载后生效。
+通过[registerJavaScriptProxy()](../reference/apis-arkweb/capi-web-arkweb-controllerapi.md#registerjavascriptproxy)将应用侧函数注册至前端页面，注册后在下次加载或者重新加载后生效。
 
   <!-- @[the_front_end_page_calls_application_side_functions](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ArkWebJsInteraction/NdkJsBridge/entry/src/main/cpp/hello.cpp) -->
   
@@ -960,7 +968,7 @@ ArkWeb Native侧需要先获取API结构体，才能调用结构体里的Native 
 
 ### 应用侧调用前端页面函数
 
-通过[runJavaScript](../reference/apis-arkweb/capi-web-arkweb-controllerapi.md#runjavascript)调用前端页面函数。
+通过[runJavaScript()](../reference/apis-arkweb/capi-web-arkweb-controllerapi.md#runjavascript)调用前端页面函数。
 
   ```c++
   // 构造runJS执行的结构体
@@ -973,7 +981,7 @@ ArkWeb Native侧需要先获取API结构体，才能调用结构体里的Native 
 
 ### 完整示例
 
-* 前端页面代码
+- 前端页面代码
   ```html
   <!-- entry/src/main/resources/rawfile/runJS.html -->
   <!-- runJS.html -->
@@ -1041,7 +1049,7 @@ ArkWeb Native侧需要先获取API结构体，才能调用结构体里的Native 
   </html>
   ```
 
-* ArkTS侧代码
+- ArkTS侧代码
   <!-- @[interact_with_the_webview_via_the_native_api](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ArkWebJsInteraction/NdkJsBridge/entry/src/main/ets/pages/Index.ets) -->
   
   ``` TypeScript
@@ -1100,7 +1108,7 @@ ArkWeb Native侧需要先获取API结构体，才能调用结构体里的Native 
   }
   ```
 
-* Node-API侧暴露ArkTS接口
+- Node-API侧暴露ArkTS接口
   <!-- @[the_arkts_interface_is_exposed_on_the_node_api_side](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ArkWebJsInteraction/NdkJsBridge/entry/src/main/cpp/types/libentry/Index.d.ts) -->
   
   ``` TypeScript
@@ -1109,7 +1117,7 @@ ArkWeb Native侧需要先获取API结构体，才能调用结构体里的Native 
   export const runJavaScript: (webName: string, jsCode: string) => void;
   ```
 
-* Node-API侧编译配置`entry/src/main/cpp/CMakeLists.txt`
+- Node-API侧编译配置`entry/src/main/cpp/CMakeLists.txt`
   <!-- @[cmake_lists](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ArkWebJsInteraction/NdkJsBridge/entry/src/main/cpp/CMakeLists.txt) -->
   
   ``` Text
@@ -1139,7 +1147,7 @@ ArkWeb Native侧需要先获取API结构体，才能调用结构体里的Native 
   target_link_libraries(entry PUBLIC libace_napi.z.so ${hilog-lib} libohweb.so)
   ```
 
-* Node-API层代码
+- Node-API层代码
   <!-- @[node_api_layer_code](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ArkWebJsInteraction/NdkJsBridge/entry/src/main/cpp/hello.cpp) -->  
   
   ``` C++
@@ -1451,7 +1459,7 @@ ArkWeb Native侧需要先获取API结构体，才能调用结构体里的Native 
   extern "C" __attribute__((constructor)) void RegisterEntryModule(void) { napi_module_register(&demoModule); }
   ```
 
-* Native侧业务代码
+- Native侧业务代码
   <!-- @[jsbridge_object_h](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ArkWebJsInteraction/NdkJsBridge/entry/src/main/cpp/jsbridge_object.h) -->
   
   ``` C

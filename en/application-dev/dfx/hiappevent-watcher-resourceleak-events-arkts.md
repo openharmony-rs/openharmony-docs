@@ -6,7 +6,7 @@
 <!--Designer: @peterhuangyu-->
 <!--Tester: @gcw_KuLfPSbe-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=ac0fe5669df91677159af67fa84464beeb446ebe translatedAt=2026-10-31T06:41:24.028Z pushedAt=2026-10-31T07:39:08.000Z nl=1 -->
+<!-- md-trans-meta sourceCommit=978e7fc25fd126765726f832858d781462b8c2ac translatedAt=2026-12-02T02:19:33.675Z nl=1 -->
 
 ## Available APIs
 
@@ -63,7 +63,7 @@ The following example describes how to subscribe to the memory leak event.
    }
    // Set custom configurations for the resource leak event.
    hiAppEvent.setEventConfig(hiAppEvent.event.RESOURCE_OVERLIMIT, configParams);
-   if (deviceInfo.sdkApiVersion >= 24) {  // API version 24 and later supports setting page switch logs.
+   if (deviceInfo.sdkApiVersion >= 24) {  // Page switch log configuration is supported since API version 24.
      // Configure page switch logs.
      let switchLogPolicy : hiAppEvent.EventPolicy = {
        "resourceOverlimitPolicy": {
@@ -300,7 +300,8 @@ The following example describes how to subscribe to the memory leak event.
    {
        napi_property_descriptor desc[] = {
            // ...
-           { "leakMB", nullptr, LeakMB, nullptr, nullptr, nullptr, napi_default, nullptr}
+           { "leakMB", nullptr, LeakMB, nullptr, nullptr, nullptr, napi_default, nullptr},
+           // ...
        };
        napi_define_properties(env, exports, sizeof(desc) / sizeof(desc[0]), desc);
        return exports;

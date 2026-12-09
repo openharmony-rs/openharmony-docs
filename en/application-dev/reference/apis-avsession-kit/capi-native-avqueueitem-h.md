@@ -1,11 +1,11 @@
 # native_avqueueitem.h
 <!--Kit: AVSession Kit-->
 <!--Subsystem: Multimedia-->
-<!--Owner: @ccfriend; @devil_red-->
-<!--Designer: @ccfriend-->
+<!--Owner: @gcw_7KSyM10J; @devil_red-->
+<!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chenmingxi1_huawei-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=ae86e25b503b2764a1425fbbe3cf2e748f4005d8 translatedAt=2026-09-01T13:00:01.529Z pushedAt=2026-09-07T09:34:07.609Z -->
+<!-- md-trans-meta sourceCommit=30f288f1bd2bce024279aca1bb50c85029ceb322 translatedAt=2026-11-30T13:03:13.046Z pushedAt=2026-12-03T09:03:13.440Z nl=1 -->
 
 ## Overview
 
@@ -314,7 +314,7 @@ Sets the duration of a media resource.
 
 | Type| Description|
 | -- | -- |
-| [AVQueueItem_Result](capi-native-avsession-errors-h.md#avqueueitem_result) | **AVQUEUEITEM_SUCCESS**: The function is executed successfully.<br>         **AVQUEUEITEM_ERROR_INVALID_PARAM**:<br>                                        1. The **builder** parameter is **nullptr**.<br>                                        2. The **duration** parameter is **nullptr**.|
+| [AVQueueItem_Result](capi-native-avsession-errors-h.md#avqueueitem_result) | **AVQUEUEITEM_SUCCESS**: The function is executed successfully.<br>         **AVQUEUEITEM_ERROR_INVALID_PARAM**:<br>                                        1. The **builder** parameter is **nullptr**.<br>                                        2. The **duration** parameter is invalid (less than 0). |
 
 ### OH_AVSession_AVMediaDescriptionBuilder_SetMediaUri()
 

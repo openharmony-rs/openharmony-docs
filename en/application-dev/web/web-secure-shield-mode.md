@@ -1,3 +1,11 @@
+---
+kits: ["ArkWeb Kit"]
+description: "Introduces the HTML5 features that are restricted in ArkWeb after Shield Guard Mode is enabled, and guides developers to troubleshoot the impact of disabled capabilities on applications and evaluate compatibility."
+keywords: [Shield Guard Mode, WebAssembly, WebGL, Service Worker, getUserMedia, WebRTC, JIT]
+doctype: guide
+status: active
+---
+
 # Using Secure Shield Mode
 <!--Kit: ArkWeb-->
 <!--Subsystem: Web-->
@@ -5,7 +13,7 @@
 <!--Designer: @spruceovo-->
 <!--Tester: @ghiker-->
 <!--Adviser: @HelloShuo-->
-<!-- md-trans-meta sourceCommit=a40d54eb841d3251f24cd251233d70758a16c2e7 translatedAt=2026-09-21T02:32:33.367Z pushedAt=2026-09-22T01:46:53.686Z -->
+<!-- md-trans-meta sourceCommit=602ca68aa8050d3d8f505fe89a3cbd1b0173d03c translatedAt=2026-11-27T08:30:59.505Z pushedAt=2026-11-28T02:43:48.988Z nl=1 -->
 
 The Secure Shield mode is a system-level security mode provided for users with high security requirements. This mode restricts basic device capabilities to enhance security and effectively defend against targeted attacks through the remote attack surface.
 

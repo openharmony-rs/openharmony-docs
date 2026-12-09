@@ -1,12 +1,11 @@
 # chart
-
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
 <!--Owner: @Zhang-Dong-hui-->
 <!--Designer: @xiangyuan6-->
 <!--Tester: @jiaoaozihao-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=8277d7ec9ce419d430e3a38530a6357fa719f95c translatedAt=2026-07-31T01:14:24.801Z pushedAt=2026-08-03T01:04:27.328Z -->
+<!-- md-trans-meta sourceCommit=d522686e9af45ce3e6a73e24892114a450ee98ce translatedAt=2026-11-30T12:29:55.153Z pushedAt=2026-12-02T10:20:44.730Z nl=1 -->
 
 The **chart** component displays a line chart, bar chart, gauge chart, progress circle chart, loading circle chart, or proportional circle chart.
 
@@ -17,6 +16,7 @@ The **chart** component displays a line chart, bar chart, gauge chart, progress 
 ## Child Components
 
 Not supported.
+
 
 ## Attributes
 
@@ -108,7 +108,7 @@ In addition to the [universal attributes](js-service-widget-common-attributes.md
 
 | Name        | Type    | Default Value | Mandatory  | Description                                      |
 | ---------- | ------ | ---- | ---- | ---------------------------------------- |
-| startColor | Color  | -    | No   | Color of the start position. If this attribute is set, **endColor** must be set. If this attribute is not set, the default color array preset in the system is used. For details about the color values, see the next table.|
+| startColor | Color  | -    | No    | Color of the start position. This attribute must be set together with **endColor**. If this attribute is not set, the default color array preset in the system is used. For details about the color values, see the next table. |
 | endColor   | Color  | -    | No   | Color of the end position. If this attribute is set, **startColor** must be set.<br>If this attribute is not set, the default color array preset in the system is used.|
 | value      | number | 0    | Yes   | Percentage for the current data segment. The maximum value is **100**.                        |
 | name       | string | -    | No   | Name of this data segment.                                |
@@ -131,6 +131,7 @@ For the **gauge** charts, the following attributes are also supported.
 | ------- | ------ | ---- | ---- | ---------------------- |
 | percent | number | 0    | No   | Percentage of the current value to the total value. The value ranges from 0 to 100.|
 
+
 ## Styles
 
 In addition to the [universal styles](js-service-widget-common-styles.md), the following styles are supported.
@@ -139,7 +140,7 @@ In addition to the [universal styles](js-service-widget-common-styles.md), the f
 | ------------ | -------------- | -------------------------- | ---- | ---------------------------------------- |
 | stroke-width | &lt;length&gt; | 32px (**gauge** charts)<br>24px (**rainbow** charts)| No   | Width of the scale bar for **gauge** and **rainbow** charts.                     |
 | start-angle  | &lt;deg&gt;    | 240 (**gauge** charts)<br>0 (**rainbow** charts)    | No   | Start angle of the scale bar for **gauge** and **rainbow** charts, which starts from zero o'clock. The value ranges from 0 to 360.  |
-| total-angle  | &lt;deg&gt;    | 240 (**gauge** charts)<br>360 (**rainbow** charts)  | No   | Total length of the scale bar for **gauge** and **rainbow** charts. The value ranges from –360 to 360. A negative number indicates the anticlockwise direction.|
+| total-angle  | &lt;deg&gt;    | 240 (**gauge** charts)<br>360 (**rainbow** charts)   | No    | Total length of the scale bar for gauge and percentage circle charts. The value ranges from -360 to 360. A negative number indicates the anticlockwise direction from the start point to the end point. |
 | center-x     | &lt;length&gt; | -                          | No   | Center position of the scale bar for **gauge** charts. This style takes precedence over the **position** universal style and<br>must be used together with **center-y** and **radius**.|
 | center-y     | &lt;length&gt; | -                          | No   | Center position of the scale bar for **gauge** charts. This style takes precedence over the **position** universal style and<br>must be used together with **center-x** and **radius**.|
 | radius       | &lt;length&gt; | -                          | No   | Radius of the scale bar for **gauge** charts. This style takes precedence over the **width** and **height** universal style and<br>must be used together with **center-x** and **center-y**.|
@@ -148,14 +149,16 @@ In addition to the [universal styles](js-service-widget-common-styles.md), the f
 | font-family  | Array          | -                          | No   | Font style of the description text. You can use a [custom font](js-service-widget-common-customizing-font.md).|
 | font-size    | &lt;length&gt; | -                          | No   | Font size of the description text.                           |
 
+
 ## Events
 
 The [universal events](js-service-widget-common-events.md) are supported.
 
+
 ## Example
 
 1. Line chart
-
+   
    ```html
    <!-- xxx.hml -->
    <div class="container">
@@ -165,7 +168,7 @@ The [universal events](js-service-widget-common-events.md) are supported.
      </stack>
    </div>
    ```
-
+   
    ```css
    /* xxx.css */
    .container {
@@ -185,7 +188,7 @@ The [universal events](js-service-widget-common-events.md) are supported.
      height: 600px;
    }
    ```
-
+   
    ```json
    // xxx.json
    {
@@ -252,11 +255,11 @@ The [universal events](js-service-widget-common-events.md) are supported.
      }
    }
    ```
-
+   
    ![string-diagram](figures/string-diagram.png)
 
 2. Bar chart
-
+   
    ```html
    <!-- xxx.hml -->
    <div class="container">
@@ -266,7 +269,7 @@ The [universal events](js-service-widget-common-events.md) are supported.
      </stack>
    </div>
    ```
-
+   
    ```css
    /* xxx.css */
    .container {
@@ -286,7 +289,7 @@ The [universal events](js-service-widget-common-events.md) are supported.
      height: 400px;
    }
    ```
-
+   
    ```json
    {
      "data": {
@@ -320,11 +323,11 @@ The [universal events](js-service-widget-common-events.md) are supported.
      }
    }
    ```
-
+    
    ![barchart](figures/barchart.PNG)
 
 3. Gauge chart
-
+   
    ```html
    <!-- xxx.hml -->
    <div class="container">
@@ -333,7 +336,7 @@ The [universal events](js-service-widget-common-events.md) are supported.
      </div>
    </div>
    ```
-
+   
    ```css
    /* xxx.css */
    .container {
@@ -350,5 +353,5 @@ The [universal events](js-service-widget-common-events.md) are supported.
      weights: 4, 2, 1;
    }
    ```
-
+   
    ![gauge](figures/gauge.PNG)

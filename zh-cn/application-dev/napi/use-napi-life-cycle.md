@@ -1,5 +1,5 @@
 ---
-kits: ["ArkTS / 方舟编程语言"]
+kits: ["ArkTS Kit / 方舟编程语言"]
 description: "介绍使用Node-API接口进行生命周期相关开发，包括scope管理napi_value生命周期、napi_ref引用管理延长对象生命周期、垃圾回收回调等，避免内存泄漏和use-after-free。"
 keywords: [Node-API, 生命周期, napi_value, napi_ref, handle_scope, 作用域管理, 引用管理, 垃圾回收, escapable_scope]
 doctype: guide
@@ -177,7 +177,7 @@ napi_value NewObject(napi_env env, napi_callback_info info)
     napi_create_string_utf8(env, "Hello from Node-API!", NAPI_AUTO_LENGTH, &value);
     // 将属性设置到对象上
     napi_set_property(env, object, name, value);
-    //result离开作用域后，对象句柄（handle）跟随释放，返回到ArkTS侧的对象由ArkTS侧管理
+    // object离开作用域后，对象句柄（handle）跟随释放，返回到ArkTS侧的对象由ArkTS侧管理
     return object;
 }
 // NewObject调用函数结束后框架层会close scope

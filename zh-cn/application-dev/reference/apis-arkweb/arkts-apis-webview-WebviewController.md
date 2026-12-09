@@ -397,7 +397,7 @@ struct WebComponent {
    }
    ```
 
-   在“src\main\resources\rawfile”文件夹下创建index.html：
+   在“src/main/resources/rawfile”文件夹下创建index.html：
    ```html
    <!-- index.html -->
    <!DOCTYPE html>
@@ -2813,6 +2813,9 @@ getZoomFactor(): number
 > **说明：**
 >
 > - 本接口返回当前Web组件实际生效的页面缩放倍率。该倍率可能由本Controller通过[setZoomFactor](#setzoomfactor)设置，也可能在`zoomControlAccess`开启时由用户通过Ctrl+'-/+'或Ctrl+鼠标滚轮/触摸板调整，还可能受其他同Host Web组件的缩放操作影响，因此不一定等于本Controller上次设置的值。
+>
+> - 当设置的倍率已生效且未被其他操作改变时，由于内部浮点换算，查询值可能与设置后预期的倍率存在小于`0.001`的数值差异。例如，设置为`5`时可能查询到`4.999999999999999`，不影响页面缩放效果。
+>
 > - 浏览器实例尚未创建时，`getZoomFactor`返回默认值`1.0`，不会返回尚待应用的设置值。
 
 **起始版本：** 26.1.0
@@ -4003,7 +4006,7 @@ struct WebComponent {
 
 removeCache(clearRom: boolean): void
 
-清除应用内所有Webview产生的资源缓存。
+清除与当前WebView上下文相关的资源缓存。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -6087,6 +6090,48 @@ export default class EntryAbility extends UIAbility {
 }
 ```
 
+## getDefaultUserAgentLite
+
+static getDefaultUserAgentLite(): string
+
+获取默认User-Agent的轻量接口，查询过程中不触发ArkWeb内核初始化。Lite指轻量化实现，即无需初始化ArkWeb内核即可获取默认User-Agent。
+
+> **说明：**
+>
+> - 与[getDefaultUserAgent](#getdefaultuseragent14)不同，本接口不会触发ArkWeb内核初始化，因此可在应用启动阶段调用，将默认User-Agent上报服务器，且不产生内核初始化带来的额外内存开销。
+>
+> - 与[getUserAgent](#getuseragent)的区别：getUserAgent为实例方法，需在关联Web组件后调用，返回当前Web组件使用的用户代理，若已通过[setCustomUserAgent](#setcustomuseragent10)设置自定义用户代理，则返回自定义值；本接口为静态方法，无需关联Web组件，始终返回默认User-Agent。
+>
+> - 若ArkWeb引擎库不可用，则返回空字符串。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Web.Webview.Core
+
+**返回值：**
+
+| 类型     | 说明           |
+| ------ | ------------ |
+| string | ArkWeb默认User-Agent字符串，若未通过[setCustomUserAgent](#setcustomuseragent10)设置自定义用户代理，ArkWeb内核初始化完成后与[getUserAgent](#getuseragent)返回值一致。 |
+
+**示例：**
+
+```ts
+// EntryAbility.ets
+import { webview } from '@kit.ArkWeb';
+import { AbilityConstant, UIAbility, Want } from '@kit.AbilityKit';
+
+export default class EntryAbility extends UIAbility {
+  onCreate(want: Want, launchParam: AbilityConstant.LaunchParam) {
+    console.info("EntryAbility onCreate");
+    let defaultUserAgent = webview.WebviewController.getDefaultUserAgentLite();
+    console.info("defaultUserAgent: " + defaultUserAgent);
+  }
+}
+```
+
 ## enableAdsBlock<sup>12+</sup>
 
 enableAdsBlock(enable: boolean): void
@@ -7435,7 +7480,7 @@ struct WebComponent {
 
 ## setServiceWorkerWebSchemeHandler<sup>12+</sup>
 
-setServiceWorkerWebSchemeHandler(scheme: string, handler: WebSchemeHandler): void
+static setServiceWorkerWebSchemeHandler(scheme: string, handler: WebSchemeHandler): void
 
 为当前应用的所有Web组件设置WebSchemeHandler，用于拦截ServiceWorker中指定scheme的请求。
 
@@ -7487,7 +7532,7 @@ struct WebComponent {
 
 ## clearServiceWorkerWebSchemeHandler<sup>12+</sup>
 
-clearServiceWorkerWebSchemeHandler(): void
+static clearServiceWorkerWebSchemeHandler(): void
 
 清除应用中设置的所有用于拦截ServiceWorker的WebSchemeHandler。
 
@@ -8781,24 +8826,24 @@ setPathAllowingUniversalAccess放开目录的跨域访问限制是一个高风�
 
 1. 应用文件目录的子目录（应用文件目录通过Ability Kit中的[Context.filesDir](../apis-ability-kit/js-apis-inner-application-context.md#属性)获取），例如：
 
-   * /data/storage/el2/base/files/example
-   * /data/storage/el2/base/haps/entry/files/example
+   - /data/storage/el2/base/files/example
+   - /data/storage/el2/base/haps/entry/files/example
 
 2. 应用资源目录及其子目录（应用资源目录通过Ability Kit中的[Context.resourceDir](../apis-ability-kit/js-apis-inner-application-context.md#属性)获取），例如：
 
-   * /data/storage/el1/bundle/entry/resources/resfile
-   * /data/storage/el1/bundle/entry/resources/resfile/example
+   - /data/storage/el1/bundle/entry/resources/resfile
+   - /data/storage/el1/bundle/entry/resources/resfile/example
 
 3. 从API version 21开始，还包括了应用缓存目录及其子目录（应用缓存目录通过Ability Kit中的[Context.cacheDir](../apis-ability-kit/js-apis-inner-application-context.md#属性)获取），例如：
 
-   * /data/storage/el2/base/cache
-   * /data/storage/el2/base/haps/entry/cache/example
-   * 设置的目录路径中，不允许包含cache/web，否则会抛出异常码401。如果设置目录路径是cache，cache/web也不允许访问。
+   - /data/storage/el2/base/cache
+   - /data/storage/el2/base/haps/entry/cache/example
+   - 设置的目录路径中，不允许包含cache/web，否则会抛出异常码401。如果设置目录路径是cache，cache/web也不允许访问。
 
 4. 从API version 21开始，还包括了应用临时目录及其子目录（应用临时目录通过Ability Kit中的[Context.tempDir](../apis-ability-kit/js-apis-inner-application-context.md#属性)获取），例如：
 
-   * /data/storage/el2/base/temp
-   * /data/storage/el2/base/haps/entry/temp/example
+   - /data/storage/el2/base/temp
+   - /data/storage/el2/base/haps/entry/temp/example
 
 当路径列表中有其中一个路径不满足以上条件之一，则会抛出异常码401，并且设置路径列表失败。当设置的路径列表为空，则file协议可访问范围以[fileAccess](./arkts-basic-components-web-attributes.md#fileaccess)的行为为准。
 
@@ -9649,8 +9694,8 @@ static setWebDebuggingAccess(webDebuggingAccess: boolean, port: number): void
 
 设置是否启用无线网页调试功能，默认不开启。
 
-* 当没有指定端口port时，该接口等同于[setWebDebuggingAccess](#setwebdebuggingaccess)接口，ArkWeb会启动一个本地domain socket监听。
-* 当指定了端口port时，ArkWeb会启动一个tcp socket监听。这时可以无线调试网页。详情请参考[无线调试](../../web/web-debugging-with-devtools.md#无线调试)。
+- 当没有指定端口port时，该接口等同于[setWebDebuggingAccess](#setwebdebuggingaccess)接口，ArkWeb会启动一个本地domain socket监听。
+- 当指定了端口port时，ArkWeb会启动一个tcp socket监听。这时可以无线调试网页。详情请参考[无线调试](../../web/web-debugging-with-devtools.md#无线调试)。
 
 由于小于1024的端口号作为熟知或系统端口，在操作系统上需要特权才能开启，因此port的取值必须大于1024，否则该接口会抛出异常。
 
@@ -10759,7 +10804,7 @@ setSiteIsolationMode(mode: SiteIsolationMode): void
 
 设置站点隔离模式。站点隔离机制将不同源的网站隔离在不同的渲染进程中，减少跨域攻击面。例如：PC等设备上，在未启用站点隔离模式时，原有进程模型是每一个Tab对应一个渲染进程，开启站点隔离后，一个Tab下不同源的Iframe可在独立的渲染进程中运行。
 
-对于仅加载可信网页的第三方应用，可以关闭此功能，以提升性能并减少内存占用，同时减少跨域访问的拦截。默认值根据不同的设备而定，PC/Table采用严格站点隔离[SiteIsolationMode.STRICT](./arkts-apis-webview-e.md#siteisolationmode21)，Phone默认部分站点隔离[SiteIsolationMode.PARTIAL](./arkts-apis-webview-e.md#siteisolationmode21)。[坚盾守护模式](../../web/web-secure-shield-mode.md)下采用严格站点隔离。
+对于仅加载可信网页的第三方应用，可以关闭此功能，以提升性能并减少内存占用，同时减少跨域访问的拦截。默认值根据不同的设备而定，PC/Tablet采用严格站点隔离[SiteIsolationMode.STRICT](./arkts-apis-webview-e.md#siteisolationmode21)，Phone默认部分站点隔离[SiteIsolationMode.PARTIAL](./arkts-apis-webview-e.md#siteisolationmode21)。[坚盾守护模式](../../web/web-secure-shield-mode.md)下采用严格站点隔离。
 
 > **说明：**
 >
@@ -11075,9 +11120,11 @@ static setUserAgentClientHintsEnabled(enabled: boolean): void
 
 > **说明：**
 >
-> User-Agent Client Hints（UA-CH）是一种替代传统User-Agent字符串的隐私保护机制，通过按需请求和结构化数据传递客户端信息，减少过度追踪风险。
+> - User-Agent Client Hints（UA-CH）是一种替代传统User-Agent字符串的隐私保护机制，通过按需请求和结构化数据传递客户端信息，减少过度追踪风险。
 >
-> 不使用该方法时，默认不开启User-Agent Client Hints功能。
+> - 不使用该方法时，默认不开启User-Agent Client Hints功能。
+>
+> - 在调用本接口前，若Web内核尚未初始化（即未创建Web组件且未调用[initializeWebEngine](#initializewebengine)），必须先调用[initializeWebEngine](#initializewebengine)完成初始化，否则接口调用无效。
 
 **系统能力：**  SystemCapability.Web.Webview.Core
 
@@ -11560,7 +11607,9 @@ struct WebComponent {
 </html>
 ```
 
-> **示例说明：** 示例中使用的`iframe_error.html`文件需放置在应用资源的`resources/rawfile/`目录下，该HTML文件中包含一个加载失败URL的iframe，用于触发subframe错误页。
+> **说明：**
+>
+> 示例中使用的`iframe_error.html`文件需放置在应用资源的`resources/rawfile/`目录下，该HTML文件中包含一个加载失败URL的iframe，用于触发subframe错误页。
 
 ## getSubframeErrorPageEnabled
 
@@ -11596,14 +11645,16 @@ getSubframeErrorPageEnabled(): boolean
 
 enableAutoReload(enable: boolean): void
 
-设置是否启用错误页面的自动重载。
+设置是否启用错误页面的自动重新加载。
 
-启用后，Web组件会在出现网络错误时自动重试加载，每次重试的时间间隔依次为：1s → 5s → 30s → 1min → 5min → 10min → 30min。最多重试7次后停止。
+启用后，Web组件会在出现网络错误时自动重新加载，每次重试的时间间隔依次为：1s → 5s → 30s → 1min → 5min → 10min → 30min。最多重试7次后停止。
 
 > **说明：**
 >
 > - 只有网络错误才会触发自动重新加载。不包括以下内容：证书错误、SSL（安全套接字层）协议错误、身份验证错误、POST请求、非HTTP(S)协议和客户端拦截的错误。
+>
 > - 自动重新加载不会影响[onOverrideErrorPage](./arkts-basic-components-web-events.md#onoverrideerrorpage20)回调。
+>
 > - 当触发自动重新加载时，每次重试时[onErrorReceive](./arkts-basic-components-web-events.md#onerrorreceive)回调都会被重新调用。
 
 **起始版本：** 26.1.0
@@ -11616,7 +11667,7 @@ enableAutoReload(enable: boolean): void
 
 | 参数名   | 类型    | 必填 | 说明                      |
 | -------- | ------- | ---- | -------------------------------------- |
-| enable | boolean | 是 | 是否启用自动重载。true表示启用，false表示不启用。|
+| enable | boolean | 是 | 是否启用自动重新加载。true表示启用，false表示不启用。|
 
 **错误码：**
 
@@ -11624,7 +11675,7 @@ enableAutoReload(enable: boolean): void
 
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
-| 17100001 | Init error. The WebviewController must be associated with a Web component. |
+| 17100001 | Init error. The WebviewController must be associated with a Web component. Ensure that the WebviewController is associated with a Web component before calling this API. |
 
 **示例：**
 
@@ -11641,11 +11692,11 @@ struct WebComponent {
     Column() {
       Web({ src: 'www.example.com', controller: this.controller })
         .onControllerAttached(() => {
-          // 启用错误页面的自动重载
+          // 启用错误页面的自动重新加载
           this.controller.enableAutoReload(true);
           // 查询是否已启用
           let isEnabled: boolean = this.controller.isAutoReloadEnabled();
-          console.info("已启用自动重载: " + isEnabled);
+          console.info("已启用自动重新加载: " + isEnabled);
         })
     }
   }
@@ -11656,7 +11707,7 @@ struct WebComponent {
 
 isAutoReloadEnabled(): boolean
 
-获取是否启用错误页面的自动重载。
+获取是否启用错误页面的自动重新加载。
 
 **起始版本：** 26.1.0
 
@@ -11668,7 +11719,625 @@ isAutoReloadEnabled(): boolean
 
 | 类型                 | 说明                      |
 | -------------------- | ------------------------- |
-| boolean | 是否使能自动重新加载。如果启用，则返回true，否则返回false。|
+| boolean | 是否启用自动重新加载。如果启用，则返回true，否则返回false。|
+
+**错误码：**
+
+以下错误码的详细介绍请参见[Webview错误码](errorcode-webview.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 17100001 | Init error. The WebviewController must be associated with a Web component. Ensure that the WebviewController is associated with a Web component before calling this API. |
+
+**示例：**
+
+完整示例代码参考[enableAutoReload](#enableautoreload)。
+
+## setNavigationThrottle
+
+setNavigationThrottle(throttle: NavigationThrottle): void
+
+设置NavigationThrottle，在四个导航阶段拦截Web组件的导航请求，由应用决策放行、取消或挂起。
+
+> **说明：**
+>
+> - 每个WebviewController至多一个生效的NavigationThrottle，重复调用本接口会替换旧实例，被替换的实例不再收到回调。
+>
+> - 本接口不影响[onOverrideUrlLoading](./arkts-basic-components-web-events.md#onoverrideurlloading12)。两者同时设置时，先回调onOverrideUrlLoading，其返回true（应用接管）时本次导航不再触发NavigationThrottle回调。
+>
+> - 需在WebviewController关联Web组件后调用，否则抛出错误码17100001。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.Web.Webview.Core
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| throttle | [NavigationThrottle](./arkts-apis-webview-NavigationThrottle.md) | 是 | 导航拦截器实例。传入undefined或null时清除当前设置的NavigationThrottle，清除后导航行为与未注册时一致。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[Webview错误码](errorcode-webview.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
+| 17100001 | Init error. The WebviewController must be associated with a Web component. |
+
+**示例：**
+
+```ts
+// xxx.ets
+import { webview } from '@kit.ArkWeb';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+class MyThrottle implements webview.NavigationThrottle {
+  willStartRequest(info: webview.NavigationInfo,
+    callback: webview.DeferThrottleCallback): webview.NavigationThrottleAction {
+    // 拦截未授权外链，其余放行。
+    if (!info.url.startsWith('https://www.example.com')) {
+      return webview.NavigationThrottleAction.CANCEL;
+    }
+    return webview.NavigationThrottleAction.PROCEED;
+  }
+
+  willRedirectRequest(info: webview.NavigationInfo,
+    callback: webview.DeferThrottleCallback): webview.NavigationThrottleAction {
+    return webview.NavigationThrottleAction.PROCEED;
+  }
+
+  willProcessResponse(info: webview.NavigationInfo,
+    callback: webview.DeferThrottleCallback): webview.NavigationThrottleAction {
+    return webview.NavigationThrottleAction.PROCEED;
+  }
+
+  willFailRequest(info: webview.NavigationInfo,
+    callback: webview.DeferThrottleCallback): webview.NavigationThrottleAction {
+    return webview.NavigationThrottleAction.PROCEED;
+  }
+}
+
+@Entry
+@Component
+struct WebComponent {
+  controller: webview.WebviewController = new webview.WebviewController();
+
+  build() {
+    Column() {
+      Button('setNavigationThrottle')
+        .onClick(() => {
+          try {
+            this.controller.setNavigationThrottle(new MyThrottle());
+          } catch (error) {
+            console.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+          }
+        })
+      Web({ src: 'https://www.example.com', controller: this.controller })
+    }
+  }
+}
+```
+
+## setNavigationEntryUserData
+
+setNavigationEntryUserData(key: string, value: string): void
+
+在当前导航条目上设置用户数据的键值对。
+
+用户数据与导航条目生命周期相关联。当前导航条目是指导航历史记录中的活动条目。当条目被销毁时（例如，通过历史导航或clearHistory）会清除用户数据。如果已存在相同键的用户数据，则原值会被覆盖。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.Web.Webview.Core
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名 | 类型   | 必填 | 说明             |
+| ------ | ------ | ---- | ---------------- |
+| key    | string | 是   | 用户数据的键。 |
+| value  | string | 是   | 用户数据的值。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[Webview错误码](errorcode-webview.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 17100001 | Init error. The WebviewController must be associated with a Web component. Ensure that the WebviewController is associated with a Web component before calling this API. |
+
+**示例：**
+
+```ts
+// xxx.ets
+import { webview } from '@kit.ArkWeb';
+
+@Entry
+@Component
+struct WebComponent {
+  controller: webview.WebviewController = new webview.WebviewController();
+
+  build() {
+    Column() {
+      Web({ src: 'www.example.com', controller: this.controller })
+        .onControllerAttached(() => {
+          // 在当前导航条目上设置用户数据
+          this.controller.setNavigationEntryUserData('key', 'value');
+          // 获取用户数据
+          let value: string = this.controller.getNavigationEntryUserData('key');
+          console.info("获取用户数据: " + value);
+          // 删除用户数据
+          this.controller.removeNavigationEntryUserData('key');
+        })
+    }
+  }
+}
+```
+
+## getNavigationEntryUserData
+
+getNavigationEntryUserData(key: string): string
+
+获取与当前导航条目的指定键关联的用户数据值。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.Web.Webview.Core
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名 | 类型   | 必填 | 说明             |
+| ------ | ------ | ---- | ---------------- |
+| key    | string | 是   | 用户数据的键。 |
+
+**返回值：**
+
+| 类型   | 说明                                       |
+| ------ | ------------------------------------------ |
+| string | 用户数据的值。如果键不存在，则返回为空字符串。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[Webview错误码](errorcode-webview.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 17100001 | Init error. The WebviewController must be associated with a Web component. Ensure that the WebviewController is associated with a Web component before calling this API. |
+
+**示例：**
+
+完整示例代码参考[setNavigationEntryUserData](#setnavigationentryuserdata)。
+
+## removeNavigationEntryUserData
+
+removeNavigationEntryUserData(key: string): void
+
+从当前导航条目中删除与指定键关联的用户数据。如果键不存在，则此API不执行任何操作。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.Web.Webview.Core
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名 | 类型   | 必填 | 说明                     |
+| ------ | ------ | ---- | ------------------------ |
+| key    | string | 是   | 要删除的用户数据的键。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[Webview错误码](errorcode-webview.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 17100001 | Init error. The WebviewController must be associated with a Web component. Ensure that the WebviewController is associated with a Web component before calling this API. |
+
+**示例：**
+
+完整示例代码参考[setNavigationEntryUserData](#setnavigationentryuserdata)。
+
+## setDataDirectorySuffix
+
+static setDataDirectorySuffix(suffix: string): void
+
+设置当前进程 ArkWeb 的数据目录后缀。
+
+> **说明：**
+>
+> 同一应用不同进程的Web组件共享一份数据目录(cookie/缓存/存储)，多账号、多业务线数据互相污染。
+> 
+> 通过本接口为进程设置数据目录后缀后，该进程内Web引擎初始化时的用户数据目录将由默认的 `<filesDir>/../files/__arkweb`、`<filesDir>/../cache/web` 变为 
+> `<filesDir>/../files/__arkweb_<suffix>`、`<filesDir>/../cache/web_<suffix>`，从而实现按后缀的数据隔离。
+>
+> 该接口为全局静态API，必须在initializeWebEngine()初始化内核之前调用，否则设置无效。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.Web.Webview.Core
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| -------- | -------- | ---- | ------------------------------------------------------------ |
+| suffix | string | 是 | 数据目录后缀。仅支持字母与数字，长度为 1~128。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[Webview错误码](errorcode-webview.md)、[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | ------------------------------------------------------------ |
+| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed. The suffix only supports letters and digits with length 1 to 128. |
+| 17100025 | Engine already initialized. The suffix must be set before the web engine is initialized. |
+| 17100026 | Data directory suffix has already been set. Only one suffix can be set per process. |
+
+**示例：**
+
+```ts
+// EntryAbility.ets
+import { AbilityConstant, UIAbility, Want } from '@kit.AbilityKit';
+import { webview } from '@kit.ArkWeb';
+
+export default class EntryAbility extends UIAbility {
+  onCreate(want: Want, launchParam: AbilityConstant.LaunchParam) {
+    console.info("EntryAbility onCreate");
+    webview.WebviewController.setDataDirectorySuffix("myCustomSuffix");
+    if (webview.WebviewController.getDataDirectorySuffix() == "myCustomSuffix") {
+      console.info("DataDirectorySuffix is set to myCustomSuffix");
+    }
+    console.info("EntryAbility onCreate done");
+    webview.WebviewController.initializeWebEngine();
+  }
+}
+```
+
+## getDataDirectorySuffix
+
+static getDataDirectorySuffix(): string
+
+获取当前进程通过setDataDirectorySuffix设置的数据目录后缀。
+
+本接口仅返回已记录的后缀，不需要在Web内核初始化之前调用。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.Web.Webview.Core
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**返回值：**
+
+| 类型 | 说明 |
+| ------ | ------------------------------------------------ |
+| string | 当前进程的数据目录后缀；未设置时返回空字符串。 |
+
+**示例：**
+
+```ts
+// pages/Index.ets
+import { webview } from '@kit.ArkWeb';
+
+@Entry
+@Component
+struct WebComponent {
+  controller: webview.WebviewController = new webview.WebviewController();
+
+  build() {
+    Column() {
+      Button('getDataDirectorySuffix')
+        .onClick(() => {
+          const suffix: string = webview.WebviewController.getDataDirectorySuffix();
+          console.info(`DataDirectorySuffix is ${suffix}`);
+        })
+      Web({ src: 'https://www.example.com', controller: this.controller })
+    }
+  }
+}
+```
+
+## removeVisitedLinksSince
+
+static removeVisitedLinksSince(date: Date, callback: Callback\<void\>): void
+
+删除指定日期之后发生变化的已访问链接记录。使用callback异步回调。
+
+本接口是静态方法，通过`WebviewController`类调用。日期用于指定删除的起始时间，不用于删除该日期之前的过期记录。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Web.Webview.Core
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| date | Date | 是 | 数据删除的时间点，删除该日期之后发生变化的已访问链接记录。 |
+| callback | Callback\<void\> | 是 | 回调函数，用于返回结果。 |
+
+**示例：**
+
+```ts
+// xxx.ets
+import { webview } from '@kit.ArkWeb';
+
+@Entry
+@Component
+struct WebComponent {
+  controller: webview.WebviewController = new webview.WebviewController();
+  // 保存时间分界，便于删除此后产生的已访问链接记录。
+  removeSince: Date = new Date();
+
+  build() {
+    Column() {
+      Button('remove visited links (callback)')
+        .onClick(() => {
+          webview.WebviewController.removeVisitedLinksSince(this.removeSince, () => {
+            console.info('Visited link removal completed.');
+          });
+        })
+      Web({ src: 'https://www.example.com', controller: this.controller })
+        .visitedLinkPersistEnabled(true)
+    }
+  }
+}
+```
+
+## removeVisitedLinksSince
+
+static removeVisitedLinksSince(date: Date): Promise\<void\>
+
+删除指定日期之后发生变化的已访问链接记录。使用Promise异步回调。
+
+本接口是静态方法，通过`WebviewController`类调用。日期用于指定删除的起始时间，不用于删除该日期之前的过期记录。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Web.Webview.Core
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| date | Date | 是 | 数据删除的时间点，删除该日期之后发生变化的已访问链接记录。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| ---- | ---- |
+| Promise\<void\> | Promise对象，无返回结果。 |
+
+**示例：**
+
+```ts
+// xxx.ets
+import { webview } from '@kit.ArkWeb';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+@Entry
+@Component
+struct WebComponent {
+  controller: webview.WebviewController = new webview.WebviewController();
+  // 保存时间分界，便于删除此后产生的已访问链接记录。
+  removeSince: Date = new Date();
+
+  build() {
+    Column() {
+      Button('remove visited links (promise)')
+        .onClick(() => {
+          webview.WebviewController.removeVisitedLinksSince(this.removeSince)
+            .then(() => {
+              console.info('Visited link removal completed.');
+            })
+            .catch((error: BusinessError) => {
+              console.error(`Failed to remove visited links. Code: ${error.code}, message: ${error.message}`);
+            });
+        })
+      Web({ src: 'https://www.example.com', controller: this.controller })
+        .visitedLinkPersistEnabled(true)
+    }
+  }
+}
+```
+
+## setWebSiteConfigCallback
+
+setWebSiteConfigCallback(callback: OnQueryWebSiteConfigCallback): void
+
+注册Web组件级站点配置查询回调，主要用于普通网页导航场景。ArkWeb内核执行此类导航时会以[WebSiteConfigParams](./arkts-apis-webview-i.md#websiteconfigparams)为入参同步调用该回调来获取站点配置。回调必须返回[WebSiteConfigResult](./arkts-apis-webview-i.md#websiteconfigresult)作为站点配置。
+
+> **说明：**
+>
+> - 此回调在UI线程同步调用，请勿在回调中执行耗时操作。
+>
+> - 回调返回结果中的userAgent字段为空字符串时，使用ArkWeb默认User-Agent。
+>
+> - 回调返回结果中的viewportWidth字段为0时，使用默认视口宽度。
+>
+> - 仅保留一个回调，再次调用本接口将替换先前注册的回调；传入**null**表示清除当前已注册的回调。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.Web.Webview.Core
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| callback | [OnQueryWebSiteConfigCallback](./arkts-apis-webview-t.md#onquerywebsiteconfigcallback) | 是 | 站点配置查询回调。传入**null**表示清除当前已注册的回调。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[Webview错误码](errorcode-webview.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 17100001 | Init error. The WebviewController must be associated with a Web component. |
+
+**示例：**
+
+```ts
+// xxx.ets
+import { webview } from '@kit.ArkWeb';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+@Entry
+@Component
+struct WebComponent {
+  controller: webview.WebviewController = new webview.WebviewController();
+
+  build() {
+    Column() {
+      Button('clearWebSiteConfigCallback')
+        .onClick(() => {
+          try {
+            // 传入null清除已注册的回调
+            this.controller.setWebSiteConfigCallback(null);
+          } catch (error) {
+            console.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+          }
+        })
+      Web({ src: 'https://www.example.com', controller: this.controller })
+        .onControllerAttached(() => {
+          try {
+            // 注册Web组件级站点配置查询回调
+            this.controller.setWebSiteConfigCallback(
+              (params: webview.WebSiteConfigParams): webview.WebSiteConfigResult => {
+                console.info(`query url: ${params.url}, source: ${params.source}`);
+                const result: webview.WebSiteConfigResult = {
+                  userAgent: 'Mozilla/5.0 (Phone; OpenHarmony) AppleWebKit/537.36 (KHTML, like Gecko) CustomUA/1.0',
+                  viewportWidth: 360
+                };
+                return result;
+              });
+          } catch (error) {
+            console.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+          }
+        })
+        .width('100%')
+        .height('100%')
+    }
+  }
+}
+```
+
+## setGlobalWebSiteConfigCallback
+
+static setGlobalWebSiteConfigCallback(callback: OnQueryWebSiteConfigCallback): void
+
+注册全局站点配置查询回调，主要用于无法确定具体Web组件的场景，如ServiceWorker请求、独立下载等。ArkWeb内核执行此类请求时会以[WebSiteConfigParams](./arkts-apis-webview-i.md#websiteconfigparams)为入参同步调用该回调来获取站点配置。回调必须返回[WebSiteConfigResult](./arkts-apis-webview-i.md#websiteconfigresult)作为站点配置。
+
+> **说明：**
+>
+> - 此回调在UI线程同步调用，请勿在回调中执行耗时操作。
+>
+> - 回调返回结果中的userAgent字段为空字符串时，使用ArkWeb默认User-Agent。
+>
+> - 回调返回结果中的viewportWidth字段为0时，使用默认视口宽度。
+>
+> - 仅保留一个回调，再次调用本接口将替换先前注册的回调；传入**null**表示清除当前已注册的回调。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.Web.Webview.Core
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| callback | [OnQueryWebSiteConfigCallback](./arkts-apis-webview-t.md#onquerywebsiteconfigcallback) | 是 | 全局站点配置查询回调。传入**null**表示清除当前已注册的回调。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[Webview错误码](errorcode-webview.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed. |
+
+**示例：**
+
+```ts
+// xxx.ets
+import { webview } from '@kit.ArkWeb';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+@Entry
+@Component
+struct WebComponent {
+  controller: webview.WebviewController = new webview.WebviewController();
+
+  aboutToAppear(): void {
+    try {
+      // 注册全局站点配置查询回调，覆盖 ServiceWorker、独立下载与扩展等无明确 Web 组件绑定的场景
+      webview.WebviewController.setGlobalWebSiteConfigCallback(
+        (params: webview.WebSiteConfigParams): webview.WebSiteConfigResult => {
+          console.info(`global query url: ${params.url}, source: ${params.source}`);
+          const result: webview.WebSiteConfigResult = {
+            userAgent: 'Mozilla/5.0 (Phone; OpenHarmony) AppleWebKit/537.36 (KHTML, like Gecko) CustomUA/1.0',
+            viewportWidth: 0
+          };
+          return result;
+        });
+    } catch (error) {
+      console.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+    }
+  }
+
+  aboutToDisappear(): void {
+    try {
+      // 传入null清除已注册的全局回调
+      webview.WebviewController.setGlobalWebSiteConfigCallback(null);
+    } catch (error) {
+      console.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+    }
+  }
+
+  build() {
+    Column() {
+      Web({ src: 'https://www.example.com', controller: this.controller })
+        .width('100%')
+        .height('100%')
+    }
+  }
+}
+```
+
+## getLastPostMessageUrl
+
+getLastPostMessageUrl(): string
+
+获取最近一次接收到的postMessage发送方所在frame的URL。建议应用在[onMessageEvent](./arkts-apis-webview-WebMessagePort.md#onmessageevent)或[onMessageEventExt](./arkts-apis-webview-WebMessagePort.md#onmessageeventext10)回调中同步调用本接口并立即使用返回值。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Web.Webview.Core
+
+**返回值：**
+
+| 类型     | 说明           |
+| ------ | ------------ |
+| string | 最近一次接收到的postMessage发送方所在frame的URL。 |
 
 **错误码：**
 
@@ -11680,4 +12349,156 @@ isAutoReloadEnabled(): boolean
 
 **示例：**
 
-完整示例代码参考[enableAutoReload](#enableautoreload)。
+```ts
+// xxx.ets
+import { webview } from '@kit.ArkWeb';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+@Entry
+@Component
+struct WebComponent {
+  controller: webview.WebviewController = new webview.WebviewController();
+  ports: webview.WebMessagePort[] = [];
+  @State sendFromEts: string = 'Send this message from ets to HTML';
+  @State receivedFromHtml: string = 'Display received message send from HTML';
+
+  build() {
+    Column() {
+      // 展示接收到的来自HTML的内容
+      Text(this.receivedFromHtml);
+      // 输入框的内容发送到HTML
+      TextInput({ placeholder: 'Send this message from ets to HTML' })
+        .onChange((value: string) => {
+          this.sendFromEts = value;
+        })
+
+      // 该内容可以放在onPageEnd生命周期中调用。
+      Button('postMessage')
+        .onClick(() => {
+          try {
+            // 1、创建两个消息端口。
+            this.ports = this.controller.createWebMessagePorts();
+            if (this.ports && this.ports[0] && this.ports[1]) {
+              // 2、在应用侧的消息端口(如端口1)上注册回调事件。
+              this.ports[1].onMessageEvent((result: webview.WebMessage) => {
+                let msg = 'Got msg from HTML:';
+                if (typeof (result) === 'string') {
+                  console.info(`received string message from html5, string is: ${result}`);
+                  msg = msg + result;
+                } else if (typeof (result) === 'object') {
+                  if (result instanceof ArrayBuffer) {
+                    console.info(`received arraybuffer from html5, length is: ${result.byteLength}`);
+                    msg = msg + 'length is ' + result.byteLength;
+                  } else {
+                    console.info('not support');
+                  }
+                } else {
+                  console.info('not support');
+                }
+                this.receivedFromHtml = msg;
+                console.info('Url of the sender frame is: ' + this.controller.getLastPostMessageUrl());
+              })
+              // 3、将另一个消息端口(如端口0)发送到HTML侧，由HTML侧保存并使用。
+              this.controller.postMessage('__init_port__', [this.ports[0]], '*');
+            } else {
+              console.error(`ports is null, Please initialize first`);
+            }
+          } catch (error) {
+            console.error(
+              `ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+          }
+        })
+
+      // 4、使用应用侧的端口给另一个已经发送到html的端口发送消息。
+      Button('SendDataToHTML')
+        .onClick(() => {
+          try {
+            if (this.ports && this.ports[1]) {
+              this.ports[1].postMessageEvent(this.sendFromEts);
+            } else {
+              console.error(`ports is null, Please initialize first`);
+            }
+          } catch (error) {
+            console.error(
+              `ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+          }
+        })
+
+      // 5、关闭端口。
+      Button('closePort')
+        .onClick(() => {
+          try {
+            if (this.ports && this.ports.length == 2) {
+              this.ports[0].close();
+              this.ports = [];
+            } else {
+              console.error(`ports is null, not need close`);
+            }
+          } catch (error) {
+            console.error(
+              `ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+          }
+        })
+      Web({ src: $rawfile('index.html'), controller: this.controller })
+    }
+  }
+}
+```
+
+加载的html文件。
+```html
+<!--index.html-->
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebView Message Port Demo</title>
+</head>
+<body>
+    <h1>WebView Message Port Demo</h1>
+    <div>
+        <input type="button" value="SendToEts" onclick="PostMsgToEts(msgFromJS.value);"/><br/>
+        <input id="msgFromJS" type="text" value="send this message from HTML to ets"/><br/>
+    </div>
+    <p class="output">display received message send from ets</p>
+</body>
+<script>
+var h5Port;
+var output = document.querySelector('.output');
+window.addEventListener('message', function (event) {
+    if (event.data === '__init_port__') {
+        if (event.ports[0] !== null) {
+            h5Port = event.ports[0]; // 1. 保存从应用侧发送过来的端口。
+            h5Port.onmessage = function (event) {
+              // 2. 接收ets侧发送过来的消息。
+              var msg = 'Got message from ets:';
+              var result = event.data;
+              if (typeof(result) === 'string') {
+                console.info(`received string message from ets, string is: ${result}`);
+                msg = msg + result;
+              } else if (typeof(result) === 'object') {
+                if (result instanceof ArrayBuffer) {
+                  console.info(`received arraybuffer from ets, length is: ${result.byteLength}`);
+                  msg = msg + 'length is ' + result.byteLength;
+                } else {
+                  console.info('not support');
+                }
+              } else {
+                console.info('not support');
+              }
+              output.innerHTML = msg;
+            }
+        }
+    }
+})
+// 3. 使用h5Port向应用侧发送消息。
+function PostMsgToEts(data) {
+    if (h5Port) {
+      h5Port.postMessage(data);
+    } else {
+      console.error('h5Port is null, Please initialize first');
+    }
+}
+</script>
+</html>
+```

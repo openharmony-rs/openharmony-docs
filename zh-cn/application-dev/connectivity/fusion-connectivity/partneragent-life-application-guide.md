@@ -1,8 +1,16 @@
+---
+kits: ["Connectivity Kit / 短距通信服务"]
+description: "指导实现PartnerAgentExtensionAbility并注册伙伴设备，使其在蓝牙发现伙伴设备时被拉起。"
+keywords: [伙伴设备互通, PartnerAgentExtensionAbility, bindDevice, unbindDevice, onDeviceDiscovered, 应用可唤醒保活, getBoundDevices]
+doctype: guide
+status: active
+---
+
 # 伙伴设备与OpenHarmony设备互通的开发指南
 
 <!--Kit: Connectivity Kit-->
 <!--Subsystem: Communication-->
-<!--Owner: @guoxiadi-->
+<!--Owner: @enjoy_sunshine-->
 <!--Designer: @tangjia15-->
 <!--Tester: @wangfeng517-->
 <!--Adviser: @zhang_yixin13-->
@@ -64,8 +72,7 @@
   当不再使用服务且准备将该实例销毁时，触发该回调，回调中通知销毁该实例原因，开发者可以在该回调中清理资源，如解绑设备、设备丢失信息打印等。
 
   ``` TypeScript
-  import { partnerAgent } from '@kit.ConnectivityKit';
-  import { PartnerAgentExtensionAbility } from '@kit.ConnectivityKit';
+  import { partnerAgent, PartnerAgentExtensionAbility } from '@kit.ConnectivityKit';
 
   export default class PartnerAgentAbility extends PartnerAgentExtensionAbility {
     onDeviceDiscovered(deviceAddress: partnerAgent.PartnerDeviceAddress): void {
@@ -177,8 +184,7 @@ if (isBound == true) {
    在PartnerAgentAbility.ets文件中，增加导入PartnerAgentExtensionAbility的依赖包，自定义类继承PartnerAgentExtensionAbility并加上需要的生命周期回调。
    
     ``` TypeScript
-    import { partnerAgent } from '@kit.ConnectivityKit';
-    import { PartnerAgentExtensionAbility } from '@kit.ConnectivityKit';
+    import { partnerAgent, PartnerAgentExtensionAbility } from '@kit.ConnectivityKit';
 
     export default class PartnerAgentAbility extends PartnerAgentExtensionAbility {
       onDeviceDiscovered(deviceAddress: partnerAgent.PartnerDeviceAddress): void {
@@ -257,8 +263,7 @@ if (isBound == true) {
 
     ``` TypeScript
     import { BusinessError } from '@kit.BasicServicesKit';
-    import common from '@ohos.bluetooth.common';
-    import partnerAgent from '@ohos.FusionConnectivity.partnerAgent';
+    import { common, partnerAgent } from '@kit.ConnectivityKit';
 
     @Entry
     @Component

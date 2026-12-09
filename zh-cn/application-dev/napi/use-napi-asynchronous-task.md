@@ -1,5 +1,5 @@
 ---
-kits: ["ArkTS / 方舟编程语言"]
+kits: ["ArkTS Kit / 方舟编程语言"]
 description: "介绍使用Node-API接口进行异步任务开发，通过napi_create_async_work创建异步工作对象执行耗时操作，支持callback和Promise两种方式，适用于文件操作、网络请求等场景。"
 keywords: [Node-API, 异步任务, napi_create_async_work, napi_queue_async_work, 异步工作, callback, Promise, uv_queue_work]
 doctype: guide
@@ -50,9 +50,11 @@ napi_queue_async_work接口使用uv_queue_work能力，并管理回调中napi_va
    include_directories(${NATIVERENDER_ROOT_PATH}
                        ${NATIVERENDER_ROOT_PATH}/include)
 
+   # entry为本节Promise方式示例所使用的模块，对应napi_init.cpp
    add_library(entry SHARED napi_init.cpp)
    target_link_libraries(entry PUBLIC libace_napi.z.so)
 
+   # entry1为下方callback方式示例所使用的模块，对应callback.cpp
    add_library(entry1 SHARED callback.cpp)
    target_link_libraries(entry1 PUBLIC libace_napi.z.so)
    ```

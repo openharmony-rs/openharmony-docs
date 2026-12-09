@@ -1,3 +1,11 @@
+---
+kits: ["AVSession Kit"]
+description: "Describes how media applications integrate with AVSession as an ArkTS provider, including creating and activating a session, setting metadata and playback state, listening for playback control commands, and releasing resources."
+keywords: [AVSession provider, AVMetadata, AVPlaybackState, playback control command listeners, media playlist, session activation, fixed playback control commands, advanced playback control events]
+doctype: guide
+status: active
+---
+
 # AVSession Provider (ArkTS)
 <!--Kit: AVSession Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chenmingxi1_huawei-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=2d7c0840b22a5c80fdee0a1d247ab75398886cf3 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=3d10137c19a53e577884faede78d97347735e776 translatedAt=2026-12-07T08:21:25.090Z nl=1 -->
 
 An audio and video application needs to access the AVSession service as a provider in order to display media information in the controller (for example, Media Controller) and respond to playback control commands delivered by the controller.
 
@@ -654,3 +662,10 @@ To enable an audio and video application to access the AVSession service as a pr
 The following sample is provided to help you better understand how to develop the provider:
 
 - [AVSession - Provider (ArkTS, Full SDK, API version 10)](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/BasicFeature/Media/AVSession/MediaProvider)
+
+## Related Topics
+
+- [AVSession Provider (C/C++)](using-ohavsession-developer.md)
+- [Local AVSession Overview](local-avsession-overview.md)
+- [Accessing AVSession](avsession-access-scene.md)
+- [Samples for AVSession Kit Guides](avsession-kit-samples.md)

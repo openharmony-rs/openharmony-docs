@@ -6,7 +6,7 @@
 <!--Designer: @cx983299475-->
 <!--Tester: @mahailong123456-->
 <!--Adviser: @HelloShuo-->
-<!-- md-trans-meta sourceCommit=e82880fc1b3fb82c03ab5c9c350aff1a7e98d202 translatedAt=2026-07-13T03:45:20.356Z pushedAt=2026-07-13T07:53:49.322Z -->
+<!-- md-trans-meta sourceCommit=e2b592352d8b1aae238b18c2bfffb8223b546681 translatedAt=2026-12-03T00:59:11.224Z nl=2 -->
 
 ## A
 
@@ -42,7 +42,7 @@ A service widget developed using the web-like paradigm (HML, CSS, and JSON). It 
 
 ### Normal Widget
 
-A widget type that remains on the host until it is removed or modified by the user. Most functional widgets are normal widgets. This concept is defined from the perspective of the widget host and is the counterpart of a temporary widget.
+  A widget persistently stored by the Widget Manager. It is retained when the host process exits and restored from the database when the Widget Manager restarts. An example is a widget added to the home screen. It is the counterpart of a temporary widget. The host must explicitly delete normal widgets that are no longer needed by calling a widget deletion API; otherwise, they remain in memory.
 
 ## O
 
@@ -72,7 +72,7 @@ A type of ArkTS widget that supports only UI components and layout capabilities.
 
 ### Temporary Widget
 
-A widget type that is displayed temporarily in response to specific events or user actions and disappears automatically afterward. It is the counterpart of a normal widget. Temporary widgets are currently not used by widget hosts.
+  A widget that is not persistently stored by the Widget Manager. Temporary widgets are not automatically destroyed while the widget host process is running; the system automatically clears them only when the process exits. Therefore, temporary widgets must be explicitly deleted when no longer needed, or converted to normal widgets if they need to be retained. A temporary widget is the counterpart of a normal widget and is a concept specific to widget hosts.
 
 ## W
 
@@ -80,13 +80,13 @@ A widget type that is displayed temporarily in response to specific events or us
 
   The host application that displays widget content and interacts directly with users. It supports adding, removing, displaying, and positioning widgets. Currently, only system applications can act as widget hosts. The desktop application is a typical widget host.
 
-### Widget Provider
-
-  An application or atomic service that provides widget content. The widget provider is responsible for implementing the widget UI, updating data, handling user interactions, and implementing the FormExtensionAbility lifecycle to create, update, and delete widgets.
-
 ### Widget Manager
 
 A system service that manages widget information across the device and serves as the bridge between widget providers and widget hosts. It provides widget hosts with capabilities such as querying, adding, and removing widgets, and notifies widget providers when widgets are added, removed, refreshed, or clicked. It also manages widget objects and periodic widget refreshes.
+
+### Widget Provider
+
+  An application or atomic service that provides widget content. The widget provider is responsible for implementing the widget UI, updating data, handling user interactions, and implementing the FormExtensionAbility lifecycle to create, update, and delete widgets.
 
 ### Widget Rendering Service
 

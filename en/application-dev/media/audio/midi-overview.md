@@ -1,12 +1,20 @@
+---
+kits: ["Audio Kit"]
+description: "Introduces core OH_MIDI concepts, including the UMP format that abstracts differences between MIDI 1.0 and 2.0, clients, devices, ports, and events, as well as USB and Bluetooth MIDI device connections and usage constraints."
+keywords: [OH_MIDI, MIDI 2.0, UMP format, MIDI client, MIDI device enumeration, MIDI input/output port, MIDI event, USB MIDI device, Bluetooth MIDI device, how to connect a MIDI keyboard]
+doctype: guide
+status: active
+---
+
 # OH_MIDI Overview (C/C++)
 
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
-<!--Owner: @owen_creeper-->
-<!--Designer: @trytocalm-->
+<!--Owner: @tom_guo-->
+<!--Designer: @owen_creeper-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=45526eba67080b876eb51af31a33be43ae26f701 translatedAt=2026-07-13T13:17:27.905Z pushedAt=2026-07-16T08:15:07.241Z -->
+<!-- md-trans-meta sourceCommit=06480aef798dfc436dfd11c0d7c9298fec86aca4 translatedAt=2026-12-03T08:40:27.355Z nl=2 -->
 
 ## Introduction to MIDI
 

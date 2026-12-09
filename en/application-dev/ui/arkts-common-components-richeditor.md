@@ -1,12 +1,11 @@
-# Rich Text Editing (RichEditor)
-
+# Rich Text Editor (RichEditor)
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @carnivore233-->
+<!--Owner: @xiangyuan6-->
 <!--Designer: @xiangyuan6-->
-<!--Tester: @mateng_Holtens-->
+<!--Tester: @jiaoaozihao-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=993e2cd5feeb4b1a97a3c4f7355d9c8a69a1ee2c translatedAt=2026-08-01T00:32:09.574Z pushedAt=2026-08-01T01:42:19.205Z -->
+<!-- md-trans-meta sourceCommit=b2ac4467b9ed465dc61f2b81e0331f8787b64209 translatedAt=2026-11-28T06:11:01.869Z pushedAt=2026-11-30T11:07:43.351Z nl=1 -->
 
 **RichEditor** is a component that supports rich media content and interactive text editing. It is typically used to respond to user input operations on mixed text and image content, such as a comment section that accepts rich media input. For detailed usage, refer to the API documentation of the [RichEditor](../reference/apis-arkui/arkui-ts/ts-basic-components-richeditor.md) component.
 
@@ -147,7 +146,7 @@ In addition to directly entering content into the component, you can add a text 
 
 This API enables diverse text styling, such as creating mixed-style text.
 
-If the component is focused and the cursor is blinking, adding text via **addTextSpan** updates the cursor position, and the cursor blinks to the right of the newly added text.
+If the component is focused and the caret is blinking, adding text via **addTextSpan** updates the caret position, and the caret blinks to the right of the newly added text.
 
 <!-- @[richEditor_addText](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/TextComponent/entry/src/main/ets/pages/richEditor/AddTextContent.ets) --> 
 
@@ -199,7 +198,7 @@ Use the [addImageSpan](../reference/apis-arkui/arkui-ts/ts-basic-components-rich
 
 This API is useful in enriching and visualizing content. For example, you can use it to add images to news or data visualization graphics to documents.
 
-If the component is focused and the cursor is blinking, adding image content via **addImageSpan** updates the cursor position, and the cursor blinks to the right of the newly added image.
+If the component is focused and the caret is blinking, adding image content via **addImageSpan** updates the caret position, and the caret blinks to the right of the newly added image.
 
 <!-- @[richEditor_addImage](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/TextComponent/entry/src/main/ets/pages/richEditor/AddImageContent.ets) --> 
 
@@ -264,7 +263,7 @@ TextBuilder() {
   Row() {
     Image($r('app.media.startIcon')).width(50).height(50).margin(16)
     Column() {
-      // Replace $r('app.string.AddBuilderDecoratorContent_Text_1') with the actual resource file. In this example, the value in the resource file is "Text.txt."       
+      // Replace $r('app.string.AddBuilderDecoratorContent_Text_1') with the actual resource file. In this example, the value in the resource file is "Text.txt."        
       Text($r('app.string.AddBuilderDecoratorContent_Text_1')).fontWeight(FontWeight.Bold).fontSize(16)
       // Replace $r('app.string.AddBuilderDecoratorContent_Text_2') with the actual resource file. In this example, the value in the resource file is "123.45 KB."
       Text($r('app.string.AddBuilderDecoratorContent_Text_2')).fontColor('#8a8a8a').fontSize(12)
@@ -281,7 +280,7 @@ build() {
           this.controller.addTextSpan(
             /* 
              * Replace $r('app.string.AddBuilderDecoratorContent_Text_3') with the actual resource file.
-             * In this example, the value in the resource file is "Click the button to add builderspan here."
+             * In this example, the value in the resource file is "Click the button to add builderspan here." 
              */
             $r('app.string.AddBuilderDecoratorContent_Text_3'), {
             style: {
@@ -293,7 +292,7 @@ build() {
       Row() {
         /* 
          * Replace $r('app.string.AddBuilderDecoratorContent_Button_1') with the actual resource file.
-         * In this example, the value in the resource file is "addBuilderSpan."
+         * In this example, the value in the resource file is "addBuilderSpan." 
          */
         Button($r('app.string.AddBuilderDecoratorContent_Button_1'), {
           buttonStyle: ButtonStyleMode.NORMAL
@@ -318,7 +317,7 @@ build() {
 
 Use the [addSymbolSpan](../reference/apis-arkui/arkui-ts/ts-basic-components-richeditor.md#addsymbolspan11) API to add symbol content. This API enables addition of Symbol vector icons, such as inserting icons, signs, and other visual symbolic elements into text.
 
-When a symbol is added while the component is focused and the cursor is blinking, the cursor moves to the right of the newly inserted symbol.
+When a symbol is added while the component is focused and the caret is blinking, the caret moves to the right of the newly inserted symbol.
 
 Currently, gestures, copying, and dragging are not supported for the symbol content.
 
@@ -774,24 +773,24 @@ build() {
     /*
      * Replace $r('app.string.SetAttributes_Text_7') with the actual resource file. In this example, the value of this resource file is
      * "The component has a maximum number of lines set.\nContent exceeding the limit will be displayed with scrolling.\nExceeding 1 line\nExceeding 2 lines\nExceeding 3 lines\nExceeding 4 lines".*/
-    RichEditor(this.options)
-      .onReady(() => {
-        this.controller.addTextSpan(resource.resourceToString($r('app.string.SetAttributes_Text_7')),
-          {
-            style: {
-              fontColor: Color.Black,
+     RichEditor(this.options)
+    .onReady(() => {
+      this.controller.addTextSpan(resource.resourceToString($r('app.string.SetAttributes_Text_7')),
+        {
+          style: {
+            fontColor: Color.Black,
               fontSize: 15
-            }
+              }
+            })
           })
-      })
       .maxLines(2)
-    // ...
-  }.alignItems(HorizontalAlign.Start)
+      // ...
+    }.alignItems(HorizontalAlign.Start)
   .backgroundColor('#fff')
   .borderRadius(12)
   .padding(12)
   .width('100%')
-}
+  }
 ```
 
 ![max lines](figures/RichEditor_maxLines.gif)
@@ -1091,7 +1090,7 @@ build() {
 
 ### Adding a Callback Triggered Before Copy Completion
 
-Use the [onCopy](../reference/apis-arkui/arkui-ts/ts-basic-components-richeditor.md#oncopy12) callback to add processing logic before copying. 
+Use the [onCopy](../reference/apis-arkui/arkui-ts/ts-basic-components-richeditor.md#oncopy12) callback to add processing logic before copying.
 
 This callback applies to content backup and sharing. For example, the following operations can be performed in the callback: saving the copied content and its format information to a local backup folder, or automatically generating copywriting that includes the copied content and a product purchase link for users to paste and share.
 
@@ -1169,7 +1168,7 @@ build() {
     // ...
     RichEditor(this.options)
       .onReady(() => {
-        // Replace $r('app.string.SetAttributes_Text_5') with the actual resource file. In this example, the value of this resource file is "The component has set the cursor handle color."
+        // Replace $r('app.string.SetAttributes_Text_5') with the actual resource file. In this example, the value of this resource file is "The component has set the caret handle color."
         this.controller.addTextSpan(resource.resourceToString($r('app.string.SetAttributes_Text_5')), {
           style: {
             fontColor: Color.Black,
@@ -1396,6 +1395,7 @@ Use [disableSystemServiceMenuItems](../reference/apis-arkui/arkts-apis-uicontext
 
 This API protects content security and is suitable for scenarios with restricted text operations, for example, when displaying confidential content or copyrighted text that should not be copied. By disabling system menu items, you prevent users from copying or sharing text through the system menu, reducing content leakage risks.
 
+
 <!-- @[richEditor_disableSystemMenu](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/TextComponent/entry/src/main/ets/pages/richEditor/DisableSystemServiceMenu.ets) --> 
 
 ``` TypeScript
@@ -1452,6 +1452,7 @@ Use [disableMenuItems](../reference/apis-arkui/arkts-apis-uicontext-textmenucont
 
 This API allows you to precisely disable only the system menu items you specify, while preserving other system menu functions needed by your application. This makes the menu better suited to your actual interaction design.
 
+  
 <!-- @[richEditor_disableMenu](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/TextComponent/entry/src/main/ets/pages/richEditor/DisableMenuItem.ets) --> 
 
 ``` TypeScript
@@ -1585,5 +1586,36 @@ SystemMenu() {
 ```
 
 ![alt text](figures/richeditor_image_bindselectionmenu.gif)
+
+### Setting the AI Menu for Text Selection
+
+Starting from API version 22, the AI menu function for text selection can be configured via the [enableSelectedDataDetector](../reference/apis-arkui/arkui-ts/ts-basic-components-richeditor.md#enableselecteddatadetector22) attribute. After this function is enabled, when text is selected, AI entity recognition options are displayed in the text selection menu. For example, when a URL is selected, the **Open link** option is displayed in the menu.
+
+<!-- @[richEditor_selectedDataDetector](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/TextComponent/entry/src/main/ets/pages/richEditor/SelectedDataDetector.ets) -->
+
+``` TypeScript
+@Entry
+@Component
+struct SelectedDataDetector {
+  controller: RichEditorController = new RichEditorController();
+  textSpanOptions: RichEditorTextSpanOptions = { style: { fontSize: 20 } };
+
+  build() {
+      Column({ space: 12 }) {
+        // Replace $r('app.string.SelectedDataDetector_Text_One') with an actual resource file, of the resource file in this example the value is "example URL: www.example.com"
+        RichEditor({ controller: this.controller })
+          .onReady(() => {
+            this.controller.addTextSpan($r('app.string.SelectedDataDetector_Text_One'), this.textSpanOptions);
+          })
+          .copyOptions(CopyOptions.LocalDevice)
+          .enableSelectedDataDetector(true)
+          .border({ width: 1, color: Color.Black })
+          .height(300)
+          .margin(10)
+      }
+  }
+}
+```
+<!--RP2--><!--RP2End-->
 
 <!--RP1--><!--RP1End-->

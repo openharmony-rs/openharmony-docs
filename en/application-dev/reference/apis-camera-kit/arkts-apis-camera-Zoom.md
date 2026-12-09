@@ -5,6 +5,7 @@
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
+<!-- md-trans-meta sourceCommit=e4c9e80c217af10a171415a8ab7e6913b7cf1df0 translatedAt=2026-12-03T11:14:47.295Z pushedAt=2026-12-04T04:52:23.121Z nl=1 -->
 
 **Zoom** inherits from [ZoomQuery](arkts-apis-camera-ZoomQuery.md).
 
@@ -50,11 +51,12 @@ For details about the error codes, see [Camera Error Codes](errorcode-camera.md)
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
 
-function setZoomRatio(photoSession: camera.PhotoSession, zoomRatioRange: Array<number>): void {
-  if (zoomRatioRange === undefined || zoomRatioRange.length <= 0) {
+function setZoomRatio(photoSession: camera.PhotoSession, zoomRatio: number): void {
+  let zoomRatioRange = photoSession.getZoomRatioRange();
+  if (zoomRatio < zoomRatioRange[0] || zoomRatio > zoomRatioRange[1]) {
+    console.error(`invalid zoomRatio`);
     return;
   }
-  let zoomRatio = zoomRatioRange[0];
   try {
     photoSession.setZoomRatio(zoomRatio);
   } catch (error) {
@@ -137,7 +139,21 @@ For details about the error codes, see [Camera Error Codes](errorcode-camera.md)
 **Example**
 
 ```ts
-function setSmoothZoom(sessionExtendsZoom: camera.Zoom, targetZoomRatio: number, mode: camera.SmoothZoomMode): void {
-  sessionExtendsZoom.setSmoothZoom(targetZoomRatio, mode);
+import { BusinessError } from '@kit.BasicServicesKit';
+
+function setSmoothZoom(sessionExtendsZoom: camera.Zoom, targetZoomRatio: number,
+  photoSession: camera.PhotoSession, mode: camera.SmoothZoomMode): void {
+  let zoomRatioRange = photoSession.getZoomRatioRange();
+  if (targetZoomRatio < zoomRatioRange[0] || targetZoomRatio > zoomRatioRange[1]) {
+    console.error(`invalid targetZoomRatio.`);
+    return;
+  }
+  try {
+    sessionExtendsZoom.setSmoothZoom(targetZoomRatio, mode);
+  } catch (error) {
+    // If the operation fails, an error code is returned. Obtain error.code and process it.
+    let err = error as BusinessError;
+    console.error(`The setSmoothZoom call failed. error code: ${err.code}`);
+  }
 }
 ```

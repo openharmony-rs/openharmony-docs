@@ -6,7 +6,7 @@
 <!--Designer: @qq_42718467-->
 <!--Tester: @z30055209-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=1261675227cc6cdcc1de52f55ec6ca59a8d9110a translatedAt=2026-07-31T01:15:48.277Z pushedAt=2026-07-31T12:04:26.621Z -->
+<!-- md-trans-meta sourceCommit=4dae2c72e38651d36abc2ce14d24a88ffd4531b1 translatedAt=2026-12-03T10:56:34.372Z pushedAt=2026-12-03T12:21:19.081Z nl=1 -->
 
 > **NOTE**
 >
@@ -54,11 +54,15 @@ The specified account does not exist.
 
 **Possible causes**
 
-The entered account does not match the created account, so the queried account does not exist.
+1. The entered account does not match the created account, so the queried account does not exist.
+
+2. On a car device, the Huawei Account is switched.
 
 **Solution**
 
-Use the created account instead of a non-created one.
+1. Use the created account instead of a non-created one.
+
+2. Confirm whether the current Huawei Account has been switched. If so, obtain the **Calendar** object again.
 
 ## 23900004 Internal Program Error
 

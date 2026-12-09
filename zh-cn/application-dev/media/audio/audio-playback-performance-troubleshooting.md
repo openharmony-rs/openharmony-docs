@@ -1,3 +1,10 @@
+---
+kits: ["Audio Kit / 音频服务"]
+description: "针对音频播放卡顿、杂音、破音问题，介绍参数不匹配、音源异常、整机高负载等常见原因及定位流程。"
+keywords: [播放卡顿, 播放杂音, 播放破音, 播放异常, 音源文件异常]
+doctype: faq
+status: active
+---
 # 播放卡顿、杂音定位指导
  <!--Kit: Audio Kit-->
  <!--Subsystem: Multimedia-->
@@ -76,7 +83,7 @@
 
    - 回调间隔：音频播放采用流式传输的模式，请勿在回调函数中执行过于耗时的处理逻辑（建议单次耗时不超过15ms，在低时延模式下会有更短间隔的要求），避免因当次回调长时间未返回导致系统侧无数据可播放。推荐开发者在复杂函数逻辑中，增加时间戳记录以观察当前函数在实际播放场景下的耗时情况。
    - 是否返回0数据：请勿在数据未及时生成时，在回调函数的`audioData`中填充0数据，并且返回`AUDIO_DATA_CALLBACK_RESULT_VALID`；系统会认为这是有效的音频数据并正常播放，造成听感上的卡顿、破音。
-   - 是否未填满数据：在因数据未及时生成，导致无法填满回调所需长度数据的情况下，建议开发者返回`AUDIO_DATA_CALLBACK_RESULT_INVALID`，系统不会处理该段音频数据，然后会再次向应用请求数据。当播放结束，最后的音频数据不足以完整填充`audioData`时，开发者需将剩余区域填充静音数据。当使用音频位宽格式为`SAMPLE_FORMAT_U8`时，`0x80`为静音数据，使用其他采样格式时0为静音数据；系统支持的位宽格式可参考[AudioSampleFormat](../../reference/apis-audio-kit/arkts-apis-audio-e.md#audiosampleformat8)。
+   - 是否未填满数据：在因数据未及时生成，导致无法填满回调所需长度数据的情况下，建议开发者返回`AUDIO_DATA_CALLBACK_RESULT_INVALID`，系统不会处理该段音频数据，然后会再次向应用请求数据。当播放结束，最后的音频数据不足以完整填充`audioData`时，开发者需将剩余区域填充静音数据。当使用音频采样格式为`AUDIOSTREAM_SAMPLE_U8`时，`0x80`为静音数据，使用其他采样格式时0为静音数据；系统支持的采样格式可参考[OH_AudioStream_SampleFormat](../../reference/apis-audio-kit/capi-native-audiostream-base-h.md#oh_audiostream_sampleformat)。
 
 3. 确认当前整机负载情况。
 

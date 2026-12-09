@@ -353,7 +353,7 @@ editMenuOptions(editMenu: EditMenuOptions)
 
 | 参数名 | 类型                                          | 必填 | 说明                                          |
 | ------ | --------------------------------------------- | ---- | --------------------------------------------- |
-| editMenu  | [EditMenuOptions](ts-text-common.md#editmenuoptions) | 是   | 扩展菜单选项。 |
+| editMenu  | [EditMenuOptions](ts-text-common.md#editmenuoptions12) | 是   | 扩展菜单选项。 |
 
 ### enterKeyType<sup>12+</sup>
 
@@ -2371,7 +2371,7 @@ SymbolSpan样式选项。
 | letterSpacing<sup>12+</sup> | number \| string             | 否 | 是    | 设置文本字符间距，默认单位为fp。默认值：0。当取值为负值时，文字会发生压缩。 <br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。|
 | fontFeature<sup>12+</sup> | string | 否 | 是 | 设置文字特性效果，比如数字等宽的特性。如果未设置，默认为变宽数字。设置无效字符保持默认。<br/>格式为：normal \| \<feature-tag-value\><br/>\<feature-tag-value\>的格式为：\<string\> \[ \<integer\> \| on \| off ]<br/>\<feature-tag-value\>的个数可以有多个，中间用','隔开。<br/>例如，使用等宽时钟数字的输入格式为："ss01" on。<br/>Font Feature当前支持的属性见[fontFeature](ts-basic-components-text.md#fontfeature12)属性列表。<br/>设置Font Feature属性，Font Feature是OpenType字体的高级排版能力，如支持连字、数字等宽等特性，一般用在自定义字体中，其能力需要字体本身支持。<br/>更多Font Feature能力介绍可参考[font-feature-settings property](https://www.w3.org/TR/css-fonts-3/#font-feature-settings-prop)和[OpenType Features](https://sparanoid.com/lab/opentype-features/)。<br/>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。|
 | halfLeading<sup>18+</sup> | boolean |否 | 是    | 文本是否将行间距平分至行的顶部与底部。<br/>true表示将行间距平分至行的顶部与底部，false则不平分。<br/>默认值：false。<br/>**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。|
-| textBackgroundStyle<sup>18+</sup> | [TextBackgroundStyle](ts-basic-components-span.md#textbackgroundstyle11对象说明) | 否 | 是    | 文本背景样式。<br />默认值：<br />{<br />  color: Color.Transparent,<br />  radius: 0<br />} <br/>**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。|
+| textBackgroundStyle<sup>18+</sup> | [TextBackgroundStyle](ts-basic-components-span.md#textbackgroundstyle11对象说明) | 否 | 是    | 文本背景样式。<br />默认值：<br />{<br />  color: Color.Transparent,<br />  radius: 0,<br />  borderWidth: 0,<br />  borderColor: 跟随字体颜色<br />} <br/>从API版本26.1.0开始，新增borderWidth和borderColor属性。<br/>**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。|
 | strokeWidth<sup>23+</sup> | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) \| number    | 否   | 是 | 文本描边宽度。如果LengthMetrics的unit值是[PERCENT](../js-apis-arkui-graphics.md#lengthunit12)，当前设置不生效，作为0处理。<br>值小于0时为实体字，大于0时为轮廓字，等于0时无描边效果。<br>默认值：0。<br>单位：LengthMetrics类型时跟随LengthMetrics，number类型时是vp。<br>取值范围：(-∞, +∞)<br>与[shaderStyle](#richeditorparagraphstyle11)同时设置时，shaderStyle不生效。<br>**原子化服务API：** 从API version 23开始，该接口支持在原子化服务中使用。<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
 | strokeColor<sup>23+</sup> | [ResourceColor](ts-types.md#resourcecolor)                       | 否   | 是 | 文本描边颜色。<br/>默认值：跟随字体颜色。<br/>设置异常值时跟随字体颜色。<br/>**原子化服务API：** 从API version 23开始，该接口支持在原子化服务中使用。 |
 | strokeJoinStyle | [StrokeJoinStyle](ts-text-common.md#strokejoinstyle) | 否 | 是 | 文本描边拐角样式。<br/>默认值：StrokeJoinStyle.MITER_JOIN。<br/>**起始版本：** 26.0.0<br/>**模型约束：** 此接口仅可在Stage模型下使用。<br/>**原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。 |
@@ -2780,7 +2780,9 @@ Url信息。
 ## 示例
 
 ### 示例1（更新文本样式）
-通过[updateSpanStyle](#updatespanstyle)接口更新已有文本样式，更改样式后，使用[getSpans](#getspans)获取文本新的样式信息。
+该示例通过[updateSpanStyle](#updatespanstyle)接口更新已有文本样式，更改样式后，使用[getSpans](#getspans)获取文本新的样式信息；通过borderWidth和borderColor属性设置文本边框。
+
+从API版本26.1.0开始，[TextBackgroundStyle](ts-basic-components-span.md#textbackgroundstyle11对象说明)新增borderWidth和borderColor属性。
 
 ```ts
 // xxx.ets
@@ -2809,10 +2811,13 @@ struct Index {
       .borderWidth(1)
       .borderColor(Color.Red)
       .width("100%")
-      .height("20%")
+      .height("12%")
 
       Row() {
-        Button("更新样式:加粗").onClick(() => {
+        Button("更新样式:加粗")
+          .fontSize(12)
+          .margin({ left: 5 })
+          .onClick(() => {
           // 更新选中文本样式，将字体加粗
           this.controller.updateSpanStyle({
             start: this.start,
@@ -2823,7 +2828,10 @@ struct Index {
             }
           })
         })
-        Button("获取选择内容").onClick(() => {
+        Button("获取选择内容")
+          .fontSize(12)
+          .margin({ left: 5 })
+          .onClick(() => {
           this.content = "";
           // 获取选中范围内的span信息
           this.controller.getSpans({
@@ -2844,7 +2852,10 @@ struct Index {
             }
           })
         })
-        Button("删除选择内容").onClick(() => {
+        Button("删除选择内容")
+          .fontSize(12)
+          .margin({ left: 5 })
+          .onClick(() => {
           // 删除选中范围内的文本和图片内容
           this.controller.deleteSpans({
             start: this.start,
@@ -2855,10 +2866,10 @@ struct Index {
           this.message = "[" + this.start + ", " + this.end + "]";
         })
       }
-      .borderWidth(1)
-      .borderColor(Color.Red)
       .width("100%")
       .height("10%")
+      .margin({ top: 10, bottom: 40 })
+      .justifyContent(FlexAlign.Center)
 
       Column() {
         RichEditor(this.options)
@@ -2892,6 +2903,15 @@ struct Index {
                 {
                   fontColor: Color.Black,
                   fontSize: 30
+                }
+              })
+            this.controller.addTextSpan("Text Border",
+              {
+                style:
+                {
+                  fontColor: Color.Black,
+                  fontSize: 30,
+                  textBackgroundStyle: { color: '#33007DFF', radius: 5, borderWidth: 2, borderColor: Color.Blue }
                 }
               })
           })
@@ -2946,13 +2966,10 @@ struct Index {
           .borderWidth(1)
           .borderColor(Color.Green)
           .width("100%")
-          .height("30%")
+          .height("15%")
       }
-      .borderWidth(1)
-      .borderColor(Color.Red)
-      .width("100%")
-      .height("70%")
     }
+    .margin(10)
   }
 }
 ```
@@ -3150,9 +3167,10 @@ struct SelectionMenu {
     let sysBoard = pasteboard.getSystemPasteboard();
     let pasteData = pasteboard.createData(pasteboard.MIMETYPE_TEXT_PLAIN, '');
     if (richEditorSelection.spans && richEditorSelection.spans.length > 0) {
-      let count = richEditorSelection.spans.length;
-      for (let i = count - 1; i >= 0; i--) {
-        let item = richEditorSelection.spans[i]
+      const spans = richEditorSelection.spans;
+      spans.map((_: RichEditorImageSpanResult | RichEditorTextSpanResult, i: number) => i).reverse()
+        .forEach((i: number) => {
+        let item = spans[i]
         if ((item as RichEditorTextSpanResult)?.textStyle) {
           let span = item as RichEditorTextSpanResult;
           let style = span.textStyle;
@@ -3171,7 +3189,7 @@ struct SelectionMenu {
           pasteData.addRecord(data);
           pasteData.setProperty(prop);
         }
-      }
+      })
     }
     sysBoard.clearData()
     sysBoard.setData(pasteData).then(() => {
@@ -3197,7 +3215,7 @@ struct SelectionMenu {
         return;
       }
       let count = data.getRecordCount();
-      for (let i = 0; i < count; i++) {
+      new Array(count).fill(0).map((_: number, i: number) => i).forEach((i: number) => {
         const element = data.getRecord(i);
         let textStyleConfig: RichEditorTextStyle = {
           fontSize: 16,
@@ -3243,7 +3261,7 @@ struct SelectionMenu {
           );
           moveOffset += element.plainText.length;
         }
-      }
+      })
       if (this.controller) {
         this.controller.setCaretOffset(start + moveOffset);
         this.controller.closeSelectionMenu();
@@ -4331,6 +4349,7 @@ struct Index {
 通过[addBuilderSpan](#addbuilderspan11)接口添加用户自定义布局Span。
 
 ``` ts
+// xxx.ets
 @Builder
 function placeholderBuilder2() {
   Row({ space: 2 }) {
@@ -4340,7 +4359,6 @@ function placeholderBuilder2() {
   }.width('20%').height(50).padding(10).backgroundColor(Color.Red)
 }
 
-// xxx.ets
 @Entry
 @Component
 struct Index {
@@ -4712,19 +4730,20 @@ struct Index {
     let allSpans = this.controller.getSpans();
     let result: number[] = [];
     let chipBuilderIndex = 0;
-    for (let spanIndex = 0; spanIndex < allSpans.length; spanIndex++) {
-      if (!this.isBuilderSpanResult(allSpans[spanIndex])) {
-        continue;
+    allSpans.some((span: RichEditorImageSpanResult | RichEditorTextSpanResult) => {
+      if (!this.isBuilderSpanResult(span)) {
+        return false;
       }
       if (this.builderArray.length <= chipBuilderIndex) {
-        break;
+        return true;
       }
       if (this.builderArray[chipBuilderIndex].id === builderId) {
-        result = allSpans[spanIndex].spanPosition.spanRange;
-        break;
+        result = span.spanPosition.spanRange;
+        return true;
       }
       chipBuilderIndex++;
-    }
+      return false;
+    });
     return result;
   }
 
@@ -4735,7 +4754,7 @@ struct Index {
   private isBuilderSpanResult(item: RichEditorImageSpanResult | RichEditorTextSpanResult): boolean {
     return typeof (item as RichEditorImageSpanResult)['imageStyle'] != 'undefined'
       && ((item as RichEditorImageSpanResult).valueResourceStr == " "
-      || (item as RichEditorImageSpanResult).valueResourceStr == "");
+        || (item as RichEditorImageSpanResult).valueResourceStr == "");
   }
 
   build() {
@@ -4756,38 +4775,41 @@ struct Index {
       // 添加Builder时，记录builder的相对顺序，以及builder信息
       // getSpans接口valueResourceStr == " "或""的Span是builderSpan，并且会按顺序返回builder
       // 可以根据上面两点，在查询时还原builder信息
-      Button("addImageTextBuilder")
-        .onClick(() => {
-          let insertOffset = this.controller.getCaretOffset();
-          // 'app.media.startIcon'需要替换为开发者所需的图像资源文件。
-          let builder = new BuilderObject('Custom PopUP ' + this.builderId, 'imageTextBuilder', 'app.media.startIcon');
-          this.customBuilder = () => {
-            this.imageTextBuilder(builder);
-          }
-          let addIndex = this.addBuilderByIndex(insertOffset);
-          console.info(TAG, "add imageTextBuilder index = " + addIndex);
-          this.builderArray.splice(addIndex, 0, builder);
-          this.controller.addBuilderSpan(this.customBuilder, { offset: insertOffset });
-          this.builderId++;
-          console.info(TAG, "add imageTextBuilder success");
-        })
-      Button("addChipBuilder")
-        .onClick(() => {
-          let insertOffset = this.controller.getCaretOffset();
-          let builder = new BuilderObject('Hello World ' + this.builderId, 'chipBuilder', '',
-            'chipBuilder' + this.builderId);
-          this.customBuilder = () => {
-            this.chipBuilder(builder);
-          }
-          let addIndex = this.addBuilderByIndex(insertOffset);
-          console.info(TAG, "add addChipBuilder index = " + addIndex);
-          this.builderArray.splice(addIndex, 0, builder);
-          this.controller.addBuilderSpan(this.customBuilder, { offset: insertOffset });
-          this.builderId++;
-          console.info(TAG, "add chipBuilder success");
-        })
+      Row({ space:5 }){
+        Button("addImageTextBuilder")
+          .onClick(() => {
+            let insertOffset = this.controller.getCaretOffset();
+            // 'app.media.startIcon'需要替换为开发者所需的图像资源文件。
+            let builder = new BuilderObject('Custom PopUP ' + this.builderId, 'imageTextBuilder', 'app.media.startIcon');
+            this.customBuilder = () => {
+              this.imageTextBuilder(builder);
+            }
+            let addIndex = this.addBuilderByIndex(insertOffset);
+            console.info(TAG, "add imageTextBuilder index = " + addIndex);
+            this.builderArray.splice(addIndex, 0, builder);
+            this.controller.addBuilderSpan(this.customBuilder, { offset: insertOffset });
+            this.builderId++;
+            console.info(TAG, "add imageTextBuilder success");
+          })
+        Button("addChipBuilder")
+          .onClick(() => {
+            let insertOffset = this.controller.getCaretOffset();
+            let builder = new BuilderObject('Hello World ' + this.builderId, 'chipBuilder', '',
+              'chipBuilder' + this.builderId);
+            this.customBuilder = () => {
+              this.chipBuilder(builder);
+            }
+            let addIndex = this.addBuilderByIndex(insertOffset);
+            console.info(TAG, "add addChipBuilder index = " + addIndex);
+            this.builderArray.splice(addIndex, 0, builder);
+            this.controller.addBuilderSpan(this.customBuilder, { offset: insertOffset });
+            this.builderId++;
+            console.info(TAG, "add chipBuilder success");
+          })
+      }
+      .margin({ top: 5 })
 
-      Row() {
+      Row({ space:5 }) {
         Button("getSpans").onClick(() => {
           console.info(TAG, "getSpans = " + JSON.stringify(this.controller.getSpans()));
           this.content = "";
@@ -4820,9 +4842,9 @@ struct Index {
             } else {
               let imageResult = (item as RichEditorImageSpanResult);
               console.info(TAG, "image span " + imageResult.valueResourceStr + ", index: " +
-              imageResult.spanPosition.spanIndex + ", range: " +
-              imageResult.offsetInSpan[0] + ", " + imageResult.offsetInSpan[1] + ", size: " +
-              imageResult.imageStyle.size[0] + ", " + imageResult.imageStyle.size[1]);
+                imageResult.spanPosition.spanIndex + ", range: " +
+                imageResult.offsetInSpan[0] + ", " + imageResult.offsetInSpan[1] + ", size: " +
+                imageResult.imageStyle.size[0] + ", " + imageResult.imageStyle.size[1]);
             }
           })
         })
@@ -4835,28 +4857,25 @@ struct Index {
             }
             let allSpans = this.controller.getSpans();
             let needRemoveIndex = 0;
-            for (let i = 0; i < allSpans.length; i++) {
-              if (!this.isBuilderSpanResult(allSpans[i])) {
-                continue;
+            allSpans.forEach((span: RichEditorImageSpanResult | RichEditorTextSpanResult) => {
+              if (!this.isBuilderSpanResult(span)) {
+                return;
               }
-              let builderIndex = (allSpans[i] as RichEditorImageSpanResult).spanPosition.spanRange[0];
+              let builderIndex = (span as RichEditorImageSpanResult).spanPosition.spanRange[0];
               if (builderIndex < this.start || builderIndex >= this.end) {
                 needRemoveIndex++;
-                continue;
+                return;
               }
               this.indicesToRemove.push(needRemoveIndex);
               needRemoveIndex++;
-            }
+            })
             console.info(TAG, "deleteSpans indicesToRemove = " + this.indicesToRemove.toString());
             this.deleteBuilderByIndices();
             console.info(TAG, "deleteSpans builderArray = " + this.builderArray.length);
             this.controller.deleteSpans({ start: this.start, end: this.end });
           })
       }
-      .borderWidth(1)
-      .borderColor(Color.Red)
-      .width("100%")
-      .height("5%")
+      .margin({ top: 5 })
 
       Column() {
         RichEditor(this.option)
@@ -4894,13 +4913,9 @@ struct Index {
   }
 
   private isBuilderAboutToDelete(value: RichEditorDeleteValue): boolean {
-    let flag = false;
-    for (let i = 0; i < value.richEditorDeleteSpans.length; i++) {
-      if (this.isBuilderSpanResult(value.richEditorDeleteSpans[i])) {
-        flag = true;
-        break;
-      }
-    }
+    let flag = value.richEditorDeleteSpans.some((span: RichEditorImageSpanResult | RichEditorTextSpanResult) => {
+      return this.isBuilderSpanResult(span);
+    });
     return flag;
   }
 
@@ -4909,36 +4924,36 @@ struct Index {
       return
     }
     let allSpans = this.controller.getSpans();
-    for (let i = 0; i < value.richEditorDeleteSpans.length; i++) {
+    value.richEditorDeleteSpans.forEach((item: RichEditorImageSpanResult | RichEditorTextSpanResult) => {
       let needRemoveIndex = 0;
-      let item = value.richEditorDeleteSpans[i];
       if (!this.isBuilderSpanResult(item)) {
-        continue;
+        return;
       }
       let aboutToDeleteBuilderIndex = (item as RichEditorImageSpanResult).spanPosition.spanIndex
-      for (let j = 0; j < allSpans.length; j++) {
-        if (!this.isBuilderSpanResult(allSpans[j])) {
-          continue;
+      allSpans.some((span: RichEditorImageSpanResult | RichEditorTextSpanResult) => {
+        if (!this.isBuilderSpanResult(span)) {
+          return false;
         }
-        let builderIndex = (allSpans[j] as RichEditorImageSpanResult).spanPosition.spanIndex
+        let builderIndex = (span as RichEditorImageSpanResult).spanPosition.spanIndex
         if (builderIndex == aboutToDeleteBuilderIndex) {
           this.indicesToRemove.push(needRemoveIndex);
-          break;
+          return true;
         }
         needRemoveIndex++;
-      }
-    }
+        return false;
+      })
+    })
   }
 
   private deleteBuilderByIndices(): void {
     let indicesSet: Set<number> = new Set(this.indicesToRemove);
     let newLength = 0;
-    for (let i = 0; i < this.builderArray.length; i++) {
+    this.builderArray.forEach((item: BuilderObject, i: number) => {
       if (!indicesSet.has(i)) {
-        this.builderArray[newLength] = this.builderArray[i];
+        this.builderArray[newLength] = item;
         newLength++;
       }
-    }
+    })
     this.builderArray.length = newLength;
     this.indicesToRemove.length = 0;
   }
@@ -4949,17 +4964,17 @@ struct Index {
     }
     let allSpans = this.controller.getSpans();
     let addIndex = 0;
-    for (let i = 0; i < allSpans.length; i++) {
-      if (!this.isBuilderSpanResult(allSpans[i])) {
-        continue;
+    allSpans.some((span: RichEditorImageSpanResult | RichEditorTextSpanResult) => {
+      if (!this.isBuilderSpanResult(span)) {
+        return false;
       }
-      let builderIndex = (allSpans[i] as RichEditorImageSpanResult).spanPosition.spanRange[0];
+      let builderIndex = (span as RichEditorImageSpanResult).spanPosition.spanRange[0];
       if (builderIndex < insertOffset) {
         addIndex++;
-        continue;
+        return false;
       }
-      break;
-    }
+      return true;
+    });
     return addIndex;
   }
 }
@@ -6717,35 +6732,109 @@ struct AutoSpacing {
 ```
 ![AutoSpacing](figures/richEditorAutoSpacing.gif)
 
-### 示例32（设置文本选择的AI菜单）
-从API version 22开始，该示例通过[enableSelectedDataDetector](#enableselecteddatadetector22)，配置文本选择AI菜单功能。
+### 示例32（获取图片文本标签）
+
+该示例通过[addImageSpan](#addimagespan)插入带[imageTag](#richeditorimagespanoptions)图片文本标签的表情图片，使用[getSelection](#getselection11)获取选中的图片Span并读取其图片文本标签。
+
+从API版本26.1.0开始，[RichEditorImageSpanOptions](#richeditorimagespanoptions)和[RichEditorImageSpanResult](#richeditorimagespanresult)新增imageTag属性。
 
 ```ts
+// xxx.ets
 @Entry
 @Component
-struct SelectedDataDetectorDemo {
+struct RichEditorImageTagDemo {
   controller: RichEditorController = new RichEditorController();
+  options: RichEditorOptions = { controller: this.controller };
   textSpanOptions: RichEditorTextSpanOptions = { style: { fontSize: 20 } };
-  exampleText: string = '示例网址：www.example.com';
+  exampleText: string = 'RichEditor组件';
+  @State tagResult: string = '选中图片后点击按钮获取文本标签';
 
   build() {
     Column() {
-      Row() {
-        RichEditor({ controller: this.controller })
-          .onReady(() => {
-            this.controller.addTextSpan(this.exampleText, this.textSpanOptions);
+      Text(this.tagResult)
+        .fontSize(18)
+        .fontWeight(FontWeight.Bold)
+        .margin({ bottom: 10 })
+
+      RichEditor(this.options)
+        .onReady(() => {
+          this.controller.addTextSpan(this.exampleText, this.textSpanOptions);
+        })
+        .width('80%')
+        .height('15%')
+        .margin(10)
+        .borderWidth(1)
+        .borderColor(Color.Blue)
+
+      Row({ space: 8 }) {
+        Button('微笑表情')
+          .onClick(() => {
+            // $r('app.media.startIcon')为统一占位资源，可替换为开发者所需的表情图片资源。
+            this.controller.addImageSpan($r('app.media.startIcon'), {
+              imageTag: '【微笑】',
+              imageStyle: {
+                size: ['30vp', '30vp'],
+                layoutStyle: { margin: 5 }
+              }
+            });
           })
-          .copyOptions(CopyOptions.LocalDevice)
-          .enableSelectedDataDetector(true)
-          .border({ width: 1, color: Color.Black })
-          .height(300)
-          .margin(10)
+        Button('哭泣表情')
+          .onClick(() => {
+            this.controller.addImageSpan($r('app.media.startIcon'), {
+              imageTag: '【哭泣】',
+              imageStyle: {
+                size: ['30vp', '30vp'],
+                layoutStyle: { margin: 5 }
+              }
+            });
+          })
+        Button('捂脸表情')
+          .onClick(() => {
+            this.controller.addImageSpan($r('app.media.startIcon'), {
+              imageTag: '【捂脸】',
+              imageStyle: {
+                size: ['30vp', '30vp'],
+                layoutStyle: { margin: 5 }
+              }
+            });
+          })
       }
+      .margin(10)
+
+      Row({ space: 8 }) {
+        Button('选中图片')
+          .onClick(() => {
+            this.controller.setSelection(12, 15, { menuPolicy: MenuPolicy.HIDE });
+          })
+        Button('获取选中图片文本标签')
+          .onClick(() => {
+            let selection = this.controller.getSelection();
+            if (selection === undefined || selection.spans.length === 0) {
+              this.tagResult = '未选中任何内容';
+              return;
+            }
+            let tags: string = '';
+            selection.spans.forEach(item => {
+              if (typeof (item as RichEditorImageSpanResult)['imageStyle'] !== 'undefined') {
+                let imageSpan = item as RichEditorImageSpanResult;
+                if (imageSpan.imageTag !== undefined) {
+                  tags += imageSpan.imageTag;
+                }
+              }
+            });
+            this.tagResult = tags === '' ? '选中的内容不含图片标签' : tags;
+          })
+      }
+      .margin(10)
     }
+    .justifyContent(FlexAlign.Center)
+    .width('100%')
+    .height('70%')
   }
 }
 ```
-<!--RP2--><!--RP2End-->
+
+![RichEditorImageTagDemo](figures/richeditor-imagetag.gif)
 
 ### 示例33（设置监听输入法绑定事件）
 从API version 22开始，该示例通过[onWillAttachIME](#onwillattachime22)事件监听输入法绑定事件。
@@ -7545,10 +7634,10 @@ struct RichEditorBuilderSpanPage {
           let spans = this.controller.getRichEditorBuilderSpans();
           if (spans) {
             this.addLog('getRichEditorBuilderSpans() count: ' + spans.length);
-            for (let i = 0; i < spans.length; i++) {
-              this.addLog('  span[' + i + ']: id=' + (spans[i].id ?? 'undefined') + ', offset=' +
-                (spans[i].offset ?? 'undefined'), true);
-            }
+            spans.forEach((span: BuilderSpanInfo, i: number) => {
+              this.addLog('  span[' + i + ']: id=' + (span.id ?? 'undefined') + ', offset=' +
+                (span.offset ?? 'undefined'), true);
+            })
           } else {
             this.addLog('getRichEditorBuilderSpans() => undefined');
           }
@@ -7561,107 +7650,3 @@ struct RichEditorBuilderSpanPage {
 ```
 
 ![builderSpanInfoDemo](figures/richeditor-builderspan-info.gif)
-
-### 示例46（获取图片文本标签）
-
-该示例通过[addImageSpan](#addimagespan)插入带[imageTag](#richeditorimagespanoptions)图片文本标签的表情图片，使用[getSelection](#getselection11)获取选中的图片Span并读取其图片文本标签。
-
-从API版本26.1.0开始，[RichEditorImageSpanOptions](#richeditorimagespanoptions)和[RichEditorImageSpanResult](#richeditorimagespanresult)新增imageTag属性。
-
-```ts
-// xxx.ets
-@Entry
-@Component
-struct RichEditorImageTagDemo {
-  controller: RichEditorController = new RichEditorController();
-  options: RichEditorOptions = { controller: this.controller };
-  textSpanOptions: RichEditorTextSpanOptions = { style: { fontSize: 20 } };
-  exampleText: string = 'RichEditor组件';
-  @State tagResult: string = '选中图片后点击按钮获取文本标签';
-
-  build() {
-    Column() {
-      Text(this.tagResult)
-        .fontSize(18)
-        .fontWeight(FontWeight.Bold)
-        .margin({ bottom: 10 })
-
-      RichEditor(this.options)
-        .onReady(() => {
-          this.controller.addTextSpan(this.exampleText, this.textSpanOptions);
-        })
-        .width('80%')
-        .height('15%')
-        .margin(10)
-        .borderWidth(1)
-        .borderColor(Color.Blue)
-
-      Row({ space: 8 }) {
-        Button('微笑表情')
-          .onClick(() => {
-            // $r('app.media.startIcon')为统一占位资源，可替换为开发者所需的表情图片资源。
-            this.controller.addImageSpan($r('app.media.startIcon'), {
-              imageTag: '【微笑】',
-              imageStyle: {
-                size: ['30vp', '30vp'],
-                layoutStyle: { margin: 5 }
-              }
-            });
-          })
-        Button('哭泣表情')
-          .onClick(() => {
-            this.controller.addImageSpan($r('app.media.startIcon'), {
-              imageTag: '【哭泣】',
-              imageStyle: {
-                size: ['30vp', '30vp'],
-                layoutStyle: { margin: 5 }
-              }
-            });
-          })
-        Button('捂脸表情')
-          .onClick(() => {
-            this.controller.addImageSpan($r('app.media.startIcon'), {
-              imageTag: '【捂脸】',
-              imageStyle: {
-                size: ['30vp', '30vp'],
-                layoutStyle: { margin: 5 }
-              }
-            });
-          })
-      }
-      .margin(10)
-
-      Row({ space: 8 }) {
-        Button('选中图片')
-          .onClick(() => {
-            this.controller.setSelection(12, 15, { menuPolicy: MenuPolicy.HIDE });
-          })
-        Button('获取选中图片文本标签')
-          .onClick(() => {
-            let selection = this.controller.getSelection();
-            if (selection === undefined || selection.spans.length === 0) {
-              this.tagResult = '未选中任何内容';
-              return;
-            }
-            let tags: string = '';
-            selection.spans.forEach(item => {
-              if (typeof (item as RichEditorImageSpanResult)['imageStyle'] !== 'undefined') {
-                let imageSpan = item as RichEditorImageSpanResult;
-                if (imageSpan.imageTag !== undefined) {
-                  tags += imageSpan.imageTag;
-                }
-              }
-            });
-            this.tagResult = tags === '' ? '选中的内容不含图片标签' : tags;
-          })
-      }
-      .margin(10)
-    }
-    .justifyContent(FlexAlign.Center)
-    .width('100%')
-    .height('70%')
-  }
-}
-```
-
-![RichEditorImageTagDemo](figures/richeditor-imagetag.gif)

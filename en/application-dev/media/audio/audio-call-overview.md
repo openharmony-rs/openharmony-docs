@@ -1,3 +1,11 @@
+---
+kits: ["Audio Kit"]
+description: "Distinguishes VoIP from cellular calls and introduces audio scenes, 3A processing, and ringer modes to help select call notification strategies and understand device switching."
+keywords: [VoIP, cellular calls, audio scene mode, 3A algorithms, ringer mode, ringer mode monitoring, call audio device switching]
+doctype: guide
+status: active
+---
+
 # Audio Call Overview
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=8e75402c743f460111b62f8a567ebadbbc06668b translatedAt=2026-10-22T02:39:15.631Z pushedAt=2026-10-22T03:38:26.199Z nl=1 -->
+<!-- md-trans-meta sourceCommit=74a6796b3ba6f39d9970977c3d1fcbd176d09749 translatedAt=2026-12-03T08:47:25.495Z nl=1 -->
 
 Typically, audio calls are classified into VoIP calls and cellular calls.
 

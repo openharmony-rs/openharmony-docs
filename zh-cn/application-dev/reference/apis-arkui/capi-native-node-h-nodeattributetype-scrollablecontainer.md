@@ -775,7 +775,7 @@ NODE_SCROLL_ENABLE_SCROLL_WITH_KEYBOARD = 1002031
 
 | 参数项        | 描述                                                         |
 | ------------- | ------------------------------------------------------------ |
-| .value[0].i32 | 是否支持键盘方向键滚动，0：不支持键盘方向键滚动，1：支持键盘方向键滚动。默认值：1。 |
+| .value[0].i32 | 是否支持键盘方向键滚动，0：不支持键盘方向键滚动，1：支持键盘方向键滚动。默认值：0。 |
 
 **返回：**
 
@@ -931,7 +931,7 @@ NODE_LIST_SCROLL_TO_INDEX = 1003005
 | .value[0].i32 | 要滑动到的目标元素在当前容器中的索引值。传入-1时，指滑动到当前容器的最后一个元素。 |
 | .value[1]?.i32 | 设置滑动到列表项在列表中的索引值时是否有动效，1表示有动效，0表示没有动效。默认值：0。 |
 | .value[2]?.i32 | 指定滑动到的元素与当前容器的对齐方式，参数类型[ArkUI_ScrollAlignment](capi-scroll-h.md#arkui_scrollalignment)，默认值：[ARKUI_SCROLL_ALIGNMENT_START](capi-scroll-h.md#arkui_scrollalignment)。 |
-| .value[3]?.f32 | 额外偏移量，默认值：0，单位：vp。正数表示向末尾端额外偏移，负数表示向起始端额外偏移。该参数从API version 15开始支持。 |
+| .value[3]?.f32 | 额外偏移量，默认值：0，单位：px。正数表示向末尾端额外偏移，负数表示向起始端额外偏移。该参数从API version 15开始支持。 |
 | .value[4]?.i32 | 快速滚动模式，参数类型为[OH_ArkUI_FastScrollMode](capi-scroll-h.md#oh_arkui_fastscrollmode)。仅当.value[1]?.i32为1（开启动效）时生效。<br/>设置为OH_ARKUI_FAST_SCROLL_MODE_SKIP_MEASURE时，跳过中间子组件的测量；设置为OH_ARKUI_FAST_SCROLL_MODE_SKIP_CREATE_AND_MEASURE时，跳过中间子组件的创建和测量。<br/>默认值：OH_ARKUI_FAST_SCROLL_MODE_NONE，与不设置此参数时的行为相同。<br/>取值范围：0、1、2。超出此范围时，按OH_ARKUI_FAST_SCROLL_MODE_NONE处理，不启用快速滚动优化，其余滚动参数仍按原有规则生效。该参数从API版本26.1.0开始支持。 |
 
 ## NODE_LIST_ALIGN_LIST_ITEM
@@ -1892,8 +1892,14 @@ NODE_WATER_FLOW_FOOTER = 1010008
 NODE_WATER_FLOW_SCROLL_TO_INDEX = 1010009
 ```
 
-滑动到指定index。开启smooth动效时，会对经过的所有item进行加载和布局计算，当大量加载item时会导致性能问题。<br><br>
+滑动到指定index。开启平滑滚动动效且未启用快速滚动优化时，会对经过的所有item进行加载和布局计算，当大量加载item时会导致性能问题。从API版本26.1.0开始，可通过.value[4]?.i32设置快速滚动模式，减少中间子组件的创建或测量开销。<br>
 作为属性设置方法参数[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式如下。<br>
+
+> **说明：**
+>
+> - 快速滚动模式仅在[ARKUI_WATER_FLOW_LAYOUT_MODE_SLIDING_WINDOW](capi-water-flow-h.md#arkui_waterflowlayoutmode)布局模式下生效，其他布局模式仍按原有方式滚动。
+> - 快速滚动模式不改变目标索引和对齐方式的含义；未开启动效时，仍按原有方式跳转。
+> - 快速滚动模式生效时，.value[3]?.f32按节点的默认长度单位（默认为vp）换算；未生效时，与API版本26.1.0之前的处理方式相同。同一取值在两种情况下的实际偏移量可能不同，切换快速滚动模式时需注意。
 
 **起始版本：** 12
 
@@ -1905,7 +1911,8 @@ NODE_WATER_FLOW_SCROLL_TO_INDEX = 1010009
 | .value[0].i32 | 要滑动到的目标元素在当前容器中的索引值。 |
 | .value[1]?.i32 | 设置滑动到列表项在列表中的索引值时是否有动效，1表示有动效，0表示没有动效。默认值：0。 |
 | .value[2]?.i32 | 指定滑动到的元素与当前容器的对齐方式，参数类型[ArkUI_ScrollAlignment](capi-scroll-h.md#arkui_scrollalignment)。默认值为：[ARKUI_SCROLL_ALIGNMENT_START](capi-scroll-h.md#arkui_scrollalignment)。 |
-| .value[3]?.f32 | 滑动到目标元素后的额外偏移量，默认值：0，单位：vp。如果值为正数，则向底部额外偏移；如果值为负数，则向顶部额外偏移。该参数从API version 23开始支持。 |
+| .value[3]?.f32 | 滑动到目标元素后的额外偏移量，默认值：0，单位：px。如果值为正数，则向底部额外偏移；如果值为负数，则向顶部额外偏移。该参数从API version 23开始支持。 |
+| .value[4]?.i32 | 快速滚动模式，参数类型为[OH_ArkUI_FastScrollMode](capi-scroll-h.md#oh_arkui_fastscrollmode)。仅当.value[1]?.i32为1（开启动效）且布局模式为[ARKUI_WATER_FLOW_LAYOUT_MODE_SLIDING_WINDOW](capi-water-flow-h.md#arkui_waterflowlayoutmode)时生效。<br/>设置为OH_ARKUI_FAST_SCROLL_MODE_SKIP_MEASURE时，跳过中间子组件的测量；设置为OH_ARKUI_FAST_SCROLL_MODE_SKIP_CREATE_AND_MEASURE时，跳过中间子组件的创建和测量。<br/>默认值：OH_ARKUI_FAST_SCROLL_MODE_NONE，与不设置此参数时的行为相同。<br/>取值范围：0、1、2。超出此范围时，按OH_ARKUI_FAST_SCROLL_MODE_NONE处理，不启用快速滚动优化，其余滚动参数仍按原有规则生效。<br/>**起始版本：** 26.1.0 |
 
 ## NODE_WATER_FLOW_ITEM_CONSTRAINT_SIZE
 
@@ -2036,6 +2043,82 @@ NODE_WATER_FLOW_SUPPORT_EMPTY_BRANCH_IN_LAZY_LOADING = 1010014
 | 类型 | 说明 |
 | -- | -- |
 | .value[0].i32 | WaterFlow组件是否支持空分支。0：不支持，1：支持。 |
+
+## NODE_WATER_FLOW_SET_HEADER
+
+```c
+NODE_WATER_FLOW_SET_HEADER = 1010015
+```
+
+设置瀑布流组件的头部显示组件。头部显示组件显示在主轴起始端，计入瀑布流内容总大小和可滚动范围。当头部显示组件大小发生变化时，内容总大小和可滚动范围会相应更新。支持属性设置、属性重置和属性获取接口。<br>
+目前仅支持纵向瀑布流，即[NODE_WATER_FLOW_LAYOUT_DIRECTION](#node_water_flow_layout_direction)设置为[ArkUI_FlexDirection](capi-layout-h.md#arkui_flexdirection)枚举的ARKUI_FLEX_DIRECTION_COLUMN（默认值）或ARKUI_FLEX_DIRECTION_COLUMN_REVERSE时生效；横向布局（ARKUI_FLEX_DIRECTION_ROW或ARKUI_FLEX_DIRECTION_ROW_REVERSE）时，头部显示组件不显示。<br>
+作为属性设置方法参数、属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式如下。<br>
+
+**起始版本：** 26.1.0
+
+
+**参数：**
+
+| 参数项 | 描述 |
+| -- | -- |
+| .object | 参数类型[ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md)，作为瀑布流组件的头部显示组件。默认值：nullptr。 |
+
+**返回：**
+
+| 类型 | 说明 |
+| -- | -- |
+| .object | 作为瀑布流组件头部显示组件的[ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md)对象。 |
+
+## NODE_WATER_FLOW_SET_FOOTER
+
+```c
+NODE_WATER_FLOW_SET_FOOTER = 1010016
+```
+
+设置瀑布流组件的尾部显示组件。尾部显示组件显示在主轴末端，计入瀑布流内容总大小和可滚动范围。当尾部显示组件大小发生变化时，内容总大小和可滚动范围会相应更新。支持属性设置、属性重置和属性获取接口。<br>
+目前仅支持纵向瀑布流，即[NODE_WATER_FLOW_LAYOUT_DIRECTION](#node_water_flow_layout_direction)设置为[ArkUI_FlexDirection](capi-layout-h.md#arkui_flexdirection)枚举的ARKUI_FLEX_DIRECTION_COLUMN（默认值）或ARKUI_FLEX_DIRECTION_COLUMN_REVERSE时生效；横向布局（ARKUI_FLEX_DIRECTION_ROW或ARKUI_FLEX_DIRECTION_ROW_REVERSE）时，通过该属性设置的尾部显示组件不显示。<br>
+通过[NODE_WATER_FLOW_FOOTER](#node_water_flow_footer)设置的尾部显示组件不受上述方向限制，横向瀑布流中仍可显示；但同时设置该属性时，该属性优先级更高，NODE_WATER_FLOW_FOOTER不生效，此时横向瀑布流中尾部显示组件不显示。<br>
+该属性的优先级高于[NODE_WATER_FLOW_FOOTER](#node_water_flow_footer)：两者同时设置时，以该属性设置的尾部为准，NODE_WATER_FLOW_FOOTER不生效。<br>
+作为属性设置方法参数、属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式如下。<br>
+
+**起始版本：** 26.1.0
+
+
+**参数：**
+
+| 参数项 | 描述 |
+| -- | -- |
+| .object | 参数类型[ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md)，作为瀑布流组件的尾部显示组件。默认值：nullptr。 |
+
+**返回：**
+
+| 类型 | 说明 |
+| -- | -- |
+| .object | 作为瀑布流组件尾部显示组件的[ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md)对象。 |
+
+## NODE_WATER_FLOW_STICKY
+
+```c
+NODE_WATER_FLOW_STICKY = 1010017
+```
+
+针对通过[NODE_WATER_FLOW_SET_HEADER](#node_water_flow_set_header)设置的头部显示组件、通过[NODE_WATER_FLOW_SET_FOOTER](#node_water_flow_set_footer)设置的尾部显示组件，设置头部是否吸顶、尾部是否吸底。仅在设置了头部或尾部显示组件时生效。吸附相对于WaterFlow向上查找到的第一个滚动父容器生效，该滚动父容器须为[Scroll](arkui-ts/ts-container-scroll.md)、[List](arkui-ts/ts-container-list.md)、可滚动的[Grid](arkui-ts/ts-container-grid.md)或[WaterFlow](arkui-ts/ts-container-waterflow.md)等合法的纵向滚动容器；中间的非滚动容器不影响查找，若向上查找到的第一个滚动容器为其他类型（非法），该属性不生效。通过[NODE_WATER_FLOW_FOOTER](#node_water_flow_footer)设置的尾部显示组件不受该属性影响，不参与吸底。支持属性设置、属性重置和属性获取接口。<br>
+作为属性设置方法参数、属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式如下。<br>
+
+**起始版本：** 26.1.0
+
+
+**参数：**
+
+| 参数项 | 描述 |
+| -- | -- |
+| .value[0].i32 | 头部和尾部显示组件的吸顶吸底样式，参数类型[ArkUI_StickyStyle](capi-list-h.md#arkui_stickystyle)。默认值：ARKUI_STICKY_STYLE_NONE。 |
+
+**返回：**
+
+| 类型 | 说明 |
+| -- | -- |
+| .value[0].i32 | 头部和尾部显示组件的吸顶吸底样式，参数类型[ArkUI_StickyStyle](capi-list-h.md#arkui_stickystyle)。 |
 
 ## NODE_GRID_COLUMN_TEMPLATE
 
@@ -2391,8 +2474,14 @@ NODE_GRID_SCROLL_TO_INDEX = 1013014
 ```
 
 滑动到指定index。<br>
-开启动效时，会对经过的所有子组件进行加载和布局计算，当大量加载子组件时会导致性能问题。<br>
+开启动效时，会对经过的所有子组件进行加载和布局计算，当大量加载子组件时会导致性能问题。从API版本26.1.0开始，可通过.value[4]?.i32设置快速滚动模式，减少中间子组件的创建或测量开销。<br>
 作为属性设置方法参数[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式如下。<br>
+
+> **说明：**
+>
+> - 快速滚动模式不改变目标索引、对齐方式和额外偏移量的含义；未开启动效时，仍按原有方式跳转。
+> - 使用OH_ARKUI_FAST_SCROLL_MODE_SKIP_CREATE_AND_MEASURE时，如果目标项或中间项的跨行、跨列信息尚未确定，需先通过NODE_GRID_LAYOUT_OPTIONS配置完整、准确的跨度信息；该信息应覆盖影响目标位置的所有跨行跨列项，不能只提供目标项。缺少该信息时不保证滚动到目标位置，也不会自动降级为其他模式。
+> - 使用OH_ARKUI_FAST_SCROLL_MODE_SKIP_MEASURE时，可按需创建中间GridItem以确认其跨行或跨列信息。
 
 **起始版本：** 23
 
@@ -2404,7 +2493,8 @@ NODE_GRID_SCROLL_TO_INDEX = 1013014
 | .value[0].i32 | 要滑动到的目标元素在当前容器中的索引值。 |
 | .value[1]?.i32 | 设置滑动到目标元素时是否有动效，1表示有动效，0表示没有动效。默认值：0。 |
 | .value[2]?.i32 | 指定滑动到的目标元素与当前容器的对齐方式，参数类型[ArkUI_ScrollAlignment](capi-scroll-h.md#arkui_scrollalignment)。默认值：ARKUI_SCROLL_ALIGNMENT_AUTO。 |
-| .value[3]?.f32 | 滑动到目标元素后的额外偏移量，默认值：0，单位：vp。如果值为正数，则向底部额外偏移；如果值为负数，则向顶部额外偏移。 |
+| .value[3]?.f32 | 滑动到目标元素后的额外偏移量，默认值：0，单位：px。如果值为正数，则向底部额外偏移；如果值为负数，则向顶部额外偏移。 |
+| .value[4]?.i32 | 快速滚动模式。参数类型为[OH_ArkUI_FastScrollMode](capi-scroll-h.md#oh_arkui_fastscrollmode)。仅当.value[1]?.i32为1（开启动效）时生效。<br/>设置为OH_ARKUI_FAST_SCROLL_MODE_SKIP_MEASURE时跳过中间子组件的测量；设置为OH_ARKUI_FAST_SCROLL_MODE_SKIP_CREATE_AND_MEASURE时跳过中间子组件的创建和测量。<br/>默认值为OH_ARKUI_FAST_SCROLL_MODE_NONE，与不设置此参数时的行为相同。<br/>取值范围为0、1、2。传入其他值时按OH_ARKUI_FAST_SCROLL_MODE_NONE处理。此时不启用快速滚动优化，其余滚动参数仍按原有规则生效。该参数从API版本26.1.0开始支持。 |
 
 ## NODE_GRID_SUPPORT_EMPTY_BRANCH_IN_LAZY_LOADING
 
@@ -2639,7 +2729,7 @@ NODE_ARC_LIST_SCROLL_TO_INDEX = 1019003
 | .value[0].i32 | 要滑动到的目标元素在当前容器中的索引值。传入-1时，指滑动到当前容器的最后一个元素。 |
 | .value[1]?.i32 | 设置滑动到指定索引值对应的列表项时是否有动效，1表示有动效，0表示没有动效。默认值：0。 |
 | .value[2]?.i32 | 指定滑动到的列表项与当前容器的对齐方式，参数类型[ArkUI_ScrollAlignment](capi-scroll-h.md#arkui_scrollalignment)，默认值：[ARKUI_SCROLL_ALIGNMENT_START](capi-scroll-h.md#arkui_scrollalignment)。 |
-| .value[3]?.f32 | 额外偏移量，默认值：0，单位：vp。正数表示向末尾端额外偏移，负数表示向起始端额外偏移。 |
+| .value[3]?.f32 | 额外偏移量，默认值：0，单位：px。正数表示向末尾端额外偏移，负数表示向起始端额外偏移。 |
 
 ## NODE_ARC_LIST_CHAIN_ANIMATION
 

@@ -1,12 +1,11 @@
 # Interface (Stabilization)
-
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=74c4dbb2e4c85d9d81e30e801daaa7ed40ca474a translatedAt=2026-08-20T09:34:45.233Z pushedAt=2026-08-21T02:04:55.794Z -->
+<!-- md-trans-meta sourceCommit=22f58f104d98bb6b9528d8f4da83cd1a02ce46ab translatedAt=2026-12-03T11:13:35.389Z pushedAt=2026-12-04T07:31:52.618Z nl=1 -->
 
 **Stabilization** inherits from [StabilizationQuery](arkts-apis-camera-StabilizationQuery.md).
 
@@ -73,6 +72,10 @@ setVideoStabilizationMode(mode: VideoStabilizationMode): void
 
 Sets a video stabilization mode. Before the setting, call [isVideoStabilizationModeSupported](arkts-apis-camera-StabilizationQuery.md#isvideostabilizationmodesupported11) to check whether the target video stabilization mode is supported. It is recommended that you set the video stabilization mode between [commitConfig](arkts-apis-camera-Session.md#commitconfig11-1) and [Start](arkts-apis-camera-Session.md#start11-1).
 
+> **NOTE**
+>
+> Since API version 12, after the HIGH video stabilization mode is set using this API, take the following step to ensure video stabilization performance in multiple scenarios. When [getActiveVideoStabilizationMode](#getactivevideostabilizationmode11) is called to query the video stabilization mode in use, the return result is **AUTO**, that is, the stabilization algorithm is automatically selected.
+
 **Atomic service API**: This API can be used in atomic services since API version 19.
 
 **System capability**: SystemCapability.Multimedia.Camera.Core
@@ -98,7 +101,9 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 function setVideoStabilizationMode(videoSession: camera.VideoSession): void {
   try {
-    videoSession.setVideoStabilizationMode(camera.VideoStabilizationMode.OFF);
+    if (videoSession.isVideoStabilizationModeSupported(camera.VideoStabilizationMode.OFF)) {
+      videoSession.setVideoStabilizationMode(camera.VideoStabilizationMode.OFF);
+    }
   } catch (error) {
     // If the operation fails, error.code is returned and processed.
     let err = error as BusinessError;

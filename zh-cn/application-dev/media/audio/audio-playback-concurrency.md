@@ -1,3 +1,10 @@
+---
+kits: ["Audio Kit / 音频服务"]
+description: "介绍音频焦点的概念与工作机制，指导开发者使用合适的音频类型进行焦点申请与释放，处理焦点打断事件。"
+keywords: [音频焦点, 焦点被抢占, 音频打断, 并发播放, 焦点事件, 焦点是什么, 短音播放, 静音播放, InterruptEvent]
+doctype: guide
+status: active
+---
 # 音频焦点介绍
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -25,6 +32,18 @@
 - 在播放或录制的过程中，需通过监听音频焦点来[处理音频焦点变化](#处理音频焦点变化)事件，并在接收到音频焦点中断事件（[InterruptEvent](../../reference/apis-audio-kit/arkts-apis-audio-i.md#interruptevent9)）时，采取相应的处理措施。
 
 - 如果应用程序有意主动管理音频焦点，可使用[音频会话管理](audio-session-management.md)相关的接口进行操作。
+
+### 音频焦点开发链路
+
+音频焦点的开发流程从选择流类型开始，系统根据流类型和启动顺序自动决策焦点策略（如停止、暂停、降低音量等），应用需监听打断回调并做出响应。当系统默认焦点策略无法满足应用需求时，可通过AudioSession自定义并发策略或改变打断行为。开发流程如下图所示：
+
+![音频焦点全景链路](figures/audio-focus-panorama.png)
+
+### 选择流类型
+
+播放流类型（StreamUsage）和录制流类型（SourceType）决定该流与其他音频流同时存在时的焦点策略。选错流类型会导致焦点行为不符合预期。
+
+关于各类型的详细说明，请参考[选择合适的播放流类型](using-right-streamusage-for-playback.md)和[选择合适的录制流类型](using-right-sourcetype-for-recording.md)。
 
 ### 申请音频焦点
 
@@ -56,27 +75,11 @@
    - 情况1：当应用B全程静音时，不会打断应用A播放。
    - 情况2：当应用B媒体流改变成非静音数据且音量大于0时，才会打断应用A播放。
 
-### 释放音频焦点
-
-**当应用结束播放或录制音频时，系统会自动为相应的音频流释放音频焦点。**
-
-例如，应用[使用AudioRenderer开发音频播放功能(ArkTS)](using-audiorenderer-for-playback.md)，当调用AudioRenderer的[pause](../../reference/apis-audio-kit/arkts-apis-audio-AudioRenderer.md#pause8)、[stop](../../reference/apis-audio-kit/arkts-apis-audio-AudioRenderer.md#stop8)、[release](../../reference/apis-audio-kit/arkts-apis-audio-AudioRenderer.md#release8)等时，系统会为其释放音频焦点。
-
-当音频流释放音频焦点时，若存在受其影响的其他音频流（如音量被调低或被暂停的流），将触发恢复操作。
-
-如果应用不希望在音频流停止时立即释放音频焦点，可使用[音频会话管理](audio-session-management.md)的相关接口，实现音频焦点释放的延迟效果。
-
-如果应用通过激活[音频会话管理](audio-session-management.md)申请过焦点，需要结束AudioSession以释放焦点。
-
 ### 音频焦点策略
 
 当音频流申请或释放音频焦点时，系统依据音频焦点策略，对所有音频流（包括播放和录制）实施焦点管理，决定哪些音频流可正常运行，哪些需被打断或执行其他操作。
 
-系统预设的默认音频焦点策略，主要依据音频流类型（即播放流的[StreamUsage](../../reference/apis-audio-kit/arkts-apis-audio-e.md#streamusage)和录制流的[SourceType](../../reference/apis-audio-kit/arkts-apis-audio-e.md#sourcetype8)）及音频流启动的顺序进行决策。
-
-为防止焦点变化不符合预期，应用在启动播放前，应根据音频流的用途准确设置StreamUsage。关于各类型的详细说明，请参考[选择合适的播放流类型](using-right-streamusage-for-playback.md)。
-
-常见的音频焦点场景示例如下：
+系统预设的默认音频焦点策略，主要依据音频流类型及音频流启动的顺序进行决策，开发者无需配置策略。常见的音频焦点场景示例如下：
 
 - 开始播放Movie音频流时，将导致正在播放的Music音频流暂停，但Movie播放停止后，Music不会收到恢复播放的通知。
 - 开始Navigation音频流时，会自动降低正在播放的Music音频流音量，Navigation停止后，Music音量将恢复至原样。
@@ -137,6 +140,51 @@
   - 降低音量（INTERRUPT_HINT_DUCK）：音频降低音量播放，而不会停止。默认降低至正常音量的20%。
   - 恢复音量（INTERRUPT_HINT_UNDUCK）：音频恢复正常音量。
 
+### 释放音频焦点
+
+**当应用结束播放或录制音频时，系统会自动为相应的音频流释放音频焦点。**
+
+例如，应用[使用AudioRenderer开发音频播放功能(ArkTS)](using-audiorenderer-for-playback.md)，当调用AudioRenderer的[pause](../../reference/apis-audio-kit/arkts-apis-audio-AudioRenderer.md#pause8)、[stop](../../reference/apis-audio-kit/arkts-apis-audio-AudioRenderer.md#stop8)、[release](../../reference/apis-audio-kit/arkts-apis-audio-AudioRenderer.md#release8)等时，系统会为其释放音频焦点。
+
+当音频流释放音频焦点时，若存在受其影响的其他音频流（如音量被调低或被暂停的流），将触发恢复操作。
+
+如果应用不希望在音频流停止时立即释放音频焦点，可使用[音频会话管理](audio-session-management.md)的相关接口，实现音频焦点释放的延迟效果。
+
+如果应用通过激活[音频会话管理](audio-session-management.md)申请过焦点，需要结束AudioSession以释放焦点。
+
+### AudioSession
+
+当默认焦点策略不满足需求时，可通过AudioSession自定义并发策略或改变打断行为。AudioSession提供两种焦点管理方式和会话行为配置。
+
+**两种焦点管理方式**
+
+| 对比项 | 音频流独立持有焦点 | 音频会话统一持有焦点 |
+|---|---|---|
+| 适用场景 | 仅需修改焦点策略，各音频流仍独立申请和释放焦点。 | 需要多条音频流连续播放，避免流切换时焦点释放导致漏音或其他应用音频恢复。 |
+| 典型场景 | 短视频结束后希望后台音乐自动恢复。 | 多个短视频滑动播放避免漏音、VoIP通话多流连贯。 |
+| 适用流类型 | 播放流和录音流均适用。 | 适用于播放流（STREAM_USAGE_ALARM、STREAM_USAGE_NOTIFICATION、STREAM_USAGE_ACCESSIBILITY等除外），录音流不适用。 |
+
+关于两种方式的详细开发步骤和代码示例，请参考[音频流独立持有焦点](audio-session-management.md#音频流独立持有焦点)和[音频会话统一持有焦点](audio-session-management.md#音频会话统一持有焦点)。如果使用OHAudio开发（C/C++），请参考[激活音频会话](using-ohaudio-for-session.md#激活音频会话)和[通过设置AudioSession场景参数申请焦点](using-ohaudio-for-session.md#通过设置audiosession场景参数申请焦点)。
+
+**会话行为**
+
+默认策略下，媒体类流之间为STOP，被打断后不会收到RESUME，无法自动恢复。如需将STOP行为改为可恢复的静音或暂停，可通过设置会话行为（[AudioSessionBehaviorFlags](../../reference/apis-audio-kit/arkts-apis-audio-e.md#audiosessionbehaviorflags24)）配置：
+
+| 会话行为 | 值 | 起始版本 | 打断后效果 | 恢复机制 | 适用场景 |
+|---|---|---|---|---|---|
+| [MUTE_WHEN_INTERRUPTED](../../reference/apis-audio-kit/arkts-apis-audio-e.md#audiosessionbehaviorflags24) | 0x00000002 | 24 | 流静音，保持Running状态。 | 收到MUTE后静音，收到UNMUTE后自动恢复有声。 | 直播/视频等画面不能中断的场景。 |
+| [PAUSE_WHEN_INTERRUPTED](../../reference/apis-audio-kit/arkts-apis-audio-e.md#audiosessionbehaviorflags24) | 0x00000004 | 26.0.0 | 流暂停。 | 收到PAUSE后暂停，收到RESUME后主动调start()恢复。 | 带进度条的音乐播放器等需要恢复到打断前位置的场景。 |
+
+> **注意**：
+>
+> 两者不能共存，同时设置只有PAUSE_WHEN_INTERRUPTED生效。使用PAUSE_WHEN_INTERRUPTED时必须先调用[setAudioSessionScene](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#setaudiosessionscene20)设置场景，否则配置不生效。使用MUTE_WHEN_INTERRUPTED时，录音流在通话中断静音期间不可手动调stop()/pause()，释放焦点后无法重新获取。
+
+会话行为可通过以下两种方式配置：
+- 通过AudioSession的[setAudioSessionBehavior](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#setaudiosessionbehavior24)设置，对会话内所有流生效。
+- 通过AudioRenderer或AudioCapturer的[setIndependentAudioSessionStrategy](../../reference/apis-audio-kit/arkts-apis-audio-AudioRenderer.md#setindependentaudiosessionstrategy24)设置，仅对单条流生效，无需激活/停用AudioSession。
+
+关于设置音频会话行为的详细说明，请参考[设置音频会话行为](audio-session-management.md#设置音频会话行为)。
+
 ### 典型场景
 
 典型焦点的适配场景如下表所示。
@@ -164,8 +212,8 @@ import { audio } from '@kit.AudioKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 // ...
 
-let isPlaying: boolean; // 是否正在播放，实际开发中，对应与音频播放状态相关的模块。
-let isDucked: boolean; // 是否降低音量，实际开发中，对应与音频音量相关的模块。
+let isPlaying: boolean; // 是否正在播放，实际开发中，对应于音频播放状态相关的模块。
+let isDucked: boolean; // 是否降低音量，实际开发中，对应于音频音量相关的模块。
 let started: boolean; // 标识符，记录“开始播放（start）”操作是否成功。
 
 async function onAudioInterrupt(): Promise<void> {
@@ -298,11 +346,12 @@ async toggleStreamB() { // 切换流B的播放状态。
     }
   } else { // 流B未播放，用户要开始播放流B。
     if (this.appControl && this.currentMode === InterruptMode.SHARE_MODE && 
-    this.streamAPlaying) { // 流A正在播放，暂停流A。
+      this.streamAPlaying) { // 流A正在播放，暂停流A。
       await this.streamA.pausePlay(); // 主动暂停流A，后续可恢复，而非让系统停止流A导致不可恢复。
       this.streamAPausedByApp = true; // 标记流A是被应用管控暂停的，流B停止后需要自动恢复流A。
-      this.promptAction.showToast({ message: $r('app.string.app_control_stream_a_pause'),
-       duration: TOAST_DURATION });
+      this.promptAction.showToast({ 
+        message: $r('app.string.app_control_stream_a_pause'),
+        duration: TOAST_DURATION });
     }
     await this.streamB.startPlay(); // 开始流B的音频输出。
   }

@@ -9,6 +9,7 @@
 
 
 - [Ability Kit简介](abilitykit-overview.md)
+- [Ability Kit指南配套示例代码](ability-kit-samples.md)
 - 应用模型<!--application-models-->
   - [应用模型概述](stage-model-development-overview.md)
   - 应用组件<!--stage-model-application-components-->
@@ -81,6 +82,7 @@
     - [应用快启](hyperstartup-application.md)
   - [应用退出](app-stop.md)<!--RP2--><!--RP2End-->
   - [应用重启](app-restart.md)
+  - [UIAbility备份恢复适配指导](app-restore-adaptation.md)
   - [获取应用异常退出原因](ability-exit-info-record.md)
 - 应用间跳转<!--inter-app-redirection-->
   - [应用间跳转概述](link-between-apps-overview.md)
@@ -127,4 +129,5 @@
   - [使用ModularObjectExtensionAbility实现模块化对象 (C/C++)](modular-object-extension-development.md)
   - [使用Taihe实现ModularObjectExtensionAbility的IPC通信 (C/C++)](modular-object-extension-ability-taihe.md)
   - [使用ModularObjectDispatcher实现动态接口调用 (C/C++)](modular-object-dispatcher-development.md)
+- [Ability Kit管理类概览](manager-overview.md)
 - [Ability Kit术语](ability-terminology.md)

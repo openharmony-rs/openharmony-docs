@@ -6,7 +6,7 @@
 <!--Designer: @wangxiayang-->
 <!--Tester: @lianxuanself; @laonie666; @panny060-->
 <!--Adviser: @fang-jinxu-->
-<!-- md-trans-meta sourceCommit=906890335bf480362f63f05961ebc2618e5bb601 translatedAt=2026-07-02T12:58:29.132Z pushedAt=2026-07-03T10:42:31.362Z -->
+<!-- md-trans-meta sourceCommit=369cfd87d8055df3ba6337ec7d0b273602badcbb translatedAt=2026-12-02T08:05:55.852Z nl=2 -->
 
 - [About This Kit](kernel-enhance-overview.md)
 
@@ -14,6 +14,6 @@
 
 - [Gewu Service Development](gewu-ndk-api-guidelines.md)
 
-- [Purgeable Memory Development](purgeable-memory-guidelines.md)
+- [Purgeable Memory Development](purgeable-memory-guidelines.md)<!--RP1--><!--RP1End-->
 
 - [Glossary](kernel-enhance-glossary.md)

@@ -1,11 +1,20 @@
+---
+kits: ["ArkGraphics 2D"]
+description: "Describes how to obtain a canvas through RenderNode or create an offscreen canvas from a PixelMap, and display the drawing results on screen."
+keywords: [Canvas, canvas creation, offscreen drawing, on-screen display, custom drawing]
+doctype: guide
+status: active
+---
+
 # Obtaining a Canvas and Displaying Drawing Results (ArkTS)
 
 <!--Kit: ArkGraphics 2D-->
 <!--Subsystem: Graphics-->
 <!--Owner: @hangmengxin-->
-<!--Designer: @wangyanglan-->
+<!--Designer: @wanyanglan-->
 <!--Tester: @nobuggers-->
 <!--Adviser: @ge-yafang-->
+<!-- md-trans-meta sourceCommit=a1046c0416d3d48c8e7a9a4b4496db536d4bda06 translatedAt=2026-12-03T02:18:13.579Z nl=1 -->
 
 
 ## Overview
@@ -59,6 +68,7 @@ Obtain the canvas that can be directly displayed through [RenderNode](../referen
          brush.setColor({red: 255, blue: 0, green: 0, alpha: 255});
          canvas.attachBrush(brush);
          canvas.drawRect({left: 0, right: 300, top: 0, bottom: 300});
+         canvas.detachBrush();
        }
      }
    }
@@ -113,6 +123,7 @@ Obtain the canvas that can be directly displayed through [RenderNode](../referen
        brush.setColor({red: 255, blue: 0, green: 0, alpha: 255});
        canvas.attachBrush(brush);
        canvas.drawRect({left: 0, right: 300, top: 0, bottom: 300});
+       canvas.detachBrush();
      }
    }
    ```
@@ -164,6 +175,7 @@ Obtain the canvas that can be directly displayed through [RenderNode](../referen
    import { UIContext, NodeController, FrameNode, RenderNode, DrawContext} from '@kit.ArkUI';
    import { image } from '@kit.ImageKit';
    import { taskpool } from '@kit.ArkTS';
+   import { BusinessError } from '@kit.BasicServicesKit';
    import { drawing } from '@kit.ArkGraphics2D';
    ```
 
@@ -200,6 +212,7 @@ Obtain the canvas that can be directly displayed through [RenderNode](../referen
          brush.setColor({ alpha: 255, red: 0, green: 0, blue: 255 });
          canvas_.attachBrush(brush);
          canvas_.drawRect({ left: 150, right: 575, top: 0, bottom: 600 });
+         canvas_.detachBrush();
    
          // Pass the drawing result of the offscreen canvas to the RenderNode.
          canvas.drawImage(this.pixelMap, 0, 0);
@@ -227,6 +240,8 @@ Obtain the canvas that can be directly displayed through [RenderNode](../referen
        taskpool.execute(task).then((pixel:Object)=>{
          this.myRenderNode.setPixelMap(pixel as image.PixelMap);
          this.myRenderNode.invalidate();
+       }).catch((err:BusinessError)=>{
+         console.error(`Failed to create pixelMap. Code is ${err.code}, message is ${err.message}`);
        })
      }
    

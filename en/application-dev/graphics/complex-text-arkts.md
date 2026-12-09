@@ -5,7 +5,8 @@
 <!--Designer: @KejiePeng-->
 <!--Tester: @LiTongguan2026-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=5284e30f06236fe06b1ce39618ec19c1d67b8d4a translatedAt=2026-10-19T01:20:37.457Z pushedAt=2026-10-19T07:11:05.719Z -->
+<!-- md-trans-meta sourceCommit=37785d753b3f7bcb0db02c3174343c890cb811c5 translatedAt=2026-12-03T02:18:13.579Z nl=1 -->
+
 
 Simple text can be drawn and displayed with appropriate fonts, sizes, and colors selected. Additionally, complex text drawing is supported by setting other styles, languages, paragraphs, etc.
 
@@ -37,8 +38,6 @@ When multi-language text is used, you can specify the **locale** field in [TextS
    let canvas = context.canvas;
    ```
 
-   <!-- -->
-
 2. Initialize the text style.
 
    <!-- @[arkts_multi_language_text_drawing_step2](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/TextEngine/ComplexTextDrawing/entry/src/main/ets/pages/multilanguage/MultilanguageText.ets) -->
@@ -57,8 +56,6 @@ When multi-language text is used, you can specify the **locale** field in [TextS
    };
    ```
 
-   <!-- -->
-
 3. Initialize the paragraph style.
 
    <!-- @[arkts_multi_language_text_drawing_step3](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/TextEngine/ComplexTextDrawing/entry/src/main/ets/pages/multilanguage/MultilanguageText.ets) -->
@@ -68,8 +65,6 @@ When multi-language text is used, you can specify the **locale** field in [TextS
      textStyle: myTextStyle,
    };
    ```
-
-   <!-- -->
 
 4. Initialize the paragraph object and add text.
 
@@ -84,8 +79,6 @@ When multi-language text is used, you can specify the **locale** field in [TextS
    paragraphBuilder.addText('你好，世界');
    ```
 
-   <!-- -->
-
 5. Layout the paragraph and draw the text.
 
    <!-- @[arkts_multi_language_text_drawing_step5](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/TextEngine/ComplexTextDrawing/entry/src/main/ets/pages/multilanguage/MultilanguageText.ets) -->
@@ -98,8 +91,6 @@ When multi-language text is used, you can specify the **locale** field in [TextS
    // Draw the text.
    paragraph.paint(canvas, 10, 0);
    ```
-
-   <!-- -->
 
 
 
@@ -129,8 +120,6 @@ Multi-line text is more complex than single-line text. Generally, text typograph
    let canvas = context.canvas;
    ```
 
-   <!-- -->
-
 2. Initialize the text style.
 
    <!-- @[arkts_multi_line_text_drawing_step2](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/TextEngine/ComplexTextDrawing/entry/src/main/ets/pages/multiline/MultilineText.ets) -->
@@ -149,8 +138,6 @@ Multi-line text is more complex than single-line text. Generally, text typograph
    };
    ```
 
-   <!-- -->
-
 3. Initialize the paragraph style.
 
    <!-- @[arkts_multi_line_text_drawing_step3](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/TextEngine/ComplexTextDrawing/entry/src/main/ets/pages/multiline/MultilineText.ets) -->
@@ -167,8 +154,6 @@ Multi-line text is more complex than single-line text. Generally, text typograph
    };
    ```
 
-   <!-- -->
-
 4. Initialize the paragraph object and add text.
 
    <!-- @[arkts_multi_line_text_drawing_step4](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/TextEngine/ComplexTextDrawing/entry/src/main/ets/pages/multiline/MultilineText.ets) -->
@@ -184,8 +169,6 @@ Multi-line text is more complex than single-line text. Generally, text typograph
      'Hello World Hello World Hello World Hello World Hello World ');
    ```
 
-   <!-- -->
-
 5. Layout the paragraph and draw the text.
 
    <!-- @[arkts_multi_line_text_drawing_step5](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/TextEngine/ComplexTextDrawing/entry/src/main/ets/pages/multiline/MultilineText.ets) -->
@@ -198,8 +181,6 @@ Multi-line text is more complex than single-line text. Generally, text typograph
    // Draw the text.
    paragraph.paint(canvas, 10, 0);
    ```
-
-   <!-- -->
 
 
 
@@ -483,7 +464,7 @@ class MyRenderNode extends RenderNode {
 
 // Create a MyRenderNode object.
 const textNode = new MyRenderNode();
-// Define the pixel format of MyRenderNode.
+// Define the pixel format of textNode.
 textNode.frame = {
   x: 0,
   y: 0,
@@ -656,7 +637,7 @@ class MyRenderNode extends RenderNode {
 
 // Create a MyRenderNode object.
 const textNode = new MyRenderNode();
-// Define the pixel format of MyRenderNode.
+// Define the pixel format of textNode.
 textNode.frame = {
   x: 0,
   y: 0,
@@ -797,7 +778,7 @@ class MyRenderNode extends RenderNode {
 
 // Create a MyRenderNode object.
 const textNode = new MyRenderNode();
-// Define the pixel format of MyRenderNode.
+// Define the pixel format of textNode.
 textNode.frame = {
   x: 0,
   y: 0,
@@ -949,7 +930,7 @@ class MyRenderNode extends RenderNode {
 
 // Create a MyRenderNode object.
 const textNode = new MyRenderNode();
-// Define the pixel format of MyRenderNode.
+// Define the pixel format of textNode.
 textNode.frame = {
   x: 0,
   y: 0,
@@ -1086,7 +1067,7 @@ class MyRenderNode extends RenderNode {
 
 // Create a MyRenderNode object.
 const textNode = new MyRenderNode();
-// Define the pixel format of MyRenderNode.
+// Define the pixel format of textNode.
 textNode.frame = {
   x: 0,
   y: 0,
@@ -1223,7 +1204,7 @@ In this example, the maximum and minimum line heights are set to the same value 
 
   // Create a MyRenderNode object.
   const textNode = new MyRenderNode()
-  // Define the pixel format of MyRenderNode.
+  // Define the pixel format of textNode.
   textNode.frame = {
     x: 0,
     y: 0,
@@ -1363,7 +1344,7 @@ The following uses line height scaling (**FontHeight**) as an example to describ
 
   // Create a MyRenderNode object.
   const textNode = new MyRenderNode();
-  // Define the pixel format of MyRenderNode.
+  // Define the pixel format of textNode.
   textNode.frame = {
     x: 0,
     y: 0,
@@ -1500,7 +1481,7 @@ The following uses the example of disabling the paragraph ascent and descent and
 
   // Create a MyRenderNode object.
   const textNode = new MyRenderNode();
-  // Define the pixel format of MyRenderNode.
+  // Define the pixel format of textNode.
   textNode.frame = {
     x: 0,
     y: 0,

@@ -1,3 +1,10 @@
+---
+kits: ["Connectivity Kit / 短距通信服务"]
+description: "介绍NFC标签前台读写、后台读写与NDEF标签定制的实现方式，涵盖技术类型声明、权限配置、标签对象获取及数据读写流程。"
+keywords: [NFC标签, 标签读写, 前台读写, 后台读写, NDEF, IsoDep, 碰一碰, Airtouch]
+doctype: guide
+status: active
+---
 # NFC标签读写开发指南
 
 <!--Kit: Connectivity Kit-->
@@ -162,6 +169,7 @@ async function readerModeCb(error: BusinessError, tagInfo: tag.TagInfo) {
 
     // 使用IsoDep技术连接到NFC标签
     try {
+      // connect是同步接口存在耗时，实际调用时请按需处理
       isoDep.connect();
     } catch (error) {
       hilog.error(0x0000, 'testTag', 'readerModeCb isoDep.connect() error = %{public}s', JSON.stringify(error));
@@ -186,7 +194,7 @@ async function readerModeCb(error: BusinessError, tagInfo: tag.TagInfo) {
       return;
     }
   } else {
-    hilog.info(0x0000, 'testTag', 'readerModeCb readerModeCb error %{public}s', JSON.stringify(error));
+    hilog.error(0x0000, 'testTag', 'readerModeCb readerModeCb error %{public}s', JSON.stringify(error));
   }
 }
 
@@ -195,7 +203,7 @@ export default class EntryAbility extends UIAbility {
     hilog.info(0x0000, 'testTag', '%{public}s', 'Ability onCreate');
 
     // 判断设备是否支持NFC能力
-    if (!canIUse("SystemCapability.Communication.NFC.Core")) {
+    if (!canIUse("SystemCapability.Communication.NFC.Tag")) {
       hilog.error(0x0000, 'testTag', 'NFC System Capability not supported.');
       return;
     }
@@ -243,7 +251,7 @@ export default class EntryAbility extends UIAbility {
 ```
 
 ### 后台读取标签
-1. 在module.json5文件中声明NFC标签读取的权限，声明NFC标签特定的action，以及声明本应用程序的能够处理的NFC标签技术类型。
+1. 在module.json5文件中声明NFC标签读取的权限，声明NFC标签特定的action，以及声明本应用程序能够处理的NFC标签技术类型。
 2. import需要的tag模块和其他相关的模块。
 3. 获取特定技术类型的NFC标签对象。
 4. 执行读写接口完成标签数据的读取或写入数据到标签。
@@ -253,7 +261,7 @@ export default class EntryAbility extends UIAbility {
 > **说明：**
 >
 >1. 声明"actions"字段的内容填写，必须包含"ohos.nfc.tag.action.TAG_FOUND"，不能更改。
->2. 声明技术时"uris"中"type"字段的内容填写，前缀必须是"tag-tech/"，后面接着NfcA/NfcB/NfcF/NfcV/IsoDep/Ndef/MifareClassic/MifareUL/NdefFormatable"中的一个。如果存在多个"type"时，需要分行填写。填写错误会造成解析失败。
+>2. 声明技术时"uris"中"type"字段的内容填写，前缀必须是"tag-tech/"，后面接着"NfcA/NfcB/NfcF/NfcV/IsoDep/Ndef/MifareClassic/MifareUL/NdefFormatable"中的一个。如果存在多个"type"时，需要分行填写。填写错误会造成解析失败。
 >3. 声明权限时"requestPermissions"中的"name"字段的内容填写，必须是"ohos.permission.NFC_TAG"，不能更改。
 >4. Wearable设备不支持后台读卡。
 
@@ -357,6 +365,7 @@ export default class EntryAbility extends UIAbility {
 
     // 使用IsoDep技术连接到NFC标签
     try {
+      // connect是同步接口存在耗时，实际调用时请按需处理
       isoDep.connect();
     } catch (error) {
       hilog.error(0x0000, 'testTag', 'isoDep.connect() error = %{public}s', JSON.stringify(error));

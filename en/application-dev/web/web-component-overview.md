@@ -1,3 +1,11 @@
+---
+kits: ["ArkWeb Kit"]
+description: "Introduces the overall capabilities and application scenarios of the ArkWeb Web component, covering web page loading, lifecycle management, cookie and data storage, incognito browsing, and same-layer rendering."
+keywords: [ArkWeb, Web component, ArkWeb, web page loading, incognito browsing, ad blocking, JavaScriptProxy, ohos.permission.INTERNET, Chromium version]
+doctype: guide
+status: active
+---
+
 # About This Kit
 <!--Kit: ArkWeb-->
 <!--Subsystem: Web-->
@@ -5,7 +13,7 @@
 <!--Designer: @kurli1-->
 <!--Tester: @ghiker-->
 <!--Adviser: @HelloShuo-->
-<!-- md-trans-meta sourceCommit=a40d54eb841d3251f24cd251233d70758a16c2e7 translatedAt=2026-09-21T01:57:04.855Z pushedAt=2026-09-21T09:47:41.853Z -->
+<!-- md-trans-meta sourceCommit=772f70e39b510f6f48154fc7d450a031abaf6022 translatedAt=2026-11-27T08:10:24.768Z pushedAt=2026-11-27T08:16:16.763Z nl=1 -->
 
 ## When to Use
 
@@ -28,7 +36,7 @@ The **Web** component provides various capabilities for you to control web pages
 
 - Interaction with the application UI: The custom text selection menu, context menu, and file upload page can interact with the application UI.
 
-- Apps interact with web pages through JavaScriptProxy.
+- Apps interact with web pages through `JavaScriptProxy`.
 
 - Security and privacy: incognito mode, advertisement blocking, and Secure Shield mode.
 
@@ -40,17 +48,19 @@ The **Web** component provides various capabilities for you to control web pages
 
 To access online web pages through the **Web** component, you must add the network permission ohos.permission.INTERNET. For details about how to request the permission, see [Declaring Permissions](../security/AccessToken/declare-permissions.md).
 
-  ```ts
+  <!-- @[INTERNET](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/WebWriteScreenIssue/entry/src/main/module.json5) -->
+  
+  ``` JSON5
   "requestPermissions":[
-      {
-        "name" : "ohos.permission.INTERNET"
-      }
-    ]
+    {
+      "name" : "ohos.permission.INTERNET"
+    }
+  ],
   ```
 
 ## Constraints
 
-- You can obtain the support for W3C standards based on the ArkWeb kernel version at related websites. For example, **https://developer.mozilla.org/en-US/** and **https://webassembly.org/features/**.
+- You can query the W3C standard support status on relevant websites based on the ArkWeb kernel version. For example: [https://developer.mozilla.org/en-US/](https://developer.mozilla.org/en-US/) and [https://webassembly.org/features/](https://webassembly.org/features/).
 
 - ArkWeb kernel version: ArkWeb is developed based on the Google Chromium kernel. The following table lists the mapping between the system version and the Chromium version.
 

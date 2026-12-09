@@ -7,6 +7,7 @@
 <!--Adviser: @w_Machine_cc-->
 
 - [Image Kit简介](image-overview.md)
+- [Image Kit指南配套示例代码](image-kit-samples.md)
 - 图片开发指导(ArkTS)<!--image-arkts-dev-->
   - 图片解码<!--image-decoding-arts-->
     - [使用ImageSource完成图片解码](image-decoding.md)

@@ -24,10 +24,10 @@
 
 | 名称   | 类型               | 只读|  可选| 说明                                                    |
 | ------ | ------------------ | ---| -----|------------------------------------------------------- |
-| pixels | ArrayBuffer        | 否 |   否  | 像素数据缓冲区。                                        |
-| offset | number             | 否 |   否  | 偏移量。单位：字节（Byte）。                             |
-| stride | number             | 否 |   否  | 跨距，内存中每行像素所占的空间。单位：字节（Byte）。       |
-| region | [Region](#region8) | 否 |   否  | 区域信息，用于按区域进行图像数据的读写。指定的区域宽度加X坐标不能大于原图的宽度，指定的区域高度加Y坐标不能大于原图的高度。 |
+| pixels | ArrayBuffer        | 否 |   否  | 区域像素数据缓冲区。                                        |
+| offset | number             | 否 |   否  | `pixels`缓冲区内第一个像素的字节偏移量，即区域像素数据在缓冲区中的起始位置。<br>读写区域数据时，从`pixels[offset]`处开始读取或写入。<br>单位：字节（Byte）。 |
+| stride | number             | 否 |   否  | 跨距，内存中每行像素（含行末填充字节）所占的空间。单位：字节（Byte）。       |
+| region | [Region](#region8) | 否 |   否  | 区域信息，用于按区域进行图像数据的读写。<br>指定区域的宽度加X坐标不能大于原图的宽度。<br>指定区域的高度加Y坐标不能大于原图的高度。 |
 
 ## ImageInfo
 
@@ -110,10 +110,10 @@ PixelMap的初始化选项。
 
 | 名称                     | 类型                               | 只读 |可选 |  说明           |
 | ------------------------ | ---------------------------------- | ----| -----|  -------------- |
-| alphaType<sup>9+</sup>   | [AlphaType](arkts-apis-image-e.md#alphatype9)           | 否   | 是 | 透明度类型。默认值为IMAGE_ALPHA_TYPE_PREMUL。<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 <br>**卡片能力：** 从API version 12开始，该接口支持在ArkTS卡片中使用。      |
+| alphaType<sup>9+</sup>   | [AlphaType](arkts-apis-image-e.md#alphatype9)           | 否   | 是 | 透明度类型。默认值为AlphaType.PREMUL。仅对[RGB](../../media/image/image-glossary.md#rgb-pixel-formatrgb像素格式)格式的PixelMap生效，对[YUV](../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式不生效。<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 <br>**卡片能力：** 从API version 12开始，该接口支持在ArkTS卡片中使用。      |
 | editable                 | boolean                            | 否   | 是 | 图像像素是否可被编辑。true表示可被编辑，false表示不可被编辑。设为false时，可提升图像的渲染和传输性能，但是图像不可被二次编辑，例如，writePixels操作将失败。默认值为false。<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 <br>**卡片能力：** 从API version 12开始，该接口支持在ArkTS卡片中使用。|
-| srcPixelFormat<sup>12+</sup>  | [PixelMapFormat](arkts-apis-image-e.md#pixelmapformat7) | 否 | 是 | 传入的缓冲区数据的像素格式。默认值为BGRA_8888。 |
-| pixelFormat              | [PixelMapFormat](arkts-apis-image-e.md#pixelmapformat7) | 否 | 是| 生成的PixelMap的像素格式。默认值为RGBA_8888。<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 <br>**卡片能力：** 从API version 12开始，该接口支持在ArkTS卡片中使用。     |
+| srcPixelFormat<sup>12+</sup>  | [PixelMapFormat](arkts-apis-image-e.md#pixelmapformat7) | 否 | 是 | 传入的缓冲区数据的像素格式。默认值为BGRA_8888。设为UNKNOWN时将使用默认值。 |
+| pixelFormat              | [PixelMapFormat](arkts-apis-image-e.md#pixelmapformat7) | 否 | 是| 生成的PixelMap的像素格式。默认值为RGBA_8888。设为UNKNOWN时将使用默认值。<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 <br>**卡片能力：** 从API version 12开始，该接口支持在ArkTS卡片中使用。     |
 | scaleMode<sup>9+</sup>   | [ScaleMode](arkts-apis-image-e.md#scalemode9)           | 否  | 是 | 缩放模式。默认值为FIT_TARGET_SIZE。<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 <br>**卡片能力：** 从API version 12开始，该接口支持在ArkTS卡片中使用。       |
 | size                     | [Size](#size)                      | 否  | 否 | 创建的图像尺寸，宽高值必须为正整数。<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 <br>**卡片能力：** 从API version 12开始，该接口支持在ArkTS卡片中使用。 |
 
@@ -136,6 +136,7 @@ PixelMap的初始化选项。
 | desiredColorSpace<sup>11+</sup> | [colorSpaceManager.ColorSpaceManager](../apis-arkgraphics2d/js-apis-colorSpaceManager.md#colorspacemanager) | 否   | 是   | 目标色彩空间。默认值为UNKNOWN。 |
 | desiredDynamicRange<sup>12+</sup> | [DecodingDynamicRange](arkts-apis-image-e.md#decodingdynamicrange12) | 否   | 是   | 目标动态范围，默认值为SDR。<br>通过[CreateIncrementalSource](arkts-apis-image-f.md#imagecreateincrementalsource9)创建的ImageSource不支持设置此属性，默认解码为SDR内容。<br>如果平台不支持HDR，设置无效，默认解码为SDR内容。 |
 | cropAndScaleStrategy<sup>18+</sup> | [CropAndScaleStrategy](arkts-apis-image-e.md#cropandscalestrategy18) | 否   | 是   | 解码参数如果同时设置desiredRegion与desiredSize，由此决定裁剪与缩放操作的先后策略。<br>仅支持设置：SCALE_FIRST、CROP_FIRST。 |
+| purgeableMode | [PurgeableMode](arkts-apis-image-e.md#purgeablemode) | 否   | 是   | 请求为解码后的PixelMap关联可回收内存（purgeable memory）。<br>默认值为[NONE](arkts-apis-image-e.md#purgeablemode)。<br>`PurgeableMode.REBUILD`模式按以下条件尝试关联：<br>1. 只有解码创建的新PixelMap才会关联可回收内存，已有的PixelMap接收解码结果或增量解码场景得到的PixelMap不关联可回收内存。<br>2. 解码后的PixelMap必须使用共享内存或DMA内存。设置此选项不会改变解码流程选择的内存类型。<br>3. 原始图片数据（解码前的编码数据，如PNG/JPEG数据）的大小不超过PixelMap实际分配内存大小的50%。<br>关联条件不满足、系统未启用可回收内存功能、备份创建失败或内存关联失败时，无法关联可回收内存，解码仍正常成功并返回未关联可回收内存的PixelMap；实际状态通过[isPurgeable](arkts-apis-image-PixelMap.md#ispurgeable)确认。<br>允许传入的值参考[PurgeableMode](arkts-apis-image-e.md#purgeablemode)。<br>关联成功后，可回收内存的Pin计数初始值为1。首次使用结束后，应调用一次[unpinPurgeableMemory](arkts-apis-image-PixelMap.md#unpinpurgeablememory)释放该计数。<br>系统保留原始图片数据和解码选项，不记录后续对PixelMap内容的编辑。<br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
 
 ## DecodingOptionsForPicture<sup>13+</sup>
 
@@ -166,7 +167,7 @@ PixelMap的初始化选项。
 
 ## Region<sup>8+</sup>
 
-表示区域信息。
+表示区域信息。区域坐标以图像左上角像素为原点（即(0, 0)），X轴正方向向右，Y轴正方向向下。
 
 **卡片能力：** 从API version 12开始，该接口支持在ArkTS卡片中使用。
 
@@ -177,8 +178,8 @@ PixelMap的初始化选项。
 | 名称 | 类型          | 只读 | 可选| 说明         |
 | ---- | ------------- | ---- | ---- | ------------ |
 | size | [Size](#size) | 否   | 否   | 区域尺寸。    |
-| x    | number        | 否   | 否  | 区域左上角像素的横坐标（X坐标）。单位：像素（px）。 |
-| y    | number        | 否  | 否  | 区域左上角像素的纵坐标（Y坐标）。单位：像素（px）。 |
+| x    | number        | 否   | 否  | 区域左上角像素的横坐标（X坐标），以图像左上角像素为原点。单位：像素（px）。 |
+| y    | number        | 否  | 否  | 区域左上角像素的纵坐标（Y坐标），以图像左上角像素为原点。单位：像素（px）。 |
 
 ## PackingSizeLimit
 
@@ -213,6 +214,8 @@ PixelMap的初始化选项。
 | backgroundColor | number | 否   | 是   | 用于指定编码过程中透明区域填充的背景颜色。<br>当图片像素为RGBA_8888，且编码的目标格式不支持透明度（如"image/jpeg"或"image/heif"）时，透明区域将填充为指定背景颜色（格式：0xRRGGBB），默认值为 0（黑色）。<br>PNG、WebP等支持透明度的格式会忽略此参数。<br>颜色范围：0x000000 - 0xFFFFFF<br>**起始版本：** 26.0.0<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
 | sizeLimit | PackingSizeLimit | 否   | 是   | 用于指定编码输出图像的最大尺寸限制。<br>当原图宽度或高度超过最大尺寸maxSize的限制时，保持宽高比不变进行等比例缩小，确保输出图像尺寸不超过指定边界。缩放过程由level参数控制采用的缩放算法。<br>若未指定此参数，或根据最大尺寸计算的输出图宽/高为0，则按原图尺寸编码。<br>单位：像素（px）。<br>参数规则：<br>- maxSize = {0, 0}：不限制最大编码尺寸，按原图尺寸编码<br>- maxSize.width > 0而maxSize.height <= 0：限制最大宽度，高度不限（使用原图高度）<br>- maxSize.width <= 0而maxSize.height > 0：限制最大高度，宽度不限（使用原图宽度）<br>- maxSize.width > 0且maxSize.height > 0：宽高同时限制，选择较小的缩放比例<br>默认值：{maxSize: {width: 0, height: 0}, level: AntiAliasingLevel.NONE}<br>**起始版本：** 26.0.0<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
 | needsPackGPS | boolean | 否   | 是   | 是否在编码过程中保留GPS隐私信息。<br>true表示保留GPS信息，不进行隐私处理。false表示移除GPS信息（仅在源图像包含EXIF且needsPackProperties设置为true时生效）。默认值为true。<br>**起始版本：** 26.0.0<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
+| needsPackXMP | boolean | 否   | 是   | 是否封装XMP元数据。<br>true表示封装，false表示不封装。默认值为false。<br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
+| auxiliaryPictureQualityMap | Map\<[AuxiliaryPictureType](arkts-apis-image-e.md#auxiliarypicturetype13), number> | 否   | 是   | 为指定的辅助图类型设置独立的编码质量参数，以Map<Key, Value>的数据结构传入。Map的Key为辅助图类型，Value为对应辅助图的编码质量。<br>质量参数取值范围：[0, 100]。0表示质量最低，100表示质量最高。仅对JPEG和HEIF格式图片有效。<br>对于任何辅助图类型，如果没有指定独立的编码质量，则对应的辅助图编码时使用的质量为[PackingOption.quality](#packingoption)。<br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
 
 ## PackingOptionsForSequence<sup>18+</sup>
 

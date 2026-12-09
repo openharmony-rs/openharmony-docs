@@ -1,3 +1,10 @@
+---
+kits: ["Ability Kit / 程序框架服务"]
+description: "介绍在使用openLink拉起目标应用前，如何通过hdc、bm、aa等工具获取目标应用的bundleName和URL配置信息并拼接完整链接，提供Deep Linking拉起的完整调试验证流程。"
+keywords: [目标应用URL, Deep Linking, openLink, skills配置, uri拼接]
+doctype: guide
+status: active
+---
 # 获取目标应用的URL信息
 
 <!--Kit: Ability Kit-->
@@ -9,7 +16,7 @@
 
 ## 场景介绍
 
-开发者在使用[UIAbilityContext.openLink](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#openlink12)接口拉起目标应用时，需要传入目标应用的URL信息。本章节主要介绍如何获取目标应用的URL信息。
+开发者在使用[UIAbilityContext.openLink()](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#openlink12)接口拉起目标应用时，需要传入目标应用的URL信息。本章节主要介绍如何获取目标应用的URL信息。
 
 假设目标应用的UIAbility的[module.json5](../quick-start/module-configuration-file.md)配置信息如下：
 
@@ -150,7 +157,7 @@
 
 5. 使用Deep Linking方式拉起目标应用。
 
-    以下为通过[UIAbilityContext.openLink](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#openlink12)接口拉起目标应用的完整示例。
+    以下为通过[UIAbilityContext.openLink()](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#openlink12)接口拉起目标应用的完整示例。
 
     > **说明：**
     >

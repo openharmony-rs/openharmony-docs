@@ -1,3 +1,11 @@
+---
+kits: ["ArkWeb Kit"]
+description: "Describes the mounting and removal control of Web components on component trees in different windows, implementing cross-window migration of Web components. This applies to scenarios such as dragging a browser tab out into an independent window."
+keywords: [Web component, window migration]
+doctype: guide
+status: active
+---
+
 # Migrating Web Components Between Different Windows
 <!--Kit: ArkWeb-->
 <!--Subsystem: Web-->
@@ -5,7 +13,7 @@
 <!--Designer: @spruceovo-->
 <!--Tester: @ghiker-->
 <!--Adviser: @HelloShuo-->
-<!-- md-trans-meta sourceCommit=a40d54eb841d3251f24cd251233d70758a16c2e7 translatedAt=2026-09-21T01:56:24.481Z pushedAt=2026-09-21T09:18:24.256Z -->
+<!-- md-trans-meta sourceCommit=602ca68aa8050d3d8f505fe89a3cbd1b0173d03c translatedAt=2026-11-27T08:08:28.134Z pushedAt=2026-11-27T08:16:13.648Z nl=1 -->
 
 The **Web** component can be attached to and detached from the component trees in different windows, which enables the same **Web** component to be migrated between different windows. For example, you can drag a tab page to an independent window or drag it to another window.
 
@@ -44,7 +52,7 @@ import { createNWeb, defaultUrl } from '../pages/common';
 // ...
 ```
 
-<!-- @[dynamic_web_module_manage](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ManageWebPageLoadBrowse/NetReqInterceptCacheWinOps/entry3/src/main/ets/pages/common.ets) -->
+<!-- @[dynamic_web_module_manage](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ManageWebPageLoadBrowse/NetReqInterceptCacheWinOps/entry3/src/main/ets/pages/common.ets) -->  
 
 ``` TypeScript
 // Provide the capability for attaching Web components dynamically.
@@ -103,7 +111,7 @@ export class MyNodeController extends NodeController {
       let frameNode : FrameNode | null = this.builderNode.getFrameNode();
       if (frameNode?.getParent() != null) {
         // Before attaching the custom node, check whether the node has already been attached.
-        hilog.error(0x0000, 'testTag', '%{public}s', 'The frameNode is already attached');
+        hilog.warn(0x0000, 'testTag', '%{public}s', 'The frameNode is already attached');
         return;
       }
       this.rootNode = this.builderNode.getFrameNode();

@@ -5,7 +5,7 @@
 <!--Designer: @cx983299475-->
 <!--Tester: @mahailong123456-->
 <!--Adviser: @HelloShuo-->
-<!-- md-trans-meta sourceCommit=37d639b1fd701402e23a0dda5aa6090d613d1923 translatedAt=2026-09-15T01:53:02.220Z pushedAt=2026-09-15T08:28:34.685Z -->
+<!-- md-trans-meta sourceCommit=7cf7282141ac2760d4e69fc5e16f12c9107a759e translatedAt=2026-12-03T12:11:08.877Z pushedAt=2026-12-07T02:37:04.964Z nl=1 -->
 
 The formProvider module provides capabilities such as obtaining widget information, updating widgets, and setting the widget refresh time. As a bridge between the widget provider and the widget management service, this module communicates with FormExtension through the IPC mechanism to update widgets and obtain information. It applies to scenarios where the widget provider needs to proactively update widget content, manage the widget lifecycle, and obtain the widget running status, helping you implement dynamic widget updates and status management.
 
@@ -41,9 +41,9 @@ Sets the next refresh time of the specified widget. This API uses an asynchronou
 
 For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Widget Error Codes](errorcode-form.md).
 
-| Error Code ID| Error Message|
+| ID| Error Message|
 | -------- | -------- |
-| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed. |
+| 401 | [Sync/Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 16500050 | IPC connection error. |
 | 16500060 | Service connection error. |
 | 16500100 | Failed to obtain the configuration information. |
@@ -99,9 +99,9 @@ Sets the next refresh time of the specified widget. This API uses a promise to r
 
 For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Widget Error Codes](errorcode-form.md).
 
-| Error Code ID| Error Message|
+| ID| Error Message|
 | -------- | -------- |
-| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed. |
+| 401 | [Sync/Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 16500050 | IPC connection error. |
 | 16500060 | Service connection error. |
 | 16500100 | Failed to obtain the configuration information. |
@@ -132,10 +132,7 @@ try {
 
 updateForm(formId: string, formBindingData: formBindingData.FormBindingData, callback: AsyncCallback&lt;void&gt;): void
 
-Updates the specified widget. This API uses an asynchronous callback to return the result. It applies to scenarios where the widget content is proactively updated when widget data changes, such as weather data changes, stock price updates, and task progress updates.
-> **NOTE**
->
-> Since API version 20, if the widget update data is updated through shared memory, the total size of the update data must not exceed 10 MB, and the number of images to update must not exceed 20. In API version 19 and earlier, the maximum number of image files is 5, each limited to 2 MB of memory. Images exceeding the limit may be displayed abnormally.
+Updates the specified card. This API uses an asynchronous callback to return the result. This is applicable to scenarios where the card content is proactively updated when card data changes, such as weather data changes, stock price updates, and task progress updates.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -146,16 +143,16 @@ Updates the specified widget. This API uses an asynchronous callback to return t
 | Name| Type                                                                   | Mandatory| Description            |
 | ------ | ---------------------------------------------------------------------- | ---- | ---------------- |
 | formId | string                                                                 | Yes  | ID of the widget to update.|
-| formBindingData | [formBindingData.FormBindingData](js-apis-app-form-formBindingData.md#formbindingdata) | Yes | Data used for the update. For details about the restrictions, see the description above. |
+| formBindingData | [formBindingData.FormBindingData](js-apis-app-form-formBindingData.md#formbindingdata) | Yes   | Data used for the update.    |
 | callback | AsyncCallback&lt;void&gt; | Yes | Callback used to return the update result. If the operation is successful, error is undefined. |
 
 **Error codes**
 
 For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Widget Error Codes](errorcode-form.md).
 
-| Error Code ID| Error Message|
+| ID| Error Message|
 | -------- | -------- |
-| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed. |
+| 401 | [Sync/Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 16500050 | IPC connection error. |
 | 16500060 | Service connection error. |
 | 16500100 | Failed to obtain the configuration information. |
@@ -192,10 +189,7 @@ try {
 
 updateForm(formId: string, formBindingData: formBindingData.FormBindingData): Promise&lt;void&gt;
 
-Updates the specified widget. This API uses a promise to return the result. It applies to scenarios where the widget content is proactively updated when widget data changes, such as weather data changes, stock price updates, and task progress updates.
-> **NOTE**
->
-> Since API version 20, if the widget update data is updated through shared memory, the total size of the update data must not exceed 10 MB, and the number of images to update must not exceed 20. In API version 19 and earlier, the maximum number of image files is 5, each limited to 2 MB of memory. Images exceeding the limit may be displayed abnormally.
+Updates the specified card. This API uses a promise to return the result. This is applicable to scenarios where the card content is proactively updated when card data changes, such as weather data changes, stock price updates, and task progress updates.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -206,7 +200,7 @@ Updates the specified widget. This API uses a promise to return the result. It a
 | Name| Type                                                                   | Mandatory| Description            |
 | ------ | ---------------------------------------------------------------------- | ---- | ---------------- |
 | formId | string                                                                 | Yes  | ID of the widget to update.|
-| formBindingData | [formBindingData.FormBindingData](js-apis-app-form-formBindingData.md#formbindingdata) | Yes | Data used for the update. For details about the restrictions, see the description above. |
+| formBindingData | [formBindingData.FormBindingData](js-apis-app-form-formBindingData.md#formbindingdata) | Yes | Data used for the update. |
 
 **Return value**
 
@@ -218,9 +212,9 @@ Updates the specified widget. This API uses a promise to return the result. It a
 
 For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Widget Error Codes](errorcode-form.md).
 
-| Error Code ID| Error Message|
+| ID| Error Message|
 | -------- | -------- |
-| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed. |
+| 401 | [Sync/Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 16500050 | IPC connection error. |
 | 16500060 | Service connection error. |
 | 16500100 | Failed to obtain the configuration information. |
@@ -271,9 +265,9 @@ Obtains the widget information of the current application on the device. This AP
 
 For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Widget Error Codes](errorcode-form.md).
 
-| Error Code ID| Error Message|
+| ID| Error Message|
 | -------- | -------- |
-| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed. |
+| 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 16500050 | IPC connection error. |
 | 16500100 | Failed to obtain the configuration information. |
 | 16501000 | An internal functional error occurred. |
@@ -317,9 +311,9 @@ Obtains the application's widget information that meets a filter criterion on th
 
 For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Widget Error Codes](errorcode-form.md).
 
-| Error Code ID| Error Message|
+| ID| Error Message|
 | -------- | -------- |
-| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed. |
+| 401 | [Sync/Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 16500050 | IPC connection error. |
 | 16500100 | Failed to obtain the configuration information. |
 | 16501000 | An internal functional error occurred. |
@@ -373,9 +367,9 @@ Obtains information about widgets that meet the criteria of the current applicat
 
 For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Widget Error Codes](errorcode-form.md).
 
-| Error Code ID| Error Message|
+| ID| Error Message|
 | -------- | -------- |
-| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed. |
+| 401 | [Sync/Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 16500050 | IPC connection error. |
 | 16500100 | Failed to obtain the configuration information. |
 | 16501000 | An internal functional error occurred. |
@@ -421,9 +415,9 @@ Opens the widget editing page. It applies to scenarios where users need to confi
 
 For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Widget Error Codes](errorcode-form.md).
 
-| Error Code ID   | Error Message|
+| ID   | Error Message|
 |----------| -------- |
-| 801      | Capability not supported. Function openFormEditAbility cannot work correctly due to limited device capabilities. |
+| 801      | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 | 16500050 | IPC connection error. |
 | 16500100 | Failed to obtain the configuration information. |
 | 16501000 | An internal functional error occurred. |
@@ -487,9 +481,9 @@ Closes the widget editing page. It applies to scenarios where widget editing is 
 
 For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Widget Error Codes](errorcode-form.md).
 
-| Error Code ID   | Error Message|
+| ID   | Error Message|
 |----------| -------- |
-| 801      | Capability not supported due to limited device capabilities. |
+| 801      | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 | 16500050 | IPC connection error. |
 | 16501015 | Cannot close the widget editing page opened by other apps. |
 
@@ -706,7 +700,7 @@ Requests a scene-based widget animation effect by the widget provider. This API 
 
 **Atomic service API**: This API can be used in atomic services since API version 20.
 
-**Device behavior differences:** This API is supported on certain phone models. On unsupported devices, it returns error code [801](../errorcode-universal.md#801-api-not-supported).
+**Device behavior:** This API is supported on some phone models. If the API is called on an unsupported device, error code [801](../errorcode-universal.md#801-api-not-supported-on-some-devices) is returned.
 
 **System capability**: SystemCapability.Ability.Form
 
@@ -727,9 +721,9 @@ Requests a scene-based widget animation effect by the widget provider. This API 
 
 For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Widget Error Codes](errorcode-form.md).
 
-| Error Code ID| Error Message|
+| ID| Error Message|
 | -------- | -------- |
-| 801 |   Capability not supported. Function requestOverflow can not work correctly due to limited device capabilities. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 | 16500050 | IPC connection error. |
 | 16500060 | Service connection error. |
 | 16500100 | Failed to obtain the configuration information. |
@@ -780,7 +774,7 @@ Cancels an animation. This API takes effect only for [scene-based widgets](../..
 
 **Atomic service API**: This API can be used in atomic services since API version 20.
 
-**Device behavior differences:** This API is supported on certain phone models. On unsupported devices, it returns error code [801](../errorcode-universal.md#801-api-not-supported).
+**Device behavior:** This API is supported on some phone models. If the API is called on an unsupported device, error code [801](../errorcode-universal.md#801-api-not-supported-on-some-devices) is returned.
 
 **System capability**: SystemCapability.Ability.Form
 
@@ -800,9 +794,9 @@ Cancels an animation. This API takes effect only for [scene-based widgets](../..
 
 For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Widget Error Codes](errorcode-form.md).
 
-| Error Code ID| Error Message|
+| ID| Error Message|
 | -------- | -------- |
-| 801 | Capability not supported. Function cancelOverflow can not work correctly due to limited device capabilities. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 | 16500050 | IPC connection error. |
 | 16500060 | Service connection error. |
 | 16500100 | Failed to obtain the configuration information. |
@@ -856,9 +850,9 @@ Queries the position and dimensions of a widget. This API uses a promise to retu
 
 For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Widget Error Codes](errorcode-form.md).
 
-| Error Code ID| Error Message|
+| ID| Error Message|
 | -------- | -------- |
-| 801 |   Capability not supported. Function getFormRect cannot work correctly due to limited device capabilities. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 | 16500050 | IPC connection error. |
 | 16500060 | Service connection error. |
 | 16500100 | Failed to obtain the configuration information. |

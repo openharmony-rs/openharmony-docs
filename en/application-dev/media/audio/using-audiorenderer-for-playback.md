@@ -1,3 +1,10 @@
+---
+kits: ["Audio Kit"]
+description: "Use AudioRenderer in ArkTS to play PCM audio, including creating a renderer, writing data, and listening for state changes."
+keywords: [AudioRenderer, audio playback, audio rendering, audio data writing, StreamUsage, audio sampling rate]
+doctype: guide
+status: active
+---
 # Using AudioRenderer for Audio Playback (ArkTS)
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +12,7 @@
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=c36c28945696e4e51a7cd220b9ca90518d2530d1 translatedAt=2026-09-18T03:44:55.089Z pushedAt=2026-09-18T10:21:31.300Z -->
+<!-- md-trans-meta sourceCommit=76b87899bac1371eed4f97a0cd8d79ccc4a26c9f translatedAt=2026-12-03T08:47:25.495Z nl=2 -->
 
 The **AudioRenderer** is used to play Pulse Code Modulation (PCM) audio data. Unlike the [AVPlayer](../media/using-avplayer-for-playback.md), the **AudioRenderer** can perform data preprocessing before audio input. Therefore, it is more suitable if you have extensive audio development experience and want to implement more flexible playback features.
 
@@ -92,7 +99,7 @@ The following examples are code snippets. For the [complete sample](https://gitc
      ``` TypeScript
      import { audio } from '@kit.AudioKit';
      import { BusinessError } from '@kit.BasicServicesKit';
-     import { fileIo as fs } from '@kit.CoreFileKit';
+     import { fileIo } from '@kit.CoreFileKit';
      import { common } from '@kit.AbilityKit';
      // ...
      class Options {
@@ -111,7 +118,7 @@ The following examples are code snippets. For the [complete sample](https://gitc
            return audio.AudioDataCallbackResult.INVALID;
          }
          try {
-           let bufferLength = fs.readSync(file.fd, buffer, options);
+           let bufferLength = fileIo.readSync(file.fd, buffer, options);
            bufferSize += buffer.byteLength;
            // The system determines that the buffer is valid and plays it normally.
            // ...
@@ -140,24 +147,24 @@ The following examples are code snippets. For the [complete sample](https://gitc
 
      <!-- @[init_callback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioRendererSampleJS/entry/src/main/ets/pages/renderer.ets) --> 
 
-     ``` TypeScript	
-     import { BusinessError } from '@kit.BasicServicesKit';	
-     import { fileIo as fs } from '@kit.CoreFileKit';	
-     import { common } from '@kit.AbilityKit';	
-     // ...	
-     class Options {	
-       public offset?: number;	
-       public length?: number;	
-     }	
-     // ...	
-       let bufferSize: number = 0;	
+     ``` TypeScript
+     import { BusinessError } from '@kit.BasicServicesKit';
+     import { fileIo } from '@kit.CoreFileKit';
+     import { common } from '@kit.AbilityKit';
+     // ...
+     class Options {
+       public offset?: number;
+       public length?: number;
+     }
+     // ...
+       let bufferSize: number = 0;
        let file = await context.resourceManager.getRawFd('S16LE_2_48000.pcm');
-       writeDataCallback = (buffer: ArrayBuffer) => {	
-         let options: Options = {	
+       writeDataCallback = (buffer: ArrayBuffer) => {
+         let options: Options = {
            offset: bufferSize + file.offset,
-           length: buffer.byteLength	
-         };	
-         // ...	
+           length: buffer.byteLength
+         };
+         // ...
              audioRenderer.on('writeData', writeDataCallback);
      ```
 
@@ -219,6 +226,46 @@ The following examples are code snippets. For the [complete sample](https://gitc
        await context.resourceManager.closeRawFd('S16LE_2_48000.pcm');
    ```
 
+### Handling Waits for Audio Data
+
+During audio playback, an application may temporarily be unable to provide audio data, for example, while waiting for a network download. Starting from API version 26.1.0, the application can call [standby](../../reference/apis-audio-kit/arkts-apis-audio-AudioRenderer.md#standby) to put the audio stream into the standby state and suspend data callbacks to avoid idle processing. Buffered data already written to the system continues playing until it is exhausted. Data callbacks resume after the stream exits standby. Only playback streams of types **STREAM_USAGE_MUSIC**, **STREAM_USAGE_MOVIE**, **STREAM_USAGE_GAME**, and **STREAM_USAGE_AUDIOBOOK** support standby.
+
+**Entering standby:**
+
+<!-- @[render_standby_enter](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioRendererSampleJS/entry/src/main/ets/pages/renderer.ets) --> 
+
+``` TypeScript
+async function enterStandby() {
+  if (audioRenderer !== undefined) {
+    // Enter standby. This API can be called only in STATE_RUNNING.
+    audioRenderer.standby(true).then(() => {
+      console.info('Succeeded in entering standby.');
+      // Data callbacks are suspended, and buffered data already written continues playing.
+    }).catch((err: BusinessError) => {
+      console.error(`Failed to enter standby. Code: ${err.code}, message: ${err.message}`);
+    });
+  }
+}
+```
+
+**Exiting standby:**
+
+<!-- @[render_standby_exit](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioRendererSampleJS/entry/src/main/ets/pages/renderer.ets) --> 
+
+``` TypeScript
+async function exitStandby() {
+  if (audioRenderer !== undefined) {
+    // Exit standby. This API can be called only in the standby state.
+    audioRenderer.standby(false).then(() => {
+      console.info('Succeeded in exiting standby.');
+      // Data callbacks resume.
+    }).catch((err: BusinessError) => {
+      console.error(`Failed to exit standby. Code: ${err.code}, message: ${err.message}`);
+    });
+  }
+}
+```
+
 ### Selecting the Correct Stream Usage
 
 When creating an AudioRenderer instance, you must specify the `StreamUsage` of the player based on the use case. Selecting the correct `StreamUsage` helps prevent unexpected behavior.
@@ -251,7 +298,7 @@ Refer to the sample code below to render an audio file using **AudioRenderer**.
 ``` TypeScript
 import { audio } from '@kit.AudioKit';
 import { BusinessError } from '@kit.BasicServicesKit';
-import { fileIo as fs } from '@kit.CoreFileKit';
+import { fileIo } from '@kit.CoreFileKit';
 import { common } from '@kit.AbilityKit';
 // ...
 class Options {
@@ -291,7 +338,7 @@ async function initArguments(context: common.UIAbilityContext) {
       return audio.AudioDataCallbackResult.INVALID;
     }
     try {
-      let bufferLength = fs.readSync(file.fd, buffer, options);
+      let bufferLength = fileIo.readSync(file.fd, buffer, options);
       bufferSize += buffer.byteLength;
       // The system determines that the buffer is valid and plays it back normally.
       if (bufferSize > file.length) {

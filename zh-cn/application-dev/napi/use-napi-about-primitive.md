@@ -1,5 +1,5 @@
 ---
-kits: ["ArkTS / 方舟编程语言"]
+kits: ["ArkTS Kit / 方舟编程语言"]
 description: "介绍使用Node-API接口进行primitive类型相关开发，包括ArkTS值与C/C++类型的转换、类型判断和强转操作，支持在Node-API模块中处理基本数据类型交互。"
 keywords: [Node-API, primitive, 类型转换, napi_coerce_to_bool, napi_coerce_to_number, 类型判断, 数据转换, 基本类型]
 doctype: guide
@@ -33,7 +33,7 @@ status: active
 | napi_coerce_to_number | 将给定的ArkTS value强转成ArkTS number。 |
 | napi_coerce_to_object | 将给定的ArkTS value强转成ArkTS Object。 |
 | napi_coerce_to_string | 将给定的ArkTS value强转成ArkTS string。 |
-| napi_get_boolean | 将给定的C boolean值，获取ArkTS boolean值。 |
+| napi_get_boolean | 根据给定的C boolean值，获取等价的ArkTS boolean值。 |
 | napi_get_value_bool | 根据给定的ArkTS boolean值，获取等价的C/C++布尔值。 |
 | napi_get_global | 获取全局ArkTS对象，以便在C/C++中访问和操纵全局对象。 |
 | napi_get_null | 获取ArkTS null。 |

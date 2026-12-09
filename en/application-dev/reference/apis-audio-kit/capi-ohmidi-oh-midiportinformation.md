@@ -1,11 +1,11 @@
 # OH_MIDIPortInformation
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
-<!--Owner: @owen_creeper-->
-<!--Designer: @trytocalm-->
+<!--Owner: @tom_guo-->
+<!--Designer: @owen_creeper-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=1961de06e85063963f633ec54a8a4baaf5cb7dc8 translatedAt=2026-07-21T04:01:42.594Z pushedAt=2026-07-22T01:12:50.330Z -->
+<!-- md-trans-meta sourceCommit=06480aef798dfc436dfd11c0d7c9298fec86aca4 translatedAt=2026-11-30T12:49:58.020Z pushedAt=2026-12-03T08:18:17.888Z nl=1 -->
 
 ```c
 typedef struct {...} OH_MIDIPortInformation
@@ -13,7 +13,7 @@ typedef struct {...} OH_MIDIPortInformation
 
 ## Overview
 
-This struct defines the port information, which is used to enumerate ports, including port names.
+Defines a port information structure used to enumerate and identify MIDI device ports. It contains key information such as the displayable port name, port index, owning device ID, and port direction (input or output), helping developers manage and operate each port in MIDI applications.
 
 **Since**: 24
 
@@ -31,3 +31,5 @@ This struct defines the port information, which is used to enumerate ports, incl
 | int64_t deviceId | ID of the MIDI device to which a port belongs.<br>**Since**: 24|
 | [OH_MIDIPortDirection](capi-native-midi-base-h.md#oh_midiportdirection) direction | Port direction (input or output).<br>**Since**: 24|
 | char name[64] | Port name.<br>**Since**: 24|
+
+

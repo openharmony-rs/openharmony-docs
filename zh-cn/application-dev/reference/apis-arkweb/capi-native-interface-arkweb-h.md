@@ -373,7 +373,7 @@ ArkWeb_ErrorCode OH_NativeArkWeb_LoadData(const char* webTag, const char* data, 
 | const char* data | "Base64"或"URL"编码的字符串，不能为空。 |
 | const char* mimeType | 媒体类型，例如"text/html"，不能为空。 |
 | const char* encoding | 编码类型，例如"UTF-8"，不能为空。 |
-| const char* baseUrl | 指定的URL路径("http"/"https"/"data"协议)，由Web组件分配给window.origin。 |
+| const char* baseUrl | 指定的URL路径（"http"/"https"/"data"协议），由Web组件分配给window.origin。 |
 | const char* historyUrl | 历史URL，当它不为空时，可以通过历史记录来管理，实现前进和后退功能。 |
 
 **返回：**
@@ -641,7 +641,7 @@ void OH_NativeArkWeb_LazyInitializeWebEngineInCookieManager(bool lazy)
 >
 > - 该接口为全局静态方法，须在使用ArkWeb组件和初始化ArkWeb内核前调用，否则该设置无效。
 > - 该接口仅适用于调用后会初始化CookieManager的接口，比如[ArkWeb_CookieManagerAPI](capi-web-arkweb-cookiemanagerapi.md)模块中的接口。调用本接口后，再调用适用的接口，会在初始化CookieManager时跳过初始化ArkWeb内核，后续需自行初始化ArkWeb内核。
-> - 从API版本26.0.1开始，调用本接口设置为true后，[ArkWeb_CookieManagerAPI](capi-web-arkweb-cookiemanagerapi.md)模块中的接口支持在异步线程使用。
+> - 从API版本26.0.1开始，调用本接口设置为true后，[ArkWeb_CookieManagerAPI](capi-web-arkweb-cookiemanagerapi.md)模块中的接口支持在非UI线程使用。
 
 **起始版本：** 22
 

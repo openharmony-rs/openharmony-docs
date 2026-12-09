@@ -1,3 +1,11 @@
+---
+kits: ["AVSession Kit"]
+description: "<!--RP2--><!--RP2End-->"
+keywords: [<!--RP3--><!--RP3End-->]
+doctype: faq
+status: active
+---
+
 # Local AVSession FAQs
 <!--Kit: AVSession Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chenmingxi1_huawei-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=9db8f1f2d5fb9478a25d79ce8f5ed2a1d2c3c91f translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=71608d142ea5fb59c1789a204e4744b7267f1cac translatedAt=2026-12-07T08:21:25.090Z nl=1 -->
 
 This document summarizes typical issues encountered by audio and video apps during local media session integration with [AVSession Kit](avsession-overview.md), along with their diagnosis and resolution methods. You can use [AVSession management error codes](../../reference/apis-avsession-kit/errorcode-avsession.md) and HiLog logs to further diagnose issues.
 
@@ -105,3 +113,9 @@ After the app is switched to the background, audio and video playback is forcibl
      For more details, see [Configuring Background Playback Mode](avsession-background-scene.md#configuring-background-playback-mode).
 
 <!--RP1--><!--RP1End-->
+
+## Related Topics
+
+- [Accessing AVSession](avsession-access-scene.md)
+- [Background Playback](avsession-background-scene.md)
+- [About This Kit](avsession-overview.md)

@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / 图片处理服务"]
+description: "介绍如何使用ImagePacker将Picture多图对象编码为JPEG或HEIF格式图片文件，支持编码包含主图、辅助图和元数据的完整多图对象，适用于HDR图片保存场景。"
+keywords: [ImagePacker, Picture, 多图对象编码, JPEG, HEIF, HDR图片, 辅助图, 元数据]
+doctype: guide
+status: active
+---
+
 # 使用ImagePacker完成多图对象编码
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->

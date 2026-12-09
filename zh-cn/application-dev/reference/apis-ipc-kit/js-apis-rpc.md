@@ -2,7 +2,7 @@
 <!--Kit: IPC Kit-->
 <!--Subsystem: Communication-->
 <!--Owner: @xdx19211@luodonghui0157-->
-<!--Designer: @zhaopeng_gitee-->
+<!--Designer: @hwzhangchuang-->
 <!--Tester: @maxiaorong-->
 <!--Adviser: @zhang_yixin13-->
 
@@ -3214,7 +3214,7 @@ readRemoteObjectArray(): IRemoteObject[]
 
 | 类型            | 说明                        |
 | --------------- | --------------------------- |
-| [IRemoteObject](#iremoteobject)[] | 返回IRemoteObject对象数组；当写入的是空数组时，返回的是nullptr。 |
+| [IRemoteObject](#iremoteobject)[] | 返回IRemoteObject对象数组；当写入的是空数组时，返回的是null。 |
 
 **错误码：**
 

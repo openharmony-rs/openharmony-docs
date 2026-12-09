@@ -5,11 +5,11 @@
 <!--Designer: @zhangboren-->
 <!--Tester: @TerryTsao-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=85829ecc69be975331761318a4754507166212af translatedAt=2026-10-28T04:05:24.245Z pushedAt=2026-10-28T08:01:33.862Z nl=1 -->
+<!-- md-trans-meta sourceCommit=73f0072cb7e3d1e783120e391081c8939bc86ee4 translatedAt=2026-11-28T07:08:02.617Z pushedAt=2026-11-30T10:50:13.909Z nl=1 -->
 
 A variable decorated by [@Prop](../../reference/apis-arkui/arkui-ts/ts-state-management-prop.md#prop) can establish a one-way synchronization relationship with its parent component.
 
-Before reading the @Prop documentation, you are advised to first understand the basic usage of [@State](./arkts-state.md). For best practices, see [State Management Best Practices](https://developer.huawei.com/consumer/en/doc/best-practices/bpta-status-management). For FAQs, see [State Management FAQs](./arkts-state-management-faq.md).
+Before reading this \@Prop document, developers are advised to first understand the basic usage of [\@State](./arkts-state.md). For common issues, refer to [State Management FAQ](./arkts-state-management-faq.md).
 
 > **NOTE**
 >
@@ -59,7 +59,7 @@ Variables decorated with \@Prop have the following features:
 - When the decorated type is supported, value assignments can be observed. For a complete example of simple types, see [Synchronizing Simple Data Types in the Parent Component to @Prop in the Child Component](#synchronizing-simple-data-types-in-the-parent-component-to-prop-in-the-child-component).
 
   ```ts
-  // Primitive type
+  // Simple type
   @Prop count: number;
   // Value assignment observable
   this.count = 1;
@@ -101,7 +101,7 @@ Variables decorated with \@Prop have the following features:
   <!-- @[prop_nineteen_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/Prop/entry/src/main/ets/pages/PageSeventeen.ets) -->
   
   ``` TypeScript
-  // Can observe first-layer changes.
+  // Can observe top-level changes.
   this.title.value = 'Hi';
   ```
   <!-- @[prop_twenty_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/Prop/entry/src/main/ets/pages/PageSeventeen.ets) -->
@@ -194,7 +194,33 @@ struct Father {
 
 ## Constraints
 
-- When a variable is decorated by @Prop, a deep copy is performed. During the copy process, types other than primitive types, Map, Set, Date, and Array will be lost. For example, for complex types provided through NAPI (such as [PixelMap](../../reference/apis-image-kit/arkts-apis-image-PixelMap.md)), since part of their implementation resides on the native side, complete data cannot be obtained through deep copy on the ArkTS side. Similarly, the RegExp type loses its original type during the copy process, making it impossible to call regex-related functions after being decorated by @Prop.
+- When a variable is decorated with \@Prop, a deep copy is performed. During the copy process, the type is lost for all types except primitive types, Map, Set, Date, and Array. For example, for complex types provided through NAPI (such as [PixelMap](../../reference/apis-image-kit/arkts-apis-image-PixelMap.md) and [HashSet](../../reference/apis-arkts/js-apis-hashset.md)), because part of their implementation is on the native side, complete data cannot be obtained through a deep copy on the ArkTS side, and a runtime exception `The xxx method cannot be bound` is thrown when a function of a complex type is called. Similarly, the RegExp type loses its original type during the copy process, so regular expression related functions cannot be called after it is decorated with \@Prop.
+
+  ```ts
+  import { HashSet } from '@kit.ArkTS';
+
+  @Entry
+  @Component
+  struct Parent {
+    @State hashSet: HashSet<string> = new HashSet<string>();
+    build() {
+      Column() {
+        Child({
+          hashSet: this.hashSet
+        })
+      }
+    }
+  }
+
+  @Component
+  struct Child {
+    @Prop hashSet: HashSet<string> = new HashSet<string>(); // @Prop does not support system types and cannot obtain the underlying data.
+    build() {
+      // Calling the has function throws a runtime exception 'The has method cannot be bound'.
+      Text(`Calling HashSet.has: ${this.hashSet.has('Hello world')}`)
+    }
+  }
+  ```
 
 - @Prop does not support decorating variables of the Function type. Before API version 23, an error occurs when the app runs.
 
@@ -553,7 +579,7 @@ struct Library {
 }
 ```
 
-To observe the property of the **Book** object, you must use \@Observed to decorate the **Book** class. Note that the \@Prop decorated state variable in the child component is synchronized from the data source of the parent component in a uni-directional manner. This means that the changes of the \@Prop decorated **book** in **ReaderComp** are not synchronized to the parent **Library** component. The parent component only triggers UI updates when its own state variables change.
+Decorate the Book class with \@Observed, and changes to the properties of Book will be observed. Note that the state variable decorated by \@Prop in a child component has a one-way synchronization relationship with the data source in the parent component. That is, modifications to the \@Prop book in ReaderComp will not be synchronized to the parent component Library. The parent component triggers UI re-rendering only when its state variable changes.
 
 ```ts
 @Observed

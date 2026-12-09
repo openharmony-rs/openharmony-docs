@@ -88,6 +88,81 @@ struct Index {
 }
 ```
 
+## kioskManager.enterKioskModeWithExitPolicy
+
+enterKioskModeWithExitPolicy(context: UIAbilityContext, exitPolicy: KioskExitPolicy): Promise&lt;void&gt;
+
+进入Kiosk模式并指定退出策略。使用Promise异步回调。
+
+当exitPolicy为[DEFAULT](#kioskexitpolicy)时，行为与[enterKioskMode](#kioskmanagerenterkioskmode)一致，即任一触发进入Kiosk模式的应用进程被终止时系统将自动退出该模式。
+
+当exitPolicy为[CALLER_ONLY](#kioskexitpolicy)时，仅当调用方进程（记录的pid）退出或崩溃时才退出Kiosk模式，同应用的其他进程退出不触发退出。
+
+**起始版本：** 26.1.0
+
+**系统能力**： SystemCapability.Ability.AbilityRuntime.Core
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**设备行为差异**：该接口仅在Phone、PC/2in1和Tablet设备中可正常调用，在其他设备中返回801错误码。
+
+**参数**：
+
+| 参数名 | 类型 | 必填 | 说明 |
+|--------|------|------|------|
+| context | [UIAbilityContext](../apis-ability-kit/js-apis-inner-application-uiAbilityContext.md) | 是 | 需要进入Kiosk模式的UIAbility的上下文，用于指定执行进入Kiosk模式的Ability实例。 |
+| exitPolicy | [KioskExitPolicy](#kioskexitpolicy) | 是 | Kiosk模式的退出策略。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+|------|------|
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
+
+**错误码**：
+
+以下错误码详细介绍请参考[通用错误码](../errorcode-universal.md)和[元能力子系统错误码](errorcode-ability.md)。
+
+| 错误码ID | 错误信息 |
+|---------|---------|
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.|
+| 16000050 | Failed to connect to the system service. |
+| 16000110 | The current application is not in Kiosk app list and cannot enter Kiosk mode. |
+| 16000111 | The system is already in Kiosk mode and cannot enter Kiosk mode again. |
+
+**示例**：
+
+```ts
+import { common, kioskManager } from '@kit.AbilityKit';
+import { hilog } from '@kit.PerformanceAnalysisKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+@Entry
+@Component
+struct Index {
+  private uiAbilityContext: common.UIAbilityContext | undefined =
+    this.getUIContext().getHostContext() as common.UIAbilityContext;
+
+  build() {
+    Column() {
+      Button('enterKioskModeWithExitPolicy').margin({ top: 30 })
+        .onClick(() => {
+          // 指定退出策略为CALLER_ONLY：仅当当前调用方进程退出时才退出Kiosk模式
+          kioskManager.enterKioskModeWithExitPolicy(this.uiAbilityContext, kioskManager.KioskExitPolicy.CALLER_ONLY)
+            .then(() => {
+              hilog.info(0x0000, 'testTag', '%{public}s', 'enterKioskModeWithExitPolicy success');
+            })
+            .catch((error: BusinessError) => {
+              hilog.error(0x0000, 'testTag', '%{public}s', `enterKioskModeWithExitPolicy failed. Code: ${error.code}, message: ${error.message}`);
+            });
+        })
+    }
+    .height('100%')
+    .width('100%')
+  }
+}
+```
+
 ## kioskManager.exitKioskMode
 
 exitKioskMode(context: UIAbilityContext): Promise&lt;void&gt;
@@ -154,6 +229,21 @@ struct Index {
   }
 }
 ```
+
+## KioskExitPolicy
+
+定义Kiosk模式的退出策略。
+
+**起始版本：** 26.1.0
+
+**系统能力**： SystemCapability.Ability.AbilityRuntime.Core
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+| 名称 | 值 | 说明 |
+|------|----|------|
+| DEFAULT | 0 | 默认退出策略。同bundleName的任一进程退出时退出Kiosk模式，与[enterKioskMode](#kioskmanagerenterkioskmode)的行为一致。 |
+| CALLER_ONLY | 1 | 仅调用方退出策略。仅当调用方进程（记录的pid）退出或崩溃时才退出Kiosk模式，同应用的其他进程退出不触发退出。 |
 
 ## KioskStatus
 

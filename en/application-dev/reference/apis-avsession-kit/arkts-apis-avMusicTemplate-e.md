@@ -2,10 +2,10 @@
 <!--Kit: AVSession Kit-->
 <!--Subsystem: Multimedia-->
 <!--Owner: @gcw_gyH0B0hP-->
-<!--Designer: @ccfriend-->
+<!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chen-gong1-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=26cd53432c3138bbfd0544959135ffafd85d0cf2 translatedAt=2026-09-01T12:37:31.199Z pushedAt=2026-09-07T03:24:31.613Z -->
+<!-- md-trans-meta sourceCommit=82347841e8333eafd5e142c05b8f0b4c868111e5 translatedAt=2026-11-30T12:54:24.253Z pushedAt=2026-12-03T08:28:53.922Z nl=1 -->
 
 > **NOTE**
 >
@@ -147,6 +147,8 @@ Enumerates the search playback information types.
 | PLAY_VIDEO | 'playVideo' | Plays a video.|
 | PLAY_MUSIC_LIST | 'playMusicList' | Music playlist (specified playlist).<br>**Since:** 26.0.1 |
 | PLAY_VIDEO_LIST | 'playVideoList' | Video playlist (specified video).<br>**Since:** 26.0.1 |
+| PLAY_KARAOKE | 'playKaraoke' | Karaoke playback.<br>**Since:** 26.0.1 |
+| PLAY_KARAOKE_LIST | 'playKaraokeList' | Karaoke playlist (specified playlist).<br>**Since:** 26.0.1 |
 
 ## DownloadStatus
 
