@@ -50,8 +50,8 @@
 | ------------------ | ------------------ | ------------------ |
 |起始API version|从API版本26.0.0开始支持。|从API version 22开始支持。|
 |支持参数|开发者自定义的CustomEnvKey类型对象。|[SystemProperties的枚举值](./arkts-env-system-property.md#env支持参数)。<br/>API版本26.0.0之后支持[SystemProperties](./arkts-env-system-property.md#env支持参数)\|[SystemEnvKey\<T\>](./arkts-env-system-property.md#env支持参数)类型参数。|
-|使用形式|\@CustomEnv为装饰器，可声明在\@Component或\@ComponentV2中，开发者通过WithEnv的customEnv接口设置的环境变量|\@Env为装饰器，可声明在\@Component或\@ComponentV2中，直接读取系统环境变量。<br/>API版本26.0.0之后，开发者可通过WithEnv的env接口设置[SystemEnvKey\<T\>](./arkts-env-system-property.md#env支持参数)类型参数的系统环境变量。|
-|值的来源|初始化给定默认值或通过WithEnv组件的.customEnv()方法设置。|通过WithEnv的env接口设置的系统环境变量。|
+|使用形式|\@CustomEnv为装饰器，可声明在\@Component或\@ComponentV2中，读取开发者通过WithEnv的customEnv接口设置的环境变量|\@Env为装饰器，可声明在\@Component或\@ComponentV2中，直接读取系统环境变量。<br/>API版本26.0.0之后，开发者可通过WithEnv的env接口设置[SystemEnvKey\<T\>](./arkts-env-system-property.md#env支持参数)类型参数的系统环境变量。|
+|值的来源|初始化给定默认值或通过WithEnv组件的.customEnv()方法设置。|由框架根据当前窗口状态自动提供的系统环境变量；API版本26.0.0之后，WritableEnvKey.FONT_SCALE和WritableEnvKey.DIRECTION可通过WithEnv的env接口设置。|
 |是否有响应式能力|有，当WithEnv设置的值变化时，会通知\@CustomEnv装饰的变量更新，并通知关联组件刷新。|有，当系统环境变量变化时，会通知\@Env装饰的变量更新，并通知关联组件刷新。|
 
 ## 限制条件
@@ -96,7 +96,7 @@ struct Index {
 }
 ```
 
-- \@CustomEnv装饰的变量为只读属性，不允许开发者进行赋值操作，否则会有编译报错。
+- \@CustomEnv装饰的变量为只读特性，不允许开发者进行赋值操作，否则会有编译报错。
 ```ts
 import { WithEnv } from '@kit.ArkUI';
 
@@ -153,7 +153,7 @@ struct Child {
 }
 ```
 
-- \@CustomEnv不会向上查找\@Component/\@ComponentV2中相同Key的\@CustomEnv设置的值。
+- \@CustomEnv不会向上查找\@Component/\@ComponentV2中相同key的\@CustomEnv设置的值。
 ```ts
 
 const custom = CustomEnvKey.create<string>();

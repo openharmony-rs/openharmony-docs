@@ -21,7 +21,7 @@
 在struct内定义了@Watch装饰器装饰的变量，但没有定义对应的@Watch回调函数。
 
 **处理步骤**<br>
-在struct内定义对应名称的监听函数即可。
+在struct内定义对应名称的回调函数即可。
 
 ## 10905101 @BuilderParam初始化异常
 **错误信息**<br>
@@ -93,7 +93,7 @@ The property \'xxx\' must specify a type.
 \'@ObjectLink\' cannot be used with this type. Apply it only to classes decorated by \'@Observed\' or initialized using the return value of \'makeV1Observed\'.
 
 **错误描述**<br>
-@ObjectLink装饰的变量类型需要是在ets文件中定义的被@Observed装饰的类或者联合类型。
+@ObjectLink装饰的变量类型需要是被@Observed装饰的类或者通过makeV1Observed初始化的类。
 
 **可能原因**<br>
 用未被@Observed装饰的类或其他类型初始化@ObjectLink装饰的变量导致报错。
@@ -158,10 +158,10 @@ Regular variable \'xxx\' can not be decorated with \'@Watch\'.
 The inner decorator \'xxx\' cannot be used together with custom decorator.
 
 **错误描述**<br>
-@State等内置组件装饰器不能和自定义装饰器一起使用。
+@State等状态变量装饰器不能和自定义装饰器一起使用。
 
 **可能原因**<br>
-自定义装饰器与@State等内置组件装饰器一起装饰变量导致报错。
+自定义装饰器与@State等状态变量装饰器一起装饰变量导致报错。
 
 **处理步骤**<br>
 避免使用状态变量装饰器和自定义装饰器装饰同一变量。
@@ -467,7 +467,7 @@ V2组件不可使用可选符号传入子组件定义的@Param装饰的变量。
 
 ## 10905321 @Prop和@BuilderParam装饰变量初始化校验异常
 **错误信息**<br>
-\'@Required\' decorated \'xxx\' must be initialized through the component constructor.
+\'@Require\' decorated \'xxx\' must be initialized through the component constructor.
 
 **错误描述**<br>
 @Prop和@BuilderParam装饰变量初始化校验错误。
@@ -522,13 +522,13 @@ The \'xxx\' property \'yyy\' in the custom component \'zzz\' cannot be initializ
 In a struct decorated with \'@ComponentV2\', \'@Require\' can only be used with \'@Param\'.
 
 **错误描述**<br>
-V2组件中，@Require只能与特定装饰器一起使用。
+V2组件中，@Require只能与@Param装饰器一起使用。
 
 **可能原因**<br>
 开发者在V2场景下使用@Require装饰器搭配了@Param以外的V2装饰器一起使用导致报错。
 
 **处理步骤**<br>
-添加特定装饰器与@Require一起搭配使用即可。
+添加@Param装饰器与@Require一起搭配使用即可。
 
 ## 10905326 V2场景@Once校验异常
 **错误信息**<br>
@@ -1000,7 +1000,7 @@ The \'xxx\' decorator can decorate only member variables of a class.
 
 ## 10905117 方法装饰器混用校验异常
 **错误信息**<br>
-A function can only be decorated by one of the \'@AnimatedExtend\', \'@Builder\', \'@Extend\', \'@Styles\', \'@Concurrent\' and \'@Sendable\''.
+A function can only be decorated by one of the \'@AnimatedExtend\', \'@Builder\', \'@Extend\', \'@Styles\', \'@Concurrent\' and \'@Sendable\'.
 
 **错误描述**<br>
 两个不同方法装饰器定义在同一个方法上。
