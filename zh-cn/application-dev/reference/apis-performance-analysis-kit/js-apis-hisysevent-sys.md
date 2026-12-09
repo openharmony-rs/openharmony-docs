@@ -229,8 +229,8 @@ try {
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | -------- | -------- | -------- | -------- | -------- |
 | rules | [WatchRule](#watchrule)[] | 否 | 否 | 订阅对象数组，每个订阅者对象包含多个订阅规则。 |
-| onEvent | function | 否 | 否 | 订阅事件的回调方法(info: [SysEventInfo](#syseventinfo)) => void。当订阅的事件发生时此回调方法会被触发，回调函数接收订阅到的[SysEventInfo](#syseventinfo)，用于处理订阅到的事件数据。|
-| onServiceDied | function | 否 | 否 | 系统事件服务关闭的回调方法() => void。当系统事件服务异常关闭或停止时触发，用于处理服务异常情况（如记录日志、重新订阅事件等）。 |
+| onEvent | (info: [SysEventInfo](#syseventinfo)) => void | 否 | 否 | 订阅事件的回调方法。当订阅的事件发生时此回调方法会被触发，回调函数接收订阅到的[SysEventInfo](#syseventinfo)，用于处理订阅到的事件数据。|
+| onServiceDied | () => void | 否 | 否 | 系统事件服务关闭的回调方法。当系统事件服务异常关闭或停止时触发，用于处理服务异常情况（如记录日志、重新订阅事件等）。 |
 
 ## hiSysEvent.addWatcher
 
@@ -390,14 +390,14 @@ try {
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | -------- | -------- | -------- | -------- | -------- |
-| onQuery | function | 否 | 否 | 返回查询到的系统事件的回调方法(infos: [SysEventInfo](#syseventinfo)[]) => void。当查询到系统事件时触发（可能调用多次），回调函数接收查询到的[SysEventInfo](#syseventinfo)数组，用于处理查询结果。|
-| onComplete | function | 否 | 否 | 查询结果统计的回调方法(reason: number, total: number) => void。当查询完成时触发（只调用一次），回调函数接收查询结果统计信息：reason表示查询完成的原因（如查询成功、查询超时等），total表示查询到的总事件数。|
+| onQuery | (infos: [SysEventInfo](#syseventinfo)[]) => void | 否 | 否 | 返回查询到的系统事件的回调方法。当查询到系统事件时触发（可能调用多次），回调函数接收查询到的[SysEventInfo](#syseventinfo)数组，用于处理查询结果。 |
+| onComplete | (reason: number, total: number) => void | 否 | 否 | 查询结果统计的回调方法。当查询完成时触发（只调用一次），回调函数接收查询结果统计信息：reason表示查询完成的原因（如查询成功、查询超时等），total表示查询到的总事件数。 |
 
 ## hiSysEvent.query
 
 query(queryArg: QueryArg, rules: QueryRule[], querier: Querier): void
 
-查询系统事件。支持按时间范围、事件领域、事件名称等多种查询条件进行匹配查询。
+查询系统事件。支持按时间范围、事件领域、事件名称等多种查询条件进行匹配查询，查询结果通过回调函数异步返回。
 
 **需要权限：** ohos.permission.READ_DFX_SYSEVENT
 
