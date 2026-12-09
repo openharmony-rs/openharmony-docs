@@ -14,11 +14,11 @@
    
  ArkTS-Dyn示例：
 
- <!-- @[open_menu](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/DialogProject/entry/src/main/ets/pages/Menu/globalmenusindependentofuicomponents/GlobalOpenMenu.ets) -->
+ <!-- @[open_menu](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/DialogProject/entry/src/main/ets/pages/Menu/globalmenusindependentofuicomponents/GlobalOpenMenu.ets) --> 
  
  ``` TypeScript
  this.getUIContext().getPromptAction()
-   .openMenu(this.contentNode, { id: targetId }, {
+   .openMenu(this.contentNode, { id: 'button' }, {
      enableArrow: true
    })
    .then(() => {
@@ -31,11 +31,11 @@
 
  ArkTS-Sta示例：
 
- <!-- @[open_menu](https://gitcode.com/openharmony/applications_app_samples/blob/OpenHarmony_feature_sta_20260331/code/DocsSample/ArkUISample-Sta/DialogProject/entry/src/main/ets/pages/Menu/globalmenusindependentofuicomponents/GlobalOpenMenu.ets) -->
+ <!-- @[open_menu](https://gitcode.com/openharmony/applications_app_samples/blob/OpenHarmony_feature_sta_20260331/code/DocsSample/ArkUISample-Sta/DialogProject/entry/src/main/ets/pages/Menu/globalmenusindependentofuicomponents/GlobalOpenMenu.ets) --> 
  
  ``` TypeScript
  this.getUIContext().getPromptAction()
-   .openMenu(this.contentNode, { id: targetId }, {
+   .openMenu(this.contentNode, { id: 'button' }, {
      enableArrow: true
    })
    .then(() => {
@@ -50,7 +50,7 @@
 
 ### 创建ComponentContent
    
-  <!-- @[content_node](https://gitcode.com/openharmony/applications_app_samples/blob/OpenHarmony_feature_sta_20260331/code/DocsSample/ArkUISample-Sta/DialogProject/entry/src/main/ets/pages/Menu/globalmenusindependentofuicomponents/GlobalOpenMenu.ets) -->
+  <!-- @[content_node](https://gitcode.com/openharmony/applications_app_samples/blob/OpenHarmony_feature_sta_20260331/code/DocsSample/ArkUISample-Sta/DialogProject/entry/src/main/ets/pages/Menu/globalmenusindependentofuicomponents/GlobalOpenMenu.ets) --> 
   
   ``` TypeScript
   private contentNode: ComponentContent<Params> =
@@ -59,7 +59,7 @@
    
   ArkTS-Dyn示例：
 
-  <!-- @[content_node](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/DialogProject/entry/src/main/ets/pages/Menu/globalmenusindependentofuicomponents/GlobalOpenMenu.ets) --> 
+  <!-- @[content_node](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/DialogProject/entry/src/main/ets/pages/Menu/globalmenusindependentofuicomponents/GlobalOpenMenu.ets) -->
   
   ``` TypeScript
   private contentNode: ComponentContent<Object> =
@@ -68,7 +68,7 @@
 
   ArkTS-Sta示例：
 
-  <!-- @[content_node](https://gitcode.com/openharmony/applications_app_samples/blob/OpenHarmony_feature_sta_20260331/code/DocsSample/ArkUISample-Sta/DialogProject/entry/src/main/ets/pages/Menu/globalmenusindependentofuicomponents/GlobalOpenMenu.ets) -->
+  <!-- @[content_node](https://gitcode.com/openharmony/applications_app_samples/blob/OpenHarmony_feature_sta_20260331/code/DocsSample/ArkUISample-Sta/DialogProject/entry/src/main/ets/pages/Menu/globalmenusindependentofuicomponents/GlobalOpenMenu.ets) --> 
   
   ``` TypeScript
   private contentNode: ComponentContent<Params> =
@@ -79,110 +79,38 @@
    
  ArkTS-Dyn示例：
 
- <!-- @[build_text](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/DialogProject/entry/src/main/ets/pages/Menu/globalmenusindependentofuicomponents/GlobalOpenMenu.ets) -->
+ <!-- @[build_text](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/DialogProject/entry/src/main/ets/pages/Menu/globalmenusindependentofuicomponents/GlobalOpenMenu.ets) --> 
  
  ``` TypeScript
  @Builder
  export function buildText(params: Params) {
-   Popup({
-     // 设置图标内容
-     icon: {
-       // 请将$r('app.media.app_icon')替换为实际资源文件
-       image: $r('app.media.app_icon'),
-       width: 32,
-       height: 32,
-       fillColor: Color.White,
-       borderRadius: 10
-     } as PopupIconOptions,
-     // 设置文字内容
-     title: {
-       text: `This is a Popup title 1`,
-       fontSize: 20,
-       fontColor: Color.Black,
-       fontWeight: FontWeight.Normal
-     } as PopupTextOptions,
-     // 设置消息内容
-     message: {
-       text: `This is a Popup message 1`,
-       fontSize: 15,
-       fontColor: Color.Black
-     } as PopupTextOptions,
-     // 设置按钮内容
-     buttons: [{
-       text: 'confirm',
-       action: () => {
-         hilog.info(0xFF00, 'globalOpenMenu', 'confirm button click');
-       },
-       fontSize: 15,
-       fontColor: Color.Black,
-     },
-       {
-         text: 'cancel',
-         action: () => {
-           hilog.info(0xFF00, 'globalOpenMenu', 'cancel button click');
-         },
-         fontSize: 15,
-         fontColor: Color.Black
-       },] as [PopupButtonOptions?, PopupButtonOptions?]
-   })
+   Column() {
+     Menu() {
+       MenuItem({ startIcon: $r('app.media.startIcon'), content: '菜单选项1' })
+       MenuItem({ startIcon: $r('app.media.startIcon'), content: '菜单选项2' })
+     }
+   }
+   .width('80%')
+   .padding('20lpx')
  }
- 
- let contentNode: ComponentContent<Object> =
-   new ComponentContent(uiContext, wrapBuilder(buildText), message, { nestingBuilderSupported: true });
  ```
 
  ArkTS-Sta示例：
 
- <!-- @[build_text](https://gitcode.com/openharmony/applications_app_samples/blob/OpenHarmony_feature_sta_20260331/code/DocsSample/ArkUISample-Sta/DialogProject/entry/src/main/ets/pages/Menu/globalmenusindependentofuicomponents/GlobalOpenMenu.ets) -->
+ <!-- @[build_text](https://gitcode.com/openharmony/applications_app_samples/blob/OpenHarmony_feature_sta_20260331/code/DocsSample/ArkUISample-Sta/DialogProject/entry/src/main/ets/pages/Menu/globalmenusindependentofuicomponents/GlobalOpenMenu.ets) --> 
  
  ``` TypeScript
  @Builder
  export function buildText(params: Params): void {
-   Popup({
-     // 类型设置图标内容
-     icon: {
-       // 请将$r('app.media.app_icon')替换为实际资源文件
-       image: $r('app.media.app_icon'),
-       width: 32,
-       height: 32,
-       fillColor: Color.White,
-       borderRadius: 10
-     } as PopupIconOptions,
-     // 设置文字内容
-     title: {
-       text: `This is a Popup title 1`,
-       fontSize: 20,
-       fontColor: Color.Black,
-       fontWeight: FontWeight.Normal
-     } as PopupTextOptions,
-     // 设置文字内容
-     message: {
-       text: `This is a Popup message 1`,
-       fontSize: 15,
-       fontColor: Color.Black
-     } as PopupTextOptions,
-     // 设置按钮内容
-     buttons: [{
-       text: 'confirm',
-       action: (): void => {
-         hilog.info(DOMAIN, 'globalOpenMenu', 'confirm button click');
-       },
-       fontSize: 15,
-       fontColor: Color.Black,
-     },
-       {
-         text: 'cancel',
-         action: (): void => {
-           hilog.info(DOMAIN, 'globalOpenMenu', 'cancel button click');
-         },
-         fontSize: 15,
-         fontColor: Color.Black
-       },] as [PopupButtonOptions | undefined, PopupButtonOptions | undefined]
-   })
+   Column(undefined) {
+     Menu() {
+       MenuItem({ startIcon: $r('app.media.app_icon'), content: '菜单选项1' })
+       MenuItem({ startIcon: $r('app.media.app_icon'), content: '菜单选项2' })
+     }
+   }
+   .width('80%')
+   .padding('20lpx')
  }
- 
- let contentNode: ComponentContent<Params> =
-   new ComponentContent<Params>(uiContext, wrapBuilder(buildText), message);
  ```
  
  
@@ -198,7 +126,7 @@
    
    ArkTS-Dyn示例：
 
-   <!-- @[frame_node](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/DialogProject/entry/src/main/ets/pages/Menu/globalmenusindependentofuicomponents/GlobalOpenMenu.ets) -->
+   <!-- @[frame_node](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/DialogProject/entry/src/main/ets/pages/Menu/globalmenusindependentofuicomponents/GlobalOpenMenu.ets) --> 
    
    ``` TypeScript
    let frameNode: FrameNode | null = this.getUIContext().getFrameNodeByUniqueId(this.getUniqueId());
@@ -207,7 +135,7 @@
 
    ArkTS-Sta示例：
 
-   <!-- @[frame_node](https://gitcode.com/openharmony/applications_app_samples/blob/OpenHarmony_feature_sta_20260331/code/DocsSample/ArkUISample-Sta/DialogProject/entry/src/main/ets/pages/Menu/globalmenusindependentofuicomponents/GlobalOpenMenu.ets) -->
+   <!-- @[frame_node](https://gitcode.com/openharmony/applications_app_samples/blob/OpenHarmony_feature_sta_20260331/code/DocsSample/ArkUISample-Sta/DialogProject/entry/src/main/ets/pages/Menu/globalmenusindependentofuicomponents/GlobalOpenMenu.ets) --> 
    
    ``` TypeScript
    let frameNode: FrameNode | null = this.getUIContext().getFrameNodeByUniqueId(this.getUniqueId());
@@ -307,7 +235,7 @@
    
   ArkTS-Dyn示例：
 
-  <!-- @[menu_options](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/DialogProject/entry/src/main/ets/pages/Menu/globalmenusindependentofuicomponents/GlobalOpenMenu.ets) -->
+  <!-- @[menu_options](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/DialogProject/entry/src/main/ets/pages/Menu/globalmenusindependentofuicomponents/GlobalOpenMenu.ets) --> 
   
   ``` TypeScript
   private options: MenuOptions = { enableArrow: true, placement: Placement.Bottom };
@@ -315,7 +243,7 @@
 
   ArkTS-Sta示例：
 
-  <!-- @[menu_options](https://gitcode.com/openharmony/applications_app_samples/blob/OpenHarmony_feature_sta_20260331/code/DocsSample/ArkUISample-Sta/DialogProject/entry/src/main/ets/pages/Menu/globalmenusindependentofuicomponents/GlobalOpenMenu.ets) -->
+  <!-- @[menu_options](https://gitcode.com/openharmony/applications_app_samples/blob/OpenHarmony_feature_sta_20260331/code/DocsSample/ArkUISample-Sta/DialogProject/entry/src/main/ets/pages/Menu/globalmenusindependentofuicomponents/GlobalOpenMenu.ets) --> 
   
   ``` TypeScript
   private options: MenuOptions = { enableArrow: true, placement: Placement.Bottom } as MenuOptions;
@@ -327,7 +255,7 @@
    
 ArkTS-Dyn示例：
 
-<!-- @[update_menu](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/DialogProject/entry/src/main/ets/pages/Menu/globalmenusindependentofuicomponents/GlobalOpenMenu.ets) -->
+<!-- @[update_menu](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/DialogProject/entry/src/main/ets/pages/Menu/globalmenusindependentofuicomponents/GlobalOpenMenu.ets) --> 
 
 ``` TypeScript
 this.getUIContext().getPromptAction()
@@ -344,7 +272,7 @@ this.getUIContext().getPromptAction()
 
 ArkTS-Sta示例：
 
-<!-- @[update_menu](https://gitcode.com/openharmony/applications_app_samples/blob/OpenHarmony_feature_sta_20260331/code/DocsSample/ArkUISample-Sta/DialogProject/entry/src/main/ets/pages/Menu/globalmenusindependentofuicomponents/GlobalOpenMenu.ets) -->
+<!-- @[update_menu](https://gitcode.com/openharmony/applications_app_samples/blob/OpenHarmony_feature_sta_20260331/code/DocsSample/ArkUISample-Sta/DialogProject/entry/src/main/ets/pages/Menu/globalmenusindependentofuicomponents/GlobalOpenMenu.ets) --> 
 
 ``` TypeScript
 this.getUIContext().getPromptAction()
@@ -367,7 +295,7 @@ this.getUIContext().getPromptAction()
    
 ArkTS-Dyn示例：
 
-<!-- @[close_menu](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/DialogProject/entry/src/main/ets/pages/Menu/globalmenusindependentofuicomponents/GlobalOpenMenu.ets) --> 
+<!-- @[close_menu](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/DialogProject/entry/src/main/ets/pages/Menu/globalmenusindependentofuicomponents/GlobalOpenMenu.ets) -->
 
 ``` TypeScript
 this.getUIContext().getPromptAction()
@@ -382,7 +310,7 @@ this.getUIContext().getPromptAction()
 
 ArkTS-Sta示例：
 
-<!-- @[close_menu](https://gitcode.com/openharmony/applications_app_samples/blob/OpenHarmony_feature_sta_20260331/code/DocsSample/ArkUISample-Sta/DialogProject/entry/src/main/ets/pages/Menu/globalmenusindependentofuicomponents/GlobalOpenMenu.ets) -->
+<!-- @[close_menu](https://gitcode.com/openharmony/applications_app_samples/blob/OpenHarmony_feature_sta_20260331/code/DocsSample/ArkUISample-Sta/DialogProject/entry/src/main/ets/pages/Menu/globalmenusindependentofuicomponents/GlobalOpenMenu.ets) --> 
 
 ``` TypeScript
 this.getUIContext().getPromptAction()
