@@ -1372,6 +1372,92 @@ httpRequest.onceHeadersReceive((header: Record<string, string>) => {
 });
 ```
 
+### onMetadataReceive
+
+onMetadataReceive(callback: Callback\<HttpResponseMetadata\>): void
+
+订阅HTTP响应元数据事件。当客户端收到完整的响应头时触发，回调携带当前响应状态码和响应头，早于首个dataReceive事件。<br/>存在1xx响应（例如103 Early Hints）或自动重定向时，会按接收顺序分别通知各次响应的状态码和响应头。缓存命中时，仅通知缓存响应的状态码和响应头。
+
+**ArkTS-Dyn起始版本：** 26.1.0
+
+**ArkTS-Sta起始版本：** 26.1.0
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**系统能力**：SystemCapability.Communication.NetStack
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| -------- | ------------------ | ---- | ---------------------------- |
+| callback | Callback\<[HttpResponseMetadata](#httpresponsemetadata)\> | 是 | 回调函数，返回HTTP响应元数据。 |
+
+**示例：**
+
+ArkTS-Dyn示例：
+
+```ts
+import { http } from '@kit.NetworkKit';
+
+let httpRequest = http.createHttp();
+httpRequest.onMetadataReceive((metadata: http.HttpResponseMetadata) => {
+  console.info(`responseCode: ${metadata.responseCode}`);
+  console.info(`content-type: ${metadata.header['content-type']}`);
+});
+httpRequest.requestInStream("EXAMPLE_URL").then((data: number) => {
+  console.info(`requestInStream responseCode: ${data}`);
+  httpRequest.offMetadataReceive();
+});
+```
+
+ArkTS-Sta示例：
+
+```ts
+import { http } from '@kit.NetworkKit';
+
+let httpRequest = http.createHttp();
+httpRequest.onMetadataReceive((metadata: http.HttpResponseMetadata) => {
+  console.info(`responseCode: ${metadata.responseCode}`);
+  console.info(`content-type: ${metadata.header['content-type']}`);
+});
+httpRequest.requestInStream("EXAMPLE_URL").then((data: int) => {
+  console.info(`requestInStream responseCode: ${data}`);
+  httpRequest.offMetadataReceive();
+});
+```
+
+### offMetadataReceive
+
+offMetadataReceive(callback?: Callback\<HttpResponseMetadata\>): void
+
+取消订阅HTTP响应元数据事件。传入[onMetadataReceive](#onmetadatareceive)中使用的callback时，取消该callback对应的订阅；未传入callback时，取消全部HTTP响应元数据事件订阅。
+
+**ArkTS-Dyn起始版本：** 26.1.0
+
+**ArkTS-Sta起始版本：** 26.1.0
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**系统能力**：SystemCapability.Communication.NetStack
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| -------- | ------------------ | ---- | -------------------------------------- |
+| callback | Callback\<[HttpResponseMetadata](#httpresponsemetadata)\> | 否 | 要取消的回调函数。不填时取消全部metadataReceive订阅。 |
+
+**示例：**
+
+```ts
+import { http } from '@kit.NetworkKit';
+
+let httpRequest = http.createHttp();
+httpRequest.onMetadataReceive((metadata: http.HttpResponseMetadata) => {
+  console.info(`responseCode: ${metadata.responseCode}`);
+});
+httpRequest.offMetadataReceive();
+```
+
 ### on("dataReceive")<sup>10+</sup>
 
 on(type: "dataReceive", callback: Callback\<ArrayBuffer\>): void
@@ -1987,6 +2073,23 @@ HTTP 请求方法。
 | UNAVAILABLE       | 503  | 由于超载或系统维护，服务器暂时无法处理客户端的请求。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 11开始，该接口支持在原子化服务中使用。<br />**ArkTS-Dyn起始版本：** 6<br />**ArkTS-Sta起始版本：** 23 |
 | GATEWAY_TIMEOUT   | 504  | 充当网关或代理的服务器，未及时从远端服务器获取请求。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 11开始，该接口支持在原子化服务中使用。<br />**ArkTS-Dyn起始版本：** 6<br />**ArkTS-Sta起始版本：** 23 |
 | VERSION           | 505  | 服务器不支持客户端请求中使用的HTTP协议版本。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 11开始，该接口支持在原子化服务中使用。<br />**ArkTS-Dyn起始版本：** 6<br />**ArkTS-Sta起始版本：** 23 |
+
+## HttpResponseMetadata
+
+HTTP响应元数据，包含响应状态码和响应头，不包含响应体。
+
+**ArkTS-Dyn起始版本：** 26.1.0
+
+**ArkTS-Sta起始版本：** 26.1.0
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**系统能力**：SystemCapability.Communication.NetStack
+
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| -------- | ------------------------------ | ---- | ---- | ---------------------- |
+| responseCode | ArkTS-Dyn: [ResponseCode](#responsecode) \| number<br />ArkTS-Sta: [ResponseCode](#responsecode) \| int | 否 | 否 | 当前响应状态码。 |
+| header | Record\<string, string\> | 否 | 否 | 当前完整响应头。响应头名称均为小写；多个Set-Cookie使用`\r\n`拼接为一个字符串；解析后值为空的响应头字段不返回。 |
 
 ## HttpResponse
 
