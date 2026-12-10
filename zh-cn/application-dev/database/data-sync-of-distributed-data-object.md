@@ -294,8 +294,8 @@ export default class EntryAbility extends UIAbility {
       // 1.4 将设置的资产或资产数组保存至迁移发起端
       this.distributedObject?.setSessionId(sessionId);
       this.distributedObject?.save(wantParam.targetDevice as string).catch((err: BusinessError) => {
-        hilog.error(DOMAIN, TAG, `OnContinue failed to save. code: ${error.code}`);
-        hilog.error(DOMAIN, TAG, `OnContinue failed to save. message: ${error.message}`);
+        hilog.error(DOMAIN, TAG, `OnContinue failed to save. code: ${err.code}`);
+        hilog.error(DOMAIN, TAG, `OnContinue failed to save. message: ${err.message}`);
       });
     } catch (error) {
       hilog.error(DOMAIN, TAG, `OnContinue failed code: ${error.code}`);
