@@ -974,8 +974,6 @@ With this permission, the application can access device-side model deployment ma
 
 **Authorization mode**: system_grant
 
-**Certificate-based authorization**: false
-
 **Supported devices**: general devices
 
 **Valid since**: 26.0.0
