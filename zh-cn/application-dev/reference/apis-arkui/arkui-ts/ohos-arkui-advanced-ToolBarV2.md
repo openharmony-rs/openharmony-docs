@@ -520,7 +520,7 @@ stateEffect(stateEffect: boolean): ToolBarV2Modifier
 
 | 名称      | 值 | 说明                                                   |
 | --------- | - | ------------------------------------------------------ |
-| MAIN      | 0 | 中间区域（默认）。适用于主内容区域显示的主要工具栏操作。水平布局时对应中间区域，垂直布局时对应中间区域。 |
+| MAIN      | 0 | 中间区域（默认）。适用于主内容区域显示的主要工具栏操作。水平与垂直布局时均对应中间区域。 |
 | LEADING   | 1 | 前导半区。适用于在主内容之前放置的主要操作。水平布局时对应左侧区域，垂直布局时对应顶部区域。           |
 | TRAILING  | 2 | 尾随半区。适用于在主内容之后放置的次要或溢出操作。水平布局时对应右侧区域，垂直布局时对应底部区域。      |
 
@@ -791,7 +791,7 @@ ToolBarV2TitleConfigs的构造函数。
 
 | 名称      | 类型                                              | 只读 | 可选 | 说明                                                                        |
 | :-------- | :------------------------------------------------ | :--- | :--- | :-------------------------------------------------------------------------- |
-| content   | [ResourceStr](ts-types.md#resourcestr)            | 否   | 是   | 工具栏标题的文本内容。<br />默认值：空字符串。<br />值为undefined、空字符串、纯空白字符串或资源解析失败时，不渲染标题。 |
+| content   | [ResourceStr](ts-types.md#resourcestr)            | 否   | 是   | 工具栏标题的文本内容。<br />默认值：undefined。<br />值为undefined、空字符串、纯空白字符串或资源解析失败时，不渲染标题。 |
 | subTitleContent | [ResourceStr](ts-types.md#resourcestr) | 否   | 是   | 标题下方显示的副标题文本内容。<br />默认值：undefined。<br />值为undefined、空字符串、纯空白字符串或资源解析失败时，不显示副标题，标题回落为单行布局。 |
 | placement | [ToolBarV2ItemPlacement](#toolbarv2itemplacement) | 否   | 是   | 标题所在的区域。<br />默认值：ToolBarV2ItemPlacement.LEADING。                |
 | visible   | boolean                                           | 否   | 是   | 是否显示标题。true表示显示；false表示不显示，且不占用布局空间。<br />默认值：true。                                           |
@@ -892,11 +892,11 @@ ToolBarV2TitleStyle的构造函数。
 
 | 名称                 | 类型                                                                                   | 只读 | 可选 | 说明                                                                                                                                         |
 | :------------------- | :------------------------------------------------------------------------------------- | :--- | :--- | :------------------------------------------------------------------------------------------------------------------------------------------- |
-| font                 | [Font](ts-types.md#font)                                                               | 否   | 是   | 溢出菜单的字体样式。<br />默认值：{ weight: FontWeight.Medium }。                                                                            |
-| fontColor            | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12)                            | 否   | 是   | 溢出菜单的字体颜色。<br />默认值：$r('sys.color.font_primary')。                                                                              |
-| radius               | [Dimension](ts-types.md#dimension10) \| [BorderRadiuses](ts-types.md#borderradiuses9) | 否   | 是   | 溢出菜单的圆角半径。<br />默认值：16vp。                                                                                                      |
-| menuItemDivider      | [DividerStyleOptions](ts-types.md#dividerstyleoptions12)                               | 否   | 是   | 溢出菜单中菜单项之间的分割线样式。<br />默认值：{ strokeWidth: 0.5vp, startMargin: 0, endMargin: 0, color: $r('sys.color.comp_divider') }。     |
-| menuItemGroupDivider | [DividerStyleOptions](ts-types.md#dividerstyleoptions12)                               | 否   | 是   | 溢出菜单中菜单项分组的分割线样式。设置该属性且存在带groupID的收纳项时，溢出菜单项按工具栏子项的groupID分组渲染（MenuItemGroup），该样式作用于每个分组的顶部和底部分割线；未设置或没有带groupID的收纳项时，菜单项平铺显示，不显示分组分割线。<br />默认值：不设置，不显示分组分割线。                                                                |
+| font                 | [Font](ts-types.md#font)                                                               | 否   | 是   | 溢出菜单的字体样式。<br />默认值：undefined。未设置时使用系统默认样式：{ weight: FontWeight.Medium }。                                                                            |
+| fontColor            | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12)                            | 否   | 是   | 溢出菜单的字体颜色。<br />默认值：undefined。未设置时使用系统默认颜色：$r('sys.color.font_primary')。                                                                              |
+| radius               | [Dimension](ts-types.md#dimension10) \| [BorderRadiuses](ts-types.md#borderradiuses9) | 否   | 是   | 溢出菜单的圆角半径。<br />默认值：undefined。未设置时使用系统默认圆角半径：16vp。                                                                                                      |
+| menuItemDivider      | [DividerStyleOptions](ts-types.md#dividerstyleoptions12)                               | 否   | 是   | 溢出菜单中菜单项之间的分割线样式。<br />默认值：undefined。未设置时使用系统默认分割线样式：{ strokeWidth: 0.5vp, startMargin: 0, endMargin: 0, color: $r('sys.color.comp_divider') }。     |
+| menuItemGroupDivider | [DividerStyleOptions](ts-types.md#dividerstyleoptions12)                               | 否   | 是   | 溢出菜单中菜单项分组的分割线样式。设置该属性且存在带groupID的收纳项时，溢出菜单项按工具栏子项的groupID分组渲染（MenuItemGroup），该样式作用于每个分组的顶部和底部分割线；未设置或没有带groupID的收纳项时，菜单项平铺显示，不显示分组分割线。<br />默认值：undefined。未设置时不显示分组分割线。                                                                |
 
 ## ToolBarV2ResizeMode
 
