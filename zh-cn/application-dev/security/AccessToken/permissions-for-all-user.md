@@ -64,9 +64,11 @@
 
 **授权方式**：用户授权（user_grant）
 
-**支持设备**：Phone | PC/2in1 | Tablet | TV | Wearable
+**支持设备**：Phone | PC/2in1 | Tablet | TV | Wearable | Car
 
 **起始版本**：7
+
+**变更信息**：从API版本26.0.1开始，增加支持在设备类型Car上申请。
 
 ## ohos.permission.CAMERA
 
@@ -170,9 +172,11 @@
 
 **授权方式**：用户授权（user_grant）
 
-**支持设备**：Phone | PC/2in1 | Tablet | TV | Wearable
+**支持设备**：Phone | PC/2in1 | Tablet | TV | Wearable | Car
 
 **起始版本**：7
+
+**变更信息**：从API版本26.0.1开始，增加支持在设备类型Car上申请。
 
 ## ohos.permission.ACCESS_NEARLINK
 
