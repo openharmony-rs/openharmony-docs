@@ -779,6 +779,30 @@ getGlobalDisplayY(): number
 | ------ | --------------------------------------------------- |
 | number | 返回当前拖拽点相对于全局屏幕的左上角的Y坐标。<br>单位：vp，取值范围：(-∞, +∞)|
 
+### setDragWindowVisible
+
+setDragWindowVisible(visible: boolean): void
+
+设置拖拽背板是否可见。
+
+本接口需在[onDragStart()](#ondragstart)、[onDragEnter()](#ondragenter)、[onDragMove()](#ondragmove)回调中调用。在[onDragEnter()](#ondragenter)、[onDragMove()](#ondragmove)回调中设置为false后，拖拽背板立即隐藏，不影响事件分发和数据传输；拖拽点离开调用本接口的组件范围，或拖拽结束、取消时，拖拽背板自动恢复显示。在[onDragStart()](#ondragstart)回调中设置为false后，拖拽发起时跳过过渡动效（如缩放动效，多选聚拢动效），拖拽背板从第0帧开始不显示，拖拽点位于该组件范围期间保持隐藏。开发者未调用该接口设置是否可见时，系统默认会显示拖拽背板。
+
+关于拖拽背板显隐控制的详细使用方法，请参考开发指南[拖拽背板显隐控制](../../../ui/arkts-common-events-drag-event.md#拖拽背板显隐控制)。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**参数：**
+
+| 参数名  | 类型    | 必填 | 说明                                                         |
+| ------- | ------- | ---- | ------------------------------------------------------------ |
+| visible | boolean | 是   | 设置拖拽背板是否可见。true：显示拖拽背板；false：隐藏拖拽背板。 |
+
 ## DragResult<sup>10+</sup>枚举说明
 
 定义拖拽操作的结果及组件的落入选定状态。
