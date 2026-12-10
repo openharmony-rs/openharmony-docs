@@ -428,7 +428,7 @@ libnative_rdb_ndk.z.so, libhilog_ndk.z.so
         
     // 创建OH_Data_Values实例
     OH_Data_Values *values = OH_Values_Create();
-    ret = OH_Values_PutInt(values, 1); // The value of id is 1
+    ret = OH_Values_PutInt(values, 1); // The value of data1 is 1
     ret = OH_Values_PutInt(values, 2); // The value of data2 is 2
     ret = OH_Values_PutReal(values, 1.1); // The value of data3 is 1.1
     ret = OH_Values_PutText(values, "1"); // The value of data4 is 1
@@ -482,13 +482,13 @@ libnative_rdb_ndk.z.so, libhilog_ndk.z.so
     transValueBucket2->destroy(transValueBucket2);
     ```
     <!--@[rdb_trans_update](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/RelationalStore/RdbStore/entry/src/main/cpp/napi_init.cpp)-->
-
+    
     ``` C++
     OH_VBucket *transValueBucket3 = OH_Rdb_CreateValuesBucket();
     transValueBucket3->putInt64(transValueBucket3, "id", 1); // The value of id is 1
     transValueBucket3->putInt64(transValueBucket3, "data2", 3); // The value of data2 is 3
     transValueBucket3->putReal(transValueBucket3, "data3", 1.2); // The value of data3 is 1.2
-    
+        
     OH_Predicates *transUpdatePredicates = OH_Rdb_CreatePredicates("transaction_table");
     if (transUpdatePredicates == NULL) {
         OH_LOG_ERROR(LOG_APP, "CreatePredicates failed.");
@@ -497,9 +497,9 @@ libnative_rdb_ndk.z.so, libhilog_ndk.z.so
     }
     auto targetValue = OH_Rdb_CreateValueObject();
     int64_t two = 2;
-    targetValue->putInt64(targetValue, &two, 1); // The value of id is 1
+    targetValue->putInt64(targetValue, &two, 1); // The value of data2 is 2
     transUpdatePredicates->equalTo(transUpdatePredicates, "data2", targetValue);
-    
+        
     int64_t updateRows = -1;
     // 支持更新数据时配置冲突策略
     OH_RdbTrans_UpdateWithConflictResolution(trans, transValueBucket3, transUpdatePredicates,
@@ -587,7 +587,7 @@ libnative_rdb_ndk.z.so, libhilog_ndk.z.so
     当不再使用附加数据时，可调用[OH_Rdb_Detach()](../reference/apis-arkdata/capi-relational-store-h.md#oh_rdb_detach)接口分离附加数据库。
 
     <!--@[rdb_OH_Rdb_Attach_and_Detach](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/RelationalStore/RdbStore/entry/src/main/cpp/napi_init.cpp)--> 
-
+    
     ``` C++
     char attachStoreTableCreateSql[] = "CREATE TABLE IF NOT EXISTS EMPLOYEE (ID INTEGER PRIMARY KEY AUTOINCREMENT, "
         "NAME TEXT NOT NULL, AGE INTEGER, SALARY REAL, CODES BLOB)";
@@ -602,17 +602,17 @@ libnative_rdb_ndk.z.so, libhilog_ndk.z.so
     OH_Rdb_SetStoreName(attachDbConfig, "RdbAttach.db");
     OH_Rdb_SetSecurityLevel(attachDbConfig, OH_Rdb_SecurityLevel::S3);
     OH_Rdb_SetBundleName(attachDbConfig, "com.example.nativedemo");
-
+    
     int errCode1 = 0;
     // 创建附加示例数据库 RdbAttach.db
     OH_Rdb_Store *attachStore = OH_Rdb_CreateOrOpen(attachDbConfig, &errCode1);
-    
+        
     if (attachStore == NULL) {
         OH_LOG_ERROR(LOG_APP, "Create attachStore failed, errCode: %{public}d", errCode1);
         OH_Rdb_DestroyConfig(attachDbConfig);
         return;
     }
-    
+        
     if (errCode1 != OH_Rdb_ErrCode::RDB_OK) {
         OH_LOG_ERROR(LOG_APP, "Create attachStore failed, errCode: %{public}d", errCode1);
         OH_Rdb_DestroyConfig(attachDbConfig);
@@ -638,6 +638,7 @@ libnative_rdb_ndk.z.so, libhilog_ndk.z.so
     valueBucket->destroy(valueBucket);
     OH_Rdb_CloseStore(attachStore);
     // ...
+    int errCode = 0;
     // 附加数据库
     size_t attachedNumber = 0;
     // The maximum waiting time allowed for attaching databases is 10
@@ -656,8 +657,8 @@ libnative_rdb_ndk.z.so, libhilog_ndk.z.so
         return;
     }
     char *colName[] = {};
-    int len = sizeof(colName) / sizeof(colName[0]);
-    OH_Cursor *cursor = OH_Rdb_Query(store_, predicates, colName, len);
+    int colLen = sizeof(colName) / sizeof(colName[0]);
+    OH_Cursor *cursor = OH_Rdb_Query(store_, predicates, colName, colLen);
     if (cursor == NULL) {
         OH_LOG_ERROR(LOG_APP, "Query failed.");
         // The maximum waiting time allowed for detaching databases is 10
