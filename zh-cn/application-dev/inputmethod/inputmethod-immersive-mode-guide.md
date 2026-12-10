@@ -46,7 +46,7 @@
    ```
 
 
-3. 输入法应用设置沉浸模式[setimmersivemode](../reference/apis-ime-kit/js-apis-inputmethodengine.md#setimmersivemode15)。 
+3. 输入法应用设置沉浸模式[setImmersiveMode](../reference/apis-ime-kit/js-apis-inputmethodengine.md#setimmersivemode15)。 
    - IMMERSIVE表示沉浸模式由输入法应用决定。
    - 输入法应用不能设置IMMERSIVE模式给输入法框架。
    - 如果输入法应用收到前台应用期望的沉浸模式为IMMERSIVE，建议输入法应用根据当前系统所处主题模式，将最终沉浸模式设置为浅色沉浸模式（LIGHT_IMMERSIVE）或深色沉浸模式（DARK_IMMERSIVE）。
