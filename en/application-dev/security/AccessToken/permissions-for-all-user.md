@@ -64,9 +64,11 @@ For example, the application can determine whether the user is in motion or to r
 
 **Authorization mode**: user_grant
 
-**Supported devices**: phone | PCs/2-in-1 devices | tablets | TV | wearable
+**Supported devices**: phones | PCs/2-in-1 devices | tablets | TVs | wearables | cars
 
 **Valid since**: 7
+
+**Changelog**: Since API version 26.0.1, this permission is also available on cars.
 
 ## ohos.permission.CAMERA
 
@@ -170,9 +172,11 @@ Allows an application to obtain users' health data, such as heart rate.
 
 **Authorization mode**: user_grant
 
-**Supported devices**: phone | PCs/2-in-1 devices | tablets | TV | wearable
+**Supported devices**: phones | PCs/2-in-1 devices | tablets | TVs | wearables | cars
 
 **Valid since**: 7
+
+**Changelog**: Since API version 26.0.1, this permission is also available on cars.
 
 ## ohos.permission.ACCESS_NEARLINK
 
