@@ -250,16 +250,16 @@ struct Index {
             console.info('Debug: this.textResult = ' + this.textResult);
             let stylesArr = styles.getStyles(0, this.textResult.length, StyledStringKey.FONT);
             console.info('Debug: stylesArr.length = ' + stylesArr.length);
-            for (let i = 0; i < stylesArr.length; ++i) {
-              console.info('Debug: style.start = ' + stylesArr[i].start);
-              console.info('Debug: style.length = ' + stylesArr[i].length);
-              console.info('Debug: style.styledKey = ' + stylesArr[i].styledKey);
-              let font = stylesArr[i].styledValue as TextStyle;
+            stylesArr.forEach((style: SpanStyle) => {
+              console.info('Debug: style.start = ' + style.start);
+              console.info('Debug: style.length = ' + style.length);
+              console.info('Debug: style.styledKey = ' + style.styledKey);
+              let font = style.styledValue as TextStyle;
               console.info('Debug: style.fontColor = ' + font.fontColor);
               console.info('Debug: style.fontSize = ' + font.fontSize);
               console.info('Debug: style.fontFamily = ' + font.fontFamily);
               console.info('Debug: style.fontStyle = ' + font.fontStyle);
-            }
+            })
             let subStr = styles.subStyledString(0, 2);
             console.info('Debug: subStr = ' + subStr.getString());
             this.serializeStr = '序列化';
@@ -311,9 +311,9 @@ class MyUserData extends UserDataSpan {
     const uint8View = new Uint8Array(buffer);
     // 写入类型
     uint8View[0] = MyUserDataType.TYPE1;
-    for (let i = 0; i < text.length; i++) {
-      uint8View[i + 1] = text.charCodeAt(i);
-    }
+    text.split('').forEach((ch: string, i: number) => {
+      uint8View[i + 1] = ch.charCodeAt(0);
+    })
     return uint8View.buffer;
   }
 
@@ -330,9 +330,9 @@ class MyUserData2 extends UserDataSpan {
     const buffer = new ArrayBuffer(text.length + 1);
     const uint8View = new Uint8Array(buffer);
     uint8View[0] = MyUserDataType.TYPE2;
-    for (let i = 0; i < text.length; i++) {
-      uint8View[i + 1] = text.charCodeAt(i);
-    }
+    text.split('').forEach((ch: string, i: number) => {
+      uint8View[i + 1] = ch.charCodeAt(0);
+    })
     return uint8View.buffer;
   }
 
