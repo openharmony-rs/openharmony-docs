@@ -26,7 +26,7 @@
      <!-- @[camera_isWhiteBalanceModeSupported](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/mode/CameraService.ets) -->
       
      ``` TypeScript
-     isWhiteBalanceModeSupported(session: camera.PhotoSession | camera.VideoSession): boolean {
+     isWhiteBalanceModeSupported(session: camera.PhotoSession | camera.VideoSession | camera.SecureSession): boolean {
        let status: boolean = false;
        let whiteBalanceMode: camera.WhiteBalanceMode | undefined = undefined;
        try {
@@ -49,7 +49,7 @@
      <!-- @[camera_setWhiteBalance](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/mode/CameraService.ets) -->
      
      ``` TypeScript
-     getWhiteBalanceRange(session: camera.PhotoSession | camera.VideoSession): number[] {
+     getWhiteBalanceRange(session: camera.PhotoSession | camera.VideoSession | camera.SecureSession): number[] {
        let range: number[] = [];
        try {
          range = session.getWhiteBalanceRange();
