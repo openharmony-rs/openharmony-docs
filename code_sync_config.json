@@ -37095,6 +37095,46 @@
 						"start_line":24
 					}
 				]
+			},
+			{
+				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/MediaLibraryKit/SystemAlbumUsageSample/entry/src/main/ets/setfavoriteobjectability/SetFavoriteObjectAbility.ets",
+				"functions":[
+					{
+						"end_line":49,
+						"name":"set_favorite_object",
+						"start_line":19
+					}
+				]
+			},
+			{
+				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/MediaLibraryKit/SystemAlbumUsageSample/entry/src/main/ets/cancelfavoriteobjectability/CancelFavoriteObjectAbility.ets",
+				"functions":[
+					{
+						"end_line":61,
+						"name":"cancel_favorite_object_ability",
+						"start_line":19
+					}
+				]
+			},
+			{
+				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/MediaLibraryKit/SystemAlbumUsageSample/entry/src/main/ets/getscreenshotalbumobjects/GetScreenShotAlbumObjects.ets",
+				"functions":[
+					{
+						"end_line":40,
+						"name":"get_screenshot_album_objects",
+						"start_line":19
+					}
+				]
+			},
+			{
+				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/MediaLibraryKit/SystemAlbumUsageSample/entry/src/main/ets/getscreenshotmediaassets/GetScreenShotMediaAssets.ets",
+				"functions":[
+					{
+						"end_line":52,
+						"name":"get_screenshot_media_assets",
+						"start_line":19
+					}
+				]
 			}
 		]
 	},
@@ -37107,6 +37147,16 @@
 					{
 						"end_line":87,
 						"name":"request_media_assets",
+						"start_line":16
+					}
+				]
+			},
+			{
+				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/MediaLibraryKit/RequestMediaAssetsCppSample/entry/src/main/cpp/CMakeLists.txt",
+				"functions":[
+					{
+						"end_line":18,
+						"name":"CMakeList.txt",
 						"start_line":16
 					}
 				]
@@ -56935,6 +56985,66 @@
 						"end_line":124,
 						"name":"hitracechain_ndk_native_code",
 						"start_line":16
+					}
+				]
+			}
+		]
+	},
+	{
+		"file_path":"zh-cn/application-dev/media/medialibrary/multimedia-high-resolution-image.md",
+		"sample_files":[
+			{
+				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/MediaLibraryKit/HighResolutionImageCppSample/entry/src/main/cpp/CMakeLists.txt",
+				"functions":[
+					{
+						"end_line":18,
+						"name":"CMakeList.txt",
+						"start_line":16
+					}
+				]
+			},
+			{
+				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/MediaLibraryKit/HighResolutionImageCppSample/entry/src/main/cpp/napi_init.cpp",
+				"functions":[
+					{
+						"end_line":78,
+						"name":"napi_init.cpp",
+						"start_line":16
+					}
+				]
+			},
+			{
+				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/MediaLibraryKit/HighResolutionImageCppSample/entry/src/main/cpp/check_high_resolution_image.cpp",
+				"functions":[
+					{
+						"end_line":81,
+						"name":"check_high_resolution_image.cpp",
+						"start_line":16
+					}
+				]
+			}
+		]
+	},
+	{
+		"file_path":"zh-cn/application-dev/media/medialibrary/photoAccessHelper-userAlbum-guidelines.md",
+		"sample_files":[
+			{
+				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/MediaLibraryKit/UserAlbumUsageSample/entry/src/main/ets/createuseralbumability/CreateUserAlbumAbility.ets",
+				"functions":[
+					{
+						"end_line":42,
+						"name":"create_user_album",
+						"start_line":23
+					}
+				]
+			},
+			{
+				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/MediaLibraryKit/UserAlbumUsageSample/entry/src/main/ets/deleteuseralbumability/DeleteUserAlbumAbility.ets",
+				"functions":[
+					{
+						"end_line":55,
+						"name":"delete_user_album",
+						"start_line":23
 					}
 				]
 			}
