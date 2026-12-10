@@ -785,7 +785,7 @@ Parameter error.
 
 **错误信息**
 
-API call timed out.
+Timeout.
 
 **错误描述**
 
