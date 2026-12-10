@@ -39,13 +39,13 @@
 满足开启混淆的条件后，选择目标模块，点击Build -\> Make Module开始编译。
 
 使用Release模式构建HAR的步骤如下：  
-**图 1**  DevEco Studio选择release编译模式  
+**图 1**  DevEco Studio选择Release编译模式  
 
-![](figures/DevEco-Studio选择release编译模式.png)
+![DevEco Studio选择Release编译模式](figures/DevEco-Studio选择release编译模式.png)
 
 **图 2**  DevEco Studio指定模块编译  
 
-![](figures/DevEco-Studio指定模块编译.png)
+![DevEco-Studio指定模块编译](figures/DevEco-Studio指定模块编译.png)
 
 ## 混淆配置能力
 
@@ -53,7 +53,7 @@
 
 若按照上述编译流程开启源码混淆，在API 12之前的版本，默认仅混淆参数名和局部变量名。从API 12版本起，默认启用四项推荐的混淆选项：`-enable-property-obfuscation`、`-enable-toplevel-obfuscation`、`-enable-filename-obfuscation`和`-enable-export-obfuscation`。开发者可以根据需要进一步修改混淆配置。
 
-如果在流水线开启混淆并使用release构建模式，在编译参数加上`-p buildMode=release`和`-p debuggable=false`。
+如果在流水线开启混淆并使用Release构建模式，在编译参数加上`-p buildMode=release`和`-p debuggable=false`。
 
 ### 混淆配置
 
@@ -61,13 +61,13 @@
 
 **图 3**  编译配置文件  
 
-![](figures/编译配置文件.png "编译配置文件")
+![编译配置文件](figures/编译配置文件.png)
 
 新建工程时，每个模块下都有`obfuscation-rules.txt`文件，用于配置混淆。
 
 **图 4**  混淆配置文件  
 
-![](figures/混淆配置文件.png "混淆配置文件")
+![混淆配置文件](figures/混淆配置文件.png)
 
 在上图中，`obfuscation-rules.txt`文件中添加了`-enable-property-obfuscation`和`-enable-toplevel-obfuscation`开关，表示已启用属性混淆和顶层作用域名称混淆。
 
@@ -89,8 +89,8 @@ DevEco Studio混淆选项及功能描述如下：
 | -print-namecache | 名称缓存输出 |
 | -apply-namecache | 名称缓存复用 |
 | -print-kept-names | 输出未混淆名单 |
-| -extra-options strip-language-default | 缩减语言预置白名单 |
-| -extra-options strip-system-api-args | 缩减系统预置白名单 |
+| -extra-options strip-language-default | 缩减预置语言白名单 |
+| -extra-options strip-system-api-args | 缩减预置系统白名单 |
 | -extra-options strip-not-compiled-module-name | 不保留未参与编译模块名称 |
 | -keep-parameter-names | 保留声明文件参数 |
 | -enable-lib-obfuscation-options | 合并依赖模块选项 |
@@ -137,7 +137,7 @@ DevEco Studio混淆选项及功能描述如下：
   * 系统API白名单文件：`systemApiCache.json`，记录SDK接口与属性名称。
 
     **图 5**  DevEco Studio编译产物与缓存文件  
-    ![](figures/DevEco-Studio编译产物与缓存文件.png "DevEco-Studio编译产物与缓存文件")
+    ![DevEco-Studio编译产物与缓存文件](figures/DevEco-Studio编译产物与缓存文件.png)
 
 ## 调试
 
