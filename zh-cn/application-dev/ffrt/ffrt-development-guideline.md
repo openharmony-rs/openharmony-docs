@@ -331,7 +331,7 @@ FFRT任务的调度和执行过程中，利用了OH系统的Trace打点能力，
 
     // 如有需要，设置指定QoS等级
     ffrt_queue_attr_set_qos(&queue_attr, static_cast<ffrt_qos_t>(ffrt_qos_inherit));
-    // 如有需要，设置超时时间(ms)
+    // 如有需要，设置超时时间(us)
     ffrt_queue_attr_set_timeout(&queue_attr, 10000);
     // 如有需要，设置超时回调
     int x = 0;
