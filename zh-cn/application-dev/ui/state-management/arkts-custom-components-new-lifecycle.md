@@ -628,12 +628,19 @@ struct MyActiveSample {
 
 - 在\@ComponentV2装饰的struct中，\@ComponentReuse装饰的函数不能有入参，否则编译会报错。
 
+- 生命周期装饰器装饰get、set方法不生效。
+  ``` TypeScript
+  @ComponentAppear // 错误用法，生命周期装饰器装饰get方法不生效
+  get sum() {
+    return 1;
+  }
+  ```
 - 新增生命周期装饰器装饰方法时，自定义组件对应事件发生时会回调该方法。新增生命周期装饰器建议单独使用，不与其他状态变量装饰器联合使用。比如生命周期装饰器和[\@Computed](./arkts-new-computed.md)联合使用时，生命周期装饰器不生效。
   ``` TypeScript
   @Computed
   @ComponentAppear
   get sum() {
-    return 1 + 2 + 3; // 错误用法，生命周期装饰器装饰get方法不生效
+    return 1 + 2 + 3; // @Computed会在自定义组件创建时初始化，触发@Computed计算，此时生命周期装饰器不生效
   }
   ```
 - 当自定义组件没有使用生命周期装饰器，且没有注册监听，使用[getCurrentState](../../reference/apis-arkui/arkui-ts/ts-custom-component-new-lifecycle.md#getcurrentstate)查询自定义组件当前生命周期状态时，返回值永远为[CustomComponentLifecycleState.INIT](../../reference/apis-arkui/arkui-ts/ts-custom-component-new-lifecycle.md#customcomponentlifecyclestate)。当自定义组件没有使用生命周期装饰器时，自定义组件注册监听成功时才开启状态机且当前生命周期状态为INIT。
