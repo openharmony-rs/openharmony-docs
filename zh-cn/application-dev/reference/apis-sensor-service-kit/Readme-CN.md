@@ -4,7 +4,7 @@
 <!--Owner: @dilligencer-->
 <!--Designer: @butterls-->
 <!--Tester: @zhaofangyuan-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 
 - ArkTS API<!--sensor-service-arkts-->
   - [@ohos.sensor (传感器)](js-apis-sensor.md)
