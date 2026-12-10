@@ -84,6 +84,135 @@ ohos-window restore-window --help
 }
 ```
 
+## move-window
+
+将指定窗口移动到目标位置。
+
+### 约束限制
+
+- 需要权限：[ohos.permission.CONTROL_DEVICE](../security/AccessToken/restricted-permissions.md#ohospermissioncontrol_device)。
+- 设备限制：仅支持在PC/2in1设备上使用move-window命令。
+- 该命令的窗口行为：
+    - 主窗处于自由悬浮窗口模式（可通过[list-windows](#list-windows)命令查询）时，在非[自由窗口](../windowmanager/window-terminology.md#freeform-window自由窗口)状态下调用不生效不报错。
+    - [自由窗口](../windowmanager/window-terminology.md#freeform-window自由窗口)状态下，若主窗口或子窗口的标题栏移出屏幕可视区域，系统将自动回弹窗口，确保标题栏保持可见。
+
+### 命令格式
+
+```bash
+ohos-window move-window [options]
+```
+
+> **说明：**
+>
+> options不填时，调用此命令会报ERR_INVALID_INPUT错误码。
+
+### 参数说明
+
+| 参数名 | 说明 |
+|------|------|
+| `--windowId <id>` | 目标窗口的windowId，必须是非负整数。<br>不可与`--help`同时使用，需与`--posX <x>`、`--posY <y>`同时使用。 |
+| `--posX <x>` | 窗口在x轴方向移动到的坐标位置，以屏幕左上角为原点，单位为px，值为正表示在原点右侧，值为负表示在原点左侧，必须为整数。<br>需与`--windowId <id>`、`--posY <y>`同时使用。 |
+| `--posY <y>` | 窗口在y轴方向移动到的坐标位置，以屏幕左上角为原点，单位为px，值为正表示在原点下方，值为负表示在原点上方，必须为整数。<br>需与`--windowId <id>`、`--posX <x>`同时使用。 |
+| `--help` | 可选，查看帮助信息。<br>不可与`--windowId <id>`、`--posX <x>`、`--posY <y>`同时使用。 |
+
+### 错误码
+
+| 错误码 | 说明 | 处理建议 |
+|--------|------|------|
+| ERR_INVALID_INPUT | 无效的输入参数。 | 检查参数是否符合参数说明。 |
+| ERR_NO_PERMISSION | 权限校验失败。 | 检查是否配置[ohos.permission.CONTROL_DEVICE](../security/AccessToken/restricted-permissions.md#ohospermissioncontrol_device)权限。 |
+| ERR_DEVICE_NOT_SUPPORT | 设备不支持。 | 检查当前设备类型。 |
+| ERR_IPC_FAILED | IPC通信或服务连接失败。 | 请重试。 |
+
+### 示例代码
+
+**命令示例：**
+
+```bash
+# 将指定窗口移动到（100, 150）位置
+ohos-window move-window --windowId 123 --posX 100 --posY 150
+
+# 查看move-window命令帮助
+ohos-window move-window --help
+```
+
+**输出示例：**
+
+```json
+{
+    "type": "result",
+    "status": "success",
+    "data": {
+        "message": "move window successfully."
+    }
+}
+```
+
+## resize-window
+
+基于窗口左上角顶点改变指定窗口大小。
+
+### 约束限制
+
+- 需要权限：[ohos.permission.CONTROL_DEVICE](../security/AccessToken/restricted-permissions.md#ohospermissioncontrol_device)。
+- 设备限制：仅支持在PC/2in1设备上使用resize-window命令。
+- 该命令的窗口行为：
+    - 若所设置的窗口宽/高尺寸小于窗口最小宽/高限制值，则窗口最小宽/高限制值生效，系统窗口和全局悬浮窗设置最小值不受窗口最小宽/高限制值限制。
+    - 若所设置的窗口宽/高尺寸大于窗口最大宽/高限制值，则窗口最大宽/高限制值生效。
+    - 在非[自由窗口](../windowmanager/window-terminology.md#freeform-window自由窗口)状态下，主窗口调用不生效。
+
+### 命令格式
+
+```bash
+ohos-window resize-window [options]
+```
+
+> **说明：**
+>
+> options不填时，调用此命令会报ERR_INVALID_INPUT错误码。
+
+### 参数说明
+
+| 参数名 | 说明 |
+|------|------|
+| `--windowId <id>` | 目标窗口的windowId，必须是非负整数。<br>不可与`--help`同时使用，需与`--width <width>`、`--height <height>`同时使用。 |
+| `--width <width>` | 目标窗口的宽度，单位为px，必须为正整数。<br>需与`--windowId <id>`、`--height <height>`同时使用。 |
+| `--height <height>` | 目标窗口的高度，单位为px，必须为正整数。<br>需与`--windowId <id>`、`--width <width>`同时使用。 |
+| `--help` | 可选，查看帮助信息。<br>不可与`--windowId <id>`、`--width <width>`、`--height <height>`同时使用。 |
+
+### 错误码
+
+| 错误码 | 说明 | 处理建议 |
+|--------|------|------|
+| ERR_INVALID_INPUT | 无效的输入参数。 | 检查参数是否符合参数说明。 |
+| ERR_NO_PERMISSION | 权限校验失败。 | 检查是否配置[ohos.permission.CONTROL_DEVICE](../security/AccessToken/restricted-permissions.md#ohospermissioncontrol_device)权限。 |
+| ERR_DEVICE_NOT_SUPPORT | 设备不支持。 | 检查当前设备类型。 |
+| ERR_IPC_FAILED | IPC通信或服务连接失败。 | 请重试。 |
+
+### 示例代码
+
+**命令示例：**
+
+```bash
+# 将指定窗口大小调整为宽50px、高50px
+ohos-window resize-window --windowId 321 --width 50 --height 50
+
+# 查看resize-window命令帮助
+ohos-window resize-window --help
+```
+
+**输出示例：**
+
+```json
+{
+    "type": "result",
+    "status": "success",
+    "data": {
+        "message": "resize window successfully."
+    }
+}
+```
+
 ## list-windows
 
 查询窗口信息。
