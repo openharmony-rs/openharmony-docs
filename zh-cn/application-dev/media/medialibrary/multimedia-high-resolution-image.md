@@ -174,11 +174,15 @@ function getImageMimeType(filePath: string): string {
 
 在`target_link_libraries`依赖中添加`libimage_source.so`和`libimage_common.so`。
 
+<!-- @[CMakeLists.txt](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/MediaLibraryKit/HighResolutionImageCppSample/entry/src/main/cpp/CMakeLists.txt) --> 
+
 ```cmake
 target_link_libraries(entry PUBLIC libimage_source.so libimage_common.so)
 ```
 
-```cpp
+<!-- @[napi_init.cpp](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/MediaLibraryKit/HighResolutionImageCppSample/entry/src/main/cpp/napi_init.cpp) --> 
+
+``` C++
 #include <cstdlib>
 #include <cstring>
 #include <multimedia/image_framework/image/image_source_native.h>
@@ -279,11 +283,15 @@ function isHighPixelImage(fd: number): boolean {
 
 在`target_link_libraries`依赖中添加`libimage_source.so`。
 
+<!-- @[CMakeLists.txt](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/MediaLibraryKit/HighResolutionImageCppSample/entry/src/main/cpp/CMakeLists.txt) --> 
+
 ```cmake
 target_link_libraries(entry PUBLIC libimage_source.so)
 ```
 
-```cpp
+<!-- @[check_high_resolution_image.cpp](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/MediaLibraryKit/HighResolutionImageCppSample/entry/src/main/cpp/check_high_resolution_image.cpp) --> 
+
+``` C++
 #include <cstdint>
 #include <multimedia/image_framework/image/image_common.h>
 #include <multimedia/image_framework/image/image_source_native.h>
