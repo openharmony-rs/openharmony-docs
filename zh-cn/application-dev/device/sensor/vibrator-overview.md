@@ -4,7 +4,7 @@
 <!--Owner: @dilligencer-->
 <!--Designer: @butterls-->
 <!--Tester: @zhaofangyuan-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 
 通过最大化开放马达器件能力，振动器模块服务拓展了马达服务，实现了振动与交互融合设计，从而打造出细腻精致的一体化振动体验和差异化体验，提升用户交互效率、易用性以及用户体验，并增强品牌竞争力。
 
