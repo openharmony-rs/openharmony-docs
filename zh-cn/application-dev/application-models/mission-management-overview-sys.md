@@ -122,7 +122,7 @@
       });
     ```
     ```ts
-    // 3.获取单个任务的详细信息()
+    // 3.获取单个任务的详细信息
     missionManager.getMissionInfo('', this.missionId).then((data: missionManager.MissionInfo) => {
       this.getUIContext().getPromptAction().showToast({
         message: JSON.stringify(data.want.bundleName)
