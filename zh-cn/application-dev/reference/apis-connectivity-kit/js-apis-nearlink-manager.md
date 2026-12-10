@@ -66,7 +66,7 @@ try {
 
 isNearLinkSupported(): boolean
 
-查询当前设备是否支持星闪服务。
+查询当前设备是否支持星闪。
 
 **起始版本：** 26.0.0
 
@@ -102,7 +102,7 @@ try {
 
 getLocalName(): string
 
-查询本机星闪名称。
+查询本端设备星闪名称。
 
 调用此接口前，您可以调用[isNearLinkSupported](#managerisnearlinksupported)查询设备是否支持星闪。
 
@@ -186,9 +186,9 @@ import { BusinessError } from '@kit.BasicServicesKit';
 try {
   let pairedDevices: string[] = manager.getPairedDevices();
   if (pairedDevices.length > 0) {
-        console.info('getPairedDevices return: ' + JSON.stringify(pairedDevices));
+      console.info('getPairedDevices return: ' + JSON.stringify(pairedDevices));
     } else {
-        console.info('No Paired Devices found.');
+      console.info('No Paired Devices found.');
     }
 } catch (err) {
   console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);

@@ -89,7 +89,7 @@ import { nearlinkConstant } from '@kit.ConnectivityKit';
 | DEVICE_ECHO_WALL | 0x000602 | 回音设备。 |
 | DEVICE_AUDIO_CAPTURE | 0x000700 | 录音器。 |
 | DEVICE_KARAOKE_MICROPHONE | 0x000701 | 卡拉OK麦克风。 |
-| DEVICE_LAPEL_MICROPHONE | 0x000702 | 佩戴式话筒。 |
+| DEVICE_LAPEL_MICROPHONE | 0x000702 | 领夹式话筒。 |
 | DEVICE_WEARABLE_AUDIO | 0x000800 | 穿戴音频设备。 |
 | DEVICE_IN_EAR_EARPHONE | 0x000801 | 入耳式耳机。 |
 | DEVICE_HEADSET | 0x000802 | 头戴式耳麦。 |
@@ -98,7 +98,7 @@ import { nearlinkConstant } from '@kit.ConnectivityKit';
 | DEVICE_PERSONAL_CARE | 0x000900 | 个人护理。 |
 | DEVICE_INTELLIGENT_TOOTHBRUSH | 0x000901 | 智能牙刷。 |
 | DEVICE_SMART_CUP | 0x000902 | 智能杯。 |
-| DEVICE_INTELLIGENT_SHAVER | 0x000903 | 智能剃刀。 |
+| DEVICE_INTELLIGENT_SHAVER | 0x000903 | 智能剃须刀。 |
 | DEVICE_HVAC | 0x000A00 | 通用暖通空调。 |
 | DEVICE_AIR_PURIFIER | 0x000A01 | 空气净化器。 |
 | DEVICE_HUMIDIFIER | 0x000A02 | 加湿器。 |
