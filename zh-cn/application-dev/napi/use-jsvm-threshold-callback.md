@@ -72,8 +72,6 @@ JSVM-API接口开发流程参考[使用JSVM-API实现JS与C/C++语言交互开�
  #define LOG_DOMAIN 0x3200
  #define LOG_TAG "APP"
  
- static int g_aa = 0;
- 
  static bool g_heapThresholdCalled = false;
  static uint64_t g_triggeredThreshold = 0;
  static void* g_callbackUserData = nullptr;
@@ -213,6 +211,10 @@ JSVM-API接口开发流程参考[使用JSVM-API实现JS与C/C++语言交互开�
          "/data/storage/el2/base/temp/take.rawheap", "wb");
      JSVM_Status snapshotStatus = OH_JSVM_TakeRawHeapSnapshot(
          vm, SnapshotStreamCallback, file);
+     if (file != nullptr) {
+         std::fflush(file);
+         fclose(file);
+     }
      if (snapshotStatus == JSVM_INVALID_ARG) {
          OH_LOG_ERROR(LOG_APP, "Take raw heap snapshot failed (invalid arg)");
      }
