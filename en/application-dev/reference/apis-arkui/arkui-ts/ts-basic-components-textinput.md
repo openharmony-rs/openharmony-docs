@@ -5,7 +5,7 @@
 <!--Designer: @xiangyuan6-->
 <!--Tester: @jiaoaozihao-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=37b4b7a2b4c7c8aa4a8d83e3a9770d3f55b77b68 translatedAt=2026-12-01T09:56:14.865Z pushedAt=2026-12-03T08:54:50.806Z nl=1 -->
+<!-- md-trans-meta sourceCommit=37b4b7a2b4c7c8aa4a8d83e3a9770d3f55b77b68 translatedAt=2026-12-01T09:56:14.865Z pushedAt=2026-12-10T02:14:42.998Z nl=1 -->
 
 The **TextInput** component provides single-line text input, which is used to receive a single-line text input from a user. It supports multiple input types (such as the text, password, email address, and number), custom styles (such as the font, color, underline, and decorative line), input filtering, password input modes, and autofill. It is applicable to various scenarios such as login and registration, search, and form filling. It can meet common requirements such as text input verification, formatting, and secure input, simplifying the development process, improving user experience, and enhancing data security.
 
@@ -3389,7 +3389,7 @@ struct TextInputExample {
 
 ### Example 18: Setting the Minimum and Maximum Font Scale Factors
 
-This example demonstrates how to set the minimum and maximum font scale factors using [minFontScale](#minfontscale18) and [maxFontScale](#maxfontscale18), available since API version 18. (This example uses system APIs. The application type needs to be adjusted to a system application. For details, see [Available APIs](../../../reference/development-intro-api.md#available-apis).)
+This example demonstrates how to set the minimum and maximum font scale factors using [minFontScale](#minfontscale18) and [maxFontScale](#maxfontscale18), available since API version 18. <!--Del-->(This example uses system APIs. The application type needs to be adjusted to a system application. For details, see [Available APIs](../../../reference/development-intro-api.md#available-apis).)<!--DelEnd-->
 <!--code_no_check-->
 ```json5
 // Enable application font scaling to follow system settings.
