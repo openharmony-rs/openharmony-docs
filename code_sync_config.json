@@ -19631,7 +19631,7 @@
 				"file_name":"openharmony/applications_app_samples/OpenHarmony_feature_sta_20260331/code/DocsSample/ArkUISample-Sta/MultipleLayoutProject/entry/src/main/ets/pages/flexlayout/FlexShrink.ets",
 				"functions":[
 					{
-						"end_line":55,
+						"end_line":56,
 						"name":"FlexShrink_start",
 						"start_line":36
 					}
