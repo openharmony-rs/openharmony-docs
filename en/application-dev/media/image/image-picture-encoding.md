@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / Image Processing Services"]
+description: "Describes how to use ImagePacker to encode a complete Picture containing a main picture, auxiliary pictures, and metadata into JPEG or HEIF for saving HDR images."
+keywords: [ImagePacker, Picture, Picture encoding, JPEG, HEIF, HDR images, auxiliary pictures, metadata]
+doctype: guide
+status: active
+---
+
 # Using ImagePacker to Encode Pictures
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=4ce6e549e6b27954d7927e6e8c28d039efb28363 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=dbdb2f6bafda295ad00c61acc3a71c8eeba0839c translatedAt=2026-12-08T03:24:28.100Z nl=1 -->
 
 Image encoding refers to the process of encoding a [Picture](../../reference/apis-image-kit/arkts-apis-image-Picture.md) object into image files of different formats (currently only JPEG and HEIF formats are supported) for subsequent processing, such as saving and transmission.
 

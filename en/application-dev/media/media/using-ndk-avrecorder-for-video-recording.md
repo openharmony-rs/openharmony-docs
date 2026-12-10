@@ -1,7 +1,7 @@
 ---
-kits: ["Media Kit / Media Services"]
-description: "Describes video recording using AVRecorder C/C++ APIs, including instance creation, recording parameter configuration, Surface retrieval, and recording control, for native video recording."
-keywords: [AVRecorder, video recording, recording state machine, camera recording]
+kits: ["Media Kit"]
+description: "Describes how to record video at the native layer with the AVRecorder C/C++ APIs, including creating an instance, configuring recording parameters, obtaining a surface, and controlling recording."
+keywords: [AVRecorder, OH_AVRecorder_Config, video recording, recorder state machine, camera recording]
 doctype: guide
 status: active
 ---
@@ -13,7 +13,7 @@ status: active
 <!--Designer: @chris2981-->
 <!--Tester: @xdlinc-->
 <!--Adviser: @zzs911-->
-<!-- md-trans-meta sourceCommit=fad818ddde47c4c4b5803a21ea6fe025b8af7405 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=a797cccf16b0dbd237f68a3e71cabf610aa8a69e translatedAt=2026-12-08T03:52:52.830Z nl=1 -->
 
 AVRecorder supports audio and video recording, integrating audio capture, audio encoding, video encoding, and media muxing capabilities. It is suitable for scenarios where you need to implement simple video recording and directly obtain local media files.
 
@@ -187,10 +187,10 @@ target_link_libraries(entry PUBLIC libhilog_ndk.z.so)
            }
            MediaLibrary_ImageFileType imageFileType = MEDIA_LIBRARY_FILE_VIDEO;
            int32_t result = OH_MediaAssetChangeRequest_SaveCameraPhoto(changeRequest, imageFileType);
-           OH_LOG_INFO(LOG_APP, "result of OH_MediaAssetChangeRequest_SaveCameraPhoto: %d", result);
+           OH_LOG_INFO(LOG_APP, "result of OH_MediaAssetChangeRequest_SaveCameraPhoto: %{public}d", result);
    
            int32_t resultChange = OH_MediaAccessHelper_ApplyChanges(changeRequest);
-           OH_LOG_INFO(LOG_APP, "result of OH_MediaAccessHelper_ApplyChanges: %d", resultChange);
+           OH_LOG_INFO(LOG_APP, "result of OH_MediaAccessHelper_ApplyChanges: %{public}d", resultChange);
    
            OH_MediaAsset_Release(asset);
            OH_MediaAssetChangeRequest_Release(changeRequest);
@@ -252,7 +252,7 @@ target_link_libraries(entry PUBLIC libhilog_ndk.z.so)
        g_outputFd = open((avrecorderRoot + "/video_example.mp4").c_str(), O_RDWR | O_CREAT, FILE_PERMISSIONS);
        std::string fileUrl = "fd://" + std::to_string(g_outputFd);
        config.url = strdup(fileUrl.c_str());
-       OH_LOG_INFO(LOG_APP, "config.url is: %s", config.url);
+       OH_LOG_INFO(LOG_APP, "config.url is: %{public}s", config.url);
    
        OH_AVErrCode err = OH_AVRecorder_Prepare(g_recorder, &config);
        free(config.url);
@@ -424,10 +424,10 @@ Refer to the sample code below to complete the process of creating a recorder in
            }
            MediaLibrary_ImageFileType imageFileType = MEDIA_LIBRARY_FILE_VIDEO;
            int32_t result = OH_MediaAssetChangeRequest_SaveCameraPhoto(changeRequest, imageFileType);
-           OH_LOG_INFO(LOG_APP, "result of OH_MediaAssetChangeRequest_SaveCameraPhoto: %d", result);
+           OH_LOG_INFO(LOG_APP, "result of OH_MediaAssetChangeRequest_SaveCameraPhoto: %{public}d", result);
    
            int32_t resultChange = OH_MediaAccessHelper_ApplyChanges(changeRequest);
-           OH_LOG_INFO(LOG_APP, "result of OH_MediaAccessHelper_ApplyChanges: %d", resultChange);
+           OH_LOG_INFO(LOG_APP, "result of OH_MediaAccessHelper_ApplyChanges: %{public}d", resultChange);
    
            OH_MediaAsset_Release(asset);
            OH_MediaAssetChangeRequest_Release(changeRequest);
@@ -526,7 +526,7 @@ Refer to the sample code below to complete the process of creating a recorder in
        g_outputFd = open((avrecorderRoot + "/video_example.mp4").c_str(), O_RDWR | O_CREAT, FILE_PERMISSIONS);
        std::string fileUrl = "fd://" + std::to_string(g_outputFd);
        config.url = strdup(fileUrl.c_str());
-       OH_LOG_INFO(LOG_APP, "config.url is: %s", config.url);
+       OH_LOG_INFO(LOG_APP, "config.url is: %{public}s", config.url);
    
        OH_AVErrCode err = OH_AVRecorder_Prepare(g_recorder, &config);
        free(config.url);

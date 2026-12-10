@@ -5,7 +5,7 @@
 <!--Designer: @yaozhupeng-->
 <!--Tester: @yhl0101-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=ba1b6704bf7552d9b6a8a06ca0cf38b43a773032 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=807e721339ed144081839184aa135b31dd8fcba5 translatedAt=2026-12-08T03:24:28.100Z nl=1 -->
 
 > **NOTE**
 >
@@ -179,8 +179,8 @@ Obtain the JS resource object from the **hello.cpp** file and convert it to a na
         OH_PixelMap_Scale(native, scaleX, scaleY);
 
         // Translate the image.
-        // translateX: Offset downward by 50 pixels.
-        // translateY: Offset rightward by 50 pixels.
+        // translateX: Translate 50 pixels to the right.
+        // translateY: Translate 50 pixels downward.
         float translateX = 50;
         float translateY = 50;
         OH_PixelMap_Translate(native, translateX, translateY);

@@ -13,7 +13,7 @@ status: active
 <!--Designer: @chris2981-->
 <!--Tester: @xdlinc-->
 <!--Adviser: @qin_wei_jie-->
-<!-- md-trans-meta sourceCommit=df601d4dba6b4a39196e7a57e3dfef1b2e9b742e translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=b8ec479582d82eb76e820426e301fbac23d5db2f translatedAt=2026-12-08T03:03:28.029Z nl=1 -->
 
 ## When to Use
 
@@ -27,7 +27,7 @@ For detailed API descriptions, see [DRM](../../reference/apis-drm-kit/capi-drm.m
 
 1. Import the DRM Kit module.
 
-   <!-- @[drm_import_header](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Drm/entry/src/main/cpp/drm_sample.cpp) -->
+   <!-- @[drm_import_header](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Drm/DrmNDK/entry/src/main/cpp/drm_sample.cpp) -->
    
    ``` C++
    // ...
@@ -40,13 +40,18 @@ For detailed API descriptions, see [DRM](../../reference/apis-drm-kit/capi-drm.m
 
 2. Link the dynamic libraries in the CMake script.
 
-   ```txt
-   target_link_libraries(PUBLIC libnative_drm.so)
+   ``` cmake
+   target_link_libraries(sample PUBLIC libnative_drm.so)
    ```
+
+   > **NOTE**
+   >
+   > Here, `sample` is an example CMake target name. Replace it with the target name used in your project.
+   >
 
 3. Obtain the name and ID list of the DRM solutions supported by the device.
 
-   <!-- @[drm_getMediaKeySystems](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Drm/entry/src/main/cpp/drm_sample.cpp) -->
+   <!-- @[drm_getMediaKeySystems](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Drm/DrmNDK/entry/src/main/cpp/drm_sample.cpp) -->
    
    ``` C++
    uint32_t count = 3; // count specifies the number of DRM plugins supported by the device. Pass in the actual number.
@@ -58,7 +63,7 @@ For detailed API descriptions, see [DRM](../../reference/apis-drm-kit/capi-drm.m
 
 4. (Optional) Check whether the device supports a specific DRM solution based on the name, MIME type, and content protection level.
 
-   <!-- @[drm_isSupported3](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Drm/entry/src/main/cpp/drm_sample.cpp) -->
+   <!-- @[drm_isSupported3](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Drm/DrmNDK/entry/src/main/cpp/drm_sample.cpp) -->
    
    ``` C++
    bool isSupported = OH_MediaKeySystem_IsSupported3(name, mimeType, CONTENT_PROTECTION_LEVEL_SW_CRYPTO);
@@ -67,7 +72,7 @@ For detailed API descriptions, see [DRM](../../reference/apis-drm-kit/capi-drm.m
 
 5. Create a MediaKeySystem instance.
 
-   <!-- @[drm_createMediaKeySystem](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Drm/entry/src/main/cpp/drm_sample.cpp) -->
+   <!-- @[drm_createMediaKeySystem](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Drm/DrmNDK/entry/src/main/cpp/drm_sample.cpp) -->
    
    ``` C++
    Drm_ErrCode ret = OH_MediaKeySystem_Create(name, &mediaKeySystem);
@@ -80,7 +85,7 @@ For detailed API descriptions, see [DRM](../../reference/apis-drm-kit/capi-drm.m
 
 6. (Optional) Set the MediaKeySystem event listener callback.
 
-   <!-- @[drm_bindMediaKeySystemCallback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Drm/entry/src/main/cpp/drm_sample.cpp) -->
+   <!-- @[drm_bindMediaKeySystemCallback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Drm/DrmNDK/entry/src/main/cpp/drm_sample.cpp) -->
    
    ``` C++
    ret = OH_MediaKeySystem_SetCallback(mediaKeySystem, SystemCallBackWithObj);
@@ -89,7 +94,7 @@ For detailed API descriptions, see [DRM](../../reference/apis-drm-kit/capi-drm.m
 
 7. (Optional) Obtain the status of the DRM certificate.
 
-   <!-- @[drm_getCertificateStatus](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Drm/entry/src/main/cpp/drm_sample.cpp) -->
+   <!-- @[drm_getCertificateStatus](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Drm/DrmNDK/entry/src/main/cpp/drm_sample.cpp) -->
    
    ``` C++
    DRM_CertificateStatus certStatus = CERT_STATUS_NOT_PROVISIONED;
@@ -99,7 +104,7 @@ For detailed API descriptions, see [DRM](../../reference/apis-drm-kit/capi-drm.m
 
 8. (Optional) Generate a DRM certificate request and process its response.
 
-   <!-- @[drm_generateKeySystemRequest](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Drm/entry/src/main/cpp/drm_sample.cpp) -->
+   <!-- @[drm_generateKeySystemRequest](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Drm/DrmNDK/entry/src/main/cpp/drm_sample.cpp) -->
    
    ``` C++
    unsigned char request[MAX_DRM_PROVISION_BUF_SIZE] = {0x00};
@@ -110,7 +115,7 @@ For detailed API descriptions, see [DRM](../../reference/apis-drm-kit/capi-drm.m
    // ...
    ```
 
-   <!-- @[drm_processKeySystemResponse](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Drm/entry/src/main/cpp/drm_sample.cpp) -->
+   <!-- @[drm_processKeySystemResponse](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Drm/DrmNDK/entry/src/main/cpp/drm_sample.cpp) -->
    
    ``` C++
    // Send the device DRM certificate request to the DRM service over the network and pass in the actual keySystemResponse.
@@ -121,7 +126,7 @@ For detailed API descriptions, see [DRM](../../reference/apis-drm-kit/capi-drm.m
 
 9. (Optional) Obtain the maximum content protection level supported by the device.
 
-   <!-- @[drm_getMaxContentProtectionLevel](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Drm/entry/src/main/cpp/drm_sample.cpp) -->
+   <!-- @[drm_getMaxContentProtectionLevel](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Drm/DrmNDK/entry/src/main/cpp/drm_sample.cpp) -->
    
    ``` C++
    DRM_ContentProtectionLevel level = CONTENT_PROTECTION_LEVEL_UNKNOWN;
@@ -131,7 +136,7 @@ For detailed API descriptions, see [DRM](../../reference/apis-drm-kit/capi-drm.m
 
 10. Create a MediaKeySession instance.
 
-    <!-- @[drm_createMediaKeySession](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Drm/entry/src/main/cpp/drm_sample.cpp) -->
+    <!-- @[drm_createMediaKeySession](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Drm/DrmNDK/entry/src/main/cpp/drm_sample.cpp) -->
     
     ``` C++
     DRM_ContentProtectionLevel securityLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
@@ -141,7 +146,7 @@ For detailed API descriptions, see [DRM](../../reference/apis-drm-kit/capi-drm.m
 
 11. (Optional) Set the MediaKeySession event listener callback.
 
-    <!-- @[drm_bindMediaKeySessionCallback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Drm/entry/src/main/cpp/drm_sample.cpp) -->
+    <!-- @[drm_bindMediaKeySessionCallback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Drm/DrmNDK/entry/src/main/cpp/drm_sample.cpp) -->
     
     ``` C++
     OH_MediaKeySession_Callback sessionCallback = { SessionEventCallBackWithObj, SessionKeyChangeCallBackWithObj };
@@ -151,7 +156,7 @@ For detailed API descriptions, see [DRM](../../reference/apis-drm-kit/capi-drm.m
 
 12. (Optional) Check whether secure decoding is required.
 
-    <!-- @[drm_requireSecureDecoderModule](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Drm/entry/src/main/cpp/drm_sample.cpp) -->
+    <!-- @[drm_requireSecureDecoderModule](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Drm/DrmNDK/entry/src/main/cpp/drm_sample.cpp) -->
     
     ``` C++
     bool requireSecureDecoder = false;
@@ -161,7 +166,7 @@ For detailed API descriptions, see [DRM](../../reference/apis-drm-kit/capi-drm.m
 
 13. Generate a media key request and process its response to request a license for content authorization.
 
-    <!-- @[drm_generateMediaKeyRequest](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Drm/entry/src/main/cpp/drm_sample.cpp) -->
+    <!-- @[drm_generateMediaKeyRequest](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Drm/DrmNDK/entry/src/main/cpp/drm_sample.cpp) -->
     
     ``` C++
     DRM_MediaKeyRequest mediaKeyRequest;
@@ -180,7 +185,7 @@ For detailed API descriptions, see [DRM](../../reference/apis-drm-kit/capi-drm.m
     // ...
     ```
 
-    <!-- @[drm_processMediaKeyResponse](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Drm/entry/src/main/cpp/drm_sample.cpp) -->
+    <!-- @[drm_processMediaKeyResponse](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Drm/DrmNDK/entry/src/main/cpp/drm_sample.cpp) -->
     
     ``` C++
     // Obtain mediaKeyResponse from the DRM service over the network and pass in the actual response data.
@@ -195,7 +200,7 @@ For detailed API descriptions, see [DRM](../../reference/apis-drm-kit/capi-drm.m
 
 14. (Optional) Restore offline media keys.
 
-    <!-- @[drm_restoreOfflineMediaKeys](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Drm/entry/src/main/cpp/drm_sample.cpp) -->
+    <!-- @[drm_restoreOfflineMediaKeys](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Drm/DrmNDK/entry/src/main/cpp/drm_sample.cpp) -->
     
     ``` C++
     ret = OH_MediaKeySession_RestoreOfflineMediaKeys(mediaKeySession, mediaKeyId, mediaKeyIdLen);
@@ -204,7 +209,7 @@ For detailed API descriptions, see [DRM](../../reference/apis-drm-kit/capi-drm.m
 
 15. (Optional) Check the status of media keys.
 
-    <!-- @[drm_checkMediaKeyStatus](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Drm/entry/src/main/cpp/drm_sample.cpp) -->
+    <!-- @[drm_checkMediaKeyStatus](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Drm/DrmNDK/entry/src/main/cpp/drm_sample.cpp) -->
     
     ``` C++
     DRM_MediaKeyStatus mediaKeyStatus = {0};
@@ -214,7 +219,7 @@ For detailed API descriptions, see [DRM](../../reference/apis-drm-kit/capi-drm.m
 
 16. (Optional) Obtain the IDs of offline media keys, obtain their status, and clear them.
 
-    <!-- @[drm_offlineMediaKeyManagement](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Drm/entry/src/main/cpp/drm_sample.cpp) -->
+    <!-- @[drm_offlineMediaKeyManagement](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Drm/DrmNDK/entry/src/main/cpp/drm_sample.cpp) -->
     
     ``` C++
     DRM_OfflineMediakeyIdArray offlineMediaKeyIds;
@@ -233,7 +238,7 @@ For detailed API descriptions, see [DRM](../../reference/apis-drm-kit/capi-drm.m
 
 17. Destroy the MediaKeySession instance.
 
-    <!-- @[drm_destroyMediaKeySession](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Drm/entry/src/main/cpp/drm_sample.cpp) -->
+    <!-- @[drm_destroyMediaKeySession](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Drm/DrmNDK/entry/src/main/cpp/drm_sample.cpp) -->
     
     ``` C++
     ret = OH_MediaKeySession_Destroy(mediaKeySession);
@@ -242,7 +247,7 @@ For detailed API descriptions, see [DRM](../../reference/apis-drm-kit/capi-drm.m
 
 18. Destroy the MediaKeySystem instance.
 
-    <!-- @[drm_destroyMediaKeySystem](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Drm/entry/src/main/cpp/drm_sample.cpp) -->
+    <!-- @[drm_destroyMediaKeySystem](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Drm/DrmNDK/entry/src/main/cpp/drm_sample.cpp) -->
     
     ``` C++
     ret = OH_MediaKeySystem_Destroy(mediaKeySystem);

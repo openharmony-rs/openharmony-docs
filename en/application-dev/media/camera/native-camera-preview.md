@@ -5,7 +5,7 @@
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=fb615f78e43bc3dbe107148b19020b47a4c6539f translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=af647b13adaff0f459084d371ecb1fbb0716ae1f translatedAt=2026-12-08T02:45:57.498Z nl=1 -->
 
 Preview is the image you see after you start the camera application but before you take photos or record videos.
 
@@ -40,6 +40,7 @@ For detailed API descriptions, see [OH_Camera](../../reference/apis-camera-kit/c
    #include "ohcamera/video_output.h"
    #include "napi/native_api.h"
    #include "ohcamera/camera_manager.h"
+   #include "ohcamera/camera_device.h"
    #include <window_manager/oh_display_info.h>
    #include <window_manager/oh_display_manager.h>
    

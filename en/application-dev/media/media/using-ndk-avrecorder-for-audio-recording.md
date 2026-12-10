@@ -1,7 +1,7 @@
 ---
-kits: ["Media Kit / Media Services"]
-description: "Describes audio recording using AVRecorder C/C++ APIs, including instance creation, recording parameter configuration, and recording control, for native audio recording."
-keywords: [AVRecorder, audio recording, recording state machine]
+kits: ["Media Kit"]
+description: "Describes how to record audio at the native layer with the AVRecorder C/C++ APIs, from creating an instance and configuring recording parameters to controlling recording."
+keywords: [AVRecorder, OH_AVRecorder_Config, audio recording, recorder state machine]
 doctype: guide
 status: active
 ---
@@ -13,7 +13,7 @@ status: active
 <!--Designer: @chris2981-->
 <!--Tester: @xdlinc-->
 <!--Adviser: @zzs911-->
-<!-- md-trans-meta sourceCommit=fad818ddde47c4c4b5803a21ea6fe025b8af7405 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=a797cccf16b0dbd237f68a3e71cabf610aa8a69e translatedAt=2026-12-08T03:52:52.830Z nl=1 -->
 
 AVRecorder supports separate audio or video recording, integrating audio capture, audio encoding, video encoding, and audio-video muxing. It is suitable for scenarios where you need to implement simple audio/video recording and directly obtain a local media file.
 
@@ -201,7 +201,7 @@ target_link_libraries(entry PUBLIC libhilog_ndk.z.so)
        g_outputFd = open((avrecorderRoot + "/audio_example.m4a").c_str(), O_RDWR | O_CREAT, FILE_PERMISSIONS);
        std::string fileUrl = "fd://" + std::to_string(g_outputFd);
        config.url = strdup(fileUrl.c_str());
-       OH_LOG_INFO(LOG_APP, "config.url is: %s", config.url);
+       OH_LOG_INFO(LOG_APP, "config.url is: %{public}s", config.url);
    
        OH_AVErrCode err = OH_AVRecorder_Prepare(g_recorder, &config);
        free(config.url);
@@ -403,7 +403,7 @@ Refer to the following sample code, which demonstrates the complete process of c
        g_outputFd = open((avrecorderRoot + "/audio_example.m4a").c_str(), O_RDWR | O_CREAT, FILE_PERMISSIONS);
        std::string fileUrl = "fd://" + std::to_string(g_outputFd);
        config.url = strdup(fileUrl.c_str());
-       OH_LOG_INFO(LOG_APP, "config.url is: %s", config.url);
+       OH_LOG_INFO(LOG_APP, "config.url is: %{public}s", config.url);
    
        OH_AVErrCode err = OH_AVRecorder_Prepare(g_recorder, &config);
        free(config.url);

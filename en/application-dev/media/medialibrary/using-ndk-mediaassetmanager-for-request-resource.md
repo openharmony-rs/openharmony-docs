@@ -1,3 +1,11 @@
+---
+kits: ["Media Library Kit"]
+description: "Describes how to use MediaAssetManager C/C++ APIs to request media assets at a destination in the application sandbox, including creating a manager, setting callbacks and a delivery strategy, requesting images, and canceling requests."
+keywords: [MediaAssetManager, C/C++, requesting media assets, OH_MediaAssetManager, RequestImageForPath, canceling requests, CancelRequest, native development, media_asset_manager]
+doctype: guide
+status: active
+---
+
 # Requesting Media Assets Using MediaAssetManager (C/C++)
 <!--Kit: Media Library Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @liweilu1-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=574c47f98966a17f64bdb18e69ba799c69f45456 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=6ce2d36b3098492133b63f4da789a5d2634f0737 translatedAt=2026-12-08T03:52:52.830Z nl=1 -->
 
 You can use **MediaAssetManager** to copy a media asset to a sandbox directory. This topic walks you through on how to use **MediaAssetManager** to copy an image to the specified sandbox directory.
 

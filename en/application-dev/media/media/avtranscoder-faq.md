@@ -12,7 +12,7 @@ status: active
 <!--Designer: @yangde_dy-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=c54ee3c703f5cc7ef1444d6932d400b405f9ea74 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=5883cfff2ee57be47dbd55df15844ec7670dbb11 translatedAt=2026-12-08T03:52:52.830Z nl=1 -->
 
 ## Why does the audio encoding format change when the application sends a video for transcoding?
 
@@ -27,3 +27,10 @@ If no audio encoding format is specified during transcoding, the system converts
    Topics describing the transcoding capabilities: [AVTranscoder](media-kit-intro.md#avtranscoder), [AVCodec Supported Formats](../avcodec/avcodec-support-formats.md)<!--RP1--><!--RP1End-->
 
 2. When receiving an error event, the application should send the source video. When receiving a complete event, the application first calls **release** before performing operations such as sending or uploading the transcoded video.
+
+## Effects of Transcoding Parameters on Output Resolution, Quality, and File Size
+
+- If the video resolution is not set, the output resolution is the same as that of the source video.
+- At the same resolution, a higher video bit rate produces clearer images and a larger output file.
+- If the video bit rate is not set, the default bit rate is determined by the video resolution. For details, see [AVTranscoderConfig](../../reference/apis-media-kit/arkts-apis-media-i.md#avtranscoderconfig12).
+- The encoder's output bit rate depends on the video content. It is normal for the actual output bit rate to differ from the target bit rate.

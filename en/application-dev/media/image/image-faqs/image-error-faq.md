@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / Image Processing Services"]
+description: "Describes error handling for Image Kit ArkTS and C APIs, including how to catch BusinessError and handle error codes for cases such as invalid parameters or insufficient permissions."
+keywords: [error handling, error codes, BusinessError, AsyncCallback, Promise, invalid parameter, error 401, catching exceptions]
+doctype: faq
+status: active
+---
+
 # Image Kit Exception Handling
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=6390c7092d7c521347e2f8699be33d9cd3458eb0 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=dbdb2f6bafda295ad00c61acc3a71c8eeba0839c translatedAt=2026-12-08T03:24:28.100Z nl=1 -->
 
 [Image Kit](../image-overview.md) provides **ArkTS APIs** and **C APIs**. In special cases (such as invalid input parameters, insufficient memory, or the function being unable to process the request), the system reports errors through exceptions (ArkTS) or error codes (C APIs). You need to properly catch and handle these errors at the app layer to prevent app crashes or undefined behavior. [Image Error Codes](../../../reference/apis-image-kit/errorcode-image.md) lists the error messages, possible causes, and handling steps for Image Kit error codes. However, because the causes of errors in some scenarios are complex, you may need to further locate the issue by analyzing logs. For example, error code 401 (invalid parameter) may be caused by invalid function input parameters, or by the lack of specific file read/write permissions that prevents access to or modification of image files (Image Kit is not aware of permissions, so this manifests as an invalid parameter error for the file input).
 

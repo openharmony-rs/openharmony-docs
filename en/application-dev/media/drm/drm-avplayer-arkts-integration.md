@@ -13,7 +13,7 @@ status: active
 <!--Designer: @chris2981-->
 <!--Tester: @xdlinc-->
 <!--Adviser: @qin_wei_jie-->
-<!-- md-trans-meta sourceCommit=df601d4dba6b4a39196e7a57e3dfef1b2e9b742e translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=9cc61f7741b9ad1dcd3d334317e39271e9f09686 translatedAt=2026-12-08T03:03:28.029Z nl=1 -->
 
 To play DRM-protected content using AVPlayer, you can use the ArkTS APIs provided by DRM Kit and Media Kit.
 
@@ -21,7 +21,7 @@ To play DRM-protected content using AVPlayer, you can use the ArkTS APIs provide
 
 1. Import the DRM Kit and Media Kit modules.
 
-   <!-- @[avplayer_import_kits](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Drm/entry/src/main/ets/pages/AVPlayerDrm.ets) -->
+   <!-- @[avplayer_import_kits](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Drm/DrmAVPlayer/entry/src/main/ets/pages/AVPlayerDrm.ets) -->
    
    ``` TypeScript
    import { drm } from '@kit.DrmKit';
@@ -30,15 +30,15 @@ To play DRM-protected content using AVPlayer, you can use the ArkTS APIs provide
 
 2. Import the BusinessError module to handle error codes from DRM Kit APIs.
 
-   <!-- @[avplayer_import_business_error](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Drm/entry/src/main/ets/pages/AVPlayerDrm.ets) -->
+   <!-- @[avplayer_import_business_error](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Drm/DrmAVPlayer/entry/src/main/ets/pages/AVPlayerDrm.ets) -->
    
    ``` TypeScript
    import { BusinessError } from '@kit.BasicServicesKit';
    ```
 
-3. Call [createAVPlayer](../../reference/apis-media-kit/arkts-apis-media-f.md#mediacreateavplayer9) to create an AVPlayer instance and set a DRM information listener.
+3. Call [media.createAVPlayer()](../../reference/apis-media-kit/arkts-apis-media-f.md#mediacreateavplayer9) to create an AVPlayer instance and set a DRM information listener.
 
-   <!-- @[avplayer_initPlayer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Drm/entry/src/main/ets/pages/AVPlayerDrm.ets) -->
+   <!-- @[avplayer_initPlayer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Drm/DrmAVPlayer/entry/src/main/ets/pages/AVPlayerDrm.ets) -->
    
    ``` TypeScript
    private playerHandle?: media.AVPlayer;
@@ -58,9 +58,9 @@ To play DRM-protected content using AVPlayer, you can use the ArkTS APIs provide
    }
    ```
 
-4. Call [createMediaKeySystem](../../reference/apis-drm-kit/arkts-apis-drm-f.md#drmcreatemediakeysystem) and [createMediaKeySession](../../reference/apis-drm-kit/arkts-apis-drm-MediaKeySystem.md#createmediakeysession-1) to create MediaKeySystem and MediaKeySession instances based on the UUID in the DRM information.
+4. Call [drm.createMediaKeySystem()](../../reference/apis-drm-kit/arkts-apis-drm-f.md#drmcreatemediakeysystem) and [createMediaKeySession()](../../reference/apis-drm-kit/arkts-apis-drm-MediaKeySystem.md#createmediakeysession-1) to create MediaKeySystem and MediaKeySession instances based on the UUID in the DRM information.
 
-   <!-- @[avplayer_processDrmInfo](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Drm/entry/src/main/ets/pages/AVPlayerDrm.ets) -->
+   <!-- @[avplayer_processDrmInfo](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Drm/DrmAVPlayer/entry/src/main/ets/pages/AVPlayerDrm.ets) -->
    
    ``` TypeScript
    private mediaKeySystem?: drm.MediaKeySystem;
@@ -94,9 +94,9 @@ To play DRM-protected content using AVPlayer, you can use the ArkTS APIs provide
    }
    ```
 
-5. Call [generateMediaKeyRequest](../../reference/apis-drm-kit/arkts-apis-drm-MediaKeySession.md#generatemediakeyrequest) to generate a media key request, and call [processMediaKeyResponse](../../reference/apis-drm-kit/arkts-apis-drm-MediaKeySession.md#processmediakeyresponse) to process its response.
+5. Call [generateMediaKeyRequest()](../../reference/apis-drm-kit/arkts-apis-drm-MediaKeySession.md#generatemediakeyrequest) to generate a media key request, and call [processMediaKeyResponse()](../../reference/apis-drm-kit/arkts-apis-drm-MediaKeySession.md#processmediakeyresponse) to process its response.
 
-   <!-- @[avplayer_processMediaKey](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Drm/entry/src/main/ets/pages/AVPlayerDrm.ets) -->
+   <!-- @[avplayer_processMediaKey](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Drm/DrmAVPlayer/entry/src/main/ets/pages/AVPlayerDrm.ets) -->
    
    ``` TypeScript
    async processMediaKey(pssh: Uint8Array, mimeType: string): Promise<void> {
@@ -122,9 +122,9 @@ To play DRM-protected content using AVPlayer, you can use the ArkTS APIs provide
    }
    ```
 
-6. Call [requireSecureDecoderModule](../../reference/apis-drm-kit/arkts-apis-drm-MediaKeySession.md#requiresecuredecodermodule) and [setDecryptionConfig](../../reference/apis-media-kit/arkts-apis-media-AVPlayer.md#setdecryptionconfig11) to set the decryption session after the media key response is successfully processed.
+6. Call [requireSecureDecoderModule()](../../reference/apis-drm-kit/arkts-apis-drm-MediaKeySession.md#requiresecuredecodermodule) and [setDecryptionConfig()](../../reference/apis-media-kit/arkts-apis-media-AVPlayer.md#setdecryptionconfig11) to set the decryption session after the media key response is successfully processed.
 
-   <!-- @[avplayer_setDecryptionConfig](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Drm/entry/src/main/ets/pages/AVPlayerDrm.ets) -->
+   <!-- @[avplayer_setDecryptionConfig](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Drm/DrmAVPlayer/entry/src/main/ets/pages/AVPlayerDrm.ets) -->
    
    ``` TypeScript
    setDecryptionConfig(): void {
@@ -139,7 +139,7 @@ To play DRM-protected content using AVPlayer, you can use the ArkTS APIs provide
 
 7. Destroy the AVPlayer instance and destroy the MediaKeySession and MediaKeySystem instances based on the released event.
 
-   <!-- @[avplayer_releasePlayer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Drm/entry/src/main/ets/pages/AVPlayerDrm.ets) -->
+   <!-- @[avplayer_releasePlayer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Drm/DrmAVPlayer/entry/src/main/ets/pages/AVPlayerDrm.ets) -->
    
    ``` TypeScript
    async releasePlayer(): Promise<void> {

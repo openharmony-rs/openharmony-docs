@@ -5,7 +5,7 @@
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=fbe1743d278791557b9f2a0141605bb3472d86ed translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=3db9c06d6b425e5c2abcda11b7c08e14851d254c translatedAt=2026-12-08T02:45:57.498Z nl=1 -->
 
 Starting from API version 20, the camera framework provides capabilities such as beautification and bokeh for apps in live streaming scenarios through the camera controller.
 
@@ -17,40 +17,46 @@ Read [Camera](../../reference/apis-camera-kit/arkts-apis-camera.md) for the API 
 
 1. Import the camera module, which provides camera-related properties and methods.
 
-    ```ts
-    import { camera } from '@kit.CameraKit';
-    import { BusinessError } from '@kit.BasicServicesKit';
-    ```
+   ```ts
+   import { camera } from '@kit.CameraKit';
+   import { BusinessError } from '@kit.BasicServicesKit';
+   ```
 
 2. Call [isControlCenterSupported](../../reference/apis-camera-kit/arkts-apis-camera-ControlCenterQuery.md#iscontrolcentersupported20) to check whether the current device and scenario support the camera controller.
 
-    ```ts
-    function isControlCenterSupported(videoSession: camera.VideoSession): boolean {
-      let isSupported: boolean = videoSession.isControlCenterSupported();
-      return isSupported;
-    }
-    ```
+   <!-- @[camera_controlCenterSupported](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/mode/CameraService.ets) -->
+
+   ``` TypeScript
+   isControlCenterSupported(videoSession: camera.VideoSession): boolean {
+     let isSupported: boolean = videoSession.isControlCenterSupported();
+     return isSupported;
+   }
+   ```
 
 3. Call [getSupportedEffectTypes](../../reference/apis-camera-kit/arkts-apis-camera-ControlCenterQuery.md#getsupportedeffecttypes20) to query the effect types supported by the camera controller on the current device and in the current scenario.
 
-    ```ts
-    function getSupportedEffectTypes(videoSession: camera.VideoSession): Array<camera.ControlCenterEffectType> {
-      let effectTypes: Array<camera.ControlCenterEffectType> = [];
-      effectTypes = videoSession.getSupportedEffectTypes();
-      return effectTypes;
-    }
-    ```
+   <!-- @[camera_getSupportedEffectType](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/mode/CameraService.ets) -->
+   
+   ``` TypeScript
+   getSupportedEffectTypes(videoSession: camera.VideoSession): camera.ControlCenterEffectType[] {
+     let effectTypes: camera.ControlCenterEffectType[] = [];
+     effectTypes = videoSession.getSupportedEffectTypes();
+     return effectTypes;
+   }
+   ```
 
 4. Call [enableControlCenter](../../reference/apis-camera-kit/arkts-apis-camera-ControlCenter.md#enablecontrolcenter20) to enable or disable the camera controller, if it is supported.
 
-    ```ts
-    function enableControlCenter(videoSession: camera.VideoSession, enable: boolean): void {
-      let isSupported: boolean = videoSession.isControlCenterSupported();
-      if (isSupported) {
-        videoSession.enableControlCenter(enable);
-      }
-    }
-    ```
+   <!-- @[camera_enableControlCenter](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/mode/CameraService.ets) -->
+   
+   ``` TypeScript
+   enableControlCenter(videoSession: camera.VideoSession, enable: boolean): void {
+     let isSupported: boolean = videoSession.isControlCenterSupported();
+     if (isSupported) {
+       videoSession.enableControlCenter(enable);
+     }
+   }
+   ```
 
 5. Once the camera controller is enabled, the **Video effects** icon is displayed in the status bar.
 
@@ -69,11 +75,10 @@ Register the [controlCenterEffectStatusChange](../../reference/apis-camera-kit/a
 
 When the enabled status of an effect in the camera controller changes, the callback returns the [ControlCenterStatusInfo](../../reference/apis-camera-kit/arkts-apis-camera-i.md#controlcenterstatusinfo20) parameter.
 
-```ts
-import { camera } from '@kit.CameraKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+<!-- @[camera_controlCenterStatusChange](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/mode/CameraService.ets) -->
 
-function callback(err: BusinessError, status: camera.ControlCenterStatusInfo): void {
+``` TypeScript
+controlCenterEffectStatusChangeCallback(err: BusinessError, status: camera.ControlCenterStatusInfo): void {
   if (err !== undefined && err.code !== 0) {
     console.error(`Callback Error, errorCode: ${err.code}`);
     return;
@@ -81,7 +86,7 @@ function callback(err: BusinessError, status: camera.ControlCenterStatusInfo): v
   console.info(`controlCenterEffectStatusChange: ${status}`);
 }
 
-function registerControlCenterEffectStatusChangeCallback(videoSession: camera.VideoSession): void {
-  videoSession.on('controlCenterEffectStatusChange', callback);
+registerControlCenterEffectStatusChangeCallback(videoSession: camera.VideoSession): void {
+  videoSession.on('controlCenterEffectStatusChange', this.controlCenterEffectStatusChangeCallback);
 }
 ```

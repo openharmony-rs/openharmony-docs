@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / Image Processing Services"]
+description: "Describes how to use the Image_NativeModule C APIs to decode animated images such as GIF and WebP, obtain the frame count and frame delays, and decode all frames or individual frames into PixelMap objects for native playback and processing."
+keywords: [animated image decoding, Image_NativeModule, GIF, WebP, frame delay, frame-by-frame decoding, decoding all frames, PixelMap, animated image frame count]
+doctype: guide
+status: active
+---
+
 # Decoding Animated Images Using Image_NativeModule
 
 <!--Kit: Image Kit-->
@@ -6,7 +14,7 @@
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=02a76210ad9a480aced53e2ee2f43b01791ed8f2 translatedAt=2026-07-22T07:46:36.406Z pushedAt=2026-07-22T08:01:24.311Z -->
+<!-- md-trans-meta sourceCommit=dbdb2f6bafda295ad00c61acc3a71c8eeba0839c translatedAt=2026-12-08T03:24:28.100Z nl=1 -->
 
 You can use `Image_NativeModule` to decode animated image resources such as GIF and WebP, obtain the frame count and frame delay time, and choose full decoding or frame-by-frame decoding to obtain PixelMap objects based on your service requirements.
 

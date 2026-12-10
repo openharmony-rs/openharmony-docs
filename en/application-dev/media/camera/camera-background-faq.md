@@ -5,7 +5,7 @@
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=e476139de9ed15b53d382eea5c559d854f9a7593 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=c17ee2f9bbd2fa129832d75ae9062c1095bcd941 translatedAt=2026-12-08T02:45:57.498Z nl=1 -->
 
 ## Symptom
 
@@ -31,5 +31,3 @@ When a third-party app moves to the background, the system may close its camera 
 2. Register CameraInput [on('error')](../../reference/apis-camera-kit/arkts-apis-camera-CameraInput.md#onerror) or [OH_CameraInput_RegisterCallback](../../reference/apis-camera-kit/capi-camera-input-h.md#oh_camerainput_registercallback) callbacks to detect camera preemption.
 
 3. On receiving error code [7400109 Camera Preempted](../../reference/apis-camera-kit/errorcode-camera.md#7400109-camera-preempted) or CAMERA_DEVICE_PREEMPTED in [Camera_ErrorCode](../../reference/apis-camera-kit/capi-camera-h.md#camera_errorcode), release the current session and CameraInput resources and reopen the camera after returning to the foreground.
-
-For sample code, see [Photo Capture Practices (ArkTS)](camera-shooting-case.md).

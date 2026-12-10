@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / Image Processing Services"]
+description: "Describes how to use ImagePacker to encode a PixelMap into JPEG, WebP, PNG, HEIF, and other image formats for saving or transmission. Configure encoding quality, encode HDR images, or encode multi-frame GIFs."
+keywords: [ImagePacker, image encoding, JPEG, WebP, PNG, HEIF, GIF, HDR encoding, PackingOption]
+doctype: guide
+status: active
+---
+
 # Using ImagePacker to Encode Images
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=4ce6e549e6b27954d7927e6e8c28d039efb28363 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=dbdb2f6bafda295ad00c61acc3a71c8eeba0839c translatedAt=2026-12-08T03:24:28.100Z nl=1 -->
 
 Image encoding refers to the process of compressing a PixelMap into different image file formats for the purpose of saving and transferring.
 

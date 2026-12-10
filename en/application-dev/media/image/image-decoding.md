@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / Image Processing Services"]
+description: "Describes how to decode JPEG, PNG, HEIF, and other image formats into a PixelMap using ImageSource and set decoding options such as the output pixel format and size for image display and processing."
+keywords: [ImageSource, image decoding, PixelMap, decoding pixel format, JPEG, PNG, HEIF, AVIF, professional camera formats]
+doctype: guide
+status: active
+---
+
 # Using ImageSource to Decode Images
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=9a5d11ace507ae2a5f05e1e571b2d135f70c7b30 translatedAt=2026-10-30T11:38:03.943Z pushedAt=2026-10-30T11:38:03.943Z nl=1 -->
+<!-- md-trans-meta sourceCommit=dbdb2f6bafda295ad00c61acc3a71c8eeba0839c translatedAt=2026-12-08T03:24:28.100Z nl=1 -->
 
 When your application needs to read or display an image, or perform operations such as scaling and cropping, use [ImageSource](../../reference/apis-image-kit/arkts-apis-image-ImageSource.md) to decode the image. You can create an ImageSource instance from the image's path in the application sandbox, a file descriptor, or a buffer, and decode the image into a PixelMap.
 
@@ -260,7 +268,9 @@ For details about image decoding APIs, see [ImageSource](../../reference/apis-im
    ```
    
    > **NOTE**
+   >
    > 1. When to release the ImageSource instance: After successfully executing **createPixelMap** and obtaining the PixelMap instance, if you are certain that no other APIs of ImageSource will be used, you can manually release the ImageSource instance. Since the PixelMap instance obtained from decoding is independent, releasing the ImageSource instance will not make the PixelMap instance unusable.
+   >
    > 2. When to release the PixelMap instance: If you are using the [Image component](../../reference/apis-arkui/arkui-ts/ts-basic-components-image.md) for displaying images, there is no need to manually release the PixelMap instance, as the Image component will automatically manage the PixelMap instance passed to it. If your application handles the PixelMap instance on its own, you are advised to manually release the PixelMap instance of the old page during page transitions or when the application switches to the background. In scenarios where memory resources are tight, you are advised to release the PixelMap instances of all invisible pages except the current one.
 
 ## Advanced Topics

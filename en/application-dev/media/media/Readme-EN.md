@@ -6,7 +6,7 @@
 <!--Designer: @yxc2-->
 <!--Tester: @zengxi_3007-->
 <!--Adviser: @zzs911-->
-<!-- md-trans-meta sourceCommit=a5e8fe1272c7c23d90e8f4db4c1ec50bcffc25ac translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=eed264881e87c9eb505c3e875a4a5e5186a39a1c translatedAt=2026-12-08T03:52:52.830Z nl=1 -->
 
 - [About This Kit](media-kit-intro.md)
 - [Media Kit Samples](media-kit-samples.md)
@@ -26,7 +26,7 @@
     - [Using AVMetadataExtractor to Extract Audio and Video Metadata (ArkTS)](avmetadataextractor.md)
     - [Using AVImageGenerator to Extract Video Images at a Specified Time (ArkTS)](avimagegenerator.md)
   - Video Transcoding<!--media-transcoder-arkts-->
-    - [Using AVTranscoder for Audio/Video Transcoding (ArkTS)](using-avtranscoder-for-transcodering.md)
+    - [Using AVTranscoder for Audio/Video Transcoding (ArkTS)](using-avtranscoder-for-transcoding.md)
     - [Creating an Asynchronous Thread for AVTranscoder Video Transcoding (ArkTS)](avtranscoder-practice.md)
     - [Transcoding FAQs](avtranscoder-faq.md)<!--RP2--><!--RP2End-->
 - Media Development (C/C++)<!--media-kit-dev--c-->
@@ -49,5 +49,6 @@
     - [Using AVMetadataExtractor to Obtain Metadata (C/C++)](using-ndk-avmetadataextractor-for-media.md)
     - [Using AVImageGenerator to Obtain Video Frames (C/C++)](using-ndk-avimagegenerator-for-video.md)
   - Video Transcoding<!--media-transcoder-c-->
-    - [Using AVTranscoder for Audio/Video Transcoding (C/C++)](using-ndk-avtranscoder-for-transcodering.md)<!--RP1--><!--RP1End-->
+    - [Using AVTranscoder for Audio/Video Transcoding (C/C++)](using-ndk-avtranscoder-for-transcoding.md)<!--RP1--><!--RP1End-->
+- [Media Kit FAQs](media-kit-frequently-asked-questions.md)
 - [Glossary](media-glossary.md)

@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / Image Processing Services"]
+description: "Describes how to read and edit image Exif data using the Image_NativeModule C APIs, including capture time, orientation, focal length, and geographic location, for native gallery and camera applications."
+keywords: [Image_NativeModule, Exif data with C APIs, image metadata, capture parameters, GPS information, orientation, focal length, OH_ImageSourceNative]
+doctype: guide
+status: active
+---
+
 # Using Image_NativeModule to Read and Edit Image Exif Data
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=321da5ebb71b094146c5110d3cfc3fff30ba1916 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=dbdb2f6bafda295ad00c61acc3a71c8eeba0839c translatedAt=2026-12-08T03:24:28.100Z nl=1 -->
 
 Image Kit provides the capabilities of reading and editing Exchangeable Image File Format (Exif) data.
 

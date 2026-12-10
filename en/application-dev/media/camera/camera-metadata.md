@@ -5,7 +5,7 @@
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=272eb5714494d8ebc6ba67a073c7577a0ffae4b1 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=3db9c06d6b425e5c2abcda11b7c08e14851d254c translatedAt=2026-12-08T02:45:57.498Z nl=1 -->
 
 Before developing a camera application, you must [request required permissions](camera-preparation.md).
 
@@ -29,9 +29,12 @@ For detailed API descriptions, see [@ohos.multimedia.camera (Camera Management)]
 
 2. Obtain the metadata types supported by the current device from **supportedMetadataObjectTypes** in [CameraOutputCapability](../../reference/apis-camera-kit/arkts-apis-camera-i.md#cameraoutputcapability), and then use [createMetadataOutput](../../reference/apis-camera-kit/arkts-apis-camera-CameraManager.md#createmetadataoutput) to create a metadata output stream.
 
-   ```ts
-   function getMetadataOutput(cameraManager: camera.CameraManager, cameraOutputCapability: camera.CameraOutputCapability): camera.MetadataOutput | undefined {
-     let metadataObjectTypes: Array<camera.MetadataObjectType> = cameraOutputCapability.supportedMetadataObjectTypes;
+   <!-- @[camera_getMetadataOutput](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/mode/CameraService.ets) -->
+
+   ``` TypeScript
+   getMetadataOutput(cameraManager: camera.CameraManager,
+     cameraOutputCapability: camera.CameraOutputCapability): camera.MetadataOutput | undefined {
+     let metadataObjectTypes: camera.MetadataObjectType[] = cameraOutputCapability.supportedMetadataObjectTypes;
      let metadataOutput: camera.MetadataOutput | undefined = undefined;
      try {
        metadataOutput = cameraManager.createMetadataOutput(metadataObjectTypes);
@@ -47,35 +50,38 @@ For detailed API descriptions, see [@ohos.multimedia.camera (Camera Management)]
 
    For details about how to obtain preview output, see [Camera Preview (ArkTS)](camera-preview.md).
 
-   ```ts
-   async function startMetadataOutput(previewOutput: camera.PreviewOutput, metadataOutput: camera.MetadataOutput, cameraManager: camera.CameraManager): Promise<void> {
-     let cameraArray: Array<camera.CameraDevice> = [];
+   <!-- @[camera_startMetadataOutput](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/mode/CameraService.ets) -->
+
+   ``` TypeScript
+   async startMetadataOutput(previewOutput: camera.PreviewOutput,
+     metadataOutput: camera.MetadataOutput, cameraManager: camera.CameraManager): Promise<void> {
+     let cameraArray: camera.CameraDevice[] = [];
      try {
        cameraArray = cameraManager.getSupportedCameras();
        if (cameraArray.length == 0) {
-         console.error('no camera.');
+         console.error(`no camera.`);
          return;
        }
-       // In this sample code, the first camera is selected. You need to select a camera as required.
+       // The sample selects the first camera by default. Select a camera based on your requirements.
        const cameraDevice: camera.CameraDevice = cameraArray[0];
        // Obtain the supported modes.
-       let sceneModes: Array<camera.SceneMode> = cameraManager.getSupportedSceneModes(cameraDevice);
+       let sceneModes: camera.SceneMode[] = cameraManager.getSupportedSceneModes(cameraDevice);
        let isSupportPhotoMode: boolean = sceneModes.indexOf(camera.SceneMode.NORMAL_PHOTO) >= 0;
        if (!isSupportPhotoMode) {
-         console.error('photo mode not support');
+         console.error(`photo mode not support`);
          return;
        }
        let cameraInput: camera.CameraInput | undefined = undefined;
        cameraInput = cameraManager.createCameraInput(cameraDevice);
        if (cameraInput === undefined) {
-         console.error('cameraInput is undefined');
+         console.error(`cameraInput is undefined`);
          return;
        }
        // Open the camera.
        await cameraInput.open();
        let session = cameraManager.createSession(camera.SceneMode.NORMAL_PHOTO);
        if (!session) {
-         console.error('session is null');
+         console.error(`session is null`);
          return;
        }
        let photoSession: camera.PhotoSession = session as camera.PhotoSession;
@@ -86,17 +92,19 @@ For detailed API descriptions, see [@ohos.multimedia.camera (Camera Management)]
        await photoSession.commitConfig();
        await photoSession.start();
      } catch (error) {
-       console.error('startMetadataOutput call failed');
+       console.error(`startMetadataOutput call failed`);
      }
    }
    ```
 
 4. Call the [Session.stop](../../reference/apis-camera-kit/arkts-apis-camera-Session.md#stop11) method to stop metadata data output. If the API call fails, a corresponding error code is returned. For the error code type, see [CameraErrorCode](../../reference/apis-camera-kit/arkts-apis-camera-e.md#cameraerrorcode).
      
-   ```ts
-   function stopMetadataOutput(session: camera.Session): void {
+   <!-- @[camera_stopMetadataOutput](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/mode/CameraService.ets) -->
+
+   ``` TypeScript
+   stopMetadataOutput(session: camera.Session): void {
      session.stop().then(() => {
-       console.info('Callback returned with session stopped.');
+       console.info(`Callback returned with session stopped.`);
      }).catch((err: BusinessError) => {
        console.error(`Failed to session stop, error code: ${err.code}`);
      });
@@ -109,16 +117,18 @@ During camera application development, you can listen for the status of metadata
 
 - Register the **'metadataObjectsAvailable'** event to listen for metadata objects that are available. When a valid metadata object is detected, the callback function returns the metadata. This event can be registered when a MetadataOutput object is created.
     
-  ```ts
-  function onMetadataObjectsAvailable(metadataOutput: camera.MetadataOutput): void {
-    metadataOutput.on('metadataObjectsAvailable', (err: BusinessError, metadataObjectArr: Array<camera.MetadataObject>) => {
-      if (err !== undefined && err.code !== 0) {
-        return;
-      }
-      console.info('metadata output metadataObjectsAvailable');
-    });
-  }
-  ```
+   <!-- @[camera_onMetadataAvailable](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/mode/CameraService.ets) -->
+
+   ``` TypeScript
+   onMetadataObjectsAvailable(metadataOutput: camera.MetadataOutput): void {
+     metadataOutput.on('metadataObjectsAvailable', (err: BusinessError, metadataObjectArr: camera.MetadataObject[]) => {
+       if (err !== undefined && err.code !== 0) {
+         return;
+       }
+       console.info(`metadata output metadataObjectsAvailable`);
+     });
+   }
+   ```
 
   > **NOTE**
   >
@@ -126,10 +136,12 @@ During camera application development, you can listen for the status of metadata
 
 - Register a callback to obtain error results from the metadata stream. The callback returns the error code when the metadata output API is used incorrectly. For the error code type, see [CameraErrorCode](../../reference/apis-camera-kit/arkts-apis-camera-e.md#cameraerrorcode).
     
-  ```ts
-  function onMetadataError(metadataOutput: camera.MetadataOutput): void {
-    metadataOutput.on('error', (metadataOutputError: BusinessError) => {
-      console.error(`Metadata output error code: ${metadataOutputError.code}`);
-    });
-  }
-  ```
+   <!-- @[camera_onMetadataError](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/mode/CameraService.ets) -->
+
+   ``` TypeScript
+   onMetadataError(metadataOutput: camera.MetadataOutput): void {
+     metadataOutput.on('error', (metadataOutputError: BusinessError) => {
+       console.error(`Metadata output error code: ${metadataOutputError.code}`);
+     });
+   }
+   ```

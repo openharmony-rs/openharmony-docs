@@ -1,3 +1,11 @@
+---
+kits: ["Media Library Kit"]
+description: "Describes how to save images and videos to Gallery using the SaveButton security component or an authorization dialog without requesting album management permissions. Query supported formats before saving."
+keywords: [saving media assets, SaveButton, saving with a security component, saving with an authorization dialog, MediaAssetChangeRequest, creating image assets, getSupportedPhotoFormats, showAssetsCreationDialog, saving to Gallery]
+doctype: guide
+status: active
+---
+
 # Saving Media Assets
 <!--Kit: Media Library Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @liweilu1-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=6d4ec718e22999dd8a5ad5acdd716bed7f226e83 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=6ce2d36b3098492133b63f4da789a5d2634f0737 translatedAt=2026-12-08T03:52:52.830Z nl=1 -->
 
 To save images, videos, or similar files to Gallery, it is not necessary for the application to request the ohos.permission.WRITE_IMAGEVIDEO permission. Instead, the application can use the [SaveButton](#creating-a-media-asset-using-savebutton) or [authorization pop-up](#saving-a-media-asset-using-an-authorization-pop-up) to save the media assets to Gallery.
 

@@ -1,7 +1,7 @@
 ---
-kits: ["Media Kit / Media Services"]
-description: "Describes AVScreenCapture configuration for specific scenarios, including keeping screen capture active during cellular calls, B-frame encoding, and displaying the screen capture picker."
-keywords: [AVScreenCapture, screen capture during cellular calls, B-frame encoding, screen capture picker]
+kits: ["Media Kit"]
+description: "Describes how to customize AVScreenCapture for specific scenarios, including keeping screen capture active during cellular calls, configuring B-frame encoding, and displaying the screen capture picker."
+keywords: [AVScreenCapture, screen capture during cellular calls, B-frame encoding, screen capture picker, content filtering]
 doctype: guide
 status: active
 ---
@@ -14,7 +14,7 @@ status: active
 <!--Designer: @yxc2-->
 <!--Tester: @xdlinc-->
 <!--Adviser: @zzs911-->
-<!-- md-trans-meta sourceCommit=9adfa2932f3f09f5268c5542d58f41fdd37ac27c translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=9ced5162d150ccad5cfcbba51cac0e01adb1a163 translatedAt=2026-12-08T03:52:52.830Z nl=1 -->
 
 AVScreenCapture enables applications to implement scenario-based custom configurations. Refer to the guidelines below for specific setup instructions.
 

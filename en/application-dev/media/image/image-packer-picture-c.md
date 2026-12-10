@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / Image Processing Services"]
+description: "Describes how to use the Image_NativeModule C APIs to create an ImagePacker and encode a Picture object into JPEG or HEIF to save native HDR images that include a main picture, auxiliary pictures, and metadata."
+keywords: [Image_NativeModule, Picture encoding with C APIs, ImagePackerNative, Picture, JPEG, HEIF, HDR images, auxiliary pictures]
+doctype: guide
+status: active
+---
+
 # Using Image_NativeModule to Encode Pictures
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=d0454c8d55f8a6553f41c9fe5776dc22006a206e translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=dbdb2f6bafda295ad00c61acc3a71c8eeba0839c translatedAt=2026-12-08T03:24:28.100Z nl=1 -->
 
 With Image_NativeModule, you can create and release ImagePacker instances and encode picture objects.
 

@@ -1,7 +1,7 @@
 ---
-kits: ["Media Kit / Media Services"]
-description: "Describes the basic AVScreenCapture C API workflow, including instance creation, audio/video parameter configuration, callbacks, capture control, and resource release for screen recording, meeting sharing, and live streaming."
-keywords: [AVScreenCapture, screen capture, bitstream output, file output]
+kits: ["Media Kit"]
+description: "Describes the basic workflow for capturing the screen with the AVScreenCapture C APIs, including creating an instance, configuring audio and video, setting callbacks, starting and stopping capture, and releasing resources. It covers scenarios such as screen recording, screen sharing in meetings, and livestreaming."
+keywords: [AVScreenCapture, OH_AVScreenCaptureConfig, screen capture, stream output, file output]
 doctype: guide
 status: active
 ---
@@ -14,7 +14,7 @@ status: active
 <!--Designer: @yxc2-->
 <!--Tester: @xdlinc-->
 <!--Adviser: @zzs911-->
-<!-- md-trans-meta sourceCommit=a0caf0b59dcbd658f5c94ebb2629bdc5ba90e82b translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=8e363dc40cc0572246fbc120d7fc9849eb9b46f8 translatedAt=2026-12-08T03:52:52.830Z nl=1 -->
 
 Screen capture enables you to collect screen data for scenarios like screen recording, meeting sharing, and live streaming. By calling the C APIs of the [AVScreenCapture](media-kit-intro.md#avscreencapture) module, you can collect audio and video data from both internal and external sources. The AVScreenCapture module works with the Window and Graphics modules to complete video capture.
 
@@ -94,7 +94,7 @@ After creating the AVScreenCapture instance, configure the required audio parame
 If microphone audio capture needs to be configured, do as follows:
 
 - Configure the ohos.permission.MICROPHONE permission. For details, see [Requesting User Authorization](../../security/AccessToken/request-user-authorization.md).
-- Apply for a continuous task. For details, see [Continuous Task](../../task-management/continuous-task.md).
+- Apply for a continuous task. For details, see [Continuous Task (ArkTS)](../../task-management/continuous-task.md).
 
 When you save the captured content to a file, only internal capture is enabled by default. The microphone can be dynamically enabled or disabled during capture. Once enabled, both internal and external (microphone) audio can be recorded simultaneously.
 
@@ -562,7 +562,7 @@ Starting from API version 26.0.1, [OH_CaptureMode](../../reference/apis-media-ki
 
 In this mode, the system creates a virtual extended screen for the app to capture. For virtual and extended screen concepts, see [Display Management Terms](../../displaymanager/display-terminology.md).
 
-<!-- @[screenCapture_virtualExtendedScreen](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
+<!-- @[screenCapture_virtualExtendedScreen](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) --> 
 
 ``` C++
 // Configure the width and height of the virtual extended screen to record in config.

@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / Image Processing Services"]
+description: "Describes the HEIF image format and its encoding and decoding support, answers common questions about uploading, displaying, and transcoding HEIF images, and shows how to configure PhotoViewPicker to obtain the original HEIF image."
+keywords: [HEIF images, HEVC encoding, image format compatibility, image transcoding, PhotoViewPicker, JPEG compatibility, image upload, image display]
+doctype: faq
+status: active
+---
+
 # Handling HEIF Images
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=4ce6e549e6b27954d7927e6e8c28d039efb28363 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=dbdb2f6bafda295ad00c61acc3a71c8eeba0839c translatedAt=2026-12-08T03:24:28.100Z nl=1 -->
 
 ## Introduction to HEIF Images
 

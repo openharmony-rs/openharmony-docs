@@ -1,7 +1,7 @@
 ---
-kits: ["Media Kit / Media Services"]
-description: "Describes using AVScreenCaptureRecorder to record the screen to a file, including audio/video capture parameters, capture control, and resource release, for screen recording and file sharing."
-keywords: [AVScreenCaptureRecorder, AVScreenCaptureRecorderConfig, screen capture to file]
+kits: ["Media Kit"]
+description: "Describes how to use AVScreenCaptureRecorder to capture the screen and save it to a file for sharing. It covers configuring audio and video capture parameters, starting and stopping capture, and releasing resources."
+keywords: [AVScreenCaptureRecorder, AVScreenCaptureRecordConfig, AVScreenCaptureStateCode, screen capture to a file, privacy window exemption]
 doctype: guide
 status: active
 ---
@@ -13,7 +13,7 @@ status: active
 <!--Designer: @yxc2-->
 <!--Tester: @xdlinc-->
 <!--Adviser: @zzs911-->
-<!-- md-trans-meta sourceCommit=fad818ddde47c4c4b5803a21ea6fe025b8af7405 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=7dbfd0f8325f34970389403762b33258e30ec2d7 translatedAt=2026-12-08T03:52:52.830Z nl=1 -->
 
 Screen capture is mainly used to record the main screen.
 

@@ -1,7 +1,7 @@
 ---
-kits: ["Media Kit / Media Services"]
-description: "Describes window-level screen capture using AVScreenCapture C APIs since API version 10, including window selection through the screen capture picker or a window ID, for demonstrations, online courses, and meeting recording."
-keywords: [AVScreenCapture, window-level screen capture, screen capture picker]
+kits: ["Media Kit"]
+description: "Describes how to use the AVScreenCapture C APIs, available since API version 10, to capture a window selected in the screen capture picker or identified by its window ID. Use cases include classroom demonstrations, online courses, and meeting recordings."
+keywords: [AVScreenCapture, OH_AVScreenCapture_CaptureStrategy, window capture, screen capture picker, window ID]
 doctype: guide
 status: active
 ---
@@ -13,7 +13,7 @@ status: active
 <!--Designer: @chris2981-->
 <!--Tester: @xdlinc-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=f0edcc5b8e452f430fea062e75d3790a76127758 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=973a8429003e43b7d944f35a1c9926a543cfbd0b translatedAt=2026-12-08T03:52:52.830Z nl=1 -->
 
 
 Starting from API version 10, you can use the C APIs provided by the `AVScreenCapture` module to implement window-level/screen capture and collect audio and video source data from microphones and devices.

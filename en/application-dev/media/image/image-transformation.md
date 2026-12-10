@@ -13,7 +13,7 @@ status: active
 <!--Designer: @yaozhupeng-->
 <!--Tester: @yhl0101-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=ba1b6704bf7552d9b6a8a06ca0cf38b43a773032 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=807e721339ed144081839184aa135b31dd8fcba5 translatedAt=2026-12-08T03:24:28.100Z nl=1 -->
 
 Image processing refers to a series of operations performed on the PixelMap, such as obtaining image information, cropping, scaling, translating, rotating, flipping, setting opacity, and reading and writing pixel data. These operations can be classified into image transformation and [PixelMap operation](image-pixelmap-operation.md). This topic describes the image transformation operations that you can perform.
 
@@ -82,8 +82,7 @@ For details about the APIs related to image transformation, see [Interface (Pixe
      <!-- @[pixelmap_translate_image](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/PixelMap/entry/src/main/ets/pages/Index.ets) -->
      
      ``` TypeScript
-     // Translate downward by 100.
-     // Translate rightward by 100.
+     // Translate 100 pixels to the right and 100 pixels downward.
      this.pixelMap.translate(100, 100).then(() => {
        // ...
      });

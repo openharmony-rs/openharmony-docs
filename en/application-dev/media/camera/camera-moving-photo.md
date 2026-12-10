@@ -5,7 +5,7 @@
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=b54f1cb0e9f1bc9f3c62717aa0640837f9ff1365 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=af647b13adaff0f459084d371ecb1fbb0716ae1f translatedAt=2026-12-08T02:45:57.498Z nl=1 -->
 
 The camera framework provides the capability of taking moving photos. With this capability, users can take a moving photo in one-click mode, in a way similar to taking an ordinary photo.
 
@@ -43,7 +43,7 @@ For the detailed API reference, see [@ohos.multimedia.camera (Camera Management)
      cameraOutputCapability: camera.CameraOutputCapability): camera.PhotoOutput | undefined {
      let photoProfilesArray: camera.Profile[] = cameraOutputCapability.photoProfiles;
      if (!photoProfilesArray || photoProfilesArray.length === 0) {
-       console.error('photoProfilesArray is null or []');
+       console.error(`photoProfilesArray is null or []`);
      }
      let photoOutput: camera.PhotoOutput | undefined = undefined;
      try {
@@ -118,10 +118,10 @@ During camera application development, you can listen for the output stream stat
 onPhotoOutputPhotoAssetAvailable(photoOutput: camera.PhotoOutput, context: Context): void {
   photoOutput.on('photoAssetAvailable', (err: BusinessError, photoAsset: photoAccessHelper.PhotoAsset) => {
     if (err) {
-      console.error(`photoAssetAvailable error: ${err}.`);
+      console.error(`photoAssetAvailable error: ${err.code}.`);
       return;
     }
-    console.info('photoOutputCallBack photoAssetAvailable');
+    console.info(`photoOutputCallBack photoAssetAvailable`);
     // You can call media library APIs through photoAsset to customize image processing.
     // Method 1: Call the media library save-to-disk API to save the first-stage image. After the second-stage image is ready, the media library automatically replaces the saved image for the app.
     let accessHelper: photoAccessHelper.PhotoAccessHelper =

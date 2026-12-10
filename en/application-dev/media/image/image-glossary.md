@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / Image Processing Services"]
+description: "Defines core Image Kit terms such as animated images, auxiliary pictures, DMA memory, HDR, GainMap, Exif, XMP, and filter chains."
+keywords: [terminology, animated images, auxiliary pictures, DMA memory, HDR, GainMap, Exif, XMP, filter chain, downsampling decoding]
+doctype: glossary
+status: active
+---
+
 # Glossary
 
 <!--Kit: Image Kit-->
@@ -6,7 +14,7 @@
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=02a76210ad9a480aced53e2ee2f43b01791ed8f2 translatedAt=2026-07-22T07:47:29.674Z pushedAt=2026-07-22T08:44:53.139Z -->
+<!-- md-trans-meta sourceCommit=dbdb2f6bafda295ad00c61acc3a71c8eeba0839c translatedAt=2026-12-08T03:24:28.100Z nl=1 -->
 
 ## A
 
@@ -82,6 +90,10 @@ An image form that expresses the HDR effect through a main image and auxiliary d
 
 An image form that carries HDR display information in a single image layer. It can be composited from an HDR dual-layer image, and can also be split into data such as a primary image and a GainMap.
 
+### HEIF Sequence (HEIFS)
+
+The HEIF sequence image format, typically using the `.heifs` extension, can represent multiple frames of images and their playback timing information.
+
 ### High Dynamic Range (HDR)
 
 An image representation method for high dynamic range, capable of recording richer luminance levels and color information. The display effect is influenced by image data, device capabilities, and the processing pipeline.
@@ -89,10 +101,6 @@ An image representation method for high dynamic range, capable of recording rich
 ### High Efficiency Image File Format (HEIF)
 
 A container-based efficient image file format used to encapsulate image data and related information. Compared with JPEG, HEIF generally reduces file size while maintaining comparable image quality, though its compatibility depends on device and software support.
-
-### HEIF Sequence (HEIFS)
-
-The HEIF sequence image format, typically using the `.heifs` extension, can represent multiple frames of images and their playback timing information.
 
 ## I
 
@@ -120,13 +128,13 @@ An auxiliary image used for visual effect enhancement and color post-processing.
 
 A multi-image object in Image Kit. It consists of a primary image, auxiliary images, and metadata, and supports operations such as obtaining the primary image, auxiliary images, metadata, and compositing HDR images.
 
-### PixelMap
-
-An object in Image Kit that holds the pixel data of an image. It allows reading or writing pixel data and supports image processing operations such as cropping, scaling, rotating, and mirroring.
-
 ### Pixel Format
 
 A format that describes how pixel data is arranged in memory and how color components are represented. It affects memory usage, transparency capability, and the decoding processing path.
+
+### PixelMap
+
+An object in Image Kit that holds the pixel data of an image. It allows reading or writing pixel data and supports image processing operations such as cropping, scaling, rotating, and mirroring.
 
 ## R
 
@@ -137,6 +145,10 @@ Image data that directly retains the raw information from the image sensor witho
 ### Region Decoding
 
 A method that decodes only a specified rectangular area of the original image, suitable for scenarios where only a portion of the image needs to be viewed or processed.
+
+### RGB Pixel Format
+
+A pixel format that represents an image using red (R), green (G), blue (B), and optionally alpha (A) components. RGB pixel formats covered in this documentation include `RGBA_8888`, `BGRA_8888`, `ARGB_8888`, `RGB_888`, `RGB_565`, `RGBA_F16`, and `RGBA_1010102`. These formats are suitable for image display and pixel-level editing.
 
 ## S
 
@@ -152,4 +164,4 @@ The storage width of each row of pixel data for an image in memory. Its value ma
 
 ### YUV Pixel Format
 
-A pixel format that represents an image using luminance and chrominance components. Formats such as NV12 and NV21 described in the documentation can reduce memory usage in preview and full-image display scenarios.
+A pixel format that represents an image using luma (Y) and chroma (U/V or Cb/Cr). YUV pixel formats covered in this documentation include `NV12`, `NV21`, `YCBCR_P010`, and `YCRCB_P010`. These formats use 4:2:0 chroma subsampling and can reduce memory usage when previewing or displaying large images.

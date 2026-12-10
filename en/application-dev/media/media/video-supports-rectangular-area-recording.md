@@ -1,7 +1,7 @@
 ---
-kits: ["Media Kit / Media Services"]
-description: "Describes rectangular area screen capture since API version 20, using a screen capture ID and region parameters to select the capture area for online education, game live streaming, and other selective recording scenarios."
-keywords: [rectangular area capture, OH_Rect, screen capture]
+kits: ["Media Kit"]
+description: "Describes how to capture a rectangular area, supported since API version 20. Use a screen capture ID and area parameters to select the area to capture for scenarios such as online classes and game livestreams."
+keywords: [rectangular area capture, OH_Rect, screen capture, OH_AVScreenCapture_SetCaptureArea]
 doctype: guide
 status: active
 ---
@@ -14,7 +14,7 @@ status: active
 <!--Designer: @yxc2-->
 <!--Tester: @zengxi_3007-->
 <!--Adviser: @zzs911-->
-<!-- md-trans-meta sourceCommit=f0edcc5b8e452f430fea062e75d3790a76127758 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=973a8429003e43b7d944f35a1c9926a543cfbd0b translatedAt=2026-12-08T03:52:52.830Z nl=1 -->
 
 ## Basic Concepts
 

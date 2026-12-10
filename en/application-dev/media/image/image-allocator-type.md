@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / Image Processing Services"]
+description: "Describes memory allocation types (SHARE_MEMORY and DMA_ALLOC) and pixel format selection for image decoding in ArkTS. Use DMA zero-copy to reduce texture upload time and memory usage when displaying large images."
+keywords: [memory allocation types, DMA_ALLOC, SHARE_MEMORY, memory optimization, zero-copy, stride, pixel format, YUV, texture upload]
+doctype: guide
+status: active
+---
+
 # Image Decoding Memory Optimization (ArkTS)
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=98aaae3b68453a9166df0ad5a991fef6340bb72c translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=dbdb2f6bafda295ad00c61acc3a71c8eeba0839c translatedAt=2026-12-08T03:24:28.100Z nl=1 -->
 
 When an app performs image decoding, it needs to allocate the corresponding memory. The memory usage depends on the memory allocation type and pixel format. This guide describes different memory types, pixel formats, and how to combine them for optimal decoding performance.
 

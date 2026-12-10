@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / Image Processing Services"]
+description: "Describes how to obtain a SurfaceId and receive images from a camera using the JS-dependent Image C APIs. These APIs no longer receive new features. Use Image_NativeModule instead."
+keywords: [image receiving, Image C API, ImageReceiver, SurfaceId, camera images, JS object dependency, image_receiver_ndk]
+doctype: guide
+status: not_recommended
+---
+
 # Image Receiving
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=f3054bdb416506923db25c5ff525fcc60814ef38 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=dbdb2f6bafda295ad00c61acc3a71c8eeba0839c translatedAt=2026-12-08T03:24:28.100Z nl=1 -->
 
 > **NOTE**
 >
@@ -110,6 +118,10 @@ To obtain input data of an image from a camera, you must request the **ohos.perm
                img.release();
             })
 
+         })
+         .catch((error: BusinessError) => {
+         // The permission request was denied.
+         console.error('Failed to request permission: code=${error.code}, msg=${error.msg}');
          });
       }
 

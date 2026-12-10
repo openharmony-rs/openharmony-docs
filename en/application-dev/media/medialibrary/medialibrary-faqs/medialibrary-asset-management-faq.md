@@ -1,3 +1,11 @@
+---
+kits: ["Media Library Kit"]
+description: "Describes the standard workflow for managing media assets and explains media library URIs and paths. Use the standard operations instead of modifying or constructing media library paths to access files."
+keywords: [media asset management, media library paths, media file URI, media sandbox paths, standard media file operations, media library virtual paths, file operation workflow, adding and deleting media assets]
+doctype: faq
+status: active
+---
+
 # How to Properly Manage Media Assets
 <!--Kit: Media Library Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,6 +13,7 @@
 <!--Designer: @AnakinJiang-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
+<!-- md-trans-meta sourceCommit=6ce2d36b3098492133b63f4da789a5d2634f0737 translatedAt=2026-12-08T03:52:52.830Z nl=1 -->
 
 [Media Library Kit](../photoAccessHelper-overview.md) provides media asset management capabilities, allowing you to access and modify media information in albums.
 

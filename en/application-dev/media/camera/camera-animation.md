@@ -5,7 +5,7 @@
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=34968e3ce4bc07dc58c08178e65c25fc7802cad1 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=05acbab4056672e8dbf5898ac6acbf16e46aa244 translatedAt=2026-12-08T02:45:57.498Z nl=1 -->
 
 When using the camera, transitions such as changing camera modes or switching between front and rear cameras will always involve replacing the preview stream. To enhance user experience, smooth animations can be effectively incorporated. This topic describes how to use preview stream snapshots and how to trigger explicit animations using the [animateToImmediately](../../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#animatetoimmediately23) API provided by ArkUI, to implement three key scene transitions:
 
@@ -234,7 +234,7 @@ The sample code in the following steps (except step 2) is the internal method or
    >
    > Since the [image.createPixelMapFromSurface](../../reference/apis-image-kit/arkts-apis-image-f.md#imagecreatepixelmapfromsurface11) API provided by the graphics framework retrieves a [PixelMap](../../reference/apis-image-kit/arkts-apis-image-PixelMap.md) by capturing the surface, its output differs from the rendering logic of the [XComponent](../../reference/apis-arkui/arkui-ts/ts-basic-components-xcomponent.md) component. You must apply different **rotation compensation to both the image content and the component** based on **whether the front or rear camera is in use**.
 
-   <!-- @[show_blur_anim](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/cameraAnimSample/entry/src/main/ets/pages/Index.ets) -->
+   <!-- @[show_blur_anim](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/cameraAnimSample/entry/src/main/ets/pages/Index.ets) -->    
    
    ``` TypeScript
    private async showBlurAnim() {
@@ -242,7 +242,7 @@ The sample code in the following steps (except step 2) is the internal method or
      // Obtain the surface snapshot.
      let shotPixel = BlurAnimateUtil.getSurfaceShot();
      // The rear camera is used.
-     if (this.curPosition === 0) {
+     if (this.curPosition === 1) {
        Logger.info(TAG, 'showBlurAnim BACK');
        // Rotation compensation of 90° for rear camera snapshots on bar phones.
        await shotPixel.rotate(BlurAnimateUtil.IMG_ROTATE_ANGLE_90);
@@ -312,7 +312,7 @@ The sample code in the following steps (except step 2) is the internal method or
 
    To ensure that the preview stream is not exposed during flip, you must also build a blackout component to mask the XComponent, following the instructions provided in step 2 in [Blackout Animation](#blackout-animation).
 
-   <!-- @[rotate_anim](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/cameraAnimSample/entry/src/main/ets/pages/Index.ets) -->    
+   <!-- @[rotate_anim](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/cameraAnimSample/entry/src/main/ets/pages/Index.ets) -->     
    
    ``` TypeScript
    /**

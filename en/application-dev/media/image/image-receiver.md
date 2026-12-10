@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / Image Processing Services"]
+description: "Describes how to obtain a SurfaceId and receive camera preview frames using ImageReceiver. Listen for imageArrival events to process each frame in real time, for example in dual-channel preview."
+keywords: [ImageReceiver, image receiving, SurfaceId, camera preview stream, dual-channel preview, imageArrival listener, image consumption]
+doctype: guide
+status: active
+---
+
 # Using ImageReceiver to Receive Images
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=9a3394d463a5210a6f65dd41a95393dcad4a2094 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=dbdb2f6bafda295ad00c61acc3a71c8eeba0839c translatedAt=2026-12-08T03:24:28.100Z nl=1 -->
 
 You can use the **ImageReceiver** class to obtain the surface ID of a component, read the latest image or the next image, and release ImageReceiver instances.
 

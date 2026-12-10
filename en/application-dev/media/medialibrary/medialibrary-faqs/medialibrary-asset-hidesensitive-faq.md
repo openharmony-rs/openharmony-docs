@@ -1,3 +1,11 @@
+---
+kits: ["Media Library Kit"]
+description: "Explains why location information may be unavailable when viewing an image. Media Library Kit redacts sensitive EXIF fields by default. Request the MEDIA_LOCATION permission to access location information."
+keywords: [image location, MEDIA_LOCATION permission, sensitive image data, GPS information, missing location information, redaction, image privacy]
+doctype: faq
+status: active
+---
+
 # Geolocation Information Is Missing from Images
 <!--Kit: Media Library Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @liweilu1-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=b58dba3224bad72223acb52f1bfa49789af21175 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=6ce2d36b3098492133b63f4da789a5d2634f0737 translatedAt=2026-12-08T03:52:52.830Z nl=1 -->
 
 ## Symptom
 

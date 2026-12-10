@@ -1,3 +1,11 @@
+---
+kits: ["Media Library Kit"]
+description: "Describes how to use photoAccessHelper to obtain system albums such as Favorites, Videos, and Screenshots and Screen Recordings and retrieve their media assets."
+keywords: [system albums, Favorites, FAVORITE, video album, VIDEO, screenshots and screen recordings album, SCREENSHOT, getAlbums, Album.getAssets]
+doctype: guide
+status: active
+---
+
 # Managing System Albums
 <!--Kit: Media Library Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @liweilu1-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=c89f019bd160f83d0ff52aa7098bfa8e6ffafa79 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=6ce2d36b3098492133b63f4da789a5d2634f0737 translatedAt=2026-12-08T03:52:52.830Z nl=1 -->
 
 The photoAccessHelper module provides APIs for managing system albums, including **Favorites**, **Videos**, and **Screenshots**.
 
@@ -61,7 +69,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
 <!--Del-->
 ### Favoriting an Image or Video (for System Applications Only)
 
-Use [MediaAssetChangeRequest.setFavorite](../../reference/apis-media-library-kit/js-apis-photoAccessHelper-sys.md#setfavorite11) and [PhotoAccessHelper.applyChanges](../../reference/apis-media-library-kit/arkts-apis-photoAccessHelper-PhotoAccessHelper.md#applychanges11) to add an image or video to **Favorites**.
+Use [MediaAssetChangeRequest.setFavorite](../../reference/apis-media-library-kit/arkts-apis-photoAccessHelper-MediaAssetChangeRequest.md#setfavorite) and [PhotoAccessHelper.applyChanges](../../reference/apis-media-library-kit/arkts-apis-photoAccessHelper-PhotoAccessHelper.md#applychanges11) to add an image or video to **Favorites**.
 
 **Prerequisites**
 
@@ -164,7 +172,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
 <!--Del-->
 ### Unfavoriting an Image or Video (for System Applications Only)
 
-Use [MediaAssetChangeRequest.setFavorite](../../reference/apis-media-library-kit/js-apis-photoAccessHelper-sys.md#setfavorite11) and [PhotoAccessHelper.applyChanges](../../reference/apis-media-library-kit/arkts-apis-photoAccessHelper-PhotoAccessHelper.md#applychanges11) to remove an image or video from **Favorites**.
+Use [MediaAssetChangeRequest.setFavorite](../../reference/apis-media-library-kit/arkts-apis-photoAccessHelper-MediaAssetChangeRequest.md#setfavorite) and [PhotoAccessHelper.applyChanges](../../reference/apis-media-library-kit/arkts-apis-photoAccessHelper-PhotoAccessHelper.md#applychanges11) to remove an image or video from **Favorites**.
 
 **Prerequisites**
 

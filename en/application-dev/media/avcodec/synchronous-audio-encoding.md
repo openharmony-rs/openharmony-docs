@@ -485,7 +485,7 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
 
 9. (Optional) Call **OH_AudioCodec_Stop()** to stop the encoder.
 
-   After the encoder is stopped, you can call **OH_AudioCodec_Start()** to start it again. The input and output buffers obtained before the decoder is stopped cannot be reused. You must obtain them again after the decoder is started.
+   After stopping the encoder, you can restart it by calling **OH_AudioCodec_Start()**. Input and output buffers obtained before the encoder was stopped cannot be reused. Obtain new buffers after restarting the encoder.
 
    <!-- @[AudioEncoder::Stop](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/audio_encoder.cpp) -->
    

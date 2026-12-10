@@ -12,7 +12,7 @@ status: active
 <!--Designer: @huyue57-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=50d876e44796b6bb97f6e1d94a887457f2fceccd translatedAt=2026-12-03T08:47:25.495Z nl=2 -->
+<!-- md-trans-meta sourceCommit=17fa4d4162d721c0c02f6a9f7e11fd0e4957d23a translatedAt=2026-12-08T03:52:52.830Z nl=1 -->
 
 Audio-haptic coordinated playback is supported from API version 11.
 

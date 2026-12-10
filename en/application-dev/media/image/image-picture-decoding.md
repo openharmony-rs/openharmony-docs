@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / Image Processing Services"]
+description: "Describes how to decode an image into a Picture using ImageSource and extract the main picture, auxiliary pictures such as an HDR gain map (GAINMAP), and metadata for HDR processing or HEIF decoding."
+keywords: [ImageSource, Picture, Picture decoding, HDR images, GAINMAP, auxiliary pictures, HEIF, main picture]
+doctype: guide
+status: active
+---
+
 # Using ImageSource to Decode Pictures
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=9a5d11ace507ae2a5f05e1e571b2d135f70c7b30 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=dbdb2f6bafda295ad00c61acc3a71c8eeba0839c translatedAt=2026-12-08T03:24:28.100Z nl=1 -->
 
 You can decode an image file in a supported format into a [Picture](image-overview.md#basic-concepts) object for HDR image display, auxiliary picture processing, and other operations in an app or system. Currently supported image file formats include JPEG and HEIF.
 
