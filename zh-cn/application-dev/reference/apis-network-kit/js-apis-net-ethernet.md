@@ -147,6 +147,180 @@ ethernet.getIfaceConfig("eth0").then((data: ethernet.InterfaceConfiguration) => 
 });
 ```
 
+## ethernet.on('interfaceStateChange')
+
+on(type: 'interfaceStateChange', callback: Callback\<InterfaceStateInfo\>): void
+
+注册监听以太网卡状态变化的事件。
+
+该事件在以太网卡接入、移除或链路激活状态变化时触发，注册监听后不会立即收到当前网卡状态的通知，只有状态发生变化时才会触发回调。
+
+同一个回调函数重复调用on只会生效一次，不会收到重复通知；如需注册多个监听，请使用不同的回调函数，各回调函数都会收到事件通知。
+
+**ArkTS-Dyn起始版本**：26.1.0
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**需要权限**：ohos.permission.GET_NETWORK_INFO
+
+**系统能力**：SystemCapability.Communication.NetManager.Ethernet
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名   | 类型                                                   | 必填 | 说明                                     |
+| -------- | ------------------------------------------------------ | ---- | ---------------------------------------- |
+| type     | string                                                 | 是   | 订阅的事件类型。'interfaceStateChange'：注册监听以太网卡状态变化的事件。 |
+| callback | Callback\<[InterfaceStateInfo](#interfacestateinfo)\> | 是   | 回调函数，返回以太网卡状态信息。         |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                 |
+| -------- | ---------------------------------------- |
+| 201      | Permission verification failed. The application does not have the permission required to call the API.                       |
+
+**示例：**
+
+```ts
+import { ethernet } from '@kit.NetworkKit';
+
+ethernet.on('interfaceStateChange', (state: ethernet.InterfaceStateInfo) => {
+  console.info(`on interfaceStateChange = ${JSON.stringify(state)}`);
+});
+ethernet.off('interfaceStateChange');
+```
+
+## ethernet.off('interfaceStateChange')
+
+off(type: 'interfaceStateChange', callback?: Callback\<InterfaceStateInfo\>): void
+
+注销监听以太网卡状态变化的事件。
+
+**ArkTS-Dyn起始版本**：26.1.0
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**需要权限**：ohos.permission.GET_NETWORK_INFO
+
+**系统能力**：SystemCapability.Communication.NetManager.Ethernet
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名   | 类型                                                   | 必填 | 说明                                     |
+| -------- | ------------------------------------------------------ | ---- | ---------------------------------------- |
+| type     | string                                                 | 是   | 取消订阅的事件类型。'interfaceStateChange'：注销监听以太网卡状态变化的事件。 |
+| callback | Callback\<[InterfaceStateInfo](#interfacestateinfo)\> | 否   | 回调函数。可以指定传入callback取消对应的订阅，也可以不指定callback注销所有订阅。         |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                 |
+| -------- | ---------------------------------------- |
+| 201      | Permission verification failed. The application does not have the permission required to call the API.                       |
+
+**示例：**
+
+```ts
+import { ethernet } from '@kit.NetworkKit';
+
+ethernet.on('interfaceStateChange', (state: ethernet.InterfaceStateInfo) => {
+  console.info(`on interfaceStateChange = ${JSON.stringify(state)}`);
+});
+ethernet.off('interfaceStateChange');
+```
+
+## ethernet.onInterfaceStateChange
+
+onInterfaceStateChange(callback: Callback\<InterfaceStateInfo\>): void
+
+注册监听以太网卡状态变化的事件。
+
+该事件在以太网卡接入、移除或链路激活状态变化时触发，注册监听后不会立即收到当前网卡状态的通知，只有状态发生变化时才会触发回调。
+
+同一个回调函数重复调用onInterfaceStateChange只会生效一次，不会收到重复通知；如需注册多个监听，请使用不同的回调函数，各回调函数都会收到事件通知。
+
+**ArkTS-Sta起始版本**：26.1.0
+
+**ArkTS模式**：该接口仅适用于ArkTS-Sta。
+
+**需要权限**：ohos.permission.GET_NETWORK_INFO
+
+**系统能力**：SystemCapability.Communication.NetManager.Ethernet
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名   | 类型                                                   | 必填 | 说明                                     |
+| -------- | ------------------------------------------------------ | ---- | ---------------------------------------- |
+| callback | Callback\<[InterfaceStateInfo](#interfacestateinfo)\> | 是   | 回调函数，返回以太网卡状态信息。         |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                 |
+| -------- | ---------------------------------------- |
+| 201      | Permission verification failed. The application does not have the permission required to call the API.                       |
+
+**示例：**
+
+```ts
+import { ethernet } from '@kit.NetworkKit';
+
+ethernet.onInterfaceStateChange((state: ethernet.InterfaceStateInfo) => {
+  console.info(`onInterfaceStateChange = ${JSON.stringify(state)}`);
+});
+ethernet.offInterfaceStateChange();
+```
+
+## ethernet.offInterfaceStateChange
+
+offInterfaceStateChange(callback?: Callback\<InterfaceStateInfo\>): void
+
+注销监听以太网卡状态变化的事件。
+
+**ArkTS-Sta起始版本**：26.1.0
+
+**ArkTS模式**：该接口仅适用于ArkTS-Sta。
+
+**需要权限**：ohos.permission.GET_NETWORK_INFO
+
+**系统能力**：SystemCapability.Communication.NetManager.Ethernet
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名   | 类型                                                   | 必填 | 说明                                     |
+| -------- | ------------------------------------------------------ | ---- | ---------------------------------------- |
+| callback | Callback\<[InterfaceStateInfo](#interfacestateinfo)\> | 否   | 回调函数。可以指定传入callback取消对应的订阅，也可以不指定callback注销所有订阅。         |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                 |
+| -------- | ---------------------------------------- |
+| 201      | Permission verification failed. The application does not have the permission required to call the API.                       |
+
+**示例：**
+
+```ts
+import { ethernet } from '@kit.NetworkKit';
+
+ethernet.onInterfaceStateChange((state: ethernet.InterfaceStateInfo) => {
+  console.info(`onInterfaceStateChange = ${JSON.stringify(state)}`);
+});
+ethernet.offInterfaceStateChange();
+```
+
 ## ethernet.getMacAddress<sup>14+</sup>
 
 getMacAddress(): Promise\<Array\<MacAddressInfo>>
@@ -306,3 +480,20 @@ ethernet.getEthernetDeviceInfos().then((data: Array<ethernet.EthernetDeviceInfos
 | --------------------- | ---- | -------------------------- |
 | BUILT_IN              | 0    | 以太网设备为内置连接模式。 |
 | EXTERNAL              | 1    | 以太网设备为外接连接模式。例如，以太网设备通过USB连接。 |
+
+## InterfaceStateInfo
+
+监听以太网卡状态变化。
+
+**ArkTS-Dyn起始版本**：26.1.0
+
+**ArkTS-Sta起始版本**：26.1.0
+
+**系统能力**：SystemCapability.Communication.NetManager.Ethernet
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+| 名称   | 类型    | 只读 | 可选 | 说明                                                      |
+| ------ | ------- | ---- | ---- | --------------------------------------------------------- |
+| iface  | string  | 否   | 否   | 以太网卡名称。                                            |
+| active | boolean | 否   | 否   | 以太网卡是否处于激活状态。true表示激活，false表示未激活。该字段仅反映链路状态，不代表网卡已配置IP地址。 |
