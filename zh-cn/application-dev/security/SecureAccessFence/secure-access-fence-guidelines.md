@@ -33,7 +33,7 @@
 
 1. 导入安全访问围栏服务模块。
 2. 构建CLI命令信息（[CliCmdInfo](../../reference/apis-ability-kit/js-apis-abilityToolAccessCtrl.md#clicmdinfo)），指定需要执行的CLI命令及其子命令。
-3. 构建ticket选项（[TicketOptions](../../reference/apis-ability-kit/js-apis-abilityToolAccessCtrl.md#ticketoptions)），设置ticket过期时间。
+3. 构建ticket选项（[TicketParams](../../reference/apis-ability-kit/js-apis-abilityToolAccessCtrl.md#ticketparams)），设置ticket过期时间。
 4. 调用[requestToolTicket()](../../reference/apis-ability-kit/js-apis-abilityToolAccessCtrl.md#abilitytoolaccessctrlrequesttoolticket)接口获取ticket。
 5. 处理返回结果：若ticket不为空，直接用于执行CLI工具；若ticket为空，引导用户授权后重新获取。
 6. 添加错误处理逻辑，处理入参错误、设备锁屏等异常场景。
@@ -50,8 +50,8 @@
 
    <!-- @[import](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/AssetStoreKit/AssetStoreArkTS/entry/src/main/ets/operations/request_tool_ticket.ets) -->
 
-   ```typescript
-   import { abilityToolAccessCtrl } from '@kit.AbilityKit';
+   ``` TypeScript
+   import { abilityToolAccessCtrl } from '@kit.abilityKit';
    import { BusinessError } from '@kit.BasicServicesKit';
    ```
 
@@ -68,10 +68,10 @@
 
 3. 构建ticket选项。
 
-   `ticketExpireTimeMs`为ticket过期时间，单位为毫秒，取值范围1~60000（60秒），默认值10000。详细参数说明请参考[TicketOptions](../../reference/apis-ability-kit/js-apis-abilityToolAccessCtrl.md#ticketoptions)。
+   `ticketExpireTimeMs`为ticket过期时间，单位为毫秒，取值范围1~60000（60秒），默认值10000。详细参数说明请参考[TicketParams](../../reference/apis-ability-kit/js-apis-abilityToolAccessCtrl.md#ticketparams)。
 
    ```typescript
-   let ticketOptions: abilityToolAccessCtrl.TicketOptions = {
+   let ticketParams: abilityToolAccessCtrl.TicketParams = {
      ticketExpireTimeMs: 10000
    };
    ```
@@ -79,7 +79,7 @@
 4. 调用[requestToolTicket()](../../reference/apis-ability-kit/js-apis-abilityToolAccessCtrl.md#abilitytoolaccessctrlrequesttoolticket)接口获取ticket，并处理返回结果和错误。
 
    ```typescript
-   abilityToolAccessCtrl.requestToolTicket(cliCmdInfos, ticketOptions)
+   abilityToolAccessCtrl.requestToolTicket(cliCmdInfos, ticketParams)
      .then((data: abilityToolAccessCtrl.TicketQueryResult) => {
        if (data.ticket) {
          // 用户已授权所有所需权限，获取到已认证的ticket，可用于执行CLI工具
