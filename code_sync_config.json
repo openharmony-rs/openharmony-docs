@@ -5833,9 +5833,9 @@
 				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/ArkData/Udmf/UniformDataTypeDescriptors_C/entry/src/main/cpp/napi_init.cpp",
 				"functions":[
 					{
-						"end_line":28,
+						"end_line":25,
 						"name":"import_module",
-						"start_line":16
+						"start_line":17
 					},
 					{
 						"end_line":77,
