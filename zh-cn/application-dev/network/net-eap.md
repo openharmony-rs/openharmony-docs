@@ -75,7 +75,7 @@
     let result = 1;
     
     let eapData = (eapData:eap.EapData):void => {
-      hilog.info(0x0000, 'testTag', 'rsp result',JSON.stringify(eapData));
+      hilog.info(0x0000, 'testTag', 'rsp result: %{public}s', JSON.stringify(eapData));
       const newBuffer = new Uint8Array(eapData.bufferLen);
       newBuffer.set(eapData.eapBuffer, 0);
       let eapData2: eap.EapData = {
@@ -112,7 +112,7 @@
    let result = 1;
    
    let eapData = (eapData:eap.EapData):void => {
-     hilog.info(0x0000, 'testTag', 'rsp result',JSON.stringify(eapData));
+     hilog.info(0x0000, 'testTag', 'rsp result: %{public}s', JSON.stringify(eapData));
      const newBuffer = new Uint8Array(eapData.bufferLen);
      newBuffer.set(eapData.eapBuffer, 0);
      let eapData2: eap.EapData = {
