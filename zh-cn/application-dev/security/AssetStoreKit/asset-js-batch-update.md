@@ -9,7 +9,7 @@
 
 ## 接口介绍
 
-从版本26.0.0开始，系统提供异步接口[batchUpdate()](../../reference/apis-asset-store-kit/js-apis-asset.md#assetbatchupdate)以便开发者批量更新关键资产。
+从API版本26.0.0开始，系统提供异步接口[batchUpdate()](../../reference/apis-asset-store-kit/js-apis-asset.md#assetbatchupdate)以便开发者批量更新关键资产。
 
 在批量更新关键资产时，关键资产属性的内容（AssetMap）参数如下表所示：
 
@@ -67,8 +67,6 @@
 > **说明：**
 >
 > 以下为批量更新接口的使用示例。
->
-> 在更新前，需确保已有关键资产，可参考[指南文档](asset-js-add.md)新增关键资产，否则将抛出NOT_FOUND错误（错误码24000002）。
 
 批量更新两条关键资产，将别名分别为demo_alias1和demo_alias2的关键资产明文更新为demo_pwd_new1和demo_pwd_new2。
 
