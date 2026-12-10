@@ -116,6 +116,8 @@
     - [OH_Http_Interceptor_Request](capi-netstack-http-interceptor-request.md)
     - [OH_Http_Interceptor_Response](capi-netstack-http-interceptor-response.md)
     - [OH_Http_Interceptor](capi-netstack-http-interceptor.md)
+    - [OH_Http_PerformanceTimingInfo](capi-netstack-http-performancetiminginfo.md)
+    - [OH_Http_ConnectionExtraInfo](capi-netstack-http-connectionextrainfo.md)
     - [Ethernet_MacAddressInfo](capi-netethernet-ethernet-macaddressinfo.md)
     - [Ethernet_MacAddrInfoList](capi-netethernet-ethernet-macaddrinfolist.md)
     - [Ethernet_NetAddr](capi-netethernet-ethernet-netaddr.md)
