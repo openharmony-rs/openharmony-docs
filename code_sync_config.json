@@ -22111,6 +22111,26 @@
 						"start_line":18
 					}
 				]
+			},
+			{
+				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/ArkUISample/EventProject/entry/src/main/ets/pages/drag/DragBackplaneVisible.ets",
+				"functions":[
+					{
+						"end_line":18,
+						"name":"drag_backplane_visible_head",
+						"start_line":16
+					},
+					{
+						"end_line":54,
+						"name":"drag_backplane_visible_source",
+						"start_line":35
+					},
+					{
+						"end_line":80,
+						"name":"drag_backplane_visible_target",
+						"start_line":56
+					}
+				]
 			}
 		]
 	},
