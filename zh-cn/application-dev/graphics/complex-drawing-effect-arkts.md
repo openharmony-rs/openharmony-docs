@@ -24,7 +24,7 @@ status: active
 
 - 着色器效果，如线性渐变、径向渐变等。
 
-- 滤波效果，如模糊效果等。
+- 滤波器效果，如模糊效果等。
 
 
 ## 混合模式
@@ -345,7 +345,7 @@ canvas.detachBrush();
 
 - 具有模糊效果的图像滤波器。
 
-  可通过createBlurImageFilter()接口实现，接口接受4个参数，sigmaX，sigmaY，cTileMode和imageFilter。sigmaX和sigmaY是模糊的标准差，cTileMode是平铺模式，imageFilter是输入的图像滤波器。
+  可通过createBlurImageFilter()接口实现，接口接受4个参数，sigmaX，sigmaY，tileMode和imageFilter。sigmaX和sigmaY是模糊的标准差，tileMode是平铺模式，imageFilter是输入的图像滤波器。
 
   最终效果即为在输入的图像滤波器imageFilter的基础上进行模糊化处理，即滤波器效果可叠加，imageFilter可为空，imageFilter为空则只添加模糊效果。
 
