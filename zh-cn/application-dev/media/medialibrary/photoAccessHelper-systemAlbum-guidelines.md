@@ -83,9 +83,13 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
 2. 调用MediaAssetChangeRequest.setFavorite接口将图片设置为收藏。
 3. 调用PhotoAccessHelper.applyChanges接口提交收藏图片的变更请求。
 
-```ts
+<!-- @[set_favorite_object](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/MediaLibraryKit/SystemAlbumUsageSample/entry/src/main/ets/setfavoriteobjectability/SetFavoriteObjectAbility.ets) --> 
+
+``` TypeScript
 import { dataSharePredicates } from '@kit.ArkData';
 import { photoAccessHelper } from '@kit.MediaLibraryKit';
+
+// ...
 
 async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
   let predicates: dataSharePredicates.DataSharePredicates = new dataSharePredicates.DataSharePredicates();
@@ -96,9 +100,12 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
   };
 
   try {
-    let photoFetchResult: photoAccessHelper.FetchResult<photoAccessHelper.PhotoAsset> = await phAccessHelper.getAssets(fetchOptions);
-    let photoAsset: photoAccessHelper.PhotoAsset = await photoFetchResult.getFirstObject();
-    let assetChangeRequest: photoAccessHelper.MediaAssetChangeRequest = new photoAccessHelper.MediaAssetChangeRequest(photoAsset);
+    let photoFetchResult: photoAccessHelper.FetchResult<photoAccessHelper.PhotoAsset> =
+      await phAccessHelper.getAssets(fetchOptions);
+    let photoAsset: photoAccessHelper.PhotoAsset =
+      await photoFetchResult.getFirstObject();
+    let assetChangeRequest: photoAccessHelper.MediaAssetChangeRequest =
+      new photoAccessHelper.MediaAssetChangeRequest(photoAsset);
     let favoriteState = true;
     assetChangeRequest.setFavorite(favoriteState);
     await phAccessHelper.applyChanges(assetChangeRequest);
@@ -186,28 +193,39 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
 2. 调用MediaAssetChangeRequest.setFavorite接口将图片设置为取消收藏。
 3. 调用PhotoAccessHelper.applyChanges接口提交取消收藏图片的变更请求。
 
+<!-- @[cancel_favorite_object_ability](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/MediaLibraryKit/SystemAlbumUsageSample/entry/src/main/ets/cancelfavoriteobjectability/CancelFavoriteObjectAbility.ets) --> 
 
-```ts
+``` TypeScript
 import { dataSharePredicates } from '@kit.ArkData';
 import { photoAccessHelper } from '@kit.MediaLibraryKit';
 
-async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
-  let predicates: dataSharePredicates.DataSharePredicates = new dataSharePredicates.DataSharePredicates();
+// ...
+async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper){
+  let predicates: dataSharePredicates.DataSharePredicates =
+    new dataSharePredicates.DataSharePredicates();
   let fetchOptions: photoAccessHelper.FetchOptions = {
     fetchColumns: [],
     predicates: predicates
   };
 
   try {
-    let albumFetchResult: photoAccessHelper.FetchResult<photoAccessHelper.Album> = await phAccessHelper.getAlbums(photoAccessHelper.AlbumType.SYSTEM, photoAccessHelper.AlbumSubtype.FAVORITE);
+    let albumFetchResult: photoAccessHelper.FetchResult<photoAccessHelper.Album> =
+      await phAccessHelper.getAlbums(
+        photoAccessHelper.AlbumType.SYSTEM,
+        photoAccessHelper.AlbumSubtype.FAVORITE
+      );
     let album: photoAccessHelper.Album = await albumFetchResult.getFirstObject();
     console.info('get favorite album successfully, albumUri: ' + album.albumUri);
 
-    let photoFetchResult: photoAccessHelper.FetchResult<photoAccessHelper.PhotoAsset> = await album.getAssets(fetchOptions);
-    let photoAsset: photoAccessHelper.PhotoAsset = await photoFetchResult.getFirstObject();
-    console.info('favorite album getAssets successfully, photoAsset displayName: ' + photoAsset.displayName);
+    let photoFetchResult: photoAccessHelper.FetchResult<photoAccessHelper.PhotoAsset> =
+      await album.getAssets(fetchOptions);
+    let photoAsset: photoAccessHelper.PhotoAsset =
+      await photoFetchResult.getFirstObject();
+    console.info('favorite album getAssets successfully, photoAsset displayName: ' +
+      photoAsset.displayName);
 
-    let assetChangeRequest: photoAccessHelper.MediaAssetChangeRequest = new photoAccessHelper.MediaAssetChangeRequest(photoAsset);
+    let assetChangeRequest: photoAccessHelper.MediaAssetChangeRequest =
+      new photoAccessHelper.MediaAssetChangeRequest(photoAsset);
     let favoriteState = false;
     assetChangeRequest.setFavorite(favoriteState);
     await phAccessHelper.applyChanges(assetChangeRequest);
@@ -332,12 +350,20 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
 1. 设置获取截屏和录屏相册的参数为photoAccessHelper.AlbumType.SYSTEM和photoAccessHelper.AlbumSubtype.SCREENSHOT。
 2. 调用PhotoAccessHelper.getAlbums接口获取截屏和录屏相册。
 
-```ts
+<!-- @[get_screenshot_album_objects](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/MediaLibraryKit/SystemAlbumUsageSample/entry/src/main/ets/getscreenshotalbumobjects/GetScreenShotAlbumObjects.ets) --> 
+
+``` TypeScript
+import { dataSharePredicates } from '@kit.ArkData';
 import { photoAccessHelper } from '@kit.MediaLibraryKit';
+
+// ...
 
 async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
   try {
-    let fetchResult: photoAccessHelper.FetchResult<photoAccessHelper.Album> = await phAccessHelper.getAlbums(photoAccessHelper.AlbumType.SYSTEM, photoAccessHelper.AlbumSubtype.SCREENSHOT);
+    let fetchResult: photoAccessHelper.FetchResult<photoAccessHelper.Album> = await phAccessHelper.getAlbums(
+      photoAccessHelper.AlbumType.SYSTEM,
+      photoAccessHelper.AlbumSubtype.SCREENSHOT
+    );
     let album: photoAccessHelper.Album = await fetchResult.getFirstObject();
     console.info('get screenshot album successfully, albumUri: ' + album.albumUri);
     fetchResult.close();
@@ -365,23 +391,31 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
 3. 调用Album.getAssets接口获取媒体资源。
 4. 调用[FetchResult.getFirstObject](../../reference/apis-media-library-kit/arkts-apis-photoAccessHelper-FetchResult.md#getfirstobject-1)接口获取第一个媒体资源。
 
-```ts
+<!-- @[get_screenshot_media_assets](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/MediaLibraryKit/SystemAlbumUsageSample/entry/src/main/ets/getscreenshotmediaassets/GetScreenShotMediaAssets.ets) --> 
+
+``` TypeScript
 import { dataSharePredicates } from '@kit.ArkData';
 import { photoAccessHelper } from '@kit.MediaLibraryKit';
 
+// ...
+
 async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
-  let predicates: dataSharePredicates.DataSharePredicates = new dataSharePredicates.DataSharePredicates();
+ let predicates: dataSharePredicates.DataSharePredicates = new dataSharePredicates.DataSharePredicates();
   let fetchOptions: photoAccessHelper.FetchOptions = {
     fetchColumns: [],
     predicates: predicates
   };
 
   try {
-    let albumFetchResult: photoAccessHelper.FetchResult<photoAccessHelper.Album> = await phAccessHelper.getAlbums(photoAccessHelper.AlbumType.SYSTEM, photoAccessHelper.AlbumSubtype.SCREENSHOT);
+    let albumFetchResult: photoAccessHelper.FetchResult<photoAccessHelper.Album> = await phAccessHelper.getAlbums(
+      photoAccessHelper.AlbumType.SYSTEM,
+      photoAccessHelper.AlbumSubtype.SCREENSHOT
+    );
     let album: photoAccessHelper.Album = await albumFetchResult.getFirstObject();
     console.info('get screenshot album successfully, albumUri: ' + album.albumUri);
 
-    let screenshotFetchResult: photoAccessHelper.FetchResult<photoAccessHelper.PhotoAsset> = await album.getAssets(fetchOptions);
+    let screenshotFetchResult: photoAccessHelper.FetchResult<photoAccessHelper.PhotoAsset> =
+      await album.getAssets(fetchOptions);
     let photoAsset: photoAccessHelper.PhotoAsset = await screenshotFetchResult.getFirstObject();
     console.info('screenshot album getAssets successfully, photoAsset displayName: ' + photoAsset.displayName);
     screenshotFetchResult.close();
