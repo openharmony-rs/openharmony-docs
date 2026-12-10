@@ -180,7 +180,7 @@ The parameter value does not meet specifications.
 ### 操作失败
 **错误信息**
 
-Operation failed.
+Internal system error. For example, Internal object is invalid.
 
 **错误描述**
 

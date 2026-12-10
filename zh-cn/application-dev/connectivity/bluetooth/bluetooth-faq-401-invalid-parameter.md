@@ -37,7 +37,6 @@ bleScanner.startScan等接口的底层由C/C++实现。在应用侧调用这些�
 以bleScanner.startScan接口为例，示例代码如下：
 
 ```ts
-import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 import { ble } from '@kit.ConnectivityKit';
 
 let manufactureId: number | undefined = undefined; // 模拟实际业务中可能为空的值
@@ -80,6 +79,6 @@ try {
     bleScanner.startScan([scanFilter], scanOptions);
     console.info('startScan success');
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
