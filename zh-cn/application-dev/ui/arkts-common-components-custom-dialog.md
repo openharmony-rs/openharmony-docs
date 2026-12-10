@@ -504,15 +504,15 @@ CustomDialog是自定义弹出框，可用于广告、中奖、警告、软件�
       }
     
       onCancel(): void {
-        hilog.info(DOMAIN, 'testTag', 'testTag', 'Callback when the first button is clicked');
+        hilog.info(DOMAIN, 'testTag', 'Callback when the first button is clicked');
       }
     
       onAccept(): void {
-        hilog.info(DOMAIN, 'testTag', 'testTag', 'Callback when the second button is clicked');
+        hilog.info(DOMAIN, 'testTag', 'Callback when the second button is clicked');
       }
     
       exitApp(): void {
-        hilog.info(DOMAIN, 'testTag', 'testTag', 'Click the callback in the blank area');
+        hilog.info(DOMAIN, 'testTag', 'Click the callback in the blank area');
       }
     
       build(): void {
