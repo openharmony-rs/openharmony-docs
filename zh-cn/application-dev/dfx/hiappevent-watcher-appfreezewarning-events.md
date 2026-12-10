@@ -105,5 +105,5 @@
 | sys_free_mem | number | 空闲内存大小，单位为KB。|
 | sys_avail_mem | number | 可用内存大小，单位为KB。|
 | sys_total_mem | number | 总内存大小，单位为KB。|
-| vm_heap_total_size | number | 主虚拟机总堆内存大小，单位为KB。 |
-| vm_heap_used_size | number | 主虚拟机的生命周期过程中，持续统计存活对象的大小，单位为KB。|
+| vm_heap_total_size | number | 主虚拟机总堆内存大小，单位为byte。 |
+| vm_heap_used_size | number | 主虚拟机的生命周期过程中，持续统计存活对象的大小，单位为byte。|
