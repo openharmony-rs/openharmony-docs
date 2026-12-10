@@ -218,8 +218,8 @@ export struct CalendarDialog {
       .padding({ left: 12, right: 12 })
     }
     // ...
-    // 请将$r('app.string.CustomDialog_calender')替换为实际资源文件，在本示例中该资源文件的value值为"日历选择器弹窗"
-    .title($r('app.string.CustomDialog_calender'))
+    // 请将$r('app.string.CustomDialog_calendar')替换为实际资源文件，在本示例中该资源文件的value值为"日历选择器弹窗"
+    .title($r('app.string.CustomDialog_calendar'))
   }
 }
 ```
