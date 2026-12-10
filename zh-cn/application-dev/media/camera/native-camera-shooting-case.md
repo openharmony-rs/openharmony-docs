@@ -126,7 +126,7 @@
     Camera_ErrorCode NDKCamera::RegisterBufferCb(void* cb) {
         OH_LOG_INFO(LOG_APP, " RegisterBufferCb start");
         if (cb == nullptr) {
-            OH_LOG_INFO(LOG_APP, " RegisterBufferCb invalid error");
+            OH_LOG_ERROR(LOG_APP, " RegisterBufferCb invalid error");
             return CAMERA_INVALID_ARGUMENT;
         }
         bufferCb = cb;
@@ -486,19 +486,19 @@
         if (ret != CAMERA_OK) {
             OH_LOG_ERROR(LOG_APP, "Delete Cameras failed.");
         } else {
-            OH_LOG_ERROR(LOG_APP, "OH_CameraManager_DeleteSupportedCameras. ok");
+            OH_LOG_INFO(LOG_APP, "OH_CameraManager_DeleteSupportedCameras. ok");
         }
         ret = OH_CameraManager_DeleteSupportedCameraOutputCapability(cameraManager, cameraOutputCapability);
         if (ret != CAMERA_OK) {
             OH_LOG_ERROR(LOG_APP, "Delete Cameras failed.");
         } else {
-            OH_LOG_ERROR(LOG_APP, "OH_CameraManager_DeleteSupportedCameraOutputCapability. ok");
+            OH_LOG_INFO(LOG_APP, "OH_CameraManager_DeleteSupportedCameraOutputCapability. ok");
         }
         ret = OH_Camera_DeleteCameraManager(cameraManager);
         if (ret != CAMERA_OK) {
             OH_LOG_ERROR(LOG_APP, "Delete Cameras failed.");
         } else {
-            OH_LOG_ERROR(LOG_APP, "OH_Camera_DeleteCameraManager. ok");
+            OH_LOG_INFO(LOG_APP, "OH_Camera_DeleteCameraManager. ok");
         }
     }
     ```

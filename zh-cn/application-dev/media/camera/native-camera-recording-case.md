@@ -333,7 +333,7 @@
         if (ret == CAMERA_OK) {
             OH_LOG_INFO(LOG_APP, "OH_CaptureSession_Stop success ");
         } else {
-            OH_LOG_ERROR(LOG_APP, "OH_CaptureSession_Stop failed. %d ", ret);
+            OH_LOG_ERROR(LOG_APP, "OH_CaptureSession_Stop failed. %{public}d.", ret);
         }
 
         // 释放相机输入流。
@@ -341,7 +341,7 @@
         if (ret == CAMERA_OK) {
             OH_LOG_INFO(LOG_APP, "OH_CameraInput_Close success ");
         } else {
-            OH_LOG_ERROR(LOG_APP, "OH_CameraInput_Close failed. %d ", ret);
+            OH_LOG_ERROR(LOG_APP, "OH_CameraInput_Close failed. %{public}d.", ret);
         }
 
         // 释放预览输出流。
@@ -349,7 +349,7 @@
         if (ret == CAMERA_OK) {
             OH_LOG_INFO(LOG_APP, "OH_PreviewOutput_Release success ");
         } else {
-            OH_LOG_ERROR(LOG_APP, "OH_PreviewOutput_Release failed. %d ", ret);
+            OH_LOG_ERROR(LOG_APP, "OH_PreviewOutput_Release failed. %{public}d.", ret);
         }
 
         // 释放录像输出流。
@@ -357,7 +357,7 @@
         if (ret == CAMERA_OK) {
             OH_LOG_INFO(LOG_APP, "OH_VideoOutput_Release success ");
         } else {
-            OH_LOG_ERROR(LOG_APP, "OH_VideoOutput_Release failed. %d ", ret);
+            OH_LOG_ERROR(LOG_APP, "OH_VideoOutput_Release failed. %{public}d.", ret);
         }
 
         // 释放会话。
@@ -365,7 +365,7 @@
         if (ret == CAMERA_OK) {
             OH_LOG_INFO(LOG_APP, "OH_CaptureSession_Release success ");
         } else {
-            OH_LOG_ERROR(LOG_APP, "OH_CaptureSession_Release failed. %d ", ret);
+            OH_LOG_ERROR(LOG_APP, "OH_CaptureSession_Release failed. %{public}d.", ret);
         }
 
         // 资源释放。

@@ -103,7 +103,7 @@
          console.info(`cameraId : ${cameraArray[index].cameraId}`);  // 获取相机ID。
          console.info(`cameraPosition : ${cameraArray[index].cameraPosition}`);  // 获取相机位置。
          console.info(`cameraType : ${cameraArray[index].cameraType}`);  // 获取相机类型。
-         console.info(`isLogicalCamera : ${cameraArray[index].isLogicalCamera}`);  // 获取相机连接类型。
+         console.info(`isLogicalCamera : ${cameraArray[index].isLogicalCamera}`);  // 是否是逻辑相机。
        }
        // 过滤掉逻辑相机，只保留物理相机。
        cameraArray = cameraArray.filter((item: camera.CameraDevice) => !item.isLogicalCamera);
