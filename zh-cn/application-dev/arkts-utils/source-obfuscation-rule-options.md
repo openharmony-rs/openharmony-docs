@@ -14,7 +14,7 @@ status: active
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
 
-从API version 10开始，ArkGuard提供混淆配置选项来控制混淆效果。开发者可在[obfuscation-rules.txt](./source-obfuscation-guide.md#混淆配置文件)文件中自定义这些选项。若开启混淆但未配置任何选项，则仅应用默认混淆效果，即混淆局部变量和参数名。
+从API版本10开始，ArkGuard提供混淆配置选项来控制混淆效果。开发者可在[obfuscation-rules.txt](./source-obfuscation-guide.md#混淆配置文件)文件中自定义这些选项。若开启混淆但未配置任何选项，则仅应用默认混淆效果，即混淆局部变量和参数名。
 
 ## 混淆选项汇总
 
@@ -101,14 +101,14 @@ status: active
   }
   ```
 
-* 从API版本26.1.0开始，支持自动将`@Monitor`、`@SyncMonitor`装饰器中以下监听路径涉及的属性名加入白名单，这些属性名不会被混淆，无需手动配置：
+* 从API版本26.1.0开始，支持将`@Monitor`、`@SyncMonitor`装饰器中监听路径涉及的属性名自动加入白名单，这些属性名不会被混淆，无需手动配置。具体规则如下：
 
   * 普通属性和多层属性：例如，`@Monitor('person.name')`会保留`person`和`name`。
   * 数组下标：例如，`@Monitor('items.0.name')`会保留`items`和`name`，数字`0`作为数组下标处理，不加入属性白名单。
   * 路径末尾的通配符：从API版本26.0.0开始，`@Monitor`支持通过配置项开启通配符监听。例如，`@Monitor({ enableWildcard: true }, 'person.address.*')`会保留`person`和`address`，不会因此保留`address`对象的全部属性。从API版本23开始，`@SyncMonitor`支持直接使用此类通配符路径，例如`@SyncMonitor('person.address.*')`。上述路径属性名的自动加白能力均从API版本26.1.0开始支持。
   * 字面量表达式：支持纯字符串拼接，例如`'person' + '.name'`；支持仅包含字符串、数字、布尔值或`null`字面量替换项的模板字符串，例如`` `items.${0}.name` ``。
 
-  变量引用（包括`const`常量）、枚举、函数调用等表达式不支持自动收集，需要使用[-keep-property-name](./source-obfuscation-keep-options.md#-keep-property-name)保留实际监听路径中的属性名。仅保留用于存放监听路径的变量名，不能保护路径中的属性名。通配符仅支持路径末尾的独立`*`，不支持`person.*.name`或`person.na*`等写法。
+  变量引用（包括`const`常量）、枚举、函数调用等表达式不支持自动收集，需要使用[-keep-property-name](./source-obfuscation-keep-options.md#-keep-property-name)保留实际监听路径中的属性名。否则，监听路径中的属性名将被混淆，可能导致运行时监听失败。仅保留用于存放监听路径的变量名，不能保护路径中的属性名。通配符仅支持路径末尾的独立`*`，不支持`person.*.name`或`person.na*`等写法。
 
 * 被保留选项[-keep-property-name](./source-obfuscation-keep-options.md#-keep-property-name)指定的属性名不会被混淆。
 * SDK API列表中的属性名不会被混淆。SDK API列表是构建时从SDK中自动提取出来的一个名称列表。其缓存文件为systemApiCache.json，路径为工程目录/build/default/cache/{...}/release/obfuscation。
@@ -455,7 +455,7 @@ status: active
 
 该选项支持输出未混淆名单和全量白名单，并支持配置**filepath**。**filepath**为可选参数，仅支持相对路径。相对路径的起始位置为混淆配置文件的当前目录。**filepath**参数中的文件名请以`.json`为后缀。
 
-从API version 18开始，支持输出未混淆名单和全量白名单。
+从API版本18开始，支持输出未混淆名单和全量白名单。
 
 当**filepath**参数缺省时，未混淆名单（keptNames.json）和全量白名单（whitelist.json）默认输出到缓存路径`build/default/cache/{...}/release/obfuscation`中。
 
@@ -517,7 +517,7 @@ status: active
 
 如果开发者需要混淆这部分代码，需要配置`-extra-options strip-language-default`选项。
 
-从API version 18开始，支持此选项。
+从API版本18开始，支持此选项。
 
 开发者可通过以下方式确定混淆工具默认保留的API的具体减少范围：
 
@@ -529,7 +529,7 @@ status: active
 
 需要混淆这部分代码时，配置`-extra-options strip-system-api-args`选项。
 
-从API version 18开始，支持此选项。
+从API版本18开始，支持此选项。
 
 系统API白名单文件（systemApiCache.json）的ReservedLocalNames、ReservedPropertyNames和ReservedGlobalNames字段可以查看系统API白名单的具体内容。系统API白名单文件位于模块目录下build/default/cache/{...}/release/obfuscation路径中，记录了SDK中的接口与属性名称，与其重名的源码不会被混淆。
 
@@ -543,7 +543,7 @@ status: active
 
 开发者可通过配置`-extra-options strip-not-compiled-module-name`选项来混淆与未参与编译的模块同名的文件。
 
-从API version 22开始，支持此选项。
+从API版本22开始，支持此选项。
 
 开启该选项后，仅编译的模块及其直接和间接依赖的本地源码HAR模块名称加入混淆白名单，其余模块名称不会被保留。
 
@@ -588,7 +588,7 @@ status: active
   ```
 
 ## -keep-parameter-names
-从API version 18开始，支持保留声明文件中对外接口的参数名称。开启此选项后，有如下效果：
+从API版本18开始，支持保留声明文件中对外接口的参数名称。开启此选项后，有如下效果：
 - 对于函数与类中成员方法，如果函数或方法名称没有被混淆，则保留其参数名称。
 - 对于类的构造器，如果类名没有被混淆，则保留构造器中的参数名称。
 
@@ -601,7 +601,7 @@ status: active
 ## -enable-lib-obfuscation-options  
 配置此开关后，依赖模块的混淆选项将被合并到当前编译模块的混淆配置中。
 
-从API version 18开始，支持此选项。
+从API版本18开始，支持此选项。
 
 混淆配置分为[混淆选项](#混淆选项汇总)和[保留选项](./source-obfuscation-keep-options.md)：
 - **默认情况下**，生效的混淆配置为当前编译模块的混淆配置与依赖模块的保留选项的合并结果。  
@@ -611,7 +611,7 @@ status: active
 
 ## -use-keep-in-source
 
-从API version 19开始，支持在`.ts`和`.ets`源码中通过以下两种注释标记到白名单中，不支持在声明文件中使用。
+从API版本19开始，支持在`.ts`和`.ets`源码中通过以下两种注释标记到白名单中，不支持在声明文件中使用。
 
 `// @KeepSymbol`：用来标记需要保留的名称，通常写在代码上一行，表示该名称在编译时不会被混淆。
 
@@ -757,7 +757,7 @@ status: active
 
     仅支持标记并保留注解声明。标记注解成员无效，注解成员本身不会被混淆。
 
-    从API version 20开始，支持标记注解声明。
+    从API版本20开始，支持标记注解声明。
 
     <!-- @[etsOptionExample_useKeepInSource](https://gitcode.com/openharmony/applications_app_samples/blob/OpenHarmony_feature_sta_20260331/code/DocsSample/ArkTS/ArkTSCompilationToolchain/ArkGuardForSourceCodeObfuscation/ArkGuardObfuscationAbility/entry/src/main/ets/arkguardability/ArkGuardAbility.ets) -->    
     
@@ -825,7 +825,7 @@ enum MyEnum {
 
 ## -keep-object-props
 
-从API version 23开始，支持使用-keep-object-props配置选项保留对象字面量中的属性名称和字符串属性名称。使用方法如下：
+从API版本23开始，支持使用-keep-object-props配置选项保留对象字面量中的属性名称和字符串属性名称。使用方法如下：
 
 - 仅开启属性混淆（-enable-property-obfuscation）时，配置保留对象字面量（-keep-object-props）选项后，对象字面量中的属性名称会被收集到白名单中，不会被混淆。
 
@@ -900,7 +900,7 @@ const complexComputedPropertyObj = {
 ```
 
 ## -remove-nosideeffects-calls
-从API version 23开始，支持删除指定名称的方法调用，要求方法调用的返回值未被使用。该功能适用于删除自定义日志方法调用等场景。  
+从API版本23开始，支持删除指定名称的方法调用，要求方法调用的返回值未被使用。该功能适用于删除自定义日志方法调用等场景。  
 
 支持的方法调用方式有如下几种：  
 
