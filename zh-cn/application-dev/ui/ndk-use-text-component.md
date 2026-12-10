@@ -317,9 +317,11 @@ if (span != nullptr) {
         {.f32 = 5.0f},       // 左上角半径
         {.f32 = 5.0f},       // 右上角半径
         {.f32 = 5.0f},       // 左下角半径
-        {.f32 = 5.0f}        // 右下角半径
+        {.f32 = 5.0f},       // 右下角半径
+        {.f32 = 2.0f},       // 边框宽度
+        {.u32 = COLOR_RED}   // 边框颜色
     };
-    ArkUI_AttributeItem spanBackgroundItem = {.value = spanBackground, .size = VALUE_5};
+    ArkUI_AttributeItem spanBackgroundItem = {.value = spanBackground, .size = VALUE_7};
     Manager::nodeAPI_->setAttribute(span, NODE_SPAN_TEXT_BACKGROUND_STYLE, &spanBackgroundItem);
 
     // 文本基线的偏移量属性
@@ -329,7 +331,7 @@ if (span != nullptr) {
     // 设置字体粗细
     ArkUI_NumberValue fontWeight = {.i32 = ARKUI_FONT_WEIGHT_W500};
     ArkUI_AttributeItem fontWeightItem = {&fontWeight, VALUE_1};
-    Manager::nodeAPI_->setAttribute(span, NODE_IMMUTABLE_FONT_WEIGHT, &fontWeightItem);
+    Manager::nodeAPI_->setAttribute(span, NODE_FONT_WEIGHT, &fontWeightItem);
     ArkUI_NumberValue fontWeight1 = {.i32 = ARKUI_FONT_WEIGHT_W500};
     ArkUI_AttributeItem fontWeight1Item = {&fontWeight1, VALUE_1};
     Manager::nodeAPI_->setAttribute(text, NODE_IMMUTABLE_FONT_WEIGHT, &fontWeight1Item);

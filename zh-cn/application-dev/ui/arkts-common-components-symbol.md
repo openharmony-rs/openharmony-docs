@@ -656,7 +656,7 @@ struct SymbolMusicDemo {
         }
       }
 
-      Divider().width(5).color(this.fontColorValue1).width('98%')
+      Divider().color(this.fontColorValue1).width('98%')
       Column() {
         // 请将$r('app.string.off')替换为实际资源文件，在本示例中该资源文件的value值为"关闭"
         Text($r('app.string.off'))
