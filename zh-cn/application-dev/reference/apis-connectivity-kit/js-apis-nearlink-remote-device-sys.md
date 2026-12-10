@@ -451,7 +451,7 @@ import { remoteDevice } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
 try {
-  let addr: string = '11:22:33:44:AA:FF'; // 远端设备地址，可通过扫描获取
+  let addr: string = '11:22:33:44:AA:FF'; // 已与本端设备配对的远端设备地址
   let device: remoteDevice.RemoteDevice = remoteDevice.createRemoteDevice(addr);
   // 使能自动连接，同一远端设备只需调用一次
   device.enableAutoConnect().then(() => {
@@ -507,7 +507,7 @@ import { remoteDevice } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
 try {
-  let addr: string = '11:22:33:44:AA:FF'; // 远端设备地址，可通过扫描获取
+  let addr: string = '11:22:33:44:AA:FF'; // 已使能自动连接的远端设备地址
   let device: remoteDevice.RemoteDevice = remoteDevice.createRemoteDevice(addr);
   // 取消自动连接使能，不会断开已建立的连接
   device.disableAutoConnect().then(() => {
