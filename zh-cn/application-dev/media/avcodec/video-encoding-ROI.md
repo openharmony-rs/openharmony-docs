@@ -234,35 +234,36 @@ Surface模式下，相机将视频帧输出到OH_NativeImage的Surface上，开�
    <!-- @[roi_buffer_roi_assembly](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/ROISample/entry/src/main/cpp/capbilities/render/render_thread.cpp) -->
    
    ``` C++
-   if (currentRoiStr.empty()) {
-       return "";
-   }
-   uint32_t roiCount = 0;
-   OH_AVErrCode roiRet = OH_VideoMetadata_GetRoiCount(currentRoiStr.c_str(), &roiCount);
-   if (roiRet != AV_ERR_OK || roiCount == 0) {
-       return "";
-   }
-   std::vector<OH_AVFormat*> parsedFormats(roiCount, nullptr);
-   uint32_t actualCount = 0;
-   roiRet = OH_VideoMetadata_ParseRoiString(currentRoiStr.c_str(), parsedFormats.data(),
-                                            roiCount, &actualCount);
-   if (roiRet != AV_ERR_OK || actualCount == 0) {
-       return "";
-   }
-   char *assembledStr = nullptr;
-   for (uint32_t i = 0; i < actualCount; i++) {
-       if (parsedFormats[i] != nullptr) {
-           OH_AVFormat_SetIntValue(parsedFormats[i], OH_MD_KEY_VIDEO_METADATA_ROI_DELTA_QP,
-               ROI_DELTA_QP);
-           OH_VideoMetadata_AppendRoiString(&assembledStr, parsedFormats[i]);
-           OH_AVFormat_Destroy(parsedFormats[i]);
-           parsedFormats[i] = nullptr;
+   std::string RenderThread::AssembleRoiString(const std::string &currentRoiStr)
+   {
+       if (currentRoiStr.empty()) {
+           return ";";
        }
-   }
-   std::string result;
-   if (assembledStr != nullptr) {
-       result = std::string(assembledStr);
+       uint32_t roiCount = 0;
+       OH_AVErrCode roiRet = OH_VideoMetadata_GetRoiCount(currentRoiStr.c_str(), &roiCount);
+       if (roiRet != AV_ERR_OK || roiCount == 0) {
+           return ";";
+       }
+       std::vector<OH_AVFormat*> parsedFormats(roiCount, nullptr);
+       uint32_t actualCount = 0;
+       roiRet = OH_VideoMetadata_ParseRoiString(currentRoiStr.c_str(), parsedFormats.data(),
+                                                roiCount, &actualCount);
+       if (roiRet != AV_ERR_OK || actualCount == 0) {
+           return ";";
+       }
+       char *assembledStr = nullptr;
+       for (uint32_t i = 0; i < actualCount; i++) {
+           if (parsedFormats[i] != nullptr) {
+               OH_AVFormat_SetIntValue(parsedFormats[i], OH_MD_KEY_VIDEO_METADATA_ROI_DELTA_QP,
+                   ROI_DELTA_QP);
+               OH_VideoMetadata_AppendRoiString(&assembledStr, parsedFormats[i]);
+               OH_AVFormat_Destroy(parsedFormats[i]);
+               parsedFormats[i] = nullptr;
+           }
+       }
+       std::string result = assembledStr != nullptr ? assembledStr : ";";
        free(assembledStr);
+       return result;
    }
    ```
 
@@ -296,7 +297,7 @@ Surface模式下，相机将视频帧输出到OH_NativeImage的Surface上，开�
 
    > **说明：**
    >
-   > 当相机帧未检测到ROI区域时，`assembledRoiStr`为空字符串。方式一不支持空字符串，需写入无位置信息的字符串（如"Clear"或";"）。具体参考[生效机制说明](#生效机制说明)。
+   > 当未能组装出有效ROI配置时，`AssembleRoiString`返回`";"`。将该值写入当前帧的NativeBuffer元数据后，编码器对该帧进行普通编码。具体参考[生效机制说明](#生效机制说明)。
 
 6. 将Buffer提交给编码器并释放资源。
 
