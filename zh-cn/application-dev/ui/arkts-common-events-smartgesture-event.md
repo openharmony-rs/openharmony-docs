@@ -97,7 +97,7 @@
    Button(`按钮A / 点击=${this.btn0Count}`)
      .id('btn_a')
      .width('100%')
-     // 标记组件为智慧手势目标：action指定手势动作类型，enabled控制是否响应，selectable控制是否可被选中
+     // 标记组件为智慧手势目标：action指定响应优先级，enabled控制是否响应，selectable控制是否可被选中
      .smartGestureShortcut({ action: GestureShortcut.PRIMARY, enabled: true, selectable: true })
      .onClick(() => {
        this.btn0Count += 1;
@@ -138,7 +138,7 @@
        // 构造手势处理结果，参数true表示消费本次手势，后续回调不再执行
        const resolution = new GestureHandlingResolution(true);
    
-       // 敲一敲手势意图，需执行点击操作
+       // 敲一敲操作意图，需执行点击操作
        if (proposal.action === SmartGestureAction.CLICK) {
          if (nodeId) {
            // 通过组件id获取对应的FrameNode，用于构造点击动作提案
@@ -148,7 +148,7 @@
              resolution.selectedProposal = new ClickActionProposal(node);
            }
          }
-       // 划一划手势意图，需切换选中组件
+       // 划一划操作意图，需切换选中组件
        } else if (proposal.action === SmartGestureAction.SELECT) {
          if (nodeId) {
            const node = this.getUIContext().getFrameNodeById(nodeId);
@@ -157,7 +157,7 @@
              resolution.selectedProposal = new SelectActionProposal(node);
            }
          }
-       // 划一划手势意图，需滚动容器内容，滚动距离200vp
+       // 划一划操作意图，需滚动容器内容，滚动距离200vp
        } else if (proposal.action === SmartGestureAction.SCROLL_FORWARD) {
          // ScrollActionProposal的目标节点为滚动容器而非按钮，此处通过容器id获取Scroll的FrameNode
          const node = this.getUIContext().getFrameNodeById('long_scroll');
@@ -217,7 +217,7 @@ struct Demo1 {
     // 构造手势处理结果，参数true表示消费本次手势，后续回调不再执行
     const resolution = new GestureHandlingResolution(true);
 
-    // 敲一敲手势意图，需执行点击操作
+    // 敲一敲操作意图，需执行点击操作
     if (proposal.action === SmartGestureAction.CLICK) {
       if (nodeId) {
         // 通过组件id获取对应的FrameNode，用于构造点击动作提案
@@ -227,7 +227,7 @@ struct Demo1 {
           resolution.selectedProposal = new ClickActionProposal(node);
         }
       }
-    // 划一划手势意图，需切换选中组件
+    // 划一划操作意图，需切换选中组件
     } else if (proposal.action === SmartGestureAction.SELECT) {
       if (nodeId) {
         const node = this.getUIContext().getFrameNodeById(nodeId);
@@ -236,7 +236,7 @@ struct Demo1 {
           resolution.selectedProposal = new SelectActionProposal(node);
         }
       }
-    // 划一划手势意图，需滚动容器内容，滚动距离200vp
+    // 划一划操作意图，需滚动容器内容，滚动距离200vp
     } else if (proposal.action === SmartGestureAction.SCROLL_FORWARD) {
       // ScrollActionProposal的目标节点为滚动容器而非按钮，此处通过容器id获取Scroll的FrameNode
       const node = this.getUIContext().getFrameNodeById('long_scroll');
@@ -302,7 +302,7 @@ struct Demo1 {
         Button(`按钮A / 点击=${this.btn0Count}`)
           .id('btn_a')
           .width('100%')
-          // 标记组件为智慧手势目标：action指定手势动作类型，enabled控制是否响应，selectable控制是否可被选中
+          // 标记组件为智慧手势目标：action指定响应优先级，enabled控制是否响应，selectable控制是否可被选中
           .smartGestureShortcut({ action: GestureShortcut.PRIMARY, enabled: true, selectable: true })
           .onClick(() => {
             this.btn0Count += 1;
@@ -391,7 +391,7 @@ struct Demo2 {
     // 构造手势处理结果，参数true表示消费本次手势，后续回调不再执行
     const resolution = new GestureHandlingResolution(true);
 
-    // 敲一敲手势意图，需执行点击操作
+    // 敲一敲操作意图，需执行点击操作
     if (proposal.action === SmartGestureAction.CLICK) {
       if (nodeId) {
         // 通过组件id获取对应的FrameNode，用于构造点击动作提案
@@ -401,7 +401,7 @@ struct Demo2 {
           resolution.selectedProposal = new ClickActionProposal(node);
         }
       }
-    // 划一划手势意图，需切换选中组件
+    // 划一划操作意图，需切换选中组件
     } else if (proposal.action === SmartGestureAction.SELECT) {
       if (nodeId) {
         const node = this.getUIContext().getFrameNodeById(nodeId);
@@ -410,7 +410,7 @@ struct Demo2 {
           resolution.selectedProposal = new SelectActionProposal(node);
         }
       }
-    // 划一划手势意图，需滚动容器内容，滚动距离100vp
+    // 划一划操作意图，需滚动容器内容，滚动距离100vp
     } else if (proposal.action === SmartGestureAction.SCROLL_FORWARD) {
       // ScrollActionProposal的目标节点为滚动容器而非列表项，此处通过容器id获取List的FrameNode
       const node = this.getUIContext().getFrameNodeById('long_list');
@@ -471,7 +471,7 @@ struct Demo2 {
             .borderWidth(1)
             .backgroundColor(index! % 2 === 0 ? '#f6f8fa' : '#ffffff')
             .id(`list_item_${index}`)
-            // 标记组件为智慧手势目标：action指定手势动作类型，enabled控制是否响应，selectable控制是否可被选中
+            // 标记组件为智慧手势目标：action指定响应优先级，enabled控制是否响应，selectable控制是否可被选中
             .smartGestureShortcut({ action: GestureShortcut.PRIMARY, enabled: true, selectable: true })
             .onClick(() => {
               const idx = index ?? 0;
@@ -544,7 +544,7 @@ struct Demo3 {
     // 构造手势处理结果，参数true表示消费本次手势，后续回调不再执行
     const resolution = new GestureHandlingResolution(true);
 
-    // 敲一敲手势意图，需执行点击操作
+    // 敲一敲操作意图，需执行点击操作
     if (proposal.action === SmartGestureAction.CLICK) {
       if (nodeId) {
         // 通过组件id获取对应的FrameNode，用于构造点击动作提案
@@ -554,7 +554,7 @@ struct Demo3 {
           resolution.selectedProposal = new ClickActionProposal(node);
         }
       }
-    // 划一划手势意图，需切换选中组件
+    // 划一划操作意图，需切换选中组件
     } else if (proposal.action === SmartGestureAction.SELECT) {
       if (nodeId) {
         const node = this.getUIContext().getFrameNodeById(nodeId);
@@ -609,7 +609,7 @@ struct Demo3 {
           .borderWidth(1)
           .textAlign(TextAlign.Center)
           .backgroundColor('#e3f2fd')
-          // 标记组件为智慧手势目标：action指定手势动作类型，enabled控制是否响应，selectable控制是否可被选中
+          // 标记组件为智慧手势目标：action指定响应优先级，enabled控制是否响应，selectable控制是否可被选中
           .smartGestureShortcut({ action: GestureShortcut.PRIMARY, enabled: true, selectable: true })
           .onClick(() => {
             this.textClickCount += 1;
@@ -731,7 +731,7 @@ struct Demo4 {
     // 构造手势处理结果，参数true表示消费本次手势，后续回调不再执行
     const resolution = new GestureHandlingResolution(true);
 
-    // 敲一敲手势意图，需执行点击操作
+    // 敲一敲操作意图，需执行点击操作
     if (proposal.action === SmartGestureAction.CLICK) {
       if (nodeId) {
         // 通过组件id获取对应的FrameNode，用于构造点击动作提案
@@ -741,7 +741,7 @@ struct Demo4 {
           resolution.selectedProposal = new ClickActionProposal(node);
         }
       }
-    // 划一划手势意图，需切换选中组件
+    // 划一划操作意图，需切换选中组件
     } else if (proposal.action === SmartGestureAction.SELECT) {
       if (nodeId) {
         const node = this.getUIContext().getFrameNodeById(nodeId);
@@ -750,7 +750,7 @@ struct Demo4 {
           resolution.selectedProposal = new SelectActionProposal(node);
         }
       }
-    // 划一划手势意图，需翻页切换Swiper页面，步长为1表示翻到下一页
+    // 划一划操作意图，需翻页切换Swiper页面，步长为1表示翻到下一页
     } else if (proposal.action === SmartGestureAction.PAGE_FORWARD) {
       // PageSwitchActionProposal的目标节点为Swiper容器而非按钮，此处通过容器id获取Swiper的FrameNode
       const node = this.getUIContext().getFrameNodeById('demo_swiper');
@@ -803,7 +803,7 @@ struct Demo4 {
             .id('page0_btn')
             .width('80%')
             .backgroundColor('#4caf50')
-            // 标记组件为智慧手势目标：action指定手势动作类型，enabled控制是否响应，selectable控制是否可被选中
+            // 标记组件为智慧手势目标：action指定响应优先级，enabled控制是否响应，selectable控制是否可被选中
             .smartGestureShortcut({ action: GestureShortcut.PRIMARY, enabled: true, selectable: true })
             .onClick(() => {
               this.page0Btn += 1;
