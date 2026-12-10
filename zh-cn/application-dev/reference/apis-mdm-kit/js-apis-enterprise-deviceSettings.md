@@ -704,6 +704,100 @@ try {
 }
 ```
 
+## deviceSettings.setEnterpriseDisplayInfo
+
+setEnterpriseDisplayInfo(displayInfo: DisPlayInfo): void
+
+设置企业展示信息。设置后，锁屏与设置首页按本接口设置的规则展示企业定制文案（企业名称）。可通过[getEnterpriseDisplayInfo](#devicesettingsgetenterprisedisplayinfo)查询当前企业展示信息。
+
+<!--RP1--><!--RP1End-->
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_SETTINGS
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| displayInfo | [DisPlayInfo](#displayinfo) | 是 | 企业展示信息，其中enterpriseName字段为JSON文本，用于定义不同语言下的企业名称，以实现国际化的展示。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200012  | Parameter verification failed. |
+| 9200016  | Service timeout. |
+
+**示例：**
+
+```ts
+import { deviceSettings } from '@kit.MDMKit';
+
+try {
+  let displayInfo: deviceSettings.DisPlayInfo = {
+    enterpriseName: '{"default":"zh-Hans","zh-Hans":"有限公司","zh-Hant":"範例企業","en":"ExampleCorp","bo":"ExampleBo","ug":"ExampleUg"}'
+  };
+  deviceSettings.setEnterpriseDisplayInfo(displayInfo);
+  console.info(`Succeeded in setting enterprise display info.`);
+} catch (err) {
+  console.error(`Failed to set enterprise display info. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## deviceSettings.getEnterpriseDisplayInfo
+
+getEnterpriseDisplayInfo(): DisPlayInfo
+
+获取企业展示信息，即锁屏与设置首页展示的企业定制文案（企业名称）。可通过[setEnterpriseDisplayInfo](#devicesettingssetenterprisedisplayinfo)设置企业展示信息。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_SETTINGS
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**返回值：**
+
+| 类型 | 说明 |
+| ---- | ---- |
+| [DisPlayInfo](#displayinfo) | 企业展示信息，enterpriseName字段为JSON文本，用于获取企业信息。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200016  | Service timeout. |
+
+**示例：**
+
+```ts
+import { deviceSettings } from '@kit.MDMKit';
+
+try {
+  let displayInfo: deviceSettings.DisPlayInfo = deviceSettings.getEnterpriseDisplayInfo();
+  console.info(`Succeeded in getting enterprise display info, info: ${JSON.stringify(displayInfo)}`);
+} catch (err) {
+  console.error(`Failed to get enterprise display info. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
 ## deviceSettings.setValueForAccount
 
 setValueForAccount(item: SettingsItem, accountId: number, value: string): void
@@ -1410,3 +1504,17 @@ async function getQuickToggleList(): Promise<void> {
 | HEART_RATE_MEASUREMENT | 45 | 心率测量。当前仅支持手机设备使用。 |
 | VIRTUAL_TOUCHPAD | 46 | 虚拟触控板。当前仅支持平板设备使用。 |
 | SELECT_TO_SPEAK | 47 | 智慧播报。当前仅支持手机、平板设备使用。 |
+
+## DisPlayInfo
+
+企业展示信息。用于设置/查询锁屏与设置首页展示的企业定制文案（企业名称）。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| ---- | ---- | ---- | ---- | ---- |
+| enterpriseName | string | 否 | 否 | 企业名称，其值为按语言分别配置的JSON文本。`{"default":"zh-Hans","zh-Hans":"企业","zh-Hant":"企業","en":"ExampleCorp","bo":"ExampleBo","ug":"ExampleUg"}`。<br>当前仅支持上述5种语言，default为必填字段，表示默认语言；zh-Hans表示简体中文，zh-Hant表示繁体中文，en表示英语，bo表示藏语，ug表示维吾尔语。<br>JSON文本最大长度为4096字符，设置的企业名称长度为1~30个字符。 |
