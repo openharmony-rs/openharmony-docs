@@ -42,16 +42,18 @@ binary-sign-tool -help
 
 | 参数             | 参数说明               |
 | ---------------- | ---------------------- |
-| -keyAlias        | 密钥别名，证书签名时为必填项，不区分大小写。    |
+| -keyAlias        | 密钥别名，证书签名时必填，不区分大小写。    |
 | -keyPwd          | 密钥口令，可选项。 |
-| -appCertFile     | 签名证书文件（证书链，顺序为实体证书-中间CA证书-根证书），证书签名时为必填项。  |
-| -signAlg         | 签名算法，必填项，包括SHA256withECDSA或SHA384withECDSA。 |
-| -keystoreFile    | 密钥库文件，证书签名时为必填项。     |
+| -appCertFile     | 签名证书文件（证书链，顺序为实体证书-中间CA证书-根证书），证书签名时必填。  |
+| -signAlg         | 签名算法，证书签名时必填，包括SHA256withECDSA或SHA384withECDSA。 |
+| -keystoreFile    | 密钥库文件，证书签名时必填。 |
 | -keystorePwd     | 密钥库口令，可选项。 |
 | -inFile          | 输入的原始elf文件，必填项。    |
 | -outFile         | 输出签名后文件，必填项。 |
 | -moduleFile      | 权限module.json文件，可选项。     |
 | -selfSign        | 是否自签名模式，1表示自签名，0表示证书签名，默认为0，可选项。 |
+| -skipCodeSign    | 是否跳过代码签名，true表示跳过，false表示不跳过，默认为false，可选项。不可与-selfSign 1同时使用。<br>从API版本26.1.0开始，支持该参数。 |
+| -quiet           | 是否启用安静模式，true表示启用，false表示不启用，默认为false，可选项。<br>从API版本26.1.0开始，支持该参数。 |
 
 **示例**：
 
@@ -71,11 +73,25 @@ java -jar binary-sign-tool.jar sign -inFile "unsigned-elf" -outFile "signed-elf"
 # C++版本命令样例：
 binary-sign-tool sign -inFile "unsigned-elf" -outFile "signed-elf" -selfSign "1"
 
+# 3. 跳过代码签名，仅写入权限段
+# Java版本命令样例：
+java -jar binary-sign-tool.jar sign -inFile "unsigned-elf" -outFile "signed-elf" -moduleFile "module.json" -skipCodeSign "true"
+
+# C++版本命令样例：
+binary-sign-tool sign -inFile "unsigned-elf" -outFile "signed-elf" -moduleFile "module.json" -skipCodeSign "true"
+
+# 4. 安静模式签名，仅输出最终结果
+# Java版本命令样例：
+java -jar binary-sign-tool.jar sign -inFile "unsigned-elf" -outFile "signed-elf" -selfSign "1" -quiet "true"
+
+# C++版本命令样例：
+binary-sign-tool sign -inFile "unsigned-elf" -outFile "signed-elf" -selfSign "1" -quiet "true"
+
 # 执行结果
-write code sign data success.
+sign success.
 ```
 
-## 打印签名证书信息命令（display-sign）
+## 打印文件签名和权限信息命令（display-sign）
 
 **命令参数列表**
 
@@ -94,15 +110,18 @@ binary-sign-tool display-sign -inFile "signed-elf"
 
 # 执行结果 
 # 权限信息输出
-# 1. 无权限信息
+# 1. 无权限段
 permission is not found
-# 2. 输出权限信息
+# 2. 权限段为空
+permission is empty
+# 3. 输出权限信息
+# （JSON格式内容）
 # 签名信息输出
 # 1. 无代码签名
 code signature is not found
 # 2. 自签名模式
 code signature is self-sign
-# 3. 输出签名证书
+# 3. 输出签名证书链信息
 ```
 
 ## 错误信息
@@ -125,7 +144,7 @@ code signature is self-sign
 
 **错误描述**
 
-执行命令，报错提示：`ERROR - COMMAND_PARAM_ERROR, code: -107. Details: 'generate-cert' Parameters error, Param key - value must in pairs`
+执行命令，报错提示：`ERROR - COMMAND_PARAM_ERROR, code: -107. Details: 'sign' Parameters error, Param key - value must in pairs`
 
 **可能原因**
 
@@ -168,15 +187,16 @@ code signature is self-sign
 
 **错误描述**
 
-执行命令，报错提示：`ERROR - KEY_ALIAS_ERROR, code: -109. Details: 'XXX' key alias already exists and cannot be generated repeatedly`
+执行命令，报错提示：`ERROR - KEY_ALIAS_ERROR, code: -109. Details: keyAlias: 'xxx' is not exist in xxx.p12`
 
 **可能原因**
 
-密钥库中已存在该别名的密钥对，将导致KEY_ALIAS_ERROR错误。
+密钥库文件中不存在指定的密钥别名，将导致KEY_ALIAS_ERROR错误。
 
 **处理步骤**
 
-替换需要生成密钥对的别名为其他名称。
+1. 检查-keystoreFile指定的密钥库文件是否正确。
+2. 检查-keyAlias指定的密钥别名在密钥库中是否存在，可使用jdk工具keytool查看密钥库内容：`keytool -list -keystore xxx.p12`。
 
 ### SIGN_ERROR
 
