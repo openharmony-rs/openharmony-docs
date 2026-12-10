@@ -5,7 +5,7 @@
 <!--Designer: @piggyguy-->
 <!--Tester: @songyanhong-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=3b17ae247298f1cf952b1cbdcb60f1ff0e80beac translatedAt=2026-11-03T01:48:28.556Z pushedAt=2026-11-13T01:05:59.895Z nl=1 -->
+<!-- md-trans-meta sourceCommit=0e66af90c0c9cc1fa8bafd21199c3a732530faf8 translatedAt=2026-12-10T07:19:49.582Z pushedAt=2026-12-10T07:46:48.749Z nl=1 -->
 
 >**NOTE**
 >
@@ -99,3 +99,22 @@ Enumerates edge light modes.
 | EDGELIGHT_AUTO | 0 | When the material of the [IMMERSIVE](../arkts-apis-uimaterial.md#immersivematerial) type is set, the automatic activation rules of the edge light effect vary with the component type. For components without special instructions at their APIs, the edge light effect is automatically activated based on the device computing power level and the immersive light sensing configuration in system settings: on high-computing-power devices, the edge light animation is activated when the immersive light sensing configuration is strong or balanced, and is not activated when it is weak; on medium-computing-power devices, the edge light animation is activated when the immersive light sensing configuration is strong, and is not activated when it is balanced or weak; on low-computing-power devices, the edge light effect is not activated. |
 | EDGELIGHT_ENABLED | 1 | The edge light effect is enabled when a system material is applied.|
 | EDGELIGHT_DISABLED | 2 | The edge light effect is disabled when a system material is applied.|
+
+## VibrancyMode
+
+Enumerates vibrancy modes. When enabled, the content is blended with the background while maintaining its own hue, and the content brightness is adjusted according to the selected mode to adapt to a dark or light background.
+
+**Since:** 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System API**: This is a system API.
+
+**System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+| Name     | Value | Description              |
+| ------ | --- | --------------- |
+| DISABLED | 0 | Vibrancy effect is disabled, and the content is displayed in its original color. |
+| AUTO | 1 | Automatic mode. When the system material of the component itself or an ancestor component can automatically invert colors, the result follows the color inversion of the material: the content is brightened when the material color is dark, and darkened when the material color is light. Otherwise, the result follows the dark/light mode of the control: the content is brightened in dark mode and darkened in light mode. |
+| BRIGHTEN | 2 | Brighten mode. While maintaining its own hue, the content is brightened based on the background brightness, which is suitable for a dark background. |
+| DARKEN | 3 | Darken mode. While maintaining its own hue, the content is darkened based on the background brightness, which is suitable for a light background. |
