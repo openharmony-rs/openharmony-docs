@@ -5,7 +5,7 @@
 <!--Designer: @liweilu1-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=d036437fca9f1387f05ed5f1104d3980c50e5643 translatedAt=2026-11-03T07:04:42.527Z pushedAt=2026-11-04T03:11:19.959Z nl=1 -->
+<!-- md-trans-meta sourceCommit=7f671e9825e6dbc16ac688047c441469f58ed514 translatedAt=2026-12-09T07:29:49.503Z pushedAt=2026-12-09T08:05:21.166Z nl=1 -->
 
 FetchResult provides APIs to manage the file retrieval result.
 
@@ -133,7 +133,7 @@ For details about the error codes, see [File Management Error Codes](../apis-cor
 | ID| Error Message|
 | -------- | ---------------------------------------- |
 | 13900020 | Invalid argument. Possible causes: <br>1. Parameter count exceeds the limit; 2. The current object is invalid |
-| 14000011 | MediaLibrary inner fail. Possible causes:<br>System internal error. Possible causes: 1. Database exception; 2. IPC timeout. Please retry and check logs. |
+| 14000011 | MediaLibrary inner fail. Possible causes:<br>System internal error. Possible causes: (1) Database exception; (2)IPC timeout. Please retry and check logs. |
 
 **Example**
 
@@ -182,7 +182,7 @@ For details about the error codes, see [File Management Error Codes](../apis-cor
 | ID| Error Message|
 | -------- | ---------------------------------------- |
 | 13900020 | Invalid parameter. Possible causes:<br>1. Parameter count exceeds the limit.<br>2. The object is not a valid instance. |
-| 14000011 | MediaLibrary inner fail. Possible causes:<br>System internal error. Possible causes: 1. Database exception; 2. IPC timeout. Please retry and check logs. |
+| 14000011 | MediaLibrary inner fail. Possible causes:<br>System internal error. Possible causes:(1)Database exception; (2)IPC timeout. Please retry and check logs. |
 
 **Example**
 
@@ -232,7 +232,7 @@ For details about the error codes, see [File Management Error Codes](../apis-cor
 | ID| Error Message|
 | -------- | ---------------------------------------- |
 | 13900020 | Invalid parameter. Possible causes:<br>1. Parameter count exceeds the limit.<br>2. The object is not a valid instance. |
-| 14000011 | MediaLibrary inner fail. Possible causes:<br>System internal error. Possible causes: 1. Database exception; 2. IPC timeout. Please retry and check logs. |
+| 14000011 | MediaLibrary inner fail. Possible causes:<br>System internal error. Possible causes: (1)Database exception; (2)IPC timeout. Please retry and check logs. |
 
 **Example**
 
@@ -279,7 +279,7 @@ For details about the error codes, see [File Management Error Codes](../apis-cor
 | ID| Error Message|
 | -------- | ---------------------------------------- |
 | 13900020 | Invalid parameter. Possible causes:<br>1. Parameter count exceeds the limit.<br>2. The object is not a valid instance. |
-| 14000011 | MediaLibrary inner fail. Possible causes:<br>System internal error. Possible causes: 1. Database exception; 2. IPC timeout. Please retry and check logs. |
+| 14000011 | MediaLibrary inner fail. Possible causes:<br>System internal error. Possible causes: (1)Database exception; (2)IPC timeout. Please retry and check logs. |
 
 **Example**
 
@@ -334,7 +334,7 @@ For details about the error codes, see [File Management Error Codes](../apis-cor
 | ID| Error Message|
 | -------- | ---------------------------------------- |
 | 13900020 | Invalid parameter. Possible causes:<br>1. Parameter count exceeds the limit.<br>2. The object is not a valid instance. |
-| 14000011 | MediaLibrary inner fail. Possible causes:<br>System internal error. Possible causes: 1. Database exception; 2. IPC timeout. Please retry and check logs. |
+| 14000011 | MediaLibrary inner fail. Possible causes:<br>System internal error. Possible causes: (1)Database exception; (2)IPC timeout. Please retry and check logs. |
 
 **Example**
 
@@ -382,7 +382,7 @@ For details about the error codes, see [File Management Error Codes](../apis-cor
 | ID| Error Message|
 | -------- | ---------------------------------------- |
 | 13900020 | Invalid parameter. Possible causes:<br>1. Parameter count exceeds the limit.<br>2. The object is not a valid instance. |
-| 14000011 | MediaLibrary inner fail. Possible causes:<br>System internal error. Possible causes: 1. Database exception; 2. IPC timeout. Please retry and check logs. |
+| 14000011 | MediaLibrary inner fail. Possible causes:<br>System internal error. Possible causes: (1)Database exception; (2)IPC timeout. Please retry and check logs. |
 
 **Example**
 
@@ -432,7 +432,7 @@ For details about the error codes, see [File Management Error Codes](../apis-cor
 | ID| Error Message|
 | -------- | ---------------------------------------- |
 | 13900020 | Invalid parameter. Possible causes:<br>1. Parameter count exceeds the limit.<br>2. The object is not a valid instance. |
-| 14000011 | MediaLibrary inner fail. Possible causes:<br>System internal error. Possible causes: 1. Database exception; 2. IPC timeout. Please retry and check logs. |
+| 14000011 | MediaLibrary inner fail. Possible causes:<br>System internal error. Possible causes: (1)Database exception; (2)IPC timeout. Please retry and check logs. |
 
 **Example**
 
@@ -478,7 +478,7 @@ For details about the error codes, see [File Management Error Codes](../apis-cor
 | ID| Error Message|
 | -------- | ---------------------------------------- |
 | 13900020 | Invalid parameter. Possible causes:<br>1. Parameter count exceeds the limit.<br>2. The object is not a valid instance. |
-| 14000011 | MediaLibrary inner fail. Possible causes:<br>System internal error. Possible causes: 1. Database exception; 2. IPC timeout. Please retry and check logs. |
+| 14000011 | MediaLibrary inner fail. Possible causes:<br>System internal error. Possible causes: (1)Database exception; (2)IPC timeout. Please retry and check logs. |
 
 **Example**
 
@@ -534,7 +534,7 @@ For details about the error codes, see [File Management Error Codes](../apis-cor
 | ID| Error Message|
 | -------- | ---------------------------------------- |
 | 13900020 | Invalid parameter. Possible causes:<br>1. Parameter count exceeds the limit.<br>2. The object is not a valid instance. |
-| 14000011 | MediaLibrary inner fail. Possible causes:<br>System internal error. Possible causes: 1. Database exception; 2. IPC timeout. Please retry and check logs. |
+| 14000011 | MediaLibrary inner fail. Possible causes:<br>System internal error. Possible causes: (1)Database exception; (2)IPC timeout. Please retry and check logs. |
 
 **Example**
 
@@ -583,7 +583,7 @@ For details about the error codes, see [File Management Error Codes](../apis-cor
 | ID| Error Message|
 | -------- | ---------------------------------------- |
 | 13900020 | Invalid parameter. Possible causes:<br>1. Parameter count exceeds the limit.<br>2. The object is not a valid instance. |
-| 14000011 | MediaLibrary inner fail. Possible causes:<br>System internal error. Possible causes: 1. Database exception; 2. IPC timeout. Please retry and check logs. |
+| 14000011 | MediaLibrary inner fail. Possible causes:<br>System internal error. Possible causes: (1)Database exception; (2)IPC timeout. Please retry and check logs. |
 
 **Example**
 
@@ -633,7 +633,7 @@ For details about the error codes, see [File Management Error Codes](../apis-cor
 | ID| Error Message|
 | -------- | ---------------------------------------- |
 | 13900020 | Invalid parameter. Possible causes:<br>1. Parameter count exceeds the limit.<br>2. The object is not a valid instance. |
-| 14000011 | MediaLibrary inner fail. Possible causes:<br>System internal error. Possible causes:1. Database exception; 2. IPC timeout. Please retry and check logs. |
+| 14000011 | MediaLibrary inner fail. Possible causes:<br>System internal error. Possible causes: (1)Database exception; (2)IPC timeout. Please retry and check logs. |
 
 **Example**
 
@@ -734,7 +734,7 @@ For details about the error codes, see [Media Library Error Codes](errorcode-med
 
 | ID| Error Message|
 | -------- | ---------------------------------------- |
-| 23800151 | Invalid parameter. Possible causes:<br>1. The parameter is not an array.<br>2. indexSet is null or undefined. |
+| 23800151 | Invalid parameter. Possible causes: <br>1.The index is out of range, must be within [0, count).<br>2.The FetchResType is not supported, must be a valid FetchResType enum value. |
 
 **Example**
 
@@ -837,7 +837,7 @@ For details about the error codes, see [Media Library Error Codes](errorcode-med
 
 | ID| Error Message|
 | -------- | ---------------------------------------- |
-| 23800151 | Invalid parameter. Possible causes:<br>1. The index is out of range, must be within [0, count).<br>2. The FetchResType is not supported, must be a valid FetchResType enum value. |
+| 23800151 | The scenario parameter verification fails. <br>Possible causes: index or offset validity check failed. |
 | 23800301       | Internal system error. You are advised to retry and check the logs. Possible causes: 1. The database is corrupted. 2. The file system is abnormal.         |
 
 **Example**

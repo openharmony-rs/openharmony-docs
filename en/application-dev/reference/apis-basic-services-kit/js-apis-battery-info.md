@@ -5,7 +5,7 @@
 <!--Designer: @wangyantian0-->
 <!--Tester: @alien0208-->
 <!--Adviser: @fang-jinxu-->
-<!-- md-trans-meta sourceCommit=04eb3bd4a43391f1a8bcc5505d9f9d455bde37ff translatedAt=2026-11-06T01:37:39.625Z pushedAt=2026-11-09T01:46:41.235Z nl=1 -->
+<!-- md-trans-meta sourceCommit=c4eac15b3ddd4c1da98b367686ebdc2793c6a796 translatedAt=2026-12-03T11:12:41.924Z pushedAt=2026-12-08T12:23:45.421Z nl=1 -->
 
 This module provides APIs for querying the battery status and charging/discharging status, including the remaining battery capacity, charging status, health status, charger type, voltage, current, and temperature. It is applicable to scenarios where app behavior needs to be adjusted based on the battery status, such as reducing power consumption when the battery is low and starting high-power tasks during charging. This module can help you perceive the device battery status in real time, optimize app power consumption strategies, and improve user experience.
 
@@ -35,7 +35,7 @@ Describes battery information.
 | voltage                                   | number                                         | Yes  | Battery voltage of the device, in unit of microvolt.                        |
 | technology                                | string                                         | Yes  | Battery technology of the device.                              |
 | batteryTemperature                        | number                                         | Yes  | Battery temperature of the device, in unit of 0.1°C.                   |
-| isBatteryPresent<sup>7+</sup>             | boolean                                        | Yes  | Whether the current device supports a battery and whether the battery is present. The value **true** indicates that the device supports a battery and the battery is present, and **false** indicates the opposite. The default value is **false**.|
+| isBatteryPresent<sup>7+</sup>             | boolean                                        | Yes   | Whether the current device supports a battery and whether the battery is present. The value **true** indicates that the device supports a battery and the battery is present, and **false** indicates that the device does not support a battery or the battery is not present. The default value is **true**. |
 | batteryCapacityLevel<sup>9+</sup>         | [BatteryCapacityLevel](#batterycapacitylevel9) | Yes  | Battery level of the device.                             |
 | nowCurrent<sup>12+</sup>                  | number                                         | Yes  | Battery current of the device, in unit of mA.                       |
 

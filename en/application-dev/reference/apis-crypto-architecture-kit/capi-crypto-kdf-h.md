@@ -6,7 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=76caeef80126e754bb89b8cf8b2b7380f3d3d3a7 translatedAt=2026-09-02T07:18:26.478Z pushedAt=2026-09-04T03:47:56.840Z -->
+<!-- md-trans-meta sourceCommit=d9c942709c1f5c5b011a8fd7ad25e3f994486782 translatedAt=2026-12-03T11:35:08.581Z pushedAt=2026-12-08T07:10:35.567Z nl=1 -->
 
 ## Overview
 
@@ -94,8 +94,8 @@ Creates KDF parameters.
 
 | Name| Description|
 | -- | -- |
-| const char *algoName | Input parameter, indicating the KDF algorithm name, which cannot be null. The options are as follows:<br>- Since API version 20, **HKDF**, **PBKDF2**, and **SCRYPT** are supported.<br>- Since API version 22, **X963KDF** is supported. |
-| [OH_CryptoKdfParams](capi-cryptokdfapi-oh-cryptokdfparams.md) **params | Output parameter, indicating a pointer to the KDF parameter. The value of **params** cannot be null, but the value of ***params** must be null. |
+| const char *algoName | [in] KDF algorithm name, which cannot be null. The options are as follows:<br>- Since API version 20, **HKDF**, **PBKDF2**, and **SCRYPT** are supported.<br>- Since API version 22, **X963KDF** is supported. |
+| [OH_CryptoKdfParams](capi-cryptokdfapi-oh-cryptokdfparams.md) **params | [out] Pointer to the KDF parameter. The value of **params** cannot be null, but the value of ***params** must be null. |
 
 **Returns**
 
@@ -124,9 +124,9 @@ Sets KDF parameters.
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoKdfParams](capi-cryptokdfapi-oh-cryptokdfparams.md) *params | Input parameter, indicating KDF parameters. The value cannot be null. |
-| [CryptoKdf_ParamType](capi-crypto-kdf-h.md#cryptokdf_paramtype) type | Input parameter, indicating the KDF parameter type. |
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *value | Input parameter, indicating the KDF parameter value. This API performs deep copy of the data in **value**. The caller can immediately release **value** after the API returns a result. The value cannot be null. |
+| [OH_CryptoKdfParams](capi-cryptokdfapi-oh-cryptokdfparams.md) *params | [in] KDF parameters. The value cannot be null. |
+| [CryptoKdf_ParamType](capi-crypto-kdf-h.md#cryptokdf_paramtype) type | [in] KDF parameter type. |
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *value | [in] KDF parameter value. This API performs deep copy of the data in **value**. The caller can immediately release **value** after the API returns a result. The value cannot be null. |
 
 **Returns**
 
@@ -150,7 +150,7 @@ Destroys KDF parameters.
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoKdfParams](capi-cryptokdfapi-oh-cryptokdfparams.md) *params | Input parameter, indicating KDF parameters. |
+| [OH_CryptoKdfParams](capi-cryptokdfapi-oh-cryptokdfparams.md) *params | [in] KDF parameters. |
 
 ### OH_CryptoKdf_Create()
 
@@ -170,8 +170,8 @@ Note: The created resource must be destroyed by calling [OH_CryptoKdf_Destroy](c
 
 | Name| Description|
 | -- | -- |
-| const char *algoName | Input parameter, indicating the KDF algorithm name. The value cannot be null. The value is in the format of **KDF type\|digest algorithm**. The options are as follows:<br>- Since API version 20, **PBKDF2\|SHA1**, **PBKDF2\|SHA224**, **PBKDF2\|SHA256**, **PBKDF2\|SHA384**, **PBKDF2\|SHA512**, and **PBKDF2\|SM3** are supported.<br>- Since API version 26.0.0, **PBKDF2\|SHA3-256**, **PBKDF2\|SHA3-384**, and **PBKDF2\|SHA3-512** are supported.<br>- Since API version 20, **HKDF\|SHA1**, **HKDF\|SHA224**, **HKDF\|SHA256**, **HKDF\|SHA384**, **HKDF\|SHA512**, and **HKDF\|SM3** are supported. An optional third parameter can be used for HKDF to specify the mode: **EXTRACT_AND_EXPAND** (default), **EXTRACT_ONLY**, or **EXPAND_ONLY**. For example, **HKDF\|SHA256\|EXTRACT_ONLY**.<br>- Since API version 26.0.0, **HKDF\|SHA3-256**, **HKDF\|SHA3-384**, and **HKDF\|SHA3-512** are supported.<br>- Since API version 20, **SCRYPT** is supported.<br>- Since API version 22, **X963KDF\|SHA1**, **X963KDF\|SHA224**, **X963KDF\|SHA256**, **X963KDF\|SHA384**, and **X963KDF\|SHA512** are supported.<br> - Since API version 26.0.0, **X963KDF\|SHA3-256**, **X963KDF\|SHA3-384** and **X963KDF\|SHA3-512** are supported. |
-| [OH_CryptoKdf](capi-cryptokdfapi-oh-cryptokdf.md) **ctx | Output parameter, indicating a pointer to the KDF context. The value of **ctx** cannot be null, but the value of ***ctx** must be null. |
+| const char *algoName | [in] KDF algorithm name. It cannot be NULL. The format is KDF type \| digest algorithm, with the following values:<br>- Supported since API version 20: **PBKDF2\|SHA1**, **PBKDF2\|SHA224**, **PBKDF2\|SHA256**, **PBKDF2\|SHA384**, **PBKDF2\|SHA512**, **PBKDF2\|SM3**. Supported since API version 26.0.0: **PBKDF2\|SHA3-256**, **PBKDF2\|SHA3-384**, **PBKDF2\|SHA3-512**.<br>- Supported since API version 20: **HKDF\|SHA1**, **HKDF\|SHA224**, **HKDF\|SHA256**, **HKDF\|SHA384**, **HKDF\|SHA512**, **HKDF\|SM3**. An optional third parameter can be used to specify the HKDF mode: **EXTRACT_AND_EXPAND** (default), **EXTRACT_ONLY**, **EXPAND_ONLY**, for example: **HKDF\|SHA256\|EXTRACT_ONLY**. Supported since API version 26.0.0: **HKDF\|SHA3-256**, **HKDF\|SHA3-384**, **HKDF\|SHA3-512**.<br>- Supported since API version 20: **SCRYPT**.<br>- Supported since API version 22: **X963KDF\|SHA1**, **X963KDF\|SHA224**, **X963KDF\|SHA256**, **X963KDF\|SHA384**, **X963KDF\|SHA512**. Supported since API version 26.0.0: **X963KDF\|SHA3-256**, **X963KDF\|SHA3-384**, **X963KDF\|SHA3-512**. |
+| [OH_CryptoKdf](capi-cryptokdfapi-oh-cryptokdf.md) **ctx | [out] Pointer to the KDF context. The value of **ctx** cannot be null, but the value of ***ctx** must be null. |
 
 **Returns**
 
@@ -202,10 +202,10 @@ Note: After the method is used, the memory for storing the **key** parameter mus
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoKdf](capi-cryptokdfapi-oh-cryptokdf.md) *ctx | Input parameter, indicating the KDF context. The value cannot be null. |
-| [const OH_CryptoKdfParams](capi-cryptokdfapi-oh-cryptokdfparams.md) *params | Input parameter, indicating KDF parameters. The value cannot be null. |
-| int keyLen | Input parameter, indicating the length of the derived key, in bytes. |
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *key | Output parameter, indicating a pointer to the **Crypto_DataBlob** struct used to store the derived key. The value cannot be null. Before calling this method, initialize **key** to 0. Do not set the **data** field of **key**. |
+| [OH_CryptoKdf](capi-cryptokdfapi-oh-cryptokdf.md) *ctx | [in] KDF context. The value cannot be null. |
+| [const OH_CryptoKdfParams](capi-cryptokdfapi-oh-cryptokdfparams.md) *params | [in] KDF parameters. The value cannot be null. |
+| int keyLen | [in] Length of the derived key, in bytes. |
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *key | [out] Pointer to the **Crypto_DataBlob** struct used to store the derived key. The value cannot be null. Before calling this method, initialize **key** to 0. Do not set the **data** field of **key**. |
 
 **Returns**
 
@@ -229,6 +229,6 @@ Destroys the KDF context.
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoKdf](capi-cryptokdfapi-oh-cryptokdf.md) *ctx | Input parameter, indicating the KDF context. |
+| [OH_CryptoKdf](capi-cryptokdfapi-oh-cryptokdf.md) *ctx | [in] KDF context. |
 
 

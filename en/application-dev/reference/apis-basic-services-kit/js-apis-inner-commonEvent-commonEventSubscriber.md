@@ -5,7 +5,7 @@
 <!--Designer: @dongqingran-->
 <!--Tester: @wanghong1997-->
 <!--Adviser: @fang-jinxu-->
-<!-- md-trans-meta sourceCommit=75c0f0cf34944e262b28608d43f8d720a6e6e07e translatedAt=2026-11-12T04:28:34.198Z pushedAt=2026-11-12T12:21:11.325Z nl=1 -->
+<!-- md-trans-meta sourceCommit=7cc0ac41fc24bb6d3b1c9732e77b7637ad41a6d6 translatedAt=2026-12-03T11:24:23.353Z pushedAt=2026-12-09T06:30:11.228Z nl=1 -->
 
 > **NOTE**
 >
@@ -38,14 +38,15 @@ let subscribeInfo: commonEventManager.CommonEventSubscribeInfo = {
 subscriber = commonEventManager.createSubscriberSync(subscribeInfo);
 ```
 
-> **Constraints and invalidation behaviors:**
+> **NOTE**
 >
-> - The data processing and process control methods (**getCode**, **getData**, **getAbortCommonEvent**, **setCode**, **setData**, **setCodeAndData**, **abortCommonEvent**, **clearAbortCommonEvent**, **finishCommonEvent**, and their corresponding sync methods) of this class are valid only when the **onReceiveEvent** callback of the subscribed [ordered common event](../../basic-services/common-event/common-event-glossary.md#ordered-common-event) is being executed.
-> - When this API is called in the callback for receiving unordered common events, after the event is unsubscribed from, or in other contexts, no error is reported, but the call does not take effect:
->   - The get methods (**getCode**, **getData**, **getAbortCommonEvent**, and their corresponding sync methods) return default values (**0**, empty string, and **false**), which cannot be distinguished from the actual data.
->   - The set and process control methods (**setCode**, **setData**, **setCodeAndData**, **abortCommonEvent**, **clearAbortCommonEvent**, **finishCommonEvent**, and their corresponding sync methods) return success silently, but the settings do not take effect.
-> - The preceding invalid calls are recorded only in system logs, and the app cannot detect them through return values or error codes.
-> - The processing duration of an ordered common event for each subscriber is limited to 10 seconds. If the processing times out, the system automatically ends the processing for the current subscriber and delivers the event to the subscriber with the next highest priority. After that, the **setCode**, **setData**, **setCodeAndData**, and **finishCommonEvent** methods called by the current subscriber will no longer take effect.
+> **Constraints and invalid behavior:**
+> - The data processing and flow control methods of this class (**getCode**, **getData**, **getAbortCommonEvent**, **setCode**, **setData**, **setCodeAndData**, **abortCommonEvent**, **clearAbortCommonEvent**, **finishCommonEvent**, and their corresponding synchronous methods) are valid only when called during the execution of the callback (**onReceiveEvent**) to receive an [ordered common event](../../basic-services/common-event/common-event-glossary.md#ordered-common-event).
+> - When called in the callback to receive an unordered common event, after unsubscribing, or in other contexts, the API does not throw an error, but the call does not take effect:
+>   - Getter methods (**getCode**, **getData**, **getAbortCommonEvent**, and their corresponding synchronous methods) return the default values (**0**, an empty string, and **false**), which are indistinguishable from the actual data.
+>   - Setter and flow control methods (**setCode**, **setData**, **setCodeAndData**, **abortCommonEvent**, **clearAbortCommonEvent**, **finishCommonEvent**, and their corresponding synchronous methods) silently return success, but the setting does not take effect.
+> - The invalid calls mentioned above are only recorded in system logs, and the application cannot perceive them through the return value or error code.
+> - The processing duration of an ordered common event for each subscriber has a 10-second timeout limit. After the timeout, the system will automatically end the processing of the current subscriber and deliver the event to the subscriber with the next highest priority. Subsequent calls to APIs such as **setCode**, **setData**, **setCodeAndData**, and **finishCommonEvent** no longer take effect.
 
 ### getCode
 

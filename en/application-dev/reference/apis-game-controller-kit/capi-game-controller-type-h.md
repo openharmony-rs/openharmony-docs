@@ -4,7 +4,8 @@
 <!--Owner: @weixin_42784160-->
 <!--Designer: @wudejun2025-->
 <!--Tester: @fei_0805-->
-<!--Adviser: @luwy2025-->
+<!--Adviser: @yuwenliang0514-->
+<!-- md-trans-meta sourceCommit=0e9631a82844cd7c7c6929f54a07acb1f1b31933 translatedAt=2026-12-03T12:12:16.440Z pushedAt=2026-12-08T12:28:12.442Z nl=1 -->
 
 ## Overview
 
@@ -50,3 +51,5 @@ Defines error codes of the game controller.
 | GAME_CONTROLLER_PARAM_ERROR = 401 |  Invalid parameter.<br>**Since:** 21|
 | GAME_CONTROLLER_MULTIMODAL_INPUT_ERROR = 32200001 |  Failed to query all device information in multimodal input.<br>**Since:** 21|
 | GAME_CONTROLLER_NO_MEMORY = 32200002 |  Insufficient device memory.<br>**Since:** 21|
+
+

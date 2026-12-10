@@ -6,7 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=76caeef80126e754bb89b8cf8b2b7380f3d3d3a7 translatedAt=2026-09-02T07:18:27.758Z pushedAt=2026-09-04T06:09:55.530Z -->
+<!-- md-trans-meta sourceCommit=d9c942709c1f5c5b011a8fd7ad25e3f994486782 translatedAt=2026-12-03T11:37:01.795Z pushedAt=2026-12-08T07:27:15.787Z nl=1 -->
 
 ## Overview
 
@@ -88,8 +88,8 @@ Note: The created resource must be destroyed by calling [OH_CryptoMac_Destroy](c
 
 | Name| Description|
 | -- | -- |
-| const char *algoName | Input parameter, indicating the MAC algorithm name, which cannot be null. The options include **HMAC** and **CMAC**. |
-| [OH_CryptoMac](capi-cryptomacapi-oh-cryptomac.md) **ctx | Output parameter, indicating a pointer to the MAC context. The value of **ctx** cannot be null, but the value of ***ctx** must be null. |
+| const char *algoName | [in] MAC algorithm name, which cannot be null. The options include **HMAC** and **CMAC**. |
+| [OH_CryptoMac](capi-cryptomacapi-oh-cryptomac.md) **ctx | [out] Pointer to the MAC context. The value of **ctx** cannot be null, but the value of ***ctx** must be null. |
 
 **Returns**
 
@@ -118,9 +118,9 @@ Sets parameters of a MAC context.
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoMac](capi-cryptomacapi-oh-cryptomac.md) *ctx | Input parameter, indicating the MAC context. The value cannot be null. |
-| [CryptoMac_ParamType](capi-crypto-mac-h.md#cryptomac_paramtype) type | Input parameter, indicating the MAC parameter type. |
-| [const Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *value | Input parameter, indicating the parameter value. This API performs deep copy of the data in **value**. The caller can immediately release **value** after the API returns a result. The value cannot be null. |
+| [OH_CryptoMac](capi-cryptomacapi-oh-cryptomac.md) *ctx | [in] MAC context. The value cannot be null. |
+| [CryptoMac_ParamType](capi-crypto-mac-h.md#cryptomac_paramtype) type | [in] MAC parameter type. |
+| [const Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *value | [in] Parameter value. This API performs deep copy of the data in **value**. The caller can immediately release **value** after the API returns a result. The value cannot be null. |
 
 **Returns**
 
@@ -149,8 +149,8 @@ Initializes the MAC context using a symmetric key.
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoMac](capi-cryptomacapi-oh-cryptomac.md) *ctx | Input parameter, indicating the MAC context. The value cannot be null. |
-| [const OH_CryptoSymKey](capi-cryptosymkeyapi-oh-cryptosymkey.md) *key | Input parameter, indicating a symmetric key. The value cannot be null. |
+| [OH_CryptoMac](capi-cryptomacapi-oh-cryptomac.md) *ctx | [in] MAC context. The value cannot be null. |
+| [const OH_CryptoSymKey](capi-cryptosymkeyapi-oh-cryptosymkey.md) *key | [in] Symmetric key. The value cannot be null. |
 
 **Returns**
 
@@ -179,8 +179,8 @@ Updates the MAC data.
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoMac](capi-cryptomacapi-oh-cryptomac.md) *ctx | Input parameter, indicating the MAC context. The value cannot be null. |
-| [const Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *in | Input parameter, indicating the data to be updated. The value cannot be null. |
+| [OH_CryptoMac](capi-cryptomacapi-oh-cryptomac.md) *ctx | [in] MAC context. The value cannot be null. |
+| [const Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *in | [in] Data to be updated. The value cannot be null. |
 
 **Returns**
 
@@ -211,8 +211,8 @@ Note: After the method is used, the memory for storing the **out** parameter mus
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoMac](capi-cryptomacapi-oh-cryptomac.md) *ctx | Input parameter, indicating the MAC context. The value cannot be null. |
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *out | Output parameter, indicating a pointer to the **Crypto_DataBlob** struct used to store the MAC result. The value cannot be null. Before calling this method, initialize **out** to 0. Do not set the **data** field of **out**. |
+| [OH_CryptoMac](capi-cryptomacapi-oh-cryptomac.md) *ctx | [in] MAC context. The value cannot be null. |
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *out | [out] Pointer to the **Crypto_DataBlob** struct used to store the MAC result. The value cannot be null. Before calling this method, initialize **out** to 0. Do not set the **data** field of **out**. |
 
 **Returns**
 
@@ -236,8 +236,8 @@ Obtains the length of the MAC result.
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoMac](capi-cryptomacapi-oh-cryptomac.md) *ctx | Input parameter, indicating the MAC context. The value cannot be null. |
-| uint32_t *length | Output parameter, indicating the length of the MAC result, in bytes. The value cannot be null. The caller allocates the memory. |
+| [OH_CryptoMac](capi-cryptomacapi-oh-cryptomac.md) *ctx | [in] MAC context. The value cannot be null. |
+| uint32_t *length | [out] Length of the MAC result, in bytes. The value cannot be null. The caller allocates the memory. |
 
 **Returns**
 
@@ -261,6 +261,6 @@ Destroys the MAC context.
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoMac](capi-cryptomacapi-oh-cryptomac.md) *ctx | Input parameter, indicating the MAC context. |
+| [OH_CryptoMac](capi-cryptomacapi-oh-cryptomac.md) *ctx | [in] MAC context. |
 
 

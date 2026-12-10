@@ -6,6 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
+<!-- md-trans-meta sourceCommit=d9c942709c1f5c5b011a8fd7ad25e3f994486782 translatedAt=2026-12-03T11:38:49.438Z pushedAt=2026-12-08T09:10:38.410Z nl=1 -->
 
 ## Overview
 
@@ -63,8 +64,8 @@ Note: The created resource must be destroyed by calling [OH_CryptoSymKeyGenerato
 
 | Name| Description|
 | -- | -- |
-| const char *algoName | Input parameter, indicating the name of the symmetric key algorithm, which cannot be null. The options are as follows:<br>- Since API version 12, **AES128**, **AES192**, **AES256**, **3DES192**, **HMAC\|SHA1**, **HMAC\|SHA224**, **HMAC\|SHA256**, **HMAC\|SHA384**, **HMAC\|SHA512**, **HMAC\|SM3** and **HMAC\|MD5** are supported. Since API version 26.0.0, **HMAC\|SHA3-256**, **HMAC\|SHA3-384**, and **HMAC\|SHA3-512** are supported.<br>- Since API version 12, **SM4_128** is supported.<br>- Since API version 20, **DES64** is supported.<br>- Since API version 22, **ChaCha20** is supported.<br>- Since API version 26.0.0, **RC2**, **RC4**, **Blowfish**, and **CAST** are supported. Note that only symmetric key data can be converted into a symmetric key. Random generation is not supported.|
-| [OH_CryptoSymKeyGenerator](capi-cryptosymkeyapi-oh-cryptosymkeygenerator.md) **ctx | Output parameter, indicating a pointer to the symmetric key generator instance. The value of **ctx** cannot be null, but the value of ***ctx** must be null.|
+| const char *algoName | [in] Symmetric key algorithm name, which cannot be null. The options are as follows:<br>- **AES128**, **AES192**, **AES256**, **3DES192**, **HMAC\|SHA1**, **HMAC\|SHA224**, **HMAC\|SHA256**, **HMAC\|SHA384**, **HMAC\|SHA512**, **HMAC\|SM3**, and **HMAC\|MD5** are supported since API version 12. **HMAC\|SHA3-256**, **HMAC\|SHA3-384**, and **HMAC\|SHA3-512** are supported since API version 26.0.0.<br>- **SM4_128** is supported since API version 12.<br>- **DES64** is supported since API version 20.<br>- **ChaCha20** is supported since API version 22.<br>- **RC2**, **RC4**, **Blowfish**, and **CAST** are supported since API version 26.0.0. Note: only conversion of symmetric key data to a symmetric key is supported; random generation is not supported. |
+| [OH_CryptoSymKeyGenerator](capi-cryptosymkeyapi-oh-cryptosymkeygenerator.md) **ctx | [out] Pointer to the symmetric key generator instance. The value of **ctx** cannot be null, but the value of ***ctx** must be null.|
 
 **Returns**
 
@@ -97,8 +98,8 @@ Note: After the use is complete, the memory for storing the **keyCtx** parameter
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoSymKeyGenerator](capi-cryptosymkeyapi-oh-cryptosymkeygenerator.md) *ctx | Input parameter, indicating a pointer to the symmetric key generator instance. The value cannot be null.|
-| [OH_CryptoSymKey](capi-cryptosymkeyapi-oh-cryptosymkey.md) **keyCtx | Output parameter, indicating a pointer to the symmetric key. The value of **keyCtx** cannot be null, but the value of ***keyCtx** must be null.|
+| [OH_CryptoSymKeyGenerator](capi-cryptosymkeyapi-oh-cryptosymkeygenerator.md) *ctx | [in] Pointer to the symmetric key generator instance. The value cannot be null.|
+| [OH_CryptoSymKey](capi-cryptosymkeyapi-oh-cryptosymkey.md) **keyCtx | [out] Pointer to the symmetric key. The value of **keyCtx** cannot be null, but the value of ***keyCtx** must be null.|
 
 **Returns**
 
@@ -124,9 +125,9 @@ Note: After the use is complete, the memory for storing the **keyCtx** parameter
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoSymKeyGenerator](capi-cryptosymkeyapi-oh-cryptosymkeygenerator.md) *ctx | Input parameter, indicating a pointer to the symmetric key generator instance. The value cannot be null.|
-| [const Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *keyData | Input parameter, indicating the data used to generate a symmetric key. The value cannot be null.|
-| [OH_CryptoSymKey](capi-cryptosymkeyapi-oh-cryptosymkey.md) **keyCtx | Output parameter, indicating a pointer to the symmetric key. The value of **keyCtx** cannot be null, but the value of ***keyCtx** must be null.|
+| [OH_CryptoSymKeyGenerator](capi-cryptosymkeyapi-oh-cryptosymkeygenerator.md) *ctx | [in] Pointer to the symmetric key generator instance. The value cannot be null.|
+| [const Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *keyData | [in] Data used to generate a symmetric key. The value cannot be null.|
+| [OH_CryptoSymKey](capi-cryptosymkeyapi-oh-cryptosymkey.md) **keyCtx | [out] Pointer to the symmetric key. The value of **keyCtx** cannot be null, but the value of ***keyCtx** must be null.|
 
 **Returns**
 
@@ -150,7 +151,7 @@ Obtains the algorithm of a symmetric key generator instance.
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoSymKeyGenerator](capi-cryptosymkeyapi-oh-cryptosymkeygenerator.md) *ctx | Input parameter, indicating a pointer to the symmetric key generator instance. The value cannot be null.|
+| [OH_CryptoSymKeyGenerator](capi-cryptosymkeyapi-oh-cryptosymkeygenerator.md) *ctx | [in] Pointer to the symmetric key generator instance. The value cannot be null.|
 
 **Returns**
 
@@ -174,7 +175,7 @@ Destroys a symmetric key generator instance.
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoSymKeyGenerator](capi-cryptosymkeyapi-oh-cryptosymkeygenerator.md) *ctx | Input parameter, indicating a pointer to the symmetric key generator instance.|
+| [OH_CryptoSymKeyGenerator](capi-cryptosymkeyapi-oh-cryptosymkeygenerator.md) *ctx | [in] Pointer to the symmetric key generator instance.|
 
 ### OH_CryptoSymKey_GetAlgoName()
 
@@ -192,7 +193,7 @@ Obtains the algorithm of a symmetric key.
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoSymKey](capi-cryptosymkeyapi-oh-cryptosymkey.md) *keyCtx | Input parameter, indicating a symmetric key. The value cannot be null.|
+| [OH_CryptoSymKey](capi-cryptosymkeyapi-oh-cryptosymkey.md) *keyCtx | [in] Symmetric key. The value cannot be null.|
 
 **Returns**
 
@@ -218,8 +219,8 @@ Note: After the use is complete, the memory for storing the **out** parameter mu
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoSymKey](capi-cryptosymkeyapi-oh-cryptosymkey.md) *keyCtx | Input parameter, indicating a symmetric key. The value cannot be null.|
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *out | Output parameter, indicating a pointer to the **Crypto_DataBlob** struct used to store key data. The value cannot be null. Before calling this method, initialize **out** to 0. Do not set the **data** field of **out**.|
+| [OH_CryptoSymKey](capi-cryptosymkeyapi-oh-cryptosymkey.md) *keyCtx | [in] Symmetric key. The value cannot be null.|
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *out | [out] Pointer to the **Crypto_DataBlob** struct used to store key data. The value cannot be null. Before calling this method, initialize **out** to 0. Do not set the **data** field of **out**.|
 
 **Returns**
 
@@ -243,4 +244,6 @@ Destroys a symmetric key instance.
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoSymKey](capi-cryptosymkeyapi-oh-cryptosymkey.md) *keyCtx | Input parameter, indicating a symmetric key.|
+| [OH_CryptoSymKey](capi-cryptosymkeyapi-oh-cryptosymkey.md) *keyCtx | [in] Symmetric key.|
+
+

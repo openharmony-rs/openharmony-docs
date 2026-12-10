@@ -1,11 +1,11 @@
 # Print_PrinterCapability
  <!--Kit: Basic Services Kit-->
  <!--Subsystem: Print-->
- <!--Owner: @guoshengbang-->
+ <!--Owner: @Zouhaifeng1-->
  <!--Designer: @baozewei-->
  <!--Tester: @baozewei-->
  <!--Adviser: @fang-jinxu-->
-<!-- md-trans-meta sourceCommit=a077482f26289b96749dbeb1a0c6856695ebea0a translatedAt=2026-09-01T03:08:37.843Z pushedAt=2026-09-03T10:46:27.959Z -->
+<!-- md-trans-meta sourceCommit=8ee0eefda2c8f7c51afc8d61427d4e7289d6c89f translatedAt=2026-12-03T10:59:18.640Z pushedAt=2026-12-08T12:07:18.158Z nl=1 -->
 
 ```cpp
 typedef struct {...} Print_PrinterCapability
@@ -17,7 +17,7 @@ Describes the printer capabilities, including the supported colors, duplex modes
 
 **Since**: 12
 
-**Related module**: [OH_Print](capi-oh-print.md)
+**Related module**: [Print](capi-oh-print.md)
 
 **Header file**: [ohprint.h](capi-ohprint-h.md)
 
@@ -40,7 +40,7 @@ Describes the printer capabilities, including the supported colors, duplex modes
 | uint32_t supportedCopies | Number of supported copies. The value is determined by the printer capability. |
 | [Print_Resolution](capi-oh-print-print-resolution.md) *supportedResolutions | Array of supported printer resolutions. The array length is determined by **supportedResolutionsCount**. |
 | uint32_t supportedResolutionsCount | Number of supported printer resolutions, which is the same as the actual number of elements in the **supportedResolutions** array. |
-| [Print_OrientationMode](capi-ohprint-h.md#print_orientationmode) *supportedOrientations |Array of supported print orientation modes. The array length is determined by **supportedOrientationsCount**. |
+| [Print_OrientationMode](capi-ohprint-h.md#print_orientationmode) *supportedOrientations | Array of supported print orientation modes. The array length is determined by **supportedOrientationsCount**. |
 | uint32_t supportedOrientationsCount | Number of supported print orientation modes, which is the same as the actual number of elements in the **supportedOrientations** array. |
 | char *advancedCapability | Advanced capability. The value is a string in JSON format. This parameter is used to describe printer features other than those described above. The specific field names and values of the JSON object are determined by the printer. You need to parse the JSON object based on the actual returned content. |
 

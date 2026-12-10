@@ -2,11 +2,11 @@
 
  <!--Kit: Basic Services Kit-->
  <!--Subsystem: Print-->
- <!--Owner: @guoshengbang-->
+ <!--Owner: @Zouhaifeng1-->
  <!--Designer: @baozewei-->
  <!--Tester: @baozewei-->
  <!--Adviser: @fang-jinxu-->
-<!-- md-trans-meta sourceCommit=a077482f26289b96749dbeb1a0c6856695ebea0a translatedAt=2026-09-01T03:22:35.148Z pushedAt=2026-09-05T03:44:20.027Z -->
+<!-- md-trans-meta sourceCommit=d9ce0c4979b7c4bdc149b31fa03dbef79e9b182c translatedAt=2026-12-03T11:05:44.439Z pushedAt=2026-12-09T02:09:52.778Z nl=1 -->
 
 > **NOTE**
 >
@@ -88,8 +88,8 @@ Invalid printer.
 
 The possible causes are as follows:
 1. Incorrect printer ID.
-2. The cups failed to query the printer list.
-3. The cups failed to query the printer information.
+2. The **cups** failed to query the printer list.
+3. The **cups** failed to query the printer information.
 
 **Solution**
 

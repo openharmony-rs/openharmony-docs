@@ -1,11 +1,11 @@
 # oh_device_manager_err_code.h
 <!--Kit: Distributed Service Kit-->
-<!--Subsystem: DistributedSched-->
+<!--Subsystem: DistributedHardware-->
 <!--Owner: @liwei_hw-->
 <!--Designer: @hwzhangchuang-->
 <!--Tester: @zhaodengqi-->
-<!--Adviser: @hu-zhiqiong-->
-<!-- md-trans-meta sourceCommit=3bc4ec9581d12decbbd3b6936c8f82384e1a0f01 translatedAt=2026-11-03T10:53:12.317Z pushedAt=2026-11-03T11:18:25.902Z nl=1 -->
+<!--Adviser: @hu-zhiqiang1-->
+<!-- md-trans-meta sourceCommit=779c5aed00d4c156fd9fb43d69171815e990e7f1 translatedAt=2026-12-03T11:49:10.875Z pushedAt=2026-12-08T11:34:57.179Z nl=1 -->
 
 ## Overview
 

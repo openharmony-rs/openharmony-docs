@@ -5,7 +5,7 @@
 <!--Designer: @liweilu1-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=d036437fca9f1387f05ed5f1104d3980c50e5643 translatedAt=2026-11-03T07:00:15.601Z pushedAt=2026-11-04T03:11:19.946Z nl=1 -->
+<!-- md-trans-meta sourceCommit=de9b55dfb086eedf3554374891c212d7ba71eb30 translatedAt=2026-12-09T07:26:45.002Z pushedAt=2026-12-09T08:03:09.579Z nl=1 -->
 
 > **NOTE**
 >
@@ -55,7 +55,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | ---------------------------------------- |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+| 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 201 | Permission verification failed. The application does not have the permission required to call the API.  <br> Applicable versions: 12 and later  |
 | 13900012     | Permission denied. <br> Applicable versions: 10-11         |
 | 13900020 | Invalid parameter. Possible causes:<br>1. The predicate contains invalid statements, the key must be a valid PhotoKeys value.<br>2. The fetchColumns contain invalid column names, the column must be a valid PhotoKeys value.<br>3. The current album object is invalid, the Album is not a valid instance obtained from photoAccessHelper.getAlbums() or createAlbum().<br>4. The album instance is invalid.<br>5. The album ID is invalid.<br>6. The album type or subtype is not a valid enum value.<br>7. The combination of album type and subtype is invalid. |
@@ -121,7 +121,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | ---------------------------------------- |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+| 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. <br> Applicable versions: 20 and later |
 | 13900012     | Permission denied. <br> Applicable versions: 10-19         |
 | 13900020 | Invalid parameter. Possible causes:<br>1. The current album object is invalid, the Album is not a valid instance obtained from photoAccessHelper.getAlbums() or createAlbum().<br>2. The album instance is invalid.<br>3. The album type is invalid, must be a valid AlbumType enum value.<br>4. The object is not a valid instance. |

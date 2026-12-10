@@ -5,7 +5,7 @@
 <!--Designer: @wangsen1994-->
 <!--Tester: @wanghong1997-->
 <!--Adviser: @fang-jinxu-->
-<!-- md-trans-meta sourceCommit=75c0f0cf34944e262b28608d43f8d720a6e6e07e translatedAt=2026-11-12T04:23:13.129Z pushedAt=2026-11-12T12:20:25.814Z nl=1 -->
+<!-- md-trans-meta sourceCommit=734000d7541e45073c1418b7d3adb90d2d5defac translatedAt=2026-12-03T11:20:06.960Z pushedAt=2026-12-08T12:26:55.476Z nl=1 -->
 
 This module provides APIs for sending and processing events between threads in a process or within a thread. You can use the APIs of this module to subscribe to events (continuous subscription or one-shot subscription), cancel event subscription, send events to the event queue, and query the number of subscribed events. In this way, event communication between different threads in the same process and within the same thread can be implemented. It is applicable to scenarios such as cross-thread communication, module decoupling, and the event-driven mode, helping developers implement a lightweight publish-subscribe pattern, reduce coupling between components, and improve code maintainability and scalability.
 
@@ -101,7 +101,7 @@ on<T\>(eventId: string, callback: Callback\<GenericEventData<T\>\>): void
 
 Subscribes to an event in persistent manner and executes a callback after the event is received.
 
-**Atomic service API**: This API can be used in atomic services since API version 12.
+**Atomic service API:** This API can be used in atomic services since API version 12.
 
 **System capability**: SystemCapability.Notification.Emitter
 
@@ -206,7 +206,7 @@ once<T\>(eventId: string, callback: Callback\<GenericEventData<T\>\>): void
 
 Subscribes to an event in one-shot manner and unsubscribes from it after the event callback is executed.
 
-**Atomic service API**: This API can be used in atomic services since API version 12.
+**Atomic service API:** This API can be used in atomic services since API version 12.
 
 **System capability**: SystemCapability.Notification.Emitter
 
@@ -365,7 +365,7 @@ Unsubscribes from an event with the specified event ID and processed by the spec
 
 After this API is used to unsubscribe from an event, the event that has been published through the [emit](#emitteremit12) API but has not been executed will be unsubscribed.
 
-**Atomic service API**: This API can be used in atomic services since API version 12.
+**Atomic service API:** This API can be used in atomic services since API version 12.
 
 **System capability**: SystemCapability.Notification.Emitter
 
@@ -486,7 +486,7 @@ This API can be used to emit data objects across threads. The data objects must 
 
 After an event is published using this API, the event may not be executed immediately. When the execution starts depends on the number of events in the event queue and the execution efficiency of each event.
 
-**Atomic service API**: This API can be used in atomic services since API version 12.
+**Atomic service API:** This API can be used in atomic services since API version 12.
 
 **System capability**: SystemCapability.Notification.Emitter
 
@@ -566,7 +566,7 @@ This API can be used to emit data objects across threads. The data objects must 
 
 After an event is published using this API, the event may not be executed immediately. When the execution starts depends on the number of events in the event queue and the execution efficiency of each event.
 
-**Atomic service API**: This API can be used in atomic services since API version 12.
+**Atomic service API:** This API can be used in atomic services since API version 12.
 
 **System capability**: SystemCapability.Notification.Emitter
 
@@ -675,7 +675,7 @@ Describes data carried by the emitted event.
 
 Describes the event emit priority.
 
-**Atomic service API**: This API can be used in atomic services since API version 12.
+**Atomic service API:** This API can be used in atomic services since API version 12.
 
 **System capability**: SystemCapability.Notification.Emitter
 
@@ -687,7 +687,7 @@ Describes the event emit priority.
 
 Describes the generic data carried by the emitted event.
 
-**Atomic service API**: This API can be used in atomic services since API version 12.
+**Atomic service API:** This API can be used in atomic services since API version 12.
 
 **System capability**: SystemCapability.Notification.Emitter
 

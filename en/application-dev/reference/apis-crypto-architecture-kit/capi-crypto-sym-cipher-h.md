@@ -6,6 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
+<!-- md-trans-meta sourceCommit=d9c942709c1f5c5b011a8fd7ad25e3f994486782 translatedAt=2026-12-03T11:38:30.141Z pushedAt=2026-12-08T09:07:50.748Z nl=1 -->
 
 ## Overview
 
@@ -46,7 +47,7 @@ Defines APIs for symmetric encryption and decryption.
 | [OH_Crypto_ErrCode OH_CryptoSymCipher_Create(const char *algoName, OH_CryptoSymCipher **ctx)](#oh_cryptosymcipher_create) | Creates a symmetric key cipher context based on the given algorithm name.<br> Note: The created resource must be destroyed by calling [OH_CryptoSymCipher_Destroy](capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_destroy). |
 | [OH_Crypto_ErrCode OH_CryptoSymCipher_Init(OH_CryptoSymCipher *ctx, Crypto_CipherMode mod, OH_CryptoSymKey *key, OH_CryptoSymCipherParams *params)](#oh_cryptosymcipher_init) | Initializes the encryption or decryption operation using the given cipher mode, key, and parameters.|
 | [OH_Crypto_ErrCode OH_CryptoSymCipher_Update(OH_CryptoSymCipher *ctx, Crypto_DataBlob *in, Crypto_DataBlob *out)](#oh_cryptosymcipher_update) | Updates the encryption or decryption data and outputs the encrypted or decrypted data.<br> Note: After the use is complete, the memory for storing the **out** parameter must be released by calling [OH_Crypto_FreeDataBlob](capi-crypto-common-h.md#oh_crypto_freedatablob). |
-| [OH_Crypto_ErrCode OH_CryptoSymCipher_Final(OH_CryptoSymCipher *ctx, Crypto_DataBlob *in, Crypto_DataBlob *out)](#oh_cryptosymcipher_final) | Finalizes the cipher operation and output the final result. <br> Note: After the use is complete, the memory for storing the **out** parameter must be released by calling [OH_Crypto_FreeDataBlob](capi-crypto-common-h.md#oh_crypto_freedatablob).|
+| [OH_Crypto_ErrCode OH_CryptoSymCipher_Final(OH_CryptoSymCipher *ctx, Crypto_DataBlob *in, Crypto_DataBlob *out)](#oh_cryptosymcipher_final) | Finalizes the cipher operation and outputs the final result. <br> Note: After the use is complete, the memory for storing the **out** parameter must be released by calling [OH_Crypto_FreeDataBlob](capi-crypto-common-h.md#oh_crypto_freedatablob).|
 | [const char *OH_CryptoSymCipher_GetAlgoName(OH_CryptoSymCipher *ctx)](#oh_cryptosymcipher_getalgoname) | Obtains the symmetric encryption/decryption algorithm.|
 | [void OH_CryptoSymCipher_Destroy(OH_CryptoSymCipher *ctx)](#oh_cryptosymcipher_destroy) | Destroys the symmetric cipher context.|
 
@@ -91,7 +92,7 @@ Note: The created resource must be destroyed by calling [OH_CryptoSymCipherParam
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoSymCipherParams](capi-cryptosymcipherapi-oh-cryptosymcipherparams.md) **params | Output parameter, indicating a pointer to the ciphering parameter. The value of **params** cannot be null, but the value of ***params** must be null.|
+| [OH_CryptoSymCipherParams](capi-cryptosymcipherapi-oh-cryptosymcipherparams.md) **params | [out] Pointer to the ciphering parameter. The value of **params** cannot be null, but the value of ***params** must be null.|
 
 **Returns**
 
@@ -101,7 +102,7 @@ Note: The created resource must be destroyed by calling [OH_CryptoSymCipherParam
 
 **Reference**
 
-[OH_CryptoSymCipherParams_SetParam](capi-crypto-sym-cipher-h.md#oh_cryptosymcipherparams_setparam) for setting cipher parameters.
+[OH_CryptoSymCipherParams_SetParam()](capi-crypto-sym-cipher-h.md#oh_cryptosymcipherparams_setparam) for setting cipher parameters.
 
 
 ### OH_CryptoSymCipherParams_SetParam()
@@ -120,9 +121,9 @@ Sets cipher parameters.
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoSymCipherParams](capi-cryptosymcipherapi-oh-cryptosymcipherparams.md) *params | Input parameter, indicating cipher parameters. The value cannot be null.|
-| [CryptoSymCipher_ParamsType](capi-crypto-sym-cipher-h.md#cryptosymcipher_paramstype) paramsType | Input parameter, indicating the type of the cipher parameter to be set.|
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *value | Input parameter, indicating the parameter value. This API performs shallow copy and does not copy the data in **value**. The caller must ensure that the memory to which **value** points remains valid before the [OH_CryptoSymCipher_Init](capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_init) call is complete. The value cannot be null.|
+| [OH_CryptoSymCipherParams](capi-cryptosymcipherapi-oh-cryptosymcipherparams.md) *params | [in] Cipher parameters. The value cannot be null.|
+| [CryptoSymCipher_ParamsType](capi-crypto-sym-cipher-h.md#cryptosymcipher_paramstype) paramsType | [in] Type of the cipher parameter to be set.|
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *value | [in] Parameter value. This API performs shallow copy and does not copy the data in **value**. The caller must ensure that the memory to which **value** points remains valid before the [OH_CryptoSymCipher_Init](capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_init) call is complete. The value cannot be null.|
 
 **Returns**
 
@@ -146,7 +147,7 @@ Destroys cipher parameters.
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoSymCipherParams](capi-cryptosymcipherapi-oh-cryptosymcipherparams.md) *params | Input parameter, indicating cipher parameters.|
+| [OH_CryptoSymCipherParams](capi-cryptosymcipherapi-oh-cryptosymcipherparams.md) *params | [in] Cipher parameters.|
 
 ### OH_CryptoSymCipher_Create()
 
@@ -158,7 +159,7 @@ OH_Crypto_ErrCode OH_CryptoSymCipher_Create(const char *algoName, OH_CryptoSymCi
 
 Creates a symmetric key cipher context based on the given algorithm name.
 
-Note: The created resource must be destroyed by calling [OH_CryptoSymCipher_Destroy](capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_destroy).
+Note: The created resource must be destroyed by calling [OH_CryptoSymCipher_Destroy()](capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_destroy).
 
 **Since**: 12
 
@@ -166,8 +167,8 @@ Note: The created resource must be destroyed by calling [OH_CryptoSymCipher_Dest
 
 | Name| Description|
 | -- | -- |
-| const char *algoName | Input parameter, indicating the name of the symmetric encryption/decryption algorithm, which cannot be **NULL**. The value is in the format of **Algorithm\|Mode\|Padding**. Different parts are separated by vertical bars (\|). The algorithms can be set to **AES128**, **AES192**, **AES256**, **SM4_128**, **3DES192**, **DES64**, **ChaCha20**, **RC2, Blowfish**, or **CAST**. The modes can be set to **ECB**, **CBC**, **CTR**, **OFB**, **CFB**, **CFB1**, **CFB8**, **CFB64**, **CFB128**, **GCM**, **CCM**, **XTS**, or **Poly1305**. The padding can be set to **NoPadding**, **PKCS5**, or **PKCS7**. The following algorithms are supported:<br>- Since API version 12, the **AES128**, **AES192**, and **AES256** algorithms are supported. The modes can be set to **ECB**, **CBC**, **CTR**, **OFB**, **CFB**, **GCM**, or **CCM**. The padding can be set to **NoPadding** or **PKCS7**. Example: **AES128\|GCM** or **AES256\|CBC\|PKCS7**.<br>- Since API version 12, the **3DES192** algorithm is supported. The mode can be set to **ECB**, **CBC**, **OFB**, or **CFB**. The padding can be set to **NoPadding**, **PKCS5**, or **PKCS7**. Example: **3DES192\|CBC\|PKCS5**.<br>- Since API version 12, the **SM4_128** algorithm is supported. The mode can be set to **ECB**, **CBC**, **CTR**, **OFB**, **CFB**, **CFB128**, or **GCM**. The padding can be set to **NoPadding** or **PKCS7**. Example: **SM4_128\|CBC\|PKCS7** or **SM4_128\|GCM\|NoPadding**.<br>- Since API version 20, the **DES64** algorithm is supported. The mode can be set to **ECB**, **CBC**, **OFB**, or **CFB**. The padding can be set to **NoPadding**, **PKCS5**, or **PKCS7**. Example: **DES64\|CBC\|PKCS5**.<br>- Since API version 22, the **AES128_WRAP**, **AES192_WRAP**, and **AES256_WRAP** algorithms are supported. Example: **AES128_WRAP**, **AES192_WRAP**, or **AES256_WRAP**.<br>- Since API version 22, **ChaCha20** and **ChaCha20\|Poly1305** are supported. Example: **ChaCha20\|Poly1305** or **ChaCha20**.<br>- Since API version 26.0.0, the AES algorithm in XTS mode is supported. Example: **AES128\|XTS** or **AES256\|XTS**. Note that **AES192** is not supported.<br>- Since API version 26.0.0, the **RC2** algorithm is supported. The mode can be set to **ECB**, **CBC**, **OFB**, or **CFB**. The padding can be set to **NoPadding**, **PKCS5**, or **PKCS7**. Example: **RC2\|CBC\|PKCS5**.<br>- Since API version 26.0.0, **RC4** is supported. Example: **RC4**.<br>- Since API version 26.0.0, the **Blowfish** algorithm is supported. The mode can be set to **ECB**, **CBC**, **OFB**, or **CFB**. The padding can be set to **NoPadding**, **PKCS5**, or **PKCS7**. Example: **Blowfish\|CBC\|PKCS5**.<br>- Since API version 26.0.0, the **CAST** algorithm is supported. The mode can be set to **ECB**, **CBC**, **OFB**, or **CFB**. The padding can be set to **NoPadding**, **PKCS5**, or **PKCS7**. Example: **CAST\|CBC\|PKCS5**. Padding description:<br>- The **ECB** and **CBC** modes involve padding. If the plaintext length is not an integer multiple of the algorithm block size, **PKCS5** or **PKCS7** padding must be used. If **NoPadding** is used, the input data length must be an integer multiple of the algorithm block size (16 bytes for **AES** and **SM4**, and 8 bytes for **DES**, **3DES**, **RC2**, **Blowfish**, and **CAST**).<br>- The **CTR**, **OFB**, **CFB**, **CFB1**, **CFB8**, **CFB64**, **CFB128**, **GCM**, and **CCM** modes convert block ciphers into stream ciphers and do not require padding. Any padding specified is treated as **NoPadding**.<br>- The **XTS** mode does not involve padding. Therefore, you do not need to specify a padding field. Any padding specified is treated as **NoPadding**.<br>- **ChaCha20** is a stream cryptographic algorithm and does not require a padding field. Any padding specified is treated as **NoPadding**.|
-| [OH_CryptoSymCipher](capi-cryptosymcipherapi-oh-cryptosymcipher.md) **ctx | Output parameter, indicating a pointer to the symmetric cipher context. The value of **ctx** cannot be null, but the value of ***ctx** must be null.|
+| const char *algoName | [in] Name of the symmetric encryption and decryption algorithm. It cannot be null. The format is algorithm \| mode \| padding, with each part separated by \|. The algorithms include **AES128**, **AES192**, **AES256**, **SM4_128**, **3DES192**, **DES64**, **ChaCha20**, **RC2**, **Blowfish**, and **CAST**. The modes include **ECB**, **CBC**, **CTR**, **OFB**, **CFB**, **CFB1**, **CFB8**, **CFB64**, **CFB128**, **GCM**, **CCM**, **XTS**, and **Poly1305**. The padding modes include **NoPadding**, **PKCS5**, and **PKCS7**. The following algorithms are supported:<br>- Since API version 12, the following AES algorithms are supported: **AES128**, **AES192**, and **AES256**, in the **ECB**, **CBC**, **CTR**, **OFB**, **CFB**, **GCM**, or **CCM** mode and with the **NoPadding** and **PKCS7** padding. Examples: **AES128\|GCM**, **AES256\|CBC\|PKCS7**.<br>- Since API version 12, the 3DES192 algorithms (3DES series) are supported, in the **ECB**, **CBC**, **OFB**, or **CFB** mode and with the **NoPadding**, **PKCS5**, or **PKCS7** padding. Example: **3DES192\|CBC\|PKCS5**.<br>- Since API version 12, the SM4_128 algorithms (SM4 series) are supported, in the **ECB**, **CBC**, **CTR**, **OFB**, **CFB**, **CFB128**, or **GCM** mode and with the **NoPadding** or **PKCS7** padding. Examples: **SM4_128\|CBC\|PKCS7**, **SM4_128\|GCM\|NoPadding**.<br>- Since API version 20, the DES64 algorithms (DES series) are supported, in the **ECB**, **CBC**, **OFB**, or **CFB** mode and with the **NoPadding**, **PKCS5**, or **PKCS7** padding. Example: **DES64\|CBC\|PKCS5**.<br>- Since API version 22, the **AES128_WRAP**, **AES192_WRAP**, and **AES256_WRAP** algorithms are supported. Examples: **AES128_WRAP**, **AES192_WRAP**, **AES256_WRAP**.<br>- Since API version 22, **ChaCha20** and **ChaCha20\|Poly1305** are supported. Examples: **ChaCha20\|Poly1305**, **ChaCha20**.<br>- Since API version 26.0.0, the AES algorithms in the XTS mode are supported. Examples: **AES128\|XTS**, **AES256\|XTS**. Note that **AES192** is not supported.<br>- Since API version 26.0.0, the RC2 algorithms are supported, in the **ECB**, **CBC**, **OFB**, or **CFB** mode and with the **NoPadding**, **PKCS5**, or **PKCS7** padding. Example: **RC2\|CBC\|PKCS5**.<br>- Since API version 26.0.0, **RC4** is supported. Example: **RC4**.<br>- Since API version 26.0.0, the Blowfish algorithm is supported, in the **ECB**, **CBC**, **OFB**, or **CFB** mode and with the **NoPadding**, **PKCS5**, or **PKCS7** padding. Example: **Blowfish\|CBC\|PKCS5**.<br>- Since API version 26.0.0, the CAST algorithm is supported, in the **ECB**, **CBC**, **OFB**, or **CFB** mode and with the **NoPadding**, **PKCS5**, or **PKCS7** padding. Example: **CAST\|CBC\|PKCS5**. Padding description:<br>- The **ECB** and **CBC** modes involve padding: when the plaintext length is not an integer multiple of the block size, **PKCS5** or **PKCS7** padding must be used. When **NoPadding** is used, the input data length must be an integer multiple of the block size (16 bytes for AES and SM4, and 8 bytes for DES, 3DES, RC2, Blowfish, and CAST).<br>- The **CTR**, **OFB**, **CFB**, **CFB1**, **CFB8**, **CFB64**, **CFB128**, **GCM**, and **CCM** modes convert the block cipher into a stream mode, and padding is not required. Any specified padding is handled as **NoPadding**.<br>- The **XTS** mode does not involve padding, and the padding field is not required. Any specified padding is handled as **NoPadding**.<br>- ChaCha20 is a stream cipher algorithm, and the padding field is not required. Any specified padding is handled as **NoPadding**. |
+| [OH_CryptoSymCipher](capi-cryptosymcipherapi-oh-cryptosymcipher.md) **ctx | [out] Pointer to the symmetric cipher context. The value of **ctx** cannot be null, but the value of ***ctx** must be null.|
 
 **Returns**
 
@@ -177,7 +178,7 @@ Note: The created resource must be destroyed by calling [OH_CryptoSymCipher_Dest
 
 **Reference**
 
-[OH_CryptoSymCipher_Init](capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_init) for initializing the encryption or decryption operation using the given cipher mode, key, and parameters.
+[OH_CryptoSymCipher_Init()](capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_init) for initializing the encryption or decryption operation using the given cipher mode, key, and parameters.
 
 
 ### OH_CryptoSymCipher_Init()
@@ -196,10 +197,10 @@ Initializes the encryption or decryption operation using the given cipher mode, 
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoSymCipher](capi-cryptosymcipherapi-oh-cryptosymcipher.md) *ctx | Input parameter, indicating the symmetric cipher context. The value cannot be null.|
-| [Crypto_CipherMode](capi-crypto-common-h.md#crypto_ciphermode) mod | Input parameter, indicating the cipher mode, which can be encryption or decryption.|
-| [OH_CryptoSymKey](capi-cryptosymkeyapi-oh-cryptosymkey.md) *key | Input parameter, indicating a symmetric key. The value cannot be null.|
-| [OH_CryptoSymCipherParams](capi-cryptosymcipherapi-oh-cryptosymcipherparams.md) *params | Input parameter, indicating an algorithm parameter, for example, **IV**. In ECB mode, the value must be null. In other modes, the value cannot be null.|
+| [OH_CryptoSymCipher](capi-cryptosymcipherapi-oh-cryptosymcipher.md) *ctx | [in] Symmetric cipher context. The value cannot be null.|
+| [Crypto_CipherMode](capi-crypto-common-h.md#crypto_ciphermode) mod | [in] Cipher mode, which can be encryption or decryption.|
+| [OH_CryptoSymKey](capi-cryptosymkeyapi-oh-cryptosymkey.md) *key | [in] Symmetric key. The value cannot be null.|
+| [OH_CryptoSymCipherParams](capi-cryptosymcipherapi-oh-cryptosymcipherparams.md) *params | [in] Algorithm parameter, for example, **IV**. In **ECB** mode, the value must be null. In other modes, the value cannot be null.|
 
 **Returns**
 
@@ -209,9 +210,9 @@ Initializes the encryption or decryption operation using the given cipher mode, 
 
 **Reference**
 
-[OH_CryptoSymCipher_Update](capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_update) for updating the encryption or decryption data and outputting the encrypted or decrypted data.
+[OH_CryptoSymCipher_Update()](capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_update) for updating the encryption or decryption data and outputting the encrypted or decrypted data.
 
-[OH_CryptoSymCipher_Final](capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_final) finalizing the cipher operation and outputting the final result. 
+[OH_CryptoSymCipher_Final()](capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_final) finalizing the cipher operation and outputting the final result.
 
 
 ### OH_CryptoSymCipher_Update()
@@ -232,9 +233,9 @@ Note: After the use is complete, the memory for storing the **out** parameter mu
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoSymCipher](capi-cryptosymcipherapi-oh-cryptosymcipher.md) *ctx | Input parameter, indicating the symmetric cipher context. The value cannot be null.|
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *in | Input parameter, indicating the data to be encrypted or decrypted. The value cannot be null.|
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *out | Output parameter, indicating a pointer to the **Crypto_DataBlob** struct used to store the updated data. The value cannot be null. Before calling this method, initialize **out** to 0. Do not set the **data** field of **out**.|
+| [OH_CryptoSymCipher](capi-cryptosymcipherapi-oh-cryptosymcipher.md) *ctx | [in] Symmetric cipher context. The value cannot be null.|
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *in | [in] Data to be encrypted or decrypted. The value cannot be null.|
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *out | [out] Pointer to the **Crypto_DataBlob** struct used to store the updated data. The value cannot be null. Before calling this method, initialize **out** to 0. Do not set the **data** field of **out**.|
 
 **Returns**
 
@@ -244,7 +245,7 @@ Note: After the use is complete, the memory for storing the **out** parameter mu
 
 **Reference**
 
-[OH_CryptoSymCipher_Final](capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_final) finalizing the cipher operation and outputting the final result. 
+[OH_CryptoSymCipher_Final()](capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_final) finalizing the cipher operation and outputting the final result.
 
 
 ### OH_CryptoSymCipher_Final()
@@ -255,9 +256,9 @@ OH_Crypto_ErrCode OH_CryptoSymCipher_Final(OH_CryptoSymCipher *ctx, Crypto_DataB
 
 **Description**
 
-Finalizes the cipher operation and output the final result. 
+Finalizes the cipher operation and outputs the final result.
 
-Note: After the use is complete, the memory for storing the **out** parameter must be released by calling [OH_Crypto_FreeDataBlob](capi-crypto-common-h.md#oh_crypto_freedatablob).
+Note: After the use is complete, the memory for storing the **out** parameter must be released by calling [OH_Crypto_FreeDataBlob()](capi-crypto-common-h.md#oh_crypto_freedatablob).
 
 **Since**: 12
 
@@ -265,9 +266,9 @@ Note: After the use is complete, the memory for storing the **out** parameter mu
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoSymCipher](capi-cryptosymcipherapi-oh-cryptosymcipher.md) *ctx | Input parameter, indicating the symmetric cipher context. The value cannot be null.|
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *in | Input parameter, indicating the data to be encrypted or decrypted. If all data has been updated by calling [OH_CryptoSymCipher_Update](capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_update), this parameter can be null.|
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *out | Output parameter, indicating a pointer to the **Crypto_DataBlob** struct used to store the final result. The value cannot be null. Before calling this method, initialize **out** to 0. Do not set the **data** field of **out**.|
+| [OH_CryptoSymCipher](capi-cryptosymcipherapi-oh-cryptosymcipher.md) *ctx | [in] Symmetric cipher context. The value cannot be null.|
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *in | [in] Data to be encrypted or decrypted. If all data has been updated by calling [OH_CryptoSymCipher_Update()](capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_update), this parameter can be null.|
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *out | [out] Pointer to the **Crypto_DataBlob** struct used to store the final result. The value cannot be null. Before calling this method, initialize **out** to 0. Do not set the **data** field of **out**.|
 
 **Returns**
 
@@ -291,7 +292,7 @@ Obtains the symmetric encryption/decryption algorithm.
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoSymCipher](capi-cryptosymcipherapi-oh-cryptosymcipher.md) *ctx | Input parameter, indicating the symmetric cipher context. The value cannot be null.|
+| [OH_CryptoSymCipher](capi-cryptosymcipherapi-oh-cryptosymcipher.md) *ctx | [in] Symmetric cipher context. The value cannot be null.|
 
 **Returns**
 
@@ -315,4 +316,6 @@ Destroys the symmetric cipher context.
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoSymCipher](capi-cryptosymcipherapi-oh-cryptosymcipher.md) *ctx | Input parameter, indicating the symmetric cipher context.|
+| [OH_CryptoSymCipher](capi-cryptosymcipherapi-oh-cryptosymcipher.md) *ctx | [in] Symmetric cipher context.|
+
+

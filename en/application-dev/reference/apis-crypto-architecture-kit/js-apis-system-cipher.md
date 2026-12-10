@@ -6,6 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
+<!-- md-trans-meta sourceCommit=d9c942709c1f5c5b011a8fd7ad25e3f994486782 translatedAt=2026-12-03T11:41:47.730Z pushedAt=2026-12-08T10:53:06.948Z nl=1 -->
 
 > **NOTE**
 >
@@ -40,7 +41,7 @@ Defines the input parameters of **cipher.rsa()**.
 | Name| Type      | Read-Only| Optional| Description  |
 | ---- | ---------- | ---- | ---- | ------ |
 | action | string | No  | No  |  Cipher operation type. The options are as follows:<br>1. **encrypt**: Encrypts data.<br>2. **decrypt**: Decrypts data.|
-| text | string | No  | No  | Text to be encrypted or decrypted.<br> The text to be encrypted must be a common text and cannot exceed the length calculated based on the formula (keySize/8 - 66). **keySize** indicates the key length. For example, if the key length is 1024 bytes, the text cannot exceed 62 bytes (1024/8 - 66 = 62). The text to be decrypted must be a binary value encoded in Base64. The default format is used for Base64 encoding.|
+| text | string | No   | No   | Text to be encrypted or decrypted. The text to be encrypted must be a common text and cannot exceed the length calculated based on the formula (keySize/8 - 66). **keySize** indicates the key length. For example, if the key length is 1024, the text cannot exceed 62 (1024/8 - 66 = 62). The text to be decrypted must be a binary value encoded in Base64. The default format is used for Base64 encoding. |
 | key | string | No  | No  | RSA key used for encryption or decryption. It is a public key in encryption and a private key in decryption.|
 | transformation | string | No  | Yes  |RSA padding. The default value is **RSA/None/OAEPWithSHA256AndMGF1Padding**.|
 | success | (data: [CipherResponse](#cipherresponse)) => void  | No  | Yes  | Called when data is encrypted or decrypted successfully.|
@@ -56,10 +57,10 @@ Defines the input parameters of **cipher.aes()**.
 | Name| Type      | Read-Only| Optional| Description  |
 | ---- | ---------- | ---- | ---- | ------ |
 | action | string | No  | No  | Cipher operation type. The options are as follows:<br>1. **encrypt**: Encrypts data.<br>2. **decrypt**: Decrypts data.|
-| text | string | No  | No  | Text to be encrypted or decrypted.<br> The text to be encrypted must be common text. The text to be decrypted must be a binary value encoded in Base64. The default format is used for Base64 encoding.|
-| key | string | No  | No  | Key used for encryption or decryption. It is a Base64 encoded string.|
+| text | string | No   | No   | Text to be encrypted or decrypted. The text to be encrypted must be a common text. The text to be decrypted must be a binary value encoded in Base64. The default format is used for Base64 encoding. |
+| key | string | No   | No   | Key used for encryption or decryption, which is a string generated after Base64 encoding. |
 | transformation | string | No  | Yes  | Encryption mode and padding of the AES algorithm. The default value is **AES/CBC/PKCS5Padding**.|
-| iv | string | No  | Yes  | Initialization vector (IV) for AES-based encryption and decryption. The value is a string encoded in Base64. The default value is the key value.|
+| iv | string | No | Yes | Initialization vector for AES encryption/decryption, which is a string generated after Base64 encoding. The default value is the value of **key**. |
 | ivOffset | string | No  | Yes  | Offset of the IV for AES-based encryption and decryption. The default value is **0**, which is the only value supported.|
 | ivLen | string | No  | Yes  | Length of the IV, in bytes. This field is reserved. The default value is **16**, which is the only value supported.|
 | success | (data: [CipherResponse](#cipherresponse)) => void | No  | Yes  | Called when data is encrypted or decrypted successfully.|
@@ -90,7 +91,7 @@ export default {
       action: 'encrypt',
       // Text to be encrypted.
       text: 'hello',
-      // Base64-encoded public key used for encryption.
+      // Public key for encryption after Base64 encoding.
       key:
      'MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCx414QSP3RsYWYzf9mkBMiBAXo\n' +
      '6S7Lpva1fKlcuVxjoFC1iMnzD4mC0uiL4k5MNi43J64c7dbqi3qAJjdAtuwQ6NZJ\n' +
@@ -109,12 +110,12 @@ export default {
       cipher.rsa({
         // Decrypt data.
         action: 'decrypt',
-        // Text to be decrypted, which is binary text encoded in Base64. The decrypted text is "hello".
+        // Content to be decrypted, which is a binary value after Base64 encoding and becomes the text content "hello" after decryption.
         text:
        'EPeCFPib6ayKbA0M6oSywARvFZ8dFYfjQv3nY8ikZGtS9UHq2sLPvAfpeIzggSiCxqbWeCftP1XQ\n' +
        'Sa+jEpzFlT1qoSTunBbrYzugPTajIJDTg6R1IRsF/J+mmakn0POVPvi4jCo9wqavB324Bx0Wipnc\n' +
        'EU5WO0oBHo5l4x6dTpU=',
-         // Base64-encoded private key used for decryption.
+         // Private key for decryption after Base64 encoding.
          key:
         'MIICXgIBAAKBgQCx414QSP3RsYWYzf9mkBMiBAXo6S7Lpva1fKlcuVxjoFC1iMnz\n' +
         'D4mC0uiL4k5MNi43J64c7dbqi3qAJjdAtuwQ6NZJ+Enz0RzmVFh/4yk6lmqRzuEF\n' +
@@ -186,7 +187,7 @@ export default {
     cipher.aes({
       // Decrypt data.
       action: 'decrypt',
-      // Text to be decrypted, which is binary text encoded in Base64.
+      // Content to be decrypted, which is a binary value after Base64 encoding.
       text: '1o0kf2HXwLxHkSh5W5NhzA==',
        // Base64-encoded key.
        key: 'NDM5Qjk2UjAzMEE0NzVCRjlFMkQwQkVGOFc1NkM1QkQ=',
@@ -207,3 +208,4 @@ export default {
 }
 
 ```
+

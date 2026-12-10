@@ -2,13 +2,14 @@
 <!--Kit: Basic Services Kit-->
 <!--Subsystem: MiscServices-->
 <!--Owner: @yangxiaodong41-->
-<!--Designer: @guo867-->
+<!--Designer: @zhusiyuan2-->
 <!--Tester: @maxiaorong-->
 <!--Adviser: @fang-jinxu-->
+<!-- md-trans-meta sourceCommit=12075e933ec8529890b73cfc8e41437a0c0fb264 translatedAt=2026-12-03T11:04:07.047Z pushedAt=2026-12-08T12:13:27.328Z nl=1 -->
 
 ## Overview
 
-The **Pasteboard** module supports copying and pasting multiple types of data, including plain text, HTML, URI, and pixel map.
+The system pasteboard supports copying and pasting multiple types of data. You can use the APIs of this module to operate on data of multiple types, such as plain text, HTML, URI, and PixelMap.
 
 **Since**: 13
 

@@ -2,13 +2,13 @@
 
 <!--Kit: Basic Services Kit-->
 <!--Subsystem: Print-->
-<!--Owner: @guoshengbang-->
+<!--Owner: @Zouhaifeng1-->
 <!--Designer: @baozewei-->
-<!--Tester: @guoshengbang-->
+<!--Tester: @baozewei-->
 <!--Adviser: @fang-jinxu-->
-<!-- md-trans-meta sourceCommit=2dd275ce017b43144b8b5631392ae3d24fe5affc translatedAt=2026-09-01T03:29:24.577Z pushedAt=2026-09-05T03:55:53.831Z -->
+<!-- md-trans-meta sourceCommit=5618c9fdb4c9f994d48984cc769916e7ae8246d3 translatedAt=2026-12-03T11:11:10.170Z pushedAt=2026-12-08T12:23:07.851Z nl=1 -->
 
-This module provides APIs for calling the print extension ability. **PrintExtensionAbility** is the base class for print extensions. The system print service calls the extension methods implemented by developers in scenarios such as print preview. Developers need to inherit this class and implement related callbacks to provide custom print extension capabilities. For details about the printing framework, see [@ohos.print (Printing)](js-apis-print.md).
+This module provides APIs for calling the print extension ability. **PrintExtensionAbility** is the base class for print extensions. The system print service calls the extension methods implemented in scenarios such as print preview. You need to inherit this class and implement related callbacks to provide custom print extension capabilities. For details about the printing framework, see [@ohos.print (Printing)](js-apis-print.md).
 
 > **NOTE**
 > The initial APIs of this module are supported since API version 10. Newly added APIs will be marked with a superscript to indicate their earliest API version.
@@ -47,9 +47,9 @@ Defines a method called when the system print service requests a preview. You ne
 
 For details about the error codes, see [Print Service Error Codes](errorcode-print.md) and [Universal Error Codes](../errorcode-universal.md).
 
-| ID | Error Message | Description |
-| -------- | -------- | -------- |
-| 202 | not system application. | Only system apps can implement this API. If a non-system app attempts to implement this API, this error code will be returned. Ensure that your app has the system app permission before implementing this API. |
+| ID | Error Message |
+| -------- | -------- |
+| 202 | not system application. |
 
 **Example**
 

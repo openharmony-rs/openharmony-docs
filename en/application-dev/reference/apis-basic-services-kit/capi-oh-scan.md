@@ -1,11 +1,11 @@
-# OH_Scan
+# Scan
 <!--Kit: Basic Services Kit-->
 <!--Subsystem: Print-->
-<!--Owner: @guoshengbang-->
+<!--Owner: @Zouhaifeng1-->
 <!--Designer: @baozewei-->
 <!--Tester: @baozewei-->
 <!--Adviser: @fang-jinxu-->
-<!-- md-trans-meta sourceCommit=aba42e15abed86996b578549f00ed4ce1a370af8 translatedAt=2026-09-01T03:13:27.201Z pushedAt=2026-09-03T12:36:27.177Z -->
+<!-- md-trans-meta sourceCommit=8ee0eefda2c8f7c51afc8d61427d4e7289d6c89f translatedAt=2026-12-03T11:03:58.952Z pushedAt=2026-12-08T12:13:17.193Z nl=1 -->
 
 ## Overview
 

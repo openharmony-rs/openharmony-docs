@@ -6,7 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=9156c459010365a11405d991d0d3c37cc46f2ea1 translatedAt=2026-09-14T01:44:35.783Z pushedAt=2026-09-14T11:33:50.499Z -->
+<!-- md-trans-meta sourceCommit=17e3e070005d0e82715fa22f71354a4f59082daf translatedAt=2026-12-03T11:32:39.682Z pushedAt=2026-12-08T06:54:43.783Z nl=1 -->
 
 ## Overview
 
@@ -65,7 +65,7 @@ Defines APIs for asymmetric key operations.
 | [OH_Crypto_ErrCode OH_CryptoPrivKeyEncodingParams_SetParam(OH_CryptoPrivKeyEncodingParams *ctx, CryptoPrivKeyEncoding_ParamType type, Crypto_DataBlob *value)](#oh_cryptoprivkeyencodingparams_setparam) | Sets a private key encoding parameter.|
 | [void OH_CryptoPrivKeyEncodingParams_Destroy(OH_CryptoPrivKeyEncodingParams *ctx)](#oh_cryptoprivkeyencodingparams_destroy) | Destroys a private key encoding parameter.|
 | [OH_Crypto_ErrCode OH_CryptoPrivKey_Encode(OH_CryptoPrivKey *key, Crypto_EncodingType type, const char *encodingStandard, OH_CryptoPrivKeyEncodingParams *params, Crypto_DataBlob *out)](#oh_cryptoprivkey_encode) | Encodes a private key.<br> Note: After the method is used, the memory for storing the **out** parameter must be released by calling [OH_Crypto_FreeDataBlob](capi-crypto-common-h.md#oh_crypto_freedatablob).  |
-| [OH_Crypto_ErrCode OH_CryptoPrivKey_GetParam(OH_CryptoPrivKey *key, CryptoAsymKey_ParamType item, Crypto_DataBlob *value)](#oh_cryptoprivkey_getparam) | Obtains the specified parameter of a private key.<br> Note: After the method is used, the memory for storing the **value** parameter must be released by calling [OH_Crypto_FreeDataBlob](capi-crypto-common-h.md#oh_crypto_freedatablob). |
+| [OH_Crypto_ErrCode OH_CryptoPrivKey_GetParam(OH_CryptoPrivKey *key, CryptoAsymKey_ParamType item, Crypto_DataBlob *value)](#oh_cryptoprivkey_getparam) | Obtains the specified parameter of the private key.<br> Note: After the method is used, the memory for storing the **value** parameter must be released by calling [OH_Crypto_FreeDataBlob](capi-crypto-common-h.md#oh_crypto_freedatablob). |
 | [OH_Crypto_ErrCode OH_CryptoAsymKeySpec_GenEcCommonParamsSpec(const char *curveName, OH_CryptoAsymKeySpec **spec)](#oh_cryptoasymkeyspec_geneccommonparamsspec) | Generates EC common parameter specifications.<br> Note: After the method is used, the memory for storing the **spec** parameter must be destroyed by calling [OH_CryptoAsymKeySpec_Destroy](capi-crypto-asym-key-h.md#oh_cryptoasymkeyspec_destroy).|
 | [OH_Crypto_ErrCode OH_CryptoAsymKeySpec_GenDhCommonParamsSpec(int pLen, int skLen, OH_CryptoAsymKeySpec **spec)](#oh_cryptoasymkeyspec_gendhcommonparamsspec) | Generates DH common parameter specifications.<br> Note: After the method is used, the memory for storing the **spec** parameter must be destroyed by calling [OH_CryptoAsymKeySpec_Destroy](capi-crypto-asym-key-h.md#oh_cryptoasymkeyspec_destroy).|
 | [OH_Crypto_ErrCode OH_CryptoAsymKeySpec_Create(const char *algoName, CryptoAsymKeySpec_Type type, OH_CryptoAsymKeySpec **spec)](#oh_cryptoasymkeyspec_create) | Creates asymmetric key specifications based on the given algorithm name and specification type.<br> Note: The created resource must be destroyed by calling [OH_CryptoAsymKeySpec_Destroy](capi-crypto-asym-key-h.md#oh_cryptoasymkeyspec_destroy).|
@@ -203,8 +203,8 @@ Note: The created resource must be destroyed by calling [OH_CryptoAsymKeyGenerat
 
 | Name| Description|
 | -- | -- |
-| const char *algoName | Input parameter, indicating the name of the asymmetric key algorithm, which cannot be null. The options are as follows:<br>- RSA algorithms supported since API version 12: **RSA512**, **RSA768**, **RSA1024**, **RSA2048**, **RSA3072**, **RSA4096**, and **RSA8192**. Multi-prime RSA algorithms are supported, for example, **RSA1024\|PRIMES_3**, **RSA4096\|PRIMES_4**, and **RSA8192\|PRIMES_5**.<br>- ECC algorithms supported since API version 12: **ECC224**, **ECC256**, **ECC384**, and **ECC521**.<br>- ECC BrainPool algorithms supported since API version 12: **ECC_BrainPoolP160r1**, **ECC_BrainPoolP160t1**, **ECC_BrainPoolP192r1**, **ECC_BrainPoolP192t1**, **ECC_BrainPoolP224r1**, **ECC_BrainPoolP224t1**, **ECC_BrainPoolP256r1**, **ECC_BrainPoolP256t1**, **ECC_BrainPoolP320r1**, **ECC_BrainPoolP320t1**, **ECC_BrainPoolP384r1**, **ECC_BrainPoolP384t1**, **ECC_BrainPoolP512r1**, and **ECC_BrainPoolP512t1**.<br>- **SM2_256**, **Ed25519**, and **X25519** are supported since API version 12.<br>- DSA series algorithms supported since API version 12: **DSA1024**, **DSA2048**, and **DSA3072**.<br>- DH algorithms supported since API version 12: **DH_modp1536**, **DH_modp2048**, **DH_modp3072**, **DH_modp4096**, **DH_modp6144**, **DH_modp8192**, **DH_ffdhe2048**, **DH_ffdhe3072**, **DH_ffdhe4096**, **DH_ffdhe6144**, and **DH_ffdhe8192**.<br>- **ECC_Secp256k1** supported since API version 14.<br>- **ECC192** supported since API version 26.0.0. |
-| [OH_CryptoAsymKeyGenerator](capi-cryptoasymkeyapi-oh-cryptoasymkeygenerator.md) **ctx | Output parameter, indicating a pointer to the asymmetric key generator instance. The value of **ctx** cannot be null, but the value of ***ctx** must be null. |
+| const char *algoName | [in] Asymmetric key algorithm name, which cannot be null. The value can be one of the following:<br>- The RSA methods are supported since API version 12: **RSA512**, **RSA768**, **RSA1024**, **RSA2048**, **RSA3072**, **RSA4096**, and **RSA8192**. The multi-prime format is supported, for example, **RSA1024\|PRIMES_3**, **RSA4096\|PRIMES_4**, and **RSA8192\|PRIMES_5**.<br>- The ECC methods are supported since API version 12: **ECC224**, **ECC256**, **ECC384**, and **ECC521**.<br>- The ECC BrainPool methods are supported since API version 12: **ECC_BrainPoolP160r1**, **ECC_BrainPoolP160t1**, **ECC_BrainPoolP192r1**, **ECC_BrainPoolP192t1**, **ECC_BrainPoolP224r1**, **ECC_BrainPoolP224t1**, **ECC_BrainPoolP256r1**, **ECC_BrainPoolP256t1**, **ECC_BrainPoolP320r1**, **ECC_BrainPoolP320t1**, **ECC_BrainPoolP384r1**, **ECC_BrainPoolP384t1**, **ECC_BrainPoolP512r1**, and **ECC_BrainPoolP512t1**.<br>- **SM2_256**, **Ed25519**, and **X25519** are supported since API version 12.<br>- The DSA methods are supported since API version 12: **DSA1024**, **DSA2048**, and **DSA3072**.<br>- The DH methods are supported since API version 12: **DH_modp1536**, **DH_modp2048**, **DH_modp3072**, **DH_modp4096**, **DH_modp6144**, **DH_modp8192**, **DH_ffdhe2048**, **DH_ffdhe3072**, **DH_ffdhe4096**, **DH_ffdhe6144**, and **DH_ffdhe8192**.<br>- **ECC_Secp256k1** is supported since API version 14.<br>- **ECC192** is supported since API version 26.0.0. |
+| [OH_CryptoAsymKeyGenerator](capi-cryptoasymkeyapi-oh-cryptoasymkeygenerator.md) **ctx | [out] Pointer to the asymmetric key generator instance. The value of **ctx** cannot be null, but the value of ***ctx** must be null. |
 
 **Returns**
 
@@ -237,8 +237,8 @@ Note: After the method is used, the memory for storing the **keyCtx** parameter 
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoAsymKeyGenerator](capi-cryptoasymkeyapi-oh-cryptoasymkeygenerator.md) *ctx | Input parameter, indicating a pointer to an asymmetric key generator instance. The value cannot be null. |
-| [OH_CryptoKeyPair](capi-cryptoasymkeyapi-oh-cryptokeypair.md) **keyCtx | Output parameter, indicating a pointer to the key pair. The value of **keyCtx** cannot be null, but the value of ***keyCtx** must be null. |
+| [OH_CryptoAsymKeyGenerator](capi-cryptoasymkeyapi-oh-cryptoasymkeygenerator.md) *ctx | [in] Pointer to an asymmetric key generator instance. The value cannot be null. |
+| [OH_CryptoKeyPair](capi-cryptoasymkeyapi-oh-cryptokeypair.md) **keyCtx | [out] Pointer to the key pair. The value of **keyCtx** cannot be null, but the value of ***keyCtx** must be null. |
 
 **Returns**
 
@@ -264,11 +264,11 @@ Note: After the method is used, the memory for storing the **keyCtx** parameter 
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoAsymKeyGenerator](capi-cryptoasymkeyapi-oh-cryptoasymkeygenerator.md) *ctx | Input parameter, indicating a pointer to an asymmetric key generator instance. The value cannot be null. |
-| [Crypto_EncodingType](capi-crypto-asym-key-h.md#crypto_encodingtype) type | Input parameter, indicating the encoding type. |
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *pubKeyData | Input parameter, indicating the public key data. This parameter and **priKeyData** cannot be null at the same time. |
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *priKeyData | Input parameter, indicating the private key data. This parameter and **pubKeyData** cannot be null at the same time. |
-| [OH_CryptoKeyPair](capi-cryptoasymkeyapi-oh-cryptokeypair.md) **keyCtx | Output parameter, indicating a pointer to the key pair. The value of **keyCtx** cannot be null, but the value of ***keyCtx** must be null. |
+| [OH_CryptoAsymKeyGenerator](capi-cryptoasymkeyapi-oh-cryptoasymkeygenerator.md) *ctx | [in] Pointer to an asymmetric key generator instance. The value cannot be null. |
+| [Crypto_EncodingType](capi-crypto-asym-key-h.md#crypto_encodingtype) type | [in] Encoding type. |
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *pubKeyData | [in] Public key data. This parameter and **priKeyData** cannot be null at the same time. |
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *priKeyData | [in] Private key data. This parameter and **pubKeyData** cannot be null at the same time. |
+| [OH_CryptoKeyPair](capi-cryptoasymkeyapi-oh-cryptokeypair.md) **keyCtx | [out] Pointer to the key pair. The value of **keyCtx** cannot be null, but the value of ***keyCtx** must be null. |
 
 **Returns**
 
@@ -292,7 +292,7 @@ Obtains the algorithm of an asymmetric key generator instance.
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoAsymKeyGenerator](capi-cryptoasymkeyapi-oh-cryptoasymkeygenerator.md) *ctx | Input parameter, indicating a pointer to an asymmetric key generator instance. The value cannot be null. |
+| [OH_CryptoAsymKeyGenerator](capi-cryptoasymkeyapi-oh-cryptoasymkeygenerator.md) *ctx | [in] Pointer to an asymmetric key generator instance. The value cannot be null. |
 
 **Returns**
 
@@ -316,7 +316,7 @@ Destroys the asymmetric key generator instance.
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoAsymKeyGenerator](capi-cryptoasymkeyapi-oh-cryptoasymkeygenerator.md) *ctx | Input parameter, indicating a pointer to an asymmetric key generator instance. |
+| [OH_CryptoAsymKeyGenerator](capi-cryptoasymkeyapi-oh-cryptoasymkeygenerator.md) *ctx | [in] Pointer to an asymmetric key generator instance. |
 
 ### OH_CryptoKeyPair_Destroy()
 
@@ -334,7 +334,7 @@ Destroys a key pair.
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoKeyPair](capi-cryptoasymkeyapi-oh-cryptokeypair.md) *keyCtx | Input parameter, indicating a key pair. |
+| [OH_CryptoKeyPair](capi-cryptoasymkeyapi-oh-cryptokeypair.md) *keyCtx | [in] Key pair. |
 
 ### OH_CryptoKeyPair_GetPubKey()
 
@@ -352,7 +352,7 @@ Obtains the public key in the key pair.
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoKeyPair](capi-cryptoasymkeyapi-oh-cryptokeypair.md) *keyCtx | Input parameter, indicating a key pair. The value cannot be null. |
+| [OH_CryptoKeyPair](capi-cryptoasymkeyapi-oh-cryptokeypair.md) *keyCtx | [in] Key pair. The value cannot be null. |
 
 **Returns**
 
@@ -376,7 +376,7 @@ Obtains the private key in the key pair.
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoKeyPair](capi-cryptoasymkeyapi-oh-cryptokeypair.md) *keyCtx | Input parameter, indicating a key pair. The value cannot be null. |
+| [OH_CryptoKeyPair](capi-cryptoasymkeyapi-oh-cryptokeypair.md) *keyCtx | [in] Key pair. The value cannot be null. |
 
 **Returns**
 
@@ -402,10 +402,10 @@ Note: After the method is used, the memory for storing the **out** parameter mus
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoPubKey](capi-cryptoasymkeyapi-oh-cryptopubkey.md) *key | Input parameter, indicating a public key. The value cannot be null. |
-| [Crypto_EncodingType](capi-crypto-asym-key-h.md#crypto_encodingtype) type | Input parameter, indicating the encoding type. |
-| const char *encodingStandard | Input parameter, indicating the encoding standard. The value can be **X509**. The value cannot be null. |
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *out | Output parameter, indicating a pointer to the **Crypto_DataBlob** struct used to store the encoding result. The value cannot be null. Before calling this method, initialize **out** to 0. Do not set the **data** field of **out**. |
+| [OH_CryptoPubKey](capi-cryptoasymkeyapi-oh-cryptopubkey.md) *key | [in] Public key. The value cannot be null. |
+| [Crypto_EncodingType](capi-crypto-asym-key-h.md#crypto_encodingtype) type | [in] Encoding type. |
+| const char *encodingStandard | [in] Encoding standard. The options include **X509** and **PKCS1**. **PKCS1** can be set for RSA keys only. |
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *out | [out] Pointer to the **Crypto_DataBlob** struct used to store the encoding result. The value cannot be null. Before calling this method, initialize **out** to 0. Do not set the **data** field of **out**. |
 
 **Returns**
 
@@ -431,9 +431,9 @@ Note: After the method is used, the memory for storing the **value** parameter m
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoPubKey](capi-cryptoasymkeyapi-oh-cryptopubkey.md) *key | Input parameter, indicating a public key. The value cannot be null. |
-| [CryptoAsymKey_ParamType](capi-crypto-asym-key-h.md#cryptoasymkey_paramtype) item | Input parameter, indicating the type of the asymmetric key parameter. |
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *value | Output parameter, indicating a pointer to the **Crypto_DataBlob** struct used to store the output data. The value cannot be null. Before calling this method, initialize **value** to 0. Do not set the **data** field of **value**. |
+| [OH_CryptoPubKey](capi-cryptoasymkeyapi-oh-cryptopubkey.md) *key | [in] Public key. The value cannot be null. |
+| [CryptoAsymKey_ParamType](capi-crypto-asym-key-h.md#cryptoasymkey_paramtype) item | [in] Type of the asymmetric key parameter. |
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *value | [out] Pointer to the **Crypto_DataBlob** struct used to store the output data. The value cannot be null. Before calling this method, initialize **value** to 0. Do not set the **data** field of **value**. |
 
 **Returns**
 
@@ -457,9 +457,9 @@ Sets the password of the asymmetric key generator. If you need to use [OH_Crypto
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoAsymKeyGenerator](capi-cryptoasymkeyapi-oh-cryptoasymkeygenerator.md) *ctx | Input parameter, indicating a pointer to an asymmetric key generator instance. The value cannot be null. |
-| const unsigned char *password | Input password, indicating the password. This API performs deep copy of the data in **password**. The caller can immediately release **password** after the API returns a result. |
-| uint32_t passwordLen | Input parameter, indicating the length of the password, in bytes. The value must be greater than 0. |
+| [OH_CryptoAsymKeyGenerator](capi-cryptoasymkeyapi-oh-cryptoasymkeygenerator.md) *ctx | [in] Pointer to an asymmetric key generator instance. The value cannot be null. |
+| const unsigned char *password | [in] Password, indicating the password. This API performs deep copy of the data in **password**. The caller can immediately release **password** after the API returns a result. |
+| uint32_t passwordLen | [in] Length of the password, in bytes. The value must be greater than 0. |
 
 **Returns**
 
@@ -485,7 +485,7 @@ Note: The created resource must be destroyed by calling [OH_CryptoPrivKeyEncodin
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoPrivKeyEncodingParams](capi-cryptoasymkeyapi-oh-cryptoprivkeyencodingparams.md) **ctx | Output parameter, indicating a pointer to the private key encoding parameter. The value of **ctx** cannot be null, but the value of ***ctx** must be null. |
+| [OH_CryptoPrivKeyEncodingParams](capi-cryptoasymkeyapi-oh-cryptoprivkeyencodingparams.md) **ctx | [out] Pointer to the private key encoding parameter. The value of **ctx** cannot be null, but the value of ***ctx** must be null. |
 
 **Returns**
 
@@ -514,9 +514,9 @@ Sets a private key encoding parameter.
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoPrivKeyEncodingParams](capi-cryptoasymkeyapi-oh-cryptoprivkeyencodingparams.md) *ctx | Input parameter, indicating a pointer to the private key encoding parameters. The value cannot be null. |
-| [CryptoPrivKeyEncoding_ParamType](capi-crypto-asym-key-h.md#cryptoprivkeyencoding_paramtype) type | Input parameter, indicating the parameter type for private key encoding. |
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *value | Input parameter, indicating the value of a private key encoding parameter. This API performs deep copy of the data in **value**. The caller can immediately release **value** after the API returns a result. The value cannot be null. |
+| [OH_CryptoPrivKeyEncodingParams](capi-cryptoasymkeyapi-oh-cryptoprivkeyencodingparams.md) *ctx | [in] Pointer to the private key encoding parameters. The value cannot be null. |
+| [CryptoPrivKeyEncoding_ParamType](capi-crypto-asym-key-h.md#cryptoprivkeyencoding_paramtype) type | [in] Parameter type for private key encoding. |
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *value | [in] Value of a private key encoding parameter. This API performs deep copy of the data in **value**. The caller can immediately release **value** after the API returns a result. The value cannot be null. |
 
 **Returns**
 
@@ -540,7 +540,7 @@ Destroys a private key encoding parameter.
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoPrivKeyEncodingParams](capi-cryptoasymkeyapi-oh-cryptoprivkeyencodingparams.md) *ctx | Input parameter, indicating a pointer to the private key encoding parameters. |
+| [OH_CryptoPrivKeyEncodingParams](capi-cryptoasymkeyapi-oh-cryptoprivkeyencodingparams.md) *ctx | [in] Pointer to the private key encoding parameters. |
 
 ### OH_CryptoPrivKey_Encode()
 
@@ -560,11 +560,11 @@ Note: After the method is used, the memory for storing the **out** parameter mus
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoPrivKey](capi-cryptoasymkeyapi-oh-cryptoprivkey.md) *key | Input parameter, indicating a private key. The value cannot be null. |
-| [Crypto_EncodingType](capi-crypto-asym-key-h.md#crypto_encodingtype) type | Input parameter, indicating the encoding type. |
-| const char *encodingStandard | Input parameter, indicating the encoding standard. The value can be **PKCS8** or **PKCS1**. **PKCS1** is only supported for RSA private keys. The value cannot be null. |
-| [OH_CryptoPrivKeyEncodingParams](capi-cryptoasymkeyapi-oh-cryptoprivkeyencodingparams.md) *params | Input parameter, indicating a pointer to the private key encoding parameters, which can be null. Set this parameter if you need to encrypt a private key. |
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *out | Output parameter, indicating a pointer to the **Crypto_DataBlob** struct used to store the encoding result. The value cannot be null. Before calling this method, initialize **out** to 0. Do not set the **data** field of **out**. |
+| [OH_CryptoPrivKey](capi-cryptoasymkeyapi-oh-cryptoprivkey.md) *key | [in] Private key. The value cannot be null. |
+| [Crypto_EncodingType](capi-crypto-asym-key-h.md#crypto_encodingtype) type | [in] Encoding type. |
+| const char *encodingStandard | [in] Encoding standard. The value can be **PKCS8** or **PKCS1**. **PKCS1** is only supported for RSA private keys. The value cannot be null. |
+| [OH_CryptoPrivKeyEncodingParams](capi-cryptoasymkeyapi-oh-cryptoprivkeyencodingparams.md) *params | [in] Pointer to the private key encoding parameters, which can be null. Set this parameter if you need to encrypt a private key. |
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *out | [out] Pointer to the **Crypto_DataBlob** struct used to store the encoding result. The value cannot be null. Before calling this method, initialize **out** to 0. Do not set the **data** field of **out**. |
 
 **Returns**
 
@@ -590,9 +590,9 @@ Note: After the method is used, the memory for storing the **value** parameter m
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoPrivKey](capi-cryptoasymkeyapi-oh-cryptoprivkey.md) *key | Input parameter, indicating a private key. The value cannot be null. |
-| [CryptoAsymKey_ParamType](capi-crypto-asym-key-h.md#cryptoasymkey_paramtype) item | Input parameter, indicating the type of the asymmetric key parameter. |
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *value | Output parameter, indicating a pointer to the **Crypto_DataBlob** struct used to store the output data. The value cannot be null. Before calling this method, initialize **value** to 0. Do not set the **data** field of **value**. |
+| [OH_CryptoPrivKey](capi-cryptoasymkeyapi-oh-cryptoprivkey.md) *key | [in] Private key. The value cannot be null. |
+| [CryptoAsymKey_ParamType](capi-crypto-asym-key-h.md#cryptoasymkey_paramtype) item | [in] Type of the asymmetric key parameter. |
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *value | [out] Pointer to the **Crypto_DataBlob** struct used to store the output data. The value cannot be null. Before calling this method, initialize **value** to 0. Do not set the **data** field of **value**. |
 
 **Returns**
 
@@ -610,7 +610,7 @@ OH_Crypto_ErrCode OH_CryptoAsymKeySpec_GenEcCommonParamsSpec(const char *curveNa
 
 Generates EC common parameter specifications.
 
-Note: After the method is used, the memory for storing the **spec** parameter must be destroyed by calling [OH_CryptoAsymKeySpec_Destroy](capi-crypto-asym-key-h.md#oh_cryptoasymkeyspec_destroy).
+Note: After the method is used, the memory for storing the **spec** parameter must be destroyed by calling [OH_CryptoAsymKeySpec_Destroy()](capi-crypto-asym-key-h.md#oh_cryptoasymkeyspec_destroy).
 
 **Since**: 20
 
@@ -618,8 +618,8 @@ Note: After the method is used, the memory for storing the **spec** parameter mu
 
 | Name| Description|
 | -- | -- |
-| const char *curveName | Input parameter, indicating the NID of the ECC curve. The value cannot be null. The value can be **NID_X9_62_prime256v1**, **NID_secp384r1**, **NID_secp521r1**, or **NID_sm2**. |
-| [OH_CryptoAsymKeySpec](capi-cryptoasymkeyapi-oh-cryptoasymkeyspec.md) **spec | Output parameter, indicating a pointer to the asymmetric key specification. The value of **spec** cannot be null, but the value of ***spec** must be null. |
+| const char *curveName | [in] NID of the ECC curve. The value cannot be null. The value can be **NID_X9_62_prime256v1**, **NID_secp384r1**, **NID_secp521r1**, or **NID_sm2**. |
+| [OH_CryptoAsymKeySpec](capi-cryptoasymkeyapi-oh-cryptoasymkeyspec.md) **spec | [out] Pointer to the asymmetric key specification. The value of **spec** cannot be null, but the value of ***spec** must be null. |
 
 **Returns**
 
@@ -637,7 +637,7 @@ OH_Crypto_ErrCode OH_CryptoAsymKeySpec_GenDhCommonParamsSpec(int pLen, int skLen
 
 Generates DH common parameter specifications.
 
-Note: After the method is used, the memory for storing the **spec** parameter must be destroyed by calling [OH_CryptoAsymKeySpec_Destroy](capi-crypto-asym-key-h.md#oh_cryptoasymkeyspec_destroy).
+Note: After the method is used, the memory for storing the **spec** parameter must be destroyed by calling [OH_CryptoAsymKeySpec_Destroy()](capi-crypto-asym-key-h.md#oh_cryptoasymkeyspec_destroy).
 
 **Since**: 20
 
@@ -645,9 +645,9 @@ Note: After the method is used, the memory for storing the **spec** parameter mu
 
 | Name| Description|
 | -- | -- |
-| int pLen | Input parameter, indicating the length of the prime number **p**, in bytes. |
-| int skLen | Input parameter, indicating the length of the private key, in bytes. |
-| [OH_CryptoAsymKeySpec](capi-cryptoasymkeyapi-oh-cryptoasymkeyspec.md) **spec | Output parameter, indicating a pointer to the asymmetric key specification. The value of **spec** cannot be null, but the value of ***spec** must be null. |
+| int pLen | [in] Bit length of the prime number **p**. |
+| int skLen | [in] Bit length of the private key. |
+| [OH_CryptoAsymKeySpec](capi-cryptoasymkeyapi-oh-cryptoasymkeyspec.md) **spec | [out] Pointer to the asymmetric key specification. The value of **spec** cannot be null, but the value of ***spec** must be null. |
 
 **Returns**
 
@@ -673,9 +673,9 @@ Note: The created resource must be destroyed by calling [OH_CryptoAsymKeySpec_De
 
 | Name| Description|
 | -- | -- |
-| const char *algoName | Input parameter, indicating the name of the asymmetric key specification algorithm, which cannot be null. The options are as follows:<br>- Since API version 20, **RSA**, **ECC**, **DSA**, **SM2**, **Ed25519**, **X25519**, and **DH** are supported. |
-| [CryptoAsymKeySpec_Type](capi-crypto-asym-key-h.md#cryptoasymkeyspec_type) type | Input parameter, indicating the specification type of an asymmetric key. |
-| [OH_CryptoAsymKeySpec](capi-cryptoasymkeyapi-oh-cryptoasymkeyspec.md) **spec | Output parameter, indicating a pointer to the asymmetric key specification. The value of **spec** cannot be null, but the value of ***spec** must be null. |
+| const char *algoName | [in] Name of the asymmetric key specification algorithm, which cannot be null. The options are as follows:<br>- Since API version 20, **RSA**, **ECC**, **DSA**, **SM2**, **Ed25519**, **X25519**, and **DH** are supported. |
+| [CryptoAsymKeySpec_Type](capi-crypto-asym-key-h.md#cryptoasymkeyspec_type) type | [in] Specification type of an asymmetric key. |
+| [OH_CryptoAsymKeySpec](capi-cryptoasymkeyapi-oh-cryptoasymkeyspec.md) **spec | [out] Pointer to the asymmetric key specification. The value of **spec** cannot be null, but the value of ***spec** must be null. |
 
 **Returns**
 
@@ -699,9 +699,9 @@ Sets the specified parameters for asymmetric key specifications.
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoAsymKeySpec](capi-cryptoasymkeyapi-oh-cryptoasymkeyspec.md) *spec | Input parameter, indicating a pointer to the asymmetric key specifications. The value cannot be null. |
-| [CryptoAsymKey_ParamType](capi-crypto-asym-key-h.md#cryptoasymkey_paramtype) type | Input parameter, indicating the type of the asymmetric key parameter. |
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *value | Input parameter, indicating the input data. This API performs deep copy of the data in **value**. The caller can immediately release **value** after the API returns a result. The value cannot be null. |
+| [OH_CryptoAsymKeySpec](capi-cryptoasymkeyapi-oh-cryptoasymkeyspec.md) *spec | [in] Pointer to the asymmetric key specifications. The value cannot be null. |
+| [CryptoAsymKey_ParamType](capi-crypto-asym-key-h.md#cryptoasymkey_paramtype) type | [in] Type of the asymmetric key parameter. |
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *value | [in] Input data. This API performs deep copy of the data in **value**. The caller can immediately release **value** after the API returns a result. The value cannot be null. |
 
 **Returns**
 
@@ -725,8 +725,8 @@ Sets the common parameter specifications into the asymmetric key specifications.
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoAsymKeySpec](capi-cryptoasymkeyapi-oh-cryptoasymkeyspec.md) *spec | Input parameter, indicating a pointer to the asymmetric key specifications. The value cannot be null. |
-| [OH_CryptoAsymKeySpec](capi-cryptoasymkeyapi-oh-cryptoasymkeyspec.md) *commonParamsSpec | Input parameter, indicating common parameter specifications. This API performs deep copy of the data in **commonParamsSpec**. The caller can immediately release **commonParamsSpec** after the API returns a result. The value cannot be null. |
+| [OH_CryptoAsymKeySpec](capi-cryptoasymkeyapi-oh-cryptoasymkeyspec.md) *spec | [in] Pointer to the asymmetric key specifications. The value cannot be null. |
+| [OH_CryptoAsymKeySpec](capi-cryptoasymkeyapi-oh-cryptoasymkeyspec.md) *commonParamsSpec | [in] Common parameter specifications. This API performs deep copy of the data in **commonParamsSpec**. The caller can immediately release **commonParamsSpec** after the API returns a result. The value cannot be null. |
 
 **Returns**
 
@@ -752,9 +752,9 @@ Note: After the method is used, the memory for storing the **value** parameter m
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoAsymKeySpec](capi-cryptoasymkeyapi-oh-cryptoasymkeyspec.md) *spec | Input parameter, indicating a pointer to the asymmetric key specifications. The value cannot be null. |
-| [CryptoAsymKey_ParamType](capi-crypto-asym-key-h.md#cryptoasymkey_paramtype) type | Input parameter, indicating the type of the asymmetric key parameter. |
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *value | Output parameter, indicating a pointer to the **Crypto_DataBlob** struct used to store the output data. The value cannot be null. Before calling this method, initialize **value** to 0. Do not set the **data** field of **value**. |
+| [OH_CryptoAsymKeySpec](capi-cryptoasymkeyapi-oh-cryptoasymkeyspec.md) *spec | [in] Pointer to the asymmetric key specifications. The value cannot be null. |
+| [CryptoAsymKey_ParamType](capi-crypto-asym-key-h.md#cryptoasymkey_paramtype) type | [in] Type of the asymmetric key parameter. |
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *value | [out] Pointer to the **Crypto_DataBlob** struct used to store the output data. The value cannot be null. Before calling this method, initialize **value** to 0. Do not set the **data** field of **value**. |
 
 **Returns**
 
@@ -778,7 +778,7 @@ Destroys asymmetric key specifications.
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoAsymKeySpec](capi-cryptoasymkeyapi-oh-cryptoasymkeyspec.md) *spec | Input parameter, indicating a pointer to the asymmetric key specifications. |
+| [OH_CryptoAsymKeySpec](capi-cryptoasymkeyapi-oh-cryptoasymkeyspec.md) *spec | [in] Pointer to the asymmetric key specifications. |
 
 ### OH_CryptoAsymKeyGeneratorWithSpec_Create()
 
@@ -798,8 +798,8 @@ Note: The created resource must be destroyed by calling [OH_CryptoAsymKeyGenerat
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoAsymKeySpec](capi-cryptoasymkeyapi-oh-cryptoasymkeyspec.md) *keySpec | Input parameter, indicating a pointer to the asymmetric key specifications. The value cannot be null. |
-| [OH_CryptoAsymKeyGeneratorWithSpec](capi-cryptoasymkeyapi-oh-cryptoasymkeygeneratorwithspec.md) **generator | Output parameter, indicating a pointer to the asymmetric key generator instance based on asymmetric key specifications. The value of **generator** cannot be null, but the value of ***generator** must be null. |
+| [OH_CryptoAsymKeySpec](capi-cryptoasymkeyapi-oh-cryptoasymkeyspec.md) *keySpec | [in] Pointer to the asymmetric key specifications. The value cannot be null. |
+| [OH_CryptoAsymKeyGeneratorWithSpec](capi-cryptoasymkeyapi-oh-cryptoasymkeygeneratorwithspec.md) **generator | [out] Pointer to the asymmetric key generator instance based on asymmetric key specifications. The value of **generator** cannot be null, but the value of ***generator** must be null. |
 
 **Returns**
 
@@ -830,8 +830,8 @@ Note: After the method is used, the memory for storing the **keyPair** parameter
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoAsymKeyGeneratorWithSpec](capi-cryptoasymkeyapi-oh-cryptoasymkeygeneratorwithspec.md) *generator | Input parameter, indicating a pointer to the asymmetric key generator instance based on the specifications. The value cannot be null. |
-| [OH_CryptoKeyPair](capi-cryptoasymkeyapi-oh-cryptokeypair.md) **keyPair | Output parameter, indicating a pointer to the key pair. The value of **keyPair** cannot be null, but the value of ***keyPair** must be null. |
+| [OH_CryptoAsymKeyGeneratorWithSpec](capi-cryptoasymkeyapi-oh-cryptoasymkeygeneratorwithspec.md) *generator | [in] Pointer to the asymmetric key generator instance based on the specifications. The value cannot be null. |
+| [OH_CryptoKeyPair](capi-cryptoasymkeyapi-oh-cryptokeypair.md) **keyPair | [out] Pointer to the key pair. The value of **keyPair** cannot be null, but the value of ***keyPair** must be null. |
 
 **Returns**
 
@@ -855,7 +855,7 @@ Destroys the asymmetric key generator instance created based on specifications.
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoAsymKeyGeneratorWithSpec](capi-cryptoasymkeyapi-oh-cryptoasymkeygeneratorwithspec.md) *generator | Input parameter, indicating a pointer to the asymmetric key generator instance based on the specifications. |
+| [OH_CryptoAsymKeyGeneratorWithSpec](capi-cryptoasymkeyapi-oh-cryptoasymkeygeneratorwithspec.md) *generator | [in] Pointer to the asymmetric key generator instance based on the specifications. |
 
 ### OH_CryptoEcPoint_Create()
 
@@ -867,7 +867,7 @@ OH_Crypto_ErrCode OH_CryptoEcPoint_Create(const char *curveName, Crypto_DataBlob
 
 Creates an elliptic curve point.
 
-Note: The created resource must be destroyed by calling [OH_CryptoEcPoint_Destroy](capi-crypto-asym-key-h.md#oh_cryptoecpoint_destroy).
+Note: The created resource must be destroyed by calling [OH_CryptoEcPoint_Destroy()](capi-crypto-asym-key-h.md#oh_cryptoecpoint_destroy).
 
 **Since**: 20
 
@@ -875,9 +875,9 @@ Note: The created resource must be destroyed by calling [OH_CryptoEcPoint_Destro
 
 | Name| Description|
 | -- | -- |
-| const char *curveName | Input parameter, indicating the NID of the elliptic curve. The value cannot be null. The value can be **NID_X9_62_prime256v1**, **NID_secp384r1**, **NID_secp521r1**, or **NID_sm2**. |
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *ecKeyData | Input parameter, indicating the elliptic curve point data. The value can be in the format of **04 \|\| x \|\| y**, **02 \|\| x**, or **03 \|\| x**. The value can be null. If **ecKeyData** is null, an empty elliptic curve point specification is created. |
-| [OH_CryptoEcPoint](capi-cryptoasymkeyapi-oh-cryptoecpoint.md) **point | Output parameter, indicating a pointer to the elliptic curve point. The value of **point** cannot be null, but the value of ***point** must be null. |
+| const char *curveName | [in] NID of the elliptic curve. The value cannot be null. The value can be **NID_X9_62_prime256v1**, **NID_secp384r1**, **NID_secp521r1**, or **NID_sm2**. |
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *ecKeyData | [in] Elliptic curve point data. The value can be in the format of **04 \|\| x \|\| y**, **02 \|\| x**, or **03 \|\| x**. The value can be null. If **ecKeyData** is null, an empty elliptic curve point specification is created. |
+| [OH_CryptoEcPoint](capi-cryptoasymkeyapi-oh-cryptoecpoint.md) **point | [out] Pointer to the elliptic curve point. The value of **point** cannot be null, but the value of ***point** must be null. |
 
 **Returns**
 
@@ -887,9 +887,9 @@ Note: The created resource must be destroyed by calling [OH_CryptoEcPoint_Destro
 
 **Reference**
 
-[OH_CryptoEcPoint_GetCoordinate](capi-crypto-asym-key-h.md#oh_cryptoecpoint_getcoordinate) for obtaining the X and Y coordinates of an elliptic curve point.
+[OH_CryptoEcPoint_GetCoordinate()](capi-crypto-asym-key-h.md#oh_cryptoecpoint_getcoordinate) for obtaining the X and Y coordinates of an elliptic curve point.
 
-[OH_CryptoEcPoint_SetCoordinate](capi-crypto-asym-key-h.md#oh_cryptoecpoint_setcoordinate) for setting the X and Y coordinates of an elliptic curve point.
+[OH_CryptoEcPoint_SetCoordinate()](capi-crypto-asym-key-h.md#oh_cryptoecpoint_setcoordinate) for setting the X and Y coordinates of an elliptic curve point.
 
 
 ### OH_CryptoEcPoint_GetCoordinate()
@@ -910,9 +910,9 @@ Obtains the X and Y coordinates of an elliptic curve point.
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoEcPoint](capi-cryptoasymkeyapi-oh-cryptoecpoint.md) *point | Input parameter, indicating an elliptic curve point. The value cannot be null. |
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *x | Output parameter, indicating a pointer to the **Crypto_DataBlob** struct used to store the X coordinate. The value cannot be null. Before calling this method, initialize **x** to 0. Do not set the **data** field of **x**. |
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *y | Output parameter, indicating a pointer to the **Crypto_DataBlob** struct used to store the Y coordinate. The value cannot be null. Before calling this method, initialize **y** to 0. Do not set the **data** field of **y**. |
+| [OH_CryptoEcPoint](capi-cryptoasymkeyapi-oh-cryptoecpoint.md) *point | [in] Elliptic curve point. The value cannot be null. |
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *x | [out] Pointer to the **Crypto_DataBlob** struct used to store the X coordinate. The value cannot be null. Before calling this method, initialize **x** to 0. Do not set the **data** field of **x**. |
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *y | [out] Pointer to the **Crypto_DataBlob** struct used to store the Y coordinate. The value cannot be null. Before calling this method, initialize **y** to 0. Do not set the **data** field of **y**. |
 
 **Returns**
 
@@ -936,9 +936,9 @@ Sets the X and Y coordinates of an elliptic curve point.
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoEcPoint](capi-cryptoasymkeyapi-oh-cryptoecpoint.md) *point | Input parameter, indicating an elliptic curve point. The value cannot be null. |
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *x | Input parameter, indicating the X coordinate of the point on an elliptic curve. This API performs deep copy of the data in **x** and **y**. The caller can immediately release **x** and **y** after the API returns a result. The value cannot be null. |
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *y | Input parameter, indicating the Y coordinate of the point on an elliptic curve. The value cannot be null. |
+| [OH_CryptoEcPoint](capi-cryptoasymkeyapi-oh-cryptoecpoint.md) *point | [in] Elliptic curve point. The value cannot be null. |
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *x | [in] X coordinate of the point on an elliptic curve. This API performs deep copy of the data in **x** and **y**. The caller can immediately release **x** and **y** after the API returns a result. The value cannot be null. |
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *y | [in] Y coordinate of the point on an elliptic curve. The value cannot be null. |
 
 **Returns**
 
@@ -969,9 +969,9 @@ Note: After the method is used, the memory for storing the **out** parameter mus
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoEcPoint](capi-cryptoasymkeyapi-oh-cryptoecpoint.md) *point | Input parameter, indicating an elliptic curve point. The value cannot be null. |
-| const char *format | Input parameter, indicating the encoding format. The value cannot be null. This parameter can be set to **UNCOMPRESSED** or **COMPRESSED** |
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *out | Output parameter, indicating a pointer to the **Crypto_DataBlob** struct used to store the encoded elliptic curve point data. The value cannot be null. Before calling this method, initialize **out** to 0. Do not set the **data** field of **out**. |
+| [OH_CryptoEcPoint](capi-cryptoasymkeyapi-oh-cryptoecpoint.md) *point | [in] Elliptic curve point. The value cannot be null. |
+| const char *format | [in] Encoding format. The value cannot be null. This parameter can be set to **UNCOMPRESSED** or **COMPRESSED** |
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *out | [out] Pointer to the **Crypto_DataBlob** struct used to store the encoded elliptic curve point data. The value cannot be null. Before calling this method, initialize **out** to 0. Do not set the **data** field of **out**. |
 
 **Returns**
 
@@ -995,6 +995,6 @@ Destroys an elliptic curve point.
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoEcPoint](capi-cryptoasymkeyapi-oh-cryptoecpoint.md) *point | Input parameter, indicating an elliptic curve point. |
+| [OH_CryptoEcPoint](capi-cryptoasymkeyapi-oh-cryptoecpoint.md) *point | [in] Elliptic curve point. |
 
 

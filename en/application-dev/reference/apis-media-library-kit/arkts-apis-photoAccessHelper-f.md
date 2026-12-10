@@ -5,7 +5,7 @@
 <!--Designer: @liweilu1-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=0b9cf4cfb2af42e129dd417ce25c665bf8be5da4 translatedAt=2026-11-03T07:00:58.044Z pushedAt=2026-11-04T03:11:19.948Z nl=1 -->
+<!-- md-trans-meta sourceCommit=de9b55dfb086eedf3554374891c212d7ba71eb30 translatedAt=2026-12-09T07:27:51.467Z pushedAt=2026-12-09T08:05:04.068Z nl=1 -->
 
 > **NOTE**
 >
@@ -47,7 +47,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | ---------------------------------------- |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. | 
+| 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 
 **Example**
 

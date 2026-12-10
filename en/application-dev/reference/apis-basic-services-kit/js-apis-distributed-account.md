@@ -6,6 +6,7 @@
 <!--Designer: @JiDong-CS1-->
 <!--Tester: @pan9f-->
 <!--Adviser: @zengyawen-->
+<!-- md-trans-meta sourceCommit=87d2e4aee53e699c8642edaa72bd3483051265c2 translatedAt=2026-12-03T11:19:41.661Z pushedAt=2026-12-09T03:44:05.989Z nl=1 -->
 
 The distributedAccount module provides APIs for managing distributed accounts, including querying and updating account login states. This module is applicable to multi-device collaboration, improving the consistency and user experience of cross-device account management. Typical application scenarios include multi-device collaboration, distributed data synchronization, and cross-device capability calling.
 
@@ -66,8 +67,7 @@ For details about the error codes, see [Account Management Error Codes](errorcod
 
 | ID| Error Message|
 | -------- | ------------------- |
-| 201 | Permission denied.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
 | 12300001 | System service exception. |
 
 **Example**
@@ -114,7 +114,7 @@ For details about the error codes, see [Account Management Error Codes](errorcod
 
 | ID| Error Message|
 | -------- | ------------------- |
-| 201 | Permission denied.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
 | 12300001 | System service exception. |
 
 **Example**
@@ -229,11 +229,11 @@ For details about the error codes, see [Account Management Error Codes](errorcod
 
 | ID| Error Message|
 | -------- | ------------------- |
-| 201 | Permission denied.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
 | 12300001 | System service exception. |
 | 12300002 | Invalid accountInfo. |
 | 12300003 | Account not found. |
+| 12300406 | The distributed account information has already been bound to a sub-profile of the same OS account.<br>Applicable versions: 26.0.0+ |
 
 **Example**
 
@@ -287,11 +287,11 @@ For details about the error codes, see [Account Management Error Codes](errorcod
 
 | ID| Error Message|
 | -------- | ------------------- |
-| 201 | Permission denied.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
 | 12300001 | System service exception. |
 | 12300002 | Invalid accountInfo. |
 | 12300003 | Account not found. |
+| 12300406 | The distributed account information has already been bound to a sub-profile of the same OS account.<br>Applicable versions: 26.0.0+ |
 
 **Example**
 
@@ -405,11 +405,11 @@ Represents the distributed account information about an OS account.
 
 | Name| Type| Read-Only | Optional| Description|
 | -------- | -------- | -------- | -------- | -------- |
-| name | string | No| No | Name of the distributed account. It must be a non-null string.|
-| id | string | No| No | UID of the distributed account. It must be a non-null string.|
+| name | string | No | No  | Name of the distributed account. It is a non-empty string with a maximum length of 256 bytes.  |
+| id | string | No | No  | UID of the distributed account. It is a non-empty string with a maximum length of 512 bytes.  |
 | event | string | No| No | Login state of the distributed account. The state can be login, logout, token invalid, or logoff, which correspond to the following strings respectively:<br>-&nbsp;Ohos.account.event.LOGIN<br>-&nbsp;Ohos.account.event.LOGOUT<br>-&nbsp;Ohos.account.event.TOKEN_INVALID<br>-&nbsp;Ohos.account.event.LOGOFF |
-| nickname<sup>9+</sup> | string | No| Yes | Nickname of the distributed account. Set this parameter when the user nickname needs to be displayed. If this parameter is not set, it is left empty by default, which does not affect the account function.|
-| avatar<sup>9+</sup> | string | No| Yes | Avatar of the distributed account. Set this parameter when the user avatar needs to be displayed. If this parameter is not set, it is left empty by default, which does not affect the account function.|
+| nickname<sup>9+</sup> | string | No | Yes | Nickname of the distributed account. It is set when the user nickname needs to be displayed. If it is not set, the default value is null, which does not affect account functionality. The maximum length is 1024 bytes. |
+| avatar<sup>9+</sup> | string | No | Yes | Avatar of the distributed account. It is set when the user avatar needs to be displayed. If it is not set, the default value is null, which does not affect account functionality. The maximum length is 10 MB (10,485,760 bytes). |
 | status<sup>10+</sup> | [DistributedAccountStatus](#distributedaccountstatus10) | Yes| Yes | Status of the distributed account. The value is of the enumerated type. This parameter is used when the account login status needs to be queried or set. If this parameter is not set, the default value is **NOT_LOGGED_IN** (not logged in).|
 | scalableData<sup>8+</sup> | object | No| Yes | Scalable data about the distributed account. Set this parameter when customized service information needs to be passed in key-value (KV) pairs. If this parameter is not set, it is left empty by default, which does not affect the basic account function.|
 

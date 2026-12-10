@@ -5,7 +5,7 @@
 <!--Designer: @wangsen1994-->
 <!--Tester: @wanghong1997-->
 <!--Adviser: @fang-jinxu-->
-<!-- md-trans-meta sourceCommit=f262022edb325591fe74a49c669ddf14a854d5f4 translatedAt=2026-11-12T03:48:29.809Z pushedAt=2026-11-12T12:01:05.819Z nl=1 -->
+<!-- md-trans-meta sourceCommit=734000d7541e45073c1418b7d3adb90d2d5defac translatedAt=2026-12-03T10:52:49.669Z pushedAt=2026-12-08T11:51:47.517Z nl=1 -->
 
 This topic provides a list of common events defined by the system.
 
@@ -15,7 +15,7 @@ Common event types are defined in [Support](../js-apis-commonEventManager-sys.md
 >
 > The initial APIs of this module are supported since API version 9. Newly added APIs will be marked with a superscript to indicate their earliest API version.
 >
-> This topic describes only the system APIs provided by the module. For details about its public APIs, see [System Common Events](../common_event/commonEventManager-definitions.md).
+> This topic describes only the system APIs provided by the module. For details about its public APIs, see [System-Defined Common Events](../common_event/commonEventManager-definitions.md).
 
 
 ## Ability Kit

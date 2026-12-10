@@ -6,7 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=76caeef80126e754bb89b8cf8b2b7380f3d3d3a7 translatedAt=2026-08-20T12:23:07.583Z pushedAt=2026-08-24T02:33:11.261Z -->
+<!-- md-trans-meta sourceCommit=d9c942709c1f5c5b011a8fd7ad25e3f994486782 translatedAt=2026-12-03T11:34:29.845Z pushedAt=2026-12-08T07:08:13.166Z nl=1 -->
 
 ## Overview
 
@@ -61,8 +61,8 @@ Note: The created resource must be destroyed by calling [OH_DigestCrypto_Destroy
 
 | Name| Description|
 | -- | -- |
-| const char *algoName | Input parameter, indicating the digest algorithm name, which cannot be null. The options are as follows:<br>- Since API version 12, **SHA1**, **SHA224**, **SHA256**, **SHA384**, **SHA512**, **MD5**, and **SM3** are supported.<br>- Since API version 22, **SHA3-256**, **SHA3-384**, and **SHA3-512** are supported. |
-| [OH_CryptoDigest](capi-cryptodigestapi-oh-cryptodigest.md) **ctx | Output parameter, indicating a pointer to the digest context. The value of **ctx** cannot be null, but the value of ***ctx** must be null. |
+| const char *algoName | [in] Digest algorithm name, which must not be null. The options are as follows:<br>- **SHA1**, **SHA224**, **SHA256**, **SHA384**, **SHA512**, **MD5**, and **SM3** are supported since API version 12.<br>- **SHA3-256**, **SHA3-384**, and **SHA3-512** are supported since API version 22. |
+| [OH_CryptoDigest](capi-cryptodigestapi-oh-cryptodigest.md) **ctx | [out] Pointer to the digest context. The value of **ctx** cannot be null, but the value of ***ctx** must be null. |
 
 **Returns**
 
@@ -73,6 +73,7 @@ Note: The created resource must be destroyed by calling [OH_DigestCrypto_Destroy
 **Reference**
 
 [OH_CryptoDigest_Update](capi-crypto-digest-h.md#oh_cryptodigest_update) for updating MD data.
+
 
 ### OH_CryptoDigest_Update()
 
@@ -90,8 +91,8 @@ Updates MD data.
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoDigest](capi-cryptodigestapi-oh-cryptodigest.md) *ctx | Input parameter, indicating the digest context. The value cannot be null. |
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *in | Input parameter, indicating the data whose digest is to be calculated. The value cannot be null. |
+| [OH_CryptoDigest](capi-cryptodigestapi-oh-cryptodigest.md) *ctx | [in] Digest context. The value cannot be null. |
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *in | [in] Data whose digest is to be calculated. The value cannot be null. |
 
 **Returns**
 
@@ -102,6 +103,7 @@ Updates MD data.
 **Reference**
 
 [OH_CryptoDigest_Final](capi-crypto-digest-h.md#oh_cryptodigest_final) for finalizing the digest operation and outputting the digest result.
+
 
 ### OH_CryptoDigest_Final()
 
@@ -121,8 +123,8 @@ Note: After the method is used, the memory for storing the **out** parameter mus
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoDigest](capi-cryptodigestapi-oh-cryptodigest.md) *ctx | Input parameter, indicating the digest context. The value cannot be null. |
-| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *out | Output parameter, indicating a pointer to the **Crypto_DataBlob** struct used to store the digest result. The value cannot be null. Before calling this method, initialize **out** to 0. Do not set the **data** field of **out**. |
+| [OH_CryptoDigest](capi-cryptodigestapi-oh-cryptodigest.md) *ctx | [in] Digest context. The value cannot be null. |
+| [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *out | [out] Pointer to the **Crypto_DataBlob** struct used to store the digest result. The value cannot be null. Before calling this method, initialize **out** to 0. Do not set the **data** field of **out**. |
 
 **Returns**
 
@@ -146,7 +148,7 @@ Obtains the length of the digest result.
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoDigest](capi-cryptodigestapi-oh-cryptodigest.md) *ctx | Input parameter, indicating the digest context. The value cannot be null. |
+| [OH_CryptoDigest](capi-cryptodigestapi-oh-cryptodigest.md) *ctx | [in] Digest context. The value cannot be null. |
 
 **Returns**
 
@@ -170,7 +172,7 @@ Obtains the name of the algorithm used for generating the digest context.
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoDigest](capi-cryptodigestapi-oh-cryptodigest.md) *ctx | Input parameter, indicating the digest context. The value cannot be null. |
+| [OH_CryptoDigest](capi-cryptodigestapi-oh-cryptodigest.md) *ctx | [in] Digest context. The value cannot be null. |
 
 **Returns**
 
@@ -194,4 +196,6 @@ Destroys the digest context.
 
 | Name| Description|
 | -- | -- |
-| [OH_CryptoDigest](capi-cryptodigestapi-oh-cryptodigest.md) *ctx | Input parameter, indicating the digest context. |
+| [OH_CryptoDigest](capi-cryptodigestapi-oh-cryptodigest.md) *ctx | [in] Digest context. |
+
+

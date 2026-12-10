@@ -5,7 +5,7 @@
 <!--Designer: @liweilu1-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=d036437fca9f1387f05ed5f1104d3980c50e5643 translatedAt=2026-11-03T07:05:45.250Z pushedAt=2026-11-04T03:11:19.961Z nl=1 -->
+<!-- md-trans-meta sourceCommit=694c2ca48c87ffbb6adbbdfd52a1c1fe6685082a translatedAt=2026-12-09T07:32:30.698Z pushedAt=2026-12-09T08:15:33.850Z nl=1 -->
 
 The MediaAssetManager class is used for manipulating the read and write operations of media assets.
 
@@ -55,7 +55,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | ID| Error Message|
 | -------- | ---------------------------------------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+| 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 14000011 | MediaLibrary inner fail. Possible causes:<br>1. Parameter types or count are invalid, please check if asset is PhotoAsset, requestOptions is RequestOptions, dataHandler is a valid MediaAssetDataHandler object.<br>2. User file service initialization failed, possible causes: <br>(1) Database exception; <br>(2) File system exception; <br>(3) IPC timeout. Please check if the context is valid and retry.<br>3. Failed to initialize the dataHandler callback, possible causes: <br>(1) Memory insufficient; <br>(2) IPC timeout. Please retry. |
 
 **Example**
@@ -140,7 +140,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | ID| Error Message|
 | -------- | ---------------------------------------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+| 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 14000011 | MediaLibrary inner fail. Possible causes:<br>1. Parameter types or count are invalid, please check if asset is PhotoAsset, requestOptions is RequestOptions, dataHandler is a valid MediaAssetDataHandler object.<br>2. User file service initialization failed, possible causes: <br>(1) Database exception; <br>(2) File system exception; <br>(3) IPC timeout. Please check if the context is valid and retry.<br>3. Failed to initialize the dataHandler callback, possible causes: <br>(1) Memory insufficient; <br>(2) IPC timeout. Please retry. |
 
 **Example**
@@ -224,7 +224,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | ID| Error Message|
 | -------- | ---------------------------------------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+| 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 801 | Capability not supported. Possible causes:<br>1. The hardware does not support the capability.<br>2. The chip does not support the capability.<br>3. A dependent service feature is not supported. <br> Applicable version: 18+ |
 | 14000011 | MediaLibrary inner fail. Possible causes:<br>1. Parameter parsing failed, please check the number and types of parameters.<br>2. User file service initialization failed, possible causes: <br>(1) Database exception; <br>(2) IPC timeout. Please check if the context is valid and retry.<br>3. Failed to initialize the dataHandler callback, possible causes: <br>(1) Memory insufficient; <br>(2) IPC timeout. Please retry. |
 
@@ -309,8 +309,9 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | ID| Error Message|
 | -------- | ---------------------------------------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+| 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 801 | Capability not supported. Possible causes:<br>1. The hardware does not support the capability.<br>2. The chip does not support the capability.<br>3. A dependent service feature is not supported. <br> Applicable version: 15+ |
+| 23800151 | Scene parameters validate failed, possible causes: A request with the same parameters is currently being processed.<br>Applicable versions: 22+ |
 | 14000011 | MediaLibrary inner fail. Possible causes:<br>1. Parameter parsing failed, please check the number and types of parameters.<br>2. The dataHandler parameter must be a valid object.<br>3. User file service initialization failed, possible causes: <br>(1) Database exception; <br>(2) IPC timeout. Please check if the context is valid and retry.<br>4. System internal error, possible causes: <br>(1) Database exception; <br>(2) File system exception; <br>(3) IPC timeout. Please retry and check logs. |
 
 **Example**
@@ -385,7 +386,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | ID| Error Message|
 | -------- | ---------------------------------------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+| 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 14000011 | MediaLibrary inner fail. Possible causes:<br>1. User file service initialization failed, possible causes: <br>(1) Database exception; <br>(2) File system exception; <br>(3) IPC timeout. Please check if the context is valid and retry.<br>2. The requestId parameter is invalid, please check if it is a valid non-empty string returned by a prior request. |
 
 **Example**
@@ -435,8 +436,8 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | ---------------------------------------- |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
-| 14000011 | MediaLibrary inner fail. Possible causes:<br>1. Failed to parse parameters. Please check the number and types of parameters.<br>2. System internal error, possible causes: <br>(1) Database exception; <br>(2) File system exception; <br>(3) IPC timeout. Please retry and check logs. |
+| 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+| 14000011 | MediaLibrary inner fail. Possible causes:<br>User file client initialization failed, possible causes: (1)Database exception; (2)IPC timeout. Please retry. |
 
 **Example**
 
@@ -451,6 +452,54 @@ async function example(context: Context) {
   }
 }
 
+```
+
+## loadSingleFileMovingPhoto
+
+static loadSingleFileMovingPhoto(singleFileMovingPhotoUri: string): MovingPhoto
+
+Loads a single-file moving photo and converts it into a [MovingPhoto](arkts-apis-photoAccessHelper-MovingPhoto.md) object. A single-file moving photo is a moving photo that encapsulates the image and video in the same file, making it easier to transfer, back up, and share. For details about the development guide, see [Using Single-File Moving Photos].
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+**System capability**: SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**Parameters**
+
+| Name   | Type   | Mandatory | Description                      |
+| -------- | ------ | ---- | ------------------------- |
+| singleFileMovingPhotoUri | string | Yes   | URI of the single-file moving photo. |
+
+**Return value**
+
+| Type                                    | Description              |
+| --------------------------------------- | ----------------- |
+| [MovingPhoto](arkts-apis-photoAccessHelper-MovingPhoto.md) | Moving photo object returned when the loading is successful. |
+
+**Error codes**
+
+For details about the error codes, see [Media Library Error Codes](errorcode-medialibrary.md).
+
+| ID | Error Message |
+| -------- | ---------------------------------------- |
+| 23800151 | The scenario parameter verification fails. Possible causes:<br>1. The singleFileMovingPhotoUri is empty or can not open.<br>2. The singleFileMovingPhotoUri is belonging to MediaLibrary. |
+| 23800109 | Incorrect file format. |
+
+**Example**
+
+```ts
+async function example(context: Context) {
+  try {
+    // singleFileMovingPhotoUri must point to a complete single-file moving photo. It cannot be empty or a media library URI.
+    let singleFileMovingPhotoUri: string = 'file://com.example.temptest/data/storage/el2/base/haps/EntryFile.jpg'; // URI of the unified moving photo.
+    let movingPhoto: photoAccessHelper.MovingPhoto = photoAccessHelper.MediaAssetManager.loadSingleFileMovingPhoto(singleFileMovingPhotoUri);
+    console.info('Succeeded in loading single file moving photo, uri: ' + movingPhoto.getUri());
+  } catch (err) {
+    console.error(`Failed to load single file moving photo. Code: ${err.code}, message: ${err.message}`);
+  }
+}
 ```
 
 ## quickRequestImage<sup>13+</sup>
@@ -487,8 +536,8 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | ID| Error Message|
 | -------- | ---------------------------------------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
-| 14000011 | MediaLibrary inner fail. Possible causes:<br>User file client initialization failed, possible causes: 1. Database exception; 2. IPC timeout. Please retry. |
+| 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+| 14000011 | Internal system error. |
 
 **Example**
 
