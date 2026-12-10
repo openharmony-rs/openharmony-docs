@@ -11,7 +11,7 @@
 
 > **说明：**
 >
-> 本模块仅适用于ArkTS-Dyn。
+> 本模块部分接口支持ArkTS-Dyn/ArkTS-Sta，各接口支持形态以起始版本说明为准。
 >
 > 本模块首批接口从API version 11开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
 
@@ -129,6 +129,232 @@ struct Index {
             console.error('startVpnExtensionAbility error: ' + JSON.stringify(err));
           })
         }).width('70%').fontSize(30).margin(16)
+      }.width('100%')
+    }.height('100%')
+  }
+}
+```
+
+## vpnExtension.startVpnExtensionAbility
+
+startVpnExtensionAbility(want: Want, systemProxyKeepalive?: boolean): Promise\<void>
+
+启动VPN扩展能力，可选择启用系统代理保活。使用Promise异步返回结果。
+
+**ArkTS-Dyn起始版本：** 26.1.0
+
+**ArkTS-Sta起始版本：** 26.1.0
+
+**系统能力**：SystemCapability.Ability.AbilityRuntime.Core
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| want | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | 是 | 指定要启动的VPN扩展能力。 |
+| systemProxyKeepalive | boolean | 否 | 是否启用系统代理保活。true表示启用，false表示不启用，默认值为false。<br>- 不配置systemProxyKeepalive或配置为false时，与[vpnExtension.startVpnExtensionAbility()](#vpnextensionstartvpnextensionability)接口行为一致。<br>- systemProxyKeepalive配置为true（启用保活），当应用主进程退出时，如果VPN扩展仍有已建立的VPN连接，扩展可以继续运行。主进程退出后，如果VPN扩展已没有VPN连接，系统会停止该扩展；若主进程仍在运行时，VPN扩展的VPN连接数变为零不会触发扩展停止。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| ---- | ---- |
+| Promise\<void> | Promise对象，无返回结果。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[VPN错误码](errorcode-net-vpn.md)和[元能力子系统错误码](../apis-ability-kit/errorcode-ability.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 2200002 | Operation failed. Cannot connect to service. |
+| 2200003 | System internal error. |
+| 16000001 | The specified ability does not exist. |
+| 16000002 | Incorrect ability type. |
+| 16000006 | Cross-user operations are not allowed. |
+| 16000008 | The crowdtesting application expires. |
+| 16000011 | The context does not exist. |
+| 16000050 | Internal error. |
+| 16200001 | The caller has been released. |
+
+**示例：**
+
+```ts
+// pages/Index.ets
+import { Want } from '@kit.AbilityKit';
+import { vpnExtension } from '@kit.NetworkKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let want: Want = {
+  deviceId: '',
+  bundleName: 'com.example.myvpndemo',
+  abilityName: 'MyVpnExtAbility'
+};
+
+@Entry
+@Component
+struct Index {
+  @State message: string = 'Hello World';
+
+  build() {
+    Row() {
+      Column() {
+        Text(this.message)
+          .fontSize(40)
+          .fontWeight(FontWeight.Bold)
+          .onClick(() => {
+            console.info('Button clicked.');
+          })
+        Button('Start Extension')
+          .onClick(() => {
+            vpnExtension.startVpnExtensionAbility(want, true)
+              .then(() => {
+                console.info('Succeeded in starting the VPN extension.');
+              })
+              .catch((err: BusinessError) => {
+                console.error(`Failed to start the VPN extension. Code: ${err.code}, message: ${err.message}`);
+              });
+          }).width('70%').fontSize(30).margin(16)
+      }.width('100%')
+    }.height('100%')
+  }
+}
+```
+
+## vpnExtension.connectToVpnExtension
+
+connectToVpnExtension(want: Want): Promise\<[VpnConnection](#vpnconnection)>
+
+应用主进程重启后，重新接管本应用中仍在运行的VPN扩展能力。使用Promise异步返回结果。
+
+> **说明：**
+>
+> 此前启动该扩展时，必须将[vpnExtension.startVpnExtensionAbility()](#vpnextensionstartvpnextensionability-1)接口的systemProxyKeepalive参数设置为true才能调用本接口重新接管。
+> <br/>接管成功后，可通过返回的[VpnConnection](#vpnconnection)实例管理已有VPN连接，例如调用[destroy()](#destroy)销毁连接。接管本身不会创建VPN连接。
+
+**ArkTS-Dyn起始版本：** 26.1.0
+
+**ArkTS-Sta起始版本：** 26.1.0
+
+**系统能力**：SystemCapability.Communication.NetManager.Vpn
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| want | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | 是 | 指定要重新接管的VPN扩展能力。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| ---- | ---- |
+| Promise\<[VpnConnection](#vpnconnection)> | Promise对象，返回用于管理已有VPN连接的VpnConnection实例。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[VPN错误码](errorcode-net-vpn.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 2200002 | Operation failed. Cannot connect to service. |
+
+**示例：**
+
+以下示例包含VPN扩展和主进程页面两部分。VPN扩展在[onCreate](../apis-network-kit/js-apis-VpnExtensionAbility.md#vpnextensionabilityoncreate)中建立一条VPN连接；主进程页面先以保活方式启动VPN扩展，应用主进程退出并重新启动后，调用connectToVpnExtension接口接管仍在运行的VPN扩展，并销毁已有VPN连接。
+
+VPN扩展示例：
+
+```ts
+// VPNExtensionAbility.ets
+import { vpnExtension, VpnExtensionAbility } from '@kit.NetworkKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+export default class MyVpnExtAbility extends VpnExtensionAbility {
+  onCreate() {
+    let vpnConnection: vpnExtension.VpnConnection = vpnExtension.createVpnConnection(this.context);
+    let config: vpnExtension.VpnConfig = {
+      addresses: [{
+        address: {
+          address: '10.x.x.x',
+          family: 1
+        },
+        prefixLength: 24
+      }],
+      mtu: 1400,
+      dnsAddresses: ['10.x.x.x'],
+      trustedApplications: [],
+      blockedApplications: ['com.example.myvpndemo']
+    };
+    vpnConnection.create(config)
+      .then((fd: number) => {
+        console.info(`Succeeded in creating the VPN connection, fd: ${fd}.`);
+      })
+      .catch((err: BusinessError) => {
+        console.error(`Failed to create the VPN connection. Code: ${err.code}, message: ${err.message}`);
+      });
+  }
+}
+```
+
+主进程页面示例：
+
+```ts
+// pages/Index.ets
+import { Want } from '@kit.AbilityKit';
+import { vpnExtension } from '@kit.NetworkKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let want: Want = {
+  deviceId: '',
+  bundleName: 'com.example.myvpndemo',
+  abilityName: 'MyVpnExtAbility'
+};
+
+@Entry
+@Component
+struct Index {
+  @State message: string = 'Hello World';
+
+  build() {
+    Row() {
+      Column() {
+        Text(this.message)
+          .fontSize(40)
+          .fontWeight(FontWeight.Bold)
+          .onClick(() => {
+            console.info('Button clicked.');
+          })
+        Button('Start Extension').onClick(() => {
+          // 以保活方式启动VPN扩展，VPN扩展的onCreate中会建立一条VPN连接。
+          vpnExtension.startVpnExtensionAbility(want, true)
+            .then(() => {
+              console.info('Succeeded in starting the VPN extension.');
+            })
+            .catch((err: BusinessError) => {
+              console.error(`Failed to start the VPN extension. Code: ${err.code}, message: ${err.message}`);
+            });
+        }).width('70%').fontSize(30).margin(16)
+        Button('Connect Extension')
+          .onClick(() => {
+            // 应用主进程退出并重新启动后，接管仍在运行的VPN扩展并销毁已有VPN连接。
+            vpnExtension.connectToVpnExtension(want)
+              .then((connection: vpnExtension.VpnConnection) => {
+                console.info('Succeeded in connecting to the VPN extension.');
+                connection.destroy()
+                  .then(() => {
+                    console.info('Succeeded in destroying the VPN connection.');
+                  })
+                  .catch((err: BusinessError) => {
+                    console.error(`Failed to destroy the VPN connection. Code: ${err.code}, message: ${err.message}`);
+                  });
+              })
+              .catch((err: BusinessError) => {
+                console.error(`Failed to connect to the VPN extension. Code: ${err.code}, message: ${err.message}`);
+              });
+          }).width('70%').fontSize(30).margin(16)
       }.width('100%')
     }.height('100%')
   }
