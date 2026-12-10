@@ -230,7 +230,7 @@ Coordinated Devices Set Management not supported.
 
 **处理步骤**
 
-如需使用合作设备集合管理功能，请使用支持星闪合作设备集合管理特性的设备，例如支持星闪音频的部分手机、平板等。也可通过查询设备能力接口确认设备是否支持该特性，或请通过[在线提单](https://developer.huawei.com/consumer/cn/support/feedback/#/)提交问题。
+如需使用合作设备集合管理功能，请使用支持星闪合作设备集合管理功能的设备，例如支持星闪音频的部分手机、平板等。也可通过查询设备能力接口确认设备是否支持该功能，或请通过[在线提单](https://developer.huawei.com/consumer/cn/support/feedback/#/)提交问题。
 
 
 ## 36100099 操作失败
