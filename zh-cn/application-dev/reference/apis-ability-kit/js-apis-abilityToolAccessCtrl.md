@@ -25,7 +25,7 @@ import { abilityToolAccessCtrl } from '@kit.AbilityKit';
 
 ## abilityToolAccessCtrl.requestToolTicket
 
-requestToolTicket(cliCmdInfos: CliCmdInfo[], ticketOptions: TicketOptions): Promise&lt;TicketQueryResult&gt;
+requestToolTicket(cliCmdInfos: CliCmdInfo[], ticketParams: TicketParams): Promise&lt;TicketQueryResult&gt;
 
 获取CLI工具的执行认证ticket。使用Promise异步回调。
 
@@ -42,7 +42,7 @@ requestToolTicket(cliCmdInfos: CliCmdInfo[], ticketOptions: TicketOptions): Prom
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
 | cliCmdInfos | [CliCmdInfo](#clicmdinfo)[] | 是 | CLI命令列表，指定需要获取执行认证ticket的CLI命令及其子命令。数组长度不超过300。 |
-| ticketOptions | [TicketOptions](#ticketoptions) | 是 | 生成ticket的可选参数，包含ticket过期时间等。 |
+| ticketParams | [TicketParams](#ticketparams) | 是 | 生成ticket的可选参数，包含ticket过期时间等。 |
 
 **返回值：**
 
@@ -56,7 +56,7 @@ requestToolTicket(cliCmdInfos: CliCmdInfo[], ticketOptions: TicketOptions): Prom
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
-| 201 | Permission denial. The interface caller does not have permission "ohos.permission.EXEC_PUBLIC_CLI_TOOL". |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 24010000 | Invalid parameter. TicketExpireTime exceeds 60s, etc. |
 | 24010001 | Service is abnormal. Possible cause: IPC failed. |
 | 24010002 | Common internal error. Possible cause: dependent service unavailable, resource access failure, etc. |
@@ -72,10 +72,10 @@ let cliCmdInfos: abilityToolAccessCtrl.CliCmdInfo[] = [{
   cliCmdName: 'ohos-batteryManager',
   subCliCmdName: 'total-energy'
 }];
-let ticketOptions: abilityToolAccessCtrl.TicketOptions = {
+let ticketParams: abilityToolAccessCtrl.TicketParams = {
   ticketExpireTimeMs: 10000
 };
-abilityToolAccessCtrl.requestToolTicket(cliCmdInfos, ticketOptions).then((data: abilityToolAccessCtrl.TicketQueryResult) => {
+abilityToolAccessCtrl.requestToolTicket(cliCmdInfos, ticketParams).then((data: abilityToolAccessCtrl.TicketQueryResult) => {
   console.info('requestToolTicket success, data: ' + JSON.stringify(data));
   if (data.ticket) {
     // 用户已授权所有所需权限，获取到已认证的ticket。
@@ -217,7 +217,7 @@ abilityToolAccessCtrl.requestControlAppPermissionFromUser(context, appInfo).then
 
 registerControlComponentResultCallback(callback: ResultCallback): void
 
-获取控制组件模拟点击结果回调。注册后，可获取控制组件每次模拟点击的结果。使用Callback异步回调。
+注册控制组件模拟点击结果回调。注册后，可获取控制组件每次模拟点击的结果。使用Callback异步回调。
 
 同一进程内仅支持注册一个回调，重复注册将覆盖先前注册的回调。
 
@@ -313,9 +313,9 @@ try {
 | cliCmdName | string | 否 | 否 | CLI命令名称，用于指定CLI命令。需传入系统支持的CLI命令名称，如'ohos-batteryManager'。<br>长度不超过512字节，不能为空。 |
 | subCliCmdName | string | 否 | 否 | CLI子命令名称，用于指定CLI子命令。需传入指定CLI命令支持的子命令名称，如'total-energy'。<br>长度不超过512字节，可为空字符串。 |
 
-## TicketOptions
+## TicketParams
 
-表示生成ticket的可选参数。
+表示生成ticket的参数。各字段均为可选，未传入的字段使用默认值。
 
 **起始版本：** 26.1.0
 
@@ -335,7 +335,7 @@ try {
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | -------- | -------- | -------- | -------- | -------- |
-| permissionResults | abilityAccessCtrl.[PermissionInfo](#permissioninfo)[] | 否 | 否 | 权限状态结果列表。当用户尚未授权CLI工具所需的权限时，返回需要授权的权限列表及其状态。 |
+| permissionResults | [PermissionInfo](#permissioninfo)[] | 否 | 否 | 权限状态结果列表。当用户尚未授权CLI工具所需的权限时，返回需要授权的权限列表及其状态。 |
 | ticket | string | 否 | 否 | ticket字符串，用于权限验证。当用户已授权所有所需权限时，返回已认证的ticket；当用户尚未授权所有权限时，该项为空字符串。 |
 
 ## PermissionInfo
