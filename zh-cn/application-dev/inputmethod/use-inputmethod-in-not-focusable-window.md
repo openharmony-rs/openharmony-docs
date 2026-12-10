@@ -61,9 +61,9 @@
          this.subWindow = subWindow;
          const subWindowId: number = subWindow.getWindowProperties().id;
          AppStorage.setOrCreate('subWindowId', subWindowId);
-         // 2.设置子窗为不可获焦，true表示允许获取焦点，false表示不允许
          await subWindow.resize(500, 500);
          await subWindow.setUIContent('pages/SubWindowIndex');
+         // 2.设置子窗为不可获焦，true表示允许获取焦点，false表示不允许
          await subWindow.setWindowFocusable(false);
          // 3.显示子窗
          await subWindow.showWindow();
