@@ -406,6 +406,120 @@ try {
 }
 ```
 
+### enableAutoConnect
+
+enableAutoConnect(): Promise&lt;void&gt;
+
+使能远端设备的自动连接。使用Promise异步回调。
+
+使能后，当远端设备可连接时，系统自动发起连接；连接断开后，系统自动发起重连。应用可主动调用[disableAutoConnect](#disableautoconnect)取消自动连接使能。
+
+调用本接口前，远端设备必须已与本端设备配对，否则本接口无法调用成功。与[connect](#connect)发起的一次性连接请求不同，本接口对同一远端设备只需调用一次，重复调用不产生额外效果。连接状态变化通过[remoteDevice.onConnectionStateChange](js-apis-nearlink-remote-device.md#remotedeviceonconnectionstatechange)上报。
+
+> **说明：**
+>
+> 星闪关闭、调用方应用退出或调用disableAutoConnect后，自动连接的使能失效，需重新调用本接口使能。本接口返回的Promise表示使能结果，而非连接结果。
+
+**起始版本：** 26.1.0
+
+**系统接口：** 此接口为系统接口。
+
+**需要权限：** ohos.permission.ACCESS_NEARLINK 和 ohos.permission.MANAGE_NEARLINK
+
+**系统能力：** SystemCapability.Communication.NearLink.Base
+
+**返回值：**
+
+| 类型 | 说明 |
+| -------- | -------- |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[星闪错误码](errorcode-nearlink-service.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 36100003 | NearLink disabled. |
+| 36100099 | Operation failed. Possible causes: The remote device is not paired with the local device. |
+
+**示例：**
+```typescript
+import { remoteDevice } from '@kit.ConnectivityKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+try {
+  let addr: string = '11:22:33:44:AA:FF'; // 已与本端设备配对的远端设备地址
+  let device: remoteDevice.RemoteDevice = remoteDevice.createRemoteDevice(addr);
+  // 使能自动连接，同一远端设备只需调用一次
+  device.enableAutoConnect().then(() => {
+    console.info('Succeeded in enabling auto connect.');
+  }).catch((err: BusinessError) => {
+    console.error(`Failed to enable auto connect. Code: ${err.code}, message: ${err.message}`);
+  });
+} catch (err) {
+  console.error(`Failed to enable auto connect. Code: ${(err as BusinessError).code}, message: ${(err as BusinessError).message}`);
+}
+```
+
+### disableAutoConnect
+
+disableAutoConnect(): Promise&lt;void&gt;
+
+取消远端设备自动连接的使能。使用Promise异步回调。
+
+仅取消后续的自动连接与自动重连，不会断开已建立的连接。本接口不会终止正在建立的连接；自动连接未使能时，本接口无效果。如需断开当前连接，请使用[disconnect](#disconnect)。
+
+> **说明：**
+>
+> 取消与远端设备的配对（[removePairedDevice](#removepaireddevice)）时，建议应用侧主动调用本接口取消自动连接使能。
+
+**起始版本：** 26.1.0
+
+**系统接口：** 此接口为系统接口。
+
+**需要权限：** ohos.permission.ACCESS_NEARLINK 和 ohos.permission.MANAGE_NEARLINK
+
+**系统能力：** SystemCapability.Communication.NearLink.Base
+
+**返回值：**
+
+| 类型 | 说明 |
+| -------- | -------- |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[星闪错误码](errorcode-nearlink-service.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 36100003 | NearLink disabled. |
+| 36100099 | Operation failed. |
+
+**示例：**
+```typescript
+import { remoteDevice } from '@kit.ConnectivityKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+try {
+  let addr: string = '11:22:33:44:AA:FF'; // 已使能自动连接的远端设备地址
+  let device: remoteDevice.RemoteDevice = remoteDevice.createRemoteDevice(addr);
+  // 取消自动连接使能，不会断开已建立的连接
+  device.disableAutoConnect().then(() => {
+    console.info('Succeeded in disabling auto connect.');
+  }).catch((err: BusinessError) => {
+    console.error(`Failed to disable auto connect. Code: ${err.code}, message: ${err.message}`);
+  });
+} catch (err) {
+  console.error(`Failed to disable auto connect. Code: ${(err as BusinessError).code}, message: ${(err as BusinessError).message}`);
+}
+```
+
 ### setDeviceAlias
 
 setDeviceAlias(alias: string): void
