@@ -438,7 +438,7 @@ UIExtensionAbility通过[UIExtensionContext](../reference/apis-ability-kit/js-ap
     }
     ```
 
-4. [UIExtensionAbility](../reference/apis-ability-kit/js-apis-app-ability-uiExtensionAbility.md)的[onSessionCreate](../reference/apis-ability-kit/js-apis-app-ability-uiExtensionAbility.md#onsessioncreate)中加载了入口页面文件pages/extension.ets，并在entry\src\main\resources\base\profile\main_pages.json文件中添加"pages/Extension"声明，extension.ets内容如下。
+4. [UIExtensionAbility](../reference/apis-ability-kit/js-apis-app-ability-uiExtensionAbility.md)的[onSessionCreate](../reference/apis-ability-kit/js-apis-app-ability-uiExtensionAbility.md#onsessioncreate)中加载了入口页面文件pages/Extension.ets，并在entry\src\main\resources\base\profile\main_pages.json文件中添加"pages/Extension"声明，extension.ets内容如下。
 
     ```ts
     import { UIExtensionContentSession } from '@kit.AbilityKit';
@@ -581,7 +581,6 @@ struct Index {
           .type(ButtonType.Capsule)
           .offset({ x: 0, y: 60 })
           .width('80%')
-          .type(ButtonType.Capsule)
           .margin({
             top: 20
           })
