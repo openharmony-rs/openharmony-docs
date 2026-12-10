@@ -1440,14 +1440,14 @@
 				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/Basic-Services-Kit/request/UploadDownloadGuide/features/uploadanddownload/src/main/ets/download/RequestDownload.ets",
 				"functions":[
 					{
-						"end_line":54,
+						"end_line":53,
 						"name":"request_download_file",
-						"start_line":25
+						"start_line":24
 					},
 					{
-						"end_line":96,
+						"end_line":95,
 						"name":"download_agent_task",
-						"start_line":56
+						"start_line":55
 					}
 				]
 			},
@@ -1479,7 +1479,7 @@
 				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/Basic-Services-Kit/request/UploadDownloadGuide/features/uploadanddownload/src/main/ets/download/SpeedLimitDownload.ets",
 				"functions":[
 					{
-						"end_line":93,
+						"end_line":92,
 						"name":"speed_limit_download",
 						"start_line":24
 					}
@@ -1489,7 +1489,7 @@
 				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/Basic-Services-Kit/request/UploadDownloadGuide/features/uploadanddownload/src/main/ets/download/WantAgentDownload.ets",
 				"functions":[
 					{
-						"end_line":110,
+						"end_line":109,
 						"name":"want_agent_download",
 						"start_line":26
 					}
