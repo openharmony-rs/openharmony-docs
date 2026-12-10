@@ -1322,6 +1322,176 @@ try {
 }
 ```
 
+## usbManager.addAllowedOpticalDiscDriveBurnUsbDevicesForAccount
+
+addAllowedOpticalDiscDriveBurnUsbDevicesForAccount(usbDevices: Array\<UsbDevice>, accountId: number): void
+
+为指定用户添加外置USB光驱刻录设备可用名单，单次最多添加10000条可用名单数据。添加时不影响正在进行光驱刻录的设备。策略热生效，无需重新插拔光驱设备即可对光驱刻录进行管控。可用名单添加完成后，仅允许可用名单中的设备进行刻录。当光驱刻录设备可用名单为空时，不对光驱刻录进行管控。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_USB
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**设备行为差异：** 该接口在PC/2in1设备中可正常调用，在其他设备中返回801错误码。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名     | 类型                              | 必填 | 说明                                                         |
+| ---------- | --------------------------------- | ---- | ------------------------------------------------------------ |
+| usbDevices | Array\<[UsbDevice](#usbdevice)>   | 是   | 待添加的指定用户的外置USB光驱刻录设备数组。数组长度上限为10000，且不能为空。 |
+| accountId  | number                            | 是   | 用户ID，取值范围：大于等于0。<br/>accountId可以通过[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 801      | Capability not supported. Possible causes:<br>1. The hardware does not support the capability.<br>2. The chip does not support the capability.<br>3. A dependent service feature is not supported. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200006  | The specified account ID is invalid. |
+| 9200012  | Parameter verification failed. |
+| 9200016  | Service timeout. |
+| 9200019  | The policy list has exceeded the limit.                      |
+
+**示例：**
+
+```ts
+import { usbManager } from '@kit.MDMKit';
+
+// 需根据实际情况进行替换
+let accountId: number = 100;
+let usbDevices: Array<usbManager.UsbDevice> = [{
+  vendorId: 1234,
+  productId: 5678,
+  serial: 'SN123456789'
+}];
+try {
+  usbManager.addAllowedOpticalDiscDriveBurnUsbDevicesForAccount(usbDevices, accountId);
+  console.info('Succeeded in adding allowed optical disc drive burn USB devices for account.');
+} catch (err) {
+  console.error(`Failed to add allowed optical disc drive burn USB devices for account. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## usbManager.removeAllowedOpticalDiscDriveBurnUsbDevicesForAccount
+
+removeAllowedOpticalDiscDriveBurnUsbDevicesForAccount(usbDevices: Array\<UsbDevice>, accountId: number): void
+
+为指定用户移除外置USB光驱刻录设备可用名单，单次最多移除10000条可用名单数据。移除时不影响正在进行光驱刻录的设备。策略热生效，无需重新插拔光驱设备即可对光驱刻录进行管控。移除后，仅允许可用名单中剩余的设备进行刻录。当光驱刻录设备可用名单为空时，不对光驱刻录进行管控。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_USB
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**设备行为差异：** 该接口在PC/2in1设备中可正常调用，在其他设备中返回801错误码。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名     | 类型                              | 必填 | 说明                                                         |
+| ---------- | --------------------------------- | ---- | ------------------------------------------------------------ |
+| usbDevices | Array\<[UsbDevice](#usbdevice)>   | 是   | 待移除的指定用户的外置USB光驱刻录设备数组。数组长度上限为10000，且不能为空。 |
+| accountId  | number                            | 是   | 用户ID，取值范围：大于等于0。<br/>accountId可以通过[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 801      | Capability not supported. Possible causes:<br>1. The hardware does not support the capability.<br>2. The chip does not support the capability.<br>3. A dependent service feature is not supported. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200006  | The specified account ID is invalid. |
+| 9200012  | Parameter verification failed. |
+| 9200016  | Service timeout. |
+| 9200019  | The policy list has exceeded the limit.                      |
+
+**示例：**
+
+```ts
+import { usbManager } from '@kit.MDMKit';
+
+// 需根据实际情况进行替换
+let accountId: number = 100;
+let usbDevices: Array<usbManager.UsbDevice> = [{
+  vendorId: 1234,
+  productId: 5678,
+  serial: 'SN123456789'
+}];
+try {
+  usbManager.removeAllowedOpticalDiscDriveBurnUsbDevicesForAccount(usbDevices, accountId);
+  console.info('Succeeded in removing allowed optical disc drive burn USB devices for account.');
+} catch (err) {
+  console.error(`Failed to remove allowed optical disc drive burn USB devices for account. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## usbManager.getAllowedOpticalDiscDriveBurnUsbDevicesForAccount
+
+getAllowedOpticalDiscDriveBurnUsbDevicesForAccount(accountId: number, policyType?: common.QueryPolicy): Array\<UsbDevice>
+
+获取指定用户的外置USB光驱刻录设备可用名单。可在修改策略前获取指定用户的现有可用名单进行评估，或在管理界面展示指定用户的可用名单状态。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_USB
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名      | 类型                                              | 必填 | 说明                                                         |
+| ----------- | ------------------------------------------------- | ---- | ------------------------------------------------------------ |
+| accountId   | number                                            | 是   | 用户ID，取值范围：大于等于0。<br/>accountId可以通过[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
+| policyType  | [common.QueryPolicy](./js-apis-enterprise-common.md#querypolicy) | 否   | 查询策略。通过policyType指定查询策略，默认值为common.QueryPolicy.SELF，表示查询当前设备管理应用设置的策略；传入common.QueryPolicy.ALL时，可查询当前设备设置的策略。 |
+
+**返回值：**
+
+| 类型                                       | 说明                                       |
+| ------------------------------------------ | ------------------------------------------ |
+| Array\<[UsbDevice](#usbdevice)> | 指定用户的外置USB光驱刻录设备可用名单数组。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200006  | The specified account ID is invalid. |
+| 9200016  | Service timeout. |
+
+**示例：**
+
+```ts
+import { usbManager, common } from '@kit.MDMKit';
+
+try {
+  // 参数需根据实际情况进行替换
+  let accountId: number = 100;
+  let result: Array<usbManager.UsbDevice> = usbManager.getAllowedOpticalDiscDriveBurnUsbDevicesForAccount(accountId, common.QueryPolicy.SELF);
+  console.info(`Succeeded in getting allowed optical disc drive burn USB devices for account. Result: ${JSON.stringify(result)}`);
+} catch (err) {
+  console.error(`Failed to get allowed optical disc drive burn USB devices for account. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
 ## usbManager.setUsbInterceptEnable
 
 setUsbInterceptEnable(enable: boolean): void
