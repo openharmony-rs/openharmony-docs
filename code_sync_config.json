@@ -74481,6 +74481,36 @@
 						"end_line":20,
 						"name":"camera_deferredCaptureImport",
 						"start_line":16
+					},
+					{
+						"end_line":56,
+						"name":"camera_getPhotoOutput",
+						"start_line":34
+					},
+					{
+						"end_line":104,
+						"name":"camera_getPhotoAccessHelper",
+						"start_line":58
+					},
+					{
+						"end_line":115,
+						"name":"camera_onPhotoOutputCaptureStart",
+						"start_line":106
+					},
+					{
+						"end_line":127,
+						"name":"camera_onPhotoOutputCaptureEnd",
+						"start_line":117
+					},
+					{
+						"end_line":138,
+						"name":"camera_onPhotoOutputCaptureReady",
+						"start_line":129
+					},
+					{
+						"end_line":146,
+						"name":"camera_onPhotoOutputError",
+						"start_line":140
 					}
 				]
 			},
